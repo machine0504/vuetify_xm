@@ -25,15 +25,30 @@
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn dark color="pink">Login</v-btn>
+          <v-btn dark color="pink" @click="testapi">Login</v-btn>
         </v-card-actions>
       </v-card>
     </v-flex>
   </v-layout>
 </template>
 <script>
+import {http} from '../common/http'
 export default {
+    data(){
+        return{
 
+        }
+    },
+    methods:{
+        testapi(){
+            localStorage['isLogin']=true
+            http({
+                url:'/detailsimg'
+            }).then(res=>{
+                console.log(res)
+            })
+        }
+    }
 }
 </script>
 <style scoped>

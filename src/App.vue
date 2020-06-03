@@ -5,7 +5,8 @@
         <v-app-bar-nav-icon @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
         <v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
         <v-spacer></v-spacer>
-        <v-toolbar-items class="hidden-sm-and-down">
+        <!-- <v-toolbar-items class="hidden-sm-and-down"> -->
+          <v-toolbar-items>
           <v-btn text to="/" exact>登录</v-btn>
           <v-btn text to="/progress">申请</v-btn>
         </v-toolbar-items>
