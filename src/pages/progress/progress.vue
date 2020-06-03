@@ -59,7 +59,7 @@
               <v-container>
                 <v-row>
                   <v-col cols="12" sm="6">
-                    <v-alert type="warning">买方贷款时,买卖双方必须进行资金监管;买方不贷款时,买卖双方自行协商是否需要资金监管</v-alert>
+                    <v-alert type="warning" color="#9575CD">买方贷款时,买卖双方必须进行资金监管;买方不贷款时,买卖双方自行协商是否需要资金监管</v-alert>
                   </v-col>
                   <v-col cols="12" sm="6">
                     <v-text-field label="成交金额(元)" clearable dense outlined></v-text-field>
