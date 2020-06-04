@@ -1,16 +1,105 @@
 <template>
-    <v-container id="wrap" fluid>
+  <v-container id="wrap" fluid>
+    <v-row justify="space-between" align="center" v-if="isShowBar">
+      <v-icon dark large>mdi-chevron-left</v-icon>
+      <span style="color:#ffffff;margin-right:20px;font-size:18px">注册</span>
+    </v-row>
+    <v-row justify="center">
+      <v-btn class="mx-2" fab dark large color="#9575cd" min-width="100" min-height="100" depressed>
+        <v-icon dark x-large>mdi-camera-outline</v-icon>
+      </v-btn>
+    </v-row>
 
-    </v-container>
+    <v-row>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-badge-account-horizontal-outline"
+          dark
+          placeholder="请输入身份证号"
+          color="#9575cd"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-account-outline"
+          dark
+          placeholder="请输入姓名"
+          color="#9575cd"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field
+          dense
+          prepend-icon="mdi-tablet-android"
+          dark
+          placeholder="请输入手机号"
+          color="#9575cd"
+        ></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6" style="display:flex">
+        <v-text-field
+          dense
+          prepend-icon="mdi-whatsapp"
+          dark
+          placeholder="请输入验证码"
+          color="#9575cd"
+          style="width:60%"
+        ></v-text-field>
+        <v-btn depressed color="#64b5f6" dark ripple>点击获取</v-btn>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-text-field dense prepend-icon="mdi-lock" dark placeholder="请输入登录密码" color="#9575cd"></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-select :items="items" label="请选择单位类型，若无则不选" solo light height="50" @change="selectTrue"></v-select>
+        <v-file-input chips multiple label="请上传营业执照数据及其图片" dark v-if="selectShow"></v-file-input>
+      </v-col>
+    </v-row>
+    <v-row justify="center" align="center">
+      <v-checkbox
+        v-model="checkbox"
+        :rules="[v => !!v || 'You must agree to continue!']"
+        label="Do you agree?"
+        required
+        dark
+      ></v-checkbox>
+      <a href="#">一体化用户须知</a>
+    </v-row>
+    <v-row justify="center">
+      <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250">
+        Register
+        <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
+      </v-btn>
+    </v-row>
+  </v-container>
 </template>
 <script>
+import { isSystem } from "../../common/system";
 export default {
-    
-}
+  data() {
+    return {
+      checkbox: false,
+      isShowBar: true,
+      items: ["开发企业", "银行", "经纪公司"],
+      selectShow: false
+    };
+  },
+  created() {
+    console.log(isSystem());
+    this.isShowBar = isSystem();
+  },
+  methods: {
+    selectTrue() {
+      this.selectShow = true;
+    }
+  }
+};
 </script>
 <style scoped>
-    #wrap{
-        background: linear-gradient(to top, #9575CD 10%, #64B5F6 100%);
-        height: 100%;  
-    }
+#wrap {
+  background: linear-gradient(to top, #9575cd 10%, #64b5f6 100%);
+  height: 100%;
+}
 </style>
