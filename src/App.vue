@@ -1,13 +1,12 @@
 <template>
   <v-app>
-    <nav v-if="!registerShow">
+    <nav v-if="showload">
       <v-app-bar app>
         <v-app-bar-nav-icon @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
         <v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-toolbar-items>
-          <v-btn text to="/login" exact>登录</v-btn>
-          <v-btn text to="/register" @click="regiShow">注册</v-btn>
+          <v-btn text to="/login">登录</v-btn>
         </v-toolbar-items>
       </v-app-bar>
       <v-navigation-drawer app v-model="drawer" left width="200">
@@ -18,12 +17,12 @@
         </v-list-item>
         <v-divider></v-divider>
         <v-list dense nav>
-          <v-list-item v-for="item in items" :key="item.title" link>
+          <v-list-item v-for="(item,index) in items" :key="index" link>
             <v-list-item-icon>
               <v-icon>{{ item.icon }}</v-icon>
             </v-list-item-icon>
             <v-list-item-content>
-              <v-btn text :to="item.to" exact>{{ item.title }}</v-btn>
+              <v-btn text :to="item.to" exact :color="index===7?'#9575cd':''">{{ item.title }}</v-btn>
             </v-list-item-content>
           </v-list-item>
         </v-list>
@@ -36,26 +35,43 @@
   </v-app>
 </template>
 <script>
+/*eslint-disable*/
+import {mapState} from 'vuex'
 export default {
   name: "App",
   data() {
     return {
       drawer: null,
-      registerShow: false,
+      registerShow:true,
       items: [
         { title: "手机号", icon: "mdi-tablet-android", to: "/login" },
         { title: "微信", icon: "mdi-wechat", to: "/save" },
         { title: "QQ", icon: "mdi-qqchat", to: "/progress" },
+        {title: "业务办理", icon: "mdi-nfc-search-variant", to: "/progress"},
         {title: "密码设置", icon: "mdi-lock", to: "/progress"},
         {title: "地址设置", icon: "mdi-account-check", to: "/progress"},
-        {title: "帮助", icon: "mdi-help-box", to: "/progress"}
+        {title: "帮助", icon: "mdi-help-box", to: "/progress"},
+        {title: "退出登录", icon: "mdi-exit-run", to: "/progress"}
       ]
     };
   },
+  watch:{
+
+  },
   methods: {
-    regiShow() {
-      this.registerShow = true;
+    exit(){
+      console.log('sss')
     }
+  },
+  created(){
+    // console.log(this.registerShow)
+  },
+  computed:{
+    ...mapState(['tabload']),
+    showload(){
+      this.registerShow=this.tabload.show
+      return this.registerShow
+		}
   }
 };
 </script>

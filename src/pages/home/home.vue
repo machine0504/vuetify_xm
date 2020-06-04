@@ -4,63 +4,63 @@
         <v-col cols="12">
             <v-form>
                 <v-row>
-                    <v-col cols="4" align="center" justify="center">
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#ecb620" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-castle</v-icon>
                         </v-card>
                         <span>现房买卖并抵押</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center" >
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#20c3ec" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-bank</v-icon>
                         </v-card>
                         <span>现房买卖</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center">
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#4520ec" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-factory</v-icon>
                         </v-card>
                         <span>现房便跟房屋</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center">
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#d42aeb" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-office-building</v-icon>
                         </v-card>
                         <span>现房买卖并抵押</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center" >
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#eb2a9b" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-store</v-icon>
                         </v-card>
                         <span>现房买卖</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center">
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#eb2a34" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-warehouse</v-icon>
                         </v-card>
                         <span>现房便跟房屋</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center">
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#f06e23" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-water-well</v-icon>
                         </v-card>
                         <span>现房买卖并抵押</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center" >
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#23c0f0" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-wardrobe-outline</v-icon>
                         </v-card>
                         <span>现房买卖</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center">
+                    <v-col cols="3" align="center" justify="center" xs="6">
                         <v-card width="60" height="60" color="#8623d6" style="margin-bottom:2px;">
                             <v-icon color="#ffffff" size="60">mdi-view-grid-plus</v-icon>
                         </v-card>

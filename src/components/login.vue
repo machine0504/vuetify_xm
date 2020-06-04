@@ -32,7 +32,7 @@
           </v-form>
         </v-card-text>
         <v-card-actions>
-          <v-btn text color="primary">注册账号</v-btn>
+          <v-btn text color="primary" @click="goPage">注册账号</v-btn>
           <!-- <v-btn dark color="pink" @click="testapi">Login</v-btn> -->
           <v-spacer></v-spacer>
           <v-btn text color="primary" @click="dialog=true">其它登录</v-btn>
@@ -66,7 +66,7 @@
   </v-layout>
 </template>
 <script>
-import {http} from '../common/http'
+// import {http} from '../common/http'
 export default {
     data(){
         return{
@@ -88,14 +88,16 @@ export default {
     methods:{
         testapi(){
           this.$refs.form.validate()
-
-          this.$router.replace('/home');
+          this.$router.replace('/');
           localStorage['isLogin']=true
-          http({
-              url:'/detailsimg'
-          }).then(res=>{
-              console.log(res)
-          })
+          // http({
+          //     url:'/detailsimg'
+          // }).then(res=>{
+          //     console.log(res)
+          // })
+        },
+        goPage(){
+          this.$router.replace('register')
         }
     }
 }

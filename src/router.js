@@ -1,13 +1,14 @@
 /*eslint-disable*/
 import Vue from 'vue'
 import Router from 'vue-router'
+import store from './store/index'
 Vue.use(Router)
 let router = new Router({
   routes: [
     {
       path: '/',
       name: 'index',
-      component: () => import('./pages/index/index')
+      component: () => import('./pages/home/home')
     },
     {
       path: '/save',
@@ -46,6 +47,14 @@ router.beforeEach((to, from, next) => {
       next('/login')
     }
   } else {
+    console.log(to)
+    if(to.path==='/login'||to.path==='/register'){
+      let barShow=false
+      store.commit('barShow',barShow)
+    }else{
+      let barShow=true
+      store.commit('barShow',barShow)
+    }
     next()
   }
 })
