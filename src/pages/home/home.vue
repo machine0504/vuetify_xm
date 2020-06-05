@@ -1,219 +1,149 @@
 <template>
     <v-container>
-      <v-row>
+      <v-row no-gutters>
         <v-col cols="12">
             <v-form>
-                <v-container>
+                <v-row cols="12" class="pa-10 headerImg">
+                    <v-col>
+                        <h2 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h2>
+                    </v-col>
+                </v-row>
                 <v-row>
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#ecb620" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-castle</v-icon>
+                    <v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
+                        <v-card width="60" height="60" :color="cardColors[k]" style="margin-bottom:2px;">
+                            <v-icon color="#ffffff" size="60">{{iconNames[k]}}</v-icon>
                         </v-card>
-                        <span>现房买卖并抵押</span>
+                        <span>{{item.name}}</span>
                     </v-col>
 
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#20c3ec" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-bank</v-icon>
-                        </v-card>
-                        <span>现房买卖</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#4520ec" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-factory</v-icon>
-                        </v-card>
-                        <span>现房便跟房屋</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#d42aeb" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-office-building</v-icon>
-                        </v-card>
-                        <span>现房买卖并抵押</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#eb2a9b" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-store</v-icon>
-                        </v-card>
-                        <span>现房买卖</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#eb2a34" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-warehouse</v-icon>
-                        </v-card>
-                        <span>现房便跟房屋</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#f06e23" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-water-well</v-icon>
-                        </v-card>
-                        <span>现房买卖并抵押</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#23c0f0" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">mdi-wardrobe-outline</v-icon>
-                        </v-card>
-                        <span>现房买卖</span>
-                    </v-col>
-
-                    <v-col cols="4" align="center" justify="center" sm="3">
-                        <v-card width="60" height="60" color="#8623d6" style="margin-bottom:2px;">
+                    <v-col cols="4" align="center" justify="center">
+                        <v-card width="60" height="60" color="#8623d6" style="margin-bottom:2px;" @click="openDialog">
                             <v-icon color="#ffffff" size="60">mdi-view-grid-plus</v-icon>
                         </v-card>
                         <span>更多</span>
                     </v-col>
                 </v-row>
-                </v-container>
+
+                <YeWu class="mt-5" />
             </v-form>
         </v-col>
       </v-row>
 
 
-    <v-dialog v-model="dialog" fullscreen hide-overlay transition="dialog-bottom-transition">
-      <template v-slot:activator="{ on }">
-        <v-btn color="primary" dark v-on="on">Open Dialog</v-btn>
-      </template>
+    <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
-          <v-btn icon dark @click="dialog = false">
+          <v-btn icon dark @click="closeDialog">
             <v-icon>mdi-close</v-icon>
           </v-btn>
           <v-toolbar-title>更多</v-toolbar-title>
           <v-spacer></v-spacer>
           <v-toolbar-items>
-            <v-btn dark text @click="dialog = false">确定</v-btn>
+            <v-btn dark text @click="updateShow = true; showOkBt = true">编辑</v-btn>
+            <v-btn dark text @click="updateOk" v-if="showOkBt">确定</v-btn>
           </v-toolbar-items>
+
         </v-toolbar>
         <v-list three-line subheader>
           <v-subheader>我的业务类型</v-subheader>
           <v-list-item>
-          <v-row cols="11">
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="orange"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                11222
-                </v-chip>
+            <v-row>
+                <template  v-if="!updateShow">
+                    <template v-for="(item,k) in typeArray">
+                        <v-chip
+                        :key="k"
+                        v-if="item.show"
+                        style="margin:4px;"
+                        color="orange"
+                        label
+                        outlined
+                        >
+                        {{item.name}}
+                        </v-chip>
+                    </template>
+                </template>
 
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="orange"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                11333
-                </v-chip>
+                <template  v-if="updateShow">
+                    <template v-for="(item,k) in typeArray">
+                        <v-chip
+                        :key="k"
+                        v-if="item.show"
+                        close
+                        style="margin:4px;"
+                        color="orange"
+                        label
+                        outlined
+                        @click:close="item.show = !item.show"
+                        >
+                        {{item.name}}
+                        </v-chip>
+                    </template>
+                </template>
 
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="orange"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                11444
-                </v-chip>
-
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="orange"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                111555511
-                </v-chip>
-
-
-          </v-row>
-
+            </v-row>
           </v-list-item>
-
-
         </v-list>
 
         <v-divider></v-divider>
 
         <v-list three-line subheader>
-          <v-subheader>全部</v-subheader>
+          <v-subheader>其它业务类型</v-subheader>
           <v-list-item>
-          <v-row cols="11">
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="green"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                11222
-                </v-chip>
+            <v-row>
+                <template  v-if="!updateShow">
+                    <template v-for="(item,k) in typeArray">
+                        <v-chip
+                        :key="k"
+                        v-if="!item.show"
+                        style="margin:4px;"
+                        color="primary"
+                        label
+                        outlined
+                        >
+                        {{item.name}}
+                        </v-chip>
+                    </template>
+                </template>
 
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="green"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                11333
-                </v-chip>
+                <template  v-if="updateShow">
+                    <template v-for="(item,k) in typeArray">
+                        <v-chip
+                        :key="k"
+                        v-if="!item.show"
+                        close
+                        close-icon="mdi-check-circle"
+                        style="margin:4px;"
+                        color="primary"
+                        label
+                        outlined
+                        @click:close="item.show = !item.show"
+                        >
+                        {{item.name}}
+                        </v-chip>
+                    </template>
+                </template>
 
-                <v-chip
-                v-if="chip4"
-                class="ma-2"
-                close
-                color="green"
-                label
-                outlined
-                @click:close="chip4 = false"
-                >
-                11444
-                </v-chip>
-
-                <v-chip
-                v-if="chip5"
-                class="ma-2"
-                color="green"
-                label
-                outlined
-                @click="chip5 = false"
-                >
-                aaaaa
-                </v-chip>
-
-
-          </v-row>
-
+            </v-row>
           </v-list-item>
         </v-list>
+
+        <v-snackbar v-model="snackbar" top :timeout="3000" color="cyan darken-2">
+            我的业务类型只能是8个~
+        <v-btn color="white" text @click="snackbar = false">
+            确定
+        </v-btn>
+        </v-snackbar>
+
       </v-card>
     </v-dialog>
     </v-container>
 </template>
 <script>
-
+import YeWu from './yewu'
 export default {
+    components:{
+      YeWu
+    },
     data(){
         return{
             typeArray:[
@@ -222,49 +152,132 @@ export default {
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'现房买卖',
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'现房变更房屋',
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'现房抵押',
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'现房抵押注销',
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'现房交易',
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'存量房抵押',
                     show: true,
                 },
                 {
-                    name:'现房买卖并抵押',
+                    name:'存量房交易',
                     show: true,
+                },
+                {
+                    name:'存量房变更',
+                    show: false,
+                },
+                {
+                    name:'存量房抵押注销',
+                    show: false,
+                },
+                {
+                    name:'现房资金监管',
+                    show: false,
+                },
+                {
+                    name:'存量房资金监管',
+                    show: false,
+                },
+                {
+                    name:'aaa',
+                    show: false,
+                },
+                {
+                    name:'bbb',
+                    show: false,
                 }
             ],
-            chip5: true,
-            chip4: true,
+            cardColors:[
+                '#ecb620','#20c3ec','#4520ec','#d42aeb','#eb2a9b','#eb2a34','#f06e23','#36dd14'
+            ],
+            iconNames:[
+                'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse',  'mdi-water-well', 'mdi-wardrobe-outline'
+            ],
+            typeArrayCopy:[],
+            initeTypeArray:[],
+            updateShow: false,
             dialog: false,
-            notifications: false,
-            sound: true,
-            widgets: false,
+            snackbar: false,
+            showOkBt:false,
+            
         }
     },
+    created(){
+        this.inite();
+    },
     methods:{
-
+        inite(){
+            this.initeTypeArray = [];
+            let num = 0;
+            for(let i = 0; this.typeArray.length > i; i++){
+                if(this.typeArray[i].show == true){
+                    this.initeTypeArray.push(this.typeArray[i]);
+                    num ++
+                }
+                if(num == 8){
+                    break;
+                }
+            }
+        },
+        closeDialog(){
+            this.typeArray = [];
+            
+            this.typeArray = JSON.parse(JSON.stringify(this.typeArrayCopy));
+            this.inite();
+            this.dialog = false;
+        },
+        openDialog(){
+            this.typeArrayCopy = JSON.parse(JSON.stringify(this.typeArray));
+            this.dialog = true;
+        },
+        updateOk(){
+            
+            let num = 0;
+            for(let i = 0; this.typeArray.length > i; i++){
+                if(this.typeArray[i].show == true){
+                    num ++
+                }
+                if(num > 8){
+                    this.snackbar = true;
+                    return;
+                }
+            }
+            if(num < 8){
+                this.snackbar = true;
+                return;
+            }
+            this.typeArrayCopy = JSON.parse(JSON.stringify(this.typeArray));
+            this.updateShow = false;
+            this.showOkBt = false;
+        }
     }
 }
 </script>
 <style scoped>
-    .aaa{
-        color: #8623d6;
+    .headerImg{
+        background-image: url(../../assets/home_header_bg.jpg);
+        background-repeat:no-repeat;/*   背景略平铺1_1 */
+        background-size:100% 100%;/*   背景略平铺1_2 */
+        -moz-background-size:100% 100%;/*   背景略平铺1_3 */
+    }
+    .aaaa{
+        color: #36dd14;
     }
 </style>
