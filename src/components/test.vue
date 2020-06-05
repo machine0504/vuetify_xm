@@ -24,6 +24,6 @@ export default {
     .head{
         width: 100%;
         height: 600px;
-        background: red;
+        background: #e7500abb;
     }
 </style>

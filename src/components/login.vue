@@ -1,10 +1,14 @@
 <template>
   <v-layout align-center justify-center>
     <v-flex xs12 sm8 md4>
-      <v-card class="elevation-12">
-        <v-toolbar dark color="purple">
-          <v-toolbar-title>登录</v-toolbar-title>
-        </v-toolbar>
+      <v-card class="elevation-12" color="#ececec3f">
+        
+        <v-row justify="center">
+            <v-icon color="#ffffff" size="120">mdi-home-circle-outline</v-icon>
+        </v-row>
+        <v-row justify="center">
+            <h2 style="color:#ffffff">一体化平台</h2>
+        </v-row>
         <v-card-text>
           <v-form
             ref="form"
@@ -14,6 +18,7 @@
             <v-text-field
               prepend-icon="mdi-account"
               name="login"
+              dark
               v-model="username"
               :rules="usernameRules"
               label="Login"
@@ -25,6 +30,7 @@
               v-model="password"
               :rules="passwordRules"
               name="password"
+              dark
               label="Password"
               id="password"
               type="password"
@@ -32,14 +38,14 @@
           </v-form>
         </v-card-text>
         <v-card-actions>
-          <v-btn text color="primary" @click="goPage">注册账号</v-btn>
+          <v-btn text @click="goPage" dark>注册账号</v-btn>
           <!-- <v-btn dark color="pink" @click="testapi">Login</v-btn> -->
           <v-spacer></v-spacer>
-          <v-btn text color="primary" @click="dialog=true">其它登录</v-btn>
+          <v-btn text @click="dialog=true" dark>其它登录</v-btn>
         </v-card-actions>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn width="80%" dark color="purple" center @click="testapi">Login</v-btn>
+          <v-btn width="80%" dark ripple large min-width="250" color="#64b5f6" center @click="testapi">Login</v-btn>
           <v-spacer></v-spacer>
         </v-card-actions>
 
