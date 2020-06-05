@@ -2,10 +2,13 @@ import Vue from 'vue'
 import Vuex from 'vuex'
 Vue.use(Vuex)
 const tabload={
-	show:false
+	show:true
+}
+const isLogin={
+	login:false
 }
 const state={
-	tabload
+	tabload,isLogin
 }
 export default new Vuex.Store({
 	state,
@@ -19,6 +22,12 @@ export default new Vuex.Store({
 			state.tabload={
 				show:barShow
 			}
+		},
+		isLogin(state,isLogin){
+			state.isLogin={
+				login:isLogin
+			}
+			//localStorage['isLogin']=state.isLogin.login
 		}
     },
     //有时候我们需要从store中的state里派生出一些状态，列如列表过滤

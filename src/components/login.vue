@@ -90,6 +90,8 @@ export default {
           this.$refs.form.validate()
           this.$router.replace('/');
           localStorage['isLogin']=true
+          let isLogin=Boolean(localStorage['isLogin'])
+          this.$store.commit('isLogin',isLogin)
           // http({
           //     url:'/detailsimg'
           // }).then(res=>{

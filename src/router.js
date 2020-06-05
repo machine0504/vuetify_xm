@@ -35,6 +35,11 @@ let router = new Router({
       path:'/login',
       name:'login',
       component:()=>import('./pages/login/login')
+    },
+    {
+      path:'/logout',
+      name:'logout',
+      component:()=>import('./pages/login/logout')
     }
   ]
 });
