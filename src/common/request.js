@@ -3,7 +3,7 @@ import axios from 'axios'
 export function request(url,method='get',data={},config={}){
     return axiosRequest(url,method,data,config)
 }
-function axiosRequest(url,method,data,config){
+export function axiosRequest(url,method,data,config){
     if(method.toLowerCase()==='post'){
         if(data instanceof Object){
             let params=new URLSearchParams()
