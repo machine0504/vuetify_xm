@@ -1,8 +1,8 @@
 <template>
   <v-app>
     <nav v-if="showload">
-      <v-app-bar app>
-        <v-app-bar-nav-icon @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
+      <v-app-bar class="white" app>
+        <v-app-bar-nav-icon class="lg2" disabled><v-img class="lg3" src="@/assets/applogo2.png"></v-img></v-app-bar-nav-icon>
         <v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-toolbar-items>
@@ -110,3 +110,11 @@ export default {
   }
 };
 </script>
+<style>
+	.lg2 > .v-btn__content{
+		width: 100%;
+		height: 100%;
+		margin-left: 20px;
+	}
+	
+</style>
