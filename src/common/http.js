@@ -2,7 +2,7 @@
 //带拦截模式
 import axios from 'axios'
 import qs from 'qs'
-export function http(config={}){
+export default function http(config={}){
     let service=axios.create({
         baseURL:'http://192.168.0.60:8082'
     })

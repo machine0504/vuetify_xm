@@ -1,12 +1,12 @@
 <template>
   <v-app>
-    <nav v-if="showload">
+    <nav v-if="$store.state.tabload.tabload.show">
       <v-app-bar app>
         <v-app-bar-nav-icon @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
         <v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
         <v-spacer></v-spacer>
         <v-toolbar-items>
-          <v-btn text to="/login" v-if="!loginload">登录</v-btn>
+          <v-btn text to="/login" v-if="!$store.state.login.isLogin.login">登录</v-btn>
           <v-btn icon color="pink" v-else>
               <v-icon>mdi-account</v-icon>
             </v-btn>
@@ -19,7 +19,7 @@
           </v-list-item-content>
         </v-list-item>
         <v-divider></v-divider>
-        <v-list dense nav v-if="loginload">
+        <v-list dense nav v-if="$store.state.login.isLogin.login">
           <v-list-item v-for="(item,index) in item" :key="index" link>
             <v-list-item-icon>
               <v-icon>{{ item.icon }}</v-icon>
@@ -91,16 +91,16 @@ export default {
     // console.log(this.registerShow)
   },
   computed:{
-    ...mapState(['tabload','isLogin']),
-    showload(){
-      this.registerShow=this.tabload.show
-      return this.registerShow
-    },
-    loginload(){
-      this.login=this.isLogin.login
-      console.log(this.login)
-      return this.login
-    }
+    // ...mapState(['tabload','isLogin']),
+    // showload(){
+    //   this.registerShow=this.tabload.show
+    //   return this.registerShow
+    // },
+    // loginload(){
+    //   this.login=this.isLogin.login
+    //   console.log(this.login)
+    //   return this.login
+    // }
   },
   created(){
     if(localStorage['isLogin']!==undefined){
