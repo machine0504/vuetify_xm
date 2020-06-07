@@ -1,4 +1,4 @@
-//ctt路由
+// ctt路由
 // export default [{
 // 	path: '/ctt/dwgr/sqdw/xj',
 // 	name: 'sqdwxj',
