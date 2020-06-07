@@ -1,7 +1,7 @@
 /*eslint-disable*/
 import Vue from 'vue'
 import Router from 'vue-router'
-import store from './store/index'
+import store from '../store/index'
 import RouterCtt from './router-ctt'
 Vue.use(Router)
 let router = new Router({
@@ -9,12 +9,12 @@ let router = new Router({
     {
       path: '/',
       name: 'index',
-      component: () => import('./pages/home/home')
+      component: () => import('../pages/home/home')
     },
     {
       path: '/save',
       name: 'save',
-      component: () => import('./pages/save/save'),
+      component: () => import('../pages/save/save'),
       meta: {
         auth: true
       }
@@ -22,7 +22,7 @@ let router = new Router({
     {
       path: '/progress',
       name: 'progress',
-      component: () => import('./pages/progress/progress'),
+      component: () => import('../pages/progress/progress'),
       meta: {
         auth: true
       }
@@ -30,19 +30,19 @@ let router = new Router({
     {
       path:'/register',
       name:'register',
-      component:()=>import('./pages/register/index')
+      component:()=>import('../pages/register/index')
     },
     {
       path:'/login',
       name:'login',
-      component:()=>import('./pages/login/login')
+      component:()=>import('../pages/login/login')
     },
     {
       path:'/logout',
       name:'logout',
-      component:()=>import('./pages/login/logout')
+      component:()=>import('../pages/login/logout')
     },
-	...RouterCtt
+	// ...RouterCtt
   ]
 });
 //路由拦截
