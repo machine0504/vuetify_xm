@@ -4,8 +4,8 @@
     <v-flex xs12 sm8 md4>
       <v-card class="elevation-12" color="#ececec3f">
         
-        <v-row justify="center">
-            <v-icon color="#ffffff" size="120">mdi-home-circle-outline</v-icon>
+        <v-row class="applogo1" justify="center">
+            <v-img src="@/assets/applogo1.gif"></v-img>
         </v-row>
         <v-row justify="center">
             <h2 style="color:#ffffff">一体化平台</h2>
@@ -117,4 +117,12 @@ export default {
   background: linear-gradient(to top, #9575cd 10%, #64b5f6 100%);
   height: 100%;
 }
+
+.applogo1{
+	width: 50%;
+	max-width: 200px;
+	margin: auto;
+	padding-top: 20px;
+}
+
 </style>
