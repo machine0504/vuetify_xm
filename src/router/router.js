@@ -3,6 +3,7 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import store from '../store/index'
 import RouterCtt from './router-ctt'
+import RouterWxt from './router-wxt'
 Vue.use(Router)
 let router = new Router({
   routes: [
@@ -42,7 +43,8 @@ let router = new Router({
       name:'logout',
       component:()=>import('../pages/login/logout')
     },
-	// ...RouterCtt
+	// ...RouterCtt,
+	...RouterWxt
   ]
 });
 //路由拦截

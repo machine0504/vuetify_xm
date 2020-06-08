@@ -178,6 +178,7 @@ export default {
                 {
                     name:'存量房交易',
                     show: true,
+					to:'/my-houses'
                 },
                 {
                     name:'存量房变更',
