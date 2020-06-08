@@ -12,6 +12,14 @@ Vue.prototype.$http=http
 import confirm from './components/confirm/index'
 Vue.use(confirm)
 
+//引入message组件
+import Message from './components/Message'
+Vue.use(Message)
+
+// //引入loading组件
+import Loading from './components/Loading'
+Vue.use(Loading)
+
 new Vue({
   vuetify,
   store,

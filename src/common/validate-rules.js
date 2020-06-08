@@ -1,0 +1,29 @@
+//不可为空
+export const NOEmpty = [
+    v => !!v || '不能为空',
+]
+//身份证号
+export const IDRules = [
+    v => !!v || '身份证不能为空',
+    v => /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) || '身份证格式不正确',
+]
+
+//用户姓名
+export const nameRules = [
+    v => !!v || '姓名不能为空'
+]
+//手机号
+export const mobileRules = [
+    v => !!v || '手机号不能为空',
+    v => /^1[3456789]\d{9}$/.test(v) || '手机号格式不正确'
+]
+//验证码
+export const validateCodeRules = [
+    v => !!v || '验证码不能为空',
+]
+//密码
+export const pasRules = [
+    v => !!v || '密码不能为空',
+    v => (v && v.length <= 12 && v.length >= 6) || '密码长度应在6-12位',
+]
+
