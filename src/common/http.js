@@ -1,6 +1,7 @@
 /*eslint-disable*/
 import axios from 'axios';
 import Vue from 'vue';
+import qs from 'qs'
 
 const service = axios.create({
 	baseURL: 'http://59.203.208.238:8099/ii-ui',
@@ -18,9 +19,12 @@ service.interceptors.request.use(async config => {
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
+	//使用qs处理，解决post下多一次 option请求
+    config.data = qs.stringify(config.data)
+
 	return config;
 },async error => {
-	// console.log(1)
+	//console.log(1)
 	await Vue.prototype.$loading.hide();
 	return Promise.reject('请求配置错误!')
 });
@@ -35,15 +39,21 @@ service.interceptors.response.use(async response => {
 		}
 		return res.data
 	}else if(res.type=='nologin'||res.type=='expire'){
-		// console.log(2)
+		//console.log(2)
 		await Vue.prototype.$loading.hide();
 		await Vue.prototype.$message.show('未登录或登录已过期!');
 		return Promise.reject(res.msg)
 	}else{
-		// console.log(3)
+		//console.log(3)
 		await Vue.prototype.$loading.hide();
-		await Vue.prototype.$message.show(res.msg);
-		return Promise.reject(res.msg)
+		if(res['content']){
+			await Vue.prototype.$message.show(res.content);
+			return Promise.reject(res.content)
+		}else if(res['data']){
+			await Vue.prototype.$message.show(res.data);
+			return Promise.reject(res.data)
+		}
+
 	}
 },async error => {
 	//console.log(4)
@@ -60,7 +70,7 @@ service.interceptors.response.use(async response => {
 			return Promise.reject('请求失败!')
 		}
 	}
-	
+
 })
 
 export default service
