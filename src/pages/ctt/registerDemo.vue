@@ -26,7 +26,7 @@
                                 placeholder="请输入登录名称"
                                 color="#9575cd"
                                 :rules="validateRules.nameRules"
-                                v-model="user.dlmm"
+                                v-model="user.dlzh"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -159,7 +159,6 @@
                         <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
                     </v-btn>
                 </v-row>
-
             </v-container>
         </v-form>
     </v-container>
