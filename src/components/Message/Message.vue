@@ -19,13 +19,13 @@
             time: Number,
             color: String
         },
-        computed:{
-            status:{
-                get(){
+        computed: {
+            status: {
+                get() {
                     return this.value
                 },
-                set(val){
-                    this.$emit('input',val)
+                set(val) {
+                    this.$emit('input', val)
                 }
             }
         }
