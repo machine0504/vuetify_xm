@@ -1,5 +1,5 @@
 <template>
-  <v-container class="containerLogin">
+  <v-container class="containerLogin" fluid>
       <v-layout align-center justify-center class="mt-5">
     <v-flex xs12 sm8 md4>
       <v-card class="elevation-12 login">
@@ -159,5 +159,6 @@ export default {
 .containerLogin{
   background: linear-gradient(to top, #d1dddd 5%, #ffffff 100%);
   height: 100%;
+  width: 100%;
 }
 </style>
