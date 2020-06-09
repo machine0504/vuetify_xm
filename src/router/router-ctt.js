@@ -6,8 +6,22 @@ export default [
     //     component: () => import('./pages/ctt/dwgr/sqdw/xj')
     // },
     {
-        path: '/ctt/register',
-        name: 'ctt-register',
-        component: () => import('../pages/ctt/registerDemo')
+        path: '/ctt',
+        name: 'ctt',
+        component: () => import('../pages/ctt'),
+        children:[
+            {
+                path: '/',
+                name: 'ctt-register',
+                component: () => import('../pages/ctt/home'),
+                meta:{ title: 'Home',cttBar: true}
+            },
+            {
+                path: 'register', //访问地址 /ctt/register
+                name: 'ctt-register',
+                component: () => import('../pages/ctt/registerDemo'),
+                meta:{ title: '注册',cttBar: true}
+            }
+        ]
     }
-    ]
+]

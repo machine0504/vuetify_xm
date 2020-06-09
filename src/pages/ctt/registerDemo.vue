@@ -226,8 +226,8 @@
                 this.$refs.form.validate()
                 if (this.valid) {
                     register(this.user).then(resp => {
-                        //登录成功后 操作 resp.data 时后台json
-                        this.$message.success(resp.data.msg)
+                        //登录成功后 操作 后台json的data
+                        this.$message.success(resp)
                         //跳转至登录页面
                         this.$router.replace('/login')
 
