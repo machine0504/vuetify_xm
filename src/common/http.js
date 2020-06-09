@@ -27,10 +27,9 @@ service.interceptors.request.use(async config => {
 
 //响应之后
 service.interceptors.response.use(async response => {
-	console.log('返回数据:',response)
+	//console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
-		console.log(res)
 		if(response.config['bitload']){
 			await Vue.prototype.$loading.hide();
 		}
@@ -47,7 +46,7 @@ service.interceptors.response.use(async response => {
 		return Promise.reject(res.msg)
 	}
 },async error => {
-	console.log(4)
+	//console.log(4)
 	await Vue.prototype.$loading.hide();
 	if(error.response){
 		await Vue.prototype.$message.show(error.response.data.msg);
