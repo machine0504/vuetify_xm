@@ -43,7 +43,7 @@ let router = new Router({
       name:'logout',
       component:()=>import('../pages/login/logout')
     },
-	// ...RouterCtt,
+	...RouterCtt,
 	...RouterWxt
   ]
 });

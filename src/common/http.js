@@ -20,24 +20,29 @@ export default function http(config={}){
                 }
                 config.data=params
             }
+            config.data=params
         }
-        return config
-    },(error)=>{
-        return Promise.reject(error)
-    });
-    //响应之后
-    service.interceptors.response.use(response=>{
-        //权限认证
-        console.log(response)
-        //是否权限认证的接口 这里与后台约定接口返回数据
-        if(response.config.url==='/detailsimg'){
-            if(response.data.code!==200){
-                window.location.href='http://www.baidu.com'
-            }
+    }
+    return config
+},(error)=>{
+    Vue.prototype.$loading.hide()
+    return Promise.reject(error)
+});
+//响应之后
+service.interceptors.response.use(response=>{
+    Vue.prototype.$loading.hide()
+    //权限认证
+    console.log(response)
+    //是否权限认证的接口 这里与后台约定接口返回数据
+    if(response.config.url==='/detailsimg'){
+        if(response.data.code!==200){
+            window.location.href='http://www.baidu.com'
         }
-        return response
-    },error=>{
-        return Promise.reject(error)
-    })
-    return service.request(config).then(res=>res.data)
-}
+    }
+    return response
+},error=>{
+    Vue.prototype.$loading.hide()
+    return Promise.reject(error)
+})
+
+export default service
