@@ -8,7 +8,7 @@ Vue.use(Router)
 let router = new Router({
   routes: [
     {
-      path: '/',
+      path: '/index',
       name: 'index',
       component: () => import('../pages/home/home')
     },
@@ -34,7 +34,7 @@ let router = new Router({
       component:()=>import('../pages/register/index')
     },
     {
-      path:'/login',
+      path:'/',
       name:'login',
       component:()=>import('../pages/login/login')
     },
@@ -68,11 +68,11 @@ router.beforeEach((to, from, next) => {
     if (Boolean(localStorage['isLogin'])) {
       next()
     } else {
-      next('/login')
+      next('/')
     }
   } else {
     console.log(to)
-    if(to.path==='/login'||to.path==='/register'){
+    if(to.path==='/'||to.path==='/register'){
       let barShow=false
       store.commit('barShow',barShow)
     }else{

@@ -1,3 +1,4 @@
+
 <template>
 	<div class="page-my-houses">
 		<!-- 搜索房屋 -->
@@ -5,26 +6,24 @@
 			<v-col cols="12">
 				<v-card  class="pa-4 pa-md-5 pa-lg-6 py-0 py-md-0 py-lg-0" elevation="10">
 					<v-row class="pa-0 ma-0">
-						<v-col class="pa-1" cols="12" sm="12" md="6" lg="3">
-							<v-text-field single-line outlined hide-details dense
-							    label="权证号"        
+						<v-col class="pa-1" cols="12" sm="12" md="4" lg="4">
+							<v-text-field single-line hide-details dense
+							    placeholder="权证号"        
 							></v-text-field>
 						</v-col>
-						<v-col class="pa-1" cols="12" sm="12" md="6" lg="3">
-							<v-text-field single-line outlined hide-details dense
-							    label="全称"        
+						<v-col class="pa-1" cols="12" sm="12" md="3" lg="3">
+							<v-text-field single-line hide-details dense
+							    placeholder="全称"        
 							></v-text-field>
 						</v-col>
-						<v-col class="pa-1" cols="12" sm="12" md="6" lg="3">
-							<v-text-field single-line outlined hide-details dense
-							    label="证件号码"        
+						<v-col class="pa-1" cols="12" sm="12" md="3" lg="3">
+							<v-text-field single-line hide-details dense
+							    placeholder="证件号码"        
 							></v-text-field>
 						</v-col>
-						<v-col class="pa-0 ma-0" cols="12" sm="0" md="4" lg="2">
-							
-						</v-col>
-						<v-col class="pa-1" cols="12" sm="12" md="2" lg="1">
-							<v-btn max-width="50%" large class="info" block @click="cs">查询</v-btn>
+
+						<v-col class="pa-1" cols="12" sm="12" md="2" lg="2" align="right">
+							<v-btn max-width="50%" class="info" @click="cs">查询</v-btn>
 						</v-col>
 					</v-row>
 				</v-card>
@@ -32,9 +31,9 @@
 		</v-row>
 		<!-- 房屋列表 -->
 		<v-row class="pa-1 ma-0">
-			<v-col cols="12" sm="12" md="6" lg="6">
+			<v-col cols="12" sm="12" md="6" lg="4">
 				<v-card class="pa-4 pa-md-5 py-md-4 pa-lg-6 py-lg-4" elevation="10">
-					<v-card-title class="pa-0 ma-0">房屋</v-card-title>
+					<v-card-title class="pa-0 ma-0"><v-icon>mdi-domain</v-icon>房屋</v-card-title>
 					<v-textarea auto-grow rows="1" hide-details readonly
 					class="bit-input-textarea ma-0"
 					prefix="坐落"
@@ -59,9 +58,9 @@
 					</v-card-actions>
 				</v-card>
 			</v-col>
-			<v-col cols="12" sm="12" md="6" lg="6">
+			<v-col cols="12" sm="12" md="6" lg="4">
 				<v-card class="pa-4 pa-md-5 py-md-4 pa-lg-6 py-lg-4" elevation="10">
-					<v-card-title class="pa-0 ma-0">房屋</v-card-title>
+					<v-card-title class="pa-0 ma-0"><v-icon>mdi-domain</v-icon>房屋</v-card-title>
 					<v-textarea auto-grow  rows="1"  hide-details readonly
 					class="bit-input-textarea ma-0"
 					prefix="坐 落"
@@ -86,9 +85,9 @@
 					</v-card-actions>
 				</v-card>
 			</v-col>
-			<v-col cols="12" sm="12" md="6" lg="6">
+			<v-col cols="12" sm="12" md="6" lg="4">
 				<v-card class="pa-4 pa-md-5 py-md-4 pa-lg-6 py-lg-4" elevation="10">
-					<v-card-title class="pa-0 ma-0">房屋</v-card-title>
+					<v-card-title class="pa-0 ma-0"><v-icon>mdi-domain</v-icon>房屋</v-card-title>
 					<v-textarea auto-grow  rows="1"  hide-details readonly
 					class="bit-input-textarea ma-0"
 					prefix="坐 落"
@@ -117,7 +116,7 @@
 	</div>
 </template>
 <script>
-	import {register,register1} from '../../apis/login-register'
+	import {register} from '../../apis/login-register'
 export default {
 	name: 'my-houses',
 	components: {},
@@ -127,7 +126,7 @@ export default {
 	mounted() {},
 	methods: {
 		cs(){
-			register({account:'AITT',password:'AITT'}).then(resp => {
+			this.$http.post('/newuser/register',{account:'AITT',password:'AITT'}).then(resp => {
 			    console.log('成功2',resp)
 			
 			}).catch((err) => {
@@ -143,6 +142,6 @@ export default {
 	}
 };
 </script>
-<style lang="scss" scoped>
+<style  scoped>
 	
 </style>

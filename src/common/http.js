@@ -31,8 +31,10 @@ service.interceptors.request.use(async config => {
 
 //响应之后
 service.interceptors.response.use(async response => {
+	console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
+		console.log(res)
 		if(response.config['bitload']){
 			await Vue.prototype.$loading.hide();
 		}
@@ -41,11 +43,7 @@ service.interceptors.response.use(async response => {
 		//console.log(2)
 		await Vue.prototype.$loading.hide();
 		await Vue.prototype.$message.show('未登录或登录已过期!');
-		if(res['content']){
-			return Promise.reject(res.content)
-		}else if(res['data']){
-			return Promise.reject(res.data)
-		}
+		return Promise.reject(res.msg)
 	}else{
 		//console.log(3)
 		await Vue.prototype.$loading.hide();
@@ -62,16 +60,8 @@ service.interceptors.response.use(async response => {
 	//console.log(4)
 	await Vue.prototype.$loading.hide();
 	if(error.response){
-		if(error.response.data['data']){
-			await Vue.prototype.$message.show(error.response.data.data);
-			return Promise.reject(error.response.data.data)
-		}else if(error.response.data['content']){
-			await Vue.prototype.$message.show(error.response.data.content);
-			return Promise.reject(error.response.data.content)
-		}else if(error.response.data['message']){
-			await Vue.prototype.$message.show(error.response.data.message);
-			return Promise.reject(error.response.data.message)
-		}
+		await Vue.prototype.$message.show(error.response.data.msg);
+		return Promise.reject(error.response.data.msg)
 	}else{
 		if(error.toString().indexOf('timeout')!=-1){
 			await Vue.prototype.$message.show('请求超时!');

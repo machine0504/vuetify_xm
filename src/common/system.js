@@ -1,4 +1,4 @@
-export function isSystem(){
+export default function isSystem(){
     // var isWeixin=/micromessenger/i.test(navigator.userAgent);
     // var isQq=/QQ/i.test(navigator.userAgent);
     // var isAndroid=/Android/i.test(navigator.userAgent);
