@@ -39,6 +39,11 @@ let router = new Router({
       component:()=>import('../pages/login/login')
     },
     {
+      path:'/forgetPassworld',
+      name:'forgetPassworld',
+      component:()=>import('../pages/login/forgetPassworld')
+    },
+    {
       path:'/logout',
       name:'logout',
       component:()=>import('../pages/login/logout')
@@ -57,7 +62,7 @@ router.beforeEach((to, from, next) => {
     }
   } else {
     console.log(to)
-    if(to.path==='/'||to.path==='/register'){
+    if(to.path==='/'||to.path==='/register' || to.path==='/forgetPassworld'){
       let barShow=false
       store.commit('barShow',barShow)
     }else{
