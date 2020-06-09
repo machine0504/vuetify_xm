@@ -8,10 +8,10 @@ export default function http(config={}){
     })
     //拦截器
     service.interceptors.request.use(config=>{
-        if(config.method==='post'){
-            config.data=qs.stringify(config.data)
-        }
-        else if(config.method==='file'){
+        // if(config.method==='post'){
+        //     config.data=qs.stringify(config.data)
+        // }
+        if(config.method==='file'){
             config.method='post'
             if(config.data&&config.data instanceof Object){
                 let params=new FormData()
