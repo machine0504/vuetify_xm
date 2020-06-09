@@ -5,10 +5,10 @@
       <v-card class="elevation-12 login">
         
         <v-row class="applogo1" justify="center">
-            <v-img src="@/assets/applogo2.png"></v-img>
+            <v-img src="@/assets/applogo1.gif"></v-img>
         </v-row>
         <v-row justify="center">
-            <h2 style="color:#ffffff">一体化平台</h2>
+            <h2 style="color:#ffffff;margin-top: 5px;">一体化平台</h2>
         </v-row>
         <v-card-text>
           <v-form
@@ -22,7 +22,7 @@
               dark
               v-model="username"
               :rules="usernameRules"
-              label="Login"
+              label="账号"
               id="login"
               type="text"
             ></v-text-field>
@@ -32,7 +32,7 @@
               :rules="passwordRules"
               name="password"
               dark
-              label="Password"
+              label="密码"
               id="password"
               type="password"
             ></v-text-field>
@@ -46,12 +46,12 @@
         </v-card-actions>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn width="80%" dark ripple large min-width="250" color="#5b51df" center @click="testapi">Login</v-btn>
+          <v-btn width="80%" dark ripple large min-width="250" color="#0099e1" center @click="testapi">登&nbsp;录</v-btn>
           <v-spacer></v-spacer>
         </v-card-actions>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn width="80%" outlined color="#5b51df" ripple large min-width="250" center @click="dialog=true">其它登录</v-btn>
+          <v-btn width="80%" outlined color="#0099e1" ripple large min-width="250" center @click="dialog=true">其它登录</v-btn>
           <v-spacer></v-spacer>
         </v-card-actions>
       </v-card>
@@ -146,18 +146,18 @@ export default {
 </script>
 <style scoped>
 .login {
-  background: linear-gradient(to top, #dddddd 10%, #2720bd 100%);
+  background: linear-gradient(to top, #e8e9e9 10%, #0099e1 100%);
   height: 100%;
 }
 
 .applogo1{
-	width: 35%;
-	max-width: 200px;
+	width: 55%;
+	max-width: 250px;
 	margin: auto;
 	padding-top: 20px;
 }
 .containerLogin{
-  background: linear-gradient(to top, #9575cd 5%, #ffffff 100%);
+  background: linear-gradient(to top, #d1dddd 5%, #ffffff 100%);
   height: 100%;
 }
 </style>
