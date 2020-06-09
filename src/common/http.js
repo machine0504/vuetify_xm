@@ -20,7 +20,7 @@ service.interceptors.request.use(async config => {
 	}
 	return config;
 },async error => {
-	//console.log(1)
+	// console.log(1)
 	await Vue.prototype.$loading.hide();
 	return Promise.reject('请求配置错误!')
 });
@@ -30,23 +30,24 @@ service.interceptors.response.use(async response => {
 	console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
+		console.log(res)
 		if(response.config['bitload']){
 			await Vue.prototype.$loading.hide();
 		}
 		return res.data
 	}else if(res.type=='nologin'||res.type=='expire'){
-		//console.log(2)
+		// console.log(2)
 		await Vue.prototype.$loading.hide();
 		await Vue.prototype.$message.show('未登录或登录已过期!');
 		return Promise.reject(res.msg)
 	}else{
-		//console.log(3)
+		// console.log(3)
 		await Vue.prototype.$loading.hide();
 		await Vue.prototype.$message.show(res.msg);
 		return Promise.reject(res.msg)
 	}
 },async error => {
-	//console.log(4)
+	console.log(4)
 	await Vue.prototype.$loading.hide();
 	if(error.response){
 		await Vue.prototype.$message.show(error.response.data.msg);
