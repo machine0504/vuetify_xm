@@ -1,6 +1,7 @@
 /*eslint-disable*/
 import axios from 'axios';
 import Vue from 'vue';
+import qs from 'qs'
 
 const service = axios.create({
 	baseURL: 'http://59.203.208.238:8099/ii-ui',
@@ -18,6 +19,9 @@ service.interceptors.request.use(async config => {
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
+	//使用qs处理，解决post下多一次 option请求
+    config.data = qs.stringify(config.data)
+
 	return config;
 },async error => {
 	//console.log(1)
@@ -52,7 +56,7 @@ service.interceptors.response.use(async response => {
 			await Vue.prototype.$message.show(res.data);
 			return Promise.reject(res.data)
 		}
-		
+
 	}
 },async error => {
 	//console.log(4)
@@ -77,7 +81,7 @@ service.interceptors.response.use(async response => {
 			return Promise.reject('请求失败!')
 		}
 	}
-	
+
 })
 
 export default service
