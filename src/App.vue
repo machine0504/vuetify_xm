@@ -52,7 +52,7 @@
   </v-app>
   <v-app v-else>
     <router-view></router-view>
-        <v-footer fixed color="#9575cd">
+        <v-footer fixed color="#9575cd" v-if="path != '/'">
       <v-row justify="center" align="center">
           <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
       </v-row>
@@ -66,6 +66,7 @@ export default {
   name: "App",
   data() {
     return {
+      path:'',
       drawer: null,
       registerShow: true,
       login: false,
@@ -91,7 +92,13 @@ export default {
       ]
     };
   },
-  watch: {},
+  watch: {
+      $route(to,from){ 
+        console.log("path");
+        console.log(to.path); 
+        this.path = to.path;
+      } 
+  },
   methods: {
     exit() {
       console.log("sss");
