@@ -1,45 +1,88 @@
 /*eslint-disable*/
-//带拦截模式
-import axios from 'axios'
-import qs from 'qs'
-export default function http(config={}){
-    let service=axios.create({
-        baseURL:'http://59.203.208.238:8099/ii-ui'
-    })
-    //拦截器
-    service.interceptors.request.use(config=>{
-        console.log(config)
-        //参数类型为form时使用
-        // if(config.method==='post'){
-        //     config.data=qs.stringify(config.data)
-        // }
-        if(config.method==='file'){
-            config.method='post'
-            if(config.data&&config.data instanceof Object){
-                let params=new FormData()
-                for(let key in config.data){
-                    params.append(key,config.data[key])
-                }
-                config.data=params
-            }
-        }
-        return config
-    },(error)=>{
-        return Promise.reject(error)
-    });
-    //响应之后
-    service.interceptors.response.use(response=>{
-        //权限认证
-        console.log(response)
-        //是否权限认证的接口 这里与后台约定接口返回数据
-        if(response.config.url==='/detailsimg'){
-            if(response.data.code!==200){
-                window.location.href='http://www.baidu.com'
-            }
-        }
-        return response
-    },error=>{
-        return Promise.reject(error)
-    })
-    return service.request(config).then(res=>res.data)
-}
+import axios from 'axios';
+import Vue from 'vue';
+
+const service = axios.create({
+	baseURL: 'http://59.203.208.238:8099/ii-ui',
+	timeout: 15000,//超时15s
+});
+//请求之前
+service.interceptors.request.use(async config => {
+	config = Object.assign({
+		headers: {
+			'AITTUSERTOKEN': 'token'
+		},
+		bitload:true //默认使用loading
+	},config);
+	//是否使用loading
+	if(config['bitload']){
+		Vue.prototype.$loading.show();
+	}
+	return config;
+},async error => {
+	console.log(1)
+	await Vue.prototype.$loading.hide();
+	return Promise.reject('请求配置错误!')
+});
+
+//响应之后
+service.interceptors.response.use(async response => {
+	let res = response.data;
+	console.log('s5s5s5',response)
+	if(res.type=='success'){
+		console.log(res)
+		if(response.config['bitload']){
+			await Vue.prototype.$loading.hide();
+		}
+		return res.data
+	}else if(res.type=='nologin'||res.type=='expire'){
+		console.log(2)
+		await Vue.prototype.$loading.hide();
+		await Vue.prototype.$message.show('未登录或登录已过期!');
+		if(res['content']){
+			return Promise.reject(res.content)
+		}else if(res['data']){
+			return Promise.reject(res.data)
+		}
+	}else{
+		console.log(3)
+		await Vue.prototype.$loading.hide();
+		if(res['content']){
+			await Vue.prototype.$message.show(res.content);
+			return Promise.reject(res.content)
+		}else if(res['data']){
+			await Vue.prototype.$message.show(res.data);
+			return Promise.reject(res.data)
+		}else{
+			await Vue.prototype.$message.show(res.msg);
+			return Promise.reject(res.msg)
+		}
+		
+	}
+},async error => {
+	console.log(4)
+	await Vue.prototype.$loading.hide();
+	if(error.response){
+		if(error.response.data['data']){
+			await Vue.prototype.$message.show(error.response.data.data);
+			return Promise.reject(error.response.data.data)
+		}else if(error.response.data['content']){
+			await Vue.prototype.$message.show(error.response.data.content);
+			return Promise.reject(error.response.data.content)
+		}else if(error.response.data['message']){
+			await Vue.prototype.$message.show(error.response.data.message);
+			return Promise.reject(error.response.data.message)
+		}
+	}else{
+		if(error.toString().indexOf('timeout')!=-1){
+			await Vue.prototype.$message.show('请求超时!');
+			return Promise.reject('请求超时!')
+		}else{
+			await Vue.prototype.$message.show('请求失败!');
+			return Promise.reject('请求失败!')
+		}
+	}
+	
+})
+
+export default service

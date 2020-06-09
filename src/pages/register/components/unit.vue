@@ -169,26 +169,21 @@ export default {
       this.selectShow = true;
     },
     goPage() {
-      // this.$http({
-      //   url:'/v1/user/register',
-      //   method:'post',
-      //   data:{
-      //       "grqch": this.grqch,
-      //       "zjlb": "居民身份证",
-      //       "zjhm": this.Idcard,
-      //       "lxdh": this.lxdh,
-      //       "dlzh": this.lxdh,
-      //       "dlmm": this.dlmm
-      //   }
-      // }).then(res=>{
-      //   console.log(res)
-      //   if(res.type==='success'){
-      //     this.$router.replace("/login");
-      //   }else{
-      //     this.$alert(res.msg)
-      //   }
-      // })
-       this.$router.replace("/login");
+      this.$http.post('/v1/user/register',{
+           "grqch": this.grqch,
+            "zjlb": "居民身份证",
+            "zjhm": this.Idcard,
+            "lxdh": this.lxdh,
+            "dlzh": this.lxdh,
+            "dlmm": this.dlmm
+      }).then(res=>{
+        if(res.type==='success'){
+          this.$alert(res.msg)
+          this.$router.replace("/login");
+        }
+      }).catch(err=>{
+        console.log(2,serr)
+      })
     },
     IdcardTest() {
       // this.$http({

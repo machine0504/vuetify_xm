@@ -118,7 +118,7 @@
 	</div>
 </template>
 <script>
-/*eslint-disable*/
+	import {register,register1} from '../../apis/login-register'
 export default {
 	name: 'my-houses',
 	components: {},
@@ -128,8 +128,18 @@ export default {
 	mounted() {},
 	methods: {
 		cs(){
-			this.$loading.show(1232)
-
+			register({account:'AITT',password:'AITT'}).then(resp => {
+			    console.log('成功2',resp)
+			
+			}).catch((err) => {
+			    console.log('失败2',err)
+			});
+			// register1({account:123,password:321}).then(resp => {
+			//     console.log('成功2',resp)
+			
+			// }).catch((err) => {
+			//     console.log('失败2',err)
+			// })
 		}
 	}
 };
