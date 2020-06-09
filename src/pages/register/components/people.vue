@@ -14,7 +14,11 @@
           <v-icon dark x-large>mdi-camera-outline</v-icon>
         </v-btn>
       </v-row>
-
+          <v-form
+            ref="form"
+            lazy-validation
+            v-model="valid"
+          >
       <v-row>
               <v-col cols="12" sm="6">
         <v-select
@@ -24,6 +28,18 @@
           label="请选择单位类型"
           dark
           dense
+          :rules="typerules"
+        ></v-select>
+      </v-col>
+                    <v-col cols="12" sm="6">
+        <v-select
+          v-model="form.favoriteAnimal"
+          :items="cardType"
+          color="pink"
+          label="请选择证件类别"
+          dark
+          dense
+          :rules="cardtyperules"
         ></v-select>
       </v-col>
         <v-col cols="12" sm="6">
@@ -110,6 +126,7 @@
         </template>
       </v-checkbox>
       </v-row>
+          </v-form>
           <v-dialog v-model="terms" width="70%">
       <v-card>
         <v-card-title class="title">一体化平台协议</v-card-title>
@@ -141,8 +158,12 @@ export default {
       pasShow: false,
       dlmm:'',
       terms:false,
+      valid:true,
        content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.`,
       items: ["开发企业", "银行", "经纪公司", "事业单位"],
+      cardType:['营业执照','统一社会信用代码'],
+      typerules:[v => !!v || "单位类型不能为空"],
+      cardtyperules:[v => !!v || "证件类别不能为空"],
       Namerules: [v => !!v || "姓名不能为空"],
       Mobilerules: [
         v => !!v || "手机号不能为空",
@@ -158,7 +179,8 @@ export default {
   },
   methods: {
     goPage() {
-      this.$router.replace("/login");
+      // this.$router.replace("/");
+       this.$refs.form.validate()
     }
   }
 };
