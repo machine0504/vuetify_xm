@@ -1,3 +1,4 @@
+
 import Vue from 'vue'
 import App from './App.vue'
 import vuetify from './plugins/vuetify';
@@ -21,6 +22,14 @@ Vue.use(loading)
 //引入alert组件
 import alert from './components/alert/index'
 Vue.use(alert)
+
+//引入message组件
+import Message from './components/Message'
+Vue.use(Message)
+
+// //引入loading组件
+import Loading from './components/Loading'
+Vue.use(Loading)
 
 new Vue({
   vuetify,

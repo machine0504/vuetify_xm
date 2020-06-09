@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+.bit-input-textarea.v-textarea .v-text-field__prefix {
+	position: relative;
+	min-width: 85px;
+	text-align: justify;
+	text-align-last: justify;
+	margin-right: 8px;
+	padding-right: 10px;
+	color: #888;
+}
+.bit-input-textarea.v-textarea .v-text-field__prefix::after{
+	content: ":";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	width: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-weight: 600;
+}

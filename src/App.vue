@@ -106,9 +106,11 @@ export default {
 };
 </script>
 <style>
-.lg2 > .v-btn__content {
-  width: 100%;
-  height: 100%;
-  margin-left: 20px;
-}
+	@import url("./common/common.css");
+	.lg2 > .v-btn__content{
+		width: 100%;
+		height: 100%;
+		margin-left: 20px;
+	}
+	
 </style>
