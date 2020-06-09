@@ -3,8 +3,8 @@
     <my-loading v-if="loadShow"></my-loading>
     <v-container v-else>
       <v-container id="head">
-        <v-row justify="space-between" align="center" v-if="isShowBar">
-          <v-icon dark large @click="returnPage">mdi-chevron-left</v-icon>
+        <v-row justify="end" align="center" v-if="isShowBar">
+          <!-- <v-icon dark large @click="returnPage">mdi-chevron-left</v-icon> -->
     <v-switch v-model="switch1" :label="label" dark color="#9575cd" style="margin-right:10px" @change="swtichTab"></v-switch>
         </v-row>
       </v-container>
@@ -35,7 +35,7 @@ export default {
       this.loadShow = false;
       clearTimeout(timer);
     }, 2000);
-    this.isShowBar = this.$system();
+    // this.isShowBar = this.$system();
   },
   methods: {
     returnPage() {

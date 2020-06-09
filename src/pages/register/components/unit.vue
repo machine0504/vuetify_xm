@@ -5,8 +5,13 @@
         <v-icon dark x-large>mdi-camera-outline</v-icon>
       </v-btn>
     </v-row>
-
+          <v-form
+            ref="form"
+            lazy-validation
+            v-model="valid"
+          >
     <v-row>
+
       <v-col cols="12" sm="6">
         <v-text-field
           dense
@@ -50,7 +55,6 @@
           placeholder="请输入验证码"
           color="#9575cd"
           style="width:60%"
-          :rules="Cardrules"
         ></v-text-field>
         <v-btn depressed color="#64b5f6" dark ripple>点击获取</v-btn>
       </v-col>
@@ -91,7 +95,9 @@
       <v-col cols="12" sm="6" v-if="selectShow">
         <v-file-input chips multiple label="请上传营业执照数据及其图片" dark dense></v-file-input>
       </v-col>
+
     </v-row>
+         
     <v-row justify="center" align="center">
       <v-checkbox
         v-model="checkbox"
@@ -109,6 +115,7 @@
       </v-checkbox>
       <!-- <a href="#">一体化用户须知</a> -->
     </v-row>
+     </v-form>
     <v-dialog v-model="terms" width="70%">
       <v-card>
         <v-card-title class="title">一体化平台协议</v-card-title>
@@ -144,6 +151,7 @@ export default {
       terms: false,
       pasShow: false,
       checkbox: false,
+      valid:true,
       items: ["开发企业", "银行", "经纪公司", "事业单位"],
       selectShow: false,
       Idrules: [
@@ -169,6 +177,9 @@ export default {
       this.selectShow = true;
     },
     goPage() {
+      
+          this.$refs.form.validate()
+          if(this.$refs.form.validate()){
       this.$http.post('/v1/user/register',{
            "grqch": this.grqch,
             "zjlb": "居民身份证",
@@ -177,22 +188,14 @@ export default {
             "dlzh": this.lxdh,
             "dlmm": this.dlmm
       }).then(res=>{
-        if(res.type==='success'){
-          this.$alert(res.msg)
-          this.$router.replace("/login");
-        }
+          this.$router.replace("/");
       }).catch(err=>{
-        console.log(2,serr)
+        console.log(err)
       })
+          }
     },
     IdcardTest() {
-      // this.$http({
-      //   url: "/v1/user/register/exist",
-      //   method: "post",
-      //   data: { type: "idcard", data: this.Idcard }
-      // }).then(res => {
-      //   console.log(res);
-      // });
+
     }
   }
 };

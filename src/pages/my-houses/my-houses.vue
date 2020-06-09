@@ -128,7 +128,7 @@ export default {
 	mounted() {},
 	methods: {
 		cs(){
-			register({account:'AITT',password:'AITT'}).then(resp => {
+			this.$http.post('/newuser/register',{account:'AITT',password:'AITT'}).then(resp => {
 			    console.log('成功2',resp)
 			
 			}).catch((err) => {
