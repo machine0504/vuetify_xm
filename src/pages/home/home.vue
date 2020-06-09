@@ -1,5 +1,8 @@
 <template>
+
     <v-container>
+        <my-loading v-if="loadShow"></my-loading>
+        <v-container v-else>
       <v-row no-gutters>
         <v-col cols="12">
             <v-form>
@@ -137,6 +140,7 @@
       </v-card>
     </v-dialog>
     </v-container>
+    </v-container>
 </template>
 <script>
 import YeWu from './yewu'
@@ -216,10 +220,14 @@ export default {
             dialog: false,
             snackbar: false,
             showOkBt:false,
-            
+            loadShow:true
         }
     },
     created(){
+        let timer=setTimeout(()=>{
+            this.loadShow=false
+            clearTimeout(timer)
+        },2000)
         this.inite();
     },
     methods:{

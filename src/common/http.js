@@ -4,14 +4,16 @@ import axios from 'axios'
 import qs from 'qs'
 export default function http(config={}){
     let service=axios.create({
-        baseURL:'http://192.168.0.60:8082'
+        baseURL:'http://59.203.208.238:8099/ii-ui'
     })
     //拦截器
     service.interceptors.request.use(config=>{
-        if(config.method==='post'){
-            config.data=qs.stringify(config.data)
-        }
-        else if(config.method==='file'){
+        console.log(config)
+        //参数类型为form时使用
+        // if(config.method==='post'){
+        //     config.data=qs.stringify(config.data)
+        // }
+        if(config.method==='file'){
             config.method='post'
             if(config.data&&config.data instanceof Object){
                 let params=new FormData()
