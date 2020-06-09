@@ -1,3 +1,4 @@
+/*eslint-disable*/
 const isLogin={
     login:false
 }
@@ -5,7 +6,7 @@ const state={
 	isLogin
 }
 let modules={
-    	state,
+    state,
 	//可以执行异步操作
 	actions:{
 

@@ -1,9 +1,9 @@
 <template>
-    <div class="mask" v-if="isShow">
+    <div class="mask animate__animated animate__zoomInLeft" v-if="isShow">
         <div class="confirm-wrap">
             <div class="message">{{msg}}</div>
             <div class="handle">
-                <div class="btn" v-for="(item,index) in btns" :key="index" @click="handleBtn(index)" :class="index===1?'active':''">{{item.text}}</div>
+                <div class="btn" v-for="(item,index) in btns" :key="index" @click="handleBtn(index)" :class="{active:index===1}">{{item.text}}</div>
             </div>
         </div>
     </div>
@@ -20,6 +20,7 @@ export default {
     },
     methods:{
         handleBtn(index){
+            console.log(index)
             if( this.btns[index].onPress){
                 this.btns[index].onPress()
             }
@@ -65,5 +66,8 @@ export default {
     .confirm-wrap .handle .btn{
         font-size: 16px;
         cursor: pointer;
+    }
+    .confirm-wrap .handle .active{
+        color: seagreen;
     }
 </style>

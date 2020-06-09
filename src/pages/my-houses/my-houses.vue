@@ -1,3 +1,4 @@
+
 <template>
 	<div class="page-my-houses">
 		<!-- 搜索房屋 -->
@@ -141,6 +142,6 @@ export default {
 	}
 };
 </script>
-<style lang="scss" scoped>
+<style  scoped>
 	
 </style>

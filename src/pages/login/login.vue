@@ -1,5 +1,5 @@
 <template>
-  <v-container class="login">
+  <v-container class="login" fluid>
       <v-layout align-center justify-center class="mt-5">
     <v-flex xs12 sm8 md4>
       <v-card class="elevation-12" color="#ececec3f">
@@ -96,7 +96,7 @@ export default {
     methods:{
         testapi(){
           this.$refs.form.validate()
-          this.$router.replace('/');
+          this.$router.replace('/index');
           localStorage['isLogin']=true
           let isLogin=Boolean(localStorage['isLogin'])
           this.$store.commit('isLogin',isLogin)
