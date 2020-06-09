@@ -37,37 +37,19 @@ service.interceptors.response.use(async response => {
 		//console.log(2)
 		await Vue.prototype.$loading.hide();
 		await Vue.prototype.$message.show('未登录或登录已过期!');
-		if(res['content']){
-			return Promise.reject(res.content)
-		}else if(res['data']){
-			return Promise.reject(res.data)
-		}
+		return Promise.reject(res.msg)
 	}else{
 		//console.log(3)
 		await Vue.prototype.$loading.hide();
-		if(res['content']){
-			await Vue.prototype.$message.show(res.content);
-			return Promise.reject(res.content)
-		}else if(res['data']){
-			await Vue.prototype.$message.show(res.data);
-			return Promise.reject(res.data)
-		}
-		
+		await Vue.prototype.$message.show(res.msg);
+		return Promise.reject(res.msg)
 	}
 },async error => {
 	//console.log(4)
 	await Vue.prototype.$loading.hide();
 	if(error.response){
-		if(error.response.data['data']){
-			await Vue.prototype.$message.show(error.response.data.data);
-			return Promise.reject(error.response.data.data)
-		}else if(error.response.data['content']){
-			await Vue.prototype.$message.show(error.response.data.content);
-			return Promise.reject(error.response.data.content)
-		}else if(error.response.data['message']){
-			await Vue.prototype.$message.show(error.response.data.message);
-			return Promise.reject(error.response.data.message)
-		}
+		await Vue.prototype.$message.show(error.response.data.msg);
+		return Promise.reject(error.response.data.msg)
 	}else{
 		if(error.toString().indexOf('timeout')!=-1){
 			await Vue.prototype.$message.show('请求超时!');
