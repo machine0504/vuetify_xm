@@ -6,7 +6,7 @@ import Vue from 'vue'
 
 let service=axios.create({
     // baseURL:'http://192.168.0.60:8082'
-    baseURL:'http://127.0.0.1:8082'
+    baseURL:'http://rap2.taobao.org:38080/app/mock/252769'
 })
 
 //拦截器

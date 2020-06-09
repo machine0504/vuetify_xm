@@ -33,6 +33,24 @@
                         <v-text-field dense prepend-icon="mdi-lock" dark placeholder="请输入登录密码" color="#9575cd"
                                       :rules="validateRules.pasRules" v-model="user.dlmm"></v-text-field>
                     </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete  prepend-icon="mdi-account-outline" dense :items="gjItems" label="请选择国籍"  dark v-model="user.gj"></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete  prepend-icon="mdi-account-outline" dense :items="zjlxItems" label="请选择证件类别" dark v-model="user.zjlb"
+                                  :rules="validateRules.NOEmpty"></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                                dense
+                                prepend-icon="mdi-badge-account-horizontal-outline"
+                                dark
+                                placeholder="请输入证件号码"
+                                color="#9575cd"
+                                :rules="validateRules.IDRules"
+                                v-model="user.zjhm"
+                        ></v-text-field>
+                    </v-col>
 
                     <v-col cols="12" sm="6">
                         <v-text-field
@@ -50,36 +68,15 @@
                                 dense
                                 prepend-icon="mdi-badge-account-horizontal-outline"
                                 dark
-                                placeholder="请输入身份证号"
-                                color="#9575cd"
-                                :rules="validateRules.IDRules"
-                                v-model="user.zjhm"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6">
-                        <v-select dense :items="gjItems" label="请选择国籍" solo light v-model="user.gj"
-                                  :rules="validateRules.NOEmpty"></v-select>
-                    </v-col>
-                    <v-col cols="12" sm="6">
-                        <v-select dense :items="zjlxItems" label="请选择证件类别" solo light v-model="user.zjlb"
-                                  :rules="validateRules.NOEmpty"></v-select>
-                    </v-col>
-
-                    <v-col cols="12" sm="6">
-                        <v-text-field
-                                dense
-                                prepend-icon="mdi-badge-account-horizontal-outline"
-                                dark
                                 placeholder="请输入发证机关"
                                 color="#9575cd"
-                                :rules="validateRules.NOEmpty"
                                 v-model="user.fzjg"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field
                                 dense
-                                prepend-icon="mdi-tablet-android"
+                                prepend-icon="mdi-contacts"
                                 dark
                                 placeholder="请输入联系地址"
                                 color="#9575cd"
@@ -94,7 +91,6 @@
                                 dark
                                 placeholder="请输入邮编"
                                 color="#9575cd"
-                                :rules="validateRules.NOEmpty"
                                 v-model="user.yb"
                         ></v-text-field>
                     </v-col>
@@ -105,7 +101,6 @@
                                 dark
                                 placeholder="请输入所属行业"
                                 color="#9575cd"
-                                :rules="validateRules.NOEmpty"
                                 v-model="user.sshy"
                         ></v-text-field>
                     </v-col>
@@ -141,7 +136,6 @@
                                 dark
                                 placeholder="请输入微信号"
                                 color="#9575cd"
-                                :rules="validateRules.NOEmpty"
                                 v-model="user.wxno"
                         ></v-text-field>
                     </v-col>
@@ -173,7 +167,7 @@
 <script>
     import {isSystem} from "../../common/system";
     import {NOEmpty, IDRules, nameRules, mobileRules, pasRules, validateCodeRules} from '../../common/validate-rules'
-
+    import {register} from '../../apis/login-register'
 
     export default {
         data() {
@@ -232,10 +226,9 @@
                 //校验
                 this.$refs.form.validate()
                 if (this.valid) {
-                    this.$http.post('/newuser/register', this.user).then(resp => {
+                    register(this.user).then(resp => {
                         //登录成功后 操作 resp.data 时后台json
-                        console.log(resp.data)
-
+                        this.$message.success(resp.data.msg)
                         //跳转至登录页面
                         this.$router.replace('/login')
 
