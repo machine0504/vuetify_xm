@@ -4,10 +4,12 @@ import axios from 'axios'
 import qs from 'qs'
 export default function http(config={}){
     let service=axios.create({
-        baseURL:'http://192.168.0.60:8082'
+        baseURL:'http://59.203.208.238:8099/ii-ui'
     })
     //拦截器
     service.interceptors.request.use(config=>{
+        console.log(config)
+        //参数类型为form时使用
         // if(config.method==='post'){
         //     config.data=qs.stringify(config.data)
         // }
@@ -20,29 +22,24 @@ export default function http(config={}){
                 }
                 config.data=params
             }
-            config.data=params
         }
-    }
-    return config
-},(error)=>{
-    Vue.prototype.$loading.hide()
-    return Promise.reject(error)
-});
-//响应之后
-service.interceptors.response.use(response=>{
-    Vue.prototype.$loading.hide()
-    //权限认证
-    console.log(response)
-    //是否权限认证的接口 这里与后台约定接口返回数据
-    if(response.config.url==='/detailsimg'){
-        if(response.data.code!==200){
-            window.location.href='http://www.baidu.com'
+        return config
+    },(error)=>{
+        return Promise.reject(error)
+    });
+    //响应之后
+    service.interceptors.response.use(response=>{
+        //权限认证
+        console.log(response)
+        //是否权限认证的接口 这里与后台约定接口返回数据
+        if(response.config.url==='/detailsimg'){
+            if(response.data.code!==200){
+                window.location.href='http://www.baidu.com'
+            }
         }
-    }
-    return response
-},error=>{
-    Vue.prototype.$loading.hide()
-    return Promise.reject(error)
-})
-
-export default service
+        return response
+    },error=>{
+        return Promise.reject(error)
+    })
+    return service.request(config).then(res=>res.data)
+}

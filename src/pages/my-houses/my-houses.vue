@@ -24,7 +24,7 @@
 							
 						</v-col>
 						<v-col class="pa-1" cols="12" sm="12" md="2" lg="1">
-							<v-btn max-width="50%" large class="info" block>查询</v-btn>
+							<v-btn max-width="50%" large class="info" block @click="cs">查询</v-btn>
 						</v-col>
 					</v-row>
 				</v-card>
@@ -124,7 +124,12 @@ export default {
 		return {};
 	},
 	mounted() {},
-	methods: {}
+	methods: {
+		cs(){
+			this.$loading.show(1232)
+
+		}
+	}
 };
 </script>
 <style lang="scss" scoped>
