@@ -1,4 +1,4 @@
-// 路由
+//路由
 export default [{
 	path: '/my-houses',
 	name: 'my-houses',

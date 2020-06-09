@@ -1,27 +1,37 @@
 <template>
-
     <v-container>
-        <my-loading v-if="loadShow"></my-loading>
-        <v-container v-else>
       <v-row no-gutters>
+
+        <v-overlay :value="overlay">
+
+            <v-card light min-width="300">
+                <v-card-title class="overline">请选择角色</v-card-title>
+                <v-card-actions v-for="(item,k) in roleArrray" :key="k">
+                <v-spacer></v-spacer>
+                <v-btn  @click="overlay = false" text color="primary">{{item.name}}</v-btn>
+                <v-spacer></v-spacer>
+                </v-card-actions>
+            </v-card>
+        </v-overlay>
+ 
         <v-col cols="12">
             <v-form>
-                <v-row cols="12" class="pa-10 headerImg">
+                <v-row cols="12" class="pa-6 headerImg">
                     <v-col>
-                        <h2 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h2>
+                        <h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3>
                     </v-col>
                 </v-row>
                 <v-row>
                     <v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
-                        <v-card width="60" height="60" :color="cardColors[k]" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="60">{{iconNames[k]}}</v-icon>
+                        <v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
+                            <v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
                         </v-card>
                         <span>{{item.name}}</span>
                     </v-col>
 
                     <v-col cols="4" align="center" justify="center">
-                        <v-card width="60" height="60" color="#8623d6" style="margin-bottom:2px;" @click="openDialog">
-                            <v-icon color="#ffffff" size="60">mdi-view-grid-plus</v-icon>
+                        <v-card width="50" height="50" color="#8623d6" style="margin-bottom:2px;" @click="openDialog">
+                            <v-icon color="#ffffff" size="50">mdi-view-grid-plus</v-icon>
                         </v-card>
                         <span>更多</span>
                     </v-col>
@@ -140,7 +150,6 @@
       </v-card>
     </v-dialog>
     </v-container>
-    </v-container>
 </template>
 <script>
 import YeWu from './yewu'
@@ -150,6 +159,17 @@ export default {
     },
     data(){
         return{
+            overlay:true,
+            roleArrray:[
+                {
+                    role: 1,
+                    name: '买方'
+                },
+                {
+                    role: 2,
+                    name: '中介'
+                }
+            ],
             typeArray:[
                 {
                     name:'现房买卖并抵押',
@@ -221,14 +241,10 @@ export default {
             dialog: false,
             snackbar: false,
             showOkBt:false,
-            loadShow:true
+            
         }
     },
     created(){
-        let timer=setTimeout(()=>{
-            this.loadShow=false
-            clearTimeout(timer)
-        },2000)
         this.inite();
     },
     methods:{
