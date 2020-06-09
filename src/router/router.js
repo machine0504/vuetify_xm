@@ -49,11 +49,26 @@ let router = new Router({
       component:()=>import('../pages/login/logout')
     },
 	...RouterCtt,
-	// ...RouterWxt
+	...RouterWxt
   ]
 });
 //路由拦截
 router.beforeEach((to, from, next) => {
+    //ctt 路由处理
+    if(to.path.indexOf('/ctt') === 0){
+        console.log(to.path)
+        if('cttBar' in to.meta && !to.meta.cttBar){
+            store.commit('CTTBar/setBar',false)
+            store.commit('barShow',true)
+        }else{
+            store.commit('CTTBar/setBar',true)
+            store.commit('barShow',false)
+        }
+        store.commit('CTTBar/setTitle',to.meta.title)
+        next()
+        return
+    }
+
   if (to.meta.auth) {
     if (Boolean(localStorage['isLogin'])) {
       next()
