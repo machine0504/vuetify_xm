@@ -4,7 +4,7 @@ import Vue from 'vue';
 
 const service = axios.create({
 	baseURL: 'http://59.203.208.238:8099/ii-ui',
-	timeout: 5000,//超时15s
+	timeout: 15000,//超时15s
 });
 //请求之前
 service.interceptors.request.use(async config => {
