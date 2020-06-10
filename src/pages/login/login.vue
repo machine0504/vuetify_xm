@@ -1,8 +1,7 @@
 <template>
   <v-container class="containerLogin" fluid>
-      <v-layout align-center justify-center class="mt-5">
-    <v-flex xs12 sm12 md12>
-      <v-card class="elevation-12 login">
+      <v-layout align-center justify-center class="mt-5" fluid>
+    <v-flex xs12 sm12 md12 fluid>
         
         <v-row class="applogo1" justify="center">
             <v-img src="@/assets/applogo1.gif"></v-img>
@@ -54,7 +53,6 @@
           <v-btn width="80%" outlined color="#0099e1" ripple large min-width="250" center @click="dialog=true">其它登录</v-btn>
           <v-spacer></v-spacer>
         </v-card-actions>
-      </v-card>
 
     </v-flex>
 
@@ -157,7 +155,7 @@ export default {
 	padding-top: 20px;
 }
 .containerLogin{
-  background: linear-gradient(to top, #d1dddd 5%, #ffffff 100%);
+  background: linear-gradient(to top, #e8e9e9 10%, #0099e1 100%);
   height: 100%;
   width: 100%;
 }
