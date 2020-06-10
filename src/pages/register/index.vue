@@ -5,7 +5,7 @@
       <v-container id="head">
         <v-row justify="end" align="center" v-if="isShowBar">
           <!-- <v-icon dark large @click="returnPage">mdi-chevron-left</v-icon> -->
-    <v-switch v-model="switch1" :label="label" dark color="#9575cd" style="margin-right:10px" @change="swtichTab"></v-switch>
+    <v-switch v-model="switch1" :label="label" dark color="#64B5F6" style="margin-right:10px" @change="swtichTab"></v-switch>
         </v-row>
       </v-container>
       <my-unit v-if="swtich"></my-unit>
@@ -55,7 +55,8 @@ export default {
 </script>
 <style scoped>
 #wrap {
-  background: linear-gradient(to top, #9575cd 10%, #64b5f6 100%);
+  /* background: linear-gradient(to top, #9575cd 10%, #64b5f6 100%); */
+   background: linear-gradient(to top, #64B5F6 10%, #B2EBF2 100%);
   height: 100%;
 }
 #head {

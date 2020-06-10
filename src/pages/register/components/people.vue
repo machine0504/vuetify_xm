@@ -1,7 +1,7 @@
 <template>
   <v-container id="content">
     <v-row justify="center">
-      <v-btn class="mx-2" fab dark large color="#9575cd" min-width="100" min-height="100" depressed>
+      <v-btn class="mx-2" fab dark large color="#64B5F6" min-width="100" min-height="100" depressed>
         <v-icon dark x-large>mdi-camera-outline</v-icon>
       </v-btn>
     </v-row>
@@ -211,5 +211,6 @@ export default {
 <style scoped>
 #content {
   margin-top: 20px;
+  margin-bottom: 42px;
 }
 </style>

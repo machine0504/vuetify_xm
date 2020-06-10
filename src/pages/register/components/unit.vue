@@ -1,121 +1,114 @@
 <template>
   <v-container id="content">
     <v-row justify="center">
-      <v-btn class="mx-2" fab dark large color="#9575cd" min-width="100" min-height="100" depressed>
+      <v-btn class="mx-2" fab dark large color="#64B5F6" min-width="100" min-height="100" depressed>
         <v-icon dark x-large>mdi-camera-outline</v-icon>
       </v-btn>
     </v-row>
-          <v-form
-            ref="form"
-            lazy-validation
-            v-model="valid"
-          >
-    <v-row>
+    <v-form ref="form" lazy-validation v-model="valid">
+      <v-row>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-badge-account-horizontal-outline"
+            dark
+            placeholder="请输入身份证号"
+            clearable
+            color="#9575cd"
+            :rules="Idrules"
+            @blur="IdcardTest"
+            v-model="Idcard"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-account-outline"
+            dark
+            placeholder="请输入姓名"
+            color="#9575cd"
+            :rules="Namerules"
+            v-model="grqch"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-tablet-android"
+            dark
+            placeholder="请输入手机号"
+            color="#9575cd"
+            :rules="Mobilerules"
+            v-model="lxdh"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6" style="display:flex">
+          <v-text-field
+            dense
+            prepend-icon="mdi-whatsapp"
+            dark
+            placeholder="请输入验证码"
+            color="#9575cd"
+            style="width:60%"
+          ></v-text-field>
+          <v-btn depressed color="#64B5F6" dark ripple>点击获取</v-btn>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-lock"
+            dark
+            placeholder="请输入登录密码"
+            color="#9575cd"
+            :rules="Pasrules"
+            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
+            :type="pasShow ? 'text' : 'password'"
+            @click:append="pasShow = !pasShow"
+            v-model="dlmm"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-select
+            v-model="form.favoriteAnimal"
+            :items="items"
+            color="pink"
+            label="请选择单位类型，若无则不选"
+            @change="selectTrue"
+            dark
+            dense
+          ></v-select>
+        </v-col>
+        <v-col cols="12" sm="6" v-if="selectShow">
+          <v-text-field
+            dense
+            prepend-icon="mdi-city-variant-outline"
+            dark
+            placeholder="请输入单位名称"
+            color="#9575cd"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6" v-if="selectShow">
+          <v-file-input chips multiple label="请上传营业执照数据及其图片" dark dense></v-file-input>
+        </v-col>
+      </v-row>
 
-      <v-col cols="12" sm="6">
-        <v-text-field
-          dense
-          prepend-icon="mdi-badge-account-horizontal-outline"
+      <v-row justify="center" align="center">
+        <v-checkbox
+          v-model="checkbox"
+          :rules="[v => !!v || 'You must agree to continue!']"
+          required
           dark
-          placeholder="请输入身份证号"
-          clearable
-          color="#9575cd"
-          :rules="Idrules"
-          @blur="IdcardTest"
-          v-model="Idcard"
-        ></v-text-field>
-      </v-col>
-      <v-col cols="12" sm="6">
-        <v-text-field
-          dense
-          prepend-icon="mdi-account-outline"
-          dark
-          placeholder="请输入姓名"
-          color="#9575cd"
-          :rules="Namerules"
-          v-model="grqch"
-        ></v-text-field>
-      </v-col>
-      <v-col cols="12" sm="6">
-        <v-text-field
-          dense
-          prepend-icon="mdi-tablet-android"
-          dark
-          placeholder="请输入手机号"
-          color="#9575cd"
-          :rules="Mobilerules"
-          v-model="lxdh"
-        ></v-text-field>
-      </v-col>
-      <v-col cols="12" sm="6" style="display:flex">
-        <v-text-field
-          dense
-          prepend-icon="mdi-whatsapp"
-          dark
-          placeholder="请输入验证码"
-          color="#9575cd"
-          style="width:60%"
-        ></v-text-field>
-        <v-btn depressed color="#64b5f6" dark ripple>点击获取</v-btn>
-      </v-col>
-      <v-col cols="12" sm="6">
-        <v-text-field
-          dense
-          prepend-icon="mdi-lock"
-          dark
-          placeholder="请输入登录密码"
-          color="#9575cd"
-          :rules="Pasrules"
-          :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
-          :type="pasShow ? 'text' : 'password'"
-          @click:append="pasShow = !pasShow"
-          v-model="dlmm"
-        ></v-text-field>
-      </v-col>
-      <v-col cols="12" sm="6">
-        <v-select
-          v-model="form.favoriteAnimal"
-          :items="items"
-          color="pink"
-          label="请选择单位类型，若无则不选"
-          @change="selectTrue"
-          dark
-          dense
-        ></v-select>
-      </v-col>
-      <v-col cols="12" sm="6" v-if="selectShow">
-        <v-text-field
-          dense
-          prepend-icon="mdi-city-variant-outline"
-          dark
-          placeholder="请输入单位名称"
-          color="#9575cd"
-        ></v-text-field>
-      </v-col>
-      <v-col cols="12" sm="6" v-if="selectShow">
-        <v-file-input chips multiple label="请上传营业执照数据及其图片" dark dense></v-file-input>
-      </v-col>
-
-    </v-row>
-         
-    <v-row justify="center" align="center">
-      <v-checkbox
-        v-model="checkbox"
-        :rules="[v => !!v || 'You must agree to continue!']"
-        required
-        dark
-        color="green"
-      >
-        <template v-slot:label>
-          <div @click.stop>
-           是否同意?
-            <a href="javascript:;" @click.stop="terms = true">一体化平台协议</a>
-          </div>
-        </template>
-      </v-checkbox>
-      <!-- <a href="#">一体化用户须知</a> -->
-    </v-row>
-     </v-form>
+          color="green"
+        >
+          <template v-slot:label>
+            <div @click.stop>
+              是否同意?
+              <a href="javascript:;" @click.stop="terms = true">一体化平台协议</a>
+            </div>
+          </template>
+        </v-checkbox>
+      </v-row>
+    </v-form>
     <v-dialog v-model="terms" width="70%">
       <v-card>
         <v-card-title class="title">一体化平台协议</v-card-title>
@@ -145,13 +138,13 @@ export default {
       form: Object.assign({}, defaultForm),
       content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.`,
       Idcard: "",
-      grqch:'',
-      lxdh:'',
-      dlmm:'',
+      grqch: "",
+      lxdh: "",
+      dlmm: "",
       terms: false,
       pasShow: false,
       checkbox: false,
-      valid:true,
+      valid: true,
       items: ["开发企业", "银行", "经纪公司", "事业单位"],
       selectShow: false,
       Idrules: [
@@ -169,7 +162,7 @@ export default {
       Pasrules: [
         v => !!v || "密码不能为空",
         v => (v && v.length <= 12 && v.length >= 6) || "密码长度不小于6位"
-      ],
+      ]
     };
   },
   methods: {
@@ -177,25 +170,34 @@ export default {
       this.selectShow = true;
     },
     goPage() {
-      
-          this.$refs.form.validate()
-          if(this.$refs.form.validate()){
-      this.$http.post('/v1/user/register',{
-           "grqch": this.grqch,
-            "zjlb": "居民身份证",
-            "zjhm": this.Idcard,
-            "lxdh": this.lxdh,
-            "dlzh": this.lxdh,
-            "dlmm": this.dlmm
-      }).then(res=>{
-          this.$router.replace("/");
-      }).catch(err=>{
-        console.log(err)
-      })
-          }
+      this.$refs.form.validate();
+      if (this.$refs.form.validate()) {
+        this.$http
+          .post("/v1/user/register", {
+            grqch: this.grqch,
+            zjlb: "居民身份证",
+            zjhm: this.Idcard,
+            lxdh: this.lxdh,
+            dlzh: this.lxdh,
+            dlmm: this.dlmm
+          })
+          .then(res => {
+            this.$router.replace("/");
+          })
+          .catch(err => {
+            console.log(err);
+          });
+      }
     },
     IdcardTest() {
-
+      // this.$http.post('/v1/user/register/exist',{
+      //   	"type":"idcard",
+      //     "data":this.Idcard
+      // }).then(res=>{
+      //   console.log(res)
+      // }).catch(err=>{
+      //   console.log(err)
+      // })
     }
   }
 };
@@ -203,5 +205,6 @@ export default {
 <style scoped>
 #content {
   margin-top: 20px;
+  margin-bottom: 42px;
 }
 </style>

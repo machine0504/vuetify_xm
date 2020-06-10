@@ -44,17 +44,20 @@
     <v-content>
       <router-view></router-view>
     </v-content>
-    <v-footer fixed>
+    <!-- <v-footer fixed>
       <v-row justify="center" align="center">
           <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
       </v-row>
-    </v-footer>
+    </v-footer>-->
   </v-app>
   <v-app v-else>
     <router-view></router-view>
-        <v-footer fixed color="#9575cd" v-if="path != '/'">
+    <v-footer fixed color="#64B5F6" v-if="path != '/'">
       <v-row justify="center" align="center">
-          <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
+        <!-- <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img> -->
+        <v-col cols="12" sm="6">
+          <v-img src="@/assets/applogo1.gif" max-height="30"></v-img>
+        </v-col>
       </v-row>
     </v-footer>
   </v-app>
@@ -66,7 +69,7 @@ export default {
   name: "App",
   data() {
     return {
-      path:'',
+      path: "",
       drawer: null,
       registerShow: true,
       login: false,
@@ -93,11 +96,11 @@ export default {
     };
   },
   watch: {
-      $route(to,from){ 
-        console.log("path");
-        console.log(to.path); 
-        this.path = to.path;
-      } 
+    $route(to, from) {
+      console.log("path");
+      console.log(to.path);
+      this.path = to.path;
+    }
   },
   methods: {
     exit() {
@@ -113,11 +116,10 @@ export default {
 };
 </script>
 <style>
-	@import url("./common/common.css");
-	.lg2 > .v-btn__content{
-		width: 100%;
-		height: 100%;
-		margin-left: 20px;
-	}
-	
+@import url("./common/common.css");
+.lg2 > .v-btn__content {
+  width: 100%;
+  height: 100%;
+  margin-left: 20px;
+}
 </style>
