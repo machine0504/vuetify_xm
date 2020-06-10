@@ -190,14 +190,14 @@ export default {
       }
     },
     IdcardTest() {
-      // this.$http.post('/v1/user/register/exist',{
-      //   	"type":"idcard",
-      //     "data":this.Idcard
-      // }).then(res=>{
-      //   console.log(res)
-      // }).catch(err=>{
-      //   console.log(err)
-      // })
+      this.$http.post('/v1/user/register/exist',{
+        	"type":"idcard",
+          "data":this.Idcard
+      }).then(res=>{
+        console.log(res)
+      }).catch(err=>{
+        console.log(err)
+      })
     }
   }
 };
