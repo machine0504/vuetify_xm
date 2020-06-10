@@ -49,9 +49,12 @@ service.interceptors.response.use(async response => {
 		if(res['content']){
 			await Vue.prototype.$message.show(res.content);
 			return Promise.reject(res.content)
-		}else if(res['data']){
-			await Vue.prototype.$message.show(res.data);
-			return Promise.reject(res.data)
+		}else if(res['msg']){
+			await Vue.prototype.$message.show(res.msg);
+			return Promise.reject(res.msg)
+		}else{
+			await Vue.prototype.$message.show('返回格式不正确!');
+			return Promise.reject('返回格式不正确!')
 		}
 
 	}
