@@ -35,7 +35,7 @@
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
             dark
-            placeholder="请输入统一社会信用代码"
+            placeholder="请输入营业执照编号"
             color="#9575cd"
             clearable
             v-model="Idcard"
@@ -47,7 +47,7 @@
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
             dark
-            placeholder="请输入营业执照编号"
+            placeholder="请输入统一社会信用代码"
             color="#9575cd"
             clearable
             v-model="Idcard"
@@ -81,30 +81,6 @@
             dark
             placeholder="请输入单位联系号码"
             color="#9575cd"
-          ></v-text-field>
-        </v-col>
-        <v-col cols="12" sm="6" style="display:flex">
-          <v-text-field
-            dense
-            prepend-icon="mdi-whatsapp"
-            dark
-            placeholder="请输入验证码"
-            color="#9575cd"
-            style="width:60%"
-          ></v-text-field>
-          <v-btn depressed color="#64b5f6" dark ripple>点击获取</v-btn>
-        </v-col>
-        <v-col cols="12" sm="6">
-          <v-text-field
-            dense
-            prepend-icon="mdi-lock"
-            dark
-            placeholder="请输入登录密码"
-            color="#9575cd"
-            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
-            :type="pasShow ? 'text' : 'password'"
-            @click:append="pasShow = !pasShow"
-            v-model="dlmm"
           ></v-text-field>
         </v-col>
       </v-row>
@@ -170,8 +146,7 @@ export default {
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
       ],
-      Companyrules: [v => !!v || "社会信用代码不能为空"],
-      Companyrules1: [v => !!v || "营业执照编号不能为空"],
+      Companyrules: [v => !!v || "编号不能为空"],
       Cardrules: [v => !!v || "验证码不能为空"],
       Pasrules: [
         v => !!v || "密码不能为空",
@@ -199,18 +174,20 @@ export default {
       }
     },
     selectTab(e) {
+      console.log(e)
       if (e === "营业执照") {
         this.select1 = true;
+        this.select2=false;
       } else {
-        this.selext2 = true;
+        this.select2 = true;
+        this.select1=false;
       }
     }
   }
 };
 </script>
 <style scoped>
-#content {
-  margin-top: 20px;
-  margin-bottom: 42px;
-}
+/* #content {
+  margin-top: 80px;
+} */
 </style>

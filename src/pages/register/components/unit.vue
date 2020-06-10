@@ -68,27 +68,24 @@
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
-          <v-select
-            v-model="form.favoriteAnimal"
-            :items="items"
-            color="pink"
-            label="请选择单位类型，若无则不选"
-            @change="selectTrue"
-            dark
-            dense
-          ></v-select>
-        </v-col>
-        <v-col cols="12" sm="6" v-if="selectShow">
-          <v-text-field
-            dense
-            prepend-icon="mdi-city-variant-outline"
-            dark
-            placeholder="请输入单位名称"
-            color="#9575cd"
-          ></v-text-field>
-        </v-col>
-        <v-col cols="12" sm="6" v-if="selectShow">
-          <v-file-input chips multiple label="请上传营业执照数据及其图片" dark dense></v-file-input>
+      <v-autocomplete
+        v-model="model"
+        :items="items"
+        :loading="isLoading"
+        :search-input.sync="search"
+        color="white"
+        hide-no-data
+        hide-selected
+        item-text="Description"
+        item-value="API"
+        placeholder="请输入单位名称,无则忽略"
+        prepend-icon="mdi-domain"
+        dark
+        dense
+        flat
+        cache-items
+        @click:append="selectUnit()"
+      ></v-autocomplete>
         </v-col>
       </v-row>
 
@@ -131,11 +128,7 @@
 /*eslint-disable*/
 export default {
   data() {
-    const defaultForm = Object.freeze({
-      favoriteAnimal: ""
-    });
     return {
-      form: Object.assign({}, defaultForm),
       content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.`,
       Idcard: "",
       grqch: "",
@@ -145,8 +138,7 @@ export default {
       pasShow: false,
       checkbox: false,
       valid: true,
-      items: ["开发企业", "银行", "经纪公司", "事业单位"],
-      selectShow: false,
+      items: [],
       Idrules: [
         v => !!v || "身份证不能为空",
         v =>
@@ -162,12 +154,30 @@ export default {
       Pasrules: [
         v => !!v || "密码不能为空",
         v => (v && v.length <= 12 && v.length >= 6) || "密码长度不小于6位"
-      ]
+      ],
+      isLoading: false,
+      model: null,
+      search: null,
     };
   },
+  watch:{
+    search(val){
+       val && val !== this.model && this.selectUnit(val)
+    }
+  },
   methods: {
-    selectTrue() {
-      this.selectShow = true;
+    selectUnit(v){
+      console.log(v)
+      this.$http.post('/organization/query',{
+        "dwqch":v
+      }).then(res=>{
+        console.log(res)
+        this.items=[]
+        for(let i in res){
+          this.items.push(res[i].dwqch)
+        }
+         this.loading = true
+      })
     },
     goPage() {
       this.$refs.form.validate();
@@ -203,8 +213,7 @@ export default {
 };
 </script>
 <style scoped>
-#content {
-  margin-top: 20px;
-  margin-bottom: 42px;
-}
+/* #content {
+  margin-top: 80px;
+} */
 </style>
