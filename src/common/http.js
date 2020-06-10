@@ -20,7 +20,7 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	//使用qs处理，解决post下多一次 option请求
-    config.data = qs.stringify(config.data)
+    // config.data = qs.stringify(config.data)
 
 	return config;
 },async error => {
@@ -31,10 +31,9 @@ service.interceptors.request.use(async config => {
 
 //响应之后
 service.interceptors.response.use(async response => {
-	console.log('返回数据:',response)
+	//console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
-		console.log(res)
 		if(response.config['bitload']){
 			await Vue.prototype.$loading.hide();
 		}
