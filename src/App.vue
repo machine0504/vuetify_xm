@@ -7,7 +7,7 @@
       <v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
       <v-spacer></v-spacer>
       <v-toolbar-items>
-        <v-btn text to="/login" v-if="!$store.state.login.isLogin.login">登录</v-btn>
+        <v-btn text to="/" v-if="!$store.state.login.isLogin.login">登录</v-btn>
         <v-btn icon color="pink" v-else @click.stop="drawer = !drawer">
           <v-icon>mdi-account</v-icon>
         </v-btn>
@@ -78,7 +78,7 @@ export default {
         { title: "密码设置", icon: "mdi-lock", to: "/progress" },
         { title: "地址设置", icon: "mdi-account-check", to: "/progress" },
         { title: "帮助", icon: "mdi-help-box", to: "/progress" },
-        { title: "登录", icon: "mdi-login-variant", to: "/login" }
+        { title: "登录", icon: "mdi-login-variant", to: "/" }
       ],
       item: [
         { title: "手机号", icon: "mdi-tablet-android", to: "/login" },
