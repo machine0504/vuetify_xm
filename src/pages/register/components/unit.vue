@@ -68,24 +68,24 @@
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
-      <v-autocomplete
-        v-model="model"
-        :items="items"
-        :loading="isLoading"
-        :search-input.sync="search"
-        color="white"
-        hide-no-data
-        hide-selected
-        item-text="Description"
-        item-value="API"
-        placeholder="请输入单位名称,无则忽略"
-        prepend-icon="mdi-domain"
-        dark
-        dense
-        flat
-        cache-items
-        @click:append="selectUnit()"
-      ></v-autocomplete>
+          <v-autocomplete
+            v-model="model"
+            :items="items"
+            :loading="isLoading"
+            :search-input.sync="search"
+            color="white"
+            hide-no-data
+            hide-selected
+            item-text="Description"
+            item-value="API"
+            placeholder="请输入单位名称,无则忽略"
+            prepend-icon="mdi-domain"
+            dark
+            dense
+            flat
+            cache-items
+            @click:append="selectUnit()"
+          ></v-autocomplete>
         </v-col>
       </v-row>
 
@@ -158,26 +158,35 @@ export default {
       isLoading: false,
       model: null,
       search: null,
+      timer:''
     };
   },
-  watch:{
-    search(val){
-       val && val !== this.model && this.selectUnit(val)
+  watch: {
+    search(val) {
+      val && val !== this.model && this.selectUnit(val);
     }
   },
   methods: {
-    selectUnit(v){
-      console.log(v)
-      this.$http.post('/organization/query',{
-        "dwqch":v
-      }).then(res=>{
-        console.log(res)
-        this.items=[]
-        for(let i in res){
-          this.items.push(res[i].dwqch)
-        }
-         this.loading = true
-      })
+    selectUnit(v) {
+      console.log(v);
+      if (this.timer) {
+        clearTimeout(this.timer);
+      }
+      this.timer = setTimeout(() => {
+        this.$http
+          .post("/organization/query", {
+            dwqch: v
+          })
+          .then(res => {
+            console.log(res);
+            this.items = [];
+            for (let i in res) {
+              this.items.push(res[i].dwqch);
+            }
+            this.loading = true;
+          });
+        clearTimeout(this.timer);
+      }, 2000);
     },
     goPage() {
       this.$refs.form.validate();
@@ -200,14 +209,17 @@ export default {
       }
     },
     IdcardTest() {
-      this.$http.post('/v1/user/register/exist',{
-        	"type":"idcard",
-          "data":this.Idcard
-      }).then(res=>{
-        console.log(res)
-      }).catch(err=>{
-        console.log(err)
-      })
+      this.$http
+        .post("/v1/user/register/exist", {
+          type: "idcard",
+          data: this.Idcard
+        })
+        .then(res => {
+          console.log(res);
+        })
+        .catch(err => {
+          console.log(err);
+        });
     }
   }
 };
