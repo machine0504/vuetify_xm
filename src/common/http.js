@@ -20,7 +20,7 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	//使用qs处理，解决post下多一次 option请求
-    config.data = qs.stringify(config.data)
+    // config.data = qs.stringify(config.data)
 
 	return config;
 },async error => {

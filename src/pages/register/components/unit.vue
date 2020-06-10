@@ -108,7 +108,7 @@
       >
         <template v-slot:label>
           <div @click.stop>
-            Do you Agree?
+           是否同意?
             <a href="javascript:;" @click.stop="terms = true">一体化平台协议</a>
           </div>
         </template>
@@ -128,7 +128,7 @@
     </v-dialog>
     <v-row justify="center">
       <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
-        Register
+        注册
         <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
       </v-btn>
     </v-row>
