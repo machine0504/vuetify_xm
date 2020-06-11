@@ -73,24 +73,24 @@ export default {
       registerShow: true,
       login: false,
       items: [
-        { title: "手机号", icon: "mdi-tablet-android", to: "/login" },
+        { title: "修改手机号", icon: "mdi-tablet-android", to: "/user/resetmobile" },
         { title: "微信", icon: "mdi-wechat", to: "/save" },
         { title: "QQ", icon: "mdi-qqchat", to: "/progress" },
         { title: "业务办理", icon: "mdi-nfc-search-variant", to: "/progress" },
-        { title: "密码设置", icon: "mdi-lock", to: "/progress" },
+        { title: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
         { title: "地址设置", icon: "mdi-account-check", to: "/progress" },
         { title: "帮助", icon: "mdi-help-box", to: "/progress" },
         { title: "登录", icon: "mdi-login-variant", to: "/" }
       ],
       item: [
-        { title: "手机号", icon: "mdi-tablet-android", to: "/login" },
+        { title: "修改手机号", icon: "mdi-tablet-android", to: "/user/resetmobile" },
         { title: "微信", icon: "mdi-wechat", to: "/save" },
         { title: "QQ", icon: "mdi-qqchat", to: "/progress" },
         { title: "业务办理", icon: "mdi-nfc-search-variant", to: "/progress" },
-        { title: "密码设置", icon: "mdi-lock", to: "/progress" },
+        { title: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
         { title: "地址设置", icon: "mdi-account-check", to: "/progress" },
         { title: "帮助", icon: "mdi-help-box", to: "/progress" },
-        { title: "退出登录", icon: "mdi-exit-run", to: "/logout" }
+        { title: "退出登录", icon: "mdi-exit-run", to: "/user/logout" }
       ]
     };
   },

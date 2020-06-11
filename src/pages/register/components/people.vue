@@ -19,7 +19,7 @@
             prepend-icon="mdi-podium"
           ></v-select>
         </v-col>
-                <v-col cols="12" sm="6">
+        <v-col cols="12" sm="6">
           <v-autocomplete
             v-model="model"
             :items="state"
@@ -61,6 +61,7 @@
             clearable
             v-model="Idcard"
             :rules="Companyrules"
+            @blur="testUnitIsExist"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6" v-if="select2">
@@ -73,6 +74,7 @@
             clearable
             v-model="Idcard"
             :rules="Companyrules"
+            @blur="testUnitIsExist"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
@@ -138,7 +140,7 @@ export default {
     });
     return {
       form: Object.assign({}, defaultForm),
-      Idcard: "10010101010101",
+      Idcard: "",
       checkbox: false,
       pasShow: false,
       dlmm: "",
@@ -203,7 +205,7 @@ export default {
         this.$http
           .post("/organization/register", {
             dwlb: this.form.dwlb,
-            dwqch: this.dwqch,
+            dwqch: this.model,
             zjlb: this.form.zjlb,
             zjhm: this.Idcard
           })
@@ -214,6 +216,20 @@ export default {
             console.log(err);
           });
       }
+    },
+    //查询单位是否已注册过
+    testUnitIsExist() {
+      this.$http
+        .post("/organization/isExist", {
+          dwqch: this.model,
+          zjlb: this.form.zjlb,
+          zjhm: this.Idcard
+        })
+        .then(res => {
+          if (res) {
+            this.$message.show("单位已经注册过");
+          }
+        });
     },
     selectTab(e) {
       console.log(e);

@@ -3,15 +3,44 @@
       <v-row no-gutters>
 
         <v-overlay :value="overlay">
+            <v-card dense>
+                <v-img
+                src="@/assets/overlayImg.jpg"
+                class=""
+                width="340"
+                >
+                <v-row no-gutters>
+                    <v-col align-self="start">
+                        <v-img src="@/assets/applogo1.gif" width="110" style=""></v-img>
+                    </v-col>
+                    <v-col align-self="end">
+                        <v-btn
+                            style="float:right;"
+                            icon
+                            @click="overlay = false"
+                        >
+                            <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                    </v-col>
+                </v-row>
 
-            <v-card light min-width="300">
-                <v-card-title class="overline">请选择角色</v-card-title>
-                <v-card-actions v-for="(item,k) in roleArrray" :key="k">
-                <v-spacer></v-spacer>
-                <v-btn  @click="overlay = false" text color="primary">{{item.name}}</v-btn>
-                <v-spacer></v-spacer>
-                </v-card-actions>
+                <v-row no-gutters align="end">
+                    <v-spacer></v-spacer>
+                    <v-col cols="10" style="color:#ffffff;background-color: #18181850;border-radius:15px;" class="pa-7">
+                        一体化平台已与多家政府机构及银行部门达成合作协议，只为让您在卖房的过程更加省心，省力
+                    </v-col>
+                    <v-spacer></v-spacer>
+                </v-row>
+
+                <v-row no-gutters style="position:absolute;right:0;bottom:0;">
+                    <v-col>
+                        <v-btn  outlined color="#ffffff" ripple center @click="aaaaaaaa=true">点击卖房</v-btn>
+                    </v-col>
+                </v-row>
+                </v-img>
             </v-card>
+
+
         </v-overlay>
  
         <v-col cols="12">

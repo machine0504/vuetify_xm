@@ -5,5 +5,9 @@ import http from '../common/http'
 
 // 登录
 export const loginApi = (data) => http.post('/sys/login/login',data)
-//注册发送验证码
-export const forgetPassworldApi = (data) => http.post('/v1/user/sendVerificationCode',data)
+//修改密码发送验证码
+export const getNoteCode = (data) => http.post('/v1/user/sendVerificationCode',data)
+//验证短信验证码
+export const checkNoteCode = (data) => http.post('/v1/user/validateVerificationCode',data)
+//修改密码
+export const changePassworldApi = (data) => http.post('/v1/user/account/resetPasswordByPhone',data)
