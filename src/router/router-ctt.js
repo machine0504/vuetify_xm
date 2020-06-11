@@ -23,5 +23,10 @@ export default [
                 meta:{ title: '注册',cttBar: true}
             }
         ]
-    }
+    },
+	{
+		path: '/ctt/zd/zdxj/zdxj',
+		name: '宗地新建',
+		component: () => import('../pages/ctt/zd/zdxj/zdxj')
+	}
 ]
