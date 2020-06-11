@@ -21,7 +21,25 @@ export default [
                 name: 'ctt-register',
                 component: () => import('../pages/ctt/registerDemo'),
                 meta:{ title: '注册',cttBar: true}
-            }
+            },
+			{
+				path: '/ctt/zd/zdxj/zdxj',
+				name: 'ctt-zd-zdxj-zdxj',
+				component: () => import('../pages/ctt/zd/zdxj/zdxj'),
+				meta:{ title: '宗地新建',cttBar: true}
+			},
+			{
+				path: '/ctt/zd/zdhb/zdList',
+				name: 'ctt-zd-zdhb-zdList',
+				component: () => import('../pages/ctt/zd/zdhb/zdList'),
+				meta:{ title: '宗地列表',cttBar: true}
+			},
+			{
+				path: '/ctt/zd/zdhb/zdxx',
+				name: 'ctt-zd-zdhb-zdxx',
+				component: () => import('../pages/ctt/zd/zdhb/zdxx'),
+				meta:{ title: '宗地详细',cttBar: true}
+			}
         ]
     }
 ]
