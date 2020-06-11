@@ -164,7 +164,6 @@
     </v-container>
 </template>
 <script>
-    import {isSystem} from "../../common/system";
     import {NOEmpty, IDRules, nameRules, mobileRules, pasRules, validateCodeRules} from '../../common/validate-rules'
     import {register} from '../../apis/login-register'
 
@@ -210,10 +209,6 @@
             }
 
         },
-        created() {
-            // console.log(isSystem());
-            this.isShowBar = isSystem();
-        },
         methods: {
             returnPage() {
                 this.$router.go(-1)
@@ -224,7 +219,7 @@
             commit() {
                 //校验
                 this.$refs.form.validate()
-                if (this.valid) {
+                if (!this.valid) {
                     register(this.user).then(resp => {
                         //登录成功后 操作 后台json的data
                         this.$message.success(resp)
