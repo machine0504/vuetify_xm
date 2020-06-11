@@ -97,7 +97,7 @@
         methods: {
             commit(){
                 //提交时 将最终得合并宗地信息 target同步到 vuex 中
-                this.commit('CTTYw/setTarget',this.target)
+                this.$store.commit('CTTYw/zdhb/setTarget',this.target)
                 //页面跳转
                 this.$router.replace('/ctt/zdhb/xx')
 
