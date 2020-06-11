@@ -23,14 +23,14 @@ export default [
                 meta:{ title: '注册',cttBar: true}
             },
 			{
-				path: '/ctt/zd/zdxj/zdxj',
+				path: 'zdxj',
 				name: 'ctt-zd-zdxj-zdxj',
 				component: () => import('../pages/ctt/zd/zdxj/zdxj'),
 				meta:{ title: '宗地新建',cttBar: true}
 			},
 			{
-				path: '/ctt/zd/zdhb/zdList',
-				name: 'ctt-zd-zdhb-zdList',
+				path: 'zdhb/list',
+				name: 'ctt-zdhb-list',
 				component: () => import('../pages/ctt/zd/zdhb/zdList'),
 				meta:{ title: '宗地列表',cttBar: true}
 			},
