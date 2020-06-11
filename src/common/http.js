@@ -9,19 +9,13 @@ const service = axios.create({
 });
 //请求之前
 service.interceptors.request.use(async config => {
-	config = Object.assign({
-		headers: {
-			'AITTUSERTOKEN': 'token'
-		},
-		bitload:true //默认使用loading
-	},config);
+	config = Object.assign({bitload:true},config,{headers: {'AITTUSERTOKEN': localStorage['isLogin']?localStorage['isLogin']:''}});
 	//是否使用loading
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
 	//使用qs处理，解决post下多一次 option请求
     // config.data = qs.stringify(config.data)
-
 	return config;
 },async error => {
 	//console.log(1)

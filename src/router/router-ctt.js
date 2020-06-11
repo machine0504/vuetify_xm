@@ -1,10 +1,5 @@
 // ctt路由
 export default [
-    // {
-    //     path: '/ctt/dwgr/sqdw/xj',
-    //     name: 'sqdwxj',
-    //     component: () => import('./pages/ctt/dwgr/sqdw/xj')
-    // },
     {
         path: '/ctt',
         name: 'ctt',
@@ -45,7 +40,13 @@ export default [
 				name: 'ctt-zdhb-zdhb',
 				component: () => import('../pages/ctt/zd/zdhb/zdhb'),
 				meta:{ title: '宗地合并',cttBar: true}
-			}
+			},
+			{
+				path: 'sqdwxj',
+				name: 'ctt-sqdwxj',
+				component: () => import('../pages/ctt/dwgr/sqdw/xj'),
+				meta:{ title: '申请单位新建',cttBar: true}
+			},
         ]
     }
 ]

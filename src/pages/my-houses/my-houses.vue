@@ -5,23 +5,23 @@
 			<v-col cols="12">
 				<v-card  class="pa-4 pa-md-5 pa-lg-6 py-0 py-md-0 py-lg-0" elevation="10">
 					<v-row class="pa-0 ma-0">
-						<v-col class="pa-1" cols="12" sm="12" md="4" lg="4">
-							<v-text-field single-line hide-details dense
+						<v-col class="pa-1 px-0" cols="12" sm="12" md="4" lg="4">
+							<v-text-field single-line hide-details
 							    placeholder="权证号"        
 							></v-text-field>
 						</v-col>
-						<v-col class="pa-1" cols="12" sm="12" md="3" lg="3">
-							<v-text-field single-line hide-details dense
+						<v-col class="pa-1 px-0" cols="12" sm="12" md="3" lg="3">
+							<v-text-field single-line hide-details
 							    placeholder="全称"        
 							></v-text-field>
 						</v-col>
-						<v-col class="pa-1" cols="12" sm="12" md="3" lg="3">
-							<v-text-field single-line hide-details dense
+						<v-col class="pa-1 px-0" cols="12" sm="12" md="3" lg="3">
+							<v-text-field single-line hide-details
 							    placeholder="证件号码"        
 							></v-text-field>
 						</v-col>
 
-						<v-col class="pa-1" cols="12" sm="12" md="2" lg="2" align="right">
+						<v-col class="pa-1 px-0" cols="12" sm="12" md="2" lg="2" align="right">
 							<v-btn max-width="50%" class="info" @click="cs">查询</v-btn>
 						</v-col>
 					</v-row>
