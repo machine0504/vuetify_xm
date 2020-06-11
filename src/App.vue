@@ -7,7 +7,7 @@
       <v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
       <v-spacer></v-spacer>
       <v-toolbar-items>
-        <v-btn text to="/login" v-if="!$store.state.login.isLogin.login">登录</v-btn>
+        <v-btn text to="/" v-if="!$store.state.login.isLogin.login">登录</v-btn>
         <v-btn icon color="pink" v-else @click.stop="drawer = !drawer">
           <v-icon>mdi-account</v-icon>
         </v-btn>
@@ -44,19 +44,21 @@
     <v-content>
       <router-view></router-view>
     </v-content>
-    <v-footer fixed>
+    <!-- <v-footer fixed>
       <v-row justify="center" align="center">
           <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
       </v-row>
-    </v-footer>
+    </v-footer>-->
   </v-app>
   <v-app v-else>
     <router-view></router-view>
-        <v-footer fixed color="#9575cd" v-if="path != '/'">
+    <!-- <v-footer fixed color="#64B5F6" v-if="path != '/'">
       <v-row justify="center" align="center">
-          <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
+        <v-col cols="12" sm="6">
+          <v-img src="@/assets/applogo1.gif" max-height="30"></v-img>
+        </v-col>
       </v-row>
-    </v-footer>
+    </v-footer> -->
   </v-app>
 </template>
 <script>
@@ -66,8 +68,8 @@ export default {
   name: "App",
   data() {
     return {
-      path:'',
-      drawer: null,
+      path: "",
+      drawer: false,
       registerShow: true,
       login: false,
       items: [
@@ -78,7 +80,7 @@ export default {
         { title: "密码设置", icon: "mdi-lock", to: "/progress" },
         { title: "地址设置", icon: "mdi-account-check", to: "/progress" },
         { title: "帮助", icon: "mdi-help-box", to: "/progress" },
-        { title: "登录", icon: "mdi-login-variant", to: "/login" }
+        { title: "登录", icon: "mdi-login-variant", to: "/" }
       ],
       item: [
         { title: "手机号", icon: "mdi-tablet-android", to: "/login" },
@@ -93,11 +95,11 @@ export default {
     };
   },
   watch: {
-      $route(to,from){ 
-        console.log("path");
-        console.log(to.path); 
-        this.path = to.path;
-      } 
+    $route(to, from) {
+      console.log("path");
+      console.log(to.path);
+      this.path = to.path;
+    }
   },
   methods: {
     exit() {
@@ -113,11 +115,10 @@ export default {
 };
 </script>
 <style>
-	@import url("./common/common.css");
-	.lg2 > .v-btn__content{
-		width: 100%;
-		height: 100%;
-		margin-left: 20px;
-	}
-	
+@import url("./common/common.css");
+.lg2 > .v-btn__content {
+  width: 100%;
+  height: 100%;
+  margin-left: 20px;
+}
 </style>
