@@ -3,8 +3,8 @@
 import http from '../common/http'
 
 //此接口使用rap2测试， 不用时可直接删掉
-// http.defaults.baseURL = 'http://rap2.taobao.org:38080/app/mock/252769'
-
+http.defaults.baseURL = 'http://rap2.taobao.org:38080/app/mock/252769'
+http.defaults.headers['Content-Type'] = 'application/json'
 
 // 提交用户注册资料
 export const register = (data) => http.post('/newuser/register',data)
