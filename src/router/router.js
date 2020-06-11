@@ -43,10 +43,31 @@ let router = new Router({
       name:'forgetPassworld',
       component:()=>import('../pages/login/forgetPassworld')
     },
+    //个人中心
     {
-      path:'/logout',
+      path:'/user/resetpassword',
+      name:'resetpassword',
+      component:()=>import('../pages/user/password/resetpassword')
+    },
+    {
+      path:'/user/resetmobile',
+      name:'resetmobile',
+      component:()=>import('../pages/user/mobile/resetmobile')
+    },
+    {
+      path:'/user/resetmobile/idcard',
+      name:'resetmobile',
+      component:()=>import('../pages/user/mobile/idcard')
+    },
+    {
+      path:'/user/resetmobile/mobile',
+      name:'resetmobile',
+      component:()=>import('../pages/user/mobile/mobile')
+    },
+    {
+      path:'/user/logout',
       name:'logout',
-      component:()=>import('../pages/login/logout')
+      component:()=>import('../pages/user/logout/logout')
     },
 	...RouterCtt,
 	...RouterWxt
