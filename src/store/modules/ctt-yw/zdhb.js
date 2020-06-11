@@ -4,7 +4,7 @@ export default {
         //要合并得源宗地
         origins: [],
         //合并后宗地
-        target: null
+        target: {}
     },
     actions: {},
     mutations: {
@@ -13,6 +13,12 @@ export default {
         },
         setTarget(state, val) {
             state.target = val
+        },
+        clearOrigins(state){
+            state.origins = []
+        },
+        clearTarget(state){
+            state.target = {}
         }
     }
 }

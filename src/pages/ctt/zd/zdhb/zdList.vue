@@ -71,6 +71,8 @@
         created() {
             //进入页面时发送请求
             this.items = zdList()
+            //清空 origins
+            this.$store.commit('CTTYw/zdhb/clearOrigins')
         }
     }
 </script>

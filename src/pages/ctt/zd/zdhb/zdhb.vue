@@ -90,9 +90,9 @@
 
         },
         created() {
+            this.$store.commit('CTTYw/zdhb/clearTarget')
             //根据选择生成合并结果
             this.target = this.zdData[0]
-
         },
         methods: {
             commit(){
