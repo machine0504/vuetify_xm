@@ -23,8 +23,8 @@ export default [
                 meta:{ title: '注册',cttBar: true}
             },
 			{
-				path: 'zdxj',
-				name: 'ctt-zd-zdxj-zdxj',
+				path: 'zdxj/xj',
+				name: 'ctt-zdxj-xj',
 				component: () => import('../pages/ctt/zd/zdxj/zdxj'),
 				meta:{ title: '宗地新建',cttBar: true}
 			},
@@ -35,14 +35,14 @@ export default [
 				meta:{ title: '宗地列表',cttBar: true}
 			},
 			{
-				path: '/ctt/zd/zdhb/zdxx',
-				name: 'ctt-zd-zdhb-zdxx',
+				path: 'zdhb/xx',
+				name: 'ctt-zdhb-zdxx',
 				component: () => import('../pages/ctt/zd/zdhb/zdxx'),
 				meta:{ title: '宗地详细',cttBar: true}
 			},
 			{
-				path: '/ctt/zd/zdhb/zdhb',
-				name: 'ctt-zd-zdhb-zdhb',
+				path: 'zdhb/hb',
+				name: 'ctt-zdhb-zdhb',
 				component: () => import('../pages/ctt/zd/zdhb/zdhb'),
 				meta:{ title: '宗地合并',cttBar: true}
 			}
