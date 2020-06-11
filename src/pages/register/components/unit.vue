@@ -10,6 +10,17 @@
         <v-col cols="12" sm="6">
           <v-text-field
             dense
+            prepend-icon="mdi-account-outline"
+            dark
+            placeholder="请输入姓名"
+            color="#9575cd"
+            :rules="Namerules"
+            v-model="grqch"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
             prepend-icon="mdi-badge-account-horizontal-outline"
             dark
             placeholder="请输入身份证号"
@@ -18,17 +29,6 @@
             :rules="Idrules"
             @blur="IdcardTest"
             v-model="Idcard"
-          ></v-text-field>
-        </v-col>
-        <v-col cols="12" sm="6">
-          <v-text-field
-            dense
-            prepend-icon="mdi-account-outline"
-            dark
-            placeholder="请输入姓名"
-            color="#9575cd"
-            :rules="Namerules"
-            v-model="grqch"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
@@ -50,8 +50,11 @@
             placeholder="请输入验证码"
             color="#9575cd"
             style="width:60%"
+            v-model="code"
+            @blur="testCode"
+            :rules="Cardrules"
           ></v-text-field>
-          <v-btn depressed color="#64B5F6" dark ripple>点击获取</v-btn>
+          <v-btn depressed color="#64B5F6" dark ripple @click="sendCode">点击获取</v-btn>
         </v-col>
         <v-col cols="12" sm="6">
           <v-text-field
@@ -84,7 +87,6 @@
             dense
             flat
             cache-items
-            @click:append="selectUnit()"
           ></v-autocomplete>
         </v-col>
       </v-row>
@@ -134,6 +136,8 @@ export default {
       grqch: "",
       lxdh: "",
       dlmm: "",
+      uuid: "",
+      code: "",
       terms: false,
       pasShow: false,
       checkbox: false,
@@ -158,7 +162,7 @@ export default {
       isLoading: false,
       model: null,
       search: null,
-      timer:''
+      timer: ""
     };
   },
   watch: {
@@ -216,9 +220,33 @@ export default {
         })
         .then(res => {
           console.log(res);
+          this.errMsg = res;
         })
         .catch(err => {
           console.log(err);
+        });
+    },
+    //发生验证码
+    sendCode() {
+      this.$http
+        .post("/v1/user/register/sendCode", {
+          phone: this.lxdh
+        })
+        .then(res => {
+          console.log(res);
+          this.uuid = res;
+        });
+    },
+    //测试验证码
+    testCode() {
+      this.$http
+        .post("/v1/user/register/validateCode", {
+          uuid: this.uuid,
+          phone: this.lxdh,
+          code: this.code
+        })
+        .then(res => {
+          console.log(res);
         });
     }
   }

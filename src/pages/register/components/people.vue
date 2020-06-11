@@ -16,7 +16,27 @@
             dark
             dense
             :rules="typerules"
+            prepend-icon="mdi-podium"
           ></v-select>
+        </v-col>
+                <v-col cols="12" sm="6">
+          <v-autocomplete
+            v-model="model"
+            :items="state"
+            :loading="isLoading"
+            :search-input.sync="search"
+            color="white"
+            hide-no-data
+            hide-selected
+            item-text="Description"
+            item-value="API"
+            placeholder="请输入单位名称"
+            prepend-icon="mdi-domain"
+            dark
+            dense
+            flat
+            cache-items
+          ></v-autocomplete>
         </v-col>
         <v-col cols="12" sm="6">
           <v-select
@@ -28,6 +48,7 @@
             dense
             :rules="cardtyperules"
             @change="selectTab"
+            prepend-icon="mdi-comment-account-outline"
           ></v-select>
         </v-col>
         <v-col cols="12" sm="6" v-if="select1">
@@ -52,17 +73,6 @@
             clearable
             v-model="Idcard"
             :rules="Companyrules"
-          ></v-text-field>
-        </v-col>
-        <v-col cols="12" sm="6">
-          <v-text-field
-            dense
-            prepend-icon="mdi-domain"
-            dark
-            placeholder="请输入单位名称"
-            color="#9575cd"
-            :rules="Namerules"
-            v-model="dwqch"
           ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
@@ -123,8 +133,8 @@
 export default {
   data() {
     const defaultForm = Object.freeze({
-     dwlb: "",
-     zjlb:"",
+      dwlb: "",
+      zjlb: ""
     });
     return {
       form: Object.assign({}, defaultForm),
@@ -152,35 +162,67 @@ export default {
         v => !!v || "密码不能为空",
         v => (v && v.length <= 12 && v.length >= 6) || "密码长度不小于6位"
       ],
-      dwqch:'',
+      dwqch: "",
+      state: [],
+      isLoading: false,
+      model: null,
+      search: null,
+      timer: ""
     };
   },
+  watch: {
+    search(val) {
+      val && val !== this.model && this.selectUnit(val);
+    }
+  },
   methods: {
+    selectUnit(v) {
+      console.log(v);
+      if (this.timer) {
+        clearTimeout(this.timer);
+      }
+      this.timer = setTimeout(() => {
+        this.$http
+          .post("/organization/query", {
+            dwqch: v
+          })
+          .then(res => {
+            console.log(res);
+            this.state = [];
+            for (let i in res) {
+              this.state.push(res[i].dwqch);
+            }
+            this.loading = true;
+          });
+        clearTimeout(this.timer);
+      }, 2000);
+    },
     goPage() {
-      // this.$router.replace("/");
       this.$refs.form.validate();
-      if(this.$refs.form.validate()){
-        // console.log(this.form.dwlb,this.form.zjlb,this.dwqch,this.Idcard)
-        this.$http.post('/organization/register',{
-        "dwlb":this.form.dwlb,
-        "dwqch":this.dwqch,
-        "zjlb":this.form.zjlb,
-        "zjhm":this.Idcard,
-        }).then(res=>{
-          this.$router.replace("/");
-        }).catch(err=>{
-          console.log(err)
-        })
+      if (this.$refs.form.validate()) {
+        this.$http
+          .post("/organization/register", {
+            dwlb: this.form.dwlb,
+            dwqch: this.dwqch,
+            zjlb: this.form.zjlb,
+            zjhm: this.Idcard
+          })
+          .then(res => {
+            this.$router.replace("/");
+          })
+          .catch(err => {
+            console.log(err);
+          });
       }
     },
     selectTab(e) {
-      console.log(e)
+      console.log(e);
       if (e === "营业执照") {
         this.select1 = true;
-        this.select2=false;
+        this.select2 = false;
       } else {
         this.select2 = true;
-        this.select1=false;
+        this.select1 = false;
       }
     }
   }
