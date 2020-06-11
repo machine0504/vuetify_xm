@@ -1,33 +1,36 @@
 <template>
 	<v-container>
-		<v-card class="blue" dark>
-			<v-card-title class="headline">申请单位新建</v-card-title>
-			<v-form>
+		<v-card class="light-blue lighten-3">
+			<v-form ref="form" v-model="valid">
 				<v-container>
 					<v-row>
 						<v-col cols="12" sm="6">
-							<v-select item-text="name" item-value="id" :items="select_xx" label="父级单位" outlined dense></v-select>
+							<v-select v-model="obj.FJDWXH" item-text="name" item-value="id" :rules="validateRules.NOEmpty" :items="select_FJDWXH"
+							 label="父级单位" outlined dense></v-select>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-select item-text="name" item-value="id" :items="select_xx" label="单位类别" outlined dense></v-select>
+							<v-select v-model="obj.DWLB" item-text="name" item-value="id" :rules="validateRules.NOEmpty" :items="select_xx"
+							 label="单位类别" outlined dense></v-select>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-text-field v-model="obj.DWQCH" :counter="50" label="单位全称" dense></v-text-field>
+							<v-text-field v-model="obj.DWQCH" :rules="validateRules.NOEmpty" :counter="50" label="单位全称" outlined dense></v-text-field>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-select item-text="name" item-value="id" :items="select_xx" label="证件类别" outlined dense></v-select>
+							<v-select v-model="obj.ZJLB" item-text="name" item-value="id" :rules="validateRules.NOEmpty" :items="select_xx"
+							 label="证件类别" outlined dense></v-select>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-text-field v-model="obj.ZJHM" :counter="50" label="证件号码" dense></v-text-field>
+							<v-text-field v-model="obj.ZJHM" :rules="validateRules.NOEmpty" :counter="50" label="证件号码" outlined dense></v-text-field>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-select item-text="name" item-value="id" :items="select_xx" label="所属行业" outlined dense></v-select>
+							<v-select v-model="obj.SSHY" item-text="name" item-value="id" :rules="validateRules.NOEmpty" :items="select_xx"
+							 label="所属行业" outlined dense></v-select>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-text-field v-model="obj.FZJG" :counter="50" label="发证机关" dense></v-text-field>
+							<v-text-field v-model="obj.FZJG" :rules="validateRules.NOEmpty" :counter="50" label="发证机关" outlined dense></v-text-field>
 						</v-col>
 						<v-col cols="12" sm="6">
-							<v-btn width="100%" color="light-blue lighten-1" dark @click="saveObj()">保存</v-btn>
+							<v-btn width="100%" color="blue darken-1" dark @click="save()">保存</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
@@ -38,20 +41,30 @@
 
 <script>
 	import {
-		axiosRequest
-	} from '../../../../common/request.js'
+		NOEmpty,
+		IDRules,
+		nameRules,
+		mobileRules,
+		pasRules,
+		validateCodeRules
+	} from '../../../../common/validate-rules';
+
 	export default {
 
 		data: () => ({
-			row: "radio-1",
+			//form表单校验结果
+			valid: true,
+			//form 输入项
 			obj: {
 				FJDWXH: 1,
-				DWLB: "",
-				DWQCH: "",
+				DWLB: "1",
+				DWQCH: "铜陵XX单位",
 				ZJLB: 1,
-				ZJHM: "",
-				SSHY: 2,
+				ZJHM: "001",
+				SSHY: 1,
 				FZJG: "",
+				//下拉框
+				select_FJDWXH: []
 			},
 			select_xx: [{
 				id: 1,
@@ -59,17 +72,37 @@
 			}, {
 				id: 2,
 				name: "选项2"
-			}]
+			}],
+			//校验规则
+			validateRules: {
+				NOEmpty,
+				IDRules,
+				nameRules,
+				mobileRules,
+				pasRules,
+				validateCodeRules
+			},
 		}),
+		created() {
+			//通过接口获取
+			this.select_FJDWXH = [{
+				id: 1,
+				name: "单位1"
+			}, {
+				id: 2,
+				name: "单位2"
+			}]
+		},
 		methods: {
-			async saveObj() {
+			async save() {
 				console.log(this.$route.query);
-				let paramData = this.obj;
-				console.log(paramData);
-				let response = axiosRequest("http://rap2.taobao.org:38080/app/mock/252769/login", "post", paramData);
-				console.log(response);
-				if (response.type === 'success') {
-					console.log("p_showImg_data", response);
+				//校验
+				this.$refs.form.validate()
+				if (this.valid) {
+					this.$http.post("/businesszy/dw/save", this.obj).then(function(
+						res) {
+						console.log("response", res);
+					});
 				}
 			},
 		},
