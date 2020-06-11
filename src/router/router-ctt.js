@@ -39,6 +39,12 @@ export default [
 				name: 'ctt-zd-zdhb-zdxx',
 				component: () => import('../pages/ctt/zd/zdhb/zdxx'),
 				meta:{ title: '宗地详细',cttBar: true}
+			},
+			{
+				path: '/ctt/zd/zdhb/zdhb',
+				name: 'ctt-zd-zdhb-zdhb',
+				component: () => import('../pages/ctt/zd/zdhb/zdhb'),
+				meta:{ title: '宗地合并',cttBar: true}
 			}
         ]
     }
