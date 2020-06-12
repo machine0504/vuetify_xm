@@ -7,9 +7,9 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- <v-select v-model="obj.dw.fjdwxh" item-text="name" item-value="id" :rules="validateRules.NOEmpty" :items="select_FJDWXH"
 							 label="父级单位" outlined dense></v-select> -->
-							<v-autocomplete hint="请输入父级单位名称" v-model="obj.dw.fjdwxh" :items="state" :loading="isLoading" :search-input.sync="search"
-							 hide-no-data hide-selected item-text="Description" item-value="API" placeholder="请输入父级单位" outlined dense flat
-							 cache-items></v-autocomplete>
+							<v-autocomplete hint="请输入父级单位名称" v-model="fjdwxh" :prefix="state.dwxh" :items="state" :loading="isLoading"
+							 :search-input.sync="search" hide-no-data hide-selected item-text="dwqch" item-value="dwxh" placeholder="请输入父级单位"
+							 outlined dense flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="单位类别" v-model="obj.dw.dwlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
@@ -45,15 +45,15 @@
 							<v-text-field v-model="obj.lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="obj.lx.s" item-text="name" item-value="id" :items="select_xx" label="省" clearable outlined
+							<v-select v-model="obj.lx.s" item-text="name" item-value="id" :items="select_s" label="省" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="obj.lx.sh" item-text="name" item-value="id" :items="select_xx" label="市" clearable
-							 outlined dense></v-select>
+							<v-select v-model="obj.lx.sh" item-text="name" item-value="id" :items="select_sh" label="市" clearable outlined
+							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="obj.lx.qx" item-text="name" item-value="id" :items="select_xx" label="区县" clearable outlined
+							<v-select v-model="obj.lx.qx" item-text="name" item-value="id" :items="select_qx" label="区县" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -65,7 +65,6 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="obj.lx.yzbm" maxlength="6" :counter="6" label="邮政编码" clearable outlined dense></v-text-field>
 						</v-col>
-
 						<v-col class="py-0" cols="12" sm="6">
 							<v-btn width="100%" color="blue darken-1" :disabled="is_success" dark="" @click="save()">新增</v-btn>
 						</v-col>
@@ -91,6 +90,7 @@
 
 		data: () => ({
 			is_success: false,
+			fjdwxh: null,
 			state: [],
 			isLoading: false,
 			search: null,
@@ -105,6 +105,25 @@
 				name: "天津市"
 			}],
 			select_sh: [{
+					fid: 1,
+					id: 11,
+					name: "东城区"
+				}, {
+					fid: 1,
+					id: 12,
+					name: "新城区"
+				},
+				{
+					fid: 2,
+					id: 21,
+					name: "和平区"
+				}, {
+					fid: 2,
+					id: 22,
+					name: "新港区"
+				}
+			],
+			select_qx: [{
 					fid: 1,
 					id: 11,
 					name: "东城区"
@@ -140,7 +159,7 @@
 				},
 
 				//下拉框
-				select_FJDWXH: [],
+				_selectList: [],
 				lx: {
 					gddhhm: "",
 					yddhhm: "",
@@ -175,24 +194,15 @@
 			},
 		}),
 		created() {
-			//通过接口获取
-			this.select_FJDWXH = [{
-				id: 1,
-				name: "单位1"
-			}, {
-				id: 2,
-				name: "单位2"
-			}]
+			// 通过接口获取
+			// this.$http.post("/businesszy/getAllGridData?_code=2017090103", null).then(resp => {
+			// 	console.log(this._selectList);
+			// }).catch((err) => {});
 		},
 		computed: {
-			
+
 		},
-		// filters: {
-		// 	shFilter: function(value) {
-		// 		console.log(value)
-		// 		return "实时"
-		// 	}
-		// },
+
 		watch: {
 			search(val) {
 				val && val !== this.model && this.selectUnit(val);
@@ -221,7 +231,8 @@
 							console.log(res);
 							this.state = [];
 							for (let i in res) {
-								this.state.push(res[i].dwqch);
+								// this.state.push(res[i].dwxh+"-"+res[i].dwqch);
+								this.state.push(res[i]);
 							}
 							this.loading = true;
 						});
@@ -238,6 +249,8 @@
 						lx: [this.obj.lx],
 						dw: [this.obj.dw]
 					}
+					this.obj.dw.fjdwxh = this.fjdwxh;
+					console.log("父单位序号", this.obj.dw.fjdwxh)
 					console.log("打印data", this.obj.dw, this.obj.lx);
 					this.$http.post("/businesszy/dw/save", postData).then(resp => {
 						this.is_success = true;
