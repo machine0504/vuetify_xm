@@ -1,10 +1,5 @@
 // ctt路由
 export default [
-    // {
-    //     path: '/ctt/dwgr/sqdw/xj',
-    //     name: 'sqdwxj',
-    //     component: () => import('./pages/ctt/dwgr/sqdw/xj')
-    // },
     {
         path: '/ctt',
         name: 'ctt',
@@ -23,29 +18,35 @@ export default [
                 meta:{ title: '注册',cttBar: true}
             },
 			{
-				path: '/ctt/zd/zdxj/zdxj',
-				name: 'ctt-zd-zdxj-zdxj',
+				path: 'zdxj/xj',
+				name: 'ctt-zdxj-xj',
 				component: () => import('../pages/ctt/zd/zdxj/zdxj'),
 				meta:{ title: '宗地新建',cttBar: true}
 			},
 			{
-				path: '/ctt/zd/zdhb/zdList',
-				name: 'ctt-zd-zdhb-zdList',
+				path: 'zdhb/list',
+				name: 'ctt-zdhb-list',
 				component: () => import('../pages/ctt/zd/zdhb/zdList'),
 				meta:{ title: '宗地列表',cttBar: true}
 			},
 			{
-				path: '/ctt/zd/zdhb/zdxx',
-				name: 'ctt-zd-zdhb-zdxx',
+				path: 'zdhb/xx',
+				name: 'ctt-zdhb-zdxx',
 				component: () => import('../pages/ctt/zd/zdhb/zdxx'),
 				meta:{ title: '宗地详细',cttBar: true}
 			},
 			{
-				path: '/ctt/zd/zdhb/zdhb',
-				name: 'ctt-zd-zdhb-zdhb',
+				path: 'zdhb/hb',
+				name: 'ctt-zdhb-zdhb',
 				component: () => import('../pages/ctt/zd/zdhb/zdhb'),
 				meta:{ title: '宗地合并',cttBar: true}
-			}
+			},
+			{
+				path: 'sqdwxj',
+				name: 'ctt-sqdwxj',
+				component: () => import('../pages/ctt/dwgr/sqdw/xj'),
+				meta:{ title: '申请单位新建',cttBar: true}
+			},
         ]
     }
 ]

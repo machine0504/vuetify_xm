@@ -10,9 +10,6 @@
                 width="340"
                 >
                 <v-row no-gutters>
-                    <v-col align-self="start">
-                        <v-img src="@/assets/applogo1.gif" width="110" style=""></v-img>
-                    </v-col>
                     <v-col align-self="end">
                         <v-btn
                             style="float:right;"

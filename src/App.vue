@@ -26,7 +26,7 @@
             <v-icon>{{ item.icon }}</v-icon>
           </v-list-item-icon>
           <v-list-item-content>
-            <v-btn text :to="item.to" exact :color="index===7?'#9575cd':''">{{ item.title }}</v-btn>
+            <v-btn text :to="item.to" exact :color="index===8?'#9575cd':''">{{ item.title }}</v-btn>
           </v-list-item-content>
         </v-list-item>
       </v-list>
@@ -44,21 +44,9 @@
     <v-content>
       <router-view></router-view>
     </v-content>
-    <!-- <v-footer fixed>
-      <v-row justify="center" align="center">
-          <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
-      </v-row>
-    </v-footer>-->
   </v-app>
   <v-app v-else>
     <router-view></router-view>
-    <!-- <v-footer fixed color="#64B5F6" v-if="path != '/'">
-      <v-row justify="center" align="center">
-        <v-col cols="12" sm="6">
-          <v-img src="@/assets/applogo1.gif" max-height="30"></v-img>
-        </v-col>
-      </v-row>
-    </v-footer> -->
   </v-app>
 </template>
 <script>
@@ -89,6 +77,7 @@ export default {
         { title: "业务办理", icon: "mdi-nfc-search-variant", to: "/progress" },
         { title: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
         { title: "地址设置", icon: "mdi-account-check", to: "/progress" },
+        {title: "个人资料", icon: "mdi-pencil-box-multiple-outline", to: "/user/userinfo" },
         { title: "帮助", icon: "mdi-help-box", to: "/progress" },
         { title: "退出登录", icon: "mdi-exit-run", to: "/user/logout" }
       ]
