@@ -29,7 +29,7 @@
 							></v-textarea>
 						</v-card-text>
 						<v-card-actions style="justify-content: flex-end;">
-							<v-btn color="primary" large dark to="my-houses">
+							<v-btn color="primary" large dark to="my-houses" @click="cs">
 								出售此房
 							</v-btn>
 						</v-card-actions>
@@ -84,18 +84,7 @@ export default {
 	mounted() {},
 	methods: {
 		cs(){
-			this.$http.post('/newuser/register',{account:'AITT',password:'AITT'}).then(resp => {
-			    console.log('成功2',resp)
-			
-			}).catch((err) => {
-			    console.log('失败2',err)
-			});
-			// register1({account:123,password:321}).then(resp => {
-			//     console.log('成功2',resp)
-			
-			// }).catch((err) => {
-			//     console.log('失败2',err)
-			// })
+			this.$message.show()
 		}
 	}
 };
