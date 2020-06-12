@@ -10,7 +10,10 @@ let router = new Router({
     {
       path: '/index',
       name: 'index',
-      component: () => import('../pages/home/home')
+      component: () => import('../pages/home/home'),
+      meta:{
+        auth:true
+      }
     },
     {
       path: '/save',
@@ -97,7 +100,6 @@ router.beforeEach((to, from, next) => {
       next('/')
     }
   } else {
-    console.log(to)
     if(to.path==='/'||to.path==='/register' || to.path==='/forgetPassworld'){
       let barShow=false
       store.commit('barShow',barShow)
