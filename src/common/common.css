@@ -1,13 +1,17 @@
 @charset "utf-8";
-
+.bit-input-textarea.v-textarea .v-text-field__slot{
+	padding: 0 2px;
+}
 .bit-input-textarea.v-textarea .v-text-field__prefix {
 	position: relative;
-	min-width: 85px;
+	min-width: 60px;
 	text-align: justify;
 	text-align-last: justify;
 	margin-right: 8px;
-	padding-right: 10px;
+	padding-right: 5px;
 	color: #888;
+	letter-spacing: 1px;
+	padding-top: 3px;
 }
 .bit-input-textarea.v-textarea .v-text-field__prefix::after{
 	content: ":";
@@ -15,9 +19,14 @@
 	top: 0;
 	right: 0;
 	bottom: 0;
-	width: 10px;
+	width: 4px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	font-weight: 600;
+}
+.bit-input-textarea.v-textarea textarea{
+	flex: 1;
+	word-break: break-all;
+	color: rgba(0, 0, 0, .9) !important;
 }

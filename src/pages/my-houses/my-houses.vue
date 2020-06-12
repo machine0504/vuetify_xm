@@ -1,117 +1,74 @@
 <template>
-	<div class="page-my-houses">
-		<!-- 搜索房屋 -->
-		<v-row class="pa-1 ma-0">
-			<v-col cols="12">
-				<v-card  class="pa-4 pa-md-5 pa-lg-6 py-0 py-md-0 py-lg-0" elevation="10">
-					<v-row class="pa-0 ma-0">
-						<v-col class="pa-1 px-0" cols="12" sm="12" md="4" lg="4">
-							<v-text-field single-line hide-details
-							    placeholder="权证号"        
-							></v-text-field>
-						</v-col>
-						<v-col class="pa-1 px-0" cols="12" sm="12" md="3" lg="3">
-							<v-text-field single-line hide-details
-							    placeholder="全称"        
-							></v-text-field>
-						</v-col>
-						<v-col class="pa-1 px-0" cols="12" sm="12" md="3" lg="3">
-							<v-text-field single-line hide-details
-							    placeholder="证件号码"        
-							></v-text-field>
-						</v-col>
-
-						<v-col class="pa-1 px-0" cols="12" sm="12" md="2" lg="2" align="right">
-							<v-btn max-width="50%" class="info" @click="cs">查询</v-btn>
-						</v-col>
-					</v-row>
-				</v-card>
-			</v-col>
-		</v-row>
+	<div class="page-my-houses px-1 py-4">
 		<!-- 房屋列表 -->
-		<v-row class="pa-1 ma-0">
-			<v-col cols="12" sm="12" md="6" lg="4">
-				<v-card class="pa-4 pa-md-5 py-md-4 pa-lg-6 py-lg-4" elevation="10">
-					<v-card-title class="pa-0 ma-0"><v-icon>mdi-domain</v-icon>房屋</v-card-title>
-					<v-textarea auto-grow rows="1" hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="坐落"
-					value="四川成都是武侯区红牌楼288号香樟林4栋2单元702室"
-					>
-					</v-textarea>
-					<v-textarea auto-grow  rows="1" hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="面积"
-					value="110.55 m²"
-					>
-					</v-textarea>
-					<v-textarea auto-grow  rows="1" hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="当前状态"
-					value="正常"
-					>
-					</v-textarea>
-					<v-card-actions class="mt-3">
-						<v-spacer></v-spacer>
-						<v-btn class="info">我要出售</v-btn>
-					</v-card-actions>
-				</v-card>
-			</v-col>
-			<v-col cols="12" sm="12" md="6" lg="4">
-				<v-card class="pa-4 pa-md-5 py-md-4 pa-lg-6 py-lg-4" elevation="10">
-					<v-card-title class="pa-0 ma-0"><v-icon>mdi-domain</v-icon>房屋</v-card-title>
-					<v-textarea auto-grow  rows="1"  hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="坐 落"
-					value="四川成都是武侯区红牌楼288号香樟林4栋2单元702室"
-					>
-					</v-textarea>
-					<v-textarea auto-grow  rows="1"  hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="面 积"
-					value="110.55 m²"
-					>
-					</v-textarea>
-					<v-textarea auto-grow  rows="1"  hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="当前状态"
-					value="正常"
-					>
-					</v-textarea>
-					<v-card-actions class="mt-3">
-						<v-spacer></v-spacer>
-						<v-btn class="info">我要出售</v-btn>
-					</v-card-actions>
-				</v-card>
-			</v-col>
-			<v-col cols="12" sm="12" md="6" lg="4">
-				<v-card class="pa-4 pa-md-5 py-md-4 pa-lg-6 py-lg-4" elevation="10">
-					<v-card-title class="pa-0 ma-0"><v-icon>mdi-domain</v-icon>房屋</v-card-title>
-					<v-textarea auto-grow  rows="1"  hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="坐 落"
-					value="四川成都是武侯区红牌楼288号香樟林4栋2单元702室"
-					>
-					</v-textarea>
-					<v-textarea auto-grow  rows="1"  hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="面 积"
-					value="110.55 m²"
-					>
-					</v-textarea>
-					<v-textarea auto-grow  rows="1"  hide-details readonly
-					class="bit-input-textarea ma-0"
-					prefix="当前状态"
-					value="正常"
-					>
-					</v-textarea>
-					<v-card-actions class="mt-3">
-						<v-spacer></v-spacer>
-						<v-btn class="info">我要出售</v-btn>
-					</v-card-actions>
-				</v-card>
-			</v-col>
-		</v-row>
+		<template v-if="showHouses">
+			<v-row class="pa-0 ma-0">
+				<v-col class="pa-0 ma-0 mb-4 px-2" cols="12" sm="12" md="6" lg="4">
+					<v-card elevation="5">
+						<v-card-title  class="pa-2 ma-0 pb-0"><v-icon>mdi-domain</v-icon>房屋1</v-card-title>
+						<v-card-text class="py-0 px-2 ma-0">
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="权证号"
+							value="皖(2016)铜陵市不动产权第0018690号"
+							></v-textarea>
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="坐落"
+							value="四川省成都市武侯区红牌楼蓝海office C座1202"
+							></v-textarea>
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="建筑面积"
+							value="110.55m²"
+							></v-textarea>
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="当前状态"
+							value="正常"
+							></v-textarea>
+						</v-card-text>
+						<v-card-actions style="justify-content: flex-end;">
+							<v-btn color="primary" large dark to="my-houses">
+								出售此房
+							</v-btn>
+						</v-card-actions>
+					</v-card>
+				</v-col>
+				<v-col class="pa-0 ma-0 mb-4 px-2" cols="12" sm="12" md="6" lg="4">
+					<v-card elevation="5">
+						<v-card-title  class="pa-2 ma-0 pb-0"><v-icon>mdi-domain</v-icon>房屋1</v-card-title>
+						<v-card-text class="py-0 px-2 ma-0">
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="权证号"
+							value="皖(2016)铜陵市不动产权第0018690号"
+							></v-textarea>
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="坐落"
+							value="四川省成都市武侯区红牌楼蓝海office C座1202"
+							></v-textarea>
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="建筑面积"
+							value="110.55m²"
+							></v-textarea>
+							<v-textarea auto-grow rows="1" hide-details="auto"
+							class="bit-input-textarea ma-0 py-1 pt-2"
+							prefix="当前状态"
+							value="正常"
+							></v-textarea>
+						</v-card-text>
+						<v-card-actions style="justify-content: flex-end;">
+							<v-btn color="primary" large dark to="my-houses">
+								出售此房
+							</v-btn>
+						</v-card-actions>
+					</v-card>
+				</v-col>
+			</v-row>
+		</template>
 	</div>
 </template>
 <script>
@@ -120,7 +77,9 @@ export default {
 	name: 'my-houses',
 	components: {},
 	data() {
-		return {};
+		return {
+			showHouses:true
+		};
 	},
 	mounted() {},
 	methods: {
@@ -141,6 +100,6 @@ export default {
 	}
 };
 </script>
-<style  scoped>
+<style  scoped lang="scss">
 	
 </style>
