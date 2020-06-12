@@ -2,8 +2,11 @@
 const isLogin={
     login:false
 }
+const isToken={
+	token:''
+}
 const state={
-	isLogin
+	isLogin,isToken
 }
 let modules={
     state,
@@ -16,6 +19,11 @@ let modules={
 		isLogin(state,isLogin){
 			state.isLogin={
 				login:isLogin
+			}
+		},
+		isToken(state,isToken){
+			state.isToken={
+				token:isToken
 			}
 		}
     },

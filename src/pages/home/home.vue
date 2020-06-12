@@ -10,9 +10,6 @@
                 width="340"
                 >
                 <v-row no-gutters>
-                    <v-col align-self="start">
-                        <v-img src="@/assets/applogo1.gif" width="110" style=""></v-img>
-                    </v-col>
                     <v-col align-self="end">
                         <v-btn
                             style="float:right;"
@@ -34,7 +31,7 @@
 
                 <v-row no-gutters style="position:absolute;right:0;bottom:0;">
                     <v-col>
-                        <v-btn  outlined color="#ffffff" ripple center @click="aaaaaaaa=true">点击卖房</v-btn>
+                        <v-btn  outlined color="#ffffff" ripple center @click="csFn">点击卖房</v-btn>
                     </v-col>
                 </v-row>
                 </v-img>
@@ -320,7 +317,10 @@ export default {
             this.typeArrayCopy = JSON.parse(JSON.stringify(this.typeArray));
             this.updateShow = false;
             this.showOkBt = false;
-        }
+        },
+		csFn(){
+			this.$router.push('entry')
+		}
     }
 }
 </script>

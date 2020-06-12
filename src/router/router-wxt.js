@@ -1,6 +1,12 @@
 //路由
-export default [{
-	path: '/my-houses',
-	name: 'my-houses',
-	component: () => import('@/pages/my-houses/my-houses')
-}]
+export default [
+	{
+		path: '/entry',
+		name: 'entry',
+		component: () => import('@/pages/entry/entry')
+	}, {
+		path: '/my-houses',
+		name: 'my-houses',
+		component: () => import('@/pages/my-houses/my-houses')
+	}
+]

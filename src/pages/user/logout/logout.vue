@@ -17,6 +17,9 @@ export default {
   },
   methods: {
     deleteLogInfo() {
+      //清除后台token
+      this.$http.get("/sys/login/logout").then(res => {
+      });
       this.$confirm("确认要清空缓存数据?", [
         {
           text: "取消",
@@ -27,16 +30,17 @@ export default {
         {
           text: "确认",
           onPress: () => {
-            console.log("确认");
             localStorage.removeItem("isLogin");
             this.$store.commit("isLogin", false);
+            localStorage.removeItem("isToken");
+            this.$store.commit("isToken", "");
             this.$router.replace("/");
           }
         }
       ]);
     },
     alert() {
-        this.$alert('注册成功')
+      this.$alert("注册成功");
     }
   },
   created() {
