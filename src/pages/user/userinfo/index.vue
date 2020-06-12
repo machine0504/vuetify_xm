@@ -72,7 +72,7 @@
                 </v-col>
                 <v-col cols="12" sm="6" style="display:flex">
                   <v-text-field
-                    v-model="zjhm"
+                    v-model="dwmc"
                     label="绑定单位"
                     disabled
                     dense
@@ -98,7 +98,8 @@ export default {
       grxh: "",
       lxdh: "",
       zjlb: "",
-      zjhm: ""
+      zjhm: "",
+      dwmc: ""
     };
   },
   methods:{
@@ -119,6 +120,7 @@ export default {
       this.lxdh = res.userinfo.lxdh;
       this.zjlb = res.userinfo.zjlb;
       this.zjhm = res.userinfo.zjhm;
+      this.dwmc=res.dwinfo.dwqch
     });
   }
 };

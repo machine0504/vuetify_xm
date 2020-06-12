@@ -161,7 +161,7 @@ export default {
       ],
       isLoading: false,
       model: null,
-      dwxh:'',
+      dwxh: 0,
       search: null,
       timer: ""
     };
@@ -195,7 +195,8 @@ export default {
     },
     goPage() {
       this.dwxh=this.model.replace(/\s+/g, "")
-      this.dwxh=this.model.match(/序号:(\S*?)证件/)[1]
+      this.dwxh=this.dwxh.match(/序号:(\S*?)证件/)[1]
+      console.log(this.dwxh)
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
         this.$http
