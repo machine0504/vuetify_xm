@@ -161,6 +161,7 @@ export default {
       ],
       isLoading: false,
       model: null,
+      dwxh:'',
       search: null,
       timer: ""
     };
@@ -185,7 +186,7 @@ export default {
             console.log(res);
             this.items = [];
             for (let i in res) {
-              this.items.push(res[i].dwqch);
+              this.items.push(`${res[i].dwqch}  序号:${res[i].dwxh}  证件号:${res[i].zjhm}`);
             }
             this.loading = true;
           });
@@ -193,6 +194,8 @@ export default {
       }, 2000);
     },
     goPage() {
+      this.dwxh=this.model.replace(/\s+/g, "")
+      this.dwxh=this.model.match(/序号:(\S*?)证件/)[1]
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
         this.$http
@@ -202,7 +205,8 @@ export default {
             zjhm: this.Idcard,
             lxdh: this.lxdh,
             dlzh: this.lxdh,
-            dlmm: this.dlmm
+            dlmm: this.dlmm,
+            dwxh: this.dwxh
           })
           .then(res => {
             this.$router.replace("/");

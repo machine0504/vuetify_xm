@@ -36,6 +36,7 @@
             dense
             flat
             cache-items
+            :rules="unitrules"
           ></v-autocomplete>
         </v-col>
         <v-col cols="12" sm="6">
@@ -77,7 +78,7 @@
             @blur="testUnitIsExist"
           ></v-text-field>
         </v-col>
-        <v-col cols="12" sm="6">
+        <!-- <v-col cols="12" sm="6">
           <v-text-field
             dense
             prepend-icon="mdi-home-circle"
@@ -94,7 +95,43 @@
             placeholder="请输入单位联系号码"
             color="#9575cd"
           ></v-text-field>
+        </v-col>-->
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-account-key"
+            dark
+            placeholder="请输入管理员账号"
+            color="#9575cd"
+            hint="请输入6-16位，字母数字结合"
+            :rules="Namerules"
+            v-model="dlzh"
+          ></v-text-field>
         </v-col>
+        <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-lock"
+            dark
+            placeholder="请输入管理员密码"
+            color="#9575cd"
+            :rules="Pasrules"
+            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
+            :type="pasShow ? 'text' : 'password'"
+            @click:append="pasShow = !pasShow"
+            v-model="dlmm"
+          ></v-text-field>
+        </v-col>
+        <!-- <v-col cols="12" sm="6">
+          <v-text-field
+            dense
+            prepend-icon="mdi-tablet-android"
+            dark
+            placeholder="请输入管理员联系方式"
+            color="#9575cd"
+            :rules="Mobilerules"
+          ></v-text-field>
+        </v-col> -->
       </v-row>
       <v-row justify="center" align="center">
         <v-checkbox
@@ -143,6 +180,7 @@ export default {
       Idcard: "",
       checkbox: false,
       pasShow: false,
+      dlzh:"",
       dlmm: "",
       terms: false,
       valid: true,
@@ -152,8 +190,12 @@ export default {
       items: ["开发企业", "银行", "经纪公司", "事业单位"],
       cardType: ["营业执照", "统一社会信用代码"],
       typerules: [v => !!v || "单位类型不能为空"],
+      unitrules: [v => !!v || "单位名称不能为空"],
       cardtyperules: [v => !!v || "证件类别不能为空"],
-      Namerules: [v => !!v || "姓名不能为空"],
+      Namerules: [
+        v => !!v || "账号不能为空",
+        v => (v && v.length <= 16 && v.length >= 6) || "账号长度应在6-16位"
+      ],
       Mobilerules: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
@@ -207,7 +249,9 @@ export default {
             dwlb: this.form.dwlb,
             dwqch: this.model,
             zjlb: this.form.zjlb,
-            zjhm: this.Idcard
+            zjhm: this.Idcard,
+            dlzh:this.dlzh,
+            dlmm:this.dlmm
           })
           .then(res => {
             this.$router.replace("/");

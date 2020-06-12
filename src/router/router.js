@@ -11,9 +11,6 @@ let router = new Router({
       path: '/index',
       name: 'index',
       component: () => import('../pages/home/home'),
-      meta:{
-        auth:true
-      }
     },
     {
       path: '/save',
@@ -71,6 +68,11 @@ let router = new Router({
       path:'/user/logout',
       name:'logout',
       component:()=>import('../pages/user/logout/logout')
+    },
+    {
+      path:'/user/userinfo',
+      name:'userinfo',
+      component:()=>import('../pages/user/userinfo/index')
     },
 	...RouterCtt,
 	...RouterWxt

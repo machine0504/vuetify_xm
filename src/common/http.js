@@ -9,7 +9,7 @@ const service = axios.create({
 });
 //请求之前
 service.interceptors.request.use(async config => {
-	config = Object.assign({bitload:true},config,{headers: {'AITTUSERTOKEN': localStorage['isLogin']?localStorage['isLogin']:''}});
+	config = Object.assign({bitload:true},config,{headers: {'AITTUSERTOKEN': localStorage['isToken']?localStorage['isToken']:''}});
 	//是否使用loading
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
