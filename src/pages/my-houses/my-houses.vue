@@ -84,7 +84,7 @@ export default {
 	mounted() {},
 	methods: {
 		cs(){
-			this.$loading.show()
+			this.$message.show()
 		}
 	}
 };
