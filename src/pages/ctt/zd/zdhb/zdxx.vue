@@ -280,33 +280,34 @@
                 //form表单校验结果
                 valid: true,
                 //form 输入项
-                zdxj: {
-                    ywbh: "",
-					zdxh: "",
-                    zddjdydm: "",
-                    zddm: "",
-                    zdtzm: "",
-                    qhxh: "",
-                    ljx: "咸宁中路",
-                    dz: "鲜明",
-                    xz: "旗帜",
-                    nz: "内转",
-					bz: "备注",
-                    mjdw: "",
-                    zdmj: 1990.89,
-                    tdyt: "商业",
-					tddj: "二级",
-					jzzmj: 9999,
-					rjl: "",
-					jzmd: "",
-					jzxg: "",
-					ysdm: "",
-					tfh: "",
-					zdtyxh: "",
-					zdtybm: "",
-					zl: "",
-					shm: "必特思维"
-                },
+				zdxj: {},
+     //            zdxj: {
+     //                ywbh: "",
+					// zdxh: "",
+     //                zddjdydm: "",
+     //                zddm: "",
+     //                zdtzm: "",
+     //                qhxh: "",
+     //                ljx: "咸宁中路",
+     //                dz: "鲜明",
+     //                xz: "旗帜",
+     //                nz: "内转",
+					// bz: "备注",
+     //                mjdw: "",
+     //                zdmj: 1990.89,
+     //                tdyt: "商业",
+					// tddj: "二级",
+					// jzzmj: 9999,
+					// rjl: "",
+					// jzmd: "",
+					// jzxg: "",
+					// ysdm: "",
+					// tfh: "",
+					// zdtyxh: "",
+					// zdtybm: "",
+					// zl: "",
+					// shm: "必特思维"
+     //            },
                 //form 选择列表
                 qhxhItems: ['高新区','碑林区'],
                 mjdwItems: ['平方米(㎡)'],
@@ -325,8 +326,12 @@
             }
 
         },
+		computed: {
+			// this.zdxj = this.$store.state.CTTYw.zdhb.target
+		},
         created() {
-            
+            //进入页面时发送请求
+            this.zdxj = this.$store.state.CTTYw.zdhb.target
         },
         methods: {
             returnPage() {

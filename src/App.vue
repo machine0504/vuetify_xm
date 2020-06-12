@@ -44,21 +44,9 @@
     <v-content>
       <router-view></router-view>
     </v-content>
-    <!-- <v-footer fixed>
-      <v-row justify="center" align="center">
-          <v-img src="@/assets/applogo1.gif" max-width="120" max-height="30"></v-img>
-      </v-row>
-    </v-footer>-->
   </v-app>
   <v-app v-else>
     <router-view></router-view>
-    <!-- <v-footer fixed color="#64B5F6" v-if="path != '/'">
-      <v-row justify="center" align="center">
-        <v-col cols="12" sm="6">
-          <v-img src="@/assets/applogo1.gif" max-height="30"></v-img>
-        </v-col>
-      </v-row>
-    </v-footer> -->
   </v-app>
 </template>
 <script>
