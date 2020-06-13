@@ -35,7 +35,7 @@
                 this.$router.go(-1)
             },
             goHome(){
-                this.$router.replace('/')
+                this.$router.replace('/ctt')
             }
         }
 

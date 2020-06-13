@@ -10,6 +10,10 @@ export const sqgr_add = (data) => http.post('/businesszy/gr/save', data);
 
 //单位个人模块用到的，所有数据字典的数据源：
 export const dwgr_selectList = {
+	//拷贝数据
+	temp:[{id:"xxx",name:"xxx"},{id:"xxx",name:"xxx"}],
+	//民族
+	mz:[{id:"汉族",name:"汉族"},{id:"彝族",name:"彝族"},{id:"壮族",name:"壮族"}],
 	//单位类别
 	dwlb: [{
 		id: "出让方",
@@ -51,12 +55,6 @@ export const dwgr_selectList = {
 	grzjlb: [{
 		id: "居民身份证",
 		name: "居民身份证"
-	}, {
-		id: "港澳台身份证",
-		name: "港澳台身份证"
-	}, {
-		id: "军官证（士兵证）",
-		name: "军官证（士兵证）"
 	}],
 	//所属行业
 	sshy: [{

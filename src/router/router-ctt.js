@@ -9,7 +9,7 @@ export default [
                 path: '/',
                 name: 'ctt-register',
                 component: () => import('../pages/ctt/home'),
-                meta:{ title: 'Home',cttBar: true}
+                meta:{ title: '云TT',cttBar: true}
             },
             {
                 path: 'register', //访问地址 /ctt/register

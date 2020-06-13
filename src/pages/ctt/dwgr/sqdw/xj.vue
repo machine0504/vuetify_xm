@@ -39,6 +39,12 @@
 							<v-text-field v-model="obj.lx.yddhhm" maxlength="11" :counter="11" label="移动电话" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="obj.lx.qqh" maxlength="20" :counter="20" label="QQ号" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="obj.lx.wxh" maxlength="50" :counter="50" label="微信号" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="obj.lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
