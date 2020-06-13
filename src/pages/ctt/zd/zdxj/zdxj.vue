@@ -1,17 +1,13 @@
 <template>
     <v-container id="wrap" fluid>
         <v-container id="head">
-            <!-- <v-row justify="space-between" align="center" v-if="isShowBar">
-                <v-icon dark large @click="returnPage">mdi-chevron-left</v-icon>
-                <span style="color:#ffffff;margin-right:20px;font-size:18px">注册</span>
-            </v-row> -->
         </v-container>
         <v-form
                 ref="form"
                 v-model="valid"
         >
             <v-container id="content">
-                <v-row>
+                <v-row dense>
 					<v-col cols="12" sm="3">
 						<v-text-field
 							outlined
@@ -20,6 +16,7 @@
 							color="#9575cd"
 							v-model="zdxj.ywbh"
 							disabled
+							dense
 						></v-text-field>
 					</v-col>
                     <v-col cols="12" sm="3">
@@ -30,6 +27,7 @@
 							color="#9575cd"
                             v-model="zdxj.zdxh"
 							disabled
+							dense
 						></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3">
@@ -40,6 +38,7 @@
 							color="#9575cd"
 							v-model="zdxj.zddjdydm"
 							disabled
+							dense
                         ></v-text-field>
                     </v-col>
 
@@ -51,6 +50,7 @@
 							color="#9575cd"
 							v-model="zdxj.zddm"
 							disabled
+							dense
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3">
@@ -61,6 +61,7 @@
 							color="#9575cd"
 							v-model="zdxj.zdtzm"
 							disabled
+							dense
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3">
@@ -72,6 +73,7 @@
 							:items="qhxhItems"
 							:rules="validateRules.NOEmpty"
 							v-model="zdxj.qhxh"
+							dense
 						></v-autocomplete>
                     </v-col>
                     
@@ -83,6 +85,7 @@
 							color="#9575cd"
 							:rules="validateRules.NOEmpty"
 							v-model="zdxj.ljx"
+							dense
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3">
@@ -93,6 +96,7 @@
 							color="#9575cd"
 							v-model="zdxj.dz"
 							:rules="validateRules.NOEmpty"
+							dense
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3">
@@ -103,6 +107,7 @@
 							color="#9575cd"
 							v-model="zdxj.xz"
 							:rules="validateRules.NOEmpty"
+							dense
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3">
@@ -113,6 +118,7 @@
 							color="#9575cd"
 							v-model="zdxj.nz"
 							:rules="validateRules.NOEmpty"
+							dense
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="3" style="display:flex">
@@ -123,6 +129,7 @@
 							color="#9575cd"
 							v-model="zdxj.bz"
 							:rules="validateRules.NOEmpty"
+							dense
                         ></v-text-field>
                     </v-col>
 					<v-col cols="12" sm="3">
@@ -133,6 +140,8 @@
 							color="#9575cd"
 							:items="mjdwItems"
 							v-model="zdxj.mjdw"
+							:rules="validateRules.NOEmpty"
+							dense
 						></v-autocomplete>
 					</v-col>
                     <v-col cols="12" sm="3">
@@ -143,6 +152,7 @@
 							color="#9575cd"
 							v-model="zdxj.zdmj"
 							:rules="validateRules.NUMRules"
+							dense
                         ></v-text-field>
                     </v-col>
 					<v-col cols="12" sm="3">
@@ -154,6 +164,7 @@
 							:items="tdytItems"
 							v-model="zdxj.tdyt"
 							:rules="validateRules.NOEmpty"
+							dense
 						></v-autocomplete>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -165,6 +176,7 @@
 							:items="tddjItems"
 							v-model="zdxj.tddj"
 							:rules="validateRules.NOEmpty"
+							dense
 						></v-autocomplete>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -175,6 +187,7 @@
 							color="#9575cd"
 							v-model="zdxj.jzzmj"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -185,6 +198,7 @@
 							color="#9575cd"
 							v-model="zdxj.rjl"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -195,6 +209,7 @@
 							color="#9575cd"
 							v-model="zdxj.jzmd"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -205,6 +220,7 @@
 							color="#9575cd"
 							v-model="zdxj.jzxg"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -215,6 +231,7 @@
 							color="#9575cd"
 							v-model="zdxj.ysdm"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -225,6 +242,7 @@
 							color="#9575cd"
 							v-model="zdxj.tfh"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -235,6 +253,7 @@
 							color="#9575cd"
 							v-model="zdxj.zdtyxh"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
@@ -245,6 +264,7 @@
 							color="#9575cd"
 							v-model="zdxj.zdtybm"
 							:rules="validateRules.NUMRules"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="6">
@@ -254,7 +274,8 @@
 							label="坐落"
 							color="#9575cd"
 							v-model="zdxj.zl"
-							disabled
+							:rules="validateRules.NOEmpty"
+							dense
 					    ></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="6">
@@ -264,6 +285,7 @@
 							label="说明"
 							color="#9575cd"
 							v-model="zdxj.shm"
+							dense
 					    ></v-text-field>
 					</v-col>
                 </v-row>
@@ -279,9 +301,8 @@
 </template>
 <script>
     // import {isSystem} from "../../../../common/system";
-    // import {NOEmpty, IDRules, nameRules, mobileRules, pasRules, validateCodeRules} from '../../../../common/validate-rules'
-	import {NOEmpty, NUMRules, LWXSRules} from '../../../../common/validate-rules-zd'
-    // import {register} from '../../../../apis/login-register'
+    import {NOEmpty, NUMRules} from '../../../../common/validate-rules'
+	import { zdSave } from '../../../../apis/zd'
 
     export default {
         data() {
@@ -289,35 +310,46 @@
                 //form表单校验结果
                 valid: true,
                 //form 输入项
-                zdxj: {
-                    ywbh: "",
-					zdxh: "",
-                    zddjdydm: "",
-                    zddm: "",
-                    zdtzm: "",
-                    qhxh: "",
-                    ljx: "咸宁中路",
-                    dz: "鲜明",
-                    xz: "旗帜",
-                    nz: "内转",
-					bz: "备注",
-                    mjdw: "",
-                    zdmj: 1990.89,
-                    tdyt: "商业",
-					tddj: "二级",
-					jzzmj: 9999,
-					rjl: "",
-					jzmd: "",
-					jzxg: "",
-					ysdm: "",
-					tfh: "",
-					zdtyxh: "",
-					zdtybm: "",
-					zl: "",
-					shm: "必特思维"
-                },
+				zdxj:{},
+     //            zdxj: {
+     //                ywbh: "",
+					// zdxh: "",
+     //                zddjdydm: "",
+     //                zddm: "",
+     //                zdtzm: "",
+     //                qhxh: "",
+     //                ljx: "咸宁中路",
+     //                dz: "鲜明",
+     //                xz: "旗帜",
+     //                nz: "内转",
+					// bz: "备注",
+     //                mjdw: "",
+     //                zdmj: 1990.89,
+     //                tdyt: "商业",
+					// tddj: "二级",
+					// jzzmj: 9999,
+					// rjl: "",
+					// jzmd: "",
+					// jzxg: "",
+					// ysdm: "",
+					// tfh: "",
+					// zdtyxh: "",
+					// zdtybm: "",
+					// zl: "",
+					// shm: "必特思维"
+     //            },
                 //form 选择列表
-                qhxhItems: ['高新区','碑林区'],
+                // qhxhItems: ['高新区','碑林区'],
+				qhxhItems: [
+					{
+					  text: '高新区',
+					  value: 1111
+					},
+					{
+					  text: '碑林区',
+					  value: 2222
+					}
+				],
                 mjdwItems: ['平方米(㎡)'],
 				tdytItems: ['住宅','商业'],
 				tddjItems: ['一级','二级'],
@@ -328,8 +360,7 @@
                 //校验规则
                 validateRules: {
                     NOEmpty,
-					NUMRules,
-					LWXSRules
+					NUMRules
                 },
             }
 
@@ -350,16 +381,15 @@
                 this.$refs.form.validate()
                 if (this.valid) {
 					console.log(this.zdxj);
-                    // register(this.zdxj).then(resp => {
-                    //     //登录成功后 操作 resp.data 时后台json
-                    //     this.$message.success(resp.data.msg)
-                    //     //跳转至登录页面
-                    //     this.$router.replace('/login')
-
-
-                    // }).catch((err) => {
-                    //     this.$message.error(err)
-                    // })
+                    zdSave({"ywxh": 1311,
+					"zd":this.zdxj,
+					// "token":"yFQA8VoYjjymk9RPkyMyY8iaY7ENzA5kdHwqY4pegpF7SGum_gziDFy8C7XQ93g6",
+					}).then(resp => {
+						console.log("打印返回参数:"+resp)
+						this.zdxj.ywbh=resp
+                    }).catch((err) => {
+                        this.$message.error(err)
+                    })
                 } else {
                     this.$message.error('输入校验不合格!')
                 }
@@ -371,7 +401,7 @@
 </script>
 <style scoped>
    #wrap {
-        background: linear-gradient(to top, #9575cd 10%, #64b5f6 100%);
+		background: linear-gradient(to top, #a4b3f6 10%, #64b5f6 100%);
         height: 100%;
     }
 
