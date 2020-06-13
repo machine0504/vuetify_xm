@@ -1,7 +1,6 @@
 <template>
   <v-container fluid>
-    <my-loading v-if="loadShow"></my-loading>
-    <v-container v-else>
+    <v-container>
       <v-row>
         <v-col cols="12">
           <v-alert type="info" elevation="12">修改手机号，需要进行身份验证，请选择以下其中一种验证方式</v-alert>
@@ -42,16 +41,8 @@
 export default {
   data() {
     return {
-      loadShow: true
     };
   },
-  created() {
-    //2s以后消失loading
-    let timer = setTimeout(() => {
-      this.loadShow = false;
-      clearTimeout(timer);
-    }, 2000);
-  }
 };
 </script>
 <style scoped>

@@ -71,13 +71,7 @@
                   ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" style="display:flex">
-                  <v-text-field
-                    v-model="dwmc"
-                    label="绑定单位"
-                    disabled
-                    dense
-                    prepend-icon="mdi-bank"
-                  ></v-text-field>
+                  <v-text-field v-model="dwmc" label="绑定单位" disabled dense prepend-icon="mdi-bank"></v-text-field>
                   <v-btn depressed color="#673AB7" dark ripple @click="nobind">解除绑定</v-btn>
                 </v-col>
               </v-row>
@@ -102,14 +96,17 @@ export default {
       dwmc: ""
     };
   },
-  methods:{
-      nobind(){
-          this.$http.get('/v1/user/account/unBindOrg').then(res=>{
-              console.log(res)
-          }).catch(err=>{
-              console.log(err)
-          })
-      }
+  methods: {
+    nobind() {
+      this.$http
+        .get("/v1/user/account/unbindOrg")
+        .then(res => {
+          this.dwmc = "暂无绑定";
+        })
+        .catch(err => {
+          console.log(err);
+        });
+    }
   },
   created() {
     this.$http.get("/v1/user/getSession").then(res => {
@@ -120,7 +117,9 @@ export default {
       this.lxdh = res.userinfo.lxdh;
       this.zjlb = res.userinfo.zjlb;
       this.zjhm = res.userinfo.zjhm;
-      this.dwmc=res.dwinfo.dwqch
+      if (res.dwinfo) {
+        this.dwmc = res.dwinfo.dwqch;
+      }
     });
   }
 };

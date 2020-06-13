@@ -1,5 +1,5 @@
 import Loading from './Loading'
-
+// import Loading from '../nloading/loading'
 export default {
     install(Vue) {
         let ComponentObj = Vue.extend(Loading)

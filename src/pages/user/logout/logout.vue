@@ -1,9 +1,7 @@
 <template>
   <v-container>
-    <my-loading v-if="loadShow"></my-loading>
-    <v-container v-else>
+    <v-container>
       <v-btn @click="deleteLogInfo">清空数据</v-btn>
-      <v-btn @click="alert">提示语句</v-btn>
     </v-container>
   </v-container>
 </template>
@@ -12,7 +10,7 @@
 export default {
   data() {
     return {
-      loadShow: true
+
     };
   },
   methods: {
@@ -39,15 +37,6 @@ export default {
         }
       ]);
     },
-    alert() {
-      this.$alert("注册成功");
-    }
   },
-  created() {
-    let timer = setTimeout(() => {
-      this.loadShow = false;
-      clearTimeout(timer);
-    }, 2000);
-  }
 };
 </script>

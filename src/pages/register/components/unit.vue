@@ -186,7 +186,9 @@ export default {
             console.log(res);
             this.items = [];
             for (let i in res) {
-              this.items.push(`${res[i].dwqch}  序号:${res[i].dwxh}  证件号:${res[i].zjhm}`);
+              this.items.push(
+                `${res[i].dwqch}  序号:${res[i].dwxh}  证件号:${res[i].zjhm}`
+              );
             }
             this.loading = true;
           });
@@ -194,9 +196,11 @@ export default {
       }, 2000);
     },
     goPage() {
-      this.dwxh=this.model.replace(/\s+/g, "")
-      this.dwxh=this.dwxh.match(/序号:(\S*?)证件/)[1]
-      console.log(this.dwxh)
+      if (this.model !== null) {
+        this.dwxh = this.model.replace(/\s+/g, "");
+        this.dwxh = this.dwxh.match(/序号:(\S*?)证件/)[1];
+        console.log(this.dwxh);
+      }
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
         this.$http
