@@ -1,7 +1,6 @@
 <template>
   <v-container id="content" fluid>
-    <my-loading v-if="loadShow"></my-loading>
-    <v-container v-else>
+    <v-container>
       <v-form ref="form" lazy-validation v-model="valid">
         <v-row>
           <v-col cols="12" sm="6">
@@ -42,7 +41,6 @@
 export default {
   data() {
     return {
-      loadShow: true, //延迟加载,
       valid: true,
       oldpas: "",
       newpas: "",
@@ -56,13 +54,6 @@ export default {
         v => (v && v.length <= 12 && v.length >= 6) || "密码长度不小于6位"
       ]
     };
-  },
-  created() {
-    //2s以后消失loading
-    let timer = setTimeout(() => {
-      this.loadShow = false;
-      clearTimeout(timer);
-    }, 2000);
   },
   methods: {
     //修改密码

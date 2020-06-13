@@ -1,7 +1,6 @@
 <template>
   <v-container id="content" fluid>
-    <my-loading v-if="loadshow"></my-loading>
-    <v-container v-else>
+    <v-container>
     <v-row class="applogo1" justify="center">
       <v-img src="@/assets/applogo1.gif"></v-img>
     </v-row>
@@ -84,7 +83,6 @@ export default {
       dialog: false,
       valid: true,
       username: "",
-      loadshow:true,
       pasShow:false,    
         usernameRules: [
         v => !!v || "账号不能为空",
@@ -94,12 +92,6 @@ export default {
         v => !!v || "密码不能为空",
       ]
     };
-  },
-  created(){
-    let timer=setTimeout(()=>{
-      this.loadshow=false
-      clearTimeout(timer)
-    },2000)
   },
   methods: {
     testapi() {

@@ -1,7 +1,6 @@
 <template>
   <v-container id="wrap" fluid>
-    <my-loading v-if="loadShow"></my-loading>
-    <v-container v-else>
+    <v-container>
       <v-container id="head">
         <v-row justify="end" align="center" v-if="isShowBar">
           <v-switch
@@ -31,7 +30,6 @@ export default {
     return {
       isShowBar: true,
       swtich: true,
-      loadShow: true,
       switch1: true,
       label: "个人注册"
     };
@@ -39,13 +37,6 @@ export default {
   components: {
     "my-unit": Unit,
     "my-people": People
-  },
-  created() {
-    let timer = setTimeout(() => {
-      this.loadShow = false;
-      clearTimeout(timer);
-    }, 2000);
-    // this.isShowBar = this.$system();
   },
   methods: {
     returnPage() {
