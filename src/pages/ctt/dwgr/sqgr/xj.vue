@@ -22,8 +22,12 @@
 							 :items="selectList.grzjlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="证件号码" v-model="gr.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" :counter="50"
-							 clearable outlined dense></v-text-field>
+							<!-- 居民身份证校验 -->
+							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
+							 persistent-hint :rules="validateRules.IDRules" :counter="18" clearable outlined dense></v-text-field>
+							<!-- 其他只有非空校验 -->
+							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
+							 :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
 							<v-select v-model="gr.s" item-text="name" item-value="id" :items="selectList.s" label="户籍-省" clearable outlined
@@ -74,8 +78,8 @@
 							<v-text-field label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="联系地址-详细地址" v-model="lx.xxdz" maxlength="100" :counter="100" hint="请输入小区+楼号+房号" clearable outlined
-							 dense></v-text-field>
+							<v-text-field label="联系地址-详细地址" v-model="lx.xxdz" maxlength="100" :counter="100" hint="请输入小区+楼号+房号" clearable
+							 outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
@@ -133,12 +137,12 @@
 				grlb: "法定代表人",
 				grqch: null,
 				zjlb: "居民身份证",
-				zjhm: null,
+				zjhm: "",
 				hj: null,
 				sshy: "房地产",
 				fzjg: null,
 				gj: "中国",
-				mz:"汉族"
+				mz: "汉族"
 			},
 			lx: {
 				gddhhm: "",
@@ -167,10 +171,14 @@
 			search(val) {
 				//当前变化值与双向绑定的值，不一致而且查询到结果
 				val && val !== this.gr.dwxh && this.selectUnit(val);
-			}
+			},
 		},
 		methods: {
-
+			toUper() {
+				if(this.gr.zjhm){
+					this.gr.zjhm = this.gr.zjhm.toUpperCase();
+				}
+			},
 			selectUnit(v) {
 				console.log(v);
 				if (this.timer) {
@@ -199,7 +207,9 @@
 				//校验
 				this.$refs.form.validate();
 				if (this.valid) {
-					this.gr.lx = [this.lx]
+					//数据处理封装
+					this.gr.lx = [this.lx];
+
 					const postData = {
 						ywxh: "1121",
 						ywbh: null,
