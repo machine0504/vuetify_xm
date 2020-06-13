@@ -26,6 +26,7 @@
 							label="宗地序号"
 							color="#9575cd"
                             v-model="zhxj.zdxh"
+							:rules="validateRules.NUMRules"
 							dense
 						></v-text-field>
                     </v-col>
@@ -58,6 +59,7 @@
 							label="幢登记单元代码"
 							color="#9575cd"
 							v-model="zhxj.zhdjdydm"
+							:rules="validateRules.NUMRules"
 							dense
                         ></v-text-field>
                     </v-col>
@@ -174,15 +176,29 @@
 						></v-text-field>
 					</v-col>
 					<v-col cols="12" sm="3">
-					    <v-text-field
-							outlined
-							dark
-							label="竣工日期"
+					  <v-menu
+					    v-model="menu2"
+					    :close-on-content-click="false"
+					    :nudge-right="40"
+					    transition="scale-transition"
+					    offset-y
+					    min-width="290px"
+					  >
+					    <template v-slot:activator="{ on, attrs }">
+					      <v-text-field
+						    outlined
+						    dark
+					        label="竣工日期"
 							color="#9575cd"
-							v-model="zhxj.jgrq"
-							:rules="validateRules.NOEmpty"
+					        v-model="zhxj.jgrq"
+					        readonly
+					        v-bind="attrs"
+					        v-on="on"
 							dense
-					    ></v-text-field>
+					      ></v-text-field>
+					    </template>
+					    <v-date-picker v-model="zhxj.jgrq" @input="menu2 = false"></v-date-picker>
+					  </v-menu>
 					</v-col>
 					<v-col cols="12" sm="3">
 						<v-autocomplete
@@ -324,6 +340,7 @@
     export default {
         data() {
             return {
+				menu2: false,
                 //form表单校验结果
                 valid: true,
                 //form 输入项
