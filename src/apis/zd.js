@@ -2,6 +2,11 @@
 //http://52.81.9.94:19081/cd-dev/ii/ii/blob/dev-20200603/doc/II%E7%B3%BB%E7%BB%9F%E7%99%BB%E5%BD%95%E6%B3%A8%E5%86%8C%E7%9B%B8%E5%85%B3%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3-TAN.md
 import http from '../common/http'
 
+
+//宗地新建保存
+export const zdSave = (data) => http.post('/businesszy/zd/save',data)
+
+//宗地合并list数据源
 export const zdList = (data) => [
 	{
 		"ywbh": "202006110001",
