@@ -58,7 +58,13 @@ export default [
 				name: 'ctt-zhxj-xj',
 				component: () => import('../pages/ctt/zh/zhxj/xj'),
 				meta:{ title: '幢新建',cttBar: true}
-			}
+			},
+			{
+				path: 'huxj',
+				name: 'ctt-huxj',
+				component: () => import('../pages/ctt/hu/huxj/huxj'),
+				meta:{ title: '户新建',cttBar: true}
+			},
         ]
     }
 ]
