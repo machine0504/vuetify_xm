@@ -53,6 +53,18 @@ export default [
 				component: () => import('../pages/ctt/dwgr/sqgr/xj'),
 				meta:{ title: '申请个人新建',cttBar: true}
 			},
+			{
+				path: 'sqdw',
+				name: 'ctt-sqdw',
+				component: () => import('../pages/ctt/dwgr/sqdw/sqdw'),
+				meta:{ title: '申请单位',cttBar: true}
+			},
+			{
+				path: 'sqdw/detail',
+				name: 'ctt-sqdw',
+				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
+				meta:{ title: '申请单位详情',cttBar: true}
+			},
         ]
     }
 ]

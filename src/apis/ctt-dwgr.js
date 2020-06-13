@@ -8,6 +8,12 @@ export const sqdw_add = (data) => http.post('/businesszy/dw/save', data);
 //申请个人新建
 export const sqgr_add = (data) => http.post('/businesszy/gr/save', data);
 
+//申请单位列表查询
+export const sqdw_doRefresh = (data) => http.post('/businesszy/dw/doRefresh', data);
+
+//申请单位详细查询
+export const sqdw_getDetail = (data) => http.post('/businesszy/dw/getDetail', data);
+
 //单位个人模块用到的，所有数据字典的数据源：
 export const dwgr_selectList = {
 	//拷贝数据

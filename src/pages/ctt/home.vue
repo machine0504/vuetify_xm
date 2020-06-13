@@ -28,6 +28,11 @@
 						show: true,
 						path: "/ctt/sqgrxj"
 					},
+					{
+						name: '申请单位',
+						show: true,
+						path: "/ctt/sqdw"
+					}
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14'
