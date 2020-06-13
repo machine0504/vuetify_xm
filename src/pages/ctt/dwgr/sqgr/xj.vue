@@ -5,38 +5,26 @@
 				<v-container>
 					<v-row>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-autocomplete hint="请输入父级单位名称" v-model="fjdwxh" :prefix="state.dwxh" :items="state" :loading="isLoading"
-							 :search-input.sync="search" hide-no-data hide-selected item-text="dwqch" item-value="dwxh" placeholder="请输入父级单位"
+							<v-autocomplete hint="请输入所属单位名称" v-model="gr.dwxh" :prefix="state.dwxh" :items="state" :loading="isLoading"
+							 :search-input.sync="search" hide-no-data hide-selected item-text="dwqch" item-value="dwxh" placeholder="请输入所属单位名称"
 							 outlined dense flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="个人类别" v-model="obj.dw.dwlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
-							 :items="select_dwlb" clearable outlined dense></v-select>
+							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
+							 :items="selectList.grlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="个人全称" v-model="obj.dw.dwqch" :validate-on-blur="valid_dwqch()" prefix="" suffix="" hint="必填"
-							 persistent-hint :rules="validateRules.NOEmpty" maxlength="50" :counter="50" autofocus="" clearable outlined
-							 dense></v-text-field>
+							<v-text-field label="个人全称" v-model="gr.grqch" prefix="" suffix="" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+							 maxlength="50" :counter="50" autofocus="" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="证件类别" v-model="obj.dw.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
-							 :items="select_orgzjlb" clearable outlined dense></v-select>
+							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
+							 :items="selectList.grzjlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="证件号码" v-model="obj.dw.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
-							 :counter="50" clearable outlined dense></v-text-field>
+							<v-text-field label="证件号码" v-model="gr.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" :counter="50"
+							 clearable outlined dense></v-text-field>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="所属行业" v-model="obj.dw.sshy" item-text="name" item-value="id" :items="select_sshy" clearable
-							 outlined dense></v-select>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="obj.dw.fzjg" maxlength="50" :counter="50" label="发证机关" clearable outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="obj.lx.yddhhm" maxlength="11" :counter="11" label="联系电话" clearable outlined dense></v-text-field>
-						</v-col>
-						
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">新增</v-btn>
 						</v-col>
@@ -57,152 +45,48 @@
 		validateCodeRules,
 		emailRule
 	} from '../../../../common/validate-rules';
-
+	import {
+		dwgr_selectList,
+		sqgr_add
+	} from '../../../../apis/ctt-dwgr.js'
 	export default {
 
 		data: () => ({
+			//成功标记，控制按钮等不再可以点击
 			is_success: false,
-			fjdwxh: null,
+			//自动补全的功能区
 			state: [],
 			isLoading: false,
 			search: null,
 			timer: "",
-			select_s: [{
-				fid: null,
-				id: 1,
-				name: "北京市"
-			}, {
-				fid: null,
-				id: 2,
-				name: "天津市"
-			}],
-			select_sh: [{
-					fid: 1,
-					id: 11,
-					name: "东城区"
-				}, {
-					fid: 1,
-					id: 12,
-					name: "新城区"
-				},
-				{
-					fid: 2,
-					id: 21,
-					name: "和平区"
-				}, {
-					fid: 2,
-					id: 22,
-					name: "新港区"
-				}
-			],
-			select_qx: [{
-					fid: 1,
-					id: 11,
-					name: "东城区"
-				}, {
-					fid: 1,
-					id: 12,
-					name: "西城区"
-				},
-				{
-					fid: 2,
-					id: 21,
-					name: "和平区"
-				}, {
-					fid: 2,
-					id: 22,
-					name: "新港区"
-				}
-			],
+			//集中引进数据字典
+			selectList: dwgr_selectList,
 			//form表单校验结果
 			valid: true,
-			select_dwlb: [{
-				id: "出让方",
-				name: "出让方"
-			}, {
-				id: "受让方",
-				name: "受让方"
-			}, {
-				id: "抵押方",
-				name: "抵押方"
-			}, {
-				id: "抵押权方",
-				name: "抵押权方"
-			}, {
-				id: "出租方",
-				name: "出租方"
-			}, {
-				id: "承租方",
-				name: "承租方"
-			}, {
-				id: "被限制方",
-				name: "被限制方"
-			}, {
-				id: "限制方",
-				name: "限制方"
-			}],
-			select_sshy: [{
-				id: "房地产",
-				name: "房地产"
-			}, {
-				id: "交邮",
-				name: "交邮"
-			}, {
-				id: "金融",
-				name: "金融"
-			}, {
-				id: "服务",
-				name: "服务"
-			}],
-			select_xx: [{
-				id: 1,
-				name: "选项1"
-			}, {
-				id: 2,
-				name: "选项2"
-			}],
 			//form 输入项
-			obj: {
-				dw: {
-					dwxh: null,
-					fjdwxh: null,
-					xzqhxh: null,
-					dwlb: "出让方",
-					dwqch: null,
-					zjlb: "统一社会信用代码证",
-					zjhm: null,
-					sshy: "房地产",
-					fzjg: null,
-				},
-				lx: {
-					gddhhm: "",
-					yddhhm: "",
-					qqh: "",
-					wxh: "",
-					yox: "",
-					gj: "中国",
-					s: "",
-					sh: "",
-					qx: "",
-					jdb: "",
-					xxdz: "",
-					yzbm: "",
-				}
+			gr: {
+				dwxh: null,
+				grlb: "法定代表人",
+				grqch: null,
+				zjlb: "居民身份证",
+				zjhm: null,
+				sshy: "房地产",
+				fzjg: null,
 			},
-			//下拉框
-			select_orgzjlb: [{
-				id: "统一社会信用代码证",
-				name: "统一社会信用代码证"
-			}, {
-				id: "营业执照",
-				name: "营业执照"
-			}, {
-				id: "组织机构代码",
-				name: "组织机构代码"
-			}],
-
-
-
+			lx: {
+				gddhhm: "",
+				yddhhm: "",
+				qqh: "",
+				wxh: "",
+				yox: "",
+				gj: "中国",
+				s: "",
+				sh: "",
+				qx: "",
+				jdb: "",
+				xxdz: "",
+				yzbm: "",
+			},
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -215,27 +99,17 @@
 		}),
 		created() {
 			// 通过接口获取
-			// this.$http.post("/businesszy/getAllGridData?_code=2017090103", null).then(resp => {
-			// 	console.log(this._selectList);
-			// }).catch((err) => {});
 		},
 		computed: {
 
 		},
-
 		watch: {
+			//自动补全检测值
 			search(val) {
 				val && val !== this.model && this.selectUnit(val);
 			}
 		},
 		methods: {
-			valid_dwqch() {
-				console.log("获取焦点，动态输入时，实时验证单位名称");
-			},
-
-			valid_s() {
-
-			},
 
 			selectUnit(v) {
 				console.log(v);
@@ -260,19 +134,16 @@
 				}, 2000);
 			},
 			save() {
-				console.log(this.$route.query);
+				console.log("保存");
 				//校验
-				this.$refs.form.validate()
+				this.$refs.form.validate();
 				if (this.valid) {
 					const postData = {
 						ywxh: "1111",
-						lx: [this.obj.lx],
-						dw: [this.obj.dw]
+						lx: [this.lx],
+						gr: [this.gr]
 					}
-					this.obj.dw.fjdwxh = this.fjdwxh;
-					console.log("父单位序号", this.obj.dw.fjdwxh)
-					console.log("打印data", this.obj.dw, this.obj.lx);
-					this.$http.post("/businesszy/gr/save", postData).then(resp => {
+					sqgr_add(postData).then(resp => {
 						this.is_success = true;
 						this.$message.success("操作成功");
 					}).catch((err) => {

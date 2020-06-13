@@ -1,0 +1,124 @@
+// CTT的单位、个人相关模块JS
+
+import http from '../common/http'
+
+//申请个人新建
+export const sqgr_add = (data) => http.post('/businesszy/gr/save', data);
+
+//单位个人模块用到的，所有数据字典的数据源：
+export const dwgr_selectList = {
+	//个人证件类别
+	grzjlb: [{
+		id: "居民身份证",
+		name: "居民身份证"
+	}, {
+		id: "港澳台身份证",
+		name: "港澳台身份证"
+	}, {
+		id: "军官证（士兵证）",
+		name: "军官证（士兵证）"
+	}],
+	//所属行业
+	sshy: [{
+		id: "房地产",
+		name: "房地产"
+	}, {
+		id: "交邮",
+		name: "交邮"
+	}, {
+		id: "金融",
+		name: "金融"
+	}, {
+		id: "服务",
+		name: "服务"
+	}],
+	//个人类别
+	grlb: [{
+		id: "法定代表人",
+		name: "法定代表人"
+	}, {
+		id: "股东",
+		name: "股东"
+	}, {
+		id: "总负责人",
+		name: "总负责人"
+	}, {
+		id: "财务负责人",
+		name: "财务负责人"
+	}, {
+		id: "出让方",
+		name: "出让方"
+	}, {
+		id: "受让方",
+		name: "受让方"
+	}, {
+		id: "抵押方",
+		name: "抵押方"
+	}, {
+		id: "抵押权方",
+		name: "抵押权方"
+	}, {
+		id: "出租方",
+		name: "出租方"
+	}, {
+		id: "承租方",
+		name: "承租方"
+	}, {
+		id: "被限制方",
+		name: "被限制方"
+	}, {
+		id: "限制方",
+		name: "限制方"
+	}],
+	//省
+	s: [{
+		fid: null,
+		id: 1,
+		name: "北京市"
+	}, {
+		fid: null,
+		id: 2,
+		name: "天津市"
+	}],
+	//市
+	sh: [{
+			fid: 1,
+			id: 11,
+			name: "东城区"
+		},
+		{
+			fid: 1,
+			id: 12,
+			name: "新城区"
+		},
+		{
+			fid: 2,
+			id: 21,
+			name: "和平区"
+		}, {
+			fid: 2,
+			id: 22,
+			name: "新港区"
+		}
+	],
+	//区
+	qx: [{
+			fid: 1,
+			id: 11,
+			name: "东城区"
+		}, {
+			fid: 1,
+			id: 12,
+			name: "西城区"
+		},
+		{
+			fid: 2,
+			id: 21,
+			name: "和平区"
+		}, {
+			fid: 2,
+			id: 22,
+			name: "新港区"
+		}
+	]
+};
