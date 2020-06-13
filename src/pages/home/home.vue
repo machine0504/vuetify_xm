@@ -50,7 +50,8 @@
                 <v-row>
                     <v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
                         <v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
-                            <v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+							<v-icon v-if="item.name == '云TT'" @click="goCTT()" color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+							<v-icon v-else color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
                         </v-card>
                         <span>{{item.name}}</span>
                     </v-col>
@@ -198,7 +199,7 @@ export default {
             ],
             typeArray:[
                 {
-                    name:'现房买卖并抵押',
+                    name:'云TT',
                     show: true,
                 },
                 {
@@ -320,6 +321,9 @@ export default {
         },
 		csFn(){
 			this.$router.push('entry')
+		},
+		goCTT(){
+			this.$router.push('ctt')
 		}
     }
 }
