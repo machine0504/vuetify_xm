@@ -1,6 +1,6 @@
 <template>
 	<div @touchmove.prevent>
-		<v-overlay :value="active" class="bit-loading" absolute><v-progress-circular indeterminate size="50"></v-progress-circular></v-overlay>
+		<v-overlay :value="active" class="bit-loading" fixed><v-progress-circular indeterminate size="50"></v-progress-circular></v-overlay>
 	</div>
 </template>
 

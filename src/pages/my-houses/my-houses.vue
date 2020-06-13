@@ -29,7 +29,7 @@
 							></v-textarea>
 						</v-card-text>
 						<v-card-actions style="justify-content: flex-end;">
-							<v-btn color="primary" large dark to="my-houses" @click="cs">
+							<v-btn color="primary" large dark to="seller">
 								出售此房
 							</v-btn>
 						</v-card-actions>
@@ -61,7 +61,7 @@
 							></v-textarea>
 						</v-card-text>
 						<v-card-actions style="justify-content: flex-end;">
-							<v-btn color="primary" large dark to="my-houses">
+							<v-btn color="primary" large dark @click="cs">
 								出售此房
 							</v-btn>
 						</v-card-actions>
@@ -72,7 +72,6 @@
 	</div>
 </template>
 <script>
-	import {register} from '../../apis/login-register'
 export default {
 	name: 'my-houses',
 	components: {},
@@ -84,7 +83,7 @@ export default {
 	mounted() {},
 	methods: {
 		cs(){
-			this.$message.show()
+			this.$loading.show()
 		}
 	}
 };

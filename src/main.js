@@ -16,7 +16,6 @@ Vue.prototype.$system=isSystem
 //引入confirm组件
 import confirm from './components/confirm/index'
 Vue.use(confirm)
-
 //引入message组件
 import Message from './components/Message'
 Vue.use(Message)
