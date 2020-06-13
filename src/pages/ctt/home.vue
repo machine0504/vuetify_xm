@@ -1,11 +1,53 @@
 <template>
-    <div>home</div>
+	<v-container>
+		<v-row>
+			<v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
+				<router-link :to="item.path">
+					<v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
+						<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+					</v-card>
+				</router-link>
+				<span>{{item.name}}</span>
+			</v-col>
+		</v-row>
+	</v-container>
 </template>
 
 <script>
-    export default {
-        name: "home"
-    }
+	export default {
+		name: "home",
+		data() {
+			return {
+				typeArray: [{
+						name: '申请单位新建',
+						show: true,
+						path: "/ctt/sqdwxj"
+					},
+					{
+						name: '申请个人新建',
+						show: true,
+						path: "/ctt/sqgrxj"
+					},
+				],
+				cardColors: [
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14'
+				],
+				iconNames: [
+					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well',
+					'mdi-wardrobe-outline'
+				],
+				initeTypeArray: [],
+			}
+		},
+
+		created() {
+			for (let i = 0; this.typeArray.length > i; i++) {
+				if (this.typeArray[i].show == true) {
+					this.initeTypeArray.push(this.typeArray[i]);
+				}
+			}
+		}
+	}
 </script>
 
 <style scoped>
