@@ -16,13 +16,6 @@ Vue.prototype.$system=isSystem
 //引入confirm组件
 import confirm from './components/confirm/index'
 Vue.use(confirm)
-//引入loading组件
-import loading from './components/nloading/index'
-Vue.use(loading)
-//引入alert组件
-import alert from './components/alert/index'
-Vue.use(alert)
-
 //引入message组件
 import Message from './components/Message'
 Vue.use(Message)

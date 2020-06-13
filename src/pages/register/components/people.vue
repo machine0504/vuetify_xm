@@ -20,7 +20,7 @@
           ></v-select>
         </v-col>
         <v-col cols="12" sm="6">
-          <v-autocomplete
+          <!-- <v-autocomplete
             v-model="model"
             :items="state"
             :loading="isLoading"
@@ -37,7 +37,16 @@
             flat
             cache-items
             :rules="unitrules"
-          ></v-autocomplete>
+          ></v-autocomplete>-->
+          <v-text-field
+            dense
+            prepend-icon="mdi-domain"
+            dark
+            placeholder="请输入单位名称"
+            color="#9575cd"
+            v-model="model"
+            :rules="unitrules"
+          ></v-text-field>
         </v-col>
         <v-col cols="12" sm="6">
           <v-select
@@ -71,6 +80,19 @@
             prepend-icon="mdi-badge-account-horizontal-outline"
             dark
             placeholder="请输入统一社会信用代码"
+            color="#9575cd"
+            clearable
+            v-model="Idcard"
+            :rules="Companyrules"
+            @blur="testUnitIsExist"
+          ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="6" v-if="select3">
+          <v-text-field
+            dense
+            prepend-icon="mdi-badge-account-horizontal-outline"
+            dark
+            placeholder="请输入机构代码"
             color="#9575cd"
             clearable
             v-model="Idcard"
@@ -131,7 +153,7 @@
             color="#9575cd"
             :rules="Mobilerules"
           ></v-text-field>
-        </v-col> -->
+        </v-col>-->
       </v-row>
       <v-row justify="center" align="center">
         <v-checkbox
@@ -180,15 +202,16 @@ export default {
       Idcard: "",
       checkbox: false,
       pasShow: false,
-      dlzh:"",
+      dlzh: "",
       dlmm: "",
       terms: false,
       valid: true,
       select1: false,
       select2: false,
+      select3: false,
       content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.`,
       items: ["开发企业", "银行", "经纪公司", "事业单位"],
-      cardType: ["营业执照", "统一社会信用代码"],
+      cardType: ["营业执照", "统一社会信用代码", "机构代码"],
       typerules: [v => !!v || "单位类型不能为空"],
       unitrules: [v => !!v || "单位名称不能为空"],
       cardtyperules: [v => !!v || "证件类别不能为空"],
@@ -208,39 +231,10 @@ export default {
       ],
       dwqch: "",
       state: [],
-      isLoading: false,
-      model: null,
-      search: null,
-      timer: ""
+      model: ""
     };
   },
-  watch: {
-    search(val) {
-      val && val !== this.model && this.selectUnit(val);
-    }
-  },
   methods: {
-    selectUnit(v) {
-      console.log(v);
-      if (this.timer) {
-        clearTimeout(this.timer);
-      }
-      this.timer = setTimeout(() => {
-        this.$http
-          .post("/organization/query", {
-            dwqch: v
-          })
-          .then(res => {
-            console.log(res);
-            this.state = [];
-            for (let i in res) {
-              this.state.push(res[i].dwqch);
-            }
-            this.loading = true;
-          });
-        clearTimeout(this.timer);
-      }, 2000);
-    },
     goPage() {
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
@@ -250,8 +244,8 @@ export default {
             dwqch: this.model,
             zjlb: this.form.zjlb,
             zjhm: this.Idcard,
-            dlzh:this.dlzh,
-            dlmm:this.dlmm
+            dlzh: this.dlzh,
+            dlmm: this.dlmm
           })
           .then(res => {
             this.$router.replace("/");
@@ -280,9 +274,15 @@ export default {
       if (e === "营业执照") {
         this.select1 = true;
         this.select2 = false;
+        this.select3 = false;
+      } else if (e === "机构代码") {
+        this.select2 = false;
+        this.select1 = false;
+        this.select3 = true;
       } else {
         this.select2 = true;
         this.select1 = false;
+        this.select3 = false;
       }
     }
   }
