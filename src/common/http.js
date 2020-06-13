@@ -18,7 +18,7 @@ service.interceptors.request.use(async config => {
     // config.data = qs.stringify(config.data)
 	return config;
 },async error => {
-	//console.log(1)
+	console.log(1)
 	await Vue.prototype.$loading.hide();
 	return Promise.reject('请求配置错误!')
 });
@@ -53,11 +53,16 @@ service.interceptors.response.use(async response => {
 
 	}
 },async error => {
-	//console.log(4)
+	console.log(4)
 	await Vue.prototype.$loading.hide();
 	if(error.response){
-		await Vue.prototype.$message.show(error.response.data.msg);
-		return Promise.reject(error.response.data.msg)
+		if(error.response.data.msg){
+			await Vue.prototype.$message.show(error.response.data.msg);
+			return Promise.reject(error.response.data.msg)
+		}else{
+			await Vue.prototype.$message.show(error.response.data);
+			return Promise.reject(error.response.data)
+		}
 	}else{
 		if(error.toString().indexOf('timeout')!=-1){
 			await Vue.prototype.$message.show('请求超时!');
