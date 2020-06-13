@@ -272,7 +272,7 @@
     </v-container>
 </template>
 <script>
-	import {NOEmpty, NUMRules, LWXSRules} from '../../../../common/validate-rules-zd'
+	import {NOEmpty, NUMRules} from '../../../../common/validate-rules'
 
     export default {
         data() {
@@ -281,33 +281,6 @@
                 valid: true,
                 //form 输入项
 				zdxj: {},
-     //            zdxj: {
-     //                ywbh: "",
-					// zdxh: "",
-     //                zddjdydm: "",
-     //                zddm: "",
-     //                zdtzm: "",
-     //                qhxh: "",
-     //                ljx: "咸宁中路",
-     //                dz: "鲜明",
-     //                xz: "旗帜",
-     //                nz: "内转",
-					// bz: "备注",
-     //                mjdw: "",
-     //                zdmj: 1990.89,
-     //                tdyt: "商业",
-					// tddj: "二级",
-					// jzzmj: 9999,
-					// rjl: "",
-					// jzmd: "",
-					// jzxg: "",
-					// ysdm: "",
-					// tfh: "",
-					// zdtyxh: "",
-					// zdtybm: "",
-					// zl: "",
-					// shm: "必特思维"
-     //            },
                 //form 选择列表
                 qhxhItems: ['高新区','碑林区'],
                 mjdwItems: ['平方米(㎡)'],
@@ -320,8 +293,7 @@
                 //校验规则
                 validateRules: {
                     NOEmpty,
-					NUMRules,
-					LWXSRules
+					NUMRules
                 },
             }
 

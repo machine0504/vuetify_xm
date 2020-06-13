@@ -27,3 +27,8 @@ export const pasRules = [
     v => (v && v.length <= 12 && v.length >= 6) || '密码长度应在6-12位',
 ]
 
+//只能输入数字
+export const NUMRules = [
+    v => !!v || '不能为空',
+    v => /^\d+$|^\d+[.]?\d+$/.test(v) || '只能输入数字',
+]
