@@ -106,7 +106,7 @@ router.beforeEach((to, from, next) => {
       next('/')
     }
   } else {
-    if(to.path==='/'||to.path==='/register' || to.path==='/forgetPassworld'){
+    if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'){
       let barShow=false
       store.commit('barShow',barShow)
     }else{
