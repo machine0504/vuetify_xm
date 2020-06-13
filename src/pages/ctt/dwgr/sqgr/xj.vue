@@ -5,9 +5,9 @@
 				<v-container>
 					<v-row>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-autocomplete hint="请输入所属单位名称" v-model="gr.dwxh" :prefix="state.dwxh" :items="state" :loading="isLoading"
-							 :search-input.sync="search" hide-no-data hide-selected item-text="dwqch" item-value="dwxh" placeholder="请输入所属单位名称"
-							 outlined dense flat cache-items></v-autocomplete>
+							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
+							 no-data-text="未匹配到信息" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense flat
+							 cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
@@ -52,10 +52,19 @@
 	export default {
 
 		data: () => ({
+			//校验规则
+			validateRules: {
+				NOEmpty,
+				IDRules,
+				nameRules,
+				mobileRules,
+				pasRules,
+				validateCodeRules
+			},
 			//成功标记，控制按钮等不再可以点击
 			is_success: false,
 			//自动补全的功能区
-			state: [],
+			items: [],
 			isLoading: false,
 			search: null,
 			timer: "",
@@ -87,15 +96,7 @@
 				xxdz: "",
 				yzbm: "",
 			},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				nameRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules
-			},
+
 		}),
 		created() {
 			// 通过接口获取
@@ -106,7 +107,8 @@
 		watch: {
 			//自动补全检测值
 			search(val) {
-				val && val !== this.model && this.selectUnit(val);
+				//当前变化值与双向绑定的值，不一致而且查询到结果
+				val && val !== this.gr.dwxh && this.selectUnit(val);
 			}
 		},
 		methods: {
@@ -123,10 +125,11 @@
 						})
 						.then(res => {
 							console.log(res);
-							this.state = [];
+							this.items = [];
 							for (let i in res) {
-								// this.state.push(res[i].dwxh+"-"+res[i].dwqch);
-								this.state.push(res[i]);
+								//封装显示的下拉数据具体显示值
+								res[i].show_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
+								this.items.push(res[i]);
 							}
 							this.loading = true;
 						});
