@@ -32,3 +32,9 @@ export const NUMRules = [
     v => !!v || '不能为空',
     v => /^\d+$|^\d+[.]?\d+$/.test(v) || '只能输入数字',
 ]
+
+//面积数字
+export const mjRules = [
+	v => !!v || '不能为空',
+	v => (v && v.length <= 15) || '数字长度应在15位内包含两位小数',
+]
