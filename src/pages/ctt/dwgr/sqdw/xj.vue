@@ -65,8 +65,8 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="obj.lx.yzbm" maxlength="6" :counter="6" label="邮政编码" clearable outlined dense></v-text-field>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-btn width="100%" color="blue darken-1" :disabled="is_success" dark="" @click="save()">新增</v-btn>
+						<v-col class="py-0 d-flex justify-space-around" cols="12">
+							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">新增</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
