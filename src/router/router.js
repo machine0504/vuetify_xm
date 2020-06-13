@@ -103,7 +103,7 @@ router.beforeEach((to, from, next) => {
     if (Boolean(localStorage['isLogin'])) {
       next()
     } else {
-      next('/')
+      next('/login')
     }
   } else {
     if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'){
