@@ -1,10 +1,6 @@
 <template>
     <v-container id="wrap" fluid>
         <v-container id="head">
-            <!-- <v-row justify="space-between" align="center" v-if="isShowBar">
-                <v-icon dark large @click="returnPage">mdi-chevron-left</v-icon>
-                <span style="color:#ffffff;margin-right:20px;font-size:18px">注册</span>
-            </v-row> -->
         </v-container>
         <v-form
                 ref="form"
@@ -305,8 +301,7 @@
 </template>
 <script>
     // import {isSystem} from "../../../../common/system";
-    // import {NOEmpty, IDRules, nameRules, mobileRules, pasRules, validateCodeRules} from '../../../../common/validate-rules'
-	import {NOEmpty, NUMRules, LWXSRules} from '../../../../common/validate-rules-zd'
+    import {NOEmpty, NUMRules} from '../../../../common/validate-rules'
 	import { zdSave } from '../../../../apis/zd'
 
     export default {
@@ -365,8 +360,7 @@
                 //校验规则
                 validateRules: {
                     NOEmpty,
-					NUMRules,
-					LWXSRules
+					NUMRules
                 },
             }
 
@@ -389,8 +383,10 @@
 					console.log(this.zdxj);
                     zdSave({"ywxh": 1311,
 					"zd":this.zdxj,
-					"token":"yFQA8VoYjjymk9RPkyMyY8iaY7ENzA5kdHwqY4pegpF7SGum_gziDFy8C7XQ93g6"}).then(resp => {
-						console.log(resp)
+					// "token":"yFQA8VoYjjymk9RPkyMyY8iaY7ENzA5kdHwqY4pegpF7SGum_gziDFy8C7XQ93g6",
+					}).then(resp => {
+						console.log("打印返回参数:"+resp)
+						this.zdxj.ywbh=resp
                     }).catch((err) => {
                         this.$message.error(err)
                     })
