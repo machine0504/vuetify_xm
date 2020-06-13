@@ -2,11 +2,55 @@
 
 import http from '../common/http'
 
+//申请单位新建
+export const sqdw_add = (data) => http.post('/businesszy/dw/save', data);
+
 //申请个人新建
 export const sqgr_add = (data) => http.post('/businesszy/gr/save', data);
 
 //单位个人模块用到的，所有数据字典的数据源：
 export const dwgr_selectList = {
+	//拷贝数据
+	temp:[{id:"xxx",name:"xxx"},{id:"xxx",name:"xxx"}],
+	//民族
+	mz:[{id:"汉",name:"汉"},{id:"彝族",name:"彝族"},{id:"壮族",name:"壮族"}],
+	//单位类别
+	dwlb: [{
+		id: "出让方",
+		name: "出让方"
+	}, {
+		id: "受让方",
+		name: "受让方"
+	}, {
+		id: "抵押方",
+		name: "抵押方"
+	}, {
+		id: "抵押权方",
+		name: "抵押权方"
+	}, {
+		id: "出租方",
+		name: "出租方"
+	}, {
+		id: "承租方",
+		name: "承租方"
+	}, {
+		id: "被限制方",
+		name: "被限制方"
+	}, {
+		id: "限制方",
+		name: "限制方"
+	}],
+	//单位证件类别
+	orgzjlb: [{
+		id: "统一社会信用代码证",
+		name: "统一社会信用代码证"
+	}, {
+		id: "营业执照",
+		name: "营业执照"
+	}, {
+		id: "组织机构代码",
+		name: "组织机构代码"
+	}],
 	//个人证件类别
 	grzjlb: [{
 		id: "居民身份证",

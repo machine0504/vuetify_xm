@@ -5,9 +5,9 @@
 				<v-container>
 					<v-row>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-autocomplete hint="请输入所属单位名称" v-model="gr.dwxh" :prefix="state.dwxh" :items="state" :loading="isLoading"
-							 :search-input.sync="search" hide-no-data hide-selected item-text="dwqch" item-value="dwxh" placeholder="请输入所属单位名称"
-							 outlined dense flat cache-items></v-autocomplete>
+							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
+							 no-data-text="未匹配到信息" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense flat
+							 cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
@@ -24,6 +24,61 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="证件号码" v-model="gr.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" :counter="50"
 							 clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
+							<v-select v-model="gr.s" item-text="name" item-value="id" :items="selectList.s" label="户籍-省" clearable outlined
+							 dense></v-select>
+							<v-select v-model="gr.sh" item-text="name" item-value="id" :items="selectList.sh" label="户籍-市" clearable
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="民族" v-model="gr.mz" item-text="name" item-value="id" :items="selectList.mz" clearable outlined
+							 dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="gr.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业" clearable
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.fzjg" maxlength="50" :counter="50" label="发证机关" clearable outlined dense></v-text-field>
+						</v-col>
+						<!-- 联系 -->
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.gddhhm" maxlength="15" :counter="15" label="固定电话" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.yddhhm" maxlength="11" :counter="11" label="移动电话" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.qqh" maxlength="20" :counter="20" label="QQ号" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.wxh" maxlength="50" :counter="50" label="微信号" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="lx.s" item-text="name" item-value="id" :items="selectList.s" label="联系地址-省" clearable
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="lx.sh" item-text="name" item-value="id" :items="selectList.sh" label="联系地址-市" clearable
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="lx.qx" item-text="name" item-value="id" :items="selectList.qx" label="联系地址-区县" clearable
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="联系地址-详细地址" v-model="lx.xxdz" maxlength="100" :counter="100" hint="请输入小区+楼号+房号" clearable outlined
+							 dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">新增</v-btn>
@@ -52,10 +107,19 @@
 	export default {
 
 		data: () => ({
+			//校验规则
+			validateRules: {
+				NOEmpty,
+				IDRules,
+				nameRules,
+				mobileRules,
+				pasRules,
+				validateCodeRules
+			},
 			//成功标记，控制按钮等不再可以点击
 			is_success: false,
 			//自动补全的功能区
-			state: [],
+			items: [],
 			isLoading: false,
 			search: null,
 			timer: "",
@@ -70,8 +134,11 @@
 				grqch: null,
 				zjlb: "居民身份证",
 				zjhm: null,
+				hj: null,
 				sshy: "房地产",
 				fzjg: null,
+				gj: "中国",
+				mz:"汉族"
 			},
 			lx: {
 				gddhhm: "",
@@ -87,15 +154,7 @@
 				xxdz: "",
 				yzbm: "",
 			},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				nameRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules
-			},
+
 		}),
 		created() {
 			// 通过接口获取
@@ -106,7 +165,8 @@
 		watch: {
 			//自动补全检测值
 			search(val) {
-				val && val !== this.model && this.selectUnit(val);
+				//当前变化值与双向绑定的值，不一致而且查询到结果
+				val && val !== this.gr.dwxh && this.selectUnit(val);
 			}
 		},
 		methods: {
@@ -123,10 +183,11 @@
 						})
 						.then(res => {
 							console.log(res);
-							this.state = [];
+							this.items = [];
 							for (let i in res) {
-								// this.state.push(res[i].dwxh+"-"+res[i].dwqch);
-								this.state.push(res[i]);
+								//封装显示的下拉数据具体显示值
+								res[i].show_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
+								this.items.push(res[i]);
 							}
 							this.loading = true;
 						});
@@ -138,9 +199,10 @@
 				//校验
 				this.$refs.form.validate();
 				if (this.valid) {
+					this.gr.lx = [this.lx]
 					const postData = {
-						ywxh: "1111",
-						lx: [this.lx],
+						ywxh: "1121",
+						ywbh: null,
 						gr: [this.gr]
 					}
 					sqgr_add(postData).then(resp => {
