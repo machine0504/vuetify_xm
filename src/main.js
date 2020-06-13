@@ -22,7 +22,6 @@ Vue.use(loading)
 //引入alert组件
 import alert from './components/alert/index'
 Vue.use(alert)
-
 //引入message组件
 import Message from './components/Message'
 Vue.use(Message)

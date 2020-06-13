@@ -7,6 +7,10 @@ import RouterWxt from './router-wxt'
 Vue.use(Router)
 let router = new Router({
   routes: [
+	{
+	  path: '/',
+	  redirect:'/login'
+	},
     {
       path: '/index',
       name: 'index',
@@ -34,7 +38,7 @@ let router = new Router({
       component:()=>import('../pages/register/index')
     },
     {
-      path:'/',
+      path:'/login',
       name:'login',
       component:()=>import('../pages/login/login')
     },
