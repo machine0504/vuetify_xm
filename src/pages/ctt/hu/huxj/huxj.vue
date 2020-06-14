@@ -12,10 +12,10 @@
 							<v-autocomplete label="请输入幢序号" v-model="obj.zxh" :items="selectList.zxhlist"
 							 hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense></v-autocomplete>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<!-- <v-col class="py-0" cols="12" sm="6">
 							<v-text-field outlined label="户序号" v-model="obj.hxh"
 							disabled dense></v-text-field>
-						</v-col>
+						</v-col> -->
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="户登记单元代码" v-model="obj.hdjdydm" hint="必填"
 							 persistent-hint :rules="validateRules.NOEmpty" clearable outlined
@@ -192,6 +192,10 @@
 			save() {
 				//校验
 				this.$refs.form.validate()
+				if(this.obj.jzmj != parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)){
+					this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
+					return false
+				}
 				if (this.valid) {
 					let hList = []
 					hList.push(this.obj)
@@ -201,6 +205,7 @@
 						h: hList
 					}
 					hu_add(postData).then(resp => {
+						this.obj.ywbh = resp;
 						this.is_success = true;
 						this.$message.success("操作成功");
 					}).catch((err) => {
