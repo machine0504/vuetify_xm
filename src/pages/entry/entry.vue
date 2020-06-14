@@ -8,11 +8,14 @@
 				</v-card-title>
 				<v-card-text class="pa-0 ma-0">
 					<v-row class="pa-0 ma-0">
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
+						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="12" lg="12">
 							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权证号" :rules="rules.NOEmpty" v-model="ywdjzmzsh"></v-textarea>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
 							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权利人" :rules="rules.NOEmpty" v-model="ydqlr"></v-textarea>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
+							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="证件号码(外星人)" :rules="rules.NOEmpty" v-model="ydqlr"></v-textarea>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
 							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="共有情况" :rules="rules.NOEmpty" v-model="bussinfo.ydgyqk"></v-textarea>
@@ -73,8 +76,7 @@ export default {
 	methods: {
 		//保存
 		async submit() {
-			//this.$refs.form.validate()
-			if(1<2){
+			if(this.$refs.form.validate()){
 				// let postData={house:this.house,yideng:this.yideng,bussinfo:this.bussinfo,ywxh:this.ywxh}
 				let postData={
 					house:{

@@ -1,5 +1,5 @@
 @charset "utf-8";
-.bit-input-textarea.v-textarea .v-text-field__slot{
+/* .bit-input-textarea.v-textarea .v-text-field__slot{
 	padding: 0 2px;
 }
 .bit-input-textarea.v-textarea .v-text-field__prefix {
@@ -30,3 +30,123 @@
 	word-break: break-all;
 	color: rgba(0, 0, 0, .9) !important;
 }
+ */
+
+
+
+/* bit-select */
+.bit-select-com.v-text-field--outlined > .v-input__control > .v-input__slot{
+	min-height: 48px;
+	margin-bottom: 2px;
+}
+.bit-select-com.v-select.v-text-field--outlined:not(.v-text-field--single-line) .v-select__selections{
+	padding-bottom: 2px;
+}
+.bit-select-com.v-select.v-text-field--outlined .v-label{
+	top: 14px;
+}
+.bit-select-com.v-select.v-text-field--outlined .v-label.v-label--active{
+	transform: translateY(-26px) scale(0.85);
+	background: #fff;
+	opacity: 1;
+	padding: 0 2px;
+	font-size: 18px;
+	top: 18px !important;
+	max-width: 100% !important;
+}
+.bit-select-com.v-select.v-text-field input{
+	display: none;
+}
+.bit-select-com.v-text-field--enclosed .v-input__append-inner{
+	margin-top: 14px;
+	margin-right: -6px;
+}
+.bit-select-com .v-icon.v-icon{
+	font-size: 30px;
+}
+.bit-select-com.v-text-field--outlined legend{
+	width: auto !important;
+}
+.bit-select-com .v-select__selection--comma{
+	color: rgba(0, 0, 0, .9) !important;
+	margin: 5px 0 5px 0;
+	white-space: pre-wrap;
+	word-break: break-all;
+	line-height: 22px;
+	max-width: 100%;
+	letter-spacing: .5px;
+}
+.bit-select-com.v-text-field.v-text-field--enclosed .v-text-field__details .v-messages{
+	font-size: 14px;
+	color: #F0AD4E;
+}
+.bit-select-com.v-text-field.v-text-field--enclosed .v-text-field__details .v-messages .v-messages__message{
+	line-height: 16px;
+	letter-spacing: .5px;
+}
+/* bit-input */
+.bit-input-com:not(.bit-select-com).v-input .v-input__slot{
+	margin-bottom: 2px;
+}
+.bit-input-com.v-input.v-text-field input{
+	margin-top: 8px;
+	color: rgba(0, 0, 0, .9) !important;
+}
+.bit-input-com.v-input.v-text-field--outlined .v-label{
+	top: 14px !important;
+}
+.bit-input-com.v-input.v-text-field--enclosed.v-text-field--outlined .v-label.v-label--active,.bit-input-com.v-textarea.v-text-field--enclosed.v-text-field--outlined .v-label.v-label--active{
+	transform: translateY(-26px) scale(0.85);
+	background: #fff;
+	opacity: 1;
+	padding: 0 2px;
+	font-size: 18px;
+	top: 18px !important;
+	max-width: 100% !important;
+}
+.bit-input-com.v-text-field.v-text-field--enclosed .v-text-field__details{
+	margin-bottom: 1px;
+}
+.bit-input-com.v-text-field.v-text-field--enclosed .v-text-field__details .v-messages{
+	font-size: 14px;
+	color: #F0AD4E;
+}
+.bit-input-com.v-text-field.v-text-field--enclosed .v-text-field__details .v-messages .v-messages__message{
+	line-height: 16px;
+	letter-spacing: .5px;
+}
+.bit-input-com.v-text-field--outlined legend{
+	width: auto !important;
+}
+.bit-input-com.v-input.v-text-field--outlined .v-text-field__suffix{
+	padding-top: 8px;
+}
+.bit-input-com:not(.bit-select-com).v-textarea .v-input__slot{
+	margin-bottom: 2px;
+}
+.bit-input-com.v-textarea.v-text-field--outlined .v-text-field__suffix{
+	padding-right: 12px;
+	padding-top: 3px;
+}
+.bit-input-com.v-textarea textarea{
+	flex: 1;
+	word-break: break-all;
+	color: rgba(0, 0, 0, .9) !important;
+	letter-spacing: .5px;
+	line-height: 22px;
+	padding-top: 4px;
+	padding-right: 0;
+}
+.bit-input-com.v-text-field > .v-input__control > .v-input__slot > .v-text-field__slot{
+	padding-bottom: 6px;
+	position: relative;
+}
+.bit-input-com.v-text-field--outlined > .v-input__control > .v-input__slot{
+	min-height: 48px;
+}
+.bit-input-com.v-textarea.v-text-field--enclosed.v-text-field--outlined .v-label{
+	top: 14px !important;
+}
+
+
+

@@ -1,14 +1,144 @@
 <template>
-    <div class="page-seller px-1 py-4">
-		<!-- 已登-房屋 -->
-		<yd-house></yd-house>
+    <div class="page-seller pa-3">
+		<!-- 房屋信息 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="房屋信息"></bit-title>
+			</div>
+			<div class="seller-content">
+				<div class="house-div mb-3">
+					<v-card>
+						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input disabled auto-grow value=" 地址:铜陵市义安区伯爵世家酒店1101号; 面积:110.55㎡"></bit-input>
+								</v-col>
+							</v-row>				
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 卖方信息 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="卖方信息"></bit-title>
+			</div>
+			<div class="seller-content">
+				<div class="person-div mb-3">
+					<v-card class="pt-2">
+						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input disabled auto-grow label="姓名/身份证号" value="谭远疆 : 513021198907262174"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input auto-grow label="手机" value="13880605025"></bit-input>
+								</v-col>
+							</v-row>				
+						</v-card-text>
+					</v-card>
+				</div>
+				<div class="yd-person-div mb-3">
+					<v-card class="pt-2">
+						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input disabled auto-grow label="姓名/身份证号" value="谭远疆 : 513021198907262174"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input auto-grow label="手机" value="13880605025"></bit-input>
+								</v-col>
+							</v-row>				
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 家庭成员 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="家庭成员">
+					<template slot="btn">
+						<v-btn fab dark color="indigo" style="width: 32px;height: 32px;">
+							<v-icon dark>mdi-plus</v-icon>
+						</v-btn>
+					</template>
+				</bit-title>
+				<bit-tip tip="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
+			</div>
+			<div class="buyer-content">
+				<div class="person-div mb-3">
+					<v-card class="pt-2">
+						<div class="btn mb-1 px-2" style="display: flex;justify-content: flex-end;align-items: center;"><v-btn fab dark color="pink" style="width: 32px;height: 32px;"><v-icon dark>mdi-minus</v-icon></v-btn></div>
+						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="关系" :items="[{value:'配偶',text:'配偶'},{value:'未成年子女',text:'未成年子女'}]"></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input auto-grow label="姓名" value="谭远疆"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input auto-grow label="身份证号" value="513021198907262174"></bit-input>
+								</v-col>
+							</v-row>				
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 合同信息 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="合同信息"></bit-title>
+			</div>
+			<div class="seller-content">
+				<div class="business-div mb-3">
+					<v-card class="pt-2" elevation="5">
+						<v-card-text  class="py-2 px-0 pb-0">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="成交金额" value="" suffix="元"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="合同约定过户时间" value=""></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="收款方姓名" :items="[{value:'谭远疆',text:'谭远疆'},{value:'王小天',text:'王小天'}]"></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="收款方银行卡号" value=""></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="买方是否贷款" :items="[{value:'是',text:'是'},{value:'否',text:'否'}]"></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="资金监管银行名称" :items="[{value:'中国银行',text:'中国银行中国银行中国银行中国银行中国银行银行'},{value:'交通银行',text:'交通银行'}]"></bit-select>
+								</v-col>
+							</v-row>				
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 按钮 -->
+		<template>
+			<div class="btn-div">
+				<v-row justify="center">
+					<v-col cols="12" sm="8" md="4" lg="2">
+						<v-btn x-large block color="primary" to="buyer">保存</v-btn>
+					</v-col>
+				</v-row>
+			</div>
+		</template>
 	</div>
 </template>
 <script>
-import ydHouse from '@/components/ui/yd-house/yd-house.vue';
+
 export default {
 	name:'seller',
-	components:{ydHouse},
+	components:{},
 	data(){
 	    return{
 	
