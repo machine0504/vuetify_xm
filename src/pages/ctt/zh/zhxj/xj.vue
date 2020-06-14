@@ -15,6 +15,7 @@
 							label="业务编号"
 							color="#9575cd"
 							v-model="zhxj.ywbh"
+							:loading="isLoading"
 							disabled
 							dense
 						></v-text-field>
@@ -26,7 +27,7 @@
 							label="宗地序号"
 							color="#9575cd"
                             v-model="zhxj.zdxh"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.intRules"
 							dense
 						></v-text-field>
                     </v-col>
@@ -59,7 +60,7 @@
 							label="幢登记单元代码"
 							color="#9575cd"
 							v-model="zhxj.zhdjdydm"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.intRules"
 							dense
                         ></v-text-field>
                     </v-col>
@@ -115,7 +116,7 @@
 							label="建筑面积(㎡)"
 							color="#9575cd"
 							v-model="zhxj.jzmj"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.floatRules"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -126,7 +127,7 @@
 							label="总层数"
 							color="#9575cd"
 							v-model="zhxj.zcs"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.intRules"
 							dense
                         ></v-text-field>
                     </v-col>
@@ -137,7 +138,7 @@
 							label="地上层数"
 							color="#9575cd"
 							v-model="zhxj.dscs"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.intRules"
 							dense
                         ></v-text-field>
                     </v-col>
@@ -148,7 +149,7 @@
 							label="地下层数"
 							color="#9575cd"
 							v-model="zhxj.dxcs"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.intRules"
 							dense
                         ></v-text-field>
                     </v-col>
@@ -160,7 +161,7 @@
 							label="地上面积"
 							color="#9575cd"
 							v-model="zhxj.dsmj"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.floatRules"
 							dense
 						></v-text-field>
 					</v-col>
@@ -171,7 +172,7 @@
 							label="地下面积"
 							color="#9575cd"
 							v-model="zhxj.dxmj"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.floatRules"
 							dense
 						></v-text-field>
 					</v-col>
@@ -194,6 +195,7 @@
 					        readonly
 					        v-bind="attrs"
 					        v-on="on"
+							:rules="validateRules.NOEmpty"
 							dense
 					      ></v-text-field>
 					    </template>
@@ -231,7 +233,7 @@
 							label="分摊系数"
 							color="#9575cd"
 							v-model="zhxj.ftxs"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.float6Rules"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -242,7 +244,7 @@
 							label="共有土地面积"
 							color="#9575cd"
 							v-model="zhxj.gytdmj"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.floatRules"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -253,7 +255,7 @@
 							label="分摊土地面积"
 							color="#9575cd"
 							v-model="zhxj.fttdmj"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.floatRules"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -264,7 +266,7 @@
 							label="独用土地面积"
 							color="#9575cd"
 							v-model="zhxj.dytdmj"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.floatRules"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -275,7 +277,7 @@
 							label="幢图元序号"
 							color="#9575cd"
 							v-model="zhxj.ztyxh"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.intRules"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -286,7 +288,7 @@
 							label="幢图元编码"
 							color="#9575cd"
 							v-model="zhxj.ztybm"
-							:rules="validateRules.NUMRules"
+							:rules="validateRules.NOEmpty"
 							dense
 					    ></v-text-field>
 					</v-col>
@@ -323,8 +325,8 @@
 					</v-col>
                 </v-row>
                 <v-row justify="center">
-                    <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="150" @click="commit">
-                        保存
+                    <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="150" :disabled="is_success" @click="commit">
+                        新增
                     </v-btn>
                 </v-row>
 
@@ -334,7 +336,7 @@
 </template>
 <script>
     // import {isSystem} from "../../../../common/system";
-    import {NOEmpty, NUMRules} from '../../../../common/validate-rules'
+    import {NOEmpty, floatRules, float6Rules, intRules} from '../../../../common/validate-rules'
 	import { zh1Save } from '../../../../apis/ctt-zh'
 
     export default {
@@ -345,54 +347,56 @@
                 valid: true,
                 //form 输入项
 				zhxj:{},
+				isLoading: false,
+				is_success: false,
                 //form 选择列表
                 mjdwItems: ['平方米','亩','公顷'],
 				ghytItems: [
 					{
 						text:'住宅',
-						value:'住宅',
+						value:1,
 					},
 					{
 						text:'别墅',
-						value:'别墅',
+						value:2,
 					},
 					{
 						text:'高档公寓',
-						value:'高档公寓',
+						value:3,
 					},
 					{
 						text:'公共设施',
-						value:'公共设施',
+						value:4,
 					},
 					{
 						text:'集体宿舍',
-						value:'集体宿舍',
+						value:5,
 					}
 				],
 				jzjgItems: [
 					{
 						text:'钢结构',
-						value:'钢结构',
+						value:1,
 					},
 					{
 						text:'钢和钢筋混凝土结构',
-						value:'钢和钢筋混凝土结构',
+						value:2,
 					},
 					{
 						text:'钢筋混凝土结构',
-						value:'钢筋混凝土结构',
+						value:3,
 					},
 					{
 						text:'砖木结构',
-						value:'砖木结构',
+						value:4,
 					},
 					{
 						text:'混合结构',
-						value:'混合结构',
+						value:5,
 					},
 					{
 						text:'其它结构',
-						value:'其它结构',
+						value:6,
 					}],
 
                 //显示本页面bar
@@ -401,7 +405,9 @@
                 //校验规则
                 validateRules: {
                     NOEmpty,
-					NUMRules
+					floatRules,
+					float6Rules,
+					intRules
                 },
             }
 
@@ -420,42 +426,53 @@
             commit() {
                 //校验
                 this.$refs.form.validate()
-				// alert(this.zhxj.dsmj);
-				// alert(this.zhxj.dxmj);
-				// alert(this.zhxj.jzmj);
-				// if(this.zhxj.dsmj > this.zhxj.jzmj){
-				// 	this.$message.error('地上面积大于建筑面积，不合理，请确认!')
-				// 	return false
-				// }else if(this.zhxj.dxmj > this.zhxj.jzmj){
-				// 	this.$message.error('地下面积大于建筑面积，不合理，请确认!')
-				// 	return false
-				// }else if(this.zhxj.jzmj != (this.zhxj.dsmj+this.zhxj.dxmj)){
-				// 	this.$message.error('建筑面积不等于地上面积加地下面积，不合理，请确认!')
-				// 	return false
-				// }
-				// if(this.zhxj.dscs > this.zhxj.zcs){
-				// 	this.$message.error('地上层数大于总层数，不合理，请确认!')
-				// 	return false
-				// }else if(this.zhxj.dxcs > this.zhxj.zcs){
-				// 	this.$message.error('地下层数大于总层数，不合理，请确认!')
-				// 	return false
-				// }else if(this.zhxj.zcs != (this.zhxj.dscs+this.zhxj.dxcs)){
-				// 	this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
-				// 	return false
-				// }
-				let zhList = []
-				zhList.push(this.zhxj)
+				let dsmj = parseFloat(this.zhxj.dsmj)
+				let jzmj = parseFloat(this.zhxj.jzmj)
+				let dxmj = parseFloat(this.zhxj.dxmj)
+				let dscs = parseInt(this.zhxj.dscs)
+				let zcs = parseInt(this.zhxj.zcs)
+				let dxcs = parseInt(this.zhxj.dxcs)
+				if(dsmj > jzmj){
+					this.$message.error('地上面积大于建筑面积，不合理，请确认!')
+					return false
+				}else if(dxmj > jzmj){
+					this.$message.error('地下面积大于建筑面积，不合理，请确认!')
+					return false
+				}else if(jzmj != (dsmj+dxmj)){
+					this.$message.error('建筑面积不等于地上面积加地下面积，不合理，请确认!')
+					return false
+				}
+				if(dscs > zcs){
+					this.$message.error('地上层数大于总层数，不合理，请确认!')
+					return false
+				}else if(dxcs > zcs){
+					this.$message.error('地下层数大于总层数，不合理，请确认!')
+					return false
+				}else if(zcs != (dscs+dxcs)){
+					this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
+					return false
+				}
+				
                 if (this.valid) {
-					console.log(this.zhxj);
-                    zh1Save({"ywxh": 1321,
-					"zh1":zhList,
-					// "token":"yFQA8VoYjjymk9RPkyMyY8iaY7ENzA5kdHwqY4pegpF7SGum_gziDFy8C7XQ93g6"
-					}).then(resp => {
-						console.log("打印下zh1的回参")
-						console.log(resp)
-                    }).catch((err) => {
-                        this.$message.error(err)
-                    })
+					let zhList = []
+					zhList.push(this.zhxj)
+					const postData = {
+						ywxh: "1321",
+						ywbh: null,
+						zh1: zhList
+					}
+					console.log(postData)
+					zh1Save(postData).then(resp => {
+						if(typeof resp == 'string'){
+							this.zhxj.ywbh = resp
+							this.isLoading = true;
+						}
+						this.isLoading = false;
+						this.is_success = true;
+						this.$message.success("操作成功");
+					}).catch((err) => {
+						this.$message.error(err);
+					});
                 } else {
                     this.$message.error('输入校验不合格!')
                 }
