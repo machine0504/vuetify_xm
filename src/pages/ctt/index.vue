@@ -9,7 +9,7 @@
           <v-toolbar-title class="headline text-uppercase">{{barTitle}}</v-toolbar-title>
           <v-spacer></v-spacer>
           <v-toolbar-items>
-              <v-btn text @click="goHome" >X</v-btn>
+              <v-btn text @click="goHome" >关闭</v-btn>
           </v-toolbar-items>
       </v-app-bar>
 <!--       ctt 页面 -->
