@@ -325,8 +325,8 @@
 					</v-col>
                 </v-row>
                 <v-row justify="center">
-                    <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="150" @click="commit">
-                        保存
+                    <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="150" :disabled="is_success" @click="commit">
+                        新增
                     </v-btn>
                 </v-row>
 
@@ -348,6 +348,7 @@
                 //form 输入项
 				zhxj:{},
 				isLoading: false,
+				is_success: false,
                 //form 选择列表
                 mjdwItems: ['平方米','亩','公顷'],
 				ghytItems: [
@@ -467,6 +468,7 @@
 							this.isLoading = true;
 						}
 						this.isLoading = false;
+						this.is_success = true;
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						this.$message.error(err);
