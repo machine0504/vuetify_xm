@@ -2,10 +2,10 @@
 	<v-container>
 		<v-row>
 			<v-col class="d-flex" v-for="item in listObj" :key="item.id" cols="12">
-				<v-card width="80%" class="blue lighten-5">
+				<v-card width="80%" class="light-blue lighten-4">
 					<v-card-title>{{item.name}}</v-card-title>
 				</v-card>
-				<v-card width="20%" class="blue lighten-5 d-flex align-center">
+				<v-card width="20%" class="light-blue lighten-4 d-flex align-center">
 					<v-card-text class="d-flex justify-center" @click="goSqdwDetail(item)">详情</v-card-text>
 				</v-card>
 			</v-col>
