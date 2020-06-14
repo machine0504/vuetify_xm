@@ -6,8 +6,8 @@
 					<v-row>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
-							 no-data-text="未匹配到信息" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense flat
-							 cache-items></v-autocomplete>
+							 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense
+							 flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
@@ -24,10 +24,10 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
 							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
-							 persistent-hint :rules="validateRules.IDRules" :counter="18" clearable outlined dense></v-text-field>
+							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" clearable outlined dense></v-text-field>
 							<!-- 其他只有非空校验 -->
 							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
-							 :counter="50" clearable outlined dense></v-text-field>
+							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
 							<v-select v-model="gr.s" item-text="name" item-value="id" :items="selectList.s" label="户籍-省" clearable outlined
@@ -139,6 +139,8 @@
 				zjlb: "居民身份证",
 				zjhm: "",
 				hj: null,
+				s: "",
+				sh: "",
 				sshy: "房地产",
 				fzjg: null,
 				gj: "中国",
@@ -169,18 +171,28 @@
 		watch: {
 			//自动补全检测值
 			search(val) {
-				//当前变化值与双向绑定的值，不一致而且查询到结果
-				val && val !== this.gr.dwxh && this.selectUnit(val);
+				// console.log("search触发",val,this.items);
+				//当前变化值去掉空格有值
+				if (val && val.trim()) {
+					for (let i in this.items) {
+						// console.log("选择了上次加载的某个数据项，则不进行加载");
+						if (this.items[i].show_text == val) {
+							return true;
+						}
+					}
+					//触发动态加载数据
+					this.selectUnit(val);
+				}
 			},
 		},
 		methods: {
 			toUper() {
-				if(this.gr.zjhm){
+				if (this.gr.zjhm) {
 					this.gr.zjhm = this.gr.zjhm.toUpperCase();
 				}
 			},
 			selectUnit(v) {
-				console.log(v);
+				// console.log(v);
 				if (this.timer) {
 					clearTimeout(this.timer);
 				}
@@ -190,7 +202,7 @@
 							dwqch: v
 						})
 						.then(res => {
-							console.log(res);
+							// console.log(res);
 							this.items = [];
 							for (let i in res) {
 								//封装显示的下拉数据具体显示值
@@ -209,7 +221,7 @@
 				if (this.valid) {
 					//数据处理封装
 					this.gr.lx = [this.lx];
-
+					this.gr.hj = this.gr.s + this.gr.sh;
 					const postData = {
 						ywxh: "1121",
 						ywbh: null,

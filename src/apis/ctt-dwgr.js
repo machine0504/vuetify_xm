@@ -8,6 +8,12 @@ export const sqdw_add = (data) => http.post('/businesszy/dw/save', data);
 //申请个人新建
 export const sqgr_add = (data) => http.post('/businesszy/gr/save', data);
 
+//申请单位列表查询
+export const sqdw_doRefresh = (data) => http.post('/businesszy/dw/doRefresh', data);
+
+//申请单位详细查询
+export const sqdw_getDetail = (data) => http.post('/businesszy/dw/getDetail', data);
+
 //单位个人模块用到的，所有数据字典的数据源：
 export const dwgr_selectList = {
 	//拷贝数据
@@ -111,51 +117,51 @@ export const dwgr_selectList = {
 	//省
 	s: [{
 		fid: null,
-		id: 1,
+		id: "北京市",
 		name: "北京市"
 	}, {
 		fid: null,
-		id: 2,
+		id: "天津市",
 		name: "天津市"
 	}],
 	//市
 	sh: [{
 			fid: 1,
-			id: 11,
+			id: "东城区",
 			name: "东城区"
 		},
 		{
 			fid: 1,
-			id: 12,
+			id: "新城区",
 			name: "新城区"
 		},
 		{
 			fid: 2,
-			id: 21,
+			id: "和平区",
 			name: "和平区"
 		}, {
 			fid: 2,
-			id: 22,
+			id: "新港区",
 			name: "新港区"
 		}
 	],
 	//区
 	qx: [{
 			fid: 1,
-			id: 11,
+			id: "东城区",
 			name: "东城区"
 		}, {
 			fid: 1,
-			id: 12,
+			id: "西城区",
 			name: "西城区"
 		},
 		{
 			fid: 2,
-			id: 21,
+			id: "和平区",
 			name: "和平区"
 		}, {
 			fid: 2,
-			id: 22,
+			id: "新港区",
 			name: "新港区"
 		}
 	]

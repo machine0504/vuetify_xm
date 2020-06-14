@@ -5,8 +5,8 @@
 				<v-container>
 					<v-row>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-autocomplete label="父级单位名称" v-model="fjdwxh" :prefix="state.dwxh" :items="state" :loading="isLoading"
-							 :search-input.sync="search" no-data-text="未匹配到信息" item-text="show_text" item-value="dwxh" clearable outlined
+							<v-autocomplete label="父级单位名称" v-model="fjdwxh" :items="items" :loading="isLoading"
+							 :search-input.sync="search" no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" clearable outlined
 							 dense flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -106,7 +106,7 @@
 			},
 			is_success: false,
 			fjdwxh: null,
-			state: [],
+			items: [],
 			isLoading: false,
 			search: null,
 			timer: "",
@@ -151,14 +151,26 @@
 
 		},
 		watch: {
+			//自动补全检测值
 			search(val) {
-				val && val !== this.fjdwxh && this.selectUnit(val);
-			}
+				// console.log("search触发",val,this.items);
+				//当前变化值去掉空格有值
+				if (val && val.trim()) {
+					for (let i in this.items) {
+						// console.log("选择了上次加载的某个数据项，则不进行加载");
+						if (this.items[i].show_text == val) {
+							return true;
+						}
+					}
+					//触发动态加载数据
+					this.selectUnit(val);
+				}
+			},
 		},
 		methods: {
 			//动态补全获取父级单位信息
 			selectUnit(v) {
-				console.log(v);
+				// console.log(v);
 				if (this.timer) {
 					clearTimeout(this.timer);
 				}
@@ -168,12 +180,12 @@
 							dwqch: v
 						})
 						.then(res => {
-							console.log(res);
-							this.state = [];
+							// console.log(res);
+							this.items = [];
 							for (let i in res) {
 								//封装显示的下拉数据具体显示值
 								res[i].show_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
-								this.state.push(res[i]);
+								this.items.push(res[i]);
 							}
 							this.loading = true;
 						});
