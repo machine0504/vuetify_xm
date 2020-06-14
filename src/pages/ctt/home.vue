@@ -31,7 +31,7 @@
 						name: '申请单位',
 						show: true,
 						path: "/ctt/sqdw"
-					}，
+					},
 					{
 						name: '幢新建',
 						show: true,
