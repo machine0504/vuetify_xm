@@ -117,51 +117,51 @@ export const dwgr_selectList = {
 	//省
 	s: [{
 		fid: null,
-		id: 1,
+		id: "北京市",
 		name: "北京市"
 	}, {
 		fid: null,
-		id: 2,
+		id: "天津市",
 		name: "天津市"
 	}],
 	//市
 	sh: [{
 			fid: 1,
-			id: 11,
+			id: "东城区",
 			name: "东城区"
 		},
 		{
 			fid: 1,
-			id: 12,
+			id: "新城区",
 			name: "新城区"
 		},
 		{
 			fid: 2,
-			id: 21,
+			id: "和平区",
 			name: "和平区"
 		}, {
 			fid: 2,
-			id: 22,
+			id: "新港区",
 			name: "新港区"
 		}
 	],
 	//区
 	qx: [{
 			fid: 1,
-			id: 11,
+			id: "东城区",
 			name: "东城区"
 		}, {
 			fid: 1,
-			id: 12,
+			id: "西城区",
 			name: "西城区"
 		},
 		{
 			fid: 2,
-			id: 21,
+			id: "和平区",
 			name: "和平区"
 		}, {
 			fid: 2,
-			id: 22,
+			id: "新港区",
 			name: "新港区"
 		}
 	]

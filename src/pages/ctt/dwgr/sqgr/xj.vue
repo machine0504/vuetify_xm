@@ -24,10 +24,10 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
 							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
-							 persistent-hint :rules="validateRules.IDRules" :counter="18" clearable outlined dense></v-text-field>
+							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" clearable outlined dense></v-text-field>
 							<!-- 其他只有非空校验 -->
 							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
-							 :counter="50" clearable outlined dense></v-text-field>
+							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
 							<v-select v-model="gr.s" item-text="name" item-value="id" :items="selectList.s" label="户籍-省" clearable outlined
@@ -139,6 +139,8 @@
 				zjlb: "居民身份证",
 				zjhm: "",
 				hj: null,
+				s: "",
+				sh: "",
 				sshy: "房地产",
 				fzjg: null,
 				gj: "中国",
@@ -209,7 +211,7 @@
 				if (this.valid) {
 					//数据处理封装
 					this.gr.lx = [this.lx];
-
+					this.gr.hj = this.gr.s + this.gr.sh;
 					const postData = {
 						ywxh: "1121",
 						ywbh: null,
