@@ -32,9 +32,14 @@
 				</v-container>
 			</v-form>
 		</v-card>
-		<v-btn color="blue darken-3" fab fixed dark="" right bottom @click="isEditing = !isEditing">
-			<v-icon v-if="isEditing">mdi-close</v-icon>
-			<v-icon v-else>mdi-pencil</v-icon>
+		<v-btn v-if="!isEditing" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
+			注销
+		</v-btn>
+		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+			关闭
+		</v-btn>
+		<v-btn v-else color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+			变更
 		</v-btn>
 	</v-container>
 </template>
@@ -126,3 +131,10 @@
 		},
 	}
 </script>
+<style>
+.fab2{
+	bottom: calc(72px + 16px) !important;
+}
+	
+	
+</style>
