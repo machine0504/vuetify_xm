@@ -112,7 +112,7 @@ export default [
 				name: 'ctt-hudetail',
 				component: () => import('../pages/ctt/hu/huxj/huDetail'),
 				meta:{ title: '户详情',cttBar: true}
-			
+			}
         ]
     }
 ]
