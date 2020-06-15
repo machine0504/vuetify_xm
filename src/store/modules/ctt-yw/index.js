@@ -1,4 +1,5 @@
 import zdhb from './zdhb'
+import zh from './zh'
 
 export default {
     namespaced:true,
@@ -10,6 +11,6 @@ export default {
     mutations:{
     },
     modules:{
-        zdhb
+        zdhb,zh
     }
 }

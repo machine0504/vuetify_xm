@@ -6,7 +6,7 @@
 			<v-spacer></v-spacer>
 			<v-toolbar-items>
 				<v-btn text to="/login" v-if="!$store.state.login.isLogin.login">登录</v-btn>
-				<v-btn icon color="pink" v-else ><v-icon>mdi-account</v-icon></v-btn>
+				<v-btn icon color="pink" v-else to="/user"><v-icon>mdi-account</v-icon></v-btn>
 			</v-toolbar-items>
 		</v-app-bar>
 		
