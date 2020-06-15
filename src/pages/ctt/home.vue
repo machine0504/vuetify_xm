@@ -38,6 +38,11 @@
 						path: "/ctt/zhxj/xj"
 					},
 					{
+						name: '幢',
+						show: true,
+						path: "/ctt/zh/zhList"
+					},
+					{
 						name: '户新建',
 						show: true,
 						path: "/ctt/huxj"

@@ -60,6 +60,18 @@ export default [
 				meta:{ title: '幢新建',cttBar: true}
 			},
 			{
+				path: 'zh/zhList',
+				name: 'ctt-zh-zhList',
+				component: () => import('../pages/ctt/zh/zhList'),
+				meta:{ title: '幢列表',cttBar: true}
+			},
+			{
+				path: 'zh/zhxx',
+				name: 'ctt-zh-zhxx',
+				component: () => import('../pages/ctt/zh/zhxx'),
+				meta:{ title: '幢详细',cttBar: true}
+			},
+			{
 				path: 'huxj',
 				name: 'ctt-huxj',
 				component: () => import('../pages/ctt/hu/huxj/huxj'),
