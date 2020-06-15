@@ -9,7 +9,7 @@ export const hu_add = (data) => http.post('/businesszy/h/save', data);
 export const hu_querylist = () => http.post('/businesszy/h/querybycjr');
 
 //户查询
-export const hu_query = (data) => http.post('/hu/gethu', data);
+export const hu_query = (data) => http.post('/businesszy/h/query', data);
 
 //户变更
 export const hu_change = (data) => http.post('/businesszy/h/save', data);

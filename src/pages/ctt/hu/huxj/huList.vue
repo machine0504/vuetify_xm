@@ -86,7 +86,7 @@
 					},
 				],
 				items: [{
-						ywbh: '202006020001',
+						ywbh: '2020011800005',
 						zxh: '12',
 						hxh: '120253',
 						mylc: '12',
@@ -96,7 +96,7 @@
 						xx: '详细'
 					},
 					{
-						ywbh: '202006020002',
+						ywbh: '2020011800006',
 						zxh: '13',
 						hxh: '120255',
 						mylc: '12',
@@ -109,7 +109,7 @@
 			}),
 			created() {
 				hu_querylist().then(resp => {
-					this.items = resp.data;
+					this.items = resp;
 				}).catch((err) => {
 					this.$message.error(err);
 				});
@@ -118,7 +118,7 @@
 				goDetail: function(obj) {
 					console.log("goDetail", obj)
 					const postDat = {
-						ywxh: obj.ywbh,
+						ywbh: obj.ywbh,
 						hxh: obj.hxh
 					};
 					this.$router.push({ name: 'ctt-hudetail', params: postDat});

@@ -171,35 +171,7 @@
 			//下拉框数据字典
 			selectList: hu_selectList,
 			//form 输入项
-			obj: {
-				ywbh:202006150001,
-				hxh:202006,
-				hdjdydm:"HDJ2020",
-				fbm:"FBM2020",
-				qsc:1,
-				zhzhc:23,
-				mylc:12,
-				dy:"一单元",
-				fh:"1201",
-				zl:"西安市雁塔区",
-				jzjg:"钢结构",
-				ghyt:"住宅",
-				fwlx:"住宅",
-				hx:"三居室",
-				hxjg:"复式",
-				mjdw:"平方米",
-				jzmj:180,
-				tnjzmj:160,
-				ftjzmj:20,
-				dxbfjzmj:0,
-				qtjzmj:0,
-				ftxs:0,
-				gytdmj:100,
-				fttdmj:20,
-				dytdmj:80,
-				shm:"备注说明信息"
-				
-			},
+			obj: {},
 			
 			//校验规则
 			validateRules: {
@@ -215,8 +187,12 @@
 		created() {
 			const postData = this.$route.params;
 			console.log(postData);
-			hu_query(postData).then(resp => {
-				this.obj = resp.data;
+			hu_query({
+				  "query": {
+				      "ywbh":postData.ywbh
+				      }
+			  }).then(resp => {
+				this.obj = resp[0];
 			}).catch((err) => {
 				this.$message.error(err);
 			});
