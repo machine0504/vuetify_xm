@@ -1,5 +1,5 @@
 <template>
-    <div class="page-seller pa-3">
+    <div class="page-seller pa-3" v-if="house&&yideng">
 		<!-- 房屋信息 -->
 		<template>
 			<div class="bit-title">
@@ -11,7 +11,7 @@
 						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow value=" 地址:铜陵市义安区伯爵世家酒店1101号; 面积:110.55㎡"></bit-input>
+									<bit-input disabled auto-grow :value="' 地址: '+house[0].zl+'; 面积: '+house[0].jzmj+'㎡'"></bit-input>
 								</v-col>
 							</v-row>				
 						</v-card-text>
@@ -25,29 +25,15 @@
 				<bit-title title="卖方信息"></bit-title>
 			</div>
 			<div class="seller-content">
-				<div class="person-div mb-3">
+				<div class="person-div mb-3" v-for="(yd,index) in yideng" :key="index">
 					<v-card class="pt-2">
 						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled auto-grow label="姓名/身份证号" value="谭远疆 : 513021198907262174"></bit-input>
+									<bit-input disabled auto-grow label="姓名/身份证号" :value="yd.grqch+' :  '+yd.zjhm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input auto-grow label="手机" value="13880605025"></bit-input>
-								</v-col>
-							</v-row>				
-						</v-card-text>
-					</v-card>
-				</div>
-				<div class="yd-person-div mb-3">
-					<v-card class="pt-2">
-						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled auto-grow label="姓名/身份证号" value="谭远疆 : 513021198907262174"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input auto-grow label="手机" value="13880605025"></bit-input>
+									<bit-input auto-grow label="手机" v-model="yd.lxdh"></bit-input>
 								</v-col>
 							</v-row>				
 						</v-card-text>
@@ -60,7 +46,7 @@
 			<div class="bit-title">
 				<bit-title title="家庭成员">
 					<template slot="btn">
-						<v-btn fab dark color="indigo" style="width: 32px;height: 32px;">
+						<v-btn fab dark color="indigo" style="width: 32px;height: 32px;" @click="addJtcyFn">
 							<v-icon dark>mdi-plus</v-icon>
 						</v-btn>
 					</template>
@@ -68,19 +54,19 @@
 				<bit-tip tip="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
 			</div>
 			<div class="buyer-content">
-				<div class="person-div mb-3">
+				<div class="person-div mb-3" v-for="(jt,index) in jtcy" :key="index">
 					<v-card class="pt-2">
 						<div class="btn mb-1 px-2" style="display: flex;justify-content: flex-end;align-items: center;"><v-btn fab dark color="pink" style="width: 32px;height: 32px;"><v-icon dark>mdi-minus</v-icon></v-btn></div>
 						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="关系" :items="[{value:'配偶',text:'配偶'},{value:'未成年子女',text:'未成年子女'}]"></bit-select>
+									<bit-select label="关系" v-model="jt.grlb" :items="[{value:'配偶',text:'配偶'},{value:'未成年子女',text:'未成年子女'}]"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="姓名" value="谭远疆"></bit-input>
+									<bit-input auto-grow label="姓名" v-model="jt.grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="身份证号" value="513021198907262174"></bit-input>
+									<bit-input auto-grow label="身份证号" v-model="jt.zjhm"></bit-input>
 								</v-col>
 							</v-row>				
 						</v-card-text>
@@ -99,22 +85,28 @@
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="成交金额" value="" suffix="元"></bit-input>
+									<bit-input label="成交金额" v-model="bussinfo.cjjg" suffix="元"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="合同约定过户时间" value=""></bit-input>
+									<bit-select label="买方是否贷款" v-model="bussinfo.sfxydk" @change="sfdkChangeFn" :items="[{value:'是',text:'是'},{value:'否',text:'否'}]"></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="bussinfo.sfxydk=='是'">
+									<bit-input label="首付款" v-model="bussinfo.ht_dk_sfk" suffix="元"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="收款方姓名" :items="[{value:'谭远疆',text:'谭远疆'},{value:'王小天',text:'王小天'}]"></bit-select>
+									<bit-select label="收款方姓名" v-model="bussinfo.sk_skr" :items="skfOptions"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="收款方银行卡号" value=""></bit-input>
+									<bit-input label="收款方银行卡号" v-model="bussinfo.sk_skryhzh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="买方是否贷款" :items="[{value:'是',text:'是'},{value:'否',text:'否'}]"></bit-select>
+									<bit-input label="收款方银行开户行" v-model="bussinfo.sk_skrkhh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="资金监管银行名称" :items="[{value:'中国银行',text:'中国银行中国银行中国银行中国银行中国银行银行'},{value:'交通银行',text:'交通银行'}]"></bit-select>
+									<bit-input label="资金监管金额" v-model="bussinfo.ht_zjjg_jgje" suffix="元"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="资金监管银行名称" v-model="bussinfo.ht_zjjg_khyh" :items="[{value:'中国银行',text:'中国银行'},{value:'建设银行',text:'建设银行'},{value:'工商银行',text:'工商银行'},{value:'农业银行',text:'农业银行'}]"></bit-select>
 								</v-col>
 							</v-row>				
 						</v-card-text>
@@ -127,7 +119,7 @@
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col cols="12" sm="8" md="4" lg="2">
-						<v-btn x-large block color="primary" to="buyer">保存</v-btn>
+						<v-btn x-large block color="primary" @click="saveFn">保存</v-btn>
 					</v-col>
 				</v-row>
 			</div>
@@ -141,14 +133,92 @@ export default {
 	components:{},
 	data(){
 	    return{
-	
+			paramId:'',
+			paramData:null,
+			house:null,
+			yideng:null,
+			bussinfo:{
+				sfxydk: '是',
+				sfxyzjjg: '是',
+				ywxh: '2031'
+			},
+			skfOptions:[],
+			jtcy:[
+				{
+					grlb: '未成年子女',
+					grqch: '',
+					zjlb: '居民身份证',
+					zjhm: '',
+					sfyx: '1'
+				}
+			]
 	    }
 	},
-	mounted() {
-		
+	async mounted() {
+		await this.$loading.show();
+		if(this.$route.query.paramId){
+			this.paramId = this.$route.query.paramId;
+			this.paramData = JSON.parse(this.$bit.session.getItem(this.paramId));
+			console.log(this.paramData)
+			this.house = this.paramData.house;
+			this.yideng = this.paramData.qlr;
+			
+			this.skfOptionsFn();
+			
+		}
+		await this.$loading.hide();
 	},
 	methods:{
-		
+		//收款方选项
+		skfOptionsFn(){
+			this.yideng.forEach(val=>{
+				let lsObj = {
+					value:val.grqch,
+					text:val.grqch
+				};
+				this.skfOptions.push(lsObj);
+			})
+		},
+		//是否贷款 值改变 贷款ywxh 2031  不贷款ywxh 2011
+		sfdkChangeFn(e){
+			if(e=='是'){
+				this.bussinfo.ywxh = '2031';
+			}else if(e=='否'){
+				this.bussinfo.ywxh = '2011';
+			}
+			this.bussinfo.ht_dk_sfk = '';
+		},
+		//添加家庭成员
+		addJtcyFn(){
+			let canAdd = true;
+			if(this.jtcy.length>0){
+				this.jtcy.forEach(val=>{
+					if(+val.sfyx==1){
+						if(val.grqch==''||val.zjhm==''){
+							canAdd = false;
+						}
+					}
+				})
+			}
+			if(canAdd){
+				this.jtcy.push({
+					grlb: '未成年子女',
+					grqch: '',
+					zjlb: '居民身份证',
+					zjhm: '',
+					sfyx: '1'
+				})
+			}else{
+				this.$message.error('请先完善已添加家庭成员信息!')
+			}
+		},
+		//保存
+		saveFn(){
+			console.log(this.house);
+			console.log(this.yideng);
+			console.log(this.jtcy);
+			console.log(this.bussinfo);
+		}
 	}
 	
 }
