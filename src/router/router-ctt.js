@@ -77,7 +77,19 @@ export default [
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
 				meta:{ title: '申请单位详情',cttBar: true}
-			}
+			},
+            {
+                path: 'ht/xf',
+                name: 'ctt-xfht',
+                component: () => import('../pages/ctt/ht/xf'),
+                meta:{ title: '现房合同',cttBar: true}
+            },
+            {
+                path: 'ht/qf',
+                name: 'ctt-qfht',
+                component: () => import('../pages/ctt/ht/qf'),
+                meta:{ title: '期房合同',cttBar: true}
+            }
         ]
     }
 ]
