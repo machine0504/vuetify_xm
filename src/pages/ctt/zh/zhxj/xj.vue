@@ -15,7 +15,6 @@
 							label="业务编号"
 							color="#9575cd"
 							v-model="zhxj.ywbh"
-							:loading="isLoading"
 							disabled
 							dense
 						></v-text-field>
@@ -463,11 +462,12 @@
 					}
 					console.log(postData)
 					zh1Save(postData).then(resp => {
-						if(typeof resp == 'string'){
-							this.zhxj.ywbh = resp
-							this.isLoading = true;
+						if(resp && resp.zh1){
+							let zh = resp.zh1[0]
+							this.zhxj.ywbh = zh.ywbh
+							this.zhxj.zxh = zh.zxh
+							this.zhxj.zhbm = zh.zhbm
 						}
-						this.isLoading = false;
 						this.is_success = true;
 						this.$message.success("操作成功");
 					}).catch((err) => {
