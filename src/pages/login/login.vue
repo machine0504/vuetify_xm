@@ -98,26 +98,6 @@ export default {
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
-            this.$http.get("/system/config").then(res => {
-              if (
-                localStorage["version"] !== undefined &&
-                localStorage["dictionary"] !== undefined
-              ) {
-                if (localStorage["version"] !== res.version) {
-                  localStorage["version"] = res.version;
-                  this.$http.get("/dictionary/all").then(res => {
-                    localStorage["dictionary"] = JSON.stringify(res);
-                  });
-                }
-              } else {
-                this.$http.get("/dictionary/all").then(res => {
-                  localStorage["dictionary"] = JSON.stringify(res);
-                });
-                this.$http.get("/system/config").then(res => {
-                  localStorage["version"] = res.version;
-                });
-              }
-            });
             this.$router.replace("/index");
           })
           .catch(err => {

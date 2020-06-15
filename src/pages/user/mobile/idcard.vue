@@ -17,16 +17,6 @@
           <v-text-field
             dense
             prepend-icon="mdi-tablet-android"
-            placeholder="请输入原手机号"
-            color="#9575cd"
-            :rules="Mobilerules"
-            v-model="olxdh"
-          ></v-text-field>
-        </v-col>
-                <v-col cols="12" sm="6">
-          <v-text-field
-            dense
-            prepend-icon="mdi-tablet-android"
             placeholder="请输入新手机号"
             color="#9575cd"
             :rules="Mobilerules"
@@ -47,12 +37,21 @@
         </v-col>
       </v-row>
     </v-form>
-          <v-row justify="center">
-        <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="reset" elevation="12">
-          修改
-          <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
-        </v-btn>
-      </v-row>
+    <v-row justify="center">
+      <v-btn
+        class="ma-2"
+        color="#64b5f6"
+        dark
+        ripple
+        large
+        min-width="250"
+        @click="reset"
+        elevation="12"
+      >
+        修改
+        <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
+      </v-btn>
+    </v-row>
   </v-container>
 </template>
 <script>
@@ -61,9 +60,9 @@ export default {
     return {
       valid: true,
       Idcard: "",
-      olxdh: "",
-      nlxdh:'',
+      nlxdh: "",
       code: "",
+      uuid: "",
       Idrules: [
         v => !!v || "身份证不能为空",
         v =>
@@ -77,16 +76,34 @@ export default {
       Cardrules: [v => !!v || "验证码不能为空"]
     };
   },
-  methods:{
-      sendCode(){
-
-      },
-      reset(){
-                this.$refs.form.validate();
+  methods: {
+    sendCode() {
+      this.$http
+        .post("/v1/user/updatePhone/sendCode", {
+          type: "idcard", //验证方式：idcard
+          zjhm: this.Idcard, //身份证号
+          target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
+          token: localStorage["isToken"]
+        })
+        .then(res => {
+          this.uuid = res;
+        });
+    },
+    reset() {
+      this.$refs.form.validate();
       if (this.$refs.form.validate()) {
-        console.log("sss");
+        this.$http
+          .post("/v1/user/updatePhone", {
+            target: this.nlxdh,
+            code: this.code,
+            uuid: this.uuid,
+            token: localStorage["isToken"] //目标系统为ii后台时需要，目标系统为MITT-UI时不需要该字段。
+          })
+          .then(res => {
+            console.log(res);
+          });
       }
-      }
+    }
   }
 };
 </script>

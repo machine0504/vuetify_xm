@@ -1,0 +1,37 @@
+export default [{
+  //个人中心
+  path: '/user',
+  name: 'user',
+  component: () => import('../pages/user/index'),
+},
+{
+  path: '/user/resetpassword',
+  name: 'resetpassword',
+  component: () => import('../pages/user/password/resetpassword'),
+},
+{
+  path: '/user/resetmobile',
+  name: 'resetmobile',
+  component: () => import('../pages/user/mobile/resetmobile')
+},
+{
+  path: '/user/resetmobile/idcard',
+  name: 'resetmobileidcard',
+  component: () => import('../pages/user/mobile/idcard')
+},
+{
+  path: '/user/resetmobile/mobile',
+  name: 'resetmobilemobile',
+  component: () => import('../pages/user/mobile/mobile')
+},
+{
+  path: '/user/logout',
+  name: 'logout',
+  component: () => import('../pages/user/logout/logout')
+},
+{
+  path: '/user/userinfo',
+  name: 'userinfo',
+  component: () => import('../pages/user/userinfo/index')
+},
+]

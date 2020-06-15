@@ -3,7 +3,7 @@
     <v-container>
       <v-row>
         <v-col cols="12">
-          <v-alert type="info" elevation="12">修改手机号，需要进行身份验证，请选择以下其中一种验证方式</v-alert>
+          <v-alert type="info" elevation="12">修改手机号，需要进行验证，请选择以下其中一种验证方式</v-alert>
         </v-col>
       </v-row>
       <v-row justify="center" class="wrap">
