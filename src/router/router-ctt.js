@@ -89,6 +89,18 @@ export default [
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
 				meta:{ title: '申请单位详情',cttBar: true}
+			},
+			{
+				path: 'hulist',
+				name: 'ctt-hulist',
+				component: () => import('../pages/ctt/hu/huxj/huList'),
+				meta:{ title: '户列表',cttBar: true}
+			},
+			{
+				path: 'hudetail',
+				name: 'ctt-hudetail',
+				component: () => import('../pages/ctt/hu/huxj/huDetail'),
+				meta:{ title: '户详情',cttBar: true}
 			}
         ]
     }

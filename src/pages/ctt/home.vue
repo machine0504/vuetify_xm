@@ -43,6 +43,11 @@
 						path: "/ctt/zh/zhList"
 					},
 					{
+						name: '户',
+						show: true,
+						path: "/ctt/hulist"
+					},
+					{
 						name: '户新建',
 						show: true,
 						path: "/ctt/huxj"
