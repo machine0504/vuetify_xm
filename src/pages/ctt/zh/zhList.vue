@@ -5,7 +5,7 @@
             <v-col cols="11">
                 <v-text-field
                         v-model="searchxx"
-                        label="业务编号"
+                        label="输入业务编号可精确查询"
                         single-line
                         hide-details
                 >
@@ -31,6 +31,7 @@
 				<template v-slot:item.actions="{ item }">
 				  <v-icon
 				    class="mr-2"
+					color="blue darken-1"
 				    @click="goToZhxx(item)"
 				  >
 				    mdi-pencil
@@ -77,8 +78,11 @@
           },
 		  query(){
 			  if(!this.searchxx){
-				  this.$message.error("请输入业务编号再进行查询")
-				  return false
+				  getZh1ByCjr({}).then(resp => {
+				  	this.items = resp
+				  }).catch((err) => {
+				  	this.$message.error(err);
+				  });
 			  }
 			  getZh1ByTj({
 				  "query": {
@@ -92,10 +96,6 @@
 			  })
 		  },
 		  goToZhxx (item) {
-		    console.log(item)
-			let jgrq = item.jgrq.substr(0,10)
-			console.log(jgrq)
-			item.jgrq = jgrq
 			this.$store.commit('CTTYw/zh/setZh',item)
 			this.$router.push('/ctt/zh/zhxx')
 		  },
