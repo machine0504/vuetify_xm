@@ -4,82 +4,31 @@ import Router from 'vue-router'
 import store from '../store/index'
 import RouterCtt from './router-ctt'
 import RouterWxt from './router-wxt'
+import loginRouter from './login_router'
+import indexRouter from './index_router'
+import regisRouter from './register_router'
+import userRouter from './user_router'
 Vue.use(Router)
+// const routerList=[];
+// function importAll(r){
+//   r.keys().forEach(
+//     (key)=>routerList.push(r(key).default)
+//   )
+// }
+// importAll(require.context('../router',true,/\_router\.js/))
+// console.log('....',...routerList)
 let router = new Router({
   routes: [
 	{
 	  path: '/',
 	  redirect:'/login'
-	},
-    {
-      path: '/index',
-      name: 'index',
-      component: () => import('../pages/home/home'),
-    },
-    {
-      path: '/save',
-      name: 'save',
-      component: () => import('../pages/save/save'),
-      meta: {
-        auth: true
-      }
-    },
-    {
-      path: '/progress',
-      name: 'progress',
-      component: () => import('../pages/progress/progress'),
-      meta: {
-        auth: true
-      }
-    },
-    {
-      path:'/register',
-      name:'register',
-      component:()=>import('../pages/register/index')
-    },
-    {
-      path:'/login',
-      name:'login',
-      component:()=>import('../pages/login/login')
-    },
-    {
-      path:'/forgetPassworld',
-      name:'forgetPassworld',
-      component:()=>import('../pages/login/forgetPassworld')
-    },
-    //个人中心
-    {
-      path:'/user/resetpassword',
-      name:'resetpassword',
-      component:()=>import('../pages/user/password/resetpassword')
-    },
-    {
-      path:'/user/resetmobile',
-      name:'resetmobile',
-      component:()=>import('../pages/user/mobile/resetmobile')
-    },
-    {
-      path:'/user/resetmobile/idcard',
-      name:'resetmobile',
-      component:()=>import('../pages/user/mobile/idcard')
-    },
-    {
-      path:'/user/resetmobile/mobile',
-      name:'resetmobile',
-      component:()=>import('../pages/user/mobile/mobile')
-    },
-    {
-      path:'/user/logout',
-      name:'logout',
-      component:()=>import('../pages/user/logout/logout')
-    },
-    {
-      path:'/user/userinfo',
-      name:'userinfo',
-      component:()=>import('../pages/user/userinfo/index')
-    },
+  },
 	...RouterCtt,
-	...RouterWxt
+	...RouterWxt,
+  ...loginRouter,
+  ...indexRouter,
+  ...regisRouter,
+  ...userRouter
   ]
 });
 //路由拦截
@@ -106,7 +55,7 @@ router.beforeEach((to, from, next) => {
       next('/login')
     }
   } else {
-    if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'){
+    if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'||to.path==='/user'){
       let barShow=false
       store.commit('barShow',barShow)
     }else{

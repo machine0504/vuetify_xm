@@ -60,7 +60,12 @@ export default {
     reset() {
       this.$refs.form.validate();
       if (this.$refs.form.validate()) {
-        console.log("sss");
+        this.$http.post('/v1/user/account/changePassword',{   
+          "passwordold":this.oldpas,
+          "passwordnew":this.newpas
+        }).then(res=>{
+          this.$router.push('/login')
+        })
       }
     }
   }
