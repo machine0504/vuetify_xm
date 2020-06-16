@@ -41,13 +41,13 @@
 				</v-container>
 			</v-form>
 		</v-card>
-		<v-btn v-if="!isEditing" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
+		<v-btn v-if="!isEditing && gr.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
 			注销
 		</v-btn>
 		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
 			关闭
 		</v-btn>
-		<v-btn v-else color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+		<v-btn v-if="!isEditing && gr.issfyx == 1" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
 			变更
 		</v-btn>
 	</v-container>
@@ -66,7 +66,8 @@
 	import {
 		dwgr_selectList,
 		zy_query,
-		sqgr_change
+		sqgr_change,
+		sqgr_cancel
 	} from '../../../../apis/ctt-dwgr.js'
 	export default {
 
@@ -95,19 +96,7 @@
 			valid: true,
 			//form 输入项
 			gr: {
-				// dwxh: null,
-				// grxh:null,
-				// grlb: "",
-				// grqch: null,
-				// zjlb: "",
-				// zjhm: "",
-				// hj: null,
-				// s: "",
-				// sh: "",
-				// sshy: "",
-				// fzjg: null,
-				// gj: "",
-				// mz: ""
+				
 			},
 			lx: {
 				// gddhhm: "",
@@ -198,6 +187,33 @@
 					this.$message.error("必填信息不能为空");
 				}
 			},
+			/**
+			 * 注销
+			 */
+			zhuxiao() {
+				console.log("zhuxiao");
+				this.$confirm("确认注销?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log(this.gr)
+							//调用注销接口
+							sqgr_cancel({grxh:this.gr.grxh}).then(resp => {
+								this.is_success = true;
+								this.gr.issfyx = 0;
+								this.$message.success("注销成功",1000);
+							}).catch((err) => {
+								this.$message.error(err);
+							});
+						}
+					}
+				]);
+			}
 		},
 	}
 </script>

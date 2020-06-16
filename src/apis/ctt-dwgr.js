@@ -15,7 +15,9 @@ export const sqdw_change = (data) => http.post('/businesszy/dw/save', {
 //申请单位注销
 export const sqdw_cancel = (data) => http.post('/businesszy/dw/cancel', {
 	ywxh: "1113",
-	...data
+	"dw": [{
+		...data
+	}]
 });
 
 //申请个人新建
@@ -32,12 +34,16 @@ export const sqgr_change = (data) => http.post('/businesszy/gr/save', {
 //申请个人注销
 export const sqgr_cancel = (data) => http.post('/businesszy/gr/cancel', {
 	ywxh: "1123",
-	...data
+	"gr": [{
+		...data
+	}]
 });
 
 //申请单位列表查询
-export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {...data});
-
+export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {
+	"query": { ...data,"issfyx": "1"
+	}
+});
 //申请单位详细查询
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	"query": { ...data
