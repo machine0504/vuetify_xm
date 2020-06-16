@@ -127,15 +127,20 @@
 							 dense></v-textarea>
 						</v-col>
 						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">变更</v-btn>
+							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
 			</v-form>
 		</v-card>
-		<v-btn color="blue darken-3" fab fixed dark="" right bottom @click="isEditing = !isEditing">
-			<v-icon v-if="isEditing">mdi-close</v-icon>
-			<v-icon v-else>mdi-pencil</v-icon>
+		<v-btn v-if="!isEditing" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="cancel()">
+			注销
+		</v-btn>
+		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+			关闭
+		</v-btn>
+		<v-btn v-if="!isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+			变更
 		</v-btn>
 	</v-container>
 </template>
@@ -148,7 +153,6 @@
 		mobileRules,
 		pasRules,
 		validateCodeRules,
-		emailRule,
 		mjRules
 	} from '../../../../common/validate-rules';
 	
@@ -156,6 +160,7 @@
 		hu_add,
 		hu_query,
 		hu_change,
+		hu_cancel,
 		hu_selectList
 	} from '../../../../apis/ctt-hu.js'
 
@@ -202,7 +207,10 @@
 		},
 
 		methods: {
-			save() {
+			/**
+			 * 变更
+			 */
+			change() {
 				//校验
 				this.$refs.form.validate()
 				if(this.obj.jzmj != parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)){
@@ -210,12 +218,10 @@
 					return false
 				}
 				if (this.valid) {
-					let hList = []
-					hList.push(this.obj)
 					const postData = {
-						ywxh: "1331",
+						ywxh: "1332",
 						ywbh: null,
-						h: hList
+						h: [this.obj]
 					}
 					hu_change(postData).then(resp => {
 						this.obj.ywbh = resp.h[0].ywbh;
@@ -229,6 +235,40 @@
 					this.$message.error("必填信息不能为空");
 				}
 			},
+			/**
+			 * 注销
+			 */
+			cancel() {
+				this.$confirm("确认注销?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							const postData = {
+								ywxh: "1333",
+								ywbh: null,
+								h: [this.obj]
+							}
+							hu_cancel(postData).then(resp => {
+								this.is_success = true;
+								this.$message.success("注销成功");
+								this.$router.push('/ctt/hulist');
+							}).catch((err) => {
+								this.$message.error(err);
+							});
+						}
+					}
+				]);
+			}
 		},
 	}
 </script>
+<style>
+	.fab2 {
+		bottom: calc(72px + 16px) !important;
+	}
+</style>
