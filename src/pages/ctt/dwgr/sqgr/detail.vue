@@ -1,0 +1,208 @@
+<template>
+	<v-container>
+		<v-card class="light-blue lighten-3">
+			<v-form ref="form" v-model="valid">
+				<v-container>
+					<v-row>
+						<!-- 单位信息 -->
+						<v-col class="py-0" cols="12" sm="6">
+							<v-autocomplete label="所属单位名称" :disabled="!isEditing" v-model="gr.dwxh" :items="items"
+							 :loading="isLoading" :search-input.sync="search" no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value"
+							 clearable outlined dense flat cache-items></v-autocomplete>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="个人类别" :disabled="!isEditing" v-model="gr.grlb" hint="必填" persistent-hint item-text="name"
+							 item-value="name" :rules="validateRules.NOEmpty" :items="selectList.grlb" clearable outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="个人全称" :disabled="!isEditing" v-model="gr.grqch" prefix="" suffix="" hint="必填"
+							 persistent-hint :rules="validateRules.NOEmpty" maxlength="50" :counter="50" autofocus="" clearable outlined
+							 dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="证件类别" :disabled="!isEditing" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name"
+							 item-value="id" :rules="validateRules.NOEmpty" :items="selectList.grzjlb" clearable outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<!-- 居民身份证校验 -->
+							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" :disabled="!isEditing" v-model="gr.zjhm" hint="必填"
+							 :validate-on-blur="toUper()" persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18"
+							 clearable outlined dense></v-text-field>
+							<!-- 其他只有非空校验 -->
+							<v-text-field v-else label="证件号码" :disabled="!isEditing" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
+							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
+						</v-col>
+						<!-- 联系信息 -->
+						<!-- 按钮区 -->
+						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
+							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">变更</v-btn>
+						</v-col>
+					</v-row>
+				</v-container>
+			</v-form>
+		</v-card>
+		<v-btn v-if="!isEditing" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
+			注销
+		</v-btn>
+		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+			关闭
+		</v-btn>
+		<v-btn v-else color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
+			变更
+		</v-btn>
+	</v-container>
+</template>
+
+<script>
+	import {
+		NOEmpty,
+		IDRules,
+		nameRules,
+		mobileRules,
+		pasRules,
+		validateCodeRules,
+		emailRule
+	} from '../../../../common/validate-rules';
+	import {
+		dwgr_selectList,
+		zy_query,
+		sqgr_change
+	} from '../../../../apis/ctt-dwgr.js'
+	export default {
+
+		data: () => ({
+			//是否正在编辑
+			isEditing: null,
+			//是否变更成功
+			is_success: false,
+			//校验规则
+			validateRules: {
+				NOEmpty,
+				IDRules,
+				nameRules,
+				mobileRules,
+				pasRules,
+				validateCodeRules
+			},
+			//自动补全
+			items: [],
+			isLoading: false,
+			search: null,
+			timer: "",
+			//集中引进数据字典
+			selectList: dwgr_selectList,
+			//form表单校验结果
+			valid: true,
+			//form 输入项
+			gr: {
+				// dwxh: null,
+				// grxh:null,
+				// grlb: "",
+				// grqch: null,
+				// zjlb: "",
+				// zjhm: "",
+				// hj: null,
+				// s: "",
+				// sh: "",
+				// sshy: "",
+				// fzjg: null,
+				// gj: "",
+				// mz: ""
+			},
+			lx: {
+				// gddhhm: "",
+			}
+		}),
+		created() {
+			// 通过接口获取
+			const postData = {
+				grxh: this.$route.query.grxh
+			};
+			zy_query('gr', postData).then(resp => {
+				this.gr = resp[0];
+				this.lx = this.gr.lx[0];
+				//所属单位存在，则初始化自动补全信息
+				if (this.gr.dwxh) {
+					this.items = [{
+						item_text: this.gr.dwqch,
+						item_value: this.gr.dwxh
+					}]
+				}
+			}).catch((err) => {
+				this.$message.error(err);
+			});
+		},
+		watch: {
+			//自动补全检测值
+			search(val) {
+				console.log("search触发", val, this.items);
+				//当前变化值去掉空格有值
+				if (val && val.trim()) {
+					for (let i in this.items) {
+						// console.log("选择了上次加载的某个数据项，则不进行加载");
+						if (this.items[i].item_text == val) {
+							return true;
+						}
+					}
+					//触发动态加载数据
+					this.selectUnit(val);
+				}
+			},
+		},
+		methods: {
+			//动态补全获取父级单位信息
+			selectUnit(v) {
+				// console.log(v);
+				if (this.timer) {
+					clearTimeout(this.timer);
+				}
+				this.timer = setTimeout(() => {
+					this.$http
+						.post("/organization/query", {
+							dwqch: v
+						})
+						.then(res => {
+							// console.log(res);
+							this.items = [];
+							for (let i in res) {
+								//封装显示的下拉数据具体显示值
+								res[i].item_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
+								res[i].item_value = res[i].dwxh;
+								this.items.push(res[i]);
+							}
+							this.loading = true;
+						});
+					clearTimeout(this.timer);
+				}, 2000);
+			},
+			toUper() {
+				if (this.gr.zjhm) {
+					this.gr.zjhm = this.gr.zjhm.toUpperCase();
+				}
+			},
+			save() {
+				console.log(this.$route.query);
+				//校验
+				this.$refs.form.validate()
+				if (this.valid) {
+					const postData = {
+						gr: [this.gr]
+					}
+					sqgr_change(postData).then(resp => {
+						this.is_success = true;
+						this.$message.success("操作成功");
+					}).catch((err) => {
+						this.$message.error(err);
+					});
+				} else {
+					this.$message.error("必填信息不能为空");
+				}
+			},
+		},
+	}
+</script>
+<style>
+	.fab2 {
+		bottom: calc(72px + 16px) !important;
+	}
+</style>

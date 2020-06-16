@@ -223,8 +223,6 @@
 					this.gr.lx = [this.lx];
 					this.gr.hj = this.gr.s + this.gr.sh;
 					const postData = {
-						ywxh: "1121",
-						ywbh: null,
 						gr: [this.gr]
 					}
 					sqgr_add(postData).then(resp => {

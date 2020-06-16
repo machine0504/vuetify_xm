@@ -18,19 +18,16 @@
 		name: "home",
 		data() {
 			return {
-				typeArray: [{
-						name: '申请单位新建',
-						show: true,
-						path: "/ctt/sqdwxj"
-					},
+				typeArray: [
 					{
-						name: '申请个人新建',
-						show: true,
-						path: "/ctt/sqgrxj"
-					},					{
 						name: '申请单位',
 						show: true,
 						path: "/ctt/sqdw"
+					},
+					{
+						name: '申请个人',
+						show: true,
+						path: "/ctt/sqgr"
 					},
 					{
 						name: '幢新建',
@@ -51,7 +48,8 @@
 						name: '户新建',
 						show: true,
 						path: "/ctt/huxj"
-					}				],
+					}
+				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14'
 				],
