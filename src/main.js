@@ -24,6 +24,31 @@ Vue.use(Message)
 import Loading from './components/Loading'
 Vue.use(Loading)
 
+
+//公共方法的JS
+import Bit from '@/common/common.js'
+Vue.prototype.$bit = Bit;
+
+//api的JS
+import BitApi from '@/apis/api-wxt.js'
+Vue.prototype.$api = BitApi;
+
+//bit-input组件
+import BitInput from '@/components/ui/bit-input/index.js'
+Vue.use(BitInput)
+
+//bit-select组件
+import BitSelect from '@/components/ui/bit-select/index.js'
+Vue.use(BitSelect)
+
+//bit-title组件
+import BitTitle from '@/components/ui/bit-title/index.js'
+Vue.use(BitTitle)
+
+//bit-tip组件
+import BitTip from '@/components/ui/bit-tip/index.js'
+Vue.use(BitTip)
+
 new Vue({
   vuetify,
   store,

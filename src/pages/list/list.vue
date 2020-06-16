@@ -1,15 +1,19 @@
 <template>
-    <v-row>
-		<v-col>将登--业务</v-col>
-	</v-row>
+    <v-container>
+		<span class="cs">新建页面</span>
+    </v-container>
 </template>
 <script>
 export default {
-	name:"jd-business",
+	name:'list',
+    components:{},
 	data(){
 	    return{
 	
 	    }
+	},
+	mounted() {
+		
 	},
 	methods:{
 		

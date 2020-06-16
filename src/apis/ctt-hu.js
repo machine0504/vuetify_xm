@@ -5,6 +5,18 @@ import http from '../common/http'
 //户新建
 export const hu_add = (data) => http.post('/businesszy/h/save', data);
 
+//户列表
+export const hu_querylist = (data) => http.post('/businesszy/h/querybycjr', data);
+
+//户查询
+export const hu_query = (data) => http.post('/businesszy/h/query', data);
+
+//户变更
+export const hu_change = (data) => http.post('/businesszy/h/save', data);
+
+//户注销
+export const hu_cancel = (data) => http.post('/businesszy/h/cancel', data);
+
 //户模块用到的，所有数据字典的数据源：
 export const hu_selectList = {
 	zxhlist: [6,9,14,18,21],
@@ -111,6 +123,24 @@ export const hu_selectList = {
 		id: "其他户型",
 		name: "其他户型"
 	}],
+	hxjg: [
+	{
+		id: "平层",
+		name: "平层"
+	}, {
+		id: "错层",
+		name: "错层"
+	}, {
+		id: "复式楼",
+		name: "复式楼"
+	}, {
+		id: "跃层",
+		name: "跃层"
+	},	{
+		id: "其他",
+		name: "其他"
+	},
+	],
 	mjdw: [{
 		id: "平方米",
 		name: "平方米"

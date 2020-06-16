@@ -12,5 +12,13 @@ export default [
 		path: '/seller',
 		name: 'seller',
 		component: () => import('@/pages/seller/seller')
+	},{
+		path: '/buyer',
+		name: 'buyer',
+		component: () => import('@/pages/buyer/buyer')
+	},{
+		path: '/list',
+		name: 'list',
+		component: () => import('@/pages/list/list')
 	}
 ]

@@ -1,74 +1,29 @@
 <template>
-	<div class="page-my-houses px-1 py-4">
+	<div class="page-my-houses pa-3" v-if="!isLoad">
+		<!-- 按钮 -->
+		<div class="btn-div">
+			<v-btn dark color="cyan" to="entry">
+				<v-icon dark size="20">mdi-pencil</v-icon>
+				<span>手动录入</span>
+			</v-btn>
+		</div>
+
 		<!-- 房屋列表 -->
-		<template v-if="showHouses">
-			<v-row class="pa-0 ma-0">
-				<v-col class="pa-0 ma-0 mb-4 px-2" cols="12" sm="12" md="6" lg="4">
-					<v-card elevation="5" class="px-1">
-						<v-card-title  class="pa-2 ma-0 pb-0"><v-icon>mdi-domain</v-icon>房屋1</v-card-title>
-						<v-card-text class="py-0 px-2 ma-0">
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="权证号"
-							value="苏(2016)连云港市不动产权第0018690号"
-							></v-textarea>
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="坐落"
-							value="四川省成都市武侯区红牌楼蓝海office C座1202"
-							></v-textarea>
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="建筑面积"
-							value="110.55m²"
-							></v-textarea>
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="当前状态"
-							value="正常"
-							></v-textarea>
+		<div class="houses-list-div">
+			<v-row>
+				<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="index">
+					<v-card>
+						<v-card-title class="pa-2">房屋{{ index + 1 }}</v-card-title>
+						<v-card-text class="pa-2">
+							<bit-input disabled auto-grow label="房屋坐落" :value="house.h[0].zl"></bit-input>
+							<bit-input disabled auto-grow label="权利人" :value="returnQlrFn(house.qlr)"></bit-input>
+							<bit-input disabled auto-grow label="建筑面积" :value="house.h[0].jzmj+''" suffix="㎡"></bit-input>
 						</v-card-text>
-						<v-card-actions style="justify-content: flex-end;">
-							<v-btn color="primary" large dark to="seller">
-								出售此房
-							</v-btn>
-						</v-card-actions>
-					</v-card>
-				</v-col>
-				<v-col class="pa-0 ma-0 mb-4 px-2" cols="12" sm="12" md="6" lg="4">
-					<v-card elevation="5" class="px-1">
-						<v-card-title  class="pa-2 ma-0 pb-0"><v-icon>mdi-domain</v-icon>房屋1</v-card-title>
-						<v-card-text class="py-0 px-2 ma-0">
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="权证号"
-							value="皖(2016)铜陵市不动产权第0018690号"
-							></v-textarea>
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="坐落"
-							value="四川省成都市武侯区红牌楼蓝海office C座1202"
-							></v-textarea>
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="建筑面积"
-							value="110.55m²"
-							></v-textarea>
-							<v-textarea auto-grow rows="1" hide-details="auto"
-							class="bit-input-textarea ma-0 py-1 pt-2"
-							prefix="当前状态"
-							value="正常"
-							></v-textarea>
-						</v-card-text>
-						<v-card-actions style="justify-content: flex-end;">
-							<v-btn color="primary" large dark @click="cs">
-								出售此房
-							</v-btn>
-						</v-card-actions>
+						<v-card-actions class="pa-2" style="margin-top: -15px;justify-content: flex-end;"><v-btn large color="primary" @click="goSellerFn(house)">出售此房</v-btn></v-card-actions>
 					</v-card>
 				</v-col>
 			</v-row>
-		</template>
+		</div>
 	</div>
 </template>
 <script>
@@ -77,7 +32,8 @@ export default {
 	components: {},
 	data() {
 		return {
-			showHouses:true
+			isLoad: true,
+			housesData: []
 		};
 	},
 	mounted() {
@@ -85,17 +41,48 @@ export default {
 	},
 	methods: {
 		//获取房屋信息
-		getHouseInfoFn(){
-			this.$http('/newSearch/searchHouse',{djywzmzsh:'苏(2016)连云港市不动产权第0018690号'}).then(async res=>{
-				console.log(res)
+		async getHouseInfoFn() {
+			this.$http.post('/v1/business/searchHouse',{}).then(async res=>{
+				this.housesData = res.fwxx;
+				this.isLoad = false;
+				await this.$loading.hide();
 			})
 		},
-		cs(){
-			
+		//返回权利人
+		returnQlrFn(qlr){
+			let qlrStr = '';
+			qlr.forEach((val,index)=>{
+				qlrStr += (index>0?', ':'') + val.grqch
+			});
+			return qlrStr;
+		},
+		//出售房屋
+		goSellerFn(h){
+			this.$bit.router('/seller',h)
 		}
 	}
 };
 </script>
-<style  scoped lang="scss">
-	
+<style scoped lang="scss">
+.btn-div {
+	margin-bottom: 5px;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
+.dialog-entry-container {
+	background-color: rgba(0, 0, 0, 0.33);
+	width: 100%;
+	height: 100%;
+	padding: 76px 12px;
+	border-radius: 4px;
+	overflow: hidden;
+	.dialog-entry-div {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+}
 </style>

@@ -3,23 +3,74 @@
 import http from '../common/http'
 
 //申请单位新建
-export const sqdw_add = (data) => http.post('/businesszy/dw/save', data);
+export const sqdw_add = (data) => http.post('/businesszy/dw/save', {
+	ywxh: "1111",
+	...data
+});
+//申请单位变更
+export const sqdw_change = (data) => http.post('/businesszy/dw/save', {
+	ywxh: "1112",
+	...data
+});
+//申请单位注销
+export const sqdw_cancel = (data) => http.post('/businesszy/dw/cancel', {
+	ywxh: "1113",
+	"dw": [{
+		...data
+	}]
+});
 
 //申请个人新建
-export const sqgr_add = (data) => http.post('/businesszy/gr/save', data);
+export const sqgr_add = (data) => http.post('/businesszy/gr/save', {
+	ywxh: "1121",
+	ywbh: null,
+	...data
+});
+//申请个人变更
+export const sqgr_change = (data) => http.post('/businesszy/gr/save', {
+	ywxh: "1122",
+	...data
+});
+//申请个人注销
+export const sqgr_cancel = (data) => http.post('/businesszy/gr/cancel', {
+	ywxh: "1123",
+	"gr": [{
+		...data
+	}]
+});
 
 //申请单位列表查询
-export const sqdw_doRefresh = (data) => http.post('/businesszy/dw/doRefresh', data);
-
+export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {
+	"query": { ...data,"issfyx": "1"
+	}
+});
 //申请单位详细查询
-export const sqdw_getDetail = (data) => http.post('/businesszy/dw/getDetail', data);
+export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
+	"query": { ...data
+	}
+});
 
 //单位个人模块用到的，所有数据字典的数据源：
 export const dwgr_selectList = {
 	//拷贝数据
-	temp:[{id:"xxx",name:"xxx"},{id:"xxx",name:"xxx"}],
+	temp: [{
+		id: "xxx",
+		name: "xxx"
+	}, {
+		id: "xxx",
+		name: "xxx"
+	}],
 	//民族
-	mz:[{id:"汉族",name:"汉族"},{id:"彝族",name:"彝族"},{id:"壮族",name:"壮族"}],
+	mz: [{
+		id: "汉族",
+		name: "汉族"
+	}, {
+		id: "彝族",
+		name: "彝族"
+	}, {
+		id: "壮族",
+		name: "壮族"
+	}],
 	//单位类别
 	dwlb: [{
 		id: "出让方",

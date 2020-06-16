@@ -1,51 +1,51 @@
 <template>
 	<div class="page-entry px-3 py-4">
 		<v-form ref="form">
-			<v-card elevation="5" class="px-1">
-				<v-card-title class="pa-2 ma-0 pb-0" style="justify-content: space-between;">
-					<span>录入我的房屋信息:</span>
-					<v-btn text color="error" replace to="index">关闭</v-btn>
+			<v-card elevation="5" style="vertical-align: middle;">
+				<v-card-title class="pa-2" style="justify-content: space-between;">
+					<v-btn text color="primary"><v-icon size="20">mdi-crop-free</v-icon> <span style="line-height: 20px;">扫描产权证</span></v-btn>
+					<v-btn text color="error" @click="closeFn">关闭</v-btn>
 				</v-card-title>
 				<v-card-text class="pa-0 ma-0">
 					<v-row class="pa-0 ma-0">
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权证号" :rules="rules.NOEmpty" v-model="ywdjzmzsh"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="权证号"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权利人" :rules="rules.NOEmpty" v-model="ydqlr"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="权利人"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="共有情况" :rules="rules.NOEmpty" v-model="bussinfo.ydgyqk"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="身份证号码"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="12" lg="12">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="坐落" :rules="rules.NOEmpty" v-model="house.zl"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="手机"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="不动产单元号" :rules="rules.NOEmpty" v-model="house.hdjdydm"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="共有情况"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权利类型"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权利性质"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="不动产单元号"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="用途" :rules="rules.NOEmpty" v-model="house.ghyt"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="权利类型"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="面积(㎡)" :rules="rules.NOEmpty" v-model="house.jzmj"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="权利性质"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="4" lg="4">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="使用期限"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="用途"></bit-input>
 						</v-col>
-						<v-col class="pa-2 ma-0 pb-0 my-1" cols="12" sm="12" md="12" lg="12">
-							<v-textarea auto-grow rows="1" hide-details="auto" class="bit-input-textarea ma-0 pa-0" prefix="权利其他情况"></v-textarea>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="建筑面积" suffix="㎡"></bit-input>
 						</v-col>
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="py-0">
 					<v-row style="justify-content: flex-end;">
-						<v-col cols="12" sm="12" md="3" lg="2"><v-btn color="primary" block x-large dark @click="submit">保存</v-btn></v-col>
+						<v-col cols="12" sm="12" md="3" lg="2"><v-btn color="primary" block large dark @click="submit">保存</v-btn></v-col>
 					</v-row>
 				</v-card-actions>
 			</v-card>
@@ -53,6 +53,7 @@
 	</div>
 </template>
 <script>
+/*eslint-disable*/
 import { NOEmpty } from '@/common/validate-rules.js';
 export default {
 	name: 'entry',
@@ -71,10 +72,13 @@ export default {
 		};
 	},
 	methods: {
+		//关闭
+		closeFn(){
+			this.$router.back();
+		},
 		//保存
 		async submit() {
-			//this.$refs.form.validate()
-			if(1<2){
+			if(this.$refs.form.validate()){
 				// let postData={house:this.house,yideng:this.yideng,bussinfo:this.bussinfo,ywxh:this.ywxh}
 				let postData={
 					house:{
@@ -98,7 +102,7 @@ export default {
 					await this.$confirm('保存成功!',[{
 						text:'知道了',
 						onPress:()=>{
-							this.$router.replace('index')
+							this.$router.back()
 						}
 					}])
 				})

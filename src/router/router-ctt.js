@@ -42,13 +42,13 @@ export default [
 				meta:{ title: '宗地合并',cttBar: true}
 			},
 			{
-				path: 'sqdwxj',
+				path: 'sqdw/xj',
 				name: 'ctt-sqdwxj',
 				component: () => import('../pages/ctt/dwgr/sqdw/xj'),
 				meta:{ title: '申请单位新建',cttBar: true}
 			},
 			{
-				path: 'sqgrxj',
+				path: 'sqgr/xj',
 				name: 'ctt-sqgrxj',
 				component: () => import('../pages/ctt/dwgr/sqgr/xj'),
 				meta:{ title: '申请个人新建',cttBar: true}
@@ -60,12 +60,23 @@ export default [
 				meta:{ title: '幢新建',cttBar: true}
 			},
 			{
+				path: 'zh/zhList',
+				name: 'ctt-zh-zhList',
+				component: () => import('../pages/ctt/zh/zhList'),
+				meta:{ title: '幢列表',cttBar: true}
+			},
+			{
+				path: 'zh/zhxx',
+				name: 'ctt-zh-zhxx',
+				component: () => import('../pages/ctt/zh/zhxx'),
+				meta:{ title: '幢详细',cttBar: true}
+			},
+			{
 				path: 'huxj',
 				name: 'ctt-huxj',
 				component: () => import('../pages/ctt/hu/huxj/huxj'),
 				meta:{ title: '户新建',cttBar: true}
 			},
-
 			{
 				path: 'sqdw',
 				name: 'ctt-sqdw',
@@ -77,6 +88,30 @@ export default [
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
 				meta:{ title: '申请单位详情',cttBar: true}
+			},
+			{
+				path: 'sqgr',
+				name: 'ctt-sqgr',
+				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),
+				meta:{ title: '申请个人',cttBar: true}
+			},
+			{
+				path: 'sqgr/detail',
+				name: '',
+				component: () => import('../pages/ctt/dwgr/sqgr/detail'),
+				meta:{ title: '申请个人详情',cttBar: true}
+			},
+			{
+				path: 'hulist',
+				name: 'ctt-hulist',
+				component: () => import('../pages/ctt/hu/huxj/huList'),
+				meta:{ title: '户列表',cttBar: true}
+			},
+			{
+				path: 'hudetail',
+				name: 'ctt-hudetail',
+				component: () => import('../pages/ctt/hu/huxj/huDetail'),
+				meta:{ title: '户详情',cttBar: true}
 			},
             {
                 path: 'ht/xf',

@@ -1,42 +1,42 @@
 <template>
   <v-container>
-    <v-container>
-      <v-btn @click="deleteLogInfo">清空数据</v-btn>
-    </v-container>
+    <v-card class="mx-auto" max-width="400">
+      <v-img
+        class="white--text align-end"
+        height="200px"
+        src="https://cdn.vuetifyjs.com/images/cards/docks.jpg"
+      ></v-img>
+      <v-card-subtitle class="pb-0">你确定要退出登录?</v-card-subtitle>
+      <v-card-text class="text--primary">
+        <div>退出登录将清空所有缓存数据</div>
+      </v-card-text>
+      <v-card-actions>
+        <v-btn text color="deep-purple accent-4" @click="cancel">取消</v-btn>
+        <v-btn text color="deep-purple accent-4" @click="deleteLogInfo">确认</v-btn>
+      </v-card-actions>
+    </v-card>
   </v-container>
 </template>
 <script>
 /*eslint-disable*/
 export default {
   data() {
-    return {
-
-    };
+    return {};
   },
   methods: {
-    deleteLogInfo() {
+    async deleteLogInfo() {
       //清除后台token
-      this.$http.get("/sys/login/logout").then(res => {
-      });
-      this.$confirm("确认要清空缓存数据?", [
-        {
-          text: "取消",
-          onPress: () => {
-            console.log("取消");
-          }
-        },
-        {
-          text: "确认",
-          onPress: () => {
-            localStorage.removeItem("isLogin");
-            this.$store.commit("isLogin", false);
-            localStorage.removeItem("isToken");
-            this.$store.commit("isToken", "");
-            this.$router.replace("/");
-          }
-        }
-      ]);
+      await this.$http.get("/sys/login/logout").then(res => {});
+      localStorage.removeItem("isLogin");
+      this.$store.commit("isLogin", false);
+      localStorage.removeItem("isToken");
+      sessionStorage.clear()
+      this.$store.commit("isToken", "");
+      this.$router.push("/login");
     },
-  },
+    cancel() {
+      this.$router.push("/user");
+    }
+  }
 };
 </script>

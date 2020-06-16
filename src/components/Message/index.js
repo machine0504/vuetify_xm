@@ -21,19 +21,16 @@ export default {
 
         Vue.prototype.$message = {
             show,
-            info: (msg, time) => {
+            info: (msg, time=2000) => {
                 show(msg, '#2196f3', time)
             },
-            error: (msg, time) => {
-                if(!time){
-                    time = 1000
-                }
-                show(msg, '#ff5252', time)
+            error: (msg, time=2000) => {
+                show(msg, '#E57373', time)
             },
-            warning: (msg, time) => {
+            warning: (msg, time=2000) => {
                 show(msg, '#fb8c00', time)
             },
-            success: (msg, time) => {
+            success: (msg, time=2000) => {
                 show(msg, '#4caf50', time)
             }
 

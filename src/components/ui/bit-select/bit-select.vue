@@ -1,0 +1,109 @@
+<template>
+	<div class="select-container">
+		<v-select
+			class="bit-select-com"
+			outlined persistent-hint
+			hide-details="auto"
+			no-data-text="暂无选项数据"
+			:readonly="readonly"
+			:disabled="disabled"
+			:error="error"
+			:hint="hint" 
+			:error-messages="errorMessages"
+			:label="label"
+			v-model="selectVal"
+			:placeholder="placeholder"
+			:items="items"
+			@input="inputFn"
+			@change="changeFn"
+			@click="clickFn"
+		></v-select>
+	</div>
+</template>
+<script>
+export default {
+	props:{
+		label:{
+			type: String,
+			default: ''
+		},
+		value:{
+			type: String,
+			default: ''
+		},
+		items:{
+			type: Array,
+			default: function() {
+			  return []
+			}
+		},
+		placeholder:{
+			type: String,
+			default: '请选择'
+		},
+		readonly:{
+			type: Boolean,
+			default: false
+		},
+		disabled:{
+			type: Boolean,
+			default: false
+		},
+		error:{
+			type: Boolean,
+			default: false
+		},
+		errorMessages:{
+			type: String,
+			default: ''
+		},
+		hint:{
+			type: String,
+			default: ''
+		}
+	},
+	data() {
+		return {
+			selectVal:this.value
+		};
+	},
+	created() {
+		//默认选中第一
+		if(this.value!=''){
+			this.selectVal = this.value;
+		}else if(this.items.length>0){
+			this.selectVal = this.items[0].value;
+		}else{
+			this.selectVal = '';
+		}
+		
+		this.$emit('input',this.selectVal);
+	},
+	watch:{
+		value(nVal,oVal){
+			this.selectVal = nVal;
+		}
+	},
+	methods: {
+		//inputFn
+		inputFn(e){
+			this.$emit('input',e);
+		},
+		//changeFn
+		changeFn(e){
+			this.$emit('change',e);
+		},
+		async clickFn(){
+			await document.activeElement.blur();
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+	.select-container{
+		position: relative;
+		padding: 0;
+		margin-top: 5px;
+		margin-bottom: 12px;
+	}
+</style>

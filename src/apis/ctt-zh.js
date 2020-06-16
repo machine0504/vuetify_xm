@@ -2,7 +2,14 @@
 import http from '../common/http'
 
 
-//幢新建保存
+//幢新建保存,变更所用接口
 export const zh1Save = (data) => http.post('/businesszy/zh1/save',data)
 
-// export const getZh1Save = (data) => http.post('/zh1/getZh1',data)
+//幢列表查询
+export const getZh1ByCjr = (data) => http.post('/businesszy/zh1/querybycjr',data)
+
+//幢条件查询
+export const getZh1ByTj = (data) => http.post('/businesszy/zh1/query',data)
+
+//幢注销
+export const zh1Cancel = (data) => http.post('/businesszy/zh1/cancel',data)
