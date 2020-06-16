@@ -222,7 +222,14 @@
 						text: "确认",
 						onPress: () => {
 							console.log(this.dw)
-							this.dw.issfyx = 0;
+							//调用注销接口
+							sqdw_cancel({dwxh:this.dw.dwxh}).then(resp => {
+								this.is_success = true;
+								this.dw.issfyx = 0;
+								this.$message.success("注销成功",1000);
+							}).catch((err) => {
+								this.$message.error(err);
+							});
 						}
 					}
 				]);

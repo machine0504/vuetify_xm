@@ -45,6 +45,7 @@ export default {
 </script>
 <style>
 @import url('./common/common.css');
+@import url('./common/ctt_dwgr.css');
 .lg2 > .v-btn__content {
 	width: 100%;
 	height: 100%;

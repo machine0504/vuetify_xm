@@ -6,13 +6,16 @@ import http from '../common/http'
 export const hu_add = (data) => http.post('/businesszy/h/save', data);
 
 //户列表
-export const hu_querylist = () => http.post('/businesszy/h/querybycjr');
+export const hu_querylist = (data) => http.post('/businesszy/h/querybycjr', data);
 
 //户查询
 export const hu_query = (data) => http.post('/businesszy/h/query', data);
 
 //户变更
 export const hu_change = (data) => http.post('/businesszy/h/save', data);
+
+//户注销
+export const hu_cancel = (data) => http.post('/businesszy/h/cancel', data);
 
 //户模块用到的，所有数据字典的数据源：
 export const hu_selectList = {
