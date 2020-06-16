@@ -1,9 +1,7 @@
 <template>
     <div>
-        <v-checkbox
-                label="aa"
-                dense
-        ></v-checkbox>
+        <v-select label="币种" :items="bzItems" v-model="bz" ></v-select>
+
         <v-stepper v-model="e1" vertical>
             <template v-for="n in steps.length">
                 <v-stepper-step
@@ -18,8 +16,9 @@
 
                 <v-stepper-content :key="`${n}-content`" :step="n">
 
+
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <div :ref="getChapterId(n -1)"></div>
+                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo"></component>
 
                     <v-row justify="center">
 
@@ -41,19 +40,27 @@
 </template>
 
 <script>
-    import Vue from 'vue'
-    import htCfg from './cfg'
+
+    import {steps,chapters} from './cfg'
+    import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
+    import {bzItems} from '../zdb'
 
     export default {
         name: "qfht",
+        components:{
+            ...chapters()
+        },
         data() {
             return {
-                e1: 2,
-                steps: htCfg,
+                bzItems,
+                bz: '人民币',
+                e1: 3,
+                steps,
                 altLabels: true,
                 editable: true,
                 //业务Json数据
                 ywInfo:{},
+                htnr:{}
             }
         },
         computed: {},
@@ -80,23 +87,18 @@
                     this.e1 = n + 1
                 }
             },
-            getChapterId(index) { //index 从 0 开始
-                return 'chapter' + index
+            saveHt(){
+                let data = this.ywInfo
+                data.htnr = this.htnr
+                //发送请求
             }
         },
-        mounted() {
-            let that = this
-            let index = 0
-            for (; index < htCfg.length; index++) {
-                let chapter = htCfg[index]
-                new Vue({
-                    render: h => h(chapter.content,{
-                        props: { value: that.ywInfo },
-                        on: { input(event) { console.log(event); that.ywInfo = event}, },
-                    })
-                })
-                    .$mount(that.$refs[that.getChapterId(index)][0])
-            }
+        created() {
+            this.ywInfo = queryContractDataByYwbh({
+                "ywbh":2020022600002,
+                "ywmcxh": 3101
+            })
+            this.htnr = this.ywInfo.htnr
         }
     }
 </script>

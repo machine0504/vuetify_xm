@@ -1,9 +1,5 @@
 <template>
     <div>
-        <v-checkbox
-                label="aa"
-                dense
-        ></v-checkbox>
         <v-stepper v-model="e1" vertical>
             <template v-for="n in steps.length">
                 <v-stepper-step
@@ -18,8 +14,9 @@
 
                 <v-stepper-content :key="`${n}-content`" :step="n">
 
+
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <div :ref="getChapterId(n -1)"></div>
+                    <component  :is="steps[n-1].name" v-model="ywInfo"></component>
 
                     <v-row justify="center">
 
@@ -41,19 +38,24 @@
 </template>
 
 <script>
-    import Vue from 'vue'
-    import htCfg from './cfg'
+    import {steps,chapters} from './cfg'
+    import chapter3 from '../qf/chapter3'
+    import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
 
     export default {
         name: "xfht",
+        components:{
+          ...chapters()
+        },
         data() {
             return {
                 e1: 1,
-                steps: htCfg,
+                steps: steps,
                 altLabels: true,
                 editable: true,
                 //业务Json数据
                 ywInfo:{},
+                com:'chapter3'
             }
         },
         computed: {},
@@ -84,19 +86,12 @@
                 return 'chapter' + index
             }
         },
-        mounted() {
-            let that = this
-            let index = 0
-            for (; index < htCfg.length; index++) {
-                let chapter = htCfg[index]
-                new Vue({
-                    render: h => h(chapter.content,{
-                        props: { value: that.ywInfo },
-                        on: { input(event) { console.log(event); that.ywInfo = event}, },
-                    })
-                })
-                    .$mount(that.$refs[that.getChapterId(index)][0])
-            }
+        created() {
+            this.ywInfo = queryContractDataByYwbh({
+                "ywbh":2020022600002,
+                "ywmcxh": 3101
+            })
+            console.log(this.ywInfo)
         }
     }
 </script>

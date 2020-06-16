@@ -16,3 +16,6 @@ export const zhlxItems = ['国有土地使用证号','不动产权证书号']
 
 //规划用途
 export const ghytItems = ['住宅','办公','商业']
+
+//币种
+export const bzItems = ['人民币','美元','欧元']

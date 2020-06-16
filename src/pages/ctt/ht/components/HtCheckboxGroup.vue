@@ -1,5 +1,5 @@
 <template>
-    <span>
+    <span class="ml-1 mr-1">
         <ht-checkbox v-model="groupValues[index]" :label="item" :disabled="disabled" v-for="(item,index) in items" :key="index" @input="input(item)"></ht-checkbox>
     </span>
 </template>

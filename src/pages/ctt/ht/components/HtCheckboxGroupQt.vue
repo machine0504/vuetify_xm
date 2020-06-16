@@ -1,17 +1,19 @@
 <template>
-    <span>
+    <span class="ml-1 mr-1">
         <ht-checkbox v-model="groupValues[index]" :label="item" :disabled="disabled" v-for="(item,index) in items" :key="index" @input="input(item)"></ht-checkbox>
-        <ht-checkbox v-model="groupValues.qt" :label="groupValues.qt ? val : '其他'"  :disabled="disabled" :edit-label="groupValues.qt" @updateLabel="updateLabel" @input="updateLabel(newLabel)"></ht-checkbox>
+        <ht-checkbox-input v-model="groupValues.qt" :label="groupValues.qt ? val : '其他'"  :disabled="disabled" :edit-label="groupValues.qt" @updateLabel="updateLabel" @input="updateLabel(newLabel)"></ht-checkbox-input>
     </span>
 </template>
 
 <script>
     import HtCheckbox from './HtCheckbox'
+    import HtCheckboxInput from './HtCheckboxInput'
 
     export default {
         name: "HtCheckboxGroupQt",
         components: {
-            HtCheckbox
+            HtCheckbox,
+            HtCheckboxInput
         },
         props: {
             value: String,

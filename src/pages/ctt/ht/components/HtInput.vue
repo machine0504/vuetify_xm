@@ -7,7 +7,8 @@
             hide-details
             :disabled="disabled"
             style="display: inline-block"
-            :style="style"
+            :style="{width: width + 'px'}"
+            :class="noMargin ? '' : 'ml-1 mr-1'"
     ></v-text-field>
 </template>
 
@@ -17,16 +18,28 @@
         props: {
             value: String,
             label: String,
-            minWidth: String,
-            maxWidth: {
-                type: String,
-                default: '130'
-            },
-            disabled: Boolean
+            noMargin:Boolean,
+            disabled: Boolean,
+            sizeSsm :Boolean,
+            sizeSm :Boolean,
+            sizeMd: Boolean,
+            sizeLg: Boolean,
+            sizeXl: Boolean,
+            size:Number
         },
         model: {
             prop: 'value',
             event: 'input'
+        },
+        data(){
+          return {
+              ssm: 30,
+              sm: 80,
+              md: 150,
+              lg: 260,
+              xl: 320,
+              default: 200
+          }
         },
         computed: {
             val: {
@@ -37,12 +50,26 @@
                     this.$emit('input', val)
                 }
             },
-            style() {
-                if (this.minWidth) {
-                    return {minWidth: this.minWidth + 'px'}
-                } else {
-                    return {maxWidth: this.maxWidth + 'px'}
+            width() {
+                if(this.size){
+                    return this.size
                 }
+                if(this.sizeSsm){
+                    return this.ssm
+                }
+                if(this.sizeSm){
+                    return this.sm
+                }
+                if(this.sizeMd){
+                    return this.md
+                }
+                if(this.sizeLg){
+                    return this.lg
+                }
+                if(this.sizeXl){
+                    return this.xl
+                }
+                return this.default
 
             }
         }

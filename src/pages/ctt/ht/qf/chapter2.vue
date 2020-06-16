@@ -4,11 +4,11 @@
         <p>
 
             1、出卖人以
-            <ht-checkbox-group-qt v-model="ywInfo.syqhqfs" :items="syqhqfsItems"></ht-checkbox-group-qt>
+            <ht-radio-group-input v-model="ywInfo.syqhqfs" :items="syqhqfsItems"></ht-radio-group-input>
             方式取得坐落于
             <ht-input v-model="ywInfo.zd"/>
             地块的建设用地使用权。该地块
-            <ht-checkbox-group v-model="ywInfo.zhlx" :items="zhlxItems"></ht-checkbox-group>
+            <ht-radio-group v-model="ywInfo.zhlx" :items="zhlxItems"></ht-radio-group>
             为
             <ht-input v-model="ywInfo.zhao"></ht-input>
             ，土地使用权面积为
@@ -44,7 +44,7 @@
         <p>
 
             1、该商品房的规划用途为
-            <ht-checkbox-group-qt v-model="ywInfo.ghyt" :items="ghytItems"></ht-checkbox-group-qt>
+            <ht-radio-group-input v-model="ywInfo.ghyt" :items="ghytItems"></ht-radio-group-input>
             。
         </p>
         <p>
@@ -94,7 +94,7 @@
         <p>
 
             与该商品房有关的抵押情况为
-            <ht-checkbox-group :items="['抵押','未抵押']" v-model="ywInfo.qlxc1"/>
+            <ht-radio-group :items="['抵押','未抵押']" v-model="ywInfo.qlxc1"/>
         </p>
         <p>
 
@@ -171,7 +171,7 @@
             <ht-input v-model="ywInfo.wyjbl"/>
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，
             由出卖人支付
-            <ht-checkbox-group :items="['已付房价款一倍','买受人全部损失']" v-model="ywInfo.wyjzffs"/>
+            <ht-radio-group :items="['已付房价款一倍','买受人全部损失']" v-model="ywInfo.wyjzffs"/>
             的赔偿金。
         </p>
 
@@ -180,15 +180,16 @@
 
 <script>
     import HtInput from '../components/HtInput'
-    import HtCheckboxGroupQt from '../components/HtCheckboxGroupQt'
-    import HtCheckboxGroup from '../components/HtCheckboxGroup'
+    import HtRadioGroupInput from '../components/HtRadioGroupInput'
+    import HtRadioGroup from '../components/HtRadioGroup'
     import {syqhqfsItems, zhlxItems, ghytItems} from '../zdb'
 
     export default {
         name: "chapter2",
-        components: {HtInput, HtCheckboxGroupQt, HtCheckboxGroup},
+        components: {HtInput, HtRadioGroupInput, HtRadioGroup},
         props: {
-            value: Object
+            value: Object,
+            ywInfo: Object
         },
         data() {
             return {
@@ -199,7 +200,7 @@
             }
         },
         computed: {
-            ywInfo: {
+            htnr: {
                 get() {
                     return this.value
                 },
@@ -216,9 +217,12 @@
 <style scoped>
     p {
         text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
     }
     h3{
         margin-bottom: 20px;
+        margin-top: 4px;
     }
 
 </style>

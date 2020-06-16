@@ -1,60 +1,59 @@
 <template>
     <div>
-
         <p>出卖人：
-            <ht-input v-model="ywInfo.ysr"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>通讯地址：
-            <ht-input v-model="ywInfo.ysrtxdz"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>邮政编码：
-            <ht-input v-model="ywInfo.ysryzbm"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>营业执照注册号：
-            <ht-input v-model="ywInfo.ysrzjhm"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>企业资质证书号：
-            <ht-input v-model="ywInfo.ysrzzzh"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>法定代表人：
-            <ht-input v-model="ywInfo.ysrfrdb"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
             联系电话：
-            <ht-input v-model="ywInfo.ysrfrdblxdh"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>委托代理人：
-            <ht-input v-model="ywInfo.ysrwtr"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
             联系电话：
-            <ht-input v-model="ywInfo.ysrwtrlxdh"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>委托销售经纪机构：
-            <ht-input v-model="ywInfo.jjjg" min-width="400"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch" min-width="400"></ht-input>
         </p>
         <p>通讯地址：
-            <ht-input v-model="ywInfo.jjjgtxdz" min-width="400"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch" min-width="400"></ht-input>
         </p>
         <p>邮政编码：
-            <ht-input v-model="ywInfo.jjjgyzbh"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>营业执照注册号：
-            <ht-input v-model="ywInfo.jjjgzjhm"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>经纪机构备案证明号：
-            <ht-input v-model="ywInfo.jjjgzzzh"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>法定代表人：
-            <ht-input v-model="ywInfo.jjjgfr"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
             联系电话：
-            <ht-input v-model="ywInfo.jjjgfrlxdh"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>买方（下称“乙方”）：
-            <ht-input v-model="ywInfo.yfname"></ht-input>
+            <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
         <p>国籍/户籍所在地：
             <ht-input v-model="ywInfo.hjszss"></ht-input>
         </p>
         <!--  证件类型   todo   -->
         <p>证件类型：
-            <ht-checkbox-group-qt v-model="zjlx" :items="zjlxItems"></ht-checkbox-group-qt>
+            <ht-radio-group-input v-model="zjlx" :items="zjlxItems"></ht-radio-group-input>
         </p>
         <p>证件号码：
             <ht-input v-model="ywInfo.zjhm"></ht-input>
@@ -70,16 +69,16 @@
             <ht-input v-model="ywInfo.yfyzbm"></ht-input>
         </p>
         <p>共有方式为
-            <ht-checkbox-group v-model="gyfs" :items="gyfsItems"></ht-checkbox-group>
+            <ht-radio-group v-model="gyfs" :items="gyfsItems"></ht-radio-group>
             ，按份共有份额为
             <ht-input v-model="ywInfo.qlfe"></ht-input>
-            <ht-checkbox-group :items="dlrItems" v-model="dlr"></ht-checkbox-group>
+            <ht-radio-group :items="dlrItems" v-model="dlr"></ht-radio-group>
             ：
             <ht-input v-model="ywInfo.dlrmc"></ht-input>
         </p>
         <!--  证件类型   todo   -->
         <p>证件类型：
-            <ht-checkbox-group-qt v-model="zjlx" :items="zjlxItems"></ht-checkbox-group-qt>
+            <ht-radio-group-input v-model="zjlx" :items="zjlxItems"></ht-radio-group-input>
         </p>
         <p>证件号码：
             <ht-input v-model="ywInfo.dlrzjhm"></ht-input>
@@ -99,15 +98,16 @@
 
 <script>
     import HtInput from '../components/HtInput'
-    import HtCheckboxGroup from '../components/HtCheckboxGroup'
-    import HtCheckboxGroupQt from '../components/HtCheckboxGroupQt'
+    import HtRadioGroup from '../components/HtRadioGroup'
+    import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import {zjlxItems,gyfsItems,dlrItems} from '../zdb'
 
     export default {
         name: "chapter1",
-        components: {HtInput, HtCheckboxGroup,HtCheckboxGroupQt},
+        components: {HtInput, HtRadioGroup,HtRadioGroupInput},
         props: {
-            value: Object
+            value: Object,
+            ywInfo: Object
         },
         data() {
             return {
@@ -121,7 +121,7 @@
             }
         },
         computed: {
-            ywInfo: {
+            htnr: {
                 get() {
                     return this.value
                 },
@@ -138,6 +138,8 @@
 <style scoped>
     p {
         text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
     }
     h3{
         margin-bottom: 20px;
