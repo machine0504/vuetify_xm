@@ -92,8 +92,15 @@
 	margin-top: 8px;
 	color: rgba(0, 0, 0, .9) !important;
 }
+.bit-input-com.v-input.v-text-field input[disabled]{
+	color: rgba(0, 0, 0, .6) !important;
+}
 .bit-input-com.v-input.v-text-field--outlined .v-label{
 	top: 14px !important;
+	color: rgba(0,0,0,.7);
+}
+.bit-input-com.v-text-field--outlined .v-label.v-label--is-disabled{
+	color: rgba(0,0,0,.3);
 }
 .bit-input-com.v-input.v-text-field--enclosed.v-text-field--outlined .v-label.v-label--active,.bit-input-com.v-textarea.v-text-field--enclosed.v-text-field--outlined .v-label.v-label--active{
 	transform: translateY(-26px) scale(0.85);
@@ -136,6 +143,9 @@
 	line-height: 22px;
 	padding-top: 4px;
 	padding-right: 0;
+}
+.bit-input-com.v-textarea textarea[disabled]{
+	color: rgba(0, 0, 0, .6) !important;
 }
 .bit-input-com.v-text-field > .v-input__control > .v-input__slot > .v-text-field__slot{
 	padding-bottom: 6px;

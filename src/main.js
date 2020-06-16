@@ -25,6 +25,13 @@ import Loading from './components/Loading'
 Vue.use(Loading)
 
 
+//公共方法的JS
+import Bit from '@/common/common.js'
+Vue.prototype.$bit = Bit;
+
+//api的JS
+import BitApi from '@/apis/api-wxt.js'
+Vue.prototype.$api = BitApi;
 
 //bit-input组件
 import BitInput from '@/components/ui/bit-input/index.js'

@@ -29,13 +29,15 @@ export default {
 <style lang="scss" scoped>
     .bit-tip-com{
 		padding: 0 6px;
-		margin-bottom: 8px;
+		padding-top: 2px;
+		margin-bottom: 6px;
+		line-height: 18px;
 		&>span{
 			font-size: 14px;
 			letter-spacing: .5px;
 			word-break: break-all;
 			color:#F0AD4E;
-			line-height: 16px;
+			line-height: 18px;
 			text-indent: 10px;
 			display: inline-block;
 		}
