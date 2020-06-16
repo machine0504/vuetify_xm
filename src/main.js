@@ -29,6 +29,10 @@ Vue.use(Loading)
 import Bit from '@/common/common.js'
 Vue.prototype.$bit = Bit;
 
+//api的JS
+import BitApi from '@/apis/api-wxt.js'
+Vue.prototype.$api = BitApi;
+
 //bit-input组件
 import BitInput from '@/components/ui/bit-input/index.js'
 Vue.use(BitInput)

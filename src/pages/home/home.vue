@@ -46,7 +46,7 @@
               v-for="(item, k) in initeTypeArray"
               :key="k"
             >
-              <v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
+              <v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;" @click="itemClick(item)">
                 <v-icon
                   v-if="item.name == '云TT'"
                   @click="goCTT()"
@@ -203,33 +203,67 @@ export default {
           show: true
         },
         {
-          name: "现房买卖",
-          show: true
+          name: "卖方1",
+          show: true,
+		  fn:()=>{
+			  this.signFn({
+			  	"account":"23880605025",
+			  	"password":"123456"
+			  },'卖方1：倪辉')
+			 //  this.signFn({
+			 //  	"grqch":"静静",
+			 //  	"zjlb":"身份证",
+			 //  	"zjhm":"513021198907262184",
+			 //  	"lxdh":33880605025,
+				// dlzh:33880605025,
+				// dlmm:123456
+			 //  })
+		  }
         },
         {
-          name: "现房变更房屋",
-          show: true
+          name: "卖方2",
+          show: true,
+		  fn:()=>{
+		  		  
+		  }
         },
         {
-          name: "现房抵押",
-          show: true
+          name: "买方1",
+          show: true,
+		  fn:()=>{
+		  		this.signFn({
+		  			account:'13880605025',
+		  			password:"123456"
+		  		},'买方1：王小天')	  
+		  }
         },
         {
-          name: "现房抵押注销",
-          show: true
+          name: "买方2",
+          show: true,
+		  fn:()=>{
+		  		this.signFn({
+		  			account:'33880605025',
+					password:"123456"
+		  		},'买方2：静静')		  
+		  }
         },
         {
-          name: "现房交易",
-          show: true
+          name: "我要卖房",
+          show: true,
+		  fn:()=>{
+			  this.$router.push('my-houses')
+		  }
         },
         {
-          name: "存量房抵押",
-          show: true
+          name: "我要买房",
+          show: true,
+		  fn:()=>{
+		  	this.$router.push('buyer')
+		  }
         },
         {
           name: "存量房交易",
-          show: true,
-          to: "/my-houses"
+          show: true
         },
         {
           name: "存量房变更",
@@ -361,7 +395,23 @@ export default {
     },
     goCTT() {
       this.$router.push("ctt");
-    }
+    },
+	itemClick(item){
+		if(item.fn){
+			item.fn();
+		}
+	},
+	//测试登录 /v1/user/register
+	async signFn(data,grqch){
+		await this.$loading.show();
+		await this.$http.post('/sys/login/login',data).then(async res=>{
+			this.$bit.storage.setItem('isToken',res.data);
+			this.$message.success('切换成功,当前登录 '+grqch+'!')
+			await this.$loading.hide();
+		}).catch(err=>{
+			this.$message.error('切换用户失败,请重试!')
+		})
+	}
   }
 };
 </script>

@@ -5,6 +5,7 @@
 			outlined persistent-hint
 			hide-details="auto"
 			rows="1"
+			:rules="rules"
 			:auto-grow="autoGrow"
 			:readonly="readonly"
 			:disabled="disabled"
@@ -22,6 +23,7 @@
 			class="bit-input-com"
 			outlined persistent-hint
 			hide-details="auto"
+			:rules="rules"
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
@@ -39,6 +41,12 @@
 <script>
 export default {
 	props: {
+		rules:{
+			type:Array,
+			default: function() {
+			  return []
+			}
+		},
 		autoGrow: {
 			type: Boolean,
 			default: false
@@ -48,7 +56,6 @@ export default {
 			default: ''
 		},
 		value:{
-			type: String,
 			default: ''
 		},
 		placeholder:{
@@ -82,20 +89,22 @@ export default {
 	},
 	data() {
 		return {
-			inputVal:''
+			inputVal:this.value
 		};
 	},
-	created() {
-		this.inputVal = this.value;
+	watch:{
+		value(nVal,oVal){
+			this.inputVal = nVal;
+		}
 	},
 	methods: {
 		//inputFn
 		inputFn(e){
-			this.$emit('input',e);
+			this.$emit('input',this.inputVal);
 		},
 		//changeFn
 		changeFn(e){
-			this.$emit('change',e);
+			this.$emit('change',this.inputVal);
 		}
 	}
 };

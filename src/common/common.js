@@ -4,6 +4,7 @@
  
  //session
  const session = window.sessionStorage||sessionStorage;
+ const storage = window.localStorage||localStorage;
  
 //随机uuid
 const uuid = () => {
@@ -25,6 +26,7 @@ const retrunRouterParamId = (param)=>{
 
 export default{
 	session,
+	storage,
 	uuid,
 	retrunRouterParamId
 }

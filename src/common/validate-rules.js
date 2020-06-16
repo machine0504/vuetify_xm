@@ -56,3 +56,20 @@ export const intRules = [
     v => !!v || '不能为空',
     v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
 ]
+
+//银行卡号
+export const bankRules = [
+    v => !!v || '银行卡不能为空',
+	v => ((/^[+]{0,1}(\d+)$/.test(v)) && v && v.length >= 16 && v.length <= 20) || '银行卡号格式不正确',
+]
+
+//金额
+export const moneyRules = [
+    v => !!v || '金额不能为空',
+    v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
+]
+
+export const formRules = {
+	NOEmpty,IDRules,nameRules,mobileRules,validateCodeRules,pasRules,NUMRules,mjRules,floatRules,float6Rules,intRules,
+	bankRules,moneyRules
+}

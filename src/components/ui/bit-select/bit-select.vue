@@ -16,6 +16,7 @@
 			:items="items"
 			@input="inputFn"
 			@change="changeFn"
+			@click="clickFn"
 		></v-select>
 	</div>
 </template>
@@ -63,7 +64,7 @@ export default {
 	},
 	data() {
 		return {
-			selectVal:''
+			selectVal:this.value
 		};
 	},
 	created() {
@@ -78,6 +79,11 @@ export default {
 		
 		this.$emit('input',this.selectVal);
 	},
+	watch:{
+		value(nVal,oVal){
+			this.selectVal = nVal;
+		}
+	},
 	methods: {
 		//inputFn
 		inputFn(e){
@@ -86,6 +92,9 @@ export default {
 		//changeFn
 		changeFn(e){
 			this.$emit('change',e);
+		},
+		async clickFn(){
+			await document.activeElement.blur();
 		}
 	}
 };
