@@ -1,12 +1,13 @@
 <template>
-    <span class="ml-3 mr-3" style="text-decoration: underline;font-weight: bold">{{amount}}</span>
+    <span  :class="noMargin ? '' : 'ml-2 mr-2'" style="text-decoration: underline;font-weight: bold">{{amount}}</span>
 </template>
 
 <script>
     export default {
         name: "HtMoneyUppercase",
         props:{
-            value:Number
+            value:null,
+            noMargin:Boolean
         },
         computed:{
             amount(){

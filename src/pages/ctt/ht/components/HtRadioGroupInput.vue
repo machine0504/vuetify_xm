@@ -1,5 +1,5 @@
 <template>
-    <v-radio-group class="ml-1 mr-1" row style="display: inline-block"
+    <v-radio-group row style="display: inline-block"
                    dense hide-details v-model="index" :disabled="disabled">
         <v-radio
                 v-for="n in items.length"
@@ -10,7 +10,7 @@
         <v-radio :value="(items.length + 1) + ''">
             <template v-slot:label>
                 <ht-input v-model="qt"
-                        :disabled = " !isInputSelected" :size="120"/>
+                        :disabled = " !isInputSelected" :size="120" no-margin/>
             </template>
         </v-radio>
     </v-radio-group>
@@ -25,7 +25,10 @@
             value: {
                 type: [Object,String],
                 default: () =>{
-                    return {}
+                    return {
+                        index:null,
+                        qt:null
+                    }
                 }
 
             },

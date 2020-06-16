@@ -1,7 +1,5 @@
 <template>
     <div>
-        <v-select label="币种" :items="bzItems" v-model="bz" ></v-select>
-
         <v-stepper v-model="e1" vertical>
             <template v-for="n in steps.length">
                 <v-stepper-step
@@ -43,7 +41,7 @@
 
     import {steps,chapters} from './cfg'
     import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
-    import {bzItems} from '../zdb'
+
 
     export default {
         name: "qfht",
@@ -52,9 +50,7 @@
         },
         data() {
             return {
-                bzItems,
-                bz: '人民币',
-                e1: 3,
+                e1: 4,
                 steps,
                 altLabels: true,
                 editable: true,

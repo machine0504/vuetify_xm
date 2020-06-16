@@ -10,11 +10,11 @@
             items: Array,
             value: String,
             disabled: Boolean,
-            sizeSsm :Boolean,
-            sizeSm :Boolean,
-            sizeMd: Boolean,
-            sizeLg: Boolean,
-            sizeXl: Boolean,
+            ssm :Boolean,
+            sm :Boolean,
+            md: Boolean,
+            lg: Boolean,
+            xl: Boolean,
             size:Number
         },
         computed: {
@@ -30,20 +30,20 @@
                 if (this.size) {
                     return this.size
                 }
-                if (this.sizeSsm) {
-                    return this.ssm
+                if (this.ssm) {
+                    return this.ssmNum
                 }
-                if (this.sizeSm) {
-                    return this.sm
+                if (this.sm) {
+                    return this.smNum
                 }
-                if (this.sizeMd) {
-                    return this.md
+                if (this.md) {
+                    return this.mdNum
                 }
-                if (this.sizeLg) {
-                    return this.lg
+                if (this.lg) {
+                    return this.lgNum
                 }
-                if (this.sizeXl) {
-                    return this.xl
+                if (this.xl) {
+                    return this.xlNum
                 }
                 return this.default
 
@@ -51,12 +51,12 @@
         },
         data() {
             return {
-                ssm: 30,
-                sm: 80,
-                md: 150,
-                lg: 260,
-                xl: 320,
-                default: 200
+                ssmNum: 30,
+                smNum: 80,
+                mdNum: 110,
+                lgNum: 200,
+                xlNum: 250,
+                default: 150
             }
         }
     }

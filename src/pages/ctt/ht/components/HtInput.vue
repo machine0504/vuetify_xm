@@ -7,7 +7,7 @@
             hide-details
             :disabled="disabled"
             style="display: inline-block"
-            :style="{width: width + 'px'}"
+            :style=" fluid ? {width: '100%'} :{width: width + 'px'}"
             :class="noMargin ? '' : 'ml-1 mr-1'"
     ></v-text-field>
 </template>
@@ -20,11 +20,13 @@
             label: String,
             noMargin:Boolean,
             disabled: Boolean,
-            sizeSsm :Boolean,
-            sizeSm :Boolean,
-            sizeMd: Boolean,
-            sizeLg: Boolean,
-            sizeXl: Boolean,
+            ssm :Boolean,
+            sm :Boolean,
+            md: Boolean,
+            lg: Boolean,
+            xl: Boolean,
+            xxl: Boolean,
+            fluid:Boolean,
             size:Number
         },
         model: {
@@ -33,11 +35,12 @@
         },
         data(){
           return {
-              ssm: 30,
-              sm: 80,
-              md: 150,
-              lg: 260,
-              xl: 320,
+              ssmNum: 30,
+              smNum :80,
+              mdNum: 150,
+              lgNum: 260,
+              xlNum: 320,
+              xxlNum: 430,
               default: 200
           }
         },
@@ -54,20 +57,23 @@
                 if(this.size){
                     return this.size
                 }
-                if(this.sizeSsm){
-                    return this.ssm
+                if(this.ssm){
+                    return this.ssmNum
                 }
-                if(this.sizeSm){
-                    return this.sm
+                if(this.sm){
+                    return this.smNum
                 }
-                if(this.sizeMd){
-                    return this.md
+                if(this.md){
+                    return this.mdNum
                 }
-                if(this.sizeLg){
-                    return this.lg
+                if(this.lg){
+                    return this.lgNum
                 }
-                if(this.sizeXl){
-                    return this.xl
+                if(this.xl){
+                    return this.xlNum
+                }
+                if(this.xxl){
+                    return this.xxlNum
                 }
                 return this.default
 

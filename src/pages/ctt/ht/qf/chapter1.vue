@@ -100,7 +100,6 @@
     import HtInput from '../components/HtInput'
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
-    import {zjlxItems,gyfsItems,dlrItems} from '../zdb'
 
     export default {
         name: "chapter1",
@@ -112,11 +111,11 @@
         data() {
             return {
                 zjlx: '护照',
-                zjlxItems,
+                zjlxItems : ['居民身份证','护照','企业统一社会信用代码'],
                 gyfs: '按份共有',
-                gyfsItems,
+                gyfsItems : ['按份共有', '共同所有'],
                 dlr: '法定代理人',
-                dlrItems,
+                dlrItems : ['委托代理人', '法定代理人'],
 
             }
         },

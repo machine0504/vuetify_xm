@@ -182,7 +182,6 @@
     import HtInput from '../components/HtInput'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtRadioGroup from '../components/HtRadioGroup'
-    import {syqhqfsItems, zhlxItems, ghytItems} from '../zdb'
 
     export default {
         name: "chapter2",
@@ -193,9 +192,9 @@
         },
         data() {
             return {
-                syqhqfsItems,
-                zhlxItems,
-                ghytItems,
+                syqhqfsItems : ['出让','划拨'],
+                zhlxItems : ['国有土地使用证号','不动产权证书号'],
+                ghytItems : ['住宅','办公','商业'],
                 zhlx: '不动产权证书号'
             }
         },

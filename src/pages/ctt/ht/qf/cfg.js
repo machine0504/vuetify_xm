@@ -14,6 +14,11 @@ let cfg =[
         title: '第三章 商品房价款',
         name:'chapter3',
         content: () => import('./chapter3')
+    },
+    {
+        title: '第四章 商品房交付条件与交付手续',
+        name:'chapter3',
+        content: () => import('./chapter4')
     }
 ]
 

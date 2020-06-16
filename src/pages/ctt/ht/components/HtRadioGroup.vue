@@ -1,5 +1,5 @@
 <template>
-    <v-radio-group class="ml-1 mr-1" row style="display: inline-block"
+    <v-radio-group row style="display: inline-block"
                    dense hide-details v-model="val">
         <v-radio
                 v-for="n in radioNum"
