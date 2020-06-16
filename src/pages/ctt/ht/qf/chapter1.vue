@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="chapter">
         <p>出卖人：
             <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>
@@ -133,14 +133,3 @@
 
     }
 </script>
-
-<style scoped>
-    p {
-        text-indent: 2em;
-        line-height: 2.5em;
-        margin-bottom: 0;
-    }
-    h3{
-        margin-bottom: 20px;
-    }
-</style>

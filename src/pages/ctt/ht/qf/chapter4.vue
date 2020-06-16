@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="chapter">
         <h3 class="">第九条 商品房交付条件</h3>
         <!--   t9p1     -->
         <p>该商品房交付时应当符合下列第1、2、
@@ -313,17 +313,3 @@
 
     }
 </script>
-
-<style scoped>
-    p {
-        text-indent: 2em;
-        line-height: 2.5em;
-        margin-bottom: 0;
-    }
-
-    h3 {
-        margin-bottom: 20px;
-        margin-top: 4px;
-    }
-
-</style>

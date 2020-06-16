@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="chapter">
         <h3 class="">第六条 计价方式与价款</h3>
         <!--   t6p1     -->
         <p>出卖人与买受人按照下列第
@@ -208,17 +208,3 @@
 
     }
 </script>
-
-<style scoped>
-    p {
-        text-indent: 2em;
-        line-height: 2.5em;
-        margin-bottom: 0;
-    }
-
-    h3 {
-        margin-bottom: 20px;
-        margin-top: 4px;
-    }
-
-</style>

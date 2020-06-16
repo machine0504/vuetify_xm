@@ -17,8 +17,18 @@ let cfg =[
     },
     {
         title: '第四章 商品房交付条件与交付手续',
-        name:'chapter3',
+        name:'chapter4',
         content: () => import('./chapter4')
+    },
+    {
+        title: '第五章 面积差异处理方式',
+        name:'chapter5',
+        content: () => import('./chapter5')
+    },
+    {
+        title: '第六章 规划设计变更',
+        name:'chapter6',
+        content: () => import('./chapter6')
     }
 ]
 

@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="chapter">
         <h3 class="">第一条 项目建设依据</h3>
         <p>
 
@@ -212,16 +212,3 @@
 
     }
 </script>
-
-<style scoped>
-    p {
-        text-indent: 2em;
-        line-height: 2.5em;
-        margin-bottom: 0;
-    }
-    h3{
-        margin-bottom: 20px;
-        margin-top: 4px;
-    }
-
-</style>

@@ -38,7 +38,7 @@
 </template>
 
 <script>
-
+    import './chapter.css'
     import {steps,chapters} from './cfg'
     import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
 
@@ -50,7 +50,7 @@
         },
         data() {
             return {
-                e1: 4,
+                e1: steps.length,
                 steps,
                 altLabels: true,
                 editable: true,
