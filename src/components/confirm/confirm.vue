@@ -1,5 +1,5 @@
 <template>
-    <div class="mask animate__animated animate__zoomInLeft" v-if="isShow">
+    <div class="mask" v-if="isShow">
         <div class="confirm-wrap">
             <div class="message">{{msg}}</div>
             <div class="handle">
@@ -40,9 +40,10 @@ export default {
         background: rgba(0, 0, 0, 0.5);
     }
     .confirm-wrap{
-        width: 350px;
-        height: 200px;
-        background-color: #ffffff;
+        width: 80%;
+        max-width: 400px;
+        height: 150px;
+        background-color: #E3F2FD;
         position: absolute;
         z-index: 1;
         left: 50%;
@@ -52,20 +53,22 @@ export default {
     }
     .confirm-wrap .message{
         text-align: center;
-        font-size: 16px;
-        margin-top: 40px;
+        font-size: 18px;
+        margin-top: 30px;
+        font-weight: bold;
     }
     .confirm-wrap .handle{
         width: 100%;
         display: flex;
         justify-content: space-between;
-        margin-top: 45px;
+        margin-top: 35px;
         box-sizing: border-box;
-        padding: 0 30px;
+        padding: 0 40px;
     }
     .confirm-wrap .handle .btn{
         font-size: 16px;
         cursor: pointer;
+        color:#FF5252
     }
     .confirm-wrap .handle .active{
         color: seagreen;
