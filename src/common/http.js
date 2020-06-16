@@ -5,8 +5,7 @@ import qs from 'qs';
 const storage = window.localStorage||localStorage;
 
 const service = axios.create({
-	//baseURL: 'http://59.203.208.238:8099/ii-ui',
-	baseURL: 'http://192.168.125.12:8080/ii-ui',
+	baseURL: 'http://59.203.208.238:8099/ii-ui',
 	timeout: 15000,//超时15s
 });
 //请求之前
@@ -31,9 +30,9 @@ service.interceptors.response.use(async response => {
 	console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
-		// if(response.config['bitload']){
-		// 	await Vue.prototype.$loading.hide();
-		// }
+		if(response.config['bitload']){
+			await Vue.prototype.$loading.hide();
+		}
 		return res.data
 	}else if(res.type=='nologin'||res.type=='expire'){
 		//console.log(2)
