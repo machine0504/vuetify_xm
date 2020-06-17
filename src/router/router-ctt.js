@@ -69,7 +69,7 @@ export default [
 				path: 'zh/zhxx',
 				name: 'ctt-zh-zhxx',
 				component: () => import('../pages/ctt/zh/zhxx'),
-				meta:{ title: '幢详细',cttBar: true}
+				meta:{ title: '幢详情',cttBar: true}
 			},
 			{
 				path: 'huxj',
