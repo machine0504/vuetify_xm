@@ -3,9 +3,9 @@
         <h3>第九条 商品房交付条件</h3>
         <!--   t9p1     -->
         <p>该商品房交付时应当符合下列第1、2、
-            <ht-input v-model="htnr.t9p1_1"/>
+            <ht-checkbox v-model="htnr.t9p1_1"/>
             3、
-            <ht-input v-model="htnr.t9p1_2"/>
+            <ht-checkbox v-model="htnr.t9p1_2"/>
             4项所列条件：
         </p>
         <!--   t9p2     -->
