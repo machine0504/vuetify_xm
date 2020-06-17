@@ -12,3 +12,17 @@
 .v-data-table-header-mobile th {
 	display: none !important;
 }
+
+/*无底部导航栏时，按钮距离底部,向上排列第2个位置,避免和默认的位置冲突*/
+.btn_fab_b_2 {
+	bottom: calc(72px + 16px) !important;
+}
+
+/*有底部导航栏时，按钮距离底部,向上排列第1个位置,避免和底部导航栏冲突*/
+.nav_btn_fab_b_1 {
+	bottom: calc(56px + 16px) !important;
+}
+
+.nav_btn_fab_b_2 {
+	bottom: calc(56px + 16px + 56px + 16px) !important;
+}

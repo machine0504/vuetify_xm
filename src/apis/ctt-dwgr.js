@@ -19,6 +19,22 @@ export const sqdw_cancel = (data) => http.post('/businesszy/dw/cancel', {
 		...data
 	}]
 });
+//申请单位拆分
+export const sqdw_split = (olddw, newList) => http.post('/businesszy/dw/split', {
+	ywxh: "1114",
+	"olddw": [{
+		...olddw
+	}],
+	"dw": newList
+});
+//申请单位合并
+export const sqdw_merge = (olddw, newList) => http.post('/businesszy/dw/merge', {
+	ywxh: "1115",
+	"olddw": [{
+		...olddw
+	}],
+	"dw": [newList]
+});
 
 //申请个人新建
 export const sqgr_add = (data) => http.post('/businesszy/gr/save', {
@@ -41,7 +57,8 @@ export const sqgr_cancel = (data) => http.post('/businesszy/gr/cancel', {
 
 //申请单位列表查询
 export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {
-	"query": { ...data,"issfyx": "1"
+	"query": { ...data,
+		"issfyx": "1"
 	}
 });
 //申请单位详细查询
