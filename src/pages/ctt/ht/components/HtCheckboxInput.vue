@@ -41,19 +41,62 @@
             event: 'input'
         },
         computed: {
+            inputSize() {
+                if (this.iSize) {
+                    return this.iSize
+                }
+                if (this.iSsm || this.iSm || this.iMd || this.iLg || this.iXl || this.iXxl) {
+                    return null
+                }
+                return this.defaultInputWidth
+            },
             checkbox: {
                 get() {
-                    return this.value
+                    let res
+
+                    if (this.value instanceof Object) {
+                        res = this.value.value
+                    } else {
+                        res = this.value
+                    }
+
+                    for (let i = 0; i < this.items.length; i++) {
+                        if (res === this.items[i]) {
+                            res = i + 1
+                        }
+                    }
+
+                    // console.log('getIndex',res)
+                    return res
                 },
                 set(val) {
-                    this.$emit('input', val)
+                    // console.log('setIndex', val)
+                    let qt = ''
+                    if (val === (this.items.length + 1)) {
+                        qt = this.qt
+                    }
+                    this.$emit('input', {
+                        value: val,
+                        qt: qt
+                    })
                 }
             },
-        },
-        methods:{
-            updateLabel(){
-                this.$emit('updateLabel', this.newLabel)
-            }
+            qt: {
+                get() {
+                    if (this.checkbox && this.value instanceof Object) {
+                        return this.value.qt
+                    } else {
+                        return ''
+                    }
+                },
+                set(val) {
+                    this.$emit('input', {
+                        value: this.checkbox,
+                        qt: val
+                    })
+                }
+
+            },
         }
     }
 </script>

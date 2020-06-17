@@ -63,7 +63,7 @@
                 if (this.iSize) {
                     return this.iSize
                 }
-                if (this.iSsm || this.iSm || this.iM || this.iLg || this.iXl || this.iXxl) {
+                if (this.iSsm || this.iSm || this.iMd || this.iLg || this.iXl || this.iXxl) {
                     return null
                 }
                 return this.defaultInputWidth
