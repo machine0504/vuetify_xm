@@ -44,6 +44,7 @@ router.beforeEach((to, from, next) => {
             store.commit('barShow',false)
         }
         store.commit('CTTBar/setTitle',to.meta.title)
+        document.title = '云TT'
         next()
         return
     }

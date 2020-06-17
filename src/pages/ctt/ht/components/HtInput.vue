@@ -1,0 +1,89 @@
+<template>
+    <v-text-field
+            v-model="val"
+            single-line
+            :label="label"
+            dense
+            hide-details
+            :disabled="disabled"
+            style="display: inline-block"
+            :style=" fluid ? {width: '100%'} :{width: width + 'px'}"
+            :class="noMargin ? '' : 'ml-1 mr-1'"
+    ></v-text-field>
+</template>
+
+<script>
+    export default {
+        name: "HInput",
+        props: {
+            value: String,
+            label: String,
+            noMargin:Boolean,
+            disabled: Boolean,
+            ssm :Boolean,
+            sm :Boolean,
+            md: Boolean,
+            lg: Boolean,
+            xl: Boolean,
+            xxl: Boolean,
+            fluid:Boolean,
+            size:Number
+        },
+        model: {
+            prop: 'value',
+            event: 'input'
+        },
+        data(){
+          return {
+              ssmNum: 30,
+              smNum :80,
+              mdNum: 150,
+              lgNum: 260,
+              xlNum: 320,
+              xxlNum: 430,
+              default: 200
+          }
+        },
+        computed: {
+            val: {
+                get() {
+                    return this.value
+                },
+                set(val) {
+                    this.$emit('input', val)
+                }
+            },
+            width() {
+                if(this.size){
+                    return this.size
+                }
+                if(this.ssm){
+                    return this.ssmNum
+                }
+                if(this.sm){
+                    return this.smNum
+                }
+                if(this.md){
+                    return this.mdNum
+                }
+                if(this.lg){
+                    return this.lgNum
+                }
+                if(this.xl){
+                    return this.xlNum
+                }
+                if(this.xxl){
+                    return this.xxlNum
+                }
+                return this.default
+
+            }
+        }
+    }
+</script>
+
+<style scoped>
+    .v-text-field{
+        margin-top: 0;
+    }
+</style>

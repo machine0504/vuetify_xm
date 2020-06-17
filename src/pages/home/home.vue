@@ -262,8 +262,11 @@ export default {
 		  }
         },
         {
-          name: "存量房交易",
-          show: true
+          name: "我的交易",
+          show: true,
+		  fn:()=>{
+		  	this.$router.push('list')
+		  }
         },
         {
           name: "存量房变更",
@@ -405,7 +408,7 @@ export default {
 	async signFn(data,grqch){
 		await this.$loading.show();
 		await this.$http.post('/sys/login/login',data).then(async res=>{
-			this.$bit.storage.setItem('isToken',res.data);
+			this.$bit.storage.setItem('isToken',res);
 			this.$message.success('切换成功,当前登录 '+grqch+'!')
 			await this.$loading.hide();
 		}).catch(err=>{

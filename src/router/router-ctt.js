@@ -112,7 +112,19 @@ export default [
 				name: 'ctt-hudetail',
 				component: () => import('../pages/ctt/hu/huxj/huDetail'),
 				meta:{ title: '户详情',cttBar: true}
-			}
+			},
+            {
+                path: 'ht/xf',
+                name: 'ctt-xfht',
+                component: () => import('../pages/ctt/ht/xf'),
+                meta:{ title: '现房合同',cttBar: true}
+            },
+            {
+                path: 'ht/qf',
+                name: 'ctt-qfht',
+                component: () => import('../pages/ctt/ht/qf'),
+                meta:{ title: '期房合同',cttBar: true}
+            }
         ]
     }
 ]

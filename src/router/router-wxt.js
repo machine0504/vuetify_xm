@@ -16,5 +16,9 @@ export default [
 		path: '/buyer',
 		name: 'buyer',
 		component: () => import('@/pages/buyer/buyer')
+	},{
+		path: '/list',
+		name: 'list',
+		component: () => import('@/pages/list/list')
 	}
 ]
