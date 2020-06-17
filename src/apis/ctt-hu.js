@@ -2,24 +2,23 @@
 
 import http from '../common/http'
 
+//户列表查询
+export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {"query":{...data,"issfyx":"1"}});
+
 //户新建
-export const hu_add = (data) => http.post('/businesszy/h/save', data);
+export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
-//户列表
-export const hu_querylist = (data) => http.post('/businesszy/h/querybycjr', data);
-
-//户查询
-export const hu_query = (data) => http.post('/businesszy/h/query', data);
+//户详细查询
+export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', data);
 
 //户变更
-export const hu_change = (data) => http.post('/businesszy/h/save', data);
+export const zy_change = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
 //户注销
-export const hu_cancel = (data) => http.post('/businesszy/h/cancel', data);
+export const zy_cancel = (zy, data) => http.post('/businesszy/' + zy + '/cancel', data);
 
 //户模块用到的，所有数据字典的数据源：
-export const hu_selectList = {
-	zxhlist: [6,9,14,18,21],
+export const selectList = {
 	jzjg: [{
 		id: "钢结构",
 		name: "钢结构"
