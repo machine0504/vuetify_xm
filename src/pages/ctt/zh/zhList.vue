@@ -1,82 +1,33 @@
 <template>
-    <v-container fluid>
-
-        <v-row class="rowHeight">
-			<v-col cols="12" sm="3" md='4' class="colHeight">
-				  <v-autocomplete
-					v-model="xialakuang"
-					:items="xlItems"
-					dense
-					label="请选择"
-					solo
-				  ></v-autocomplete>
+	<v-container>
+		<v-row>
+			<v-col cols="12 pb-0" class="d-flex">
+				<v-text-field v-model="searchxx" label="输入幢序号,精确查询" class="mx-4" clearable="" outlined dense>
+				</v-text-field>
+				<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
 			</v-col>
-			<v-col cols="8" sm="3" md='4' class="colHeight">
-				<v-text-field
-					outlined
-					v-model="searchxx"
-					:placeholder="placeholder"
-					dense
-				  ></v-text-field>
-			</v-col>
-			<v-col cols="4" sm="3" md='4' class="colHeight">
-				<v-btn color="info" @click="query" dense>查询</v-btn>
-			</v-col>
-        </v-row>
-        <v-row class="hidden-xs-only">
-            <v-col cols="12">
-                <!-- table 显示           -->
-                <v-data-table
-					:headers="headers"
-					:items="items"
-					item-key="ywbh + 'only'"
-					class="light-blue lighten-3"
-                >
-				<template v-slot:item.issfyx="{ item }">
-					<v-col>{{item.issfyx == 0?'无效':'有效'}}</v-col>
-				</template>
-				<template v-slot:item.actions="{ item }">
-				  <v-icon
-				    class="mr-2"
-					color="blue darken-1"
-				    @click="goToZhxx(item)"
-				  >
-				    mdi-pencil
-				  </v-icon>
-				</template>
+			<v-divider class="mx-3"></v-divider>
+			<v-col cols="12 py-0">
+				<!-- table 显示           -->
+				<v-data-table :headers="headers" :items="items" :search="search" :page.sync="page" :items-per-page="itemsPerPage"
+				 item-key="ywbh + 'only'" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息"
+				 hide-default-footer>
+					<template v-slot:item.actions="{ item }">
+						<v-btn class="" color="blue lighten-4" small rounded @click="goToZhxx(item)">
+							详情
+						</v-btn>
+					</template>
 				</v-data-table>
-            </v-col>
-        </v-row>
-		
-		<!-- card 显示           -->
-		<v-container class="hidden-sm-and-up cardHeight" fluid>
-			<v-data-iterator :items="items">
-				<template v-slot:default="props">
-					<v-row>
-						<v-col v-for="item in props.items" :key="item.name" cols="12" sm="6" md="4" lg="3">
-							<v-card class="text-center">
-								<v-list dense class="light-blue lighten-3">
-									<v-list-item v-for="(key, index) in headers" :key="index">
-										<v-list-item-content v-if="'actions'!=key.value">{{ key.text }}:
-										</v-list-item-content>
-										<v-list-item-content v-if="'issfyx'==key.value" class="align-end">
-											{{item[key.value.toLowerCase()]== 0?'无效':'有效'}}
-										</v-list-item-content>
-										<v-list-item-content v-else class="align-end">{{
-											item[key.value.toLowerCase()] }}
-										</v-list-item-content>
-									</v-list-item>
-									<v-list-item-action>
-										<v-btn class="btnRightInner" color="info" small @click="goToZhxx(item)">详情</v-btn>
-									</v-list-item-action>
-								</v-list>
-							</v-card>
-						</v-col>
-					</v-row>
-				</template>
-			</v-data-iterator>
-		</v-container>
-    </v-container>
+				<!-- 分页区 -->
+				<div class="text-center py-4">
+					<v-pagination v-model="page" :length="pageCount"></v-pagination>
+				</div>
+			</v-col>
+		</v-row>
+		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/zhxj/xj">
+			新建
+		</v-btn>
+	</v-container>
 </template>
 
 <script>
@@ -86,64 +37,44 @@
         data() {
             return {
 				searchxx:'',
+				search: "",
+				page: 1,
+				pageCount: 0,
+				itemsPerPage: 5,
                 headers: [
-                    {text: '业务编号', value: 'ywbh',align: 'center', sortable: false },
-                    {text: '幢序号', value: 'zxh',align: 'center', sortable: false },
-                    // {text: '幢编码', value: 'zhbm',align: 'center',},
-                    {text: '幢登记单元代码', value: 'zhdjdydm',align: 'center', sortable: false },
-                    {text: '楼号', value: 'lh',align: 'center', sortable: false },
-                    {text: '坐落', value: 'zl',align: 'center', sortable: false },
-					{text: '是否有效', value: 'issfyx',align: 'center', sortable: false },
-					{text: '详细', value: 'actions',align: 'center', sortable: false },
+                    {text: '幢序号', value: 'zxh',align: 'center'},
+					{text: '期现房', value: 'qxfmc',align: 'center', filterable: false},
+                    // {text: '幢登记单元代码', value: 'zhdjdydm',align: 'center', filterable: false},
+                    // {text: '幢编码', value: 'zhbm',align: 'center', filterable: false},
+					// {text: '宗地序号', value: 'zdxh',align: 'center', filterable: false},
+					{text: '项目名称', value: 'xmmc',align: 'center', filterable: false},
+					// {text: '路街巷', value: 'ljx',align: 'center', filterable: false},
+					// {text: '小区/院号', value: 'xqyh',align: 'center', filterable: false},
+                    // {text: '楼号', value: 'lh',align: 'center', filterable: false},
+                    {text: '坐落', value: 'zl',align: 'center', filterable: false},
+					{text: '总层数', value: 'zcs',align: 'center', filterable: false},
+					{text: '地上层数', value: 'dscs',align: 'center', filterable: false},
+					{text: '地下层数', value: 'dxcs',align: 'center', filterable: false},
+					{text: '建成年代', value: 'jcnd',align: 'center', filterable: false},
+					{text: '操作', value: 'actions',align: 'center', sortable: false},
                 ],
-                items: [],
-				xlItems: [
-					{
-						text : '业务编号',
-						value: 'ywbh'
-					},
-					{
-						text : '幢序号',
-						value: 'zxh'
-					},
-					{
-						text : '幢登记单元代码',
-						value: 'zhdjdydm'
-					},
-					{
-						text : '坐落',
-						value: 'zl'
-					}
-				],
-				xialakuang:'',
-				placeholder:'根据下拉框输入查询'
+                items: []
             }
         },
         methods:{
 		  query(){
 			  if(this.searchxx){
-				  if(this.xialakuang){
-					  let pData = {"query": {}}
-					  if(this.xialakuang === 'zxh'){
-						  pData.query.zxh = this.searchxx
-					  }else if(this.xialakuang === 'zhdjdydm'){
-						  pData.query.zhdjdydm = this.searchxx
-					  }else if(this.xialakuang === 'zl'){
-						  pData.query.zl = this.searchxx
-					  }else{
-						  pData.query.ywbh = this.searchxx
-					  }
-					  getZh1ByTj(pData).then(data => {
-						  console.log(data)
-						  this.items = data
-					  }).catch((err) => {
-						  this.$message.error(err)
-					  })
-				  }else{
-					  this.$message.error('请选择下拉框内容');
-				  }
+				  let pData = {"query": {}}
+				  pData.query.zxh = this.searchxx
+				  pData.query.issfyx = "1"
+				  getZh1ByTj(pData).then(data => {
+					  console.log(data)
+					  this.items = data
+				  }).catch((err) => {
+					  this.$message.error(err)
+				  })
 			  }else{
-				  getZh1ByCjr({}).then(resp => {
+				  getZh1ByCjr({"query":{"issfyx":"1"}}).then(resp => {
 				  	this.items = resp
 				  }).catch((err) => {
 				  	this.$message.error(err);
@@ -157,7 +88,7 @@
         },
         created() {
             //进入页面时发送请求
-			getZh1ByCjr({}).then(resp => {
+			getZh1ByCjr({"query":{"issfyx":"1"}}).then(resp => {
 				this.items = resp
 			}).catch((err) => {
 				this.$message.error(err);
@@ -166,15 +97,5 @@
     }
 </script>
 
-
-<style scope>
-	.rowHeight{
-		height: 70px
-	}
-	.colHeight{
-		height: 60px
-	}
-	.cardHeight{
-		margin-top: 36px;
-	}
+<style>
 </style>
