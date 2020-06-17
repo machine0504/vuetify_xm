@@ -16,7 +16,7 @@
 
 
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo"></component>
+                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
 
                     <v-row justify="center">
 
@@ -38,7 +38,6 @@
 </template>
 
 <script>
-    import './chapter.css'
     import {steps,chapters} from './cfg'
     import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
 
@@ -99,6 +98,15 @@
     }
 </script>
 
-<style scoped>
+<style>
+    .ht-step p {
+        text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
+    }
 
+    .ht-step h3 {
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
 </style>

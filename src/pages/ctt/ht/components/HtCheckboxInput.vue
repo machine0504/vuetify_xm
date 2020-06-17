@@ -1,7 +1,10 @@
 <template>
     <v-checkbox v-model="checkbox" :label="label" :disabled="disabled" dense hide-details  style="display: inline-block">
         <template v-slot:label>
-            <ht-input :size="120"></ht-input>
+            <ht-input v-model="qt"
+                      :ssm="iSsm" :sm="iSm" :md="iMd" :lg="iLg" :xl="iXl" :xxl="iXxl" :size="inputSize"
+                      :disabled="!checkbox" no-margin/>
+            <label>{{iAppend}}</label>
         </template>
     </v-checkbox>
 </template>
@@ -15,14 +18,23 @@
         },
         data(){
           return {
-              newLabel: ''
+              defaultInputWidth: 120
           }
         },
         props: {
             value: Boolean,
             label: String,
             disabled:Boolean,
-            editLabel:Boolean
+            //输入框后追加得描述信息
+            iAppend: String,
+            //输入框大小
+            iSsm: Boolean,
+            iSm: Boolean,
+            iMd: Boolean,
+            iLg: Boolean,
+            iXl: Boolean,
+            iXxl: Boolean,
+            iSize: Number
         },
         model: {
             prop: 'value',

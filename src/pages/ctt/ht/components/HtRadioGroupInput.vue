@@ -10,7 +10,9 @@
         <v-radio :value="(items.length + 1) + ''">
             <template v-slot:label>
                 <ht-input v-model="qt"
-                        :disabled = " !isInputSelected" :size="120" no-margin/>
+                          :ssm="iSsm" :sm="iSm" :md="iMd" :lg="iLg" :xl="iXl" :xxl="iXxl" :size="inputSize"
+                          :disabled=" !isInputSelected" no-margin/>
+                <label>{{iAppend}}</label>
             </template>
         </v-radio>
     </v-radio-group>
@@ -18,19 +20,19 @@
 
 <script>
     import HtInput from './HtInput'
+
     export default {
         name: "HtRadioGroupInput",
-        components:{HtInput},
+        components: {HtInput},
         props: {
             value: {
-                type: [Object,String],
-                default: () =>{
+                type: [Object, String],
+                default: () => {
                     return {
-                        index:null,
-                        qt:null
+                        index: null,
+                        qt: null
                     }
                 }
-
             },
             disabled: Boolean,
             items: {
@@ -38,33 +40,58 @@
                 default: () => {
                     return []
                 }
+            },
+            //输入框后追加得描述信息
+            iAppend: String,
+            //输入框大小
+            iSsm: Boolean,
+            iSm: Boolean,
+            iMd: Boolean,
+            iLg: Boolean,
+            iXl: Boolean,
+            iXxl: Boolean,
+            iSize: Number
+
+        },
+        data() {
+            return {
+                defaultInputWidth: 120
             }
         },
         computed: {
-            index:{
+            inputSize() {
+                if (this.iSize) {
+                    return this.iSize
+                }
+                if (this.iSsm || this.iSm || this.iM || this.iLg || this.iXl || this.iXxl) {
+                    return null
+                }
+                return this.defaultInputWidth
+            },
+            index: {
                 get() {
+                    let res
+
                     if (this.value instanceof Object) {
-                        let i = 0;
-                        for (; i < this.items.length; i++) {
-                            if (this.value.index === this.items[i]) {
-                                return i + 1
-                            }
-                        }
-                        return this.value.index
+                        res = this.value.index
                     } else {
-                        let i = 0;
-                        for (; i < this.items.length; i++) {
-                            if (this.value === this.items[i]) {
-                                return i + 1
-                            }
-                        }
-                        return this.value
+                        res = this.value
                     }
+
+                    for (let i = 0; i < this.items.length; i++) {
+                        if (res === this.items[i]) {
+                            res = i + 1
+                        }
+                    }
+
+                    // console.log('getIndex',res)
+                    return res
                 },
-                set(val){
+                set(val) {
+                    // console.log('setIndex', val)
                     let qt = ''
-                    if(val === (this.items.length + 1)){
-                        qt =this.qt
+                    if (val === (this.items.length + 1)) {
+                        qt = this.qt
                     }
                     this.$emit('input', {
                         index: val,
@@ -72,15 +99,15 @@
                     })
                 }
             },
-            qt:{
-                get(){
-                    if(this.isInputSelected && this.value instanceof  Object){
-                        return  this.value.qt
-                    }else{
+            qt: {
+                get() {
+                    if (this.isInputSelected && this.value instanceof Object) {
+                        return this.value.qt
+                    } else {
                         return ''
                     }
                 },
-                set(val){
+                set(val) {
                     this.$emit('input', {
                         index: this.index,
                         qt: val
@@ -88,18 +115,19 @@
                 }
 
             },
-            isInputSelected(){
-                return this.index === (this.items.length + 1)
+            isInputSelected() {
+                return this.index == (this.items.length + 1)
             }
         }
     }
 </script>
 
 <style>
-    label{
+    label {
         text-indent: 0;
     }
-    .v-input--selection-controls{
+
+    .v-input--selection-controls {
         margin-top: 0;
         padding-top: 0;
     }

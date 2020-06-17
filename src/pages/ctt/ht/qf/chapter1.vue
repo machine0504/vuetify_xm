@@ -1,5 +1,5 @@
 <template>
-    <div class="chapter">
+    <div>
         <p>出卖人：
             <ht-input v-model="ywInfo.zrf[0].zrfqch"></ht-input>
         </p>

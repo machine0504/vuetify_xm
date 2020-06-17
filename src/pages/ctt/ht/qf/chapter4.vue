@@ -1,6 +1,6 @@
 <template>
-    <div class="chapter">
-        <h3 class="">第九条 商品房交付条件</h3>
+    <div>
+        <h3>第九条 商品房交付条件</h3>
         <!--   t9p1     -->
         <p>该商品房交付时应当符合下列第1、2、
             <ht-input v-model="htnr.t9p1_1"/>
@@ -35,7 +35,7 @@
         </p>
         <!--   t10p3     -->
         <p>
-            <ht-input fluid v-model="htnr.t10p3_1"/>
+            <ht-text-area v-model="htnr.t10p3_1"/>
         </p>
         <!--   t10p4     -->
         <p>
@@ -44,7 +44,7 @@
         </p>
         <!--   t10p5     -->
         <p>
-            <ht-input fluid v-model="htnr.t10p5_1"/>
+            <ht-text-area v-model="htnr.t10p5_1"/>
         </p>
         <!--   t10p6     -->
         <p>
@@ -53,7 +53,7 @@
         </p>
         <!--   t10p7     -->
         <p>
-            <ht-input fluid v-model="htnr.t10p7_1"/>
+            <ht-text-area v-model="htnr.t10p7_1"/>
         </p>
         <!--   t10p8     -->
         <p>
@@ -62,7 +62,7 @@
         </p>
         <!--   t10p9     -->
         <p>
-            <ht-input fluid v-model="htnr.t10p9_1"/>
+            <ht-text-area v-model="htnr.t10p9_1"/>
         </p>
         <!--   t10p10     -->
         <p>
@@ -209,7 +209,7 @@
         </p>
         <!--   t11p3     -->
         <p>
-            <ht-input v-model="htnr.t11p3_1" fluid/>
+            <ht-text-area v-model="htnr.t11p3_1" />
         </p>
         <!--   t11p4     -->
         <p>交付该商品房时，出卖人应当出示满足第九条约定的证明文件。出卖人不出示证明文件或者出示的证明文件不齐全，不能满足第九条约定条件的，买受人有权拒绝接收，由此产生的逾期交付责任由出卖人承担，并按照第十二条处理。</p>
@@ -288,10 +288,11 @@
 <script>
     import HtInput from '../components/HtInput'
     import HtCheckbox from '../components/HtCheckbox'
+    import HtTextArea from '../components/HtTextArea'
 
     export default {
         name: "chapter4",
-        components: {HtCheckbox, HtInput},
+        components: {HtCheckbox, HtInput,HtTextArea},
         props: {
             value: Object,
             ywInfo: Object

@@ -1,6 +1,6 @@
 <template>
-    <div class="chapter">
-        <h3 class="">第六条 计价方式与价款</h3>
+    <div>
+        <h3>第六条 计价方式与价款</h3>
         <!--   t6p1     -->
         <p>出卖人与买受人按照下列第
             <ht-input v-model="htnr.t6p1_1" ssm/>
@@ -51,7 +51,7 @@
             ）。
         </p>
 
-        <h3 class="">第七条 付款及期限</h3>
+        <h3>第七条 付款及期限</h3>
         <!--   t7p1     -->
         <p>（一）签订本合同前，买受人已向出卖人支付定金
             <ht-select :items="bzItems" v-model="htnr.t7p1_1"/>
@@ -92,7 +92,7 @@
         </p>
         <!--   t7p5     -->
         <p>
-            <ht-input v-model="htnr.t7p5_1" fluid/>
+            <ht-text-area v-model="htnr.t7p5_1" />
         </p>
         <!--   t7p6     -->
         <p>3．贷款方式付款：
@@ -178,10 +178,11 @@
     import HtMoneyUppercase from '../components/HtMoneyUppercase'
     import HtSelect from '../components/HtSelect'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
+    import HtTextArea from '../components/HtTextArea'
 
     export default {
         name: "chapter3",
-        components: {HtInput, HtMoneyUppercase, HtSelect, HtRadioGroupInput},
+        components: {HtInput, HtMoneyUppercase, HtSelect, HtRadioGroupInput,HtTextArea},
         props: {
             value: Object,
             ywInfo: Object

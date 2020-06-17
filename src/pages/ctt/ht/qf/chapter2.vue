@@ -1,6 +1,6 @@
 <template>
-    <div class="chapter">
-        <h3 class="">第一条 项目建设依据</h3>
+    <div>
+        <h3>第一条 项目建设依据</h3>
         <p>
 
             1、出卖人以

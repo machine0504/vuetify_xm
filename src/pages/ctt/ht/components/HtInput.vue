@@ -35,12 +35,12 @@
         },
         data(){
           return {
-              ssmNum: 30,
-              smNum :80,
+              ssmNum: 50,
+              smNum :100,
               mdNum: 150,
               lgNum: 260,
               xlNum: 320,
-              xxlNum: 430,
+              xxlNum: 400,
               default: 200
           }
         },
@@ -85,5 +85,8 @@
 <style scoped>
     .v-text-field{
         margin-top: 0;
+    }
+    input{
+        text-align: center;
     }
 </style>
