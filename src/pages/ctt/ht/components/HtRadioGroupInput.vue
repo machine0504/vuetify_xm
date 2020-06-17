@@ -85,7 +85,7 @@
                     }
 
                     // console.log('getIndex',res)
-                    return res
+                    return res + '' //转化为字符串
                 },
                 set(val) {
                     // console.log('setIndex', val)
