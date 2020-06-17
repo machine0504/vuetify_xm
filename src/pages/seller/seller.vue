@@ -1,40 +1,21 @@
 <template>
     <div class="page-seller pa-3" v-if="house&&yideng">
 		<v-form ref="form" lazy-validation>
-		<!-- 房屋信息 -->
-		<template>
-			<div class="bit-title">
-				<bit-title title="房屋信息"></bit-title>
-			</div>
-			<div class="seller-content">
-				<div class="house-div mb-3">
-					<v-card>
-						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow :value="' 地址: '+house[0].zl+'; 面积: '+house[0].jzmj+'㎡'"></bit-input>
-								</v-col>
-							</v-row>				
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-		</template>
 		<!-- 卖方信息 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="卖方信息"></bit-title>
+				<bit-title title="出受人信息"></bit-title>
 			</div>
 			<div class="seller-content">
-				<div class="person-div mb-3" v-for="(yd,index) in yideng" :key="index">
+				<div class="seller-div mb-3" v-for="(yd,index) in yideng" :key="index">
 					<v-card class="pt-2">
 						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled label="姓名/身份证号" :value="yd.grqch+' :  '+yd.zjhm"></bit-input>
+									<bit-input disabled label="出受人" :value="yd.grqch+'（'+yd.zjhm+'）'"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input label="手机" v-model="yd.lxdh" :rules="formRules.mobileRules"></bit-input>
+									<bit-input :label="yd.grqch+'的联系电话'" v-model="yd.lxdh" :rules="formRules.mobileRules"></bit-input>
 								</v-col>
 							</v-row>				
 						</v-card-text>
@@ -54,8 +35,8 @@
 				</bit-title>
 				<bit-tip tip="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
 			</div>
-			<div class="buyer-content">
-				<div class="person-div mb-3" v-for="(jt,index) in jtcy" :key="index">
+			<div class="seller-content">
+				<div class="seller-div mb-3" v-for="(jt,index) in jtcy" :key="index">
 					<v-card class="pt-2">
 						<div class="btn mb-1 px-2" style="display: flex;justify-content: flex-end;align-items: center;"><v-btn fab dark color="pink" style="width: 32px;height: 32px;" @click="delJtcyFn(jt)"><v-icon dark>mdi-minus</v-icon></v-btn></div>
 						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
@@ -75,25 +56,34 @@
 				</div>
 			</div>
 		</template>
-		<!-- 合同信息 -->
+		<!-- 合同约定信息 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="合同信息"></bit-title>
+				<bit-title title="合同约定信息"></bit-title>
 			</div>
 			<div class="seller-content">
-				<div class="business-div mb-3">
+				<div class="seller-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input disabled auto-grow label="房屋基本信息" :value="' 坐落: '+house[0].zl+'; 面积: '+house[0].jzmj+'㎡'"></bit-input>
+								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input label="成交金额" v-model="bussinfo.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="买方是否贷款" v-if="ywbh==''" v-model="bussinfo.sfxydk" @change="sfdkChangeFn" :items="[{value:'是',text:'是'},{value:'否',text:'否'}]"></bit-select>
-									<bit-input label="买方是否贷款" v-if="ywbh!=''" disabled :value="bussinfo.sfxydk"></bit-input>
+									<bit-select label="买受方是否贷款" v-if="ywbh==''" v-model="bussinfo.sfxydk" @change="sfdkChangeFn" :items="[{value:'是',text:'是'},{value:'否',text:'否'}]"></bit-select>
+									<bit-input label="买受方是否贷款" v-if="ywbh!=''" disabled :value="bussinfo.sfxydk"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="bussinfo.sfxydk=='是'">
-									<bit-input label="首付款" v-model="bussinfo.ht_dk_sfk" :value="bussinfo.ht_dk_sfk" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									<bit-input label="买受方首付款金额" v-model="bussinfo.ht_dk_sfk" suffix="元" :rules="formRules.moneyRules"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="bussinfo.sfxydk=='是'">
+									<bit-input label="买受方首付款时间" v-model="bussinfo.ht_zjjg_scsksj" :rules="formRules.NOEmpty"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="bussinfo.sfxydk=='否'">
+									<bit-input label="买受方付款时间" v-model="bussinfo.ht_zjjg_scsksj" :rules="formRules.NOEmpty"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select label="收款方姓名" v-model="bussinfo.sk_skr" :items="skfOptions"></bit-select>
@@ -123,7 +113,7 @@
 				<bit-tip tip="线上过户时需填写,如果不需要线上过户请勿填写！"></bit-tip>
 			</div>
 			<div class="seller-content">
-				<div class="business-div mb-3">
+				<div class="seller-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">

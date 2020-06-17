@@ -1,77 +1,33 @@
 <template>
     <div class="page-seller pa-3" v-if="!isload">
 		<v-form ref="form" lazy-validation>
-		<!-- 房屋信息 -->
+		<!-- 合同约定 已填写 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="房屋信息"></bit-title>
+				<bit-title title="合同约定(已填写)"></bit-title>
 			</div>
 			<div class="buyer-content">
-				<div class="house-div mb-3">
-					<v-card>
-						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-									<bit-input disabled auto-grow :value="' 地址: '+house.zl+'; 面积: '+house.jzmj+'㎡'"></bit-input>
-								</v-col>
-							</v-row>				
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-		</template>
-		<!-- 卖方信息 -->
-		<template>
-			<div class="bit-title">
-				<bit-title title="卖方信息"></bit-title>
-			</div>
-			<div class="seller-content">
-				<div class="person-div mb-3" v-for="(yd,index) in yideng" :key="index">
-					<v-card class="pt-2">
-						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled label="姓名/身份证号" :value="yd.grqch+' :  '+yd.zjhm"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled label="手机" :value="yd.lxdh"></bit-input>
-								</v-col>
-							</v-row>				
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-		</template>
-		<!-- 合同信息 已填写 -->
-		<template>
-			<div class="bit-title">
-				<bit-title title="合同信息(已填写)"></bit-title>
-			</div>
-			<div class="buyer-content">
-				<div class="business-div mb-3">
+				<div class="buyer-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" v-for="(yd,index) in yideng" :key="index">
+									<bit-input disabled auto-grow label="出受人" :value="yd.grqch+'（'+yd.zjhm+'）'"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input disabled auto-grow label="房屋基本信息" :value="' 坐落: '+house.zl+'; 面积: '+house.jzmj+'㎡'"></bit-input>
+								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled label="成交金额" :value="bussinfo.cjjg+''" suffix="元"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="bussinfo.sfxydk=='是'">
-									<bit-input disabled label="首付款" :value="bussinfo.ht_dk_sfk+''" suffix="元"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="收款方姓名" :value="bussinfo.sk_skryhzh"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="收款方银行卡号" :value="bussinfo.sk_skryhzh+''"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="收款方银行开户行" auto-grow :value="bussinfo.sk_skrkhh"></bit-input>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
+									<bit-input disabled label="首付款金额" :value="bussinfo.ht_dk_sfk+''" suffix="元"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled label="资金监管金额" :value="bussinfo.ht_zjjg_jgje+''" suffix="元"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="资金监管银行名称" :value="bussinfo.sk_skryhzh"></bit-input>
+									<bit-input disabled label="资金监管银行名称" :value="bussinfo.ht_zjjg_khyh"></bit-input>
 								</v-col>
 							</v-row>				
 						</v-card-text>
@@ -85,7 +41,7 @@
 				<bit-title title="业务信息"></bit-title>
 			</div>
 			<div class="buyer-content">
-				<div class="business-div mb-3">
+				<div class="buyer-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
@@ -128,7 +84,7 @@
 		<!-- 买方信息 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="买方信息"></bit-title>
+				<bit-title title="买受人信息"></bit-title>
 			</div>
 			<div class="buyer-content">
 				<div class="person-div mb-3" v-for="(jd,index) in jiangdeng" :key="index">
@@ -136,11 +92,11 @@
 						<v-card-text  class="py-2 px-0 pb-0"  elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="姓名/身份证号" :value="jd.grqch+' :  '+jd.zjhm"></bit-input>
+									<bit-input disabled label="买受人" :value="jd.grqch+'（'+jd.zjhm+'）'"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input v-if="jd.zjhm==grInfo.zjhm" label="手机" v-model="jd.lxdh" :rules="formRules.mobileRules"></bit-input>
-									<bit-input v-if="jd.zjhm!=grInfo.zjhm" disabled label="手机" v-model="jd.lxdh"></bit-input>
+									<bit-input v-if="jd.zjhm==grInfo.zjhm" label="联系电话" v-model="jd.lxdh" :rules="formRules.mobileRules"></bit-input>
+									<bit-input v-if="jd.zjhm!=grInfo.zjhm" disabled label="联系电话" v-model="jd.lxdh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input v-if="jd.zjhm==grInfo.zjhm" auto-grow label="地址" v-model="jd.dz" :rules="formRules.NOEmpty"></bit-input>
@@ -185,13 +141,13 @@
 				</div>
 			</div>
 		</template>
-		<!-- 合同信息 买方填写-->
+		<!-- 合同约定 买方填写-->
 		<template>
 			<div class="bit-title">
-				<bit-title title="合同信息(买方填写)"></bit-title>
+				<bit-title title="合同约定(买受人填写)"></bit-title>
 			</div>
 			<div class="buyer-content">
-				<div class="business-div mb-3">
+				<div class="buyer-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
@@ -204,7 +160,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="付款方银行开户行" v-model="bussinfo.fk_fkrkhh" :rules="formRules.NOEmpty"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" hidden>
 									<bit-select v-if="ywmc.indexOf('含抵押') != -1" label="付款方式" v-model="bussinfo.fkfs" :items="fkfsOptions2"></bit-select>
 									<bit-select v-if="ywmc.indexOf('含抵押') == -1" label="付款方式" v-model="bussinfo.fkfs" :items="fkfsOptions1"></bit-select>
 								</v-col>
@@ -220,42 +176,7 @@
 										<bit-input label="商业贷款金额" v-model="bussinfo.ht_dk_dkje_sydk" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 								</template>
-								<!-- 一次性付款 -->
-								<template v-if="bussinfo.fkfs=='一次性付款'">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款时间" v-model="bussinfo.ht_ycxfk_fksj" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-								</template>
-								<!-- 分期付款 -->
-								<template v-if="bussinfo.fkfs=='分期付款'">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款时间(第1期)" v-model="bussinfo.ht_fqfk_fksj1" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款金额(第1期)" v-model="bussinfo.ht_fqfk_fkje1" suffix="元" :rules="formRules.moneyRules"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款时间(第2期)" v-model="bussinfo.ht_fqfk_fksj2" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款金额(第2期)" v-model="bussinfo.ht_fqfk_fkje2" suffix="元" :rules="formRules.moneyRules"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款时间(第3期)" v-model="bussinfo.ht_fqfk_fksj3" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="合同约定付款金额(第3期)" v-model="bussinfo.ht_fqfk_fkje3" suffix="元" :rules="formRules.moneyRules"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="其余付款(描述)" v-model="bussinfo.ht_fqfk_qt" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-								</template>
-								<!-- 其他方式 -->
-								<template v-if="bussinfo.fkfs=='其他方式'">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="其他付款方式(描述)" v-model="bussinfo.ht_fkfs_qtfs" :rules="formRules.NOEmpty"></bit-input>
-									</v-col>
-								</template>
+
 							</v-row>				
 						</v-card-text>
 					</v-card>
@@ -269,7 +190,7 @@
 				<bit-tip tip="线上过户时需填写,如果不需要线上过户请勿填写！"></bit-tip>
 			</div>
 			<div class="seller-content">
-				<div class="business-div mb-3">
+				<div class="buyer-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
@@ -346,7 +267,7 @@ export default {
 			gyqkOptions1:[{value:'单独所有',text:'单独所有'}],
 			gyqkOptions2:[{value:'共同共有',text:'共同共有'},{value:'按份共有',text:'按份共有'}],
 			lzfsOptions:[{value:'EMS快递',text:'EMS快递'},{value:'自行领取',text:'自行领取'}],
-			fkfsOptions1:[{value:'一次性付款',text:'一次性付款'},{value:'分期付款',text:'分期付款'},{value:'其他方式',text:'其他方式'}],
+			fkfsOptions1:[{value:'一次性付款',text:'一次性付款'}],
 			fkfsOptions2:[{value:'贷款方式付款',text:'贷款方式付款'}],
 			kdxx:{
 				grqch:'',
@@ -371,7 +292,7 @@ export default {
 	methods:{
 		//根据code获取信息
 		async getBusinessDataFn(){
-			let code = localStorage.getItem('cscode');
+			let code = localStorage.getItem('cscode')||'23806FC3768D442785E616F2F220EF4C';
 			if(!code){
 				this.$message.show('code不存在');
 				return false

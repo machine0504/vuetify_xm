@@ -58,7 +58,7 @@ export default {
 		},
 		//出售房屋
 		goSellerFn(h){
-			this.$bit.router('/seller',h)
+			this.$bit.router.push('/seller',h)
 		}
 	}
 };

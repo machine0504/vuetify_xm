@@ -74,7 +74,7 @@ export default {
 	methods: {
 		//关闭
 		closeFn(){
-			this.$router.back();
+			this.$bit.router.back();
 		},
 		//保存
 		async submit() {
@@ -102,7 +102,7 @@ export default {
 					await this.$confirm('保存成功!',[{
 						text:'知道了',
 						onPress:()=>{
-							this.$router.back()
+							this.$bit.router.back()
 						}
 					}])
 				})

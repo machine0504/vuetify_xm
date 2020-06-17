@@ -20,5 +20,13 @@ export default [
 		path: '/list',
 		name: 'list',
 		component: () => import('@/pages/list/list')
+	},{
+		path: '/detail',
+		name: 'detail',
+		component: () => import('@/pages/detail/detail')
+	},{
+		path: '/process',
+		name: 'process',
+		component: () => import('@/pages/process/process')
 	}
 ]

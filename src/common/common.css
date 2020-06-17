@@ -157,6 +157,20 @@
 .bit-input-com.v-textarea.v-text-field--enclosed.v-text-field--outlined .v-label{
 	top: 14px !important;
 }
-
+/* bit-stepper */
+.bit-stepper .v-stepper__wrapper{
+	height: auto !important;
+	word-break: break-all;
+}
+.bit-stepper .v-stepper__label{
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	justify-content: space-between;
+	align-items: center;
+	background-color: red;
+	background-image: linear-gradient(to right, #fff, #f5f6fa,#fff);
+	padding: 6px 0;
+}
 
 

@@ -24,7 +24,7 @@
 
             <v-row no-gutters style="position:absolute;right:0;bottom:0;">
               <v-col>
-                <v-btn outlined color="#ffffff" ripple center @click="csFn">点击卖房</v-btn>
+                <v-btn outlined color="#ffffff" ripple center @click="goSellFn">点击卖房</v-btn>
               </v-col>
             </v-row>
           </v-img>
@@ -251,21 +251,21 @@ export default {
           name: "我要卖房",
           show: true,
 		  fn:()=>{
-			  this.$router.push('my-houses')
+			  this.$bit.router.push('/my-houses');
 		  }
         },
         {
           name: "我要买房",
           show: true,
 		  fn:()=>{
-		  	this.$router.push('buyer')
+			this.$bit.router.push('/buyer');
 		  }
         },
         {
           name: "我的交易",
           show: true,
 		  fn:()=>{
-		  	this.$router.push('list')
+			 this.$bit.router.push('/list');
 		  }
         },
         {
@@ -393,9 +393,6 @@ export default {
       this.updateShow = false;
       this.showOkBt = false;
     },
-    csFn() {
-      this.$router.push("my-houses");
-    },
     goCTT() {
       this.$router.push("ctt");
     },
@@ -403,6 +400,9 @@ export default {
 		if(item.fn){
 			item.fn();
 		}
+	},
+	goSellFn(){
+		this.$bit.router.push('my-houses')
 	},
 	//测试登录 /v1/user/register
 	async signFn(data,grqch){

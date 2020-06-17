@@ -1,5 +1,6 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
+import Vue from 'vue'
 
 const session = window.sessionStorage || sessionStorage;
 
@@ -14,7 +15,7 @@ const uuid = () => {
 	return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
 }
 
-//路由封装 针对传参比较大且页面可刷新
+//路由封装 针对传参比较大且页面可刷新 路由为path 非name push replace
 const retrunRouterParamId = (param) => {
 	let paramUuid = uuid();
 	let paramIdStr = `paramId_${paramUuid}`;
@@ -23,13 +24,122 @@ const retrunRouterParamId = (param) => {
 		paramId: paramIdStr
 	}
 }
-const router = (path, queryData) => {
-	Router.push({path: path,query: retrunRouterParamId(queryData)})
+const router = {
+	push:(path,data,cache)=>{
+		if(data==void 0){
+			Router.push({path: path})
+		}else{
+			if(cache==false){
+				Router.push({path: path,query:data})
+			}else{
+				Router.push({path: path,query: retrunRouterParamId(data)})
+			}
+		}
+	},
+	replace:(path,data,cache)=>{
+		if(data==void 0){
+			Router.replace({path: path})
+		}else{
+			if(cache==false){
+				Router.replace({path: path,query:data})				
+			}else{
+				Router.replace({path: path,query: retrunRouterParamId(data)})
+			}
+		}
+	},
+	back:(num)=>{
+		if(num ==void 0) {num = -1}
+		Router.go(num);
+	}
+}
+
+//字符截取
+const subStr = (str) =>{
+	let returnStr;
+	if(typeof str == 'string'){
+		returnStr = (str+'').split(' ')[0];
+	}else{
+		returnStr = '';
+	}	
+	return returnStr;
+} 
+
+//交易list状态返回 1已登申请 2 已登共有 3将登
+const listStatus = (list) =>{
+	let returnData={str:'未知1',sta:99};
+	console.log(list)
+	if(list.bzmc=='申请'){
+		//申请步骤
+		if(+list.zt==1){
+			returnData={str:'完成',sta:100};
+		}else if(+list.zt==-1){
+			returnData={str:'终止',sta:97};
+		}else if(+list.zt==0){
+			if(list.login_sfyd=='已登'){
+				//已登
+				if(list.sfsqr=='是'){
+					if(+list.brsfty==0){
+						returnData={str:'待本人确认',sta:10};
+					}else if(+list.brsfty==1){
+						if(+list.yd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:11};}
+						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:12};}
+						if(+list.yd_qlrsfty==1){
+							if(list.grqch==''){
+								returnData={str:'待分享二维码给买方',sta:13};
+							}else{
+								if(+list.jd_qlrsfty==-1){returnData={str:'买方已拒绝',sta:14};}
+								if(+list.jd_qlrsfty==0){returnData={str:'待买方确认',sta:15};}
+								if(+list.jd_qlrsfty==1){returnData={str:'待提交登记交易管理部门审核',sta:16};}
+							}
+						}
+					}
+				}else if(list.sfsqr=='否'){
+					if(+list.brsfty==-1){returnData={str:'本人已拒绝',sta:20};}
+					if(+list.brsfty==0){returnData={str:'待本人确认',sta:21};}
+					if(+list.brsfty==1){
+						if(+list.yd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:22};}
+						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:23};}
+						if(+list.yd_qlrsfty==1){
+							if(list.grqch==''){
+								returnData={str:'待发起人分享二维码给买方',sta:24};
+							}else{
+								if(+list.jd_qlrsfty==-1){returnData={str:'买方已拒绝',sta:25};}
+								if(+list.jd_qlrsfty==0){returnData={str:'待买方确认',sta:26};}
+								if(+list.jd_qlrsfty==1){returnData={str:'待发起人提交审核',sta:27};}
+							}
+						}
+					}
+				}else{
+					returnData={str:'未知4',sta:99};
+				}
+			}else if(list.login_sfyd=='将登'){
+				//将登
+				if(+list.brsfty==-1){returnData={str:'本人已拒绝',sta:30};}
+				if(+list.brsfty==0){returnData={str:'待本人确认',sta:31};}
+				if(+list.brsfty==1){
+					if(+list.jd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:32};}
+					if(+list.jd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:33};}
+					if(+list.jd_qlrsfty==1){returnData={str:'待发起人提交审核',sta:34};}
+				}
+			}else{
+				//暂无中介状态
+				returnData={str:'未知3',sta:99};
+			}
+		}else{
+			returnData={str:'未知2',sta:99};
+		}
+	}else{
+		//申请之后
+		returnData = {str:list.bzmc,sta:98}
+	}
+	return returnData
 }
 
 export default {
 	session,
 	storage,
 	uuid,
-	router
+	router,
+	subStr,
+	listStatus
 }
