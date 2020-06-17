@@ -16,30 +16,18 @@
 </template>
 <script>
 /*eslint-disable*/
-import { mapState } from 'vuex';
 export default {
 	name: 'App',
 	data() {
 		return {
 		};
 	},
-	watch: {
-		$route(to, from) {
-			console.log('path');
-			console.log(to.path);
-			this.path = to.path;
-		}
-	},
-	methods: {
-		exit() {
-			console.log('sss');
-		}
-	},
 	created() {
 		if (localStorage['isLogin'] !== undefined) {
 			let isLogin = Boolean(localStorage['isLogin']);
 			this.$store.commit('isLogin', isLogin);
 		}
+		console.log(this.$store.state.tabload.tabload.show)
 	}
 };
 </script>

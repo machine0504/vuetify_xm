@@ -6,6 +6,11 @@ import router from './router/router'
 import 'url-search-params-polyfill' //让IE兼容new URLSearchParams()
 import store from './store/index'
 
+import VueImageSwipe from 'vue-image-swipe'
+import 'vue-image-swipe/dist/vue-image-swipe.css'
+Vue.use(VueImageSwipe)
+
+
 Vue.config.productionTip = false
 //http请求挂载
 import http from './common/http'

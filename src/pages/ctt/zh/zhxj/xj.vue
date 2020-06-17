@@ -6,33 +6,42 @@
 					<v-row>
 						<!-- 楼栋信息 -->
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="业务编号" v-model="zhxx.ywbh" clearable outlined dense disabled></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="宗地序号" v-model="zhxx.zdxh" :rules="validateRules.intRules" :disabled="!is_edit"
-							hint="必填" persistent-hint clearable outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="幢序号" v-model="zhxx.zxh" clearable outlined dense disabled></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="幢登记单元代码" v-model="zhxx.zhdjdydm" :rules="validateRules.intRules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-select label="期现房" :disabled="!is_edit" v-model="zhxx.qxf" hint="必填" persistent-hint item-text="text"
+							 item-value="value" :rules="validateRules.NOEmpty" :items="qxfItems" clearable outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="幢登记单元代码" v-model="zhxx.zhdjdydm" clearable outlined dense disabled></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="幢编码" v-model="zhxx.zhbm" clearable outlined dense disabled></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="宗地序号" :disabled="!is_edit" v-model="zhxx.zdxh" hint="必填" persistent-hint item-text="zl"
+							 item-value="zdxh" :rules="validateRules.NOEmpty" :items="zdxhItems" clearable outlined dense></v-select>
+							 <!-- <v-autocomplete label="宗地序号" :disabled="!is_edit" v-model="zhxx.zdxh" :items="zdxhItems" :loading="isLoading"
+							  :search-input.sync="search" no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value"
+							  clearable outlined dense flat cache-items></v-autocomplete> -->
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="项目名称" v-model="zhxx.xmmc" :disabled="!is_edit" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="路街巷" v-model="zhxx.ljx" :rules="validateRules.NOEmpty" 
+							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="小区/院号" v-model="zhxx.xqyh" :rules="validateRules.NOEmpty" 
+							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="楼号" v-model="zhxx.lh" :rules="validateRules.NOEmpty" 
 							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="面积单位" :disabled="!is_edit" v-model="zhxx.mjdw" hint="必填" persistent-hint item-text="text"
-							 item-value="value" :rules="validateRules.NOEmpty" :items="mjdwItems" clearable outlined dense></v-select>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="建筑面积" v-model="zhxx.jzmj" :rules="validateRules.floatRules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="坐落" v-model="zhxx.zl" clearable outlined dense disabled></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="总层数" v-model="zhxx.zcs" :rules="validateRules.intRules" 
@@ -47,25 +56,34 @@
 							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
+							<v-menu v-model="menu2" :close-on-content-click="false" :nudge-right="40"
+							  transition="scale-transition" offset-y min-width="290px">
+							  <template v-slot:activator="{ on, attrs }">
+							    <v-text-field outlined label="建成年代" color="#9575cd"
+							      v-model="zhxx.jcnd" readonly v-bind="attrs" v-on="on"
+								  dense :disabled="!is_edit"
+								 clearable
+							    ></v-text-field>
+							  </template>
+							  <v-date-picker v-model="zhxx.jcnd" @input="menu2 = false"></v-date-picker>
+							</v-menu>
+						</v-col>
+						
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="面积单位" :disabled="!is_edit" v-model="zhxx.mjdw" hint="必填" persistent-hint item-text="text"
+							 item-value="value" :rules="validateRules.NOEmpty" :items="mjdwItems" clearable outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="建筑面积" v-model="zhxx.jzmj" :rules="validateRules.floatRules" 
+							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="地上面积" v-model="zhxx.dsmj" :rules="validateRules.floatRules" 
 							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="地下面积" v-model="zhxx.dxmj" :rules="validateRules.floatRules" 
 							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-menu v-model="menu2" :close-on-content-click="false" :nudge-right="40"
-							  transition="scale-transition" offset-y min-width="290px">
-							  <template v-slot:activator="{ on, attrs }">
-							    <v-text-field outlined label="竣工日期" color="#9575cd"
-							      v-model="zhxx.jgrq" readonly v-bind="attrs" v-on="on"
-								:rules="validateRules.NOEmpty" dense :disabled="!is_edit"
-								hint="必填" persistent-hint  clearable
-							    ></v-text-field>
-							  </template>
-							  <v-date-picker v-model="zhxx.jgrq" @input="menu2 = false"></v-date-picker>
-							</v-menu>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="建筑结构" :disabled="!is_edit" v-model="zhxx.jzjg1" hint="必填" persistent-hint item-text="text"
@@ -75,47 +93,31 @@
 							<v-select label="规划用途" :disabled="!is_edit" v-model="zhxx.ghyt1" hint="必填" persistent-hint item-text="text"
 							 item-value="value" :rules="validateRules.NOEmpty" :items="ghytItems" clearable outlined dense></v-select>
 						</v-col>
-						
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="分摊系数" v-model="zhxx.ftxs" :rules="validateRules.float6Rules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="分摊系数" v-model="zhxx.ftxs" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="共有土地面积" v-model="zhxx.gytdmj" :rules="validateRules.floatRules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="共有土地面积" v-model="zhxx.gytdmj" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="分摊土地面积" v-model="zhxx.fttdmj" :rules="validateRules.floatRules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="分摊土地面积" v-model="zhxx.fttdmj" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="独用土地面积" v-model="zhxx.dytdmj" :rules="validateRules.floatRules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="独用土地面积" v-model="zhxx.dytdmj" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="幢图元序号" v-model="zhxx.ztyxh" :rules="validateRules.intRules" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="幢图元序号" v-model="zhxx.ztyxh" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="幢图元编码" v-model="zhxx.ztybm" :rules="validateRules.NOEmpty" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="幢图元编码" v-model="zhxx.ztybm" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="路街巷" v-model="zhxx.ljx"
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="坐落" v-model="zhxx.zl" :rules="validateRules.NOEmpty" 
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="说明" v-model="zhxx.sm"
-							hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
+							<v-text-field label="说明" v-model="zhxx.sm" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<!-- 联系信息 -->
 						<!-- 按钮区 -->
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="commit()">新增</v-btn>
+							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="commit()">保存</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
@@ -125,7 +127,7 @@
 </template>
 <script>
     // import {isSystem} from "../../../../common/system";
-    import {NOEmpty, floatRules, float6Rules, intRules} from '../../../../common/validate-rules'
+    import {NOEmpty, floatRules, float3Rules, float6Rules, intRules} from '../../../../common/validate-rules'
     import { zh1Save } from '../../../../apis/ctt-zh'
 
     export default {
@@ -135,7 +137,9 @@
                 //form表单校验结果
                 valid: true,
                 //form 输入项
-				zhxx:{},
+				zhxx:{
+					mjdw:'平方米'
+				},
 				is_edit : true,
 				is_success: false,
                 //form 选择列表
@@ -200,6 +204,17 @@
 						text:'其它结构',
 						value:6,
 					}],
+				qxfItems: [
+					{
+						text:'期房',
+						value:1,
+					},
+					{
+						text:'现房',
+						value:3,
+					}
+				],
+				zdxhItems:[],
 
                 //显示本页面bar
                 // isShowBar: true,
@@ -208,6 +223,7 @@
                 validateRules: {
                     NOEmpty,
                 	floatRules,
+					float3Rules,
                 	float6Rules,
                 	intRules
                 },
@@ -215,8 +231,12 @@
 
         },
         created() {
-            // console.log(isSystem());
-            // this.isShowBar = isSystem();
+            this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
+            	.then(res => {
+					console.log('初始化')
+					this.zdxhItems = res
+            		console.log(this.zdxhItems);
+            	});
         },
         methods: {
             returnPage() {
@@ -267,9 +287,10 @@
         			zh1Save(postData).then(resp => {
         				if(resp && resp.zh1){
         					let zh = resp.zh1[0]
-        					this.zhxx.ywbh = zh.ywbh
         					this.zhxx.zxh = zh.zxh
-        					this.zhxx.zhbm = zh.zhbm
+							this.zhxx.zhdjdydm = zh.zhdjdydm
+							this.zhxx.zhbm = zh.zhbm
+							this.zhxx.zl = zh.zl
         				}
         				this.is_success = true
 						this.is_edit = false

@@ -27,19 +27,60 @@
 							 :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="dw.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业" clearable
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="发证机关" :disabled="!isEditing" v-model="dw.fzjg" maxlength="50" :counter="50" clearable
 							 outlined dense></v-text-field>
 						</v-col>
 						<!-- 联系信息 -->
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.gddhhm" maxlength="15" :counter="15" label="固定电话" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.yddhhm" maxlength="11" :counter="11" label="移动电话" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.qqh" maxlength="20" :counter="20" label="QQ号" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.wxh" maxlength="50" :counter="50" label="微信号" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="lx.s" item-text="name" item-value="id" :items="selectList.s" label="省" clearable outlined
+							 dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="lx.sh" item-text="name" item-value="id" :items="selectList.sh" label="市" clearable outlined
+							 dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="lx.qx" item-text="name" item-value="id" :items="selectList.qx" label="区县" clearable outlined
+							 dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.jdb" maxlength="50" :counter="50" label="街道办" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.xxdz" maxlength="100" :counter="100" label="详细地址" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="lx.yzbm" maxlength="6" :counter="6" label="邮政编码" clearable outlined dense></v-text-field>
+						</v-col>
 						<!-- 按钮区 -->
 						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
+							<v-btn width="30%" color="red darken-1" :disabled="is_success" dark @click="zhuxiao()">注销</v-btn>
+							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
 			</v-form>
 		</v-card>
-		<v-btn v-if="!isEditing && dw.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
+		<!-- <v-btn v-if="!isEditing && dw.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
 			注销
 		</v-btn>
 		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
@@ -47,7 +88,7 @@
 		</v-btn>
 		<v-btn v-if="!isEditing && dw.issfyx == 1" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
 			变更
-		</v-btn>
+		</v-btn> -->
 	</v-container>
 </template>
 
@@ -71,7 +112,7 @@
 
 		data: () => ({
 			//是否正在编辑
-			isEditing: null,
+			isEditing: true,
 			//是否变更成功
 			is_success: false,
 			//校验规则
@@ -223,10 +264,12 @@
 						onPress: () => {
 							console.log(this.dw)
 							//调用注销接口
-							sqdw_cancel({dwxh:this.dw.dwxh}).then(resp => {
+							sqdw_cancel({
+								dwxh: this.dw.dwxh
+							}).then(resp => {
 								this.is_success = true;
 								this.dw.issfyx = 0;
-								this.$message.success("注销成功",1000);
+								this.$message.success("注销成功", 1000);
 							}).catch((err) => {
 								this.$message.error(err);
 							});

@@ -69,7 +69,7 @@ export default [
 				path: 'zh/zhxx',
 				name: 'ctt-zh-zhxx',
 				component: () => import('../pages/ctt/zh/zhxx'),
-				meta:{ title: '幢详细',cttBar: true}
+				meta:{ title: '幢详情',cttBar: true}
 			},
 			{
 				path: 'huxj',
@@ -88,6 +88,12 @@ export default [
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
 				meta:{ title: '申请单位详情',cttBar: true}
+			},
+			{
+				path: 'sqdw/split',
+				name: 'ctt-sqdw',
+				component: () => import('../pages/ctt/dwgr/sqdw/split'),
+				meta:{ title: '申请单位拆分',cttBar: true}
 			},
 			{
 				path: 'sqgr',
@@ -112,7 +118,25 @@ export default [
 				name: 'ctt-hudetail',
 				component: () => import('../pages/ctt/hu/huxj/huDetail'),
 				meta:{ title: '户详情',cttBar: true}
-			}
+			},
+            {
+                path: 'ht/xf',
+                name: 'ctt-xfht',
+                component: () => import('../pages/ctt/ht/xf'),
+                meta:{ title: '商品房买卖合同',cttBar: true}
+            },
+            {
+                path: 'ht/qf',
+                name: 'ctt-qfht',
+                component: () => import('../pages/ctt/ht/qf'),
+                meta:{ title: '商品房买卖合同(预售)',cttBar: true}
+            },
+            {
+                path: 'ht/preview',
+                name: 'ctt-ht-preview',
+                component: () => import('../pages/ctt/ht/preview'),
+                meta:{ title: '合同预览',cttBar: true}
+            }
         ]
     }
 ]

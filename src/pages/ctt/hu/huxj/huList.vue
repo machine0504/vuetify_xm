@@ -1,171 +1,196 @@
 <template>
-	<v-container fluid>
-		<v-card class="hidden-xs-only">
-			<!-- table 显示           -->
-			<v-data-table class="light-blue lighten-3" :headers="headers" :items="items" :search="search">
-				<template v-slot:top>
-				  <v-toolbar flat color="white">
-					<v-btn
-					  color="primary"
-					  dark
-					  class="mb-2"
-					  to="huxj"
-					  fixed 
-					  right=""
-					>新建</v-btn>
-				  </v-toolbar>
-				</template>
-				<template v-slot:item.actions="{ item }">
-					<v-btn color="primary" text @click="goDetail(item)">详情</v-btn>
-				</template>
-			</v-data-table>
-		</v-card>
-		<!-- card 显示           -->
-		<v-container class="hidden-sm-and-up" fluid>
-			<v-data-iterator :items="items" :search="search">
-				<template v-slot:default="props">
-					<v-row>
-						<v-col v-for="item in props.items" :key="item.name" cols="12" sm="6" md="4" lg="3">
-							<v-card class="text-center">
-								<v-list dense class="light-blue lighten-3">
-									<v-list-item v-for="(key, index) in itemheaders" :key="index">
-										<v-list-item-content right>{{ key.text }}:
-										</v-list-item-content>
-										<v-list-item-content class="align-end">{{
-											item[key.value.toLowerCase()] }}
-										</v-list-item-content>
-									</v-list-item>
-									<v-list-item-action>
-										<v-btn class="btnRightInner" color="info" small @click="goDetail(item)">详情</v-btn>
-									</v-list-item-action>
-								</v-list>
-							</v-card>
-						</v-col>
-					</v-row>
-				</template>
-			</v-data-iterator>
-			<v-btn class="fab2 " color="blue darken-3" fab fixed dark right bottom to="/ctt/huxj">
-				新建
-			</v-btn>
-		</v-container>
+	<v-container>
+		<v-row>
+			<v-col cols="12 pb-0" class="d-flex">
+				<v-text-field v-model="hxh" label="输入户序号,精确查询" class="mx-4" clearable="" outlined dense>
+				</v-text-field>
+				<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
+			</v-col>
+			<v-col cols="12 py-0">
+				<!-- table 显示           -->
+				<v-data-table :headers="headers" :items="items" :search="search" :page.sync="page" :items-per-page="itemsPerPage"
+				 item-key="dwxh" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息" hide-default-footer>
+					<template v-slot:item.actions="{ item }">
+						<v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
+							详情
+						</v-btn>
+					</template>
+				</v-data-table>
+				<!-- 分页区 -->
+				<div class="text-center py-4">
+					<v-pagination v-model="page" :length="pageCount"></v-pagination>
+				</div>
+			</v-col>
+		</v-row>
+		<!-- 按钮区 -->
+		<v-btn class="fab2" color="blue darken-3" fab fixed dark right bottom to="/ctt/huxj">
+			新建
+		</v-btn>
 	</v-container>
 </template>
 
 <script>
 	import {
-		hu_querylist
+		zy_querybycjr
 	} from '../../../../apis/ctt-hu.js'
-	
 	export default {
 		data: () => ({
-				search: '',
-				headers: [
-					// {
-					//     text: '序号',
-					//     align: 'start',
-					//     sortable: false,
-					//     value: 'xh',
-					// },
-					{
-						text: '业务编号',
-						value: 'ywbh'
-					},
-					{
-						text: '幢序号',
-						value: 'zxh'
-					},
-					{
-						text: '户序号',
-						value: 'hxh'
-					},
-					{
-						text: '名义层',
-						value: 'mylc'
-					},
-					{
-						text: '室号/部位',
-						value: 'fh'
-					},
-					{
-						text: '规划用途',
-						value: 'ghyt'
-					},
-					{
-						text: '建筑面积',
-						value: 'jzmj'
-					},
-					{
-						text: '操作',
-						value: 'actions',
-						sortable: false
-					},
-				],
-				itemheaders: [
-					// {
-					//     text: '序号',
-					//     align: 'start',
-					//     sortable: false,
-					//     value: 'xh',
-					// },
-					{
-						text: '业务编号',
-						value: 'ywbh'
-					},
-					{
-						text: '幢序号',
-						value: 'zxh'
-					},
-					{
-						text: '户序号',
-						value: 'hxh'
-					},
-					{
-						text: '名义层',
-						value: 'mylc'
-					},
-					{
-						text: '室号/部位',
-						value: 'fh'
-					},
-					{
-						text: '规划用途',
-						value: 'ghyt'
-					},
-					{
-						text: '建筑面积',
-						value: 'jzmj'
-					},
-				],
-				items: [],
-			}),
-			created() {
-				hu_querylist({
-					"query": {
-					    issfyx:"1"
-					    }
+			//查询区域
+			hxh: "",
+			//data-table控制区
+			search: "",
+			page: 1,
+			pageCount: 0,
+			itemsPerPage: 5,
+			// headers: [{
+			// 		text: '个人序号',
+			// 		value: 'grxh',
+			// 		align: 'center',
+			// 		filterable: false
+			// 	},
+			// 	{
+			// 		text: '姓名',
+			// 		value: 'grqch',
+			// 		align: 'center',
+
+			// 	},
+			// 	{
+			// 		text: '证件类别',
+			// 		value: 'zjlb',
+			// 		align: 'center',
+			// 		filterable: false
+			// 	},
+			// 	{
+			// 		text: '证件号码',
+			// 		value: 'zjhm',
+			// 		align: 'center',
+			// 		filterable: false
+			// 	},
+			// 	{
+			// 		text: '操作',
+			// 		value: 'actions',
+			// 		align: 'center',
+			// 	},
+			// ],
+			headers: [
+				// {
+				//     text: '序号',
+				//     align: 'start',
+				//     sortable: false,
+				//     value: 'xh',
+				// },
+				{
+					text: '户序号',
+					value: 'hxh',
+					align: 'center',
+				},
+				{
+					text: '幢序号',
+					value: 'zxh',
+					align: 'center',
+				},
+				{
+					text: '期现房',
+					value: 'qxfmc',
+					align: 'center',
+				},
+				// {
+				// 	text: '户登记单元代码',
+				// 	value: 'hdjdydm',
+				// 	align: 'center',
+				// },
+				// {
+				// 	text: '户编码',
+				// 	value: 'fbm',
+				// 	align: 'center',
+				// },
+				// {
+				// 	text: '户号',
+				// 	value: 'hh',
+				// 	align: 'center',
+				// },
+				// {
+				// 	text: '起始层',
+				// 	value: 'qsc',
+				// 	align: 'center',
+				// },
+				{
+					text: '单元',
+					value: 'dy',
+					align: 'center',
+				},
+				{
+					text: '室号/部位',
+					value: 'fh',
+					align: 'center',
+				},
+				{
+					text: '坐落',
+					value: 'zl',
+					align: 'center',
+				},
+				{
+					text: '建筑结构',
+					value: 'jzjg',
+					align: 'center',
+				},
+				{
+					text: '规划用途',
+					value: 'ghyt',
+					align: 'center',
+				},
+				{
+					text: '建筑面积',
+					value: 'jzmj',
+					align: 'center',
+				},
+				{
+					text: '操作',
+					value: 'actions',
+					align: 'center',
+					sortable: false
+				},
+			],
+			items: []
+		}),
+		created() {
+			zy_querybycjr("h").then(resp => {
+				this.items = resp;
+			}).catch((err) => {
+				this.$message.error(err);
+			});
+		},
+		computed: {
+			getlistObj: function() {
+				return this.listObj.filter(function(item) {
+					return item.issfyx == 1;
+				})
+			}
+		},
+		methods: {
+			query() {
+				zy_querybycjr("h", {
+					hxh: this.hxh
 				}).then(resp => {
 					this.items = resp;
 				}).catch((err) => {
 					this.$message.error(err);
 				});
 			},
-			methods: {
-				goDetail: function(obj) {
-					console.log("goDetail", obj)
-					const postDat = {
-						ywbh: obj.ywbh,
-						hxh: obj.hxh
-					};
-					this.$router.push({ name: 'ctt-hudetail', params: postDat});
-				}
+			goDetail: function(obj) {
+				console.log("goDetail", obj)
+				const postDat = {
+					ywbh: obj.ywbh,
+					hxh: obj.hxh
+				};
+				this.$router.push({ name: 'ctt-hudetail', params: postDat});
 			}
 		}
-	
+	}
 </script>
-
 
 <style>
 	.fab2 {
-		bottom: calc(72px + 16px) !important;
-	}
+			bottom: calc(72px + 60px) !important;
+		}
 </style>

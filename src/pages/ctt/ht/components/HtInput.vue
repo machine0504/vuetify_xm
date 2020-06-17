@@ -1,0 +1,100 @@
+<template>
+    <v-text-field
+            v-model="val"
+            single-line
+            :label="label"
+            :type="type"
+            dense
+            hide-details
+            :disabled="disabled"
+            style="display: inline-block"
+            :style=" fluid ? {width: '100%'} :{width: width + 'px'}"
+            :class="noMargin ? '' : 'ml-1 mr-1'"
+    ></v-text-field>
+</template>
+
+<script>
+    export default {
+        name: "HtInput",
+        props: {
+            value: [String,Number],
+            label: String,
+            noMargin:Boolean,
+            disabled: Boolean,
+            number:Boolean,
+            date:Boolean,
+            ssm :Boolean,
+            sm :Boolean,
+            md: Boolean,
+            lg: Boolean,
+            xl: Boolean,
+            xxl: Boolean,
+            fluid:Boolean,
+            size:Number
+        },
+        model: {
+            prop: 'value',
+            event: 'input'
+        },
+        data(){
+          return {
+              ssmNum: 70,
+              smNum :120,
+              mdNum: 170,
+              lgNum: 260,
+              xlNum: 270,
+              xxlNum: 320,
+              default: 220
+          }
+        },
+        computed: {
+            val: {
+                get() {
+                    return this.value
+                },
+                set(val) {
+                    this.$emit('input', val)
+                }
+            },
+            width() {
+                if(this.date){
+                    return this.mdNum
+                }
+                if(this.size){
+                    return this.size
+                }
+                if(this.ssm){
+                    return this.ssmNum
+                }
+                if(this.sm){
+                    return this.smNum
+                }
+                if(this.md){
+                    return this.mdNum
+                }
+                if(this.lg){
+                    return this.lgNum
+                }
+                if(this.xl){
+                    return this.xlNum
+                }
+                if(this.xxl){
+                    return this.xxlNum
+                }
+                return this.default
+
+            },
+            type(){
+                if(this.number){
+                    return 'number'
+                }
+                if(this.date){
+                    return 'date'
+                }
+                return 'text'
+            }
+        }
+    }
+</script>
+
+
