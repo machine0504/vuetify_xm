@@ -62,5 +62,8 @@
     }
 </script>
 
-<style scoped>
+<style >
+    input{
+        text-align: center;
+    }
 </style>

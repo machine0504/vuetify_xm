@@ -97,7 +97,7 @@
     }
 </script>
 
-<style scoped>
+<style>
     .v-text-field{
         margin-top: 0;
     }

@@ -3,7 +3,7 @@
         <h3>第六条 计价方式与价款</h3>
         <!--   t6p1     -->
         <p>出卖人与买受人按照下列第
-            <ht-input v-model="htnr.t6p1_1" ssm/>
+            <ht-input v-model="htnr.t6p1_1" ssm number/>
             种方式计算该商品房价款：
         </p>
         <!--   t6p2     -->
@@ -64,14 +64,14 @@
             元（大写
             <ht-money-uppercase :value="htnr.t7p1_2"/>
             ），该定金于
-            <ht-radio-group-input :items="['本合同签订时','交付首付款时']" v-model="htnr.t7p1_3"/>
-            时，
+            <ht-radio-group-input :items="['本合同签订时','交付首付款时']" v-model="htnr.t7p1_3" i-append="时"/>
+            ，
             <ht-radio-group-input :items="['抵作商品房价款']" v-model="htnr.t7p1_4"/>
             商品房价款。
         </p>
         <!--   t7p2     -->
         <p>（二）买受人采取下列第
-            <ht-input v-model="htnr.t7p2_1" ssm/>
+            <ht-input v-model="htnr.t7p2_1" ssm number/>
             种方式付款：
         </p>
         <!--   t7p3     -->
@@ -140,40 +140,41 @@
         <!--   t7p11     -->
         <p>该商品房价款的计价方式、总价款、付款方式及期限的具体约定见附件四。</p>
 
+
         <h3>第八条 逾期付款责任</h3>
         <!--    t8p1    -->
         <p>除不可抗力外，买受人未按照约定时间付款的，双方同意按照下列第
-            <ht-input v-model="htnr.t8p1_1" ssm/>
+            <ht-input v-model="htnr.t8p1_1" ssm number/>
             种方式处理：
         </p>
         <!--    t8p2    -->
         <p>1．按照逾期时间，分别处理（（1）和（2）不作累加）。</p>
         <!--    t8p3    -->
         <p>（1）逾期在
-            <ht-input v-model="htnr.t8p3_1" ssm/>
+            <ht-input v-model="htnr.t8p3_1" ssm number/>
             日之内，买受人按日计算向出卖人支付逾期应付款万分之
-            <ht-input v-model="htnr.t8p3_2" ssm/>
+            <ht-input v-model="htnr.t8p3_2" ssm number/>
             的违约金。
         </p>
         <!--    t8p4    -->
         <p>（2）逾期超过
-            <ht-input v-model="htnr.t8p4_1" ssm/>
+            <ht-input v-model="htnr.t8p4_1" ssm number/>
             日（该期限应当与本条第（1）项中的期限相同）后，出卖人有权解除合同。出卖人解除合同的，应当书面通知买受人。买受人应当自解除合同通知送达之日起
-            <ht-input v-model="htnr.t8p4_2" ssm/>
+            <ht-input v-model="htnr.t8p4_2" ssm number/>
             日内按照累计应付款的
-            <ht-input v-model="htnr.t8p4_3" ssm/>
+            <ht-input v-model="htnr.t8p4_3" ssm number/>
             %向出卖人支付违约金，同时，出卖人退还买受人已付全部房款（含已付贷款部分）。
         </p>
         <!--    t8p5    -->
         <p>出卖人不解除合同的，买受人按日计算向出卖人支付逾期应付款万分之
-            <ht-input v-model="htnr.t8p5_1" ssm/>
+            <ht-input v-model="htnr.t8p5_1" ssm number/>
             （该比率不低于第（1）项中的比率）的违约金。
         </p>
         <!--    t8p6    -->
         <p>本条所称逾期应付款是指依照第七条及附件四约定的到期应付款与该期实际已付款的差额；采取分期付款的，按照相应的分期应付款与该期的实际已付款的差额确定。</p>
         <!--    t8p7    -->
         <p>2.
-            <ht-input v-model="htnr.t8p7_1" xxl/>
+            <ht-text-area v-model="htnr.t8p7_1"/>
         </p>
 
     </div>
