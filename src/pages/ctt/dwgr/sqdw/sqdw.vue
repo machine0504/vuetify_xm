@@ -64,7 +64,12 @@
 					text: '单位名称',
 					value: 'dwqch',
 					align: 'center',
-
+				},
+				{
+					text: '单位类别',
+					value: 'dwlb',
+					align: 'center',
+					filterable: false
 				},
 				{
 					text: '证件类别',
