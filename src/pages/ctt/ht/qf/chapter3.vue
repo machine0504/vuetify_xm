@@ -10,35 +10,37 @@
         <p> 1．按照套内建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems" v-model="htnr.t6p2_1"></ht-select>
             （币种）
-            <ht-input v-model="htnr.t6p2_2"/>
+            <ht-input v-model="htnr.t6p2_2" number sm/>
             元，
             总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p2_3"></ht-select>
             （币种）
-            <ht-input v-model="ywInfo.htnr.t6p2_4"/>
+            <ht-input v-model="ywInfo.htnr.t6p2_4" number sm/>
             元（大写
-            <ht-money-uppercase :value="ywInfo.htnr.t6p2_5"/>
+            <ht-money-uppercase :value="ywInfo.htnr.t6p2_4"/>
             ）。
         </p>
         <!--   t6p3     -->
         <p> 2．按照建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems" v-model="htnr.t6p3_1"></ht-select>
             （币种）
-            <ht-input v-model="htnr.t6p3_2"/>
+            <ht-input v-model="htnr.t6p3_2" number sm/>
             元，
             总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p3_3"></ht-select>
             （币种）
-            <ht-input v-model="htnr.t6p3_4"/>
+            <ht-input v-model="htnr.t6p3_4" number sm/>
             元（大写
-            <ht-money-uppercase :value="htnr.t6p3_5"/>
+            <ht-money-uppercase :value="htnr.t6p3_4"/>
             ）。
         </p>
         <!--   t6p4     -->
         <p> 3．按照套计算，该商品房总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p4_1"></ht-select>
-            （币种）元（大写
-            <ht-money-uppercase :value="htnr.t6p4_1"/>
+            （币种）
+            <ht-input v-model="htnr.t6p4_2" number sm/>
+            元（大写
+            <ht-money-uppercase :value="htnr.t6p4_2"/>
             ）。
         </p>
         <!--   t6p5     -->
@@ -46,7 +48,9 @@
             <ht-input v-model="htnr.t6p5_1"/>
             计算，该商品房总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p5_2"></ht-select>
-            （币种）元（大写
+            （币种）
+            <ht-input v-model="htnr.t6p5_3" number sm/>
+            元（大写
             <ht-money-uppercase :value="htnr.t6p5_3"/>
             ）。
         </p>
@@ -56,7 +60,7 @@
         <p>（一）签订本合同前，买受人已向出卖人支付定金
             <ht-select :items="bzItems" v-model="htnr.t7p1_1"/>
             （币种）
-            <ht-input v-model="htnr.t7p1_2"/>
+            <ht-input v-model="htnr.t7p1_2" number sm/>
             元（大写
             <ht-money-uppercase :value="htnr.t7p1_2"/>
             ），该定金于
@@ -83,7 +87,7 @@
             期支付该商品房全部价款，首期房价款
             <ht-select :items="bzItems" v-model="htnr.t7p4_3"/>
             （币种）
-            <ht-input v-model="htnr.t7p4_4"/>
+            <ht-input v-model="htnr.t7p4_4" number sm/>
             元（大写：
             <ht-money-uppercase :value="htnr.t7p4_4"/>
             ），应当于
@@ -92,7 +96,7 @@
         </p>
         <!--   t7p5     -->
         <p>
-            <ht-text-area v-model="htnr.t7p5_1" />
+            <ht-text-area v-model="htnr.t7p5_1"/>
         </p>
         <!--   t7p6     -->
         <p>3．贷款方式付款：
@@ -102,18 +106,18 @@
             前支付首期房价款
             <ht-select :items="bzItems" v-model="htnr.t7p6_3"/>
             （币种）
-            <ht-input v-model="htnr.t7p6_4"/>
+            <ht-input v-model="htnr.t7p6_4" number sm/>
             元（大写
             <ht-money-uppercase :value="htnr.t7p6_4"/>
             ），占全部房价款的
-            <ht-input v-model="htnr.t7p6_5" ssm/>
+            <ht-input v-model="htnr.t7p6_5" number ssm/>
             %。
         </p>
         <!--   t7p7     -->
         <p>余款
             <ht-select :items="bzItems" v-model="htnr.t7p7_1"/>
             （币种）
-            <ht-input v-model="htnr.t7p7_2"/>
+            <ht-input v-model="htnr.t7p7_2" number sm/>
             元（大写
             <ht-money-uppercase :value="htnr.t7p7_2"/>
             ）向
@@ -156,7 +160,9 @@
             <ht-input v-model="htnr.t8p4_1" ssm/>
             日（该期限应当与本条第（1）项中的期限相同）后，出卖人有权解除合同。出卖人解除合同的，应当书面通知买受人。买受人应当自解除合同通知送达之日起
             <ht-input v-model="htnr.t8p4_2" ssm/>
-            日内按照累计应付款的<ht-input v-model="htnr.t8p4_3" ssm/>%向出卖人支付违约金，同时，出卖人退还买受人已付全部房款（含已付贷款部分）。
+            日内按照累计应付款的
+            <ht-input v-model="htnr.t8p4_3" ssm/>
+            %向出卖人支付违约金，同时，出卖人退还买受人已付全部房款（含已付贷款部分）。
         </p>
         <!--    t8p5    -->
         <p>出卖人不解除合同的，买受人按日计算向出卖人支付逾期应付款万分之
@@ -182,7 +188,7 @@
 
     export default {
         name: "chapter3",
-        components: {HtInput, HtMoneyUppercase, HtSelect, HtRadioGroupInput,HtTextArea},
+        components: {HtInput, HtMoneyUppercase, HtSelect, HtRadioGroupInput, HtTextArea},
         props: {
             value: Object,
             ywInfo: Object

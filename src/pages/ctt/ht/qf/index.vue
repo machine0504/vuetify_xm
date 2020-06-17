@@ -49,7 +49,7 @@
         },
         data() {
             return {
-                e1: steps.length,
+                e1: 2,
                 steps,
                 altLabels: true,
                 editable: true,

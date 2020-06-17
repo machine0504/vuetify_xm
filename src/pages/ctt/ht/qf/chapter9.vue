@@ -8,16 +8,16 @@
         </p>
         <!--   t21p2     -->
         <p>（二）物业服务时间从
-            <ht-input ssm v-model="htnr.t21p2_1"/>
+            <ht-input sm v-model="htnr.t21p2_1"/>
             日到
-            <ht-input ssm v-model="htnr.t21p2_2"/>
+            <ht-input sm v-model="htnr.t21p2_2"/>
             日。
         </p>
         <!--   t21p3     -->
         <p>（三）物业服务期间，物业收费计费方式为
             <ht-radio-group-input v-model="htnr.t21p3_1" :items="['包干制','酬金制']"/>
             。物业服务费为
-            <ht-input ssm v-model="htnr.t21p3_2"/>
+            <ht-input sm v-model="htnr.t21p3_2" number/>
             元/月·平方米（建筑面积）。
         </p>
         <!--   t21p4     -->

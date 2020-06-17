@@ -3,6 +3,7 @@
             v-model="val"
             single-line
             :label="label"
+            :type="type"
             dense
             hide-details
             :disabled="disabled"
@@ -16,10 +17,11 @@
     export default {
         name: "HInput",
         props: {
-            value: String,
+            value: [String,Number],
             label: String,
             noMargin:Boolean,
             disabled: Boolean,
+            number:Boolean,
             ssm :Boolean,
             sm :Boolean,
             md: Boolean,
@@ -77,6 +79,12 @@
                 }
                 return this.default
 
+            },
+            type(){
+                if(this.number){
+                    return 'number'
+                }
+                return 'text'
             }
         }
     }
