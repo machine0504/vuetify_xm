@@ -189,9 +189,6 @@
         },
         data() {
             return {
-                syqhqfsItems: ['出让', '划拨'],
-                zhlxItems: ['国有土地使用证号', '不动产权证书号'],
-                ghytItems: ['住宅', '办公', '商业'],
                 bzItems: ['人民币', '美元', '欧元'],
             }
         },

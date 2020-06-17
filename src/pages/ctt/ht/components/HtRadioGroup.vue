@@ -1,6 +1,6 @@
 <template>
     <v-radio-group row style="display: inline-block"
-                   dense hide-details v-model="val">
+                   dense hide-details v-model="val" :disabled="disabled">
         <v-radio
                 v-for="n in radioNum"
                 :key="n"

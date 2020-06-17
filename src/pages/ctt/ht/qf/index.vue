@@ -39,7 +39,7 @@
 
 <script>
     import {steps,chapters} from './cfg'
-    import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
+    import {queryContractDataByYwbh,saveContractData} from '../../../../apis/ctt-ht'
 
 
     export default {
@@ -83,17 +83,26 @@
                 }
             },
             saveHt(){
-                let data = this.ywInfo
+                let data = {...this.ywInfo}
                 data.htnr = this.htnr
                 //发送请求
+                saveContractData(data).then((res) =>{
+                    //todo 保存成功后操作
+                    this.$message.success(res)
+                })
             }
         },
         created() {
-            this.ywInfo = queryContractDataByYwbh({
+            //todo 获取请求数据
+            let data = {
                 "ywbh":2020022600002,
                 "ywmcxh": 3101
+            }
+           queryContractDataByYwbh(data).then(( res)=>{
+               this.ywInfo = res
+               this.htnr = this.ywInfo.htnr
             })
-            this.htnr = this.ywInfo.htnr
+
         }
     }
 </script>

@@ -4,11 +4,11 @@
         <p>
 
             1、出卖人以
-            <ht-radio-group-input v-model="ywInfo.syqhqfs" :items="syqhqfsItems"></ht-radio-group-input>
+            <ht-radio-group-input v-model="ywInfo.syqhqfs" :items="['出让','划拨']"></ht-radio-group-input>
             方式取得坐落于
             <ht-input v-model="ywInfo.zd"/>
             地块的建设用地使用权。该地块
-            <ht-radio-group v-model="ywInfo.zhlx" :items="zhlxItems"></ht-radio-group>
+            <ht-radio-group v-model="ywInfo.zhlx" :items="['国有土地使用证号','不动产权证书号']"></ht-radio-group>
             为
             <ht-input v-model="ywInfo.zhao"></ht-input>
             ，土地使用权面积为
@@ -44,7 +44,7 @@
         <p>
 
             1、该商品房的规划用途为
-            <ht-radio-group-input v-model="ywInfo.ghyt" :items="ghytItems"></ht-radio-group-input>
+            <ht-radio-group-input v-model="ywInfo.ghyt" :items="['住宅','办公','商业']"></ht-radio-group-input>
             。
         </p>
         <p>
@@ -191,12 +191,7 @@
             ywInfo: Object
         },
         data() {
-            return {
-                syqhqfsItems : ['出让','划拨'],
-                zhlxItems : ['国有土地使用证号','不动产权证书号'],
-                ghytItems : ['住宅','办公','商业'],
-                zhlx: '不动产权证书号'
-            }
+            return {}
         },
         computed: {
             htnr: {
