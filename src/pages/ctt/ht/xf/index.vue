@@ -16,7 +16,7 @@
 
 
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <component  :is="steps[n-1].name" v-model="ywInfo"></component>
+                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
 
                     <v-row justify="center">
 
@@ -39,23 +39,23 @@
 
 <script>
     import {steps,chapters} from './cfg'
-    import chapter3 from '../qf/chapter3'
-    import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
+    import {queryContractDataByYwbh,saveContractData} from '../../../../apis/ctt-ht'
+
 
     export default {
         name: "xfht",
         components:{
-          ...chapters()
+            ...chapters()
         },
         data() {
             return {
-                e1: 1,
-                steps: steps,
+                e1: steps.length,
+                steps,
                 altLabels: true,
                 editable: true,
                 //业务Json数据
                 ywInfo:{},
-                com:'chapter3'
+                htnr:{}
             }
         },
         computed: {},
@@ -82,20 +82,40 @@
                     this.e1 = n + 1
                 }
             },
-            getChapterId(index) { //index 从 0 开始
-                return 'chapter' + index
+            saveHt(){
+                let data = {...this.ywInfo}
+                data.htnr = this.htnr
+                //发送请求
+                saveContractData(data).then((res) =>{
+                    //todo 保存成功后操作
+                    this.$message.success(res)
+                })
             }
         },
         created() {
-            this.ywInfo = queryContractDataByYwbh({
+            //todo 获取请求数据
+            let data = {
                 "ywbh":2020022600002,
                 "ywmcxh": 3101
+            }
+           queryContractDataByYwbh(data).then(( res)=>{
+               this.ywInfo = res
+               this.htnr = this.ywInfo.htnr
             })
-            console.log(this.ywInfo)
+
         }
     }
 </script>
 
-<style scoped>
+<style>
+    .ht-step p {
+        text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
+    }
 
+    .ht-step h3 {
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
 </style>

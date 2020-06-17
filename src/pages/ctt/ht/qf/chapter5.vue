@@ -1,9 +1,9 @@
 <template>
-    <div class="chapter">
-        <h3 class="">第十三条 面积差异处理</h3>
+    <div>
+        <h3>第十三条 面积差异处理</h3>
         <!--   t13p1     -->
         <p>该商品房交付时，出卖人应当向买受人出示房屋测绘报告，并向买受人提供该商品房的面积实测数据（以下简称实测面积）。实测面积与第三条载明的预测面积发生误差的，双方同意按照第
-            <ht-input ssm v-model="htnr.t13p1_1"/>
+            <ht-input ssm v-model="htnr.t13p1_1" number/>
             种方式处理。
         </p>
         <!--   t13p2     -->
@@ -15,7 +15,7 @@
         <!--   t13p5     -->
         <p>
             买受人解除合同的，应当书面通知出卖人。出卖人应当自解除合同通知送达之日起15日内退还买受人已付全部房款（含已付贷款部分），并自买受人付款之日起，按照
-            <ht-input ssm v-model="htnr.t13p5_1"/>%（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。</p>
+            <ht-input ssm v-model="htnr.t13p5_1" number/>%（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。</p>
         <!--   t13p6     -->
         <p>
             买受人选择不解除合同的，实测套内建筑面积大于预测套内建筑面积时，套内建筑面积误差比在3%以内（含3%）部分的房价款由买受人补足；超出3%部分的房价款由出卖人承担，产权归买受人所有。实测套内建筑面积小于预测套内建筑面积时，套内建筑面积误差比绝对值在3%以内（含3%）部分的房价款由出卖人返还买受人；绝对值超出3%部分的房价款由出卖人双倍返还买受人。</p>
@@ -37,21 +37,21 @@
         <!--   t13p14     -->
         <p>3.根据第六条按照套计价的，出卖人承诺在房屋平面图中标明详细尺寸，并约定误差范围。该商品房交付时，套型与设计图纸不一致或者相关尺寸超出约定的误差范围，双方约定如下：</p>
         <!--   t13p15     -->
-        <p><ht-input fluid v-model="htnr.t13p15_1" /></p>
+        <p><ht-text-area v-model="htnr.t13p15_1" /></p>
         <!--   t13p16     -->
         <p>4．双方自行约定：</p>
         <!--   t13p17     -->
-        <p><ht-input fluid v-model="htnr.t13p17_1" /></p>
+        <p><ht-text-area v-model="htnr.t13p17_1" /></p>
 
     </div>
 </template>
 
 <script>
     import HtInput from '../components/HtInput'
-
+    import HtTextArea from '../components/HtTextArea'
     export default {
         name: "chapter5",
-        components: {HtInput},
+        components: {HtInput,HtTextArea},
         props: {
             value: Object,
             ywInfo: Object

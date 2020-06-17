@@ -16,7 +16,7 @@
 
 
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo"></component>
+                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
 
                     <v-row justify="center">
 
@@ -38,9 +38,8 @@
 </template>
 
 <script>
-    import './chapter.css'
     import {steps,chapters} from './cfg'
-    import {queryContractDataByYwbh} from '../../../../apis/ctt-ht'
+    import {queryContractDataByYwbh,saveContractData} from '../../../../apis/ctt-ht'
 
 
     export default {
@@ -50,7 +49,7 @@
         },
         data() {
             return {
-                e1: steps.length,
+                e1: 2,
                 steps,
                 altLabels: true,
                 editable: true,
@@ -84,21 +83,39 @@
                 }
             },
             saveHt(){
-                let data = this.ywInfo
+                let data = {...this.ywInfo}
                 data.htnr = this.htnr
                 //发送请求
+                saveContractData(data).then((res) =>{
+                    //todo 保存成功后操作
+                    this.$message.success(res)
+                })
             }
         },
         created() {
-            this.ywInfo = queryContractDataByYwbh({
+            //todo 获取请求数据
+            let data = {
                 "ywbh":2020022600002,
                 "ywmcxh": 3101
+            }
+           queryContractDataByYwbh(data).then(( res)=>{
+               this.ywInfo = res
+               this.htnr = this.ywInfo.htnr
             })
-            this.htnr = this.ywInfo.htnr
+
         }
     }
 </script>
 
-<style scoped>
+<style>
+    .ht-step p {
+        text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
+    }
 
+    .ht-step h3 {
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
 </style>

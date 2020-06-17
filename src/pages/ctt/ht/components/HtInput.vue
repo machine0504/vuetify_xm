@@ -3,6 +3,7 @@
             v-model="val"
             single-line
             :label="label"
+            :type="type"
             dense
             hide-details
             :disabled="disabled"
@@ -14,12 +15,14 @@
 
 <script>
     export default {
-        name: "HInput",
+        name: "HtInput",
         props: {
-            value: String,
+            value: [String,Number],
             label: String,
             noMargin:Boolean,
             disabled: Boolean,
+            number:Boolean,
+            date:Boolean,
             ssm :Boolean,
             sm :Boolean,
             md: Boolean,
@@ -35,12 +38,12 @@
         },
         data(){
           return {
-              ssmNum: 30,
-              smNum :80,
+              ssmNum: 50,
+              smNum :100,
               mdNum: 150,
               lgNum: 260,
               xlNum: 320,
-              xxlNum: 430,
+              xxlNum: 400,
               default: 200
           }
         },
@@ -54,6 +57,9 @@
                 }
             },
             width() {
+                if(this.date){
+                    return this.mdNum
+                }
                 if(this.size){
                     return this.size
                 }
@@ -77,13 +83,25 @@
                 }
                 return this.default
 
+            },
+            type(){
+                if(this.number){
+                    return 'number'
+                }
+                if(this.date){
+                    return 'date'
+                }
+                return 'text'
             }
         }
     }
 </script>
 
-<style scoped>
+<style>
     .v-text-field{
         margin-top: 0;
+    }
+    input{
+        text-align: center;
     }
 </style>

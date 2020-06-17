@@ -90,6 +90,12 @@ export default [
 				meta:{ title: '申请单位详情',cttBar: true}
 			},
 			{
+				path: 'sqdw/split',
+				name: 'ctt-sqdw',
+				component: () => import('../pages/ctt/dwgr/sqdw/split'),
+				meta:{ title: '申请单位拆分',cttBar: true}
+			},
+			{
 				path: 'sqgr',
 				name: 'ctt-sqgr',
 				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),
@@ -117,13 +123,13 @@ export default [
                 path: 'ht/xf',
                 name: 'ctt-xfht',
                 component: () => import('../pages/ctt/ht/xf'),
-                meta:{ title: '现房合同',cttBar: true}
+                meta:{ title: '商品房买卖合同',cttBar: true}
             },
             {
                 path: 'ht/qf',
                 name: 'ctt-qfht',
                 component: () => import('../pages/ctt/ht/qf'),
-                meta:{ title: '期房合同',cttBar: true}
+                meta:{ title: '商品房买卖合同(预售)',cttBar: true}
             }
         ]
     }

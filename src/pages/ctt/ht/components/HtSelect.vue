@@ -52,16 +52,19 @@
         data() {
             return {
                 ssmNum: 30,
-                smNum: 80,
-                mdNum: 110,
-                lgNum: 200,
-                xlNum: 250,
-                default: 150
+                smNum: 60,
+                mdNum: 90,
+                lgNum: 170,
+                xlNum: 230,
+                default: 120
             }
         }
     }
 </script>
 
-<style scoped>
+<style >
+    input{
+        text-align: center;
+    }
 
 </style>

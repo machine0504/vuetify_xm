@@ -1,0 +1,308 @@
+<template>
+	<v-container>
+		<!-- 拆分前 -->
+		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4">
+			<v-card class="light-blue lighten-3 pa-3">
+				<v-row>
+					<!-- 单位信息 -->
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field label="父级单位名称" v-model="dw.fjdwqch" maxlength="50" :counter="50" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
+						 :items="selectList.dwlb" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field label="单位全称" v-model="dw.dwqch" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50"
+						 :counter="50" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-select label="证件类别" v-model="dw.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
+						 :items="selectList.orgzjlb" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field label="证件号码" v-model="dw.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" :counter="50"
+						 :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-select v-model="dw.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-select>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field label="发证机关" v-model="dw.fzjg" maxlength="50" :counter="50" :readonly="!isEditing_1" :clearable="isEditing_1"
+						 outlined dense></v-text-field>
+					</v-col>
+					<!-- 联系信息 -->
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].qqh" maxlength="20" :counter="20" label="QQ号" :readonly="!isEditing_1" :clearable="isEditing_1"
+						 outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].wxh" maxlength="50" :counter="50" label="微信号" :readonly="!isEditing_1" :clearable="isEditing_1"
+						 outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].yox" maxlength="50" :counter="50" label="邮箱" :readonly="!isEditing_1" :clearable="isEditing_1"
+						 outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-select v-model="dw.lx[0].s" item-text="name" item-value="id" :items="selectList.s" label="省" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-select>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-select v-model="dw.lx[0].sh" item-text="name" item-value="id" :items="selectList.sh" label="市" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-select>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-select v-model="dw.lx[0].qx" item-text="name" item-value="id" :items="selectList.qx" label="区县" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-select>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].jdb" maxlength="50" :counter="50" label="街道办" :readonly="!isEditing_1" :clearable="isEditing_1"
+						 outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].xxdz" maxlength="100" :counter="100" label="详细地址" :readonly="!isEditing_1"
+						 :clearable="isEditing_1" outlined dense></v-text-field>
+					</v-col>
+					<v-col class="py-0" cols="12" sm="6">
+						<v-text-field v-model="dw.lx[0].yzbm" maxlength="6" :counter="6" label="邮政编码" :readonly="!isEditing_1" :clearable="isEditing_1"
+						 outlined dense></v-text-field>
+					</v-col>
+				</v-row>
+			</v-card>
+		</v-container>
+		<!-- 拆分后 -->
+		<v-form ref="form" v-model="valid">
+			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4">
+				<v-expansion-panels>
+					<v-expansion-panel v-for="(dwItem,i) in newItems" :key="i" active-class="light-blue lighten-3">
+						<v-expansion-panel-header>序号{{i+1}}
+							<v-btn v-if="i > 1 && !is_success" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
+						</v-expansion-panel-header>
+						<v-expansion-panel-content>
+							<v-card class="light-blue lighten-3">
+								<v-row>
+									<!-- 单位信息 -->
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field label="父级单位名称" v-model="dwItem.fjdwqch" maxlength="50" :counter="50" disabled="" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-select label="单位类别" v-model="dwItem.dwlb" hint="必填" persistent-hint item-text="name" item-value="name"
+										 :rules="validateRules.NOEmpty" :items="selectList.dwlb" :readonly="!isEditing_2" :clearable="isEditing_2"
+										 outlined dense></v-select>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field label="单位全称" v-model="dwItem.dwqch" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+										 maxlength="50" :counter="50" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-select label="证件类别" v-model="dwItem.zjlb" hint="必填" persistent-hint item-text="name" item-value="id"
+										 :rules="validateRules.NOEmpty" :items="selectList.orgzjlb" :readonly="!isEditing_2" :clearable="isEditing_2"
+										 outlined dense></v-select>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field label="证件号码" v-model="dwItem.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+										 :counter="50" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-select v-model="dwItem.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业"
+										 :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field label="发证机关" v-model="dwItem.fzjg" maxlength="50" :counter="50" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<!-- 联系信息 -->
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].qqh" maxlength="20" :counter="20" label="QQ号" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].wxh" maxlength="50" :counter="50" label="微信号" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].yox" maxlength="50" :counter="50" label="邮箱" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-select v-model="dwItem.lx[0].s" item-text="name" item-value="id" :items="selectList.s" label="省" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-select>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-select v-model="dwItem.lx[0].sh" item-text="name" item-value="id" :items="selectList.sh" label="市"
+										 :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-select v-model="dwItem.lx[0].qx" item-text="name" item-value="id" :items="selectList.qx" label="区县"
+										 :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].jdb" maxlength="50" :counter="50" label="街道办" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].xxdz" maxlength="100" :counter="100" label="详细地址" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6">
+										<v-text-field v-model="dwItem.lx[0].yzbm" maxlength="6" :counter="6" label="邮政编码" :readonly="!isEditing_2"
+										 :clearable="isEditing_2" outlined dense></v-text-field>
+									</v-col>
+
+								</v-row>
+							</v-card>
+						</v-expansion-panel-content>
+					</v-expansion-panel>
+				</v-expansion-panels>
+				<v-btn v-if="!is_success" class="nav_btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="addNew()">
+					添加
+				</v-btn>
+				<v-btn v-if="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
+					保存
+				</v-btn>
+			</v-container>
+		</v-form>
+		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
+			<v-btn>
+				<span>拆分前</span>
+				<v-icon>mdi-text-box</v-icon>
+			</v-btn>
+
+			<v-btn>
+				<span>拆分后</span>
+				<v-icon>mdi-text-box-multiple</v-icon>
+			</v-btn>
+		</v-bottom-navigation>
+	</v-container>
+</template>
+
+<script>
+	import {
+		NOEmpty,
+		IDRules,
+		nameRules,
+		mobileRules,
+		pasRules,
+		validateCodeRules,
+		emailRule
+	} from '../../../../common/validate-rules';
+	import {
+		dwgr_selectList,
+		zy_query,
+		sqdw_split,
+	} from '../../../../apis/ctt-dwgr.js'
+	export default {
+
+		data: () => ({
+			//是否正在编辑
+			isEditing_1: false,
+			isEditing_2: true, //拆分后区域
+			//是否变更成功
+			is_success: false,
+			//校验规则
+			validateRules: {
+				NOEmpty,
+				IDRules,
+				nameRules,
+				mobileRules,
+				pasRules,
+				validateCodeRules
+			},
+			//自动补全
+			items: [],
+			isLoading: false,
+			search: null,
+			timer: "",
+			//集中引进数据字典
+			selectList: dwgr_selectList,
+			//form表单校验结果
+			valid: true,
+			//form 输入项
+			dw: {
+				lx: [{
+					gddhhm: "",
+					yddhhm: "",
+					qqh: "",
+					wxh: "",
+					yox: "",
+					gj: "",
+					s: "",
+					sh: "",
+					qx: "",
+					jdb: "",
+					xxdz: "",
+					yzbm: "",
+				}]
+			}, //初始单位，不做改动
+			newItems: [], //拆分后单位集合
+			//底部导航
+			activeBtn: 0,
+
+		}),
+		created() {
+			// 通过接口获取
+			const postData = {
+				dwxh: this.$route.query.dwxh
+			};
+			zy_query('dw', postData).then(resp => {
+				console.log("created")
+				this.dw = resp[0];
+				//默认将原单位信息复制两份到拆分后的单位
+				let newDw1 = JSON.parse(JSON.stringify(this.dw));
+				newDw1.dwxh = null;
+				this.newItems.push(newDw1);
+				let newDw2 = JSON.parse(JSON.stringify(this.dw));
+				newDw2.dwxh = null;
+				this.newItems.push(newDw2);
+			}).catch((err) => {
+				this.$message.error(err);
+			});
+		},
+		watch: {
+
+		},
+		methods: {
+			addNew() {
+				if (this.newItems.length >= 5) {
+					this.$message.error("目前最多拆分为5个!",2000);
+				} else {
+					let newDw1 = JSON.parse(JSON.stringify(this.dw));
+					newDw1.dwxh = null;
+					this.newItems.push(newDw1);
+				}
+			},
+			delItem(i) {
+				this.newItems.splice(i, 1);
+			},
+			splitSave() {
+				console.log("发送数据", this.newItems);
+				sqdw_split(this.dw, this.newItems).then(resp => {
+					this.is_success = true;
+					this.$message.success("操作成功");
+				});
+			}
+		},
+	}
+</script>
+<style>
+</style>

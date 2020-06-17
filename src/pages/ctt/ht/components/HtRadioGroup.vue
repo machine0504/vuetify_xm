@@ -1,6 +1,6 @@
 <template>
     <v-radio-group row style="display: inline-block"
-                   dense hide-details v-model="val">
+                   dense hide-details v-model="val" :disabled="disabled">
         <v-radio
                 v-for="n in radioNum"
                 :key="n"
@@ -29,7 +29,7 @@
                     let i = 0;
                     for (; i < this.items.length; i++) {
                         if (this.value === this.items[i]) {
-                            return i + 1
+                            return i + 1 + '' //转化成字符串
                         }
                     }
                     return this.value

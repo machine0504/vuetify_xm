@@ -29,6 +29,26 @@ let cfg =[
         title: '第六章 规划设计变更',
         name:'chapter6',
         content: () => import('./chapter6')
+    },
+    {
+        title: '第七章 商品房质量及保修责任',
+        name:'chapter7',
+        content: () => import('./chapter7')
+    },
+    {
+        title: '第八章 合同备案与房屋登记',
+        name:'chapter8',
+        content: () => import('./chapter8')
+    },
+    {
+        title: '第九章 前期物业管理',
+        name:'chapter9',
+        content: () => import('./chapter9')
+    },
+    {
+        title: '第十章 其他事项',
+        name:'chapter10',
+        content: () => import('./chapter10')
     }
 ]
 

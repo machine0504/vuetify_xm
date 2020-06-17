@@ -21,7 +21,7 @@
 							 :items="selectList.orgzjlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="证件号码" v-model="dw.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" :counter="50"
+							<v-text-field label="证件号码" v-model="dw.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
 							 clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -31,6 +31,7 @@
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="dw.fzjg" maxlength="50" :counter="50" label="发证机关" clearable outlined dense></v-text-field>
 						</v-col>
+						<!-- 联系信息 -->
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.gddhhm" maxlength="15" :counter="15" label="固定电话" clearable outlined dense></v-text-field>
 						</v-col>
@@ -68,7 +69,7 @@
 							<v-text-field v-model="lx.yzbm" maxlength="6" :counter="6" label="邮政编码" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">新增</v-btn>
+							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">保存</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>

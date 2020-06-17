@@ -26,7 +26,7 @@
 					},
 					{
 						name: '申请个人',
-						show: true,
+						show: false,
 						path: "/ctt/sqgr"
 					},
 					{
