@@ -182,6 +182,9 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+              <v-row justify="center">
+        <v-btn text  dark to="/login">登录账号</v-btn>
+      </v-row>
     <v-row justify="center">
       <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
         注册

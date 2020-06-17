@@ -18,8 +18,7 @@
 		name: "home",
 		data() {
 			return {
-				typeArray: [
-					{
+				typeArray: [{
 						name: '申请单位',
 						show: true,
 						path: "/ctt/sqdw"
@@ -48,14 +47,24 @@
 						name: '户新建',
 						show: true,
 						path: "/ctt/huxj"
+					},
+					{
+						name: '期房合同',
+						show: true,
+						path: "/ctt/ht/qf"
+					},
+					{
+						name: '现房合同',
+						show: true,
+						path: "/ctt/ht/xf"
 					}
 				],
 				cardColors: [
-					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14'
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#36dd14', '#36dd14', '#36dd14'
 				],
 				iconNames: [
 					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well',
-					'mdi-wardrobe-outline'
+					'mdi-wardrobe-outline', 'mdi-wardrobe-outline', 'mdi-wardrobe-outline', 'mdi-wardrobe-outline'
 				],
 				initeTypeArray: [],
 			}

@@ -13,7 +13,7 @@
       <v-list-item-group color="primary">
         <v-list-item v-for="(item, i) in items" :key="i" :to="item.to">
           <v-list-item-icon>
-            <v-icon v-text="item.icon"></v-icon>
+            <v-icon v-text="item.icon" color="info"></v-icon>
           </v-list-item-icon>
           <v-list-item-content>
             <v-list-item-title v-text="item.text"></v-list-item-title>
@@ -21,13 +21,18 @@
         </v-list-item>
       </v-list-item-group>
     </v-list>
+  <v-container>
+    <upload></upload>
+  </v-container>
   </div>
 </template>
 
 <script>
+import upload from '../../components/uploads/index'
 export default {
   data: () => ({
     items: [
+            {text:"返回首页",icon:"mdi-home",to:"/index"},
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
       { text: "个人资料", icon: "mdi-account", to: "/user/userinfo" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
@@ -39,6 +44,9 @@ export default {
     if(!this.$system()){
       this.height=300
     }
+  },
+  components:{
+    upload
   }
 };
 </script>
