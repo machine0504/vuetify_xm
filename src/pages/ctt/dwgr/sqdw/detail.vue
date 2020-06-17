@@ -33,13 +33,14 @@
 						<!-- 联系信息 -->
 						<!-- 按钮区 -->
 						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
+							<v-btn width="30%" color="red darken-1" :disabled="is_success" dark @click="zhuxiao()">注销</v-btn>
+							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
 			</v-form>
 		</v-card>
-		<v-btn v-if="!isEditing && dw.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
+		<!-- <v-btn v-if="!isEditing && dw.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
 			注销
 		</v-btn>
 		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
@@ -47,7 +48,7 @@
 		</v-btn>
 		<v-btn v-if="!isEditing && dw.issfyx == 1" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
 			变更
-		</v-btn>
+		</v-btn> -->
 	</v-container>
 </template>
 
@@ -71,7 +72,7 @@
 
 		data: () => ({
 			//是否正在编辑
-			isEditing: null,
+			isEditing: true,
 			//是否变更成功
 			is_success: false,
 			//校验规则

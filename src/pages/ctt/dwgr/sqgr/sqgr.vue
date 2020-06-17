@@ -1,16 +1,17 @@
 <template>
 	<v-container>
 		<v-row>
-			<v-col cols="12 pb-0">
-				<v-text-field v-model="search" label="输入个人姓名进行过滤" clearable="" outlined dense>
+			<v-col cols="12 pb-0" class="d-flex">
+				<v-text-field v-model="grqch" label="输入姓名,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
+				<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
 			</v-col>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table :headers="headers" :items="items" :search="search" :page.sync="page" :items-per-page="itemsPerPage"
-				 item-key="dwxh" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息" dense hide-default-footer disable-sort>
+				 item-key="dwxh" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息" hide-default-footer>
 					<template v-slot:item.actions="{ item }">
-						<v-btn class="" color="light-blue light-5" rounded @click="goSqdwDetail(item)">
+						<v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
 							详情
 						</v-btn>
 					</template>
@@ -44,6 +45,8 @@
 	} from '../../../../apis/ctt-dwgr.js'
 	export default {
 		data: () => ({
+			//查询区域
+			grqch: "",
 			//data-table控制区
 			search: "",
 			page: 1,
@@ -96,6 +99,15 @@
 			}
 		},
 		methods: {
+			query() {
+				zy_querybycjr("gr", {
+					grqch: this.grqch
+				}).then(resp => {
+					this.items = resp;
+				}).catch((err) => {
+					this.$message.error(err);
+				});
+			},
 			goSqdwDetail: function(obj) {
 				this.$router.push("/ctt/sqgr/detail?grxh=" + obj.grxh)
 			}
