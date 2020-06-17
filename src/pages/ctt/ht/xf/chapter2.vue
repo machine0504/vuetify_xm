@@ -16,9 +16,9 @@
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
             <ht-input v-model="htnr.t1p1_6"/>
             ，土地使用权起始日期为
-            <ht-input v-model="htnr.t1p1_7"/>
+            <ht-date-picker v-model="htnr.t1p1_7"/>
             ，土地使用权终止日期为
-            <ht-input v-model="htnr.t1p1_8"/>
+            <ht-date-picker v-model="htnr.t1p1_8"/>
             。
         </p>
         <!--   t1p2      -->
@@ -128,7 +128,7 @@
         <p>抵押登记机构：
             <ht-input v-model="htnr.t4p3_1"/>
             ， 抵押登记日期：
-            <ht-input v-model="htnr.t4p3_2"/>
+            <ht-date-picker v-model="htnr.t4p3_2"/>
         </p>
         <!--   t4p4      -->
         <p>债务履行期限：
@@ -152,7 +152,7 @@
         </p>
         <!--   t5p3      -->
         <p>租赁期限：
-            <ht-date-picker sm v-model="htnr.t5p3_1"/>
+            <ht-date-picker v-model="htnr.t5p3_1"/>
             至
             <ht-date-picker v-model="htnr.t5p3_2"/>
             。出卖人与买受人经协商一致，自本合同约定的交付日至租赁期限届满期间的房屋收益归

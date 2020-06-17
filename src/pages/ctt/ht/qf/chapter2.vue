@@ -17,9 +17,9 @@
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
             <ht-input v-model="htnr.t1p1_6"/>
             ，土地使用权起始日期为
-            <ht-input v-model="htnr.t1p1_7"/>
+            <ht-date-picker v-model="htnr.t1p1_7"/>
             ，土地使用权终止日期为
-            <ht-input v-model="htnr.t1p1_8"/>
+            <ht-date-picker v-model="htnr.t1p1_8"/>
             。
         </p>
         <!--   t1p2      -->
@@ -130,7 +130,7 @@
         <p>
 
             抵押登记日期：
-            <ht-input v-model="htnr.t4p4_1"/>
+            <ht-date-picker v-model="htnr.t4p4_1"/>
             ，债务履行期限：
             <ht-input v-model="htnr.t4p4_2"/>
         </p>
@@ -154,7 +154,7 @@
         <p>
 
             抵押登记日期：
-            <ht-input v-model="htnr.t4p7_1"/>
+            <ht-date-picker v-model="htnr.t4p7_1"/>
             ，债务履行期限：
             <ht-input v-model="htnr.t4p7_2"/>
         </p>
@@ -194,10 +194,11 @@
     import HtInput from '../components/HtInput'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtRadioGroup from '../components/HtRadioGroup'
+    import HtDatePicker from '../components/HtDatePicker'
 
     export default {
         name: "chapter2",
-        components: {HtInput, HtRadioGroupInput, HtRadioGroup},
+        components: {HtInput, HtRadioGroupInput, HtRadioGroup,HtDatePicker},
         props: {
             value: Object,
             ywInfo: Object
