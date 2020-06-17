@@ -63,8 +63,5 @@
 </script>
 
 <style >
-    input{
-        text-align: center;
-    }
 
 </style>

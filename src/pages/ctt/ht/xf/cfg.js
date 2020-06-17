@@ -23,6 +23,21 @@ let cfg = [
         title: '第五章 面积差异处理方式',
         name:'chapter5',
         content: () => import('./chapter5')
+    },
+    {
+        title: '第六章  房屋登记',
+        name:'chapter6',
+        content: () => import('./chapter6')
+    },
+    {
+        title: '第七章  物业管理',
+        name:'chapter7',
+        content: () => import('./chapter7')
+    },
+    {
+        title: '第八章  其他事项',
+        name:'chapter8',
+        content: () => import('./chapter8')
     }
 ]
 
