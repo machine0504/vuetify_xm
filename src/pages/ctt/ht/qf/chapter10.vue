@@ -40,7 +40,7 @@
 
         <h3>第二十四条 销售和使用承诺</h3>
         <!--   t24p1     -->
-        <p>1．出卖人承诺不采取分割拆零销售、返本销售或者变相返本销售的方式销售商品房；不采取售后包租或者变相售后包租的方式销售未竣工商品房</p>
+        <p>1．出卖人承诺不采取分割拆零销售、返本销售或者变相返本销售的方式销售商品房；不采取售后包租或者变相售后包租的方式销售未竣工商品房。</p>
         <!--   t24p2     -->
         <p>2．出卖人承诺按照规划用途进行建设和出售，不擅自改变该商品房使用性质，并按照规划用途办理房屋登记。出卖人不得擅自改变与该商品房有关的共用部位和设施的使用性质。</p>
         <!--   t24p3     -->
@@ -75,7 +75,7 @@
         <h3>第二十七条 争议解决方式</h3>
         <!--   t27p1     -->
         <p>本合同在履行过程中发生的争议，由双方当事人协商解决，也可通过消费者协会等相关机构调解; 或按照下列第
-            <ht-input ssm v-model="htnr.t27p1_1"/>
+            <ht-input ssm v-model="htnr.t27p1_1" number/>
             种方式解决：
         </p>
         <!--   t27p2     -->
@@ -97,19 +97,19 @@
         <p>本合同自双方签字或盖章之日起生效。本合同的解除应当采用书面形式。</p>
         <!--   t29p2     -->
         <p>本合同一式
-            <ht-input ssm v-model="htnr.t29p2_1"/>
+            <ht-input ssm v-model="htnr.t29p2_1" number/>
             份，其中出卖人
-            <ht-input ssm v-model="htnr.t29p2_2"/>
+            <ht-input ssm v-model="htnr.t29p2_2" number/>
             份，买受人
-            <ht-input ssm v-model="htnr.t29p2_3"/>
+            <ht-input ssm v-model="htnr.t29p2_3" number/>
             份，【
             <ht-input md v-model="htnr.t29p2_4"/>
             】
-            <ht-input ssm v-model="htnr.t29p2_5"/>
+            <ht-input ssm v-model="htnr.t29p2_5" number/>
             份，【
             <ht-input md v-model="htnr.t29p2_6"/>
             】
-            <ht-input ssm v-model="htnr.t29p2_7"/>
+            <ht-input ssm v-model="htnr.t29p2_7" number/>
             份。合同附件与本合同具有同等法律效力。
         </p>
 
@@ -405,7 +405,7 @@
         <!--   f7p20     -->
         <p>（二）其他约定。</p>
         <!--   f7p21     -->
-        <p></p>
+        <p><ht-text-area v-model="htnr.f7p21_1"/></p>
 
 
         <h3>附件八 关于质量担保的证明</h3>

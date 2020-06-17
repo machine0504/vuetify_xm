@@ -38,13 +38,13 @@
         },
         data(){
           return {
-              ssmNum: 50,
-              smNum :100,
-              mdNum: 150,
+              ssmNum: 70,
+              smNum :120,
+              mdNum: 170,
               lgNum: 260,
-              xlNum: 320,
-              xxlNum: 400,
-              default: 200
+              xlNum: 270,
+              xxlNum: 320,
+              default: 220
           }
         },
         computed: {
@@ -97,11 +97,4 @@
     }
 </script>
 
-<style>
-    .v-text-field{
-        margin-top: 0;
-    }
-    input{
-        text-align: center;
-    }
-</style>
+
