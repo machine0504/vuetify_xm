@@ -6,12 +6,10 @@
 
             1、出卖人以
             <ht-radio-group-input v-model="htnr.t1p1_1" :items="['出让','划拨']"/>
-            `
             方式取得坐落于
             <ht-input v-model="htnr.t1p1_2" xl/>
             地块的建设用地使用权。该地块
             <ht-radio-group v-model="htnr.t1p1_3" :items="['国有土地使用证号','不动产权证书号']"/>
-            `
             为
             <ht-input v-model="htnr.t1p1_4"/>
             ，土地使用权面积为
@@ -128,39 +126,39 @@
             ，抵押登记机构：
             <ht-input v-model="htnr.t4p3_2"/>
         </p>
-        <!--   t4p5      -->
+        <!--   t4p4      -->
         <p>
 
             抵押登记日期：
-            <ht-input v-model="htnr.t4p5_1"/>
+            <ht-input v-model="htnr.t4p4_1"/>
             ，债务履行期限：
+            <ht-input v-model="htnr.t4p4_2"/>
+        </p>
+        <!--   t4p5      -->
+        <p>
+
+            抵押类型：
+            <ht-input v-model="htnr.t4p5_1"/>
+            ，抵押人：
             <ht-input v-model="htnr.t4p5_2"/>
         </p>
         <!--   t4p6      -->
         <p>
 
-            抵押类型：
+            抵押权人：
             <ht-input v-model="htnr.t4p6_1"/>
-            ，抵押人：
+            ，抵押登记机构：
             <ht-input v-model="htnr.t4p6_2"/>
         </p>
         <!--   t4p7      -->
         <p>
 
-            抵押权人：
+            抵押登记日期：
             <ht-input v-model="htnr.t4p7_1"/>
-            ，抵押登记机构：
+            ，债务履行期限：
             <ht-input v-model="htnr.t4p7_2"/>
         </p>
         <!--   t4p8      -->
-        <p>
-
-            抵押登记日期：
-            <ht-input v-model="htnr.t4p8_1"/>
-            ，债务履行期限：
-            <ht-input v-model="htnr.t4p8_2"/>
-        </p>
-        <!--   t4p9      -->
         <p>抵押权人同意该商品房转让的证明及关于抵押的相关约定见附件三</p>
 
 

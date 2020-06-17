@@ -13,7 +13,7 @@
 
 <script>
     export default {
-        name: "HInput",
+        name: "HtTextArea",
         props: {
             value: String,
             label: String,

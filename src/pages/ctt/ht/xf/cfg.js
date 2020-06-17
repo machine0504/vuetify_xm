@@ -2,7 +2,12 @@ let cfg = [
     {
         title: '第一章 合同当事人',
         name: 'chapter1',
-        content: () => import('../qf/chapter1')
+        content: () => import('./chapter1')
+    },
+    {
+        title: '第二章 商品房基本情况',
+        name:'chapter2',
+        content: () => import('./chapter2')
     }
 ]
 

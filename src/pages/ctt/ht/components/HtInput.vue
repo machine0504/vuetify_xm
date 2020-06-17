@@ -15,13 +15,14 @@
 
 <script>
     export default {
-        name: "HInput",
+        name: "HtInput",
         props: {
             value: [String,Number],
             label: String,
             noMargin:Boolean,
             disabled: Boolean,
             number:Boolean,
+            date:Boolean,
             ssm :Boolean,
             sm :Boolean,
             md: Boolean,
@@ -56,6 +57,9 @@
                 }
             },
             width() {
+                if(this.date){
+                    return this.mdNum
+                }
                 if(this.size){
                     return this.size
                 }
@@ -83,6 +87,9 @@
             type(){
                 if(this.number){
                     return 'number'
+                }
+                if(this.date){
+                    return 'date'
                 }
                 return 'text'
             }
