@@ -1,14 +1,14 @@
 @charset "utf-8";
 
 .v-data-table__mobile-row {
-	background-color: #e1f5fe !important
+	/* background-color: #e1f5fe !important */
 }
 
 .v-data-table__mobile-table-row {
-	display: block !important;
-	margin-top: 10px;
+	/* display: block !important;
+	margin-top: 10px; */
 }
 
-.v-data-table--dense th {
+.v-data-table-header-mobile th {
 	display: none !important;
 }
