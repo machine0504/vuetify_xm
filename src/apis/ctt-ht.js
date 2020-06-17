@@ -1,8 +1,8 @@
 import http from '../common/http'
 
 //此接口使用rap2测试， 不用时可直接删掉
-http.defaults.baseURL = 'http://rap2.taobao.org:38080/app/mock/252769'
-http.defaults.headers['Content-Type'] = 'application/json'
+// http.defaults.baseURL = 'http://rap2.taobao.org:38080/app/mock/252769'
+// http.defaults.headers['Content-Type'] = 'application/json'
 
 // 合同维护内容获取
 export const queryContractDataByYwbh = (data) => {
