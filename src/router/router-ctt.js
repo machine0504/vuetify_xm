@@ -90,6 +90,12 @@ export default [
 				meta:{ title: '申请单位详情',cttBar: true}
 			},
 			{
+				path: 'sqdw/split',
+				name: 'ctt-sqdw',
+				component: () => import('../pages/ctt/dwgr/sqdw/split'),
+				meta:{ title: '申请单位拆分',cttBar: true}
+			},
+			{
 				path: 'sqgr',
 				name: 'ctt-sqgr',
 				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),
