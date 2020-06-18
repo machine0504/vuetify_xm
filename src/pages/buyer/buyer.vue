@@ -359,7 +359,7 @@ export default {
 		//获取证件列表
 		getZjlbFn(){
 			this.$api.getZjList({ywbh:this.ywbh}).then(async res=>{
-				console.log(88877,res)
+				//this.upList = res.total;
 			}).catch(err=>{})
 		},
 		//付款方 收件人 选项

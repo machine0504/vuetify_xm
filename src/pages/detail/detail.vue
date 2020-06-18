@@ -176,34 +176,35 @@
 			</div>
 		</template>
 		<!-- 上传的资料 -->
-		<template>
-			
+		<template v-if="upLoadList.length>0">
+			<up-load :ywbh="ywbh" :imgdata="upLoadList"></up-load>
 		</template>
 		<!-- 按钮 -->
 		<template>
 			<div class="btn-div">
 				<v-row justify="center">
-					<v-col cols="12" sm="8" md="4" lg="2">
+					<v-col cols="12" sm="8" md="5" lg="3">
 						<template v-if="status.sta==16">
 							<bit-tip tip="请仔细核对并确认以上信息真实有效"></bit-tip>
-							<v-btn class="my-2" x-large block color="primary"  @click="submitFn">提交登记交易管理部门审核</v-btn>
+							<v-btn class="mt-3" x-large block color="primary"  @click="submitFn">提交登记交易管理部门审核</v-btn>
 						</template>
 						<template v-if="status.sta==10">
 							<bit-tip tip="请仔细核对并确认以上信息真实有效"></bit-tip>
-							<v-btn class="my-2" x-large block color="primary"  @click="confirmFn">提交给其他权利人确认</v-btn>
+							<v-btn class="mt-3" x-large block color="primary"  @click="confirmFn">提交给其他权利人确认</v-btn>
 						</template>
 						<template v-if="status.sta==13">
-							<v-btn class="my-2" x-large block color="primary"  @click="shareFn">分享二维码给买受方</v-btn>
+							<v-btn class="mt-3" x-large block color="primary"  @click="submitFn">提交登记交易管理部门审核</v-btn>
+							<v-btn class="mt-3" x-large block color="primary"  @click="shareFn">分享二维码给买受方</v-btn>
 						</template>
 						<template v-if="status.sta==21||status.sta==31">
 							<bit-tip tip="请仔细核对并确认以上信息真实有效"></bit-tip>
-							<div class="my-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+							<div class="mt-3" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 								<v-btn x-large color="error" width="46%"  @click="disagreeFn">不同意</v-btn>
 								<v-btn x-large color="primary" width="46%"  @click="agreeFn">同意并授权</v-btn>
 							</div>
 						</template>
 						<template v-if="paramData.sfsqr=='是'&&paramData.bzmc=='申请'">
-							<v-btn class="my-2" x-large block color="error"  @click="revokeFn">撤销申请</v-btn>
+							<v-btn class="mt-3" x-large block color="error"  @click="revokeFn">撤销申请</v-btn>
 						</template>
 					</v-col>
 				</v-row>
@@ -212,8 +213,9 @@
 	</div>
 </template>
 <script>
+import upLoad from '@/components/uploads/index';
 export default {
-	components: {},
+	components: {upLoad},
 	data() {
 		return {
 			isLoad: true,
@@ -229,7 +231,8 @@ export default {
 			jiangdeng: [],
 			bussinfo: {},
 			kdxx: null,
-			ldgh: null
+			ldgh: null,
+			upLoadList:[]
 		};
 	},
 	async mounted() {
@@ -271,11 +274,21 @@ export default {
 		},
 		//获取证件
 		async getZjList() {
-			await this.$api.getZjList({ ywbh: this.paramData.ywbh });
+			await this.$api.getZjList({ ywbh: this.paramData.ywbh }).then(res=>{
+				this.upLoadList = res.total;
+			})
 		},
 		//提交审核
 		async submitFn(){
-			
+			await this.$confirm('我已确认以上买卖双方信息真实有效,提交登记交易管理部门审核!',[{text:'取消'},{
+				text:'确认提交',
+				onPress:async ()=>{
+					await this.$loading.show();
+					await this.$api.businessSubmit({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(res=>{
+						console.log(res)
+					}).catch(err=>{})
+				}
+			}])
 		},
 		//提交给其他权利人确认
 		async confirmFn(){

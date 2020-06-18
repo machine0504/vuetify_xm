@@ -37,6 +37,9 @@ const getProcess = async (data) => http.get('/workflow/status/v2',{params:data},
 //详情
 const getDetail = async (data) => http.post('/v1/business/query/step1',data,{bitload:false});
 
+//提交审核
+const businessSubmit = async (data) => http.post('/workflow/submit',data,{bitload:false});
+
 export default {
 	getGrInfo,
 	sellerSubmit,
