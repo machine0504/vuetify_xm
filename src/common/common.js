@@ -84,7 +84,7 @@ const listStatus = (list) =>{
 						if(+list.yd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:11};}
 						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:12};}
 						if(+list.yd_qlrsfty==1){
-							if(list.grqch==''){
+							if(list.grqch==''||!list.grqch){
 								returnData={str:'待分享二维码给买方',sta:13};
 							}else{
 								if(+list.jd_qlrsfty==-1){returnData={str:'买方已拒绝',sta:14};}
@@ -100,7 +100,7 @@ const listStatus = (list) =>{
 						if(+list.yd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:22};}
 						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:23};}
 						if(+list.yd_qlrsfty==1){
-							if(list.grqch==''){
+							if(list.grqch==''||!list.grqch){
 								returnData={str:'待发起人分享二维码给买方',sta:24};
 							}else{
 								if(+list.jd_qlrsfty==-1){returnData={str:'买方已拒绝',sta:25};}

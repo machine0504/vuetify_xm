@@ -194,26 +194,18 @@
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
-								<template v-if="ldgh.shh&&ldgh.shh!=''">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="自来水用户号" :value="ldgh.shh"></bit-input>
-									</v-col>
-								</template>
-								<template v-if="ldgh.dhh&&ldgh.dhh!=''">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="供电用户号" :value="ldgh.dhh"></bit-input>
-									</v-col>
-								</template>
-								<template v-if="ldgh.qhh&&ldgh.qhh!=''">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="燃气用户号" :value="ldgh.qhh"></bit-input>
-									</v-col>
-								</template>
-								<template v-if="ldgh.yxdshh&&ldgh.yxdshh!=''">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="有线电视用户号" :value="ldgh.yxdshh"></bit-input>
-									</v-col>
-								</template>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="自来水用户号" placeholder="未选择线上过户" :value="ldgh.shh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="供电用户号" placeholder="未选择线上过户" :value="ldgh.dhh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="燃气用户号" placeholder="未选择线上过户" :value="ldgh.qhh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="有线电视用户号" placeholder="未选择线上过户" :value="ldgh.yxdshh"></bit-input>
+								</v-col>
 							</v-row>				
 						</v-card-text>
 					</v-card>
