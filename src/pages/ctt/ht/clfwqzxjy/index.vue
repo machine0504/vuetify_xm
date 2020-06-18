@@ -27,7 +27,9 @@
                 //业务Json数据
                 ywInfo: {
                     zrf:[{}],
-                    srf:[{}],
+                    srf:[{
+                        srfdlr:[{}]
+                    }],
                     h:[{}]
                 },
                 htnr: {}
@@ -53,11 +55,11 @@
                 "ywbh": 2020022600002,
                 "ywmcxh": 3101
             }
-            // queryContractDataByYwbh(data).then((res) => {
-            //     console.log(res)
-            //     this.ywInfo = res
-            //     this.htnr = this.ywInfo.htnr
-            // })
+            queryContractDataByYwbh(data).then((res) => {
+                console.log(res)
+                this.ywInfo = res
+                this.htnr = this.ywInfo.htnr
+            })
         }
     }
 </script>

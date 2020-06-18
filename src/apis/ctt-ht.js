@@ -15,11 +15,13 @@ export const queryContractDataByYwbh = (data) => {
                 result.zrf = [{}]
             }
             if (!result.srf || result.srf.length === 0) {
-                result.srf = [{}]
+                result.srf = [{
+                    srfdlr:[{}]
+                }]
             } else {
                 for (let i = 0; i < result.srf.length; i++) {
                     if (!result.srf[i].srfdlr) {
-                        result.srf[i].srfdlr = []
+                        result.srf[i].srfdlr = [{}]
                     }
                 }
             }

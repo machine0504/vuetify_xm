@@ -54,7 +54,13 @@
                 altLabels: true,
                 editable: true,
                 //业务Json数据
-                ywInfo:{},
+                ywInfo:{
+                    zrf:[{}],
+                    srf:[{
+                        srfdlr:[{}]
+                    }],
+                    h:[{}]
+                },
                 htnr:{}
             }
         },

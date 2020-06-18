@@ -8,35 +8,38 @@
                  <ht-input v-model="zrf.zrfzjhm" disabled/>
              </p>
              <p>【代理人】：
-                <ht-input v-model="zrf.zrfqch" disabled/>
+                <ht-input v-model="zrf.zrfwtr" disabled/>
             </p>
              <p>【身份证】：
-                 <ht-input v-model="zrf.zrfzjhm" disabled/>
+                 <ht-input v-model="zrf.zrfwtrzjhm" disabled/>
              </p>
             <p>通讯地址：
                 <ht-input v-model="zrf.zrflxdz" lg disabled/>
                 <span class="ml-12">联系电话：</span>
-                <ht-input v-model="zrf.zrfyzbm" disabled/>
+                <ht-input v-model="zrf.zrflxdh" disabled/>
             </p>
          </span>
         <span v-for="(srf,index) in ywInfo.srf" :key="'srf'+index">
             <p>乙方(买方)：
-                <ht-input v-model="srf.zrfqch" disabled/>
+                <ht-input v-model="srf.srfqch" disabled/>
             </p>
              <p>【身份证】：
-                 <ht-input v-model="srf.zrfzjhm" disabled/>
+                 <ht-input v-model="srf.srfzjhm" disabled/>
              </p>
-             <p>【代理人】：
-                <ht-input v-model="srf.zrfqch" disabled/>
-            </p>
-             <p>【身份证】：
-                 <ht-input v-model="srf.zrfzjhm" disabled/>
-             </p>
+            <span v-for="(dlr,index) in srf.srfdlr" :key="'dlr'+index">
+                 <p>【代理人】：
+                    <ht-input v-model="dlr.dlrqch" disabled/>
+                </p>
+                 <p>【身份证】：
+                     <ht-input v-model="dlr.dlrzjhm" disabled/>
+                 </p>
+            </span>
             <p>通讯地址：
-                <ht-input v-model="srf.zrflxdz" lg disabled/>
+                <ht-input v-model="srf.srflxdz" lg disabled/>
                 <span class="ml-12">联系电话：</span>
-                <ht-input v-model="srf.zrfyzbm" disabled/>
+                <ht-input v-model="srf.srflxdh" disabled/>
             </p>
+
         </span>
 
         <p class="mt-6 mb-6">
@@ -44,14 +47,16 @@
 
         <h3>第一条 房屋基本情况</h3>
         <!--   t2p1      -->
-        <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-            <ht-input v-model="htnr.zrfyzbm" disabled/>
-            ,坐落为:
-            <ht-input xxl v-model="htnr.zrfyzbm" disabled/>
-            ,房屋建筑面积为:
-            <ht-input ssm v-model="htnr.zrfyzbm" disabled/>
-            平方米。
-        </p>
+        <span v-for="(h,index) in ywInfo.h" :key="'h'+index">
+            <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
+                <ht-input v-model="h.syqzzh" disabled/>
+                ,坐落为:
+                <ht-input xxl v-model="h.zl" disabled/>
+                ,房屋建筑面积为:
+                <ht-input ssm v-model="h.jzmj" disabled/>
+                平方米。
+            </p>
+        </span>
 
         <h3>第二条 成交价格、付款方式及期限</h3>
         <!--    t2p1    -->
