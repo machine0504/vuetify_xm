@@ -5,10 +5,8 @@ import qs from 'qs';
 const storage = window.localStorage||localStorage;
 import baseUrl from '@/common/baseurl.js';
 
- console.log(123123123123,baseUrl)
 const service = axios.create({
 	baseURL: baseUrl,
-	//baseURL: 'http://192.168.125.12:8080/ii-ui',
 	timeout: 15000,//超时15s
 });
 //请求之前
@@ -30,7 +28,7 @@ service.interceptors.request.use(async config => {
 
 //响应之后
 service.interceptors.response.use(async response => {
-	console.log('返回数据:',response)
+	//console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
 		if(response.config['bitload']){
