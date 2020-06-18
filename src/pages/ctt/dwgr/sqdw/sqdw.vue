@@ -28,16 +28,6 @@
 				</div>
 			</v-col>
 		</v-row>
-		<!-- <v-row class="mb-12 pb-4">
-			<v-col class="d-flex" v-for="item in items" :key="item.id" cols="12">
-				<v-card width="80%" class="light-blue lighten-5">
-					<v-card-title>{{item.dwqch}}</v-card-title>
-				</v-card>
-				<v-card width="20%" class="light-blue lighten-4 d-flex align-center">
-					<v-card-text class="d-flex justify-center" v-on:click="goSqdwDetail(item)">详情</v-card-text>
-				</v-card>
-			</v-col>
-		</v-row> -->
 		<!-- 按钮区 -->
 		<!-- <v-btn class="btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="goHeBing()">
 			合并

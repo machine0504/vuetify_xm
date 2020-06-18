@@ -2,7 +2,7 @@
 	<v-container>
 		<!-- 拆分前 -->
 		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4">
-			<v-card class="light-blue lighten-3 pa-3">
+			<v-card v-if="dw" class="light-blue lighten-3 pa-3">
 				<v-row>
 					<!-- 单位信息 -->
 					<v-col class="py-0" cols="12" sm="6">
@@ -214,8 +214,10 @@
 	export default {
 
 		data: () => ({
+			//底部导航
+			activeBtn: 0,
 			//是否正在编辑
-			isEditing_1: false,
+			isEditing_1: false, //拆分前区域
 			isEditing_2: true, //拆分后区域
 			//是否变更成功
 			is_success: false,
@@ -228,36 +230,11 @@
 				pasRules,
 				validateCodeRules
 			},
-			//自动补全
-			items: [],
-			isLoading: false,
-			search: null,
-			timer: "",
 			//集中引进数据字典
 			selectList: dwgr_selectList,
-			//form表单校验结果
-			valid: true,
-			//form 输入项
-			dw: {
-				lx: [{
-					gddhhm: "",
-					yddhhm: "",
-					qqh: "",
-					wxh: "",
-					yox: "",
-					gj: "",
-					s: "",
-					sh: "",
-					qx: "",
-					jdb: "",
-					xxdz: "",
-					yzbm: "",
-				}]
-			}, //初始单位，不做改动
+			dw: null, //拆分前单位
 			newItems: [], //拆分后单位集合
-			//底部导航
-			activeBtn: 0,
-
+			valid: true, //form表单校验结果
 		}),
 		created() {
 			// 通过接口获取
@@ -266,7 +243,9 @@
 			};
 			zy_query('dw', postData).then(resp => {
 				console.log("created")
+				//获取数据并校验数据
 				this.dw = resp[0];
+				this.dw.lx[0] = this.dw.lx[0] ? this.dw.lx[0] : {};
 				//默认将原单位信息复制两份到拆分后的单位
 				let newDw1 = JSON.parse(JSON.stringify(this.dw));
 				newDw1.dwxh = null;
@@ -274,32 +253,45 @@
 				let newDw2 = JSON.parse(JSON.stringify(this.dw));
 				newDw2.dwxh = null;
 				this.newItems.push(newDw2);
-			}).catch((err) => {
-				this.$message.error(err);
 			});
 		},
 		watch: {
 
 		},
 		methods: {
+			/**
+			 * 添加
+			 */
 			addNew() {
 				if (this.newItems.length >= 5) {
-					this.$message.error("目前最多拆分为5个!",2000);
+					this.$message.error("目前最多拆分为5个!", 2000);
 				} else {
 					let newDw1 = JSON.parse(JSON.stringify(this.dw));
 					newDw1.dwxh = null;
 					this.newItems.push(newDw1);
 				}
 			},
+			/**删除
+			 * @param {Object} i
+			 */
 			delItem(i) {
 				this.newItems.splice(i, 1);
 			},
+			/**
+			 * 拆分
+			 */
 			splitSave() {
 				console.log("发送数据", this.newItems);
-				sqdw_split(this.dw, this.newItems).then(resp => {
-					this.is_success = true;
-					this.$message.success("操作成功");
-				});
+				//校验
+				this.$refs.form.validate()
+				if (this.valid) {
+					sqdw_split(this.dw, this.newItems).then(resp => {
+						this.is_success = true;
+						this.$message.success(this.$CT.OPER_SUCCESS);
+					});
+				} else {
+					this.$message.error(this.$CT.ERR_NOT_NULL);
+				}
 			}
 		},
 	}

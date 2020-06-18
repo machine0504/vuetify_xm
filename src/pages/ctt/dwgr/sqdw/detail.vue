@@ -134,31 +134,8 @@
 			//form表单校验结果
 			valid: true,
 			//form 输入项
-			dw: {
-				dwxh: null,
-				fjdwxh: null,
-				xzqhxh: null,
-				dwlb: "",
-				dwqch: null,
-				zjlb: "",
-				zjhm: null,
-				sshy: "",
-				fzjg: null,
-			},
-			lx: {
-				gddhhm: "",
-				yddhhm: "",
-				qqh: "",
-				wxh: "",
-				yox: "",
-				gj: "中国",
-				s: "",
-				sh: "",
-				qx: "",
-				jdb: "",
-				xxdz: "",
-				yzbm: "",
-			}
+			dw: {},
+			lx: {}
 		}),
 		created() {
 			// 通过接口获取
@@ -176,8 +153,6 @@
 						item_value: this.dw.fjdwxh
 					}]
 				}
-			}).catch((err) => {
-				this.$message.error(err);
 			});
 		},
 		watch: {
@@ -240,12 +215,12 @@
 					}
 					sqdw_change(postData).then(resp => {
 						this.is_success = true;
-						this.$message.success("操作成功");
+						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
 					});
 				} else {
-					this.$message.error("必填信息不能为空");
+					this.$message.error(this.$CT.ERR_NOT_NULL);
 				}
 			},
 			/**
@@ -269,7 +244,7 @@
 							}).then(resp => {
 								this.is_success = true;
 								this.dw.issfyx = 0;
-								this.$message.success("注销成功", 1000);
+								this.$message.success(this.$CT.OPER_SUCCESS);
 							}).catch((err) => {
 								this.$message.error(err);
 							});
