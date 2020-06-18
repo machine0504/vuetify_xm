@@ -2,7 +2,11 @@
     <div>
         <h3>第九条 商品房交付条件</h3>
         <!--   t9p1     -->
-        <p>该商品房交付时应当符合下列第1、2、
+        <p>该商品房交付时应当符合下列第
+            <ht-checkbox :value="true" disabled/>
+            1、
+            <ht-checkbox :value="true" disabled/>
+            2、
             <ht-checkbox v-model="htnr.t9p1_1"/>
             3、
             <ht-checkbox v-model="htnr.t9p1_2"/>
@@ -143,7 +147,7 @@
         </p>
         <!--   t10p24     -->
         <p>6．幼儿园：
-            <ht-date-picker v-model="htnr.t10p24_1" />
+            <ht-date-picker v-model="htnr.t10p24_1"/>
             日达到
             <ht-input v-model="htnr.t10p24_2"/>
             ；
@@ -209,7 +213,7 @@
         </p>
         <!--   t11p3     -->
         <p>
-            <ht-text-area v-model="htnr.t11p3_1" />
+            <ht-text-area v-model="htnr.t11p3_1"/>
         </p>
         <!--   t11p4     -->
         <p>交付该商品房时，出卖人应当出示满足第九条约定的证明文件。出卖人不出示证明文件或者出示的证明文件不齐全，不能满足第九条约定条件的，买受人有权拒绝接收，由此产生的逾期交付责任由出卖人承担，并按照第十二条处理。</p>
@@ -270,9 +274,9 @@
             （2）逾期超过
             <ht-input ssm v-model="htnr.t12p4_1" number/>
             日（该期限应当与本条第（1）项中的期限相同）后，买受人有权解除合同。买受人解除合同的，应当书面通知出卖人。出卖人应当自解除合同通知送达之日起15日内退还买受人已付全部房款（含已付贷款部分），并自买受人付款之日起，按照
-            <ht-input ssm v-model="htnr.t12p4_2" number />
+            <ht-input ssm v-model="htnr.t12p4_2" number/>
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息；同时，出卖人按照全部房价款的
-            <ht-input ssm v-model="htnr.t12p4_3" number />
+            <ht-input ssm v-model="htnr.t12p4_3" number/>
             %向买受人支付违约金。
         </p>
         <!--   t12p5     -->
@@ -281,7 +285,10 @@
             （该比率应当不低于本条第1（1）项中的比率）的违约金。
         </p>
         <!--   t12p6     -->
-        <p>2． <ht-input xxl v-model="htnr.t12p6_1"/>。</p>
+        <p>2．
+            <ht-input xxl v-model="htnr.t12p6_1"/>
+            。
+        </p>
     </div>
 </template>
 
@@ -293,7 +300,7 @@
 
     export default {
         name: "chapter4",
-        components: {HtDatePicker, HtCheckbox, HtInput,HtTextArea},
+        components: {HtDatePicker, HtCheckbox, HtInput, HtTextArea},
         props: {
             value: Object,
             ywInfo: Object
