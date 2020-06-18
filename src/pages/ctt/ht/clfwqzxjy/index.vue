@@ -1,0 +1,84 @@
+<template>
+    <v-container >
+        <v-row  class="ht-step">
+            <HtContent v-model="htnr" :yw-info="ywInfo"/>
+        </v-row>
+        <v-row justify="center">
+            <v-btn color="primary" @click="saveHt(n)" class="mt-6 ml-3">
+                提交
+            </v-btn>
+        </v-row>
+
+    </v-container>
+</template>
+
+<script>
+    import HtContent from './HtContent'
+    import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
+
+
+    export default {
+        name: "qfht",
+        components: {
+            HtContent
+        },
+        data() {
+            return {
+                //业务Json数据
+                ywInfo: {
+                    zrf:[{}],
+                    srf:[{}],
+                    h:[{}]
+                },
+                htnr: {}
+            }
+        },
+        computed: {},
+
+
+        methods: {
+            saveHt() {
+                let data = {...this.ywInfo}
+                data.htnr = this.htnr
+                //发送请求
+                saveContractData(data).then((res) => {
+                    //todo 保存成功后操作
+                    this.$message.success(res)
+                })
+            }
+        },
+        created() {
+            //todo 获取请求数据
+            let data = {
+                "ywbh": 2020022600002,
+                "ywmcxh": 3101
+            }
+            // queryContractDataByYwbh(data).then((res) => {
+            //     console.log(res)
+            //     this.ywInfo = res
+            //     this.htnr = this.ywInfo.htnr
+            // })
+        }
+    }
+</script>
+
+<style>
+    .ht-step p {
+        text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
+    }
+
+    .ht-step h3 {
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
+
+    .ht-step input {
+        text-align: center;
+    }
+
+    .ht-step label {
+        text-indent: 0;
+    }
+</style>
