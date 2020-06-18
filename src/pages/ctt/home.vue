@@ -50,6 +50,11 @@
 						path: "/ctt/ht/xf"
 					},
 					{
+						name: '合同预览',
+						show: true,
+						path: "/ctt/ht/preview"
+					},
+					{
 						name: '楼盘表',
 						show: true,
 						path: "/ctt/public/lpb"
