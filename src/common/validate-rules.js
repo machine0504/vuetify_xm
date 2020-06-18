@@ -41,7 +41,7 @@ export const mjRules = [
 
 //只能输入数字且小数位不超过三位
 export const floatRules = [
-    v => !!v || '不能为空',
+    v => !!(v+'') || '不能为空',
     v => /^\d+(\.\d{0,3})?$/.test(v) || '只能输入数字且小数位不超过三位',
 ]
 
@@ -57,7 +57,7 @@ export const float6Rules = [
 
 //只能输入正整数
 export const intRules = [
-    v => !!v || '不能为空',
+    v => !!(v+'') || '不能为空',
     v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
 ]
 
