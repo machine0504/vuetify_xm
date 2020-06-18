@@ -1,7 +1,7 @@
 <template>
 	<v-container>
 		<!-- 拆分前 -->
-		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4">
+		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
 			<v-card v-if="dw" class="light-blue lighten-3 pa-3">
 				<v-row>
 					<!-- 单位信息 -->
@@ -83,11 +83,11 @@
 		</v-container>
 		<!-- 拆分后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4">
+			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 				<v-expansion-panels>
 					<v-expansion-panel v-for="(dwItem,i) in newItems" :key="i" active-class="light-blue lighten-3">
 						<v-expansion-panel-header>序号{{i+1}}
-							<v-btn v-if="i > 1 && !is_success" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
+							<v-btn v-show="i > 1 && !is_success" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
 						</v-expansion-panel-header>
 						<v-expansion-panel-content>
 							<v-card class="light-blue lighten-3">
@@ -174,10 +174,10 @@
 						</v-expansion-panel-content>
 					</v-expansion-panel>
 				</v-expansion-panels>
-				<v-btn v-if="!is_success" class="nav_btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="addNew()">
+				<v-btn v-show="!is_success" class="nav_btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="addNew()">
 					添加
 				</v-btn>
-				<v-btn v-if="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
+				<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
 					保存
 				</v-btn>
 			</v-container>
