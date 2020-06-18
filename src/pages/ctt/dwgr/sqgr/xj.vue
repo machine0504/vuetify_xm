@@ -15,7 +15,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="个人全称" v-model="gr.grqch" prefix="" suffix="" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
-							 maxlength="50" :counter="50" autofocus="" clearable outlined dense></v-text-field>
+							 maxlength="50" :counter="50" autofocus auto-grow clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
@@ -63,6 +63,9 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
 							<v-select v-model="lx.s" item-text="name" item-value="id" :items="selectList.s" label="联系地址-省" clearable
 							 outlined dense></v-select>
 						</v-col>
@@ -78,14 +81,12 @@
 							<v-text-field label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="联系地址-详细地址" v-model="lx.xxdz" maxlength="100" :counter="100" hint="请输入小区+楼号+房号" clearable
-							 outlined dense></v-text-field>
+							<v-textarea label="联系地址-详细地址" v-model="lx.xxdz" hint="请输入小区+楼号+房号" maxlength="100" :counter="100" rows="1"
+							 clearable outlined auto-grow dense></v-textarea>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
-						</v-col>
+
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">新增</v-btn>
+							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">保存</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
@@ -227,12 +228,12 @@
 					}
 					sqgr_add(postData).then(resp => {
 						this.is_success = true;
-						this.$message.success("操作成功");
+						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
 					});
 				} else {
-					this.$message.error("必填信息不能为空");
+					this.$message.error(this.$CT.ERR_NOT_NULL);
 				}
 			},
 		},

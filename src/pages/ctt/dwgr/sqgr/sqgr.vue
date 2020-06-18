@@ -22,16 +22,6 @@
 				</div>
 			</v-col>
 		</v-row>
-		<!-- <v-row>
-			<v-col class="d-flex" v-for="item in items" :key="item.id" cols="12">
-				<v-card width="80%" class="light-blue lighten-5">
-					<v-card-title>{{item.grqch}}</v-card-title>
-				</v-card>
-				<v-card width="20%" class="light-blue lighten-4 d-flex align-center">
-					<v-card-text class="d-flex justify-center" @click="goSqdwDetail(item)">详情</v-card-text>
-				</v-card>
-			</v-col>
-		</v-row> -->
 		<!-- 按钮区 -->
 		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/sqgr/xj">
 			新建
@@ -99,6 +89,7 @@
 			}
 		},
 		methods: {
+			//精确查询
 			query() {
 				zy_querybycjr("gr", {
 					grqch: this.grqch
@@ -108,6 +99,7 @@
 					this.$message.error(err);
 				});
 			},
+			//详情
 			goSqdwDetail: function(obj) {
 				this.$router.push("/ctt/sqgr/detail?grxh=" + obj.grxh)
 			}
