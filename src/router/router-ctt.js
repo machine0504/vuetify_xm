@@ -136,6 +136,12 @@ export default [
                 name: 'ctt-ht-preview',
                 component: () => import('../pages/ctt/ht/preview'),
                 meta:{ title: '合同预览',cttBar: true}
+            },
+            {
+                path: 'public/lpb',
+                name: 'ctt-lpb',
+                component: () => import('../pages/ctt/public/lpb'),
+                meta:{ title: '楼盘表',cttBar: true}
             }
         ]
     }

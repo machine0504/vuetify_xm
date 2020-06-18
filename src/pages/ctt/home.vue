@@ -48,6 +48,11 @@
 						name: '现房合同',
 						show: true,
 						path: "/ctt/ht/xf"
+					},
+					{
+						name: '楼盘表',
+						show: true,
+						path: "/ctt/public/lpb"
 					}
 				],
 				cardColors: [
