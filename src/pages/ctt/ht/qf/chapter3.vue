@@ -15,9 +15,9 @@
             总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p2_3"></ht-select>
             （币种）
-            <ht-input v-model="ywInfo.htnr.t6p2_4" number sm/>
+            <ht-input v-model="htnr.t6p2_4" number sm/>
             元（大写
-            <ht-money-uppercase :value="ywInfo.htnr.t6p2_4"/>
+            <ht-money-uppercase :value="htnr.t6p2_4"/>
             ）。
         </p>
         <!--   t6p3     -->
