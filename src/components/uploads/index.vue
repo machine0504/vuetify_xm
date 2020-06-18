@@ -113,7 +113,7 @@ export default {
               img.onload = function() {
                 //图片加载完毕
                 that.compressEvent(img, dataurl => {
-                  athat.uploadImg(dataurl, that.fileInfo);
+                  that.uploadImg(dataurl, that.fileInfo);
                 });
               };
             };
