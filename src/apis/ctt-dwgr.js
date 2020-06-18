@@ -1,6 +1,14 @@
 // CTT的单位、个人相关模块JS
-
+import Vue from 'vue'
 import http from '../common/http'
+
+const $APPCONSTANT = {
+	OPER_SUCCESS: "操作成功",
+	OPER_ERROR: "操作失败",
+	ERR_NOT_NULL: "必填信息不能为空",
+}
+
+Vue.prototype.$CT = $APPCONSTANT;
 
 //申请单位新建
 export const sqdw_add = (data) => http.post('/businesszy/dw/save', {

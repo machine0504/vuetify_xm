@@ -3,10 +3,10 @@ import axios from 'axios';
 import Vue from 'vue';
 import qs from 'qs';
 const storage = window.localStorage||localStorage;
+import baseUrl from '@/common/baseurl.js';
 
 const service = axios.create({
-	baseURL: storage.getItem('baseURL')?storage.getItem('baseURL'):'http://59.203.208.238:8099/ii-ui',
-	//baseURL: 'http://192.168.125.12:8080/ii-ui',
+	baseURL: baseUrl,
 	timeout: 15000,//超时15s
 });
 //请求之前
@@ -28,7 +28,7 @@ service.interceptors.request.use(async config => {
 
 //响应之后
 service.interceptors.response.use(async response => {
-	console.log('返回数据:',response)
+	//console.log('返回数据:',response)
 	let res = response.data
 	if(res.type=='success'){
 		if(response.config['bitload']){

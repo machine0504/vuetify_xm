@@ -76,7 +76,7 @@ export default {
 		},
 		//去  详情
 		goDetailFn(list){
-			//this.$bit.router.push('/detail',list)
+			this.$bit.router.push('/detail',list)
 		},
 		//去流程进度
 		goProcessFn(list){

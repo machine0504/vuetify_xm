@@ -1,55 +1,94 @@
 <template>
-	<v-container>
+	<v-container v-if="gr">
 		<v-card class="light-blue lighten-3">
 			<v-form ref="form" v-model="valid">
 				<v-container>
 					<v-row>
 						<!-- 单位信息 -->
 						<v-col class="py-0" cols="12" sm="6">
-							<v-autocomplete label="所属单位名称" :disabled="!isEditing" v-model="gr.dwxh" :items="items"
-							 :loading="isLoading" :search-input.sync="search" no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value"
-							 clearable outlined dense flat cache-items></v-autocomplete>
+							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
+							 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="个人类别" :disabled="!isEditing" v-model="gr.grlb" hint="必填" persistent-hint item-text="name"
-							 item-value="name" :rules="validateRules.NOEmpty" :items="selectList.grlb" clearable outlined dense></v-select>
+							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
+							 :items="selectList.grlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="个人全称" :disabled="!isEditing" v-model="gr.grqch" prefix="" suffix="" hint="必填"
-							 persistent-hint :rules="validateRules.NOEmpty" maxlength="50" :counter="50" autofocus="" clearable outlined
-							 dense></v-text-field>
+							<v-text-field label="个人全称" v-model="gr.grqch" prefix="" suffix="" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+							 maxlength="50" :counter="50" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="证件类别" :disabled="!isEditing" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name"
-							 item-value="id" :rules="validateRules.NOEmpty" :items="selectList.grzjlb" clearable outlined dense></v-select>
+							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
+							 :items="selectList.grzjlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
-							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" :disabled="!isEditing" v-model="gr.zjhm" hint="必填"
-							 :validate-on-blur="toUper()" persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18"
-							 clearable outlined dense></v-text-field>
+							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
+							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-text-field>
 							<!-- 其他只有非空校验 -->
-							<v-text-field v-else label="证件号码" :disabled="!isEditing" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
-							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
+							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
+							 maxlength="50" :counter="50" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="户籍" v-model="gr.hj" maxlength="50" :counter="50"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="民族" v-model="gr.mz" item-text="name" item-value="id" :items="selectList.mz"  :readonly="!isEditing" :clearable="isEditing" outlined
+							 dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="gr.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业"  :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-select>
 						</v-col>
 						<!-- 联系信息 -->
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.lx[0].qqh" maxlength="20" :counter="20" label="QQ号"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.lx[0].wxh" maxlength="50" :counter="50" label="微信号"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.lx[0].yox" maxlength="50" :counter="50" label="邮箱"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="邮政编码" v-model="gr.lx[0].yzbm" maxlength="6" :counter="6"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="gr.lx[0].s" item-text="name" item-value="id" :items="selectList.s" label="联系地址-省"  :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="gr.lx[0].sh" item-text="name" item-value="id" :items="selectList.sh" label="联系地址-市"  :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="gr.lx[0].qx" item-text="name" item-value="id" :items="selectList.qx" label="联系地址-区县"
+							  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="联系地址-街道办" v-model="gr.lx[0].jdb" maxlength="50" :counter="50"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-textarea label="联系地址-详细地址" v-model="gr.lx[0].xxdz" hint="请输入小区+楼号+房号" maxlength="100" :counter="100" rows="1"
+							  :readonly="!isEditing" :clearable="isEditing" outlined auto-grow dense></v-textarea>
+						</v-col>
 						<!-- 按钮区 -->
 						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
-							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">变更</v-btn>
+							<v-btn width="30%" color="red darken-1" :disabled="is_success" dark @click="zhuxiao()">注销</v-btn>
+							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
 			</v-form>
 		</v-card>
-		<v-btn v-if="!isEditing && gr.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
-			注销
-		</v-btn>
-		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
-			关闭
-		</v-btn>
-		<v-btn v-if="!isEditing && gr.issfyx == 1" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
-			变更
-		</v-btn>
 	</v-container>
 </template>
 
@@ -73,7 +112,7 @@
 
 		data: () => ({
 			//是否正在编辑
-			isEditing: null,
+			isEditing: true,
 			//是否变更成功
 			is_success: false,
 			//校验规则
@@ -95,12 +134,7 @@
 			//form表单校验结果
 			valid: true,
 			//form 输入项
-			gr: {
-				
-			},
-			lx: {
-				// gddhhm: "",
-			}
+			gr: null,
 		}),
 		created() {
 			// 通过接口获取
@@ -109,7 +143,7 @@
 			};
 			zy_query('gr', postData).then(resp => {
 				this.gr = resp[0];
-				this.lx = this.gr.lx[0];
+				this.gr.lx[0] = this.gr.lx[0]?this.gr.lx[0]:{};
 				//所属单位存在，则初始化自动补全信息
 				if (this.gr.dwxh) {
 					this.items = [{
@@ -164,12 +198,18 @@
 					clearTimeout(this.timer);
 				}, 2000);
 			},
+			/**
+			 * 证件号码自动转大写
+			 */
 			toUper() {
 				if (this.gr.zjhm) {
 					this.gr.zjhm = this.gr.zjhm.toUpperCase();
 				}
 			},
-			save() {
+			/**
+			 * 变更
+			 */
+			change() {
 				console.log(this.$route.query);
 				//校验
 				this.$refs.form.validate()
@@ -179,12 +219,12 @@
 					}
 					sqgr_change(postData).then(resp => {
 						this.is_success = true;
-						this.$message.success("操作成功");
+						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
 					});
 				} else {
-					this.$message.error("必填信息不能为空");
+					this.$message.error(this.$CT.ERR_NOT_NULL);
 				}
 			},
 			/**
@@ -203,10 +243,12 @@
 						onPress: () => {
 							console.log(this.gr)
 							//调用注销接口
-							sqgr_cancel({grxh:this.gr.grxh}).then(resp => {
+							sqgr_cancel({
+								grxh: this.gr.grxh
+							}).then(resp => {
 								this.is_success = true;
 								this.gr.issfyx = 0;
-								this.$message.success("注销成功",1000);
+								this.$message.success(this.$CT.OPER_SUCCESS);
 							}).catch((err) => {
 								this.$message.error(err);
 							});
@@ -218,7 +260,4 @@
 	}
 </script>
 <style>
-	.fab2 {
-		bottom: calc(72px + 16px) !important;
-	}
 </style>
