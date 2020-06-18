@@ -1,19 +1,18 @@
 <template>
   <v-container>
-    <v-form v-for="(item,index) in imgdata" :key="index">
-      <bit-title :title="item.wjmc"></bit-title>
-      <v-row>
-        <v-col v-for="(item1,index1) in item.uploadList" :key="index1" cols="4" lg="2" xl="1">
+    <v-form>
+      <v-row align="center">
+        <v-col v-for="(item1,index1) in imgdata" :key="index1" cols="4" lg="2" xl="1">
           <v-img
             :src="item1.zjlj"
             v-if="item1.zjlj"
             width="100"
             height="100"
-            @click="previewImg(index1,item.uploadList)"
+            @click="previewImg(index1)"
             class="content"
             @error="imgError(item1)"
           >
-            <v-row justify="center">
+            <v-row justify="center" v-if="!display">
               <v-col>
                 <v-img
                   src="../../assets/deleteerr.png"
@@ -25,7 +24,7 @@
             </v-row>
           </v-img>
         </v-col>
-        <v-col cols="4" lg="2" xl="1">
+        <v-col cols="4" lg="2" xl="1" v-if="!display">
           <div class="upload">
             <img src="../../assets/add.png" alt />
             <v-file-input
@@ -37,7 +36,7 @@
               :rules="[v => !!v || '文件必选']"
               show-size
               accept=".jpg, .png, .jpeg"
-              @change="uploadFile(item.wjxh,item.wjmc)"
+              @change="uploadFile()"
               :disabled="loading.uploadIsLoading"
               :loading="loading.uploadIsLoading"
               label="点击选择文件，文件格后缀为：.jpg、.png .jpeg"
@@ -65,11 +64,33 @@ export default {
     };
   },
   props: {
-    ywbh: String,
-    imgdata: Array
+    ywbh: {
+      type: String | Number,
+      required: true
+    },
+    imgdata: {
+      type: Array,
+      required: true
+    },
+    display: {
+      type: Boolean,
+      default: false
+    },
+    errimgsrc: {
+      type: String,
+      default: "../../assets/imgerr.jpg"
+    },
+    wjxh: {
+      type: String | Number,
+      required: true
+    },
+    wjmc: {
+      type: String,
+      required: true
+    }
   },
   methods: {
-     uploadFile(zjxh, zjmc) {
+    uploadFile(zjxh, zjmc, index) {
       //检测是否选择文件
       if (this.fileInfo !== undefined) {
         //超过10M，无法上传
@@ -89,10 +110,10 @@ export default {
               that.valueUrl = this.result;
               let img = new Image();
               img.src = that.valueUrl;
-             img.onload = function() {
+              img.onload = function() {
                 //图片加载完毕
                 that.compressEvent(img, dataurl => {
-                  athat.uploadImg(dataurl, that.fileInfo, zjxh, zjmc);
+                  that.uploadImg(dataurl, that.fileInfo);
                 });
               };
             };
@@ -106,15 +127,16 @@ export default {
               // 文件读取完成后
               // 读取完成后，将结果赋值给img的src
               that.valueUrl = this.result;
-               that.$http
+              that.$http
                 .post("/file/upload", {
-                  zjxh: zjxh,
+                  zjxh: that.wjxh,
                   ywbh: that.ywbh,
-                  zjmc: zjmc,
+                  zjmc: that.wjmc,
                   imgdata: that.valueUrl.split(",")[1]
                 })
                 .then(res => {
                   console.log(res);
+                  that.imgdata.push(res);
                   that.loading.uploadIsLoading = false;
                 });
             };
@@ -137,7 +159,7 @@ export default {
       let dataURL = canvas.toDataURL("image/jpeg", 0.1);
       callback ? callback(dataURL) : null; //调用回调函数
     },
-    uploadImg(dataURL, file, zjxh, zjmc) {
+    uploadImg(dataURL, file, zjxh, zjmc, index) {
       console.log(dataURL);
       let blob = this.dataURItoBlob(dataURL);
       let formData = new FormData();
@@ -154,13 +176,14 @@ export default {
       //     });
       this.$http
         .post("/file/upload", {
-          zjxh: zjxh,
+          zjxh: this.wjxh,
           ywbh: this.ywbh,
-          zjmc: zjmc,
+          zjmc: this.wjmc,
           imgdata: dataURL.split(",")[1]
         })
         .then(res => {
           console.log(res);
+          this.uploadList.push(res);
           this.loading.uploadIsLoading = false;
         });
     },
@@ -181,13 +204,20 @@ export default {
       e.stopPropagation();
       this.$http.get(`/file/delete?id=${item}`).then(res => {
         console.log(res);
+        let newarr = [];
+        for (let i in this.imgdata) {
+          if (this.imgdata[i].wjxh !== item) {
+            newarr.push(this.imgdata[i]);
+          }
+        }
+        this.imgdata = newarr;
       });
     },
     //预览图片
-    previewImg(index, item) {
+    previewImg(index) {
       let newarray = [];
-      for (let i in item) {
-        newarray.push(item.zjlj);
+      for (let i in this.imgdata) {
+        newarray.push(this.imgdata[i].zjlj);
       }
       this.$imagePreview({
         images: newarray,
@@ -204,16 +234,16 @@ export default {
 </script>
 <style scoped>
 .upload-file {
-  width: 100px !important;
-  height: 100px !important;
+  width: 90px !important;
+  height: 90px !important;
   opacity: 0;
   padding-top: 0px !important;
   margin-top: 0px !important;
   z-index: 1;
 }
 .upload {
-  width: 100px;
-  height: 100px;
+  width: 90px;
+  height: 90px;
   border: 1px dashed #8a8a8a;
   border-radius: 10px;
   position: relative;

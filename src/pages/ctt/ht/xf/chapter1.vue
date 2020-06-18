@@ -1,50 +1,52 @@
 <template>
     <div>
-        <p>出卖人：
-            <ht-input v-model="ywInfo.zrf[0].zrfqch" disabled  />
-        </p>
-        <p>通讯地址：
-            <ht-input v-model="ywInfo.zrf[0].zrflxdz" lg disabled  />
-        </p>
-        <p>邮政编码：
-            <ht-input v-model="ywInfo.zrf[0].zrfyzbm" disabled  />
-        </p>
-        <p>营业执照注册号：
-            <ht-input v-model="ywInfo.zrf[0].zrfzjhm" disabled  />
-        </p>
-        <p>企业资质证书号：
-            <ht-input v-model="ywInfo.zrf[0].zrfzzzh" disabled />
-        </p>
-        <p>法定代表人：
-            <ht-input v-model="ywInfo.zrf[0].zrffrdb" disabled />
-            联系电话：
-            <ht-input v-model="ywInfo.zrf[0].zrffrdblxdh" disabled />
-        </p>
-        <p>委托代理人：
-            <ht-input v-model="ywInfo.zrf[0].zrfwtr" disabled />
-            联系电话：
-            <ht-input v-model="ywInfo.zrf[0].zrfwtrlxdh" disabled />
-        </p>
-        <p>委托销售经纪机构：
-            <ht-input v-model="ywInfo.jjjg.jjjgqch" min-width="400" disabled />
-        </p>
-        <p>通讯地址：
-            <ht-input v-model="ywInfo.jjjg.jjjglxdz" min-width="400" disabled />
-        </p>
-        <p>邮政编码：
-            <ht-input v-model="ywInfo.jjjg.jjjgyzbm" disabled />
-        </p>
-        <p>营业执照注册号：
-            <ht-input v-model="ywInfo.jjjg.jjjgzjhm" disabled />
-        </p>
-        <p>经纪机构备案证明号：
-            <ht-input v-model="ywInfo.jjjg.jjjgbazmh" disabled />
-        </p>
-        <p>法定代表人：
-            <ht-input v-model="ywInfo.jjjg.jjjgfrdb" disabled />
-            联系电话：
-            <ht-input v-model="ywInfo.jjjg.jjjgfrdblxdh" disabled />
-        </p>
+         <span v-for="(zrf,index) in ywInfo.zrf" :key="'zrf'+index">
+            <p>出卖人：
+                <ht-input v-model="zrf.zrfqch" disabled  />
+            </p>
+            <p>通讯地址：
+                <ht-input v-model="zrf.zrflxdz" lg disabled  />
+            </p>
+            <p>邮政编码：
+                <ht-input v-model="zrf.zrfyzbm" disabled  />
+            </p>
+            <p>营业执照注册号：
+                <ht-input v-model="zrf.zrfzjhm" disabled  />
+            </p>
+            <p>企业资质证书号：
+                <ht-input v-model="zrf.zrfzzzh" disabled />
+            </p>
+            <p>法定代表人：
+                <ht-input v-model="zrf.zrffrdb" disabled />
+                联系电话：
+                <ht-input v-model="zrf.zrffrdblxdh" disabled />
+            </p>
+            <p>委托代理人：
+                <ht-input v-model="zrf.zrfwtr" disabled />
+                联系电话：
+                <ht-input v-model="zrf.zrfwtrlxdh" disabled />
+            </p>
+            <p>委托销售经纪机构：
+                <ht-input v-model="ywInfo.jjjg.jjjgqch" min-width="400" disabled />
+            </p>
+            <p>通讯地址：
+                <ht-input v-model="ywInfo.jjjg.jjjglxdz" min-width="400" disabled />
+            </p>
+            <p>邮政编码：
+                <ht-input v-model="ywInfo.jjjg.jjjgyzbm" disabled />
+            </p>
+            <p>营业执照注册号：
+                <ht-input v-model="ywInfo.jjjg.jjjgzjhm" disabled />
+            </p>
+            <p>经纪机构备案证明号：
+                <ht-input v-model="ywInfo.jjjg.jjjgbazmh" disabled />
+            </p>
+            <p>法定代表人：
+                <ht-input v-model="ywInfo.jjjg.jjjgfrdb" disabled />
+                联系电话：
+                <ht-input v-model="ywInfo.jjjg.jjjgfrdblxdh" disabled />
+            </p>
+         </span>
         <span v-for="(srf,index) in ywInfo.srf" :key="'srf'+index">
             <p>买方（下称“乙方”）：
                 <ht-input v-model="srf.srfqch" disabled />
@@ -70,7 +72,7 @@
                 <ht-input v-model="srf.srfyzbm" disabled />
             </p>
             <p>共有方式为
-            <ht-radio-group v-model="srf.srfgyfs" :items=" ['按份共有', '共同所有']" disabled />
+            <ht-radio-group v-model="srf.srfgyfs" :items=" ['按份共有', '共同共有']" disabled />
             ，按份共有份额为
             <ht-input v-model="srf.srfqlfe" disabled /></p>
             <span v-for="(srfdlr,dlrIndex) in srf.srfdlr" :key="'dlr'+dlrIndex" >

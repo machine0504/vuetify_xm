@@ -20,13 +20,13 @@
 
                     <v-row justify="center">
 
-                        <v-btn color="primary" @click="previousStep(n)" class="mt-6">
+                        <v-btn color="primary" @click="previousStep(n)" class="mt-6" v-if="e1 !== 1">
                             上一章
                         </v-btn>
                         <v-btn color="primary" @click="nextStep(n)" class="mt-6 ml-3" v-if="e1 < steps.length">
                             下一章
                         </v-btn>
-                        <v-btn color="primary" @click="nextStep(n)" class="mt-6 ml-3" v-else>
+                        <v-btn color="primary" @click="saveHt(n)" class="mt-6 ml-3" v-else>
                             提交
                         </v-btn>
                     </v-row>
@@ -49,12 +49,19 @@
         },
         data() {
             return {
-                e1: 2,
+                e1: 1,
                 steps,
                 altLabels: true,
                 editable: true,
                 //业务Json数据
-                ywInfo:{},
+                ywInfo:{
+                    zrf:[{}],
+                    srf:[{
+                        srfdlr:[{}]
+                    }],
+                    jjjg:{},
+                    h:[{}]
+                },
                 htnr:{}
             }
         },
@@ -92,17 +99,16 @@
                 })
             }
         },
-        created() {
+        mounted() {
             //todo 获取请求数据
             let data = {
-                "ywbh":2020022600002,
+                "ywbh": 2020020300002,
                 "ywmcxh": 3101
             }
            queryContractDataByYwbh(data).then(( res)=>{
                this.ywInfo = res
                this.htnr = this.ywInfo.htnr
             })
-
         }
     }
 </script>
@@ -117,5 +123,11 @@
     .ht-step h3 {
         margin-bottom: 20px;
         margin-top: 15px;
+    }
+    .ht-step input{
+        text-align: center;
+    }
+    .ht-step label{
+        text-indent: 0;
     }
 </style>
