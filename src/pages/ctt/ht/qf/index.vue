@@ -20,7 +20,7 @@
 
                     <v-row justify="center">
 
-                        <v-btn color="primary" @click="previousStep(n)" class="mt-6">
+                        <v-btn color="primary" @click="previousStep(n)" class="mt-6" v-if="e1 !== 1">
                             上一章
                         </v-btn>
                         <v-btn color="primary" @click="nextStep(n)" class="mt-6 ml-3" v-if="e1 < steps.length">
@@ -59,6 +59,7 @@
                     srf:[{
                         srfdlr:[{}]
                     }],
+                    jjjg:{},
                     h:[{}]
                 },
                 htnr:{}
@@ -98,14 +99,13 @@
                 })
             }
         },
-        created() {
+        mounted() {
             //todo 获取请求数据
             let data = {
-                "ywbh":2020022600002,
+                "ywbh": 2020020300002,
                 "ywmcxh": 3101
             }
            queryContractDataByYwbh(data).then(( res)=>{
-               console.log(res)
                this.ywInfo = res
                this.htnr = this.ywInfo.htnr
             })

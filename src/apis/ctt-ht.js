@@ -4,6 +4,8 @@ import http from '../common/http'
 export const queryContractDataByYwbh = (data) => {
     return new Promise(resolve => {
         http.post('/queryContractDataByYwbh', data).then((result) => {
+
+            console.log('result',result)
             //处理结果防止null
             if (!result.jjjg) {
                 result.jjjg = {}

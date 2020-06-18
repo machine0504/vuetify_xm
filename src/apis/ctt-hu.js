@@ -8,6 +8,9 @@ export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/que
 //户新建
 export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
+//批量新建户
+export const quickCreateHu = (data) => http.post('/businesszy/quickCreateHu', data);
+
 //户详细查询
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', data);
 
