@@ -12,7 +12,7 @@
             class="content"
             @error="imgError(item1)"
           >
-            <v-row justify="center" v-if="!display">
+            <v-row justify="center" v-if="display">
               <v-col>
                 <v-img
                   src="../../assets/deleteerr.png"
@@ -24,7 +24,7 @@
             </v-row>
           </v-img>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="!display">
+        <v-col cols="4" lg="2" xl="1" v-if="display">
           <div class="upload">
             <img src="../../assets/add.png" alt />
             <v-file-input
@@ -74,7 +74,7 @@ export default {
     },
     display: {
       type: Boolean,
-      default: false
+      default: true
     },
     errimgsrc: {
       type: String,
@@ -113,7 +113,7 @@ export default {
               img.onload = function() {
                 //图片加载完毕
                 that.compressEvent(img, dataurl => {
-                  athat.uploadImg(dataurl, that.fileInfo);
+                  that.uploadImg(dataurl, that.fileInfo);
                 });
               };
             };

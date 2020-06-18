@@ -118,7 +118,7 @@
 						</v-btn>
 					</template>
 				</bit-title>
-				<bit-tip tip="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
+				<bit-tip tip="据国家政策要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
 			</div>
 			<div class="buyer-content">
 				<div class="person-div mb-3" v-for="(jt,index) in jtcy" :key="index">
@@ -189,7 +189,7 @@
 				<bit-title title="水、电、气、有线电视联动过户"></bit-title>
 				<bit-tip tip="线上过户时需填写,如果不需要线上过户请勿填写！"></bit-tip>
 			</div>
-			<div class="seller-content">
+			<div class="buyer-content">
 				<div class="buyer-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text  class="py-2 px-0 pb-0">
@@ -214,15 +214,17 @@
 		</template>
 		<!-- 上传资料 -->
 		<template>
-			<div class="bit-title">
-				<bit-title title="上传资料"></bit-title>
-				<bit-tip tip="温馨提示: 因资料数据需从证件库拉取,请耐心等待!在提交登记交易管理部门审核前,申请人可在详情页面补传或更改相关资料!"></bit-tip>
-			</div>
-			<div class="seller-content">
-				<div class="buyer-div mb-3">
-					<up-load></up-load>
+			<template v-if="upLoadList.length > 0">
+				<bit-tip tip="温馨提示: 因资料数据需从证件库拉取,请耐心等待!"></bit-tip>
+				<div v-for="(up, index) in upLoadList" :key="index">
+					<div class="bit-title"><bit-title :title="up.wjmc"></bit-title></div>
+					<div class="buyer-content">
+						<div class="buyer-div mb-3">
+							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
+						</div>
+					</div>
 				</div>
-			</div>
+			</template>
 		</template>
 		<!-- 按钮 -->
 		<template>
@@ -280,7 +282,8 @@ export default {
 					zjhm: '',
 					sfyx: '1'
 				}
-			]
+			],
+			upLoadList:[]
 	    }
 	},
 	async mounted() {
@@ -290,7 +293,7 @@ export default {
 	methods:{
 		//根据code获取信息
 		async getBusinessDataFn(){
-			let code = localStorage.getItem('cscode')||'23806FC3768D442785E616F2F220EF4C';
+			let code = this.$bit.session.getItem('lscode');
 			if(!code){
 				this.$message.show('code不存在');
 				return false
@@ -351,15 +354,12 @@ export default {
 				this.grInfo.zjhm = res.userinfo.zjhm;
 				this.grInfo.lxdh = res.userinfo.lxdh;
 				this.grInfo.dz = res.userinfo.dz;
-			}).catch(async err=>{
-				// this.$message.error('个人信息获取失败,正在重新获取!');
-				// await this.getGrInfoFn();
-			})
+			}).catch(async err=>{})
 		},
 		//获取证件列表
 		getZjlbFn(){
 			this.$api.getZjList({ywbh:this.ywbh}).then(async res=>{
-				//this.upList = res.total;
+				this.upLoadList = res.buyer;
 			}).catch(err=>{})
 		},
 		//付款方 收件人 选项
@@ -462,9 +462,10 @@ export default {
 				postData['zh'] = this.zh;
 				console.log('提交的数据:', postData);
 				await this.$api.buyerSubmit(postData).then(async res=>{
-					console.log(res)
 					await this.$loading.hide()
-				})
+					await this.$message.success('保存成功!');
+					await this.$bit.router.back();
+				}).catch(err=>{})
 			}else{
 				setTimeout(()=>{
 					let el = document.querySelector('.bit-input-com.error--text');

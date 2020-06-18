@@ -29,7 +29,7 @@
 							<v-btn fab dark color="indigo" style="width: 32px;height: 32px;" @click="addJtcyFn"><v-icon dark>mdi-plus</v-icon></v-btn>
 						</template>
 					</bit-title>
-					<bit-tip tip="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
+					<bit-tip tip="据国家政策要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息。请如实填写！"></bit-tip>
 				</div>
 				<div class="seller-content">
 					<div class="seller-div mb-3" v-for="(jt, index) in jtcy" :key="index">
@@ -141,12 +141,11 @@
 					</div>
 				</div>
 			</template>
-			<!-- 上传资料 -->
-			<template>
+			<!-- 上传资料 确认前 -->
+			<template v-if="ywbh == ''">
 				<div class="bit-title">
 					<bit-title title="上传资料"></bit-title>
-					<bit-tip v-if="ywbh == ''" tip="温馨提示: 上传资料前,请确认已填信息真实无误,确认后部分数据不可修改,因资料数据需从证件库拉取,请耐心等待!"></bit-tip>
-					<bit-tip v-if="ywbh != ''" tip="温馨提示: 在提交登记交易管理部门审核前,申请人可在详情页面补传或更改相关资料!"></bit-tip>
+					<bit-tip tip="温馨提示: 上传资料前,请确认已填信息真实无误,确认后部分数据将不可修改,因资料数据需从证件库拉取,请耐心等待!"></bit-tip>
 				</div>
 			</template>
 			<!-- 按钮 确认前 -->
@@ -157,11 +156,33 @@
 					</v-row>
 				</div>
 			</template>
+			<!-- 上传资料 确认后 -->
+			<template v-if="ywbh != ''">
+				<template v-if="upLoadList.length > 0">
+					<bit-tip tip="温馨提示: 您已确认!以上部分信息将不可修改,若要修改,请撤销后重新申请!"></bit-tip>
+					<div v-for="(up, index) in upLoadList" :key="index">
+						<div class="bit-title"><bit-title :title="up.wjmc"></bit-title></div>
+						<div class="seller-content">
+							<div class="seller-div mb-3">
+								<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
+							</div>
+						</div>
+					</div>
+				</template>
+			</template>
 			<!-- 按钮 确认后-->
 			<template v-if="ywbh != ''">
 				<div class="btn-div">
 					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2"><v-btn x-large block color="primary" @click="confirmFn">分享二维码</v-btn></v-col>
+						<v-col cols="12" sm="8" md="4" lg="2">
+							<template v-if="yideng.length==1">
+								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码给买受人</v-btn>
+							</template>
+							<template v-else>
+								<v-btn class="mt-3" x-large block color="primary" @click="confirmFn">已确认,分享给其他权利人确认</v-btn>
+							</template>
+								<v-btn class="mt-3" x-large block color="error" @click="revokeFn">撤销申请</v-btn>
+						</v-col>
 					</v-row>
 				</div>
 			</template>
@@ -170,14 +191,13 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import upLoad from '@/components/uploads/index';
 export default {
 	name: 'seller',
-	components: {},
+	components: {upLoad},
 	data() {
 		return {
 			grInfo: {},
-			paramId: '',
-			paramData: null,
 			formRules,
 			ywbh: '',
 			c: null,
@@ -206,36 +226,36 @@ export default {
 					zjhm: '',
 					sfyx: '1'
 				}
-			]
+			],
+			upLoadList:[]
 		};
 	},
 	async mounted() {
 		await this.$loading.show();
-		if (this.$route.query.paramId) {
+		console.log(this.$route.query)
+		if (this.$route.query.djywzmzsh) {
 			await this.getGrInfoFn();
-			this.paramId = this.$route.query.paramId;
-			this.paramData = JSON.parse(this.$bit.session.getItem(this.paramId));
-			this.house = this.paramData.h;
-			this.yideng = this.paramData.qlr;
-			this.c = this.paramData.c;
-			this.zh = this.paramData.zh;
-			this.zd = this.paramData.zd;
-			this.skfOptionsFn();
+			await this.getHouseDataFn(decodeURIComponent(this.$route.query.djywzmzsh));
 		}
 		await this.$loading.hide();
 	},
 	methods: {
 		//获取个人信息
 		async getGrInfoFn() {
-			this.$api
-				.getGrInfo()
-				.then(res => {
+			this.$api.getGrInfo().then(res => {
 					this.grInfo.zjhm = res.userinfo.zjhm;
-				})
-				.catch(async err => {
-					// this.$message.error('个人信息获取失败,正在重新获取!');
-					// await this.getGrInfoFn();
-				});
+				}).catch(async err => {});
+		},
+		//获取房屋信息
+		async getHouseDataFn(djywzmzsh){
+			await this.$api.searchHouse({djywzmzsh}).then(async res=>{
+				this.house = res.fwxx[0].h;
+				this.yideng = res.fwxx[0].qlr;
+				this.c = res.fwxx[0].c;
+				this.zh = res.fwxx[0].zh;
+				this.zd = res.fwxx[0].zd;
+				this.skfOptionsFn();
+			}).catch(async err => {});
 		},
 		//收款方选项
 		skfOptionsFn() {
@@ -333,9 +353,11 @@ export default {
 				postData['zh'] = this.zh[0];
 				console.log('提交的数据:', postData);
 				await this.$api.sellerSubmit(postData).then(async res => {
+					//获取上传资料
+					await this.getZjList(res);
 					this.ywbh = res;
 					await this.$loading.hide();
-				});
+				}).catch(err=>{});
 			} else {
 				setTimeout(() => {
 					let el = document.querySelector('.bit-input-com.error--text');
@@ -346,20 +368,51 @@ export default {
 				}, 0);
 			}
 		},
+		//获取上传资料
+		async getZjList(ywbh) {
+			await this.$api.getZjList({ ywbh}).then(res => {
+				this.upLoadList = res.seller;
+			}).catch(err=>{});
+		},
 		//确认同意
 		async confirmFn() {
+			await this.$loading.show();
 			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
-				await this.$api.getQRCode({ ywbh: this.ywbh }).then(res1 => {
-					console.log(res1);
-				});
+				await this.$loading.hide();
+				await this.$message.success('分享成功!请等待其他权利人确认!');
+				await this.$bit.router.back();
 			});
 		},
 		//分享二维码
 		async shareFn() {
-			await this.$api.getQRCode({ ywbh: this.ywbh }).then(res => {
-				localStorage.setItem('cscode', res.code);
+			await this.$loading.show();
+			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
+				await this.$api.getQRCode({ ywbh: this.ywbh }).then(async res => {
+					await this.$loading.hide();
+					await this.$message.success('分享成功!请等待买受人录入!');
+					await this.$bit.session.setItem('lscode',res.code);
+					await this.$bit.router.back();
+				});
 			});
-		}
+			
+		},
+		//撤销
+		async revokeFn(){
+			await this.$confirm(`确定要撤销此业务的申请?`,[
+				{
+					text:'确定撤销',
+					onPress:async()=>{
+						await this.$loading.show();
+						await this.$api.revokeMyHistory({ywbh:this.ywbh}).then(async res=>{
+							await this.$loading.hide();
+							await this.$message.success('撤销成功!')
+							await this.$bit.router.back();
+						}).catch(err=>{})
+					}
+				},
+				{text:'继续申请'},
+				])
+		},
 	}
 };
 </script>

@@ -5,7 +5,8 @@ const storage = window.localStorage||localStorage;
 //获取个人信息
 const getGrInfo = () => http.get('/v1/user/getSession',{bitload:false});
 
-//获取所有房屋
+//搜索房屋
+const searchHouse = async (data) => http.post('/v1/business/searchHouse',data,{bitload:false});
 
 //卖方申请提交
 const sellerSubmit = async (data) => http.post('/v1/business/save/step1',data,{bitload:false});
@@ -40,8 +41,16 @@ const getDetail = async (data) => http.post('/v1/business/query/step1',data,{bit
 //提交审核
 const businessSubmit = async (data) => http.post('/workflow/submit',data,{bitload:false});
 
+
+
+
+
+
+
+
 export default {
 	getGrInfo,
+	searchHouse,
 	sellerSubmit,
 	getZjList,
 	ywConfirm,
@@ -51,5 +60,6 @@ export default {
 	getMyHistory,
 	revokeMyHistory,
 	getProcess,
-	getDetail
+	getDetail,
+	businessSubmit
 }

@@ -15,7 +15,7 @@ const uuid = () => {
 	return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
 }
 
-//路由封装 针对传参比较大且页面可刷新 路由为path 非name push replace
+//路由封装 针对传参比较大需要使用session 路由为path 非name push replace
 const retrunRouterParamId = (param) => {
 	let paramUuid = uuid();
 	let paramIdStr = `paramId_${paramUuid}`;
@@ -25,25 +25,25 @@ const retrunRouterParamId = (param) => {
 	}
 }
 const router = {
-	push:(path,data,cache)=>{
+	push:(path,data,session)=>{
 		if(data==void 0){
 			Router.push({path: path})
 		}else{
-			if(cache==false){
-				Router.push({path: path,query:data})
-			}else{
+			if(session===true){
 				Router.push({path: path,query: retrunRouterParamId(data)})
+			}else{
+				Router.push({path: path,query:data})
 			}
 		}
 	},
-	replace:(path,data,cache)=>{
+	replace:(path,data,session)=>{
 		if(data==void 0){
 			Router.replace({path: path})
 		}else{
-			if(cache==false){
-				Router.replace({path: path,query:data})				
+			if(session===true){
+				Router.replace({path: path,query: retrunRouterParamId(data)})			
 			}else{
-				Router.replace({path: path,query: retrunRouterParamId(data)})
+				Router.replace({path: path,query:data})	
 			}
 		}
 	},
@@ -85,10 +85,10 @@ const listStatus = (list) =>{
 						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:12};}
 						if(+list.yd_qlrsfty==1){
 							if(list.grqch==''||!list.grqch){
-								returnData={str:'待分享二维码给买方',sta:13};
+								returnData={str:'待分享二维码给买受人',sta:13};
 							}else{
-								if(+list.jd_qlrsfty==-1){returnData={str:'买方已拒绝',sta:14};}
-								if(+list.jd_qlrsfty==0){returnData={str:'待买方确认',sta:15};}
+								if(+list.jd_qlrsfty==-1){returnData={str:'买受人已拒绝',sta:14};}
+								if(+list.jd_qlrsfty==0){returnData={str:'待买受人确认',sta:15};}
 								if(+list.jd_qlrsfty==1){returnData={str:'待提交登记交易管理部门审核',sta:16};}
 							}
 						}
@@ -101,10 +101,10 @@ const listStatus = (list) =>{
 						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:23};}
 						if(+list.yd_qlrsfty==1){
 							if(list.grqch==''||!list.grqch){
-								returnData={str:'待发起人分享二维码给买方',sta:24};
+								returnData={str:'待发起人分享二维码给买受人',sta:24};
 							}else{
-								if(+list.jd_qlrsfty==-1){returnData={str:'买方已拒绝',sta:25};}
-								if(+list.jd_qlrsfty==0){returnData={str:'待买方确认',sta:26};}
+								if(+list.jd_qlrsfty==-1){returnData={str:'买受人已拒绝',sta:25};}
+								if(+list.jd_qlrsfty==0){returnData={str:'待买受人确认',sta:26};}
 								if(+list.jd_qlrsfty==1){returnData={str:'待发起人提交审核',sta:27};}
 							}
 						}
