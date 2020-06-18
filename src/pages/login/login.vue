@@ -6,7 +6,7 @@
       </v-row>
       <v-form ref="form" lazy-validation v-model="valid">
         <v-row>
-          <v-col cols="12" sm="6">
+          <v-col cols="12">
             <v-text-field
               prepend-icon="mdi-account"
               name="login"
@@ -17,7 +17,9 @@
               color="#9575cd"
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6">
+        </v-row>
+        <v-row>
+                    <v-col cols="12">
             <v-text-field
               prepend-icon="mdi-lock"
               v-model="password"

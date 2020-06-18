@@ -11,7 +11,6 @@
                 </v-btn>
               </v-col>
             </v-row>
-
             <v-row no-gutters align="end">
               <v-spacer></v-spacer>
               <v-col
@@ -326,6 +325,7 @@ export default {
   },
   async mounted() {
     if (sessionStorage["state"] === undefined) {
+      this.overlay=true
       await this.$http.get("/system/config").then(res => {
         if (
           localStorage["version"] !== undefined &&
@@ -347,6 +347,8 @@ export default {
         }
 	  });
 	      sessionStorage["state"] = true;
+    }else{
+      this.overlay=false
     }
   },
   methods: {
