@@ -57,6 +57,11 @@
 						show: true,
 						path: "/ctt/ht/preview"
 					},
+                    {
+                        name: '网签自行交易合同',
+                        show: true,
+                        path: "/ctt/ht/clfzxjy"
+                    },
 					{
 						name: '楼盘表',
 						show: false,
