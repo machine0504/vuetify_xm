@@ -160,6 +160,12 @@ export default [
                 name: 'ctt-lpb',
                 component: () => import('../pages/ctt/public/lpb'),
                 meta:{ title: '楼盘表',cttBar: true}
+            },
+            {
+                path: 'yw/clfwqba',
+                name: 'ctt-clfwqba',
+                component: () => import('../pages/ctt/yw/clfwqba/clfwqba'),
+                meta:{ title: 'XX业务',cttBar: true}
             }
         ]
     }
