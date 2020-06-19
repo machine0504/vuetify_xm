@@ -1,11 +1,16 @@
 <template>
   <v-container>
-    <myUpload :ywbh="ywbh" :imgdata="imgdata1" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
-    <myUpload :ywbh="ywbh" :imgdata="imgdata2" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
+    <!-- <myUpload :ywbh="ywbh" :imgdata="imgdata1" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
+    <myUpload :ywbh="ywbh" :imgdata="imgdata2" :wjxh="wjxh" :wjmc="wjmc"></myUpload> -->
+    <!-- <agreeMent :terms="terms"></agreeMent> -->
+    <Code :terms="terms"></Code>
   </v-container>
 </template>
 <script>
+/*eslint-disable*/
 import myUpload from "../../components/uploads/index";
+import agreeMent from '../../components/agreement/index';
+import Code from '../../components/code/index'
 export default {
   data() {
     return {
@@ -14,11 +19,12 @@ export default {
       imgdata2: [],
       wjxh: 113,
       wjmc: "居民身份证",
-      display: true
+      display: true,
+      terms:true,
     };
   },
   components: {
-    myUpload
+    myUpload,agreeMent,Code
   },
   created() {
     this.$http.get("/file/getYwZjLb/upload?ywbh=2020061800003").then(res => {

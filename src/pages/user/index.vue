@@ -21,14 +21,10 @@
         </v-list-item>
       </v-list-item-group>
     </v-list>
-  <v-container>
-    <upload></upload>
-  </v-container>
   </div>
 </template>
 
 <script>
-import upload from '../../components/uploads/index'
 export default {
   data: () => ({
     items: [
@@ -44,9 +40,6 @@ export default {
     if(!this.$system()){
       this.height=300
     }
-  },
-  components:{
-    upload
   }
 };
 </script>

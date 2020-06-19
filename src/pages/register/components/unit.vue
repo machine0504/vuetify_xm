@@ -108,7 +108,7 @@
         </v-checkbox>
       </v-row>
     </v-form>
-    <v-dialog v-model="terms" width="70%">
+    <v-dialog v-model="terms" max-width="1200">
       <v-card>
         <v-card-title class="title">一体化平台协议</v-card-title>
         <v-card-text v-for="n in 5" :key="n">{{ content }}</v-card-text>
