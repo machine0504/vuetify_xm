@@ -27,11 +27,11 @@ export default {
     myUpload,agreeMent,Code
   },
   created() {
-    this.$http.get("/file/getYwZjLb/upload?ywbh=2020061800003").then(res => {
-      console.log(res.seller);
-      this.imgdata1 = res.seller[0].uploadList;
-      this.imgdata2 = res.seller[1].uploadList;
-    });
+    // this.$http.get("/file/getYwZjLb/upload?ywbh=2020061800003").then(res => {
+    //   console.log(res.seller);
+    //   this.imgdata1 = res.seller[0].uploadList;
+    //   this.imgdata2 = res.seller[1].uploadList;
+    // });
   }
 };
 </script>
