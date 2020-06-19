@@ -1,5 +1,5 @@
 <template>
-    <div class="bit-tip-com">
+    <div class="bit-tip-com" :style="{textAlign:center?'center':'left'}">
 		<span>{{tip}}</span>
 	</div>
 </template>
@@ -10,6 +10,10 @@ export default {
 		tip:{
 			type: String,
 			default: ''
+		},
+		center:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data(){

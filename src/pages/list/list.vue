@@ -69,18 +69,18 @@ export default {
 					await this.$loading.show();
 					await this.$api.revokeMyHistory({ywbh}).then(async res=>{
 						await this.getMyHistory();
-						await this.$message.success('删除成功!')
+						await this.$message.success('撤销成功!')
 					}).catch(err=>{})
 				}
 			}])
 		},
-		//去  详情
+		//去 详情
 		goDetailFn(list){
-			this.$bit.router.push('/detail',list)
+			this.$bit.router.push('/detail',{ywbh:list.ywbh})
 		},
 		//去流程进度
 		goProcessFn(list){
-			this.$bit.router.push('/process',{ywbh:list.ywbh,login_sfyd:list.login_sfyd},false)
+			this.$bit.router.push('/process',{ywbh:list.ywbh,login_sfyd:list.login_sfyd})
 		}
 	}
 	

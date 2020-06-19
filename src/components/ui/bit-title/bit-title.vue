@@ -2,7 +2,7 @@
     <div class="bit-title-com">
     	<div class="l">
 			<span class="stripe"></span>
-			<span class="title-text">{{title}}</span>
+			<span class="title-text"><span>{{title}}</span><span v-if="tip!=''" class="tip-text">{{tip}}</span></span>
 		</div>
 		<div class="r">
 			<slot name="btn"></slot>
@@ -13,6 +13,10 @@
 export default {
     props:{
 		title:{
+			type:String,
+			default:''
+		},
+		tip:{
 			type:String,
 			default:''
 		}
@@ -51,6 +55,10 @@ export default {
 				white-space: nowrap;
 				overflow: hidden;
 				text-overflow: ellipsis;
+				.tip-text{
+					font-size: 14px;
+					color: rgba(0,0,0,.6);
+				}
 			}
 			.stripe{
 				display: inline-block;

@@ -57,8 +57,8 @@ export default {
 			return qlrStr;
 		},
 		//出售房屋
-		goSellerFn(h){
-			this.$bit.router.push('/seller',h)
+		goSellerFn(house){
+			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh)})
 		}
 	}
 };

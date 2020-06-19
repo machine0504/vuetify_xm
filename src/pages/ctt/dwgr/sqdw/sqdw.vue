@@ -1,6 +1,6 @@
 <template>
 	<v-container>
-		<v-row>
+		<v-row class="mb-12">
 			<v-col cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>

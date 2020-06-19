@@ -23,7 +23,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn class="fab2" color="blue darken-3" fab fixed dark right bottom to="/ctt/huxj">
+		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/huxj">
 			新建
 		</v-btn>
 	</v-container>
@@ -84,11 +84,11 @@
 					value: 'hxh',
 					align: 'center',
 				},
-				{
-					text: '幢序号',
-					value: 'zxh',
-					align: 'center',
-				},
+				// {
+				// 	text: '幢序号',
+				// 	value: 'zxh',
+				// 	align: 'center',
+				// },
 				{
 					text: '期现房',
 					value: 'qxfmc',
@@ -114,16 +114,16 @@
 				// 	value: 'qsc',
 				// 	align: 'center',
 				// },
-				{
-					text: '单元',
-					value: 'dy',
-					align: 'center',
-				},
-				{
-					text: '室号/部位',
-					value: 'fh',
-					align: 'center',
-				},
+				// {
+				// 	text: '单元',
+				// 	value: 'dy',
+				// 	align: 'center',
+				// },
+				// {
+				// 	text: '室号/部位',
+				// 	value: 'fh',
+				// 	align: 'center',
+				// },
 				{
 					text: '坐落',
 					value: 'zl',
@@ -191,6 +191,6 @@
 
 <style>
 	.fab2 {
-			bottom: calc(72px + 60px) !important;
+			bottom: calc(72px + 72px) !important;
 		}
 </style>

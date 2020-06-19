@@ -142,6 +142,12 @@ export default [
                 name: 'ctt-ht-clfzxjy',
                 component: () => import('../pages/ctt/ht/clfwqzxjy'),
                 meta:{ title: '存量房买卖合同',cttBar: true}
+            },
+            {
+                path: 'public/lpb',
+                name: 'ctt-lpb',
+                component: () => import('../pages/ctt/public/lpb'),
+                meta:{ title: '楼盘表',cttBar: true}
             }
         ]
     }
