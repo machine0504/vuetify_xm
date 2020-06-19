@@ -7,6 +7,12 @@ export const queryContractDataByYwbh = (data) => {
 
             console.log('result',result)
             //处理结果防止null
+            if(!result.ywbh){
+                result.ywbh = data.ywbh
+            }
+            if(!result.ywmcxh){
+                result.ywmcxh = data.ywmcxh
+            }
             if (!result.jjjg) {
                 result.jjjg = {}
             }
@@ -41,3 +47,11 @@ export const queryContractDataByYwbh = (data) => {
 
 //合同保存
 export const saveContractData = (data) => http.post('/saveContractData', data)
+
+
+//合同预览
+export const createPreviewFile = (data) => http.post('/export/createPreviewFile', data,{
+    headers:{
+        "Content-Type": 'text/plain'
+    }
+})

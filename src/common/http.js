@@ -1,7 +1,6 @@
 /*eslint-disable*/
 import axios from 'axios';
 import Vue from 'vue';
-import qs from 'qs';
 const storage = window.localStorage||localStorage;
 import baseUrl from '@/common/baseurl.js';
 
@@ -11,13 +10,12 @@ const service = axios.create({
 });
 //请求之前
 service.interceptors.request.use(async config => {
-	config = Object.assign({bitload:true},config,{headers: {'AITTUSERTOKEN': storage.getItem('isToken')?storage.getItem('isToken'):''}});
+	config = Object.assign({bitload:true},config);
+	config.headers = { ...config.headers,...{'AITTUSERTOKEN': storage.getItem('isToken')?storage.getItem('isToken'):''}}
 	//是否使用loading
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
-	//使用qs处理，解决post下多一次 option请求
-    // config.data = qs.stringify(config.data)
 	return config;
 },async error => {
 	console.log(1)
@@ -30,12 +28,16 @@ service.interceptors.request.use(async config => {
 service.interceptors.response.use(async response => {
 	//console.log('返回数据:',response)
 	let res = response.data
-	if(res.type=='success'){
+	if(res.type==='success'){
 		if(response.config['bitload']){
 			await Vue.prototype.$loading.hide();
 		}
-		return res.data
-	}else if(res.type=='nologin'||res.type=='expire'){
+		if(res.data){
+		    return res.data
+        }else{
+            return res
+        }
+	}else if(res.type==='nologin'||res.type==='expire'){
 		//console.log(2)
 		await Vue.prototype.$loading.hide();
 		await Vue.prototype.$message.error('未登录或登录已过期!');
@@ -67,7 +69,7 @@ service.interceptors.response.use(async response => {
 			return Promise.reject(error.response.data)
 		}
 	}else{
-		if(error.toString().indexOf('timeout')!=-1){
+		if(error.toString().indexOf('timeout')!==-1){
 			await Vue.prototype.$message.error('请求超时!');
 			return Promise.reject('请求超时!')
 		}else{

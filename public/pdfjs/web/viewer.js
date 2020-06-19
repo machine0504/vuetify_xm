@@ -1831,6 +1831,9 @@ function webViewerInitialized() {
   var params = (0, _ui_utils.parseQueryString)(queryString);
   file = 'file' in params ? params.file : _app_options.AppOptions.get('defaultUrl');
   validateFileURL(file);
+
+  console.log('fileParma',document.location.search.substring(1));
+  console.log('file',file);
   var fileInput = document.createElement('input');
   fileInput.id = appConfig.openFileInputName;
   fileInput.className = 'fileInput';
@@ -1909,6 +1912,7 @@ function webViewerInitialized() {
 var webViewerOpenFileViaURL;
 {
   webViewerOpenFileViaURL = function webViewerOpenFileViaURL(file) {
+      console.log('file2',file)
     if (file && file.lastIndexOf('file:', 0) === 0) {
       PDFViewerApplication.setTitleUsingUrl(file);
       var xhr = new XMLHttpRequest();
@@ -1921,6 +1925,11 @@ var webViewerOpenFileViaURL;
       xhr.responseType = 'arraybuffer';
       xhr.send();
       return;
+    }else if(file && file === 'localStorage'){
+        let pdfContent = window.localStorage.getItem('pdfPreviewContent')
+        console.log('pdf',pdfContent)
+        window.localStorage.removeItem('pdfPreviewContent')
+        PDFViewerApplication.open(pdfContent);
     }
 
     if (file) {
