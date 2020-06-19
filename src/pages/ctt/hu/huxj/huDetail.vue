@@ -175,28 +175,18 @@
 			},
 		}),
 		created() {
-			const postData = this.$route.params;
-			console.log(postData);
-			zy_query("h", {
-				  "query": {
-				      "ywbh":postData.ywbh
-				      }
-			  }).then(resp => {
-				this.obj = resp[0];
-				zy_querybycjr("zh1").then(resp => {
-					this.zh1 = resp;
-					for(let i in this.zh1){
-						if (this.obj.zxh == this.zh1[i].zxh){
-							this.qxf = this.zh1[i].qxf==1?'期房':'现房'
-						}
+			
+			this.obj=this.$store.state.CTTYw.hu.target
+			zy_querybycjr("zh1").then(resp => {
+				this.zh1 = resp;
+				for(let i in this.zh1){
+					if (this.obj.zxh == this.zh1[i].zxh){
+						this.qxf = this.zh1[i].qxf==1?'期房':'现房'
 					}
-				}).catch((err) => {
-					this.$message.error(err);
-				});
+				}
 			}).catch((err) => {
 				this.$message.error(err);
 			});
-			
 		},
 		computed: {
 

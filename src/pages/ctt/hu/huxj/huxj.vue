@@ -176,7 +176,6 @@
 		mobileRules,
 		pasRules,
 		validateCodeRules,
-		emailRule,
 		mjRules,
 		int3Rules,
 		intRules,
@@ -261,7 +260,7 @@
 					console.log(postData)
 					quickCreateHu(postData).then(resp => {
 						this.dialog = false
-						
+						console.log(resp)
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						this.$message.error(err);

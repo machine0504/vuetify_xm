@@ -72,6 +72,12 @@ export default [
 				meta:{ title: '幢详情',cttBar: true}
 			},
 			{
+				path: 'zh/split',
+				name: 'ctt-zh',
+				component: () => import('../pages/ctt/zh/split'),
+				meta:{ title: '幢拆分',cttBar: true}
+			},
+			{
 				path: 'huxj',
 				name: 'ctt-huxj',
 				component: () => import('../pages/ctt/hu/huxj/huxj'),
@@ -118,6 +124,12 @@ export default [
 				name: 'ctt-hudetail',
 				component: () => import('../pages/ctt/hu/huxj/huDetail'),
 				meta:{ title: '户详情',cttBar: true}
+			},
+			{
+				path: 'hu/split',
+				name: 'ctt-husplit',
+				component: () => import('../pages/ctt/hu/huxj/split'),
+				meta:{ title: '户拆分',cttBar: true}
 			},
             {
                 path: 'ht/xf',
