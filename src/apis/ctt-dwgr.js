@@ -64,9 +64,11 @@ export const sqgr_cancel = (data) => http.post('/businesszy/gr/cancel', {
 });
 
 //申请单位列表查询
-export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {
-	"query": { ...data,
-		"issfyx": "1"
+export const zy_querybycjr = (zy, pageNo = '1',pageSize='10',data = {}) => http.post('/businesszy/' + zy + '/querybycjr', {
+    pageno : pageNo,
+    pagesize: pageSize,
+	query: { ...data,
+		issfyx: "1"
 	}
 });
 //申请单位详细查询

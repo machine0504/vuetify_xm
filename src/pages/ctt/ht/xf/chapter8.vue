@@ -359,7 +359,7 @@
         <p>2．屋面防水工程、有防水要求的卫生间、房间和外墙面的防渗漏： </p>
         <!--   f8p7     -->
         <p> 保修期限为：
-            <ht-input sm v-model="htnr.f8p4_1"/>
+            <ht-input sm v-model="htnr.f8p7_1"/>
             （不得低于5年）；
         </p>
         <!--   f8p8     -->
@@ -384,7 +384,7 @@
         </p>
         <!--   f8p13     -->
         <p>
-            <ht-text-area v-model="htnr.f8p14_1"/>
+            <ht-text-area v-model="htnr.f8p13_1"/>
         </p>
         <!--   f8p14     -->
         <p>5．装修工程：</p>
@@ -395,21 +395,21 @@
         </p>
         <!--   f8p16     -->
         <p>
-            <ht-text-area v-model="htnr.f8p14_1"/>
+            <ht-text-area v-model="htnr.f8p16_1"/>
         </p>
         <!--   f8p17     -->
         <p>6．
-            <ht-input xxl v-model="htnr.f8p15_1"/>
+            <ht-input xxl v-model="htnr.f8p17_1"/>
         </p>
 
         <!--   f8p18     -->
         <p>7．
-            <ht-input xxl v-model="htnr.f8p15_1"/>
+            <ht-input xxl v-model="htnr.f8p18_1"/>
         </p>
 
         <!--   f8p19     -->
         <p>8．
-            <ht-input xxl v-model="htnr.f8p15_1"/>
+            <ht-input xxl v-model="htnr.f8p19_1"/>
         </p>
         <!--   f8p20     -->
         <p>（二）其他约定。</p>
