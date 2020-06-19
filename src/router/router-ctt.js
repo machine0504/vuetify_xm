@@ -125,6 +125,12 @@ export default [
 				component: () => import('../pages/ctt/hu/huxj/huDetail'),
 				meta:{ title: '户详情',cttBar: true}
 			},
+			{
+				path: 'hu/split',
+				name: 'ctt-husplit',
+				component: () => import('../pages/ctt/hu/huxj/split'),
+				meta:{ title: '户拆分',cttBar: true}
+			},
             {
                 path: 'ht/xf',
                 name: 'ctt-xfht',
