@@ -1791,7 +1791,7 @@ var validateFileURL;
           protocol = _ref8.protocol;
 
       if (origin !== viewerOrigin && protocol !== 'blob:') {
-        throw new Error('file origin does not match viewer\'s');
+        // throw new Error('file origin does not match viewer\'s');
       }
     } catch (ex) {
       var message = ex && ex.message;
@@ -1832,8 +1832,6 @@ function webViewerInitialized() {
   file = 'file' in params ? params.file : _app_options.AppOptions.get('defaultUrl');
   validateFileURL(file);
 
-  console.log('fileParma',document.location.search.substring(1));
-  console.log('file',file);
   var fileInput = document.createElement('input');
   fileInput.id = appConfig.openFileInputName;
   fileInput.className = 'fileInput';
@@ -1912,11 +1910,9 @@ function webViewerInitialized() {
 var webViewerOpenFileViaURL;
 {
   webViewerOpenFileViaURL = function webViewerOpenFileViaURL(file) {
-      console.log('file2',file)
     if (file && file.lastIndexOf('file:', 0) === 0) {
       PDFViewerApplication.setTitleUsingUrl(file);
       var xhr = new XMLHttpRequest();
-
       xhr.onload = function () {
         PDFViewerApplication.open(new Uint8Array(xhr.response));
       };
@@ -1925,11 +1921,6 @@ var webViewerOpenFileViaURL;
       xhr.responseType = 'arraybuffer';
       xhr.send();
       return;
-    }else if(file && file === 'localStorage'){
-        let pdfContent = window.localStorage.getItem('pdfPreviewContent')
-        console.log('pdf',pdfContent)
-        window.localStorage.removeItem('pdfPreviewContent')
-        PDFViewerApplication.open(pdfContent);
     }
 
     if (file) {
