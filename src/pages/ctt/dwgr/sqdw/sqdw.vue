@@ -16,10 +16,9 @@
                         <v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
                             详情
                         </v-btn>
-                        <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
-                            拆分
-                            <!-- <v-icon>mdi-set-split</v-icon> -->
-                        </v-btn>
+<!--                        <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">-->
+<!--                            拆分-->
+<!--                        </v-btn>-->
                     </template>
                 </v-data-table>
                 <!-- 分页区 -->
