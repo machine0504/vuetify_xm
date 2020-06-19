@@ -35,11 +35,15 @@
             }
         },
         mounted() {
-            let ywbh = 202006100001
-            let id = 1001
-            let viewerUrl = window.location.href.replace( window.location.hash, '' ) +   '/pdfjs/web/viewer.html'
-            let pdfUrl = baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
-            this.allUrl =  viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl )
+            let ywbh = 2020061800015
+            let id = 1004
+            if(window.localStorage.getItem('isToken')) {
+                let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+                let pdfUrl = baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
+                this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl)
+            }else{
+                this.$message.error('请先登录！！')
+            }
         }
     }
 </script>
@@ -50,5 +54,6 @@
         height: calc(100vh - 65px);
         padding: 0;
         margin: 0;
+        background-color: black;
     }
 </style>
