@@ -68,8 +68,8 @@
         <!--   t14p18     -->
         <p>（四） 室内空气质量、建筑隔声和民用建筑节能措施</p>
         <!--   t14p19     -->
-        <p>1. 该商品房室内空气质量
-            <ht-checkbox label="符合" v-model="htnr.t14p19_1"/>
+        <p>1. 该商品房室内空气质量符合
+            <ht-input  v-model="htnr.t14p19_1"/>
             标准，标准名称：
             <ht-input v-model="htnr.t14p19_2"/>
             ，标准文号：
@@ -77,8 +77,8 @@
             。
         </p>
         <!--   t14p20     -->
-        <p>该商品房为住宅的，建筑隔声情况
-            <ht-checkbox label="符合" v-model="htnr.t14p20_1"/>
+        <p>该商品房为住宅的，建筑隔声情况符合
+            <ht-input v-model="htnr.t14p20_1"/>
             标准，标准名称：
             <ht-input v-model="htnr.t14p20_2"/>
             ，标准文号：
