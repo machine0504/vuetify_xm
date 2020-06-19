@@ -2,10 +2,10 @@
 import axios from 'axios';
 import Vue from 'vue';
 const storage = window.localStorage||localStorage;
-import baseUrl from '@/common/baseurl.js';
+import baseconf from '@/common/baseurl.js';
 
 const service = axios.create({
-	baseURL: baseUrl,
+	baseURL: baseconf.baseUrl,
 	timeout: 15000,//超时15s
 });
 //请求之前

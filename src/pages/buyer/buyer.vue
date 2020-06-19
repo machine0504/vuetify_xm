@@ -467,13 +467,7 @@ export default {
 					await this.$bit.router.back();
 				}).catch(err=>{})
 			}else{
-				setTimeout(()=>{
-					let el = document.querySelector('.bit-input-com.error--text');
-					let h = window.screen.availHeight
-					let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
-					let scrollTop2 = el.parentElement.parentElement.offsetTop;
-					window.scrollTo(0,scrollTop1+scrollTop2 - Math.ceil(h/5))
-				},0)
+				await this.$bit.scrollToErr();
 			}
 		}
 	}	

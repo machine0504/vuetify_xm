@@ -64,7 +64,7 @@
                     },
 					{
 						name: '楼盘表',
-						show: true,
+						show: false,
 						path: "/ctt/public/lpb"
 					}
 				],

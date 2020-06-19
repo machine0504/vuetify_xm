@@ -1,6 +1,6 @@
 <template>
 	<v-container>
-		<v-row>
+		<v-row class="mb-12">
 			<v-col cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="searchxx" label="输入幢序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
@@ -15,6 +15,9 @@
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goToZhxx(item)">
 							详情
+						</v-btn>
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
+							拆分
 						</v-btn>
 					</template>
 				</v-data-table>
@@ -85,6 +88,13 @@
 			this.$store.commit('CTTYw/zh/setZh',item)
 			this.$router.push('/ctt/zh/zhxx')
 		  },
+		  /**
+		   * 拆分
+		   */
+		  goChaifen(obj) {
+		  	console.log("goChaifen", obj);
+		  	this.$router.push("/ctt/zh/split?zxh=" + obj.zxh)
+		  }
         },
         created() {
             //进入页面时发送请求

@@ -9,37 +9,37 @@
 				<v-card-text class="pa-0 ma-0">
 					<v-row class="pa-0 ma-0">
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权证号"></bit-input>
+							<bit-input auto-grow label="权证号" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权利人"></bit-input>
+							<bit-input auto-grow label="权利人" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="身份证号码"></bit-input>
+							<bit-input auto-grow label="身份证号码" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="手机"></bit-input>
+							<bit-input auto-grow label="手机" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="共有情况"></bit-input>
+							<bit-input auto-grow label="共有情况" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="坐落"></bit-input>
+							<bit-input auto-grow label="坐落" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="不动产单元号"></bit-input>
+							<bit-input auto-grow label="不动产单元号" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权利类型"></bit-input>
+							<bit-input auto-grow label="权利类型" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权利性质"></bit-input>
+							<bit-input auto-grow label="权利性质" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="用途"></bit-input>
+							<bit-input auto-grow label="用途" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input label="建筑面积" suffix="㎡"></bit-input>
+							<bit-input label="建筑面积" suffix="㎡" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 					</v-row>
 				</v-card-text>
@@ -53,16 +53,13 @@
 	</div>
 </template>
 <script>
-/*eslint-disable*/
-import { NOEmpty } from '@/common/validate-rules.js';
+import { formRules } from '@/common/validate-rules.js';
 export default {
 	name: 'entry',
 	components: {},
 	data() {
 		return {
-			rules: {
-				NOEmpty
-			},
+			formRules,
 			yideng: [],
 			bussinfo:{},
 			house:{},
@@ -79,25 +76,7 @@ export default {
 		//保存
 		async submit() {
 			if(this.$refs.form.validate()){
-				// let postData={house:this.house,yideng:this.yideng,bussinfo:this.bussinfo,ywxh:this.ywxh}
-				let postData={
-					house:{
-						zl:'安徽省铜陵市官渡山区伯爵世家酒店',
-						hdjdydm:'320706008206GB00125F00060011',
-						ghyt:'城镇住宅用地/其他',
-						jzmj:110.55
-					},
-					yideng:[{
-						grqch:'谭远疆',
-						zjlb:'居民身份证',
-						zjhm:'513021198907262174'
-					}],
-					jiangdeng:[],
-					bussinfo:{
-						gyqk:''
-					},
-					ywxh:this.ywxh,
-				}
+				let postData={house:this.house,yideng:this.yideng,bussinfo:this.bussinfo,ywxh:this.ywxh}
 				await this.$http.post('/v1/business/save/step2',postData).then(async res=>{
 					await this.$confirm('保存成功!',[{
 						text:'知道了',
@@ -106,6 +85,8 @@ export default {
 						}
 					}])
 				})
+			}else{
+				await this.$bit.scrollToErr();
 			}
 		}
 	}

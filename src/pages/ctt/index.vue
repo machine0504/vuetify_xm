@@ -2,13 +2,13 @@
   <v-layout>
 <!--    统一bar -->
       <v-app-bar v-show="showBar"  class="white" app>
-          <v-toolbar-items>
+          <v-toolbar-items v-show="barTitle != '云TT'">
               <v-btn text @click="goBack" >返回</v-btn>
           </v-toolbar-items>
 
-          <v-toolbar-title class="headline text-uppercase">{{barTitle}}</v-toolbar-title>
+          <v-toolbar-title v-show="barTitle != '云TT'" class="headline text-uppercase">{{barTitle}}</v-toolbar-title>
           <v-spacer></v-spacer>
-          <v-toolbar-items>
+          <v-toolbar-items v-show="barTitle != '云TT'">
               <v-btn text @click="goHome" >关闭</v-btn>
           </v-toolbar-items>
       </v-app-bar>
@@ -28,9 +28,14 @@
             },
             barTitle(){
                 return this.$store.state.CTTBar.title
-            }
+            },
+			
         },
+		created() {
+			// console.log(this.$router)
+		},
         methods:{
+			
             goBack(){
                 this.$router.go(-1)
             },
