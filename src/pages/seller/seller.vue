@@ -239,6 +239,22 @@ export default {
 		}
 		await this.$loading.hide();
 	},
+	async beforeRouteLeave(to,from,next){
+		await this.$confirm('退出此次申请?',[
+			{
+				text:'退出',
+				onPress:async ()=>{
+					next()
+				}
+			},
+			{
+				text:'继续申请',
+				onPress:async ()=>{
+					next(false)
+				}
+			}
+		])
+	},
 	methods: {
 		//获取个人信息
 		async getGrInfoFn() {
@@ -359,13 +375,7 @@ export default {
 					await this.$loading.hide();
 				}).catch(err=>{});
 			} else {
-				setTimeout(() => {
-					let el = document.querySelector('.bit-input-com.error--text');
-					let h = window.screen.availHeight;
-					let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
-					let scrollTop2 = el.parentElement.parentElement.offsetTop;
-					window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
-				}, 0);
+				await this.$bit.scrollToErr();
 			}
 		},
 		//获取上传资料

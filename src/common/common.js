@@ -135,11 +135,28 @@ const listStatus = (list) =>{
 	return returnData
 }
 
+//页面 定位 报错输入框
+const scrollToErr = () =>{
+	document.activeElement.blur();
+	setTimeout(() => {
+		let el = document.querySelector('.bit-input-com.error--text');
+		let h = window.screen.availHeight;
+		let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
+		let scrollTop2 = el.parentElement.parentElement.offsetTop;
+		window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
+	}, 0);
+}
+
+
+
+
+
 export default {
 	session,
 	storage,
 	uuid,
 	router,
 	subStr,
-	listStatus
+	listStatus,
+	scrollToErr
 }

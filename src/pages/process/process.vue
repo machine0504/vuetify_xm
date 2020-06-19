@@ -9,9 +9,9 @@
 						<v-card-text class="py-2 px-0 pb-0" elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="业务名称" value="存量房买卖转移登记（含抵押）"></bit-input>
+									<bit-input disabled auto-grow label="业务名称" :value="ywmc"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" value="20200617000012"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input></v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -100,6 +100,8 @@ export default {
 		return {
 			isLoad:true,
 			paramData:null,
+			ywbh:'',
+			ywmc:'',
 			processData:[],
 			indexBz:0
 		};
@@ -117,6 +119,8 @@ export default {
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
 				this.processData = res.ywlc;
+				this.ywbh = res.jbxx.ywbh;
+				this.ywmc = res.jbxx.llywmc;
 				this.isLoad = false;
 			})
 		},

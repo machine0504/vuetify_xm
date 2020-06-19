@@ -1,6 +1,7 @@
 <template>
 	<v-container>
 		<v-row no-gutters>
+			<div @touchmove.prevent>
 			<v-overlay :value="overlay">
 				<v-card dense>
 					<v-img src="@/assets/overlayImg.jpg" class width="340">
@@ -23,7 +24,7 @@
 					</v-img>
 				</v-card>
 			</v-overlay>
-
+			</div>
 			<v-col cols="12">
 				<v-form>
 					<v-row cols="12" class="pa-6 headerImg">
@@ -141,7 +142,7 @@ export default {
 	},
 	data() {
 		return {
-			overlay: true,
+			overlay: false,
 			roleArrray: [
 				{
 					role: 1,
@@ -156,6 +157,27 @@ export default {
 				{
 					name: '云TT',
 					show: true
+				},
+				{
+					name: '我要卖房',
+					show: true,
+					fn: () => {
+						this.$bit.router.push('/my-houses');
+					}
+				},
+				{
+					name: '我要买房',
+					show: true,
+					fn: () => {
+						this.$bit.router.push('/buyer');
+					}
+				},
+				{
+					name: '我的交易',
+					show: true,
+					fn: () => {
+						this.$bit.router.push('/list');
+					}
 				},
 				{
 					name: '卖方1',
@@ -199,27 +221,6 @@ export default {
 							},
 							'买方2：静静'
 						);
-					}
-				},
-				{
-					name: '我要卖房',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/my-houses');
-					}
-				},
-				{
-					name: '我要买房',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/buyer');
-					}
-				},
-				{
-					name: '我的交易',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/list');
 					}
 				},
 				{
