@@ -1,5 +1,6 @@
 <template>
   <v-container fluid>
+  <v-container>
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col cols="12" sm="6">
@@ -51,6 +52,7 @@
         <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
       </v-btn>
     </v-row>
+  </v-container>
   </v-container>
 </template>
 <script>
