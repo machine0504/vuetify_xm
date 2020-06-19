@@ -13,7 +13,7 @@
 			<v-row>
 				<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="index">
 					<v-card>
-						<v-card-title class="pa-2">房屋{{ index + 1 }}</v-card-title>
+						<v-card-title class="pa-2">房屋</v-card-title>
 						<v-card-text class="pa-2">
 							<bit-input disabled auto-grow label="房屋坐落" :value="house.h[0].zl"></bit-input>
 							<bit-input disabled auto-grow label="权利人" :value="returnQlrFn(house.qlr)"></bit-input>
@@ -36,13 +36,15 @@ export default {
 			housesData: []
 		};
 	},
-	mounted() {
-		this.getHouseInfoFn();
+	async mounted() {
+		await this.$loading.show();
+		await this.getHouseInfoFn();
+		await this.$loading.hide();
 	},
 	methods: {
 		//获取房屋信息
 		async getHouseInfoFn() {
-			this.$http.post('/v1/business/searchHouse',{}).then(async res=>{
+			await this.$api.searchHouse({}).then(async res=>{
 				this.housesData = res.fwxx;
 				this.isLoad = false;
 				await this.$loading.hide();

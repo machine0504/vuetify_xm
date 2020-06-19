@@ -1,5 +1,8 @@
 <template>
 	<v-container>
+		<v-row cols="12" class="pa-6 headerImg">
+			<v-col><h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3></v-col>
+		</v-row>
 		<v-row>
 			<v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
 				<router-link :to="item.path">
@@ -54,9 +57,14 @@
 						show: true,
 						path: "/ctt/ht/preview"
 					},
+                    {
+                        name: '网签自行交易合同',
+                        show: true,
+                        path: "/ctt/ht/clfzxjy"
+                    },
 					{
 						name: '楼盘表',
-						show: true,
+						show: false,
 						path: "/ctt/public/lpb"
 					}
 				],
@@ -82,5 +90,10 @@
 </script>
 
 <style scoped>
-
+.headerImg {
+	background-image: url(../../assets/home_header_bg.jpg);
+	background-repeat: no-repeat; /*   背景略平铺1_1 */
+	background-size: 100% 100%; /*   背景略平铺1_2 */
+	-moz-background-size: 100% 100%; /*   背景略平铺1_3 */
+}
 </style>

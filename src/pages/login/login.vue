@@ -76,8 +76,10 @@
 <script>
 // import {http} from '@/common/http'
 import { loginApi } from "../../apis/login-login";
+import { baseconf } from "../../common/baseurl";
 export default {
   data() {
+
     return {
       snackbar: false,
       snackbarText: "",
@@ -91,6 +93,7 @@ export default {
     };
   },
   methods: {
+	
     testapi() {
       if (this.$refs.form.validate()) {
         loginApi({ account: this.username, password: this.password })
@@ -100,7 +103,15 @@ export default {
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
-            this.$router.replace("/index");
+			//依据本地配置参数，跳转不同首页
+			if (baseconf.sysid == "yth") {
+				this.$router.replace("/index");
+			} else if (baseconf.sysid == "ctt"){
+				this.$router.replace("/ctt");
+			} else {
+				this.$router.replace("/index");
+			}
+            
           })
           .catch(err => {
             this.$message.error(err);

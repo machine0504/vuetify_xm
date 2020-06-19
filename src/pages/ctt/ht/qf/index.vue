@@ -1,101 +1,130 @@
 <template>
-    <div>
-        <v-stepper v-model="e1" vertical>
+    <div id="ht-edit">
+        <v-stepper :value="stepNow" vertical light style="box-shadow: none">
             <template v-for="n in steps.length">
                 <v-stepper-step
                         :key="`${n}-step`"
-                        :complete="e1 > n"
                         :step="n"
-                        :editable="editable"
-                >
+                        @click="stepClick(n)">
                     {{steps[n -1].title}}
                 </v-stepper-step>
 
 
                 <v-stepper-content :key="`${n}-content`" :step="n">
 
-
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <component  :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
-
-                    <v-row justify="center">
-
-                        <v-btn color="primary" @click="previousStep(n)" class="mt-6" v-if="e1 !== 1">
-                            上一章
-                        </v-btn>
-                        <v-btn color="primary" @click="nextStep(n)" class="mt-6 ml-3" v-if="e1 < steps.length">
-                            下一章
-                        </v-btn>
-                        <v-btn color="primary" @click="saveHt(n)" class="mt-6 ml-3" v-else>
-                            提交
-                        </v-btn>
-                    </v-row>
+                    <component :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
                 </v-stepper-content>
             </template>
-
         </v-stepper>
+        <v-speed-dial
+                v-model="operation"
+                bottom
+                right
+                direction="left"
+                open-on-hover
+                transition="slide-x-reverse-transition"
+        >
+            <template v-slot:activator>
+                <v-btn
+                        v-model="operation"
+                        color="blue darken-2"
+                        dark
+                        fab
+                >
+                    <v-icon v-if="operation">mdi-close</v-icon>
+                    <v-icon v-else>mdi-plus</v-icon>
+                </v-btn>
+            </template>
+            <v-btn
+                    fab
+                    dark
+                    color="green"
+                    @click="saveHt"
+            >
+                提交
+            </v-btn>
+            <v-btn
+                    fab
+                    dark
+                    color="indigo"
+                    v-if="stepNow < steps.length"
+                    @click="nextStep"
+            >
+                下一章
+            </v-btn>
+            <v-btn
+                    fab
+                    dark
+                    v-if="stepNow !== 1"
+                    color="red"
+                    @click="previousStep"
+            >
+                上一章
+            </v-btn>
+        </v-speed-dial>
     </div>
 </template>
 
 <script>
-    import {steps,chapters} from './cfg'
-    import {queryContractDataByYwbh,saveContractData} from '../../../../apis/ctt-ht'
+    import {steps, chapters} from './cfg'
+    import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
 
 
     export default {
         name: "qfht",
-        components:{
+        components: {
             ...chapters()
         },
         data() {
             return {
-                e1: 1,
+                operation: false,
+                stepNow: 1,
                 steps,
-                altLabels: true,
-                editable: true,
                 //业务Json数据
-                ywInfo:{
-                    zrf:[{}],
-                    srf:[{
-                        srfdlr:[{}]
+                ywInfo: {
+                    zrf: [{}],
+                    srf: [{
+                        srfdlr: [{}]
                     }],
-                    jjjg:{},
-                    h:[{}]
+                    jjjg: {},
+                    h: [{}]
                 },
-                htnr:{}
+                htnr: {}
             }
         },
         computed: {},
         watch: {
             steps(val) {
-                if (this.e1 > val.length) {
-                    this.e1 = val.length
+                if (this.stepNow > val.length) {
+                    this.stepNow = val.length
                 }
             },
         },
-
         methods: {
-            previousStep(n){
-                if (n === 1) {
-                    this.e1 = 1
-                } else {
-                    this.e1 = n - 1
+            previousStep() {
+                if (this.stepNow > 1) {
+                    this.stepNow = this.stepNow - 1
                 }
             },
-            nextStep(n) {
-                if (n === this.steps.length) {
-                    this.e1 = 1
-                } else {
-                    this.e1 = n + 1
+            nextStep() {
+                if (this.stepNow < this.steps.length) {
+                    this.stepNow = this.stepNow + 1
                 }
             },
-            saveHt(){
+            stepClick(val) {
+                if (val === this.stepNow) {
+                    this.stepNow = 0
+                } else {
+                    this.stepNow = val
+                }
+            },
+            saveHt() {
                 let data = {...this.ywInfo}
                 data.htnr = this.htnr
                 //发送请求
-                saveContractData(data).then((res) =>{
-                    //todo 保存成功后操作
-                    this.$message.success(res)
+                saveContractData(data).then(() => {
+                    this.$message.success('保存成功！')
                 })
             }
         },
@@ -105,9 +134,9 @@
                 "ywbh": 2020020300002,
                 "ywmcxh": 3101
             }
-           queryContractDataByYwbh(data).then(( res)=>{
-               this.ywInfo = res
-               this.htnr = this.ywInfo.htnr
+            queryContractDataByYwbh(data).then((res) => {
+                this.ywInfo = res
+                this.htnr = this.ywInfo.htnr
             })
         }
     }
@@ -124,10 +153,20 @@
         margin-bottom: 20px;
         margin-top: 15px;
     }
-    .ht-step input{
+
+    .ht-step input {
         text-align: center;
     }
-    .ht-step label{
+
+    .ht-step label {
         text-indent: 0;
+    }
+
+    #ht-edit .v-speed-dial {
+        position: absolute;
+    }
+
+    #ht-edit .v-btn--floating {
+        position: relative;
     }
 </style>
