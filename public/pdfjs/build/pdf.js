@@ -24606,7 +24606,7 @@ function () {
     this._isStreamingSupported = !source.disableStream;
     this._isRangeSupported = !source.disableRange;
     this._headers = new Headers();
-
+    this._headers.append('AITTUSERTOKEN',window.localStorage.getItem('isToken'));
     for (var property in this._stream.httpHeaders) {
       var value = this._stream.httpHeaders[property];
 

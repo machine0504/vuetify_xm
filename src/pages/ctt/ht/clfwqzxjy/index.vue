@@ -53,7 +53,7 @@
         created() {
             //todo 获取请求数据
             let data = {
-                "ywbh": 2020022600002,
+                "ywbh": 2020061800015,
                 "ywmcxh": 3101
             }
             queryContractDataByYwbh(data).then((res) => {
