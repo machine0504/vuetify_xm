@@ -69,10 +69,9 @@
 <script>
     import {steps, chapters} from './cfg'
     import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
-x
 
     export default {
-        name: "fht",
+        name: "xfht",
         components: {
             ...chapters()
         },
