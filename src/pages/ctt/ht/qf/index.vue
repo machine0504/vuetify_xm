@@ -39,7 +39,9 @@
             <v-btn
                     fab
                     dark
-                    color="green"            >
+                    color="green"
+                    @click="saveHt"
+            >
                 提交
             </v-btn>
             <v-btn
@@ -47,6 +49,7 @@
                     dark
                     color="indigo"
                     v-if="stepNow < steps.length"
+                    @click="nextStep"
             >
                 下一章
             </v-btn>
@@ -55,6 +58,7 @@
                     dark
                     v-if="stepNow !== 1"
                     color="red"
+                    @click="previousStep"
             >
                 上一章
             </v-btn>
@@ -98,18 +102,14 @@
             },
         },
         methods: {
-            previousStep(n) {
-                if (n === 1) {
-                    this.stepNow = 1
-                } else {
-                    this.stepNow = n - 1
+            previousStep() {
+                if (this.stepNow > 1) {
+                    this.stepNow = this.stepNow - 1
                 }
             },
-            nextStep(n) {
-                if (n === this.steps.length) {
-                    this.stepNow = 1
-                } else {
-                    this.stepNow = n + 1
+            nextStep() {
+                if (this.stepNow < this.steps.length) {
+                    this.stepNow = this.stepNow + 1
                 }
             },
             stepClick(val) {
@@ -123,9 +123,8 @@
                 let data = {...this.ywInfo}
                 data.htnr = this.htnr
                 //发送请求
-                saveContractData(data).then((res) => {
-                    //todo 保存成功后操作
-                    this.$message.success(res)
+                saveContractData(data).then(() => {
+                    this.$message.success('保存成功！')
                 })
             }
         },
