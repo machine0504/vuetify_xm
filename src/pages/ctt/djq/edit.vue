@@ -151,10 +151,9 @@
         created() {
             if(this.$route.query.djqmc){
                 this.isCreate = false
-                let itemName = '_djq-' + this.$route.query.djqmc
-                this.djq = window[itemName]
+                this.djq = window['_tmp_djq']
                 console.log('djq',this.djq)
-                window[itemName] = undefined
+
             }
             // 通过接口获取
             const postData = {

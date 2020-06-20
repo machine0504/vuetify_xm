@@ -150,17 +150,12 @@
         created() {
             if(this.$route.query.djzqmc){
                 this.isCreate = false
-                let itemName = '_djzq-' + this.$route.query.djzqmc
-                console.log('itemName',itemName)
-                this.djzq = window[itemName]
+                this.djzq = window['_tmp_djzq']
                 console.log('djzq',this.djzq)
-                window[itemName] = undefined
             }
             //获取地籍区信息
-            let itemName = '_djzq_djq'
-            this.djq = window[itemName]
+            this.djq = window['_tmp_djq']
             console.log('djq',this.djq)
-            window[itemName] = undefined
 
 
             // // 通过接口获取

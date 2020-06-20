@@ -105,9 +105,7 @@
         }),
         created() {
             if(this.$route.query.djqmc){
-                let itemName = '_djq-' + this.$route.query.djqmc
-                this.djq = window[itemName]
-                window[itemName] = undefined
+                this.djq = window['_tmp_djq']
             }
             this.queryByPage()
         },
@@ -160,15 +158,13 @@
              * 修改
              */
             goDetail(item){
-                window['_djzq-'+item.djzqmc] = item
-                window['_djzq_djq'] = this.djq
+                window['_tmp_djzq'] = item
                 this.$router.push("/ctt/djq/zq-detail?djzqmc=" + item.djzqmc);
             },
             /**
              * 创建
              */
             goCreate(){
-                window['_djzq_djq'] = this.djq
                 this.$router.push("/ctt/djq/zq-create");
             },
         }

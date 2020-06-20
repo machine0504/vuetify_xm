@@ -163,7 +163,7 @@
              */
             goDetail(item){
                 console.log(item)
-                window['_djq-'+item.djqmc] = item
+                window['_tmp_djq'] = item
                 this.$router.push("/ctt/djq/detail?djqmc=" + item.djqmc);
             },
             /**
@@ -176,7 +176,7 @@
              * 查看子区
              */
             goDjqzqList(item){
-                window['_djq-'+item.djqmc] = item
+                window['_tmp_djq'] = item
                 this.$router.push("/ctt/djq/zq-list?djqmc=" + item.djqmc);
             },
         }
