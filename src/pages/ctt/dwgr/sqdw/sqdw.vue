@@ -12,7 +12,7 @@
                 <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems"
                               item-key="dwxh" no-data-text="未查询到任何数据" :show-select="showSelect"
                               :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
-                              @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+                              @update:items-per-page="changeItemPerPage" @update:page="changePageNum" disable-sort
                 >
                     <template v-slot:item.actions="{ item }">
                         <v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
