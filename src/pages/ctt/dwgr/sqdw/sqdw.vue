@@ -5,6 +5,7 @@
                 <v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
                 </v-text-field>
                 <v-btn class="mr-4 blue darken-3" dark @click="queryByDwqch">查询</v-btn>
+                <v-btn class="mr-4 blue darken-3" dark @click="resetTable">重置</v-btn>
             </v-col>
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
