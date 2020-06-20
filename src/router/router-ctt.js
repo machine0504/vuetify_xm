@@ -45,13 +45,13 @@ export default [
 				path: 'sqdw/xj',
 				name: 'ctt-sqdwxj',
 				component: () => import('../pages/ctt/dwgr/sqdw/xj'),
-				meta:{ title: '申请单位新建',cttBar: true}
+				meta:{ title: '单位新建',cttBar: true}
 			},
 			{
 				path: 'sqgr/xj',
 				name: 'ctt-sqgrxj',
 				component: () => import('../pages/ctt/dwgr/sqgr/xj'),
-				meta:{ title: '申请个人新建',cttBar: true}
+				meta:{ title: '个人新建',cttBar: true}
 			},
 			{
 				path: 'zhxj/xj',
@@ -87,31 +87,31 @@ export default [
 				path: 'sqdw',
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/sqdw'),
-				meta:{ title: '申请单位',cttBar: true}
+				meta:{ title: '单位',cttBar: true}
 			},
 			{
 				path: 'sqdw/detail',
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
-				meta:{ title: '申请单位详情',cttBar: true}
+				meta:{ title: '单位详情',cttBar: true}
 			},
 			{
 				path: 'sqdw/split',
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/split'),
-				meta:{ title: '申请单位拆分',cttBar: true}
+				meta:{ title: '单位拆分',cttBar: true}
 			},
 			{
 				path: 'sqgr',
 				name: 'ctt-sqgr',
 				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),
-				meta:{ title: '申请个人',cttBar: true}
+				meta:{ title: '个人',cttBar: true}
 			},
 			{
 				path: 'sqgr/detail',
 				name: '',
 				component: () => import('../pages/ctt/dwgr/sqgr/detail'),
-				meta:{ title: '申请个人详情',cttBar: true}
+				meta:{ title: '个人详情',cttBar: true}
 			},
 			{
 				path: 'hulist',
