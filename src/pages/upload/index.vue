@@ -2,8 +2,8 @@
   <v-container>
     <!-- <myUpload :ywbh="ywbh" :imgdata="imgdata1" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
     <myUpload :ywbh="ywbh" :imgdata="imgdata2" :wjxh="wjxh" :wjmc="wjmc"></myUpload> -->
-    <agreeMent :terms="terms"></agreeMent>
-    <!-- <Code :terms="terms"></Code> -->
+    <agreeMent :terms="terms" @close="close"></agreeMent>
+    <!-- <Code :terms="terms" @close="close"></Code> -->
   </v-container>
 </template>
 <script>
@@ -32,6 +32,11 @@ export default {
     //   this.imgdata1 = res.seller[0].uploadList;
     //   this.imgdata2 = res.seller[1].uploadList;
     // });
-  }
+  },
+  methods: {
+    close(){
+      this.terms=false
+    }
+  },
 };
 </script>

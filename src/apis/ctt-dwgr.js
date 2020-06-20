@@ -1,14 +1,7 @@
 // CTT的单位、个人相关模块JS
 import Vue from 'vue'
 import http from '../common/http'
-
-const $APPCONSTANT = {
-	OPER_SUCCESS: "操作成功",
-	OPER_ERROR: "操作失败",
-	ERR_NOT_NULL: "必填信息不能为空",
-}
-
-Vue.prototype.$CT = $APPCONSTANT;
+import cttbase from './ctt-base.js'
 
 //申请单位新建
 export const sqdw_add = (data) => http.post('/businesszy/dw/save', {
@@ -63,12 +56,23 @@ export const sqgr_cancel = (data) => http.post('/businesszy/gr/cancel', {
 	}]
 });
 
-//申请单位列表查询
-export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {
-	"query": { ...data,
-		"issfyx": "1"
+//申请单位列表查询-创建者
+export const zy_querybycjr = (zy, pageNo = '1',pageSize='10',data = {}) => http.post('/businesszy/' + zy + '/querybycjr', {
+    pageno : pageNo,
+    pagesize: pageSize,
+	query: { ...data,
+		issfyx: "1"
 	}
 });
+//申请单位列表查询
+export const zy_querybypage = (zy, pageNo = '1',pageSize='10',data = {}) => http.post('/businesszy/' + zy + '/query', {
+    pageno : pageNo,
+    pagesize: pageSize,
+	query: { ...data,
+		issfyx: "1"
+	}
+});
+
 //申请单位详细查询
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	"query": { ...data

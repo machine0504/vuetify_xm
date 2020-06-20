@@ -13,3 +13,12 @@ export const getZh1ByTj = (data) => http.post('/businesszy/zh1/query',data)
 
 //幢注销
 export const zh1Cancel = (data) => http.post('/businesszy/zh1/cancel',data)
+
+//幢拆分
+export const zh1Split = (oldZh, newList) => http.post('/businesszy/zh1/split',{
+	ywxh: "1324",
+	"oldzh1": [{
+		...oldZh
+	}],
+	"zh1": newList
+})

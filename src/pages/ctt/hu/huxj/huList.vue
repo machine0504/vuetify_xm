@@ -1,6 +1,6 @@
 <template>
 	<v-container>
-		<v-row>
+		<v-row class="mb-12">
 			<v-col cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="hxh" label="输入户序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
@@ -13,6 +13,9 @@
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
 							详情
+						</v-btn>
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
+							拆分
 						</v-btn>
 					</template>
 				</v-data-table>
@@ -31,6 +34,7 @@
 
 <script>
 	import {
+		zy_query,
 		zy_querybycjr
 	} from '../../../../apis/ctt-hu.js'
 	export default {
@@ -42,88 +46,17 @@
 			page: 1,
 			pageCount: 0,
 			itemsPerPage: 5,
-			// headers: [{
-			// 		text: '个人序号',
-			// 		value: 'grxh',
-			// 		align: 'center',
-			// 		filterable: false
-			// 	},
-			// 	{
-			// 		text: '姓名',
-			// 		value: 'grqch',
-			// 		align: 'center',
-
-			// 	},
-			// 	{
-			// 		text: '证件类别',
-			// 		value: 'zjlb',
-			// 		align: 'center',
-			// 		filterable: false
-			// 	},
-			// 	{
-			// 		text: '证件号码',
-			// 		value: 'zjhm',
-			// 		align: 'center',
-			// 		filterable: false
-			// 	},
-			// 	{
-			// 		text: '操作',
-			// 		value: 'actions',
-			// 		align: 'center',
-			// 	},
-			// ],
 			headers: [
-				// {
-				//     text: '序号',
-				//     align: 'start',
-				//     sortable: false,
-				//     value: 'xh',
-				// },
 				{
 					text: '户序号',
 					value: 'hxh',
 					align: 'center',
 				},
-				// {
-				// 	text: '幢序号',
-				// 	value: 'zxh',
-				// 	align: 'center',
-				// },
 				{
 					text: '期现房',
 					value: 'qxfmc',
 					align: 'center',
 				},
-				// {
-				// 	text: '户登记单元代码',
-				// 	value: 'hdjdydm',
-				// 	align: 'center',
-				// },
-				// {
-				// 	text: '户编码',
-				// 	value: 'fbm',
-				// 	align: 'center',
-				// },
-				// {
-				// 	text: '户号',
-				// 	value: 'hh',
-				// 	align: 'center',
-				// },
-				// {
-				// 	text: '起始层',
-				// 	value: 'qsc',
-				// 	align: 'center',
-				// },
-				// {
-				// 	text: '单元',
-				// 	value: 'dy',
-				// 	align: 'center',
-				// },
-				// {
-				// 	text: '室号/部位',
-				// 	value: 'fh',
-				// 	align: 'center',
-				// },
 				{
 					text: '坐落',
 					value: 'zl',
@@ -169,8 +102,10 @@
 		},
 		methods: {
 			query() {
-				zy_querybycjr("h", {
-					hxh: this.hxh
+				zy_query("h", {
+					"query": {
+							hxh: this.hxh
+					    }
 				}).then(resp => {
 					this.items = resp;
 				}).catch((err) => {
@@ -178,19 +113,21 @@
 				});
 			},
 			goDetail: function(obj) {
-				console.log("goDetail", obj)
-				const postDat = {
-					ywbh: obj.ywbh,
-					hxh: obj.hxh
-				};
-				this.$router.push({ name: 'ctt-hudetail', params: postDat});
-			}
+				this.$store.commit('CTTYw/hu/clearTarget')
+				this.$store.commit('CTTYw/hu/setTarget',obj)
+				this.$router.push('/ctt/hudetail')
+			},
+			/**
+			 * 拆分
+			 */
+			goChaifen(item) {
+				this.$store.commit('CTTYw/hu/clearTarget')
+				this.$store.commit('CTTYw/hu/setTarget',item)
+				this.$router.push('/ctt/hu/split')
+			},
 		}
 	}
 </script>
 
 <style>
-	.fab2 {
-			bottom: calc(72px + 72px) !important;
-		}
 </style>

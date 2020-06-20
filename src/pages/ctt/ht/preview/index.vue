@@ -39,7 +39,8 @@
             let id = 1004
             if(window.localStorage.getItem('isToken')) {
                 let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-                let pdfUrl = baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
+                let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
+                console.log(pdfUrl)
                 this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl)
             }else{
                 this.$message.error('请先登录！！')

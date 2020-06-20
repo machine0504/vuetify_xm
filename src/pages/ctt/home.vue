@@ -66,6 +66,11 @@
 						name: '楼盘表',
 						show: false,
 						path: "/ctt/public/lpb"
+					},
+					{
+						name: 'XX业务',
+						show: true,
+						path: "/ctt/yw/clfwqba"
 					}
 				],
 				cardColors: [

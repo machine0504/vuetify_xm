@@ -10,7 +10,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
-							 :items="selectList.dwlb" clearable outlined dense></v-select>
+							 :items="$selectList.dwlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="单位全称" v-model="dw.dwqch" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50"

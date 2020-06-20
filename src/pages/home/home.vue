@@ -159,28 +159,35 @@ export default {
 					show: true
 				},
 				{
-					name: '我要卖房',
+					name: '期房买卖',
 					show: true,
 					fn: () => {
 						this.$bit.router.push('/my-houses');
 					}
 				},
 				{
-					name: '我要买房',
+					name: '期房买卖(含抵押)',
 					show: true,
 					fn: () => {
 						this.$bit.router.push('/buyer');
 					}
 				},
 				{
-					name: '我的交易',
+					name: '商品现房买卖',
 					show: true,
 					fn: () => {
 						this.$bit.router.push('/list');
 					}
 				},
 				{
-					name: '卖方1',
+					name: '商品现房买卖(含抵押)',
+					show: true,
+					fn: () => {
+						this.$bit.router.push('/list');
+					}
+				},
+				{
+					name: '存量房买卖',
 					show: true,
 					fn: () => {
 						this.signFn(
@@ -193,12 +200,12 @@ export default {
 					}
 				},
 				{
-					name: '卖方2',
+					name: '存量房买卖(含抵押)',
 					show: true,
 					fn: () => {}
 				},
 				{
-					name: '买方1',
+					name: '在建工程抵押',
 					show: true,
 					fn: () => {
 						this.signFn(
@@ -211,7 +218,20 @@ export default {
 					}
 				},
 				{
-					name: '买方2',
+					name: '商品现房抵押',
+					show: true,
+					fn: () => {
+						this.signFn(
+							{
+								account: '33880605025',
+								password: '123456'
+							},
+							'买方2：静静'
+						);
+					}
+				},
+				{
+					name: '二手房纯抵押',
 					show: true,
 					fn: () => {
 						this.signFn(

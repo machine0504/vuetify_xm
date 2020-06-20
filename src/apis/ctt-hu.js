@@ -20,6 +20,15 @@ export const zy_change = (zy, data) => http.post('/businesszy/' + zy + '/save', 
 //户注销
 export const zy_cancel = (zy, data) => http.post('/businesszy/' + zy + '/cancel', data);
 
+//户拆分
+export const zy_split = (zy, old, newList) => http.post('/businesszy/' + zy + '/split', {
+	ywxh: "1334",
+	"oldh": [{
+		...old
+	}],
+	"h": newList
+});
+
 //户模块用到的，所有数据字典的数据源：
 export const selectList = {
 	jzjg: [{

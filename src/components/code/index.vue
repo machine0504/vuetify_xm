@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="terms" max-width="400">
+  <v-dialog v-model="terms" max-width="400" @click:outside="close">
     <v-card class="mx-auto" max-width="400" elevation="12">
       <v-img
         class="white--text align-end"
@@ -14,7 +14,7 @@
         <v-btn color="indigo" class="ma-2 white--text" outlined>
           <v-icon right dark>mdi-share-variant</v-icon>分享
         </v-btn>
-        <v-btn color="primary" class="ma-2 white--text" outlined @click.stop="terms=false">
+        <v-btn color="primary" class="ma-2 white--text" outlined @click="close">
           <v-icon right dark>mdi-reply-outline</v-icon>取消
         </v-btn>
       </v-card-actions>
@@ -32,6 +32,12 @@ export default {
       type:String,
       default:require('../../assets/code.jpg')
     }
-  }
+  },
+  methods: {
+    close(){
+      //this.terms=false
+      this.$emit('close')
+    }
+  },
 };
 </script>

@@ -72,17 +72,23 @@
                 </v-col>
                 <v-col cols="12" sm="6" style="display:flex">
                   <v-text-field v-model="dwmc" label="绑定单位" disabled dense prepend-icon="mdi-bank"></v-text-field>
-                  <v-btn depressed color="#673AB7" dark ripple @click="nobind">解除绑定</v-btn>
+                  <v-btn depressed color="#673AB7" dark ripple @click="nobind" v-if="isbind">解除绑定</v-btn>
+                  <v-btn depressed color="#673AB7" dark ripple @click="addunit" v-else>添加单位</v-btn>
                 </v-col>
+              </v-row>
+              <v-row justify="center" v-if="isbind">
+                 <v-btn depressed color="#2196F3" dark ripple width="40%" large @click="visit">邀请成员</v-btn>
               </v-row>
             </v-container>
           </v-form>
         </v-card>
       </v-col>
     </v-row>
+    <Code :terms="terms" @close="close"></Code>
   </v-container>
 </template>
 <script>
+import Code from '../../../components/code/index'
 export default {
   data() {
     return {
@@ -93,8 +99,13 @@ export default {
       lxdh: "",
       zjlb: "",
       zjhm: "",
-      dwmc: ""
+      dwmc: "",
+      isbind:true,
+      terms:false,
     };
+  },
+  components:{
+    Code
   },
   methods: {
     nobind() {
@@ -106,10 +117,20 @@ export default {
         .catch(err => {
           console.log(err);
         });
+    },
+    addunit(){
+      this.$router.replace('/unitregister')
+    },
+    visit(){
+      this.terms=true
+    },
+    close(){
+      this.terms=false
     }
   },
   created() {
     this.$http.get("/v1/user/getSession").then(res => {
+      console.log(res)
       this.dlzh = res.userinfo.dlzh;
       this.grlb = res.userinfo.grlb;
       this.grqch = res.userinfo.grqch;
@@ -119,6 +140,9 @@ export default {
       this.zjhm = res.userinfo.zjhm;
       if (res.dwinfo) {
         this.dwmc = res.dwinfo.dwqch;
+      }else{
+        this.dwmc = "暂无绑定";
+        this.isbind=false
       }
     });
   }
