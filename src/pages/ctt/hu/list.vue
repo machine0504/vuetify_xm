@@ -49,7 +49,7 @@
 	import {
 		zy_query,
 		zy_querybycjr
-	} from '../../../../apis/ctt-hu.js'
+	} from '../../../apis/ctt-hu.js'
 	export default {
 		data: () => ({
 			// merge: false,
@@ -130,7 +130,7 @@
 			goDetail: function(obj) {
 				this.$store.commit('CTTYw/hu/clearTarget')
 				this.$store.commit('CTTYw/hu/setTarget',obj)
-				this.$router.push('/ctt/hudetail')
+				this.$router.push('/ctt/hu/detail')
 			},
 			/**
 			 * 拆分

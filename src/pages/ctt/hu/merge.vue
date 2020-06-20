@@ -264,7 +264,7 @@
 		int3Rules,
 		intRules,
 		floorRules
-	} from '../../../../common/validate-rules';
+	} from '../../../common/validate-rules';
 	
 	import {
 		zy_add,
@@ -275,7 +275,7 @@
 		zy_split,
 		zy_merge,
 		selectList
-	} from '../../../../apis/ctt-hu.js';
+	} from '../../../apis/ctt-hu.js';
 	
 	export default {
 

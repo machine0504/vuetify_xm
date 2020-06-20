@@ -269,7 +269,7 @@
 		int3Rules,
 		intRules,
 		floorRules
-	} from '../../../../common/validate-rules';
+	} from '../../../common/validate-rules';
 	
 	import {
 		zy_add,
@@ -279,7 +279,7 @@
 		zy_querybycjr,
 		zy_split,
 		selectList
-	} from '../../../../apis/ctt-hu.js';
+	} from '../../../apis/ctt-hu.js';
 	
 	export default {
 
@@ -334,8 +334,6 @@
 			
 			//默认将原户信息复制两份到拆分后的户
 			let newHu1 = JSON.parse(JSON.stringify(this.obj));
-			console.log(this.obj)
-			console.log(newHu1)
 			newHu1.ywbh = null;
 			newHu1.hxh = null;
 			newHu1.hdjdydm = null;

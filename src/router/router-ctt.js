@@ -78,9 +78,9 @@ export default [
 				meta:{ title: '幢拆分',cttBar: true}
 			},
 			{
-				path: 'huxj',
-				name: 'ctt-huxj',
-				component: () => import('../pages/ctt/hu/huxj/huxj'),
+				path: 'hu/add',
+				name: 'ctt-hu-add',
+				component: () => import('../pages/ctt/hu/add'),
 				meta:{ title: '户新建',cttBar: true}
 			},
 			{
@@ -114,27 +114,27 @@ export default [
 				meta:{ title: '个人详情',cttBar: true}
 			},
 			{
-				path: 'hulist',
-				name: 'ctt-hulist',
-				component: () => import('../pages/ctt/hu/huxj/huList'),
+				path: 'hu/list',
+				name: 'ctt-hu-list',
+				component: () => import('../pages/ctt/hu//list'),
 				meta:{ title: '户列表',cttBar: true}
 			},
 			{
-				path: 'hudetail',
-				name: 'ctt-hudetail',
-				component: () => import('../pages/ctt/hu/huxj/huDetail'),
+				path: 'hu/detail',
+				name: 'ctt-hu-detail',
+				component: () => import('../pages/ctt/hu/detail'),
 				meta:{ title: '户详情',cttBar: true}
 			},
 			{
 				path: 'hu/split',
-				name: 'ctt-husplit',
-				component: () => import('../pages/ctt/hu/huxj/split'),
+				name: 'ctt-hu-split',
+				component: () => import('../pages/ctt/hu/split'),
 				meta:{ title: '户拆分',cttBar: true}
 			},
 			{
 				path: 'hu/merge',
-				name: 'ctt-humerge',
-				component: () => import('../pages/ctt/hu/huxj/merge'),
+				name: 'ctt-hu-merge',
+				component: () => import('../pages/ctt/hu/merge'),
 				meta:{ title: '户合并',cttBar: true}
 			},
             {
