@@ -5,7 +5,7 @@
         dense
         prepend-icon="mdi-domain"
         dark
-        placeholder="请输入单位名称"
+        placeholder="请输入单位名称*"
         color="#9575cd"
         v-model="name"
         :rules="unitrules"
@@ -16,7 +16,7 @@
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
         dark
-        placeholder="统一社会信用代码"
+        placeholder="统一社会信用代码*"
         color="#9575cd"
         clearable
         v-model="card"
@@ -31,7 +31,6 @@
         dark
         placeholder="请输入联系电话"
         color="#9575cd"
-        :rules="Mobilerules"
         v-model="mobile"
       ></v-text-field>
     </v-col>
@@ -42,7 +41,6 @@
         dark
         placeholder="请输入地址"
         color="#9575cd"
-        :rules="addressrules"
         v-model="address"
       ></v-text-field>
     </v-col>
@@ -54,11 +52,11 @@ export default {
     return {
       unitrules: [v => !!v || "单位名称不能为空"],
       Companyrules: [v => !!v || "社会信用代码不能为空"],
-      Mobilerules: [
-        v => !!v || "手机号不能为空",
-        v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
-      ],
-      addressrules: [v => !!v || "地址不能为空不能为空"],
+      // Mobilerules: [
+      //   v => !!v || "手机号不能为空",
+      //   v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+      // ],
+      // addressrules: [v => !!v || "地址不能为空不能为空"],
       name: "",
       zjlb:"统一社会信用代码",
       card: "",
@@ -69,17 +67,17 @@ export default {
   methods: {
     //查询单位是否已注册过
     testUnitIsExist() {
-      this.$http
-        .post("/organization/isExist", {
-          dwqch: this.name,
-          zjlb: this.zjlb,
-          zjhm: this.card
-        })
-        .then(res => {
-          if (res.data) {
-            this.$message.show("单位已经注册过");
-          }
-        });
+      // this.$http
+      //   .post("/organization/isExist", {
+      //     dwqch: this.name,
+      //     zjlb: this.zjlb,
+      //     zjhm: this.card
+      //   })
+      //   .then(res => {
+      //     if (res.data) {
+      //       this.$message.show("单位已经注册过");
+      //     }
+      //   });
     }
   }
 };
