@@ -41,7 +41,8 @@
 
 <script>
     import {
-        zy_querybycjr
+        zy_querybycjr,
+        zy_querybypage
     } from '../../../../apis/ctt-dwgr.js'
 
     export default {
@@ -94,7 +95,7 @@
                     value: 'actions',
                     align: 'center',
                     sortable: false,
-                }
+                },
             ]
 
         }),
@@ -123,7 +124,7 @@
                 });
             },
             queryByPage() {
-                zy_querybycjr("dw", this.pageNo, this.itemsPerPage).then(resp => {
+                zy_querybypage("dw", this.pageNo, this.itemsPerPage,{dwqch: this.dwqch}).then(resp => {
                     this.tableItems = resp.rows;
                     this.itemsTotal = resp.total;
                 }).catch((err) => {
