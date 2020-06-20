@@ -4,15 +4,16 @@
             <v-col cols="12 pb-0" class="d-flex">
                 <v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
                 </v-text-field>
-                <v-btn class="mr-4 blue darken-3" dark @click="queryByDwqch">查询</v-btn>
+                <v-btn class="mr-4 blue darken-3" dark @click="resetTable">查询</v-btn>
             </v-col>
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
                 <!-- table 显示           -->
                 <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems"
                               item-key="dwxh" no-data-text="未查询到任何数据" :show-select="showSelect"
-                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
-                              @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
+                              :items-per-page.sync="itemsPerPage"
+                              @update:items-per-page="changeItemPerPage" @update:page="changePageNum" disable-sort
                 >
                     <template v-slot:item.actions="{ item }">
                         <v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
@@ -103,6 +104,11 @@
             this.queryByPage()
         },
         methods: {
+            resetTable(){
+                this.pageNo = 1;
+                this.itemsPerPage = 10;
+                this.queryByPage();
+            },
             changeItemPerPage(val) {
                 this.itemsPerPage = val === -1 ? this.itemsTotal : val;
                 this.pageNo = 1

@@ -8,6 +8,8 @@ import loginRouter from './login_router'
 import indexRouter from './index_router'
 import regisRouter from './register_router'
 import userRouter from './user_router'
+import BitApi from '@/apis/api-wxt.js'
+
 Vue.use(Router)
 // const routerList=[];
 // function importAll(r){
@@ -31,6 +33,9 @@ let router = new Router({
   ...userRouter
   ]
 });
+
+const storage = window.localStorage || localStorage;
+
 //路由拦截
 router.beforeEach((to, from, next) => {
     //ctt 路由处理
@@ -48,6 +53,18 @@ router.beforeEach((to, from, next) => {
         next()
         return
     }
+	
+	//获取个人信息放入vuex
+	if(store.getters['userInfo/get'].token!=storage.getItem('isToken')||!store.getters['userInfo/get']){
+		BitApi.getGrInfo().then(res=>{
+			store.commit('userInfo/set',{
+				token:storage.getItem('isToken'),
+				grqch: res.userinfo.grqch,
+				zjhm: res.userinfo.zjhm,
+				lxdh: res.userinfo.lxdh,
+			});
+		})
+	}
 
   if (to.meta.auth) {
     if (Boolean(localStorage['isLogin'])) {

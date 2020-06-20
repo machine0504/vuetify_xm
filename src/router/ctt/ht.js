@@ -1,0 +1,26 @@
+export default [
+    {
+        path: 'ht/xf',
+        name: 'ctt-xfht',
+        component: () => import('@/pages/ctt/ht/xf'),
+        meta:{ title: '商品房买卖合同',cttBar: true}
+    },
+    {
+        path: 'ht/qf',
+        name: 'ctt-qfht',
+        component: () => import('@/pages/ctt/ht/qf'),
+        meta:{ title: '商品房买卖合同(预售)',cttBar: true}
+    },
+    {
+        path: 'ht/preview',
+        name: 'ctt-ht-preview',
+        component: () => import('@/pages/ctt/ht/preview'),
+        meta:{ title: '合同预览',cttBar: true}
+    },
+    {
+        path: 'ht/clfzxjy',
+        name: 'ctt-ht-clfzxjy',
+        component: () => import('@/pages/ctt/ht/clfwqzxjy'),
+        meta:{ title: '存量房买卖合同',cttBar: true}
+    }
+]

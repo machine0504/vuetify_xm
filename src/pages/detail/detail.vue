@@ -219,7 +219,7 @@ export default {
 	data() {
 		return {
 			isLoad: true,
-			grInfo: {},
+			grInfo: this.$store.getters['userInfo/get'],
 			list:null,
 			status: null,
 			ywxh: '',
@@ -237,7 +237,6 @@ export default {
 	async mounted() {
 		await this.$loading.show();
 		if (this.$route.query.ywbh) {
-			await this.getGrInfoFn();
 			this.ywbh = this.$route.query.ywbh;
 			await this.getDetailFn();
 			await this.getZjList();
@@ -245,13 +244,6 @@ export default {
 		await this.$loading.hide();
 	},
 	methods: {
-		//获取个人信息
-		async getGrInfoFn() {
-			await this.$api.getGrInfo().then(res => {
-					this.grInfo.zjhm = res.userinfo.zjhm;
-				}).catch(async err => {});
-		},
-		
 		//获取详情
 		async getDetailFn() {
 			//先获取list信息
