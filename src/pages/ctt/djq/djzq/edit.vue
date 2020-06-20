@@ -4,94 +4,93 @@
             <v-form ref="form" v-model="valid">
                 <v-container>
                     <v-row>
-                        <!-- 行政区划 -->
+                        <!-- 地籍区名称 -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-autocomplete label="行政区划" :disabled="!isEditing" v-model="djq.xzqhxh" :items="items" :loading="isLoading"
-                                            :search-input.sync="search" no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value"
-                                            clearable outlined dense flat cache-items></v-autocomplete>
-                        </v-col>
-
-                        <!--          地籍区登记单元代码              -->
-                        <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区登记单元代码" :disabled="!isEditing" v-model="djq.djqdjdydm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍区名称" disabled v-model="djq.djqmc" hint="必填" persistent-hint
                                           maxlength="28" :counter="28" autofocus="" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区名称              -->
+                        <!--          地籍子区登记单元代码              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区名称" :disabled="!isEditing" v-model="djq.djqmc" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍子区登记单元代码" :disabled="!isEditing" v-model="djzq.djzqdjdydm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                                          maxlength="28" :counter="28" autofocus="" clearable outlined dense></v-text-field>
+                        </v-col>
+
+                        <!--          地籍子区名称              -->
+                        <v-col class="py-0" cols="12" sm="6">
+                            <v-text-field label="地籍子区名称" :disabled="!isEditing" v-model="djzq.djzqmc" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           maxlength="50" :counter="50" autofocus="" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区代码              -->
+                        <!--          地籍子区代码              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区代码" :disabled="!isEditing" v-model="djq.djqdm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍区代码" :disabled="!isEditing" v-model="djzq.jfcdm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           maxlength="50" :counter="50" autofocus="" clearable outlined dense></v-text-field>
                         </v-col>
-                        <!--          街道办/乡镇              -->
+                        <!--          社区（街坊）/村组              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label=" 街道办/乡镇" :disabled="!isEditing" v-model="djq.jdb" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label=" 社区（街坊）/村组" :disabled="!isEditing" v-model="djzq.sq" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           maxlength="50" :counter="50" autofocus="" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区面积              -->
+                        <!--          地籍子区面积              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区面积" :disabled="!isEditing" v-model="djq.djqmj" hint="必填" persistent-hint :rules="validateRules.NOEmpty" type="number"
+                            <v-text-field label="地籍子区面积" :disabled="!isEditing" v-model="djzq.jfcmj" hint="必填" persistent-hint :rules="validateRules.NOEmpty" type="number"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区界限（要素代码）              -->
+                        <!--          地籍子区界限（要素代码）              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区界限（要素代码）" :disabled="!isEditing" v-model="djq.djqjxdm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍子区界限（要素代码）" :disabled="!isEditing" v-model="djzq.jfcjxdm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区界限类型              -->
+                        <!--          地籍子区界限类型              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区界限类型" :disabled="!isEditing" v-model="djq.djqjxlx" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍子区界限类型" :disabled="!isEditing" v-model="djzq.jfcjxlx" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                             :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
 
-                        <!--          地籍区界线性质              -->
+                        <!--          地籍子区界线性质              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区界线性质" :disabled="!isEditing" v-model="djq.djqjxxz" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍子区界线性质" :disabled="!isEditing" v-model="djzq.jfcjxxz" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区界线说明              -->
+                        <!--          地籍子区界线说明              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区界线说明" :disabled="!isEditing" v-model="djq.djqjxsm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍子区界线说明" :disabled="!isEditing" v-model="djzq.jfcjxsm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区图元序号              -->
+                        <!--          地籍子区图元序号              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区图元序号" :disabled="!isEditing" v-model="djq.djqtyxh" hint="必填" persistent-hint :rules="validateRules.NOEmpty" type="number"
+                            <v-text-field label="地籍子区图元序号" :disabled="!isEditing" v-model="djzq.jfctyxh" hint="必填" persistent-hint :rules="validateRules.NOEmpty" type="number"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区图元编码              -->
+                        <!--          地籍子区图元编码              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区图元编码" :disabled="!isEditing" v-model="djq.djqtybm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" type="number"
+                            <v-text-field label="地籍子区图元编码" :disabled="!isEditing" v-model="djzq.jfctybm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" type="number"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
-                        <!--          地籍区文件名称              -->
+                        <!--          地籍子区文件名称              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="地籍区文件名称" :disabled="!isEditing" v-model="djq.djqwjmc" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
+                            <v-text-field label="地籍子区文件名称" :disabled="!isEditing" v-model="djzq.jfcwjmc" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
                         <!--          说明              -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="说明" :disabled="!isEditing" v-model="djq.shm"  persistent-hint
+                            <v-text-field label="说明" :disabled="!isEditing" v-model="djzq.shm"  persistent-hint
                                           :counter="50" clearable outlined dense></v-text-field>
                         </v-col>
 
                         <!-- 按钮区 -->
                         <v-col v-if="!isCreate" class="py-0 d-flex justify-center" cols="12">
-                            <v-btn color="red darken-1 mx-2" :disabled="is_success" dark @click="zhuxiao()">注销
+                            <v-btn color="red darken-1 mx-2" :disabled="is_success" dark @click="cancel()">注销
                             </v-btn>
                             <v-btn  color="blue darken-1 mx-2" :disabled="is_success" dark @click="change()">变更
                             </v-btn>
@@ -145,17 +144,29 @@
             //form表单校验结果
             valid: true,
             //form 输入项
-            djq: {},
-            zxqh: {}
+            djzq: {},
+            djq: {}
         }),
         created() {
-            if(this.$route.query.djqmc){
+            if(this.$route.query.djzqmc){
                 this.isCreate = false
+                let itemName = '_djzq-' + this.$route.query.djzqmc
+                console.log('itemName',itemName)
+                this.djzq = window[itemName]
+                console.log('djzq',this.djzq)
+                window[itemName] = undefined
             }
-            // 通过接口获取
-            const postData = {
-                dwxh: this.$route.query.dwxh
-            };
+            //获取地籍区信息
+            let itemName = '_djzq_djq'
+            this.djq = window[itemName]
+            console.log('djq',this.djq)
+            window[itemName] = undefined
+
+
+            // // 通过接口获取
+            // const postData = {
+            //     dwxh: this.$route.query.dwxh
+            // };
             // zy_query('dw', postData).then(resp => {
             // 	console.log("created")
             // 	this.dw = resp[0];

@@ -59,38 +59,33 @@
             selectedItems: [],
             headers: [
                 {
-                    text: '行政区划序号',
-                    value: 'xzqhxh',
+                    text: '地籍区序号',
+                    value: 'djqxh',
                     align: 'center',
                 },
                 {
-                    text: '业务编号',
-                    value: 'ywbh',
+                    text: '地籍子区登记单元代码',
+                    value: 'djzqdjdydm',
                     align: 'center',
                 },
                 {
-                    text: '登记单元代码',
-                    value: 'djqdjdydm',
+                    text: '地籍子区名称',
+                    value: 'djzqmc',
                     align: 'center',
                 },
                 {
-                    text: '街道办/乡镇',
-                    value: 'jdb',
+                    text: '地籍子区代码',
+                    value: 'jfcdm',
                     align: 'center',
                 },
                 {
-                    text: '地籍区代码',
-                    value: 'djqdm',
+                    text: '地籍子区面积',
+                    value: 'jfcmj',
                     align: 'center',
                 },
                 {
-                    text: '地籍区面积',
-                    value: 'djqmj',
-                    align: 'center',
-                },
-                {
-                    text: '地籍区文件名称',
-                    value: 'djqwjmc',
+                    text: '地籍子区文件名称',
+                    value: 'jfcwjmc',
                     align: 'center',
                 },
                 {
@@ -110,9 +105,9 @@
         }),
         created() {
             if(this.$route.query.djqmc){
-                let itemName = 'djq-' + this.$route.query.djqmc
-                this.djq = window.sessionStorage.getItem(itemName)
-                window.sessionStorage.removeItem(itemName)
+                let itemName = '_djq-' + this.$route.query.djqmc
+                this.djq = window[itemName]
+                window[itemName] = undefined
             }
             this.queryByPage()
         },
@@ -164,14 +159,17 @@
             /**
              * 修改
              */
-            goDetail({djzqmc}){
-                this.$router.push("/ctt/djq/detail?djqmc=" + djzqmc);
+            goDetail(item){
+                window['_djzq-'+item.djzqmc] = item
+                window['_djzq_djq'] = this.djq
+                this.$router.push("/ctt/djq/zq-detail?djzqmc=" + item.djzqmc);
             },
             /**
              * 创建
              */
             goCreate(){
-                this.$router.push("/ctt/djq/detail");
+                window['_djzq_djq'] = this.djq
+                this.$router.push("/ctt/djq/zq-create");
             },
         }
     }
