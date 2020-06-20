@@ -72,16 +72,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="成交金额" v-model="bussinfo.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select
-											label="买受方是否贷款"
-											v-if="ywbh == ''"
-											v-model="bussinfo.sfxydk"
-											@change="sfdkChangeFn"
-											:items="[{ value: '是', text: '是' }, { value: '否', text: '否' }]"
-										></bit-select>
-										<bit-input label="买受方是否贷款" v-if="ywbh != ''" disabled :value="bussinfo.sfxydk"></bit-input>
-									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="bussinfo.sfxydk == '是'">
 										<bit-input label="买受方首付款金额" v-model="bussinfo.ht_dk_sfk" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
@@ -197,7 +187,7 @@ export default {
 	components: {upLoad},
 	data() {
 		return {
-			grInfo: {},
+			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			ywbh: '',
 			c: null,
@@ -205,11 +195,7 @@ export default {
 			zd: null,
 			house: null,
 			yideng: null,
-			bussinfo: {
-				sfxydk: '是',
-				sfxyzjjg: '是',
-				ywxh: '2031'
-			},
+			bussinfo: {},
 			ldgh: {},
 			skfOptions: [],
 			zjjgOptions: [
@@ -233,8 +219,10 @@ export default {
 	async mounted() {
 		await this.$loading.show();
 		console.log(this.$route.query)
-		if (this.$route.query.djywzmzsh) {
-			await this.getGrInfoFn();
+		if (this.$route.query.djywzmzsh&&this.$route.query.ywxh) {
+			this.bussinfo.ywxh = this.$route.query.ywxh;
+			this.bussinfo.sfxydk = +this.$route.query.ywxh==2031?'是':(+this.$route.query.ywxh==2011)?'否':'';
+			this.bussinfo.sfxyzjjg = '是';
 			await this.getHouseDataFn(decodeURIComponent(this.$route.query.djywzmzsh));
 		}
 		await this.$loading.hide();
@@ -256,12 +244,6 @@ export default {
 		])
 	},
 	methods: {
-		//获取个人信息
-		async getGrInfoFn() {
-			this.$api.getGrInfo().then(res => {
-					this.grInfo.zjhm = res.userinfo.zjhm;
-				}).catch(async err => {});
-		},
 		//获取房屋信息
 		async getHouseDataFn(djywzmzsh){
 			await this.$api.searchHouse({djywzmzsh}).then(async res=>{
