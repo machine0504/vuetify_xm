@@ -8,8 +8,7 @@
 						<v-text-field outlined label="户序号" v-model="obj.hxh" disabled dense></v-text-field>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-autocomplete label="幢坐落" v-model="obj.zxh" :items="zh1" :readonly="!isEditing_1" :clearable="isEditing_1"  item-text="zl" item-value="zxh"
-						hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense></v-autocomplete>
+						<v-textarea label="幢坐落" v-model="zzl" disabled  auto-grow outlined :rows="rows" dense></v-textarea>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
 						<v-text-field outlined label="期现房" v-model="qxf" disabled dense></v-text-field>
@@ -129,8 +128,7 @@
 										<v-text-field outlined label="户序号" v-model="huItem.hxh" disabled dense></v-text-field>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-autocomplete label="幢坐落" v-model="huItem.zxh" :items="zh1" item-text="zl" item-value="zxh"
-										hint="必填" persistent-hint :rules="validateRules.NOEmpty" disabled outlined dense></v-autocomplete>
+										<v-textarea label="幢坐落" v-model="zzl" disabled  auto-grow outlined :rows="rows" dense></v-textarea>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
 										<v-text-field outlined label="期现房" v-model="qxf" disabled dense></v-text-field>
@@ -286,6 +284,7 @@
 	export default {
 
 		data: () => ({
+			zzl:'',
 			qxf:'',
 			zh1: [],
 			rows: 1,
@@ -323,6 +322,7 @@
 				for(let i in this.zh1){
 					if (this.obj.zxh == this.zh1[i].zxh){
 						this.qxf = this.zh1[i].qxf==1?'期房':'现房'
+						this.zzl = this.zh1[i].zl;
 					}
 				}
 			}).catch((err) => {

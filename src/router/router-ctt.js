@@ -131,6 +131,12 @@ export default [
 				component: () => import('../pages/ctt/hu/huxj/split'),
 				meta:{ title: '户拆分',cttBar: true}
 			},
+			{
+				path: 'hu/merge',
+				name: 'ctt-humerge',
+				component: () => import('../pages/ctt/hu/huxj/merge'),
+				meta:{ title: '户合并',cttBar: true}
+			},
             {
                 path: 'ht/xf',
                 name: 'ctt-xfht',

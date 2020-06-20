@@ -1,6 +1,7 @@
 // CTT的户相关模块JS
-
+import Vue from 'vue'
 import http from '../common/http'
+import cttbase from './ctt-base.js'
 
 //户列表查询
 export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {"query":{...data,"issfyx":"1"}});
@@ -27,6 +28,15 @@ export const zy_split = (zy, old, newList) => http.post('/businesszy/' + zy + '/
 		...old
 	}],
 	"h": newList
+});
+
+//户合并
+export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + '/merge', {
+	ywxh: "1335",
+	"oldh": oldList,
+	"h": [{
+		...newhu
+	}]
 });
 
 //户模块用到的，所有数据字典的数据源：
