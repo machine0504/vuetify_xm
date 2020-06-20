@@ -70,7 +70,7 @@
             v-model="dlmm"
           ></v-text-field>
         </v-col>
-        <v-col cols="12" sm="6">
+        <!-- <v-col cols="12" sm="6">
           <v-autocomplete
             v-model="model"
             :items="items"
@@ -88,7 +88,7 @@
             flat
             cache-items
           ></v-autocomplete>
-        </v-col>
+        </v-col> -->
       </v-row>
 
       <v-row justify="center" align="center">
@@ -170,41 +170,40 @@ export default {
     };
   },
   watch: {
-    search(val) {
-      val && val !== this.model && this.selectUnit(val);
-    }
+    // search(val) {
+    //   val && val !== this.model && this.selectUnit(val);
+    // }
   },
   methods: {
-    selectUnit(v) {
-      console.log(v);
-      if (this.timer) {
-        clearTimeout(this.timer);
-      }
-      this.timer = setTimeout(() => {
-        this.$http
-          .post("/organization/query", {
-            dwqch: v
-          })
-          .then(res => {
-            console.log(res);
-            this.items = [];
-            for (let i in res) {
-              this.items.push(
-                `${res[i].dwqch}  序号:${res[i].dwxh}  证件号:${res[i].zjhm}`
-              );
-            }
-            this.loading = true;
-          });
-        clearTimeout(this.timer);
-      }, 2000);
-    },
+    // selectUnit(v) {
+    //   console.log(v);
+    //   if (this.timer) {
+    //     clearTimeout(this.timer);
+    //   }
+    //   this.timer = setTimeout(() => {
+    //     this.$http
+    //       .post("/organization/query", {
+    //         dwqch: v
+    //       })
+    //       .then(res => {
+    //         console.log(res);
+    //         this.items = [];
+    //         for (let i in res) {
+    //           this.items.push(
+    //             `${res[i].dwqch}  序号:${res[i].dwxh}  证件号:${res[i].zjhm}`
+    //           );
+    //         }
+    //         this.loading = true;
+    //       });
+    //     clearTimeout(this.timer);
+    //   }, 2000);
+    // },
     goPage() {
-      if (this.model !== null) {
-        this.dwxh = this.model.replace(/\s+/g, "");
-        this.dwxh = this.dwxh.match(/序号:(\S*?)证件/)[1];
-        console.log(this.dwxh);
-      }
-      this.$refs.form.validate();
+      // if (this.model !== null) {
+      //   this.dwxh = this.model.replace(/\s+/g, "");
+      //   this.dwxh = this.dwxh.match(/序号:(\S*?)证件/)[1];
+      //   console.log(this.dwxh);
+      // }
       if (this.$refs.form.validate()) {
         this.$http
           .post("/v1/user/register", {
@@ -214,7 +213,6 @@ export default {
             lxdh: this.lxdh,
             dlzh: this.lxdh,
             dlmm: this.dlmm,
-            dwxh: this.dwxh
           })
           .then(res => {
             this.$router.replace("/index");
