@@ -1,3 +1,5 @@
+import  ht from './ctt/ht'
+import djq from './ctt/djq'
 // ctt路由
 export default [
     {
@@ -5,6 +7,8 @@ export default [
         name: 'ctt',
         component: () => import('../pages/ctt'),
         children:[
+            ...ht,
+            ...djq,
             {
                 path: '/',
                 name: 'ctt-register',
@@ -45,13 +49,13 @@ export default [
 				path: 'sqdw/xj',
 				name: 'ctt-sqdwxj',
 				component: () => import('../pages/ctt/dwgr/sqdw/xj'),
-				meta:{ title: '申请单位新建',cttBar: true}
+				meta:{ title: '单位新建',cttBar: true}
 			},
 			{
 				path: 'sqgr/xj',
 				name: 'ctt-sqgrxj',
 				component: () => import('../pages/ctt/dwgr/sqgr/xj'),
-				meta:{ title: '申请个人新建',cttBar: true}
+				meta:{ title: '个人新建',cttBar: true}
 			},
 			{
 				path: 'zhxj/xj',
@@ -78,83 +82,65 @@ export default [
 				meta:{ title: '幢拆分',cttBar: true}
 			},
 			{
-				path: 'huxj',
-				name: 'ctt-huxj',
-				component: () => import('../pages/ctt/hu/huxj/huxj'),
+				path: 'hu/add',
+				name: 'ctt-hu-add',
+				component: () => import('../pages/ctt/hu/add'),
 				meta:{ title: '户新建',cttBar: true}
 			},
 			{
 				path: 'sqdw',
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/sqdw'),
-				meta:{ title: '申请单位',cttBar: true}
+				meta:{ title: '单位',cttBar: true}
 			},
 			{
 				path: 'sqdw/detail',
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
-				meta:{ title: '申请单位详情',cttBar: true}
+				meta:{ title: '单位详情',cttBar: true}
 			},
 			{
 				path: 'sqdw/split',
 				name: 'ctt-sqdw',
 				component: () => import('../pages/ctt/dwgr/sqdw/split'),
-				meta:{ title: '申请单位拆分',cttBar: true}
+				meta:{ title: '单位拆分',cttBar: true}
 			},
 			{
 				path: 'sqgr',
 				name: 'ctt-sqgr',
 				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),
-				meta:{ title: '申请个人',cttBar: true}
+				meta:{ title: '个人',cttBar: true}
 			},
 			{
 				path: 'sqgr/detail',
 				name: '',
 				component: () => import('../pages/ctt/dwgr/sqgr/detail'),
-				meta:{ title: '申请个人详情',cttBar: true}
+				meta:{ title: '个人详情',cttBar: true}
 			},
 			{
-				path: 'hulist',
-				name: 'ctt-hulist',
-				component: () => import('../pages/ctt/hu/huxj/huList'),
+				path: 'hu/list',
+				name: 'ctt-hu-list',
+				component: () => import('../pages/ctt/hu//list'),
 				meta:{ title: '户列表',cttBar: true}
 			},
 			{
-				path: 'hudetail',
-				name: 'ctt-hudetail',
-				component: () => import('../pages/ctt/hu/huxj/huDetail'),
+				path: 'hu/detail',
+				name: 'ctt-hu-detail',
+				component: () => import('../pages/ctt/hu/detail'),
 				meta:{ title: '户详情',cttBar: true}
 			},
 			{
 				path: 'hu/split',
-				name: 'ctt-husplit',
-				component: () => import('../pages/ctt/hu/huxj/split'),
+				name: 'ctt-hu-split',
+				component: () => import('../pages/ctt/hu/split'),
 				meta:{ title: '户拆分',cttBar: true}
 			},
-            {
-                path: 'ht/xf',
-                name: 'ctt-xfht',
-                component: () => import('../pages/ctt/ht/xf'),
-                meta:{ title: '商品房买卖合同',cttBar: true}
-            },
-            {
-                path: 'ht/qf',
-                name: 'ctt-qfht',
-                component: () => import('../pages/ctt/ht/qf'),
-                meta:{ title: '商品房买卖合同(预售)',cttBar: true}
-            },
-            {
-                path: 'ht/preview',
-                name: 'ctt-ht-preview',
-                component: () => import('../pages/ctt/ht/preview'),
-                meta:{ title: '合同预览',cttBar: true}
-            },
-            {
-                path: 'ht/clfzxjy',
-                name: 'ctt-ht-clfzxjy',
-                component: () => import('../pages/ctt/ht/clfwqzxjy'),
-                meta:{ title: '存量房买卖合同',cttBar: true}
-            },
+			{
+				path: 'hu/merge',
+				name: 'ctt-hu-merge',
+				component: () => import('../pages/ctt/hu/merge'),
+				meta:{ title: '户合并',cttBar: true}
+			},
             {
                 path: 'public/lpb',
                 name: 'ctt-lpb',
@@ -166,7 +152,13 @@ export default [
                 name: 'ctt-clfwqba',
                 component: () => import('../pages/ctt/yw/clfwqba/clfwqba'),
                 meta:{ title: 'XX业务',cttBar: true}
-            }
+            },
+			{
+			    path: 'clfwqba/detail',
+			    name: 'ctt-clfwqba-detail',
+			    component: () => import('../pages/ctt/yw/clfwqba/detail'),
+			    meta:{ title: 'XX详情',cttBar: true}
+			}
         ]
     }
 ]

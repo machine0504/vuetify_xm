@@ -15,39 +15,129 @@
           <v-list-item-icon>
             <v-icon v-text="item.icon" color="info"></v-icon>
           </v-list-item-icon>
-          <v-list-item-content>
+          <v-expansion-panels accordion v-if="i===2" flat>
+            <v-expansion-panel>
+              <v-expansion-panel-header>我的单位</v-expansion-panel-header>
+              <v-expansion-panel-content>
+                <v-list>
+                  <v-list-item-group>
+                    <v-list-item v-for="(item, i) in data" :key="i">
+                      <v-list-item-icon>
+                        <v-icon>mdi-domain</v-icon>
+                      </v-list-item-icon>
+                      <v-list-item-content>
+                        <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title>
+                        <v-row v-if="isbind">
+                          <v-btn depressed color="#2196F3" dark ripple @click="visit">邀请成员</v-btn>
+                          <v-btn
+                            depressed
+                            color="#673AB7"
+                            dark
+                            ripple
+                            @click="unbind"
+                          >解除绑定</v-btn>
+                          <v-btn depressed color="#64b5f6" dark ripple @click="edit(item.dwxh,i)">信息修改</v-btn>
+                        </v-row>
+                        <v-row v-else>
+                          <v-btn depressed color="#00BCD4" dark ripple @click="addunit">添加单位</v-btn>
+                        </v-row>
+                      </v-list-item-content>
+                    </v-list-item>
+                  </v-list-item-group>
+                </v-list>
+              </v-expansion-panel-content>
+            </v-expansion-panel>
+          </v-expansion-panels>
+          <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
         </v-list-item>
       </v-list-item-group>
     </v-list>
+    <Code :terms="terms" @close="close"></Code>
+    <formData :forms="forms" @close="formclose" :dwqch="dwqch" :zjhm="zjhm"></formData>
   </div>
 </template>
 
 <script>
+import Code from "../../components/code/index";
+import formData from "./components/formdata";
 export default {
   data: () => ({
     items: [
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-      { text: "我的单位", icon: "mdi-account", to: "/user/userinfo" },
+      { text: "我的单位", icon: "mdi-account", to: "" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "/user/logout" }
     ],
-    height: 150
+    height: 150,
+    data: [],
+    terms: false,
+    forms: false,
+    isbind: true,
+    //单位休息修改参数
+    dwqch:'',
+    zjhm:''
   }),
   created() {
     if (!this.$system()) {
       this.height = 300;
+    }
+    this.$http.get("/v1/user/getSession").then(res => {
+      console.log(res);
+      if (res.dwid) {
+        this.data.push(res.dwid);
+      }
+    });
+  },
+  components: {
+    Code,
+    formData
+  },
+  methods: {
+    visit() {
+      this.terms = true;
+    },
+    close() {
+      this.terms = false;
+    },
+    addunit() {
+      this.$router.replace("/unitregister");
+    },
+    //单位信息修改
+    edit(dwxh,i) {
+      this.$http.post('/organization/query',{
+        dwxh:dwxh
+      }).then(res=>{
+        this.dwqch=res[i].dwqch
+        this.zjhm=res[i].zjhm
+      })
+      this.forms = true;
+    },
+    formclose() {
+      this.forms = false;
+    },
+    //解除绑定
+    unbind() {
+      // this.$http
+      //   .get("/v1/user/account/unbindOrg")
+      //   .then(res => {
+      //     this.isbind=false
+      //   })
+      //   .catch(err => {
+      //     console.log(err);
+      //   });
     }
   }
 };
 </script>
 
 <style scoped>
-/* #content{
-  width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
-} */
+.v-expansion-panel-header {
+  padding-left: 0px !important;
+}
+.v-btn {
+  margin-left: 16px;
+}
 </style>

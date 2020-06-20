@@ -1,0 +1,189 @@
+<template>
+	<div class="page-detail pa-3" v-if="!isLoad">
+		<!-- 业务基本信息 -->
+		<template>
+			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<template>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled label="业务编号" :value="ywbh"></bit-input></v-col>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled label="业务状态" :value="status.str"></bit-input></v-col> -->
+								</template>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 卖方信息 -->
+		<template>
+			<div class="bit-title"><bit-title title="出受人信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3" v-for="(yd, index) in yideng" :key="index">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input disabled auto-grow label="出受人" :value="yd.grqch + '（' + yd.zjhm + '）'"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 买方信息 -->
+		<template v-if="jiangdeng.length > 0">
+			<div class="bit-title"><bit-title title="买受人信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3" v-for="(jd, index) in jiangdeng" :key="index">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input disabled auto-grow label="买受人" :value="jd.grqch + '（' + jd.zjhm + '）'"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 合同信息 -->
+		<template>
+			<div class="bit-title"><bit-title title="合同约定信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<!-- 卖方填写的 start -->
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input disabled auto-grow label="房屋基本信息" :value="' 坐落: ' + house.zl + '; 面积: ' + house.jzmj + '㎡'"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额" :value="bussinfo.cjjg" suffix="元"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
+									<bit-input disabled label="买受方首付款金额" :value="bussinfo.ht_dk_sfk" suffix="元"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
+									<bit-input disabled label="买受方首付款时间" :value="bussinfo.ht_zjjg_scsksj"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') == -1">
+									<bit-input disabled label="买受方付款时间" :value="bussinfo.ht_zjjg_scsksj"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="收款方姓名" :value="bussinfo.sk_skr"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="收款方银行卡号" :value="bussinfo.sk_skryhzh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="收款方银行开户行" :value="bussinfo.sk_skrkhh"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="资金监管金额" :value="bussinfo.ht_zjjg_jgje" suffix="元"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="资金监管银行名称" :value="bussinfo.ht_zjjg_khyh"></bit-input>
+								</v-col>
+								<!-- 卖方填写的 end -->
+								<!-- 买方填写的 start -->
+								<template v-if="jiangdeng.length > 0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="付款方姓名" :value="bussinfo.fk_fkr"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="付款方银行卡号" :value="bussinfo.fk_fkryhzh"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="付款方银行开户行" :value="bussinfo.fk_fkrkhh"></bit-input>
+									</v-col>
+									<!-- 贷款方式付款 -->
+									<template v-if="bussinfo.fkfs == '贷款方式付款'">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input disabled label="贷款金额(总)" :value="bussinfo.ht_dk_dkje" suffix="元"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input disabled label="公积金贷款金额" :value="bussinfo.ht_dk_dkje_gjjdk" suffix="元"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input disabled label="商业贷款金额" :value="bussinfo.ht_dk_dkje_sydk" suffix="元"></bit-input>
+										</v-col>
+									</template>
+								</template>
+								<!-- 买方填写的 end -->
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 上传的资料 -->
+		<template>
+			<bit-tip v-if="upLoadList.length == 0" class="py-2" tip=" 温馨提示: 未查询到买卖双方上传的资料"></bit-tip>
+			<bit-tip v-if="upLoadList.length > 0" class="py-2" tip=" 温馨提示: 以下资料为买卖双方已上传的资料"></bit-tip>
+			<div v-for="(up, index) in upLoadList" :key="index">
+				<template v-if="up.uploadList.length > 0">
+					<div class="bit-title"><bit-title :title="up.wjmc" :tip="up.lb == '卖方' ? '(出受人上传)' : up.lb == '买方' ? '(买受人上传)' : ''"></bit-title></div>
+					<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :display="false" :imgdata="up.uploadList"></up-load>
+				</template>
+			</div>
+		</template>
+	</div>
+</template>
+<script>
+import upLoad from '@/components/uploads/index';
+import { getDetail,getZjList } from '../../../../apis/ctt-yw-clfwqba.js'
+export default {
+	components: { upLoad },
+	data() {
+		return {
+			isLoad: true,
+			list:null,
+			status: null,
+			ywxh: '',
+			ywbh: '',
+			ywmc: '',
+			house: null,
+			yideng: [],
+			jiangdeng: [],
+			bussinfo: {},
+			upLoadList: []
+		};
+	},
+	async mounted() {
+		if (this.$route.query.ywbh) {
+			let pData = {
+				"ywbh":this.$route.query.ywbh
+			}
+			//获取详细
+			getDetail(pData).then(resp => {
+				 console.log(resp)
+				this.ywxh = resp.ywxh;
+				this.ywbh = resp.ywbh;
+				this.ywmc = resp.ywmc;
+				this.house = resp.house;
+				this.yideng = resp.yideng;
+				this.jiangdeng = resp.jiangdeng;
+				this.bussinfo = resp.bussinfo;
+				this.isLoad = false;
+			}).catch((err) => {
+				this.$message.error(err);
+			})
+			//获取上传资料
+			getZjList(pData).then(res => {
+				console.log('收缴要件')
+				console.log(res)
+				this.upLoadList = res.total;
+			}).catch((err) => {
+				this.$message.error(err)
+			})
+		}
+	},
+	methods: {
+		
+	}
+};
+</script>
+<style lang="scss" scoped></style>

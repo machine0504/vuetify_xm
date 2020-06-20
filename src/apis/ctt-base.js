@@ -1,4 +1,6 @@
 import Vue from 'vue'
+import http from '../common/http'
+
 const $APPCONSTANT = {
     OPER_SUCCESS: "操作成功",
     OPER_ERROR: "操作失败",
@@ -7,6 +9,32 @@ const $APPCONSTANT = {
 }
 console.log("加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
+
+//提交
+export const ctt_workflow_submit = (data) => {
+    console.log("ctt_workflow_submit", data);
+    //目前是查询功能
+    return http.post('/businesszy/' + "dw" + '/query', {
+        query: {
+            dwxh: 216122,
+            issfyx: "1"
+        }
+    });
+};
+Vue.prototype.$ctt_workflow_submit = ctt_workflow_submit;
+
+//回退
+export const ctt_workflow_back = (data) => {
+    console.log("ctt_workflow_back", data);
+    //目前是查询功能
+    return http.post('/businesszy/' + "dw" + '/query', {
+        query: {
+            dwxh: 216122,
+            issfyx: "1"
+        }
+    });
+};
+Vue.prototype.$ctt_workflow_back = ctt_workflow_back;
 
 //单位个人模块用到的，所有数据字典的数据源：
 export const ctt_selectList = {

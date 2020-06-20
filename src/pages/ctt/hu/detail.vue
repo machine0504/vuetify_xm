@@ -134,7 +134,7 @@
 		mjRules,
 		intRules,
 		floorRules
-	} from '../../../../common/validate-rules';
+	} from '../../../common/validate-rules';
 	
 	import {
 		zy_add,
@@ -143,7 +143,7 @@
 		zy_cancel,
 		zy_querybycjr,
 		selectList
-	} from '../../../../apis/ctt-hu.js'
+	} from '../../../apis/ctt-hu.js'
 
 
 	export default {
@@ -220,12 +220,12 @@
 						this.obj.hxh = resp.h[0].hxh;
 						this.obj.zxh = resp.h[0].zxh;
 						this.is_success = true;
-						this.$message.success("操作成功");
+						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
 					});
 				} else {
-					this.$message.error("必填信息不能为空");
+					this.$message.error(this.$CT.ERR_NOT_NULL);
 				}
 			},
 			/**
@@ -248,8 +248,8 @@
 							}
 							zy_cancel("h", postData).then(resp => {
 								this.is_success = true;
-								this.$message.success("注销成功");
-								this.$router.push('/ctt/hulist');
+								this.$message.success(this.$CT.OPER_SUCCESS);
+								this.$router.push('/ctt/hu/list');
 							}).catch((err) => {
 								this.$message.error(err);
 							});

@@ -23,12 +23,12 @@
 			return {
 				typeArray: [
 					{
-						name: '申请单位',
+						name: '单位',
 						show: true,
 						path: "/ctt/sqdw"
 					},
 					{
-						name: '申请个人',
+						name: '个人',
 						show: true,
 						path: "/ctt/sqgr"
 					},
@@ -40,7 +40,7 @@
 					{
 						name: '户',
 						show: true,
-						path: "/ctt/hulist"
+						path: "/ctt/hu/list"
 					},
 					{
 						name: '期房合同',
