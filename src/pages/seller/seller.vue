@@ -171,7 +171,6 @@
 							<template v-else>
 								<v-btn class="mt-3" x-large block color="primary" @click="confirmFn">已确认,分享给其他权利人确认</v-btn>
 							</template>
-								<v-btn class="mt-3" x-large block color="error" @click="revokeFn">撤销申请</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -188,6 +187,8 @@ export default {
 	data() {
 		return {
 			grInfo: this.$store.getters['userInfo/get'],
+			paramData:null,
+			tipNeed:true,
 			formRules,
 			ywbh: '',
 			c: null,
@@ -218,43 +219,45 @@ export default {
 	},
 	async mounted() {
 		await this.$loading.show();
-		console.log(this.$route.query)
-		if (this.$route.query.djywzmzsh&&this.$route.query.ywxh) {
-			this.bussinfo.ywxh = this.$route.query.ywxh;
-			this.bussinfo.sfxydk = +this.$route.query.ywxh==2031?'是':(+this.$route.query.ywxh==2011)?'否':'';
+		if(this.$route.query.paramId){
+			this.paramData = JSON.parse(this.$bit.session.getItem(this.$route.query.paramId));
+			this.house = this.paramData.h;
+			this.yideng = this.paramData.qlr;
+			this.c = this.paramData.c;
+			this.zh = this.paramData.zh;
+			this.zd = this.paramData.zd;
+			this.bussinfo.ywxh = this.paramData.ywxh;
+			this.bussinfo.sfxydk = +this.paramData.ywxh==2031?'是':(+this.paramData.ywxh==2011)?'否':'';
 			this.bussinfo.sfxyzjjg = '是';
-			await this.getHouseDataFn(decodeURIComponent(this.$route.query.djywzmzsh));
+			this.skfOptionsFn();
+		}else{
+			this.$message.error('参数失效!')
+			await this.$bit.router.back();
 		}
 		await this.$loading.hide();
 	},
 	async beforeRouteLeave(to,from,next){
-		await this.$confirm('退出此次申请?',[
-			{
-				text:'退出',
-				onPress:async ()=>{
-					next()
+		if(this.tipNeed){
+			await this.$confirm('退出此次申请?',[
+				{
+					text:'退出',
+					onPress:async ()=>{
+						if(this.$route.query.paramId){
+							await this.$bit.session.removeItem(this.$route.query.paramId);
+						}
+						next();
+					}
+				},
+				{
+					text:'继续申请',
+					onPress:async ()=>{
+						next(false);
+					}
 				}
-			},
-			{
-				text:'继续申请',
-				onPress:async ()=>{
-					next(false)
-				}
-			}
-		])
+			])
+		}
 	},
 	methods: {
-		//获取房屋信息
-		async getHouseDataFn(djywzmzsh){
-			await this.$api.searchHouse({djywzmzsh}).then(async res=>{
-				this.house = res.fwxx[0].h;
-				this.yideng = res.fwxx[0].qlr;
-				this.c = res.fwxx[0].c;
-				this.zh = res.fwxx[0].zh;
-				this.zd = res.fwxx[0].zd;
-				this.skfOptionsFn();
-			}).catch(async err => {});
-		},
 		//收款方选项
 		skfOptionsFn() {
 			this.yideng.forEach(val => {
@@ -372,6 +375,7 @@ export default {
 			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
 				await this.$loading.hide();
 				await this.$message.success('分享成功!请等待其他权利人确认!');
+				this.tipNeed = false;
 				await this.$bit.router.back();
 			});
 		},
@@ -383,28 +387,12 @@ export default {
 					await this.$loading.hide();
 					await this.$message.success('分享成功!请等待买受人录入!');
 					await this.$bit.session.setItem('lscode',res.code);
+					this.tipNeed = false;
 					await this.$bit.router.back();
 				});
 			});
 			
-		},
-		//撤销
-		async revokeFn(){
-			await this.$confirm(`确定要撤销此业务的申请?`,[
-				{
-					text:'确定撤销',
-					onPress:async()=>{
-						await this.$loading.show();
-						await this.$api.revokeMyHistory({ywbh:this.ywbh}).then(async res=>{
-							await this.$loading.hide();
-							await this.$message.success('撤销成功!')
-							await this.$bit.router.back();
-						}).catch(err=>{})
-					}
-				},
-				{text:'继续申请'},
-				])
-		},
+		}
 	}
 };
 </script>
