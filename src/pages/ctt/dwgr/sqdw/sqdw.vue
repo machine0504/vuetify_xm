@@ -9,8 +9,8 @@
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
                 <!-- table 显示           -->
-                <v-data-table v-model="selectedItems" :headers="headers" :items="tableItems"
-                              item-key="dwxh" no-data-text="未查询到任何数据" multi-sort :show-select="showSelect"
+                <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems"
+                              item-key="dwxh" no-data-text="未查询到任何数据" :show-select="showSelect"
                               :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
                               @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
                 >
