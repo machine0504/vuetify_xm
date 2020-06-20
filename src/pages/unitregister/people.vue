@@ -12,7 +12,7 @@
             v-model="form.dwlb"
             :items="items"
             color="pink"
-            label="请选择单位类型"
+            label="请选择单位类型*"
             dark
             dense
             :rules="typerules"
@@ -21,11 +21,11 @@
           ></v-select>
         </v-col>
       </v-row>
-      <company v-if="company"></company>
-      <medium v-else-if="medium"></medium>
-      <money v-else-if="money"></money>
-      <government v-else-if="government"></government>
-      <other v-else-if="other"></other>
+      <company v-if="company" ref="company"></company>
+      <medium v-else-if="medium" ref="medium"></medium>
+      <money v-else-if="money" ref="money"></money>
+      <government v-else-if="government" ref="government"></government>
+      <other v-else-if="other" ref="other"></other>
 
       <v-row justify="center" align="center">
         <v-checkbox
@@ -44,6 +44,9 @@
         </v-checkbox>
       </v-row>
     </v-form>
+    <v-row justify="center">
+      <big style="color:#ffffff">*为必填项</big>
+    </v-row>
     <v-dialog v-model="terms" max-width="1200">
       <v-card>
         <v-card-title class="title">一体化平台协议</v-card-title>
@@ -76,16 +79,14 @@ export default {
     });
     return {
       form: Object.assign({}, defaultForm),
-      Idcard: "",
+      card: "",
+      dwqch: "",
       checkbox: false,
-      dlzh: "",
-      dlmm: "",
       terms: false,
       valid: true,
       content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.`,
       items: ["开发企业", "中介机构", "金融机构", "政府单位", "其他"],
       typerules: [v => !!v || "单位名称不能为空"],
-      dwqch: "",
       company: false,
       medium: false,
       money: false,
@@ -102,23 +103,78 @@ export default {
   },
   methods: {
     goPage() {
-      this.$refs.form.validate();
       if (this.$refs.form.validate()) {
-        this.$http
-          .post("/organization/register", {
-            dwlb: this.form.dwlb,
-            dwqch: this.model,
-            zjlb: this.form.zjlb,
-            zjhm: this.Idcard,
-            dlzh: this.dlzh,
-            dlmm: this.dlmm
-          })
-          .then(res => {
-            this.$router.replace("/index");
-          })
-          .catch(err => {
-            console.log(err);
-          });
+        if (this.company) {
+          this.$http
+            .post("/organization/register", {
+              dwlb: this.items[0],
+              dwqch: this.$refs.company.name,
+              zjlb: this.$refs.company.zjlb,
+              zjhm: this.$refs.company.card
+            })
+            .then(res => {
+              this.$router.replace("/index");
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        } else if (this.medium) {
+          this.$http
+            .post("/organization/register", {
+              dwlb: this.items[1],
+              dwqch: this.$refs.medium.name,
+              zjlb: this.$refs.medium.zjlb,
+              zjhm: this.$refs.medium.card
+            })
+            .then(res => {
+              this.$router.replace("/index");
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        } else if (this.money) {
+          this.$http
+            .post("/organization/register", {
+              dwlb: this.items[2],
+              dwqch: this.$refs.medium.name,
+              zjlb: this.$refs.medium.zjlb,
+              zjhm: this.$refs.medium.card
+            })
+            .then(res => {
+              this.$router.replace("/index");
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        } else if (this.government) {
+          this.$http
+            .post("/organization/register", {
+              dwlb: this.items[3],
+              dwqch: this.$refs.medium.name,
+              zjlb: this.$refs.medium.zjlb,
+              zjhm: this.$refs.medium.card
+            })
+            .then(res => {
+              this.$router.replace("/index");
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        } else {
+          this.$http
+            .post("/organization/register", {
+              dwlb: this.items[4],
+              dwqch: this.$refs.medium.name,
+              zjlb: this.$refs.medium.zjlb,
+              zjhm: this.$refs.medium.card
+            })
+            .then(res => {
+              this.$router.replace("/index");
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        }
       }
     },
     selectType(e) {

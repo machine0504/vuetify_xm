@@ -35,7 +35,6 @@ export default {
   },
   methods: {
     close(){
-      //this.terms=false
       this.$emit('close')
     }
   },

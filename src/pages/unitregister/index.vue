@@ -22,11 +22,6 @@ export default {
   components: {
     "my-unit": people,
   },
-  methods: {
-    returnPage() {
-      this.$router.go(-1);
-    }
-  }
 };
 </script>
 <style scoped>
