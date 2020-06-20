@@ -4,15 +4,15 @@
             <v-col cols="12 pb-0" class="d-flex">
                 <v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
                 </v-text-field>
-                <v-btn class="mr-4 blue darken-3" dark @click="queryByDwqch">查询</v-btn>
-                <v-btn class="mr-4 blue darken-3" dark @click="resetTable">重置</v-btn>
+                <v-btn class="mr-4 blue darken-3" dark @click="resetTable">查询</v-btn>
             </v-col>
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
                 <!-- table 显示           -->
                 <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems"
                               item-key="dwxh" no-data-text="未查询到任何数据" :show-select="showSelect"
-                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="initPageNo"
+                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
+                              :items-per-page.sync="itemsPerPage"
                               @update:items-per-page="changeItemPerPage" @update:page="changePageNum" disable-sort
                 >
                     <template v-slot:item.actions="{ item }">
@@ -58,8 +58,6 @@
             itemsPerPage: 10,
             //当前页号
             pageNo:1,
-            //初始化页号
-            initPageNo:1,
             //每页展现的具体数据
             tableItems: [],
             showSelect: false,
@@ -107,11 +105,9 @@
         },
         methods: {
             resetTable(){
-                if(this.pageNo === 1){
-                    this.queryByPage()
-                }else{
-                    this.initPageNo = 1
-                }
+                this.pageNo = 1;
+                this.itemsPerPage = 10;
+                this.queryByPage();
             },
             changeItemPerPage(val) {
                 this.itemsPerPage = val === -1 ? this.itemsTotal : val;
