@@ -9,21 +9,23 @@
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
                 <!-- table 显示           -->
-                <v-data-table v-model="selectedItems" :headers="headers" :items="tableItems" hide-default-footer
-                              disable-pagination
-                              item-key="dwxh" no-data-text="未查询到任何数据" multi-sort :show-select="showSelect">
+                <v-data-table v-model="selectedItems" :headers="headers" :items="tableItems"
+                              item-key="dwxh" no-data-text="未查询到任何数据" multi-sort :show-select="showSelect"
+                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
+                              @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+                >
                     <template v-slot:item.actions="{ item }">
                         <v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
                             详情
                         </v-btn>
-<!--                        <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">-->
-<!--                            拆分-->
-<!--                        </v-btn>-->
+                        <!--                        <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">-->
+                        <!--                            拆分-->
+                        <!--                        </v-btn>-->
+                    </template>
+                    <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+                        {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
                     </template>
                 </v-data-table>
-                <!-- 分页区 -->
-                <v-pagination class="mt-3" v-model="pageNo" :length="pageCount" @input="queryByPage" ></v-pagination>
-
             </v-col>
         </v-row>
         <!-- 按钮区 -->
@@ -49,9 +51,13 @@
             //查询区域
             dwqch: "",
             //data-table控制区
-            pageNo: 1,
-            pageCount: 0,
+            //数据总条数
+            itemsTotal:0,
+            //每页数据量
             itemsPerPage: 10,
+            //当前页号
+            pageNo:1,
+            //每页展现的具体数据
             tableItems: [],
             showSelect: false,
             selectedItems: [],
@@ -97,22 +103,30 @@
             this.queryByPage()
         },
         methods: {
+            changeItemPerPage(val) {
+                this.itemsPerPage = val === -1 ? this.itemsTotal : val;
+                this.pageNo = 1
+                this.queryByPage()
+            },
+            changePageNum(val) {
+                this.pageNo = val
+                this.queryByPage()
+
+            },
             queryByDwqch() {
                 zy_querybycjr("dw", this.pageNo, this.itemsPerPage, {
                     dwqch: this.dwqch
                 }).then(resp => {
                     this.tableItems = resp.rows;
-                    this.pageCount = resp.pageTotal;
+                    this.itemsTotal = resp.total;
                 }).catch((err) => {
                     this.$message.error(err);
                 });
             },
             queryByPage() {
-                console.log(this.itemsPerPage)
                 zy_querybypage("dw", this.pageNo, this.itemsPerPage,{dwqch: this.dwqch}).then(resp => {
                     this.tableItems = resp.rows;
-                    this.pageCount = resp.pageTotal;
-
+                    this.itemsTotal = resp.total;
                 }).catch((err) => {
                     this.$message.error(err);
                 });
