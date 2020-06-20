@@ -18,9 +18,23 @@ export default [
         meta:{ title: '地籍区新建',cttBar: true}
     },
     {
-        path: 'djq/zqlist',
+        path: 'djq/zq-list',
         name: 'ctt-djzq-list',
         component: () => import('@/pages/ctt/djq/djzq'),
         meta:{ title: '地籍子区列表',cttBar: true}
+    },
+    {
+        path: 'djq/zq-detail',
+        name: 'ctt-djzq-list',
+        component: () => import('@/pages/ctt/djq/djzq/edit'),
+        meta:{ title: '地籍子区列表',cttBar: true}
+    },
+    {
+        path: 'djq/zq-create',
+        name: 'ctt-djzq-list',
+        component: () => import('@/pages/ctt/djq/djzq/edit'),
+        meta:{ title: '地籍子区列表',cttBar: true}
     }
+
+
 ]

@@ -6,7 +6,7 @@
                     <v-row>
                         <!-- 行政区划 -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-autocomplete label="行政区划" :disabled="!isEditing" v-model="djq.xzqhxh" :items="items" :loading="isLoading"
+                            <v-autocomplete label="行政区划" :disabled="!isEditing" v-model="xzqh" :items="items" :loading="isLoading"
                                             :search-input.sync="search" no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value"
                                             clearable outlined dense flat cache-items></v-autocomplete>
                         </v-col>
@@ -91,7 +91,7 @@
 
                         <!-- 按钮区 -->
                         <v-col v-if="!isCreate" class="py-0 d-flex justify-center" cols="12">
-                            <v-btn color="red darken-1 mx-2" :disabled="is_success" dark @click="zhuxiao()">注销
+                            <v-btn color="red darken-1 mx-2" :disabled="is_success" dark @click="cancel()">注销
                             </v-btn>
                             <v-btn  color="blue darken-1 mx-2" :disabled="is_success" dark @click="change()">变更
                             </v-btn>
@@ -146,14 +146,14 @@
             valid: true,
             //form 输入项
             djq: {},
-            zxqh: {}
+            xzqh: ''
         }),
         created() {
             if(this.$route.query.djqmc){
                 this.isCreate = false
-                let itemName = 'djq-' + this.$route.query.djqmc
-                this.djq = window.sessionStorage.getItem(itemName)
-                window.sessionStorage.removeItem(itemName)
+                this.djq = window['_tmp_djq']
+                console.log('djq',this.djq)
+
             }
             // 通过接口获取
             const postData = {
