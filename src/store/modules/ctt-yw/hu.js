@@ -1,7 +1,8 @@
 export default {
 	namespaced: true,
 	state: {
-		target: {}
+		target: {},
+		origins: [],
 	},
 	actions: {},
 	mutations: {
@@ -10,6 +11,12 @@ export default {
 	    },
 	    clearTarget(state){
 	        state.target = {}
-	    }
+	    },
+		setOrigins(state, val) {
+		    state.origins = val
+		},
+		clearOrigins(state){
+		    state.origins = []
+		}
 	}
 }

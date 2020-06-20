@@ -40,7 +40,7 @@
 					{
 						name: '户',
 						show: true,
-						path: "/ctt/hulist"
+						path: "/ctt/hu/list"
 					},
 					{
 						name: '期房合同',
