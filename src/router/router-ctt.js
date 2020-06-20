@@ -172,7 +172,13 @@ export default [
                 name: 'ctt-clfwqba',
                 component: () => import('../pages/ctt/yw/clfwqba/clfwqba'),
                 meta:{ title: 'XX业务',cttBar: true}
-            }
+            },
+			{
+			    path: 'clfwqba/detail',
+			    name: 'ctt-clfwqba-detail',
+			    component: () => import('../pages/ctt/yw/clfwqba/detail'),
+			    meta:{ title: 'XX详情',cttBar: true}
+			}
         ]
     }
 ]
