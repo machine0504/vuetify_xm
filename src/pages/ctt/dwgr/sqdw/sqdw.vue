@@ -5,13 +5,14 @@
                 <v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
                 </v-text-field>
                 <v-btn class="mr-4 blue darken-3" dark @click="queryByDwqch">查询</v-btn>
+                <v-btn class="mr-4 blue darken-3" dark @click="resetTable">重置</v-btn>
             </v-col>
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
                 <!-- table 显示           -->
                 <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems"
                               item-key="dwxh" no-data-text="未查询到任何数据" :show-select="showSelect"
-                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
+                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="initPageNo"
                               @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
                 >
                     <template v-slot:item.actions="{ item }">
@@ -35,7 +36,6 @@
         <v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/sqdw/xj">
             新建
         </v-btn>
-
     </v-container>
 </template>
 
@@ -57,6 +57,8 @@
             itemsPerPage: 10,
             //当前页号
             pageNo:1,
+            //初始化页号
+            initPageNo:1,
             //每页展现的具体数据
             tableItems: [],
             showSelect: false,
@@ -103,12 +105,21 @@
             this.queryByPage()
         },
         methods: {
+            resetTable(){
+                if(this.pageNo === 1){
+                    this.queryByPage()
+                }else{
+                    this.initPageNo = 1
+                }
+            },
             changeItemPerPage(val) {
+                console.log('changeItemPerPage',val)
                 this.itemsPerPage = val === -1 ? this.itemsTotal : val;
                 this.pageNo = 1
                 this.queryByPage()
             },
             changePageNum(val) {
+                console.log('changePageNum',val)
                 this.pageNo = val
                 this.queryByPage()
 
