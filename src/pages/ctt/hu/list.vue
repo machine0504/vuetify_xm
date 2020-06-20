@@ -36,7 +36,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/huxj">
+		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/hu/add">
 			新建
 		</v-btn>
 		<!-- <v-btn color="blue darken-3" fab fixed dark right bottom @click="goMerge()">
