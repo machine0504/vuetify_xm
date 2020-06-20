@@ -130,7 +130,7 @@
             },
             // 详情
             detail(item) {
-               this.$router.push("/ctt/sqdw/detail?dwxh=" + item.dwxh);
+               this.$router.push("/ctt/clfwqba/detail?ywbh=" + "2020061800015");
             }
         }
     }
