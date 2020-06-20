@@ -2,8 +2,8 @@
   <v-container>
     <!-- <myUpload :ywbh="ywbh" :imgdata="imgdata1" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
     <myUpload :ywbh="ywbh" :imgdata="imgdata2" :wjxh="wjxh" :wjmc="wjmc"></myUpload> -->
-    <!-- <agreeMent :terms="terms"></agreeMent> -->
-    <Code :terms="terms"></Code>
+    <agreeMent :terms="terms"></agreeMent>
+    <!-- <Code :terms="terms"></Code> -->
   </v-container>
 </template>
 <script>

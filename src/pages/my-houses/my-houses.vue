@@ -11,15 +11,26 @@
 		<!-- 房屋列表 -->
 		<div class="houses-list-div">
 			<v-row>
-				<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="index">
+				<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="'index1_'+index">
 					<v-card>
-						<v-card-title class="pa-2">房屋</v-card-title>
+						<v-card-title class="pa-2">房屋1</v-card-title>
 						<v-card-text class="pa-2">
 							<bit-input disabled auto-grow label="房屋坐落" :value="house.h[0].zl"></bit-input>
 							<bit-input disabled auto-grow label="权利人" :value="returnQlrFn(house.qlr)"></bit-input>
 							<bit-input disabled auto-grow label="建筑面积" :value="house.h[0].jzmj+''" suffix="㎡"></bit-input>
 						</v-card-text>
-						<v-card-actions class="pa-2" style="margin-top: -15px;justify-content: flex-end;"><v-btn large color="primary" @click="goSellerFn(house)">出售此房</v-btn></v-card-actions>
+						<v-card-actions class="pa-2" style="margin-top: -15px;justify-content: flex-end;"><v-btn large color="primary" @click="goSellerFn1(house)">出售此房</v-btn></v-card-actions>
+					</v-card>
+				</v-col>
+				<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="'index2_'+index">
+					<v-card>
+						<v-card-title class="pa-2">房屋2</v-card-title>
+						<v-card-text class="pa-2">
+							<bit-input disabled auto-grow label="房屋坐落" :value="house.h[0].zl"></bit-input>
+							<bit-input disabled auto-grow label="权利人" :value="returnQlrFn(house.qlr)"></bit-input>
+							<bit-input disabled auto-grow label="建筑面积" :value="house.h[0].jzmj+''" suffix="㎡"></bit-input>
+						</v-card-text>
+						<v-card-actions class="pa-2" style="margin-top: -15px;justify-content: flex-end;"><v-btn large color="primary" @click="goSellerFn2(house)">出售此房</v-btn></v-card-actions>
 					</v-card>
 				</v-col>
 			</v-row>
@@ -58,9 +69,12 @@ export default {
 			});
 			return qlrStr;
 		},
-		//出售房屋
-		goSellerFn(house){
-			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh)})
+		//出售房屋 //抵押2031 //不抵押2011 皖(2018)铜陵市不动产权第0038160号
+		goSellerFn1(house){
+			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh),ywxh:2031})
+		},
+		goSellerFn2(house){
+			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh),ywxh:2011})
 		}
 	}
 };
