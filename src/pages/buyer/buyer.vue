@@ -247,9 +247,7 @@ export default {
 	components:{upLoad},
 	data(){
 	    return{
-			grInfo:{},
-			paramId:'',
-			paramData:null,
+			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			isload:true,
 			ywxh:'',
@@ -287,7 +285,6 @@ export default {
 	    }
 	},
 	async mounted() {
-		await this.getGrInfoFn();
 		await this.getBusinessDataFn();
 	},
 	methods:{
@@ -345,16 +342,6 @@ export default {
 					console.log(this.kdxx)
 				},0)
 			})
-		},
-		//获取个人信息
-		async getGrInfoFn(){
-			this.$api.getGrInfo().then(res=>{
-				this.grInfo.grqch = res.userinfo.grqch;
-				this.grInfo.zjlb = '居民身份证';
-				this.grInfo.zjhm = res.userinfo.zjhm;
-				this.grInfo.lxdh = res.userinfo.lxdh;
-				this.grInfo.dz = res.userinfo.dz;
-			}).catch(async err=>{})
 		},
 		//获取证件列表
 		getZjlbFn(){
