@@ -35,19 +35,19 @@
             showSelect: false,
             selectedItems: [],
             headers: [{
-                    text: '业务编号',
+                    text: '字段0',
                     value: 'dwxh',
                     align: 'center',
                     filterable: false
                 },
                 {
-                    text: '证件类别',
+                    text: '字段1',
                     value: 'zjlb',
                     align: 'center',
                     filterable: false
                 },
                 {
-                    text: '证件号码',
+                    text: '字段2',
                     value: 'zjhm',
                     align: 'center',
                     filterable: false
@@ -71,8 +71,6 @@
                 }).then(resp => {
                     this.tableItems = resp.rows;
                     this.pageCount = resp.pageTotal;
-                }).catch((err) => {
-                    this.$message.error(err);
                 });
             },
         }
