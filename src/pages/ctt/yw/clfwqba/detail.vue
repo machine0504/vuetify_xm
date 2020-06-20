@@ -120,8 +120,9 @@
 			</div>
 		</template>
 		<!-- 上传的资料 -->
-		<template v-if="upLoadList.length > 0">
-			<bit-tip class="py-2" tip=" 温馨提示: 以下资料为买卖双方已上传的资料"></bit-tip>
+		<template>
+			<bit-tip v-if="upLoadList.length == 0" class="py-2" tip=" 温馨提示: 未查询到买卖双方上传的资料"></bit-tip>
+			<bit-tip v-if="upLoadList.length > 0" class="py-2" tip=" 温馨提示: 以下资料为买卖双方已上传的资料"></bit-tip>
 			<div v-for="(up, index) in upLoadList" :key="index">
 				<template v-if="up.uploadList.length > 0">
 					<div class="bit-title"><bit-title :title="up.wjmc" :tip="up.lb == '卖方' ? '(出受人上传)' : up.lb == '买方' ? '(买受人上传)' : ''"></bit-title></div>
