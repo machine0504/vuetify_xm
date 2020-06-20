@@ -11,7 +11,7 @@
                 <!-- table 显示           -->
                 <v-data-table v-model="selectedItems" :headers="headers" :items="tableItems"
                               item-key="dwxh" no-data-text="未查询到任何数据" multi-sort :show-select="showSelect"
-                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量'}"
+                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
                               @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
                 >
                     <template v-slot:item.actions="{ item }">
@@ -103,7 +103,7 @@
         },
         methods: {
             changeItemPerPage(val) {
-                this.itemsPerPage = val;
+                this.itemsPerPage = val === -1 ? this.itemsTotal : val;
                 this.pageNo = 1
                 this.queryByPage()
             },
