@@ -28,17 +28,17 @@
 export default {
   data: () => ({
     items: [
-            {text:"返回首页",icon:"mdi-home",to:"/index"},
+      { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-      { text: "个人资料", icon: "mdi-account", to: "/user/userinfo" },
+      { text: "我的单位", icon: "mdi-account", to: "/user/userinfo" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "/user/logout" }
     ],
-    height:150
+    height: 150
   }),
-  created(){
-    if(!this.$system()){
-      this.height=300
+  created() {
+    if (!this.$system()) {
+      this.height = 300;
     }
   }
 };

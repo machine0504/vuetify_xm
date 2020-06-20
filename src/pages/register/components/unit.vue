@@ -217,7 +217,7 @@ export default {
             dwxh: this.dwxh
           })
           .then(res => {
-            this.$router.replace("/");
+            this.$router.replace("/index");
           })
           .catch(err => {
             console.log(err);
