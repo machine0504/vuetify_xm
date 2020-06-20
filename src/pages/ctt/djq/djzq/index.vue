@@ -37,7 +37,7 @@
 </template>
 
 <script>
-    import {queryDjqzqList} from '../../../apis/ctt-djq'
+    import {queryDjqzqList} from '@/apis/ctt-djq'
 
     export default {
         name: 'djq',

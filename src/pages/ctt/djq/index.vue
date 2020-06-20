@@ -16,7 +16,7 @@
                               @update:items-per-page="changeItemPerPage" @update:page="changePageNum" disable-sort
                 >
                     <template v-slot:item.actions="{ item }">
-                        <v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
+                        <v-btn class="" color="blue lighten-4" small rounded @click="goDjqzqList(item)">
                             查看子区
                         </v-btn>
                         <v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
@@ -161,23 +161,23 @@
             /**
              * 修改
              */
-            goDetail({djqmc}){
-                window.sessionStorage.setItem('djq-'+this.djq.djqmc,this.djq)
-                this.$router.push("/ctt/djq/detail?djqmc=" + djqmc);
+            goDetail(item){
+                console.log(item)
+                window.sessionStorage.setItem('djq-'+item.djqmc,item)
+                this.$router.push("/ctt/djq/detail?djqmc=" + item.djqmc);
             },
             /**
              * 创建
              */
             goCreate(){
-                window.sessionStorage.setItem('djq-'+this.djq.djqmc,this.djq)
                 this.$router.push("/ctt/djq/detail");
             },
             /**
              * 查看子区
              */
-            goDjqzqList({djqmc}){
-                window.sessionStorage.setItem('djq-'+this.djq.djqmc,this.djq)
-                this.$router.push("/ctt/djq/djzq?djqmc=" + djqmc);
+            goDjqzqList(item){
+                window.sessionStorage.setItem('djq-'+item.djqmc,item)
+                this.$router.push("/ctt/djq/djzq?djqmc=" + item.djqmc);
             },
         }
     }
