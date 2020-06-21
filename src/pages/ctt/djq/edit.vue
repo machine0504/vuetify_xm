@@ -151,7 +151,7 @@
         created() {
             if(this.$route.query.djqmc){
                 this.isCreate = false
-                this.djq = window['_tmp_djq']
+                this.djq = this.$store.getters['CTTYw/djq/getDjq']
                 console.log('djq',this.djq)
 
             }
