@@ -1,12 +1,12 @@
 <template>
   <v-layout>
 <!--    统一bar -->
-      <v-app-bar v-show="showBar"  class="white" app>
+      <v-app-bar v-show="showBar"  class="white ddd" app>
           <v-toolbar-items v-show="barTitle != '云TT'">
               <v-btn text @click="goBack" >返回</v-btn>
           </v-toolbar-items>
 
-          <v-toolbar-title v-show="barTitle != '云TT'" class="headline text-uppercase">{{barTitle}}</v-toolbar-title>
+          <v-toolbar-title class="ctt-bt headline text-uppercase text-center">{{barTitle}}</v-toolbar-title>
           <v-spacer></v-spacer>
           <v-toolbar-items v-show="barTitle != '云TT'">
               <v-btn text @click="goHome" >关闭</v-btn>
@@ -48,5 +48,7 @@
 </script>
 
 <style scoped>
-
+.ctt-bt{
+    width: 100% !important;
+}
 </style>
