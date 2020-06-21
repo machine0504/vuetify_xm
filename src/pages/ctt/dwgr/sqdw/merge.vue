@@ -17,8 +17,8 @@
                                         :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select label="单位类别" v-model="dwItem.dwlb" hint="必填" persistent-hint item-text="name"
-                                        item-value="name" :rules="validateRules.NOEmpty" :items="$selectList.dwlb"
+                                    <v-select label="单位类别" v-model="dwItem.dwlb" hint="必填" persistent-hint item-text="dickey"
+                                        item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlb"
                                         :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
@@ -27,8 +27,8 @@
                                         outlined dense></v-text-field>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select label="证件类别" v-model="dwItem.zjlb" hint="必填" persistent-hint item-text="name"
-                                        item-value="id" :rules="validateRules.NOEmpty" :items="selectList.orgzjlb"
+                                    <v-select label="证件类别" v-model="dwItem.zjlb" hint="必填" persistent-hint item-text="dickey"
+                                        item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb"
                                         :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
@@ -36,7 +36,7 @@
                                         :counter="50" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.sshy" item-text="name" item-value="id" :items="selectList.sshy"
+                                    <v-select v-model="dwItem.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy"
                                         label="所属行业" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
@@ -65,15 +65,15 @@
                                         :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.lx[0].s" item-text="name" item-value="id" :items="selectList.s"
+                                    <v-select v-model="dwItem.lx[0].s" item-text="dickey" item-value="dickey" :items="$selectList.s"
                                         label="省" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.lx[0].sh" item-text="name" item-value="id" :items="selectList.sh"
+                                    <v-select v-model="dwItem.lx[0].sh" item-text="dickey" item-value="dickey" :items="$selectList.sh"
                                         label="市" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.lx[0].qx" item-text="name" item-value="id" :items="selectList.qx"
+                                    <v-select v-model="dwItem.lx[0].qx" item-text="dickey" item-value="dickey" :items="$selectList.qx"
                                         label="区县" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
@@ -102,12 +102,12 @@
                     <v-row>
                         <!-- 单位信息 -->
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-text-field label="父级单位名称" v-model="dw.fjdwqch" maxlength="50" :counter="50" disabled :readonly="true"
-                                :clearable="isEditing_1" outlined dense></v-text-field>
+                            <v-text-field label="父级单位名称" v-model="dw.fjdwqch" maxlength="50" :counter="50" disabled
+                                :readonly="true" :clearable="isEditing_1" outlined dense></v-text-field>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="name"
-                                item-value="name" :rules="validateRules.NOEmpty" :items="$selectList.dwlb" :readonly="!isEditing_1"
+                            <v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="dickey"
+                                item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlb" :readonly="!isEditing_1"
                                 :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
@@ -116,8 +116,8 @@
                                 dense></v-text-field>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select label="证件类别" v-model="dw.zjlb" hint="必填" persistent-hint item-text="name"
-                                item-value="id" :rules="validateRules.NOEmpty" :items="selectList.orgzjlb" :readonly="!isEditing_1"
+                            <v-select label="证件类别" v-model="dw.zjlb" hint="必填" persistent-hint item-text="dickey"
+                                item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" :readonly="!isEditing_1"
                                 :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
@@ -125,8 +125,8 @@
                                 :counter="50" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业"
-                                :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
+                            <v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy"
+                                label="所属行业" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
                             <v-text-field label="发证机关" v-model="dw.fzjg" maxlength="50" :counter="50" :readonly="!isEditing_1"
@@ -154,15 +154,15 @@
                                 :clearable="isEditing_1" outlined dense></v-text-field>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.lx[0].s" item-text="name" item-value="id" :items="selectList.s" label="省"
-                                :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
+                            <v-select v-model="dw.lx[0].s" item-text="dickey" item-value="dickey" :items="$selectList.s"
+                                label="省" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.lx[0].sh" item-text="name" item-value="id" :items="selectList.sh"
+                            <v-select v-model="dw.lx[0].sh" item-text="dickey" item-value="dickey" :items="$selectList.sh"
                                 label="市" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.lx[0].qx" item-text="name" item-value="id" :items="selectList.qx"
+                            <v-select v-model="dw.lx[0].qx" item-text="dickey" item-value="dickey" :items="$selectList.qx"
                                 label="区县" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
