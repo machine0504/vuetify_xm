@@ -11,16 +11,16 @@
 							 outlined dense flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
-							 :items="selectList.grlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
+							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+							 :items="$selectList.grlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="个人全称" v-model="gr.grqch" prefix="" suffix="" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
 							 maxlength="50" :counter="50" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
-							 :items="selectList.grzjlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
+							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+							 :items="$selectList.personzjlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
@@ -35,11 +35,11 @@
 							<v-text-field label="户籍" v-model="gr.hj" maxlength="50" :counter="50"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="民族" v-model="gr.mz" item-text="name" item-value="id" :items="selectList.mz"  :readonly="!isEditing" :clearable="isEditing" outlined
+							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz"  :readonly="!isEditing" :clearable="isEditing" outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业"  :readonly="!isEditing" :clearable="isEditing"
+							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"  :readonly="!isEditing" :clearable="isEditing"
 							 outlined dense></v-select>
 						</v-col>
 						<!-- 联系信息 -->
@@ -62,15 +62,15 @@
 							<v-text-field label="邮政编码" v-model="gr.lx[0].yzbm" maxlength="6" :counter="6"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.lx[0].s" item-text="name" item-value="id" :items="selectList.s" label="联系地址-省"  :readonly="!isEditing" :clearable="isEditing"
+							<v-select v-model="gr.lx[0].s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="联系地址-省"  :readonly="!isEditing" :clearable="isEditing"
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.lx[0].sh" item-text="name" item-value="id" :items="selectList.sh" label="联系地址-市"  :readonly="!isEditing" :clearable="isEditing"
+							<v-select v-model="gr.lx[0].sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="联系地址-市"  :readonly="!isEditing" :clearable="isEditing"
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.lx[0].qx" item-text="name" item-value="id" :items="selectList.qx" label="联系地址-区县"
+							<v-select v-model="gr.lx[0].qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="联系地址-区县"
 							  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
