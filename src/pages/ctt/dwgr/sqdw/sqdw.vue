@@ -2,7 +2,7 @@
     <v-container>
         <v-row class="mb-12">
             <v-col cols="9 pb-0" class="d-flex">
-                <v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
+                <v-text-field v-model="dwqch" label="单位全称" hint="精确查询" class="mx-4" clearable="" outlined dense>
                 </v-text-field>
                 <v-btn class="mr-1 blue darken-3" dark @click="resetTable">查询</v-btn>
             </v-col>
@@ -132,7 +132,7 @@
             },
             queryByPage() {
                 zy_querybypage("dw", this.pageNo, this.itemsPerPage, {
-                    dwqch: this.dwqch
+                    dwqch: this.dwqch,fjdwxh:this._app_dwxh
                 }).then(resp => {
                     this.tableItems = resp.rows;
                     this.itemsTotal = resp.total;
