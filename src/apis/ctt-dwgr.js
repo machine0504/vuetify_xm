@@ -104,16 +104,7 @@ export const dwgr_selectList = {
 		name: "汉族"
 	}],
 	//单位类别
-	dwlb: [{
-		id: "本组织",
-		name: "本组织"
-	}, {
-		id: "开发企业",
-		name: "开发企业"
-	}, {
-		id: "金融机构",
-		name: "金融机构"
-	}],
+	dwlb: [],
 	//单位证件类别
 	orgzjlb: [{
 		id: "统一社会信用代码证",

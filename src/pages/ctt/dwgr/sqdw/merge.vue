@@ -18,7 +18,7 @@
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
                                     <v-select label="单位类别" v-model="dwItem.dwlb" hint="必填" persistent-hint item-text="name"
-                                        item-value="name" :rules="validateRules.NOEmpty" :items="selectList.dwlb"
+                                        item-value="name" :rules="validateRules.NOEmpty" :items="$selectList.dwlb"
                                         :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
@@ -107,7 +107,7 @@
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
                             <v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="name"
-                                item-value="name" :rules="validateRules.NOEmpty" :items="selectList.dwlb" :readonly="!isEditing_1"
+                                item-value="name" :rules="validateRules.NOEmpty" :items="$selectList.dwlb" :readonly="!isEditing_1"
                                 :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
