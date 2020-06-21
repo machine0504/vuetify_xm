@@ -239,29 +239,9 @@ export default {
 		this.inite();
 	},
 	async mounted() {
-		if (sessionStorage['state'] === undefined) {
-			this.overlay = true;
-			await this.$http.get('/system/config').then(res => {
-				if (localStorage['version'] !== undefined && localStorage['dictionary'] !== undefined) {
-					if (localStorage['version'] !== res.version) {
-						localStorage['version'] = res.version;
-						this.$http.get('/dictionary/all').then(res => {
-							localStorage['dictionary'] = JSON.stringify(res);
-						});
-					}
-				} else {
-					this.$http.get('/dictionary/all').then(res => {
-						localStorage['dictionary'] = JSON.stringify(res);
-					});
-					this.$http.get('/system/config').then(res => {
-						localStorage['version'] = res.version;
-					});
-				}
-			});
-			sessionStorage['state'] = true;
-		} else {
-			this.overlay = false;
-		}
+		//弹出绑定单位 勾选菜单或推荐买卖
+		
+		
 	},
 	methods: {
 		inite() {
