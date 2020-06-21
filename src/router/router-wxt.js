@@ -17,6 +17,10 @@ export default [
 		name: 'buyer',
 		component: () => import('@/pages/buyer/buyer')
 	},{
+		path: '/mortgage',
+		name: 'mortgage',
+		component: () => import('@/pages/mortgage/mortgage')
+	},{
 		path: '/list',
 		name: 'list',
 		component: () => import('@/pages/list/list')

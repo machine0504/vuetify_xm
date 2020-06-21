@@ -30,7 +30,7 @@
           <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6"  @click="uploadA">
             录制视频
           </v-btn>
-          <input type="file" id="upload" ref="upload" @change="changeimg">
+          <input type="file" id="upload" ref="upload" @change="changeimg" accept="video/*" capture="user">
         </v-row>
         <v-row cols="12">
           拍摄需知：
@@ -80,7 +80,10 @@ export default {
       async getRandomNumFn(){
         // let grqchA = "黄祖江";
         // let zjhmA = "510121199602046718"
-        this.$http.get("/certification/getRandomNumber?grqch=" + this.registerData.grqchA + "&zjhm=" + this.registerData.zjhmA)
+		let data = new FormData();
+		data.append('grqch',this.registerData.grqch);
+		data.append('zjhm',this.registerData.zjhm);
+        this.$http.post("/certification/getRandomNumber",data)
           .then(res => {
             this.randomNum = res
           })
@@ -105,7 +108,7 @@ export default {
           this.$http.post("/certification/validate_video4base64", {
               base64Data: this.dataBase64,
               uuid: this.randomNum.uuid
-            })
+            },{timeout:60000})
             .then(res => {
               if(res.type == "success"){
                 this.submit();
