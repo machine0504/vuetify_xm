@@ -39,7 +39,7 @@
     export default {
         data: () => ({
             //查询区域
-            grqch: "",
+            grqch: null,
             //data-table控制区
             //数据总条数
             itemsTotal: 0,
@@ -117,9 +117,12 @@
             },
             //精确查询
             queryByPage() {
-                zy_querybypage("gr", this.pageNo, this.itemsPerPage, {
+                let postData = {
                     grqch: this.grqch,
                     dwxh: this._app_dwxh
+                }
+                zy_querybypage("gr", this.pageNo, this.itemsPerPage, {
+                    ...postData
                 }).then(resp => {
                     this.tableItems = resp.rows;
                     this.itemsTotal = resp.total;

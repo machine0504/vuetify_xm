@@ -14,7 +14,12 @@
         </v-app-bar>
         <!--       ctt 页面 -->
         <v-content>
-            <router-view></router-view>
+            <keep-alive>
+                <router-view v-if="$route.meta.keepAlive">
+                    <!-- 这里的视图组件会被缓存 -->
+                </router-view>
+            </keep-alive>
+            <router-view v-if="!$route.meta.keepAlive"></router-view>
         </v-content>
     </v-layout>
 </template>
