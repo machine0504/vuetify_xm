@@ -264,7 +264,7 @@
                 //校验
                 this.$refs.form.validate()
                 if (this.valid) {
-                    sqdw_merge("dw", this.oldItems, this.dw).then(resp => {
+                    sqdw_merge(this.oldItems, this.dw).then(resp => {
                         this.is_success = true;
                         this.$message.success(this.$CT.OPER_SUCCESS);
                     });
