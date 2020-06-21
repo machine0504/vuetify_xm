@@ -8,6 +8,7 @@
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(3)">买方2</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(4)">银行工作人员</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="regFn()">注册</v-btn>
 		      </v-col>
 		      <v-col cols="12" sm="6">
@@ -93,6 +94,17 @@ export default {
         }
     },
     methods:{
+		//获取个人信息
+		getGrInfoFn(){
+			this.$api.getGrInfo().then(res=>{
+				this.$store.commit('userInfo/set',{
+					token:this.$bit.storage.getItem('isToken'),
+					grqch: res.userinfo.grqch,
+					zjhm: res.userinfo.zjhm,
+					lxdh: res.userinfo.lxdh,
+				})
+			})
+		},
 		// 登录
 		async signFn(index){
 			let signData=[
@@ -115,6 +127,11 @@ export default {
 					account: '33880605025',
 					password: '123456',
 					grqch:'静静'
+				},
+				{//银行
+					account: '43880605025',
+					password: '123456',
+					grqch:'银行工作人员'
 				}
 			];
 			await this.$loading.show();
@@ -122,27 +139,29 @@ export default {
 			await this.$http.post('/sys/login/login', signData[index]).then(async res => {
 					this.$bit.storage.setItem('isToken', res);
 					this.$message.success('切换成功,当前登录 ' + signData[index].grqch + '!');
+					this.getGrInfoFn();
 					await this.$loading.hide();
 				}).catch(err => {
 					this.$message.error('切换用户失败,请重试!');
 				});
 		},
 		async regFn(){
-			let regData = {
-				grqch:'刘玲',
-				zjlb:'居民身份证',
-				zjhm:'34070319770210008X',
-				lxdh:'13880605104',
-				dlzh:'13880605104',
-				dlmm:'123456'
-			};
-			await this.$loading.show();
-			await this.$http.post('/v1/user/register', regData).then(async res => {
-					this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
-					await this.$loading.hide();
-				}).catch(err => {
-					this.$message.error('注册用户失败,请重试!');
-				});
+			this.$msg.show('我就是试试')
+			// let regData = {
+			// 	grqch:'银行工作人员',
+			// 	zjlb:'居民身份证',
+			// 	zjhm:'513021198907262222',
+			// 	lxdh:'43880605025',
+			// 	dlzh:'43880605025',
+			// 	dlmm:'123456'
+			// };
+			// await this.$loading.show();
+			// await this.$http.post('/v1/user/register', regData).then(async res => {
+			// 		this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
+			// 		await this.$loading.hide();
+			// 	}).catch(err => {
+			// 		this.$message.error('注册用户失败,请重试!');
+			// 	});
 		}
     }
 }

@@ -58,17 +58,6 @@ router.beforeEach((to, from, next) => {
 
   if (to.meta.auth) {
     if (Boolean(localStorage['isLogin'])) {
-		//获取个人信息放入vuex
-		if(store.getters['userInfo/get'].token!=storage.getItem('isToken')||!store.getters['userInfo/get']){
-			BitApi.getGrInfo().then(res=>{
-				store.commit('userInfo/set',{
-					token:storage.getItem('isToken'),
-					grqch: res.userinfo.grqch,
-					zjhm: res.userinfo.zjhm,
-					lxdh: res.userinfo.lxdh,
-				});
-			})
-		}
       next()
     } else {
       next('/login')

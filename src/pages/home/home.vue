@@ -239,11 +239,24 @@ export default {
 		this.inite();
 	},
 	async mounted() {
+		//获取个人信息
+		this.getGrInfoFn();
 		//弹出绑定单位 勾选菜单或推荐买卖
 		
 		
 	},
 	methods: {
+		//获取个人信息
+		getGrInfoFn(){
+			this.$api.getGrInfo().then(res=>{
+				this.$store.commit('userInfo/set',{
+					token:this.$bit.storage.getItem('isToken'),
+					grqch: res.userinfo.grqch,
+					zjhm: res.userinfo.zjhm,
+					lxdh: res.userinfo.lxdh,
+				})
+			})
+		},
 		inite() {
 			this.initeTypeArray = [];
 			let num = 0;
