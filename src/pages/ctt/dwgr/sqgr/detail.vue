@@ -7,7 +7,7 @@
 						<!-- 单位信息 -->
 						<v-col class="py-0" cols="12" sm="6">
 							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
-							 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :readonly="!isEditing" :clearable="isEditing"
+							 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" disabled :clearable="isEditing"
 							 outlined dense flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">

@@ -4,11 +4,14 @@
 			<v-form ref="form" v-model="valid">
 				<v-container>
 					<v-row>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col v-if="!_app_dwxh" class="py-0" cols="12" sm="6">
 							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
 							 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense
 							 flat cache-items></v-autocomplete>
 						</v-col>
+                        <v-col v-if="_app_dwxh" class="py-0" cols="12" sm="6">
+                        	<v-text-field v-model="_app_dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
+                        </v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
 							 :items="selectList.grlb" clearable outlined dense></v-select>
@@ -165,6 +168,8 @@
 		}),
 		created() {
 			// 通过接口获取
+            this.gr.dwxh = this._app_dwxh;
+            console.log("单位全称")
 		},
 		computed: {
 

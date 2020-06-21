@@ -2,14 +2,17 @@
 	<v-container>
 		<v-row class="mb-12">
 			<v-col cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="grqch" label="输入姓名,精确查询" class="mx-4" clearable="" outlined dense>
+				<v-text-field v-model="grqch" label="姓名"  hint="精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
+				<v-btn class="mr-4 blue darken-3" dark @click="resetTable">查询</v-btn>
 			</v-col>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table :headers="headers" :items="items" :search="search" :page.sync="page" :items-per-page="itemsPerPage"
-				 item-key="dwxh" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息" hide-default-footer>
+                <v-data-table class="ctt" :headers="headers"
+                    :items="tableItems" item-key="grxh" no-data-text="未查询到任何数据" :server-items-length="itemsTotal"
+                    :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
+                    :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+                    disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
 							详情
@@ -17,9 +20,9 @@
 					</template>
 				</v-data-table>
 				<!-- 分页区 -->
-				<div class="text-center py-4">
-					<v-pagination v-model="page" :length="pageCount"></v-pagination>
-				</div>
+				<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+				    {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
+				</template>
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
@@ -31,17 +34,21 @@
 
 <script>
 	import {
-		zy_querybycjr
+		zy_querybycjr,zy_querybypage
 	} from '../../../../apis/ctt-dwgr.js'
 	export default {
 		data: () => ({
 			//查询区域
 			grqch: "",
 			//data-table控制区
-			search: "",
-			page: 1,
-			pageCount: 0,
-			itemsPerPage: 5,
+			//数据总条数
+			itemsTotal: 0,
+			//每页数据量
+			itemsPerPage: 10,
+			//当前页号
+			pageNo: 1,
+			//每页展现的具体数据
+			tableItems: [],
 			headers: [{
 					text: '个人序号',
 					value: 'grxh',
@@ -72,14 +79,9 @@
 					align: 'center',
 				},
 			],
-			items: []
 		}),
 		created() {
-			zy_querybycjr("gr").then(resp => {
-				this.items = resp;
-			}).catch((err) => {
-				this.$message.error(err);
-			});
+			this.queryByPage();
 		},
 		computed: {
 			getlistObj: function() {
@@ -89,12 +91,37 @@
 			}
 		},
 		methods: {
+            /**
+             * 分页查询三个查询，第一个
+             */
+            resetTable() {
+                this.pageNo = 1;
+                this.itemsPerPage = 10;
+                this.queryByPage();
+            },
+            /**
+             * 分页查询三个查询，第二个
+             */
+            changeItemPerPage(val) {
+                this.itemsPerPage = val === -1 ? this.itemsTotal : val;
+                this.pageNo = 1
+                this.queryByPage()
+            },
+            /**
+             * 分页查询三个查询，第三个
+             */
+            changePageNum(val) {
+                this.pageNo = val
+                this.queryByPage()
+            
+            },
 			//精确查询
-			query() {
-				zy_querybycjr("gr", {
-					grqch: this.grqch
+			queryByPage() {
+				zy_querybypage("gr", this.pageNo, this.itemsPerPage, {
+					grqch: this.grqch,dwxh: this._app_dwxh
 				}).then(resp => {
-					this.items = resp;
+					this.tableItems = resp.rows;
+					this.itemsTotal = resp.total;
 				}).catch((err) => {
 					this.$message.error(err);
 				});

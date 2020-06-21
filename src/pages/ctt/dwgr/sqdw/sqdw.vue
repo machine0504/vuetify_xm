@@ -120,16 +120,6 @@
                 this.queryByPage()
 
             },
-            queryByDwqch() {
-                zy_querybypage("dw", 1, this.itemsPerPage, {
-                    dwqch: this.dwqch
-                }).then(resp => {
-                    this.tableItems = resp.rows;
-                    this.itemsTotal = resp.total;
-                }).catch((err) => {
-                    this.$message.error(err);
-                });
-            },
             queryByPage() {
                 zy_querybycjr("dw", this.pageNo, this.itemsPerPage, {
                     dwqch: this.dwqch

@@ -118,7 +118,7 @@
 				dwxh: null,
 				fjdwxh: null,
 				xzqhxh: null,
-				dwlb: "出让方",
+				dwlb: null,
 				dwqch: null,
 				zjlb: "统一社会信用代码证",
 				zjhm: null,

@@ -29,7 +29,7 @@
 					},
 					{
 						name: '个人',
-						show: false,
+						show: true,
 						path: "/ctt/sqgr"
 					},
 					{
