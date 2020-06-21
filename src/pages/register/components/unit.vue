@@ -204,22 +204,35 @@ export default {
       //   this.dwxh = this.dwxh.match(/序号:(\S*?)证件/)[1];
       //   console.log(this.dwxh);
       // }
-      if (this.$refs.form.validate()) {
-        this.$http
-          .post("/v1/user/register", {
-            grqch: this.grqch,
-            zjlb: "居民身份证",
-            zjhm: this.Idcard,
-            lxdh: this.lxdh,
-            dlzh: this.lxdh,
-            dlmm: this.dlmm,
-          })
-          .then(res => {
-            this.$router.replace("/index");
-          })
-          .catch(err => {
-            console.log(err);
-          });
+
+      // if (this.$refs.form.validate()) {
+      //   this.$http
+      //     .post("/v1/user/register", {
+      //       grqch: this.grqch,
+      //       zjlb: "居民身份证",
+      //       zjhm: this.Idcard,
+      //       lxdh: this.lxdh,
+      //       dlzh: this.lxdh,
+      //       dlmm: this.dlmm,
+      //     })
+      //     .then(res => {
+      //       this.$router.replace("/index");
+      //     })
+      //     .catch(err => {
+      //       console.log(err);
+      //     });
+
+        this.$router.push({
+          path: '/registerFace',
+          query: {
+              grqch: this.grqch,
+              zjlb: "居民身份证",
+              zjhm: this.Idcard,
+              lxdh: this.lxdh,
+              dlzh: this.lxdh,
+              dlmm: this.dlmm
+          }
+        })
       }
     },
     IdcardTest() {

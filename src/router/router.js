@@ -9,6 +9,7 @@ import indexRouter from './index_router'
 import regisRouter from './register_router'
 import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
+import RouterHzj from './router-hzj'
 
 Vue.use(Router)
 // const routerList=[];
@@ -30,7 +31,8 @@ let router = new Router({
   ...loginRouter,
   ...indexRouter,
   ...regisRouter,
-  ...userRouter
+  ...userRouter,
+  ...RouterHzj,
   ]
 });
 
