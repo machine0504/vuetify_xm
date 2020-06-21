@@ -24,13 +24,13 @@ Vue.prototype.$ctt_workflow_submit = ctt_workflow_submit;
 
 //回退
 export const ctt_workflow_back = (hdxh, ywbh, yijian) => {
-   console.log("ctt_workflow_back", hdxh, ywbh, yijian);
-   return http.post('/workflow/back', {
-       "hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
-       "ywbh": ywbh, // * 业务编号
-       "yijian": yijian ? yijian : "默认不同意", // * 意见内容。
-       "uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
-   });
+    console.log("ctt_workflow_back", hdxh, ywbh, yijian);
+    return http.post('/workflow/back', {
+        "hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
+        "ywbh": ywbh, // * 业务编号
+        "yijian": yijian ? yijian : "默认不同意", // * 意见内容。
+        "uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
+    });
 };
 Vue.prototype.$ctt_workflow_back = ctt_workflow_back;
 
@@ -57,30 +57,20 @@ export const ctt_selectList = {
     }],
     //单位类别
     dwlb: [{
-        id: "出让方",
-        name: "出让方"
-    }, {
-        id: "受让方",
-        name: "受让方"
-    }, {
-        id: "抵押方",
-        name: "抵押方"
-    }, {
-        id: "抵押权方",
-        name: "抵押权方"
-    }, {
-        id: "出租方",
-        name: "出租方"
-    }, {
-        id: "承租方",
-        name: "承租方"
-    }, {
-        id: "被限制方",
-        name: "被限制方"
-    }, {
-        id: "限制方",
-        name: "限制方"
-    }],
+            id: "政府单位",
+            name: "政府单位"
+        }, {
+            id: "开发企业",
+            name: "开发企业"
+        }, {
+            id: "金融机构",
+            name: "金融机构"
+        },
+        {
+            id: "中介机构",
+            name: "中介机构"
+        }
+    ],
     //单位证件类别
     orgzjlb: [{
         id: "统一社会信用代码证",

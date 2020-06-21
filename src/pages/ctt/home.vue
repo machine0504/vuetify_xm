@@ -24,12 +24,12 @@
 				typeArray: [
 					{
 						name: '单位',
-						show: false,
+						show: true,
 						path: "/ctt/sqdw"
 					},
 					{
 						name: '个人',
-						show: false,
+						show: true,
 						path: "/ctt/sqgr"
 					},
 					{

@@ -4,6 +4,8 @@ export default {
 	state: {
 		obj: {},
 		array: [],
+        //暂时不用，用户个人单位信息，直接挂靠到了vue全局对象
+        // loginuser:{}
 	},
 	actions: {},
 	mutations: {
@@ -18,6 +20,12 @@ export default {
 		},
 		clearArray(state){
 		    state.array = []
-		}
+		},
+        // setLoginuser(state, val) {
+        //     state.loginuser = val
+        // },
+        // clearLoginuser(state){
+        //     state.loginuser = {}
+        // },
 	}
 }

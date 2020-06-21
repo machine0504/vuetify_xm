@@ -25,16 +25,13 @@
                 </v-data-table>
             </v-col>
         </v-row>
-        <v-btn class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="resetFresh()">
-            刷新
-        </v-btn>
         <v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
-            <v-btn>
+            <v-btn @click="resetFresh(0)">
                 <span>进行中</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
             </v-btn>
 
-            <v-btn>
+            <v-btn @click="resetFresh(1)">
                 <span>已完成</span>
                 <v-icon>mdi-clipboard-check</v-icon>
             </v-btn>
@@ -116,9 +113,7 @@
                         }
                     }
                 }
-                if(newItems.length == 0){
-                    // this.activeBtn = 1;
-                }
+                //todo:进行中没有数据项的，是否跳转到已完成界面？
                 return newItems;
             }
         },
@@ -136,15 +131,17 @@
 
             },
             // 重置后刷新
-            resetFresh() {
-                console.log("重置页数刷新")
+            resetFresh(zt) {
+                this.activeBtn = zt;
+                console.log("重置页数刷新",this.activeBtn)
                 this.pageNo = 1
                 this.itemsPerPage = 10;
                 this.queryByPage()
             },
             // 分页查询
             queryByPage() {
-                yw_querylist("6110", this.pageNo, this.itemsPerPage, {}).then(resp => {
+                let postData ={zt:this.activeBtn==0?0:1};
+                yw_querylist("6110", this.pageNo, this.itemsPerPage, postData).then(resp => {
                     this.tableItems = resp.rows;
                     // this.itemsTotal = resp.total;
                     this.itemsTotal = 2;
