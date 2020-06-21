@@ -1,27 +1,29 @@
 <template>
     <v-container>
         <v-row class="mb-12">
-            <v-col cols="12 pb-0" class="d-flex">
+            <v-col cols="9 pb-0" class="d-flex">
                 <v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
                 </v-text-field>
-                <v-btn class="mr-4 blue darken-3" dark @click="resetTable">查询</v-btn>
+                <v-btn class="mr-1 blue darken-3" dark @click="resetTable">查询</v-btn>
+            </v-col>
+            <v-col cols="3 pb-0" class="d-flex">
+                <v-btn class="mr-1 blue darken-3" dark @click="goMerge">合并</v-btn>
             </v-col>
             <v-divider class="mx-3"></v-divider>
             <v-col cols="12 py-0">
                 <!-- table 显示           -->
-                <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems"
-                              item-key="dwxh" no-data-text="未查询到任何数据" :show-select="showSelect"
-                              :server-items-length="itemsTotal"  :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
-                              :items-per-page.sync="itemsPerPage"
-                              @update:items-per-page="changeItemPerPage" @update:page="changePageNum" disable-sort
-                >
+                <v-data-table class="ctt" show-select v-model="selected" :headers="headers"
+                    :items="tableItems" item-key="dwxh" no-data-text="未查询到任何数据" :server-items-length="itemsTotal"
+                    :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
+                    :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+                    disable-sort>
                     <template v-slot:item.actions="{ item }">
                         <v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
                             详情
                         </v-btn>
-                        <!--                        <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">-->
-                        <!--                            拆分-->
-                        <!--                        </v-btn>-->
+                        <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
+                            拆分
+                        </v-btn>
                     </template>
                     <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
                         {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
@@ -53,21 +55,20 @@
             dwqch: "",
             //data-table控制区
             //数据总条数
-            itemsTotal:0,
+            itemsTotal: 0,
             //每页数据量
             itemsPerPage: 10,
             //当前页号
-            pageNo:1,
+            pageNo: 1,
             //每页展现的具体数据
             tableItems: [],
-            showSelect: false,
-            selectedItems: [],
+            selected: [],
             headers: [{
-                text: '单位序号',
-                value: 'dwxh',
-                align: 'center',
-                filterable: false
-            },
+                    text: '单位序号',
+                    value: 'dwxh',
+                    align: 'center',
+                    filterable: false
+                },
                 {
                     text: '单位名称',
                     value: 'dwqch',
@@ -104,7 +105,7 @@
             this.queryByPage()
         },
         methods: {
-            resetTable(){
+            resetTable() {
                 this.pageNo = 1;
                 this.itemsPerPage = 10;
                 this.queryByPage();
@@ -130,7 +131,9 @@
                 });
             },
             queryByPage() {
-                zy_querybypage("dw", this.pageNo, this.itemsPerPage,{dwqch: this.dwqch}).then(resp => {
+                zy_querybypage("dw", this.pageNo, this.itemsPerPage, {
+                    dwqch: this.dwqch
+                }).then(resp => {
                     this.tableItems = resp.rows;
                     this.itemsTotal = resp.total;
                 }).catch((err) => {
@@ -140,7 +143,7 @@
             /**
              * 详情
              */
-            goSqdwDetail: function (obj) {
+            goSqdwDetail(obj) {
                 console.log("goSqdwDetail", obj)
                 this.$router.push("/ctt/sqdw/detail?dwxh=" + obj.dwxh);
             },
@@ -154,12 +157,28 @@
             /**
              * 合并
              */
-            goHeBing(obj) {
-                console.log("goHeBing", this.selectedItems);
+            goMerge(obj) {
+                console.log("goMerge", this.selected);
+                if (!this.selected.length || this.selected.length < 2) {
+                    this.$message.error('待合并单位不能少于2个,请确认!')
+                    return false
+                } else if (this.selected.length >= 5) {
+                    this.$message.error("目前待合并单位最多为5个,请确认!");
+                    return false
+                } else {
+                    for (let i = 0; i < this.selected.length - 1; i++) {
+                        if (this.selected[i].fjdwxh != this.selected[i + 1].fjdwxh) {
+                            this.$message.error('待合并单位必须处于同一单位下,请确认!')
+                            return false
+                        }
+                    }
+                    this.$store.commit('CTTYw/base/clearArray')
+                    this.$store.commit('CTTYw/base/setArray', this.selected)
+                    this.$router.push('/ctt/sqdw/merge')
+                }
 
-
-            }
-        }
+            },
+        },
     }
 </script>
 

@@ -106,6 +106,12 @@ export default [
 				meta:{ title: '单位拆分',cttBar: true}
 			},
 			{
+				path: 'sqdw/merge',
+				name: '',
+				component: () => import('../pages/ctt/dwgr/sqdw/merge'),
+				meta:{ title: '单位合并',cttBar: true}
+			},
+			{
 				path: 'sqgr',
 				name: 'ctt-sqgr',
 				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),

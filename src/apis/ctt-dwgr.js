@@ -29,13 +29,22 @@ export const sqdw_split = (olddw, newList) => http.post('/businesszy/dw/split', 
 	"dw": newList
 });
 //申请单位合并
-export const sqdw_merge = (olddw, newList) => http.post('/businesszy/dw/merge', {
+export const sqdw_merge = (oldList, newObj) => http.post('/businesszy/dw/merge', {
 	ywxh: "1115",
-	"olddw": [{
-		...olddw
-	}],
-	"dw": [newList]
+	"olddw": oldList,
+	"dw": [{
+		...newObj
+	}]
 });
+
+// //户合并
+// export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + '/merge', {
+// 	ywxh: "1335",
+// 	"oldh": oldList,
+// 	"h": [{
+// 		...newhu
+// 	}]
+// });
 
 //申请个人新建
 export const sqgr_add = (data) => http.post('/businesszy/gr/save', {
