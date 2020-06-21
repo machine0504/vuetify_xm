@@ -29,9 +29,6 @@ Vue.use(Message)
 import Loading from './components/Loading'
 Vue.use(Loading)
 
-//引入msg组件
-import Msg from '@/components/msg/index.js'
-Vue.use(Msg)
 
 //公共方法的JS
 import Bit from '@/common/common.js'

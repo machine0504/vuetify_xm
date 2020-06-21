@@ -146,7 +146,6 @@ export default {
 				});
 		},
 		async regFn(){
-			this.$msg.show('我就是试试')
 			// let regData = {
 			// 	grqch:'银行工作人员',
 			// 	zjlb:'居民身份证',
