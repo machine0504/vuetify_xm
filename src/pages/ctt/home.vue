@@ -24,7 +24,7 @@
 				typeArray: [
 					{
 						name: '单位',
-						show: false,
+						show: true,
 						path: "/ctt/sqdw"
 					},
 					{

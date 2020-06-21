@@ -20,6 +20,7 @@
 </template>
 
 <script>
+    import Vue from 'vue'
     export default {
         name: "ctt-home",
         computed:{
@@ -33,6 +34,19 @@
         },
 		created() {
 			// console.log(this.$router)
+            /**
+             * 获取登录人员的单位编号等信息
+             */
+            this.$http.get("/v1/user/getSession").then(res => {
+               //个人所属单位编号
+               Vue.prototype._app_dwxh = res.dwid?res.dwid:null;//挂着到vue全局对象上
+               //个人所属单位类别
+               Vue.prototype._app_dwlb = res.dwinfo?res.dwinfo.dwlb:null;
+               //个人序号
+               Vue.prototype._app_grxh = res.userinfo?res.userinfo.grxh:null;
+               //个人姓名
+               Vue.prototype._app_grqch = res.userinfo?res.userinfo.grqch:null;
+            });
 		},
         methods:{
 			
