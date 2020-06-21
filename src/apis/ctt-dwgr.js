@@ -37,15 +37,6 @@ export const sqdw_merge = (oldList, newObj) => http.post('/businesszy/dw/merge',
 	}]
 });
 
-// //户合并
-// export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + '/merge', {
-// 	ywxh: "1335",
-// 	"oldh": oldList,
-// 	"h": [{
-// 		...newhu
-// 	}]
-// });
-
 //申请个人新建
 export const sqgr_add = (data) => http.post('/businesszy/gr/save', {
 	ywxh: "1121",

@@ -131,7 +131,7 @@
                 });
             },
             queryByPage() {
-                zy_querybypage("dw", this.pageNo, this.itemsPerPage, {
+                zy_querybycjr("dw", this.pageNo, this.itemsPerPage, {
                     dwqch: this.dwqch
                 }).then(resp => {
                     this.tableItems = resp.rows;
