@@ -12,13 +12,14 @@ const service = axios.create({
 service.interceptors.request.use(async config => {
 	config = Object.assign({bitload:true},config);
 	config.headers = { ...config.headers,...{'AITTUSERTOKEN': storage.getItem('isToken')?storage.getItem('isToken'):''}}
+	//console.log(998,config)
 	//是否使用loading
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
 	return config;
 },async error => {
-	console.log(1)
+	//console.log(1)
 	await Vue.prototype.$loading.hide();
 	await Vue.prototype.$message.error('请求配置错误!');
 	return Promise.reject('请求配置错误!')
@@ -58,9 +59,10 @@ service.interceptors.response.use(async response => {
 
 	}
 },async error => {
-	console.log(4)
+	//console.log(4)
 	await Vue.prototype.$loading.hide();
 	if(error.response){
+		//console.log(5)
 		if(error.response.data.msg){
 			await Vue.prototype.$message.error(error.response.data.msg);
 			return Promise.reject(error.response.data.msg)
@@ -69,6 +71,7 @@ service.interceptors.response.use(async response => {
 			return Promise.reject(error.response.data)
 		}
 	}else{
+		//console.log(6)
 		if(error.toString().indexOf('timeout')!==-1){
 			await Vue.prototype.$message.error('请求超时!');
 			return Promise.reject('请求超时!')

@@ -248,6 +248,7 @@ export default {
 	data(){
 	    return{
 			grInfo: this.$store.getters['userInfo/get'],
+			tipNeed:true,
 			formRules,
 			isload:true,
 			ywxh:'',
@@ -286,6 +287,24 @@ export default {
 	},
 	async mounted() {
 		await this.getBusinessDataFn();
+	},
+	async beforeRouteLeave(to,from,next){
+		if(this.tipNeed){
+			await this.$confirm('退出此次申请?',[
+				{
+					text:'退出',
+					onPress:async ()=>{
+						next();
+					}
+				},
+				{
+					text:'继续申请',
+					onPress:async ()=>{
+						next(false);
+					}
+				}
+			])
+		}
 	},
 	methods:{
 		//根据code获取信息
@@ -451,6 +470,7 @@ export default {
 				await this.$api.buyerSubmit(postData).then(async res=>{
 					await this.$loading.hide()
 					await this.$message.success('保存成功!');
+					this.tipNeed = false;
 					await this.$bit.router.back();
 				}).catch(err=>{})
 			}else{
