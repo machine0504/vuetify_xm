@@ -1,5 +1,5 @@
 <template>
-	<v-container>
+	<v-container class="pa-0">
 		<v-row cols="12" class="pa-6 headerImg">
 			<v-col><h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3></v-col>
 		</v-row>
@@ -24,42 +24,42 @@
 				typeArray: [
 					{
 						name: '单位',
-						show: true,
+						show: false,
 						path: "/ctt/sqdw"
 					},
 					{
 						name: '个人',
-						show: true,
+						show: false,
 						path: "/ctt/sqgr"
 					},
 					{
 						name: '幢',
-						show: true,
+						show: false,
 						path: "/ctt/zh/zhList"
 					},
 					{
 						name: '户',
-						show: true,
+						show: false,
 						path: "/ctt/hu/list"
 					},
 					{
 						name: '期房合同',
-						show: true,
+						show: false,
 						path: "/ctt/ht/qf"
 					},
 					{
 						name: '现房合同',
-						show: true,
+						show: false,
 						path: "/ctt/ht/xf"
 					},
 					{
 						name: '合同预览',
-						show: true,
+						show: false,
 						path: "/ctt/ht/preview"
 					},
                     {
                         name: '网签自行交易合同',
-                        show: true,
+                        show: false,
                         path: "/ctt/ht/clfzxjy"
                     },
 					{
@@ -68,9 +68,14 @@
 						path: "/ctt/public/lpb"
 					},
 					{
-						name: 'XX业务',
+						name: '存量房买卖',
 						show: true,
 						path: "/ctt/yw/clfwqba"
+					},
+					{
+						name: '存量房买卖(含抵押)-未实现',
+						show: false,
+						path: "/ctt/"
 					}
 				],
 				cardColors: [
