@@ -9,6 +9,7 @@ import indexRouter from './index_router'
 import regisRouter from './register_router'
 import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
+import RouterHzj from './router-hzj'
 
 Vue.use(Router)
 // const routerList=[];
@@ -30,7 +31,8 @@ let router = new Router({
   ...loginRouter,
   ...indexRouter,
   ...regisRouter,
-  ...userRouter
+  ...userRouter,
+  ...RouterHzj,
   ]
 });
 
@@ -53,27 +55,25 @@ router.beforeEach((to, from, next) => {
         next()
         return
     }
-	
-	//获取个人信息放入vuex
-	if(store.getters['userInfo/get'].token!=storage.getItem('isToken')||!store.getters['userInfo/get']){
-		BitApi.getGrInfo().then(res=>{
-			store.commit('userInfo/set',{
-				token:storage.getItem('isToken'),
-				grqch: res.userinfo.grqch,
-				zjhm: res.userinfo.zjhm,
-				lxdh: res.userinfo.lxdh,
-			});
-		})
-	}
 
   if (to.meta.auth) {
     if (Boolean(localStorage['isLogin'])) {
+		//获取个人信息放入vuex
+		if(store.getters['userInfo/get'].token!=storage.getItem('isToken')||!store.getters['userInfo/get']){
+			BitApi.getGrInfo().then(res=>{
+				store.commit('userInfo/set',{
+					token:storage.getItem('isToken'),
+					grqch: res.userinfo.grqch,
+					zjhm: res.userinfo.zjhm,
+					lxdh: res.userinfo.lxdh,
+				});
+			})
+		}
       next()
     } else {
       next('/login')
     }
-  } 
-  else {
+  }else {
     if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'||to.path==='/user'||to.path==='/unitregister'){
       let barShow=false
       store.commit('barShow',barShow)
