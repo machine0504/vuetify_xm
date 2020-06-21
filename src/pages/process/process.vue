@@ -113,6 +113,7 @@ export default {
 			await this.getProcessFn();
 		}
 		await this.$loading.hide();
+		this.$message.error('123')
 	},
 	methods: {
 		//获取流程

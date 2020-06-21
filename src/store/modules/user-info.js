@@ -1,7 +1,7 @@
 
 const state = {
 	token: '',
-	grqch: '11',
+	grqch: '',
 	zjhm: '',
 	lxdh: ''
 }

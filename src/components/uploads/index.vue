@@ -4,7 +4,7 @@
       <v-row align="center">
         <v-col v-for="(item1,index1) in imgdata" :key="index1" cols="4" lg="2" xl="1">
           <v-img
-            :src="item1.zjlj"
+            :src="baseconf.baseUrl+'/file/download?id='+item1.wjxh"
             v-if="item1.zjlj"
             width="100"
             height="100"
@@ -51,10 +51,12 @@
 <script>
 /*eslint-disable*/
 // import axios from "axios";
+import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
       valueUrl: "",
+	  baseconf,
       fileInfo: [],
       loading: {
         uploadIsLoading: false
@@ -227,7 +229,8 @@ export default {
     //图片地址错误，默认显示代替
     imgError(item1) {
       // this.imgshow=true
-      item1.zjlj = require("../../assets/imgerr.jpg");
+      //item1.zjlj = require("../../assets/imgerr.jpg");
+      item1.zjlj = baseconf.baseUrl+'/file/download?id='+item1.wjxh;
     }
   }
 };
