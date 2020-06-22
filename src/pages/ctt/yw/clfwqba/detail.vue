@@ -135,6 +135,9 @@
             <div class="bit-title"><bit-title title="存量房网签合同"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
+        <template>
+            <bit-tip class="py-2 text-center" tip="------------我是底线------------"></bit-tip>
+        </template>
 	</div>
 </template>
 <script>
