@@ -113,7 +113,7 @@
 export default {
   data() {
     return {
-      content: ``,
+      content: "",
       Idcard: "",
       grqch: "",
       lxdh: "",
@@ -243,7 +243,7 @@ export default {
         .post("/v1/user/register/exist", {
           type: "idcard",
           data: this.Idcard
-        })
+        },{bitload:false})
         .then(res => {
           console.log(res);
           this.errMsg = res;
