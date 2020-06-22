@@ -471,7 +471,7 @@ export default {
 					await this.$loading.hide()
 					await this.$message.success('保存成功!');
 					this.tipNeed = false;
-					await this.$bit.router.back();
+					await this.$router.back();
 				}).catch(err=>{})
 			}else{
 				await this.$bit.scrollToErr();

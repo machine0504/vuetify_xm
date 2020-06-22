@@ -4,6 +4,16 @@ export default [
 		path: '/zhifuTest',
 		name: 'zhifuTest',
 		component: () => import('@/pages/test/zhifuTest')
+	},
+	{
+		path: '/louPanBiaoTest',
+		name: 'louPanBiaoTest',
+		component: () => import('@/pages/test/louPanBiaoTest')
+	},
+	{
+		path: '/test',
+		name: 'test',
+		component: () => import('@/pages/test/test')
 	}
 ] 
    

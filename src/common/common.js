@@ -49,7 +49,7 @@ const router = {
 	},
 	back:(num)=>{
 		if(num ==void 0) {num = -1}
-		Router.go(num);
+		Router.back();
 	}
 }
 
