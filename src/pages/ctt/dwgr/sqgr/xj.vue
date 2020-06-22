@@ -33,9 +33,9 @@
 							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
-							<v-select v-model="gr.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="户籍-省" clearable
+							<v-select v-model="gr.s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="户籍-省"
 							 outlined dense></v-select>
-							<v-select v-model="gr.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="户籍-市" clearable
+							<v-select v-model="gr.hj" item-text="dickey" item-value="dicvalue" :items="computed_sh(gr.s)" label="户籍-市"
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -69,15 +69,15 @@
 							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="联系地址-省" clearable
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="联系地址-省" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="联系地址-市"
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="computed_sh(lx.s)" label="联系地址-市"
 							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="联系地址-区县"
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="computed_qx(lx.s,lx.sh)" label="联系地址-区县"
 							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -172,7 +172,50 @@
 			this.ywxh = this.$route.query.ywxh;
 		},
 		computed: {
+			//过滤得到省
+			computed_s() {
+				let newItems = [];
+				for (let item of this.$selectList.sshqx) {
+					if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
+						newItems.push(item)
+					}
+				}
+				return newItems;
+			},
+			//过滤得到市
+			computed_sh() {
+				return function(in_s) {
+					let newItems = [];
+					if (in_s) {
+						let s = (in_s + "").substr(0, 2);
+						for (let item of this.$selectList.sshqx) {
+							if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
+									4, 2) == "00") {
+								newItems.push(item);
+							}
+						}
+					}
+					return newItems;
+				}
 
+			},
+			//过滤得到区县
+			computed_qx() {
+				return function(in_s, in_sh) {
+					let newItems = [];
+					if (in_sh) {
+						let s = (in_s + "").substr(0, 2);
+						let sh = (in_sh + "").substr(0, 4);
+						for (let item of this.$selectList.sshqx) {
+							if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(
+									4, 2) != "00") {
+								newItems.push(item)
+							}
+						}
+					}
+					return newItems;
+				}
+			}
 		},
 		watch: {
 			//自动补全检测值
@@ -227,7 +270,7 @@
 				if (this.valid) {
 					//数据处理封装
 					this.gr.lx = [this.lx];
-					this.gr.hj = this.gr.s + this.gr.sh;
+					// this.gr.hj = this.gr.s + this.gr.sh;
 					const postData = {
 						gr: [this.gr]
 					}
