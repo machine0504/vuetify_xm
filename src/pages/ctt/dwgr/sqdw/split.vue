@@ -55,15 +55,15 @@
 						 outlined dense></v-text-field>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-select v-model="dw.lx[0].s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="省" :readonly="!isEditing_1"
+						<v-select v-model="dw.lx[0].s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="省" :readonly="!isEditing_1"
 						 :clearable="isEditing_1" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-select v-model="dw.lx[0].sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="市" :readonly="!isEditing_1"
+						<v-select v-model="dw.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="computed_sh(dw.lx[0].sh)" label="市" :readonly="!isEditing_1"
 						 :clearable="isEditing_1" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-select v-model="dw.lx[0].qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="区县" :readonly="!isEditing_1"
+						<v-select v-model="dw.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="computed_qx(dw.lx[0].s,dw.lx[0].sh)" label="区县" :readonly="!isEditing_1"
 						 :clearable="isEditing_1" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
@@ -145,15 +145,15 @@
 										 :clearable="isEditing_2" outlined dense></v-text-field>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-select v-model="dwItem.lx[0].s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="省" :readonly="!isEditing_2"
+										<v-select v-model="dwItem.lx[0].s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="省" :readonly="!isEditing_2"
 										 :clearable="isEditing_2" outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-select v-model="dwItem.lx[0].sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="市"
+										<v-select v-model="dwItem.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="computed_sh(dwItem.lx[0].s)" label="市"
 										 :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-select v-model="dwItem.lx[0].qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="区县"
+										<v-select v-model="dwItem.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="computed_qx(dwItem.lx[0].s,dwItem.lx[0].sh)" label="区县"
 										 :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
@@ -254,6 +254,52 @@
 				newDw2.dwxh = null;
 				this.newItems.push(newDw2);
 			});
+		},
+		computed: {
+			//过滤得到省
+			computed_s() {
+				let newItems = [];
+				for (let item of this.$selectList.sshqx) {
+					if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
+						newItems.push(item)
+					}
+				}
+				return newItems;
+			},
+			//过滤得到市
+			computed_sh() {
+				return function(in_s) {
+					let newItems = [];
+					if (in_s) {
+						let s = (in_s + "").substr(0, 2);
+						for (let item of this.$selectList.sshqx) {
+							if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
+									4, 2) == "00") {
+								newItems.push(item);
+							}
+						}
+					}
+					return newItems;
+				}
+
+			},
+			//过滤得到区县
+			computed_qx() {
+				return function(in_s, in_sh) {
+					let newItems = [];
+					if (in_sh) {
+						let s = (in_s + "").substr(0, 2);
+						let sh = (in_sh + "").substr(0, 4);
+						for (let item of this.$selectList.sshqx) {
+							if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(
+									4, 2) != "00") {
+								newItems.push(item)
+							}
+						}
+					}
+					return newItems;
+				}
+			}
 		},
 		watch: {
 
