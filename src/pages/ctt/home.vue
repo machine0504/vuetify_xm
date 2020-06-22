@@ -28,7 +28,7 @@
 						path: "/ctt/sqdw"
 					},
 					{
-						name: '申请个人',
+						name: '个人',
 						show: true,
 						path: "/ctt/sqgr?ywxh=1120"
 					},
