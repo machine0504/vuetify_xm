@@ -103,7 +103,7 @@
                     } else {
                         item.ztmc = "进行中";
                     }
-                    if (this.activeBtn == 0 ) {//进行中
+                    if (this.activeBtn == 0) { //进行中
                         if (item.zt == 0) {
                             newItems.push(item)
                         }
@@ -132,15 +132,17 @@
             },
             // 重置后刷新
             resetFresh(zt) {
-                this.activeBtn = zt;
-                console.log("重置页数刷新",this.activeBtn)
+                this.activeBtn = zt ? zt : this.activeBtn;
+                console.log("重置页数刷新", this.activeBtn)
                 this.pageNo = 1
                 this.itemsPerPage = 10;
                 this.queryByPage()
             },
             // 分页查询
             queryByPage() {
-                let postData ={zt:this.activeBtn==0?0:1};
+                let postData = {
+                    zt: this.activeBtn == 0 ? 0 : 1
+                };
                 yw_querylist("6110", this.pageNo, this.itemsPerPage, postData).then(resp => {
                     this.tableItems = resp.rows;
                     // this.itemsTotal = resp.total;

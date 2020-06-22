@@ -200,10 +200,11 @@ export default {
 			ldgh: {},
 			skfOptions: [],
 			zjjgOptions: [
-				{ value: '中国银行', text: '中国银行' },
-				{ value: '建设银行', text: '建设银行' },
-				{ value: '工商银行', text: '工商银行' },
-				{ value: '农业银行', text: '农业银行' }
+				{ value: '中国农业银行铜陵分行营业部', text: '中国农业银行铜陵分行营业部' },
+				{ value: '中国工商银行铜陵牡丹支行', text: '中国工商银行铜陵牡丹支行' },
+				{ value: '中国银行铜陵市长新支行', text: '中国银行铜陵市长新支行' },
+				{ value: '中国建设银行红星所', text: '中国建设银行红星所' },
+				{ value: '中国建设银行铜陵分行开发区支行', text: '中国建设银行铜陵分行开发区支行' }
 			],
 			jtcy: [
 				{

@@ -220,7 +220,8 @@ export default {
     previewImg(index) {
       let newarray = [];
       for (let i in this.imgdata) {
-        newarray.push(this.imgdata[i].zjlj);
+        //newarray.push(this.imgdata[i].zjlj);
+        newarray.push(baseconf.baseUrl+'/file/download?id='+this.imgdata[i].wjxh);
       }
       console.log(newarray)
       this.$imagePreview({

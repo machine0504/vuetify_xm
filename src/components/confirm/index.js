@@ -11,6 +11,7 @@ export default{
           if(btns&&btns.length>0){
             ConfirmInit.btns=btns
           }
+		  ConfirmInit.isShow=true
         }
     }
 }

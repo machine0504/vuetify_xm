@@ -4,7 +4,7 @@
 			class="bit-input-com"
 			outlined persistent-hint
 			hide-details="auto"
-			rows="1"
+			:rows="rows"
 			:rules="rules"
 			:auto-grow="autoGrow"
 			:readonly="readonly"
@@ -85,6 +85,9 @@ export default {
 		suffix:{
 			type: String,
 			default: ''
+		},
+		rows:{
+			default:1
 		}
 	},
 	data() {
