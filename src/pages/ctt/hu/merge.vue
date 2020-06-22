@@ -51,27 +51,27 @@
 									<v-textarea label="坐落" v-model="huItem.zl" readonly auto-grow outlined :rows="rows" dense></v-textarea>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-select label="建筑结构" v-model="huItem.jzjg" item-text="name" item-value="id" :items="selectList.jzjg" 
+									<v-select label="建筑结构" v-model="huItem.jzjg" item-text="dickey" item-value="dickey" :items="$selectList.jzjg" 
 									hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense readonly></v-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-select label="规划用途" v-model="huItem.ghyt" item-text="name" item-value="id" :items="selectList.ghyt"
+									<v-select label="规划用途" v-model="huItem.ghyt" item-text="dickey" item-value="dickey" :items="$selectList.ghyt"
 									hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense readonly></v-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-select label="房屋类型" v-model="huItem.fwlx" item-text="name" item-value="id" :items="selectList.fwlx"
+									<v-select label="房屋类型" v-model="huItem.fwlx" item-text="dickey" item-value="dickey" :items="$selectList.fwlx"
 									hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense readonly></v-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-select label="户型" v-model="huItem.hx" item-text="name" item-value="id" :items="selectList.hx"
+									<v-select label="户型" v-model="huItem.hx" item-text="dickey" item-value="dickey" :items="$selectList.hx"
 									hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense readonly></v-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-select label="户型结构" v-model="huItem.hxjg" item-text="name" item-value="id" :items="selectList.hxjg"
+									<v-select label="户型结构" v-model="huItem.hxjg" item-text="dickey" item-value="dickey" :items="$selectList.hxjg"
 									hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense readonly></v-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-select label="面积单位" v-model="huItem.mjdw" item-text="name" item-value="id" :items="selectList.mjdw"
+									<v-select label="面积单位" v-model="huItem.mjdw" item-text="dickey" item-value="dickey" :items="$selectList.mjdw"
 									hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense readonly></v-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
@@ -168,27 +168,27 @@
 							<v-textarea label="坐落" v-model="obj.zl" readonly  auto-grow outlined :rows="rows" dense></v-textarea>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="建筑结构" v-model="obj.jzjg" item-text="name" item-value="id" :items="selectList.jzjg" 
+							<v-select label="建筑结构" v-model="obj.jzjg" item-text="dickey" item-value="dickey" :items="$selectList.jzjg"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="规划用途" v-model="obj.ghyt" item-text="name" item-value="id" :items="selectList.ghyt"
+							<v-select label="规划用途" v-model="obj.ghyt" item-text="dickey" item-value="dickey" :items="$selectList.ghyt"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="房屋类型" v-model="obj.fwlx" item-text="name" item-value="id" :items="selectList.fwlx"
+							<v-select label="房屋类型" v-model="obj.fwlx" item-text="dickey" item-value="dickey" :items="$selectList.fwlx"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="户型" v-model="obj.hx" item-text="name" item-value="id" :items="selectList.hx"
+							<v-select label="户型" v-model="obj.hx" item-text="dickey" item-value="dickey" :items="$selectList.hx"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="户型结构" v-model="obj.hxjg" item-text="name" item-value="id" :items="selectList.hxjg"
+							<v-select label="户型结构" v-model="obj.hxjg" item-text="dickey" item-value="dickey" :items="$selectList.hxjg"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="面积单位" v-model="obj.mjdw" item-text="name" item-value="id" :items="selectList.mjdw"
+							<v-select label="面积单位" v-model="obj.mjdw" item-text="dickey" item-value="dickey" :items="$selectList.mjdw"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -274,7 +274,6 @@
 		zy_querybycjr,
 		zy_split,
 		zy_merge,
-		selectList
 	} from '../../../apis/ctt-hu.js';
 	
 	export default {
@@ -306,8 +305,6 @@
 				intRules,
 				floorRules
 			},
-			//集中引进数据字典
-			selectList: selectList,
 			obj: null, //合并后户
 			oldItems: [], //合并前户集合
 			valid: true, //form表单校验结果
@@ -316,7 +313,7 @@
 		},
 		created() {
 			//vuex获取待合并户信息
-			this.oldItems=this.$store.state.CTTYw.hu.origins;
+			this.oldItems=this.$store.state.CTTYw.zy.origins;
 			zy_querybycjr("zh1").then(resp => {
 				this.zh1 = resp;
 				

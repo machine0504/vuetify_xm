@@ -153,6 +153,24 @@ export default [
 				component: () => import('../pages/ctt/hu/merge'),
 				meta:{ title: '户合并',cttBar: true}
 			},
+			{
+				path: 'xzqh/add',
+				name: 'ctt-xzqh-add',
+				component: () => import('../pages/ctt/xzqh/add'),
+				meta:{ title: '行政区划新建',cttBar: true}
+			},
+			{
+				path: 'xzqh/list',
+				name: 'ctt-xzqh-list',
+				component: () => import('../pages/ctt/xzqh/list'),
+				meta:{ title: '行政区划',cttBar: true}
+			},
+			{
+				path: 'xzqh/detail',
+				name: 'ctt-xzqh-detail',
+				component: () => import('../pages/ctt/xzqh/detail'),
+				meta:{ title: '行政区划详情',cttBar: true}
+			},
             {
                 path: 'public/lpb',
                 name: 'ctt-lpb',

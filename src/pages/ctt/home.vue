@@ -48,6 +48,11 @@
 						path: "/ctt/hu/list"
 					},
 					{
+						name: '行政区划',
+						show: true,
+						path: "/ctt/xzqh/list"
+					},
+					{
 						name: '期房合同',
 						show: false,
 						path: "/ctt/ht/qf"
