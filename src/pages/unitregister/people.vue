@@ -136,9 +136,9 @@ export default {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[2],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
+              dwqch: this.$refs.money.name,
+              zjlb: this.$refs.money.zjlb,
+              zjhm: this.$refs.money.card
             })
             .then(res => {
               this.$router.replace("/index");
@@ -150,9 +150,9 @@ export default {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[3],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
+              dwqch: this.$refs.government.name,
+              zjlb: this.$refs.government.zjlb,
+              zjhm: this.$refs.government.card
             })
             .then(res => {
               this.$router.replace("/index");
@@ -164,9 +164,9 @@ export default {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[4],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
+              dwqch: this.$refs.other.name,
+              zjlb: this.$refs.other.zjlb,
+              zjhm: this.$refs.other.card
             })
             .then(res => {
               this.$router.replace("/index");

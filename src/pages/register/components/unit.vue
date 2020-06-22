@@ -8,7 +8,7 @@
 				<v-col cols="12" sm="6">
 					<v-text-field dense prepend-icon="mdi-account-outline" dark placeholder="请输入姓名" color="#9575cd" :rules="Namerules" v-model="grqch"></v-text-field>
 				</v-col>
-				<v-col v-if="grqch" cols="12" sm="6">
+				<v-col cols="12" sm="6">
 					<v-text-field
 						dense
 						prepend-icon="mdi-badge-account-horizontal-outline"
@@ -22,10 +22,10 @@
 						v-model="Idcard"
 					></v-text-field>
 				</v-col>
-				<v-col v-if="Idcard" cols="12" sm="6">
+				<v-col cols="12" sm="6">
 					<v-text-field dense prepend-icon="mdi-tablet-android" dark placeholder="请输入手机号" color="#9575cd" maxlength="11" :counter="11" :rules="Mobilerules" v-model="lxdh"></v-text-field>
 				</v-col>
-				<v-col v-if="lxdh" cols="12" sm="6" style="display:flex">
+				<v-col cols="12" sm="6" style="display:flex">
 					<v-text-field
 						dense
 						prepend-icon="mdi-whatsapp"
@@ -41,7 +41,7 @@
 					<!-- 验证码的按钮 -->
 					<v-btn depressed :disabled="!check_phone || !canSendCode" color="#64B5F6" dark ripple @click="sendCode">{{noteCodeText}}</v-btn>
 				</v-col>
-				<v-col v-if="code" cols="12" sm="6">
+				<v-col cols="12" sm="6">
 					<v-text-field
 						dense
 						prepend-icon="mdi-lock"
@@ -77,7 +77,7 @@
         </v-col> -->
 			</v-row>
 
-			<v-row v-if="dlmm" justify="center" align="center">
+			<v-row justify="center" align="center">
 				<v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required dark color="green">
 					<template v-slot:label>
 						<div @click.stop>

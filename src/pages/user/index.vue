@@ -20,25 +20,35 @@
               <v-expansion-panel-header>我的单位</v-expansion-panel-header>
               <v-expansion-panel-content>
                 <v-list>
-                  <v-list-item-group>
+                  <v-list-item-group v-if="isbind">
                     <v-list-item v-for="(item, i) in data" :key="i">
                       <v-list-item-icon>
                         <v-icon>mdi-domain</v-icon>
                       </v-list-item-icon>
                       <v-list-item-content>
                         <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title>
-                        <v-row v-if="isbind">
+                        <v-row>
                           <v-btn depressed color="#2196F3" dark ripple @click="visit">邀请成员</v-btn>
-                          <v-btn
+                          <v-btn depressed color="#673AB7" dark ripple @click="unbind">解除绑定</v-btn>
+                          <!-- <v-btn
                             depressed
-                            color="#673AB7"
+                            color="#64b5f6"
                             dark
                             ripple
-                            @click="unbind"
-                          >解除绑定</v-btn>
-                          <v-btn depressed color="#64b5f6" dark ripple @click="edit(item.dwxh,i)">信息修改</v-btn>
+                            @click="edit(item.dwxh,i)"
+                          >信息修改</v-btn> -->
                         </v-row>
-                        <v-row v-else>
+                      </v-list-item-content>
+                    </v-list-item>
+                  </v-list-item-group>
+                  <v-list-item-group v-else>
+                    <v-list-item>
+                      <v-list-item-icon>
+                        <v-icon>mdi-domain</v-icon>
+                      </v-list-item-icon>
+                      <v-list-item-content>
+                        <!-- <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title> -->
+                        <v-row>
                           <v-btn depressed color="#00BCD4" dark ripple @click="addunit">添加单位</v-btn>
                         </v-row>
                       </v-list-item-content>
@@ -54,12 +64,13 @@
         </v-list-item>
       </v-list-item-group>
     </v-list>
-    <Code :terms="terms" @close="close"></Code>
+    <!-- <Code :terms="terms" @close="close"></Code> -->
     <formData :forms="forms" @close="formclose" :dwqch="dwqch" :zjhm="zjhm"></formData>
   </div>
 </template>
 
 <script>
+/*eslint-disable*/
 import Code from "../../components/code/index";
 import formData from "./components/formdata";
 export default {
@@ -77,19 +88,24 @@ export default {
     forms: false,
     isbind: true,
     //单位休息修改参数
-    dwqch:'',
-    zjhm:''
+    dwqch: "",
+    zjhm: ""
   }),
   created() {
     if (!this.$system()) {
       this.height = 300;
     }
-    this.$http.get("/v1/user/getSession").then(res => {
+  if(localStorage['isToken']!==undefined){
+        this.$http.get("/v1/user/getSession").then(res => {
       console.log(res);
-      if (res.dwid) {
+      if (res.dwid !== "") {
         this.data.push(res.dwid);
+      } else {
+        console.log("sss");
+        this.isbind = false;
       }
     });
+  }
   },
   components: {
     Code,
@@ -97,7 +113,8 @@ export default {
   },
   methods: {
     visit() {
-      this.terms = true;
+      // this.terms = true;
+      this.$router.replace('/user/visitmember')
     },
     close() {
       this.terms = false;
@@ -106,13 +123,15 @@ export default {
       this.$router.replace("/unitregister");
     },
     //单位信息修改
-    edit(dwxh,i) {
-      this.$http.post('/organization/query',{
-        dwxh:dwxh
-      }).then(res=>{
-        this.dwqch=res[i].dwqch
-        this.zjhm=res[i].zjhm
-      })
+    edit(dwxh, i) {
+      this.$http
+        .post("/organization/query", {
+          dwxh: dwxh
+        })
+        .then(res => {
+          this.dwqch = res[i].dwqch;
+          this.zjhm = res[i].zjhm;
+        });
       this.forms = true;
     },
     formclose() {
@@ -120,21 +139,21 @@ export default {
     },
     //解除绑定
     unbind() {
-      // this.$http
-      //   .get("/v1/user/account/unbindOrg")
-      //   .then(res => {
-      //     this.isbind=false
-      //   })
-      //   .catch(err => {
-      //     console.log(err);
-      //   });
+      this.$http
+        .get("/v1/user/account/unbindOrg")
+        .then(res => {
+          this.isbind=false
+        })
+        .catch(err => {
+          console.log(err);
+        });
     }
   }
 };
 </script>
 
 <style scoped>
-.v-expansion-panel-header {
+.v-expansion-panel-header{
   padding-left: 0px !important;
 }
 .v-btn {

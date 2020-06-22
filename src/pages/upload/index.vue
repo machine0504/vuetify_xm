@@ -1,7 +1,7 @@
 <template>
   <v-container>
-    <!-- <myUpload :ywbh="ywbh" :imgdata="imgdata1" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
-    <myUpload :ywbh="ywbh" :imgdata="imgdata2" :wjxh="wjxh" :wjmc="wjmc"></myUpload> -->
+    <!-- <myUpload :ywbh="ywbh" :imgdata="imgdata1" :wjxh="wjxh" :wjmc="wjmc"></myUpload> -->
+    <!-- <myUpload :ywbh="ywbh" :imgdata="imgdata2" :wjxh="wjxh" :wjmc="wjmc"></myUpload> -->
     <agreeMent :terms="terms" @close="close"></agreeMent>
     <!-- <Code :terms="terms" @close="close"></Code> -->
   </v-container>

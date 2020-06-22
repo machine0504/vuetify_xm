@@ -128,6 +128,7 @@ export default {
             reader.onload = function() {
               // 文件读取完成后
               // 读取完成后，将结果赋值给img的src
+              console.log(this.result)
               that.valueUrl = this.result;
               that.$http
                 .post("/file/upload", {
@@ -221,6 +222,7 @@ export default {
       for (let i in this.imgdata) {
         newarray.push(this.imgdata[i].zjlj);
       }
+      console.log(newarray)
       this.$imagePreview({
         images: newarray,
         index: index
