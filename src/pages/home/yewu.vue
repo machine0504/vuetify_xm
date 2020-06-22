@@ -9,6 +9,7 @@
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(3)">买方2</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(4)">银行工作人员</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(5)">预审工作人员</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="regFn()">注册</v-btn>
 		      </v-col>
 		      <v-col cols="12" sm="6">
@@ -95,13 +96,14 @@ export default {
     },
     methods:{
 		//获取个人信息
-		getGrInfoFn(){
+		getGrInfoFn(grInfo){
 			this.$api.getGrInfo().then(res=>{
 				this.$store.commit('userInfo/set',{
 					token:this.$bit.storage.getItem('isToken'),
 					grqch: res.userinfo.grqch,
 					zjhm: res.userinfo.zjhm,
 					lxdh: res.userinfo.lxdh,
+					roles:grInfo.roles
 				})
 			})
 		},
@@ -109,29 +111,40 @@ export default {
 		async signFn(index){
 			let signData=[
 				{//卖方1
-					account: '13880605103',
+					account: '53880605025',
 					password: '123456',
-					grqch:'王钢'
+					grqch:'王发芝',
+					roles:30
 				},
 				{//卖方2
-					account: '13880605104',
+					account: '63880605025',
 					password: '123456',
-					grqch:'刘玲'
+					grqch:'夏明荣',
+					roles:30
 				},
 				{//买方1
 					account: '13880605025',
 					password: '123456',
-					grqch:'王小天'
+					grqch:'王小天',
+					roles:30
 				},
 				{//买方2
 					account: '33880605025',
 					password: '123456',
-					grqch:'静静'
+					grqch:'静静',
+					roles:30
 				},
 				{//银行
-					account: '43880605025',
+					account: '53880605025',
 					password: '123456',
-					grqch:'银行工作人员'
+					grqch:'银行工作人员',
+					roles:26
+				},
+				{//预审
+					account: '53880605025',
+					password: '123456',
+					grqch:'预审工作人员',
+					roles:11
 				}
 			];
 			await this.$loading.show();
@@ -139,28 +152,28 @@ export default {
 			await this.$http.post('/sys/login/login', signData[index]).then(async res => {
 					this.$bit.storage.setItem('isToken', res);
 					this.$message.success('切换成功,当前登录 ' + signData[index].grqch + '!');
-					this.getGrInfoFn();
+					this.getGrInfoFn(signData[index]);
 					await this.$loading.hide();
 				}).catch(err => {
 					this.$message.error('切换用户失败,请重试!');
 				});
 		},
 		async regFn(){
-			// let regData = {
-			// 	grqch:'银行工作人员',
-			// 	zjlb:'居民身份证',
-			// 	zjhm:'513021198907262222',
-			// 	lxdh:'43880605025',
-			// 	dlzh:'43880605025',
-			// 	dlmm:'123456'
-			// };
-			// await this.$loading.show();
-			// await this.$http.post('/v1/user/register', regData).then(async res => {
-			// 		this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
-			// 		await this.$loading.hide();
-			// 	}).catch(err => {
-			// 		this.$message.error('注册用户失败,请重试!');
-			// 	});
+			let regData = {
+				grqch:'夏明荣',
+				zjlb:'居民身份证',
+				zjhm:'340703196103260028',
+				lxdh:'63880605025',
+				dlzh:'63880605025',
+				dlmm:'123456'
+			};
+			await this.$loading.show();
+			await this.$http.post('/v1/user/register', regData).then(async res => {
+					this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
+					await this.$loading.hide();
+				}).catch(err => {
+					this.$message.error('注册用户失败,请重试!');
+				});
 		}
     }
 }

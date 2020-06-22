@@ -65,8 +65,8 @@
 						</v-menu>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-select label="面积单位" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx.mjdw" hint="必填" persistent-hint item-text="text"
-						 item-value="value" :items="mjdwItems" outlined dense></v-select>
+						<v-select label="面积单位" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx.mjdw" hint="必填" persistent-hint item-text="dickey"
+						 item-value="dickey" :items="$selectList.mjdw" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
 						<v-text-field label="建筑面积" v-model="zhxx.jzmj"
@@ -81,12 +81,12 @@
 						maxlength="15" :counter="15" hint="必填" persistent-hint :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-select label="建筑结构" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx.jzjg1" hint="必填" persistent-hint item-text="text"
-						 item-value="value" :items="jzjgItems" outlined dense></v-select>
+						<v-select label="建筑结构" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx.jzjg1" hint="必填" persistent-hint item-text="dickey"
+						 item-value="dickey" :items="$selectList.jzjg" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
-						<v-select label="规划用途" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx.ghyt1" hint="必填" persistent-hint item-text="text"
-						 item-value="value" :items="ghytItems" outlined dense></v-select>
+						<v-select label="规划用途" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx.ghyt1" hint="必填" persistent-hint item-text="dickey"
+						 item-value="dickey" :items="$selectList.ghyt" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
 						<v-text-field label="分摊系数" v-model="zhxx.ftxs" :readonly="!isEditing_1" :clearable="isEditing_1" type="number"
@@ -182,8 +182,8 @@
 										<date-picker label="建成年代" v-model="zhItem.jcnd"/>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-select label="面积单位" :readonly="!isEditing_2" :clearable="isEditing_2" v-model="zhItem.mjdw" hint="必填" persistent-hint item-text="text"
-										 item-value="value" :rules="validateRules.NOEmpty" :items="mjdwItems" outlined dense></v-select>
+										<v-select label="面积单位" :readonly="!isEditing_2" :clearable="isEditing_2" v-model="zhItem.mjdw" hint="必填" persistent-hint item-text="dickey"
+										 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.mjdw" outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
 										<v-text-field label="建筑面积" v-model="zhItem.jzmj" :rules="validateRules.floatRules"
@@ -198,12 +198,12 @@
 										maxlength="15" :counter="15" hint="必填" persistent-hint :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-select label="建筑结构" :readonly="!isEditing_2" :clearable="isEditing_2" v-model="zhItem.jzjg1" hint="必填" persistent-hint item-text="text"
-										 item-value="value" :rules="validateRules.NOEmpty" :items="jzjgItems" outlined dense></v-select>
+										<v-select label="建筑结构" :readonly="!isEditing_2" :clearable="isEditing_2" v-model="zhItem.jzjg1" hint="必填" persistent-hint item-text="dickey"
+										 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.jzjg" outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
-										<v-select label="规划用途" :readonly="!isEditing_2" :clearable="isEditing_2" v-model="zhItem.ghyt1" hint="必填" persistent-hint item-text="text"
-										 item-value="value" :rules="validateRules.NOEmpty" :items="ghytItems" outlined dense></v-select>
+										<v-select label="规划用途" :readonly="!isEditing_2" :clearable="isEditing_2" v-model="zhItem.ghyt1" hint="必填" persistent-hint item-text="dickey"
+										 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.ghyt" outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
 										<v-text-field label="分摊系数" v-model="zhItem.ftxs" :readonly="!isEditing_2" :clearable="isEditing_2" type="number"
@@ -282,67 +282,6 @@
 			valid: true, //form表单校验结果
 			rows: 1,//textarea默认一行
 			menu1: false,//日期组件
-			mjdwItems: [
-				{
-					text:'平方米',
-					value:'平方米'
-				},
-				{
-					text:'亩',
-					value:'亩'
-				},
-				{
-					text:'公顷',
-					value:'公顷'
-				},
-			],
-			ghytItems: [
-				{
-					text:'住宅',
-					value:1,
-				},
-				{
-					text:'别墅',
-					value:2,
-				},
-				{
-					text:'高档公寓',
-					value:3,
-				},
-				{
-					text:'公共设施',
-					value:4,
-				},
-				{
-					text:'集体宿舍',
-					value:5,
-				}
-			],
-			jzjgItems: [
-				{
-					text:'钢结构',
-					value:1,
-				},
-				{
-					text:'钢和钢筋混凝土结构',
-					value:2,
-				},
-				{
-					text:'钢筋混凝土结构',
-					value:3,
-				},
-				{
-					text:'砖木结构',
-					value:4,
-				},
-				{
-					text:'混合结构',
-					value:5,
-				},
-				{
-					text:'其它结构',
-					value:6,
-				}],
 			qxfItems: [
 				{
 					text:'期房',

@@ -22,3 +22,13 @@ export const zh1Split = (oldZh, newList) => http.post('/businesszy/zh1/split',{
 	}],
 	"zh1": newList
 })
+
+//幢合并
+export const zh1Merge = (oldList, newZh) => http.post('/businesszy/zh1/merge',{
+	ywxh: "1325",
+	"oldzh1": oldList,
+	"zh1": [{
+		...newZh
+	}]
+})
+

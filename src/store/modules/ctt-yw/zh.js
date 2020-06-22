@@ -1,7 +1,10 @@
 export default {
 	namespaced: true,
 	state: {
-		zh : {}
+		//幢详情
+		zh : {},
+		//带合并幢
+		zhList : []
 	},
 	actions: {},
 	mutations: {
@@ -9,7 +12,13 @@ export default {
 	        state.zh = val
 	    },
 	    clearZh(state){
-	        state.zh = []
-	    }
+	        state.zh = {}
+	    },
+		setZhList(state, val) {
+			state.zhList = val
+		},
+		clearZhList(state){
+			state.zhList = []
+		}
 	}
 }

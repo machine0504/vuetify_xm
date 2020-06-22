@@ -1,6 +1,6 @@
 <template>
-	<v-app v-if="$store.state.tabload.tabload.show">
-		<v-app-bar app>
+	<v-app>
+		<v-app-bar app  v-if="$store.state.tabload.tabload.show">
 			<v-app-bar-nav-icon class="lg2"><v-img class="lg3" src="@/assets/applogo2.png"></v-img></v-app-bar-nav-icon>
 			<v-toolbar-title class="headline text-uppercase">一体化平台</v-toolbar-title>
 			<v-spacer></v-spacer>
@@ -12,7 +12,6 @@
 		
 		<v-content><router-view></router-view></v-content>
 	</v-app>
-	<v-app v-else><router-view></router-view></v-app>
 </template>
 <script>
 /*eslint-disable*/

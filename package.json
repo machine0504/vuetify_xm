@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "axios": "^0.19.2",
+    "babel-loader": "^8.1.0",
     "core-js": "^3.6.5",
     "qs": "^6.9.4",
     "url-search-params-polyfill": "^8.1.0",
@@ -49,7 +50,8 @@
       "no-unused-vars": 0,
       "no-constant-condition": 0,
       "no-empty": 0,
-      "no-unreachable": 0
+      "no-unreachable": 0,
+      "no-unused-components": 0
     }
   },
   "browserslist": [

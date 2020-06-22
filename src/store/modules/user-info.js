@@ -3,7 +3,9 @@ const state = {
 	token: '',
 	grqch: '',
 	zjhm: '',
-	lxdh: ''
+	lxdh: '',
+	roles:'30',//30 消费  26 银行操作员 11预审工作人员
+	
 }
 
 const getters = {
@@ -18,6 +20,7 @@ const mutations = {
 		state.grqch = data.grqch?data.grqch:'';
 		state.zjhm = data.zjhm?data.zjhm:'';
 		state.lxdh = data.lxdh?data.lxdh:'';
+		state.roles = data.roles?data.roles:'30';
 	}
 }
 

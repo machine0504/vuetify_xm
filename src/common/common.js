@@ -49,7 +49,7 @@ const router = {
 	},
 	back:(num)=>{
 		if(num ==void 0) {num = -1}
-		Router.go(num);
+		Router.back();
 	}
 }
 
@@ -136,10 +136,11 @@ const listStatus = (list) =>{
 }
 
 //页面 定位 报错输入框
-const scrollToErr = () =>{
+const scrollToErr = (selector) =>{
+	if(selector==void 0){selector = '.bit-input-com.error--text'}
 	document.activeElement.blur();
 	setTimeout(() => {
-		let el = document.querySelector('.bit-input-com.error--text');
+		let el = document.querySelector(selector);
 		let h = window.screen.availHeight;
 		let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
 		let scrollTop2 = el.parentElement.parentElement.offsetTop;

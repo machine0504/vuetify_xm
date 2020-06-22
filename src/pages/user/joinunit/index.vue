@@ -1,0 +1,55 @@
+<template>
+  <v-container>
+    <v-card class="mx-auto" max-width="400" elevation="12">
+      <v-card-text class="text--primary">
+        <div>单位管理员邀请你加入</div>
+        <div>西安必特思维有限公司，是否加入?</div>
+      </v-card-text>
+      <v-row justify="center">
+        <v-card-actions>
+          <v-btn color="indigo" class="ma-2 white--text" outlined @click="joinunit">
+            <v-icon right dark>mdi-check-outline</v-icon>确认
+          </v-btn>
+          <v-btn color="primary" class="ma-2 white--text" outlined>
+            <v-icon right dark>mdi-close-outline</v-icon>取消
+          </v-btn>
+        </v-card-actions>
+      </v-row>
+    </v-card>
+  </v-container>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      userid: 0
+    };
+  },
+  async created() {
+    if (localStorage["isLogin"] === undefined) {
+    //   await this.$http.get("/v1/user/getSession").then(res => {
+    //     this.userid = res.userid;
+    //   });
+      this.$router.replace(
+        `/login?id=1&dwid=${this.$route.query.dwid}`
+      );
+    } else {
+      await this.$http.get("/v1/user/getSession").then(res => {
+        this.userid = res.userid;
+      });
+    }
+  },
+  methods: {
+    joinunit() {
+      this.$http
+        .post("/v1/user/account/bindOrg", {
+          dwxh: this.$route.query.dwid,
+          grxh: this.userid|this.$route.query.userid
+        })
+        .then(res => {
+          console.log(res);
+        });
+    }
+  }
+};
+</script>

@@ -175,14 +175,6 @@ export default {
 					}
 				},
 				{
-					name: '商品现房买卖',
-					show: true
-				},
-				{
-					name: '商品现房买卖(含抵押)',
-					show: true
-				},
-				{
 					name: '存量房买卖',
 					show: true,
 					fn:()=>{
@@ -195,42 +187,6 @@ export default {
 					fn:()=>{
 						this.$bit.router.push('/my-houses',{ywxh:2031})
 					}
-				},
-				{
-					name: '在建工程抵押',
-					show: true
-				},
-				{
-					name: '商品现房抵押',
-					show: true
-				},
-				{
-					name: '二手房纯抵押',
-					show: true,
-				},
-				{
-					name: '存量房变更',
-					show: false
-				},
-				{
-					name: '存量房抵押注销',
-					show: false
-				},
-				{
-					name: '现房资金监管',
-					show: false
-				},
-				{
-					name: '存量房资金监管',
-					show: false
-				},
-				{
-					name: 'aaa',
-					show: false
-				},
-				{
-					name: 'bbb',
-					show: false
 				}
 			],
 			cardColors: ['#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14'],
@@ -244,13 +200,45 @@ export default {
 		};
 	},
 	created() {
-		this.inite();
+	if(localStorage['isToken']!==undefined){
+        this.$http.get("/v1/user/getSession").then(res => {
+		  console.log(res);
+		  if(res.roles.length>0){
+			 for(let i in res.roles){
+				 if(res.roles[i].id===25){
+					 let addroles=[{
+						 name:'在建工程抵押',
+						 show:true
+					 },{
+						 name:'商品现房抵押',
+						 show:true
+					 },{
+						 name:'二手房纯抵押',
+						 show:true
+					 }]
+					 this.typeArray=this.typeArray.concat(addroles)
+					 this.inite();
+				 }
+			 }
+		  }else{
+			  this.inite();
+		  }
+    });
+  }
 	},
 	async mounted() {
 		//获取个人信息
 		this.getGrInfoFn();
 		//弹出绑定单位 勾选菜单或推荐买卖
-		
+		if(this.$route.params.firstlogin&&+this.$route.params.firstlogin==1){
+			delete this.$route.params.firstlogin;
+			this.$confirm('是否需要注册成为单位管理员?',[
+				{text:'暂不需要'},
+				{text:'好的,去注册',onPress:()=>{
+					this.$router.push('unitregister');
+				}}
+			])
+		}
 		
 	},
 	methods: {

@@ -1,5 +1,6 @@
 <template>
 	<div class="page-detail pa-3" v-if="!isLoad">
+		<v-form ref="form">
 		<!-- 业务基本信息 -->
 		<template>
 			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
@@ -17,7 +18,7 @@
 								<template v-if="list.login_sfyd == '将登'">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="业务编号" :value="ywbh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="业务状态" :value="status.str"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="共有情况" :value="bussinfo.gyqk"></bit-input></v-col>
+									<v-col v-if="bussinfo.gyqk" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="共有情况" :value="bussinfo.gyqk"></bit-input></v-col>
 								</template>
 							</v-row>
 						</v-card-text>
@@ -29,11 +30,11 @@
 		<template>
 			<div class="bit-title"><bit-title title="出受人信息"></bit-title></div>
 			<div class="seller-content">
-				<div class="seller-div mb-3" v-for="(yd, index) in yideng" :key="index">
+				<div class="seller-div mb-3">
 					<v-card class="pt-2">
 						<v-card-text class="py-2 px-0 pb-0" elevation="5">
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6" v-for="(yd, index) in yideng" :key="index">
 									<bit-input disabled auto-grow label="出受人" :value="yd.grqch + '（' + yd.zjhm + '）'"></bit-input>
 								</v-col>
 							</v-row>
@@ -46,11 +47,11 @@
 		<template v-if="jiangdeng.length > 0">
 			<div class="bit-title"><bit-title title="买受人信息"></bit-title></div>
 			<div class="seller-content">
-				<div class="seller-div mb-3" v-for="(jd, index) in jiangdeng" :key="index">
+				<div class="seller-div mb-3">
 					<v-card class="pt-2">
 						<v-card-text class="py-2 px-0 pb-0" elevation="5">
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"  v-for="(jd, index) in jiangdeng" :key="index">
 									<bit-input disabled auto-grow label="买受人" :value="jd.grqch + '（' + jd.zjhm + '）'"></bit-input>
 								</v-col>
 							</v-row>
@@ -127,7 +128,7 @@
 			</div>
 		</template>
 		<!-- 快递信息 只有买方查看 -->
-		<template v-if="list.login_sfyd == '将登' && kdxx.length > 0">
+		<template v-if="+grInfo.roles==30&&list.login_sfyd == '将登' && kdxx.length > 0">
 			<div class="bit-title"><bit-title title="收件信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -144,23 +145,23 @@
 			</div>
 		</template>
 		<!-- 水、电、气、有线电视 过户 -->
-		<template>
+		<template v-if="+grInfo.roles==30">
 			<div class="bit-title"><bit-title title="水、电、气、有线电视联动过户"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
 					<v-card class="pt-2" elevation="5">
 						<v-card-text class="py-2 px-0 pb-0">
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="3">
 									<bit-input disabled label="自来水用户号" placeholder="未选择线上过户" :value="ldgh.shh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="3">
 									<bit-input disabled label="供电用户号" placeholder="未选择线上过户" :value="ldgh.dhh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="3">
 									<bit-input disabled label="燃气用户号" placeholder="未选择线上过户" :value="ldgh.qhh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="3">
 									<bit-input disabled label="有线电视用户号" placeholder="未选择线上过户" :value="ldgh.yxdshh"></bit-input>
 								</v-col>
 							</v-row>
@@ -179,8 +180,8 @@
 				</template>
 			</div>
 		</template>
-		<!-- 按钮 -->
-		<template>
+		<!-- 按钮 消费者-->
+		<template  v-if="+grInfo.roles==30">
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col cols="12" sm="8" md="5" lg="3">
@@ -210,9 +211,120 @@
 				</v-row>
 			</div>
 		</template>
+		<!-- 银行审核 -->
+		<template v-if="+grInfo.roles==26">
+			<div class="bit-title"><bit-title title="抵押信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select label="抵押方式" v-model="bussinfo.dyxx_dyfs" :items="[{value:'最高额抵押',text:'最高额抵押'},{value:'一般抵押',text:'一般抵押'}]"></bit-select>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="被担保主债权数额" v-model="bussinfo.dyxx_bdbzzqse" suffix="元" :rules="formRules.moneyRules"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="抵押权利起始日期" v-model="bussinfo.dyqlqsrq" :rules="formRules.NOEmpty"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="抵押权利结束日期" v-model="bussinfo.dyqljsrq" :rules="formRules.NOEmpty"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="抵押范围" v-model="bussinfo.dyxx_dyfw" :rules="formRules.NOEmpty" placeholder="全部/以抵押双方约定为准/贷款"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 意见内容 银行 -->
+		<template v-if="+grInfo.roles==26">
+			<div class="bit-title"><bit-title title="审核意见"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3">
+					<v-card>
+						<v-card-text class="pa-0 pt-1" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<v-chip class="ma-1" color="primary" @click="setYJFn('同意','同意')"> 同意 </v-chip>
+									<v-chip class="ma-1" color="error" @click="setYJFn('资料不全','不同意')"> 资料不全 </v-chip>
+									<v-chip class="ma-1" color="error" @click="setYJFn('资料错误','不同意')"> 资料错误 </v-chip>
+									<v-chip class="ma-1" color="error" @click="setYJFn('资料模糊','不同意')"> 资料模糊 </v-chip>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input class="mb-1" auto-grow :error="yijian.error" rows="4" v-model="yijian.val" placeholder="请输入审核的意见!"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 按钮 银行-->
+		<template  v-if="+grInfo.roles==26">
+			<div class="btn-div">
+				<v-row justify="center">
+					<v-col cols="12" sm="8" md="5" lg="3">
+						<template>
+							<bit-tip tip="请仔细核对以上信息" center></bit-tip>
+							<div class="mt-3" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+								<v-btn x-large color="error" width="46%" @click="yhDisagreeFn">不同意</v-btn>
+								<v-btn x-large color="primary" width="46%" @click="yhAgreeFn">同意</v-btn>
+							</div>
+						</template>
+					</v-col>
+				</v-row>
+			</div>
+		</template>
+		<!-- 预审 -->
+		<!-- 意见内容 预审 -->
+		<template v-if="+grInfo.roles==11">
+			<div class="bit-title"><bit-title title="审核意见"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3">
+					<v-card>
+						<v-card-text class="pa-0  pt-1" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<v-chip class="ma-1" color="primary" @click="setYJFn('同意','同意')"> 同意 </v-chip>
+									<v-chip class="ma-1" color="error" @click="setYJFn('资料不全','不同意')"> 资料不全 </v-chip>
+									<v-chip class="ma-1" color="error" @click="setYJFn('资料错误','不同意')"> 资料错误 </v-chip>
+									<v-chip class="ma-1" color="error" @click="setYJFn('资料模糊','不同意')"> 资料模糊 </v-chip>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input class="mb-1" auto-grow :error="yijian.error" rows="4" v-model="yijian.val" placeholder="请输入审核的意见!"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 按钮 银行-->
+		<template  v-if="+grInfo.roles==11">
+			<div class="btn-div">
+				<v-row justify="center">
+					<v-col cols="12" sm="8" md="5" lg="3">
+						<template>
+							<bit-tip tip="请仔细核对以上信息" center></bit-tip>
+							<div class="mt-3" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+								<v-btn x-large color="error" width="46%" @click="ysDisagreeFn">不同意</v-btn>
+								<v-btn x-large color="primary" width="46%" @click="ysAgreeFn">同意</v-btn>
+							</div>
+						</template>
+					</v-col>
+				</v-row>
+			</div>
+		</template>
+		
+		</v-form>
 	</div>
 </template>
 <script>
+import {formRules} from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 export default {
 	components: { upLoad },
@@ -220,6 +332,7 @@ export default {
 		return {
 			isLoad: true,
 			grInfo: this.$store.getters['userInfo/get'],
+			formRules,
 			list:null,
 			status: null,
 			ywxh: '',
@@ -231,7 +344,11 @@ export default {
 			bussinfo: {},
 			kdxx: null,
 			ldgh: null,
-			upLoadList: []
+			upLoadList: [],
+			yijian:{
+				error:false,
+				val:''
+			}
 		};
 	},
 	async mounted() {
@@ -342,6 +459,141 @@ export default {
 				{text:'继续申请'},
 				])
 		},
+		//银行审核
+		async yhDisagreeFn(){
+			//不同意时 审核意见必填
+			if(this.$refs.form.validate()){
+				if(this.yijian.val==''||this.yijian.val==null||this.yijian.val==undefined){
+					await this.$message.error('请输入审核意见!');
+					this.yijian.error = true;
+					await this.$bit.scrollToErr();
+				}else{
+					await this.$loading.show();
+					this.yijian.error = false;
+					//业务保存
+					let postData={
+						ywxh:this.ywxh,
+						ywbh:this.ywbh,
+						house:this.house,
+						bussinfo:this.bussinfo,
+						yideng:this.yideng,
+						jiangdeng:this.jiangdeng,
+						ldgh:this.ldgh,
+						kdxx:this.kdxx
+					}
+					await this.$api.buyerSubmit(postData).then(async res=>{
+						//提交流程
+						await this.$api.businessBack({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: this.yijian.val }).then(async res1=>{
+							await this.$loading.hide();
+							await this.$message.success('审核提交成功!');
+							await this.$bit.router.back();
+						})
+					})
+				}
+			}else{
+				await this.$bit.scrollToErr();
+			}
+		},
+		async yhAgreeFn(){
+			//同意时 审核意见默认同意
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				this.yijian.error = false;
+				//业务保存
+				let postData={
+					ywxh:this.ywxh,
+					ywbh:this.ywbh,
+					house:this.house,
+					bussinfo:this.bussinfo,
+					yideng:this.yideng,
+					jiangdeng:this.jiangdeng,
+					ldgh:this.ldgh,
+					kdxx:this.kdxx
+				}
+				await this.$api.buyerSubmit(postData).then(async res=>{
+					//提交流程
+					await this.$api.businessBack({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: this.yijian.val?this.yijian.val:'同意' }).then(async res1=>{
+						await this.$loading.hide();
+						await this.$message.success('审核提交成功!');
+						await this.$bit.router.back();
+					})
+				})
+			}else{
+				await this.$bit.scrollToErr();
+			}
+		},
+		//预审审核
+		async ysDisagreeFn(){
+			//不同意时 审核意见必填
+			if(this.yijian.val==''||this.yijian.val==null||this.yijian.val==undefined){
+				await this.$message.error('请输入审核意见!');
+				this.yijian.error = true;
+				await this.$bit.scrollToErr();
+			}else{
+				await this.$loading.show();
+				this.yijian.error = false;
+				//业务保存
+				let postData={
+					ywxh:this.ywxh,
+					ywbh:this.ywbh,
+					house:this.house,
+					bussinfo:this.bussinfo,
+					yideng:this.yideng,
+					jiangdeng:this.jiangdeng,
+					ldgh:this.ldgh,
+					kdxx:this.kdxx
+				}
+				await this.$api.buyerSubmit(postData).then(async res=>{
+					//提交流程
+					await this.$api.businessBack({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: this.yijian.val }).then(async res1=>{
+						await this.$loading.hide();
+						await this.$message.success('审核提交成功!');
+						await this.$bit.router.back();
+					})
+				})
+			}
+		},
+		async ysAgreeFn(){
+			//同意时 审核意见默认同意
+			await this.$loading.show();
+			this.yijian.error = false;
+			//业务保存
+			let postData={
+				ywxh:this.ywxh,
+				ywbh:this.ywbh,
+				house:this.house,
+				bussinfo:this.bussinfo,
+				yideng:this.yideng,
+				jiangdeng:this.jiangdeng,
+				ldgh:this.ldgh,
+				kdxx:this.kdxx
+			}
+			await this.$api.buyerSubmit(postData).then(async res=>{
+				//提交流程
+				await this.$api.businessBack({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: this.yijian.val?this.yijian.val:'同意' }).then(async res1=>{
+					await this.$loading.hide();
+					await this.$message.success('审核提交成功!');
+					await this.$bit.router.back();
+				})
+			})
+		},
+		//快捷输入意见
+		setYJFn(yj,type){
+			if(this.yijian.type){
+				if(this.yijian.type == type){
+					let yjStr = this.yijian.val + (this.yijian.val?';':'') + yj;
+					this.$set(this.yijian,'val',yjStr);
+				}else{
+					this.yijian.type = type;
+					let yjStr = yj;
+					this.$set(this.yijian,'val',yjStr);
+				}
+			}else{
+				this.yijian.type = type;
+				let yjStr = yj;
+				this.$set(this.yijian,'val',yjStr);
+			}
+		}
 	}
 };
 </script>

@@ -77,9 +77,15 @@ export default [
 			},
 			{
 				path: 'zh/split',
-				name: 'ctt-zh',
+				name: 'ctt-zh-split',
 				component: () => import('../pages/ctt/zh/split'),
 				meta:{ title: '幢拆分',cttBar: true}
+			},
+			{
+				path: 'zh/merge',
+				name: 'ctt-zh-merge',
+				component: () => import('../pages/ctt/zh/merge'),
+				meta:{ title: '幢合并',cttBar: true}
 			},
 			{
 				path: 'hu/add',
@@ -146,6 +152,24 @@ export default [
 				name: 'ctt-hu-merge',
 				component: () => import('../pages/ctt/hu/merge'),
 				meta:{ title: '户合并',cttBar: true}
+			},
+			{
+				path: 'xzqh/add',
+				name: 'ctt-xzqh-add',
+				component: () => import('../pages/ctt/xzqh/add'),
+				meta:{ title: '行政区划新建',cttBar: true}
+			},
+			{
+				path: 'xzqh/list',
+				name: 'ctt-xzqh-list',
+				component: () => import('../pages/ctt/xzqh/list'),
+				meta:{ title: '行政区划',cttBar: true}
+			},
+			{
+				path: 'xzqh/detail',
+				name: 'ctt-xzqh-detail',
+				component: () => import('../pages/ctt/xzqh/detail'),
+				meta:{ title: '行政区划详情',cttBar: true}
 			},
             {
                 path: 'public/lpb',

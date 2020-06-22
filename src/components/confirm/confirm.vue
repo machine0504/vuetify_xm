@@ -15,16 +15,16 @@ export default {
         return{
             msg:'',
             btns:[],
-            isShow:true
+            isShow:false
         }
     },
     methods:{
-        handleBtn(index){
+        async handleBtn(index){
+			this.isShow=false;
             console.log(index)
             if( this.btns[index].onPress){
                 this.btns[index].onPress()
             }
-            this.isShow=false
         }
     }
 }
