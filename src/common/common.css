@@ -184,6 +184,11 @@
 .bit-table.v-data-table tbody tr td:last-child:not(.text-center){
 	align-items: center;
 	padding-bottom: 10px;
+	border-bottom: thin solid rgba(0, 0, 0, 0.12);
+}
+.bit-table.v-data-table tbody tr td.text-center{
+	font-size: 15px;
+	border-bottom: thin solid rgba(0, 0, 0, 0.12);
 }
 .bit-table.v-data-table .v-data-table__mobile-row__header{
 	font-size: 15px;
@@ -203,6 +208,9 @@
 	height: 32px;
 	min-width: 60px;
 	padding: 0 10px;
+}
+.bit-table.v-data-table .bit-table-header{
+	font-size: 16px;
 }
 
 
