@@ -28,9 +28,14 @@
 						path: "/ctt/sqdw"
 					},
 					{
-						name: '个人',
+						name: '申请个人',
 						show: true,
-						path: "/ctt/sqgr"
+						path: "/ctt/sqgr?ywxh=1120"
+					},
+					{
+						name: '响应个人',
+						show: false,
+						path: "/ctt/sqgr?ywxh=2222"
 					},
 					{
 						name: '幢',

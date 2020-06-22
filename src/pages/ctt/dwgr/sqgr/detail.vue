@@ -111,6 +111,7 @@
 	export default {
 
 		data: () => ({
+			ywxh: null,
 			//是否正在编辑
 			isEditing: true,
 			//是否变更成功
@@ -137,6 +138,7 @@
 			gr: null,
 		}),
 		created() {
+			this.ywxh = this.$route.query.ywxh;
 			// 通过接口获取
 			const postData = {
 				grxh: this.$route.query.grxh
@@ -217,7 +219,7 @@
 					const postData = {
 						gr: [this.gr]
 					}
-					sqgr_change(postData).then(resp => {
+					sqgr_change(postData,this.ywxh=="1120"?"1122":"xxxx").then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
@@ -245,7 +247,7 @@
 							//调用注销接口
 							sqgr_cancel({
 								grxh: this.gr.grxh
-							}).then(resp => {
+							},this.ywxh=="1120"?"1123":"xxxx").then(resp => {
 								this.is_success = true;
 								this.gr.issfyx = 0;
 								this.$message.success(this.$CT.OPER_SUCCESS);

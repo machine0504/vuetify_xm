@@ -38,40 +38,42 @@ export const sqdw_merge = (oldList, newObj) => http.post('/businesszy/dw/merge',
 });
 
 //申请个人新建
-export const sqgr_add = (data) => http.post('/businesszy/gr/save', {
-	ywxh: "1121",
+export const sqgr_add = (data, ywxh) => http.post('/businesszy/gr/save', {
+	ywxh: ywxh,
 	ywbh: null,
 	...data
 });
 //申请个人变更
-export const sqgr_change = (data) => http.post('/businesszy/gr/save', {
-	ywxh: "1122",
+export const sqgr_change = (data, ywxh) => http.post('/businesszy/gr/save', {
+	ywxh: ywxh,
 	...data
 });
 //申请个人注销
-export const sqgr_cancel = (data) => http.post('/businesszy/gr/cancel', {
-	ywxh: "1123",
+export const sqgr_cancel = (data, ywxh) => http.post('/businesszy/gr/cancel', {
+	ywxh: ywxh,
 	"gr": [{
 		...data
 	}]
 });
 
 //申请单位列表查询-创建者
-export const zy_querybycjr = (zy, pageNo = '1',pageSize='10',data = {}) => http.post('/businesszy/' + zy + '/querybycjr', {
-    pageno : pageNo,
-    pagesize: pageSize,
-	query: { ...data,
-		issfyx: "1"
-	}
-});
+export const zy_querybycjr = (zy, pageNo = '1', pageSize = '10', data = {}) => http.post('/businesszy/' + zy +
+	'/querybycjr', {
+		pageno: pageNo,
+		pagesize: pageSize,
+		query: { ...data,
+			issfyx: "1"
+		}
+	});
 //申请单位列表查询
-export const zy_querybypage = (zy, pageNo = '1',pageSize='10',data = {}) => http.post('/businesszy/' + zy + '/query', {
-    pageno : pageNo,
-    pagesize: pageSize,
-	query: { ...data,
-		issfyx: "1"
-	}
-});
+export const zy_querybypage = (zy, pageNo = '1', pageSize = '10', data = {}) => http.post('/businesszy/' + zy +
+	'/query', {
+		pageno: pageNo,
+		pagesize: pageSize,
+		query: { ...data,
+			issfyx: "1"
+		}
+	});
 
 //申请单位详细查询
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
