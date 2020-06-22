@@ -101,25 +101,39 @@ export default {
         formData.append('file', e.target.files[0])
         formData.append('uuid', this.randomNum.uuid)
         let file = e.target.files[0];
-        var reader = new FileReader()        
-        reader.readAsDataURL(file)        
-        reader.onload = (e2) => {            
-          this.dataBase64= e2.target.result            
-          this.$http.post("/certification/validate_video4base64", {
-              base64Data: this.dataBase64,
-              uuid: this.randomNum.uuid
-            },{timeout:60000})
-            .then(res => {
-              if(res.type == "success"){
-                this.submit();
-              }else{
-                this.$message.error(res.msg);
-              }
-            })
-            .catch(err => {
-              console.log(err);
-            });
-        }
+		this.$http.post("/certification/validate_video", formData,{timeout:60000})
+		  .then(res => {
+		    this.registerData.smrz = 1;
+		    this.registerData.smrz_uuid = res.smrz_uuid;
+		    this.registerData.smrz_auth = res.smrz_auth;
+		    this.submit();
+		  })
+		  .catch(err => {
+			  this.registerData.smrz = 0;
+			  this.registerData.smrz_uuid = "";
+			  this.registerData.smrz_auth = "";
+		      this.$message.error(err);
+		  });
+        // var reader = new FileReader()        
+        // reader.readAsDataURL(file)        
+        // reader.onload = (e2) => {            
+        //   this.dataBase64= e2.target.result
+					  
+          // this.$http.post("/certification/validate_video4base64", {
+          //     base64Data: this.dataBase64,
+          //     uuid: this.randomNum.uuid
+          //   },{timeout:60000})
+          //   .then(res => {
+          //     if(res.type == "success"){
+          //       this.submit();
+          //     }else{
+          //       this.$message.error(res.msg);
+          //     }
+          //   })
+          //   .catch(err => {
+          //     console.log(err);
+          //   });
+        // }
       },
       submit(){
         this.$http
@@ -130,12 +144,16 @@ export default {
             lxdh: this.registerData.lxdh,
             dlzh: this.registerData.dlzh,
             dlmm: this.registerData.dlmm,
+			smrz:this.registerData.smrz,
+			smrz_uuid:this.registerData.smrz_uuid,
+			smrz_auth:this.registerData.smrz_auth
           })
           .then(res => {
             this.$message.success('注册成功!');
             this.$router.replace("/index");
           })
           .catch(err => {
+			   this.$message.error(err);
             console.log(err);
           });
       },
