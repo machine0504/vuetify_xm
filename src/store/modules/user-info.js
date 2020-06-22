@@ -1,10 +1,11 @@
+const storage = window.localStorage||localStorage
 
 const state = {
 	token: '',
 	grqch: '',
 	zjhm: '',
 	lxdh: '',
-	roles:'30',//30 消费  26 银行操作员 11预审工作人员
+	rolesId:'',//30 消费  26 银行操作员 11预审工作人员
 	
 }
 
@@ -16,11 +17,17 @@ const getters = {
 
 const mutations = {
 	set(state, data) {
-		state.token = data.token?data.token:'';
-		state.grqch = data.grqch?data.grqch:'';
-		state.zjhm = data.zjhm?data.zjhm:'';
-		state.lxdh = data.lxdh?data.lxdh:'';
-		state.roles = data.roles?data.roles:'30';
+		state.token = storage.getItem('isToken')?storage.getItem('isToken'):'';
+		state.grqch = data.userinfo.grqch;
+		state.zjhm = data.userinfo.zjhm;
+		state.lxdh = data.userinfo.lxdh;
+		if(data.roles.length>0){
+			data.roles.forEach(val=>{
+				if(state.rolesId.indexOf(val.id)==-1){
+					state.rolesId += (state.rolesId==''?'':',')+val.id+'';
+				}
+			})
+		}
 	}
 }
 

@@ -203,9 +203,12 @@ export default {
 	if(localStorage['isToken']!==undefined){
         this.$http.get("/v1/user/getSession").then(res => {
 		  console.log(res);
+		  //存到vuex 
+		  this.$store.commit('userInfo/set',res);
+		  console.log(999,this.$store.getters['userInfo/get'])
 		  if(res.roles.length>0){
 			 for(let i in res.roles){
-				 if(res.roles[i].id===25){
+				 if(res.roles[i].id===25||res.roles[i].id===26){
 					 let addroles=[{
 						 name:'在建工程抵押',
 						 show:true
@@ -227,8 +230,6 @@ export default {
   }
 	},
 	async mounted() {
-		//获取个人信息
-		this.getGrInfoFn();
 		//弹出绑定单位 勾选菜单或推荐买卖
 		if(this.$route.params.firstlogin&&+this.$route.params.firstlogin==1){
 			delete this.$route.params.firstlogin;
@@ -242,17 +243,6 @@ export default {
 		
 	},
 	methods: {
-		//获取个人信息
-		getGrInfoFn(){
-			this.$api.getGrInfo().then(res=>{
-				this.$store.commit('userInfo/set',{
-					token:this.$bit.storage.getItem('isToken'),
-					grqch: res.userinfo.grqch,
-					zjhm: res.userinfo.zjhm,
-					lxdh: res.userinfo.lxdh,
-				})
-			})
-		},
 		inite() {
 			this.initeTypeArray = [];
 			let num = 0;
