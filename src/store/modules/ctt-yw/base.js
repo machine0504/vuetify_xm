@@ -1,31 +1,31 @@
-//Ä¿Ç°ÓÃÓÚ½çÃæÖ®¼äÌø×ª´«µİ²ÎÊı¶ÔÏó
+//ç›®å‰ç”¨äºç•Œé¢ä¹‹é—´è·³è½¬ä¼ é€’å‚æ•°å¯¹è±¡
 export default {
-	namespaced: true,
-	state: {
-		obj: {},
-		array: [],
-        //ÔİÊ±²»ÓÃ£¬ÓÃ»§¸öÈËµ¥Î»ĞÅÏ¢£¬Ö±½Ó¹Ò¿¿µ½ÁËvueÈ«¾Ö¶ÔÏó
+    namespaced: true,
+    state: {
+        obj: {},
+        array: [],
+        //æš‚æ—¶ä¸ç”¨ï¼Œç”¨æˆ·ä¸ªäººå•ä½ä¿¡æ¯ï¼Œç›´æ¥æŒ‚é åˆ°äº†vueå…¨å±€å¯¹è±¡
         // loginuser:{}
-	},
-	actions: {},
-	mutations: {
-	    setObj(state, val) {
-	        state.obj = val
-	    },
-	    clearObj(state){
-	        state.obj = {}
-	    },
-		setArray(state, val) {
-		    state.array = val
-		},
-		clearArray(state){
-		    state.array = []
-		},
+    },
+    actions: {},
+    mutations: {
+        setObj(state, val) {
+            state.obj = val
+        },
+        clearObj(state){
+            state.obj = {}
+        },
+        setArray(state, val) {
+            state.array = val
+        },
+        clearArray(state){
+            state.array = []
+        },
         // setLoginuser(state, val) {
         //     state.loginuser = val
         // },
         // clearLoginuser(state){
         //     state.loginuser = {}
         // },
-	}
+    }
 }
