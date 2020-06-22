@@ -159,12 +159,20 @@ export default {
 					show: true
 				},
 				{
-					name: '期房买卖',
-					show: true
+					//name: '期房买卖',
+					name: '我的列表',
+					show: true,
+					fn:()=>{
+						this.$bit.router.push('/list')
+					}
 				},
 				{
-					name: '期房买卖(含抵押)',
-					show: true
+					//name: '期房买卖(含抵押)',
+					name: '我要买房',
+					show: true,
+					fn:()=>{
+						this.$bit.router.push('/buyer')
+					}
 				},
 				{
 					name: '商品现房买卖',
