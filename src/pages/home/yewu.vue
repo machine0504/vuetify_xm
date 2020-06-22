@@ -2,6 +2,19 @@
   <v-layout align-center justify-center>
       <v-col>
           <p>业务信息</p>
+		  <v-row>
+		      <v-col class="pr-0" cols="12" sm="12" md="12" lg="12">
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(0)">卖方1</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(3)">买方2</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="signFn(4)">银行工作人员</v-btn>
+		          <v-btn class="ma-1" outlined color="primary" @click="regFn()">注册</v-btn>
+		      </v-col>
+		      <v-col cols="12" sm="6">
+		          <v-text-field label="业务编号" v-model="yeWu_code" placeholder="" outlined disabled></v-text-field>
+		      </v-col>
+		    </v-row>
           <v-row>
             <v-col cols="12" sm="6">
                 <v-text-field label="业务名称" v-model="yeWu_name" placeholder="" outlined disabled></v-text-field>
@@ -10,7 +23,6 @@
                 <v-text-field label="业务编号" v-model="yeWu_code" placeholder="" outlined disabled></v-text-field>
             </v-col>
           </v-row>
-
           <p>流程信息</p>
             <v-stepper v-model="e6" vertical>
               <v-stepper-step :complete="e6 > 1" step="1">
@@ -82,7 +94,74 @@ export default {
         }
     },
     methods:{
-
+		//获取个人信息
+		getGrInfoFn(){
+			this.$api.getGrInfo().then(res=>{
+				this.$store.commit('userInfo/set',{
+					token:this.$bit.storage.getItem('isToken'),
+					grqch: res.userinfo.grqch,
+					zjhm: res.userinfo.zjhm,
+					lxdh: res.userinfo.lxdh,
+				})
+			})
+		},
+		// 登录
+		async signFn(index){
+			let signData=[
+				{//卖方1
+					account: '13880605103',
+					password: '123456',
+					grqch:'王钢'
+				},
+				{//卖方2
+					account: '13880605104',
+					password: '123456',
+					grqch:'刘玲'
+				},
+				{//买方1
+					account: '13880605025',
+					password: '123456',
+					grqch:'王小天'
+				},
+				{//买方2
+					account: '33880605025',
+					password: '123456',
+					grqch:'静静'
+				},
+				{//银行
+					account: '43880605025',
+					password: '123456',
+					grqch:'银行工作人员'
+				}
+			];
+			await this.$loading.show();
+			console.log(signData[index])
+			await this.$http.post('/sys/login/login', signData[index]).then(async res => {
+					this.$bit.storage.setItem('isToken', res);
+					this.$message.success('切换成功,当前登录 ' + signData[index].grqch + '!');
+					this.getGrInfoFn();
+					await this.$loading.hide();
+				}).catch(err => {
+					this.$message.error('切换用户失败,请重试!');
+				});
+		},
+		async regFn(){
+			// let regData = {
+			// 	grqch:'银行工作人员',
+			// 	zjlb:'居民身份证',
+			// 	zjhm:'513021198907262222',
+			// 	lxdh:'43880605025',
+			// 	dlzh:'43880605025',
+			// 	dlmm:'123456'
+			// };
+			// await this.$loading.show();
+			// await this.$http.post('/v1/user/register', regData).then(async res => {
+			// 		this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
+			// 		await this.$loading.hide();
+			// 	}).catch(err => {
+			// 		this.$message.error('注册用户失败,请重试!');
+			// 	});
+		}
     }
 }
 </script>

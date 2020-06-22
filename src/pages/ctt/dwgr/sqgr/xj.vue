@@ -4,22 +4,25 @@
 			<v-form ref="form" v-model="valid">
 				<v-container>
 					<v-row>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col v-if="!_app_dwxh" class="py-0" cols="12" sm="6">
 							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
 							 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense
 							 flat cache-items></v-autocomplete>
 						</v-col>
+                        <v-col v-if="_app_dwxh" class="py-0" cols="12" sm="6">
+                        	<v-text-field v-model="_app_dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
+                        </v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="name" item-value="name" :rules="validateRules.NOEmpty"
-							 :items="selectList.grlb" clearable outlined dense></v-select>
+							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+							 :items="$selectList.grlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="个人全称" v-model="gr.grqch" prefix="" suffix="" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
 							 maxlength="50" :counter="50" autofocus auto-grow clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="name" item-value="id" :rules="validateRules.NOEmpty"
-							 :items="selectList.grzjlb" clearable outlined dense></v-select>
+							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+							 :items="$selectList.personzjlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
@@ -30,17 +33,17 @@
 							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
-							<v-select v-model="gr.s" item-text="name" item-value="id" :items="selectList.s" label="户籍-省" clearable outlined
+							<v-select v-model="gr.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="户籍-省" clearable outlined
 							 dense></v-select>
-							<v-select v-model="gr.sh" item-text="name" item-value="id" :items="selectList.sh" label="户籍-市" clearable
+							<v-select v-model="gr.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="户籍-市" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="民族" v-model="gr.mz" item-text="name" item-value="id" :items="selectList.mz" clearable outlined
+							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.sshy" item-text="name" item-value="id" :items="selectList.sshy" label="所属行业" clearable
+							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -66,15 +69,15 @@
 							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="name" item-value="id" :items="selectList.s" label="联系地址-省" clearable
+							<v-select v-model="lx.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="联系地址-省" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="name" item-value="id" :items="selectList.sh" label="联系地址-市" clearable
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="联系地址-市" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="name" item-value="id" :items="selectList.qx" label="联系地址-区县" clearable
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="联系地址-区县" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -165,6 +168,8 @@
 		}),
 		created() {
 			// 通过接口获取
+            this.gr.dwxh = this._app_dwxh;
+            console.log("单位全称")
 		},
 		computed: {
 

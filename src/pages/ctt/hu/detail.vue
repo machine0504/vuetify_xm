@@ -5,111 +5,111 @@
 				<v-container>
 					<v-row>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field outlined label="户序号" v-model="obj.hxh" disabled dense></v-text-field>
+							<v-text-field outlined label="户序号" v-model="obj.hxh" readonly dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-autocomplete label="幢坐落" v-model="obj.zxh" :items="zh1" :disabled="!isEditing"  item-text="zl" item-value="zxh"
+							<v-autocomplete label="幢坐落" v-model="obj.zxh" :items="zh1" :readonly="is_success"  item-text="zl" item-value="zxh"
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense @change="getQxf(obj.zxh)"></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field outlined label="期现房" v-model="qxf" disabled dense></v-text-field>
+							<v-text-field outlined label="期现房" v-model="qxf" readonly dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-textarea label="户登记单元代码" v-model="obj.hdjdydm" disabled clearable auto-grow outlined :rows="rows" dense></v-textarea>
+							<v-textarea label="户登记单元代码" v-model="obj.hdjdydm" readonly auto-grow outlined :rows="rows" dense></v-textarea>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="户编码" v-model="obj.fbm" disabled outlined dense></v-text-field>
+							<v-text-field label="户编码" v-model="obj.fbm" readonly outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="户号" v-model="obj.hh" hint="必填" :disabled="!isEditing" maxlength="10" :counter="10"
-							persistent-hint :rules="validateRules.intRules" clearable outlined dense></v-text-field>
+							<v-text-field label="户号" v-model="obj.hh" hint="必填" :readonly="is_success" maxlength="10" :counter="10"
+							persistent-hint :rules="validateRules.intRules" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="起始层" v-model="obj.qsc" hint="必填" type="number" :disabled="!isEditing" maxlength="3" :counter="3"
-							persistent-hint :rules="validateRules.floorRules" clearable outlined dense></v-text-field>
+							<v-text-field label="起始层" v-model="obj.qsc" hint="必填" type="number" :readonly="is_success" maxlength="3" :counter="3"
+							persistent-hint :rules="validateRules.floorRules" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="终止层" v-model="obj.zhzhc" type="number" maxlength="3" :counter="3"
-							:disabled="!isEditing" clearable outlined dense></v-text-field>
+							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="名义层" v-model="obj.mylc" maxlength="3" :counter="3"
-							:disabled="!isEditing" clearable outlined dense></v-text-field>
+							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="单元" v-model="obj.dy" hint="必填" :disabled="!isEditing" maxlength="100" :counter="100"
-							persistent-hint :rules="validateRules.NOEmpty"  clearable outlined dense></v-text-field>
+							<v-text-field label="单元" v-model="obj.dy" hint="必填" :readonly="is_success" maxlength="100" :counter="100"
+							persistent-hint :rules="validateRules.NOEmpty"  :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="室号/部位" v-model="obj.fh" hint="必填" :disabled="!isEditing" maxlength="100" :counter="100"
-							persistent-hint :rules="validateRules.NOEmpty"  clearable outlined dense></v-text-field>
+							<v-text-field label="室号/部位" v-model="obj.fh" hint="必填" :readonly="is_success" maxlength="100" :counter="100"
+							persistent-hint :rules="validateRules.NOEmpty"  :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-textarea label="坐落" v-model="obj.zl" disabled clearable auto-grow outlined :rows="rows" dense></v-textarea>
+							<v-textarea label="坐落" v-model="obj.zl" readonly auto-grow outlined :rows="rows" dense></v-textarea>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="建筑结构" v-model="obj.jzjg" item-text="name" item-value="id" :items="selectList.jzjg" 
-							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :disabled="!isEditing"></v-select>
+							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="规划用途" v-model="obj.ghyt" item-text="name" item-value="id" :items="selectList.ghyt"
-							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :disabled="!isEditing"></v-select>
+							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="房屋类型" v-model="obj.fwlx" item-text="name" item-value="id" :items="selectList.fwlx"
-							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :disabled="!isEditing"></v-select>
+							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="户型" v-model="obj.hx" item-text="name" item-value="id" :items="selectList.hx"
-							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :disabled="!isEditing"></v-select>
+							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="户型结构" v-model="obj.hxjg" item-text="name" item-value="id" :items="selectList.hxjg"
-							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :disabled="!isEditing"></v-select>
+							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="面积单位" v-model="obj.mjdw" item-text="name" item-value="id" :items="selectList.mjdw"
-							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :disabled="!isEditing"></v-select>
+							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense :readonly="is_success"></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="建筑面积" v-model="obj.jzmj"   hint="必填" type="number" persistent-hint maxlength="15" :counter="15"
-							:rules="validateRules.mjRules"  clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:rules="validateRules.mjRules"  :clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="套内建筑面积" v-model="obj.tnjzmj"   hint="必填" type="number" persistent-hint maxlength="15" :counter="15"
-							:rules="validateRules.mjRules"  clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:rules="validateRules.mjRules"  :clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="分摊建筑面积" v-model="obj.ftjzmj"   hint="必填" type="number" persistent-hint maxlength="15" :counter="15"
-							:rules="validateRules.mjRules"  clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:rules="validateRules.mjRules"  :clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="地下部分建筑面积" v-model="obj.dxbfjzmj" type="number" maxlength="15" :counter="15"
-							clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="其他建筑面积" v-model="obj.qtjzmj" type="number" maxlength="15" :counter="15"
-							clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="分摊系数" v-model="obj.ftxs" type="number" maxlength="15" :counter="15"
-							clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="共有土地面积" v-model="obj.gytdmj" type="number" maxlength="15" :counter="15"
-							clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="分摊土地面积" v-model="obj.fttdmj" type="number" maxlength="15" :counter="15"
-							clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="独用土地面积" v-model="obj.dytdmj" type="number" maxlength="15" :counter="15"
-							clearable outlined :disabled="!isEditing" dense></v-text-field>
+							:clearable="!is_success" outlined :readonly="is_success" dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-textarea label="说明" v-model="obj.shm" maxlength="60" :counter="60" auto-grow
-							clearable outlined :disabled="isEditing" :rows="rows" dense></v-textarea> 
+							:clearable="!is_success" outlined :readonly="is_success" :rows="rows" dense></v-textarea> 
 						</v-col>
 						<!-- 按钮区 -->
 						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">

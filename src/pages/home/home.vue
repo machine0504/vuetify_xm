@@ -160,88 +160,45 @@ export default {
 				},
 				{
 					name: '期房买卖',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/my-houses');
-					}
+					show: true
 				},
 				{
 					name: '期房买卖(含抵押)',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/buyer');
-					}
+					show: true
 				},
 				{
 					name: '商品现房买卖',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/list');
-					}
+					show: true
 				},
 				{
 					name: '商品现房买卖(含抵押)',
-					show: true,
-					fn: () => {
-						this.$bit.router.push('/list');
-					}
+					show: true
 				},
 				{
 					name: '存量房买卖',
 					show: true,
-					fn: () => {
-						this.signFn(
-							{
-								account: '23880605025',
-								password: '123456'
-							},
-							'卖方1：倪辉'
-						);
+					fn:()=>{
+						this.$bit.router.push('/my-houses',{ywxh:2011})
 					}
 				},
 				{
 					name: '存量房买卖(含抵押)',
 					show: true,
-					fn: () => {}
+					fn:()=>{
+						this.$bit.router.push('/my-houses',{ywxh:2031})
+					}
 				},
 				{
 					name: '在建工程抵押',
-					show: true,
-					fn: () => {
-						this.signFn(
-							{
-								account: '13880605025',
-								password: '123456'
-							},
-							'买方1：王小天'
-						);
-					}
+					show: true
 				},
 				{
 					name: '商品现房抵押',
-					show: true,
-					fn: () => {
-						this.signFn(
-							{
-								account: '33880605025',
-								password: '123456'
-							},
-							'买方2：静静'
-						);
-					}
+					show: true
 				},
 				{
 					name: '二手房纯抵押',
 					show: true,
-					fn: () => {
-						this.signFn(
-							{
-								account: '33880605025',
-								password: '123456'
-							},
-							'买方2：静静'
-						);
-					}
 				},
 				{
 					name: '存量房变更',
@@ -282,31 +239,24 @@ export default {
 		this.inite();
 	},
 	async mounted() {
-		if (sessionStorage['state'] === undefined) {
-			this.overlay = true;
-			await this.$http.get('/system/config').then(res => {
-				if (localStorage['version'] !== undefined && localStorage['dictionary'] !== undefined) {
-					if (localStorage['version'] !== res.version) {
-						localStorage['version'] = res.version;
-						this.$http.get('/dictionary/all').then(res => {
-							localStorage['dictionary'] = JSON.stringify(res);
-						});
-					}
-				} else {
-					this.$http.get('/dictionary/all').then(res => {
-						localStorage['dictionary'] = JSON.stringify(res);
-					});
-					this.$http.get('/system/config').then(res => {
-						localStorage['version'] = res.version;
-					});
-				}
-			});
-			sessionStorage['state'] = true;
-		} else {
-			this.overlay = false;
-		}
+		//获取个人信息
+		this.getGrInfoFn();
+		//弹出绑定单位 勾选菜单或推荐买卖
+		
+		
 	},
 	methods: {
+		//获取个人信息
+		getGrInfoFn(){
+			this.$api.getGrInfo().then(res=>{
+				this.$store.commit('userInfo/set',{
+					token:this.$bit.storage.getItem('isToken'),
+					grqch: res.userinfo.grqch,
+					zjhm: res.userinfo.zjhm,
+					lxdh: res.userinfo.lxdh,
+				})
+			})
+		},
 		inite() {
 			this.initeTypeArray = [];
 			let num = 0;
@@ -364,14 +314,11 @@ export default {
 		//测试登录 /v1/user/register
 		async signFn(data, grqch) {
 			await this.$loading.show();
-			await this.$http
-				.post('/sys/login/login', data)
-				.then(async res => {
+			await this.$http.post('/sys/login/login', data).then(async res => {
 					this.$bit.storage.setItem('isToken', res);
 					this.$message.success('切换成功,当前登录 ' + grqch + '!');
 					await this.$loading.hide();
-				})
-				.catch(err => {
+				}).catch(err => {
 					this.$message.error('切换用户失败,请重试!');
 				});
 		}

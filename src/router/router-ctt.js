@@ -106,6 +106,12 @@ export default [
 				meta:{ title: '单位拆分',cttBar: true}
 			},
 			{
+				path: 'sqdw/merge',
+				name: '',
+				component: () => import('../pages/ctt/dwgr/sqdw/merge'),
+				meta:{ title: '单位合并',cttBar: true}
+			},
+			{
 				path: 'sqgr',
 				name: 'ctt-sqgr',
 				component: () => import('../pages/ctt/dwgr/sqgr/sqgr'),
@@ -151,13 +157,13 @@ export default [
                 path: 'yw/clfwqba',
                 name: 'ctt-clfwqba',
                 component: () => import('../pages/ctt/yw/clfwqba/clfwqba'),
-                meta:{ title: 'XX业务',cttBar: true}
+                meta:{ title: '存量房买卖',cttBar: true ,keepAlive: true}
             },
 			{
 			    path: 'clfwqba/detail',
 			    name: 'ctt-clfwqba-detail',
 			    component: () => import('../pages/ctt/yw/clfwqba/detail'),
-			    meta:{ title: 'XX详情',cttBar: true}
+			    meta:{ title: '详细',cttBar: true}
 			}
         ]
     }
