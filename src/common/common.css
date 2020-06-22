@@ -173,4 +173,34 @@
 	padding: 6px 0;
 }
 
+/* bit-table */
+.bit-table.v-data-table .v-data-table__mobile-row{
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	flex-wrap: nowrap;
+	min-height: 40px;
+}
+.bit-table.v-data-table tbody tr td:last-child:not(.text-center){
+	align-items: center;
+	padding-bottom: 10px;
+}
+.bit-table.v-data-table .v-data-table__mobile-row__header{
+	font-size: 15px;
+	min-width: 80px;
+	padding-right: 20px;
+	text-align: justify;
+	text-align-last: justify;
+	padding-top: 10px;
+}
+.bit-table.v-data-table .v-data-table__mobile-row__cell{
+	font-size: 15px;
+	word-break: break-word;
+	padding-top: 10px;
+}
+.bit-table.v-data-table .v-btn:not(.v-btn--round).v-size--default{
+	height: 32px;
+	min-width: 60px;
+	padding: 0 10px;
+}
 
