@@ -250,7 +250,15 @@ export default {
 		//获取个人信息
 		this.getGrInfoFn();
 		//弹出绑定单位 勾选菜单或推荐买卖
-		
+		if(this.$route.params.firstlogin&&+this.$route.params.firstlogin==1){
+			delete this.$route.params.firstlogin;
+			this.$confirm('是否需要注册成为单位管理员?',[
+				{text:'暂不需要'},
+				{text:'好的,去注册',onPress:()=>{
+					this.$router.push('unitregister');
+				}}
+			])
+		}
 		
 	},
 	methods: {
