@@ -77,9 +77,15 @@ export default [
 			},
 			{
 				path: 'zh/split',
-				name: 'ctt-zh',
+				name: 'ctt-zh-split',
 				component: () => import('../pages/ctt/zh/split'),
 				meta:{ title: '幢拆分',cttBar: true}
+			},
+			{
+				path: 'zh/merge',
+				name: 'ctt-zh-merge',
+				component: () => import('../pages/ctt/zh/merge'),
+				meta:{ title: '幢合并',cttBar: true}
 			},
 			{
 				path: 'hu/add',
