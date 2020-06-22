@@ -220,6 +220,8 @@ export default {
 					 this.inite();
 				 }
 			 }
+		  }else{
+			  this.inite();
 		  }
     });
   }

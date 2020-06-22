@@ -19,7 +19,7 @@
             <v-expansion-panel>
               <v-expansion-panel-header>我的单位</v-expansion-panel-header>
               <v-expansion-panel-content class="unit-list">
-                <v-list>
+                <v-list class="bit-list">
                   <v-list-item-group v-if="isbind">
                     <v-list-item v-for="(item, i) in data" :key="i">
                       <v-list-item-icon>
@@ -36,7 +36,7 @@
                             dark
                             ripple
                             @click="edit(item.dwxh,i)"
-                          >信息修改</v-btn> -->
+                          >信息修改</v-btn>-->
                         </v-row>
                       </v-list-item-content>
                     </v-list-item>
@@ -161,8 +161,10 @@ export default {
 .v-expansion-pane {
   padding: 0px !important;
 }
-.v-list-item {
-  padding: 0px !important;
+.bit-list {
+  .v-list-item {
+    padding: 0px !important;
+  }
 }
 .unit-list {
   .v-expansion-panel-content__wrap {
