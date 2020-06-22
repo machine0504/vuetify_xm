@@ -3,8 +3,8 @@
     <v-img :aspect-ratio="16/9" src="../../assets/buyInBg.png" :height="height">
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
-          <div class="subheading">欢迎您！王小天</div>
-          <div class="body-1">账号:18483691452</div>
+          <div class="subheading">欢迎您！{{grqch}}</div>
+          <div class="body-1">账号:{{lxdh}}</div>
         </v-col>
       </v-row>
     </v-img>
@@ -88,15 +88,21 @@ export default {
     isbind: true,
     //单位休息修改参数
     dwqch: "",
-    zjhm: ""
+    zjhm: "",
+    grqch: "",
+    lxdh: ""
   }),
   created() {
     if (!this.$system()) {
       this.height = 300;
+    }else{
+      this.height=150
     }
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
+        this.grqch = res.userinfo.grqch;
+        this.lxdh = res.userinfo.lxdh;
         if (res.dwinfo === undefined) {
           this.isbind = false;
         } else {
@@ -163,7 +169,7 @@ export default {
 }
 .bit-list {
   .v-list-item {
-    padding: 0px !important;
+    padding: 0px;
   }
 }
 .unit-list {
