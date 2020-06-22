@@ -19,6 +19,7 @@ export default {
 	}else{
 		this.$message.error('paf路径不存在');
 		let timer = setTimeout(()=>{
+			clearTimeout(timer);
 			this.$bit.router.back();
 		},1500)
 	}
