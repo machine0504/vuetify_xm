@@ -31,3 +31,7 @@
 .ctt .v-data-footer {
     justify-content: center;
 }
+
+.ctt.v-data-table td{
+	padding: 0px 2px !important;
+}

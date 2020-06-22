@@ -181,7 +181,7 @@ export default [
                 path: 'yw/clfwqba',
                 name: 'ctt-clfwqba',
                 component: () => import('../pages/ctt/yw/clfwqba/clfwqba'),
-                meta:{ title: '存量房买卖',cttBar: true ,keepAlive: true}
+                meta:{ title: '存量房买卖',cttBar: true ,keepAlive: false}
             },
 			{
 			    path: 'clfwqba/detail',

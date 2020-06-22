@@ -51,15 +51,15 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="省" clearable outlined
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="省" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="市" clearable outlined
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="computed_sh" label="市" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="区县" clearable outlined
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="computed_qu" label="区县" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -80,15 +80,6 @@
 				</v-container>
 			</v-form>
 		</v-card>
-		<!-- <v-btn v-if="!isEditing && dw.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
-			注销
-		</v-btn>
-		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
-			关闭
-		</v-btn>
-		<v-btn v-if="!isEditing && dw.issfyx == 1" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
-			变更
-		</v-btn> -->
 	</v-container>
 </template>
 
@@ -154,6 +145,49 @@
 					}]
 				}
 			});
+		},
+		computed: {
+			//过滤得到省
+			computed_s() {
+				let newItems = [];
+				for (let item of this.$selectList.sshqx) {
+					if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
+						newItems.push(item)
+					}
+				}
+				return newItems;
+			},
+			//过滤得到市
+			computed_sh() {
+				let newItems = [];
+				console.log("选择了省",this.lx.s);
+				if (this.lx.s) {
+					let s = (this.lx.s + "").substr(0, 2);
+					for (let item of this.$selectList.sshqx) {
+						if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(4, 2) == "00") {
+							console.log("获得市",item);
+							newItems.push(item);
+						}
+					}
+				}
+				return newItems;
+			},
+			//过滤得到区县
+			computed_qx() {
+				let newItems = [];
+				console.log("计算computed_qx",this.lx.sh);
+				if (this.lx.sh) {
+					let s = (this.lx.s + "").substr(0, 2);
+					let sh = (this.lx.sh + "").substr(0, 4);
+					console.log(sh)
+					for (let item of this.$selectList.sshqx) {
+						if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(4, 2) != "00") {
+							newItems.push(item)
+						}
+					}
+				}
+				return newItems;
+			}
 		},
 		watch: {
 			//自动补全检测值
