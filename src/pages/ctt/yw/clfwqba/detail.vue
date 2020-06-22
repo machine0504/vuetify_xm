@@ -121,6 +121,7 @@
 		</template>
 		<!-- 上传的资料 -->
 		<template>
+            <div class="bit-title"><bit-title title="收缴要件信息"></bit-title></div>
 			<bit-tip v-if="upLoadList.length == 0" class="py-2" tip=" 温馨提示: 未查询到买卖双方上传的资料"></bit-tip>
 			<bit-tip v-if="upLoadList.length > 0" class="py-2" tip=" 温馨提示: 以下资料为买卖双方已上传的资料"></bit-tip>
 			<div v-for="(up, index) in upLoadList" :key="index">
@@ -130,6 +131,10 @@
 				</template>
 			</div>
 		</template>
+        <template>
+            <div class="bit-title"><bit-title title="存量房网签合同"></bit-title></div>
+            <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
+        </template>
 	</div>
 </template>
 <script>
@@ -149,7 +154,8 @@ export default {
 			yideng: [],
 			jiangdeng: [],
 			bussinfo: {},
-			upLoadList: []
+			upLoadList: [],
+            allUrl:null
 		};
 	},
 	async mounted() {
@@ -179,6 +185,13 @@ export default {
 			}).catch((err) => {
 				this.$message.error(err)
 			})
+            //
+            let ywbh = this.ywbh;
+            let id = 1004;
+            let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+            let pdfUrl = "http://www.bit-service.com:8301/ii-ui" + `/export/file/download?id=${id}&ywbh=${ywbh}`
+            console.log("pdfUrl",pdfUrl)
+            this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
 		}
 	},
 	methods: {
@@ -186,4 +199,13 @@ export default {
 	}
 };
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+    .pdf-iframe{
+        width: 100%;
+        height: 500px;
+        padding: 0;
+        margin: 0;
+        background-color: black;
+    }    
+    
+</style>
