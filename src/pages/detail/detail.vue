@@ -294,7 +294,7 @@
 									<v-chip class="ma-1" color="error" @click="setYJFn('资料错误','不同意')"> 资料错误 </v-chip>
 									<v-chip class="ma-1" color="error" @click="setYJFn('资料模糊','不同意')"> 资料模糊 </v-chip>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
 									<bit-input class="mb-1" auto-grow :error="yijian.error" rows="4" v-model="yijian.val" placeholder="请输入审核的意见!"></bit-input>
 								</v-col>
 							</v-row>

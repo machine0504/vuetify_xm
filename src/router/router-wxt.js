@@ -32,5 +32,9 @@ export default [
 		path: '/process',
 		name: 'process',
 		component: () => import('@/pages/process/process')
+	},{
+		path: '/pdf-view',
+		name: 'pdf-view',
+		component: () => import('@/pages/pdfView/pdfView')
 	}
 ]
