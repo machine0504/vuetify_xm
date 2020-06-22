@@ -119,32 +119,27 @@ export default {
 				{//卖方2
 					account: '63880605025',
 					password: '123456',
-					grqch:'夏明荣',
-					roles:30
+					grqch:'夏明荣'
 				},
 				{//买方1
 					account: '13880605025',
 					password: '123456',
-					grqch:'王小天',
-					roles:30
+					grqch:'王小天'
 				},
 				{//买方2
 					account: '33880605025',
 					password: '123456',
-					grqch:'静静',
-					roles:30
+					grqch:'静静'
 				},
 				{//银行
-					account: '53880605025',
+					account: '43880605025',
 					password: '123456',
-					grqch:'银行工作人员',
-					roles:26
+					grqch:'银行工作人员'
 				},
 				{//预审
 					account: '53880605025',
 					password: '123456',
-					grqch:'预审工作人员',
-					roles:11
+					grqch:'预审工作人员'
 				}
 			];
 			await this.$loading.show();
