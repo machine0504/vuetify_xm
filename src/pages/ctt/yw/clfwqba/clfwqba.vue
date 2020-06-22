@@ -76,8 +76,50 @@
                     filterable: false
                 },
                 {
+                    text: '申请时间',
+                    value: "cjsj",
+                    align: 'center',
+                    filterable: false
+                },
+                {
+                    text: '办结时间',
+                    value: "wcsj",
+                    align: 'center',
+                    filterable: false
+                },
+                {
+                    text: '业务状态',
+                    value: "ztmc",
+                    align: 'center',
+                    filterable: false
+                },
+                {
                     text: '步骤名称',
                     value: 'bzmc',
+                    align: 'center',
+                    filterable: false
+                },
+                {
+                    text: '合同号',
+                    value: 'htbh',
+                    align: 'center',
+                    filterable: false
+                },
+                {
+                    text: '出受人',
+                    value: 'yd_grqch',
+                    align: 'center',
+                    filterable: false
+                },
+                {
+                    text: '买受人',
+                    value: 'grqch',
+                    align: 'center',
+                    filterable: false
+                },
+                {
+                    text: '坐落',
+                    value: 'zl',
                     align: 'center',
                     filterable: false
                 },
