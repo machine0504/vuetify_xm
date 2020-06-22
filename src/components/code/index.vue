@@ -4,13 +4,6 @@
       <v-img class="white--text align-end" :src="url" max-width="200" max-height="200"></v-img>
     </v-row>
     <v-row justify="center">
-      <v-card-subtitle class="pb-0">王小天专属二维码</v-card-subtitle>
-      <!-- <v-card-text class="text--primary">
-        <div>这是属于王小天的专属二维码</div>
-        <div>别个不能动</div>
-      </v-card-text>-->
-    </v-row>
-    <v-row justify="center">
       <v-card-actions>
         <v-btn color="indigo" class="ma-2 white--text" outlined>
           <v-icon right dark>mdi-share-variant</v-icon>分享

@@ -18,8 +18,8 @@
           <v-expansion-panels accordion v-if="i===2" flat>
             <v-expansion-panel>
               <v-expansion-panel-header>我的单位</v-expansion-panel-header>
-              <v-expansion-panel-content>
-                <v-list>
+              <v-expansion-panel-content class="unit-list">
+                <v-list class="bit-list">
                   <v-list-item-group v-if="isbind">
                     <v-list-item v-for="(item, i) in data" :key="i">
                       <v-list-item-icon>
@@ -36,7 +36,7 @@
                             dark
                             ripple
                             @click="edit(item.dwxh,i)"
-                          >信息修改</v-btn> -->
+                          >信息修改</v-btn>-->
                         </v-row>
                       </v-list-item-content>
                     </v-list-item>
@@ -47,7 +47,6 @@
                         <v-icon>mdi-domain</v-icon>
                       </v-list-item-icon>
                       <v-list-item-content>
-                        <!-- <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title> -->
                         <v-row>
                           <v-btn depressed color="#00BCD4" dark ripple @click="addunit">添加单位</v-btn>
                         </v-row>
@@ -95,17 +94,16 @@ export default {
     if (!this.$system()) {
       this.height = 300;
     }
-  if(localStorage['isToken']!==undefined){
-        this.$http.get("/v1/user/getSession").then(res => {
-      console.log(res);
-      if (res.dwid !== "") {
-        this.data.push(res.dwid);
-      } else {
-        console.log("sss");
-        this.isbind = false;
-      }
-    });
-  }
+    if (localStorage["isToken"] !== undefined) {
+      this.$http.get("/v1/user/getSession").then(res => {
+        console.log(res);
+        if (res.dwinfo === undefined) {
+          this.isbind = false;
+        } else {
+          this.data.push(res.dwinfo);
+        }
+      });
+    }
   },
   components: {
     Code,
@@ -114,7 +112,7 @@ export default {
   methods: {
     visit() {
       // this.terms = true;
-      this.$router.replace('/user/visitmember')
+      this.$router.replace("/user/visitmember");
     },
     close() {
       this.terms = false;
@@ -142,7 +140,8 @@ export default {
       this.$http
         .get("/v1/user/account/unbindOrg")
         .then(res => {
-          this.isbind=false
+          console.log(res);
+          this.isbind = false;
         })
         .catch(err => {
           console.log(err);
@@ -152,11 +151,24 @@ export default {
 };
 </script>
 
-<style scoped>
-.v-expansion-panel-header{
+<style lang="scss">
+.v-expansion-panel-header {
   padding-left: 0px !important;
 }
 .v-btn {
   margin-left: 16px;
+}
+.v-expansion-pane {
+  padding: 0px !important;
+}
+.bit-list {
+  .v-list-item {
+    padding: 0px !important;
+  }
+}
+.unit-list {
+  .v-expansion-panel-content__wrap {
+    padding: 0px;
+  }
 }
 </style>

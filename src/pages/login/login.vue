@@ -19,7 +19,7 @@
           </v-col>
         </v-row>
         <v-row>
-                    <v-col cols="12">
+          <v-col cols="12">
             <v-text-field
               prepend-icon="mdi-lock"
               v-model="password"
@@ -79,7 +79,6 @@ import { loginApi } from "../../apis/login-login";
 import { baseconf } from "../../common/baseurl";
 export default {
   data() {
-
     return {
       snackbar: false,
       snackbarText: "",
@@ -89,29 +88,38 @@ export default {
       pasShow: false,
       usernameRules: [v => !!v || "账号不能为空"],
       password: "",
-      passwordRules: [v => !!v || "密码不能为空"]
+      passwordRules: [v => !!v || "密码不能为空"],
+      //接口返回参数
+      userid:0
     };
   },
   methods: {
-	
-    testapi() {
+    async testapi() {
       if (this.$refs.form.validate()) {
-        loginApi({ account: this.username, password: this.password })
+        await loginApi({ account: this.username, password: this.password })
           .then(res => {
             localStorage["isLogin"] = true;
             localStorage["isToken"] = res;
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
-			//依据本地配置参数，跳转不同首页
-			if (baseconf.sysid == "yth") {
-				this.$router.replace("/index");
-			} else if (baseconf.sysid == "ctt"){
-				this.$router.replace("/ctt");
-			} else {
-				this.$router.replace("/index");
-			}
-            
+            //依据本地配置参数，跳转不同首页
+            if (baseconf.sysid == "yth") {
+              if (this.$route.query.id === "1") {
+                this.$http.get("/v1/user/getSession").then(res => {
+                  this.userid = res.userid;
+                });
+                this.$router.replace(
+                  `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
+                );
+              } else {
+                this.$router.replace("/index");
+              }
+            } else if (baseconf.sysid == "ctt") {
+              this.$router.replace("/ctt");
+            } else {
+              this.$router.replace("/index");
+            }
           })
           .catch(err => {
             this.$message.error(err);
@@ -124,7 +132,7 @@ export default {
     forgetPassworld() {
       this.$router.replace("forgetPassworld");
     }
-  },
+  }
 };
 </script>
 <style scoped>
