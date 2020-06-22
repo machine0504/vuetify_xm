@@ -37,5 +37,9 @@ export default [{
   path: '/user/visitmember',
   name: 'visitmember',
   component: () => import('../pages/user/visitmember/index')
+},{
+  path: '/user/joinunit',
+  name: 'joinunit',
+  component: () => import('../pages/user/joinunit/index')
 }
 ]
