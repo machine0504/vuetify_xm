@@ -34,12 +34,12 @@
 					},
 					{
 						name: '幢',
-						show: false,
+						show: true,
 						path: "/ctt/zh/zhList"
 					},
 					{
 						name: '户',
-						show: false,
+						show: true,
 						path: "/ctt/hu/list"
 					},
 					{
