@@ -5,10 +5,7 @@ export default function isSystem(){
     var isPhone=/iphone/i.test(navigator.userAgent);
     var isPcWindow=/window/i.test(navigator.userAgent);
     var isPcMac=/mac/i.test(navigator.userAgent);
-    console.log('sdf',isAndroid)
-    console.log('sdg',isPcMac)
-    console.log('edg',isPcWindow)
-    if(isPcWindow||isPcMac){
+    if(isPcWindow){
         return false
     }
     else if(isAndroid||isPhone){
