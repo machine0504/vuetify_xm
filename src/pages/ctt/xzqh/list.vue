@@ -7,9 +7,9 @@
 					</v-text-field>
 					<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
 				</v-col>
-				<!-- <v-col cols="3 pb-0" class="d-flex">
+				<v-col cols="3 pb-0" class="d-flex">
 					<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
-				</v-col> -->
+				</v-col>
 			</v-row>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
@@ -19,9 +19,9 @@
 						<v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
 							详情
 						</v-btn>
-						<!-- <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
 							拆分
-						</v-btn> -->
+						</v-btn>
 						<!-- <v-checkbox class="ml-2" @click="show(item)"></v-checkbox> -->
 						<!-- <v-btn v-show="merge" class="ml-2" color="blue lighten-4" small rounded >
 							选择
@@ -128,10 +128,9 @@
 				});
 			},
 			goDetail: function(obj) {
-				// this.$store.commit('CTTYw/zy/clearTarget')
-				// this.$store.commit('CTTYw/zy/setTarget',obj)
-				// this.$router.push('/ctt/xzqh/detail')
-				 this.$router.push("/ctt/xzqh/detail?xzqhxh=" + obj.xzqhxh);
+				this.$store.commit('CTTYw/zy/clearTarget')
+				this.$store.commit('CTTYw/zy/setTarget',obj)
+				this.$router.push('/ctt/xzqh/detail')
 			},
 			/**
 			 * 拆分

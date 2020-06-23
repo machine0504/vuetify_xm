@@ -105,7 +105,7 @@
         }),
         created() {
             if(this.$route.query.djqmc){
-                this.djq = window['_tmp_djq']
+                this.djq = this.$store.getters['CTTYw/djq/getDjq']
             }
             this.queryByPage()
         },
@@ -158,7 +158,7 @@
              * 修改
              */
             goDetail(item){
-                window['_tmp_djzq'] = item
+                this.$store.commit('CTTYw/djq/setDjzq',item)
                 this.$router.push("/ctt/djq/zq-detail?djzqmc=" + item.djzqmc);
             },
             /**

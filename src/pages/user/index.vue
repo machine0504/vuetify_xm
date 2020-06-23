@@ -63,14 +63,13 @@
         </v-list-item>
       </v-list-item-group>
     </v-list>
-    <!-- <Code :terms="terms" @close="close"></Code> -->
     <formData :forms="forms" @close="formclose" :dwqch="dwqch" :zjhm="zjhm"></formData>
+
   </div>
 </template>
 
 <script>
 /*eslint-disable*/
-import Code from "../../components/code/index";
 import formData from "./components/formdata";
 export default {
   data: () => ({
@@ -113,7 +112,6 @@ export default {
     }
   },
   components: {
-    Code,
     formData
   },
   methods: {

@@ -150,11 +150,11 @@
         created() {
             if(this.$route.query.djzqmc){
                 this.isCreate = false
-                this.djzq = window['_tmp_djzq']
+                this.djzq = this.$store.getters['CTTYw/djq/getDjzq']
                 console.log('djzq',this.djzq)
             }
             //获取地籍区信息
-            this.djq = window['_tmp_djq']
+            this.djq = this.$store.getters['CTTYw/djq/getDjq']
             console.log('djq',this.djq)
 
 
