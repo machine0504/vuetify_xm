@@ -13,6 +13,12 @@ export const yw_querylist = (ywxh, pageNo = '1', pageSize = '10', data = {}) => 
 	}
 });
 
+export const yw_goDetail = (_this, ywxh, item) => {
+	if (ywxh == "6110") {
+		_this.$router.push("/ctt/clfwqba/detail?ywbh=" + item.ywbh);
+	}
+}
+
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 

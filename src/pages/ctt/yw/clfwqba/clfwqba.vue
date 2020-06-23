@@ -41,6 +41,7 @@
 <script>
 	import {
 		yw_querylist,
+		yw_goDetail,
 		yw_headers
 	} from '../../../../apis/ctt-yw-clfwqba.js'
 
@@ -115,6 +116,9 @@
 				let postData = {
 					zt: this.activeBtn
 				};
+				/**
+				 * 业务查询列表
+				 */
 				yw_querylist(this.ywxh, this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows;
 					this.itemsTotal = resp.total ? resp.total : 0;
@@ -136,7 +140,7 @@
 			},
 			// 详情
 			detail(item) {
-				this.$router.push("/ctt/clfwqba/detail?ywbh=" + item.ywbh);
+				yw_goDetail(this, this.ywxh, item);
 			}
 		}
 	}
