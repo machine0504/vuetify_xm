@@ -65,15 +65,15 @@
                                         :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-text-field>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.lx[0].s" item-text="dickey" item-value="dicvalue" :items="computed_s"
+                                    <v-select v-model="dwItem.lx[0].s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(dwItem.lx[0])"
                                         label="省" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="computed_sh(dwItem.lx[0].s)"
+                                    <v-select v-model="dwItem.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(dwItem.lx[0])"
                                         label="市" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
-                                    <v-select v-model="dwItem.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="computed_qx(dwItem.lx[0].s,dwItem.lx[0].sh)"
+                                    <v-select v-model="dwItem.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(dwItem.lx[0])"
                                         label="区县" :readonly="!isEditing_2" :clearable="isEditing_2" outlined dense></v-select>
                                 </v-col>
                                 <v-col class="py-0" cols="12" sm="6">
@@ -154,15 +154,15 @@
                                 :clearable="isEditing_1" outlined dense></v-text-field>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.lx[0].s" item-text="dickey" item-value="dicvalue" :items="computed_s"
+                            <v-select v-model="dw.lx[0].s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(dw.lx[0])"
                                 label="省" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="computed_sh(dw.lx[0].s)"
+                            <v-select v-model="dw.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(dw.lx[0])"
                                 label="市" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">
-                            <v-select v-model="dw.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="computed_qx(dw.lx[0].s,dw.lx[0].sh)"
+                            <v-select v-model="dw.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(dw.lx[0])"
                                 label="区县" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
                         </v-col>
                         <v-col class="py-0" cols="12" sm="6">

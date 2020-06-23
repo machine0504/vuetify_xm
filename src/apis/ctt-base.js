@@ -2,34 +2,96 @@ import Vue from 'vue'
 import http from '../common/http'
 
 const $APPCONSTANT = {
-    OPER_SUCCESS: "操作成功",
-    OPER_ERROR: "操作失败",
-    ERR_NOT_NULL: "必填信息不能为空",
-    ITEMSPERPAGE: 10
+	OPER_SUCCESS: "操作成功",
+	OPER_ERROR: "操作失败",
+	ERR_NOT_NULL: "必填信息不能为空",
+	ITEMSPERPAGE: 10
 }
 console.log("加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
 
 //提交
 export const ctt_workflow_submit = (hdxh, ywbh, yijian) => {
-    console.log("ctt_workflow_submit", hdxh, ywbh, yijian);
-    return http.post('/workflow/submit', {
-        "hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
-        "ywbh": ywbh, // * 业务编号
-        "yijian": yijian ? yijian : "默认同意", // * 意见内容。
-        "uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
-    });
+	console.log("ctt_workflow_submit", hdxh, ywbh, yijian);
+	return http.post('/workflow/submit', {
+		"hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
+		"ywbh": ywbh, // * 业务编号
+		"yijian": yijian ? yijian : "默认同意", // * 意见内容。
+		"uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
+	});
 };
 Vue.prototype.$ctt_workflow_submit = ctt_workflow_submit;
 
 //回退
 export const ctt_workflow_back = (hdxh, ywbh, yijian) => {
-    console.log("ctt_workflow_back", hdxh, ywbh, yijian);
-    return http.post('/workflow/back', {
-        "hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
-        "ywbh": ywbh, // * 业务编号
-        "yijian": yijian ? yijian : "默认不同意", // * 意见内容。
-        "uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
-    });
+	console.log("ctt_workflow_back", hdxh, ywbh, yijian);
+	return http.post('/workflow/back', {
+		"hdxh": hdxh, // * 业务序号（对应流程步骤的序号）
+		"ywbh": ywbh, // * 业务编号
+		"yijian": yijian ? yijian : "默认不同意", // * 意见内容。
+		"uuid": null //如果是提交返回提示信息（warn）的时候，二次提交需要携带该uuid.
+	});
 };
 Vue.prototype.$ctt_workflow_back = ctt_workflow_back;
+
+//省处理
+export const ctt_computed_s = (_lx) => {
+	console.log("全局ctt_computed_s", _lx);
+	let newItems = [];
+	for (let item of Vue.prototype.$selectList.sshqx) {
+		if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
+			newItems.push(item)
+		}
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_computed_s = ctt_computed_s;
+
+//市处理
+export const ctt_computed_sh = (_lx) => {
+	console.log("全局ctt_computed_sh", _lx);
+	let newItems = [];
+	if (_lx.s) {
+		let s = (_lx.s + "").substr(0, 2);
+		for (let item of Vue.prototype.$selectList.sshqx) {
+			if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
+					4, 2) == "00") {
+				newItems.push(item);
+			}
+		}
+		let old_s = (_lx.sh + "").substr(0, 2);
+		if(s != old_s){//省改变了，判断子孙是否与新省在同一个省份
+			_lx.sh = null;
+			_lx.qx = null;
+		}
+	} else { //省改变为null,其他都变null
+		_lx.sh = null;
+		_lx.qx = null;
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_computed_sh = ctt_computed_sh;
+
+//区县处理
+export const ctt_computed_qx = (_lx) => {
+	console.log("全局ctt_computed_qx", _lx);
+	let newItems = [];
+	if (_lx.sh) {
+		let s = (_lx.s + "").substr(0, 2);
+		let sh = (_lx.sh + "").substr(0, 4);
+		for (let item of Vue.prototype.$selectList.sshqx) {
+			if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(
+					4, 2) != "00") {
+				newItems.push(item)
+			}
+		}
+		let old_sh = (_lx.qx + "").substr(0, 4);
+		if(sh != old_sh){//判断子孙是否与新市在同一个市区
+			_lx.qx = null;
+		}
+	} else { //市改变为null,区县变null
+		_lx.qx = null;
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_computed_qx = ctt_computed_qx;

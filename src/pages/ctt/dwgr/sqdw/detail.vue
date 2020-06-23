@@ -27,8 +27,8 @@
 							 :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业" clearable
-							 outlined dense></v-select>
+							<v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="发证机关" :disabled="!isEditing" v-model="dw.fzjg" maxlength="50" :counter="50" clearable
@@ -51,16 +51,16 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="省" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="computed_sh" label="市" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="computed_qx" label="区县" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.jdb" maxlength="50" :counter="50" label="街道办" clearable outlined dense></v-text-field>
@@ -147,43 +147,6 @@
 			});
 		},
 		computed: {
-			//过滤得到省
-			computed_s() {
-				let newItems = [];
-				for (let item of this.$selectList.sshqx) {
-					if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
-						newItems.push(item)
-					}
-				}
-				return newItems;
-			},
-			//过滤得到市
-			computed_sh() {
-				let newItems = [];
-				if (this.lx.s) {
-					let s = (this.lx.s + "").substr(0, 2);
-					for (let item of this.$selectList.sshqx) {
-						if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(4, 2) == "00") {
-							newItems.push(item);
-						}
-					}
-				}
-				return newItems;
-			},
-			//过滤得到区县
-			computed_qx() {
-				let newItems = [];
-				if (this.lx.sh) {
-					let s = (this.lx.s + "").substr(0, 2);
-					let sh = (this.lx.sh + "").substr(0, 4);
-					for (let item of this.$selectList.sshqx) {
-						if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(4, 2) != "00") {
-							newItems.push(item)
-						}
-					}
-				}
-				return newItems;
-			}
 		},
 		watch: {
 			//自动补全检测值

@@ -48,15 +48,15 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="computed_s" label="省" clearable
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="computed_sh(lx.s)" label="市"
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市"
 							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="computed_qx(lx.s,lx.sh)" label="区县" clearable
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -144,50 +144,6 @@
 			// 通过接口获取
 		},
 		computed: {
-			//过滤得到省
-			computed_s() {
-				let newItems = [];
-				for (let item of this.$selectList.sshqx) {
-					if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
-						newItems.push(item)
-					}
-				}
-				return newItems;
-			},
-			//过滤得到市
-			computed_sh() {
-				return function(in_s) {
-					let newItems = [];
-					if (in_s) {
-						let s = (in_s + "").substr(0, 2);
-						for (let item of this.$selectList.sshqx) {
-							if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
-									4, 2) == "00") {
-								newItems.push(item);
-							}
-						}
-					}
-					return newItems;
-				}
-
-			},
-			//过滤得到区县
-			computed_qx() {
-				return function(in_s, in_sh) {
-					let newItems = [];
-					if (in_sh) {
-						let s = (in_s + "").substr(0, 2);
-						let sh = (in_sh + "").substr(0, 4);
-						for (let item of this.$selectList.sshqx) {
-							if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(
-									4, 2) != "00") {
-								newItems.push(item)
-							}
-						}
-					}
-					return newItems;
-				}
-			}
 		},
 		watch: {
 			//自动补全检测值
