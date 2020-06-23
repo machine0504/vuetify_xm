@@ -56,6 +56,7 @@
 </template>
 <script>
 /*eslint-disable*/
+import { baseconf } from "../../../common/baseurl";
 import Vue from 'vue';
 export default {
   data() {
@@ -148,7 +149,12 @@ export default {
           })
           .then(res => {
             this.$message.success('注册成功!');
+            if(baseconf.sysid == "yth"){
             this.$router.replace("/index");
+            }else{
+              this.$router.replace("/ctt");
+            }
+
           })
           .catch(err => {
 			   this.$message.error(err);

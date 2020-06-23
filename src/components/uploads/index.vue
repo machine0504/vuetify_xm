@@ -230,7 +230,7 @@ export default {
     //图片地址错误，默认显示代替
     imgError(item1) {
       // this.imgshow=true
-      //item1.zjlj = require("../../assets/imgerr.jpg");
+      // item1.zjlj = require("../../assets/imgerr.jpg");
       item1.zjlj = this.$bit.returnImgUrl(item1);
     }
   }
