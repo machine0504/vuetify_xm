@@ -5,7 +5,7 @@
         dense
         prepend-icon="mdi-domain"
         dark
-        placeholder="请输入单位名称*"
+        placeholder="*请输入单位名称"
         color="#9575cd"
         v-model="name"
         :rules="unitrules"
@@ -16,7 +16,7 @@
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
         dark
-        placeholder="请输入统一社会信用代码*"
+        placeholder="*请输入统一社会信用代码"
         color="#9575cd"
         clearable
         v-model="card"
@@ -49,7 +49,7 @@
         dense
         prepend-icon="mdi-tablet-android"
         dark
-        placeholder="请输入联系电话"
+        placeholder="请输入单位联系电话"
         color="#9575cd"
         v-model="mobile"
       ></v-text-field>

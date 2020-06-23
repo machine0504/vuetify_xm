@@ -14,7 +14,8 @@ export default {
   },
   created() {
 	if(this.$route.query.pdfUrl){
-		let viewerUrl = window.location.href.replace(window.location.hash, '') + 'pdfjs/web/viewer.html?file='+decodeURIComponent(this.$route.query.pdfUrl);
+		let viewerUrl = window.location.href.split('#/')[0].replace('index.html','') + 'pdfjs/web/viewer.html?file='+decodeURIComponent(this.$route.query.pdfUrl);
+		console.log(viewerUrl)
 		this.allurl=viewerUrl;
 	}else{
 		this.$message.error('paf路径不存在');

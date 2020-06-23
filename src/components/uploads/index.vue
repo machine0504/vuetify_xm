@@ -4,7 +4,7 @@
       <v-row align="center">
         <v-col v-for="(item1,index1) in imgdata" :key="index1" cols="4" lg="2" xl="1">
           <v-img
-            :src="baseconf.baseUrl+'/file/download?id='+item1.wjxh"
+            :src="$bit.returnImgUrl(item1)"
             v-if="item1.zjlj"
             width="100"
             height="100"
@@ -51,12 +51,10 @@
 <script>
 /*eslint-disable*/
 // import axios from "axios";
-import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
       valueUrl: "",
-	  baseconf,
       fileInfo: [],
       loading: {
         uploadIsLoading: false
@@ -221,7 +219,7 @@ export default {
       let newarray = [];
       for (let i in this.imgdata) {
         //newarray.push(this.imgdata[i].zjlj);
-        newarray.push(baseconf.baseUrl+'/file/download?id='+this.imgdata[i].wjxh);
+        newarray.push(this.$bit.returnImgUrl(this.imgdata[i]));
       }
       console.log(newarray)
       this.$imagePreview({
@@ -233,7 +231,7 @@ export default {
     imgError(item1) {
       // this.imgshow=true
       //item1.zjlj = require("../../assets/imgerr.jpg");
-      item1.zjlj = baseconf.baseUrl+'/file/download?id='+item1.wjxh;
+      item1.zjlj = this.$bit.returnImgUrl(item1);
     }
   }
 };
