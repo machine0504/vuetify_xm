@@ -1,5 +1,5 @@
 <template>
-    <v-container style="display: flex;flex-direction: column; justify-content: center;align-items: center;padding-top: 10%;">
+    <v-container style="display: flex;flex-direction: column; justify-content: center;align-items: center">
 		<v-img 
 		src="@/assets/empty.png" 
 		aspect-ratio="1"
