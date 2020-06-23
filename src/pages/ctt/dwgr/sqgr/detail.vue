@@ -31,54 +31,70 @@
 							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
 							 maxlength="50" :counter="50" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="户籍" v-model="gr.hj" maxlength="50" :counter="50"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz"  :readonly="!isEditing" :clearable="isEditing" outlined
-							 dense></v-select>
-						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"  :readonly="!isEditing" :clearable="isEditing"
+						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
+							<v-select v-model="temp.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(temp)" label="户籍-省"
 							 outlined dense></v-select>
+							<v-select v-model="temp.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(temp)" label="户籍-市"
+							 outlined dense></v-select>
+
+							<!-- <v-text-field label="户籍" v-model="gr.hj" maxlength="50" :counter="50"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field> -->
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz" :readonly="!isEditing"
+							 :clearable="isEditing" outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
+							 :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.fzjg" maxlength="50" :counter="50" label="发证机关" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-text-field>
 						</v-col>
 						<!-- 联系信息 -->
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field v-model="gr.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :readonly="!isEditing"
+							 :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field v-model="gr.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :readonly="!isEditing"
+							 :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.lx[0].qqh" maxlength="20" :counter="20" label="QQ号"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field v-model="gr.lx[0].qqh" maxlength="20" :counter="20" label="QQ号" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.lx[0].wxh" maxlength="50" :counter="50" label="微信号"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field v-model="gr.lx[0].wxh" maxlength="50" :counter="50" label="微信号" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.lx[0].yox" maxlength="50" :counter="50" label="邮箱"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field v-model="gr.lx[0].yox" maxlength="50" :counter="50" label="邮箱" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="邮政编码" v-model="gr.lx[0].yzbm" maxlength="6" :counter="6"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field label="邮政编码" v-model="gr.lx[0].yzbm" maxlength="6" :counter="6" :readonly="!isEditing" :clearable="isEditing"
+							 outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.lx[0].s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="联系地址-省"  :readonly="!isEditing" :clearable="isEditing"
-							 outlined dense></v-select>
+							<v-select v-model="gr.lx[0].s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(gr.lx[0])" label="联系地址-省"
+							 :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.lx[0].sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="联系地址-市"  :readonly="!isEditing" :clearable="isEditing"
-							 outlined dense></v-select>
+							<v-select v-model="gr.lx[0].sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(gr.lx[0])"
+							 label="联系地址-市" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.lx[0].qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="联系地址-区县"
-							  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
+							<v-select v-model="gr.lx[0].qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(gr.lx[0])"
+							 label="联系地址-区县" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="联系地址-街道办" v-model="gr.lx[0].jdb" maxlength="50" :counter="50"  :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
+							<v-text-field label="联系地址-街道办" v-model="gr.lx[0].jdb" maxlength="50" :counter="50" :readonly="!isEditing"
+							 :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-textarea label="联系地址-详细地址" v-model="gr.lx[0].xxdz" hint="请输入小区+楼号+房号" maxlength="100" :counter="100" rows="1"
-							  :readonly="!isEditing" :clearable="isEditing" outlined auto-grow dense></v-textarea>
+							 :readonly="!isEditing" :clearable="isEditing" outlined auto-grow dense></v-textarea>
 						</v-col>
 						<!-- 按钮区 -->
 						<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
@@ -111,6 +127,7 @@
 	export default {
 
 		data: () => ({
+			ywxh: null,
 			//是否正在编辑
 			isEditing: true,
 			//是否变更成功
@@ -135,15 +152,24 @@
 			valid: true,
 			//form 输入项
 			gr: null,
+			temp: {
+				s: null,
+				sh: null
+			}
 		}),
 		created() {
+			this.ywxh = this.$route.query.ywxh;
 			// 通过接口获取
 			const postData = {
 				grxh: this.$route.query.grxh
 			};
 			zy_query('gr', postData).then(resp => {
 				this.gr = resp[0];
-				this.gr.lx[0] = this.gr.lx[0]?this.gr.lx[0]:{};
+				this.gr.lx[0] = this.gr.lx[0] ? this.gr.lx[0] : {};
+				if (this.gr.hj) {
+					this.temp.s = this.gr.hj.substr(0, 2) + "0000";
+					this.temp.sh = this.gr.hj;
+				}
 				//所属单位存在，则初始化自动补全信息
 				if (this.gr.dwxh) {
 					this.items = [{
@@ -155,6 +181,7 @@
 				this.$message.error(err);
 			});
 		},
+		computed: {},
 		watch: {
 			//自动补全检测值
 			search(val) {
@@ -214,10 +241,11 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
+					this.gr.hj = this.temp.sh;
 					const postData = {
 						gr: [this.gr]
 					}
-					sqgr_change(postData).then(resp => {
+					sqgr_change(postData, this.ywxh == "1120" ? "1122" : "xxxx").then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
@@ -245,7 +273,7 @@
 							//调用注销接口
 							sqgr_cancel({
 								grxh: this.gr.grxh
-							}).then(resp => {
+							}, this.ywxh == "1120" ? "1123" : "xxxx").then(resp => {
 								this.is_success = true;
 								this.gr.issfyx = 0;
 								this.$message.success(this.$CT.OPER_SUCCESS);

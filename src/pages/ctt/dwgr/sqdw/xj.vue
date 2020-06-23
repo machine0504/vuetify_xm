@@ -21,12 +21,12 @@
 							 :items="$selectList.orgzjlb" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="证件号码" v-model="dw.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
-							 clearable outlined dense></v-text-field>
+							<v-text-field label="证件号码" v-model="dw.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50"
+							 :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业" clearable
-							 outlined dense></v-select>
+							<v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="dw.fzjg" maxlength="50" :counter="50" label="发证机关" clearable outlined dense></v-text-field>
@@ -48,16 +48,16 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="省" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="市" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="区县" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.jdb" maxlength="50" :counter="50" label="街道办" clearable outlined dense></v-text-field>
@@ -138,14 +138,12 @@
 				jdb: "",
 				xxdz: "",
 				yzbm: "",
-			}
-
+			},
 		}),
 		created() {
 			// 通过接口获取
 		},
 		computed: {
-
 		},
 		watch: {
 			//自动补全检测值

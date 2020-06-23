@@ -67,8 +67,8 @@
 						</v-col>
 						
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="面积单位" :disabled="!is_edit" v-model="zhxx.mjdw" hint="必填" persistent-hint item-text="text"
-							 item-value="value" :rules="validateRules.NOEmpty" :items="mjdwItems" clearable outlined dense></v-select>
+							<v-select label="面积单位" :disabled="!is_edit" v-model="zhxx.mjdw" hint="必填" persistent-hint item-text="dickey"
+							 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.mjdw" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="建筑面积" v-model="zhxx.jzmj" :rules="validateRules.floatRules"
@@ -83,12 +83,12 @@
 							maxlength="15" :counter="15" hint="必填" persistent-hint :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="建筑结构" :disabled="!is_edit" v-model="zhxx.jzjg1" hint="必填" persistent-hint item-text="text"
-							 item-value="value" :rules="validateRules.NOEmpty" :items="jzjgItems" clearable outlined dense></v-select>
+							<v-select label="建筑结构" :disabled="!is_edit" v-model="zhxx.jzjg1" hint="必填" persistent-hint item-text="dickey"
+							 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.jzjg" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="规划用途" :disabled="!is_edit" v-model="zhxx.ghyt1" hint="必填" persistent-hint item-text="text"
-							 item-value="value" :rules="validateRules.NOEmpty" :items="ghytItems" clearable outlined dense></v-select>
+							<v-select label="规划用途" :disabled="!is_edit" v-model="zhxx.ghyt1" hint="必填" persistent-hint item-text="dickey"
+							 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.ghyt" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="分摊系数" v-model="zhxx.ftxs" :disabled="!is_edit" type="number"
@@ -147,67 +147,6 @@
 				is_edit : true,
 				is_success: false,
                 //form 选择列表
-                mjdwItems: [
-					{
-						text:'平方米',
-						value:'平方米'
-					},
-					{
-						text:'亩',
-						value:'亩'
-					},
-					{
-						text:'公顷',
-						value:'公顷'
-					},
-				],
-				ghytItems: [
-					{
-						text:'住宅',
-						value:1,
-					},
-					{
-						text:'别墅',
-						value:2,
-					},
-					{
-						text:'高档公寓',
-						value:3,
-					},
-					{
-						text:'公共设施',
-						value:4,
-					},
-					{
-						text:'集体宿舍',
-						value:5,
-					}
-				],
-				jzjgItems: [
-					{
-						text:'钢结构',
-						value:1,
-					},
-					{
-						text:'钢和钢筋混凝土结构',
-						value:2,
-					},
-					{
-						text:'钢筋混凝土结构',
-						value:3,
-					},
-					{
-						text:'砖木结构',
-						value:4,
-					},
-					{
-						text:'混合结构',
-						value:5,
-					},
-					{
-						text:'其它结构',
-						value:6,
-					}],
 				qxfItems: [
 					{
 						text:'期房',

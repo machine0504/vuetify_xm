@@ -128,16 +128,16 @@
 				});
 			},
 			goDetail: function(obj) {
-				this.$store.commit('CTTYw/hu/clearTarget')
-				this.$store.commit('CTTYw/hu/setTarget',obj)
+				this.$store.commit('CTTYw/zy/clearTarget')
+				this.$store.commit('CTTYw/zy/setTarget',obj)
 				this.$router.push('/ctt/hu/detail')
 			},
 			/**
 			 * 拆分
 			 */
 			goChaifen(item) {
-				this.$store.commit('CTTYw/hu/clearTarget')
-				this.$store.commit('CTTYw/hu/setTarget',item)
+				this.$store.commit('CTTYw/zy/clearTarget')
+				this.$store.commit('CTTYw/zy/setTarget',item)
 				this.$router.push('/ctt/hu/split')
 			},
 			/**
@@ -157,8 +157,8 @@
 							return false
 						}
 					}
-					this.$store.commit('CTTYw/hu/clearOrigins')
-					this.$store.commit('CTTYw/hu/setOrigins',this.selected)
+					this.$store.commit('CTTYw/zy/clearOrigins')
+					this.$store.commit('CTTYw/zy/setOrigins',this.selected)
 					this.$router.push('/ctt/hu/merge')
 				}
 			}

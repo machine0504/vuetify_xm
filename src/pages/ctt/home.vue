@@ -30,17 +30,27 @@
 					{
 						name: '个人',
 						show: true,
-						path: "/ctt/sqgr"
+						path: "/ctt/sqgr?ywxh=1120"
+					},
+					{
+						name: '响应个人',
+						show: false,
+						path: "/ctt/sqgr?ywxh=2222"
 					},
 					{
 						name: '幢',
-						show: false,
+						show: true,
 						path: "/ctt/zh/zhList"
 					},
 					{
 						name: '户',
-						show: false,
+						show: true,
 						path: "/ctt/hu/list"
+					},
+					{
+						name: '行政区划',
+						show: true,
+						path: "/ctt/xzqh/list"
 					},
 					{
 						name: '期房合同',

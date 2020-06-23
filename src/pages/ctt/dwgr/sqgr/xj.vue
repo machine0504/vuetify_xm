@@ -9,9 +9,9 @@
 							 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense
 							 flat cache-items></v-autocomplete>
 						</v-col>
-                        <v-col v-if="_app_dwxh" class="py-0" cols="12" sm="6">
-                        	<v-text-field v-model="_app_dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
-                        </v-col>
+						<v-col v-if="_app_dwxh" class="py-0" cols="12" sm="6">
+							<v-text-field v-model="_app_dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
+						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 							 :items="$selectList.grlb" clearable outlined dense></v-select>
@@ -33,18 +33,18 @@
 							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
-							<v-select v-model="gr.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="户籍-省" clearable outlined
-							 dense></v-select>
-							<v-select v-model="gr.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="户籍-市" clearable
+							<v-select v-model="gr.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(gr)" label="户籍-省"
+							 outlined dense></v-select>
+							<v-select v-model="gr.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(gr)" label="户籍-市"
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz" clearable outlined
-							 dense></v-select>
+							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业" clearable
-							 outlined dense></v-select>
+							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="gr.fzjg" maxlength="50" :counter="50" label="发证机关" clearable outlined dense></v-text-field>
@@ -69,16 +69,16 @@
 							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="联系地址-省" clearable
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="联系地址-省" clearable
 							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="联系地址-市" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="联系地址-市"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="联系地址-区县" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="联系地址-区县"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable outlined dense></v-text-field>
@@ -115,6 +115,7 @@
 	export default {
 
 		data: () => ({
+			ywxh: null,
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -138,14 +139,14 @@
 			//form 输入项
 			gr: {
 				dwxh: null,
-				grlb: "法定代表人",
+				grlb: null,
 				grqch: null,
-				zjlb: "居民身份证",
+				zjlb: null,
 				zjhm: "",
 				hj: null,
 				s: "",
 				sh: "",
-				sshy: "房地产",
+				sshy: null,
 				fzjg: null,
 				gj: "中国",
 				mz: "汉族"
@@ -167,12 +168,10 @@
 
 		}),
 		created() {
-			// 通过接口获取
-            this.gr.dwxh = this._app_dwxh;
-            console.log("单位全称")
+			this.gr.dwxh = this._app_dwxh;
+			this.ywxh = this.$route.query.ywxh;
 		},
 		computed: {
-
 		},
 		watch: {
 			//自动补全检测值
@@ -227,11 +226,11 @@
 				if (this.valid) {
 					//数据处理封装
 					this.gr.lx = [this.lx];
-					this.gr.hj = this.gr.s + this.gr.sh;
+					this.gr.hj = this.gr.sh;
 					const postData = {
 						gr: [this.gr]
 					}
-					sqgr_add(postData).then(resp => {
+					sqgr_add(postData, this.ywxh=="1120"?"1121":"xxxx").then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {

@@ -1,11 +1,25 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-
+import baseconf from '@/common/baseurl.js';
 const session = window.sessionStorage || sessionStorage;
 
 const storage = window.localStorage || localStorage;
 
+//返回证件图片url
+const returnImgUrl = (img)=>{
+	let url = img.zjlj;
+	if(url){
+		if(url.indexOf('http')==0){
+			return url;
+		}else{
+			console.log(baseconf.baseUrl + '/file/download?id='+img.wjxh)
+			return  baseconf.baseUrl + '/file/download?id='+img.wjxh;
+		}
+	}else{
+		return url;
+	}
+}
 
 //随机uuid
 const uuid = () => {
@@ -49,7 +63,7 @@ const router = {
 	},
 	back:(num)=>{
 		if(num ==void 0) {num = -1}
-		Router.go(num);
+		Router.back();
 	}
 }
 
@@ -67,7 +81,6 @@ const subStr = (str) =>{
 //交易list状态返回 1已登申请 2 已登共有 3将登
 const listStatus = (list) =>{
 	let returnData={str:'未知1',sta:99};
-	console.log(list)
 	if(list.bzmc=='申请'){
 		//申请步骤
 		if(+list.zt==1){
@@ -136,10 +149,11 @@ const listStatus = (list) =>{
 }
 
 //页面 定位 报错输入框
-const scrollToErr = () =>{
+const scrollToErr = (selector) =>{
+	if(selector==void 0){selector = '.bit-input-com.error--text'}
 	document.activeElement.blur();
 	setTimeout(() => {
-		let el = document.querySelector('.bit-input-com.error--text');
+		let el = document.querySelector(selector);
 		let h = window.screen.availHeight;
 		let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
 		let scrollTop2 = el.parentElement.parentElement.offsetTop;
@@ -154,6 +168,7 @@ const scrollToErr = () =>{
 export default {
 	session,
 	storage,
+	returnImgUrl,
 	uuid,
 	router,
 	subStr,

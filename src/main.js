@@ -25,10 +25,9 @@ Vue.use(confirm)
 import Message from './components/Message'
 Vue.use(Message)
 
-// //引入loading组件
+//引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)
-
 
 //公共方法的JS
 import Bit from '@/common/common.js'

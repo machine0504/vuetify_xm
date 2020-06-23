@@ -33,5 +33,13 @@ export default [{
   path: '/user/userinfo',
   name: 'userinfo',
   component: () => import('../pages/user/userinfo/index')
-},
+},{
+  path: '/user/visitmember',
+  name: 'visitmember',
+  component: () => import('../pages/user/visitmember/index')
+},{
+  path: '/user/joinunit',
+  name: 'joinunit',
+  component: () => import('../pages/user/joinunit/index')
+}
 ]

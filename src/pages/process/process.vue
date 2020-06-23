@@ -56,10 +56,10 @@
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{lc.hdmc}}</span>
 											<template v-if="lc.hdmc=='网签备案'">
-												<v-btn disabled small outlined color="primary">查看网签合同</v-btn>
+												<v-btn disabled small outlined color="primary" @click="goPdfViewFn">查看网签合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='资金监管'">
-												<v-btn :disabled="lc.yjnr!='资金监管系统已受理'" small outlined color="primary">查看资金监管协议</v-btn>
+												<v-btn :disabled="lc.yjnr!='资金监管系统已受理'" small outlined color="primary"  @click="goPdfViewFn">查看资金监管协议</v-btn>
 											</template>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -72,7 +72,7 @@
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
 											<template v-if="lc.hdmc=='缴费'">
-												<v-btn small outlined color="primary">去支付</v-btn>
+												<v-btn small outlined color="primary" @click="goPdfViewFn">去支付</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='办结'">
 												<v-btn disabled small outlined color="primary">查看物流</v-btn>
@@ -82,7 +82,7 @@
 											<div class="zw"></div>
 										</v-stepper-content>
 									</template>
-									<v-divider v-if="index<processData.length-1" hidden></v-divider>
+									<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
 								</div>
 							</v-stepper>
 						</v-col>
@@ -113,7 +113,6 @@ export default {
 			await this.getProcessFn();
 		}
 		await this.$loading.hide();
-		this.$message.error('123')
 	},
 	methods: {
 		//获取流程
@@ -128,14 +127,19 @@ export default {
 		//刷新
 		async refreshFn(){
 			await this.getProcessFn();
+		},
+		//查看合同
+		goPdfViewFn(){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent('/111.pdf')})
 		}
 	}
 };
 </script>
 <style lang="scss" scoped>
 	.bz{
-		font-size: 18px;
+		font-size: 17px;
 		font-weight: 600;
+		line-height: 24px;
 	}
 	.sj{
 		font-size: 15px;

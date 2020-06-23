@@ -38,7 +38,7 @@
           <template v-slot:label>
             <div @click.stop>
               是否同意?
-              <a href="javascript:;" @click.stop="terms = true">一体化平台协议</a>
+              <a href="javascript:;" @click.stop="seeAgreement">一体化平台协议</a>
             </div>
           </template>
         </v-checkbox>
@@ -47,16 +47,6 @@
     <v-row justify="center">
       <big style="color:#ffffff">*为必填项</big>
     </v-row>
-    <v-dialog v-model="terms" max-width="1200">
-      <v-card>
-        <v-card-title class="title">一体化平台协议</v-card-title>
-        <v-card-text v-for="n in 5" :key="n">{{ content }}</v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn text color="purple" @click="terms = false">Ok</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
     <v-row justify="center">
       <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
         注册
@@ -84,7 +74,6 @@ export default {
       checkbox: false,
       terms: false,
       valid: true,
-      content: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.`,
       items: ["开发企业", "中介机构", "金融机构", "政府单位", "其他"],
       typerules: [v => !!v || "单位名称不能为空"],
       company: false,
@@ -136,9 +125,9 @@ export default {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[2],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
+              dwqch: this.$refs.money.name,
+              zjlb: this.$refs.money.zjlb,
+              zjhm: this.$refs.money.card
             })
             .then(res => {
               this.$router.replace("/index");
@@ -150,9 +139,9 @@ export default {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[3],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
+              dwqch: this.$refs.government.name,
+              zjlb: this.$refs.government.zjlb,
+              zjhm: this.$refs.government.card
             })
             .then(res => {
               this.$router.replace("/index");
@@ -164,9 +153,9 @@ export default {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[4],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
+              dwqch: this.$refs.other.name,
+              zjlb: this.$refs.other.zjlb,
+              zjhm: this.$refs.other.card
             })
             .then(res => {
               this.$router.replace("/index");
@@ -176,6 +165,9 @@ export default {
             });
         }
       }
+    },
+    seeAgreement(){
+      this.$router.replace('/agreement?id=2')
     },
     selectType(e) {
       switch (e) {

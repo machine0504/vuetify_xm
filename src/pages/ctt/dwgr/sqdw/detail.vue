@@ -27,8 +27,8 @@
 							 :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业" clearable
-							 outlined dense></v-select>
+							<v-select v-model="dw.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="发证机关" :disabled="!isEditing" v-model="dw.fzjg" maxlength="50" :counter="50" clearable
@@ -51,16 +51,16 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dickey" :items="$selectList.s" label="省" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dickey" :items="$selectList.sh" label="市" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dickey" :items="$selectList.qx" label="区县" clearable outlined
-							 dense></v-select>
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县" clearable
+							 outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.jdb" maxlength="50" :counter="50" label="街道办" clearable outlined dense></v-text-field>
@@ -80,15 +80,6 @@
 				</v-container>
 			</v-form>
 		</v-card>
-		<!-- <v-btn v-if="!isEditing && dw.issfyx == 1" class="fab2 " color="red darken-3" fab fixed dark right bottom @click="zhuxiao()">
-			注销
-		</v-btn>
-		<v-btn v-if="isEditing" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
-			关闭
-		</v-btn>
-		<v-btn v-if="!isEditing && dw.issfyx == 1" color="blue darken-3" fab fixed dark right bottom @click="isEditing = !isEditing">
-			变更
-		</v-btn> -->
 	</v-container>
 </template>
 
@@ -154,6 +145,8 @@
 					}]
 				}
 			});
+		},
+		computed: {
 		},
 		watch: {
 			//自动补全检测值
