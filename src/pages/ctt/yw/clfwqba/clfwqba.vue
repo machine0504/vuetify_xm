@@ -41,10 +41,10 @@
 <script>
 	import {
 		yw_querylist,
+		yw_headers
 	} from '../../../../apis/ctt-yw-clfwqba.js'
 
 	export default {
-		name: 'sqdw',
 		data: () => ({
 			//底部导航
 			activeBtn: 0,
@@ -62,77 +62,13 @@
 
 			showSelect: false,
 			selectedItems: [],
-			headers: [{
-					text: '业务编号',
-					value: 'ywbh',
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '创建者',
-					value: "cjrmc",
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '申请时间',
-					value: "cjsj",
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '办结时间',
-					value: "wcsj",
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '业务状态',
-					value: "ztmc",
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '步骤名称',
-					value: 'bzmc',
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '合同号',
-					value: 'htbh',
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '出受人',
-					value: 'yd_grqch',
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '买受人',
-					value: 'grqch',
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '坐落',
-					value: 'zl',
-					align: 'center',
-					filterable: false
-				},
-				{
-					text: '操作',
-					value: 'actions',
-					align: 'center',
-					sortable: false,
-				},
-			]
+			headers:null
 
 		}),
 		created() {
-			this.queryByPage()
+			this.ywxh = this.$route.query.ywxh;
+			this.headers = yw_headers[this.ywxh];
+			this.queryByPage();
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
@@ -179,7 +115,7 @@
 				let postData = {
 					zt: this.activeBtn
 				};
-				yw_querylist("6110", this.pageNo, this.itemsPerPage, postData).then(resp => {
+				yw_querylist(this.ywxh, this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows;
 					this.itemsTotal = resp.total ? resp.total : 0;
 				});

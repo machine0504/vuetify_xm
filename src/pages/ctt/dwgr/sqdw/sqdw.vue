@@ -1,5 +1,5 @@
 <template>
-    <v-container>
+    <v-container fluid>
         <v-row class="mb-12">
             <v-col cols="9 pb-0" class="d-flex">
                 <v-text-field v-model="dwqch" label="单位全称" hint="精确查询" class="mx-4" clearable="" outlined dense>

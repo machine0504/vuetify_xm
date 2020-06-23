@@ -80,7 +80,7 @@
 					{
 						name: '存量房买卖',
 						show: true,
-						path: "/ctt/yw/clfwqba"
+						path: "/ctt/yw/clfwqba?ywxh=6110"
 					},
 					{
 						name: '存量房买卖(含抵押)-未实现',
