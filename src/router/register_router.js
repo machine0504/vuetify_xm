@@ -10,6 +10,9 @@ export default [{
     path:'/registerFace',
     name:'registerFace',
     component:()=>import('../pages/register/face/index.vue'),
+},{
+    path:'/agreement',
+    name:'agreement',
+    component:()=>import('../pages/register/components/agreement'),
 }
-
 ]
