@@ -121,6 +121,7 @@
 
             },
             queryByPage() {
+				//按创建者查询
                 zy_querybycjr("dw", this.pageNo, this.itemsPerPage, {
                     dwqch: this.dwqch
                 }).then(resp => {

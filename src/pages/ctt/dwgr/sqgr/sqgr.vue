@@ -28,7 +28,7 @@
 		<v-btn color="blue darken-3" fab fixed dark right bottom :to="'/ctt/sqgr/xj?ywxh='+ ywxh">
 			新建
 		</v-btn>
-		
+
 	</v-container>
 </template>
 
@@ -120,18 +120,26 @@
 			},
 			//精确查询
 			queryByPage() {
-				let postData = {
-					grqch: this.grqch,
-					dwxh: this._app_dwxh
+				if (this._app_dwxh) { //存在单位时，查询其下所有个人信息
+					let postData = {
+						grqch: this.grqch,
+						dwxh: this._app_dwxh
+					}
+					zy_querybypage("gr", this.pageNo, this.itemsPerPage, {
+						...postData
+					}).then(resp => {
+						this.tableItems = resp.rows;
+						this.itemsTotal = resp.total;
+					});
+				} else {//按创建者查询
+					let postData = {grqch: this.grqch};
+					zy_querybycjr("gr", this.pageNo, this.itemsPerPage, {
+						...postData
+					}).then(resp => {
+						this.tableItems = resp.rows;
+						this.itemsTotal = resp.total;
+					});
 				}
-				zy_querybypage("gr", this.pageNo, this.itemsPerPage, {
-					...postData
-				}).then(resp => {
-					this.tableItems = resp.rows;
-					this.itemsTotal = resp.total;
-				}).catch((err) => {
-					this.$message.error(err);
-				});
 			},
 			//详情
 			goSqdwDetail: function(obj) {

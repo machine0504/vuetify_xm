@@ -32,6 +32,6 @@
     justify-content: center;
 }
 
-.ctt.v-data-table td{
+.ctt.v-data-table td, .ctt.v-data-table th{
 	padding: 0px 2px !important;
 }

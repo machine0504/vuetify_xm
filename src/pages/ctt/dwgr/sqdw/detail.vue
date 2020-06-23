@@ -59,7 +59,7 @@
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="computed_qu" label="区县" clearable outlined
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="computed_qx" label="区县" clearable outlined
 							 dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -160,12 +160,10 @@
 			//过滤得到市
 			computed_sh() {
 				let newItems = [];
-				console.log("选择了省",this.lx.s);
 				if (this.lx.s) {
 					let s = (this.lx.s + "").substr(0, 2);
 					for (let item of this.$selectList.sshqx) {
 						if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(4, 2) == "00") {
-							console.log("获得市",item);
 							newItems.push(item);
 						}
 					}
@@ -175,11 +173,9 @@
 			//过滤得到区县
 			computed_qx() {
 				let newItems = [];
-				console.log("计算computed_qx",this.lx.sh);
 				if (this.lx.sh) {
 					let s = (this.lx.s + "").substr(0, 2);
 					let sh = (this.lx.sh + "").substr(0, 4);
-					console.log(sh)
 					for (let item of this.$selectList.sshqx) {
 						if (item.dicvalue && item.dicvalue.substr(0, 2) == s && item.dicvalue.substr(0, 4) == sh && item.dicvalue.substr(4, 2) != "00") {
 							newItems.push(item)
