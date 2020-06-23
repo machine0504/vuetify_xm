@@ -128,7 +128,7 @@
 			</div>
 		</template>
 		<!-- 快递信息 只有买方查看 -->
-		<template v-if="grInfo.roles.indexOf('30')!=-1&&list.login_sfyd == '将登' && kdxx.length > 0">
+		<template v-if="grInfo.rolesId.indexOf('30')!=-1&&list.login_sfyd == '将登' && kdxx.length > 0">
 			<div class="bit-title"><bit-title title="收件信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -145,7 +145,7 @@
 			</div>
 		</template>
 		<!-- 水、电、气、有线电视 过户 -->
-		<template v-if="grInfo.roles.indexOf('30')!=-1">
+		<template v-if="grInfo.rolesId.indexOf('30')!=-1">
 			<div class="bit-title"><bit-title title="水、电、气、有线电视联动过户"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -181,7 +181,7 @@
 			</div>
 		</template>
 		<!-- 按钮 消费者-->
-		<template  v-if="grInfo.roles.indexOf('30')!=-1">
+		<template  v-if="grInfo.rolesId.indexOf('30')!=-1">
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col cols="12" sm="8" md="5" lg="3">
@@ -212,7 +212,7 @@
 			</div>
 		</template>
 		<!-- 银行审核 -->
-		<template v-if="grInfo.roles.indexOf('26')!=-1">
+		<template v-if="grInfo.rolesId.indexOf('26')!=-1">
 			<div class="bit-title"><bit-title title="抵押信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -241,7 +241,7 @@
 			</div>
 		</template>
 		<!-- 意见内容 银行 -->
-		<template v-if="grInfo.roles.indexOf('26')!=-1">
+		<template v-if="grInfo.rolesId.indexOf('26')!=-1">
 			<div class="bit-title"><bit-title title="审核意见"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -264,7 +264,7 @@
 			</div>
 		</template>
 		<!-- 按钮 银行-->
-		<template  v-if="grInfo.roles.indexOf('26')!=-1">
+		<template  v-if="grInfo.rolesId.indexOf('26')!=-1">
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col cols="12" sm="8" md="5" lg="3">
@@ -281,7 +281,7 @@
 		</template>
 		<!-- 预审 -->
 		<!-- 意见内容 预审 -->
-		<template v-if="grInfo.roles.indexOf('11')!=-1">
+		<template v-if="grInfo.rolesId.indexOf('11')!=-1">
 			<div class="bit-title"><bit-title title="审核意见"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -304,7 +304,7 @@
 			</div>
 		</template>
 		<!-- 按钮 银行-->
-		<template  v-if="grInfo.roles.indexOf('11')!=-1">
+		<template  v-if="grInfo.rolesId.indexOf('11')!=-1">
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col cols="12" sm="8" md="5" lg="3">

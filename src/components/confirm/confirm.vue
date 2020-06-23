@@ -1,5 +1,5 @@
 <template>
-    <div class="mask" v-if="isShow">
+    <div class="mask" @touchmove.prevent v-if="isShow">
         <div class="confirm-wrap">
             <div class="message">{{msg}}</div>
             <div class="handle">
