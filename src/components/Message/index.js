@@ -30,7 +30,7 @@ export default {
             warning: (msg, time=3000) => {
                 show(msg, '#fb8c00', time)
             },
-            success: (msg, time=3000) => {
+            success: (msg, time=300000) => {
                 show(msg, '#4caf50', time)
             }
 

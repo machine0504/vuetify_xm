@@ -290,6 +290,7 @@ export default {
 			this.$router.push('ctt');
 		},
 		itemClick(item) {
+			console.log(123)
 			if (item.fn) {
 				item.fn();
 			}
