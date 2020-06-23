@@ -87,7 +87,33 @@ export const moneyRules = [
     v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
 ]
 
+//最大长度
+export const maxLength = (len)=>{
+    return [
+        v => (v.length && v.length <= len) || `长度最大为${len}位`,
+    ]
+}
+
+//最小长度
+export const minLength = (len)=>{
+    return [
+        v => (v.length && v.length >= len) || `长度最小为${len}位`,
+    ]
+}
+
+//长度
+export const length = (len)=>{
+    return [
+        v => (v.length && v.length === len) || `长度应为${len}位`,
+    ]
+}
+
 export const formRules = {
 	NOEmpty,IDRules,nameRules,mobileRules,validateCodeRules,pasRules,NUMRules,mjRules,floatRules,float6Rules,intRules,
-	bankRules,moneyRules
+	bankRules,moneyRules,minLength,maxLength,length
+}
+
+export default  {
+    NOEmpty,IDRules,nameRules,mobileRules,validateCodeRules,pasRules,NUMRules,mjRules,floatRules,float6Rules,intRules,
+    bankRules,moneyRules,minLength,maxLength,length
 }
