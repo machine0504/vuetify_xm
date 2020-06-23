@@ -93,8 +93,9 @@ export default {
     lxdh: ""
   }),
   created() {
+    console.log(this.$system())
     if (!this.$system()) {
-      this.height = 300;
+      this.height = 250;
     }else{
       this.height=150
     }

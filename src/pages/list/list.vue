@@ -28,8 +28,9 @@ export default {
 			pageTotal: 0, //总页数
 			headers: [
 				{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', value: 'ywbh' },
-				{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', value: 'ywmc' },
 				{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', value: 'zl' },
+				{ text: '出受人', align: 'center', sortable: false, class:'bit-table-header', value: 'yd_grqch' },
+				{ text: '买受人', align: 'center', sortable: false, class:'bit-table-header', value: 'grqch' },
 				{ text: '状态', align: 'center', sortable: false, class:'bit-table-header', value: 'zt' },
 				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header', value: 'btns' }
 			],

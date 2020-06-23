@@ -1,23 +1,18 @@
 <template>
-  <!-- <div class="mask" v-if="isShow">
-        <div class="confirm-wrap">
-            <div class="message">{{msg}}</div>
-            <div class="handle">
-                <div class="btn" v-for="(item,index) in btns" :key="index" @click="handleBtn(index)" :class="{active:index===1}">{{item.text}}</div>
-            </div>
-        </div>
-  </div>-->
-  <v-row justify="center">
-    <v-dialog v-model="isShow" max-width="290">
-      <v-card>
-        <v-card-title class="headline">{{msg}}</v-card-title>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="green darken-1" v-for="(item,index) in btns" :key="index" @click="handleBtn(index)">{{item.text}}</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
-  </v-row>
+  <div class="mask" v-if="isShow">
+    <div class="confirm-wrap">
+      <div class="message">{{msg}}</div>
+      <div class="handle">
+        <div
+          class="btn"
+          v-for="(item,index) in btns"
+          :key="index"
+          @click="handleBtn(index)"
+          :class="{active:index===1}"
+        >{{item.text}}</div>
+      </div>
+    </div>
+  </div>
 </template>
 <script>
 export default {
@@ -48,40 +43,50 @@ export default {
   z-index: 99;
   left: 0px;
   top: 0px;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.2);
 }
 .confirm-wrap {
   width: 80%;
   max-width: 400px;
-  height: 150px;
-  background-color: #e3f2fd;
+  /* height: 150px; */
+  height: 40%;
+  max-height: 150px;
+  background-color: #2e3846;
   position: absolute;
   z-index: 1;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  border-radius: 20px;
+  border-radius: 5px;
 }
 .confirm-wrap .message {
   text-align: center;
   font-size: 18px;
   margin-top: 30px;
   font-weight: bold;
+  color: #ffffff;
 }
 .confirm-wrap .handle {
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  margin-top: 35px;
+  justify-content: center;
+  margin-top: 25px;
   box-sizing: border-box;
-  padding: 0 40px;
 }
 .confirm-wrap .handle .btn {
+  background-color: #f44a56;
   font-size: 16px;
   cursor: pointer;
-  color: #ff5252;
+  color: #ffffff;
+  width: 40%;
+  height: 45px;
+  border-radius: 5px;
+  text-align: center;
+  line-height: 45px;
 }
 .confirm-wrap .handle .active {
-  color: seagreen;
+  background-color: #795aac;
+  margin-left: 10px;
+  color: #ffffff;
 }
 </style>

@@ -82,7 +82,7 @@
 											<div class="zw"></div>
 										</v-stepper-content>
 									</template>
-									<v-divider v-if="index<processData.length-1" hidden></v-divider>
+									<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
 								</div>
 							</v-stepper>
 						</v-col>
@@ -137,8 +137,9 @@ export default {
 </script>
 <style lang="scss" scoped>
 	.bz{
-		font-size: 18px;
+		font-size: 17px;
 		font-weight: 600;
+		line-height: 24px;
 	}
 	.sj{
 		font-size: 15px;

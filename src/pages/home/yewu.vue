@@ -3,7 +3,7 @@
       <v-col>
           <p>业务信息</p>
 		  <v-row>
-		      <v-col class="pr-0" cols="12" sm="12" md="12" lg="12">
+		      <v-col class="pa-0 ma-0" cols="12" sm="12" md="12" lg="12" style="width: 100%;height: 0;overflow: hidden;">
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(0)">卖方1</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>
 		          <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>
@@ -96,30 +96,23 @@ export default {
     },
     methods:{
 		//获取个人信息
-		getGrInfoFn(grInfo){
+		getGrInfoFn(){
 			this.$api.getGrInfo().then(res=>{
-				this.$store.commit('userInfo/set',{
-					token:this.$bit.storage.getItem('isToken'),
-					grqch: res.userinfo.grqch,
-					zjhm: res.userinfo.zjhm,
-					lxdh: res.userinfo.lxdh,
-					roles:grInfo.roles
-				})
+				this.$store.commit('userInfo/set',res)
 			})
 		},
 		// 登录
 		async signFn(index){
 			let signData=[
 				{//卖方1
-					account: '53880605025',
-					password: '123456',
-					grqch:'王发芝',
-					roles:30
-				},
-				{//卖方2
 					account: '63880605025',
 					password: '123456',
-					grqch:'夏明荣'
+					grqch:'夏明荣',
+				},
+				{//卖方2
+					account: '53880605025',
+					password: '123456',
+					grqch:'王发芝'
 				},
 				{//买方1
 					account: '13880605025',
@@ -147,7 +140,7 @@ export default {
 			await this.$http.post('/sys/login/login', signData[index]).then(async res => {
 					this.$bit.storage.setItem('isToken', res);
 					this.$message.success('切换成功,当前登录 ' + signData[index].grqch + '!');
-					this.getGrInfoFn(signData[index]);
+					this.getGrInfoFn();
 					await this.$loading.hide();
 				}).catch(err => {
 					this.$message.error('切换用户失败,请重试!');
@@ -155,11 +148,11 @@ export default {
 		},
 		async regFn(){
 			let regData = {
-				grqch:'夏明荣',
+				grqch:'任士翠',
 				zjlb:'居民身份证',
-				zjhm:'340703196103260028',
-				lxdh:'63880605025',
-				dlzh:'63880605025',
+				zjhm:'340702196801050021',
+				lxdh:'13880808000',
+				dlzh:'13880808000',
 				dlmm:'123456'
 			};
 			await this.$loading.show();

@@ -1,11 +1,25 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-
+import baseconf from '@/common/baseurl.js';
 const session = window.sessionStorage || sessionStorage;
 
 const storage = window.localStorage || localStorage;
 
+//返回证件图片url
+const returnImgUrl = (img)=>{
+	let url = img.zjlj;
+	if(url){
+		if(url.indexOf('http')==0){
+			return url;
+		}else{
+			console.log(baseconf.baseUrl + '/file/download?id='+img.wjxh)
+			return  baseconf.baseUrl + '/file/download?id='+img.wjxh;
+		}
+	}else{
+		return url;
+	}
+}
 
 //随机uuid
 const uuid = () => {
@@ -67,7 +81,6 @@ const subStr = (str) =>{
 //交易list状态返回 1已登申请 2 已登共有 3将登
 const listStatus = (list) =>{
 	let returnData={str:'未知1',sta:99};
-	console.log(list)
 	if(list.bzmc=='申请'){
 		//申请步骤
 		if(+list.zt==1){
@@ -155,6 +168,7 @@ const scrollToErr = (selector) =>{
 export default {
 	session,
 	storage,
+	returnImgUrl,
 	uuid,
 	router,
 	subStr,
