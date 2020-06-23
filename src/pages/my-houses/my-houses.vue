@@ -50,7 +50,7 @@ export default {
 				this.housesData = res.fwxx;
 				this.isLoad = false;
 				await this.$loading.hide();
-			})
+			}).catch(err=>{this.isLoad = false;})
 		},
 		//返回权利人
 		returnQlrFn(qlr){
