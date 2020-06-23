@@ -27,12 +27,12 @@ export default {
 			pageSize:10, //每页显示多少
 			pageTotal: 0, //总页数
 			headers: [
-				{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', value: 'ywbh' },
+				{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:150, value: 'ywbh' },
 				{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', value: 'zl' },
-				{ text: '出受人', align: 'center', sortable: false, class:'bit-table-header', value: 'yd_grqch' },
-				{ text: '买受人', align: 'center', sortable: false, class:'bit-table-header', value: 'grqch' },
-				{ text: '状态', align: 'center', sortable: false, class:'bit-table-header', value: 'zt' },
-				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header', value: 'btns' }
+				{ text: '出受人', align: 'center', sortable: false, class:'bit-table-header', width:140, value: 'yd_grqch' },
+				{ text: '买受人', align: 'center', sortable: false, class:'bit-table-header', width:140, value: 'grqch' },
+				{ text: '状态', align: 'center', sortable: false, class:'bit-table-header', width:230, value: 'zt' },
+				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header', width:250, value: 'btns' }
 			],
 			listData: []
 		};
