@@ -73,7 +73,7 @@ export default {
 				});
 		},
 		async regFn(){
-			this.$confirm()
+			this.$message.success('阿斯达')
 			// let regData = {
 			// 	grqch:'任士翠',
 			// 	zjlb:'居民身份证',

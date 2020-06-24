@@ -1,29 +1,38 @@
 <template>
 	<div class="page-my-houses pa-3" v-if="!isLoad">
-		<!-- 按钮 -->
-		<div class="btn-div">
-			<v-btn dark color="cyan" to="entry">
-				<v-icon dark size="20">mdi-pencil</v-icon>
-				<span>手动录入</span>
-			</v-btn>
-		</div>
-
-		<!-- 房屋列表 -->
-		<div class="houses-list-div">
-			<v-row>
-				<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="'index1_'+index">
-					<v-card>
-						<v-card-title class="pa-2">房屋</v-card-title>
-						<v-card-text class="pa-2">
-							<bit-input disabled auto-grow label="房屋坐落" :value="house.h[0].zl"></bit-input>
-							<bit-input disabled auto-grow label="权利人" :value="returnQlrFn(house.qlr)"></bit-input>
-							<bit-input disabled auto-grow label="建筑面积" :value="house.h[0].jzmj+''" suffix="㎡"></bit-input>
-						</v-card-text>
-						<v-card-actions class="pa-2" style="margin-top: -15px;justify-content: flex-end;"><v-btn large color="primary" @click="goSellerFn1(house)">出售此房</v-btn></v-card-actions>
-					</v-card>
-				</v-col>
-			</v-row>
-		</div>
+		<template v-if="housesData.length>0">
+			<!-- 按钮 -->
+			<div class="btn-div">
+				<v-btn dark color="cyan" to="entry">
+					<v-icon dark size="20">mdi-pencil</v-icon>
+					<span>手动补录</span>
+				</v-btn>
+			</div>
+			
+			<!-- 房屋列表 -->
+			<div class="houses-list-div">
+				<v-row>
+					<v-col cols="12" sm="12" md="6" lg="4" v-for="(house, index) in housesData" :key="'index1_'+index">
+						<v-card>
+							<v-card-title class="pa-2">房屋</v-card-title>
+							<v-card-text class="pa-2">
+								<bit-input disabled auto-grow label="房屋坐落" :value="house.h[0].zl"></bit-input>
+								<bit-input disabled auto-grow label="权利人" :value="returnQlrFn(house.qlr)"></bit-input>
+								<bit-input disabled auto-grow label="建筑面积" :value="house.h[0].jzmj+''" suffix="㎡"></bit-input>
+							</v-card-text>
+							<v-card-actions class="pa-2" style="margin-top: -15px;justify-content: flex-end;"><v-btn large color="primary" @click="goSellerFn1(house)">出售此房</v-btn></v-card-actions>
+						</v-card>
+					</v-col>
+				</v-row>
+			</div>
+		</template>
+		<template v-if="housesData.length==0">
+			<bit-empty>
+				<template v-slot:btn>
+					<v-btn small dark color="cyan" to="entry">手动补录</v-btn>
+				</template>
+			</bit-empty>
+		</template>
 	</div>
 </template>
 <script>

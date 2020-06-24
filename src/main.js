@@ -37,6 +37,10 @@ Vue.prototype.$bit = Bit;
 import BitApi from '@/apis/api-wxt.js'
 Vue.prototype.$api = BitApi;
 
+//bit-empty组件
+import BitEmpty from '@/components/ui/bit-empty/index.js'
+Vue.use(BitEmpty)
+
 //bit-input组件
 import BitInput from '@/components/ui/bit-input/index.js'
 Vue.use(BitInput)
