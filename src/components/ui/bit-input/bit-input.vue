@@ -18,6 +18,10 @@
 			:placeholder="placeholder"
 			@input="inputFn"
 			@change="changeFn"
+                    :clearable="clearable"
+                    :counter="counter"
+                    :maxlength="maxlength"
+                    :type="type"
 		></v-textarea>
 		<v-text-field v-if="!autoGrow"
 			class="bit-input-com"
@@ -35,11 +39,16 @@
 			:placeholder="placeholder"
 			@input="inputFn"
 			@change="changeFn"
+                      :counter="counter"
+                      :maxlength="maxlength"
+                      :clearable="clearable"
+                      :type="type"
 		></v-text-field>
 	</div>
 </template>
 <script>
 export default {
+    name:'bitInput',
 	props: {
 		rules:{
 			type:Array,
@@ -88,7 +97,17 @@ export default {
 		},
 		rows:{
 			default:1
-		}
+		},
+        counter:{
+		    type: [Boolean,Number,String],
+            default:undefined
+        },
+        maxlength:{
+		    type:[String,Number],
+            default:undefined
+        },
+        clearable:Boolean,
+        type:String,
 	},
 	data() {
 		return {
