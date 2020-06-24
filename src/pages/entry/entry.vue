@@ -18,28 +18,34 @@
 							<bit-input auto-grow label="身份证号码" v-model="entryData.zjhm" :value="grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="手机" v-model="entryData.lxdh" :value="grInfo.lxdh" :rules="formRules.NOEmpty"></bit-input>
-						</v-col>
-						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="共有情况" v-model="entryData.gyqk" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="entryData.zl" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="不动产单元号" v-model="entryData.bdcdydjdm" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input auto-grow label="不动产单元号" v-model="entryData.bdcdydjdm"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权利类型" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input auto-grow label="权利类型" ></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权利性质" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input auto-grow label="权利性质"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="用途" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input auto-grow label="规划用途" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input label="建筑面积" suffix="㎡" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input label="建筑面积" suffix="㎡" ></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="套内建筑面积" suffix="㎡" ></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="建成时间" suffix="㎡" ></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input label="产权来源" suffix="㎡" ></bit-input>
 						</v-col>
 					</v-row>
 				</v-card-text>

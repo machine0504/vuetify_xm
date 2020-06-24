@@ -130,7 +130,7 @@ export default {
 		},
 		//查看合同
 		goPdfViewFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent('/111.pdf')})
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent('/iiui/111.pdf')})
 		}
 	}
 };

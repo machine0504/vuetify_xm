@@ -213,4 +213,18 @@
 	font-size: 16px;
 }
 
+/* bit-snackbar */
+.bit-snackbar.v-snack--top{
+	top: 20%;
+	width: 65%;
+	margin: auto;
+}
+.bit-snackbar .v-snack__wrapper{
+	opacity: .95;
+}
+.bit-snackbar .v-snack__content{
+	font-size: 15px;
+	letter-spacing: .5px;
+	min-height: 44px;
+}
 

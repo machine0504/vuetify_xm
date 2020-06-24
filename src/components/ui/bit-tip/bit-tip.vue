@@ -5,7 +5,6 @@
 </template>
 <script>
 export default {
-    name:"bit-tip",
 	props:{
 		tip:{
 			type: String,

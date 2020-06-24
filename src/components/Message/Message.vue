@@ -1,6 +1,6 @@
 <template>
 	<!--   消息提示     -->
-	<v-snackbar v-model="status" :color="color" dismissible top :timeout="time" class="snackbar">{{ msg }}</v-snackbar>
+	<v-snackbar class="bit-snackbar" absolute v-model="status" :color="color" dismissible top :timeout="time">{{ msg }}</v-snackbar>
 </template>
 
 <script>
@@ -21,12 +21,12 @@ export default {
 				this.$emit('input', val);
 			}
 		}
+	},
+	created() {
+		console.log(14414,this.$vuetify)
 	}
 };
 </script>
 <style scoped>
-.snackbar{
-	width: 80%;
-	margin: 0 auto;
-}
+
 </style>

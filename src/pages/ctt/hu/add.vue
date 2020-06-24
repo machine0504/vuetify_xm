@@ -1,5 +1,21 @@
 <template>
 	<v-container>
+		<template>
+		  <div>
+		    <v-alert v-model="alert" dismissible close-icon="mdi-delete" color="cyan" border="left" elevation="2" colored-border dense icon="mdi-message-text">
+		      保存后可 <strong>批量生成</strong> !
+		    </v-alert>
+		  </div>
+		</template>
+		<!-- <template>
+		  <div class="text-center ma-2">
+		    <v-snackbar top absolute centered color="info" v-model="snackbar">{{ text }}
+				<template v-slot:action="{ attrs }">
+		        <v-btn color="pink" text v-bind="attrs" @click="snackbar = false"> Close </v-btn>
+		      </template>
+		    </v-snackbar>
+		  </div>
+		</template> -->
 		<v-card class="light-blue lighten-3">
 			<v-form ref="form" v-model="valid">
 				<v-container>
@@ -192,6 +208,9 @@
 	export default {
 
 		data: () => ({
+			alert: true,
+			snackbar: true,
+			text: '保存后可批量生成',
 			rows: 1,
 			is_success: false,
 			//form表单校验结果

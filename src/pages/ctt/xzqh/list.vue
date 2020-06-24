@@ -128,10 +128,9 @@
 				});
 			},
 			goDetail: function(obj) {
-				// this.$store.commit('CTTYw/zy/clearTarget')
-				// this.$store.commit('CTTYw/zy/setTarget',obj)
-				// this.$router.push('/ctt/xzqh/detail')
-				 this.$router.push("/ctt/xzqh/detail?xzqhxh=" + obj.xzqhxh);
+				this.$store.commit('CTTYw/zy/clearTarget')
+				this.$store.commit('CTTYw/zy/setTarget',obj)
+				this.$router.push('/ctt/xzqh/detail')
 			},
 			/**
 			 * 拆分
