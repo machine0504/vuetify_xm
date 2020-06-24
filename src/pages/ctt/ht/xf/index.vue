@@ -128,15 +128,18 @@
             }
         },
         mounted() {
-            //todo 获取请求数据
-            let data =  {
-                "ywbh":2020022600002,
-                "ywmcxh": 3101
+            //获取请求数据
+            if(this.$router.query.ywbh && this.$router.query.ywmcxh){
+                let data =  {
+                    "ywbh":this.$router.query.ywbh,
+                    "ywmcxh": this.$router.query.ywmcxh
+                }
+
+                queryContractDataByYwbh(data).then((res) => {
+                    this.ywInfo = res
+                    this.htnr = this.ywInfo.htnr
+                })
             }
-            queryContractDataByYwbh(data).then((res) => {
-                this.ywInfo = res
-                this.htnr = this.ywInfo.htnr
-            })
         }
     }
 </script>
