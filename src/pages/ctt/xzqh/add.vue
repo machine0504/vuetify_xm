@@ -15,9 +15,9 @@
 							<v-text-field label="省代码" v-model="obj.sh1dm" type="number" maxlength="6" :counter="6"
 							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<v-combobox label="省名称" v-model="sh1mc" :items="sh1mcItems" :readonly="is_success" @change="selectProvimce(sh1mc)"
-							:rules="validateRules.NOEmpty" item-text="name" item-value="name" hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-combobox>
+						<v-col class="py-0" cols="12" sm="6"> 
+							<v-autocomplete label="省名称" v-model="obj.sh1mc" :items="$ctt_computed_s(this.ssq)" :readonly="is_success" :rules="validateRules.NOEmpty"
+							@change="s()" item-text="dickey" item-value="dickey" hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="省面积" v-model="obj.sh1mj" type="number" maxlength="15" :counter="15"
@@ -40,8 +40,8 @@
 							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-combobox label="市名称" v-model="sh2mc" :items="sh2mcItems" :readonly="is_success" @change="selectcity(sh2mc)"
-							:rules="validateRules.NOEmpty" item-text="name" item-value="name" hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-combobox>
+							<v-autocomplete label="市名称" v-model="obj.sh2mc" :items="$ctt_computed_sh(this.ssq)" :readonly="is_success" :clearable="!is_success"
+							@change="s()" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey" hint="必填" persistent-hint outlined dense></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="市面积" v-model="obj.sh2mj" type="number" maxlength="15" :counter="15"
@@ -64,8 +64,8 @@
 							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-combobox label="区县名称" v-model="qxmc" :items="qxmcItems" :readonly="is_success" 
-							:rules="validateRules.NOEmpty" item-text="name" item-value="name" hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-combobox>
+							<v-autocomplete label="区县名称" v-model="obj.qxmc" :items="$ctt_computed_qx(this.ssq)" :readonly="is_success" :clearable="!is_success"
+							@change="s()" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey" hint="必填" persistent-hint outlined dense></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="区县面积" v-model="obj.qxmj" type="number" maxlength="15" :counter="15"
@@ -84,8 +84,6 @@
 							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<!-- <v-combobox label="乡镇/街道名称" v-model="obj.jdxzmc" :items="jdxzmcItems" :readonly="is_success" 
-							hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-combobox> -->
 							<v-text-field label="乡镇/街道名称" v-model="obj.jdxzmc" maxlength="100" :counter="100" hint="必填" persistent-hint
 							:rules="validateRules.NOEmpty" :readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
@@ -106,8 +104,6 @@
 							:readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<!-- <v-combobox label="街坊/村名称" v-model="obj.jfcmc" :items="jfcmcItems" :readonly="is_success" 
-							hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-combobox> -->
 							<v-text-field label="街坊/村名称" v-model="obj.jfcmc" maxlength="100" :counter="100" hint="必填" persistent-hint
 							:rules="validateRules.NOEmpty" :readonly="is_success" :clearable="!is_success" outlined dense></v-text-field>
 						</v-col>
@@ -153,7 +149,6 @@
 	
 	import {
 		zy_add,
-		province,
 	} from '../../../apis/ctt-xzqh.js'
 
 
@@ -164,15 +159,9 @@
 			is_success: false,
 			//form表单校验结果
 			valid: true,
-			sh1mc:null,
-			sh2mc:null,
-			qxmc:null,
-			sh1mcItems: [],
-			sh2mcItems: [],
-			qxmcItems: [],
-			
 			//form 输入项
 			obj: {},
+			ssq: {},
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -188,48 +177,21 @@
 			},
 		}),
 		created() {
-			this.sh1mcItems = province	 
 		},
 		computed: {
-			
 		},
 
 		methods: {
-			selectProvimce(name){
-				this.sh2mcItems = [];
-				this.qxmcItems = [];
-				this.obj.sh2mc = '';
-				this.sh2mc = '';
-				this.qxmc = '',
-				this.obj.qxmc = '';
-				this.obj.jdxzmc = '';
-				this.obj.jfcmc = ''
-				for (let item of this.sh1mcItems) {
-					if (name.name == item.name) {
-						this.sh2mcItems = item.children
-					}
-				}
-			},
-			selectcity(name){
-				this.qxmcItems = [];
-				this.obj.qxmc = '';
-				this.qxmc = '';
-				this.obj.jdxzmc = '';
-				this.obj.jfcmc = ''
-				for (let item of this.sh2mcItems) {
-					if (name.name == item.name) {
-						this.qxmcItems = item.children
-					}
-				}
+			s(){
+				this.ssq.s = this.getDicvalue(this.obj.sh1mc)
+				this.ssq.sh = this.getDicvalue(this.obj.sh2mc)
+				this.ssq.qx = this.getDicvalue(this.obj.qxmc)
 			},
 			save() {
 				// 校验
 				this.$refs.form.validate()
 				
 				if (this.valid) {
-					this.obj.sh1mc = this.sh1mc.name,
-					this.obj.sh2mc = this.sh2mc.name,
-					this.obj.qxmc = this.qxmc.name
 					const postData = {
 						ywxh: "1341",
 						ywbh: null,
@@ -247,7 +209,16 @@
 					this.$message.error(this.$CT.ERR_NOT_NULL);
 				}
 			},
+			
+			getDicvalue(dickey){
+				for (let item of this.$selectList.sshqx) {
+					if (dickey == item.dickey) {
+						return item.dicvalue
+					}
+				}
+			},
 		},
+		
 	}
 </script>
 

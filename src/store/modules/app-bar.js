@@ -1,0 +1,32 @@
+const state = {
+	logoType:1,
+	title:'一体化平台',
+	canBack:false,
+	
+}
+
+const getters = {
+	get(state) {
+		return state;
+	}
+}
+
+const mutations = {
+	set(state, data) {
+		state.logoType = +data.logoType>0?data.logoType:1;
+		state.title = data.title?data.title:'一体化平台';
+		state.canBack = data.data==true?true:false;
+	}
+}
+
+const actions = {
+
+}
+
+export default {
+	namespaced:true,
+	state,
+	getters,
+	actions,
+	mutations
+}

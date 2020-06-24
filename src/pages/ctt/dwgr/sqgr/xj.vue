@@ -88,6 +88,7 @@
 							 clearable outlined auto-grow dense></v-textarea>
 						</v-col>
 
+
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">保存</v-btn>
 						</v-col>

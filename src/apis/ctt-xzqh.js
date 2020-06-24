@@ -27,6 +27,15 @@ export const zy_merge = (zy, oldList, newObj) => http.post('/businesszy/' + zy +
 	}]
 });
 
+// 行政区划拆分
+export const zy_split = (zy, oldObj, newList) => http.post('/businesszy/' + zy + '/split', {
+	ywxh: "1345",
+	"oldxzqh": [{
+		...oldObj
+	}],
+	"xzqh": newList
+});
+
 const map = {
     '110000': '北京市',
     '110100': '北京市',
