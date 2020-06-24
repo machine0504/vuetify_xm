@@ -183,9 +183,7 @@
 	min-width: 80px;
 	text-align: justify;
 	text-align-last: justify;
-	color: #888;
-	background-image: linear-gradient(to right, #fff, #f5f6fa,#fff);
-	background-size: calc(100% - 8px);
+	color: #999;
 }
 .bit-input-com.v-input .v-text-field__prefix::after{
 	content: ':';

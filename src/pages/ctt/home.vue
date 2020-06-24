@@ -25,7 +25,7 @@
 					{
 						name: '单位',
 						show: true,
-						path: "/ctt/sqdw"
+						path: "/ctt/sqdw?ywxh=1110"
 					},
 					{
 						name: '个人',
@@ -80,7 +80,7 @@
 					{
 						name: '存量房买卖',
 						show: true,
-						path: "/ctt/yw/clfwqba"
+						path: "/ctt/yw/clfwqba?ywxh=6110"
 					},
 					{
 						name: '存量房买卖(含抵押)-未实现',

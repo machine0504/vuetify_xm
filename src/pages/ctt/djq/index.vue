@@ -1,5 +1,6 @@
 <template>
-    <v-container class="px-4 pt-7" fluid>
+    <v-container class="px-4 pt-7"
+                 fluid>
         <!-- table 显示           -->
 
         <v-data-table
@@ -44,7 +45,10 @@
             </template>
             <!--地籍子区-->
             <template v-slot:item.djzqcount="{item}">
-                <v-btn text color="primary" v-if="item.djzqcount" @click="goDjqzqList(item)">{{item.djzqcount }}
+                <v-btn text
+                       color="primary"
+                       v-if="item.djzqcount"
+                       @click="goDjqzqList(item)">{{item.djzqcount }}
                 </v-btn>
                 <span v-else>0</span>
             </template>
@@ -56,7 +60,8 @@
 
             <!--表头toolbar-->
             <template v-slot:top>
-                <v-toolbar flat color="white">
+                <v-toolbar flat
+                           color="white">
                     <v-text-field
                             v-model="query"
                             label="地籍区名称查询"
@@ -84,7 +89,8 @@
                     </div>
                     <!--小屏幕显示缩小为菜单-->
                     <div class="d-flex d-md-none">
-                        <v-menu bottom left>
+                        <v-menu bottom
+                                left>
                             <template v-slot:activator="{ on, attrs }">
                                 <v-btn
                                         class="ml-2"
@@ -117,7 +123,8 @@
             </template>
 
             <template v-slot:expanded-item="{ headers, item }">
-                <djq-form :disabled="!editable" :value="item"></djq-form>
+                <djq-form :disabled="!editable"
+                          :value="item"></djq-form>
             </template>
         </v-data-table>
 
@@ -129,9 +136,46 @@
                     <span class="headline">{{ dialogTitle }}</span>
                 </v-card-title>
                 <v-card-text>
-                    <form ref="form" v-if="dialogOperate !== 'split' && dialogOperate !== 'merge'">
-                        <djq-form :disabled="!editable" v-model="dialogEditItem"></djq-form>
-                    </form>
+                    <v-form ref="form"
+                            v-model="formValid"
+                            v-if="dialogOperate !== 'split' && dialogOperate !== 'merge'">
+                        <v-container>
+                            <v-row>
+                                <v-col
+                                        v-for="(label,index) in splitAndMergeTable.labels"
+                                        :key="'form-'+ index"
+                                        class="py-0"
+                                        cols="12"
+                                        sm="6">
+
+                                    <bit-input
+                                            v-if="label.type === 'input'"
+                                            v-model="dialogEditItem[label.value]"
+                                            :disabled="label.disabled || !editable"
+                                            :hint="label.hint"
+                                            :label="label.text"
+                                            autofocus
+                                            clearable
+                                            :type="label.number ? 'number': 'text'"
+                                            :counter="label.counter"
+                                            :maxlength="label.maxlength"
+                                            :rules="label.rules"
+                                    />
+                                    <v-autocomplete
+                                            v-if="label.type === 'select'"
+                                            v-model="dialogEditItem[label.value]"
+                                            :items="getTableSelectItems(label.items)"
+                                            :disabled="label.disabled || !editable"
+                                            :hint="label.hint"
+                                            :label="label.text"
+                                            autofocus
+                                            clearable
+                                            :rules="label.rules"
+                                    />
+                                </v-col>
+                            </v-row>
+                        </v-container>
+                    </v-form>
                     <v-data-table
                             v-else
                             class="elevation-1"
@@ -150,22 +194,39 @@
                         </template>
 
                         <!--动态的编辑插槽-->
-                        <template v-slot:[itemName]="{item}" v-for=" ({itemName,itemIndex}) in splitAndMergeTableItemSotNames">
-                            <v-text-field
+                        <template v-slot:[itemName]="{item}"
+                                  v-for=" ({itemName,itemIndex}) in splitAndMergeTableItemSotNames">
+                            <bit-input
                                     v-if="item.label.type === 'input'"
                                     :key="'item-'+itemName"
                                     v-model="dialogTargetItems[itemIndex][item.label.value]"
-                                    single-line
-                                    hide-details
+                                    :disabled="item.label.disabled"
+                                    :hint="item.label.hint"
+                                    :label="item.label.text"
+                                    autofocus
+                                    clearable
+                                    :type="item.label.number ? 'number': 'text'"
+                                    :counter="item.label.counter"
+                                    :maxlength="item.label.maxlength"
+                                    :rules="item.label.rules"
                             />
-                            <v-select
-                                    v-else
+                            <v-autocomplete
+                                    v-if="item.label.type === 'select'"
                                     :key="'item-'+itemName"
-                                    v-model="dialogTargetItems[itemIndex][item.label.value]"/>
+                                    v-model="dialogTargetItems[itemIndex][item.label.value]"
+                                    :items="getTableSelectItems(item.label.items)"
+                                    :disabled="item.label.disabled"
+                                    :hint="item.label.hint"
+                                    :label="item.label.text"
+                                    autofocus
+                                    clearable
+                                    :rules="item.label.rules"
+                            />
                         </template>
 
                         <!--动态的header添加减少按钮-->
-                        <template v-slot:[headerName]="{header}" v-for=" ({headerName,isLast,headerIndex}) in splitAndMergeTableHeaderSotNames">
+                        <template v-slot:[headerName]="{header}"
+                                  v-for=" ({headerName,isLast,headerIndex}) in splitAndMergeTableHeaderSotNames">
                             {{header.text}}
                             <v-icon
                                     color="red"
@@ -184,40 +245,40 @@
                     </v-data-table>
                 </v-card-text>
 
-                <v-card-actions v-if="dialogOperate !== 'detail'">
+                <v-card-actions>
                     <v-spacer></v-spacer>
-                    <v-btn color="primary" @click="dialogCancel">取消</v-btn>
-                    <v-btn color="primary" @click="dialogSave">保存</v-btn>
+                    <v-btn color="primary"
+                           @click="dialogCancel">取消
+                    </v-btn>
+                    <v-btn color="primary"
+                           @click="dialogSave">{{dialogOKButton}}
+                    </v-btn>
                 </v-card-actions>
             </v-card>
-            <!--拆分/合并table区域-->
-
-
         </v-dialog>
-
-
     </v-container>
 </template>
 
 <script>
-    import {queryDjqList} from '@/apis/ctt-djq'
-    import DjqForm from '@/pages/ctt/djq/DjqForm'
+    import {queryDjqList, queryXzqhList, changeDjq, saveDjq, deleteDjq} from '@/apis/ctt-djq'
+    import validateRules from '@/common/validate-rules'
 
     export default {
         name: 'djq',
         components: {
-            DjqForm
         },
         data: () => ({
-            target: {},
+            xzqhItems: [],
             //dialog区域
+            formValid: true,
             editable: true,
             dialog: false,
             dialogTitle: '',
-            dialogEditItem: null,
+            dialogOKButton: '保存',
+            dialogEditItem: {},
             dialogOperate: '',
-            dialogOriginItems: null,
-            dialogTargetItems: null,
+            dialogOriginItems: [],
+            dialogTargetItems: [],
             //查询区域
             query: "",
             // table 按钮组
@@ -320,43 +381,128 @@
                     }
                 ],
                 labels: [
-                    {text: '行政区划', value: 'xzqhxh', type: 'select'},
-                    {text: '地籍区名称', value: 'djqmc', type: 'input'},
-                    {text: '地籍区登记单元代码', value: 'djqdjdydm', type: 'input'},
-                    {text: '街道办/乡镇', value: 'jdb', type: 'input'},
-                    {text: '地籍区代码', value: 'djqdm', type: 'input'},
-                    {text: '地籍区面积', value: 'djqmj', type: 'input'},
-                    {text: '地籍区界限(要素)代码', value: 'djqjxdm', type: 'input'},
-                    {text: '地籍区界限类型', value: 'djqjxlx', type: 'input'},
-                    {text: '地籍区界限性质', value: 'djqjxxz', type: 'input'},
-                    {text: '地籍区文件名称', value: 'djqwjmc', type: 'input'},
-                    {text: '地籍区元素序号', value: 'djqtyxh', type: 'input'},
-                    {text: '地籍区元编码', value: 'djqtybm', type: 'input'}]
+                    {
+                        text: '行政区划',
+                        value: 'xzqhxh',
+                        type: 'select',
+                        items: 'xzqhItems',
+                        noDataText: '未匹配到信息,请切换关键字',
+                        rules: validateRules.NOEmpty,
+                        disabled: false,
+                        hint: '必填',
+                    },
+                    {
+                        text: '登记单元代码',
+                        value: 'djqdjdydm',
+                        type: 'input',
+                        hint: '必填',
+                        rules: validateRules.minLength(7),
+                        maxlength: 9,
+                        counter: 9,
+
+                    },
+                    {
+                        text: '名称',
+                        value: 'djqmc',
+                        type: 'input',
+                        hint: '必填',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
+                    },
+                    {
+                        text: '代码',
+                        value: 'djqdm',
+                        type: 'input',
+                        hint: '必填',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
+                    },
+                    {
+                        text: '街道办/乡镇',
+                        value: 'jdb',
+                        type: 'input',
+                        hint: '必填',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
+                    },
+                    {
+                        text: '面积',
+                        value: 'djqmj',
+                        type: 'input',
+                        hint: '必填',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
+                        number: true,
+                    },
+                    {
+                        text: '图元序号',
+                        value: 'djqtyxh',
+                        type: 'input',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
+                        number: true,
+                    },
+                    {
+                        text: '图元编码',
+                        value: 'djqtybm',
+                        type: 'input',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
+                        number: true,
+                    },
+                    // {
+                    //     text: '矢量图',
+                    //     value: 'djqslt',
+                    //     type: 'file',
+                    //     rules: validateRules.NOEmpty,
+                    //     counter:true,
+                    // },
+                    // {
+                    //     text: '影像图',
+                    //     value: 'djqyxt',
+                    //     type: 'file',
+                    //     rules: validateRules.NOEmpty,
+                    //     counter:true,
+                    // },
+
+                    {
+                        text: '界限(要素)代码',
+                        value: 'djqjxdm',
+                        type: 'input',
+                    },
+                    {
+                        text: '界限类型',
+                        value: 'djqjxlx',
+                        type: 'input'
+                    },
+                    {
+                        text: '界限性质',
+                        value: 'djqjxxz',
+                        type: 'input'
+                    },
+                    {
+                        text: '文件名称',
+                        value: 'djqwjmc',
+                        type: 'input'
+                    },
+                ]
             },
         }),
         created() {
             this.queryByPage()
-        },
-        watch: {
-            selectedItems(val) {
-                for (let item of this.tableBtnGroup) {
-                    if (item.text === '合并') {
-                        if (val && val.length >= 2) {
-                            item.disabled = false
-                        } else {
-                            item.disabled = true
-                        }
-                    } else if (item.text === '拆分') {
-                        if (val && val.length === 1) {
-                            item.disabled = false
-                        } else {
-                            item.disabled = true
-                        }
-                    }
+            queryXzqhList().then(resp => {
+                let result = []
+                for (let item of resp) {
+                    result.push({
+                        value: item.xzqhxh,
+                        text: `${item.sh1mc}-${item.sh2mc}-${item.qxmc}`
+                    })
                 }
-            }
+                this.xzqhItems = result
+            })
         },
         methods: {
+            /*table 分页查询管理*/
             resetTable() {
                 if (this.listTable.pageNo === 1) {
                     this.queryByPage()
@@ -375,13 +521,15 @@
 
             },
             queryByPage() {
-                queryDjqList("dw", this.listTable.pageNo, this.listTable.itemsPerPage, {dwqch: this.query}).then(resp => {
+                queryDjqList(this.listTable.pageNo, this.listTable.itemsPerPage, {dwqch: this.query}).then(resp => {
+                    console.log('httpResponse', resp)
                     this.listTable.tableItems = resp.rows;
                     this.listTable.itemsTotal = resp.total;
                 }).catch((err) => {
                     this.$message.error(err);
                 });
             },
+            //根据按钮配置触发事件
             btnGroupClick(val) {
                 return this[val]()
             },
@@ -410,10 +558,10 @@
             tableDetail(item) {
                 this.dialogEditItem = item
                 this.dialogTitle = '地籍区详情'
+                this.dialogOKButton = '确定'
                 this.dialogOperate = 'detail'
                 this.editable = false
                 this.dialog = true
-
             },
             /**
              * 修改
@@ -422,6 +570,7 @@
                 this.dialogEditItem = {...item}
                 this.dialogTitle = '编辑地籍区'
                 this.dialogOperate = 'edit'
+                this.dialogOKButton = '提交'
                 this.editable = true
                 this.dialog = true
             },
@@ -432,26 +581,33 @@
                 this.dialogEditItem = {}
                 this.dialogTitle = '创建地籍区'
                 this.dialogOperate = 'add'
+                this.dialogOKButton = '创建'
                 this.editable = true
                 this.dialog = true
             },
+            /**
+             * 合并
+             */
             tableMerge() {
                 this.dialogOriginItems = [...this.selectedItems]
                 this.dialogTargetItems = [{}]
                 this.dialogTitle = '地籍区合并'
+                this.dialogOKButton = '合并'
                 this.dialogOperate = 'merge'
                 this.dialog = true
 
             },
+            /**
+             * 拆分
+             */
             tableSplit() {
                 this.dialogOriginItems = [...this.selectedItems]
                 this.dialogTargetItems = [{}, {}]
                 this.dialogTitle = '地籍区拆分'
+                this.dialogOKButton = '拆分'
                 this.dialogOperate = 'split'
                 this.dialog = true
             },
-
-
             /**
              * 查看子区
              */
@@ -459,39 +615,70 @@
                 this.$store.commit('CTTYw/djq/setDjq', item)
                 this.$router.push("/ctt/djq/zq-list?djqmc=" + item.djqmc);
             },
+            /**
+             * 弹窗取消
+             */
             dialogCancel() {
                 this.dialog = false
             },
+            /**
+             * 弹窗确定
+             */
             dialogSave() {
-                this.dialog = false
-                // this.$refs.form.validate()
-                // if (this.valid) {
-                //     this.$confirm("确认变更?", [{
-                //         text: "取消",
-                //         onPress: () => {
-                //             console.log("取消");
-                //         }
-                //     },
-                //         {
-                //             text: "确认",
-                //             onPress: () => {
-                //                 console.log(this.dw)
-                //                 //调用注销接口
-                //
-                //
-                //                 this.dialog = false
-                //
-                //             }
-                //         }
-                //     ]);
-                // }
+                if (this.dialogOperate === 'edit' || this.dialogOperate === 'add') {
+                    this.$refs.form.validate()
+                    if (this.formValid) {
+                        console.log(this.dialogEditItem)
+                        if (this.dialogOperate === 'add') {
+                            saveDjq(this.dialogEditItem).then(resp => {
+                                console.log(resp)
+                            })
+                        } else {
+                            changeDjq(this.dialogEditItem).then(resp => {
+                                console.log(resp)
+                            })
+                        }
+                        //调用后台接口
+                        // this.dialog = false
 
+
+                    }
+                }
             },
+
+            /**
+             * 添加拆分结果数量
+             */
             splitAddTarget() {
                 this.dialogTargetItems.push({})
             },
+            /**
+             * 删除拆分结果数量
+             */
             splitDeleteTarget(index) {
                 this.dialogTargetItems.splice(index, 1)
+            },
+            getTableSelectItems(val) {
+                return this[val]
+            }
+        },
+        watch: {
+            selectedItems(val) {
+                for (let item of this.tableBtnGroup) {
+                    if (item.text === '合并') {
+                        if (val && val.length >= 2) {
+                            item.disabled = false
+                        } else {
+                            item.disabled = true
+                        }
+                    } else if (item.text === '拆分') {
+                        if (val && val.length === 1) {
+                            item.disabled = false
+                        } else {
+                            item.disabled = true
+                        }
+                    }
+                }
             }
         },
         computed: {
