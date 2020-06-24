@@ -138,8 +138,8 @@
                 <v-card-text>
                     <v-form ref="form"
                             v-model="formValid"
-                            v-if="dialogOperate !== 'split' && dialogOperate !== 'merge'">
-                        <v-container>
+                    >
+                        <v-container v-if="dialogOperate !== 'split' && dialogOperate !== 'merge'">
                             <v-row>
                                 <v-col
                                         v-for="(label,index) in splitAndMergeTable.labels"
@@ -175,74 +175,79 @@
                                 </v-col>
                             </v-row>
                         </v-container>
+
+                        <v-data-table
+                                v-else
+                                class="elevation-1"
+                                hide-default-footer
+                                disable-sort
+                                :headers="splitAndMergeTableHeaders"
+                                :mobile-breakpoint="$vuetify.breakpoint.thresholds.sm"
+                                :items="splitAndMergeTableItems"
+                        >
+                            <!--加粗首列-->
+                            <template v-slot:header.prop="{item}">
+                                <span style="font-weight: bold">{{item.prop}}</span>
+                            </template>
+                            <template v-slot:item.prop="{item}">
+                                <span style="font-weight: bold">{{item.prop}}</span>
+                            </template>
+
+                            <!--动态的编辑插槽-->
+                            <template v-slot:[itemName]="{item}"
+                                      v-for=" ({itemName,itemIndex}) in splitAndMergeTableItemSotNames">
+                                <v-text-field
+                                        v-if="item.label.type === 'input'"
+                                        :key="'item-'+itemName"
+                                        v-model="dialogTargetItems[itemIndex][item.label.value]"
+                                        :disabled="item.label.disabled"
+                                        :hint="item.label.hint"
+                                        autofocus
+                                        clearable
+                                        dense
+                                        solo
+                                        :type="item.label.number ? 'number': 'text'"
+                                        :counter="item.label.counter"
+                                        :maxlength="item.label.maxlength"
+                                        :rules="item.label.rules"
+                                        class="mt-5"
+                                />
+                                <v-autocomplete
+                                        v-if="item.label.type === 'select'"
+                                        :key="'item-'+itemName"
+                                        v-model="dialogTargetItems[itemIndex][item.label.value]"
+                                        :items="getTableSelectItems(item.label.items)"
+                                        :disabled="item.label.disabled"
+                                        :hint="item.label.hint"
+                                        autofocus
+                                        dense
+                                        solo
+                                        clearable
+                                        :rules="item.label.rules"
+                                        class="mt-5"
+                                />
+                            </template>
+
+                            <!--动态的header添加减少按钮-->
+                            <template v-slot:[headerName]="{header}"
+                                      v-for=" ({headerName,isLast,headerIndex}) in splitAndMergeTableHeaderSotNames">
+                                {{header.text}}
+                                <v-icon
+                                        color="red"
+                                        :key="'minus-'+headerName"
+                                        @click="splitDeleteTarget(headerIndex)">
+                                    mdi-minus-circle
+                                </v-icon>
+                                <v-icon
+                                        color="primary"
+                                        v-if="isLast"
+                                        :key="'plus-'+headerName"
+                                        @click="splitAddTarget">
+                                    mdi-plus-circle
+                                </v-icon>
+                            </template>
+                        </v-data-table>
                     </v-form>
-                    <v-data-table
-                            v-else
-                            class="elevation-1"
-                            hide-default-footer
-                            disable-sort
-                            :headers="splitAndMergeTableHeaders"
-                            :mobile-breakpoint="$vuetify.breakpoint.thresholds.sm"
-                            :items="splitAndMergeTableItems"
-                    >
-                        <!--加粗首列-->
-                        <template v-slot:header.prop="{item}">
-                            <span style="font-weight: bold">{{item.prop}}</span>
-                        </template>
-                        <template v-slot:item.prop="{item}">
-                            <span style="font-weight: bold">{{item.prop}}</span>
-                        </template>
-
-                        <!--动态的编辑插槽-->
-                        <template v-slot:[itemName]="{item}"
-                                  v-for=" ({itemName,itemIndex}) in splitAndMergeTableItemSotNames">
-                            <bit-input
-                                    v-if="item.label.type === 'input'"
-                                    :key="'item-'+itemName"
-                                    v-model="dialogTargetItems[itemIndex][item.label.value]"
-                                    :disabled="item.label.disabled"
-                                    :hint="item.label.hint"
-                                    :label="item.label.text"
-                                    autofocus
-                                    clearable
-                                    :type="item.label.number ? 'number': 'text'"
-                                    :counter="item.label.counter"
-                                    :maxlength="item.label.maxlength"
-                                    :rules="item.label.rules"
-                            />
-                            <v-autocomplete
-                                    v-if="item.label.type === 'select'"
-                                    :key="'item-'+itemName"
-                                    v-model="dialogTargetItems[itemIndex][item.label.value]"
-                                    :items="getTableSelectItems(item.label.items)"
-                                    :disabled="item.label.disabled"
-                                    :hint="item.label.hint"
-                                    :label="item.label.text"
-                                    autofocus
-                                    clearable
-                                    :rules="item.label.rules"
-                            />
-                        </template>
-
-                        <!--动态的header添加减少按钮-->
-                        <template v-slot:[headerName]="{header}"
-                                  v-for=" ({headerName,isLast,headerIndex}) in splitAndMergeTableHeaderSotNames">
-                            {{header.text}}
-                            <v-icon
-                                    color="red"
-                                    :key="'minus-'+headerName"
-                                    @click="splitDeleteTarget(headerIndex)">
-                                mdi-minus-circle
-                            </v-icon>
-                            <v-icon
-                                    color="primary"
-                                    v-if="isLast"
-                                    :key="'plus-'+headerName"
-                                    @click="splitAddTarget">
-                                mdi-plus-circle
-                            </v-icon>
-                        </template>
-                    </v-data-table>
                 </v-card-text>
 
                 <v-card-actions>
@@ -265,8 +270,7 @@
 
     export default {
         name: 'djq',
-        components: {
-        },
+        components: {},
         data: () => ({
             xzqhItems: [],
             //dialog区域
@@ -494,7 +498,7 @@
                 let result = []
                 for (let item of resp) {
                     result.push({
-                        value: item.xzqhxh,
+                        value: item.xzqhxh + '',
                         text: `${item.sh1mc}-${item.sh2mc}-${item.qxmc}`
                     })
                 }
