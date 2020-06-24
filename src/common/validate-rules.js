@@ -90,21 +90,21 @@ export const moneyRules = [
 //最大长度
 export const maxLength = (len)=>{
     return [
-        v => (v.length && v.length <= len) || `长度最大为${len}位`,
+        v => (v && v.length && v.length <= len) || `长度最大为${len}位`,
     ]
 }
 
 //最小长度
 export const minLength = (len)=>{
     return [
-        v => (v.length && v.length >= len) || `长度最小为${len}位`,
+        v => (v && v.length && v.length >= len) || `长度最小为${len}位`,
     ]
 }
 
 //长度
 export const length = (len)=>{
     return [
-        v => (v.length && v.length === len) || `长度应为${len}位`,
+        v => (v && v.length && v.length === len) || `长度应为${len}位`,
     ]
 }
 

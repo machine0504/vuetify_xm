@@ -186,8 +186,10 @@
                                 :items="splitAndMergeTableItems"
                         >
                             <!--加粗首列-->
-                            <template v-slot:header.prop="{item}">
-                                <span style="font-weight: bold">{{item.prop}}</span>
+                            <template v-slot:header.prop="{header}">
+                                <span style="font-weight: bold;font-size: 1.3em;color:black;">
+                                    {{header.text}}
+                                </span>
                             </template>
                             <template v-slot:item.prop="{item}">
                                 <span style="font-weight: bold">{{item.prop}}</span>
@@ -281,8 +283,8 @@
             dialogOKButton: '保存',
             dialogEditItem: {},
             dialogOperate: '',
-            dialogOriginItems: [],
-            dialogTargetItems: [],
+            dialogOriginItems: [{}],
+            dialogTargetItems: [{}],
             //查询区域
             query: "",
             // table 按钮组
