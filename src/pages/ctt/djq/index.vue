@@ -52,6 +52,10 @@
                 </v-btn>
                 <span v-else>0</span>
             </template>
+            <!--行政区划转换-->
+            <template v-slot:item.xzqhxh="{item}">
+                {{getXzqhNameByXzqhxh(item.xzqhxh)}}
+            </template>
 
             <!--    tableFooter        -->
             <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -122,10 +126,6 @@
                 <v-divider></v-divider>
             </template>
 
-            <template v-slot:expanded-item="{ headers, item }">
-                <djq-form :disabled="!editable"
-                          :value="item"></djq-form>
-            </template>
         </v-data-table>
 
 
@@ -519,7 +519,7 @@
                 let result = []
                 for (let item of resp) {
                     result.push({
-                        value: item.xzqhxh + '',
+                        value: item.xzqhxh + '' ,
                         text: `${item.sh1mc}-${item.sh2mc}-${item.qxmc}`
                     })
                 }
@@ -685,7 +685,8 @@
             },
             getTableSelectItems(val) {
                 return this[val]
-            }
+            },
+
         },
         watch: {
             selectedItems(val) {
@@ -756,7 +757,11 @@
                         prop: oneLabel.text
                     }
                     origins.forEach((oneOrigin, index) => {
-                        oneItem[index] = oneOrigin[oneLabel.value]
+                        if(index === 0 && oneLabel.value === 'xzqhxh') { //行政区划转化处理有序号显示行政区划名称
+                            oneItem[index] = this.getXzqhNameByXzqhxh(oneOrigin[oneLabel.value])
+                        }else{
+                            oneItem[index] = oneOrigin[oneLabel.value]
+                        }
                     })
                     itemList.push(oneItem)
                 })
@@ -796,6 +801,16 @@
                     }
                 }
                 return res
+            },
+            getXzqhNameByXzqhxh(){
+                return (xh) =>{
+                    for(let item of this.xzqhItems){
+                        if(xh == item.value){
+                            return item.text
+                        }
+                    }
+                    return xh
+                }
             }
         },
     }
