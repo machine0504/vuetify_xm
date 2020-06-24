@@ -15,7 +15,7 @@ export const yw_querylist = (ywxh, pageNo = '1', pageSize = '10', data = {}) => 
 
 export const yw_goDetail = (_this, ywxh, item) => {
 	if (ywxh == "6110") {
-		_this.$router.push("/ctt/clfwqba/detail?ywbh=" + item.ywbh);
+		_this.$router.push("/ctt/clfwqba/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh);
 	}
 }
 
