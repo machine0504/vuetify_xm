@@ -25,7 +25,7 @@
 					{
 						name: '单位',
 						show: true,
-						path: "/ctt/sqdw"
+						path: "/ctt/sqdw?ywxh=1110"
 					},
 					{
 						name: '个人',

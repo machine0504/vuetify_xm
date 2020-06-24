@@ -31,11 +31,7 @@
                 </v-data-table>
             </v-col>
         </v-row>
-        <!-- 按钮区 -->
-        <!-- <v-btn class="btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="goHeBing()">
-            合并
-        </v-btn> -->
-        <v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/sqdw/xj">
+        <v-btn color="blue darken-3" fab fixed dark right bottom :to="'/ctt/sqdw/xj?ywxh=' + ywxh">
             新建
         </v-btn>
 
@@ -98,10 +94,11 @@
                     align: 'center',
                     sortable: false,
                 },
-            ]
-
+            ],
+			ywxh : null
         }),
         created() {
+			this.ywxh = this.$route.query.ywxh;
             this.queryByPage()
         },
         methods: {
