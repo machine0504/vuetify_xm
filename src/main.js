@@ -45,6 +45,10 @@ Vue.use(BitEmpty)
 import BitInput from '@/components/ui/bit-input/index.js'
 Vue.use(BitInput)
 
+//bit-file-input组件
+import BitFileInput from '@/components/ui/bit-file-input/index.js'
+Vue.use(BitFileInput)
+
 //bit-select组件
 import BitSelect from '@/components/ui/bit-select/index.js'
 Vue.use(BitSelect)

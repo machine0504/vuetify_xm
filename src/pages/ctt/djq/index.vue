@@ -154,7 +154,6 @@
                                             :disabled="label.disabled || !editable"
                                             :hint="label.hint"
                                             :label="label.text"
-                                            autofocus
                                             clearable
                                             :type="label.number ? 'number': 'text'"
                                             :counter="label.counter"
@@ -168,8 +167,17 @@
                                             :disabled="label.disabled || !editable"
                                             :hint="label.hint"
                                             :label="label.text"
-                                            autofocus
                                             clearable
+                                            :rules="label.rules"
+                                    />
+                                    <bit-file-input
+                                            v-if="label.type === 'file'"
+                                            v-model="dialogEditItem[label.value]"
+                                            :disabled="label.disabled || !editable"
+                                            :hint="label.hint"
+                                            :label="label.text"
+                                            clearable
+                                            show-size
                                             :rules="label.rules"
                                     />
                                 </v-col>
@@ -204,7 +212,6 @@
                                         v-model="dialogTargetItems[itemIndex][item.label.value]"
                                         :disabled="item.label.disabled"
                                         :hint="item.label.hint"
-                                        autofocus
                                         clearable
                                         dense
                                         solo
@@ -221,10 +228,22 @@
                                         :items="getTableSelectItems(item.label.items)"
                                         :disabled="item.label.disabled"
                                         :hint="item.label.hint"
-                                        autofocus
                                         dense
                                         solo
                                         clearable
+                                        :rules="item.label.rules"
+                                        class="mt-5"
+                                />
+                                <v-file-input
+                                        v-if="item.label.type === 'file'"
+                                        :key="'item-'+itemName"
+                                        v-model="dialogTargetItems[itemIndex][item.label.value]"
+                                        :disabled="item.label.disabled"
+                                        :hint="item.label.hint"
+                                        clearable
+                                        dense
+                                        solo
+                                        prepend-icon=""
                                         :rules="item.label.rules"
                                         class="mt-5"
                                 />
@@ -456,20 +475,20 @@
                         counter: true,
                         number: true,
                     },
-                    // {
-                    //     text: '矢量图',
-                    //     value: 'djqslt',
-                    //     type: 'file',
-                    //     rules: validateRules.NOEmpty,
-                    //     counter:true,
-                    // },
-                    // {
-                    //     text: '影像图',
-                    //     value: 'djqyxt',
-                    //     type: 'file',
-                    //     rules: validateRules.NOEmpty,
-                    //     counter:true,
-                    // },
+                    {
+                        text: '矢量图',
+                        value: 'djqslt',
+                        type: 'file',
+                        rules: validateRules.NOEmpty,
+                        counter:true,
+                    },
+                    {
+                        text: '影像图',
+                        value: 'djqyxt',
+                        type: 'file',
+                        rules: validateRules.NOEmpty,
+                        counter:true,
+                    },
 
                     {
                         text: '界限(要素)代码',
