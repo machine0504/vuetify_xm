@@ -21,9 +21,6 @@ export default {
 				this.$emit('input', val);
 			}
 		}
-	},
-	created() {
-		console.log(14414,this.$vuetify)
 	}
 };
 </script>

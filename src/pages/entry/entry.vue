@@ -12,13 +12,13 @@
 							<bit-input auto-grow label="权证号" v-model="entryData.ywdjzmzsh" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="权利人" v-model="entryData.grqch" :value="grInfo.grqch" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input label="权利人" v-model="entryData.grqch" :value="grInfo.grqch" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="身份证号码" v-model="entryData.zjhm" :value="grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input disabled auto-grow label="身份证号码" v-model="entryData.zjhm" :value="grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="共有情况" v-model="entryData.gyqk" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input disabled label="共有情况" v-model="entryData.gyqk" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="entryData.zl" :rules="formRules.NOEmpty"></bit-input>

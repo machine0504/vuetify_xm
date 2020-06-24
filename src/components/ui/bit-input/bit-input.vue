@@ -2,7 +2,7 @@
 	<div class="input-container">
 		<v-textarea v-if="autoGrow"
 			class="bit-input-com"
-			outlined persistent-hint
+			 persistent-hint
 			hide-details="auto"
 			:rows="rows"
 			:rules="rules"
@@ -13,7 +13,8 @@
 			:hint="hint"
 			:error-messages="errorMessages"
 			:suffix="suffix"
-			:label="label"
+			:prefix="label"
+			:clearable="clearable"
 			v-model="inputVal"
 			:placeholder="placeholder"
 			@input="inputFn"
@@ -21,7 +22,7 @@
 		></v-textarea>
 		<v-text-field v-if="!autoGrow"
 			class="bit-input-com"
-			outlined persistent-hint
+			 persistent-hint
 			hide-details="auto"
 			:rules="rules"
 			:readonly="readonly"
@@ -30,7 +31,9 @@
 			:hint="hint"
 			:error-messages="errorMessages"
 			:suffix="suffix"
-			:label="label"
+			:prefix="label"
+			:clearable="clearable"
+			:append-icon="appendIcon"
 			v-model="inputVal"
 			:placeholder="placeholder"
 			@input="inputFn"
@@ -88,6 +91,14 @@ export default {
 		},
 		rows:{
 			default:1
+		},
+		clearable:{
+			type: Boolean,
+			default: false
+		},
+		appendIcon:{
+			type: String,
+			default: ''
 		}
 	},
 	data() {
@@ -116,7 +127,5 @@ export default {
 .input-container {
 	position: relative;
 	padding: 0;
-	margin-top: 5px;
-	margin-bottom: 12px;
 }
 </style>
