@@ -35,7 +35,7 @@ const retrunRouterParamId = (param) => {
 	let paramIdStr = `paramId_${paramUuid}`;
 	session.setItem(paramIdStr, JSON.stringify(param));
 	return {
-		paramId: paramIdStr
+		paramId: encodeURIComponent(paramIdStr)
 	}
 }
 const router = {

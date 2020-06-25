@@ -25,7 +25,7 @@
 					{
 						name: '单位',
 						show: true,
-						path: "/ctt/sqdw"
+						path: "/ctt/sqdw?ywxh=1110"
 					},
 					{
 						name: '个人',
@@ -36,6 +36,11 @@
 						name: '响应个人',
 						show: false,
 						path: "/ctt/sqgr?ywxh=2222"
+					},
+					{
+						name: '宗地',
+						show: true,
+						path: "/ctt/zd/list"
 					},
 					{
 						name: '幢',
@@ -86,7 +91,17 @@
 						name: '存量房买卖(含抵押)-未实现',
 						show: false,
 						path: "/ctt/"
-					}
+					},
+                    {
+                        name: '地籍区',
+                        show: true,
+                        path: "/ctt/djq/list"
+                    },
+					{
+						name: '商品期房买卖',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6210"
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#36dd14', '#36dd14', '#36dd14'

@@ -9,6 +9,14 @@ export default [
 		name: 'my-houses',
 		component: () => import('@/pages/my-houses/my-houses')
 	},{
+		path: '/houses',
+		name: 'houses',
+		component: () => import('@/pages/houses/houses')
+	},{
+		path: '/apply',
+		name: 'apply',
+		component: () => import('@/pages/apply/apply')
+	},{
 		path: '/seller',
 		name: 'seller',
 		component: () => import('@/pages/seller/seller')

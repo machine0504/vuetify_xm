@@ -181,7 +181,7 @@
 			</div>
 		</template>
 		<!-- 按钮 消费者-->
-		<template  v-if="grInfo.rolesId.indexOf('30')!=-1">
+		<template  >
 			<div class="btn-div">
 				<v-row justify="center">
 					<v-col cols="12" sm="8" md="5" lg="3">
