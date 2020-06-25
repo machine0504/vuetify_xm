@@ -19,7 +19,9 @@ export default {
         console.log("left----111");
     },
     right(){
-        console.log("right----");
+        console.log("right----445");
+        console.log("right----445");
+        console.log("right----445");
 		 console.log("right---112-");
     },
 
