@@ -21,35 +21,64 @@
         >
             <!--操作区-->
             <template v-slot:item.actions="{ item }">
-                <v-icon
+                <v-btn
+                        outlined
+                        small
                         color="primary"
                         class="mx-1"
-                        @click="tableEdit(item)"
-                >
-                    mdi-pencil
-                </v-icon>
-                <v-icon
+                        @click="tableEdit(item)">
+                    <v-icon small class="mr-1"> mdi-pencil</v-icon>
+                    编辑
+                </v-btn>
+                <v-btn
+                        outlined
+                        small
                         color="primary"
                         class="mx-1"
-                        @click="tableDelete(item)"
-                >
-                    mdi-delete
-                </v-icon>
-                <v-icon
+                        @click="tableEdit(item)">
+                    <v-icon small class="mr-1"> mdi-delete</v-icon>
+                    删除
+                </v-btn>
+                <v-btn
+                        outlined
+                        small
                         color="primary"
                         class="mx-1"
-                        @click="tableDetail(item)"
-                >
-                    mdi-eye
-                </v-icon>
+                        @click="tableDetail(item)">
+                    <v-icon small class="mr-1"> mdi-more</v-icon>
+                    详细
+                </v-btn>
+<!--                <v-icon-->
+<!--                        color="primary"-->
+<!--                        class="mx-1"-->
+<!--                        @click="tableEdit(item)"-->
+<!--                >-->
+<!--                    mdi-pencil-->
+<!--                </v-icon>-->
+<!--                <v-icon-->
+<!--                        color="primary"-->
+<!--                        class="mx-1"-->
+<!--                        @click="tableDelete(item)"-->
+<!--                >-->
+<!--                    mdi-delete-->
+<!--                </v-icon>-->
+<!--                <v-icon-->
+<!--                        color="primary"-->
+<!--                        class="mx-1"-->
+<!--                        @click="tableDetail(item)"-->
+<!--                >-->
+<!--                    mdi-eye-->
+<!--                </v-icon>-->
             </template>
 
 
             <!--地籍子区-->
             <template v-slot:item.djzqcount="{item}">
-                <v-btn text
+                <v-btn outlined
+                       small
                        color="primary"
                        @click="goDjqzqList(item)">
+                    <v-icon small class="mr-1">mdi-eye</v-icon>
                     查看
                 </v-btn>
             </template>
@@ -407,7 +436,7 @@
                         value: 'actions',
                         align: 'center',
                         sortable: false,
-                        width: 150,
+                        width: 280,
                     },
                 ],
             },
