@@ -1,6 +1,5 @@
 import zdhb from './zdhb'
 import zh from './zh'
-import djq from './djq'
 import zy from './zy'
 import base from './base'
 
@@ -14,6 +13,6 @@ export default {
     mutations:{
     },
     modules:{
-        zdhb,zh,djq,base,zy
+        zdhb,zh,base,zy
     }
 }

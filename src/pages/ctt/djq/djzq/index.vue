@@ -54,20 +54,6 @@
                     </v-icon>
                     详细
                 </v-btn>
-                <!--                <v-icon-->
-                <!--                        color="primary"-->
-                <!--                        class="mx-1"-->
-                <!--                        @click="tableDelete(item)"-->
-                <!--                >-->
-                <!--                    mdi-delete-->
-                <!--                </v-icon>-->
-                <!--                <v-icon-->
-                <!--                        color="primary"-->
-                <!--                        class="mx-1"-->
-                <!--                        @click="tableDetail(item)"-->
-                <!--                >-->
-                <!--                    mdi-eye-->
-                <!--                </v-icon>-->
             </template>
 
             <!--    tableFooter        -->

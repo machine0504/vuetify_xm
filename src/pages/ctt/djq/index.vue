@@ -48,27 +48,6 @@
                     <v-icon small class="mr-1"> mdi-more</v-icon>
                     详细
                 </v-btn>
-<!--                <v-icon-->
-<!--                        color="primary"-->
-<!--                        class="mx-1"-->
-<!--                        @click="tableEdit(item)"-->
-<!--                >-->
-<!--                    mdi-pencil-->
-<!--                </v-icon>-->
-<!--                <v-icon-->
-<!--                        color="primary"-->
-<!--                        class="mx-1"-->
-<!--                        @click="tableDelete(item)"-->
-<!--                >-->
-<!--                    mdi-delete-->
-<!--                </v-icon>-->
-<!--                <v-icon-->
-<!--                        color="primary"-->
-<!--                        class="mx-1"-->
-<!--                        @click="tableDetail(item)"-->
-<!--                >-->
-<!--                    mdi-eye-->
-<!--                </v-icon>-->
             </template>
 
 
