@@ -38,6 +38,11 @@
 						path: "/ctt/sqgr?ywxh=2222"
 					},
 					{
+						name: '宗地',
+						show: true,
+						path: "/ctt/zd/list"
+					},
+					{
 						name: '幢',
 						show: true,
 						path: "/ctt/zh/zhList"
