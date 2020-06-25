@@ -13,7 +13,7 @@
 				 :page.sync="pageNo" :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
-						<v-btn class="" color="blue lighten-4" small rounded @click="goSqdwDetail(item)">
+						<v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
 							详情
 						</v-btn>
 					</template>
@@ -142,7 +142,7 @@
 				}
 			},
 			//详情
-			goSqdwDetail: function(obj) {
+			goDetail: function(obj) {
 				this.$router.push("/ctt/sqgr/detail?grxh=" + obj.grxh + "&ywxh=" + this.ywxh)
 			}
 		}

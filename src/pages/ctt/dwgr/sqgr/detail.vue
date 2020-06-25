@@ -250,7 +250,7 @@
 					const postData = {
 						gr: [this.gr]
 					}
-					sqgr_change(postData, this.ywxh == "1120" ? "1122" : "xxxx").then(resp => {
+					sqgr_change(this.ywxh, postData).then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
@@ -276,9 +276,10 @@
 						onPress: () => {
 							console.log(this.gr)
 							//调用注销接口
-							sqgr_cancel({
+							const postData = {
 								grxh: this.gr.grxh
-							}, this.ywxh == "1120" ? "1123" : "xxxx").then(resp => {
+							}
+							sqgr_cancel(this.ywxh, postData).then(resp => {
 								this.is_success = true;
 								this.gr.issfyx = 0;
 								this.$message.success(this.$CT.OPER_SUCCESS);
