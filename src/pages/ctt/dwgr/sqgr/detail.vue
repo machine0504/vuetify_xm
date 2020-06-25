@@ -116,7 +116,8 @@
 		mobileRules,
 		pasRules,
 		validateCodeRules,
-		emailRule
+		emailRule,
+		checkIdNumberValid
 	} from '../../../../common/validate-rules';
 	import {
 		dwgr_selectList,
@@ -241,6 +242,10 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
+					if (this.gr.zjlb == "居民身份证" && !checkIdNumberValid(this.gr.zjhm )) {
+						this.$message.error("身份证号码不规范");
+						return false;
+					}
 					this.gr.hj = this.temp.sh;
 					const postData = {
 						gr: [this.gr]

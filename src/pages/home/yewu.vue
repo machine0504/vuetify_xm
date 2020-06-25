@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 100%;height: 0;overflow: hidden;">
+  <div style="width: 100%;height: auto;overflow: hidden;">
   		  <v-btn class="ma-1" outlined color="primary" @click="signFn(0)">卖方1</v-btn>
   		  <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>
   		  <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>

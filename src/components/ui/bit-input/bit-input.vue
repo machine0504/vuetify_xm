@@ -1,8 +1,9 @@
 <template>
 	<div class="input-container">
-		<v-textarea v-if="autoGrow"
+		<v-textarea
+			v-if="autoGrow"
 			class="bit-input-com"
-			outlined persistent-hint
+			persistent-hint
 			hide-details="auto"
 			:rows="rows"
 			:rules="rules"
@@ -13,19 +14,20 @@
 			:hint="hint"
 			:error-messages="errorMessages"
 			:suffix="suffix"
-			:label="label"
+			:prefix="label"
+			:clearable="clearable"
 			v-model="inputVal"
 			:placeholder="placeholder"
 			@input="inputFn"
 			@change="changeFn"
-                    :clearable="clearable"
-                    :counter="counter"
-                    :maxlength="maxlength"
-                    :type="type"
+			:counter="counter"
+			:maxlength="maxlength"
+			:type="type"
 		></v-textarea>
-		<v-text-field v-if="!autoGrow"
+		<v-text-field
+			v-if="!autoGrow"
 			class="bit-input-com"
-			outlined persistent-hint
+			persistent-hint
 			hide-details="auto"
 			:rules="rules"
 			:readonly="readonly"
@@ -34,99 +36,110 @@
 			:hint="hint"
 			:error-messages="errorMessages"
 			:suffix="suffix"
-			:label="label"
+			:prefix="label"
+			:clearable="clearable"
+			:append-icon="appendIcon"
 			v-model="inputVal"
 			:placeholder="placeholder"
 			@input="inputFn"
 			@change="changeFn"
-                      :counter="counter"
-                      :maxlength="maxlength"
-                      :clearable="clearable"
-                      :type="type"
+			:counter="counter"
+			:maxlength="maxlength"
+			:type="type"
 		></v-text-field>
 	</div>
 </template>
 <script>
 export default {
-    name:'bitInput',
+	name: 'bitInput',
 	props: {
-		rules:{
-			type:Array,
+		rules: {
+			type: Array,
 			default: function() {
-			  return []
+				return [];
 			}
 		},
 		autoGrow: {
 			type: Boolean,
 			default: false
 		},
-		label:{
+		label: {
 			type: String,
 			default: ''
 		},
-		value:{
+		value: {
 			default: ''
 		},
-		placeholder:{
+		placeholder: {
 			type: String,
 			default: '请输入'
 		},
-		readonly:{
+		readonly: {
 			type: Boolean,
 			default: false
 		},
-		disabled:{
+		disabled: {
 			type: Boolean,
 			default: false
 		},
-		error:{
+		error: {
 			type: Boolean,
 			default: false
 		},
-		hint:{
+		hint: {
 			type: String,
 			default: ''
 		},
-		errorMessages:{
+		errorMessages: {
 			type: String,
 			default: ''
 		},
-		suffix:{
+		suffix: {
 			type: String,
 			default: ''
 		},
-		rows:{
-			default:1
+		rows: {
+			default: 1
 		},
-        counter:{
-		    type: [Boolean,Number,String],
-            default:undefined
-        },
-        maxlength:{
-		    type:[String,Number],
-            default:undefined
-        },
-        clearable:Boolean,
-        type:String,
+		clearable: {
+			type: Boolean,
+			default: false
+		},
+		appendIcon: {
+			type: String,
+			default: ''
+		},
+		counter: {
+			type: [Boolean, Number, String],
+			default: undefined
+		},
+		maxlength: {
+			type: [String, Number],
+			default: undefined
+		},
+		type:{
+			type: String,
+			default: 'text'
+		}
 	},
 	data() {
 		return {
-			inputVal:this.value
+			inputVal: this.value
 		};
 	},
-	watch:{
-		value(nVal,oVal){
+	watch: {
+		value(nVal, oVal) {
 			this.inputVal = nVal;
 		}
 	},
 	methods: {
 		//inputFn
-		inputFn(e){
-			this.$emit('input',this.inputVal);
+		inputFn(e) {
+			this.$emit('input', this.inputVal);
 		},
 		//changeFn
-		changeFn(e){
-			this.$emit('change',this.inputVal);
+		changeFn(e) {
+			this.$emit('change', this.inputVal);
 		}
 	}
 };
@@ -135,7 +148,5 @@ export default {
 .input-container {
 	position: relative;
 	padding: 0;
-	margin-top: 5px;
-	margin-bottom: 12px;
 }
 </style>

@@ -55,7 +55,13 @@ router.beforeEach((to, from, next) => {
         next()
         return
     }
-
+	
+	if(to.path=='/index'){
+		store.commit('appBar/set',{logoType:1})
+	}else{
+		store.commit('appBar/set',{logoType:2})
+	}
+	
   if (to.meta.auth) {
     if (Boolean(localStorage['isLogin'])) {
       next()

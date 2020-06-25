@@ -36,7 +36,7 @@ Vue.prototype.$ctt_workflow_back = ctt_workflow_back;
 
 //省处理
 export const ctt_computed_s = (_lx) => {
-	console.log("全局ctt_computed_s", _lx);
+	// console.log("全局ctt_computed_s", _lx);
 	let newItems = [];
 	for (let item of Vue.prototype.$selectList.sshqx) {
 		if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
@@ -49,7 +49,7 @@ Vue.prototype.$ctt_computed_s = ctt_computed_s;
 
 //市处理
 export const ctt_computed_sh = (_lx) => {
-	console.log("全局ctt_computed_sh", _lx);
+	// console.log("全局ctt_computed_sh", _lx);
 	let newItems = [];
 	if (_lx.s) {
 		let s = (_lx.s + "").substr(0, 2);
@@ -74,7 +74,7 @@ Vue.prototype.$ctt_computed_sh = ctt_computed_sh;
 
 //区县处理
 export const ctt_computed_qx = (_lx) => {
-	console.log("全局ctt_computed_qx", _lx);
+	// console.log("全局ctt_computed_qx", _lx);
 	let newItems = [];
 	if (_lx.sh) {
 		let s = (_lx.s + "").substr(0, 2);

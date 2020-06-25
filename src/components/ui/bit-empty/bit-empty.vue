@@ -3,11 +3,12 @@
 		<v-img 
 		src="@/assets/empty.png" 
 		aspect-ratio="1"
-		max-width="50%"
-		min-width="45%"
+		min-width="140px"
+		max-width="250px"
+		width="40%"
 		></v-img>
 		<div style="display: flex;justify-content: center;align-items: center;">
-			<span style="margin-right: 10px;color: #bbb;">{{tip}}</span>
+			<span style="margin:0 10px;color: #bbb;letter-spacing: 1px;">{{tip}}</span>
 			<template>
 				<slot name="btn"></slot>
 			</template>
