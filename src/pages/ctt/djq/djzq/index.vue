@@ -475,7 +475,6 @@
                         text: '代码',
                         value: 'jfcdm',
                         type: 'input',
-                        rules: validateRules.NOEmpty,
                         counter: true,
                     },
                     // {

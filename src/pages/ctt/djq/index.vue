@@ -522,7 +522,6 @@
                         text: '代码',
                         value: 'jdxzdm',
                         type: 'input',
-                        rules: validateRules.NOEmpty,
                         counter: true,
                     },
                     // {

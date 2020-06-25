@@ -189,7 +189,7 @@ export const nullableAndMinLength = (len) => {
     return [
         v => {
             v = v + ''
-            return !v || (v && v.length && v.length >= len) || `长度最小为${len}位`
+            return v === 'null' || v === 'undefined' ||  (v && v.length && v.length >= len ) || `长度最小为${len}位`
         },
     ]
 }
@@ -199,7 +199,7 @@ export const nullableAndMaxLength = (len) => {
     return [
         v => {
             v = v + ''
-            return !v || (v && v.length && v.length <= len) || `长度最小为${len}位`
+            return v === 'null' || v === 'undefined' || (v && v.length && v.length <= len) || `长度最小为${len}位`
         },
     ]
 }
@@ -209,7 +209,7 @@ export const nullableAndLength = (len) => {
     return [
         v => {
             v = v + ''
-            return !v || (v && v.length && v.length === len) || `长度最小为${len}位`
+            return v === 'null' || v === 'undefined' || (v && v.length && v.length === len) || `长度最小为${len}位`
         },
     ]
 }
