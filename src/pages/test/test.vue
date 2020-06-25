@@ -16,10 +16,11 @@ export default {
   },
   methods: {
     left(){
-        console.log("left----");
+        console.log("left----111");
     },
     right(){
         console.log("right----");
+		 console.log("right---112-");
     },
 
 
