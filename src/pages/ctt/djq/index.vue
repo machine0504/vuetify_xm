@@ -286,7 +286,7 @@
 </template>
 
 <script>
-    import {queryDjqList, queryXzqhList, changeDjq, saveDjq, deleteDjq, splitDjzq} from '@/apis/ctt-djq'
+    import {queryDjqList, queryXzqhList, changeDjq, saveDjq, deleteDjq, splitDjq,mergeDjq} from '@/apis/ctt-djq'
     import validateRules from '@/common/validate-rules'
 
     export default {
@@ -694,25 +694,35 @@
                                 this.$message.success('添加成功')
                             })
                         }
+                    }else{
+                        this.$message.warning('请填写必填数据')
                     }
                 } else {
                     this.$refs.form.validate()
                     if (this.formValid) {
+                        let reqData = []
+                        for(let oneOriginItems of this.dialogOriginItems){
+                            reqData.push({
+                                djqxh: oneOriginItems.djqxh
+                            })
+                        }
                         if (this.dialogOperate === 'split') {
-                            splitDjzq(this.dialogOriginItems, this.dialogTargetItems).then(resp => {
+                            splitDjq(reqData, this.dialogTargetItems).then(resp => {
                                 // console.log(resp)
                                 this.dialog = false
                                 this.resetTable()
                                 this.$message.success('拆分成功')
                             })
                         } else {
-                            splitDjzq(this.dialogOriginItems, this.dialogTargetItems).then(resp => {
+                            mergeDjq(reqData, this.dialogTargetItems).then(resp => {
                                 // console.log(resp)
                                 this.dialog = false
                                 this.resetTable()
                                 this.$message.success('合并成功')
                             })
                         }
+                    }else{
+                        this.$message.warning('请填写必填数据')
                     }
                 }
             },
