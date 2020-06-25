@@ -86,7 +86,12 @@
 						name: '存量房买卖(含抵押)-未实现',
 						show: false,
 						path: "/ctt/"
-					}
+					},
+                    {
+                        name: '地籍区',
+                        show: true,
+                        path: "/ctt/djq/list"
+                    },
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#36dd14', '#36dd14', '#36dd14'
