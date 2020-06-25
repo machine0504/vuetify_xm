@@ -184,6 +184,36 @@ export const length = (len) => {
     ]
 }
 
+//可为空，如果不为空最小长度
+export const nullableAndMinLength = (len) => {
+    return [
+        v => {
+            v = v + ''
+            return !v || (v && v.length && v.length >= len) || `长度最小为${len}位`
+        },
+    ]
+}
+
+//可为空，如果不为空最大长度
+export const nullableAndMaxLength = (len) => {
+    return [
+        v => {
+            v = v + ''
+            return !v || (v && v.length && v.length <= len) || `长度最小为${len}位`
+        },
+    ]
+}
+
+//可为空，如果不为空长度位固定值
+export const nullableAndLength = (len) => {
+    return [
+        v => {
+            v = v + ''
+            return !v || (v && v.length && v.length === len) || `长度最小为${len}位`
+        },
+    ]
+}
+
 export const formRules = {
     NOEmpty,
     IDRules,
@@ -217,6 +247,9 @@ export default {
     intRules,
     bankRules,
     moneyRules,
+    nullableAndMinLength,
+    nullableAndLength,
+    nullableAndMaxLength,
     minLength,
     maxLength,
     length,

@@ -37,7 +37,7 @@
                         small
                         color="primary"
                         class="mx-1"
-                        @click="tableEdit(item)">
+                        @click="tableDelete(item)">
                     <v-icon small
                             class="mr-1"> mdi-delete
                     </v-icon>
@@ -107,6 +107,7 @@
                                 <v-list-item
                                         v-for="(item,index) in tableBtnGroup"
                                         :key="'mbtn-'+index"
+                                        :disabled="item.disabled"
                                         @click="btnGroupClick(item.click)"
                                 >
                                     <v-list-item-title>
@@ -427,24 +428,6 @@
                         counter: true,
                     },
                     {
-                        text: '登记单元代码',
-                        value: 'djzqdjdydm',
-                        type: 'input',
-                        hint: '必填',
-                        rules: validateRules.minLength(10),
-                        maxlength: 12,
-                        counter: 12,
-
-                    },
-                    {
-                        text: '代码',
-                        value: 'jfcdm',
-                        type: 'input',
-                        hint: '必填',
-                        rules: validateRules.NOEmpty,
-                        counter: true,
-                    },
-                    {
                         text: '社区（街坊）/村',
                         value: 'sq',
                         type: 'input',
@@ -478,6 +461,22 @@
                         hint: '必填',
                         counter: true,
                         number: true,
+                    },
+                    {
+                        text: '登记单元代码',
+                        value: 'djzqdjdydm',
+                        type: 'input',
+                        rules: validateRules.nullableAndMinLength(10),
+                        maxlength: 12,
+                        counter: 12,
+
+                    },
+                    {
+                        text: '代码',
+                        value: 'jfcdm',
+                        type: 'input',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
                     },
                     // {
                     //     text: '矢量图',
@@ -527,6 +526,7 @@
         methods: {
             /*table 分页查询管理*/
             resetTable() {
+                this.selectedItems = []
                 if (this.listTable.pageNo === 1) {
                     this.queryByPage()
                 } else {
@@ -551,6 +551,7 @@
                     console.log('queryDjqResult', resp)
                     this.listTable.tableItems = resp.rows;
                     this.listTable.itemsTotal = resp.total;
+                    this.selectedItems = []
                 }).catch((err) => {
                     this.$message.error(err);
                 });
