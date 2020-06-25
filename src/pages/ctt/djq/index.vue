@@ -9,7 +9,7 @@
                 :headers="listTable.headers"
                 :items="listTable.tableItems"
                 show-select
-                item-key="xh"
+                item-key="djqxh"
                 no-data-text="未查询到任何数据"
                 :mobile-breakpoint="$vuetify.breakpoint.thresholds.sm"
                 :server-items-length="listTable.itemsTotal"
@@ -286,7 +286,7 @@
 </template>
 
 <script>
-    import {queryDjqList, queryXzqhList, changeDjq, saveDjq, deleteDjq} from '@/apis/ctt-djq'
+    import {queryDjqList, queryXzqhList, changeDjq, saveDjq, deleteDjq, splitDjzq} from '@/apis/ctt-djq'
     import validateRules from '@/common/validate-rules'
 
     export default {
@@ -349,6 +349,12 @@
                 //每页展现的具体数据
                 tableItems: [],
                 headers: [
+                    {
+                        text: '地籍区名称',
+                        value: 'djqmc',
+                        align: 'center',
+                        width: 150,
+                    },
                     {
                         text: '行政区划',
                         value: 'xzqhxh',
@@ -464,6 +470,7 @@
                         value: 'djqtyxh',
                         type: 'input',
                         rules: validateRules.NOEmpty,
+                        hint: '必填',
                         counter: true,
                         number: true,
                     },
@@ -472,23 +479,24 @@
                         value: 'djqtybm',
                         type: 'input',
                         rules: validateRules.NOEmpty,
+                        hint: '必填',
                         counter: true,
                         number: true,
                     },
-                    {
-                        text: '矢量图',
-                        value: 'djqslt',
-                        type: 'file',
-                        rules: validateRules.NOEmpty,
-                        counter:true,
-                    },
-                    {
-                        text: '影像图',
-                        value: 'djqyxt',
-                        type: 'file',
-                        rules: validateRules.NOEmpty,
-                        counter:true,
-                    },
+                    // {
+                    //     text: '矢量图',
+                    //     value: 'djqslt',
+                    //     type: 'file',
+                    //     rules: validateRules.NOEmpty,
+                    //     counter:true,
+                    // },
+                    // {
+                    //     text: '影像图',
+                    //     value: 'djqyxt',
+                    //     type: 'file',
+                    //     rules: validateRules.NOEmpty,
+                    //     counter:true,
+                    // },
 
                     {
                         text: '界限(要素)代码',
@@ -519,7 +527,7 @@
                 let result = []
                 for (let item of resp) {
                     result.push({
-                        value: item.xzqhxh + '' ,
+                        value: item.xzqhxh,
                         text: `${item.sh1mc}-${item.sh2mc}-${item.qxmc}`
                     })
                 }
@@ -546,8 +554,14 @@
 
             },
             queryByPage() {
-                queryDjqList(this.listTable.pageNo, this.listTable.itemsPerPage, {dwqch: this.query}).then(resp => {
-                    console.log('httpResponse', resp)
+                let data = {}
+                if (this.query) {
+                    data = {
+                        djqmc: this.query
+                    }
+                }
+                queryDjqList(this.listTable.pageNo, this.listTable.itemsPerPage, data).then(resp => {
+                    console.log('queryDjqResult', resp)
                     this.listTable.tableItems = resp.rows;
                     this.listTable.itemsTotal = resp.total;
                 }).catch((err) => {
@@ -573,6 +587,11 @@
                         onPress: () => {
                             console.log(item.djqmc)
                             //调用注销接口
+                            deleteDjq({djqxh: item.djqxh}).then(resp => {
+                                console.log(resp)
+                                this.resetTable()
+                                this.$message.success('注销成功')
+                            })
                         }
                     }
                 ]);
@@ -626,12 +645,18 @@
              * 拆分
              */
             tableSplit() {
-                this.dialogOriginItems = [...this.selectedItems]
-                this.dialogTargetItems = [{}, {}]
-                this.dialogTitle = '地籍区拆分'
-                this.dialogOKButton = '拆分'
-                this.dialogOperate = 'split'
-                this.dialog = true
+                if (this.selectedItems.length && this.selectedItems.length === 1) {
+                    let selected = this.selectedItems[0]
+                    this.dialogOriginItems = [selected]
+                    this.dialogTargetItems = [{...selected}, {...selected}]
+                    this.dialogTitle = '地籍区拆分'
+                    this.dialogOKButton = '拆分'
+                    this.dialogOperate = 'split'
+                    this.dialog = true
+                } else {
+                    this.$message.error('只能选择一个进行拆分')
+                }
+
             },
             /**
              * 查看子区
@@ -653,20 +678,41 @@
                 if (this.dialogOperate === 'edit' || this.dialogOperate === 'add') {
                     this.$refs.form.validate()
                     if (this.formValid) {
-                        console.log(this.dialogEditItem)
                         if (this.dialogOperate === 'add') {
                             saveDjq(this.dialogEditItem).then(resp => {
-                                console.log(resp)
+                                // console.log(resp)
+                                this.dialog = false
+                                this.resetTable()
+                                this.$message.success('添加成功')
+
                             })
                         } else {
                             changeDjq(this.dialogEditItem).then(resp => {
-                                console.log(resp)
+                                // console.log(resp)
+                                this.dialog = false
+                                this.resetTable()
+                                this.$message.success('添加成功')
                             })
                         }
-                        //调用后台接口
-                        // this.dialog = false
-
-
+                    }
+                } else {
+                    this.$refs.form.validate()
+                    if (this.formValid) {
+                        if (this.dialogOperate === 'split') {
+                            splitDjzq(this.dialogOriginItems, this.dialogTargetItems).then(resp => {
+                                // console.log(resp)
+                                this.dialog = false
+                                this.resetTable()
+                                this.$message.success('拆分成功')
+                            })
+                        } else {
+                            splitDjzq(this.dialogOriginItems, this.dialogTargetItems).then(resp => {
+                                // console.log(resp)
+                                this.dialog = false
+                                this.resetTable()
+                                this.$message.success('合并成功')
+                            })
+                        }
                     }
                 }
             },
@@ -675,7 +721,11 @@
              * 添加拆分结果数量
              */
             splitAddTarget() {
-                this.dialogTargetItems.push({})
+                if (this.selectedItems.length && this.selectedItems.length === 1) {
+                    this.dialogTargetItems.push({...this.selectedItems[0]})
+                }else{
+                    this.$message.error('只能选择一个进行拆分')
+                }
             },
             /**
              * 删除拆分结果数量
@@ -757,9 +807,9 @@
                         prop: oneLabel.text
                     }
                     origins.forEach((oneOrigin, index) => {
-                        if(index === 0 && oneLabel.value === 'xzqhxh') { //行政区划转化处理有序号显示行政区划名称
+                        if (index === 0 && oneLabel.value === 'xzqhxh') { //行政区划转化处理有序号显示行政区划名称
                             oneItem[index] = this.getXzqhNameByXzqhxh(oneOrigin[oneLabel.value])
-                        }else{
+                        } else {
                             oneItem[index] = oneOrigin[oneLabel.value]
                         }
                     })
@@ -802,10 +852,10 @@
                 }
                 return res
             },
-            getXzqhNameByXzqhxh(){
-                return (xh) =>{
-                    for(let item of this.xzqhItems){
-                        if(xh == item.value){
+            getXzqhNameByXzqhxh() {
+                return (xh) => {
+                    for (let item of this.xzqhItems) {
+                        if (xh == item.value) {
                             return item.text
                         }
                     }
