@@ -58,6 +58,15 @@ export const mergeDjq = (oldList, newList) => http.post('/businesszy/djq/merge',
 
 
 //查询地籍列表
+export const queryDjzqAllList = (data = {}) => {
+    return http.post('/businesszy/djzq/query', {
+        query: {
+            issfyx: "1"
+        }
+    })
+};
+
+//查询地籍列表
 export const queryDjzqList = (pageNo = '1', pageSize = '10', data = {}) => {
     return http.post('/businesszy/djzq/query', {
         pageno: pageNo,

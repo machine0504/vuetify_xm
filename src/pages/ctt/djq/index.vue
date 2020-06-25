@@ -43,15 +43,17 @@
                     mdi-eye
                 </v-icon>
             </template>
+
+
             <!--地籍子区-->
             <template v-slot:item.djzqcount="{item}">
                 <v-btn text
                        color="primary"
-                       v-if="item.djzqcount"
-                       @click="goDjqzqList(item)">{{item.djzqcount }}
+                       @click="goDjqzqList(item)">
+                    查看
                 </v-btn>
-                <span v-else>0</span>
             </template>
+
             <!--行政区划转换-->
             <template v-slot:item.xzqhxh="{item}">
                 {{getXzqhNameByXzqhxh(item.xzqhxh)}}
@@ -286,7 +288,16 @@
 </template>
 
 <script>
-    import {queryDjqList, queryXzqhList, changeDjq, saveDjq, deleteDjq, splitDjq,mergeDjq} from '@/apis/ctt-djq'
+    import {
+        queryDjqList,
+        queryXzqhList,
+        changeDjq,
+        saveDjq,
+        deleteDjq,
+        splitDjq,
+        mergeDjq,
+        queryDjzqAllList
+    } from '@/apis/ctt-djq'
     import validateRules from '@/common/validate-rules'
 
     export default {
@@ -375,18 +386,18 @@
                     },
                     {
                         text: '地籍区代码',
-                        value: 'djqdm',
+                        value: 'jdxzdm',
                         align: 'center',
                         width: 150,
                     },
                     {
                         text: '地籍区面积',
-                        value: 'djqmj',
+                        value: 'jdxzmj',
                         align: 'center',
                         width: 100,
                     },
                     {
-                        text: '子区数量',
+                        text: '子区信息',
                         value: 'djzqcount',
                         align: 'center',
                         width: 80,
@@ -442,7 +453,7 @@
                     },
                     {
                         text: '代码',
-                        value: 'djqdm',
+                        value: 'jdxzdm',
                         type: 'input',
                         hint: '必填',
                         rules: validateRules.NOEmpty,
@@ -458,7 +469,7 @@
                     },
                     {
                         text: '面积',
-                        value: 'djqmj',
+                        value: 'jdxzmj',
                         type: 'input',
                         hint: '必填',
                         rules: validateRules.NOEmpty,
@@ -467,7 +478,7 @@
                     },
                     {
                         text: '图元序号',
-                        value: 'djqtyxh',
+                        value: 'jdxztyxh',
                         type: 'input',
                         rules: validateRules.NOEmpty,
                         hint: '必填',
@@ -476,7 +487,7 @@
                     },
                     {
                         text: '图元编码',
-                        value: 'djqtybm',
+                        value: 'jdxztybm',
                         type: 'input',
                         rules: validateRules.NOEmpty,
                         hint: '必填',
@@ -485,14 +496,14 @@
                     },
                     // {
                     //     text: '矢量图',
-                    //     value: 'djqslt',
+                    //     value: 'jdxzslt',
                     //     type: 'file',
                     //     rules: validateRules.NOEmpty,
                     //     counter:true,
                     // },
                     // {
                     //     text: '影像图',
-                    //     value: 'djqyxt',
+                    //     value: 'jdxzyxt',
                     //     type: 'file',
                     //     rules: validateRules.NOEmpty,
                     //     counter:true,
@@ -500,22 +511,22 @@
 
                     {
                         text: '界限(要素)代码',
-                        value: 'djqjxdm',
+                        value: 'jdxzjxdm',
                         type: 'input',
                     },
                     {
                         text: '界限类型',
-                        value: 'djqjxlx',
+                        value: 'jdxzjxlx',
                         type: 'input'
                     },
                     {
                         text: '界限性质',
-                        value: 'djqjxxz',
+                        value: 'jdxzjxxz',
                         type: 'input'
                     },
                     {
                         text: '文件名称',
-                        value: 'djqwjmc',
+                        value: 'jdxzwjmc',
                         type: 'input'
                     },
                 ]
@@ -564,9 +575,7 @@
                     console.log('queryDjqResult', resp)
                     this.listTable.tableItems = resp.rows;
                     this.listTable.itemsTotal = resp.total;
-                }).catch((err) => {
-                    this.$message.error(err);
-                });
+                })
             },
             //根据按钮配置触发事件
             btnGroupClick(val) {
@@ -634,7 +643,16 @@
              */
             tableMerge() {
                 this.dialogOriginItems = [...this.selectedItems]
-                this.dialogTargetItems = [{}]
+                //合并规则，循环去所有字段，取第一个有值的位最后结果
+                let merge = {}
+                for(let oneItem of this.selectedItems){
+                    for(let propName in oneItem){
+                        if(!merge[propName] && oneItem[propName] ){
+                            merge[propName]  = oneItem[propName]
+                        }
+                    }
+                }
+                this.dialogTargetItems = [merge]
                 this.dialogTitle = '地籍区合并'
                 this.dialogOKButton = '合并'
                 this.dialogOperate = 'merge'
@@ -662,8 +680,8 @@
              * 查看子区
              */
             goDjqzqList(item) {
-                this.$store.commit('CTTYw/djq/setDjq', item)
-                this.$router.push("/ctt/djq/zq-list?djqmc=" + item.djqmc);
+                // this.$store.commit('CTTYw/djq/setDjq', item)
+                this.$router.push(`/ctt/djq/zq-list?djqmc=${item.djqmc}&&djqxh=${item.djqxh}`);
             },
             /**
              * 弹窗取消
@@ -694,14 +712,14 @@
                                 this.$message.success('添加成功')
                             })
                         }
-                    }else{
+                    } else {
                         this.$message.warning('请填写必填数据')
                     }
                 } else {
                     this.$refs.form.validate()
                     if (this.formValid) {
                         let reqData = []
-                        for(let oneOriginItems of this.dialogOriginItems){
+                        for (let oneOriginItems of this.dialogOriginItems) {
                             reqData.push({
                                 djqxh: oneOriginItems.djqxh
                             })
@@ -721,7 +739,7 @@
                                 this.$message.success('合并成功')
                             })
                         }
-                    }else{
+                    } else {
                         this.$message.warning('请填写必填数据')
                     }
                 }
@@ -733,7 +751,7 @@
             splitAddTarget() {
                 if (this.selectedItems.length && this.selectedItems.length === 1) {
                     this.dialogTargetItems.push({...this.selectedItems[0]})
-                }else{
+                } else {
                     this.$message.error('只能选择一个进行拆分')
                 }
             },
@@ -817,7 +835,8 @@
                         prop: oneLabel.text
                     }
                     origins.forEach((oneOrigin, index) => {
-                        if (index === 0 && oneLabel.value === 'xzqhxh') { //行政区划转化处理有序号显示行政区划名称
+                        if (oneLabel.value === 'xzqhxh'
+                            && ((index === 0 && this.dialogOperate === 'split') || (index > 0 && this.dialogOperate === 'merge'))) { //行政区划转化处理有序号显示行政区划名称
                             oneItem[index] = this.getXzqhNameByXzqhxh(oneOrigin[oneLabel.value])
                         } else {
                             oneItem[index] = oneOrigin[oneLabel.value]

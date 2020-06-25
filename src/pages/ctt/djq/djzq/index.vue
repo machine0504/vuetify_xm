@@ -9,7 +9,7 @@
                 :headers="listTable.headers"
                 :items="listTable.tableItems"
                 show-select
-                item-key="djqxh"
+                item-key="djzqxh"
                 no-data-text="未查询到任何数据"
                 :mobile-breakpoint="$vuetify.breakpoint.thresholds.sm"
                 :server-items-length="listTable.itemsTotal"
@@ -43,19 +43,6 @@
                     mdi-eye
                 </v-icon>
             </template>
-            <!--地籍子区-->
-            <template v-slot:item.djzqcount="{item}">
-                <v-btn text
-                       color="primary"
-                       v-if="item.djzqcount"
-                       @click="goDjqzqList(item)">{{item.djzqcount }}
-                </v-btn>
-                <span v-else>0</span>
-            </template>
-            <!--行政区划转换-->
-            <template v-slot:item.xzqhxh="{item}">
-                {{getXzqhNameByXzqhxh(item.xzqhxh)}}
-            </template>
 
             <!--    tableFooter        -->
             <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -66,18 +53,15 @@
             <template v-slot:top>
                 <v-toolbar flat
                            color="white">
-                    <v-text-field
-                            v-model="query"
-                            label="地籍区名称查询"
-                            class="mx-4"
-                            hide-details
-                            single-line
-                            clearable
-                            append-icon="mdi-magnify"
-                            @keydown.enter="resetTable"
-                    ></v-text-field>
+                    <v-toolbar-title>
+                        {{parentDjqmc}}
+                    </v-toolbar-title>
+                    <v-divider vertical
+                               inset
+                               class="mx-5"></v-divider>
+                    <v-spacer></v-spacer>
                     <!--大屏显示按钮组-->
-                    <div class="d-none d-md-flex">
+                    <div class="d-none d-sm-flex">
                         <v-btn
                                 color="primary"
                                 class="ml-2"
@@ -92,7 +76,7 @@
 
                     </div>
                     <!--小屏幕显示缩小为菜单-->
-                    <div class="d-flex d-md-none">
+                    <div class="d-flex d-sm-none">
                         <v-menu bottom
                                 left>
                             <template v-slot:activator="{ on, attrs }">
@@ -121,7 +105,6 @@
                             </v-list>
                         </v-menu>
                     </div>
-
                 </v-toolbar>
                 <v-divider></v-divider>
             </template>
@@ -286,13 +269,15 @@
 </template>
 
 <script>
-    import {queryDjzqList,  changeDjzq, saveDjzq, deleteDjzq, splitDjzq,mergeDjzq} from '@/apis/ctt-djq'
+    import {queryDjzqList, changeDjzq, saveDjzq, deleteDjzq, splitDjzq, mergeDjzq} from '@/apis/ctt-djq'
     import validateRules from '@/common/validate-rules'
 
     export default {
         name: 'djzq',
         components: {},
         data: () => ({
+            parentDjqxh: null,
+            parentDjqmc: null,
             xzqhItems: [],
             //dialog区域
             formValid: true,
@@ -304,8 +289,6 @@
             dialogOperate: '',
             dialogOriginItems: [{}],
             dialogTargetItems: [{}],
-            //查询区域
-            query: "",
             // table 按钮组
             tableBtnGroup: [
                 {
@@ -350,46 +333,40 @@
                 tableItems: [],
                 headers: [
                     {
-                        text: '地籍区名称',
-                        value: 'djqmc',
+                        text: '地籍子区名称',
+                        value: 'djzqmc',
                         align: 'center',
                         width: 150,
                     },
                     {
-                        text: '行政区划',
-                        value: 'xzqhxh',
+                        text: '地籍子区登记单元代码',
+                        value: 'djzqdjdydm',
                         align: 'center',
                         width: 150,
                     },
                     {
-                        text: '登记单元代码',
-                        value: 'djqdjdydm',
-                        align: 'center',
-                        width: 200,
-                    },
-                    {
-                        text: '街道办/乡镇',
-                        value: 'jdb',
-                        align: 'center',
-                        width: 250,
-                    },
-                    {
-                        text: '地籍区代码',
-                        value: 'djqdm',
+                        text: '地籍子区代码',
+                        value: 'jfcdm',
                         align: 'center',
                         width: 150,
                     },
                     {
-                        text: '地籍区面积',
-                        value: 'djqmj',
+                        text: '地籍子区面积',
+                        value: 'jfcmj',
                         align: 'center',
-                        width: 100,
+                        width: 150,
                     },
                     {
-                        text: '子区数量',
-                        value: 'djzqcount',
+                        text: '地籍子区文件名称',
+                        value: 'jfcwjmc',
                         align: 'center',
-                        width: 80,
+                        width: 150,
+                    },
+                    {
+                        text: '说明',
+                        value: 'shm',
+                        align: 'center',
+                        width: 150,
                     },
                     {
                         text: '操作',
@@ -522,6 +499,9 @@
             },
         }),
         created() {
+            //地籍区信息
+            this.parentDjqxh = this.$route.query.djqxh
+            this.parentDjqmc = this.$route.query.djqmc
             this.queryByPage()
 
         },
@@ -545,11 +525,8 @@
 
             },
             queryByPage() {
-                let data = {}
-                if (this.query) {
-                    data = {
-                        djqmc: this.query
-                    }
+                let data = {
+                    djqxh: this.parentDjqxh
                 }
                 queryDjzqList(this.listTable.pageNo, this.listTable.itemsPerPage, data).then(resp => {
                     console.log('queryDjqResult', resp)
@@ -578,7 +555,7 @@
                         onPress: () => {
                             console.log(item.djqmc)
                             //调用注销接口
-                            deleteDjzq({djqxh: item.djqxh}).then(resp => {
+                            deleteDjzq({djzqxh: item.djzqxh}).then(resp => {
                                 console.log(resp)
                                 this.resetTable()
                                 this.$message.success('注销成功')
@@ -625,6 +602,14 @@
              */
             tableMerge() {
                 this.dialogOriginItems = [...this.selectedItems]
+                let merge = {}
+                for (let oneItem of this.selectedItems) {
+                    for (let propName in oneItem) {
+                        if (!merge[propName] && oneItem[propName]) {
+                            merge[propName] = oneItem[propName]
+                        }
+                    }
+                }
                 this.dialogTargetItems = [{}]
                 this.dialogTitle = '地籍区合并'
                 this.dialogOKButton = '合并'
@@ -714,7 +699,7 @@
             splitAddTarget() {
                 if (this.selectedItems.length && this.selectedItems.length === 1) {
                     this.dialogTargetItems.push({...this.selectedItems[0]})
-                }else{
+                } else {
                     this.$message.error('只能选择一个进行拆分')
                 }
             },
@@ -798,11 +783,7 @@
                         prop: oneLabel.text
                     }
                     origins.forEach((oneOrigin, index) => {
-                        if (index === 0 && oneLabel.value === 'xzqhxh') { //行政区划转化处理有序号显示行政区划名称
-                            oneItem[index] = this.getXzqhNameByXzqhxh(oneOrigin[oneLabel.value])
-                        } else {
-                            oneItem[index] = oneOrigin[oneLabel.value]
-                        }
+                        oneItem[index] = oneOrigin[oneLabel.value]
                     })
                     itemList.push(oneItem)
                 })
