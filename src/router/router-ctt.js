@@ -22,27 +22,33 @@ export default [
                 meta:{ title: '注册',cttBar: true}
             },
 			{
-				path: 'zdxj/xj',
-				name: 'ctt-zdxj-xj',
-				component: () => import('../pages/ctt/zd/zdxj/zdxj'),
+				path: 'zd/xj',
+				name: 'ctt-zd-xj',
+				component: () => import('../pages/ctt/zd/xj'),
 				meta:{ title: '宗地新建',cttBar: true}
 			},
 			{
-				path: 'zdhb/list',
-				name: 'ctt-zdhb-list',
-				component: () => import('../pages/ctt/zd/zdhb/zdList'),
+				path: 'zd/list',
+				name: 'ctt-zd-list',
+				component: () => import('../pages/ctt/zd/list'),
 				meta:{ title: '宗地列表',cttBar: true}
 			},
 			{
-				path: 'zdhb/xx',
-				name: 'ctt-zdhb-zdxx',
-				component: () => import('../pages/ctt/zd/zdhb/zdxx'),
-				meta:{ title: '宗地详细',cttBar: true}
+				path: 'zd/detail',
+				name: 'ctt-zd-detail',
+				component: () => import('../pages/ctt/zd/detail'),
+				meta:{ title: '宗地详情',cttBar: true}
 			},
 			{
-				path: 'zdhb/hb',
-				name: 'ctt-zdhb-zdhb',
-				component: () => import('../pages/ctt/zd/zdhb/zdhb'),
+				path: 'zd/split',
+				name: 'ctt-zd-split',
+				component: () => import('../pages/ctt/zd/split'),
+				meta:{ title: '宗地拆分',cttBar: true}
+			},
+			{
+				path: 'zd/merge',
+				name: 'ctt-zd-merge',
+				component: () => import('../pages/ctt/zd/merge'),
 				meta:{ title: '宗地合并',cttBar: true}
 			},
 			{
@@ -170,6 +176,12 @@ export default [
 				name: 'ctt-xzqh-detail',
 				component: () => import('../pages/ctt/xzqh/detail'),
 				meta:{ title: '行政区划详情',cttBar: true}
+			},
+			{
+				path: 'xzqh/merge',
+				name: 'ctt-xzqh-merge',
+				component: () => import('../pages/ctt/xzqh/merge'),
+				meta:{ title: '行政区划合并',cttBar: true}
 			},
             {
                 path: 'public/lpb',

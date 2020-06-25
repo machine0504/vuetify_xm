@@ -17,6 +17,7 @@ service.interceptors.request.use(async config => {
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
+	console.log('请求报文：',JSON.stringify(config.data))
 	return config;
 },async error => {
 	//console.log(1)
