@@ -97,6 +97,11 @@
                         show: true,
                         path: "/ctt/djq/list"
                     },
+					{
+						name: '商品期房买卖',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6210"
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#36dd14', '#36dd14', '#36dd14'

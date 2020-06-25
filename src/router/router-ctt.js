@@ -200,6 +200,18 @@ export default [
 			    name: 'ctt-clfwqba-detail',
 			    component: () => import('../pages/ctt/yw/clfwqba/detail'),
 			    meta:{ title: '详细',cttBar: true}
+			},
+            {
+                path: 'yw/pubyw',
+                name: 'ctt-pubyw',
+                component: () => import('../pages/ctt/yw/pubyw/pubyw'),
+                meta:{ title: '业务列表',cttBar: true ,keepAlive: false}
+            },
+			{
+			    path: 'pubyw/detail',
+			    name: 'ctt-pubyw-detail',
+			    component: () => import('../pages/ctt/yw/pubyw/detail'),
+			    meta:{ title: '详细',cttBar: true}
 			}
         ]
     }
