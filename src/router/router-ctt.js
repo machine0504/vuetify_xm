@@ -177,6 +177,12 @@ export default [
 				component: () => import('../pages/ctt/xzqh/detail'),
 				meta:{ title: '行政区划详情',cttBar: true}
 			},
+			{
+				path: 'xzqh/merge',
+				name: 'ctt-xzqh-merge',
+				component: () => import('../pages/ctt/xzqh/merge'),
+				meta:{ title: '行政区划合并',cttBar: true}
+			},
             {
                 path: 'public/lpb',
                 name: 'ctt-lpb',
