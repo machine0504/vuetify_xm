@@ -72,6 +72,7 @@ export const queryDjzqList = (pageNo = '1', pageSize = '10', data = {}) => {
         pageno: pageNo,
         pagesize: pageSize,
         query: {
+            ...data,
             issfyx: "1"
         }
     })
@@ -104,13 +105,13 @@ export const deleteDjzq = (data) => http.post('/businesszy/djzq/cancel', {
 //拆分地籍子区
 export const splitDjzq = (oldObj, newList) => http.post('/businesszy/djzq/split', {
     ywxh: 1365,
-    "olddjq": [oldObj],
+    "olddjzq": [oldObj],
     "djzq": newList
 });
 //合并地籍子区
 export const mergeDjzq = (oldList, newObj) => http.post('/businesszy/djzq/merge', {
     ywxh: 1364,
-    "olddjq": oldList,
+    "olddjzq": oldList,
     "djzq": [newObj]
 });
 

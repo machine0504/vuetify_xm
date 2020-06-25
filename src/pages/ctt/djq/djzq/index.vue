@@ -363,12 +363,6 @@
                         width: 150,
                     },
                     {
-                        text: '说明',
-                        value: 'shm',
-                        align: 'center',
-                        width: 150,
-                    },
-                    {
                         text: '操作',
                         value: 'actions',
                         align: 'center',
@@ -390,44 +384,34 @@
                 ],
                 labels: [
                     {
-                        text: '行政区划',
-                        value: 'xzqhxh',
-                        type: 'select',
-                        items: 'xzqhItems',
-                        noDataText: '未匹配到信息,请切换关键字',
-                        rules: validateRules.NOEmpty,
-                        disabled: false,
+                        text: '名称',
+                        value: 'djzqmc',
+                        type: 'input',
                         hint: '必填',
+                        rules: validateRules.NOEmpty,
+                        counter: true,
                     },
                     {
                         text: '登记单元代码',
-                        value: 'djqdjdydm',
+                        value: 'djzqdjdydm',
                         type: 'input',
                         hint: '必填',
-                        rules: validateRules.minLength(7),
-                        maxlength: 9,
-                        counter: 9,
+                        rules: validateRules.minLength(10),
+                        maxlength: 12,
+                        counter: 12,
 
                     },
                     {
-                        text: '名称',
-                        value: 'djqmc',
-                        type: 'input',
-                        hint: '必填',
-                        rules: validateRules.NOEmpty,
-                        counter: true,
-                    },
-                    {
                         text: '代码',
-                        value: 'djqdm',
+                        value: 'jfcdm',
                         type: 'input',
                         hint: '必填',
                         rules: validateRules.NOEmpty,
                         counter: true,
                     },
                     {
-                        text: '街道办/乡镇',
-                        value: 'jdb',
+                        text: '社区（街坊）/村',
+                        value: 'sq',
                         type: 'input',
                         hint: '必填',
                         rules: validateRules.NOEmpty,
@@ -435,7 +419,7 @@
                     },
                     {
                         text: '面积',
-                        value: 'djqmj',
+                        value: 'jfcmj',
                         type: 'input',
                         hint: '必填',
                         rules: validateRules.NOEmpty,
@@ -444,7 +428,7 @@
                     },
                     {
                         text: '图元序号',
-                        value: 'djqtyxh',
+                        value: 'jfctyxh',
                         type: 'input',
                         rules: validateRules.NOEmpty,
                         hint: '必填',
@@ -453,7 +437,7 @@
                     },
                     {
                         text: '图元编码',
-                        value: 'djqtybm',
+                        value: 'jfctybm',
                         type: 'input',
                         rules: validateRules.NOEmpty,
                         hint: '必填',
@@ -462,14 +446,14 @@
                     },
                     // {
                     //     text: '矢量图',
-                    //     value: 'djqslt',
+                    //     value: 'jfcslt',
                     //     type: 'file',
                     //     rules: validateRules.NOEmpty,
                     //     counter:true,
                     // },
                     // {
                     //     text: '影像图',
-                    //     value: 'djqyxt',
+                    //     value: 'jfcyxt',
                     //     type: 'file',
                     //     rules: validateRules.NOEmpty,
                     //     counter:true,
@@ -477,22 +461,22 @@
 
                     {
                         text: '界限(要素)代码',
-                        value: 'djqjxdm',
+                        value: 'jfcjxdm',
                         type: 'input',
                     },
                     {
                         text: '界限类型',
-                        value: 'djqjxlx',
+                        value: 'jfcjxlx',
                         type: 'input'
                     },
                     {
                         text: '界限性质',
-                        value: 'djqjxxz',
+                        value: 'jfcjxxz',
                         type: 'input'
                     },
                     {
                         text: '文件名称',
-                        value: 'djqwjmc',
+                        value: 'jfcwjmc',
                         type: 'input'
                     },
                 ]
@@ -569,7 +553,7 @@
              */
             tableDetail(item) {
                 this.dialogEditItem = item
-                this.dialogTitle = '地籍区详情'
+                this.dialogTitle = '地籍子区详情'
                 this.dialogOKButton = '确定'
                 this.dialogOperate = 'detail'
                 this.editable = false
@@ -580,7 +564,7 @@
              */
             tableEdit(item) {
                 this.dialogEditItem = {...item}
-                this.dialogTitle = '编辑地籍区'
+                this.dialogTitle = '编辑地籍子区'
                 this.dialogOperate = 'edit'
                 this.dialogOKButton = '提交'
                 this.editable = true
@@ -590,8 +574,10 @@
              * 创建
              */
             tableAdd() {
-                this.dialogEditItem = {}
-                this.dialogTitle = '创建地籍区'
+                this.dialogEditItem = {
+                    djqxh: this.parentDjqxh
+                }
+                this.dialogTitle = '创建地籍子区'
                 this.dialogOperate = 'add'
                 this.dialogOKButton = '创建'
                 this.editable = true
@@ -610,7 +596,7 @@
                         }
                     }
                 }
-                this.dialogTargetItems = [{}]
+                this.dialogTargetItems = [merge]
                 this.dialogTitle = '地籍区合并'
                 this.dialogOKButton = '合并'
                 this.dialogOperate = 'merge'
@@ -667,22 +653,28 @@
                                 // console.log(resp)
                                 this.dialog = false
                                 this.resetTable()
-                                this.$message.success('添加成功')
+                                this.$message.success('变更成功')
                             })
                         }
                     }
                 } else {
                     this.$refs.form.validate()
                     if (this.formValid) {
+                        let reqData = []
+                        for (let oneOriginItems of this.dialogOriginItems) {
+                            reqData.push({
+                                djzqxh: oneOriginItems.djzqxh
+                            })
+                        }
                         if (this.dialogOperate === 'split') {
-                            splitDjzq(this.dialogOriginItems, this.dialogTargetItems).then(resp => {
+                            splitDjzq(reqData, this.dialogTargetItems).then(resp => {
                                 // console.log(resp)
                                 this.dialog = false
                                 this.resetTable()
                                 this.$message.success('拆分成功')
                             })
                         } else {
-                            splitDjzq(this.dialogOriginItems, this.dialogTargetItems).then(resp => {
+                            mergeDjzq(reqData, this.dialogTargetItems).then(resp => {
                                 // console.log(resp)
                                 this.dialog = false
                                 this.resetTable()

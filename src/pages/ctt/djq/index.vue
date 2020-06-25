@@ -709,7 +709,7 @@
                                 // console.log(resp)
                                 this.dialog = false
                                 this.resetTable()
-                                this.$message.success('添加成功')
+                                this.$message.success('变更成功')
                             })
                         }
                     } else {
