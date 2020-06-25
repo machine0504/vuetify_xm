@@ -24,10 +24,12 @@
                 <v-btn
                         outlined
                         small
-                       color="primary"
-                       class="mx-1"
-                       @click="tableEdit(item)">
-                    <v-icon small class="mr-1"> mdi-pencil</v-icon>
+                        color="primary"
+                        class="mx-1"
+                        @click="tableEdit(item)">
+                    <v-icon small
+                            class="mr-1"> mdi-pencil
+                    </v-icon>
                     编辑
                 </v-btn>
                 <v-btn
@@ -36,7 +38,9 @@
                         color="primary"
                         class="mx-1"
                         @click="tableEdit(item)">
-                    <v-icon small class="mr-1"> mdi-delete</v-icon>
+                    <v-icon small
+                            class="mr-1"> mdi-delete
+                    </v-icon>
                     删除
                 </v-btn>
                 <v-btn
@@ -45,23 +49,25 @@
                         color="primary"
                         class="mx-1"
                         @click="tableDetail(item)">
-                    <v-icon small class="mr-1"> mdi-more</v-icon>
+                    <v-icon small
+                            class="mr-1"> mdi-more
+                    </v-icon>
                     详细
                 </v-btn>
-<!--                <v-icon-->
-<!--                        color="primary"-->
-<!--                        class="mx-1"-->
-<!--                        @click="tableDelete(item)"-->
-<!--                >-->
-<!--                    mdi-delete-->
-<!--                </v-icon>-->
-<!--                <v-icon-->
-<!--                        color="primary"-->
-<!--                        class="mx-1"-->
-<!--                        @click="tableDetail(item)"-->
-<!--                >-->
-<!--                    mdi-eye-->
-<!--                </v-icon>-->
+                <!--                <v-icon-->
+                <!--                        color="primary"-->
+                <!--                        class="mx-1"-->
+                <!--                        @click="tableDelete(item)"-->
+                <!--                >-->
+                <!--                    mdi-delete-->
+                <!--                </v-icon>-->
+                <!--                <v-icon-->
+                <!--                        color="primary"-->
+                <!--                        class="mx-1"-->
+                <!--                        @click="tableDetail(item)"-->
+                <!--                >-->
+                <!--                    mdi-eye-->
+                <!--                </v-icon>-->
             </template>
 
             <!--    tableFooter        -->
@@ -137,6 +143,29 @@
             <v-card>
                 <v-card-title>
                     <span class="headline">{{ dialogTitle }}</span>
+                    <div
+                            v-if="dialogOperate === 'split'"
+                            class="d-flex d-md-none">
+                        <v-chip
+
+                                v-for="(item,index) in dialogTargetItems"
+                                :key="'chip-'+ index"
+                                class="mx-1"
+                                color="primary"
+                                text-color="white"
+                                close
+                                @click:close="splitDeleteTarget(index)"
+                        >
+                            {{'拆分后'+ (index + 1)}}
+                        </v-chip>
+                        <v-chip
+                                color="primary"
+                                text-color="white"
+                                @click="splitAddTarget"
+                        >
+                            <v-icon>mdi-plus</v-icon>
+                        </v-chip>
+                    </div>
                 </v-card-title>
                 <v-card-text>
                     <v-form ref="form"
@@ -616,6 +645,7 @@
                         }
                     }
                 }
+                merge.djzqxh = undefined
                 this.dialogTargetItems = [merge]
                 this.dialogTitle = '地籍区合并'
                 this.dialogOKButton = '合并'
@@ -628,9 +658,10 @@
              */
             tableSplit() {
                 if (this.selectedItems.length && this.selectedItems.length === 1) {
-                    let selected = this.selectedItems[0]
-                    this.dialogOriginItems = [selected]
-                    this.dialogTargetItems = [{...selected}, {...selected}]
+                    this.dialogOriginItems = [...this.selectedItems]
+                    let newItem = {...this.selectedItems[0]}
+                    newItem.djzqxh = undefined
+                    this.dialogTargetItems = [{...newItem}, {...newItem}]
                     this.dialogTitle = '地籍区拆分'
                     this.dialogOKButton = '拆分'
                     this.dialogOperate = 'split'
@@ -710,7 +741,9 @@
              */
             splitAddTarget() {
                 if (this.selectedItems.length && this.selectedItems.length === 1) {
-                    this.dialogTargetItems.push({...this.selectedItems[0]})
+                    let newItem = {...this.selectedItems[0]}
+                    newItem.djzqxh = undefined
+                    this.dialogTargetItems.push(newItem)
                 } else {
                     this.$message.error('只能选择一个进行拆分')
                 }
@@ -719,6 +752,7 @@
              * 删除拆分结果数量
              */
             splitDeleteTarget(index) {
+                console.log('splitItemDelete', index)
                 this.dialogTargetItems.splice(index, 1)
             },
             getTableSelectItems(val) {

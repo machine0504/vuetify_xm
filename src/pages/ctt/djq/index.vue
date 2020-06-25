@@ -165,6 +165,29 @@
             <v-card>
                 <v-card-title>
                     <span class="headline">{{ dialogTitle }}</span>
+                    <div
+                            v-if="dialogOperate === 'split'"
+                            class="d-flex d-md-none">
+                        <v-chip
+
+                                v-for="(item,index) in dialogTargetItems"
+                                :key="'chip-'+ index"
+                                class="mx-1"
+                                color="primary"
+                                text-color="white"
+                                close
+                                @click:close="splitDeleteTarget(index)"
+                        >
+                            {{'拆分后'+ (index + 1)}}
+                        </v-chip>
+                        <v-chip
+                                color="primary"
+                                text-color="white"
+                                @click="splitAddTarget"
+                        >
+                            <v-icon>mdi-plus</v-icon>
+                        </v-chip>
+                    </div>
                 </v-card-title>
                 <v-card-text>
                     <v-form ref="form"
@@ -681,6 +704,7 @@
                         }
                     }
                 }
+                merge.djqxh = undefined
                 this.dialogTargetItems = [merge]
                 this.dialogTitle = '地籍区合并'
                 this.dialogOKButton = '合并'
@@ -693,9 +717,10 @@
              */
             tableSplit() {
                 if (this.selectedItems.length && this.selectedItems.length === 1) {
-                    let selected = this.selectedItems[0]
-                    this.dialogOriginItems = [selected]
-                    this.dialogTargetItems = [{...selected}, {...selected}]
+                    this.dialogOriginItems = [...this.selectedItems]
+                    let newItem = {...this.selectedItems[0]}
+                    newItem.djqxh = undefined
+                    this.dialogTargetItems = [{...newItem}, {...newItem}]
                     this.dialogTitle = '地籍区拆分'
                     this.dialogOKButton = '拆分'
                     this.dialogOperate = 'split'
@@ -779,7 +804,9 @@
              */
             splitAddTarget() {
                 if (this.selectedItems.length && this.selectedItems.length === 1) {
-                    this.dialogTargetItems.push({...this.selectedItems[0]})
+                    let newItem = {...this.selectedItems[0]}
+                    newItem.djqxh = undefined
+                    this.dialogTargetItems.push(newItem)
                 } else {
                     this.$message.error('只能选择一个进行拆分')
                 }

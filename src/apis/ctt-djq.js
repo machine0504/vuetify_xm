@@ -103,16 +103,16 @@ export const deleteDjzq = (data) => http.post('/businesszy/djzq/cancel', {
 
 
 //拆分地籍子区
-export const splitDjzq = (oldObj, newList) => http.post('/businesszy/djzq/split', {
+export const splitDjzq = (oldList, newList) => http.post('/businesszy/djzq/split', {
     ywxh: 1365,
-    "olddjzq": [oldObj],
-    "djzq": newList
+    "olddjzq": [...oldList],
+    "djzq": [...newList]
 });
 //合并地籍子区
-export const mergeDjzq = (oldList, newObj) => http.post('/businesszy/djzq/merge', {
+export const mergeDjzq = (oldList, newList) => http.post('/businesszy/djzq/merge', {
     ywxh: 1364,
-    "olddjzq": oldList,
-    "djzq": [newObj]
+    "olddjzq":[ ...oldList],
+    "djzq": [...newList]
 });
 
 
