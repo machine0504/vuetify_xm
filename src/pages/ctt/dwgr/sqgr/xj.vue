@@ -69,8 +69,8 @@
 							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="联系地址-省" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="联系地址-省"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="联系地址-市"
@@ -107,7 +107,8 @@
 		mobileRules,
 		pasRules,
 		validateCodeRules,
-		emailRule
+		emailRule,
+		checkIdNumberValid
 	} from '../../../../common/validate-rules';
 	import {
 		dwgr_selectList,
@@ -142,7 +143,7 @@
 				dwxh: null,
 				grlb: null,
 				grqch: null,
-				zjlb: null,
+				zjlb: "居民身份证",
 				zjhm: "",
 				hj: null,
 				s: "",
@@ -172,8 +173,7 @@
 			this.gr.dwxh = this._app_dwxh;
 			this.ywxh = this.$route.query.ywxh;
 		},
-		computed: {
-		},
+		computed: {},
 		watch: {
 			//自动补全检测值
 			search(val) {
@@ -225,13 +225,17 @@
 				//校验
 				this.$refs.form.validate();
 				if (this.valid) {
+					if (this.gr.zjlb == "居民身份证" && !checkIdNumberValid(this.gr.zjhm)) {
+						this.$message.error("身份证号码不规范");
+						return false;
+					}
 					//数据处理封装
 					this.gr.lx = [this.lx];
 					this.gr.hj = this.gr.sh;
 					const postData = {
 						gr: [this.gr]
 					}
-					sqgr_add(postData, this.ywxh=="1120"?"1121":"xxxx").then(resp => {
+					sqgr_add(this.ywxh, postData).then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {

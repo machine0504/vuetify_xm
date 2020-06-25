@@ -7,9 +7,9 @@
 					</v-text-field>
 					<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
 				</v-col>
-				<!-- <v-col cols="3 pb-0" class="d-flex">
+				<v-col cols="3 pb-0" class="d-flex">
 					<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
-				</v-col> -->
+				</v-col>
 			</v-row>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
