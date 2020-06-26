@@ -183,6 +183,12 @@ export default [
 				component: () => import('../pages/ctt/xzqh/merge'),
 				meta:{ title: '行政区划合并',cttBar: true}
 			},
+			{
+				path: 'xzqh/split',
+				name: 'ctt-xzqh-split',
+				component: () => import('../pages/ctt/xzqh/split'),
+				meta:{ title: '行政区划拆分',cttBar: true}
+			},
             {
                 path: 'public/lpb',
                 name: 'ctt-lpb',
