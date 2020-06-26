@@ -60,9 +60,9 @@ export default {
 		//table headers配置
 		setHeadersConfigFn(){
 			this.headers = [
-				{ text: '路街巷', align: 'center', sortable: false, class:'bit-table-header', width:"40%", value: 'ljx' },
-				{ text: '小区', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'xqyh' },
-				{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header',width:"10%", value: 'jzwmc' },
+				{ text: '路街巷', align: 'center', sortable: false, class:'bit-table-header', width:"25%", value: 'ljx' },
+				{ text: '小区', align: 'center', sortable: false, class:'bit-table-header', width:"35%", value: 'xqyh' },
+				{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'jzwmc' },
 				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
 			]
 		},

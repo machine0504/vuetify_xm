@@ -16,7 +16,7 @@
 			
 			<!-- 已登人 -->
 			<div class="apply-div">
-				<div class="bit-title"><bit-title title="人--已登"></bit-title></div>
+				<div class="bit-title"><bit-title title="已登"></bit-title></div>
 				<div class="apply-content" v-for="(yd,index) in yideng" :key=index>
 					<v-card>
 						<v-card-text class="pa-2 pb-3">
@@ -36,9 +36,9 @@
 				</div>
 			</div>
 			
-			<!-- 将登权利 -->
+			<!-- 将登 -->
 			<div class="apply-div">
-				<div class="bit-title"><bit-title title="权利--将登"></bit-title></div>
+				<div class="bit-title"><bit-title title="业务信息"></bit-title></div>
 				<div class="apply-content">
 					<v-card>
 						<v-card-text class="pa-2 pb-3">
@@ -84,6 +84,41 @@
 				</div>
 			</div>
 			
+			<!-- 上传资料 拉取-->
+			<template v-if="zjlbLoadSt!='success'">
+				<div class="apply-div">
+					<div class="bit-title">
+						<bit-title title="上传资料"></bit-title>
+						<bit-tip tip="因资料数据需从证件库拉取,请耐心等待!"></bit-tip>
+					</div>
+					<!-- 骨架加载 -->
+					 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
+					 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+					 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
+					 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+				</div>
+			</template>
+			<!-- 上传资料 拉取-->
+			<template v-if="zjlbLoadSt=='success'">
+				<div class="apply-div" v-for="(up, index) in zjlbData" :key="index">
+					<div class="bit-title"><bit-title :title="up.wjmc"></bit-title></div>
+					<div class="apply-content">
+						<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
+					</div>
+				</div>
+			</template>
+			
+			<!-- 按钮 -->
+			<div class="apply-div">
+				<div class="btn-div">
+					<v-row justify="center">
+						<v-col cols="12" sm="8" md="4" lg="2">
+							<v-btn class="mt-3" x-large block color="primary">胜哥</v-btn>
+						</v-col>
+					</v-row>
+				</div>
+			</div>
+			
 		</v-form>
 		
 	</div>
@@ -97,6 +132,9 @@ export default {
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			isLoad:true,
+			zjlbLoadSt:'',
+			ywxh:'',
+			hdjdydm:'',
 			house:null,
 			yideng:[],
 			bussinfo:{sfxydk:'是'},
@@ -108,9 +146,12 @@ export default {
 				{ value: '中国建设银行红星所', text: '中国建设银行红星所' },
 				{ value: '中国建设银行铜陵分行开发区支行', text: '中国建设银行铜陵分行开发区支行' }
 			],
+			zjlbData:[]
 	    }
 	},
 	async mounted() {
+		this.ywxh = this.$route.query.ywxh;
+		this.hdjdydm = this.$route.query.hdjdydm;
 		await this.init();
 	},
 	methods:{
@@ -118,10 +159,11 @@ export default {
 		async init(){
 			await this.$loading.show();
 			await this.getApplyData();
+			this.getZjlbFn();
 		},
 		//获取房屋信息
 		async getApplyData(){
-			await this.$http.post('businesslpb/getHouseDetail',{b:1}).then(async res=>{
+			await this.$http.post('businesslpb/getHouseDetail',{hdjdydm:this.hdjdydm}).then(async res=>{
 				this.house = res.h[0];
 				this.yideng = res.gr;
 				await this.skfOptsFn();
@@ -139,6 +181,24 @@ export default {
 				};
 				this.skfOpts.push(lsObj);
 			});
+		},
+		//获取资料上传列表
+		getZjlbFn(){
+			this.$http.get(`/file/getUploadListByYwxh?ywxh=${this.ywxh}`,{bitload:false}).then(res=>{
+				if(res.length>1){
+					res.forEach(val=>{
+						if(val.shm=='卖方'){
+							this.zjlbData.push(val)
+						}
+					})
+				}else{
+					this.zjlbData = res;
+				}
+				console.log(this.zjlbData)
+				//循环拉取证件
+				//....
+				this.zjlbLoadSt = 'success';
+			})
 		}
 	}
 	
