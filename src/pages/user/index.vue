@@ -88,6 +88,7 @@
 <script>
 /*eslint-disable*/
 import formData from "./components/formdata";
+import { baseconf } from "../../common/baseurl";
 export default {
   data: () => ({
     items: [
@@ -110,7 +111,9 @@ export default {
     lxdh: ""
   }),
   created() {
-    console.log(this.$system());
+    if(baseconf.sysid !== "yth"){
+      this.items[0].to='/ctt'
+    }
     if (!this.$system()) {
       this.height = 250;
     } else {

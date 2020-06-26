@@ -58,7 +58,87 @@
         </v-container>
       </v-form>
       <!-- 未成年子女信息 -->
-      <div v-for="(item,i) in childata" :key="i">
+      <div v-if="childata.length>0">
+        <div v-for="(item,i) in childata" :key="i">
+          <v-card-actions>
+            <span style="margin-left:8px">{{cgrqch}}</span>
+            <v-spacer></v-spacer>
+            <v-btn dark color="green" fab x-small @click="addchild" v-if="childshow">
+              <v-icon size="24">mdi-plus</v-icon>
+            </v-btn>
+            <v-btn dark color="green" fab x-small @click="csure" v-if="ceditshow">
+              <v-icon size="24">mdi-check</v-icon>
+            </v-btn>
+            <v-btn dark color="red" fab x-small @click="cclose" v-if="ceditshow">
+              <v-icon size="24">mdi-close</v-icon>
+            </v-btn>
+            <v-btn dark color="pink" fab x-small @click="cdelete(i)" v-if="csaveshow">
+              <v-icon size="24">mdi-minus</v-icon>
+            </v-btn>
+          </v-card-actions>
+          <v-form v-if="!childshow" ref="cform" lazy-validation v-model="valid">
+            <v-container>
+              <v-row>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input
+                    label="姓名"
+                    :rules="formrules.namerules"
+                    :disabled="cdisable"
+                    v-model="item.grqch"
+                  ></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input
+                    label="身份证"
+                    :rules="formrules.cardrules"
+                    :disabled="cdisable"
+                    v-model="item.zjhm"
+                  ></bit-input>
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-form>
+        </div>
+        <v-card-actions>
+          <span style="margin-left:8px">{{cgrqch1}}</span>
+          <v-spacer></v-spacer>
+          <v-btn dark color="green" fab x-small @click="addchild1" v-if="childshow1">
+            <v-icon size="24">mdi-plus</v-icon>
+          </v-btn>
+          <v-btn dark color="green" fab x-small @click="csure1" v-if="ceditshow1">
+            <v-icon size="24">mdi-check</v-icon>
+          </v-btn>
+          <v-btn dark color="red" fab x-small @click="cclose1" v-if="ceditshow1">
+            <v-icon size="24">mdi-close</v-icon>
+          </v-btn>
+          <v-btn dark color="pink" fab x-small @click="cdelete1" v-if="csaveshow1">
+            <v-icon size="24">mdi-minus</v-icon>
+          </v-btn>
+        </v-card-actions>
+        <v-form v-if="!childshow1" ref="cform" lazy-validation v-model="valid">
+          <v-container>
+            <v-row>
+              <v-col cols="12" sm="12" md="6" lg="4">
+                <bit-input
+                  label="姓名"
+                  :rules="formrules.namerules"
+                  :disabled="cdisable1"
+                  v-model="cname1"
+                ></bit-input>
+              </v-col>
+              <v-col cols="12" sm="12" md="6" lg="4">
+                <bit-input
+                  label="身份证"
+                  :rules="formrules.cardrules"
+                  :disabled="cdisable1"
+                  v-model="czjhm1"
+                ></bit-input>
+              </v-col>
+            </v-row>
+          </v-container>
+        </v-form>
+      </div>
+      <div v-else>
         <v-card-actions>
           <span style="margin-left:8px">{{cgrqch}}</span>
           <v-spacer></v-spacer>
@@ -83,7 +163,7 @@
                   label="姓名"
                   :rules="formrules.namerules"
                   :disabled="cdisable"
-                  v-model="item.grqch"
+                  v-model="cname"
                 ></bit-input>
               </v-col>
               <v-col cols="12" sm="12" md="6" lg="4">
@@ -91,7 +171,7 @@
                   label="身份证"
                   :rules="formrules.cardrules"
                   :disabled="cdisable"
-                  v-model="item.zjhm"
+                  v-model="czjhm"
                 ></bit-input>
               </v-col>
             </v-row>
@@ -105,6 +185,8 @@
 export default {
   data() {
     return {
+      //state
+      state: false,
       valid: true,
       grqch: "王小天",
       zjlb: "身份证",
@@ -119,8 +201,8 @@ export default {
       wzjlb: "身份证",
       wlxdh: "",
       wzjhm: "",
+      wifedata:null,
       //添加未成年子女信息
-      childnum: 1,
       childshow: true,
       ceditshow: false,
       csaveshow: false,
@@ -130,6 +212,15 @@ export default {
       czjlb: "身份证",
       czjhm: "",
       cgrqch: "暂无未成年子女信息",
+      //
+      childshow1: true,
+      ceditshow1: false,
+      csaveshow1: false,
+      cdisable1: false,
+      cname1: "",
+      czjlb1: "身份证",
+      czjhm1: "",
+      cgrqch1: "暂无未成年子女信息",
       children: [],
       formrules: {
         namerules: [v => !!v || "姓名不能为空"],
@@ -166,7 +257,7 @@ export default {
           this.wzjhm = res.poxx.zjhm;
           this.wdisable = true;
           this.wgrqch = "配偶信息";
-          this.wgrqch = "暂无配偶信息";
+          this.wifedata=res.poxx
         } else {
           this.wifeshow = true;
           this.wsaveshow = false;
@@ -178,6 +269,10 @@ export default {
           this.cdisable = true;
           this.cgrqch = "未成年子女信息";
           this.childata = res.wcnzn;
+        } else {
+          this.childshow = true;
+          this.csaveshow = false;
+          this.cdisable = false;
         }
       });
     },
@@ -202,7 +297,7 @@ export default {
               lxdh: this.wlxdh,
               zjhm: this.wzjhm
             },
-            wcnzn: []
+            wcnzn: this.childata
           })
           .then(res => {
             console.log(res);
@@ -228,7 +323,6 @@ export default {
     addchild() {
       this.childshow = false;
       this.ceditshow = true;
-      //   this.childnum++
     },
     //保存未成年子女信息
     async csure() {
@@ -238,7 +332,7 @@ export default {
         this.csaveshow = true;
         this.cdisable = true;
         this.cgrqch = "未成年子女信息";
-        this.$http
+        await this.$http
           .post("/family/saveFamilyMembers", {
             poxx: {
               grqch: this.wname,
@@ -265,24 +359,65 @@ export default {
     },
     //删除未成年信息
     async cdelete(i) {
-        console.log(i)
+      console.log(i);
       let newarr = [];
       for (let k in this.childata) {
-        if (k !== i) {
-            console.log(567)
+        if (Number(k) !== i) {
+          console.log(567);
           newarr.push(this.childata[k]);
         }
       }
-      await this.$http.post("/family/saveFamilyMembers", {
-        poxx: {
-          grqch: this.wname,
-          zjlb: this.wzjlb,
-          lxdh: this.wlxdh,
-          zjhm: this.wzjhm
-        },
-        wcnzn: newarr}).then(res=>{
-            console.log(res)
+      await this.$http
+        .post("/family/saveFamilyMembers", {
+          poxx: {
+            grqch: this.wname,
+            zjlb: this.wzjlb,
+            lxdh: this.wlxdh,
+            zjhm: this.wzjhm
+          },
+          wcnzn: newarr
         })
+        .then(res => {
+          this.getMyfamily();
+        });
+    },
+    addchild1() {
+      this.childshow1 = false;
+      this.ceditshow1 = true;
+    },
+    async csure1() {
+      if (this.$refs.cform.validate()) {
+        this.childshow1 = false;
+        this.ceditshow1 = false;
+        this.csaveshow1 = true;
+        this.cdisable1 = true;
+        this.cgrqch1 = "未成年子女信息";
+        let newarr = [
+          {
+            grqch: this.cname1,
+            zjlb: this.czjlb1,
+            zjhm: this.czjhm1
+          }
+        ];
+        await this.$http
+          .post("/family/saveFamilyMembers", {
+            poxx: {
+              grqch: this.wname,
+              zjlb: this.wzjlb,
+              lxdh: this.wlxdh,
+              zjhm: this.wzjhm
+            },
+            wcnzn: (this.childata = this.childata.concat(newarr))
+          })
+          .then(res => {
+            console.log(res);
+            this.state = !this.state;
+          });
+      }
+    },
+    cclose1() {
+      this.childshow1 = true;
+      this.ceditshow1 = false;
     }
   }
 };
