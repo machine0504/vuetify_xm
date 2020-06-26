@@ -126,7 +126,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/test';
 export default {
     components:{upLoad},
 	data(){

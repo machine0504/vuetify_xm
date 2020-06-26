@@ -140,7 +140,7 @@ export default {
             //       that.imgdata.push(res);
             //       that.loading.uploadIsLoading = false;
             //     });
-            this.$emit('uploadfile',that.valueUrl.split(",")[1])
+            this.$emit('add',that.valueUrl.split(",")[1])
             };
           }
         }
@@ -188,7 +188,7 @@ export default {
     //       this.uploadList.push(res);
     //       this.loading.uploadIsLoading = false;
     //     });
-    this.$emit('uploadfile',dataURL.split(",")[1])
+    this.$emit('add',dataURL.split(",")[1])
     },
     dataURItoBlob(dataurl) {
       //dataurl是base64格式
@@ -205,7 +205,7 @@ export default {
     deleteImg(e, item) {
       //阻止冒泡
       e.stopPropagation();
-      this.$emit('uploadId',item)
+      this.$emit('del',item)
     //   this.$http.get(`/file/delete?id=${item}`).then(res => {
     //     console.log(res);
     //     let newarr = [];
