@@ -38,7 +38,11 @@
           </v-row>
           </v-touch>
         </v-container>
-        <v-container no-gutters style="height: 60vh; overflow-y: scroll;overflow-x: hidden;">
+      <transition
+      enter-active-class="animate__animated animate__fadeInRight"
+      leave-active-class="animate__animated animate__fadeOutLeft"
+    >
+        <v-container v-if="visible" no-gutters style="height: 60vh; overflow-y: scroll;overflow-x: hidden;">
             <v-row cols="12"  style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" :class="index1 == 0 ? 'topClass':''">
               <v-col cols="3" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;border-right: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
               <v-col cols="9" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;"  class="chaoChu" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)">
@@ -49,6 +53,24 @@
               </v-col>
             </v-row>
         </v-container>
+    </transition>
+
+      <transition
+      enter-active-class="animate__animated animate__fadeInRight"
+      leave-active-class="animate__animated animate__fadeOutLeft"
+    >
+        <v-container v-if="!visible" no-gutters style="height: 60vh; overflow-y: scroll;overflow-x: hidden;">
+            <v-row cols="12"  style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" :class="index1 == 0 ? 'topClass':''">
+              <v-col cols="3" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;border-right: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
+              <v-col cols="9" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;"  class="chaoChu" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)">
+                <div class="chaoChu_col" cols="3" style=""  v-for="(items2,index2) in items1.h" :key="index2">
+                  <!-- <v-card @click="chooseFangHao(danyuanIndex,index1,index2)" :class="items2.choose == true?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card> -->
+                  <v-card @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card>
+                </div>
+              </v-col>
+            </v-row>
+        </v-container>
+    </transition>
     </v-container>
   </v-container>
   
@@ -62,6 +84,7 @@ export default {
   },
   data() {
     return {
+      visible:true,
       danyuanIndex:0,
       chooseHdjdydm:'',
       listData:[
@@ -194,12 +217,19 @@ export default {
     reduce2(){
         console.log("reduce2")
     },
-    add(){
+     async add(){
       if( (this.danyuanIndex + 1) == this.listData.length){
         this.danyuanIndex = 0;
       }else{
         this.danyuanIndex++;
       }
+      this.visible = !this.visible;
+      // this.visible = false;
+      // await setTimeout(function(){
+      //   this.visible = true;
+      //   console.log("setTimeout")
+      // },100);
+      
     },
     reduce(){
       if( this.danyuanIndex == 0){
