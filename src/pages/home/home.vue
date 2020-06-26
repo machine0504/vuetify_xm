@@ -46,24 +46,13 @@
               :key="k"
               md="2"
             >
-              <v-card
-                width="40"
-                height="40"
-                :color="cardColors[k]"
-                style="margin-bottom:2px;"
-              >
+              <v-card width="40" height="40" :color="cardColors[k]" style="margin-bottom:2px;">
                 <v-icon
                   v-if="item.name == '云TT'"
                   @click="goCTT()"
                   color="#ffffff"
                   size="40"
                 >{{ iconNames[k] }}</v-icon>
-				<v-icon
-				  v-if="item.name == '商品房买卖(含抵押)'"
-				  @click="goFn('/houses',{ywxh:2031})"
-				  color="#ffffff"
-				  size="50"
-				>{{ iconNames[k] }}</v-icon>
                 <v-icon v-else color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
               </v-card>
               <span class="icon-text">{{ item.name }}</span>
@@ -82,7 +71,7 @@
               <span style="font-size:14px">更多</span>
             </v-col>
           </v-row>
-          <v-row justify="center" v-if="expanArray.length>0">
+          <!-- <v-row justify="center" v-if="expanArray.length>0">
             <v-expansion-panels focusable>
               <v-expansion-panel v-for="(item,i) in 1" :key="i">
                 <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
@@ -110,7 +99,7 @@
                 </v-expansion-panel-content>
               </v-expansion-panel>
             </v-expansion-panels>
-          </v-row>
+          </v-row>-->
 
           <YeWu class="mt-5" />
         </v-form>
@@ -142,9 +131,9 @@
           <v-row align="center">
             <v-subheader>我的业务类型</v-subheader>
             <!-- <v-btn dark  @click="updateShow = true;showOkBt = true;" small color="primary">编辑</v-btn>
-            <v-btn dark  @click="updateOk" v-if="showOkBt" small color="#009688">确定</v-btn> -->
+            <v-btn dark  @click="updateOk" v-if="showOkBt" small color="#009688">确定</v-btn>-->
           </v-row>
-      
+
           <v-list-item>
             <v-row>
               <template v-if="!updateShow">
@@ -213,7 +202,7 @@
               </template>
             </v-row>
           </v-list-item>
-        </v-list> -->
+        </v-list>-->
       </v-card>
     </v-dialog>
   </v-container>
@@ -270,7 +259,7 @@ export default {
       //扩展面板数据
       expanArray: [],
       //删除的图标
-      deleteArray:[],
+      deleteArray: [],
       overlay: false,
       roleArrray: [
         {
@@ -287,48 +276,62 @@ export default {
           name: "云TT",
           show: true
         },
-        {
-          //name: '期房买卖',
-          name: "我的列表",
-          show: true
-        },
-        {
-          //name: '期房买卖(含抵押)',
-          name: "我要买房",
-          show: true
-        },
-        {
-          name: "存量房买卖",
-          show: true
-        },
-        {
-          name: "存量房买卖(含抵押)",
-          show: true
-        },
-		{
-		  name: "商品房买卖(含抵押)",
-		  show: true
-		}
+        // {
+        //   name: "存量房买卖",
+        //   show: true
+        // },
+        // {
+        //   name: "存量房买卖(含抵押)",
+        //   show: true
+        // },
+        // {
+        //   name: "商品房买卖(含抵押)",
+        //   show: true
+        // }
       ],
       cardColors: [
         "#ecb620",
         "#20c3ec",
         "#4520ec",
+        "#4520ec",
+        "#d42aeb",
         "#d42aeb",
         "#eb2a9b",
+        "#eb2a9b",
+        "#eb2a9b",
+        "#eb2a9b",
+        "#eb2a34",
         "#eb2a34",
         "#f06e23",
-        "#36dd14"
+        "#f06e23",
+        "#36dd14",
+        "#36dd14",
+        "#26A69A",
+        "#26A69A",
+        "#26A69A",
+        "#26A69A",
       ],
       iconNames: [
         "mdi-castle",
         "mdi-bank",
         "mdi-factory",
+        "mdi-factory",
+        "mdi-office-building",
         "mdi-office-building",
         "mdi-store",
+        "mdi-store",
+        "mdi-store",
+        "mdi-store",
+        "mdi-warehouse",
         "mdi-warehouse",
         "mdi-water-well",
-        "mdi-wardrobe-outline"
+        "mdi-water-well",
+        "mdi-wardrobe-outline",
+        "mdi-wardrobe-outline",
+        "mdi-floppy",
+        "mdi-floppy",
+        "mdi-floppy",
+        "mdi-floppy",
       ],
       initeTypeArray: [],
       updateShow: false,
@@ -345,18 +348,95 @@ export default {
         this.$store.commit("userInfo/set", res);
         if (res.roles.length > 0) {
           for (let i in res.roles) {
+            //角色 开发企业
             if (res.roles[i].id === 25 || res.roles[i].id === 26) {
               let addroles = [
+                // {
+                //   name: "在建工程抵押",
+                //   show: true
+                // },
+                // {
+                //   name: "商品现房抵押",
+                //   show: true
+                // },
+                // {
+                //   name: "二手房纯抵押",
+                //   show: true
+                // }
+                {
+                  name: "变更",
+                  show: true
+                },
                 {
                   name: "在建工程抵押",
                   show: true
                 },
                 {
-                  name: "商品现房抵押",
+                  name: "在建工程抵押注销",
                   show: true
                 },
                 {
-                  name: "二手房纯抵押",
+                  name: "期房出租",
+                  show: true
+                },
+                {
+                  name: "期房撤租",
+                  show: true
+                },
+                {
+                  name: "现售许可新建",
+                  show: true
+                },
+                {
+                  name: "现售许可注销",
+                  show: true
+                },
+                {
+                  name: "首次登记",
+                  show: true
+                },
+                {
+                  name: "注销登记",
+                  show: true
+                },
+                {
+                  name: "卖现房",
+                  show: true
+                },
+                {
+                  name: "撤现房",
+                  show: true
+                },
+                {
+                  name: "现房抵押",
+                  show: true
+                },
+                {
+                  name: "现房抵押注销",
+                  show: true
+                },
+                {
+                  name: "现房出租",
+                  show: true
+                },
+                {
+                  name: "现房撤租",
+                  show: true
+                },
+                {
+                  name: "卖抵期房",
+                  show: true
+                },
+                {
+                  name: "撤卖抵期房",
+                  show: true
+                },
+                {
+                  name: "卖抵现房",
+                  show: true
+                },
+                {
+                  name: "撤卖抵现房",
                   show: true
                 }
               ];
@@ -575,15 +655,15 @@ export default {
           this.initeTypeArray.push(this.typeArray[i]);
           num++;
         }
-        if (document.body.clientWidth > 960) {
-          if (num == 11) {
-            break;
-          }
-        } else {
-          if (num == 7) {
-            break;
-          }
-        }
+        // if (document.body.clientWidth > 960) {
+        //   if (num == 11) {
+        //     break;
+        //   }
+        // } else {
+        //   if (num == 7) {
+        //     break;
+        //   }
+        // }
       }
     },
     closeDialog() {
@@ -619,8 +699,8 @@ export default {
     goCTT() {
       this.$router.push("ctt");
     },
-    goFn(path,data) {
-    	this.$bit.router.push(path,data)
+    goFn(path, data) {
+      this.$bit.router.push(path, data);
     }
   }
 };
@@ -635,10 +715,10 @@ export default {
 .aaaa {
   color: #36dd14;
 }
-.icon-text{
+.icon-text {
   overflow: hidden; /*自动隐藏文字*/
-  text-overflow: ellipsis;/*文字隐藏后添加省略号*/
-  white-space: nowrap;/*强制不换行*/
+  text-overflow: ellipsis; /*文字隐藏后添加省略号*/
+  white-space: nowrap; /*强制不换行*/
   width: 100%;
   display: inline-block;
   font-size: 14px;

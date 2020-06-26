@@ -12,10 +12,13 @@ const service = axios.create({
 service.interceptors.request.use(async config => {
 	config = Object.assign({bitload:true},config);
 	config.headers = { ...config.headers,...{'AITTUSERTOKEN': storage.getItem('isToken')?storage.getItem('isToken'):''}}
+	//console.log(998,config)
+	//是否使用loading
+	// console.log('使用load:',config['bitload'])
 	if(config['bitload']){
 		Vue.prototype.$loading.show();
 	}
-	console.log('请求报文：',JSON.stringify(config.data))
+	// console.log('请求报文：',JSON.stringify(config.data))
 	return config;
 },async error => {
 	//console.log(1)
