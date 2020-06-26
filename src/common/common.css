@@ -336,3 +336,26 @@
 	word-break: break-all;
 }
 
+/* 骨架加载 */
+.bit-skeleton-title.v-skeleton-loader{
+	border-radius: 2px;
+	margin: 5px 0;
+}
+.bit-skeleton-title.v-skeleton-loader .v-skeleton-loader__heading{
+	border-radius: 0;
+	width: 100%;
+	height: 34px;
+}
+.bit-skeleton-img.v-skeleton-loader{
+	border-radius: 2px;
+	margin: 5px 0;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+}
+.bit-skeleton-img.v-skeleton-loader .v-skeleton-loader__image{
+	border-radius: 0;
+	width: 100px;
+	height: 100px;
+	margin: 5px;
+}

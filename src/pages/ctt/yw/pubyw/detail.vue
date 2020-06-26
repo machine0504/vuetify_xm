@@ -132,7 +132,7 @@
 			</div>
 		</template>
         <template>
-            <div class="bit-title"><bit-title title="期房网签合同PDF"></bit-title></div>
+            <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
         <template>
@@ -159,7 +159,8 @@ export default {
 			jiangdeng: [],
 			bussinfo: {},
 			upLoadList: [],
-            allUrl:null
+            allUrl:null,
+			allUrlBazm:null
 		};
 	},
 	async mounted() {
@@ -169,7 +170,7 @@ export default {
 			}
 			//获取详细
 			getDetail(pData).then(resp => {
-				 console.log(resp)
+			    console.log(resp)
 				this.ywxh = resp.ywxh;
 				this.ywbh = resp.ywbh;
 				this.ywmc = resp.ywmc;
@@ -190,15 +191,22 @@ export default {
 			}).catch((err) => {
 				this.$message.error(err)
 			})
-            //
+			this.pdfname = this.$route.query.pdfname;
+            //存量房合同
             let ywbh = this.$route.query.ywbh;
             console.log("ywbh",ywbh)
 			let id = this.$route.query.mbid;
-            console.log("mbid",id)
+            console.log("id",id)
             let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
             let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
             console.log("pdfUrl",pdfUrl)
             this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+			//备案证明
+			let idBazm = 1012;
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${idBazm}&ywbh=${ywbh}`
+			console.log("pdfUrlBazm",pdfUrlBazm)
+			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 		}
 	},
 	methods: {

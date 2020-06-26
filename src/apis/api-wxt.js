@@ -12,7 +12,7 @@ const searchHouse = async (data) => http.post('/v1/business/searchHouse',data,{b
 const sellerSubmit = async (data) => http.post('/v1/business/save/step1',data,{bitload:false});
 
 //获取证件列表
-const getZjList = async (data) => http.get('/file/getYwZjLb/upload',{params:data},{bitload:false});
+const getZjList = async (data) => http.get('/file/getYwZjLb/upload',{params:data,bitload:false});
 
 //确认同意
 const ywConfirm = async (data) => http.post('/v1/business/rightHolder/confirm',data,{bitload:false});
@@ -30,10 +30,10 @@ const buyerSubmit = async (data) => http.post('/v1/business/save/step2',data,{bi
 const getMyHistory = async (data) => http.post('/v1/business/myHistory/page',data,{bitload:false});
 
 //撤销历史记录
-const revokeMyHistory = async (data) => http.get('/v1/business/cancel',{params:data},{bitload:false});
+const revokeMyHistory = async (data) => http.get('/v1/business/cancel',{params:data,bitload:false});
 
 //流程进度
-const getProcess = async (data) => http.get('/workflow/status/v2',{params:data},{bitload:false});
+const getProcess = async (data) => http.get('/workflow/status/v2',{params:data,bitload:false});
 
 //详情
 const getDetail = async (data) => http.post('/v1/business/query/step1',data,{bitload:false});

@@ -23,7 +23,7 @@
               </v-row>
               <v-row no-gutters style="position:absolute;right:0;bottom:0;">
                 <v-col>
-                  <v-btn outlined color="#ffffff" ripple center @click="goSellFn">点击卖房</v-btn>
+                  <v-btn outlined color="#ffffff" ripple center>点击卖房</v-btn>
                 </v-col>
               </v-row>
             </v-img>
@@ -51,7 +51,6 @@
                 height="40"
                 :color="cardColors[k]"
                 style="margin-bottom:2px;"
-                @click="itemClick(item)"
               >
                 <v-icon
                   v-if="item.name == '云TT'"
@@ -59,6 +58,12 @@
                   color="#ffffff"
                   size="40"
                 >{{ iconNames[k] }}</v-icon>
+				<v-icon
+				  v-if="item.name == '商品房买卖(含抵押)'"
+				  @click="goFn('/houses',{ywxh:2031})"
+				  color="#ffffff"
+				  size="50"
+				>{{ iconNames[k] }}</v-icon>
                 <v-icon v-else color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
               </v-card>
               <span class="icon-text">{{ item.name }}</span>
@@ -96,7 +101,6 @@
                         height="40"
                         :color="cardColors[k]"
                         style="margin-bottom:2px;"
-                        @click="itemClick(item)"
                       >
                         <v-icon color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
                       </v-card>
@@ -286,33 +290,25 @@ export default {
         {
           //name: '期房买卖',
           name: "我的列表",
-          show: true,
-          fn: () => {
-            this.$bit.router.push("/list");
-          }
+          show: true
         },
         {
           //name: '期房买卖(含抵押)',
           name: "我要买房",
-          show: true,
-          fn: () => {
-            this.$bit.router.push("/buyer");
-          }
+          show: true
         },
         {
           name: "存量房买卖",
-          show: true,
-          fn: () => {
-            this.$bit.router.push("/my-houses", { ywxh: 2011 });
-          }
+          show: true
         },
         {
           name: "存量房买卖(含抵押)",
-          show: true,
-          fn: () => {
-            this.$bit.router.push("/my-houses", { ywxh: 2031 });
-          }
-        }
+          show: true
+        },
+		{
+		  name: "商品房买卖(含抵押)",
+		  show: true
+		}
       ],
       cardColors: [
         "#ecb620",
@@ -623,27 +619,8 @@ export default {
     goCTT() {
       this.$router.push("ctt");
     },
-    itemClick(item) {
-      if (item.fn) {
-        item.fn();
-      }
-    },
-    goSellFn() {
-      this.$bit.router.push("my-houses");
-    },
-    //测试登录 /v1/user/register
-    async signFn(data, grqch) {
-      await this.$loading.show();
-      await this.$http
-        .post("/sys/login/login", data)
-        .then(async res => {
-          this.$bit.storage.setItem("isToken", res);
-          this.$message.success("切换成功,当前登录 " + grqch + "!");
-          await this.$loading.hide();
-        })
-        .catch(err => {
-          this.$message.error("切换用户失败,请重试!");
-        });
+    goFn(path,data) {
+    	this.$bit.router.push(path,data)
     }
   }
 };
