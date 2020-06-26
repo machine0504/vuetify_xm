@@ -6,7 +6,7 @@
 			<div class="apply-div">
 				<div class="bit-title"><bit-title title="房屋信息"></bit-title></div>
 				<div class="apply-content">
-					<v-card>
+					<v-card outlined>
 						<v-card-text>
 							<span style="font-size: 16px;word-break: break-all;">坐落: {{house.zl}}; 面积: {{house.jzmj}}㎡</span>
 						</v-card-text>
@@ -17,8 +17,8 @@
 			<!-- 已登人 -->
 			<div class="apply-div">
 				<div class="bit-title"><bit-title title="已登"></bit-title></div>
-				<div class="apply-content" v-for="(yd,index) in yideng" :key=index>
-					<v-card>
+				<div class="apply-content" v-for="(yd,index) in yideng" :key="index">
+					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -40,7 +40,7 @@
 			<div class="apply-div">
 				<div class="bit-title"><bit-title title="业务信息"></bit-title></div>
 				<div class="apply-content">
-					<v-card>
+					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<!-- 已登方 -->
@@ -103,7 +103,7 @@
 				<div class="apply-div" v-for="(up, index) in zjlbData" :key="index">
 					<div class="bit-title"><bit-title :title="up.wjmc"></bit-title></div>
 					<div class="apply-content">
-						<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
+						<up-load :imgdata="up.uploadList"></up-load>
 					</div>
 				</div>
 			</template>
@@ -113,7 +113,8 @@
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col cols="12" sm="8" md="4" lg="2">
-							<v-btn class="mt-3" x-large block color="primary">胜哥</v-btn>
+							<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="saveFn">已确认,分享二维码</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -125,8 +126,9 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import upLoad from '@/components/uploads/index';
 export default {
-    components:{},
+    components:{upLoad},
 	data(){
 	    return{
 			grInfo: this.$store.getters['userInfo/get'],
@@ -134,6 +136,7 @@ export default {
 			isLoad:true,
 			zjlbLoadSt:'',
 			ywxh:'',
+			ywbh:'',
 			hdjdydm:'',
 			house:null,
 			yideng:[],
@@ -187,6 +190,7 @@ export default {
 			this.$http.get(`/file/getUploadListByYwxh?ywxh=${this.ywxh}`,{bitload:false}).then(res=>{
 				if(res.length>1){
 					res.forEach(val=>{
+						val.uploadList = [];
 						if(val.shm=='卖方'){
 							this.zjlbData.push(val)
 						}
@@ -199,6 +203,57 @@ export default {
 				//....
 				this.zjlbLoadSt = 'success';
 			})
+		},
+		//保存上传业务
+		async saveFn(){
+			await document.activeElement.blur();
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				//组装数据
+				let postData = {};
+				//业务序号
+				postData['ywxh'] = this.ywxh;
+				//业务编号
+				if (this.ywbh) {
+					postData['ywbh'] = this.ywbh;
+				}
+				//房屋信息
+				postData['house'] = this.house;
+				//已登
+				postData['yideng'] = this.yideng;
+				//交易信息
+				postData['bussinfo'] = this.bussinfo;
+				console.log('提交的数据:',postData)
+				await this.$api.sellerSubmit(postData).then(async res => {
+					this.ywbh = res;
+					//确认同意
+					await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
+						//分享二维码
+						await this.shareFn();
+					}).catch(err=>{});
+				}).catch(err=>{});
+			}else{
+				await this.$bit.scrollToErr();
+			}
+		},
+		//确认同意
+		async confirmFn() {
+			// await this.$loading.show();
+			// await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
+			// 	await this.$loading.hide();
+			// 	await this.$message.success('分享成功!请等待其他权利人确认!');
+			// 	this.tipNeed = false;
+			// 	await this.$bit.router.back();
+			// });
+		},
+		//分享二维码
+		async shareFn(){
+			await this.$api.getQRCode({ ywbh: this.ywbh }).then(async res => {
+				await this.$loading.hide();
+				await this.$message.success('分享成功!');
+				await this.$bit.session.setItem('lscode',res.code);
+				//await this.$bit.router.back();
+			});
 		}
 	}
 	

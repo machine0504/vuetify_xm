@@ -1,6 +1,6 @@
 <template>
     <div class="bit-tip-com" :style="{textAlign:center?'center':'left'}">
-		<span>{{tip}}</span>
+		<span :style="{whiteSpace:nowrap?'nowrap':'initial'}">{{tip}}</span>
 	</div>
 </template>
 <script>
@@ -11,6 +11,10 @@ export default {
 			default: ''
 		},
 		center:{
+			type:Boolean,
+			default:false
+		},
+		nowrap:{
 			type:Boolean,
 			default:false
 		}

@@ -41,25 +41,31 @@ const storage = window.localStorage || localStorage;
 //路由拦截
 router.beforeEach((to, from, next) => {
     //ctt 路由处理
-    if(to.path.indexOf('/ctt') === 0){
-        console.log(to.path)
-        if('cttBar' in to.meta && !to.meta.cttBar){
-            store.commit('CTTBar/setBar',false)
-            store.commit('barShow',true)
-        }else{
-            store.commit('CTTBar/setBar',true)
-            store.commit('barShow',false)
-        }
-        store.commit('CTTBar/setTitle',to.meta.title)
-        document.title = '云TT'
-        next()
-        return
-    }
+ //    if(to.path.indexOf('/ctt') === 0){
+ //        console.log(to.path)
+ //        if('cttBar' in to.meta && !to.meta.cttBar){
+ //            store.commit('CTTBar/setBar',false)
+ //            store.commit('barShow',true)
+ //        }else{
+ //            store.commit('CTTBar/setBar',true)
+ //            store.commit('barShow',false)
+ //        }
+ //        store.commit('CTTBar/setTitle',to.meta.title)
+ //        document.title = '云TT'
+ //        next()
+ //        return
+ //    }
 	
-	if(to.path=='/index'){
-		store.commit('appBar/set',{logoType:1})
+	if(to.path=='/index'||to.path=='/ctt'){
+		store.commit('appBar/set',{
+			logoType:1,
+			title:to.path=='/ctt'?'云TT':'一体化平台'
+		})
 	}else{
-		store.commit('appBar/set',{logoType:2})
+		store.commit('appBar/set',{
+			logoType:2,
+			title:to.meta.title
+		})
 	}
 	
   if (to.meta.auth) {
