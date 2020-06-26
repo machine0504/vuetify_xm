@@ -175,7 +175,8 @@
 			
 			this.obj=this.$store.state.CTTYw.zy.target
 			zy_querybycjr("zh1").then(resp => {
-				this.zh1 = resp;
+				this.zh1 = resp.rows;
+				console.log(resp)
 				for(let i in this.zh1){
 					if (this.obj.zxh == this.zh1[i].zxh){
 						this.qxf = this.zh1[i].qxf==1?'期房':'现房'

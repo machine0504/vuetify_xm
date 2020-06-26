@@ -23,6 +23,9 @@
 						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
 							拆分
 						</v-btn>
+						<v-btn class="ml-2" color="blue darken-3" dark small rounded @click="goGr(item)">
+							个人
+						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
 						{{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
@@ -40,7 +43,7 @@
 <script>
 	import {
 		zy_querybycjr,
-		zy_querybypage
+		dw_goGrList
 	} from '../../../../apis/ctt-dwgr.js'
 
 	export default {
@@ -146,6 +149,13 @@
 			goChaifen(obj) {
 				console.log("goChaifen", obj);
 				this.$router.push("/ctt/sqdw/split?dwxh=" + obj.dwxh + "&ywxh=" + this.ywxh)
+			},
+			/**
+			 * 个人
+			 */
+			goGr(obj) {
+				console.log("goGr", obj);
+				dw_goGrList(this, this.ywxh, obj)
 			},
 			/**
 			 * 合并
