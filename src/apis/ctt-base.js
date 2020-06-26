@@ -104,7 +104,7 @@ export const ctt_computed_dwlb = (ywxh) => {
 			if(!(item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0)){
 				newItems.push(item)
 			}
-		} else if (ywxh && ywxh == "2110") {
+		} else if (ywxh && ywxh == "1130") {
 			if(item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0){
 				newItems.push(item);
 			}

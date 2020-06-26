@@ -70,6 +70,10 @@ Vue.use(BitTip)
 import VueTouch from 'vue-touch'
 Vue.use(VueTouch, {name: 'v-touch'})
 
+//animate动画
+import animate from 'animate.css'
+Vue.use(animate)
+
 new Vue({
   vuetify,
   store,

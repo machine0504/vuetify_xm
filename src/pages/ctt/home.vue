@@ -1,15 +1,15 @@
 <template>
-	<v-container class="pa-0">
+	<v-container class="pa-0 mt-3">
 		<v-row cols="12" class="pa-6 headerImg">
 			<v-col><h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3></v-col>
 		</v-row>
 		<v-row>
 			<v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
-				<router-link :to="item.path">
 					<v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
-						<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+						<router-link :to="item.path">
+							<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+						</router-link>
 					</v-card>
-				</router-link>
 				<span>{{item.name}}</span>
 			</v-col>
 		</v-row>
