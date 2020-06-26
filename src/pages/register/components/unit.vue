@@ -1,10 +1,10 @@
 <template>
   <v-container id="content">
-    <v-row justify="center">
+    <!-- <v-row justify="center">
       <v-btn class="mx-2" fab dark large color="#64B5F6" min-width="100" min-height="100" depressed>
         <v-icon dark x-large>mdi-camera-outline</v-icon>
       </v-btn>
-    </v-row>
+    </v-row> -->
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col cols="12" sm="6">
@@ -84,25 +84,6 @@
             v-model="dlmm"
           ></v-text-field>
         </v-col>
-        <!-- <v-col cols="12" sm="6">
-          <v-autocomplete
-            v-model="model"
-            :items="items"
-            :loading="isLoading"
-            :search-input.sync="search"
-            color="white"
-            hide-no-data
-            hide-selected
-            item-text="Description"
-            item-value="API"
-            placeholder="请输入单位名称,无则忽略"
-            prepend-icon="mdi-domain"
-            dark
-            dense
-            flat
-            cache-items
-          ></v-autocomplete>
-        </v-col>-->
       </v-row>
 
       <v-row justify="center" align="center">

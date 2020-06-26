@@ -89,7 +89,7 @@
                       justify="center"
                       v-for="(item, k) in expanArray"
                       :key="k"
-                      lg="2"
+                      md="2"
                     >
                       <v-card
                         width="40"
