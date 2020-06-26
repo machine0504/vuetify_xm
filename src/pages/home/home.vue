@@ -21,10 +21,9 @@
                 >一体化平台已与多家政府机构及银行部门达成合作协议，只为让您在卖房的过程更加省心，省力</v-col>
                 <v-spacer></v-spacer>
               </v-row>
-
               <v-row no-gutters style="position:absolute;right:0;bottom:0;">
                 <v-col>
-                  <v-btn outlined color="#ffffff" ripple center>点击卖房</v-btn>
+                  <v-btn outlined color="#ffffff" ripple center @click="goSellFn">点击卖房</v-btn>
                 </v-col>
               </v-row>
             </v-img>
@@ -45,82 +44,103 @@
               justify="center"
               v-for="(item, k) in initeTypeArray"
               :key="k"
-              lg="2"
+              md="2"
             >
               <v-card
-                width="50"
-                height="50"
+                width="40"
+                height="40"
                 :color="cardColors[k]"
                 style="margin-bottom:2px;"
+                @click="itemClick(item)"
               >
                 <v-icon
                   v-if="item.name == '云TT'"
                   @click="goCTT()"
                   color="#ffffff"
-                  size="50"
+                  size="40"
                 >{{ iconNames[k] }}</v-icon>
-				<v-icon
-				  v-if="item.name == '商品房买卖(含抵押)'"
-				  @click="goFn('/houses',{ywxh:2031})"
-				  color="#ffffff"
-				  size="50"
-				>{{ iconNames[k] }}</v-icon>
-                <v-icon v-else color="#ffffff" size="50">{{ iconNames[k] }}</v-icon>
+                <v-icon v-else color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
               </v-card>
-              <span>{{ item.name }}</span>
+              <span class="icon-text">{{ item.name }}</span>
             </v-col>
 
-            <v-col cols="3" align="center" justify="center" lg="2">
+            <v-col cols="3" align="center" justify="center" md="2">
               <v-card
-                width="50"
-                height="50"
-                color="#8623d6"
+                width="40"
+                height="40"
+                color="#9E9E9E"
                 style="margin-bottom:2px;"
                 @click="openDialog"
               >
-                <v-icon color="#ffffff" size="50">mdi-view-grid-plus</v-icon>
+                <v-icon color="#ffffff" size="40">mdi-view-grid-plus</v-icon>
               </v-card>
-              <span>更多</span>
+              <span style="font-size:14px">更多</span>
             </v-col>
           </v-row>
+          <v-row justify="center" v-if="expanArray.length>0">
+            <v-expansion-panels focusable>
+              <v-expansion-panel v-for="(item,i) in 1" :key="i">
+                <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
+                <v-expansion-panel-content class="expan">
+                  <v-row>
+                    <v-col
+                      cols="3"
+                      align="center"
+                      justify="center"
+                      v-for="(item, k) in expanArray"
+                      :key="k"
+                      md="2"
+                    >
+                      <v-card
+                        width="40"
+                        height="40"
+                        :color="cardColors[k]"
+                        style="margin-bottom:2px;"
+                        @click="itemClick(item)"
+                      >
+                        <v-icon color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
+                      </v-card>
+                      <span class="icon-text">{{ item.name }}</span>
+                    </v-col>
+                  </v-row>
+                </v-expansion-panel-content>
+              </v-expansion-panel>
+            </v-expansion-panels>
+          </v-row>
+
           <YeWu class="mt-5" />
         </v-form>
       </v-col>
     </v-row>
-
     <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
           <v-btn icon dark @click="closeDialog">
-            <v-icon>mdi-close</v-icon>
+            <v-icon large>mdi-chevron-left</v-icon>
           </v-btn>
-          <v-toolbar-title>更多</v-toolbar-title>
           <v-spacer></v-spacer>
-          <v-toolbar-items>
-            <v-btn
-              dark
-              text
-              @click="updateShow = true;showOkBt = true;"
-            >编辑</v-btn>
-            <v-btn dark text @click="updateOk" v-if="showOkBt">确定</v-btn>
-          </v-toolbar-items>
         </v-toolbar>
         <v-list three-line subheader>
-          <v-row justify="start">
-            <v-col cols="4" md="2">
-              <v-checkbox v-model="right1" class="mx-2" label="抵押权" dense @click="selectData1"></v-checkbox>
+          <v-row justify="start" class="wrap">
+            <v-col cols="3" xs="3">
+              <v-checkbox v-model="right1" class="mx-2" label="抵押权" @change="selectData1" dense></v-checkbox>
             </v-col>
-            <v-col cols="4" md="2">
-              <v-checkbox v-model="right2" class="mx-2" label="用益权" dense></v-checkbox>
+            <v-col cols="3" xs="3">
+              <v-checkbox v-model="right2" class="mx-2" label="用益权" @change="selectData2" dense></v-checkbox>
             </v-col>
-            <v-col cols="4" md="2">
-              <v-checkbox v-model="right3" class="mx-2" label="限制权" dense></v-checkbox>
+            <v-col cols="3" xs="3">
+              <v-checkbox v-model="right3" class="mx-2" label="限制权" @change="selectData3" dense></v-checkbox>
             </v-col>
-            <v-col cols="4" md="2">
-              <v-checkbox v-model="right4" class="mx-2" label="所有权" dense></v-checkbox>
+            <v-col cols="3" xs="3">
+              <v-checkbox v-model="right4" class="mx-2" label="所有权" @change="selectData4" dense></v-checkbox>
             </v-col>
           </v-row>
-          <v-subheader>我的业务类型</v-subheader>
+          <v-row align="center">
+            <v-subheader>我的业务类型</v-subheader>
+            <!-- <v-btn dark  @click="updateShow = true;showOkBt = true;" small color="primary">编辑</v-btn>
+            <v-btn dark  @click="updateOk" v-if="showOkBt" small color="#009688">确定</v-btn> -->
+          </v-row>
+      
           <v-list-item>
             <v-row>
               <template v-if="!updateShow">
@@ -146,7 +166,7 @@
                     color="orange"
                     label
                     outlined
-                    @click:close="item.show = !item.show"
+                    @click:close="deleteIcon(k)"
                   >{{ item.name }}</v-chip>
                 </template>
               </template>
@@ -156,15 +176,15 @@
 
         <v-divider></v-divider>
 
-        <v-list three-line subheader>
+        <!-- <v-list three-line subheader>
           <v-subheader>其它业务类型</v-subheader>
           <v-list-item>
             <v-row>
               <template v-if="!updateShow">
-                <template v-for="(item, k) in typeArray">
+                <template v-for="(item, k) in deleteArray">
                   <v-chip
                     :key="k"
-                    v-if="!item.show"
+                    v-if="item.show"
                     style="margin:4px;"
                     color="primary"
                     label
@@ -172,58 +192,81 @@
                   >{{ item.name }}</v-chip>
                 </template>
               </template>
-
               <template v-if="updateShow">
-                <template v-for="(item, k) in typeArray">
+                <template v-for="(item, k) in deleteArray">
                   <v-chip
                     :key="k"
-                    v-if="!item.show"
+                    v-if="item.show"
                     close
                     close-icon="mdi-check-circle"
                     style="margin:4px;"
                     color="primary"
                     label
                     outlined
-                    @click:close="item.show = !item.show"
+                    @click:close="addIcon(k)"
                   >{{ item.name }}</v-chip>
                 </template>
               </template>
             </v-row>
           </v-list-item>
-        </v-list>
-
-        <v-snackbar v-model="snackbar" top :timeout="3000" color="cyan darken-2">
-          我的业务类型只能是8个~
-          <v-btn color="white" text @click="snackbar = false">确定</v-btn>
-        </v-snackbar>
+        </v-list> -->
       </v-card>
     </v-dialog>
   </v-container>
 </template>
 <script>
 import YeWu from "./yewu";
+import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
 export default {
   components: {
     YeWu
   },
   data() {
     return {
-	  right1: false,
-	  items1:[
-		  {name:'抵押权1',show:true},{name:'抵押权2',show:true},{name:'抵押权3',show:true}
-	  ],
-	  items2:[
-		  {name:'用益权1',show:true},{name:'用益权2',show:true},{name:'用益权3',show:true}
-	  ],
-	  items3:[
-		  {name:'限制权1',show:true},{name:'限制权2',show:true},{name:'限制权3',show:true}
-	  ],
-	  items4:[
-		  {name:'所有权1',show:true},{name:'所有权2',show:true},{name:'所有权3',show:true}
-	  ],
-      right2: false,
-      right3: false,
-      right4: false,
+      items1: [
+        { name: "抵押权1", show: true },
+        { name: "抵押权2", show: true },
+        { name: "抵押权3", show: true }
+      ],
+      items2: [
+        { name: "用益权1", show: true },
+        { name: "用益权2", show: true },
+        { name: "用益权3", show: true }
+      ],
+      items3: [
+        { name: "限制权1", show: true },
+        { name: "限制权2", show: true },
+        { name: "限制权3", show: true }
+      ],
+      items4: [
+        { name: "所有权1", show: true },
+        { name: "所有权2", show: true },
+        { name: "所有权3", show: true }
+      ],
+      right1:
+        localStorage["menu"] !== undefined
+          ? Boolean(JSON.parse(localStorage["menu"]).right1)
+          : true,
+      right2:
+        localStorage["menu"] !== undefined
+          ? Boolean(JSON.parse(localStorage["menu"]).right2)
+          : true,
+      right3:
+        localStorage["menu"] !== undefined
+          ? Boolean(JSON.parse(localStorage["menu"]).right3)
+          : true,
+      right4:
+        localStorage["menu"] !== undefined
+          ? Boolean(JSON.parse(localStorage["menu"]).right4)
+          : true,
+      //用户ID
+      dlzh: "",
+      //是否展开面板
+      expanShow: true,
+      //扩展面板数据
+      expanArray: [],
+      //删除的图标
+      deleteArray:[],
       overlay: false,
       roleArrray: [
         {
@@ -243,25 +286,33 @@ export default {
         {
           //name: '期房买卖',
           name: "我的列表",
-          show: true
+          show: true,
+          fn: () => {
+            this.$bit.router.push("/list");
+          }
         },
         {
           //name: '期房买卖(含抵押)',
           name: "我要买房",
-          show: true
+          show: true,
+          fn: () => {
+            this.$bit.router.push("/buyer");
+          }
         },
         {
           name: "存量房买卖",
-          show: true
+          show: true,
+          fn: () => {
+            this.$bit.router.push("/my-houses", { ywxh: 2011 });
+          }
         },
         {
           name: "存量房买卖(含抵押)",
-          show: true
-        },
-		{
-		  name: "商品房买卖(含抵押)",
-		  show: true
-		}
+          show: true,
+          fn: () => {
+            this.$bit.router.push("/my-houses", { ywxh: 2031 });
+          }
+        }
       ],
       cardColors: [
         "#ecb620",
@@ -283,21 +334,19 @@ export default {
         "mdi-water-well",
         "mdi-wardrobe-outline"
       ],
-      typeArrayCopy: [],
       initeTypeArray: [],
       updateShow: false,
       dialog: false,
-      snackbar: false,
       showOkBt: false
     };
   },
   created() {
+    //console.log(Boolean(JSON.parse(localStorage['menu']).right1))
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
         //存到vuex
         this.$store.commit("userInfo/set", res);
-        console.log(999, this.$store.getters["userInfo/get"]);
         if (res.roles.length > 0) {
           for (let i in res.roles) {
             if (res.roles[i].id === 25 || res.roles[i].id === 26) {
@@ -322,6 +371,38 @@ export default {
         } else {
           this.inite();
         }
+        this.dlzh = res.userinfo.dlzh;
+        if (this.dlzh !== localStorage["dlzh"]) {
+          this.right1 = true;
+          this.right2 = true;
+          this.right3 = true;
+          this.right4 = true;
+          let menu = {
+            right1: this.right1,
+            right2: this.right2,
+            right3: this.right3,
+            right4: this.right4
+          };
+          localStorage["dlzh"] = this.dlzh;
+          localStorage["menu"] = JSON.stringify(menu);
+          this.selectData1();
+          this.selectData2();
+          this.selectData3();
+          this.selectData4();
+        } else {
+          let menu = {
+            right1: this.right1,
+            right2: this.right2,
+            right3: this.right3,
+            right4: this.right4
+          };
+          localStorage["dlzh"] = this.dlzh;
+          localStorage["menu"] = JSON.stringify(menu);
+          this.selectData1();
+          this.selectData2();
+          this.selectData3();
+          this.selectData4();
+        }
       });
     }
   },
@@ -341,21 +422,156 @@ export default {
     }
   },
   methods: {
-	  selectData1(){
-		  console.log(this.right1)
-		  if(this.right1){
-			  this.typeArray=this.typeArray.concat(this.items1)
-			  this.inite()
-		  }
-		  else{
-			this.typeArray=this.typeArray.filter(item=>{
-				let list=this.items1.map(v=>v.name)
-				return !list.includes(item.name)
-			})
-			this.inite()
-		  }
-	  },
+    selectData1() {
+      if (this.right1) {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.concat(this.items1);
+        this.inite();
+      } else {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.filter(item => {
+          let list = this.items1.map(v => v.name);
+          return !list.includes(item.name);
+        });
+        if (this.expanArray.length > 0) {
+          this.expanArray = this.expanArray.filter(item => {
+            let list = this.items1.map(v => v.name);
+            return !list.includes(item.name);
+          });
+        }
+        this.inite();
+      }
+    },
+    selectData2() {
+      if (this.right2) {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.concat(this.items2);
+        this.inite();
+      } else {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.filter(item => {
+          let list = this.items2.map(v => v.name);
+          return !list.includes(item.name);
+        });
+        if (this.expanArray.length > 0) {
+          this.expanArray = this.expanArray.filter(item => {
+            let list = this.items2.map(v => v.name);
+            return !list.includes(item.name);
+          });
+        }
+        this.inite();
+      }
+    },
+    selectData3() {
+      if (this.right3) {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.concat(this.items3);
+        this.inite();
+      } else {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.filter(item => {
+          let list = this.items3.map(v => v.name);
+          return !list.includes(item.name);
+        });
+        if (this.expanArray.length > 0) {
+          this.expanArray = this.expanArray.filter(item => {
+            let list = this.items3.map(v => v.name);
+            return !list.includes(item.name);
+          });
+        }
+        this.inite();
+      }
+    },
+    selectData4() {
+      //console.log('ss')
+      if (this.right4) {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.concat(this.items4);
+        this.inite();
+      } else {
+        let menu = {
+          right1: this.right1,
+          right2: this.right2,
+          right3: this.right3,
+          right4: this.right4
+        };
+        localStorage["menu"] = JSON.stringify(menu);
+        this.typeArray = this.typeArray.filter(item => {
+          let list = this.items4.map(v => v.name);
+          return !list.includes(item.name);
+        });
+        if (this.expanArray.length > 0) {
+          this.expanArray = this.expanArray.filter(item => {
+            let list = this.items4.map(v => v.name);
+            return !list.includes(item.name);
+          });
+        }
+        this.inite();
+      }
+    },
     inite() {
+      if (document.body.clientWidth > 960) {
+        if (this.typeArray.length > 11) {
+          this.expanArray = [];
+        }
+      } else {
+        if (this.typeArray.length > 7) {
+          this.expanArray = [];
+        }
+      }
+      for (let i in this.typeArray) {
+        if (document.body.clientWidth > 960) {
+          if (i > 10) {
+            this.expanArray.push(this.typeArray[i]);
+          }
+        } else {
+          if (i > 6) {
+            this.expanArray.push(this.typeArray[i]);
+          }
+        }
+      }
       this.initeTypeArray = [];
       let num = 0;
       for (let i = 0; this.typeArray.length > i; i++) {
@@ -363,51 +579,76 @@ export default {
           this.initeTypeArray.push(this.typeArray[i]);
           num++;
         }
-        if (num == 7) {
-          break;
+        if (document.body.clientWidth > 960) {
+          if (num == 11) {
+            break;
+          }
+        } else {
+          if (num == 7) {
+            break;
+          }
         }
       }
     },
     closeDialog() {
-      this.typeArray = [];
-
-      this.typeArray = JSON.parse(JSON.stringify(this.typeArrayCopy));
-      this.inite();
       this.dialog = false;
     },
     openDialog() {
-      this.typeArrayCopy = JSON.parse(JSON.stringify(this.typeArray));
       this.dialog = true;
     },
     updateOk() {
-      let num = 0;
-      for (let i = 0; this.typeArray.length > i; i++) {
-        if (this.typeArray[i].show == true) {
-          num++;
-        }
-        if (num > 8) {
-          this.snackbar = true;
-          return;
-        }
-      }
-      if (num < 8) {
-        this.snackbar = true;
-        return;
-      }
-      this.typeArrayCopy = JSON.parse(JSON.stringify(this.typeArray));
       this.updateShow = false;
       this.showOkBt = false;
     },
+    //删除图标
+    // deleteIcon(k){
+    //   this.deleteArray.push(this.typeArray[k])
+    //   this.typeArray=this.typeArray.filter(item=>{
+    //     if(this.typeArray[k].name!==item.name){
+    //       return true
+    //     }
+    //   })
+    //   this.inite()
+    // },
+    //添加图标
+    // addIcon(k){
+    //   this.typeArray.push(this.deleteArray[k])
+    //   this.deleteArray=this.deleteArray.filter(item=>{
+    //     if(this.deleteArray[k].name!==item.name){
+    //       return true
+    //     }
+    //   })
+    //   this.inite()
+    // },
     goCTT() {
       this.$router.push("ctt");
     },
-    goFn(path,data) {
-		this.$bit.router.push(path,data)
+    itemClick(item) {
+      if (item.fn) {
+        item.fn();
+      }
+    },
+    goSellFn() {
+      this.$bit.router.push("my-houses");
+    },
+    //测试登录 /v1/user/register
+    async signFn(data, grqch) {
+      await this.$loading.show();
+      await this.$http
+        .post("/sys/login/login", data)
+        .then(async res => {
+          this.$bit.storage.setItem("isToken", res);
+          this.$message.success("切换成功,当前登录 " + grqch + "!");
+          await this.$loading.hide();
+        })
+        .catch(err => {
+          this.$message.error("切换用户失败,请重试!");
+        });
     }
   }
 };
 </script>
-<style scoped>
+<style lang="scss">
 .headerImg {
   background-image: url(../../assets/home_header_bg.jpg);
   background-repeat: no-repeat; /*   背景略平铺1_1 */
@@ -416,6 +657,25 @@ export default {
 }
 .aaaa {
   color: #36dd14;
+}
+.icon-text{
+  overflow: hidden; /*自动隐藏文字*/
+  text-overflow: ellipsis;/*文字隐藏后添加省略号*/
+  white-space: nowrap;/*强制不换行*/
+  width: 100%;
+  display: inline-block;
+  font-size: 14px;
+}
+.expan {
+  .v-expansion-panel-content__wrap {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+.wrap {
+  .col {
+    padding: 0;
+  }
 }
 </style>
 
