@@ -1,52 +1,50 @@
 <template>
-  <v-container>
-    <v-form>
-      <v-row align="center">
-        <v-col v-for="(item1,index1) in imgdata" :key="index1" cols="4" lg="2" xl="1">
-          <v-img
-            :src="$bit.returnImgUrl(item1)"
-            v-if="item1.zjlj"
-            width="100"
-            height="100"
-            @click="previewImg(index1)"
-            class="content"
-            @error="imgError(item1)"
-          >
-            <v-row justify="center" v-if="display">
-              <v-col>
-                <v-img
-                  src="../../assets/deleteerr.png"
-                  width="25"
-                  height="25"
-                  @click="deleteImg($event,item1.wjxh)"
-                ></v-img>
-              </v-col>
-            </v-row>
-          </v-img>
-        </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="display">
-          <div class="upload">
-            <img src="../../assets/add.png" alt />
-            <v-file-input
-              class="upload-file"
-              v-model="fileInfo"
-              required
-              full-width
-              height="80"
-              :rules="[v => !!v || '文件必选']"
-              show-size
-              accept=".jpg, .png, .jpeg"
-              @change="uploadFile()"
-              :disabled="loading.uploadIsLoading"
-              :loading="loading.uploadIsLoading"
-              label="点击选择文件，文件格后缀为：.jpg、.png .jpeg"
-            ></v-file-input>
-          </div>
-        </v-col>
-      </v-row>
-      <canvas id="myCanvas" v-show="show"></canvas>
-    </v-form>
-  </v-container>
+  <v-form>
+    <v-row align="center">
+      <v-col v-for="(item1,index1) in imgdata" :key="index1" cols="4" lg="2" xl="1">
+        <v-img
+          :src="item1.id?$bit.returnImgUrl(item1):item1.zjlj"
+          v-if="item1.zjlj"
+          width="100"
+          height="100"
+          @click="previewImg(index1)"
+          class="content"
+          @error="imgError(item1)"
+        >
+          <v-row justify="center" v-if="display">
+            <v-col>
+              <v-img
+                src="../../assets/deleteerr.png"
+                width="25"
+                height="25"
+                @click="deleteImg($event,item1,index1)"
+              ></v-img>
+            </v-col>
+          </v-row>
+        </v-img>
+      </v-col>
+      <v-col cols="4" lg="2" xl="1" v-if="display">
+        <div class="upload">
+          <img src="../../assets/add.png" alt />
+          <v-file-input
+            class="upload-file"
+            v-model="fileInfo"
+            required
+            full-width
+            height="80"
+            :rules="[v => !!v || '文件必选']"
+            show-size
+            accept=".jpg, .png, .jpeg"
+            @change="uploadFile()"
+            :disabled="loading.uploadIsLoading"
+            :loading="loading.uploadIsLoading"
+            label="点击选择文件，文件格后缀为：.jpg、.png .jpeg"
+          ></v-file-input>
+        </div>
+      </v-col>
+    </v-row>
+    <canvas id="myCanvas" v-show="show"></canvas>
+  </v-form>
 </template>
 <script>
 /*eslint-disable*/
@@ -202,10 +200,10 @@ export default {
       }
       return new Blob([u8arr], { type: mime });
     },
-    deleteImg(e, item) {
+    deleteImg(e, item,index) {
       //阻止冒泡
       e.stopPropagation();
-      this.$emit('del',item)
+      this.$emit('del',item,index)
     //   this.$http.get(`/file/delete?id=${item}`).then(res => {
     //     console.log(res);
     //     let newarr = [];
@@ -222,7 +220,8 @@ export default {
       let newarray = [];
       for (let i in this.imgdata) {
         //newarray.push(this.imgdata[i].zjlj);
-        newarray.push(this.$bit.returnImgUrl(this.imgdata[i]));
+		
+        newarray.push(this.imgdata[i].id?$bit.returnImgUrl(this.imgdata[i]):this.imgdata[i].zjlj);
       }
       //console.log(newarray)
       this.$imagePreview({

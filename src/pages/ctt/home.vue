@@ -5,11 +5,11 @@
 		</v-row>
 		<v-row>
 			<v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
-				<router-link :to="item.path">
 					<v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
-						<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+						<router-link :to="item.path">
+							<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+						</router-link>
 					</v-card>
-				</router-link>
 				<span>{{item.name}}</span>
 			</v-col>
 		</v-row>
