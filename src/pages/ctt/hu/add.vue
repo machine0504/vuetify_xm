@@ -200,7 +200,7 @@
 	
 	import {
 		zy_add,
-		zy_querybycjr,
+		zy_querybycjrzh,
 		quickCreateHu,
 	} from '../../../apis/ctt-hu.js'
 
@@ -240,7 +240,7 @@
 		created() {
 			
 				   
-			zy_querybycjr("zh1").then(resp => {
+			zy_querybycjrzh("zh1").then(resp => {
 				this.zh1 = resp;
 			}).catch((err) => {
 				this.$message.error(err);
