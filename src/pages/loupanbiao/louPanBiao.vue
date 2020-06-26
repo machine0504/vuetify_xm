@@ -2,7 +2,7 @@
   <v-container>
     <v-container style="text-align: center;">
         <v-container no-gutters>
-          <v-row   align="center" justify="center"  cols="12" style="background-color: #e0e3e6;border: solid 1px #d1d4d6;">北京市天安去步行街大小区
+          <!-- <v-row   align="center" justify="center"  cols="12" style="background-color: #e0e3e6;border: solid 1px #d1d4d6;">北京市天安去步行街大小区
           <v-select
             style="max-width:30px;"
             :items="items"
@@ -18,23 +18,32 @@
             v-model="bb"
             append-icon=""
           ></v-select>
-          单元</v-row>
+          单元</v-row> -->
+          <v-row  class="pa-2" align="center" justify="center"  cols="12" style="background-color: #e0e3e6;border: solid 1px #d1d4d6;">
+            {{ZXH}}幢
+          </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
-          <v-row cols="12" style="margin-bottom:-15px;">
-              <v-col cols="2" style="border: solid 1px #d1d4d6;">楼层</v-col>
+          <v-row cols="12" style="margin-bottom:-15px;border: solid 1px #d1d4d6;">
+              <v-col cols="3" style="border: solid 1px #d1d4d6;">楼层</v-col>
               <!-- 左右滑動事件 -->
-              
-                <v-col  cols="10" style="border: solid 1px #d1d4d6;">{{danyuanIndex + 1}}单元</v-col>
-              
+                <v-col cols="2" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;">
+                  <!-- <small>1/3</small> -->
+                  <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon>
+                </v-col>
+                <v-col cols="5" style="border-bottom: solid 1px #d1d4d6;">{{danyuanIndex + 1}}单元</v-col>
+                <v-col cols="2" style="border-bottom: solid 1px #d1d4d6;">
+                  <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
+                  <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon>
+                </v-col>
           </v-row>
           </v-touch>
         </v-container>
         <v-container no-gutters style="height: 270px; overflow-y: scroll;overflow-x: hidden;">
           <v-touch v-on:swipeleft="add2" v-on:swiperight="reduce2">
             <v-row cols="12"  style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" :class="index1 == 0 ? 'topClass':''">
-              <v-col cols="2" style="border: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
-              <v-col cols="10" style="border: solid 1px #d1d4d6;"  class="chaoChu" @touchend="changeDanyuan($event)" @scroll="listScroll($event)">
-                <div class="chaoChu_col" cols="3" style="border: solid 1px #d1d4d6;"  v-for="(items2,index2) in items1.h" :key="index2">
+              <v-col cols="3" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;border-right: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
+              <v-col cols="9" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;"  class="chaoChu" @touchend="changeDanyuan($event)" @scroll="listScroll($event)">
+                <div class="chaoChu_col" cols="3" style=""  v-for="(items2,index2) in items1.h" :key="index2">
                   <!-- <v-card @click="chooseFangHao(danyuanIndex,index1,index2)" :class="items2.choose == true?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card> -->
                   <v-card @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card>
                 </div>
