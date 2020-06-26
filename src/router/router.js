@@ -10,6 +10,7 @@ import regisRouter from './register_router'
 import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
+import baseconf from '@/common/baseurl.js';
 
 Vue.use(Router)
 // const routerList=[];
@@ -64,7 +65,7 @@ router.beforeEach((to, from, next) => {
 	}else{
 		store.commit('appBar/set',{
 			logoType:2,
-			title:to.meta.title
+			title:to.meta.title?to.meta.title:(baseconf.baseconf.sysid == "ctt"?'云TT':'一体化平台')
 		})
 	}
 	
