@@ -23,19 +23,19 @@
 			return {
 				typeArray: [
 					{
-						name: '单位',
+						name: '申请单位',
 						show: true,
 						path: "/ctt/sqdw?ywxh=1110"
 					},
 					{
-						name: '个人',
-						show: true,
+						name: '申请个人',
+						show: false,
 						path: "/ctt/sqgr?ywxh=1120"
 					},
 					{
-						name: '响应个人',
-						show: false,
-						path: "/ctt/sqgr?ywxh=2222"
+						name: '响应单位',
+						show: true,
+						path: "/ctt/sqdw?ywxh=1130"
 					},
 					{
 						name: '宗地',
@@ -104,11 +104,12 @@
 					},
 				],
 				cardColors: [
-					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#36dd14', '#36dd14', '#36dd14'
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14',
 				],
 				iconNames: [
-					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well',
-					'mdi-wardrobe-outline', 'mdi-wardrobe-outline', 'mdi-wardrobe-outline', 'mdi-wardrobe-outline'
+					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
+					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
+					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 				],
 				initeTypeArray: [],
 			}

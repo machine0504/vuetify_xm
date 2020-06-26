@@ -5,24 +5,24 @@ import cttbase from './ctt-base.js'
 
 //单位新建
 export const sqdw_add = (ywxh, data) => http.post('/businesszy/dw/save', {
-	ywxh: ywxh == "1110" ? "1111" : "2111",
+	ywxh: ywxh == "1110" ? "1111" : "1131",
 	...data
 });
 //单位变更
 export const sqdw_change = (ywxh, data) => http.post('/businesszy/dw/save', {
-	ywxh: ywxh == "1110" ? "1112" : "2112",
+	ywxh: ywxh == "1110" ? "1112" : "1132",
 	...data
 });
 //单位注销
 export const sqdw_cancel = (ywxh, data) => http.post('/businesszy/dw/cancel', {
-	ywxh: ywxh == "1110" ? "1113" : "2113",
+	ywxh: ywxh == "1110" ? "1113" : "1133",
 	"dw": [{
 		...data
 	}]
 });
 //单位拆分
 export const sqdw_split = (ywxh, olddw, newList) => http.post('/businesszy/dw/split', {
-	ywxh: ywxh == "1110" ? "1114" : "2114",
+	ywxh: ywxh == "1110" ? "1114" : "1134",
 	"olddw": [{
 		...olddw
 	}],
@@ -30,33 +30,38 @@ export const sqdw_split = (ywxh, olddw, newList) => http.post('/businesszy/dw/sp
 });
 //单位合并
 export const sqdw_merge = (ywxh, oldList, newObj) => http.post('/businesszy/dw/merge', {
-	ywxh: ywxh == "1110" ? "1115" : "2115",
+	ywxh: ywxh == "1110" ? "1115" : "1135",
 	"olddw": oldList,
 	"dw": [{
 		...newObj
 	}]
 });
 
+//某单位跳转个人列表:申请单位跳转到1120,非申请单位跳转到1140
+export const dw_goGrList = (_this, ywxh, obj) => {
+	_this.$router.push("/ctt/sqgr?dwxh=" + obj.dwxh + "&dwqch=" + obj.dwqch + "&ywxh=" + (ywxh == "1110" ? "1120" : "1140"));
+}
+
 //个人新建
 export const sqgr_add = (ywxh, data) => http.post('/businesszy/gr/save', {
-	ywxh: ywxh == "1120" ? "1121" : "2121",
+	ywxh: ywxh == "1120" ? "1121" : "1141",
 	ywbh: null,
 	...data
 });
 //个人变更
 export const sqgr_change = (ywxh, data) => http.post('/businesszy/gr/save', {
-	ywxh: ywxh == "1120" ? "1122" : "2122",
+	ywxh: ywxh == "1120" ? "1122" : "1142",
 	...data
 });
 //个人注销
 export const sqgr_cancel = (ywxh, data) => http.post('/businesszy/gr/cancel', {
-	ywxh: ywxh == "1120" ? "1123" : "2123",
+	ywxh: ywxh == "1120" ? "1123" : "1143",
 	"gr": [{
 		...data
 	}]
 });
 
-//申请单位列表查询-创建者
+//单位列表分页查询-创建者
 export const zy_querybycjr = (zy, pageNo = '1', pageSize = '10', data = {}) => http.post('/businesszy/' + zy +
 	'/querybycjr', {
 		pageno: pageNo,
@@ -65,156 +70,19 @@ export const zy_querybycjr = (zy, pageNo = '1', pageSize = '10', data = {}) => h
 			issfyx: "1"
 		}
 	});
-//申请单位列表查询
-export const zy_querybypage = (zy, pageNo = '1', pageSize = '10', data = {}) => http.post('/businesszy/' + zy +
+//单位+个人，列表分页查询
+export const zy_querybypage = (ywxh, zy, pageNo = '1', pageSize = '10', data = {}) => http.post('/businesszy/' + zy +
 	'/query', {
 		pageno: pageNo,
 		pagesize: pageSize,
 		query: { ...data,
-			issfyx: "1"
+			issfyx: "1",
+			ywxh: ywxh
 		}
 	});
 
-//申请单位详细查询
+//单位详细查询
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	"query": { ...data
 	}
 });
-
-//单位个人模块用到的，所有数据字典的数据源：
-export const dwgr_selectList = {
-	//拷贝数据
-	temp: [{
-		id: "xxx",
-		name: "xxx"
-	}, {
-		id: "xxx",
-		name: "xxx"
-	}],
-	//民族
-	mz: [{
-		id: "汉族",
-		name: "汉族"
-	}],
-	//单位类别
-	dwlb: [],
-	//单位证件类别
-	orgzjlb: [{
-		id: "统一社会信用代码证",
-		name: "统一社会信用代码证"
-	}, {
-		id: "营业执照",
-		name: "营业执照"
-	}, {
-		id: "组织机构代码",
-		name: "组织机构代码"
-	}],
-	//个人证件类别
-	grzjlb: [{
-		id: "居民身份证",
-		name: "居民身份证"
-	}],
-	//所属行业
-	sshy: [{
-		id: "房地产",
-		name: "房地产"
-	}, {
-		id: "交邮",
-		name: "交邮"
-	}, {
-		id: "金融",
-		name: "金融"
-	}, {
-		id: "服务",
-		name: "服务"
-	}],
-	//个人类别
-	grlb: [{
-		id: "法定代表人",
-		name: "法定代表人"
-	}, {
-		id: "股东",
-		name: "股东"
-	}, {
-		id: "总负责人",
-		name: "总负责人"
-	}, {
-		id: "财务负责人",
-		name: "财务负责人"
-	}, {
-		id: "出让方",
-		name: "出让方"
-	}, {
-		id: "受让方",
-		name: "受让方"
-	}, {
-		id: "抵押方",
-		name: "抵押方"
-	}, {
-		id: "抵押权方",
-		name: "抵押权方"
-	}, {
-		id: "出租方",
-		name: "出租方"
-	}, {
-		id: "承租方",
-		name: "承租方"
-	}, {
-		id: "被限制方",
-		name: "被限制方"
-	}, {
-		id: "限制方",
-		name: "限制方"
-	}],
-	//省
-	s: [{
-		fid: null,
-		id: "北京市",
-		name: "北京市"
-	}, {
-		fid: null,
-		id: "天津市",
-		name: "天津市"
-	}],
-	//市
-	sh: [{
-			fid: 1,
-			id: "东城区",
-			name: "东城区"
-		},
-		{
-			fid: 1,
-			id: "新城区",
-			name: "新城区"
-		},
-		{
-			fid: 2,
-			id: "和平区",
-			name: "和平区"
-		}, {
-			fid: 2,
-			id: "新港区",
-			name: "新港区"
-		}
-	],
-	//区
-	qx: [{
-			fid: 1,
-			id: "东城区",
-			name: "东城区"
-		}, {
-			fid: 1,
-			id: "西城区",
-			name: "西城区"
-		},
-		{
-			fid: 2,
-			id: "和平区",
-			name: "和平区"
-		}, {
-			fid: 2,
-			id: "新港区",
-			name: "新港区"
-		}
-	]
-};

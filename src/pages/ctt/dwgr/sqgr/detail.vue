@@ -28,7 +28,7 @@
 							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" :readonly="!isEditing" :clearable="isEditing"
 							 outlined dense></v-text-field>
 							<!-- 其他只有非空校验 -->
-							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
+							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
 							 maxlength="50" :counter="50" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
@@ -120,7 +120,6 @@
 		checkIdNumberValid
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		zy_query,
 		sqgr_change,
 		sqgr_cancel
@@ -147,8 +146,6 @@
 			isLoading: false,
 			search: null,
 			timer: "",
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			//form表单校验结果
 			valid: true,
 			//form 输入项

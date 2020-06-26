@@ -94,7 +94,6 @@
 		emailRule
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		zy_query,
 		sqdw_change,
 		sqdw_cancel
@@ -120,8 +119,6 @@
 			isLoading: false,
 			search: null,
 			timer: "",
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			//form表单校验结果
 			valid: true,
 			//form 输入项

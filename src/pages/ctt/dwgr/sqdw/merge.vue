@@ -204,7 +204,6 @@
 		emailRule
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		sqdw_merge,
 	} from '../../../../apis/ctt-dwgr.js'
 	export default {
@@ -226,8 +225,6 @@
 				pasRules,
 				validateCodeRules
 			},
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			oldItems: [], //合并前单位集合
 			dw: null, //合并后单位
 			valid: true, //form表单校验结果
