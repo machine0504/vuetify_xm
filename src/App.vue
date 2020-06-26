@@ -1,9 +1,9 @@
 <template>
 	<v-app>
 		<v-app-bar class="bit-app-bar" dense app  v-if="$store.state.tabload.tabload.show">
-			<v-app-bar-nav-icon >
+			<v-app-bar-nav-icon :ripple="false">
 				<v-img width=40 src="@/assets/applogo2.png" v-if="+appBar.logoType==1"></v-img>
-				<v-icon size="40" style="width: 40px; height: 40px;"  v-if="+appBar.logoType>1" @click="backFn">mdi-chevron-left</v-icon>
+				<v-icon :ripple="false" size="40" style="width: 40px; height: 40px;"  v-if="+appBar.logoType>1" @click="backFn">mdi-chevron-left</v-icon>
 			</v-app-bar-nav-icon>
 			<v-toolbar-title class="text-uppercase">{{appBar.title}}</v-toolbar-title>
 			<v-spacer></v-spacer>

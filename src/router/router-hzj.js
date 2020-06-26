@@ -14,6 +14,11 @@ export default [
 		path: '/test',
 		name: 'test',
 		component: () => import('@/pages/test/test')
+	},
+	{
+		path: '/louPanBiao',
+		name: 'louPanBiao',
+		component: () => import('@/pages/loupanbiao/louPanBiao')
 	}
 ] 
    

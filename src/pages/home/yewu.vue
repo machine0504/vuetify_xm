@@ -31,9 +31,9 @@ export default {
 		async signFn(index){
 			let signData=[
 				{//卖方1
-					account: '13880605104',
+					account: '13880808005',
 					password: '123456',
-					grqch:'刘玲',
+					grqch:'朱云芝',
 				},
 				{//卖方2
 					account: '13880605103',
@@ -73,22 +73,21 @@ export default {
 				});
 		},
 		async regFn(){
-			this.$message.success('阿斯达')
-			// let regData = {
-			// 	grqch:'任士翠',
-			// 	zjlb:'居民身份证',
-			// 	zjhm:'340702196801050021',
-			// 	lxdh:'13880808000',
-			// 	dlzh:'13880808000',
-			// 	dlmm:'123456'
-			// };
-			// await this.$loading.show();
-			// await this.$http.post('/v1/user/register', regData).then(async res => {
-			// 		this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
-			// 		await this.$loading.hide();
-			// 	}).catch(err => {
-			// 		this.$message.error('注册用户失败,请重试!');
-			// 	});
+			let regData = {
+				grqch:'朱云芝',
+				zjlb:'居民身份证',
+				zjhm:'340702192802285027',
+				lxdh:'13880808005',
+				dlzh:'13880808005',
+				dlmm:'123456'
+			};
+			await this.$loading.show();
+			await this.$http.post('/v1/user/register', regData).then(async res => {
+					this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
+					await this.$loading.hide();
+				}).catch(err => {
+					this.$message.error('注册用户失败,请重试!');
+				});
 		}
     }
 }

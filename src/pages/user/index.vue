@@ -16,18 +16,18 @@
             <v-icon v-text="item.icon" color="info"></v-icon>
           </v-list-item-icon>
           <v-expansion-panels accordion v-if="i===2" flat>
-            <v-expansion-panel>
+            <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的单位</v-expansion-panel-header>
               <v-expansion-panel-content class="unit-list">
                 <v-list class="bit-list">
                   <v-list-item-group v-if="isbind">
-                    <v-list-item v-for="(item, i) in data" :key="i">
+                    <v-list-item v-for="(item, i) in data" :key="i" class="unit-icon">
                       <v-list-item-icon>
                         <v-icon>mdi-domain</v-icon>
                       </v-list-item-icon>
                       <v-list-item-content>
                         <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title>
-                        <v-row>
+                        <v-row class="unit-btn">
                           <v-btn depressed color="#2196F3" dark ripple @click="visit">邀请成员</v-btn>
                           <v-btn depressed color="#673AB7" dark ripple @click="unbind">解除绑定</v-btn>
                           <!-- <v-btn
@@ -42,13 +42,31 @@
                     </v-list-item>
                   </v-list-item-group>
                   <v-list-item-group v-else>
-                    <v-list-item>
+                    <v-list-item class="unit-icon">
                       <v-list-item-icon>
                         <v-icon>mdi-domain</v-icon>
                       </v-list-item-icon>
                       <v-list-item-content>
                         <v-row>
                           <v-btn depressed color="#00BCD4" dark ripple @click="addunit">添加单位</v-btn>
+                        </v-row>
+                      </v-list-item-content>
+                    </v-list-item>
+                  </v-list-item-group>
+                </v-list>
+              </v-expansion-panel-content>
+            </v-expansion-panel>
+          </v-expansion-panels>
+          <v-expansion-panels accordion v-if="i===3" flat>
+            <v-expansion-panel class="unit-expan">
+              <v-expansion-panel-header>我的家庭</v-expansion-panel-header>
+              <v-expansion-panel-content class="unit-list">
+                <v-list class="bit-list">
+                  <v-list-item-group>
+                    <v-list-item class="unit-icon">
+                      <v-list-item-content>
+                        <v-row class="unit-edit">
+                          <v-btn depressed color="#00BCD4" dark ripple @click="editPeople">编辑</v-btn>
                         </v-row>
                       </v-list-item-content>
                     </v-list-item>
@@ -64,7 +82,6 @@
       </v-list-item-group>
     </v-list>
     <formData :forms="forms" @close="formclose" :dwqch="dwqch" :zjhm="zjhm"></formData>
-
   </div>
 </template>
 
@@ -77,6 +94,7 @@ export default {
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
       { text: "我的单位", icon: "mdi-account", to: "" },
+      { text: "我的家庭", icon: "mdi-home-analytics", to: "" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "/user/logout" }
     ],
@@ -92,11 +110,11 @@ export default {
     lxdh: ""
   }),
   created() {
-    console.log(this.$system())
+    console.log(this.$system());
     if (!this.$system()) {
       this.height = 250;
-    }else{
-      this.height=150
+    } else {
+      this.height = 150;
     }
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
@@ -151,20 +169,30 @@ export default {
         .catch(err => {
           console.log(err);
         });
+    },
+    //编辑成员
+    editPeople(){
+      this.$router.push('user/myhome')
     }
   }
 };
 </script>
 
 <style lang="scss">
-.v-expansion-panel-header {
-  padding-left: 0px !important;
+.unit-expan {
+  .v-expansion-panel-header {
+    padding-left: 0px !important;
+  }
 }
-.v-btn {
-  margin-left: 16px;
+.unit-btn {
+  .v-btn {
+    margin-left: 16px;
+  }
 }
-.v-expansion-pane {
-  padding: 0px !important;
+.unit-edit{
+  .v-btn{
+    margin-left: 48px;
+  }
 }
 .bit-list {
   .v-list-item {
@@ -174,6 +202,11 @@ export default {
 .unit-list {
   .v-expansion-panel-content__wrap {
     padding: 0px;
+  }
+}
+.unit-icon {
+  .v-list-item__icon:first-child {
+    margin-right: 8px;
   }
 }
 </style>
