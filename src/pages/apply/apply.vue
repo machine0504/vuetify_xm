@@ -103,7 +103,7 @@
 				<div class="apply-div" v-for="(up, index) in zjlbData" :key="index">
 					<div class="bit-title"><bit-title :title="up.wjmc"></bit-title></div>
 					<div class="apply-content">
-						<up-load :imgdata="up.uploadList"></up-load>
+						<up-load :imgdata="up.uploadList" @add="addZjlbFn" @del="delZjlbFn"></up-load>
 					</div>
 				</div>
 			</template>
@@ -203,6 +203,14 @@ export default {
 				//....
 				this.zjlbLoadSt = 'success';
 			})
+		},
+		//上传资料
+		addZjlbFn(e){
+			console.log('add:',e)
+		},
+		//删除资料
+		delZjlbFn(e){
+			console.log('del:',e)
 		},
 		//保存上传业务
 		async saveFn(){

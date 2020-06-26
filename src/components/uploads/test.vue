@@ -100,7 +100,7 @@ export default {
           //超过2M，压缩上传
           if (Math.floor(this.fileInfo.size / 1024) > 1024 * 2) {
             this.loading.uploadIsLoading = true;
-            console.log(this.fileInfo);
+            //console.log(this.fileInfo);
             const that = this;
             const reader = new FileReader(); // 创建读取文件对
             reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
@@ -119,14 +119,14 @@ export default {
             };
           } else {
             this.loading.uploadIsLoading = true;
-            console.log(this.fileInfo);
+            //console.log(this.fileInfo);
             const that = this;
             const reader = new FileReader(); // 创建读取文件对
             reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
             reader.onload = function() {
               // 文件读取完成后
               // 读取完成后，将结果赋值给img的src
-              console.log(this.result)
+              //console.log(this.result)
               that.valueUrl = this.result;
             //   that.$http
             //     .post("/file/upload", {
@@ -140,7 +140,7 @@ export default {
             //       that.imgdata.push(res);
             //       that.loading.uploadIsLoading = false;
             //     });
-            this.$emit('add',that.valueUrl.split(",")[1])
+            that.$emit('add',that.valueUrl.split(",")[1])
             };
           }
         }
@@ -162,7 +162,7 @@ export default {
       callback ? callback(dataURL) : null; //调用回调函数
     },
     uploadImg(dataURL, file, zjxh, zjmc, index) {
-      console.log(dataURL);
+      //console.log(dataURL);
       let blob = this.dataURItoBlob(dataURL);
       let formData = new FormData();
       formData.append("file", blob, file.name);
@@ -224,7 +224,7 @@ export default {
         //newarray.push(this.imgdata[i].zjlj);
         newarray.push(this.$bit.returnImgUrl(this.imgdata[i]));
       }
-      console.log(newarray)
+      //console.log(newarray)
       this.$imagePreview({
         images: newarray,
         index: index
