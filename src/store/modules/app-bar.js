@@ -1,3 +1,4 @@
+
 const state = {
 	logoType:1,
 	title:'一体化平台',

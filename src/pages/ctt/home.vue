@@ -1,5 +1,5 @@
 <template>
-	<v-container class="pa-0">
+	<v-container class="pa-0 mt-3">
 		<v-row cols="12" class="pa-6 headerImg">
 			<v-col><h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3></v-col>
 		</v-row>
