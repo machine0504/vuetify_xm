@@ -3,8 +3,17 @@ import Vue from 'vue'
 import http from '../common/http'
 import cttbase from './ctt-base.js'
 
-//户列表查询
-export const zy_querybycjr = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {"query":{...data,"issfyx":"1"}});
+// 户新增幢信息查询
+export const zy_querybycjrzh = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {"query":{...data,"issfyx":"1"}});
+// 户列表查询-创建者
+export const zy_querybycjr = (zy, pageNo = '1', pageSize = '10', data) => http.post('/businesszy/' + zy +
+	'/querybycjr', {
+		pageno: pageNo,
+		pagesize: pageSize,
+		query: { ...data,
+			issfyx: "1"
+		}
+	});
 
 //户新建
 export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);

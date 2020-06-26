@@ -315,11 +315,25 @@
 		},
 		methods: {
 			getDicvalue(dickey){
-				for (let item of this.$selectList.sshqx) {
-					if (dickey == item.dickey) {
-						return item.dicvalue
+				if(this.obj.sh1mc != this.obj.sh2mc){
+					for (let item of this.$selectList.sshqx) {
+						if (dickey == item.dickey) {
+							return item.dicvalue
+						}
+					}
+				} else {
+					let count = 0;
+					for (let item of this.$selectList.sshqx) {
+						if (dickey == item.dickey) {
+							count++;
+							if(count == 1){
+								continue;
+							}
+							return item.dicvalue
+						}
 					}
 				}
+				
 			},
 			
 			s(){

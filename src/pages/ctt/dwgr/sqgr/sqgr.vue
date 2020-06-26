@@ -25,7 +25,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn color="blue darken-3" fab fixed dark right bottom :to="'/ctt/sqgr/xj?ywxh='+ ywxh">
+		<v-btn color="blue darken-3" fab fixed dark right bottom @click="goAdd()">
 			新建
 		</v-btn>
 
@@ -39,7 +39,6 @@
 	} from '../../../../apis/ctt-dwgr.js'
 	export default {
 		data: () => ({
-			ywxh: null,
 			//查询区域
 			grqch: null,
 			//data-table控制区
@@ -81,9 +80,14 @@
 					align: 'center',
 				},
 			],
+			ywxh: null,
+			dwxh: null,
+			dwqch: null,
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
+			this.dwxh = this.$route.query.dwxh;
+			this.dwqch = this.$route.query.dwqch;
 			this.queryByPage();
 		},
 		computed: {
@@ -120,12 +124,12 @@
 			},
 			//精确查询
 			queryByPage() {
-				if (this._app_dwxh) { //存在单位时，查询其下所有个人信息
+				if (this.dwxh) { //存在单位时，查询其下所有个人信息
 					let postData = {
 						grqch: this.grqch,
-						dwxh: this._app_dwxh
+						dwxh: this.dwxh
 					}
-					zy_querybypage("gr", this.pageNo, this.itemsPerPage, {
+					zy_querybypage(null, "gr", this.pageNo, this.itemsPerPage, {
 						...postData
 					}).then(resp => {
 						this.tableItems = resp.rows;
@@ -144,6 +148,10 @@
 			//详情
 			goDetail: function(obj) {
 				this.$router.push("/ctt/sqgr/detail?grxh=" + obj.grxh + "&ywxh=" + this.ywxh)
+			},
+			//新建
+			goAdd: function(obj) {
+				this.$router.push("/ctt/sqgr/xj?ywxh=" + this.ywxh + "&dwxh=" + this.dwxh + "&dwqch=" + this.dwqch)
 			}
 		}
 	}

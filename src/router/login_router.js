@@ -8,5 +8,13 @@ export default [
         path: '/forgetPassworld',
         name: 'forgetPassworld',
         component: () => import('../pages/login/forgetPassworld')
+    }, {
+        path: '/checking',
+        name: 'checking',
+        component: () => import('../pages/login/checking')
+    }, {
+        path: '/finger',
+        name: 'finger',
+        component: () => import('../pages/login/finger')
     }
 ]

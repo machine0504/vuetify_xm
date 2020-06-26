@@ -5,7 +5,7 @@
 				<v-col cols="9 pb-0" class="d-flex">
 					<v-text-field v-model="xzqhxh" label="输入序号,精确查询" class="mx-4" clearable="" outlined dense>
 					</v-text-field>
-					<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
+					<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
 				</v-col>
 				<v-col cols="3 pb-0" class="d-flex">
 					<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
@@ -13,35 +13,29 @@
 			</v-row>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table :headers="headers" :items="items" :search="search" :page.sync="page" :items-per-page="itemsPerPage" show-select v-model="selected"
-				 item-key="xzqhxh" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息" hide-default-footer>
+				<v-data-table class="ctt" show-select v-model="selected" :headers="headers"
+				    :items="items" item-key="xzqhxh" no-data-text="未查询到任何数据" :server-items-length="itemsTotal"
+				    :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo"
+				    :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+				    disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goDetail(item)">
 							详情
 						</v-btn>
-						<!-- <v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
 							拆分
-						</v-btn> -->
-						<!-- <v-checkbox class="ml-2" @click="show(item)"></v-checkbox> -->
-						<!-- <v-btn v-show="merge" class="ml-2" color="blue lighten-4" small rounded >
-							选择
-						</v-btn> -->
-						
+						</v-btn>
+					</template>
+					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+					    {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
 					</template>
 				</v-data-table>
-				<!-- 分页区 -->
-				<div class="text-center py-4">
-					<v-pagination v-model="page" :length="pageCount"></v-pagination>
-				</div>
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
 		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/xzqh/add">
 			新建
 		</v-btn>
-		<!-- <v-btn color="blue darken-3" fab fixed dark right bottom @click="goMerge()">
-			合并
-		</v-btn> -->
 	</v-container>
 </template>
 
@@ -52,15 +46,16 @@
 	} from '../../../apis/ctt-xzqh.js'
 	export default {
 		data: () => ({
-			// merge: false,
 			selected: [],
 			//查询区域
-			xzqhxh: "",
+			xzqhxh: null,
 			//data-table控制区
-			search: "",
-			page: 1,
-			pageCount: 0,
-			itemsPerPage: 5,
+			//数据总条数
+			itemsTotal: 0,
+			//每页数据量
+			itemsPerPage: 10,
+			//当前页号
+			pageNo: 1,
 			headers: [
 				{
 					text: '行政区划序号',
@@ -102,30 +97,33 @@
 			items: []
 		}),
 		created() {
-			zy_querybycjr("xzqh").then(resp => {
-				this.items = resp;
-			}).catch((err) => {
-				this.$message.error(err);
-			});
+			this.queryByPage()
 		},
 		computed: {
-			getlistObj: function() {
-				return this.listObj.filter(function(item) {
-					return item.issfyx == 1;
-				})
-			}
 		},
 		methods: {
-			query() {
-				zy_query("xzqh", {
-					"query": {
-							xzqhxh: this.xzqhxh
-					    }
-				}).then(resp => {
-					this.items = resp;
+			queryByPage() {
+				zy_querybycjr("xzqh", this.pageNo, this.itemsPerPage,{xzqhxh: this.xzqhxh}).then(resp => {
+					this.items = resp.rows;
+					this.itemsTotal = resp.total
 				}).catch((err) => {
 					this.$message.error(err);
 				});
+			},
+			resetTable() {
+			    this.pageNo = 1;
+			    this.itemsPerPage = 10;
+				this.queryByPage()
+			},
+			changeItemPerPage(val) {
+			    this.itemsPerPage = val === -1 ? this.itemsTotal : val;
+			    this.pageNo = 1
+			    this.queryByPage()
+			},
+			changePageNum(val) {
+			    this.pageNo = val
+			    this.queryByPage()
+			
 			},
 			goDetail: function(obj) {
 				this.$store.commit('CTTYw/zy/clearTarget')

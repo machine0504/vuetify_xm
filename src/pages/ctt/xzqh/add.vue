@@ -17,7 +17,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6"> 
 							<v-autocomplete label="省名称" v-model="obj.sh1mc" :items="$ctt_computed_s(this.ssq)" :readonly="is_success" :rules="validateRules.NOEmpty"
-							@change="s()" item-text="dickey" item-value="dickey" hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-autocomplete>
+							@change="s()" item-text="dickey" item-value="dicvalue" hint="必填" persistent-hint outlined dense :clearable="!is_success"></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="省面积" v-model="obj.sh1mj" type="number" maxlength="15" :counter="15"
@@ -41,7 +41,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-autocomplete label="市名称" v-model="obj.sh2mc" :items="$ctt_computed_sh(this.ssq)" :readonly="is_success" :clearable="!is_success"
-							@change="s()" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey" hint="必填" persistent-hint outlined dense></v-autocomplete>
+							@change="s()" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dicvalue" hint="必填" persistent-hint outlined dense></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="市面积" v-model="obj.sh2mj" type="number" maxlength="15" :counter="15"
@@ -65,7 +65,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-autocomplete label="区县名称" v-model="obj.qxmc" :items="$ctt_computed_qx(this.ssq)" :readonly="is_success" :clearable="!is_success"
-							@change="s()" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey" hint="必填" persistent-hint outlined dense></v-autocomplete>
+							@change="s()" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dicvalue" hint="必填" persistent-hint outlined dense></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="区县面积" v-model="obj.qxmj" type="number" maxlength="15" :counter="15"
@@ -161,7 +161,8 @@
 			valid: true,
 			//form 输入项
 			obj: {},
-			ssq: {},
+			ssq: {
+				},
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -183,15 +184,21 @@
 
 		methods: {
 			s(){
-				this.ssq.s = this.getDicvalue(this.obj.sh1mc)
-				this.ssq.sh = this.getDicvalue(this.obj.sh2mc)
-				this.ssq.qx = this.getDicvalue(this.obj.qxmc)
+				// this.ssq.s = this.getDicvalue(this.obj.sh1mc)
+				// this.ssq.sh = this.getDicvalue(this.obj.sh2mc)
+				// this.ssq.qx = this.getDicvalue(this.obj.qxmc)
+				this.ssq.s = this.obj.sh1mc
+				this.ssq.sh = this.obj.sh2mc
+				this.ssq.qx = this.obj.qxmc
 			},
 			save() {
 				// 校验
 				this.$refs.form.validate()
 				
 				if (this.valid) {
+					this.obj.sh1mc = this.getDickey(this.obj.sh1mc)
+					this.obj.sh2mc = this.getDickey(this.obj.sh2mc)
+					this.obj.qxmc = this.getDickey(this.obj.qxmc)
 					const postData = {
 						ywxh: "1341",
 						ywbh: null,
@@ -210,10 +217,18 @@
 				}
 			},
 			
-			getDicvalue(dickey){
+			// getDicvalue(dickey){
+			// 	for (let item of this.$selectList.sshqx) {
+			// 		if (dickey == item.dickey) {
+			// 			return item.dicvalue
+			// 		}
+			// 	}
+			// },
+			
+			getDickey(dicvalue){
 				for (let item of this.$selectList.sshqx) {
-					if (dickey == item.dickey) {
-						return item.dicvalue
+					if (dicvalue == item.dicvalue) {
+						return item.dickey
 					}
 				}
 			},
