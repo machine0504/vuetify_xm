@@ -13,7 +13,7 @@
 			</v-toolbar-items>
 			<v-toolbar-items style="display: flex;justify-content: center;align-items: center;" v-if="+appBar.logoType>1">
 				<v-img width=47 height=25 src="@/assets/applogo3.jpg"></v-img>
-				<span class="d-none d-sm-inline-block" style="font-size: 12px;letter-spacing: 0;color: #ccc; margin-left: 5px;">比特思维©2020</span>
+				<span class="d-none d-sm-inline-block" style="font-size: 12px;letter-spacing: 0;color: #ccc; margin-left: 5px;">必特思维©2020</span>
 			</v-toolbar-items>
 		</v-app-bar>
 		
