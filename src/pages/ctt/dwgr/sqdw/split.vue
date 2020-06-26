@@ -207,7 +207,6 @@
 		emailRule
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		zy_query,
 		sqdw_split,
 	} from '../../../../apis/ctt-dwgr.js'
@@ -230,8 +229,6 @@
 				pasRules,
 				validateCodeRules
 			},
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			dw: null, //拆分前单位
 			newItems: [], //拆分后单位集合
 			valid: true, //form表单校验结果
