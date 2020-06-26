@@ -10,8 +10,11 @@
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table :headers="headers" :items="items" :search="search" :page.sync="page" :items-per-page="itemsPerPage" show-select v-model="selected"
-				 item-key="zxh" @page-count="pageCount = $event" no-data-text="未查询到任何数据" no-results-text="未匹配到任何信息" hide-default-footer>
+				<v-data-table class="ctt" show-select v-model="selected" :headers="headers" 
+				 :items="items" item-key="zxh" no-data-text="未查询到任何数据" :server-items-length="itemsTotal"
+				 :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}" :page.sync="pageNo" 
+				 :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
+				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goToZhxx(item)">
 							详情
@@ -20,11 +23,11 @@
 							拆分
 						</v-btn>
 					</template>
+					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+					    {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
+					</template>
 				</v-data-table>
 				<!-- 分页区 -->
-				<div class="text-center py-4">
-					<v-pagination v-model="page" :length="pageCount"></v-pagination>
-				</div>
 			</v-col>
 		</v-row>
 		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/zhxj/xj">
@@ -43,8 +46,12 @@
 				searchxx:'',
 				search: "",
 				page: 1,
-				pageCount: 0,
-				itemsPerPage: 5,
+				//数据总条数
+				itemsTotal: 0,
+				//每页数据量
+				itemsPerPage: 10,
+				//当前页号
+				pageNo: 1,
                 headers: [
                     {text: '幢序号', value: 'zxh',align: 'center'},
 					{text: '期现房', value: 'qxfmc',align: 'center', filterable: false},
@@ -66,26 +73,56 @@
                 items: []
             }
         },
+		created() {
+			this.queryByPage()
+		},
         methods:{
+			changeItemPerPage(val) {
+			    this.itemsPerPage = val === -1 ? this.itemsTotal : val;
+			    this.pageNo = 1
+			    this.queryByPage()
+			},
+			changePageNum(val) {
+			    this.pageNo = val
+			    this.queryByPage()
+			
+			},
+			queryByPage() {
+				let pData = {
+					pageno: this.pageNo,
+					pagesize: this.itemsPerPage,
+					"query": {"issfyx":"1"}
+				}
+				getZh1ByCjr(pData).then(resp => {
+					this.items = resp.rows;
+					this.itemsTotal = resp.total;
+				}).catch((err) => {
+					this.$message.error(err);
+				});
+			},
 		  query(){
+			  this.pageNo = 1;
+			  this.itemsPerPage = 10;
 			  if(this.searchxx){
-				  let pData = {"query": {}}
-				  pData.query.zxh = this.searchxx
-				  pData.query.issfyx = "1"
-				  getZh1ByTj(pData).then(data => {
-					  console.log(data)
-					  this.items = data
+				  let pData = {
+				  	pageno: this.pageNo,
+				  	pagesize: this.itemsPerPage,
+				  	"query": {
+						"issfyx":"1",
+						"zxh":this.searchxx
+						}
+				  }
+				  getZh1ByTj(pData).then(resp => {
+					  this.items = resp.rows;
+					  this.itemsTotal = resp.total;
 				  }).catch((err) => {
 					  this.$message.error(err)
 				  })
 			  }else{
-				  getZh1ByCjr({"query":{"issfyx":"1"}}).then(resp => {
-				  	this.items = resp
-				  }).catch((err) => {
-				  	this.$message.error(err);
-				  });
+				  this.queryByPage();
 			  }
 		  },
+		  //详情
 		  goToZhxx (item) {
 			this.$store.commit('CTTYw/zh/clearZh')
 			this.$store.commit('CTTYw/zh/setZh',item)
@@ -120,14 +157,6 @@
 				this.$router.push('/ctt/zh/merge')
 		  	}
 		  }
-        },
-        created() {
-            //进入页面时发送请求
-			getZh1ByCjr({"query":{"issfyx":"1"}}).then(resp => {
-				this.items = resp
-			}).catch((err) => {
-				this.$message.error(err);
-			});
         }
     }
 </script>

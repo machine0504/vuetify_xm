@@ -10,7 +10,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-							 :items="$selectList.dwlb" clearable outlined dense></v-select>
+							 :items="$ctt_computed_dwlb(ywxh)" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="单位全称" v-model="dw.dwqch" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50"
@@ -48,16 +48,16 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市"
 							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.jdb" maxlength="50" :counter="50" label="街道办" clearable outlined dense></v-text-field>
@@ -139,12 +139,13 @@
 				xxdz: "",
 				yzbm: "",
 			},
+			ywxh: null
 		}),
 		created() {
 			// 通过接口获取
+			this.ywxh = this.$route.query.ywxh;
 		},
-		computed: {
-		},
+		computed: {},
 		watch: {
 			//自动补全检测值
 			search(val) {
@@ -196,7 +197,7 @@
 					const postData = {
 						dw: [this.dw]
 					}
-					sqdw_add(postData).then(resp => {
+					sqdw_add(this.ywxh, postData).then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {

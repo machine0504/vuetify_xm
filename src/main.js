@@ -45,6 +45,14 @@ Vue.use(BitEmpty)
 import BitInput from '@/components/ui/bit-input/index.js'
 Vue.use(BitInput)
 
+//bit-date组件
+import BitDate from '@/components/ui/bit-date/index.js'
+Vue.use(BitDate)
+
+//bit-file-input组件
+import BitFileInput from '@/components/ui/bit-file-input/index.js'
+Vue.use(BitFileInput)
+
 //bit-select组件
 import BitSelect from '@/components/ui/bit-select/index.js'
 Vue.use(BitSelect)
@@ -56,6 +64,11 @@ Vue.use(BitTitle)
 //bit-tip组件
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
+
+
+//VueTouch鼠標滑動
+import VueTouch from 'vue-touch'
+Vue.use(VueTouch, {name: 'v-touch'})
 
 new Vue({
   vuetify,

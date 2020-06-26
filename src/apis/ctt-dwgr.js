@@ -3,54 +3,54 @@ import Vue from 'vue'
 import http from '../common/http'
 import cttbase from './ctt-base.js'
 
-//申请单位新建
-export const sqdw_add = (data) => http.post('/businesszy/dw/save', {
-	ywxh: "1111",
+//单位新建
+export const sqdw_add = (ywxh, data) => http.post('/businesszy/dw/save', {
+	ywxh: ywxh == "1110" ? "1111" : "2111",
 	...data
 });
-//申请单位变更
-export const sqdw_change = (data) => http.post('/businesszy/dw/save', {
-	ywxh: "1112",
+//单位变更
+export const sqdw_change = (ywxh, data) => http.post('/businesszy/dw/save', {
+	ywxh: ywxh == "1110" ? "1112" : "2112",
 	...data
 });
-//申请单位注销
-export const sqdw_cancel = (data) => http.post('/businesszy/dw/cancel', {
-	ywxh: "1113",
+//单位注销
+export const sqdw_cancel = (ywxh, data) => http.post('/businesszy/dw/cancel', {
+	ywxh: ywxh == "1110" ? "1113" : "2113",
 	"dw": [{
 		...data
 	}]
 });
-//申请单位拆分
-export const sqdw_split = (olddw, newList) => http.post('/businesszy/dw/split', {
-	ywxh: "1114",
+//单位拆分
+export const sqdw_split = (ywxh, olddw, newList) => http.post('/businesszy/dw/split', {
+	ywxh: ywxh == "1110" ? "1114" : "2114",
 	"olddw": [{
 		...olddw
 	}],
 	"dw": newList
 });
-//申请单位合并
-export const sqdw_merge = (oldList, newObj) => http.post('/businesszy/dw/merge', {
-	ywxh: "1115",
+//单位合并
+export const sqdw_merge = (ywxh, oldList, newObj) => http.post('/businesszy/dw/merge', {
+	ywxh: ywxh == "1110" ? "1115" : "2115",
 	"olddw": oldList,
 	"dw": [{
 		...newObj
 	}]
 });
 
-//申请个人新建
-export const sqgr_add = (data, ywxh) => http.post('/businesszy/gr/save', {
-	ywxh: ywxh,
+//个人新建
+export const sqgr_add = (ywxh, data) => http.post('/businesszy/gr/save', {
+	ywxh: ywxh == "1120" ? "1121" : "2121",
 	ywbh: null,
 	...data
 });
-//申请个人变更
-export const sqgr_change = (data, ywxh) => http.post('/businesszy/gr/save', {
-	ywxh: ywxh,
+//个人变更
+export const sqgr_change = (ywxh, data) => http.post('/businesszy/gr/save', {
+	ywxh: ywxh == "1120" ? "1122" : "2122",
 	...data
 });
-//申请个人注销
-export const sqgr_cancel = (data, ywxh) => http.post('/businesszy/gr/cancel', {
-	ywxh: ywxh,
+//个人注销
+export const sqgr_cancel = (ywxh, data) => http.post('/businesszy/gr/cancel', {
+	ywxh: ywxh == "1120" ? "1123" : "2123",
 	"gr": [{
 		...data
 	}]

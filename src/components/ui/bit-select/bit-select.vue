@@ -2,15 +2,15 @@
 	<div class="select-container">
 		<v-select
 			class="bit-select-com"
-			outlined persistent-hint
+			persistent-hint
 			hide-details="auto"
-			no-data-text="暂无选项数据"
+			:no-data-text="noDataText"
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
 			:hint="hint" 
 			:error-messages="errorMessages"
-			:label="label"
+			:prefix="label"
 			v-model="selectVal"
 			:placeholder="placeholder"
 			:items="items"
@@ -60,6 +60,10 @@ export default {
 		hint:{
 			type: String,
 			default: ''
+		},
+		noDataText:{
+			type: String,
+			default: '暂无选项数据'
 		}
 	},
 	data() {
@@ -103,7 +107,6 @@ export default {
 	.select-container{
 		position: relative;
 		padding: 0;
-		margin-top: 5px;
-		margin-bottom: 12px;
+		margin-bottom: 8px;
 	}
 </style>

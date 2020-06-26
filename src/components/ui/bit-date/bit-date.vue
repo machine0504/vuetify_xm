@@ -1,0 +1,132 @@
+<template>
+	<div class="input-container date-container">
+		<v-menu bottom min-width="initial !important" max-width="100%" origin="center center" transition="scale-transition" v-model="menu" :close-on-content-click="false">
+			<template v-slot:activator="{ on, attrs }">
+				<v-text-field
+					class="bit-input-com bit-date-com"
+					persistent-hint
+					hide-details="auto"
+					:rules="rules"
+					readonly
+					append-icon="mdi-calendar-month"
+					:disabled="disabled"
+					:error="error"
+					:hint="hint"
+					:error-messages="errorMessages"
+					:prefix="label"
+					:clearable="clearable"
+					v-model="inputVal"
+					v-bind="attrs"
+					v-on="on"
+					:placeholder="placeholder"
+					@click:append="menu = true"
+					@input="inputFn"
+					@change="changeFn"
+				></v-text-field>
+			</template>
+			<v-date-picker
+			class="bit-date-picker"
+				v-model="inputVal"
+				:first-day-of-week="0"
+				locale="zh-cn"
+				:day-format="val => {return val.split('-')[2]}"
+				@change="menu = false"
+			></v-date-picker>
+		</v-menu>
+	</div>
+</template>
+<script>
+export default {
+	name: 'bitDate',
+	props: {
+		rules: {
+			type: Array,
+			default: function() {
+				return [];
+			}
+		},
+		label: {
+			type: String,
+			default: ''
+		},
+		value: {
+			default: ''
+		},
+		placeholder: {
+			type: String,
+			default: '请选择'
+		},
+		disabled: {
+			type: Boolean,
+			default: false
+		},
+		error: {
+			type: Boolean,
+			default: false
+		},
+		hint: {
+			type: String,
+			default: ''
+		},
+		errorMessages: {
+			type: String,
+			default: ''
+		},
+		clearable: {
+			type: Boolean,
+			default: false
+		},
+		appendIcon: {
+			type: String,
+			default: ''
+		}
+	},
+	data() {
+		return {
+			inputVal: this.value,
+			menu:false
+		};
+	},
+	watch: {
+		value(nVal, oVal) {
+			this.inputVal = nVal;
+		}
+	},
+	async created() {
+		//默认返回今天
+		if(!this.value){
+			let dateobj = await this.returnTodayFn();
+			this.inputVal = `${dateobj.year}-${dateobj.month>9?dateobj.month:('0'+dateobj.month)}-${dateobj.day>9?dateobj.day:('0'+dateobj.day)}`;
+		}
+	},
+	methods: {
+		//inputFn
+		inputFn(e) {
+			this.$emit('input', this.inputVal);
+		},
+		//changeFn
+		changeFn(e) {
+			this.$emit('change', this.inputVal);
+		},
+		//返回今天
+		async returnTodayFn(){
+			let nowDate = new Date();
+			let nowYear = nowDate.getFullYear();
+			let nowMonth = nowDate.getMonth() + 1;
+			let nowDay = nowDate.getDate();
+			return {
+				year:nowYear,
+				month:nowMonth,
+				day:nowDay
+			}
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+.input-container {
+	position: relative;
+	padding: 0;
+	margin-bottom: 8px;
+}
+</style>

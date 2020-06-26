@@ -135,6 +135,10 @@
             <div class="bit-title"><bit-title title="存量房合同PDF"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
+		<template>
+		    <div class="bit-title"><bit-title title="备案证明PDF"></bit-title></div>
+		    <iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
+		</template>
         <template>
             <bit-tip class="py-2 text-center" tip="------------我是底线------------"></bit-tip>
         </template>
@@ -159,7 +163,8 @@ export default {
 			jiangdeng: [],
 			bussinfo: {},
 			upLoadList: [],
-            allUrl:null
+            allUrl:null,
+			allUrlBazm:null
 		};
 	},
 	async mounted() {
@@ -190,7 +195,7 @@ export default {
 			}).catch((err) => {
 				this.$message.error(err)
 			})
-            //
+            //存量房合同
             let ywbh = this.$route.query.ywbh;
             console.log("ywbh",ywbh)
             let id = 1004;
@@ -198,6 +203,12 @@ export default {
             let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
             console.log("pdfUrl",pdfUrl)
             this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+			//备案证明
+			let idBazm = 1012;
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${idBazm}&ywbh=${ywbh}`
+			console.log("pdfUrlBazm",pdfUrlBazm)
+			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 		}
 	},
 	methods: {
