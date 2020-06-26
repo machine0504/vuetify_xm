@@ -2,6 +2,8 @@ module.exports = {
   "transpileDependencies": [
     "vuetify"
   ],
+  //打包去除map文件
+  productionSourceMap:false,
   //打包路径配置
   // 项目基础路径 '/iiui'
   publicPath: '',
