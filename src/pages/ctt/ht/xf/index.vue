@@ -1,5 +1,5 @@
 <template>
-    <div id="ht-edit">
+    <div >
         <v-stepper :value="stepNow" vertical light style="box-shadow: none">
             <template v-for="n in steps.length">
                 <v-stepper-step
@@ -21,6 +21,7 @@
                 v-model="operation"
                 bottom
                 right
+                fixed
                 direction="left"
                 open-on-hover
                 transition="slide-x-reverse-transition"
@@ -163,13 +164,5 @@
 
     .ht-step label {
         text-indent: 0;
-    }
-
-    #ht-edit .v-speed-dial {
-        position: absolute;
-    }
-
-    #ht-edit .v-btn--floating {
-        position: relative;
     }
 </style>

@@ -1,6 +1,9 @@
 <template>
-    <div id="ht-edit">
-        <v-stepper :value="stepNow" vertical light style="box-shadow: none">
+    <div>
+        <v-stepper :value="stepNow"
+                   vertical
+                   light
+                   style="box-shadow: none">
             <template v-for="n in steps.length">
                 <v-stepper-step
                         :key="`${n}-step`"
@@ -10,10 +13,14 @@
                 </v-stepper-step>
 
 
-                <v-stepper-content :key="`${n}-content`" :step="n">
+                <v-stepper-content :key="`${n}-content`"
+                                   :step="n">
 
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <component :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
+                    <component :is="steps[n-1].name"
+                               v-model="htnr"
+                               :yw-info="ywInfo"
+                               class="ht-step"></component>
                 </v-stepper-content>
             </template>
         </v-stepper>
@@ -21,16 +28,17 @@
                 v-model="operation"
                 bottom
                 right
-                direction="left"
                 open-on-hover
+                fixed
+                direction="left"
                 transition="slide-x-reverse-transition"
         >
             <template v-slot:activator>
                 <v-btn
                         v-model="operation"
                         color="blue darken-2"
-                        dark
                         fab
+                        dark
                 >
                     <v-icon v-if="operation">mdi-close</v-icon>
                     <v-icon v-else>mdi-plus</v-icon>
@@ -67,7 +75,7 @@
 </template>
 
 <script>
-    import {steps, chapters} from './cfg'
+    import {chapters, steps} from './cfg'
     import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
 
 
@@ -129,7 +137,7 @@
             }
         },
         mounted() {
-            if(this.$route.query.ywbh ) {
+            if (this.$route.query.ywbh) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,
                     "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
@@ -138,7 +146,7 @@
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr
                 })
-            }else{
+            } else {
                 this.$message.error('未获取到 ywbh的值')
             }
         }
@@ -163,13 +171,5 @@
 
     .ht-step label {
         text-indent: 0;
-    }
-
-    #ht-edit .v-speed-dial {
-        position: absolute;
-    }
-
-    #ht-edit .v-btn--floating {
-        position: relative;
     }
 </style>
