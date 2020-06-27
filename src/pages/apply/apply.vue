@@ -204,10 +204,8 @@
 				</template>
 				<template v-if="zjlbLoadSt=='success'">
 					<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
-						<template v-if="index<3">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-							<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
-						</template>
+						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+						<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
 					</div>
 				</template>
 				

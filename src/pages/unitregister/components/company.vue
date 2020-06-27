@@ -33,6 +33,7 @@
         color="#9575cd"
         v-model="book"
       ></v-text-field>
+      <!-- <upload></upload> -->
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
@@ -67,6 +68,7 @@
   </v-row>
 </template>
 <script>
+/*eslint-disable*/
 export default {
   data() {
     return {
@@ -87,6 +89,9 @@ export default {
       mobile: "",
       address: ""
     };
+  },
+  components:{
+    upload:()=>import('../../../components/uploads/test')
   },
   methods: {
     //查询单位是否已注册过
