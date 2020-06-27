@@ -14,6 +14,8 @@
 			v-model="selectVal"
 			:placeholder="placeholder"
 			:items="items"
+			:item-text="itemText"
+			:item-value="itemValue"
 			@input="inputFn"
 			@change="changeFn"
 			@click="clickFn"
@@ -64,6 +66,14 @@ export default {
 		noDataText:{
 			type: String,
 			default: '暂无选项数据'
+		},
+		itemText:{
+			type: String,
+			default: 'text'
+		},
+		itemValue:{
+			type: String,
+			default: 'value'
 		}
 	},
 	data() {

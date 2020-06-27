@@ -14,19 +14,7 @@ export const yw_querylist = (ywxh, pageNo = '1', pageSize = '10', data = {}) => 
 });
 
 export const yw_goDetail = (_this, ywxh, item) => {
-	let mbid;
-	let pdfname;
-	if (ywxh == "6210") {
-		mbid='1005';
-		pdfname='期房网签合同PDF';}
-	if (ywxh == "6310") {
-		mbid='1001';
-		pdfname='现房网签合同PDF';}
-	if (ywxh == "6410") {
-		mbid='301';
-		pdfname='预售许可证';
-	}
-	_this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh+ "&mbid=" +mbid+ "&pdfname=" +pdfname);
+	_this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh);
 }
 
 //详细界面
@@ -40,6 +28,73 @@ export const getZjList = (data) => http.get('/file/getYwZjLb/upload', {
 });
 
 export const yw_headers = {
+	"6110": [{
+			text: '业务编号',
+			value: 'ywbh',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '创建者',
+			value: "cjrmc",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '申请时间',
+			value: "cjsj",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '办结时间',
+			value: "wcsj",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '业务状态',
+			value: "ztmc",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '步骤名称',
+			value: 'bzmc',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '合同号',
+			value: 'htbh',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '出受人',
+			value: 'yd_grqch',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '买受人',
+			value: 'grqch',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '坐落',
+			value: 'zl',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '操作',
+			value: 'actions',
+			align: 'center',
+			sortable: false,
+		},
+	],
 	"6210": [{
 			text: '业务编号',
 			value: 'ywbh',
@@ -212,7 +267,62 @@ export const yw_headers = {
 		},
 		{
 			text: '开发企业',
-			value: 'kfqy',
+			value: 'grqch',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '坐落',
+			value: 'zl',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '操作',
+			value: 'actions',
+			align: 'center',
+			sortable: false,
+		},
+	],
+	"6510": [{
+			text: '业务编号',
+			value: 'ywbh',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '创建者',
+			value: "cjrmc",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '申请时间',
+			value: "cjsj",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '办结时间',
+			value: "wcsj",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '业务状态',
+			value: "ztmc",
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '步骤名称',
+			value: 'bzmc',
+			align: 'center',
+			filterable: false
+		},
+		{
+			text: '开发企业',
+			value: 'grqch',
 			align: 'center',
 			filterable: false
 		},

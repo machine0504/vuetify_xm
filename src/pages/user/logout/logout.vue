@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-card class="mx-auto" max-width="400">
+    <v-card class="mx-auto" max-width="1200">
       <v-img
         class="white--text align-end"
         height="200px"
@@ -11,6 +11,7 @@
         <div>退出登录将清空所有缓存数据</div>
       </v-card-text>
       <v-card-actions>
+        <v-spacer></v-spacer>
         <v-btn text color="deep-purple accent-4" @click="cancel">取消</v-btn>
         <v-btn text color="deep-purple accent-4" @click="deleteLogInfo">确认</v-btn>
       </v-card-actions>

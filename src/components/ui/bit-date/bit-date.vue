@@ -7,6 +7,8 @@
 					persistent-hint
 					hide-details="auto"
 					:rules="rules"
+					:dark="dark"
+					:dense="dense"
 					readonly
 					append-icon="mdi-calendar-month"
 					:disabled="disabled"
@@ -79,6 +81,14 @@ export default {
 		appendIcon: {
 			type: String,
 			default: ''
+		},
+		dark:{
+			type: Boolean,
+			default: false
+		},
+		dense:{
+			type: Boolean,
+			default: false
 		}
 	},
 	data() {

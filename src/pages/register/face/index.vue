@@ -135,8 +135,8 @@ export default {
       //   });
       // }
     },
-    submit() {
-      this.$http
+    async submit() {
+      await this.$http
         .post("/v1/user/register", {
           grqch: this.registerData.grqch,
           zjlb: this.registerData.zjlb,

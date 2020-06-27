@@ -20,8 +20,8 @@ export default {
   data() {
     return {
       dialog: true,
-    //   zhiwen: false,
-    //   showFinger: false,
+      //   zhiwen: false,
+      //   showFinger: false,
       fingertext: "请扫描指纹"
     };
   },
@@ -54,19 +54,21 @@ export default {
         plus.nativeUI.alert("此设备未录入指纹，请到设置中开启");
         return;
       }
-      //开启指纹识别验证()
-    //   this.showFinger = true;
-    //   this.fingertext = "请扫描指纹";
-
       var waiting = null;
       plus.fingerprint.authenticate(
-        (v)=> {
-          plus.nativeUI.alert("指纹识别成功");
-          plus.nativeUI.alert(JSON.stringify(v))
-        //   _this.zhiwen = true;
-        //   _this.showFinger = false;
+        v => {
+          // plus.nativeUI.alert("指纹识别成功");
+          // plus.nativeUI.alert("1", JSON.stringify(v));
+          plus.device.getInfo({
+            success: function(e) {
+              plus.nativeUI.alert("getDeviceInfo success: " + JSON.stringify(e));
+            },
+            fail: function(e) {
+              plus.nativeUI.alert("getDeviceInfo failed: " + JSON.stringify(e));
+            }
+          });
         },
-        (e)=> {
+        e => {
           switch (e.code) {
             case e.AUTHENTICATE_MISMATCH:
               plus.nativeUI.toast("指纹匹配失败，请重新输入");
@@ -76,8 +78,8 @@ export default {
               plus.nativeUI.alert(
                 "指纹识别失败次数超出限制，请使用其它方式进行认证"
               );
-              this.dialog=false
-              this.$router.push('login')
+              this.dialog = false;
+              this.$router.push("login");
               break;
             default:
               plus.nativeUI.alert("指纹识别失败(" + e.code + ")，请重试");
