@@ -86,7 +86,7 @@ export default {
 		if(this.value!=''&&this.value){
 			this.selectVal = this.value;
 		}else if(this.items.length>0){
-			this.selectVal = this.items[0].value;
+			this.selectVal = this.items[0][this.itemValue];
 		}else{
 			this.selectVal = '';
 		}
