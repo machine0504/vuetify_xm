@@ -15,7 +15,10 @@ export default [
 	},{
 		path: '/apply',
 		name: 'apply',
-		component: () => import('@/pages/apply/apply')
+		component: () => import('@/pages/apply/apply'),
+		meta: {
+		    keepAlive: true
+		}
 	},{
 		path: '/seller',
 		name: 'seller',

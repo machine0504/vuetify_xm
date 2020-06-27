@@ -123,7 +123,7 @@
 									<bit-input label="坐落" value=""></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="规划用途" :items="[{value:'住宅',text:'住宅'},{value:'商用',text:'商用'}]"></bit-select>
+									<bit-select label="规划用途1" :items="[{value:'住宅',text:'住宅'},{value:'商用',text:'商用'}]"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select label="建筑结构" :items="[{value:'钢筋混泥土',text:'钢筋混泥土'}]"></bit-select>
@@ -276,6 +276,19 @@ export default {
 		this.hdjdydm = this.$route.query.hdjdydm;
 		await this.init();
 	},
+	async beforeRouteEnter(to,from,next){
+		//每次进来去查询是否已维护合同
+		next(()=>{
+			console.log(1)
+		})
+	},
+	async beforeRouteLeave(to,from,next){
+		console.log(to,from,next)
+		if(to.path=='/ctt/ht/qf'){
+			
+		}
+		next(false);
+	},
 	methods:{
 		//初始化
 		async init(){
@@ -291,7 +304,7 @@ export default {
 				await this.skfOptsFn();
 				this.isLoad = false;
 				await this.$loading.hide();
-			})
+			}).catch(err=>{this.isLoad = false;})
 		},
 		//收款方选项
 		skfOptsFn() {
@@ -325,7 +338,7 @@ export default {
 		},
 		//下一步 维护合同
 		async goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=202006070001&ywmcxh=3101`);
+			this.$bit.router.push(`/ctt/ht/qf?ywbh=202006070001`);
 			return false
 			//先保存数据拿到业务编号 在跳转
 			await document.activeElement.blur();
