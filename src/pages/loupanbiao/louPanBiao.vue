@@ -1,13 +1,15 @@
 <template>
   <v-container>
     <v-container style="text-align: center;">
+      
         <v-container>
-          <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="background-color: #007ae1;border: solid 1px #d1d4d6;">
-            {{ZXH}}幢
-          </v-row>
+          <v-card>
+            <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
+              {{ZXH}}幢
+            </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
-          <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-15px;border: solid 1px #d1d4d6;">
-              <v-col class="pa-3" cols="3" style="background-color: #fff;border-left: solid 1px #d1d4d6;border-right: solid 1px #d1d4d6;">楼层</v-col>
+          <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-10px;">
+              <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
                 <v-col class="pa-3" cols="2" style="border-left: solid 1px #d1d4d6;">
                   <!-- <small>1/3</small> -->
@@ -15,7 +17,7 @@
                   <v-btn fab @click="reduce" dark x-small color="#007ce186">
                     <v-icon dark>mdi-chevron-left</v-icon>
                   </v-btn>
-                </v-col>
+                </v-col> 
                 <v-col class="pa-3" cols="5">
                   <transition 
                     enter-active-class="animate__animated animate__bounceOut" 
@@ -40,6 +42,7 @@
                 </v-col>
           </v-row>
           </v-touch>
+          </v-card>
         </v-container>
 
         <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
