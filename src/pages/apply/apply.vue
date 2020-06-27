@@ -190,38 +190,54 @@
 				</div>
 			</div>
 			
-			<!-- 上传资料 拉取-->
-			<div class="apply-div">
-				<div class="bit-title">
-					<bit-title title="附件资料"></bit-title>
-				</div>
-				<template v-if="zjlbLoadSt!='success'">
-					<!-- 骨架加载 -->
-					 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
-					 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
-					 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
-					 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
-				</template>
-				<template v-if="zjlbLoadSt=='success'">
-					<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
-						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-						<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
-					</div>
-				</template>
-				
-			</div>
-			
-			<!-- 按钮 -->
+			<!-- 按钮 维护合同-->
 			<div class="apply-div">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col cols="12" sm="8" md="4" lg="2">
 							<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="saveFn">已确认,分享二维码</v-btn>
+							<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
 						</v-col>
 					</v-row>
 				</div>
 			</div>
+			
+			<!-- 从维护合同后返回 -->
+			<template v-if="0">
+				<!-- 上传资料 拉取-->
+				<div class="apply-div">
+					<div class="bit-title">
+						<bit-title title="附件资料"></bit-title>
+					</div>
+					<template v-if="zjlbLoadSt!='success'">
+						<!-- 骨架加载 -->
+						 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
+						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+						 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
+						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+					</template>
+					<template v-if="zjlbLoadSt=='success'">
+						<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
+							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+							<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
+						</div>
+					</template>
+					
+				</div>
+				
+				<!-- 按钮 -->
+				<div class="apply-div">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col cols="12" sm="8" md="4" lg="2">
+								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
+								<v-btn class="mt-3" x-large block color="primary" @click="saveFn">已确认,分享二维码</v-btn>
+							</v-col>
+						</v-row>
+					</div>
+				</div>
+			</template>
+			
 			
 		</v-form>
 		
@@ -265,7 +281,7 @@ export default {
 		async init(){
 			await this.$loading.show();
 			await this.getApplyData();
-			this.getZjlbFn();
+			//this.getZjlbFn();
 		},
 		//获取房屋信息
 		async getApplyData(){
@@ -307,25 +323,11 @@ export default {
 				this.zjlbLoadSt = 'success';
 			})
 		},
-		//上传资料
-		addZjlbFn(e,item){
-			console.log('add:',item)
-			// "/file/upload" zjxh, ywbh,zjmc: this.wjmc,imgdata: dataURL.split(",")[1]
-			//最后保存数据的时候在提交
-			item.uploadList.push({
-				zjlj:'data:image/jpg;base64,'+e
-			})
-		},
-		//删除资料
-		delZjlbFn(e,index,item){
-			console.log('del:',e,index,item)
-			///file/delete?id=${item}
-			if(!e.id){
-				item.uploadList.splice(index,1);
-			}
-		},
-		//保存上传业务
-		async saveFn(){
+		//下一步 维护合同
+		async goNextFn(){
+			this.$bit.router.push(`/ctt/ht/qf?ywbh=202006070001&ywmcxh=3101`);
+			return false
+			//先保存数据拿到业务编号 在跳转
 			await document.activeElement.blur();
 			if(this.$refs.form.validate()){
 				await this.$loading.show();
@@ -346,15 +348,33 @@ export default {
 				console.log('提交的数据:',postData)
 				await this.$api.sellerSubmit(postData).then(async res => {
 					this.ywbh = res;
-					//确认同意
-					await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
-						//分享二维码
-						await this.shareFn();
-					}).catch(err=>{});
+					//跳往合同维护
+					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();
 			}
+		},
+		//上传资料
+		addZjlbFn(e,item){
+			console.log('add:',item)
+			// "/file/upload" zjxh, ywbh,zjmc: this.wjmc,imgdata: dataURL.split(",")[1]
+			//最后保存数据的时候在提交
+			item.uploadList.push({
+				zjlj:'data:image/jpg;base64,'+e
+			})
+		},
+		//删除资料
+		delZjlbFn(e,index,item){
+			console.log('del:',e,index,item)
+			///file/delete?id=${item}
+			if(!e.id){
+				item.uploadList.splice(index,1);
+			}
+		},
+		//保存上传业务
+		async saveFn(){
+			
 		},
 		//确认同意
 		async confirmFn() {
