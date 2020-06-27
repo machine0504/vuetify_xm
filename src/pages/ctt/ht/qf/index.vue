@@ -129,17 +129,17 @@
             }
         },
         mounted() {
-            if(this.$route.query.ywbh && this.$route.query.ywmcxh) {
+            if(this.$route.query.ywbh ) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,
-                    "ywmcxh": this.$route.query.ywmcxh
+                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr
                 })
             }else{
-                this.$message.error('未获取到 ywbh 及 ywmcxh的值')
+                this.$message.error('未获取到 ywbh的值')
             }
         }
     }
