@@ -63,7 +63,7 @@
           <v-card-actions>
             <span style="margin-left:8px">{{cgrqch}}</span>
             <v-spacer></v-spacer>
-            <v-btn dark color="green" fab x-small @click="addchild" v-if="childshow">
+            <!-- <v-btn dark color="green" fab x-small @click="addchild" v-if="childshow">
               <v-icon size="24">mdi-plus</v-icon>
             </v-btn>
             <v-btn dark color="green" fab x-small @click="csure" v-if="ceditshow">
@@ -71,7 +71,7 @@
             </v-btn>
             <v-btn dark color="red" fab x-small @click="cclose" v-if="ceditshow">
               <v-icon size="24">mdi-close</v-icon>
-            </v-btn>
+            </v-btn> -->
             <v-btn dark color="pink" fab x-small @click="cdelete(i)" v-if="csaveshow">
               <v-icon size="24">mdi-minus</v-icon>
             </v-btn>
@@ -262,6 +262,8 @@ export default {
           this.wgrqch = "配偶信息";
           this.wifedata = res.poxx;
         } else {
+            this.wifedata=res.poxx
+          this.wgrqch='添加配偶信息'
           this.wifeshow = true;
           this.wsaveshow = false;
           this.wdisable = false;
@@ -274,9 +276,11 @@ export default {
           this.childata = res.wcnzn;
           this.addstate=true
         } else {
+          this.cgrqch='添加未成年子女信息'
           this.childshow = true;
           this.csaveshow = false;
           this.cdisable = false;
+          this.childata=res.wcnzn
         }
       });
     },
@@ -304,7 +308,8 @@ export default {
             wcnzn: this.childata
           })
           .then(res => {
-            console.log(res);
+            console.log(res)
+            this.getMyfamily()
           });
       }
     },
@@ -331,6 +336,7 @@ export default {
     },
     //保存未成年子女信息
     async csure() {
+        console.log('uu',this.wifedata)
       if (this.$refs.cform.validate()) {
         this.childshow = false;
         this.ceditshow = false;
@@ -339,12 +345,7 @@ export default {
         this.cgrqch = "未成年子女信息";
         await this.$http
           .post("/family/saveFamilyMembers", {
-            poxx: {
-              grqch: this.wname,
-              zjlb: this.wzjlb,
-              lxdh: this.wlxdh,
-              zjhm: this.wzjhm
-            },
+            poxx: this.wifedata,
             wcnzn: [
               {
                 grqch: this.cname,
@@ -374,12 +375,7 @@ export default {
       }
       await this.$http
         .post("/family/saveFamilyMembers", {
-          poxx: {
-            grqch: this.wname,
-            zjlb: this.wzjlb,
-            lxdh: this.wlxdh,
-            zjhm: this.wzjhm
-          },
+          poxx: this.wifedata,
           wcnzn: newarr
         })
         .then(res => {
@@ -393,12 +389,13 @@ export default {
     },
     async csure1() {
         console.log(111)
+        console.log(this.addstate)
       if (this.$refs.cform.validate()) {
-        this.childshow1 = false;
+        this.childshow1 = true;
         this.ceditshow1 = false;
-        this.csaveshow1 = true;
-        this.cdisable1 = true;
-        this.cgrqch1 = "未成年子女信息";
+        this.csaveshow1 = false;
+        this.cdisable1 = false;
+        this.cgrqch1 = "添加未成年子女信息";
         let newarr = [
           {
             grqch: this.cname1,
@@ -406,17 +403,15 @@ export default {
             zjhm: this.czjhm1
           }
         ];
+        this.childata.push.apply(this.childata,newarr)
+        console.log(this.childata)
         await this.$http
           .post("/family/saveFamilyMembers", {
-            poxx: {
-              grqch: this.wname,
-              zjlb: this.wzjlb,
-              lxdh: this.wlxdh,
-              zjhm: this.wzjhm
-            },
-            wcnzn: (this.childata = this.childata.concat(newarr))
+            poxx: this.wifedata,
+            wcnzn: this.childata
           })
           .then(res => {
+            this.addstate=false
             console.log(res);
             this.getMyfamily()
           });

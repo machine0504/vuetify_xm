@@ -129,15 +129,18 @@
             }
         },
         mounted() {
-            //todo 获取请求数据
-            let data = {
-                "ywbh": 2020020300002,
-                "ywmcxh": 3101
+            if(this.$route.query.ywbh && this.$route.query.ywmcxh) {
+                let data = {
+                    "ywbh": this.$route.query.ywbh,
+                    "ywmcxh": this.$route.query.ywmcxh
+                }
+                queryContractDataByYwbh(data).then((res) => {
+                    this.ywInfo = res
+                    this.htnr = this.ywInfo.htnr
+                })
+            }else{
+                this.$message.error('未获取到 ywbh 及 ywmcxh的值')
             }
-            queryContractDataByYwbh(data).then((res) => {
-                this.ywInfo = res
-                this.htnr = this.ywInfo.htnr
-            })
         }
     }
 </script>
