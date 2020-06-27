@@ -57,7 +57,7 @@
 				pageNo: 1,
                 headers: [
                     {text: '幢序号', value: 'zxh',align: 'center'},
-					{text: '期现房', value: 'qxfmc',align: 'center', filterable: false},
+					{text: '建筑物状态', value: 'qxfmc',align: 'center', filterable: false},
                     // {text: '幢登记单元代码', value: 'zhdjdydm',align: 'center', filterable: false},
                     // {text: '幢编码', value: 'zhbm',align: 'center', filterable: false},
 					// {text: '宗地序号', value: 'zdxh',align: 'center', filterable: false},
