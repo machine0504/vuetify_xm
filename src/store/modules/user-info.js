@@ -21,7 +21,10 @@ const mutations = {
 		state.grqch = data.userinfo.grqch;
 		state.zjhm = data.userinfo.zjhm;
 		state.lxdh = data.userinfo.lxdh;
-		state.dwinfo = data.dwinfo
+		state.dwinfo = data.dwinfo;
+		if(data.dwinfo&&data.dwinfo.length>0){
+			
+		}
 	}
 }
 

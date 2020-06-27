@@ -190,71 +190,55 @@
 				</div>
 			</div>
 			
-			<!-- 按钮 维护合同-->
-			<template v-if="+validatecodeCanNext!=1">
-				<div class="validatecode-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
-							</v-col>
-						</v-row>
-					</div>
-				</div>
-			</template>
 			
-			<!-- 从维护合同后返回 -->
-			<template v-if="+validatecodeCanNext==1">
-				<!-- 维护合同 -->
-				<div class="validatecode-div">
-					<div class="bit-title">
-						<bit-title title="合同">
-							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goNextFn">
-									<span style="line-height: 20px;">修改合同></span>
-								</v-btn>
-							</template>
-						</bit-title>
-						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
-					</div>
+			<!-- 维护合同 -->
+			<div class="validatecode-div">
+				<div class="bit-title">
+					<bit-title title="合同">
+						<template slot="btn">
+							<v-btn depressed text color="primary">
+								<span style="line-height: 20px;">填写合同></span>
+							</v-btn>
+						</template>
+					</bit-title>
+					<bit-tip tip="温馨提示:请点击填写合同,并如实填写相关信息!"></bit-tip>
 				</div>
-				<!-- 上传资料 拉取-->
-				<div class="apply-div">
-					<div class="bit-title">
-						<bit-title title="附件资料"></bit-title>
-					</div>
-					<template v-if="zjlbLoadSt!='success'">
-						<!-- 骨架加载 -->
-						 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
-						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
-						 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
-						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
-					</template>
-					<template v-if="zjlbLoadSt=='success'">
-						<!-- <div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-							<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
-						</div> -->
-						<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-						</div>
-					</template>	
+			</div>
+			<!-- 上传资料 拉取-->
+			<div class="apply-div">
+				<div class="bit-title">
+					<bit-title title="附件资料"></bit-title>
 				</div>
-				
-				<!-- 按钮 -->
-				<div class="apply-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码</v-btn>
-							</v-col>
-						</v-row>
+				<template v-if="zjlbLoadSt!='success'">
+					<!-- 骨架加载 -->
+					 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
+					 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+					 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
+					 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+				</template>
+				<template v-if="zjlbLoadSt=='success'">
+					<!-- <div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
+						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+						<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
+					</div> -->
+					<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
+						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+						<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 					</div>
+				</template>	
+			</div>
+			
+			<!-- 按钮 -->
+			<div class="apply-div">
+				<div class="btn-div">
+					<v-row justify="center">
+						<v-col cols="12" sm="8" md="4" lg="2">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="saveFn">已确认,保存</v-btn>
+						</v-col>
+					</v-row>
 				</div>
-			</template>
+			</div>
 			
 			
 		</v-form>
@@ -270,17 +254,19 @@ export default {
 	    return{
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
-			isLoad:true,
+			isLoad:false,
 			validatecodeCanNext:null,
 			zjlbLoadSt:'',
-			code:''
+			code:'',
+			zjlbData:[]
 			
 	    }
 	},
 	async mounted() {
-		this.ywxh = this.$route.query.ywxh;
-		this.hdjdydm = this.$route.query.hdjdydm;
-		await this.init();
+		if(this.$route.query.code){
+			this.code = this.$route.query.code;
+			await this.init();
+		}
 	},
 	async beforeRouteLeave(to,from,next){
 		if(to.path=='/ctt/ht/qf'){
@@ -292,20 +278,59 @@ export default {
 		//初始化
 		async init(){
 			await this.$loading.show();
-			await this.getBusinessDataFn();
-			//this.getZjlbFn();
+			//await this.getBusinessDataFn();
+			this.getZjlbFn();
 		},
 		//根据code获取信息
 		async getBusinessDataFn(){
-			await this.$http.post('businesslpb/getHouseDetail',{hdjdydm:this.hdjdydm}).then(async res=>{
-				this.house = res.h[0];
-				this.yideng = res.gr;
-				await this.skfOptsFn();
-				this.isLoad = false;
-				await this.$loading.hide();
-			}).catch(err=>{this.isLoad = false;})
+			// await this.$api.getDetail({ ywbh:'2020062700011'}).then(async res=>{
+			// 	console.log(res)
+			// }).catch(err=>{this.isLoad = false;})
 		},
-		
+		//获取资料上传列表
+		async getZjlbFn(){
+			await this.$loading.show();
+			await this.$api.getZjList({ywbh:'2020062700011'}).then(async res => {
+				this.zjlbData = res.buyer;
+				console.log(this.zjlbData)
+				//循环拉取证件
+				//....
+				this.zjlbLoadSt = 'success';
+				await this.$loading.hide();
+			}).catch(err=>{});
+		},
+		//保存
+		async saveFn(){
+			await document.activeElement.blur();
+			if(+this.validatecodeCanNext==1){
+				if(this.$refs.form.validate()){
+					await this.$loading.show();
+					//组装数据
+					let postData = {};
+					//业务序号
+					postData['ywxh'] = this.ywxh;
+					//业务编号
+					postData['ywbh'] = this.ywbh;
+					//房屋信息
+					postData['house'] = this.house;
+					//已登
+					postData['yideng'] = this.yideng;
+					//交易信息
+					postData['bussinfo'] = this.bussinfo;
+					console.log('提交的数据:',postData)
+					await this.$api.buyerSubmit(postData).then(async res => {
+						await this.$loading.hide();
+						await this.$message.success('保存成功!');
+						await this.$bit.router.back();
+					}).catch(err=>{});
+				}else{
+					await this.$bit.scrollToErr();
+				}
+			}else{
+				await this.$message.warning('请点击填写合同,并如实填写相关信息!');
+			}
+			
+		}
 	}
 	
 }
