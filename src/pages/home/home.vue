@@ -238,7 +238,7 @@ export default {
           name:'买抵现房',
           show:true,
           fn:()=>{
-            this.$router.push('houses/?ywxh=1111')
+            this.$router.push('/list?ywxh=1111')
           }
         }
       ],
@@ -318,7 +318,7 @@ export default {
                   name:'卖抵现房',
                   show:true,
                   fn:()=>{
-                    this.$router.push('houses/?ywxh=2031')
+                    this.$router.push('/list?ywxh=2031')
                   }
                 }
                 // {
@@ -420,7 +420,7 @@ export default {
             else if(res.dwinfo.dwlb==='银行'){
               let addroles=[
                 {name:'现房抵押',show:true,fn:()=>{
-                  this.$router.push('houses/?ywxh=2031')
+                  this.$router.push('/list?ywxh=2031')
                 }}
               ]
               this.typeArray = this.typeArray.concat(addroles);

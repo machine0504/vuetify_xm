@@ -5,10 +5,6 @@
 			<div class="search-div" style="display: flex;justify-content: space-between;align-items: center;">
 				<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
 					<v-col class="py-0 px-4" cols="12" xs="12" sm="12" md="5" lg="4" style="display: flex;justify-content:space-between;align-items: center;">
-						<!-- <v-text-field class="pt-0 mt-0" height="40px" hide-details placeholder="小区名称/预售许可证号"></v-text-field>
-						<v-btn class="px-3" height="40px" color="primary" @click="searchFn">
-							<v-icon size="18" style="margin-top: 2px;">mdi-magnify</v-icon> 查询
-						</v-btn> -->
 						<v-text-field class="pt-0 mt-0" clearable outlined hide-details v-model="keyword" placeholder="输入关键词筛选" append-icon="mdi-filter"></v-text-field>
 					</v-col>
 				</v-row>
@@ -54,25 +50,35 @@ export default {
 		if(this.$route.query.ywxh){
 			this.ywxh = this.$route.query.ywxh
 		}
-		await this.getZhDataFn();
+		await this.init();
 		await this.$loading.hide();
 	},
 	methods: {
-		//table headers配置
-		setHeadersConfigFn(){
-			this.headers = [
-				{ text: '路街巷', align: 'center', sortable: false, class:'bit-table-header', width:"25%", value: 'ljx' },
-				{ text: '小区', align: 'center', sortable: false, class:'bit-table-header', width:"35%", value: 'xqyh' },
-				{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'jzwmc' },
-				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
-			]
+		//初始化
+		async init(){
+			if(+this.ywxh==2031){
+				this.headers = [
+					{ text: '幢编码', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'zhbm' },
+					// { text: '小区', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'xqyh' },
+					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'jzwmc' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+				];
+				await this.getZhDataFn();
+			}else if(+this.ywxh==1111){
+				this.headers = [
+					{ text: '房屋坐落', align: 'center', sortable: false, class:'bit-table-header', width:"25%", value: 'zl' },
+					{ text: '权利人', align: 'center', sortable: false, class:'bit-table-header', width:"35%", value: 'qlr' },
+					{ text: '建筑面积', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'jzmj' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+				];
+				await this.getHouseInfoFn();
+			}
 		},
 		//获取幢列表
 		async getZhDataFn(){
 			console.log(this.grInfo.dwinfo)
 			await this.$http.post('/businesslpb/getLpbZh1',{ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
 				if(res.zh1){
-					this.setHeadersConfigFn();
 					this.listData = res.zh1;
 					this.isLoad = false;
 					await this.$loading.hide();
@@ -81,6 +87,13 @@ export default {
 					this.isLoad = false;
 					await this.$message.error('未查询到房屋信息!')
 				}
+			}).catch(err=>{this.isLoad = false;})
+		},
+		async getHouseInfoFn() {
+			await this.$api.searchHouse({}).then(async res=>{
+				this.listData = res.fwxx;
+				this.isLoad = false;
+				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
 		},
 		//返回权利人
