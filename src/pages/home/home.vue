@@ -293,13 +293,13 @@ export default {
     };
   },
   async created() {
-    console.log(2,this.$route.params.account)
-    await this.$http.post('/sys/login/login',{
-      account:this.$route.params.account,
-      password:this.$route.params.password
-    }).then(res=>{
-      console.log(res)
-    })
+    // console.log(2,this.$route.params.account)
+    // await this.$http.post('/sys/login/login',{
+    //   account:this.$route.params.account,
+    //   password:this.$route.params.password
+    // }).then(res=>{
+    //   console.log(res)
+    // })
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);

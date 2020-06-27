@@ -305,6 +305,8 @@ export default {
 	async beforeRouteLeave(to,from,next){
 		if(to.path=='/ctt/ht/qf'){
 			await this.$bit.session.setItem('applyCanNext','1');
+		}else{
+			await this.$bit.session.removeItem('applyCanNext');
 		}
 		next();
 	},
@@ -411,6 +413,7 @@ export default {
 				//交易信息
 				postData['bussinfo'] = this.bussinfo;
 				console.log('提交的数据:',postData)
+				this.$bit.router.push('/share',{share:encodeURIComponent(`http://192.168.125.25:8080/#/validatecode?ywbh=${this.ywbh}`)})
 				await this.$api.sellerSubmit(postData).then(async res => {
 					this.ywbh = res;
 					await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
