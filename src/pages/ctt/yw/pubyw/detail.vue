@@ -245,6 +245,11 @@ export default {
 				this.isShow='0';
 				this.pdfname='现售许可证PDF';
 			}
+			if (this.yw_xh == "6360") {
+				id='1001';
+				this.isShow='-1';
+				this.pdfname='买卖抵现房PDF';
+			}
 	
             let ywbh = this.$route.query.ywbh;
             console.log("ywbh",ywbh)
