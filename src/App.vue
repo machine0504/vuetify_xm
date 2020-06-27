@@ -49,7 +49,12 @@ export default {
 		backFn(){
 			document.activeElement.blur();
 			if(this.$route.Path !=='/index'){
-				this.$router.back();
+				if(window.history.length>1){
+					this.$router.back();
+				}else{
+					 window.close()
+				}
+
 			}
 		}
 	}

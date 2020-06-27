@@ -63,7 +63,11 @@ const router = {
 	},
 	back:(num)=>{
 		if(num ==void 0) {num = -1}
-		Router.back();
+		if(window.history.length>1){
+			Router.back(num);
+		}else{
+			 window.close()
+		}
 	}
 }
 

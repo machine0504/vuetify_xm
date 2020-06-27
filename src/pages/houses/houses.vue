@@ -38,6 +38,7 @@ export default {
 	components: {},
 	data() {
 		return {
+			grInfo: this.$store.getters['userInfo/get'],
 			isLoad: true,
 			ywxh:'',
 			keyword:'',
@@ -68,7 +69,8 @@ export default {
 		},
 		//获取幢列表
 		async getZhDataFn(){
-			await this.$http.post('/businesslpb/getLpbZh1',{a:1}).then(async res=>{
+			console.log(this.grInfo.dwinfo)
+			await this.$http.post('/businesslpb/getLpbZh1',{ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
 				if(res.zh1){
 					this.setHeadersConfigFn();
 					this.listData = res.zh1;

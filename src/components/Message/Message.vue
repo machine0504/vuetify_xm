@@ -1,6 +1,6 @@
 <template>
 	<!--   消息提示     -->
-	<v-snackbar class="bit-snackbar" absolute v-model="status" :color="color" dismissible top :timeout="time">{{ msg }}</v-snackbar>
+	<v-snackbar class="bit-snackbar" fixed v-model="status" :color="color" dismissible top :timeout="time">{{ msg }}</v-snackbar>
 </template>
 
 <script>

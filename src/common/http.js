@@ -46,7 +46,6 @@ service.interceptors.response.use(async response => {
 		await Vue.prototype.$message.error('未登录或登录已过期!');
 		return Promise.reject(res.msg)
 	}else{
-		//console.log(3)
 		await Vue.prototype.$loading.hide();
 		if(res['content']){
 			await Vue.prototype.$message.error(res.content);
