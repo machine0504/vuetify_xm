@@ -191,19 +191,34 @@
 			</div>
 			
 			<!-- 按钮 维护合同-->
-			<div class="apply-div">
-				<div class="btn-div">
-					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2">
-							<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
-						</v-col>
-					</v-row>
+			<template v-if="+applyCanNext!=1">
+				<div class="apply-div">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col cols="12" sm="8" md="4" lg="2">
+								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
+								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+							</v-col>
+						</v-row>
+					</div>
 				</div>
-			</div>
+			</template>
 			
 			<!-- 从维护合同后返回 -->
-			<template v-if="0">
+			<template v-if="+applyCanNext==1">
+				<!-- 维护合同 -->
+				<div class="apply-div">
+					<div class="bit-title">
+						<bit-title title="合同">
+							<template slot="btn">
+								<v-btn depressed text color="primary" @click="goNextFn">
+									<span style="line-height: 20px;">修改合同></span>
+								</v-btn>
+							</template>
+						</bit-title>
+						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
+					</div>
+				</div>
 				<!-- 上传资料 拉取-->
 				<div class="apply-div">
 					<div class="bit-title">
@@ -217,12 +232,15 @@
 						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
 					</template>
 					<template v-if="zjlbLoadSt=='success'">
-						<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
+						<!-- <div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
 							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
 							<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
+						</div> -->
+						<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
+							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 						</div>
-					</template>
-					
+					</template>	
 				</div>
 				
 				<!-- 按钮 -->
@@ -231,7 +249,7 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
 								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="saveFn">已确认,分享二维码</v-btn>
+								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码</v-btn>
 							</v-col>
 						</v-row>
 					</div>
@@ -245,7 +263,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/test';
+import upLoad from '@/components/uploads/index';
 export default {
     components:{upLoad},
 	data(){
@@ -253,9 +271,10 @@ export default {
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			isLoad:true,
+			applyCanNext:null,
 			zjlbLoadSt:'',
 			ywxh:'',
-			ywbh:'',
+			ywbh:'2020062700011',
 			hdjdydm:'',
 			house:null,
 			yideng:[],
@@ -276,18 +295,18 @@ export default {
 		this.hdjdydm = this.$route.query.hdjdydm;
 		await this.init();
 	},
-	async beforeRouteEnter(to,from,next){
-		//每次进来去查询是否已维护合同
-		next(()=>{
-			console.log(1)
-		})
+	async activated(){
+		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
+		if(this.applyCanNext!==1&&+applyCanNext==1){
+			this.applyCanNext = applyCanNext;
+			await this.getZjlbFn();
+		}
 	},
 	async beforeRouteLeave(to,from,next){
-		console.log(to,from,next)
 		if(to.path=='/ctt/ht/qf'){
-			
+			await this.$bit.session.setItem('applyCanNext','1');
 		}
-		next(false);
+		next();
 	},
 	methods:{
 		//初始化
@@ -318,27 +337,20 @@ export default {
 			});
 		},
 		//获取资料上传列表
-		getZjlbFn(){
-			this.$http.get(`/file/getUploadListByYwxh?ywxh=${this.ywxh}`,{bitload:false}).then(res=>{
-				if(res.length>1){
-					res.forEach(val=>{
-						val.uploadList = [];
-						if(val.shm=='卖方'){
-							this.zjlbData.push(val)
-						}
-					})
-				}else{
-					this.zjlbData = res;
-				}
+		async getZjlbFn(){
+			await this.$loading.show();
+			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+				this.zjlbData = res.seller;
 				console.log(this.zjlbData)
 				//循环拉取证件
 				//....
 				this.zjlbLoadSt = 'success';
-			})
+				await this.$loading.hide();
+			}).catch(err=>{});
 		},
 		//下一步 维护合同
 		async goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=202006070001`);
+			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 			return false
 			//先保存数据拿到业务编号 在跳转
 			await document.activeElement.blur();
@@ -368,45 +380,51 @@ export default {
 				await this.$bit.scrollToErr();
 			}
 		},
-		//上传资料
-		addZjlbFn(e,item){
-			console.log('add:',item)
-			// "/file/upload" zjxh, ywbh,zjmc: this.wjmc,imgdata: dataURL.split(",")[1]
-			//最后保存数据的时候在提交
-			item.uploadList.push({
-				zjlj:'data:image/jpg;base64,'+e
-			})
-		},
-		//删除资料
-		delZjlbFn(e,index,item){
-			console.log('del:',e,index,item)
-			///file/delete?id=${item}
-			if(!e.id){
-				item.uploadList.splice(index,1);
-			}
-		},
-		//保存上传业务
-		async saveFn(){
-			
-		},
 		//确认同意
 		async confirmFn() {
-			// await this.$loading.show();
-			// await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
-			// 	await this.$loading.hide();
-			// 	await this.$message.success('分享成功!请等待其他权利人确认!');
-			// 	this.tipNeed = false;
-			// 	await this.$bit.router.back();
-			// });
+			await this.$loading.show();
+			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
+				await this.$loading.hide();
+				await this.$message.success('分享成功!请等待其他权利人确认!');
+				this.tipNeed = false;
+				await this.$bit.router.back();
+			});
 		},
 		//分享二维码
 		async shareFn(){
-			await this.$api.getQRCode({ ywbh: this.ywbh }).then(async res => {
-				await this.$loading.hide();
-				await this.$message.success('分享成功!');
-				await this.$bit.session.setItem('lscode',res.code);
-				//await this.$bit.router.back();
-			});
+			//先保存数据拿到业务编号 在跳转
+			await document.activeElement.blur();
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				//组装数据
+				let postData = {};
+				//业务序号
+				postData['ywxh'] = this.ywxh;
+				//业务编号
+				if (this.ywbh) {
+					postData['ywbh'] = this.ywbh;
+				}
+				//房屋信息
+				postData['house'] = this.house;
+				//已登
+				postData['yideng'] = this.yideng;
+				//交易信息
+				postData['bussinfo'] = this.bussinfo;
+				console.log('提交的数据:',postData)
+				await this.$api.sellerSubmit(postData).then(async res => {
+					this.ywbh = res;
+					await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
+						await this.$api.getQRCode({ ywbh: this.ywbh }).then(async res => {
+							await this.$bit.session.setItem('lscode',res.code);
+							await this.$loading.hide();
+							await this.$message.success('分享成功!');
+							await this.$bit.router.back();
+						});
+					}).catch(err=>{});
+				}).catch(err=>{});
+			}else{
+				await this.$bit.scrollToErr();
+			}
 		}
 	}
 	

@@ -28,6 +28,10 @@ export default [
 		name: 'buyer',
 		component: () => import('@/pages/buyer/buyer')
 	},{
+		path: '/validatecode',
+		name: 'validatecode',
+		component: () => import('@/pages/validatecode/validatecode')
+	},{
 		path: '/mortgage',
 		name: 'mortgage',
 		component: () => import('@/pages/mortgage/mortgage')
