@@ -85,7 +85,7 @@
 					{
 						name: '存量房买卖',
 						show: true,
-						path: "/ctt/yw/clfwqba?ywxh=6110"
+						path: "/ctt/yw/pubyw?ywxh=6110"
 					},
 					{
 						name: '存量房买卖(含抵押)-未实现',
@@ -109,8 +109,13 @@
 					},
 					{
 						name: '预售许可新建',
-						show: false,
+						show: true,
 						path: "/ctt/yw/pubyw?ywxh=6410"
+					},
+					{
+						name: '现售许可新建',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6510"
 					},
 				],
 				cardColors: [

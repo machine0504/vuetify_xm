@@ -196,18 +196,6 @@ export default [
                 meta:{ title: '楼盘表',cttBar: true}
             },
             {
-                path: 'yw/clfwqba',
-                name: 'ctt-clfwqba',
-                component: () => import('../pages/ctt/yw/clfwqba/clfwqba'),
-                meta:{ title: '存量房买卖',cttBar: true ,keepAlive: false}
-            },
-			{
-			    path: 'clfwqba/detail',
-			    name: 'ctt-clfwqba-detail',
-			    component: () => import('../pages/ctt/yw/clfwqba/detail'),
-			    meta:{ title: '详细',cttBar: true}
-			},
-            {
                 path: 'yw/pubyw',
                 name: 'ctt-pubyw',
                 component: () => import('../pages/ctt/yw/pubyw/pubyw'),
