@@ -14,29 +14,24 @@
                 <v-col class="pa-3" cols="2" style="border-left: solid 1px #d1d4d6;">
                   <!-- <small>1/3</small> -->
                   <!-- <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon> -->
-                  <v-btn fab @click="reduce" x-small color="#77b5e9">
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
                 </v-col> 
                 <v-col class="pa-3" cols="5">
-                  <transition 
-                    enter-active-class="animate__animated animate__bounceOut" 
-                    leave-active-class=""
-                  >
-                    <span v-if="!visible">{{danYuanHao}}</span>
-                  </transition>
-                  <transition 
+                  {{danYuanHao}}
+                  <!-- <transition 
                     enter-active-class="animate__animated animate__bounceOut" 
                     leave-active-class=""
                   >
                     <span v-if="visible">{{danYuanHao}}</span>
-                  </transition>
+                  </transition> -->
                   单元
                 </v-col>
                 <v-col class="pa-3" cols="2" style="">
                   <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
                   <!-- <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon> -->
-                  <v-btn  @click="add" fab x-small color="#77b5e9">
+                  <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
                 </v-col>
@@ -100,12 +95,13 @@ export default {
         {
           c:[
               {
-                "ch": 0,
+                "qsc": 0,
                 "h":[
                     {"hh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               }
           ],
+          dy: "0"
         }
       ],
       ifChangeDanyuan:true,
@@ -170,16 +166,14 @@ export default {
             result = 2; //向下
         } else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
             console.log("向左");
-            if(this.ifChangeDanyuan == true){
-              this.add();
-            }
-            // result = 3; //向左
+            // if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+            //   this.add();
+            // }
         } else if (angle >= -45 && angle <= 45) {
             console.log("向右");
-            if(this.ifChangeDanyuan == true){
-              this.reduce();
-            }
-            // result = 4; //向右
+            // if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+            //   this.reduce();
+            // }
         }
         return result;
     },
@@ -238,6 +232,9 @@ export default {
         console.log("reduce2")
     },
      async add(){
+      if(this.listData.length < 2){//单元数量少于2时，不切换
+        return;
+      }
       this.carouselModel++;
 
       this.animateIn = '';
@@ -260,6 +257,10 @@ export default {
       
     },
     reduce(){
+      if(this.listData.length < 2){//单元数量少于2时，不切换
+        return;
+      }
+      
       if(this.carouselModel == 0){
         this.carouselModel = this.listData.length - 1;
       }else{
