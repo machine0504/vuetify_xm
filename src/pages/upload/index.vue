@@ -1,28 +1,11 @@
 <template>
   <v-container>
-    <div style="text-align: center;">
-      <h3
-        style="margin-top: 60px"
-      >Your browser fingerprint with default settings (canvas, screen resolutin, activeX disabled)</h3>
-      <h1 id="fp1">{{val1}}</h1>
-    </div>
-    <div style="text-align: center;">
-      <h3 style="margin-top: 20px">Your browser fingerprint with canvas enabled is:</h3>
-      <h1 id="fp2">{{val2}}</h1>
-    </div>
-    <div style="text-align: center;">
-      <h3 style="margin-top: 20px">Your browser fingerprint with ie_activex enabled is:</h3>
-      <h1 id="fp3">{{val3}}</h1>
-    </div>
-    <div style="text-align: center;">
-      <h3 style="margin-top: 20px">Your browser fingerprint with screen_resolution enabled is:</h3>
-      <h1 id="fp4">{{val4}}</h1>
-    </div>
+    <myUpload :imgdata="imgdata1"></myUpload>
   </v-container>
 </template>
 <script>
 /*eslint-disable*/
-import myUpload from "../../components/uploads/index";
+import myUpload from "../../components/uploads/test";
 export default {
   data() {
     return {
@@ -35,10 +18,6 @@ export default {
       terms: true,
       url: "http://192.168.125.14:1989/adi/jkpz/pdf/111.pdf",
       src: "",
-      val1: "",
-      val2: "",
-      val3: "",
-      val4: ""
     };
   },
   components: {
