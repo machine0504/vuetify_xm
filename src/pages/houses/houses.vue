@@ -66,21 +66,19 @@ export default {
 				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
 			]
 		},
-		//获取房屋信息
-		async getHouseInfoFn() {
-			await this.$api.searchHouse({}).then(async res=>{
-				this.listData = res.fwxx;
-				this.isLoad = false;
-				await this.$loading.hide();
-			}).catch(err=>{this.isLoad = false;})
-		},
 		//获取幢列表
 		async getZhDataFn(){
 			await this.$http.post('/businesslpb/getLpbZh1',{a:1}).then(async res=>{
-				this.setHeadersConfigFn();
-				this.listData = res.zh1;
-				this.isLoad = false;
-				await this.$loading.hide();
+				if(res.zh1){
+					this.setHeadersConfigFn();
+					this.listData = res.zh1;
+					this.isLoad = false;
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					this.isLoad = false;
+					await this.$message.error('未查询到房屋信息!')
+				}
 			}).catch(err=>{this.isLoad = false;})
 		},
 		//返回权利人

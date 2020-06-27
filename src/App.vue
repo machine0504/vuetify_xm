@@ -1,11 +1,11 @@
 <template>
 	<v-app>
-		<v-app-bar class="bit-app-bar" dense app  v-if="$store.state.tabload.tabload.show">
-			<v-app-bar-nav-icon :ripple="false">
-				<v-img width=40 src="@/assets/applogo2.png" v-if="+appBar.logoType==1"></v-img>
-				<v-icon :ripple="false" size="40" style="width: 40px; height: 40px;"  v-if="+appBar.logoType>1" @click="backFn">mdi-chevron-left</v-icon>
-			</v-app-bar-nav-icon>
-			<v-toolbar-title class="text-uppercase">{{appBar.title}}</v-toolbar-title>
+		<v-app-bar :ripple="false" class="bit-app-bar" dense app  v-if="$store.state.tabload.tabload.show">
+			<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
+				<v-img width=40 style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType==1"></v-img>
+				<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;"  v-if="+appBar.logoType>1" @click.prevent="backFn">mdi-chevron-left</v-icon>
+				<span>{{appBar.title}}</span>
+			</v-toolbar-title>
 			<v-spacer></v-spacer>
 			<v-toolbar-items v-if="+appBar.logoType==1">
 				<v-btn text to="/login" v-if="!$store.state.login.isLogin.login">登录</v-btn>
@@ -17,7 +17,12 @@
 			</v-toolbar-items>
 		</v-app-bar>
 		
-		<v-content><router-view></router-view></v-content>
+		<v-content>
+			<keep-alive>
+			  <router-view v-if="$route.meta.keepAlive"></router-view>
+			</keep-alive>
+			<router-view v-if="!$route.meta.keepAlive"></router-view>
+		</v-content>
 	</v-app>
 </template>
 <script>
@@ -42,7 +47,8 @@ export default {
 	},
 	methods:{
 		backFn(){
-			if(this.$route.fullPath !=='/index'){
+			document.activeElement.blur();
+			if(this.$route.Path !=='/index'){
 				this.$router.back();
 			}
 		}

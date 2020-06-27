@@ -34,6 +34,18 @@
 							<v-text-field label="发证机关" :disabled="!isEditing" v-model="dw.fzjg" maxlength="50" :counter="50" clearable
 							 outlined dense></v-text-field>
 						</v-col>
+						<!-- <v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field v-model="dw.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" clearable outlined dense></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<bit-date label="资质生效日期" outlined v-model="dw.zzsx1rq"></bit-date>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<bit-date label="资质失效日期" v-model="dw.zzsx2rq"></bit-date>
+						</v-col> -->
 						<!-- 联系信息 -->
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.gddhhm" maxlength="15" :counter="15" label="固定电话" clearable outlined dense></v-text-field>
