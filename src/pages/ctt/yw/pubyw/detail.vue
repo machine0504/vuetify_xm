@@ -19,7 +19,7 @@
 			</div>
 		</template>
 		<!-- 卖方信息 -->
-		<template>
+		<template v-if="isShow=='-1'">
 			<div class="bit-title"><bit-title title="出受人信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3" v-for="(yd, index) in yideng" :key="index">
@@ -36,7 +36,7 @@
 			</div>
 		</template>
 		<!-- 买方信息 -->
-		<template v-if="jiangdeng.length > 0">
+		<template v-if="jiangdeng.length > 0 && isShow=='-1' ">
 			<div class="bit-title"><bit-title title="买受人信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3" v-for="(jd, index) in jiangdeng" :key="index">
@@ -52,8 +52,24 @@
 				</div>
 			</div>
 		</template>
+		<template v-if="isShow=='0'">
+			<div class="bit-title"><bit-title title="开发企业信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3" v-for="(jd, index) in jiangdeng" :key="index">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input disabled auto-grow label="开发企业" :value="jd.grqch + '（' + jd.zjhm + '）'"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
 		<!-- 合同信息 -->
-		<template>
+		<template v-if="isShow=='-1'">
 			<div class="bit-title"><bit-title title="合同约定信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -122,7 +138,7 @@
 		<!-- 上传的资料 -->
 		<template>
             <div class="bit-title"><bit-title title="收缴要件信息"></bit-title></div>
-			<bit-tip v-if="upLoadList.length == 0" class="py-2" tip=" 温馨提示: 未查询到买卖双方上传的资料"></bit-tip>
+			<bit-tip v-if="upLoadList.length == 0" class="py-2" tip=" 温馨提示: 未查询到上传的资料"></bit-tip>
 			<bit-tip v-if="upLoadList.length > 0" class="py-2" tip=" 温馨提示: 以下资料为买卖双方已上传的资料"></bit-tip>
 			<div v-for="(up, index) in upLoadList" :key="index">
 				<template v-if="up.uploadList.length > 0">
@@ -135,6 +151,14 @@
             <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
+		<template v-if="yw_xh == 6110">
+		    <div class="bit-title"><bit-title title="备案证明PDF"></bit-title></div>
+		    <iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
+		</template>
+		<!-- <template v-if="yw_xh == 6410 && ywzt == -1 && ywbz == '尾活动'">
+		    <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
+		    <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
+		</template> -->
         <template>
             <bit-tip class="py-2 text-center" tip="------------我是底线------------"></bit-tip>
         </template>
@@ -191,22 +215,52 @@ export default {
 			}).catch((err) => {
 				this.$message.error(err)
 			})
-			this.pdfname = this.$route.query.pdfname;
-            //存量房合同
+			
+			this.yw_xh = this.$route.query.ywxh;
+			this.ywzt = this.$route.query.ywzt;
+			this.ywbz = this.$route.query.ywbz;
+			let id;
+			if (this.yw_xh == "6110") {
+				id='1004';
+				this.isShow ='-1';
+				this.pdfname='存量房合同PDF';
+			}
+			if (this.yw_xh == "6210") {
+				id='1005';
+				this.isShow ='-1';
+				this.pdfname='期房网签合同PDF';
+			}
+			if (this.yw_xh == "6310") {
+				id='1001';
+				this.isShow='-1';
+				this.pdfname='现房网签合同PDF';
+			}
+			if (this.yw_xh == "6410") {
+				id='301';
+				this.isShow='0';
+				this.pdfname='预售许可证PDF';
+			}
+			if (this.yw_xh == "6510") {
+				id='401';
+				this.isShow='0';
+				this.pdfname='现售许可证PDF';
+			}
+	
             let ywbh = this.$route.query.ywbh;
             console.log("ywbh",ywbh)
-			let id = this.$route.query.mbid;
             console.log("id",id)
             let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
             let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
             console.log("pdfUrl",pdfUrl)
             this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+			
 			//备案证明
 			let idBazm = 1012;
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
 			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${idBazm}&ywbh=${ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+			
 		}
 	},
 	methods: {
