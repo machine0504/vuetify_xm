@@ -4,14 +4,13 @@ import djq from './ctt/djq'
 export default [
     {
         path: '/ctt',
-        name: 'ctt',
         component: () => import('../pages/ctt'),
         children:[
             ...ht,
             ...djq,
             {
                 path: '/',
-                name: 'ctt-register',
+                name: 'ctt-index',
                 component: () => import('../pages/ctt/home'),
                 meta:{ title: '云TT',cttBar: true}
             },
@@ -107,19 +106,19 @@ export default [
 			},
 			{
 				path: 'sqdw/detail',
-				name: 'ctt-sqdw',
+				name: 'ctt-sqdw-detail',
 				component: () => import('../pages/ctt/dwgr/sqdw/detail'),
 				meta:{ title: '单位详情',cttBar: true}
 			},
 			{
 				path: 'sqdw/split',
-				name: 'ctt-sqdw',
+				name: 'ctt-sqdw-split',
 				component: () => import('../pages/ctt/dwgr/sqdw/split'),
 				meta:{ title: '单位拆分',cttBar: true}
 			},
 			{
 				path: 'sqdw/merge',
-				name: '',
+				name: 'ctt-sqdw-merge',
 				component: () => import('../pages/ctt/dwgr/sqdw/merge'),
 				meta:{ title: '单位合并',cttBar: true}
 			},
@@ -131,7 +130,7 @@ export default [
 			},
 			{
 				path: 'sqgr/detail',
-				name: '',
+				name: 'ctt-sqgr-detail',
 				component: () => import('../pages/ctt/dwgr/sqgr/detail'),
 				meta:{ title: '个人详情',cttBar: true}
 			},

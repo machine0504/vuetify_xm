@@ -5,6 +5,12 @@ export default [
         component: () => import('@/pages/ctt/ht/xf'),
         meta:{ title: '商品房买卖合同',cttBar: true}
     },
+	{
+	    path: 'ht/xfmb',
+	    name: 'ctt-xfhtmb',
+	    component: () => import('@/pages/ctt/ht/xf'),
+	    meta:{ title: '商品房买卖合同模板',cttBar: true}
+	},
     {
         path: 'ht/qf',
         name: 'ctt-qfht',
