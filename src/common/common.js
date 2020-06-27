@@ -38,6 +38,14 @@ const retrunRouterParamId = (param) => {
 		paramId: encodeURIComponent(paramIdStr)
 	}
 }
+
+//获取路由传参的实际对象
+const getRealParam = (_this) => {
+	let strTemp = session.getItem(_this.$route.query.paramId)
+	let paramObj = JSON.parse(strTemp);
+	return paramObj;
+}
+
 const router = {
 	push:(path,data,session)=>{
 		if(data==void 0){
@@ -177,5 +185,6 @@ export default {
 	router,
 	subStr,
 	listStatus,
-	scrollToErr
+	scrollToErr,
+	getRealParam
 }
