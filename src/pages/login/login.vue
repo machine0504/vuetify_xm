@@ -47,8 +47,7 @@
       </v-row>
       <v-row justify="center">
         <v-btn outlined color="#0099e1" ripple large min-width="250" center @click="dialog=true">
-          其它登录
-          <v-icon dark right>mdi-send-circle-outline</v-icon>
+          其它登录方式
         </v-btn>
       </v-row>
       <v-dialog v-model="dialog" width="70%">
@@ -60,7 +59,12 @@
           </v-card-actions>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn text color="primary">指纹登录</v-btn>
+            <v-btn text color="primary" @click="finger">指纹登录</v-btn>
+            <v-spacer></v-spacer>
+          </v-card-actions>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn text color="primary" @click="yanzhen">验证码登录</v-btn>
             <v-spacer></v-spacer>
           </v-card-actions>
         </v-card>
@@ -94,6 +98,12 @@ export default {
     };
   },
   methods: {
+    yanzhen(){
+      this.$router.push('checking')
+    },
+    finger(){
+      this.$router.push('finger')
+    },
     async testapi() {
       if (this.$refs.form.validate()) {
         await loginApi({ account: this.username, password: this.password })

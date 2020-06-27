@@ -11,7 +11,7 @@
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
 						<v-select label="单位类别" v-model="dw.dwlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-						 :items="$selectList.dwlb" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
+						 :items="$ctt_computed_dwlb(ywxh)" :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-select>
 					</v-col>
 					<v-col class="py-0" cols="12" sm="6">
 						<v-text-field label="单位全称" v-model="dw.dwqch" hint="必填" persistent-hint :rules="validateRules.NOEmpty" maxlength="50"
@@ -99,7 +99,7 @@
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
 										<v-select label="单位类别" v-model="dwItem.dwlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey"
-										 :rules="validateRules.NOEmpty" :items="$selectList.dwlb" :readonly="!isEditing_2" :clearable="isEditing_2"
+										 :rules="validateRules.NOEmpty" :items="$ctt_computed_dwlb(ywxh)" :readonly="!isEditing_2" :clearable="isEditing_2"
 										 outlined dense></v-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6">
@@ -207,7 +207,6 @@
 		emailRule
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		zy_query,
 		sqdw_split,
 	} from '../../../../apis/ctt-dwgr.js'
@@ -230,13 +229,13 @@
 				pasRules,
 				validateCodeRules
 			},
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			dw: null, //拆分前单位
 			newItems: [], //拆分后单位集合
 			valid: true, //form表单校验结果
+			ywxh: null
 		}),
 		created() {
+			this.ywxh = this.$route.query.ywxh;
 			// 通过接口获取
 			const postData = {
 				dwxh: this.$route.query.dwxh
@@ -287,7 +286,7 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					sqdw_split(this.dw, this.newItems).then(resp => {
+					sqdw_split(this.ywxh, this.dw, this.newItems).then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					});

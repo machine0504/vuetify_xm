@@ -12,7 +12,7 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="单位类别" :disabled="!isEditing" v-model="dw.dwlb" hint="必填" persistent-hint item-text="dickey"
-							 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlb" clearable outlined dense></v-select>
+							 item-value="dickey" :rules="validateRules.NOEmpty" :items="$ctt_computed_dwlb(ywxh)" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="单位全称" :disabled="!isEditing" v-model="dw.dwqch" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
@@ -51,16 +51,16 @@
 							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="省"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="市"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县" clearable
-							 outlined dense></v-select>
+							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="区县"
+							 clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field v-model="lx.jdb" maxlength="50" :counter="50" label="街道办" clearable outlined dense></v-text-field>
@@ -94,7 +94,6 @@
 		emailRule
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		zy_query,
 		sqdw_change,
 		sqdw_cancel
@@ -120,15 +119,15 @@
 			isLoading: false,
 			search: null,
 			timer: "",
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			//form表单校验结果
 			valid: true,
 			//form 输入项
 			dw: {},
-			lx: {}
+			lx: {},
+			ywxh: null
 		}),
 		created() {
+			this.ywxh = this.$route.query.ywxh;
 			// 通过接口获取
 			const postData = {
 				dwxh: this.$route.query.dwxh
@@ -146,8 +145,7 @@
 				}
 			});
 		},
-		computed: {
-		},
+		computed: {},
 		watch: {
 			//自动补全检测值
 			search(val) {
@@ -206,7 +204,7 @@
 					const postData = {
 						dw: [this.dw]
 					}
-					sqdw_change(postData).then(resp => {
+					sqdw_change(this.ywxh, postData).then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
@@ -232,9 +230,10 @@
 						onPress: () => {
 							console.log(this.dw)
 							//调用注销接口
-							sqdw_cancel({
+							const postData = {
 								dwxh: this.dw.dwxh
-							}).then(resp => {
+							}
+							sqdw_cancel(this.ywxh, postData).then(resp => {
 								this.is_success = true;
 								this.dw.issfyx = 0;
 								this.$message.success(this.$CT.OPER_SUCCESS);
@@ -249,7 +248,4 @@
 	}
 </script>
 <style>
-	.fab2 {
-		bottom: calc(72px + 16px) !important;
-	}
 </style>

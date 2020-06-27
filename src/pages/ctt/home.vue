@@ -1,15 +1,15 @@
 <template>
-	<v-container class="pa-0">
+	<v-container class="pa-0 mt-3">
 		<v-row cols="12" class="pa-6 headerImg">
 			<v-col><h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3></v-col>
 		</v-row>
 		<v-row>
 			<v-col cols="4" align="center" justify="center" v-for="(item,k) in initeTypeArray" :key="k">
-				<router-link :to="item.path">
 					<v-card width="50" height="50" :color="cardColors[k]" style="margin-bottom:2px;">
-						<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+						<router-link :to="item.path">
+							<v-icon color="#ffffff" size="50">{{iconNames[k]}}</v-icon>
+						</router-link>
 					</v-card>
-				</router-link>
 				<span>{{item.name}}</span>
 			</v-col>
 		</v-row>
@@ -23,19 +23,19 @@
 			return {
 				typeArray: [
 					{
-						name: '单位',
+						name: '申请单位',
 						show: true,
 						path: "/ctt/sqdw?ywxh=1110"
 					},
 					{
-						name: '个人',
-						show: true,
+						name: '申请个人',
+						show: false,
 						path: "/ctt/sqgr?ywxh=1120"
 					},
 					{
-						name: '响应个人',
-						show: false,
-						path: "/ctt/sqgr?ywxh=2222"
+						name: '响应单位',
+						show: true,
+						path: "/ctt/sqdw?ywxh=1130"
 					},
 					{
 						name: '宗地',
@@ -97,13 +97,29 @@
                         show: true,
                         path: "/ctt/djq/list"
                     },
+					{
+						name: '商品期房买卖',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6210"
+					},
+					{
+						name: '商品现房买卖',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6310"
+					},
+					{
+						name: '预售许可新建',
+						show: false,
+						path: "/ctt/yw/pubyw?ywxh=6410"
+					},
 				],
 				cardColors: [
-					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#36dd14', '#36dd14', '#36dd14'
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14',
 				],
 				iconNames: [
-					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well',
-					'mdi-wardrobe-outline', 'mdi-wardrobe-outline', 'mdi-wardrobe-outline', 'mdi-wardrobe-outline'
+					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
+					'mdi-city','mdi-home-city','mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
+					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 				],
 				initeTypeArray: [],
 			}

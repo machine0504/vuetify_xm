@@ -177,6 +177,18 @@ export default [
 				component: () => import('../pages/ctt/xzqh/detail'),
 				meta:{ title: '行政区划详情',cttBar: true}
 			},
+			{
+				path: 'xzqh/merge',
+				name: 'ctt-xzqh-merge',
+				component: () => import('../pages/ctt/xzqh/merge'),
+				meta:{ title: '行政区划合并',cttBar: true}
+			},
+			{
+				path: 'xzqh/split',
+				name: 'ctt-xzqh-split',
+				component: () => import('../pages/ctt/xzqh/split'),
+				meta:{ title: '行政区划拆分',cttBar: true}
+			},
             {
                 path: 'public/lpb',
                 name: 'ctt-lpb',
@@ -193,6 +205,18 @@ export default [
 			    path: 'clfwqba/detail',
 			    name: 'ctt-clfwqba-detail',
 			    component: () => import('../pages/ctt/yw/clfwqba/detail'),
+			    meta:{ title: '详细',cttBar: true}
+			},
+            {
+                path: 'yw/pubyw',
+                name: 'ctt-pubyw',
+                component: () => import('../pages/ctt/yw/pubyw/pubyw'),
+                meta:{ title: '业务列表',cttBar: true ,keepAlive: false}
+            },
+			{
+			    path: 'pubyw/detail',
+			    name: 'ctt-pubyw-detail',
+			    component: () => import('../pages/ctt/yw/pubyw/detail'),
 			    meta:{ title: '详细',cttBar: true}
 			}
         ]

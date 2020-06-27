@@ -4,13 +4,13 @@
 			<v-form ref="form" v-model="valid">
 				<v-container>
 					<v-row>
-						<v-col v-if="!_app_dwxh" class="py-0" cols="12" sm="6">
+						<v-col v-if="!gr.dwxh" class="py-0" cols="12" sm="6">
 							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
 							 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense
 							 flat cache-items></v-autocomplete>
 						</v-col>
-						<v-col v-if="_app_dwxh" class="py-0" cols="12" sm="6">
-							<v-text-field v-model="_app_dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
+						<v-col v-if="gr.dwxh" class="py-0" cols="12" sm="6">
+							<v-text-field v-model="gr.dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
@@ -26,11 +26,10 @@
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
-							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填"
-							 :validate-on-blur="toUper()" persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18"
-							 clearable outlined dense></v-text-field>
+							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
+							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" clearable outlined dense></v-text-field>
 							<!-- 其他只有非空校验 -->
-							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填()" persistent-hint :rules="validateRules.NOEmpty"
+							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
 							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
@@ -112,7 +111,6 @@
 		checkIdNumberValid
 	} from '../../../../common/validate-rules';
 	import {
-		dwgr_selectList,
 		sqgr_add
 	} from '../../../../apis/ctt-dwgr.js'
 	export default {
@@ -135,13 +133,12 @@
 			isLoading: false,
 			search: null,
 			timer: "",
-			//集中引进数据字典
-			selectList: dwgr_selectList,
 			//form表单校验结果
 			valid: true,
 			//form 输入项
 			gr: {
 				dwxh: null,
+				dwqch:null,
 				grlb: null,
 				grqch: null,
 				zjlb: "居民身份证",
@@ -171,7 +168,8 @@
 
 		}),
 		created() {
-			this.gr.dwxh = this._app_dwxh;
+			this.gr.dwxh = this.$route.query.dwxh;
+			this.gr.dwqch =  this.$route.query.dwqch;
 			this.ywxh = this.$route.query.ywxh;
 		},
 		computed: {},
@@ -226,7 +224,7 @@
 				//校验
 				this.$refs.form.validate();
 				if (this.valid) {
-					if (this.gr.zjlb == "居民身份证" && !checkIdNumberValid(this.gr.zjhm )) {
+					if (this.gr.zjlb == "居民身份证" && !checkIdNumberValid(this.gr.zjhm)) {
 						this.$message.error("身份证号码不规范");
 						return false;
 					}
@@ -236,7 +234,7 @@
 					const postData = {
 						gr: [this.gr]
 					}
-					sqgr_add(postData, this.ywxh == "1120" ? "1121" : "xxxx").then(resp => {
+					sqgr_add(this.ywxh, postData).then(resp => {
 						this.is_success = true;
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {

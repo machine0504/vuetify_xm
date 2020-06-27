@@ -2,39 +2,31 @@
 	<div class="page-houses pa-4" v-if="!isLoad">
 		<template v-if="listData.length>=0">
 			<!-- 查询 -->
-			<div class="search-div px-3" style="display: flex;justify-content: space-between;align-items: center;">
+			<div class="search-div" style="display: flex;justify-content: space-between;align-items: center;">
 				<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
-					<v-col class="py-0" cols="12" xs="12" sm="12" md="5" lg="4">
-						<bit-input style="margin-bottom: 0;" label="预售许可证" clearable placeholder="请输入预售许可证"></bit-input>
+					<v-col class="py-0 px-4" cols="12" xs="12" sm="12" md="5" lg="4" style="display: flex;justify-content:space-between;align-items: center;">
+						<!-- <v-text-field class="pt-0 mt-0" height="40px" hide-details placeholder="小区名称/预售许可证号"></v-text-field>
+						<v-btn class="px-3" height="40px" color="primary" @click="searchFn">
+							<v-icon size="18" style="margin-top: 2px;">mdi-magnify</v-icon> 查询
+						</v-btn> -->
+						<v-text-field class="pt-0 mt-0" clearable outlined hide-details v-model="keyword" placeholder="输入关键词筛选" append-icon="mdi-filter"></v-text-field>
 					</v-col>
-					<v-col class="py-0" cols="12" xs="12" sm="12" md="5" lg="4">
-						<bit-input style="margin-bottom: 0;" label="房屋坐落" clearable placeholder="请输入房屋坐落"></bit-input>
-					</v-col>
-					<div class="px-3 pt-4" style="flex: 1; display: flex;justify-content: flex-end;align-items: center;">
-						<v-btn color="primary" min-width="120px"><v-icon size="18">mdi-magnify</v-icon>搜索</v-btn>
-					</div>
 				</v-row>
 			</div>
 			<!-- 结果 -->
-			<div class="result-div mt-5 mt-md-10 mt-lg-12">
-				<v-data-table class="bit-table" mobile-breakpoint="960" :headers="headers" :page.sync="pageSize" :items-per-page="pageSize" @page-count="pageCount = $event" :items="listData" hide-default-footer>
+			<div class="result-div mt-4 mt-md-8 mt-lg-10">
+				<v-data-table class="bit-table" :headers="headers" :items="listData" :search="keyword" mobile-breakpoint="960" hide-default-footer>
 					<template v-slot:item.btns="{ item }">
-						<v-btn v-if="item.login_sfyd=='已登'&&item.sfsqr=='是'&&item.bzmc=='申请'" class="ml-1" color="error" @click="revokeFn(item.ywbh)">撤销</v-btn>
-						<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度</v-btn>
-						<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情</v-btn>
-					</template>
-					<template v-slot:item.zt="{ item }">
-						 <span style="color: #F0AD4E;">{{$bit.listStatus(item).str}}</span>
+						<v-btn class="ml-1" color="primary" @click="goLPBFn(item)">楼盘表<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 					</template>
 					<template v-slot:no-data>
-						<bit-empty tip="未获取到数据">
-							<template v-slot:btn>
-								<v-btn small dark color="cyan"><v-icon size="16">mdi-refresh</v-icon>重新获取</v-btn>
-							</template>
-						</bit-empty>
+						<bit-empty tip="未获取到数据"></bit-empty>
+					</template>
+					<template v-slot:no-results>
+						<bit-empty tip="未匹配到数据"></bit-empty>
 					</template>
 				</v-data-table>
-				<v-pagination v-if="+listData.length>+pageSize"  v-model="pageSize" :length="pageTotal"></v-pagination>
+				<!-- <v-pagination v-if="+listData.length>+pageSize"  v-model="pageSize" :length="pageTotal"></v-pagination> -->
 			</div>
 		</template>
 
@@ -47,6 +39,8 @@ export default {
 	data() {
 		return {
 			isLoad: true,
+			ywxh:'',
+			keyword:'',
 			currPageNo:1, //当前页
 			pageSize:10, //每页显示多少
 			pageTotal: 0, //总页数
@@ -55,27 +49,36 @@ export default {
 		};
 	},
 	async created() {
-		//商品房搜索 配置
-		this.headers = [
-			{ text: '预售许可证', align: 'center', sortable: false, class:'bit-table-header', width:150, value: 'ywbh' },
-			{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', value: 'zl' },
-			{ text: '出受人', align: 'center', sortable: false, class:'bit-table-header', width:140, value: 'yd_grqch' },
-			{ text: '买受人', align: 'center', sortable: false, class:'bit-table-header', width:140, value: 'grqch' },
-			{ text: '状态', align: 'center', sortable: false, class:'bit-table-header', width:150, value: 'zt' },
-			{ text: '操作', align: 'center', sortable: false, class:'bit-table-header', width:250, value: 'btns' }
-		]
-	},
-	async mounted() {
 		await this.$loading.show();
-		this.ywxh = this.$route.query.ywxh;
-		await this.getHouseInfoFn();
+		if(this.$route.query.ywxh){
+			this.ywxh = this.$route.query.ywxh
+		}
+		await this.getZhDataFn();
 		await this.$loading.hide();
 	},
 	methods: {
+		//table headers配置
+		setHeadersConfigFn(){
+			this.headers = [
+				{ text: '路街巷', align: 'center', sortable: false, class:'bit-table-header', width:"25%", value: 'ljx' },
+				{ text: '小区', align: 'center', sortable: false, class:'bit-table-header', width:"35%", value: 'xqyh' },
+				{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'jzwmc' },
+				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+			]
+		},
 		//获取房屋信息
 		async getHouseInfoFn() {
 			await this.$api.searchHouse({}).then(async res=>{
 				this.listData = res.fwxx;
+				this.isLoad = false;
+				await this.$loading.hide();
+			}).catch(err=>{this.isLoad = false;})
+		},
+		//获取幢列表
+		async getZhDataFn(){
+			await this.$http.post('/businesslpb/getLpbZh1',{a:1}).then(async res=>{
+				this.setHeadersConfigFn();
+				this.listData = res.zh1;
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
@@ -95,6 +98,10 @@ export default {
 		},
 		goSellerFn2(house){
 			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh),ywxh:2011})
+		},
+		//楼盘表
+		goLPBFn(item){
+			this.$bit.router.push('/louPanBiao',{zxh:encodeURIComponent(item.zxh),ywxh:this.ywxh})
 		}
 	}
 };
