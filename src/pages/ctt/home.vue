@@ -77,40 +77,35 @@
                         show: false,
                         path: "/ctt/ht/clfzxjy"
                     },
-					{
-						name: '楼盘表',
-						show: false,
-						path: "/ctt/public/lpb"
-					},
-					{
-						name: '存量房买卖',
-						show: true,
-						path: "/ctt/yw/clfwqba?ywxh=6110"
-					},
-					{
-						name: '存量房买卖(含抵押)-未实现',
-						show: false,
-						path: "/ctt/"
-					},
                     {
                         name: '地籍区',
                         show: true,
                         path: "/ctt/djq/list"
                     },
 					{
-						name: '商品期房买卖',
+						name: '买卖期房',
 						show: true,
 						path: "/ctt/yw/pubyw?ywxh=6210"
 					},
 					{
-						name: '商品现房买卖',
+						name: '买卖现房',
 						show: true,
 						path: "/ctt/yw/pubyw?ywxh=6310"
 					},
 					{
+						name: '转移存量房',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6110"
+					},
+					{
 						name: '预售许可新建',
-						show: false,
+						show: true,
 						path: "/ctt/yw/pubyw?ywxh=6410"
+					},
+					{
+						name: '现售许可新建',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6510"
 					},
 				],
 				cardColors: [
