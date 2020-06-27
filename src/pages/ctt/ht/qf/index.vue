@@ -28,10 +28,13 @@
                 v-model="operation"
                 bottom
                 right
-                open-on-hover
                 fixed
                 direction="left"
                 transition="slide-x-reverse-transition"
+                @click.stop="operation = !operation"
+                @mouseover.stop="operation = true"
+                @mouseout.stop="operation = false"
+
         >
             <template v-slot:activator>
                 <v-btn

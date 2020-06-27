@@ -23,7 +23,9 @@
                 right
                 fixed
                 direction="left"
-                open-on-hover
+                @click.stop="operation = !operation"
+                @mouseover.stop="operation = true"
+                @mouseout.stop="operation = false"
                 transition="slide-x-reverse-transition"
         >
             <template v-slot:activator>

@@ -60,7 +60,7 @@
 					{
 						name: '期房合同',
 						show: false,
-						path: "/ctt/ht/qf"
+						path: "/ctt/ht/qf?ywbh=2020020300002"
 					},
 					{
 						name: '现房合同',
