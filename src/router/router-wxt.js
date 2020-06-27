@@ -11,7 +11,10 @@ export default [
 	},{
 		path: '/houses',
 		name: 'houses',
-		component: () => import('@/pages/houses/houses')
+		component: () => import('@/pages/houses/houses'),
+		meta: {
+		    keepAlive: true
+		}
 	},{
 		path: '/apply',
 		name: 'apply',
@@ -30,7 +33,10 @@ export default [
 	},{
 		path: '/validatecode',
 		name: 'validatecode',
-		component: () => import('@/pages/validatecode/validatecode')
+		component: () => import('@/pages/validatecode/validatecode'),
+		meta: {
+		    keepAlive: true
+		}
 	},{
 		path: '/share',
 		name: 'share',
@@ -42,7 +48,10 @@ export default [
 	},{
 		path: '/list',
 		name: 'list',
-		component: () => import('@/pages/list/list')
+		component: () => import('@/pages/list/list'),
+		meta: {
+		    keepAlive: true
+		}
 	},{
 		path: '/detail',
 		name: 'detail',

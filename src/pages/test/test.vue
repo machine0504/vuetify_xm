@@ -276,7 +276,7 @@ export default {
 </script>
 <style scoped>
 .aaa{
-  color:#007ae1;
+  color:#77b5e9;
   border: solid 1px #d1d4d6;
   text-align: center;
   background-color: #007ce186;

@@ -248,7 +248,7 @@
 					<div class="btn-div">
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
+								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码</v-btn>
 							</v-col>
 						</v-row>
@@ -413,7 +413,7 @@ export default {
 				//交易信息
 				postData['bussinfo'] = this.bussinfo;
 				console.log('提交的数据:',postData)
-				this.$bit.router.push('/share',{share:encodeURIComponent(`http://192.168.125.25:8080/#/validatecode?ywbh=${this.ywbh}`)})
+				this.$bit.router.push('/share',{share:encodeURIComponent(`http://192.168.125.25:8080/#/validatecode?code=cscode`)})
 				await this.$api.sellerSubmit(postData).then(async res => {
 					this.ywbh = res;
 					await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
