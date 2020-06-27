@@ -239,19 +239,19 @@ export default {
       right1:
         localStorage["menu"] !== undefined
           ? Boolean(JSON.parse(localStorage["menu"]).right1)
-          : true,
+          : false,
       right2:
         localStorage["menu"] !== undefined
           ? Boolean(JSON.parse(localStorage["menu"]).right2)
-          : true,
+          : false,
       right3:
         localStorage["menu"] !== undefined
           ? Boolean(JSON.parse(localStorage["menu"]).right3)
-          : true,
+          : false,
       right4:
         localStorage["menu"] !== undefined
           ? Boolean(JSON.parse(localStorage["menu"]).right4)
-          : true,
+          : false,
       //用户ID
       dlzh: "",
       //是否展开面板

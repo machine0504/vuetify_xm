@@ -33,7 +33,28 @@
         color="#9575cd"
         v-model="book"
       ></v-text-field>
-      <!-- <upload></upload> -->
+    </v-col>
+        <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-domain"
+        dark
+        placeholder="请选择企业资质生效日期"
+        color="#9575cd"
+        v-model="startDate"
+      ></v-text-field>
+      <!-- <v-date-picker v-model="picker"></v-date-picker> -->
+      <!-- <bit-date :placeholder="dataplaceholder"></bit-date> -->
+    </v-col>
+        <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-domain"
+        dark
+        placeholder="请选择企业资质失效日期"
+        color="#9575cd"
+        v-model="endDate"
+      ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
@@ -85,9 +106,13 @@ export default {
       zjlb:"统一社会信用代码",
       card:"",
       book: "",
+      startDate:"",
+      endDate:"",
       person: "",
       mobile: "",
-      address: ""
+      address: "",
+      picker: new Date().toISOString().substr(0, 10),
+      dataplaceholder:'资质证书生效时间'
     };
   },
   components:{

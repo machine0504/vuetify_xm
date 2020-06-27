@@ -30,6 +30,7 @@
                         <v-row class="unit-btn">
                           <v-btn depressed color="#2196F3" dark ripple @click="visit">邀请成员</v-btn>
                           <v-btn depressed color="#673AB7" dark ripple @click="unbind">解除绑定</v-btn>
+                          <v-btn depressed color="#26A69A" dark ripple>联动过户</v-btn>
                           <!-- <v-btn
                             depressed
                             color="#64b5f6"
