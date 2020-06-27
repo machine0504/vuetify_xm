@@ -22,6 +22,9 @@
 						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
 							拆分
 						</v-btn>
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goHtmb(item)">
+							{{item.qxfmc}}模板
+						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
 					    {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
@@ -54,7 +57,7 @@
 				pageNo: 1,
                 headers: [
                     {text: '幢序号', value: 'zxh',align: 'center'},
-					{text: '期现房', value: 'qxfmc',align: 'center', filterable: false},
+					{text: '建筑物状态', value: 'qxfmc',align: 'center', filterable: false},
                     // {text: '幢登记单元代码', value: 'zhdjdydm',align: 'center', filterable: false},
                     // {text: '幢编码', value: 'zhbm',align: 'center', filterable: false},
 					// {text: '宗地序号', value: 'zdxh',align: 'center', filterable: false},
@@ -156,6 +159,21 @@
 				this.$store.commit('CTTYw/zh/setZhList',this.selected)
 				this.$router.push('/ctt/zh/merge')
 		  	}
+		  },
+		  //合同模板
+		  goHtmb(item){
+			  if(item.jzhwzht){
+				  //2期房  3现房
+				  if(item.jzhwzht==2){
+					  this.$router.push(`/ctt/ht/qfmb?ywbh=${item.zhbm}&&ywmcxh=3101`);
+				  }else if(item.jzhwzht==3){
+				  	  this.$router.push(`/ctt/ht/xfmb?ywbh=${item.zhbm}&&ywmcxh=3101`);
+				  }else{
+					  this.$message.error('对幢的建筑物状态值为1和4的暂时未做处理!')
+				  }
+			  }else{
+				  this.$message.error('此幢的建筑物状态值不合理,请确认!')
+			  }
 		  }
         }
     }

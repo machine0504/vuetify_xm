@@ -9,7 +9,7 @@
 							<v-text-field label="幢序号" v-model="zhxx.zxh" clearable outlined dense disabled></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="期现房" :disabled="!is_edit" v-model="zhxx.qxf" hint="必填" persistent-hint item-text="text"
+							<v-select label="建筑物状态" :disabled="!is_edit" v-model="zhxx.jzhwzht" hint="必填" persistent-hint item-text="text"
 							 item-value="value" :rules="validateRules.NOEmpty" :items="qxfItems" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
@@ -151,7 +151,7 @@
 				qxfItems: [
 					{
 						text:'期房',
-						value:1,
+						value:2,
 					},
 					{
 						text:'现房',
