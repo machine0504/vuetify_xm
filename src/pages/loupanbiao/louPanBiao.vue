@@ -1,6 +1,6 @@
 <template>
-  <v-container>
-    <v-container style="text-align: center;">
+  <v-container style="padding:0px;">
+    <v-container style="text-align: center;padding:0px;">
       
         <v-container>
           <v-card>
@@ -47,11 +47,11 @@
 
         <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
-            <v-container no-gutters style="height:60vh;overflow-y: scroll;overflow-x: hidden;">
+            <v-container no-gutters style="height:100%;overflow-y: scroll;overflow-x: scroll;">
     
               <v-row cols="12" style="border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
-                  <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1"><small>{{items1.myc}}</small></v-col><!-- 层号 -->
+                  <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
                 <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="border: solid 1px #d1d4d6;" class="chaoChu">
                   <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
