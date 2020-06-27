@@ -1,6 +1,9 @@
 <template>
-    <div >
-        <v-stepper :value="stepNow" vertical light style="box-shadow: none">
+    <div>
+        <v-stepper :value="stepNow"
+                   vertical
+                   light
+                   style="box-shadow: none">
             <template v-for="n in steps.length">
                 <v-stepper-step
                         :key="`${n}-step`"
@@ -10,13 +13,31 @@
                 </v-stepper-step>
 
 
-                <v-stepper-content :key="`${n}-content`" :step="n">
+                <v-stepper-content :key="`${n}-content`"
+                                   :step="n">
 
                     <!--    动态插入各章节内容 根据ref挂载   -->
-                    <component :is="steps[n-1].name" v-model="htnr" :yw-info="ywInfo" class="ht-step"></component>
+                    <component :is="steps[n-1].name"
+                               v-model="htnr"
+                               :yw-info="ywInfo"
+                               class="ht-step"></component>
                 </v-stepper-content>
             </template>
         </v-stepper>
+        <v-btn
+                v-if="zhbm"
+                @click="applyTemplateOnZh"
+                fixed
+                fab
+                bottom
+                right
+                dark
+                color="primary"
+                style="bottom: 76px"
+
+        >
+           加载<br/>模板
+        </v-btn>
         <v-speed-dial
                 v-model="operation"
                 bottom
@@ -33,6 +54,7 @@
                         color="blue darken-2"
                         dark
                         fab
+
                 >
                     <v-icon v-if="operation">mdi-close</v-icon>
                     <v-icon v-else>mdi-plus</v-icon>
@@ -91,7 +113,9 @@
                     jjjg: {},
                     h: [{}]
                 },
-                htnr: {}
+                htnr: {},
+                //幢编码用于模板使用
+                zhbm: undefined,
             }
         },
         computed: {},
@@ -127,11 +151,27 @@
                 saveContractData(data).then(() => {
                     this.$message.success('保存成功！')
                 })
+            },
+            applyTemplateOnZh(){
+                let data = {
+                    "ywbh": this.zhbm,
+                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                }
+                queryContractDataByYwbh(data).then((res) => {
+                    //只替编辑的换合同内容
+                    if(res.htnr){
+                        this.htnr = res.htnr
+                    }else{
+                        this.htnr = {}
+                    }
+                    this.$message.success('模板应用成功')
+                })
             }
         },
         mounted() {
+            this.zhbm = this.$route.query.zhbm
             //获取请求数据
-            if(this.$route.query.ywbh ) {
+            if (this.$route.query.ywbh) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,
                     "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
@@ -140,7 +180,7 @@
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr
                 })
-            }else{
+            } else {
                 this.$message.error('未获取到 ywbh的值')
             }
         }
