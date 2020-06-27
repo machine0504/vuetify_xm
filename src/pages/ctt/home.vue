@@ -107,6 +107,11 @@
 						show: true,
 						path: "/ctt/yw/pubyw?ywxh=6510"
 					},
+					{
+						name: '买卖抵现房',
+						show: true,
+						path: "/ctt/yw/pubyw?ywxh=6360"
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14',
