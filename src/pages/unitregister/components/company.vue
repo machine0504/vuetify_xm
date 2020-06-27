@@ -34,27 +34,69 @@
         v-model="book"
       ></v-text-field>
     </v-col>
-        <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-domain"
-        dark
-        placeholder="请选择企业资质生效日期"
-        color="#9575cd"
-        v-model="startDate"
-      ></v-text-field>
-      <!-- <v-date-picker v-model="picker"></v-date-picker> -->
-      <!-- <bit-date :placeholder="dataplaceholder"></bit-date> -->
+    <v-col cols="12" sm="6">
+      <v-menu
+        v-model="menu1"
+        :close-on-content-click="false"
+        :nudge-right="40"
+        transition="scale-transition"
+        offset-y
+        min-width="290px"
+      >
+        <template v-slot:activator="{ on, attrs }">
+          <v-text-field
+            v-model="date1"
+            label="请选择企业证书生效日期"
+            prepend-icon="mdi-domain"
+            readonly
+            v-bind="attrs"
+            dense
+            dark
+            v-on="on"
+            color="#9575cd"
+          ></v-text-field>
+        </template>
+        <v-date-picker
+          v-model="date1"
+          no-title
+          scrollable
+          locale="zh-cn"
+          :day-format="val => {return val.split('-')[2]}"
+          @input="menu1 = false"
+        ></v-date-picker>
+      </v-menu>
     </v-col>
-        <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-domain"
-        dark
-        placeholder="请选择企业资质失效日期"
-        color="#9575cd"
-        v-model="endDate"
-      ></v-text-field>
+    <v-col cols="12" sm="6">
+      <v-menu
+        v-model="menu2"
+        :close-on-content-click="false"
+        :nudge-right="40"
+        transition="scale-transition"
+        offset-y
+        min-width="290px"
+      >
+        <template v-slot:activator="{ on, attrs }">
+          <v-text-field
+            v-model="date2"
+            label="请选择企业证书失效日期"
+            prepend-icon="mdi-domain"
+            readonly
+            v-bind="attrs"
+            dense
+            dark
+            v-on="on"
+            color="#9575cd"
+          ></v-text-field>
+        </template>
+        <v-date-picker
+          v-model="date2"
+          no-title
+          scrollable
+          locale="zh-cn"
+          :day-format="val => {return val.split('-')[2]}"
+          @input="menu2 = false"
+        ></v-date-picker>
+      </v-menu>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
@@ -103,20 +145,22 @@ export default {
       // ],
       // addressrules: [v => !!v || "地址不能为空不能为空"],
       name: "",
-      zjlb:"统一社会信用代码",
-      card:"",
+      zjlb: "统一社会信用代码",
+      card: "",
       book: "",
-      startDate:"",
-      endDate:"",
+      startDate: "",
+      endDate: "",
       person: "",
       mobile: "",
       address: "",
-      picker: new Date().toISOString().substr(0, 10),
-      dataplaceholder:'资质证书生效时间'
+      date1: new Date().toISOString().substr(0, 10),
+      date2: new Date().toISOString().substr(0, 10),
+      menu1: false,
+      menu2: false
     };
   },
-  components:{
-    upload:()=>import('../../../components/uploads/test')
+  components: {
+    upload: () => import("../../../components/uploads/test")
   },
   methods: {
     //查询单位是否已注册过

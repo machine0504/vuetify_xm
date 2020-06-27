@@ -47,19 +47,7 @@
               md="2"
             >
               <v-card width="40" height="40" :color="cardColors[k]" style="margin-bottom:2px;">
-                <v-icon
-                  v-if="item.name == '云TT'"
-                  @click="goCTT()"
-                  color="#ffffff"
-                  size="40"
-                >{{ iconNames[k] }}</v-icon>
-				<v-icon
-				  v-if="item.name == '商品房买卖(含抵押)'"
-				  @click="goFn('/houses',{ywxh:2031})"
-				  color="#ffffff"
-				  size="40"
-				>{{ iconNames[k] }}</v-icon>
-                <v-icon v-else color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
+                  <v-icon  color="#ffffff" size="40" @click="item.fn">{{ iconNames[k] }}</v-icon>
               </v-card>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
@@ -111,7 +99,7 @@
         </v-form>
       </v-col>
     </v-row>
-    <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
+    <!-- <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
           <v-btn icon dark @click="closeDialog">
@@ -136,8 +124,6 @@
           </v-row>
           <v-row align="center">
             <v-subheader>我的业务类型</v-subheader>
-            <!-- <v-btn dark  @click="updateShow = true;showOkBt = true;" small color="primary">编辑</v-btn>
-            <v-btn dark  @click="updateOk" v-if="showOkBt" small color="#009688">确定</v-btn>-->
           </v-row>
 
           <v-list-item>
@@ -172,45 +158,9 @@
             </v-row>
           </v-list-item>
         </v-list>
-
         <v-divider></v-divider>
-
-        <!-- <v-list three-line subheader>
-          <v-subheader>其它业务类型</v-subheader>
-          <v-list-item>
-            <v-row>
-              <template v-if="!updateShow">
-                <template v-for="(item, k) in deleteArray">
-                  <v-chip
-                    :key="k"
-                    v-if="item.show"
-                    style="margin:4px;"
-                    color="primary"
-                    label
-                    outlined
-                  >{{ item.name }}</v-chip>
-                </template>
-              </template>
-              <template v-if="updateShow">
-                <template v-for="(item, k) in deleteArray">
-                  <v-chip
-                    :key="k"
-                    v-if="item.show"
-                    close
-                    close-icon="mdi-check-circle"
-                    style="margin:4px;"
-                    color="primary"
-                    label
-                    outlined
-                    @click:close="addIcon(k)"
-                  >{{ item.name }}</v-chip>
-                </template>
-              </template>
-            </v-row>
-          </v-list-item>
-        </v-list>-->
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
   </v-container>
 </template>
 <script>
@@ -267,21 +217,11 @@ export default {
       //删除的图标
       deleteArray: [],
       overlay: false,
-      roleArrray: [
-        {
-          role: 1,
-          name: "买方"
-        },
-        {
-          role: 2,
-          name: "中介"
-        }
-      ],
       typeArray: [
-        {
-          name: "云TT",
-          show: true
-        },
+        // {
+        //   name: "云TT",
+        //   show: true
+        // }
         // {
         //   name: "存量房买卖",
         //   show: true
@@ -294,6 +234,13 @@ export default {
         //   name: "商品房买卖(含抵押)",
         //   show: true
         // }
+        {
+          name:'买抵现房',
+          show:true,
+          fn:()=>{
+            this.$router.push('houses/?ywxh=2031')
+          }
+        }
       ],
       cardColors: [
         "#ecb620",
@@ -315,7 +262,7 @@ export default {
         "#26A69A",
         "#26A69A",
         "#26A69A",
-        "#26A69A",
+        "#26A69A"
       ],
       iconNames: [
         "mdi-castle",
@@ -337,7 +284,7 @@ export default {
         "mdi-floppy",
         "mdi-floppy",
         "mdi-floppy",
-        "mdi-floppy",
+        "mdi-floppy"
       ],
       initeTypeArray: [],
       updateShow: false,
@@ -345,18 +292,31 @@ export default {
       showOkBt: false
     };
   },
-  created() {
-    //console.log(Boolean(JSON.parse(localStorage['menu']).right1))
+  async created() {
+    console.log(2,this.$route.params.account)
+    await this.$http.post('/sys/login/login',{
+      account:this.$route.params.account,
+      password:this.$route.params.password
+    }).then(res=>{
+      console.log(res)
+    })
     if (localStorage["isToken"] !== undefined) {
-      this.$http.get("/v1/user/getSession").then(res => {
+      await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
         //存到vuex
         this.$store.commit("userInfo/set", res);
         if (res.roles.length > 0) {
           for (let i in res.roles) {
             //角色 开发企业
-            if (res.roles[i].id === 25 || res.roles[i].id === 26) {
+            if (res.dwinfo.dwlb==='开发企业') {
               let addroles = [
+                {
+                  name:'卖抵现房',
+                  show:true,
+                  fn:()=>{
+                    this.$router.push('houses/?ywxh=2031')
+                  }
+                }
                 // {
                 //   name: "在建工程抵押",
                 //   show: true
@@ -369,87 +329,103 @@ export default {
                 //   name: "二手房纯抵押",
                 //   show: true
                 // }
-                {
-                  name: "变更",
-                  show: true
-                },
-				{
-				  name: "商品房买卖(含抵押)",
-				  show: true
-				},
-                {
-                  name: "在建工程抵押",
-                  show: true
-                },
-                {
-                  name: "在建工程抵押注销",
-                  show: true
-                },
-                {
-                  name: "期房出租",
-                  show: true
-                },
-                {
-                  name: "期房撤租",
-                  show: true
-                },
-                {
-                  name: "现售许可新建",
-                  show: true
-                },
-                {
-                  name: "现售许可注销",
-                  show: true
-                },
-                {
-                  name: "首次登记",
-                  show: true
-                },
-                {
-                  name: "注销登记",
-                  show: true
-                },
-                {
-                  name: "卖现房",
-                  show: true
-                },
-                {
-                  name: "撤现房",
-                  show: true
-                },
-                {
-                  name: "现房抵押",
-                  show: true
-                },
-                {
-                  name: "现房抵押注销",
-                  show: true
-                },
-                {
-                  name: "现房出租",
-                  show: true
-                },
-                {
-                  name: "现房撤租",
-                  show: true
-                },
-                {
-                  name: "卖抵期房",
-                  show: true
-                },
-                {
-                  name: "撤卖抵期房",
-                  show: true
-                },
-                {
-                  name: "卖抵现房",
-                  show: true
-                },
-                {
-                  name: "撤卖抵现房",
-                  show: true
-                }
+                // {
+                //   name: "变更",
+                //   show: true
+                // },
+                // {
+                //   name: "商品房买卖(含抵押)",
+                //   show: true
+                // },
+                // {
+                //   name: "在建工程抵押",
+                //   show: true
+                // },
+                // {
+                //   name: "在建工程抵押注销",
+                //   show: true
+                // },
+                // {
+                //   name: "期房出租",
+                //   show: true
+                // },
+                // {
+                //   name: "期房撤租",
+                //   show: true
+                // },
+                // {
+                //   name: "现售许可新建",
+                //   show: true
+                // },
+                // {
+                //   name: "现售许可注销",
+                //   show: true
+                // },
+                // {
+                //   name: "首次登记",
+                //   show: true
+                // },
+                // {
+                //   name: "注销登记",
+                //   show: true
+                // },
+                // {
+                //   name: "卖现房",
+                //   show: true
+                // },
+                // {
+                //   name: "撤现房",
+                //   show: true
+                // },
+                // {
+                //   name: "现房抵押",
+                //   show: true
+                // },
+                // {
+                //   name: "现房抵押注销",
+                //   show: true
+                // },
+                // {
+                //   name: "现房出租",
+                //   show: true
+                // },
+                // {
+                //   name: "现房撤租",
+                //   show: true
+                // },
+                // {
+                //   name: "卖抵期房",
+                //   show: true
+                // },
+                // {
+                //   name: "撤卖抵期房",
+                //   show: true
+                // },
+                // {
+                //   name: "卖抵现房",
+                //   show: true
+                // },
+                // {
+                //   name: "撤卖抵现房",
+                //   show: true
+                // }
               ];
+              this.typeArray = this.typeArray.concat(addroles);
+              this.inite();
+            }
+            else if(res.dwinfo.dwlb==='银行'){
+              let addroles=[
+                {name:'现房抵押',show:true,fn:()=>{
+                  this.$router.push('houses/?ywxh=2031')
+                }}
+              ]
+              this.typeArray = this.typeArray.concat(addroles);
+              this.inite();
+            }
+            else if(res.dwinfo.dwlb==='住建/房管'){
+              let addroles=[
+                {name:'买卖抵现房',show:true,path:'/ctt/yw/pubyw?ywxh=6360'}
+              ]
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
             }
@@ -457,38 +433,38 @@ export default {
         } else {
           this.inite();
         }
-        this.dlzh = res.userinfo.dlzh;
-        if (this.dlzh !== localStorage["dlzh"]) {
-          this.right1 = true;
-          this.right2 = true;
-          this.right3 = true;
-          this.right4 = true;
-          let menu = {
-            right1: this.right1,
-            right2: this.right2,
-            right3: this.right3,
-            right4: this.right4
-          };
-          localStorage["dlzh"] = this.dlzh;
-          localStorage["menu"] = JSON.stringify(menu);
-          this.selectData1();
-          this.selectData2();
-          this.selectData3();
-          this.selectData4();
-        } else {
-          let menu = {
-            right1: this.right1,
-            right2: this.right2,
-            right3: this.right3,
-            right4: this.right4
-          };
-          localStorage["dlzh"] = this.dlzh;
-          localStorage["menu"] = JSON.stringify(menu);
-          this.selectData1();
-          this.selectData2();
-          this.selectData3();
-          this.selectData4();
-        }
+        // this.dlzh = res.userinfo.dlzh;
+        // if (this.dlzh !== localStorage["dlzh"]) {
+        //   this.right1 = true;
+        //   this.right2 = true;
+        //   this.right3 = true;
+        //   this.right4 = true;
+        //   let menu = {
+        //     right1: this.right1,
+        //     right2: this.right2,
+        //     right3: this.right3,
+        //     right4: this.right4
+        //   };
+        //   localStorage["dlzh"] = this.dlzh;
+        //   localStorage["menu"] = JSON.stringify(menu);
+        //   this.selectData1();
+        //   this.selectData2();
+        //   this.selectData3();
+        //   this.selectData4();
+        // } else {
+        //   let menu = {
+        //     right1: this.right1,
+        //     right2: this.right2,
+        //     right3: this.right3,
+        //     right4: this.right4
+        //   };
+        //   localStorage["dlzh"] = this.dlzh;
+        //   localStorage["menu"] = JSON.stringify(menu);
+        //   this.selectData1();
+        //   this.selectData2();
+        //   this.selectData3();
+        //   this.selectData4();
+        // }
       });
     }
   },
