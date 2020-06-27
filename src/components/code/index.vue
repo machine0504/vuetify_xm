@@ -1,7 +1,7 @@
 <template>
-  <v-card class="mx-auto" max-width="800" elevation="12">
+  <v-card class="mx-auto" max-width="500" elevation="12">
     <v-row justify="center">
-      <v-img class="white--text align-end" :src="url" max-width="400" max-height="400"></v-img>
+      <v-img class="white--text align-end" :src="url" max-width="300" max-height="300"></v-img>
     </v-row>
     <v-row justify="center">
       <v-card-actions>

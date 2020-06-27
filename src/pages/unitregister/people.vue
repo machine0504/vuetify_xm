@@ -22,10 +22,13 @@
         </v-col>
       </v-row>
       <company v-if="company" ref="company"></company>
-      <medium v-else-if="medium" ref="medium"></medium>
       <money v-else-if="money" ref="money"></money>
       <government v-else-if="government" ref="government"></government>
-      <other v-else-if="other" ref="other"></other>
+      <!-- <medium v-else-if="medium" ref="medium"></medium>
+      <faw v-else-if="faw" ref="faw"></faw>
+      <guoshui v-else-if="guoshui" ref="guoshui"></guoshui>
+      <resouce v-else-if="resouce" ref="resouce"></resouce>
+      <other v-else-if="other" ref="other"></other> -->
 
       <v-row justify="center" align="center">
         <v-checkbox
@@ -56,11 +59,15 @@
   </v-container>
 </template>
 <script>
+/*eslint-disable*/
 import company from "./components/company";
-import medium from "./components/medium";
 import money from "./components/money";
 import government from "./components/government";
-import other from "./components/other";
+// import medium from "./components/medium";
+// import other from "./components/other";
+// import faw from './components/faw'
+// import guoshui from './components/guoshui'
+// import resouce from './components/resouce'
 export default {
   data() {
     const defaultForm = Object.freeze({
@@ -74,22 +81,35 @@ export default {
       checkbox: false,
       terms: false,
       valid: true,
-      // items: ["开发企业", "中介机构", "金融机构", "政府单位", "其他"],
-      items: ["开发企业", "法院", "非开发企业", "国税", "银行","住建/房管","资规"],
+      items: ["开发企业", "银行","住建/房管"],
       typerules: [v => !!v || "单位名称不能为空"],
+      //开发企业
       company: false,
-      medium: false,
+      //银行
       money: false,
+      //住建/房管
       government: false,
-      other: false
+      // //中介
+      // medium: false,
+      // //国税
+      // guoshui:false,
+      // //资规
+      // resouce:false,
+      // //法院
+      // faw:false,
+      // //非开发企业
+      // other: false
     };
   },
   components: {
     company,
-    medium,
     money,
     government,
-    other
+    // medium,
+    // other,
+    // faw,
+    // guoshui,
+    // resouce
   },
   methods: {
     goPage() {
@@ -108,24 +128,11 @@ export default {
             .catch(err => {
               console.log(err);
             });
-        } else if (this.medium) {
+        } 
+        else if (this.money) {
           this.$http
             .post("/organization/register", {
               dwlb: this.items[1],
-              dwqch: this.$refs.medium.name,
-              zjlb: this.$refs.medium.zjlb,
-              zjhm: this.$refs.medium.card
-            })
-            .then(res => {
-              this.$router.replace("/index");
-            })
-            .catch(err => {
-              console.log(err);
-            });
-        } else if (this.money) {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.items[2],
               dwqch: this.$refs.money.name,
               zjlb: this.$refs.money.zjlb,
               zjhm: this.$refs.money.card
@@ -139,7 +146,7 @@ export default {
         } else if (this.government) {
           this.$http
             .post("/organization/register", {
-              dwlb: this.items[3],
+              dwlb: this.items[2],
               dwqch: this.$refs.government.name,
               zjlb: this.$refs.government.zjlb,
               zjhm: this.$refs.government.card
@@ -150,64 +157,82 @@ export default {
             .catch(err => {
               console.log(err);
             });
-        } else {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.items[4],
-              dwqch: this.$refs.other.name,
-              zjlb: this.$refs.other.zjlb,
-              zjhm: this.$refs.other.card
-            })
-            .then(res => {
-              this.$router.replace("/index");
-            })
-            .catch(err => {
-              console.log(err);
-            });
         }
+        // else if (this.medium) {
+        //   this.$http
+        //     .post("/organization/register", {
+        //       dwlb: this.items[1],
+        //       dwqch: this.$refs.medium.name,
+        //       zjlb: this.$refs.medium.zjlb,
+        //       zjhm: this.$refs.medium.card
+        //     })
+        //     .then(res => {
+        //       this.$router.replace("/index");
+        //     })
+        //     .catch(err => {
+        //       console.log(err);
+        //     });
+        // } 
+        // else {
+        //   this.$http
+        //     .post("/organization/register", {
+        //       dwlb: this.items[4],
+        //       dwqch: this.$refs.other.name,
+        //       zjlb: this.$refs.other.zjlb,
+        //       zjhm: this.$refs.other.card
+        //     })
+        //     .then(res => {
+        //       this.$router.replace("/index");
+        //     })
+        //     .catch(err => {
+        //       console.log(err);
+        //     });
+        // }
       }
     },
     seeAgreement(){
       this.$router.replace('/agreement?id=2')
     },
     selectType(e) {
+      console.log(e)
       switch (e) {
         case "开发企业":
           this.company = true;
-          this.medium = false;
           this.money = false;
           this.government = false;
-          this.other = false;
+          // this.medium = false;
+          // this.other = false;
+          // this.faw=false
           break;
-        case "中介机构":
-          this.medium = true;
-          this.company = false;
-          this.money = false;
-          this.government = false;
-          this.other = false;
-          break;
+        // case "中介机构":
+        //   this.medium = true;
+        //   this.company = false;
+        //   this.money = false;
+        //   this.government = false;
+        //   this.other = false;
+        //   break;
         case "银行":
           this.money = true;
           this.company = false;
-          this.medium = false;
           this.government = false;
-          this.other = false;
+          // this.medium = false;
+          // this.other = false;
           break;
-        case "法院":case "国税":case "住建/房管":case "资规":
-          console.log('jkl')
+        // case "法院":case "国税":case "住建/房管":case "资规":
+        case "住建/房管":
           this.government = true;
           this.company = false;
-          this.medium = false;
           this.money = false;
-          this.other = false;
+          // this.medium = false;
+          // this.other = false;
           break;
-        case "非开发企业":
-          this.other = true;
-          this.company = false;
-          this.medium = false;
-          this.money = false;
-          this.government = false;
-          break;
+        // case "非开发企业":
+        //   this.other = true;
+        //   this.company = false;
+        //   this.medium = false;
+        //   this.money = false;
+        //   this.government = false;
+        //   break;
       }
     }
   }

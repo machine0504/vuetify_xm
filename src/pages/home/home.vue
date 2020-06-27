@@ -321,114 +321,32 @@ export default {
                     this.$router.push('houses/?ywxh=2031')
                   }
                 }
-                // {
-                //   name: "在建工程抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "商品现房抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "二手房纯抵押",
-                //   show: true
-                // }
-                // {
-                //   name: "变更",
-                //   show: true
-                // },
-                // {
-                //   name: "商品房买卖(含抵押)",
-                //   show: true
-                // },
-                // {
-                //   name: "在建工程抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "在建工程抵押注销",
-                //   show: true
-                // },
-                // {
-                //   name: "期房出租",
-                //   show: true
-                // },
-                // {
-                //   name: "期房撤租",
-                //   show: true
-                // },
-                // {
-                //   name: "现售许可新建",
-                //   show: true
-                // },
-                // {
-                //   name: "现售许可注销",
-                //   show: true
-                // },
-                // {
-                //   name: "首次登记",
-                //   show: true
-                // },
-                // {
-                //   name: "注销登记",
-                //   show: true
-                // },
-                // {
-                //   name: "卖现房",
-                //   show: true
-                // },
-                // {
-                //   name: "撤现房",
-                //   show: true
-                // },
-                // {
-                //   name: "现房抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "现房抵押注销",
-                //   show: true
-                // },
-                // {
-                //   name: "现房出租",
-                //   show: true
-                // },
-                // {
-                //   name: "现房撤租",
-                //   show: true
-                // },
-                // {
-                //   name: "卖抵期房",
-                //   show: true
-                // },
-                // {
-                //   name: "撤卖抵期房",
-                //   show: true
-                // },
-                // {
-                //   name: "卖抵现房",
-                //   show: true
-                // },
-                // {
-                //   name: "撤卖抵现房",
-                //   show: true
-                // }
               ];
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
             }
             else if(res.dwinfo.dwlb==='银行'){
               let addroles=[
-                {name:'现房抵押',show:true,fn:()=>{
+                {
+                  name:'现房抵押',
+                show:true,
+                fn:()=>{
                   this.$router.push('houses/?ywxh=2031')
-                }}
+                 }
+                }
               ]
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
             }
             else if(res.dwinfo.dwlb==='住建/房管'){
               let addroles=[
-                {name:'买卖抵现房',show:true,path:'/ctt/yw/pubyw?ywxh=6360'}
+                {
+                  name:'买卖抵现房',
+                  show:true,
+                  fn:()=>{
+                    this.$router.push('ctt/yw/pubyw?ywxh=6360')
+                 }
+                }
               ]
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
