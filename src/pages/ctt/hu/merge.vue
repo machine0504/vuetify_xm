@@ -15,7 +15,7 @@
 									<v-textarea label="幢坐落" v-model="zzl" readonly  auto-grow outlined :rows="rows" dense></v-textarea>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<v-text-field outlined label="期现房" v-model="qxf" readonly dense></v-text-field>
+									<v-text-field outlined label="建筑物状态" v-model="jzhwzht" readonly dense></v-text-field>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
 									<v-textarea label="户登记单元代码" v-model="huItem.hdjdydm" readonly auto-grow outlined :rows="rows" dense></v-textarea>
@@ -132,7 +132,7 @@
 							<v-textarea label="幢坐落" v-model="zzl" readonly  auto-grow outlined :rows="rows" dense></v-textarea>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field outlined label="期现房" v-model="qxf" readonly dense></v-text-field>
+							<v-text-field outlined label="建筑物状态" v-model="jzhwzht" readonly dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-textarea label="户登记单元代码" v-model="obj.hdjdydm" readonly  auto-grow outlined :rows="rows" dense></v-textarea>
@@ -281,7 +281,7 @@
 		data: () => ({
 			hherr:true,
 			fherr:true,
-			qxf:'',
+			jzhwzht:'',
 			zzl:'',
 			zh1: [],
 			rows: 1,
@@ -315,12 +315,13 @@
 			//vuex获取待合并户信息
 			this.oldItems=this.$store.state.CTTYw.zy.origins;
 			zy_querybycjr("zh1").then(resp => {
-				this.zh1 = resp;
+				this.zh1 = resp.rows;
 				
 				for(let i in this.zh1){
 					if (this.oldItems[0].zxh == this.zh1[i].zxh){
-						this.qxf = this.zh1[i].qxf==1?'期房':'现房'
+						this.jzhwzht = this.zh1[i].qxfmc
 						this.zzl = this.zh1[i].zl;
+						return null;
 					}
 				}
 			}).catch((err) => {
