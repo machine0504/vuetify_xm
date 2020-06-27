@@ -238,7 +238,7 @@ export default {
           name:'买抵现房',
           show:true,
           fn:()=>{
-            this.$router.push('houses/?ywxh=2031')
+            this.$router.push('houses/?ywxh=1111')
           }
         }
       ],

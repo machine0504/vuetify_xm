@@ -120,7 +120,7 @@ export default {
                   this.userid = res.userid;
                 });
                 this.$router.replace(
-                  `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}`
+                  `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
                 );
               } else {
                 this.$router.replace("/index");

@@ -3,14 +3,14 @@
     <v-card class="mx-auto" max-width="400" elevation="12">
       <v-card-text class="text--primary">
         <div>单位管理员邀请你加入</div>
-        <div>西安必特思维有限公司，是否加入?</div>
+        <div>{{dwqch}}，是否加入?</div>
       </v-card-text>
       <v-row justify="center">
         <v-card-actions>
           <v-btn color="indigo" class="ma-2 white--text" outlined @click="joinunit">
             <v-icon right dark>mdi-check-outline</v-icon>确认
           </v-btn>
-          <v-btn color="primary" class="ma-2 white--text" outlined>
+          <v-btn color="primary" class="ma-2 white--text" outlined @click="gopage">
             <v-icon right dark>mdi-close-outline</v-icon>取消
           </v-btn>
         </v-card-actions>
@@ -22,7 +22,8 @@
 export default {
   data() {
     return {
-      userid: 0
+      userid: 0,
+      dwqch:this.$route.query.dwqch
     };
   },
   async created() {
@@ -31,7 +32,7 @@ export default {
     //     this.userid = res.userid;
     //   });
       this.$router.replace(
-        `/login?id=1&dwid=${this.$route.query.dwid}`
+        `/login?id=1&dwid=${this.$route.query.dwid}&dwqch=${this.$route.query.dwqch}`
       );
     } else {
       await this.$http.get("/v1/user/getSession").then(res => {
@@ -50,6 +51,9 @@ export default {
           console.log(res);
           this.$router.replace('/index')
         });
+    },
+    gopage(){
+      this.$router.replace('/index')
     }
   }
 };

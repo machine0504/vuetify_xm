@@ -24,22 +24,37 @@
                 </v-stepper-content>
             </template>
         </v-stepper>
+        <v-btn
+                v-if="zhbm"
+                @click="applyTemplateOnZh"
+                fixed
+                fab
+                bottom
+                right
+                dark
+                color="primary"
+                style="bottom: 76px"
+
+        >
+           加载<br/>模板
+        </v-btn>
         <v-speed-dial
                 v-model="operation"
                 bottom
                 right
                 fixed
                 direction="left"
-                transition="slide-x-reverse-transition"
-                :open-on-hover="$vuetify.breakpoint.mdAndUp"
                 @click.stop="operation = !operation"
+                :open-on-hover="$vuetify.breakpoint.mdAndUp"
+                transition="slide-x-reverse-transition"
         >
             <template v-slot:activator>
                 <v-btn
                         v-model="operation"
                         color="blue darken-2"
-                        fab
                         dark
+                        fab
+
                 >
                     <v-icon v-if="operation">mdi-close</v-icon>
                     <v-icon v-else>mdi-plus</v-icon>
@@ -76,9 +91,8 @@
 </template>
 
 <script>
-    import {chapters, steps} from './cfg'
+    import {steps, chapters} from './cfg'
     import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
-
 
     export default {
         name: "qfht",
@@ -99,7 +113,9 @@
                     jjjg: {},
                     h: [{}]
                 },
-                htnr: {}
+                htnr: {},
+                //幢编码用于模板使用
+                zhbm: undefined,
             }
         },
         computed: {},
@@ -135,9 +151,26 @@
                 saveContractData(data).then(() => {
                     this.$message.success('保存成功！')
                 })
+            },
+            applyTemplateOnZh(){
+                let data = {
+                    "ywbh": this.zhbm,
+                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                }
+                queryContractDataByYwbh(data).then((res) => {
+                    //只替编辑的换合同内容
+                    if(res.htnr){
+                        this.htnr = res.htnr
+                    }else{
+                        this.htnr = {}
+                    }
+                    this.$message.success('模板应用成功')
+                })
             }
         },
         mounted() {
+            this.zhbm = this.$route.query.zhbm
+            //获取请求数据
             if (this.$route.query.ywbh) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,

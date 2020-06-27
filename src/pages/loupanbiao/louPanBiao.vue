@@ -8,14 +8,14 @@
               {{ZXH}}幢
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
-          <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-10px;">
+          <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
                 <v-col class="pa-3" cols="2" style="border-left: solid 1px #d1d4d6;">
                   <!-- <small>1/3</small> -->
                   <!-- <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon> -->
-                  <v-btn fab @click="reduce" dark x-small color="#007ce186">
-                    <v-icon dark>mdi-chevron-left</v-icon>
+                  <v-btn fab @click="reduce" x-small color="#77b5e9">
+                    <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
                 </v-col> 
                 <v-col class="pa-3" cols="5">
@@ -23,21 +23,21 @@
                     enter-active-class="animate__animated animate__bounceOut" 
                     leave-active-class=""
                   >
-                    <span v-if="!visible">{{danyuanIndex + 1}}</span>
+                    <span v-if="!visible">{{danYuanHao}}</span>
                   </transition>
                   <transition 
                     enter-active-class="animate__animated animate__bounceOut" 
                     leave-active-class=""
                   >
-                    <span v-if="visible">{{danyuanIndex + 1}}</span>
+                    <span v-if="visible">{{danYuanHao}}</span>
                   </transition>
                   单元
                 </v-col>
                 <v-col class="pa-3" cols="2" style="">
                   <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
                   <!-- <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon> -->
-                  <v-btn  @click="add" fab dark x-small color="#007ce186">
-                    <v-icon dark>mdi-chevron-right</v-icon>
+                  <v-btn  @click="add" fab x-small color="#77b5e9">
+                    <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
                 </v-col>
           </v-row>
@@ -51,7 +51,7 @@
     
               <v-row cols="12" style="border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
-                  <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.ch}}层</v-col>
+                  <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1"><small>{{items1.myc}}</small></v-col><!-- 层号 -->
                 </v-col>
                 <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="border: solid 1px #d1d4d6;" class="chaoChu">
                   <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
@@ -94,6 +94,7 @@ export default {
       animateOut:'',
       visible:true,
       danyuanIndex:0,
+      danYuanHao:0,
       chooseHdjdydm:'',
       listData:[
         {
@@ -128,17 +129,21 @@ export default {
     };
   },
   created() {
-    console.log("query=====");
-    console.log(this.$route.query);
+    // console.log("query=====");
+    // console.log(this.$route.query);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
-    this.$http.get("/businesslpb/getlpb?zxh=" + this.ZXH).then(res => {
-      this.listData = res.zh1[0].dy;
-      for(let i = 0;this.listData.length > i; i++){
-          console.log("this.listData[i].c[k]=====");
-          console.log(this.listData[i].c);
-            this.listData[i].c = this.listData[i].c.reverse();
-      }
+    
+    this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
+      console.log("getlpb=====");
+      console.log(res);
+      this.listData = res.dy;
+      console.log("listData=====");
+      console.log(this.listData);
+      // for(let i = 0;this.listData.length > i; i++){
+      //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+      // }
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
     });
   },
   async mounted() { 
@@ -242,7 +247,7 @@ export default {
       }else{
         this.danyuanIndex++;
       }
-      
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
 
       this.animateIn = 'animate__animated animate__rotateInDownRight';
       this.animateOut = 'animate__animated animate__rotateOutDownRight';
@@ -269,7 +274,7 @@ export default {
       }else{
         this.danyuanIndex--;
       }
-      
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
 
       this.animateIn = 'animate__animated animate__rotateInDownLeft';
       this.animateOut = 'animate__animated animate__rotateOutDownLeft';
