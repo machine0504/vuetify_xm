@@ -249,7 +249,6 @@
 							zy_cancel("h", postData).then(resp => {
 								this.is_success = true;
 								this.$message.success(this.$CT.OPER_SUCCESS);
-								this.$router.push('/ctt/hu/list');
 							}).catch((err) => {
 								this.$message.error(err);
 							});
