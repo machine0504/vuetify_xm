@@ -21,35 +21,63 @@
           单元</v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12" style="margin-bottom:-15px;">
-              <v-col cols="2" style="border: solid 1px #d1d4d6;">楼层</v-col>
+              <v-col cols="3" style="border: solid 1px #d1d4d6;">楼层</v-col>
               <!-- 左右滑動事件 -->
               
-                <v-col  cols="10" style="border: solid 1px #d1d4d6;">{{danyuanIndex + 1}}单元</v-col>
+                <v-col  cols="9" style="border: solid 1px #d1d4d6;">{{danyuanIndex + 1}}单元</v-col>
               
           </v-row>
           </v-touch>
         </v-container>
         <v-container no-gutters style="height: 270px; overflow-y: scroll;overflow-x: hidden;">
-          <v-touch v-on:swipeleft="add2" v-on:swiperight="reduce2">
-            <v-row cols="12"  style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" :class="index1 == 0 ? 'topClass':''">
-              <v-col cols="2" style="border: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
-              <v-col cols="10" style="border: solid 1px #d1d4d6;"  class="chaoChu" @touchend="changeDanyuan($event)" @scroll="listScroll($event)">
-                <div class="chaoChu_col" cols="3" style="border: solid 1px #d1d4d6;"  v-for="(items2,index2) in items1.h" :key="index2">
-                  <!-- <v-card @click="chooseFangHao(danyuanIndex,index1,index2)" :class="items2.choose == true?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card> -->
-                  <v-card @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card>
+          <v-row cols="12" style="border: solid 1px #d1d4d6;" no-gutters>
+            <v-col cols="3" style="border: solid 1px #d1d;">
+              <v-col style="border: solid 1px #d1d4d6;">aa</v-col>
+              <v-col style="border: solid 1px #d1d4d6;">aa</v-col>
+              <v-col style="border: solid 1px #d1d4d6;">aa</v-col>
+              <v-col style="border: solid 1px #d1d4d6;">aa</v-col>
+              <v-col style="border: solid 1px #d1d4d6;">aa</v-col>
+              <v-col style="border: solid 1px #d1d4d6;">aa</v-col>
+            </v-col>
+            <v-col cols="9" style="border: solid 1px #d1d4d6;" class="chaoChu">
+              <v-col>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
                 </div>
               </v-col>
-            </v-row>
-          </v-touch>
+              <v-col>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+              </v-col>
+              <v-col>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+                <div class="chaoChu_col" cols="3" style="">
+                  <v-card justify="center"  align="center" v-ripple="{ center: true,class: `${rippleColor}--text` }">111</v-card>
+                </div>
+              </v-col>
+            </v-col>
+          </v-row>
         </v-container>
     </v-container>
 
-          <v-btn @click="add" outlined color="#0099e1" ripple large min-width="50" center>
-          增加
-          </v-btn>
-          <v-btn @click="reduce" outlined color="#0099e1" ripple large min-width="50" center>
-          减少
-          </v-btn>
   </v-container>
   
 
@@ -265,9 +293,9 @@ export default {
     };
   },
   created() {
-    this.$http.get("/businesslpb/getlpb").then(res => {
-      this.listData = res.zh1[0].dy;
-    });
+    // this.$http.get("/businesslpb/getlpb").then(res => {
+    //   this.listData = res.zh1[0].dy;
+    // });
   },
   async mounted() { 
 
