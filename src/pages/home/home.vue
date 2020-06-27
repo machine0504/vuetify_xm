@@ -346,7 +346,28 @@ export default {
                   fn:()=>{
                     this.$router.push('ctt/yw/pubyw?ywxh=6360')
                  }
-                }
+                },
+				{
+				  name:'买卖期房',
+				  show:true,
+				  fn:()=>{
+				    this.$router.push('ctt/yw/pubyw?ywxh=6210')
+				 }
+				},
+				{
+				  name:'买卖现房',
+				  show:true,
+				  fn:()=>{
+				    this.$router.push('ctt/yw/pubyw?ywxh=6310')
+				 }
+				},
+				{
+				  name:'转移存量房',
+				  show:true,
+				  fn:()=>{
+				    this.$router.push('ctt/yw/pubyw?ywxh=6110')
+				 }
+				},
               ]
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
