@@ -53,6 +53,12 @@
                   color="#ffffff"
                   size="40"
                 >{{ iconNames[k] }}</v-icon>
+				<v-icon
+				  v-if="item.name == '商品房买卖(含抵押)'"
+				  @click="goFn('/houses',{ywxh:2031})"
+				  color="#ffffff"
+				  size="40"
+				>{{ iconNames[k] }}</v-icon>
                 <v-icon v-else color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
               </v-card>
               <span class="icon-text">{{ item.name }}</span>
@@ -367,6 +373,10 @@ export default {
                   name: "变更",
                   show: true
                 },
+				{
+				  name: "商品房买卖(含抵押)",
+				  show: true
+				},
                 {
                   name: "在建工程抵押",
                   show: true

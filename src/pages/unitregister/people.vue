@@ -74,7 +74,8 @@ export default {
       checkbox: false,
       terms: false,
       valid: true,
-      items: ["开发企业", "中介机构", "金融机构", "政府单位", "其他"],
+      // items: ["开发企业", "中介机构", "金融机构", "政府单位", "其他"],
+      items: ["开发企业", "法院", "非开发企业", "国税", "银行","住建/房管","资规"],
       typerules: [v => !!v || "单位名称不能为空"],
       company: false,
       medium: false,
@@ -185,21 +186,22 @@ export default {
           this.government = false;
           this.other = false;
           break;
-        case "金融机构":
+        case "银行":
           this.money = true;
           this.company = false;
           this.medium = false;
           this.government = false;
           this.other = false;
           break;
-        case "政府单位":
+        case "法院":case "国税":case "住建/房管":case "资规":
+          console.log('jkl')
           this.government = true;
           this.company = false;
           this.medium = false;
           this.money = false;
           this.other = false;
           break;
-        case "其他":
+        case "非开发企业":
           this.other = true;
           this.company = false;
           this.medium = false;

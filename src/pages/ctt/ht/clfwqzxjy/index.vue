@@ -51,16 +51,18 @@
             }
         },
         created() {
-            //todo 获取请求数据
-            let data = {
-                "ywbh": 2020061800015,
-                "ywmcxh": 3101
+            if(this.$route.query.ywbh ) {
+                let data = {
+                    "ywbh": this.$route.query.ywbh,
+                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                }
+                queryContractDataByYwbh(data).then((res) => {
+                    this.ywInfo = res
+                    this.htnr = this.ywInfo.htnr
+                })
+            }else{
+                this.$message.error('未获取到 ywbh的值')
             }
-            queryContractDataByYwbh(data).then((res) => {
-                console.log(res)
-                this.ywInfo = res
-                this.htnr = this.ywInfo.htnr
-            })
         }
     }
 </script>
