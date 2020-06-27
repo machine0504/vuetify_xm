@@ -1,14 +1,13 @@
 <template>
 	<v-container>
 		<v-row class="mb-12">
-			<v-row>
-				<v-col cols="12 pb-0" class="d-flex">
-					<v-text-field v-model="hxh" label="输入户序号,精确查询" class="mx-4" clearable="" outlined dense>
-					</v-text-field>
-					<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-					<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
-				</v-col>
-			</v-row>
+			<v-col cols="12 pb-0" class="d-flex">
+				<v-text-field v-model="hxh" label="输入户序号,精确查询" class="mx-4" clearable="" outlined dense>
+				</v-text-field>
+				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
+				<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+			</v-col>
+			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" show-select v-model="selected" :headers="headers"
@@ -62,7 +61,7 @@
 					align: 'center',
 				},
 				{
-					text: '期现房',
+					text: '建筑物状态',
 					value: 'qxfmc',
 					align: 'center',
 				},
