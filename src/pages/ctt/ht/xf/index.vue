@@ -24,8 +24,7 @@
                 fixed
                 direction="left"
                 @click.stop="operation = !operation"
-                @mouseover.stop="operation = true"
-                @mouseout.stop="operation = false"
+                :open-on-hover="$vuetify.breakpoint.mdAndUp"
                 transition="slide-x-reverse-transition"
         >
             <template v-slot:activator>
