@@ -327,7 +327,6 @@ export default {
             }
             else if(res.dwinfo.dwlb==='银行'){
               let addroles=[
-<<<<<<< HEAD
                 {
                   name:'现房抵押',
                 show:true,
@@ -335,11 +334,6 @@ export default {
                   this.$router.push('houses/?ywxh=2031')
                  }
                 }
-=======
-                {name:'现房抵押',show:true,fn:()=>{
-                  this.$router.push('/list?ywxh=2031')
-                }}
->>>>>>> 217daecb78de711eac21577a2078ad992cd581ac
               ]
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
