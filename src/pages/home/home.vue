@@ -293,20 +293,24 @@ export default {
     };
   },
   async created() {
-    console.log(2,this.$route.params.account)
-    await this.$http.post('/sys/login/login',{
-      account:this.$route.params.account,
-      password:this.$route.params.password
-    }).then(res=>{
-      console.log(res)
-    })
+    if(this.$route.params.account!==undefined){
+      await this.$http.post('/sys/login/login',{
+        account:this.$route.params.account,
+        password:this.$route.params.password
+      }).then(res=>{
+            localStorage["isLogin"] = true;
+            localStorage["isToken"] = res;
+            let isLogin = Boolean(localStorage["isLogin"]);
+            this.$store.commit("isLogin", isLogin);
+            this.$store.commit("isToken", res);
+      })
+    }
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
         //存到vuex
         this.$store.commit("userInfo/set", res);
-        if (res.roles.length > 0) {
-          for (let i in res.roles) {
+        if (res.dwinfo!==undefined) {
             //角色 开发企业
             if (res.dwinfo.dwlb==='开发企业') {
               let addroles = [
@@ -429,7 +433,6 @@ export default {
               this.typeArray = this.typeArray.concat(addroles);
               this.inite();
             }
-          }
         } else {
           this.inite();
         }
