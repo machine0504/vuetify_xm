@@ -159,9 +159,10 @@
 
 		}),
 		created() {
-			this.gr.dwxh = this.$route.query.dwxh;
-			this.gr.dwqch = this.$route.query.dwqch;
-			this.ywxh = this.$route.query.ywxh;
+			let _paramObj = this.$bit.router.get(this);
+			this.gr.dwxh = _paramObj.dwxh;
+			this.gr.dwqch = _paramObj.dwqch;
+			this.ywxh = _paramObj.ywxh;
 		},
 		computed: {},
 		watch: {

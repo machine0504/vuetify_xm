@@ -39,7 +39,11 @@ export const sqdw_merge = (ywxh, oldList, newObj) => http.post('/businesszy/dw/m
 
 //某单位跳转个人列表:申请单位跳转到1120,非申请单位跳转到1140
 export const dw_goGrList = (_this, ywxh, obj) => {
-	_this.$router.push("/ctt/sqgr?dwxh=" + obj.dwxh + "&dwqch=" + obj.dwqch + "&ywxh=" + (ywxh == "1110" ? "1120" : "1140"));
+	_this.$bit.router.push("/ctt/sqgr", {
+		dwxh: obj.dwxh,
+		dwqch: obj.dwqch,
+		ywxh: (ywxh == "1110" ? "1120" : "1140")
+	}, true);
 }
 
 //个人新建
