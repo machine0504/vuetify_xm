@@ -28,10 +28,11 @@
                 v-model="operation"
                 bottom
                 right
-                open-on-hover
                 fixed
                 direction="left"
                 transition="slide-x-reverse-transition"
+                :open-on-hover="$vuetify.breakpoint.mdAndUp"
+                @click.stop="operation = !operation"
         >
             <template v-slot:activator>
                 <v-btn

@@ -12,7 +12,7 @@
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense @change="getQxf(obj.zxh)"></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field outlined label="期现房" v-model="qxf" readonly dense></v-text-field>
+							<v-text-field outlined label="期现房" v-model="jzhwzht" readonly dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-textarea label="户登记单元代码" v-model="obj.hdjdydm" readonly auto-grow outlined :rows="rows" dense></v-textarea>
@@ -157,7 +157,7 @@
 			//form 输入项
 			obj: {},
 			zh1: [],
-			qxf:'',
+			jzhwzht:'',
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -179,7 +179,8 @@
 				console.log(resp)
 				for(let i in this.zh1){
 					if (this.obj.zxh == this.zh1[i].zxh){
-						this.qxf = this.zh1[i].qxf==1?'期房':'现房'
+						this.jzhwzht = this.zh1[i].qxfmc
+						return null;
 					}
 				}
 			}).catch((err) => {
@@ -194,7 +195,8 @@
 			getQxf(zxh){
 				for(let i in this.zh1){
 					if (zxh == this.zh1[i].zxh){
-						this.qxf = this.zh1[i].qxf==1?'期房':'现房'
+						this.jzhwzht = this.zh1[i].qxfmc
+						return null;
 					}
 				}
 			},

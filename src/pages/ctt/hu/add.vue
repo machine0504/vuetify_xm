@@ -7,15 +7,6 @@
 		    </v-alert>
 		  </div>
 		</template>
-		<!-- <template>
-		  <div class="text-center ma-2">
-		    <v-snackbar top absolute centered color="info" v-model="snackbar">{{ text }}
-				<template v-slot:action="{ attrs }">
-		        <v-btn color="pink" text v-bind="attrs" @click="snackbar = false"> Close </v-btn>
-		      </template>
-		    </v-snackbar>
-		  </div>
-		</template> -->
 		<v-card class="light-blue lighten-3">
 			<v-form ref="form" v-model="valid">
 				<v-container>
@@ -28,7 +19,7 @@
 							hint="必填" persistent-hint :rules="validateRules.NOEmpty" outlined dense @change="getQxf(obj.zxh)"></v-autocomplete>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field outlined label="期现房" v-model="qxf" readonly dense></v-text-field>
+							<v-text-field outlined label="建筑物状态" v-model="jzhwzht" readonly dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-textarea label="户登记单元代码" v-model="obj.hdjdydm" readonly auto-grow outlined :rows="rows" dense></v-textarea>
@@ -220,7 +211,7 @@
 				mjdw:"平方米",
 			},
 			zh1: [],
-			qxf:'',
+			jzhwzht:'',
 			dialog: false,
 			plobj: {},
 			//校验规则
@@ -289,7 +280,8 @@
 			getQxf(zxh){
 				for(let i in this.zh1){
 					if (zxh == this.zh1[i].zxh){
-						this.qxf = this.zh1[i].qxf==1?'期房':'现房'
+						this.jzhwzht = this.zh1[i].qxfmc
+						return null;
 					}
 				}
 			},

@@ -150,10 +150,25 @@ export default {
         })
         .then(res => {
           this.$message.success("注册成功!");
+          console.log(1,this.registerData.dlzh)
           if (baseconf.sysid == "yth") {
-            this.$router.replace("/index");
+            this.$router.push({
+              name:'index',
+              params:{
+                account: this.registerData.dlzh,
+                password: this.registerData.dlmm,
+                firstlogin: 1
+              }
+            })
           } else {
-            this.$router.replace("/ctt");
+            this.$router.push({
+              name:'ctt',
+              params:{
+                account: this.registerData.dlzh,
+                password: this.registerData.dlmm,
+                firstlogin: 1
+              }
+            })
           }
         })
         .catch(err => {

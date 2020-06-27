@@ -10,85 +10,76 @@
 							 flat cache-items></v-autocomplete>
 						</v-col>
 						<v-col v-if="gr.dwxh" class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.dwqch" maxlength="50" :counter="50" label="所属单位名称" disabled="" outlined dense></v-text-field>
+							<bit-input label="所属单位" v-model="gr.dwqch" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="个人类别" v-model="gr.grlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-							 :items="$selectList.grlb" clearable outlined dense></v-select>
+							<bit-select label="个人类别" v-model="gr.grlb" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+							 :items="$selectList.grlb"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="个人全称" v-model="gr.grqch" prefix="" suffix="" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
-							 maxlength="50" :counter="50" autofocus auto-grow clearable outlined dense></v-text-field>
+							<bit-input label="个人全称" v-model="gr.grqch" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="证件类别" v-model="gr.zjlb" hint="必填" persistent-hint item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-							 :items="$selectList.personzjlb" clearable outlined dense></v-select>
+							<bit-select label="证件类别" v-model="gr.zjlb" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+							 :items="$selectList.personzjlb"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<!-- 居民身份证校验 -->
-							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
-							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" clearable outlined dense></v-text-field>
+							<bit-input v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" :validate-on-blur="toUper()" :rules="validateRules.IDRules"
+							 maxlength="18" :counter="18" clearable></bit-input>
 							<!-- 其他只有非空校验 -->
-							<v-text-field v-else label="证件号码" v-model="gr.zjhm" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
-							 maxlength="50" :counter="50" clearable outlined dense></v-text-field>
-						</v-col>
-						<v-col class="py-0 d-flex justify-space-around flex-grow-0" cols="12" sm="6">
-							<v-select v-model="gr.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(gr)" label="户籍-省"
-							 outlined dense></v-select>
-							<v-select v-model="gr.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(gr)" label="户籍-市"
-							 outlined dense></v-select>
+							<bit-input v-else label="证件号码" v-model="gr.zjhm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
+							 clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz" clearable
-							 outlined dense></v-select>
+							<bit-select label="户籍-省" v-model="gr.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(gr)"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
-							 clearable outlined dense></v-select>
+							<bit-select label="户籍-市" v-model="gr.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(gr)"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="gr.fzjg" maxlength="50" :counter="50" label="发证机关" clearable outlined dense></v-text-field>
+							<bit-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz"></bit-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<bit-select label="所属行业" v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy"></bit-select>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
+							<bit-input label="发证机关" v-model="gr.fzjg" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<!-- 联系 -->
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="lx.gddhhm" maxlength="15" :counter="15" label="固定电话" clearable outlined dense></v-text-field>
+							<bit-input label="固定电话" v-model="lx.gddhhm" maxlength="15" :counter="15" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="lx.yddhhm" maxlength="11" :counter="11" label="移动电话" clearable outlined dense></v-text-field>
+							<bit-input label="移动电话" v-model="lx.yddhhm" maxlength="11" :counter="11" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="lx.qqh" maxlength="20" :counter="20" label="QQ号" clearable outlined dense></v-text-field>
+							<bit-input label="QQ号" v-model="lx.qqh" maxlength="20" :counter="20" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="lx.wxh" maxlength="50" :counter="50" label="微信号" clearable outlined dense></v-text-field>
+							<bit-input label="微信号" v-model="lx.wxh" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field v-model="lx.yox" maxlength="50" :counter="50" label="邮箱" clearable outlined dense></v-text-field>
+							<bit-input label="邮箱" v-model="lx.yox" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable outlined dense></v-text-field>
+							<bit-input label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)" label="联系地址-省"
-							 clearable outlined dense></v-select>
+							<bit-select label="联系地址-省" v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)" label="联系地址-市"
-							 clearable outlined dense></v-select>
+							<bit-select label="联系地址-市" v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)" label="联系地址-区县"
-							 clearable outlined dense></v-select>
+							<bit-select label="联系地址-区县" v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable outlined dense></v-text-field>
+							<bit-input label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-textarea label="联系地址-详细地址" v-model="lx.xxdz" hint="请输入小区+楼号+房号" maxlength="100" :counter="100" rows="1"
-							 clearable outlined auto-grow dense></v-textarea>
+							<bit-input label="联系地址-详细地址" v-model="lx.xxdz" hint="请输入小区+楼号+房号" maxlength="100" :counter="100" rows="1" auto-grow clearable></bit-input>
 						</v-col>
-
-
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">保存</v-btn>
 						</v-col>
@@ -138,7 +129,7 @@
 			//form 输入项
 			gr: {
 				dwxh: null,
-				dwqch:null,
+				dwqch: null,
 				grlb: null,
 				grqch: null,
 				zjlb: "居民身份证",
@@ -169,7 +160,7 @@
 		}),
 		created() {
 			this.gr.dwxh = this.$route.query.dwxh;
-			this.gr.dwqch =  this.$route.query.dwqch;
+			this.gr.dwqch = this.$route.query.dwqch;
 			this.ywxh = this.$route.query.ywxh;
 		},
 		computed: {},
