@@ -2,12 +2,10 @@
 	<v-container>
 		<v-row class="mb-12">
 			<v-row>
-				<v-col cols="9 pb-0" class="d-flex">
+				<v-col cols="12 pb-0" class="d-flex">
 					<v-text-field v-model="xzqhxh" label="输入序号,精确查询" class="mx-4" clearable="" outlined dense>
 					</v-text-field>
 					<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-				</v-col>
-				<v-col cols="3 pb-0" class="d-flex">
 					<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 				</v-col>
 			</v-row>
