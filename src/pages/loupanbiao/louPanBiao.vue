@@ -9,7 +9,7 @@
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-              <v-col class="pa-3" cols="3" style="border-right: solid 3px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
+              <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
                 <v-col class="pa-3" cols="2">
                   <!-- <small>1/3</small> -->
@@ -48,7 +48,7 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="overflow-x: scroll;white-space: nowrap;border: solid 1px #d1d4d6;">
+                <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="overflow-x: scroll;white-space: nowrap;">
                   <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
