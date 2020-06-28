@@ -1,4 +1,5 @@
-const storage = window.localStorage||localStorage
+const storage = window.localStorage||localStorage;
+const session = window.sessionStorage || sessionStorage;
 
 const state = {
 	token: '',
@@ -11,6 +12,7 @@ const state = {
 
 const getters = {
 	get(state) {
+		state.dwinfo = JSON.parse(session.getItem('_dwinfo'));
 		return state;
 	}
 }
@@ -22,8 +24,8 @@ const mutations = {
 		state.zjhm = data.userinfo.zjhm;
 		state.lxdh = data.userinfo.lxdh;
 		state.dwinfo = data.dwinfo;
-		if(data.dwinfo&&data.dwinfo.length>0){
-			
+		if(data.dwinfo){
+			session.setItem('_dwinfo', JSON.stringify(data.dwinfo))
 		}
 	}
 }
