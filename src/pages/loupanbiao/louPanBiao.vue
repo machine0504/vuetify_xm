@@ -44,14 +44,14 @@
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
             <v-container no-gutters style="height:100%;overflow: hidden;">
     
-              <v-row cols="12" style="height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+              <v-row cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
                 <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="overflow-x: scroll;white-space: nowrap;border: solid 1px #d1d4d6;">
                   <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                      <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}
+                      <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card>
                     </div>
                   </v-col>
@@ -97,7 +97,7 @@ export default {
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               }
           ],
