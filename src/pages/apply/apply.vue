@@ -9,99 +9,40 @@
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="业务编号" value="202006240002"></bit-input>
+								<bit-input disabled auto-grow label="业务大类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="业务大类" value=""></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="业务小类" value=""></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="持证方式" value="单独持证"></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="共有方式" value="单独所有"></bit-input>
+								<bit-input disabled auto-grow label="业务小类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
 				</v-card>
 			</div>
 			
-			<!-- 已登人 -->
-			<div class="apply-div">
-				<div class="bit-title"><bit-title title="已登人"></bit-title></div>
-				<div class="apply-content">
-					<v-card outlined>
-						<v-card-text class="pa-2 pb-3">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="名称" value="恒大集团铜陵分公司"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="统一代码" value="513021198907262174"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="联系电话" value="13880605025"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="所占份额" value="100%"></bit-input>
-								</v-col>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-			
-			<!-- 将登人 -->
-			<div class="apply-div">
-				<div class="bit-title"><bit-title title="将登人"></bit-title></div>
-				<div class="apply-content">
-					<v-card outlined>
-						<v-card-text class="pa-2 pb-3">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="名称" value="静静"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="身份证" value="513021198907262184"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="联系电话" value="13880605025"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="所占份额" value=""></bit-input>
-								</v-col>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-			
 			<!-- 已登物 -->
-			<div class="apply-div">
+			<div class="apply-div" v-if="applyData.yd_f">
 				<div class="bit-title"><bit-title title="已登房屋"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="不动产单元号" value="1102015215255"></bit-input>
+									<bit-input disabled auto-grow label="单元代码" :value="applyData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="坐落" value="义安区伯爵世家酒店1101"></bit-input>
+									<bit-input disabled auto-grow label="坐落" :value="applyData.yd_f.zhlist[0].hlist[0].zl"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="规划用途" :items="[{value:'住宅',text:'住宅'},{value:'商用',text:'商用'}]"></bit-select>
+									<bit-input disabled auto-grow label="规划用途" :value="applyData.yd_f.zhlist[0].hlist[0].ghyt"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="建筑结构" :items="[{value:'钢筋混泥土',text:'钢筋混泥土'}]"></bit-select>
+									<bit-input disabled auto-grow label="建筑结构" :value="applyData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="建筑面积" value="110.55" suffix="㎡"></bit-input>
+									<bit-input label="建筑面积" :value="applyData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="套内面积" value="86.55" suffix="㎡"></bit-input>
+									<bit-input label="套内面积" :value="applyData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -109,30 +50,24 @@
 				</div>
 			</div>
 			
-			<!-- 将登物 -->
-			<div class="apply-div">
-				<div class="bit-title"><bit-title title="将登房屋"></bit-title></div>
-				<div class="apply-content">
+			<!-- 已登人 -->
+			<div class="apply-div" v-if="applyData.yd_gr">
+				<div class="bit-title"><bit-title title="已登人"></bit-title></div>
+				<div class="apply-content" v-for="(yd,index) in applyData.yd_gr" :key="'index1_'+index">
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="不动产单元号" value=""></bit-input>
+									<bit-input disabled label="名称" :value="yd.grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="坐落" value=""></bit-input>
+									<bit-input disabled :label="yd.zjlb" :value="yd.zjhm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="规划用途1" :items="[{value:'住宅',text:'住宅'},{value:'商用',text:'商用'}]"></bit-select>
+									<bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select label="建筑结构" :items="[{value:'钢筋混泥土',text:'钢筋混泥土'}]"></bit-select>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="建筑面积" value="" suffix="㎡"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="套内面积" value="" suffix="㎡"></bit-input>
+									<bit-input disabled label="所占份额" :value="yd.qlfe"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -141,48 +76,23 @@
 			</div>
 			
 			<!-- 已登权利 -->
-			<div class="apply-div">
+			<div class="apply-div" v-if="applyData.yd_ql">
 				<div class="bit-title"><bit-title title="已登权利(所有权)"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date label="起始日期" value="1989-07-26"></bit-date>
+									<bit-date disabled label="起始日期" :value="applyData.yd_ql.syq.qlqsrq"></bit-date>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date label="结束日期" value="2021-06-21"></bit-date>
+									<bit-date disabled label="结束日期" :value="applyData.yd_ql.syq.qljsrq"></bit-date>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="成交价格" value="1145283.00" suffix="元"></bit-input>
+									<bit-input disabled label="成交价格" :value="applyData.yd_ql.syq.pgjg"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="评估价格" value="1200000.00" suffix="元"></bit-input>
-								</v-col>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-			
-			<!-- 将登权利 -->
-			<div class="apply-div">
-				<div class="bit-title"><bit-title title="将登权利(所有权)"></bit-title></div>
-				<div class="apply-content">
-					<v-card outlined>
-						<v-card-text class="pa-2 pb-3">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date label="起始日期" value=""></bit-date>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date label="结束日期" value=""></bit-date>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="成交价格" value="" suffix="元"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="评估价格" value="" suffix="元"></bit-input>
+									<bit-input disabled label="评估价格" :value="applyData.yd_ql.syq.cjjg"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -274,19 +184,17 @@ export default {
 			applyCanNext:null,
 			zjlbLoadSt:'',
 			ywxh:'',
-			ywbh:'2020062700011',
+			ywbh:'',
 			hdjdydm:'',
-			house:null,
-			yideng:[],
-			bussinfo:{sfxydk:'是'},
-			skfOpts:[],
-			zjjgOpts: [
-				{ value: '中国农业银行铜陵分行营业部', text: '中国农业银行铜陵分行营业部' },
-				{ value: '中国工商银行铜陵牡丹支行', text: '中国工商银行铜陵牡丹支行' },
-				{ value: '中国银行铜陵市长新支行', text: '中国银行铜陵市长新支行' },
-				{ value: '中国建设银行红星所', text: '中国建设银行红星所' },
-				{ value: '中国建设银行铜陵分行开发区支行', text: '中国建设银行铜陵分行开发区支行' }
-			],
+			applyData:{
+				hd:null,
+				yd_gr:null,
+				jd_gr:null,
+				yd_h:null,
+				jd_h:null,
+				yd_ql:null,
+				jd_ql:null
+			},
 			zjlbData:[]
 	    }
 	},
@@ -320,23 +228,11 @@ export default {
 		//获取房屋信息
 		async getApplyData(){
 			await this.$http.post('businesslpb/getHouseDetail',{hdjdydm:this.hdjdydm}).then(async res=>{
-				this.house = res.h[0];
-				this.yideng = res.gr;
+				this.applyData = res;
 				await this.skfOptsFn();
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
-		},
-		//收款方选项
-		skfOptsFn() {
-			this.yideng.forEach(val => {
-				val.jtcy=[];
-				let lsObj = {
-					value: val.grqch,
-					text: val.grqch
-				};
-				this.skfOpts.push(lsObj);
-			});
 		},
 		//获取资料上传列表
 		async getZjlbFn(){
@@ -352,28 +248,16 @@ export default {
 		},
 		//下一步 维护合同
 		async goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
-			return false
 			//先保存数据拿到业务编号 在跳转
 			await document.activeElement.blur();
 			if(this.$refs.form.validate()){
 				await this.$loading.show();
 				//组装数据
 				let postData = {};
-				//业务序号
-				postData['ywxh'] = this.ywxh;
-				//业务编号
-				if (this.ywbh) {
-					postData['ywbh'] = this.ywbh;
-				}
-				//房屋信息
-				postData['house'] = this.house;
-				//已登
-				postData['yideng'] = this.yideng;
-				//交易信息
-				postData['bussinfo'] = this.bussinfo;
-				console.log('提交的数据:',postData)
-				await this.$api.sellerSubmit(postData).then(async res => {
+				this.applyData.ywxh = this.ywxh;
+				this.applyData.ywbh = this.ywbh;
+				console.log('提交的数据:',this.applyData)
+				await this.$http.post('/v2/business/saveData',this.applyData).then(async res => {
 					this.ywbh = res;
 					//跳往合同维护
 					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
@@ -400,30 +284,13 @@ export default {
 				await this.$loading.show();
 				//组装数据
 				let postData = {};
-				//业务序号
-				postData['ywxh'] = this.ywxh;
-				//业务编号
-				if (this.ywbh) {
-					postData['ywbh'] = this.ywbh;
-				}
-				//房屋信息
-				postData['house'] = this.house;
-				//已登
-				postData['yideng'] = this.yideng;
-				//交易信息
-				postData['bussinfo'] = this.bussinfo;
-				console.log('提交的数据:',postData)
-				this.$bit.router.push('/share',{share:encodeURIComponent(`http://192.168.125.25:8080/#/validatecode?code=cscode`)})
-				await this.$api.sellerSubmit(postData).then(async res => {
+				this.applyData.ywxh = this.ywxh;
+				this.applyData.ywbh = this.ywbh;
+				console.log('提交的数据:',this.applyData)
+				await this.$http.post('/v2/business/saveData',this.applyData).then(async res => {
 					this.ywbh = res;
-					await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
-						await this.$api.getQRCode({ ywbh: this.ywbh }).then(async res => {
-							await this.$bit.session.setItem('lscode',res.code);
-							await this.$loading.hide();
-							await this.$message.success('分享成功!');
-							await this.$bit.router.back();
-						});
-					}).catch(err=>{});
+					//跳往合同维护
+					this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.origin}/#/validatecode?code=${this.ywbh}`)})
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();
