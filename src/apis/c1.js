@@ -5,6 +5,9 @@ import http from '../common/http'
 //层新建保存
 export const c1Save = (data) => http.post('/businesszy/c1/save',data)
 
+//层新建获得幢的信息
+export const zy_querybycjrzh = (zy, data) => http.post('/businesszy/' + zy + '/querybycjr', {"query":{...data,"issfyx":"1"}});
+
 //层列表查询
 export const getC1ByCjr = (data) => http.post('/businesszy/c1/querybycjr',data)
 
