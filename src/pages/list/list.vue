@@ -51,13 +51,12 @@ export default {
 			this.ywxh = this.$route.query.ywxh;
 			await this.init();
 		}
-		
 		await this.$loading.hide();
 	},
 	methods: {
 		//初始化
 		async init(){
-			if(+this.ywxh==2031){
+			if(+this.ywxh==2211){
 				this.headers = [
 					{ text: '幢编码', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'zhbm' },
 					// { text: '小区', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'xqyh' },
