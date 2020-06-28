@@ -26,6 +26,9 @@
 							<v-text-field label="项目名称" maxlength="50" :counter="50" v-model="zhxx.xmmc" :disabled="!is_edit" clearable outlined dense></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
+							<v-text-field label="开发单位" v-model="zhxx.kfdwmc" outlined dense disabled></v-text-field>
+						</v-col>
+						<v-col class="py-0" cols="12" sm="6">
 							<v-textarea label="路街巷" v-model="zhxx.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
 							hint="必填" persistent-hint :disabled="!is_edit" clearable auto-grow outlined :rows="rows" dense></v-textarea>
 						</v-col>
@@ -123,6 +126,7 @@
 						<v-col v-if="is_edit" class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="30%" color="red darken-1" :disabled="is_success" dark @click="zhuxiao()">注销</v-btn>
 							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
+							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="goTOHu()">户列表</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
@@ -287,6 +291,10 @@
 						}
 					}
 				]);
+			},
+			//户列表
+			goTOHu(){
+				this.$router.push(`/ctt/hu/list?zxh=${this.zhxx.zxh}`)
 			}
         }
     }
