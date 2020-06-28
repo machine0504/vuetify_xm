@@ -108,41 +108,16 @@
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="名称" v-model="applyData.jd_gr[0].grqch" :value="grInfo.grqch"></bit-input>
+									<bit-input disabled label="名称" v-model="pageData.jd_gr[0].grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="身份证" v-model="applyData.jd_gr[0].zjhm" :value="grInfo.zjhm"></bit-input>
+									<bit-input disabled label="身份证" v-model="pageData.jd_gr[0].zjhm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="联系电话" v-model="applyData.jd_gr[0].lxdh" :value="grInfo.lxdh"></bit-input>
+									<bit-input disabled label="联系电话" v-model="pageData.jd_gr[0].lxdh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="所占份额" v-model="applyData.jd_gr[0].qlfe"></bit-input>
-								</v-col>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-			
-			<!-- 已登权利 -->
-			<div class="apply-div" v-if="applyData.yd_ql">
-				<div class="bit-title"><bit-title title="已登权利(所有权)"></bit-title></div>
-				<div class="apply-content">
-					<v-card outlined>
-						<v-card-text class="pa-2 pb-3">
-							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date disabled label="起始日期" :value="applyData.yd_ql.syq.qlqsrq"></bit-date>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-date disabled label="结束日期" :value="applyData.yd_ql.syq.qljsrq"></bit-date>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="成交价格" :value="applyData.yd_ql.syq.pgjg"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="评估价格" :value="applyData.yd_ql.syq.cjjg"></bit-input>
+									<bit-select label="共有方式" v-model="pageData.jd_gr[0].gyqk" :items="[{text:'单独所有',value:'单独所有'}]"></bit-select>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -155,7 +130,7 @@
 				<div class="bit-title">
 					<bit-title title="合同">
 						<template slot="btn">
-							<v-btn depressed text color="primary">
+							<v-btn depressed text color="primary" @click="goNextFn">
 								<span style="line-height: 20px;">填写合同></span>
 							</v-btn>
 						</template>
@@ -209,19 +184,14 @@ export default {
 	    return{
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
-			isLoad:false,
+			isLoad:true,
 			validatecodeCanNext:null,
 			zjlbLoadSt:'',
 			code:'',
 			ywbh:'',
-			applyData:{
-				hd:null,
-				yd_gr:null,
-				jd_gr:null,
-				yd_h:null,
-				jd_h:null,
-				yd_ql:null,
-				jd_ql:null
+			applyData:{},
+			pageData:{
+				jd_gr:[]
 			},
 			zjlbData:[]
 	    }
@@ -231,6 +201,9 @@ export default {
 			this.code = this.$route.query.code;
 			await this.init();
 		}
+	},
+	async activated(){
+		 this.validatecodeCanNext = await this.$bit.session.getItem('validatecodeCanNext');
 	},
 	async beforeRouteLeave(to,from,next){
 		if(to.path=='/ctt/ht/qf'){
@@ -250,10 +223,18 @@ export default {
 			await this.$http.get(`/v2/business/queryDetailData?ywbh=${this.code}`).then(async res=>{
 				this.ywbh=res.ywbh;
 				this.applyData = res;
+				this.pageData.jd_gr.push({
+					grqch:this.grInfo.grqch,
+					zjlb:'居民身份证',
+					zjhm:this.grInfo.zjhm,
+					lxdh:this.grInfo.lxdh,
+					qlfe:100
+				});
+				console.log(777,this.pageData)
+				this.$forceUpdate()
 				this.isLoad = false;
-				console.log(this.grInfo)
 				await this.$loading.hide();
-			})
+			}).catch(err=>{this.$router.push('/login')})
 		},
 		//获取资料上传列表
 		async getZjlbFn(){
@@ -264,17 +245,26 @@ export default {
 				await this.$loading.hide();
 			}).catch(err=>{});
 		},
+		//维护合同
+		goNextFn(){
+			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+		},
 		//保存
 		async saveFn(){
 			await document.activeElement.blur();
 			if(+this.validatecodeCanNext==1){
 				if(this.$refs.form.validate()){
+					this.applyData.jd_gr = this.pageData.jd_gr;
 					console.log('提交的数据:',this.applyData)
+					await this.$http.post('/v2/business/saveData',this.applyData).then(async res => {
+						this.$message.success('提交成功!');
+						this.$bit.router.replace('/index');
+					}).catch(err=>{});
 				}else{
 					await this.$bit.scrollToErr();
 				}
 			}else{
-				await this.$message.warning('请点击填写合同,并如实填写相关信息!');
+				await this.$message.warning('请先如实填写合同相关信息!');
 			}
 			
 		}
