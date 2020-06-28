@@ -24,7 +24,7 @@
         @blur="testUnitIsExist"
       ></v-text-field>
     </v-col>
-    <v-col cols="12" sm="6">
+    <!-- <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-tablet-android"
@@ -43,7 +43,7 @@
         color="#9575cd"
         v-model="address"
       ></v-text-field>
-    </v-col>
+    </v-col> -->
   </v-row>
 </template>
 <script>
