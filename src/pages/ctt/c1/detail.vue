@@ -106,6 +106,8 @@
 			//form 输入项
 			obj: {},
 			zh1: [],
+			current_dscs:null,
+			current_dxcs:null,
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -125,6 +127,9 @@
 			
 				   
 			zy_querybycjrzh("zh1").then(resp => {
+				for(let i in resp){
+					resp[i].zxh=resp[i].zxh+""
+				}
 				this.zh1 = resp;
 			}).catch((err) => {
 				this.$message.error(err);
@@ -153,8 +158,31 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
+					//校验层是否合理
+					if(this.obj&&this.obj.ch){
+						for(let i in this.zh1){
+							let zh=this.zh1[i]
+							if(this.obj.ch==zh.zxh){
+								this.current_dscs=zh.dscs
+								this.current_dxcs=zh.dxcs
+							}
+							break
+						}
+						let _zrqsc = parseInt(this.obj.zrqsc)
+						let _zrzzc = parseInt(this.obj.zrzzc)
+						if(_zrqsc>_zrzzc){
+							this.$message.error('层的自然起始层('+_zrqsc+')不能大于自然终止层('+_zrzzc+')，请确认!')
+							return false
+						}else if(_zrzzc>this.current_dscs){
+							this.$message.error('层的自然终止层('+_zrzzc+')不能大于当前幢的地上层数('+this.current_dscs+')，请确认!')
+							return false
+						}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > this.current_dxcs)){
+							this.$message.error('层的自然起始层('+_zrqsc+')不能在当前幢地下层数('+this.current_dxcs+')之下，请确认!')
+							return false
+						}
+					}
 					const postData = {
-						ywxh: "",
+						ywxh: "1372",
 						ywbh: null,
 						c1: [this.obj]
 					}
@@ -166,7 +194,7 @@
 						this.$message.error(err);
 					});
 				} else {
-					this.$message.error(this.$CT.ERR_NOT_NULL);
+					this.$message.error('输入校验不合格!')
 				}
 			},
 			/**
@@ -183,7 +211,7 @@
 						text: "确认",
 						onPress: () => {
 							const postData = {
-								ywxh: "",
+								ywxh: "1373",
 								ywbh: null,
 								c1: [this.obj]
 							}

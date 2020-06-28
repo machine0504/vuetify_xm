@@ -30,7 +30,7 @@
 				<!-- 分页区 -->
 			</v-col>
 		</v-row>
-		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/c1/xj">
+		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/c1/add">
 			新建
 		</v-btn>
 	</v-container>
@@ -55,11 +55,12 @@
                 headers: [
                     {text: '层序号', value: 'zrzh',align: 'center'},
 					{text: '幢序号', value: 'ch',align: 'center', filterable: false},
-					// {text: '地籍子区名称', value: 'djzqmc',align: 'center', filterable: false},
-					// {text: '路街巷', value: 'ljx',align: 'center', filterable: false},
-					// {text: '小区/院号', value: 'xq',align: 'center', filterable: false},
-                    // {text: '坐落', value: 'zl',align: 'center', filterable: false},
-					// {text: '层面积', value: 'zdmj',align: 'center', filterable: false},
+					{text: '幢坐落', value: 'ch',align: 'center', filterable: false},
+					{text: '自然起始层', value: 'zrqsc',align: 'center', filterable: false},
+					{text: '自然终止层', value: 'zrzzc',align: 'center', filterable: false},
+                    {text: '名义层', value: 'myc',align: 'center', filterable: false},
+					{text: '层建筑面积', value: 'cjzmj',align: 'center', filterable: false},
+					{text: '层高', value: 'cg',align: 'center', filterable: false},
 					{text: '操作', value: 'actions',align: 'center', sortable: false}
                 ],
                 items: []

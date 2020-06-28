@@ -19,7 +19,7 @@ export const c1Cancel = (data) => http.post('/businesszy/c1/cancel',data)
 
 //层拆分
 export const c1Split = (oldc1, newList) => http.post('/businesszy/c1/split',{
-	ywxh: "1314",
+	ywxh: "1374",
 	"oldc1": [{
 		...oldc1
 	}],
@@ -28,7 +28,7 @@ export const c1Split = (oldc1, newList) => http.post('/businesszy/c1/split',{
 
 //层合并
 export const c1Merge = (oldList, newc1) => http.post('/businesszy/c1/merge',{
-	ywxh: "1315",
+	ywxh: "1375",
 	"oldc1": oldList,
 	"c1": [{
 		...newc1
