@@ -179,6 +179,8 @@
 
         },
         created() {
+			console.log('幢初始化')
+			this.zhxx.kfdwmc = JSON.parse(this.$bit.session.getItem("_dwinfo")).dwqch;
             this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
             	.then(res => {
 					console.log('初始化')
