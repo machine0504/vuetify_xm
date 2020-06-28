@@ -22,7 +22,7 @@
 						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
 							拆分
 						</v-btn>
-						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goHtmb(item)">
+						<v-btn class="d-none ml-2" color="blue lighten-4" small rounded @click="goHtmb(item)">
 							{{item.qxfmc}}模板
 						</v-btn>
 					</template>

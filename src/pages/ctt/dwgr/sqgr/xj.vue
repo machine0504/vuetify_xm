@@ -1,29 +1,28 @@
 <template>
-	<v-container>
-		<v-card class="light-blue lighten-3">
+	<v-container fluid>
+		<v-card class="light-blue lighten-3 pa-3">
 			<v-form ref="form" v-model="valid">
-				<v-container>
 					<v-row>
-						<v-col v-if="!gr.dwxh" class="py-0" cols="12" sm="6">
+						<v-col v-if="!gr.dwxh" class="py-0" cols="12" sm="6" lg="4">
 							<v-autocomplete label="所属单位名称" v-model="gr.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
 							 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" auto-select-first clearable outlined dense
 							 flat cache-items></v-autocomplete>
 						</v-col>
-						<v-col v-if="gr.dwxh" class="py-0" cols="12" sm="6">
-							<bit-input label="所属单位" v-model="gr.dwqch" disabled></bit-input>
+						<v-col v-if="gr.dwxh" class="py-0" cols="12" sm="6" lg="4">
+							<bit-input label="所属单位" v-model="gr.dwqch" auto-grow disabled></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="个人类别" v-model="gr.grlb" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 							 :items="$selectList.grlb"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="个人全称" v-model="gr.grqch" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="证件类别" v-model="gr.zjlb" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 							 :items="$selectList.personzjlb"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<!-- 居民身份证校验 -->
 							<bit-input v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" :validate-on-blur="toUper()" :rules="validateRules.IDRules"
 							 maxlength="18" :counter="18" clearable></bit-input>
@@ -31,60 +30,59 @@
 							<bit-input v-else label="证件号码" v-model="gr.zjhm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
 							 clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="户籍-省" v-model="gr.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(gr)"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="户籍-市" v-model="gr.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(gr)"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="民族" v-model="gr.mz" item-text="dickey" item-value="dickey" :items="$selectList.mz"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="所属行业" v-model="gr.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="发证机关" v-model="gr.fzjg" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<!-- 联系 -->
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="固定电话" v-model="lx.gddhhm" maxlength="15" :counter="15" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="移动电话" v-model="lx.yddhhm" maxlength="11" :counter="11" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="QQ号" v-model="lx.qqh" maxlength="20" :counter="20" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="微信号" v-model="lx.wxh" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="邮箱" v-model="lx.yox" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="邮政编码" v-model="lx.yzbm" maxlength="6" :counter="6" clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="联系地址-省" v-model="lx.s" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx)"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="联系地址-市" v-model="lx.sh" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx)"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="联系地址-区县" v-model="lx.qx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx)"></bit-select>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
-							<bit-input label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" clearable></bit-input>
+						<v-col class="py-0" cols="12" sm="6" lg="4">
+							<bit-input label="联系地址-街道办" v-model="lx.jdb" maxlength="50" :counter="50" auto-grow clearable></bit-input>
 						</v-col>
-						<v-col class="py-0" cols="12" sm="6">
+						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="联系地址-详细地址" v-model="lx.xxdz" hint="请输入小区+楼号+房号" maxlength="100" :counter="100" rows="1" auto-grow clearable></bit-input>
 						</v-col>
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="40%" color="blue darken-1" :disabled="is_success" dark @click="save()">保存</v-btn>
 						</v-col>
 					</v-row>
-				</v-container>
 			</v-form>
 		</v-card>
 	</v-container>
@@ -159,9 +157,10 @@
 
 		}),
 		created() {
-			this.gr.dwxh = this.$route.query.dwxh;
-			this.gr.dwqch = this.$route.query.dwqch;
-			this.ywxh = this.$route.query.ywxh;
+			let _paramObj = this.$bit.router.get(this);
+			this.gr.dwxh = _paramObj.dwxh;
+			this.gr.dwqch = _paramObj.dwqch;
+			this.ywxh = _paramObj.ywxh;
 		},
 		computed: {},
 		watch: {

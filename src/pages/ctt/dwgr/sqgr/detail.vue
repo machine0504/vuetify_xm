@@ -156,10 +156,11 @@
 			}
 		}),
 		created() {
-			this.ywxh = this.$route.query.ywxh;
+			let _paramObj = this.$bit.router.get(this);
+			this.ywxh = _paramObj.ywxh;
 			// 通过接口获取
 			const postData = {
-				grxh: this.$route.query.grxh
+				grxh: _paramObj.grxh
 			};
 			zy_query('gr', postData).then(resp => {
 				this.gr = resp[0];
@@ -235,7 +236,6 @@
 			 * 变更
 			 */
 			change() {
-				console.log(this.$route.query);
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {

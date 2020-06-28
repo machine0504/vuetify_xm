@@ -1,13 +1,11 @@
 <template>
   <v-container id="wrap" fluid>
-    <v-container>
       <v-container id="head">
         <v-row class="applogo1" justify="center">
           <v-img src="@/assets/applogo1.gif"></v-img>
         </v-row>
       </v-container>
       <my-unit></my-unit>
-    </v-container>
   </v-container>
 </template>
 <script>

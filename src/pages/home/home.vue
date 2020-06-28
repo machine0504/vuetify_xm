@@ -47,7 +47,7 @@
               md="2"
             >
               <v-card width="40" height="40" :color="cardColors[k]" style="margin-bottom:2px;">
-                  <v-icon  color="#ffffff" size="40" @click="item.fn">{{ iconNames[k] }}</v-icon>
+                <v-icon color="#ffffff" size="40" @click="item.fn">{{ iconNames[k] }}</v-icon>
               </v-card>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
@@ -160,7 +160,7 @@
         </v-list>
         <v-divider></v-divider>
       </v-card>
-    </v-dialog> -->
+    </v-dialog>-->
   </v-container>
 </template>
 <script>
@@ -218,27 +218,11 @@ export default {
       deleteArray: [],
       overlay: false,
       typeArray: [
-        // {
-        //   name: "云TT",
-        //   show: true
-        // }
-        // {
-        //   name: "存量房买卖",
-        //   show: true
-        // },
-        // {
-        //   name: "存量房买卖(含抵押)",
-        //   show: true
-        // },
-        // {
-        //   name: "商品房买卖(含抵押)",
-        //   show: true
-        // }
         {
-          name:'买抵现房',
-          show:true,
-          fn:()=>{
-            this.$router.push('/list?ywxh=1111')
+          name: "买现房",
+          show: true,
+          fn: () => {
+            this.$router.push("list?ywxh=2211");
           }
         }
       ],
@@ -246,44 +230,22 @@ export default {
         "#ecb620",
         "#20c3ec",
         "#4520ec",
-        "#4520ec",
-        "#d42aeb",
         "#d42aeb",
         "#eb2a9b",
-        "#eb2a9b",
-        "#eb2a9b",
-        "#eb2a9b",
-        "#eb2a34",
-        "#eb2a34",
-        "#f06e23",
         "#f06e23",
         "#36dd14",
-        "#36dd14",
-        "#26A69A",
-        "#26A69A",
-        "#26A69A",
         "#26A69A"
       ],
       iconNames: [
         "mdi-castle",
         "mdi-bank",
         "mdi-factory",
-        "mdi-factory",
         "mdi-office-building",
         "mdi-office-building",
         "mdi-store",
-        "mdi-store",
-        "mdi-store",
-        "mdi-store",
-        "mdi-warehouse",
         "mdi-warehouse",
         "mdi-water-well",
-        "mdi-water-well",
         "mdi-wardrobe-outline",
-        "mdi-wardrobe-outline",
-        "mdi-floppy",
-        "mdi-floppy",
-        "mdi-floppy",
         "mdi-floppy"
       ],
       initeTypeArray: [],
@@ -293,146 +255,99 @@ export default {
     };
   },
   async created() {
-    if(this.$route.params.account!==undefined){
-      await this.$http.post('/sys/login/login',{
-        account:this.$route.params.account,
-        password:this.$route.params.password
-      }).then(res=>{
-            localStorage["isLogin"] = true;
-            localStorage["isToken"] = res;
-            let isLogin = Boolean(localStorage["isLogin"]);
-            this.$store.commit("isLogin", isLogin);
-            this.$store.commit("isToken", res);
-      })
+    if (this.$route.params.account !== undefined) {
+      await this.$http
+        .post("/sys/login/login", {
+          account: this.$route.params.account,
+          password: this.$route.params.password
+        })
+        .then(res => {
+          localStorage["isLogin"] = true;
+          localStorage["isToken"] = res;
+          let isLogin = Boolean(localStorage["isLogin"]);
+          this.$store.commit("isLogin", isLogin);
+          this.$store.commit("isToken", res);
+        });
     }
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
         //存到vuex
         this.$store.commit("userInfo/set", res);
-        if (res.dwinfo!==undefined) {
-            //角色 开发企业
-            if (res.dwinfo.dwlb==='开发企业') {
-              let addroles = [
-                {
-                  name:'卖抵现房',
-                  show:true,
-                  fn:()=>{
-                    this.$router.push('/list?ywxh=2031')
-                  }
+        if (res.dwinfo !== undefined) {
+          //角色 开发企业
+          if (res.dwinfo.dwlb === "开发企业") {
+            let addroles = [
+              {
+                name: "卖现房",
+                show: true,
+                fn: () => {
+                  this.$router.push("list?ywxh=2211");
                 }
-                // {
-                //   name: "在建工程抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "商品现房抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "二手房纯抵押",
-                //   show: true
-                // }
-                // {
-                //   name: "变更",
-                //   show: true
-                // },
-                // {
-                //   name: "商品房买卖(含抵押)",
-                //   show: true
-                // },
-                // {
-                //   name: "在建工程抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "在建工程抵押注销",
-                //   show: true
-                // },
-                // {
-                //   name: "期房出租",
-                //   show: true
-                // },
-                // {
-                //   name: "期房撤租",
-                //   show: true
-                // },
-                // {
-                //   name: "现售许可新建",
-                //   show: true
-                // },
-                // {
-                //   name: "现售许可注销",
-                //   show: true
-                // },
-                // {
-                //   name: "首次登记",
-                //   show: true
-                // },
-                // {
-                //   name: "注销登记",
-                //   show: true
-                // },
-                // {
-                //   name: "卖现房",
-                //   show: true
-                // },
-                // {
-                //   name: "撤现房",
-                //   show: true
-                // },
-                // {
-                //   name: "现房抵押",
-                //   show: true
-                // },
-                // {
-                //   name: "现房抵押注销",
-                //   show: true
-                // },
-                // {
-                //   name: "现房出租",
-                //   show: true
-                // },
-                // {
-                //   name: "现房撤租",
-                //   show: true
-                // },
-                // {
-                //   name: "卖抵期房",
-                //   show: true
-                // },
-                // {
-                //   name: "撤卖抵期房",
-                //   show: true
-                // },
-                // {
-                //   name: "卖抵现房",
-                //   show: true
-                // },
-                // {
-                //   name: "撤卖抵现房",
-                //   show: true
-                // }
-              ];
-              this.typeArray = this.typeArray.concat(addroles);
-              this.inite();
-            }
-            else if(res.dwinfo.dwlb==='银行'){
-              let addroles=[
-                {name:'现房抵押',show:true,fn:()=>{
-                  this.$router.push('/list?ywxh=2031')
-                }}
-              ]
-              this.typeArray = this.typeArray.concat(addroles);
-              this.inite();
-            }
-            else if(res.dwinfo.dwlb==='住建/房管'){
-              let addroles=[
-                {name:'买卖抵现房',show:true,path:'/ctt/yw/pubyw?ywxh=6360'}
-              ]
-              this.typeArray = this.typeArray.concat(addroles);
-              this.inite();
-            }
+              },
+              {
+                name: "幢新建",
+                show: true,
+                fn: () => {
+                  this.$router.push("ctt/zh/zhList");
+                }
+              },
+              {
+                name: "户新建",
+                show: true,
+                fn: () => {
+                  this.$router.push("ctt/hu/list");
+                }
+              }
+            ];
+            this.typeArray = this.typeArray.concat(addroles);
+            this.inite();
+          } else if (res.dwinfo.dwlb === "银行") {
+            let addroles = [
+              {
+                name: "现房抵押",
+                show: true,
+                fn: () => {
+                  this.$router.push("houses/?ywxh=2031");
+                }
+              }
+            ];
+            this.typeArray = this.typeArray.concat(addroles);
+            this.inite();
+          } else if (res.dwinfo.dwlb === "住建/房管") {
+            let addroles = [
+              {
+                name: "买卖现房",
+                show: true,
+                fn: () => {
+                  this.$router.push("ctt/yw/pubyw?ywxh=6360");
+                }
+              },
+              {
+                name: "买卖期房",
+                show: true,
+                fn: () => {
+                  this.$router.push("ctt/yw/pubyw?ywxh=6210");
+                }
+              },
+              {
+                name: "买卖现房",
+                show: true,
+                fn: () => {
+                  this.$router.push("ctt/yw/pubyw?ywxh=6310");
+                }
+              },
+              {
+                name: "转移存量房",
+                show: true,
+                fn: () => {
+                  this.$router.push("ctt/yw/pubyw?ywxh=6110");
+                }
+              }
+            ];
+            this.typeArray = this.typeArray.concat(addroles);
+            this.inite();
+          }
         } else {
           this.inite();
         }

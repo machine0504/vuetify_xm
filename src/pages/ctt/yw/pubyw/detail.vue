@@ -184,7 +184,7 @@ export default {
 			bussinfo: {},
 			upLoadList: [],
             allUrl:null,
-			allUrlBazm:null
+			allUrlBazm:null,
 		};
 	},
 	async mounted() {
@@ -252,6 +252,9 @@ export default {
 			}
 	
             let ywbh = this.$route.query.ywbh;
+			if (this.yw_xh == "6310" || this.yw_xh == "6360") {//临时调整：现房查看时，预览PDF需要的业务编号，取一体化业务编号。
+				ywbh = this.$route.query.htbh
+			}
             console.log("ywbh",ywbh)
             console.log("id",id)
             let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
