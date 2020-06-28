@@ -95,7 +95,13 @@
 			items: []
 		}),
 		created() {
-			this.queryByPage()
+			// this.queryByPage()
+			zy_querybycjr("h", this.pageNo, this.itemsPerPage,{zxh:this.$route.query.zxh}).then(resp => {
+				this.items = resp.rows;
+				this.itemsTotal = resp.total
+			}).catch((err) => {
+				this.$message.error(err);
+			});
 		},
 		computed: {
 		},
