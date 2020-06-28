@@ -1,77 +1,68 @@
 <template>
-  <v-container>
-    <v-container style="text-align: center;">
-        <v-container no-gutters>
-          <!-- <v-row   align="center" justify="center"  cols="12" style="background-color: #e0e3e6;border: solid 1px #d1d4d6;">北京市天安去步行街大小区
-          <v-select
-            style="max-width:30px;"
-            :items="items"
-            dense
-            v-model="aa"
-            append-icon=""
-          ></v-select>
-          幢
-          <v-select
-            style="max-width:30px;"
-            :items="items"
-            dense
-            v-model="bb"
-            append-icon=""
-          ></v-select>
-          单元</v-row> -->
-          <v-row class="pa-2" align="center" justify="center"  cols="12" style="background-color: #e0e3e6;border: solid 1px #d1d4d6;">
-            {{ZXH}}幢
-          </v-row>
+  <v-container style="padding:0px;">
+    <v-container style="text-align: center;padding:0px;">
+      
+        <v-container>
+          <v-card>
+            <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
+              {{ZXH}}幢
+            </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
-          <v-row cols="12" style="background-color: #f1f2f3;margin-bottom:-15px;border: solid 1px #d1d4d6;">
-              <v-col cols="3" style="background-color: #fff;border: solid 1px #d1d4d6;">楼层</v-col>
+          <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
+              <v-col class="pa-3" cols="3" style="border-right: solid 3px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
-                <v-col cols="2" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;">
+                <v-col class="pa-3" cols="2">
                   <!-- <small>1/3</small> -->
-                  <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon>
+                  <!-- <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon> -->
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-left</v-icon>
+                  </v-btn>
+                </v-col> 
+                <v-col class="pa-3" cols="5">
+                  {{danYuanHao}}
+                  <!-- <transition 
+                    enter-active-class="animate__animated animate__bounceOut" 
+                    leave-active-class=""
+                  >
+                    <span v-if="visible">{{danYuanHao}}</span>
+                  </transition> -->
+                  单元
                 </v-col>
-                <v-col cols="5" style="border-bottom: solid 1px #d1d4d6;">{{danyuanIndex + 1}}单元</v-col>
-                <v-col cols="2" style="border-bottom: solid 1px #d1d4d6;">
+                <v-col class="pa-3" cols="2">
                   <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
-                  <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon>
+                  <!-- <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon> -->
+                  <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-right</v-icon>
+                  </v-btn>
                 </v-col>
           </v-row>
           </v-touch>
+          </v-card>
         </v-container>
 
-      <transition
-      :enter-active-class="animateIn"
-      :leave-active-class="animateOut"
-      >
-        <v-container v-if="visible" no-gutters style="overflow-y: scroll;overflow-x: hidden;">
-            <v-row   cols="12"  style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" :class="index1 == 0 ? 'topClass':''">
-              <v-col cols="3" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;border-right: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
-              <v-col  align="start" justify="center" cols="9" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;"  class="chaoChu" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)">
-                <div class="chaoChu_col" cols="3" style=""  v-for="(items2,index2) in items1.h" :key="index2">
-                  <!-- <v-card @click="chooseFangHao(danyuanIndex,index1,index2)" :class="items2.choose == true?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card> -->
-                  <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card>
-                </div>
-              </v-col>
-            </v-row>
-        </v-container>
-      </transition>
+        <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+          <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
+            <v-container no-gutters style="height:100%;overflow: hidden;">
+    
+              <v-row cols="12" style="height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+                <v-col cols="3" style="border: solid 1px #d1d4d6;">
+                  <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
+                </v-col>
+                <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="border: solid 1px #d1d4d6;" class="chaoChu">
+                  <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
+                    <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
+                      <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}
+                      </v-card>
+                    </div>
+                  </v-col>
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-carousel-item>
+        </v-carousel>
 
-    <transition
-      :enter-active-class="animateIn"
-      :leave-active-class="animateOut"
-    >
-        <v-container v-if="!visible" no-gutters style="overflow-y: scroll;overflow-x: hidden;">
-            <v-row cols="12"  style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" :class="index1 == 0 ? 'topClass':''">
-              <v-col cols="3" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;border-right: solid 1px #d1d4d6;">{{items1.ch}}层</v-col>
-              <v-col  align="start" justify="center" cols="9" style="border-bottom: solid 1px #d1d4d6;border-left: solid 1px #d1d4d6;"  class="chaoChu" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)">
-                <div class="chaoChu_col" cols="3" style=""  v-for="(items2,index2) in items1.h" :key="index2">
-                  <!-- <v-card @click="chooseFangHao(danyuanIndex,index1,index2)" :class="items2.choose == true?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card> -->
-                  <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}</v-card>
-                </div>
-              </v-col>
-            </v-row>
-        </v-container>
-    </transition>
+
+
     </v-container>
   </v-container>
   
@@ -85,21 +76,68 @@ export default {
   },
   data() {
     return {
+      colors: [
+        'primary',
+        'secondary',
+        'yellow darken-2',
+        'red',
+        'orange',
+      ],
+      carouselModel: 0,
+
       animateIn:'',
       animateOut:'',
       visible:true,
       danyuanIndex:0,
+      danYuanHao:0,
       chooseHdjdydm:'',
       listData:[
         {
           c:[
               {
-                "ch": 0,
+                "qsc": 0,
                 "h":[
                     {"hh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
-              }
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
           ],
+          dy: "0"
         }
       ],
       ifChangeDanyuan:true,
@@ -123,18 +161,24 @@ export default {
     };
   },
   created() {
-    console.log("query=====");
-    console.log(this.$route.query);
-    this.ZXH = this.$route.query.zxh;
-    this.ywxh = this.$route.query.ywxh;
-    this.$http.get("/businesslpb/getlpb?zxh=" + this.ZXH).then(res => {
-      this.listData = res.zh1[0].dy;
-      for(let i = 0;this.listData.length > i; i++){
-          console.log("this.listData[i].c[k]=====");
-          console.log(this.listData[i].c);
-            this.listData[i].c = this.listData[i].c.reverse();
-      }
-    });
+    // console.log("query=====");
+    // console.log(this.$route.query);
+    // this.ZXH = this.$route.query.zxh;
+    // this.ywxh = this.$route.query.ywxh;
+    this.ZXH = 1000002098;
+    this.ywxh = 2031;
+    
+    // this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
+    //   console.log("getlpb=====");
+    //   console.log(res);
+    //   this.listData = res.dy;
+    //   console.log("listData=====");
+    //   console.log(this.listData);
+    //   // for(let i = 0;this.listData.length > i; i++){
+    //   //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+    //   // }
+    //   this.danYuanHao = this.listData[this.danyuanIndex].dy;
+    // });
   },
   async mounted() { 
 
@@ -160,16 +204,14 @@ export default {
             result = 2; //向下
         } else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
             console.log("向左");
-            if(this.ifChangeDanyuan == true){
-              this.add();
-            }
-            // result = 3; //向左
+            // if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+            //   this.add();
+            // }
         } else if (angle >= -45 && angle <= 45) {
             console.log("向右");
-            if(this.ifChangeDanyuan == true){
-              this.reduce();
-            }
-            // result = 4; //向右
+            // if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+            //   this.reduce();
+            // }
         }
         return result;
     },
@@ -200,10 +242,12 @@ export default {
       if ((parseInt($event.target.clientWidth) + parseInt($event.target.scrollLeft)) === parseInt($event.target.scrollWidth)) 
       {                  
         this.ifChangeDanyuan = true;
+        console.log("dao1111");
         // this.add();              
       }   
       if (parseInt($event.target.scrollLeft) === 0) 
-      {                  
+      { 
+        console.log("dao1111");                 
         this.ifChangeDanyuan = true; 
         // this.reduce();              
       }           
@@ -226,6 +270,11 @@ export default {
         console.log("reduce2")
     },
      async add(){
+      if(this.listData.length < 2){//单元数量少于2时，不切换
+        return;
+      }
+      this.carouselModel++;
+
       this.animateIn = '';
       this.animateOut = '';
       if( (this.danyuanIndex + 1) == this.listData.length){
@@ -233,6 +282,8 @@ export default {
       }else{
         this.danyuanIndex++;
       }
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
+
       this.animateIn = 'animate__animated animate__rotateInDownRight';
       this.animateOut = 'animate__animated animate__rotateOutDownRight';
       this.visible = !this.visible;
@@ -244,6 +295,17 @@ export default {
       
     },
     reduce(){
+      if(this.listData.length < 2){//单元数量少于2时，不切换
+        return;
+      }
+      
+      if(this.carouselModel == 0){
+        this.carouselModel = this.listData.length - 1;
+      }else{
+        this.carouselModel --;
+      }
+  
+      
       this.animateIn = '';
       this.animateOut = '';
       if( this.danyuanIndex == 0){
@@ -251,6 +313,8 @@ export default {
       }else{
         this.danyuanIndex--;
       }
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
+
       this.animateIn = 'animate__animated animate__rotateInDownLeft';
       this.animateOut = 'animate__animated animate__rotateOutDownLeft';
       this.visible = !this.visible;
@@ -276,10 +340,10 @@ export default {
 </script>
 <style scoped>
 .aaa{
-  color:#77b5e9;
+  color:#007ae1;
   border: solid 1px #d1d4d6;
   text-align: center;
-  background-color: #007ce186;
+  background-color: #f56839;
   overflow-x: hidden;
 }
 .chaoChu{

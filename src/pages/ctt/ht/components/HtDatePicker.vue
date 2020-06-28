@@ -19,7 +19,7 @@
                         dense
                 ></v-text-field>
             </template>
-            <v-date-picker v-model="val" @input="menu = false"></v-date-picker>
+            <v-date-picker locale="zh-cn" v-model="val" @input="menu = false"></v-date-picker>
         </v-menu>
     </div>
 </template>
