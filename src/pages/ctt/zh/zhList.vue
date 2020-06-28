@@ -25,6 +25,9 @@
 						<v-btn class="d-none ml-2" color="blue lighten-4" small rounded @click="goHtmb(item)">
 							{{item.qxfmc}}模板
 						</v-btn>
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goToHu(item)">
+							户列表
+						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
 					    {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
@@ -174,6 +177,10 @@
 			  }else{
 				  this.$message.error('此幢的建筑物状态值不合理,请确认!')
 			  }
+		  },
+		  //户列表
+		  goToHu(item){
+		  	this.$router.push(`/ctt/hu/list?zxh=${item.zxh}`)
 		  }
         }
     }

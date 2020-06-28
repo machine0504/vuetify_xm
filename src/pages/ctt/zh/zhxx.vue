@@ -126,7 +126,6 @@
 						<v-col v-if="is_edit" class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn width="30%" color="red darken-1" :disabled="is_success" dark @click="zhuxiao()">注销</v-btn>
 							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="change()">变更</v-btn>
-							<v-btn width="30%" color="blue darken-1" :disabled="is_success" dark @click="goTOHu()">户列表</v-btn>
 						</v-col>
 					</v-row>
 				</v-container>
@@ -292,10 +291,6 @@
 					}
 				]);
 			},
-			//户列表
-			goTOHu(){
-				this.$router.push(`/ctt/hu/list?zxh=${this.zhxx.zxh}`)
-			}
         }
     }
     ;
