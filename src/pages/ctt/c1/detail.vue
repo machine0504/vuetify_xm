@@ -16,7 +16,7 @@
 							:readonly="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="自然起始层" v-model="obj.zrzzc" :rules="validateRules.floorRules" maxlength="20" :counter="20" 
+							<bit-input label="自然终止层" v-model="obj.zrzzc" :rules="validateRules.floorRules" maxlength="20" :counter="20" 
 							:readonly="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -91,7 +91,8 @@
 		c1Save,
 		getC1ByCjr,
 		zy_querybycjrzh,
-		c1Cancel
+		c1Cancel,
+		getC1ByTj
 	} from '../../../apis/c1.js'
 
 
@@ -127,6 +128,16 @@
 				this.zh1 = resp;
 			}).catch((err) => {
 				this.$message.error(err);
+			});
+			
+			// 通过接口获取
+			let pData = {"query": {}}
+			pData.query.zrzh = this.$route.query.zrzh
+			pData.query.issfyx = "1"
+			getC1ByTj(pData).then(resp => {
+				//获取数据并校验数据
+				console.log(pData)
+				this.obj = resp[0];
 			});
 			
 		},
