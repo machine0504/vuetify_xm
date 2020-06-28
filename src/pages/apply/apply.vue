@@ -39,10 +39,10 @@
 									<bit-input disabled auto-grow label="建筑结构" :value="applyData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="建筑面积" :value="applyData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
+									<bit-input disabled label="建筑面积" :value="applyData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="套内面积" :value="applyData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
+									<bit-input disabled label="套内面积" :value="applyData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -229,7 +229,6 @@ export default {
 		async getApplyData(){
 			await this.$http.post('businesslpb/getHouseDetail',{hdjdydm:this.hdjdydm}).then(async res=>{
 				this.applyData = res;
-				await this.skfOptsFn();
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
