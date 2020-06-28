@@ -218,22 +218,6 @@ export default {
       deleteArray: [],
       overlay: false,
       typeArray: [
-        // {
-        //   name: "云TT",
-        //   show: true
-        // }
-        // {
-        //   name: "存量房买卖",
-        //   show: true
-        // },
-        // {
-        //   name: "存量房买卖(含抵押)",
-        //   show: true
-        // },
-        // {
-        //   name: "商品房买卖(含抵押)",
-        //   show: true
-        // }
         {
           name:'买抵现房',
           show:true,
