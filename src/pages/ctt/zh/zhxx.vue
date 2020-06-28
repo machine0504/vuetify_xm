@@ -65,7 +65,7 @@
 								 clearable
 							    ></v-text-field>
 							  </template>
-							  <v-date-picker v-model="zhxx.jcnd" @input="menu2 = false"></v-date-picker>
+							  <v-date-picker v-model="zhxx.jcnd" locale="zh-cn" @input="menu2 = false"></v-date-picker>
 							</v-menu>
 						</v-col>
 						
