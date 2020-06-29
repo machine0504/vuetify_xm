@@ -184,7 +184,7 @@ export default {
 			bussinfo: {},
 			upLoadList: [],
             allUrl:null,
-			allUrlBazm:null
+			allUrlBazm:null,
 		};
 	},
 	async mounted() {
@@ -245,8 +245,16 @@ export default {
 				this.isShow='0';
 				this.pdfname='现售许可证PDF';
 			}
+			if (this.yw_xh == "6360") {
+				id='1001';
+				this.isShow='-1';
+				this.pdfname='买卖抵现房PDF';
+			}
 	
             let ywbh = this.$route.query.ywbh;
+			if (this.yw_xh == "6310" || this.yw_xh == "6360") {//临时调整：现房查看时，预览PDF需要的业务编号，取一体化业务编号。
+				ywbh = this.$route.query.htbh
+			}
             console.log("ywbh",ywbh)
             console.log("id",id)
             let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'

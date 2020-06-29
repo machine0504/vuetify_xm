@@ -112,8 +112,8 @@ export default {
     lxdh: ""
   }),
   created() {
-    if(baseconf.sysid !== "yth"){
-      this.items[0].to='/ctt'
+    if (baseconf.sysid !== "yth") {
+      this.items[0].to = "/ctt";
     }
     if (!this.$system()) {
       this.height = 250;
@@ -164,19 +164,27 @@ export default {
     },
     //解除绑定
     unbind() {
-      this.$http
-        .get("/v1/user/account/unbindOrg")
-        .then(res => {
-          console.log(res);
-          this.isbind = false;
-        })
-        .catch(err => {
-          console.log(err);
-        });
+      this.$confirm("确认解除单位绑定?", [
+        { text: "取消" },
+        {
+          text: "确认",
+          onPress: () => {
+            this.$http
+              .get("/v1/user/account/unbindOrg")
+              .then(res => {
+                console.log(res);
+                this.isbind = false;
+              })
+              .catch(err => {
+                console.log(err);
+              });
+          }
+        }
+      ]);
     },
     //编辑成员
-    editPeople(){
-      this.$router.push('user/myhome')
+    editPeople() {
+      this.$router.push("user/myhome");
     }
   }
 };
@@ -193,8 +201,8 @@ export default {
     margin-left: 16px;
   }
 }
-.unit-edit{
-  .v-btn{
+.unit-edit {
+  .v-btn {
     margin-left: 48px;
   }
 }

@@ -6,7 +6,7 @@ import baseconf from '@/common/baseurl.js';
 
 const service = axios.create({
 	baseURL: baseconf.baseUrl,
-	timeout: 15000,//超时15s
+	timeout: 30000,//超时15s
 });
 //请求之前
 service.interceptors.request.use(async config => {

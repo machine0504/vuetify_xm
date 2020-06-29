@@ -12,7 +12,8 @@ export default {
       //接口返回参数
       url:'',
       dwid:0,
-      userid:0
+      userid:0,
+      dwqch:''
     };
   },
   components: {
@@ -23,8 +24,9 @@ export default {
         console.log(res)
         this.dwid=res.dwid
         this.userid=res.userid
+        this.dwqch=res.dwinfo.dwqch
     })
-    let content = `http://192.168.125.19:8080/#/user/joinunit?dwid=${this.dwid}`;
+    let content = `${window.location.href.replace(window.location.hash, '')}/user/joinunit?dwid=${this.dwid}&dwqch=${this.dwqch}`;
     let formdata = new FormData();
     formdata.append("content", content);
     formdata.append("type", "base64");

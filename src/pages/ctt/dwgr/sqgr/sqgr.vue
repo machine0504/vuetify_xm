@@ -83,11 +83,13 @@
 			ywxh: null,
 			dwxh: null,
 			dwqch: null,
+			_paramObj: null,
 		}),
 		created() {
-			this.ywxh = this.$route.query.ywxh;
-			this.dwxh = this.$route.query.dwxh;
-			this.dwqch = this.$route.query.dwqch;
+			this._paramObj = this.$bit.router.get(this);
+			this.ywxh = this._paramObj.ywxh;
+			this.dwxh = this._paramObj.dwxh;
+			this.dwqch = this._paramObj.dwqch;
 			this.queryByPage();
 		},
 		computed: {
@@ -135,8 +137,10 @@
 						this.tableItems = resp.rows;
 						this.itemsTotal = resp.total;
 					});
-				} else {//按创建者查询
-					let postData = {grqch: this.grqch};
+				} else { //按创建者查询
+					let postData = {
+						grqch: this.grqch
+					};
 					zy_querybycjr("gr", this.pageNo, this.itemsPerPage, {
 						...postData
 					}).then(resp => {
@@ -147,11 +151,14 @@
 			},
 			//详情
 			goDetail: function(obj) {
-				this.$router.push("/ctt/sqgr/detail?grxh=" + obj.grxh + "&ywxh=" + this.ywxh)
+				this.$bit.router.push("/ctt/sqgr/detail", {
+					grxh: obj.grxh,
+					ywxh: this.ywxh
+				}, true);
 			},
 			//新建
 			goAdd: function(obj) {
-				this.$router.push("/ctt/sqgr/xj?ywxh=" + this.ywxh + "&dwxh=" + this.dwxh + "&dwqch=" + this.dwqch)
+				this.$bit.router.push("/ctt/sqgr/xj", this._paramObj, true);
 			}
 		}
 	}

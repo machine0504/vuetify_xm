@@ -1,11 +1,7 @@
 <template>
   <v-container id="content">
-    <!-- <v-row justify="center">
-      <v-btn class="mx-2" fab dark large color="#64B5F6" min-width="100" min-height="100" depressed>
-        <v-icon dark x-large>mdi-camera-outline</v-icon>
-      </v-btn>
-    </v-row> -->
-    <v-form ref="form" lazy-validation v-model="valid">
+
+          <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col cols="12" sm="6">
           <v-text-field
@@ -112,10 +108,12 @@
     <v-row justify="center">
       <v-btn text dark to="/login">已有帐号去登录</v-btn>
     </v-row>
+
   </v-container>
 </template>
 <script>
 /*eslint-disable*/
+
 export default {
   data() {
     return {

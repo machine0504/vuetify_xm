@@ -1,7 +1,7 @@
 <template>
-  <v-card class="mx-auto" max-width="400" elevation="12">
-    <v-row justify="center">
-      <v-img class="white--text align-end" :src="url" max-width="200" max-height="200"></v-img>
+  <v-card class="mx-auto" max-width="500" elevation="12">
+    <v-row justify="center" style="padding-top:30px">
+      <v-img class="white--text align-end" :src="url" max-width="300" max-height="300"></v-img>
     </v-row>
     <v-row justify="center">
       <v-card-actions>
@@ -34,3 +34,8 @@ export default {
   }
 };
 </script>
+<style scoped>
+.mx-auto{
+  margin-top: calc(50vh - 265px);
+}
+</style>

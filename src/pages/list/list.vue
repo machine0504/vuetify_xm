@@ -1,91 +1,129 @@
 <template>
-	<div class="page-list pa-3">
-		<!-- 历史记录 -->
-		<v-data-table class="bit-table" mobile-breakpoint="960" :headers="headers" :page.sync="pageSize" :items-per-page="pageSize" @page-count="pageCount = $event" :items="listData" hide-default-footer>
-			<template v-slot:item.btns="{ item }">
-				<v-btn v-if="item.login_sfyd=='已登'&&item.sfsqr=='是'&&item.bzmc=='申请'" class="ml-1" color="error" @click="revokeFn(item.ywbh)">撤销</v-btn>
-				<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度</v-btn>
-				<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情</v-btn>
-			</template>
-			<template v-slot:item.zt="{ item }">
-				 <span style="color: #F0AD4E;">{{$bit.listStatus(item).str}}</span>
-			</template>
-			<template v-slot:no-data>
-				<span style="display: inline-block;margin-top: 10px;">暂时没有数据</span>
-			</template>
-		</v-data-table>
-		<v-pagination v-if="+listData.length>+pageSize"  v-model="pageSize" :length="pageTotal"></v-pagination>
+	<div class="page-list pa-4" v-if="!isLoad">
+		<template v-if="listData.length>=0">
+			<!-- 查询 -->
+			<div class="search-div" style="display: flex;justify-content: space-between;align-items: center;">
+				<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
+					<v-col class="py-0 px-4" cols="12" xs="12" sm="12" md="5" lg="4" style="display: flex;justify-content:space-between;align-items: center;">
+						<v-text-field class="pt-0 mt-0" clearable outlined hide-details v-model="keyword" placeholder="输入关键词筛选" append-icon="mdi-filter"></v-text-field>
+					</v-col>
+				</v-row>
+			</div>
+			<!-- 结果 -->
+			<div class="result-div mt-4 mt-md-8 mt-lg-10">
+				<v-data-table class="bit-table" :headers="headers" :items="listData" :search="keyword" mobile-breakpoint="960" hide-default-footer>
+					<template v-slot:item.btns="{ item }">
+						<v-btn class="ml-1" color="primary" @click="goLPBFn(item)">楼盘表<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+					</template>
+					<template v-slot:no-data>
+						<bit-empty tip="未获取到数据"></bit-empty>
+					</template>
+					<template v-slot:no-results>
+						<bit-empty tip="未匹配到数据"></bit-empty>
+					</template>
+				</v-data-table>
+				<!-- <v-pagination v-if="+listData.length>+pageSize"  v-model="pageSize" :length="pageTotal"></v-pagination> -->
+			</div>
+		</template>
+
 	</div>
 </template>
 <script>
 export default {
-	name: 'list',
+	name: 'my-houses',
 	components: {},
 	data() {
 		return {
+			grInfo: this.$store.getters['userInfo/get'],
+			isLoad: true,
+			ywxh:'',
+			keyword:'',
 			currPageNo:1, //当前页
 			pageSize:10, //每页显示多少
 			pageTotal: 0, //总页数
-			headers: [
-				{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:150, value: 'ywbh' },
-				{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', value: 'zl' },
-				{ text: '出受人', align: 'center', sortable: false, class:'bit-table-header', width:140, value: 'yd_grqch' },
-				{ text: '买受人', align: 'center', sortable: false, class:'bit-table-header', width:140, value: 'grqch' },
-				{ text: '状态', align: 'center', sortable: false, class:'bit-table-header', width:230, value: 'zt' },
-				{ text: '操作', align: 'center', sortable: false, class:'bit-table-header', width:250, value: 'btns' }
-			],
+			headers: [],
 			listData: []
 		};
 	},
 	async created() {
 		await this.$loading.show();
-		await this.getMyHistory();
-		
+		if(this.$route.query.ywxh){
+			this.ywxh = this.$route.query.ywxh;
+			await this.init();
+		}
+		await this.$loading.hide();
 	},
 	methods: {
-		//获取历史记录
-		async getMyHistory(){
-			await this.$api.getMyHistory({pageSize:this.pageSize,currPageNo:this.currPageNo,query:{}}).then(async res=>{
-				this.pageSize = res.pageSize;
-				this.currPageNo = res.currPageNo;
-				this.pageTotal = res.pageTotal;
-				//this.total = res.total;
-				this.listData = res.rows;
+		//初始化
+		async init(){
+			if(+this.ywxh==2211){
+				this.headers = [
+					{ text: '幢登记单元代码', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'zhdjdydm' },
+					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'lh' },
+					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'zl' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+				];
+				await this.getZhDataFn();
+			}else if(+this.ywxh==1111){
+				this.headers = [
+					{ text: '房屋坐落', align: 'center', sortable: false, class:'bit-table-header', width:"25%", value: 'zl' },
+					{ text: '权利人', align: 'center', sortable: false, class:'bit-table-header', width:"35%", value: 'qlr' },
+					{ text: '建筑面积', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'jzmj' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+				];
+				await this.getHouseInfoFn();
+			}
+		},
+		//获取幢列表
+		async getZhDataFn(){
+			console.log(this.grInfo.dwinfo)
+			await this.$http.post('/businesslpb/getLpbZh1',{ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
+				if(res.zh1){
+					this.listData = res.zh1;
+					this.isLoad = false;
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					this.isLoad = false;
+					await this.$message.error('未查询到房屋信息!')
+				}
+			}).catch(err=>{this.isLoad = false;})
+		},
+		async getHouseInfoFn() {
+			await this.$api.searchHouse({}).then(async res=>{
+				this.listData = res.fwxx;
 				this.isLoad = false;
 				await this.$loading.hide();
-			}).catch(err=>{})
+			}).catch(err=>{this.isLoad = false;})
 		},
-		//撤销
-		async revokeFn(ywbh){
-			await this.$confirm(`确定要撤销业务编号: ${ywbh}的申请?`,[{text:'暂不撤销'},{
-				text:'撤销',
-				onPress:async()=>{
-					await this.$loading.show();
-					await this.$api.revokeMyHistory({ywbh}).then(async res=>{
-						await this.getMyHistory();
-						await this.$message.success('撤销成功!')
-					}).catch(err=>{})
-				}
-			}])
+		//返回权利人
+		returnQlrFn(qlr){
+			let qlrStr = '';
+			qlr.forEach((val,index)=>{
+				qlrStr += (index>0?', ':'') + val.grqch
+			});
+			return qlrStr;
 		},
-		//去 详情
-		goDetailFn(item){
-			this.$bit.router.push('/detail',{ywbh:item.ywbh})
+		//出售房屋 //抵押2031 //不抵押2011 皖(2018)铜陵市不动产权第0038160号
+		goSellerFn1(house){
+			house.ywxh = this.ywxh;
+			this.$bit.router.push('/seller',house,true)
 		},
-		//去流程进度
-		goProcessFn(item){
-			this.$bit.router.push('/process',{ywbh:item.ywbh,login_sfyd:item.login_sfyd})
+		goSellerFn2(house){
+			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh),ywxh:2011})
+		},
+		//楼盘表
+		goLPBFn(item){
+			this.$bit.router.push('/louPanBiao',{zxh:encodeURIComponent(item.zxh),ywxh:this.ywxh})
 		}
 	}
 };
 </script>
-<style lang="scss" scoped>
-	.page-list{
-		width: 100%;
-		height: 100%;
-	}
-	.bit-table{
-		width: 100%;
-		height: calc(100% - 45px);
-	}
+<style scoped lang="scss">
+.btn-div {
+	margin-bottom: 5px;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+}
 </style>
