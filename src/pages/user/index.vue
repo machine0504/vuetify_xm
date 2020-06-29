@@ -31,13 +31,13 @@
                           <v-btn depressed color="#00BCD4" dark ripple @click="visit">邀请成员</v-btn>
                           <v-btn depressed color="#673AB7" dark ripple @click="unbind">解除绑定</v-btn>
                           <!-- <v-btn depressed color="#26A69A" dark ripple>联动过户</v-btn> -->
-                          <!-- <v-btn
+                          <v-btn
                             depressed
                             color="#64b5f6"
                             dark
                             ripple
                             @click="edit(item.dwxh,i)"
-                          >信息修改</v-btn>-->
+                          >信息修改</v-btn>
                         </v-row>
                       </v-list-item-content>
                     </v-list-item>
@@ -75,7 +75,7 @@
                 </v-list>
               </v-expansion-panel-content>
             </v-expansion-panel>
-          </v-expansion-panels> -->
+          </v-expansion-panels>-->
           <v-expansion-panels accordion v-if="i===4" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的联动账户</v-expansion-panel-header>
@@ -113,7 +113,7 @@ import formData from "./components/formdata";
 import { baseconf } from "../../common/baseurl";
 export default {
   data: () => ({
-    src:require('../../assets/buyInBg.png'),
+    src: require("../../assets/buyInBg.png"),
     items: [
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
@@ -135,11 +135,16 @@ export default {
     lxdh: ""
   }),
   created() {
+    this.$http.post("/organization/management/getAllPerson", {
+
+    }).then(res=>{
+      console.log(res)
+    });
     if (baseconf.sysid !== "yth") {
       this.items[0].to = "/ctt";
     }
     if (!this.$system()) {
-      this.src=require('../../assets/userbg.jpg')
+      this.src = require("../../assets/userbg.jpg");
     }
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
