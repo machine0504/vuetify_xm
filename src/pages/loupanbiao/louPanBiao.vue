@@ -69,7 +69,15 @@
 
 </template>
 <script>
+import Vue from 'vue'
 
+//VueTouch鼠標滑動
+import VueTouch from 'vue-touch'
+Vue.use(VueTouch, {name: 'v-touch'})
+
+//animate动画
+import animate from 'animate.css'
+Vue.use(animate)
 export default {
   components: {
 

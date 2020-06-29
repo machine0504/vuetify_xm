@@ -1,6 +1,10 @@
 <template>
-    <v-radio-group row style="display: inline-block"
-                   dense hide-details v-model="index" :disabled="disabled">
+    <v-radio-group row
+                   style="display: inline-block"
+                   dense
+                   hide-details
+                   v-model="index"
+                   :disabled="disabled">
         <v-radio
                 v-for="n in items.length"
                 :key="n"
@@ -10,8 +14,15 @@
         <v-radio :value="(items.length + 1) + ''">
             <template v-slot:label>
                 <ht-input v-model="qt"
-                          :ssm="iSsm" :sm="iSm" :md="iMd" :lg="iLg" :xl="iXl" :xxl="iXxl" :size="inputSize"
-                          :disabled=" !isInputSelected" no-margin/>
+                          :ssm="iSsm"
+                          :sm="iSm"
+                          :md="iMd"
+                          :lg="iLg"
+                          :xl="iXl"
+                          :xxl="iXxl"
+                          :size="inputSize"
+                          :disabled=" !isInputSelected || disabled"
+                          no-margin />
                 <label>{{iAppend}}</label>
             </template>
         </v-radio>
@@ -75,7 +86,7 @@
                     if (this.value instanceof Object) {
                         res = this.value.index
                     } else {
-                        res = this.value
+                        res = this.items.length + 1
                     }
 
                     for (let i = 0; i < this.items.length; i++) {
@@ -101,8 +112,15 @@
             },
             qt: {
                 get() {
-                    if (this.isInputSelected && this.value instanceof Object) {
-                        return this.value.qt
+                    if (this.isInputSelected) {
+                        if (
+                            this.value instanceof Object) {
+                            return this.value.qt
+                        } else if('null' !== this.value && 'undefined' !== this.value) {
+                            return this.value
+                        }else{
+                            return ''
+                        }
                     } else {
                         return ''
                     }

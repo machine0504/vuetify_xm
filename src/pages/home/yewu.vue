@@ -1,13 +1,25 @@
 <template>
-  <div style="width: 100%;height: 0;overflow: hidden;">
-  		  <v-btn class="ma-1" outlined color="primary" @click="signFn(0)">卖方1</v-btn>
-  		  <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>
-  		  <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>
-  		  <v-btn class="ma-1" outlined color="primary" @click="signFn(3)">买方2</v-btn>
-  		  <v-btn class="ma-1" outlined color="primary" @click="signFn(4)">银行工作人员</v-btn>
-  		  <v-btn class="ma-1" outlined color="primary" @click="signFn(5)">预审工作人员</v-btn>
-  		  <v-btn class="ma-1" outlined color="primary" @click="regFn()">注册</v-btn>
-  </div>
+	<div class="yw-div">
+		<!-- 最近办理 -->
+		<div class="history-div">
+			<bit-title title="最近办理">
+				<template slot="btn">
+					<v-btn depressed text color="primary" @click="refreshFn">
+						<span style="line-height: 20px;">更多></span>
+					</v-btn>
+				</template>
+			</bit-title>
+		</div>
+		<div style="width: 100%;height: auto;overflow: hidden;">
+				  <v-btn class="ma-1" outlined color="primary" @click="signFn(0)">卖方1</v-btn>
+				  <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>
+				  <v-btn class="ma-1" outlined color="primary" @click="signFn(2)">买方1</v-btn>
+				  <v-btn class="ma-1" outlined color="primary" @click="signFn(3)">买方2</v-btn>
+				  <v-btn class="ma-1" outlined color="primary" @click="signFn(4)">银行工作人员</v-btn>
+				  <v-btn class="ma-1" outlined color="primary" @click="signFn(5)">预审工作人员</v-btn>
+				  <v-btn class="ma-1" outlined color="primary" @click="regFn()">注册</v-btn>
+		</div>
+	</div>
 </template>
 <script>
 
@@ -73,21 +85,28 @@ export default {
 				});
 		},
 		async regFn(){
-			let regData = {
-				grqch:'朱云芝',
-				zjlb:'居民身份证',
-				zjhm:'340702192802285027',
-				lxdh:'13880808005',
-				dlzh:'13880808005',
-				dlmm:'123456'
-			};
-			await this.$loading.show();
-			await this.$http.post('/v1/user/register', regData).then(async res => {
-					this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
-					await this.$loading.hide();
-				}).catch(err => {
-					this.$message.error('注册用户失败,请重试!');
-				});
+			// let regData = {
+			// 	grqch:'朱云芝',
+			// 	zjlb:'居民身份证',
+			// 	zjhm:'340702192802285027',
+			// 	lxdh:'13880808005',
+			// 	dlzh:'13880808005',
+			// 	dlmm:'123456'
+			// };
+			// await this.$loading.show();
+			// await this.$http.post('/v1/user/register', regData).then(async res => {
+			// 		this.$message.success('注册成功,当前注册 ' + regData.grqch + '!');
+			// 		await this.$loading.hide();
+			// 	}).catch(err => {
+			// 		this.$message.error('注册用户失败,请重试!');
+			// 	});
+			this.getGridData()
+		},
+		//获取历史记录
+		async getGridData(){
+			await this.$api.getGridData({_code:202006230001,rows:20,page:1}).then(res=>{
+				console.log(5555,res)
+			})
 		}
     }
 }

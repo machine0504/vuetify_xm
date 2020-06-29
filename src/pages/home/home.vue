@@ -1,5 +1,5 @@
 <template>
-  <v-container>
+  <v-container fluid class="pa-4">
     <v-row no-gutters>
       <div @touchmove.prevent>
         <v-overlay :value="overlay">

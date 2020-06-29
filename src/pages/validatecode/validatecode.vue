@@ -88,12 +88,6 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-date disabled label="结束日期" :value="applyData.yd_ql.syq.qljsrq"></bit-date>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="成交价格" :value="applyData.yd_ql.syq.pgjg"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="评估价格" :value="applyData.yd_ql.syq.cjjg"></bit-input>
-								</v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -196,8 +190,14 @@ export default {
 			zjlbData:[]
 	    }
 	},
+	created(){
+		if(!this.$bit.storage.getItem('isToken')){
+			return false;
+		}
+	},
 	async mounted() {
 		if(this.$route.query.code){
+			console.log(this.$route.query.code)
 			this.code = this.$route.query.code;
 			await this.init();
 		}
@@ -220,9 +220,9 @@ export default {
 			await this.getBusinessDataFn();
 			this.getZjlbFn();
 		},
-		//根据code获取信息
+		//根据业务编号获取信息
 		async getBusinessDataFn(){
-			await this.$http.get(`/v2/business/queryDetailData?ywbh=${this.code}`).then(async res=>{
+			await this.$api.queryDetailData({ywbh:this.code}).then(async res=>{
 				this.ywbh=res.ywbh;
 				this.applyData = res;
 				this.pageData.jd_gr.push({
@@ -236,7 +236,7 @@ export default {
 				this.$forceUpdate()
 				this.isLoad = false;
 				await this.$loading.hide();
-			}).catch(err=>{this.$router.push('/login')})
+			}).catch(err=>{})
 		},
 		//获取资料上传列表
 		async getZjlbFn(){
@@ -258,7 +258,7 @@ export default {
 				if(this.$refs.form.validate()){
 					this.applyData.jd_gr = this.pageData.jd_gr;
 					console.log('提交的数据:',this.applyData)
-					await this.$http.post('/v2/business/saveData',this.applyData).then(async res => {
+					await this.$api.saveData(this.applyData).then(async res => {
 						this.$message.success('提交成功!');
 						this.$bit.router.replace('/index');
 					}).catch(err=>{});
