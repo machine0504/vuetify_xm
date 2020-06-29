@@ -41,13 +41,12 @@
         <!--   t14p11     -->
         <p>该商品房应当使用合格的建筑材料、构配件和设备，装置、装修、装饰所用材料的产品质量必须符合国家的强制性标准及双方约定的标准。</p>
         <!--   t14p12     -->
-        <p>不符合上述标准的，买受人有权要求出卖人按照下列第（1）、
-            <ht-checkbox v-model="htnr.t14p12_1"/>
-            （2）、
-            <ht-checkbox v-model="htnr.t14p12_2"/>
-            （3）、
-            <ht-checkbox v-model="htnr.t14p12_3"/>
-            （4）方式处理（可多选）：
+        <p>不符合上述标准的，买受人有权要求出卖人按照下列第
+            <ht-checkbox :value="true" disabled label="（1）"/>
+            <ht-checkbox v-model="htnr.t14p12_1" label="（2）"/>
+            <ht-checkbox v-model="htnr.t14p12_2" label="（3）"/>
+            <ht-checkbox v-model="htnr.t14p12_3" label="（4）"/>
+            方式处理（可多选）：
         </p>
         <!--   t14p13     -->
         <p>（1）及时更换、修理；</p>
