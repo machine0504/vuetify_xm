@@ -202,6 +202,8 @@ export default {
 			await this.init();
 		}
 	},
+	
+
 	async activated(){
 		 this.validatecodeCanNext = await this.$bit.session.getItem('validatecodeCanNext');
 	},

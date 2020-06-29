@@ -135,9 +135,39 @@ export default [
 				meta:{ title: '个人详情',cttBar: true}
 			},
 			{
+				path: 'c1/add',
+				name: 'ctt-c1-add',
+				component: () => import('../pages/ctt/c1/add'),
+				meta:{ title: '层新建',cttBar: true}
+			},
+			{
+				path: 'c1/detail',
+				name: 'ctt-c1-detail',
+				component: () => import('../pages/ctt/c1/detail'),
+				meta:{ title: '层详情',cttBar: true}
+			},
+			{
+				path: 'c1/list',
+				name: 'ctt-c1-list',
+				component: () => import('../pages/ctt/c1/list'),
+				meta:{ title: '层列表',cttBar: true}
+			},
+			{
+				path: 'c1/merge',
+				name: 'ctt-c1-merge',
+				component: () => import('../pages/ctt/c1/merge'),
+				meta:{ title: '层合并',cttBar: true}
+			},
+			{
+				path: 'c1/split',
+				name: 'ctt-c1-split',
+				component: () => import('../pages/ctt/c1/split'),
+				meta:{ title: '层拆分',cttBar: true}
+			},
+			{
 				path: 'hu/list',
 				name: 'ctt-hu-list',
-				component: () => import('../pages/ctt/hu//list'),
+				component: () => import('../pages/ctt/hu/list'),
 				meta:{ title: '户列表',cttBar: true}
 			},
 			{

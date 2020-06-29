@@ -1,6 +1,6 @@
 <template>
   <div id="content">
-    <v-img :aspect-ratio="16/9" src="../../assets/buyInBg.png" :height="height">
+    <v-img :aspect-ratio="16/9" :src="src" height="150">
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
           <div class="subheading">欢迎您！{{grqch}}</div>
@@ -28,7 +28,7 @@
                       <v-list-item-content>
                         <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title>
                         <v-row class="unit-btn">
-                          <v-btn depressed color="#2196F3" dark ripple @click="visit">邀请成员</v-btn>
+                          <v-btn depressed color="#00BCD4" dark ripple @click="visit">邀请成员</v-btn>
                           <v-btn depressed color="#673AB7" dark ripple @click="unbind">解除绑定</v-btn>
                           <!-- <v-btn depressed color="#26A69A" dark ripple>联动过户</v-btn> -->
                           <!-- <v-btn
@@ -76,6 +76,27 @@
               </v-expansion-panel-content>
             </v-expansion-panel>
           </v-expansion-panels>
+          <v-expansion-panels accordion v-if="i===4" flat>
+            <v-expansion-panel class="unit-expan">
+              <v-expansion-panel-header>我的联动账户</v-expansion-panel-header>
+              <v-expansion-panel-content class="unit-list">
+                <v-list class="bit-list">
+                  <v-list-item-group>
+                    <v-list-item class="unit-icon">
+                      <v-list-item-content>
+                        <v-row class="unit-edit">
+                          <v-btn depressed color="#00BCD4" dark ripple @click="selectDebt">查看过户</v-btn>
+                        </v-row>
+                      </v-list-item-content>
+                    </v-list-item>
+                  </v-list-item-group>
+                </v-list>
+              </v-expansion-panel-content>
+            </v-expansion-panel>
+          </v-expansion-panels>
+          <v-list-item-content v-if="i===6" @click="logout">
+            <v-list-item-title v-text="item.text"></v-list-item-title>
+          </v-list-item-content>
           <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -92,20 +113,22 @@ import formData from "./components/formdata";
 import { baseconf } from "../../common/baseurl";
 export default {
   data: () => ({
+    src:require('../../assets/buyInBg.png'),
     items: [
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
       { text: "我的单位", icon: "mdi-account", to: "" },
       { text: "我的家庭", icon: "mdi-home-analytics", to: "" },
+      { text: "我的联动账户", icon: "mdi-cup-water", to: "" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
-      { text: "退出登录", icon: "mdi-handball", to: "/user/logout" }
+      { text: "退出登录", icon: "mdi-handball", to: "" }
     ],
     height: 150,
     data: [],
     terms: false,
     forms: false,
     isbind: true,
-    //单位休息修改参数
+    //单位信息修改参数
     dwqch: "",
     zjhm: "",
     grqch: "",
@@ -116,9 +139,7 @@ export default {
       this.items[0].to = "/ctt";
     }
     if (!this.$system()) {
-      this.height = 250;
-    } else {
-      this.height = 150;
+      this.src=require('../../assets/userbg.jpg')
     }
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
@@ -185,6 +206,21 @@ export default {
     //编辑成员
     editPeople() {
       this.$router.push("user/myhome");
+    },
+    //查看过户
+    selectDebt() {
+      this.$router.push("user/tranfer");
+    },
+    //退出登录
+    async logout() {
+      //清除后台token
+      await this.$http.get("/sys/login/logout").then(res => {});
+      localStorage.removeItem("isLogin");
+      this.$store.commit("isLogin", false);
+      localStorage.removeItem("isToken");
+      sessionStorage.clear();
+      this.$store.commit("isToken", "");
+      this.$router.push("/login");
     }
   }
 };
