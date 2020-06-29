@@ -77,7 +77,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn(){
 			console.log(this.grInfo.dwinfo)
-			await this.$http.post('/businesslpb/getLpbZh1',{ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
+			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
 				if(res.zh1){
 					this.listData = res.zh1;
 					this.isLoad = false;
@@ -88,29 +88,6 @@ export default {
 					await this.$message.error('未查询到房屋信息!')
 				}
 			}).catch(err=>{this.isLoad = false;})
-		},
-		async getHouseInfoFn() {
-			await this.$api.searchHouse({}).then(async res=>{
-				this.listData = res.fwxx;
-				this.isLoad = false;
-				await this.$loading.hide();
-			}).catch(err=>{this.isLoad = false;})
-		},
-		//返回权利人
-		returnQlrFn(qlr){
-			let qlrStr = '';
-			qlr.forEach((val,index)=>{
-				qlrStr += (index>0?', ':'') + val.grqch
-			});
-			return qlrStr;
-		},
-		//出售房屋 //抵押2031 //不抵押2011 皖(2018)铜陵市不动产权第0038160号
-		goSellerFn1(house){
-			house.ywxh = this.ywxh;
-			this.$bit.router.push('/seller',house,true)
-		},
-		goSellerFn2(house){
-			this.$bit.router.push('/seller',{djywzmzsh:encodeURIComponent(house.qlr[0].djywzmzsh),ywxh:2011})
 		},
 		//楼盘表
 		goLPBFn(item){

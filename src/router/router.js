@@ -73,7 +73,7 @@ router.beforeEach((to, from, next) => {
     if (Boolean(localStorage['isLogin'])) {
       next()
     } else {
-      next('/login')
+      next(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
     }
   }else {
     if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'||to.path==='/user'||to.path==='/unitregister'||to.path==='/registerFace'||to.path==='/checking'){
