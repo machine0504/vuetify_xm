@@ -23,7 +23,7 @@
         hide-selected
         item-text="Description"
         item-value="API"
-        placeholder="*请输入单位名称"
+        placeholder="请输入单位名称"
         prepend-icon="mdi-domain"
         dark
         dense
@@ -45,17 +45,67 @@
         v-model="person"
       ></v-text-field>
     </v-col>
+            <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-book-open-outline"
+        dark
+        placeholder="请输入法人代表证件名称"
+        color="#9575cd"
+        v-model="frdbzjmc"
+      ></v-text-field>
+    </v-col>
+                <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-book-open-outline"
+        dark
+        placeholder="请输入法人代表证件号码"
+        color="#9575cd"
+        v-model="frdbzjhm"
+      ></v-text-field>
+    </v-col>
+                    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-book-open-outline"
+        dark
+        placeholder="请输入法人代表联系电话"
+        color="#9575cd"
+        v-model="frdblxdh"
+      ></v-text-field>
+    </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
         dark
-        placeholder="*请输入统一社会信用代码"
+        placeholder="请输入统一社会信用代码"
         color="#9575cd"
         clearable
         v-model="card"
         :rules="Companyrules"
         @blur="testUnitIsExist"
+      ></v-text-field>
+    </v-col>
+                    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-book-open-outline"
+        dark
+        placeholder="请输入所属行业"
+        color="#9575cd"
+        v-model="sshy"
+      ></v-text-field>
+    </v-col>
+                    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-book-open-outline"
+        dark
+        placeholder="请输入发证机关"
+        color="#9575cd"
+        v-model="fzjg"
       ></v-text-field>
     </v-col>
     <!-- <v-col cols="12" sm="6">
@@ -181,6 +231,11 @@ export default {
       timer: "",
       isLoading: false,
       search: null,
+      frdbzjmc:"",
+      frdbzjhm:"",
+      frdblxdh:"",
+      sshy:"",
+      fzjg:"",
       date1: new Date().toISOString().substr(0, 10),
       date2: new Date().toISOString().substr(0, 10),
       menu1: false,
@@ -260,14 +315,12 @@ export default {
         .then(res => {
           this.person = res.resultData[0].FRDBMC;
           this.card = res.resultData[0].ZJHM;
+          this.frdbzjmc=res.resultData[0].FRDBZJMC;
+          this.frdbzjhm=res.resultData[0].FRDBZJHM;
+          this.frdblxdh=res.resultData[0].FRDBLXDH;
+          this.sshy=res.resultData[0].SSHY;
+          this.fzjg=res.resultData[0].FZJG;
         });
-    },
-    selectName() {
-      this.$http
-        .post("/commonQuery/company/query/ah_tls", {
-          qc: this.name
-        })
-        .then(res => {});
     }
   }
 };
