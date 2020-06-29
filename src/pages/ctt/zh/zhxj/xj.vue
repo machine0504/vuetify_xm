@@ -229,7 +229,7 @@
         			let zhList = []
         			zhList.push(this.zhxx)
         			const postData = {
-        				ywxh: "1321",
+        				ywxh: "6636",
         				ywbh: null,
         				zh1: zhList
         			}

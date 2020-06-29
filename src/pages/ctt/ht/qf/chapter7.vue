@@ -10,7 +10,7 @@
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，由出卖人支付
             <ht-radio-group :items="['已付房价款一倍','买受人全部损失']" v-model="htnr.t16p2_2"/>
             的赔偿金。因此而发生的检测费用由出卖人承担。买受人不解除合同的，
-            <ht-input v-model="htnr.t16p2_3"/>
+            <ht-text-area v-model="htnr.t16p2_3" xxxl/>
             。
         </p>
         <!--   t16p3     -->
@@ -70,7 +70,7 @@
         <p>1．该商品房室内空气质量符合
             <ht-radio-group :items="['国家','地方标准']" v-model="htnr.t16p17_1"/>
             标准，标准名称：
-            <ht-input v-model="htnr.t16p17_2"/>
+            <ht-input v-model="htnr.t16p17_2" xxl=""/>
             ，标准文号：
             <ht-input v-model="htnr.t16p17_3"/>
             。

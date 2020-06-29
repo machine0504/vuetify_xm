@@ -5,7 +5,7 @@
         <p>
 
             1、出卖人以
-            <ht-radio-group-input v-model="htnr.t1p1_1" :items="['出让','划拨']"/>
+            <ht-radio-group-input class="some_edit" v-model="htnr.t1p1_1" :items="['出让','划拨']"/>
             方式取得坐落于
             <ht-input v-model="htnr.t1p1_2" xl/>
             地块的建设用地使用权。该地块
