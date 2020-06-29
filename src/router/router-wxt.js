@@ -35,16 +35,13 @@ export default [
 		name: 'validatecode',
 		component: () => import('@/pages/validatecode/validatecode'),
 		meta: {
-		    keepAlive: true
+		    keepAlive: true,
+			auth:true
 		}
 	},{
 		path: '/share',
 		name: 'share',
 		component: () => import('@/pages/share/share')
-	},{
-		path: '/mortgage',
-		name: 'mortgage',
-		component: () => import('@/pages/mortgage/mortgage')
 	},{
 		path: '/list',
 		name: 'list',

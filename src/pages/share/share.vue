@@ -42,7 +42,7 @@ export default {
 		formdata.append("type", "base64");
 		let timer = setTimeout(async ()=>{
 			clearTimeout(timer)
-			await this.$http.post("/common/QRCode", formdata).then(async res => {
+			await this.$api.qRCode(formdata).then(async res => {
 			  this.codeUrl='data:image/jpeg;base64,'+res;
 			  this.isLoad = false;
 			  await this.$loading.hide();
