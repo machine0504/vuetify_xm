@@ -66,13 +66,6 @@ import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
 
 
-//VueTouch鼠標滑動
-import VueTouch from 'vue-touch'
-Vue.use(VueTouch, {name: 'v-touch'})
-
-//animate动画
-import animate from 'animate.css'
-Vue.use(animate)
 
 new Vue({
   vuetify,

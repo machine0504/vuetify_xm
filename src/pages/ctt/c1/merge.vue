@@ -79,8 +79,8 @@
 							<bit-input label="层序号" v-model="obj.zrzh" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="幢坐落" v-model="obj.ch" :items="zh1" :readonly="!isEditing_2" item-text="zl" item-value="zxh"
-							:rules="validateRules.NOEmpty"></bit-select>
+							<bit-select label="幢坐落" v-model="obj.ch" :items="zh1" item-text="zl" item-value="zxh"
+							readonly></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="自然起始层" v-model="obj.zrqsc" :rules="validateRules.floorRules" maxlength="20" :counter="20" 

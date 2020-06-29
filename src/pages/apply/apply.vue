@@ -88,12 +88,6 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-date disabled label="结束日期" :value="applyData.yd_ql.syq.qljsrq"></bit-date>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="成交价格" :value="applyData.yd_ql.syq.pgjg"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="评估价格" :value="applyData.yd_ql.syq.cjjg"></bit-input>
-								</v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -101,7 +95,7 @@
 			</div>
 			
 			<!-- 按钮 维护合同-->
-			<template v-if="+applyCanNext!=1">
+			<template v-if="+applyCanNext!=1||this.ywbh==''">
 				<div class="apply-div">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -115,7 +109,7 @@
 			</template>
 			
 			<!-- 从维护合同后返回 -->
-			<template v-if="+applyCanNext==1">
+			<template v-if="+applyCanNext==1&&this.ywbh!=''">
 				<!-- 维护合同 -->
 				<div class="apply-div">
 					<div class="bit-title">
@@ -227,7 +221,7 @@ export default {
 		},
 		//获取房屋信息
 		async getApplyData(){
-			await this.$http.post('businesslpb/getHouseDetail',{hdjdydm:this.hdjdydm}).then(async res=>{
+			await this.$api.getHouseDetail({hdjdydm:this.hdjdydm}).then(async res=>{
 				this.applyData = res;
 				this.isLoad = false;
 				await this.$loading.hide();
@@ -256,7 +250,7 @@ export default {
 				this.applyData.ywxh = this.ywxh;
 				this.applyData.ywbh = this.ywbh;
 				console.log('提交的数据:',this.applyData)
-				await this.$http.post('/v2/business/saveData',this.applyData).then(async res => {
+				await this.$api.saveData(this.applyData).then(async res => {
 					this.ywbh = res;
 					//跳往合同维护
 					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
@@ -286,10 +280,10 @@ export default {
 				this.applyData.ywxh = this.ywxh;
 				this.applyData.ywbh = this.ywbh;
 				console.log('提交的数据:',this.applyData)
-				await this.$http.post('/v2/business/saveData',this.applyData).then(async res => {
+				await this.$api.saveData(this.applyData).then(async res => {
 					this.ywbh = res;
 					//跳往合同维护
-					this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.origin}/#/validatecode?code=${this.ywbh}`)})
+					this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`)})
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();

@@ -48,6 +48,11 @@
 						path: "/ctt/zh/zhList"
 					},
 					{
+						name: '层',
+						show: true,
+						path: "/ctt/c1/list"
+					},
+					{
 						name: '户',
 						show: true,
 						path: "/ctt/hu/list"
