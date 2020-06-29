@@ -15,7 +15,7 @@
           <v-list-item-icon>
             <v-icon v-text="item.icon" color="info"></v-icon>
           </v-list-item-icon>
-          <v-expansion-panels accordion v-if="i===2" flat>
+          <!-- <v-expansion-panels accordion v-if="i===2" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的单位</v-expansion-panel-header>
               <v-expansion-panel-content class="unit-list">
@@ -29,8 +29,6 @@
                         <v-list-item-title v-text="item.dwqch+' '+item.zjhm"></v-list-item-title>
                         <v-row class="unit-btn">
                           <v-btn depressed color="#00BCD4" dark ripple @click="visit">邀请成员</v-btn>
-                          <v-btn depressed color="#673AB7" dark ripple @click="unbind">解除绑定</v-btn>
-                          <!-- <v-btn depressed color="#26A69A" dark ripple>联动过户</v-btn> -->
                           <v-btn
                             depressed
                             color="#64b5f6"
@@ -57,7 +55,7 @@
                 </v-list>
               </v-expansion-panel-content>
             </v-expansion-panel>
-          </v-expansion-panels>
+          </v-expansion-panels> -->
           <!-- <v-expansion-panels accordion v-if="i===3" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的家庭</v-expansion-panel-header>
@@ -76,7 +74,7 @@
               </v-expansion-panel-content>
             </v-expansion-panel>
           </v-expansion-panels>-->
-          <v-expansion-panels accordion v-if="i===4" flat>
+          <!-- <v-expansion-panels accordion v-if="i===4" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的联动账户</v-expansion-panel-header>
               <v-expansion-panel-content class="unit-list">
@@ -93,7 +91,7 @@
                 </v-list>
               </v-expansion-panel-content>
             </v-expansion-panel>
-          </v-expansion-panels>
+          </v-expansion-panels> -->
           <v-list-item-content v-if="i===6" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -117,9 +115,9 @@ export default {
     items: [
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-      { text: "我的单位", icon: "mdi-account", to: "" },
+      { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
       { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-      { text: "我的联动账户", icon: "mdi-cup-water", to: "" },
+      { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "" }
     ],
@@ -132,14 +130,10 @@ export default {
     dwqch: "",
     zjhm: "",
     grqch: "",
-    lxdh: ""
+    lxdh: "",
+    dwinfo:{}
   }),
   created() {
-    this.$http.post("/organization/management/getAllPerson", {
-
-    }).then(res=>{
-      console.log(res)
-    });
     if (baseconf.sysid !== "yth") {
       this.items[0].to = "/ctt";
     }
@@ -149,6 +143,7 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
+        this.dwinfo=res.dwinfo
         this.grqch = res.userinfo.grqch;
         this.lxdh = res.userinfo.lxdh;
         if (res.dwinfo === undefined) {
@@ -157,6 +152,8 @@ export default {
           this.data.push(res.dwinfo);
         }
       });
+    }else{
+      this.$router.push('/')
     }
   },
   components: {
@@ -226,7 +223,7 @@ export default {
       sessionStorage.clear();
       this.$store.commit("isToken", "");
       this.$router.push("/login");
-    }
+    },
   }
 };
 </script>

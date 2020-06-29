@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <Code :url="url"></Code>
+    <Code :url="url" :dwqch="dwqch"></Code>
   </v-container>
 </template>
 <script>

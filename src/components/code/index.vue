@@ -1,7 +1,8 @@
 <template>
   <v-card class="mx-auto" max-width="500" elevation="12">
-    <v-row justify="center" style="padding-top:30px">
-      <v-img class="white--text align-end" :src="url" max-width="300" max-height="300"></v-img>
+    <v-card-title style="justify-content:center;">{{dwqch}}诚邀你的加入</v-card-title>
+    <v-row justify="center">
+      <v-img class="white--text align-end" :src="url" max-width="300" max-height="300" @error="imgErr(url)"></v-img>
     </v-row>
     <v-row justify="center">
       <v-card-actions>
@@ -23,13 +24,18 @@ export default {
   props: {
     url: {
       type: String,
-      default: require("../../assets/code.jpg")
+    },
+    dwqch:{
+      type:String
     }
   },
   methods: {
     close() {
       // this.$emit("close");
       this.$router.replace('/user')
+    },
+    imgErr(url){
+      url=require('../../assets/imgerr.jpg')
     }
   }
 };
