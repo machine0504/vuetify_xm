@@ -97,6 +97,9 @@ export default {
       userid:0
     };
   },
+  created(){
+    console.log(window.location.href.replace(window.location.hash, ''))
+  },
   methods: {
     yanzhen(){
       this.$router.push('checking')
