@@ -48,7 +48,6 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-              <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
                 <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="overflow-x: scroll;white-space: nowrap;">
                   <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
@@ -57,7 +56,6 @@
                     </div>
                   </v-col>
                 </v-col>
-              </v-touch>
               </v-row>
             </v-container>
           </v-carousel-item>
@@ -71,7 +69,15 @@
 
 </template>
 <script>
+import Vue from 'vue'
 
+//VueTouch鼠標滑動
+import VueTouch from 'vue-touch'
+Vue.use(VueTouch, {name: 'v-touch'})
+
+//animate动画
+import animate from 'animate.css'
+Vue.use(animate)
 export default {
   components: {
 
