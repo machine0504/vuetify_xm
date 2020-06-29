@@ -106,7 +106,7 @@
         </p>
         <!--   t10p17     -->
         <p>（2）
-            <ht-input xxl v-model="htnr.t10p17_1"/>
+            <ht-text-area v-model="htnr.t10p17_1"/>
         </p>
         <!--   t10p18     -->
         <p>（二）公共服务及其他配套设施（以建设工程规划许可为准）</p>
@@ -202,13 +202,13 @@
         <h3>第十一条 交付时间和手续</h3>
         <!--   t11p1     -->
         <p>（一）出卖人应当在
-            <ht-date-picker v-model="htnr.t11p1_1"/>
+            <ht-date-picker class="some_edit" v-model="htnr.t11p1_1"/>
             日前向买受人交付该商品房。
         </p>
         <!--   t11p2     -->
         <p>
             （二）该商品房达到第九条、第十条约定的交付条件后，出卖人应当在交付日期届满前
-            <ht-input ssm v-model="htnr.t11p2_1" number/>
+            <ht-input class="some_edit" ssm v-model="htnr.t11p2_1" number/>
             日（不少于10日）将查验房屋的时间、办理交付手续的时间地点以及应当携带的证件材料的通知书面送达买受人。买受人未收到交付通知书的，以本合同约定的交付日期届满之日为办理交付手续的时间，以该商品房所在地为办理交付手续的地点。
         </p>
         <!--   t11p3     -->
@@ -236,21 +236,21 @@
         <p>（4）灯具、电器等电气设备不能正常使用；</p>
         <!--   t11p12     -->
         <p>（5）
-            <ht-input v-model="htnr.t11p12_1" xxl/>
+            <ht-input v-model="htnr.t11p12_1" xxxl/>
         </p>
         <!--   t11p13     -->
         <p>（6）
-            <ht-input v-model="htnr.t11p13_1" xxl/>
+            <ht-input v-model="htnr.t11p13_1" xxxl/>
         </p>
         <!--   t11p14     -->
         <p>3．查验该商品房后，双方应当签署商品房交接单。由于买受人原因导致该商品房未能按期交付的，双方同意按照以下方式处理：</p>
         <!--   t11p15     -->
         <p>（1）
-            <ht-input v-model="htnr.t11p15_1" xxl/>
+            <ht-input v-model="htnr.t11p15_1" xxxl/>
         </p>
         <!--   t11p16     -->
         <p>（2）
-            <ht-input v-model="htnr.t11p16_1" xxl/>
+            <ht-input v-model="htnr.t11p16_1" xxxl/>
         </p>
 
         <h3>第十二条 逾期交付责任</h3>

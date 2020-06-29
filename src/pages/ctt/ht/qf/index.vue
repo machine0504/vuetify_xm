@@ -206,4 +206,19 @@
     .ht-step label {
         text-indent: 0;
     }
+	
+/* 	.theme--light.v-input input, .theme--light.v-input textarea {
+	    color: rgba(0, 0, 255, 0.9);
+		background-color: #abdfff;
+	}
+	.theme--light.v-input--is-disabled input{
+		color: rgba(85, 85, 0, 0.9);
+		background-color: rgba(135, 135, 135, 0.0);
+	} */
+	
+	.some_edit{
+		color: rgba(0, 0, 255, 0.9);
+		background-color: #c1e8ff;
+	}
+	
 </style>
