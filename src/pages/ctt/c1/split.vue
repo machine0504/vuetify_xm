@@ -262,16 +262,6 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					// for (let i=0;i<this.newItems.length;i++) {
-					// 	if(this.newItems[i].jzmj != parseFloat(this.newItems[i].tnjzmj) + parseFloat(this.newItems[i].ftjzmj)){
-					// 		this.$message.error('序号'+(i+1)+'的户建筑面积必须等于分摊建筑面积与套内建筑面积之和,请确认!')
-					// 		return false
-					// 	}
-					// 	if(this.obj.hh == this.newItems[i].hh || this.obj.fh == this.newItems[i].fh){
-					// 		this.$message.error('拆分后序号'+(i+1)+'的户户号或者室号/部位与拆分前的户相同,需变更!')
-					// 		return false
-					// 	}
-					// }
 					
 					for (let i=0;i<this.newItems.length;i++){
 						if(this.obj&&this.obj.ch){
