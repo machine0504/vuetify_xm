@@ -1,7 +1,9 @@
 /*eslint-disable*/
 import axios from 'axios';
 import Vue from 'vue';
+import Router from '@/router/router.js';
 const storage = window.localStorage||localStorage;
+const session = window.sessionStorage || sessionStorage;
 import baseconf from '@/common/baseurl.js';
 
 const service = axios.create({
@@ -60,9 +62,16 @@ service.interceptors.response.use(async response => {
 
 	}
 },async error => {
-	//console.log(4)
+	//console.log(4,error.response)
 	await Vue.prototype.$loading.hide();
-	if(error.response){
+	if(+error.response.status==403){
+		await Vue.prototype.$message.error('未登录或登录已过期!');
+		let timer = setTimeout(()=>{
+			clearTimeout(timer)
+			session.clear();
+			storage.clear();
+		},3000)
+	}else if(error.response){
 		//console.log(5)
 		if(error.response.data.msg){
 			await Vue.prototype.$message.error(error.response.data.msg);
