@@ -79,7 +79,7 @@ export default {
 		}
 		let getDw = this.$bit.session.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
-		if(this.ywxh == 2211){
+		if(this.ywxh == 12223){
 			this.listType = 'KFQY'
 		}else if(this.dwInfo){
 			this.listType = 'DW'
