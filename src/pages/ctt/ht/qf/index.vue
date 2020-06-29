@@ -25,7 +25,7 @@
             </template>
         </v-stepper>
         <v-btn
-                v-if="zhbm"
+                v-if="zhbm==555"
                 @click="applyTemplateOnZh"
                 fixed
                 fab
@@ -164,7 +164,6 @@
                     }else{
                         this.htnr = {}
                     }
-                    this.$message.success('模板应用成功')
                 })
             }
         },
@@ -178,7 +177,8 @@
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
-                    this.htnr = this.ywInfo.htnr
+                    this.htnr = this.ywInfo.htnr;
+					this.applyTemplateOnZh();
                 })
             } else {
                 this.$message.error('未获取到 ywbh的值')
