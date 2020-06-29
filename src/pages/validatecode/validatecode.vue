@@ -208,6 +208,8 @@ export default {
 	async beforeRouteLeave(to,from,next){
 		if(to.path=='/ctt/ht/qf'){
 			await this.$bit.session.setItem('validatecodeCanNext','1');
+		}else{
+			await this.$bit.session.removeItem('validatecodeCanNext');
 		}
 		next();
 	},
