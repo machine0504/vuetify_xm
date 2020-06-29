@@ -135,6 +135,18 @@ export default [
 				meta:{ title: '个人详情',cttBar: true}
 			},
 			{
+				path: 'c1/list',
+				name: 'ctt-c1-list',
+				component: () => import('../pages/ctt/c1/list'),
+				meta:{ title: '层列表',cttBar: true}
+			},
+			{
+				path: 'c1/merge',
+				name: 'ctt-c1-merge',
+				component: () => import('../pages/ctt/c1/merge'),
+				meta:{ title: '层合并',cttBar: true}
+			},
+			{
 				path: 'hu/list',
 				name: 'ctt-hu-list',
 				component: () => import('../pages/ctt/hu//list'),
