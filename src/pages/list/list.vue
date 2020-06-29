@@ -2,7 +2,7 @@
 	<div class="page-list pa-4" v-if="!isLoad">
 		<template v-if="listData.length>=0">
 			<!-- 查询 -->
-			<div class="search-div" style="display: flex;justify-content: space-between;align-items: center;">
+			<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
 				<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
 					<v-col class="py-0 px-4" cols="12" xs="12" sm="12" md="5" lg="4" style="display: flex;justify-content:space-between;align-items: center;">
 						<v-text-field class="pt-0 mt-0" clearable outlined hide-details v-model="keyword" placeholder="输入关键词筛选" append-icon="mdi-filter"></v-text-field>
@@ -11,18 +11,42 @@
 			</div>
 			<!-- 结果 -->
 			<div class="result-div mt-4 mt-md-8 mt-lg-10">
-				<v-data-table class="bit-table" :headers="headers" :items="listData" :search="keyword" mobile-breakpoint="960" hide-default-footer>
+				<v-data-table class="bit-table" :headers="headers"  :items="listData"  item-key="listitem" :search="keyword"  
+				:page="+pageSize" 
+				:items-per-page="+pageSize" 
+				mobile-breakpoint="960" 
+				hide-default-footer 
+				fixed-header
+				>
 					<template v-slot:item.btns="{ item }">
-						<v-btn class="ml-1" color="primary" @click="goLPBFn(item)">楼盘表<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+						<!-- 开发企业 -->
+						<template v-if="listType=='KFQY'">
+							<v-btn class="ml-1" color="primary" @click="goLPBFn(item)">楼盘表<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+						</template>
+						<!-- 单位历史 -->
+						<template v-if="listType=='DW'">
+							<v-btn class="ml-1" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+						</template>
+						<!-- 个人历史 -->
+						<template v-if="listType=='GR'">
+							<v-btn class="ml-1" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+						</template>
 					</template>
+					
+					<!-- 未获取到或匹配到数据 start -->
 					<template v-slot:no-data>
 						<bit-empty tip="未获取到数据"></bit-empty>
 					</template>
 					<template v-slot:no-results>
 						<bit-empty tip="未匹配到数据"></bit-empty>
 					</template>
+					<!-- 未获取到或匹配到数据 end -->
 				</v-data-table>
-				<!-- <v-pagination v-if="+listData.length>+pageSize"  v-model="pageSize" :length="pageTotal"></v-pagination> -->
+				<v-pagination v-if="+pageTotal>1" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"  v-model="currPageNo" :length="+pageTotal"></v-pagination>
 			</div>
 		</template>
 
@@ -35,12 +59,15 @@ export default {
 	data() {
 		return {
 			grInfo: this.$store.getters['userInfo/get'],
+			dwInfo:null,
+			listType:'GR',//KFQY 开发企业 GR 个人 DW 单位
 			isLoad: true,
 			ywxh:'',
 			keyword:'',
 			currPageNo:1, //当前页
 			pageSize:10, //每页显示多少
 			pageTotal: 0, //总页数
+			total:0,//总数
 			headers: [],
 			listData: []
 		};
@@ -49,14 +76,36 @@ export default {
 		await this.$loading.show();
 		if(this.$route.query.ywxh){
 			this.ywxh = this.$route.query.ywxh;
-			await this.init();
 		}
+		let getDw = this.$bit.session.getItem('_dwinfo');
+		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
+		if(this.ywxh == 12223){
+			this.listType = 'KFQY'
+		}else if(this.dwInfo){
+			this.listType = 'DW'
+		}else{
+			this.listType = 'GR'
+		}
+		await this.init();
 		await this.$loading.hide();
+	},
+	watch:{
+		currPageNo(nV,oV){
+			this.$loading.show();
+			if(this.listType=='KFQY'){
+				this.getZhDataFn();
+			}else if(this.listType=='DW'){
+				this.getGridData();
+			}else if(this.listType=='GR'){
+				this.getMyHistory()
+			}
+		}
 	},
 	methods: {
 		//初始化
 		async init(){
-			if(+this.ywxh==2211){
+			console.log('列表类型:',this.listType)
+			if(this.listType=='KFQY'){
 				this.headers = [
 					{ text: '幢登记单元代码', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'zhdjdydm' },
 					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'lh' },
@@ -64,19 +113,30 @@ export default {
 					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
 				];
 				await this.getZhDataFn();
-			}else if(+this.ywxh==1111){
+			}else if(this.listType=='DW'){
 				this.headers = [
-					{ text: '房屋坐落', align: 'center', sortable: false, class:'bit-table-header', width:"25%", value: 'zl' },
-					{ text: '权利人', align: 'center', sortable: false, class:'bit-table-header', width:"35%", value: 'qlr' },
-					{ text: '建筑面积', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'jzmj' },
-					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+					{ text: '创建时间', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'cjsj' },
+					{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'ywbh' },
+					{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'llywmc' },
+					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'zl' },
+					{ text: '当前步骤', align: 'center', sortable: false, class:'bit-table-header',width:"", value: 'hdmc' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'btns' }
 				];
-				await this.getHouseInfoFn();
+				await this.getGridData();
+			}else if(this.listType=='GR'){
+				this.headers = [
+					{ text: '创建时间1', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'cjsj' },
+					{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'ywbh' },
+					{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'llywmc' },
+					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'zl' },
+					{ text: '当前步骤', align: 'center', sortable: false, class:'bit-table-header',width:"", value: 'hdmc' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'btns' }
+				];
+				await this.getMyHistory();
 			}
 		},
 		//获取幢列表
 		async getZhDataFn(){
-			console.log(this.grInfo.dwinfo)
 			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
 				if(res.zh1){
 					this.listData = res.zh1;
@@ -92,6 +152,36 @@ export default {
 		//楼盘表
 		goLPBFn(item){
 			this.$bit.router.push('/louPanBiao',{zxh:encodeURIComponent(item.zxh),ywxh:this.ywxh})
+		},
+		//获取历史记录（单位）
+		async getGridData(){
+			await this.$api.getGridData({_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
+				this.listData = res.rows;
+				this.pageSize = +res.pageSize;
+				this.currPageNo = +res.currPageNo;
+				this.pageTotal = +res.pageTotal;
+				this.total = +res.total;
+				this.isLoad = false;
+				await this.$loading.hide();
+			})
+		},
+		//获取历史记录（个人）
+		async getMyHistory(){
+			await this.$api.getMyHistory({pageSize:this.pageSize,currPageNo:this.currPageNo,query:{}}).then(async res=>{
+				
+			})
+		},
+		//撤销
+		cancelFn(){
+			console.log('撤销')
+		},
+		//流程进度
+		goProcessFn(item){
+			this.$bit.router.push('/process',{ywbh:item.ywbh})
+		},
+		//详情
+		goDetailFn(item){
+			this.$bit.router.push('/detail',{ywbh:item.ywbh})
 		}
 	}
 };

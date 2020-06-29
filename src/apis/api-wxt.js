@@ -22,10 +22,14 @@ const qRCode = async (data) => http.post('/common/QRCode',data,{bitload:false});
 //根据业务编号获取详情
 const queryDetailData = async (data) => http.get('/v2/business/queryDetailData',{params:data,bitload:false});
 
-//获取历史记录
+//获取历史记录(单位)
 const getGridData = async (data) => http.get('/restGridController/getGridData.do',{params:data,bitload:false});
 
+//获取历史记录(个人)
+const getMyHistory = async (data) => http.post('/v1/business/myHistory/page',data,{bitload:false});
 
+//获取流程进度
+const getProcess = async (data) => http.get('/workflow/status/v2',{params:data,bitload:false});
 
 
 
@@ -37,5 +41,7 @@ export default {
 	getZjList,
 	qRCode,
 	queryDetailData,
-	getGridData
+	getGridData,
+	getMyHistory,
+	getProcess
 }

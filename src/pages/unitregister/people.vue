@@ -120,7 +120,9 @@ export default {
               dwlb: this.items[0],
               dwqch: this.$refs.company.name,
               zjlb: this.$refs.company.zjlb,
-              zjhm: this.$refs.company.card
+              zjhm: this.$refs.company.card,
+              sshy:this.$refs.company.sshy,
+              fzjg:this.$refs.company.fzjg
             })
             .then(res => {
               this.$router.replace("/index");
