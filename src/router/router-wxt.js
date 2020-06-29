@@ -45,10 +45,7 @@ export default [
 	},{
 		path: '/list',
 		name: 'list',
-		component: () => import('@/pages/list/list'),
-		meta: {
-		    keepAlive: true
-		}
+		component: () => import('@/pages/list/list')
 	},{
 		path: '/detail',
 		name: 'detail',
