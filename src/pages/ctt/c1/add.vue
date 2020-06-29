@@ -145,8 +145,9 @@
 							if(this.obj.ch==zh.zxh){
 								this.current_dscs=zh.dscs
 								this.current_dxcs=zh.dxcs
+								break
 							}
-							break
+							
 						}
 						let _zrqsc = parseInt(this.obj.zrqsc)
 						let _zrzzc = parseInt(this.obj.zrzzc)
