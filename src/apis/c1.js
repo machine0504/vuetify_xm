@@ -1,6 +1,6 @@
 // II系统登录注册相关接口
 import http from '../common/http'
-
+import cttbase from './ctt-base.js'
 
 //层新建保存
 export const c1Save = (data) => http.post('/businesszy/c1/save',data)

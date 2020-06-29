@@ -54,8 +54,8 @@
 				pageNo: 1,
                 headers: [
                     {text: '层序号', value: 'zrzh',align: 'center'},
-					{text: '幢序号', value: 'ch',align: 'center', filterable: false},
-					{text: '幢坐落', value: 'ch',align: 'center', filterable: false},
+					// {text: '幢序号', value: 'ch',align: 'center', filterable: false},
+					{text: '幢坐落', value: 'zl',align: 'center', filterable: false},
 					{text: '自然起始层', value: 'zrqsc',align: 'center', filterable: false},
 					{text: '自然终止层', value: 'zrzzc',align: 'center', filterable: false},
                     {text: '名义层', value: 'myc',align: 'center', filterable: false},
@@ -143,8 +143,8 @@
 		  				return false
 		  			}
 		  		}
-				this.$store.commit('CTTYw/c1/clearC1List')
-				this.$store.commit('CTTYw/c1/setC1List',this.selected)
+				this.$store.commit('CTTYw/zy/clearOrigins')
+				this.$store.commit('CTTYw/zy/setOrigins',this.selected)
 				this.$router.push('/ctt/c1/merge')
 		  	}
 		  }

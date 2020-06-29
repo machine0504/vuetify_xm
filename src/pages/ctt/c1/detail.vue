@@ -160,16 +160,17 @@
 				if (this.valid) {
 					//校验层是否合理
 					if(this.obj&&this.obj.ch){
+						let _zrqsc = parseInt(this.obj.zrqsc)
+						let _zrzzc = parseInt(this.obj.zrzzc)
 						for(let i in this.zh1){
 							let zh=this.zh1[i]
 							if(this.obj.ch==zh.zxh){
 								this.current_dscs=zh.dscs
 								this.current_dxcs=zh.dxcs
+								break
 							}
-							break
+							
 						}
-						let _zrqsc = parseInt(this.obj.zrqsc)
-						let _zrzzc = parseInt(this.obj.zrzzc)
 						if(_zrqsc>_zrzzc){
 							this.$message.error('层的自然起始层('+_zrqsc+')不能大于自然终止层('+_zrzzc+')，请确认!')
 							return false
