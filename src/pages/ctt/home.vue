@@ -112,6 +112,11 @@
 						show: true,
 						path: "/ctt/yw/pubyw?ywxh=6360"
 					},
+					{
+						name: '期转现',
+						show: true,
+						path: "/ctt/zh/qzx?ywxh=123&zxh=1000002627"
+					}
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14',

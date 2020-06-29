@@ -205,6 +205,12 @@ export default [
 			    name: 'ctt-pubyw-detail',
 			    component: () => import('../pages/ctt/yw/pubyw/detail'),
 			    meta:{ title: '详细',cttBar: true}
+			},
+			{
+			    path: 'zh/qzx',
+			    name: 'ctt-zh-qzx',
+			    component: () => import('../pages/ctt/zh/qzx'),
+			    meta:{ title: '期转现',cttBar: true}
 			}
         ]
     }
