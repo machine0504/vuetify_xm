@@ -169,6 +169,7 @@
 								this.current_dxcs=zh.dxcs
 								break
 							}
+							
 						}
 						if(_zrqsc>_zrzzc){
 							this.$message.error('层的自然起始层('+_zrqsc+')不能大于自然终止层('+_zrzzc+')，请确认!')
