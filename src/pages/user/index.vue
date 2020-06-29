@@ -58,7 +58,7 @@
               </v-expansion-panel-content>
             </v-expansion-panel>
           </v-expansion-panels>
-          <v-expansion-panels accordion v-if="i===3" flat>
+          <!-- <v-expansion-panels accordion v-if="i===3" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的家庭</v-expansion-panel-header>
               <v-expansion-panel-content class="unit-list">
@@ -75,7 +75,7 @@
                 </v-list>
               </v-expansion-panel-content>
             </v-expansion-panel>
-          </v-expansion-panels>
+          </v-expansion-panels> -->
           <v-expansion-panels accordion v-if="i===4" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的联动账户</v-expansion-panel-header>
@@ -118,7 +118,7 @@ export default {
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
       { text: "我的单位", icon: "mdi-account", to: "" },
-      { text: "我的家庭", icon: "mdi-home-analytics", to: "" },
+      { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
       { text: "我的联动账户", icon: "mdi-cup-water", to: "" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "" }
