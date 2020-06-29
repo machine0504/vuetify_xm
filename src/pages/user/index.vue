@@ -1,6 +1,6 @@
 <template>
   <div id="content">
-    <v-img :aspect-ratio="16/9" src="../../assets/buyInBg.png" :height="height">
+    <v-img :aspect-ratio="16/9" :src="src" height="150">
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
           <div class="subheading">欢迎您！{{grqch}}</div>
@@ -113,6 +113,7 @@ import formData from "./components/formdata";
 import { baseconf } from "../../common/baseurl";
 export default {
   data: () => ({
+    src:require('../../assets/buyInBg.png'),
     items: [
       { text: "返回首页", icon: "mdi-home", to: "/index" },
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
@@ -138,9 +139,7 @@ export default {
       this.items[0].to = "/ctt";
     }
     if (!this.$system()) {
-      this.height = 250;
-    } else {
-      this.height = 150;
+      this.src=require('../../assets/userbg.jpg')
     }
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
