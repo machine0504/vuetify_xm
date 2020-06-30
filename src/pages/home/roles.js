@@ -121,10 +121,10 @@ const companyRoles = () => {
       }
     },
     {
-      name: "预售许可新建",
+      name: "卖抵期房",
       show: true,
-      fn:()=>{
-
+      fn: () => {
+        router.push("ctt/hu/list?ywxh=13123");
       }
     },
     {
@@ -142,9 +142,9 @@ const houseBuildRoles = () => {
   let houseBuildArrays = [
     {
       name: "买卖抵期房",
-      show: false,
+      show: true,
       fn: () => {
-        router.push("ctt/yw/pubyw?ywxh=6360");
+        router.push("ctt/yw/pubyw?ywxh=13128");
       }
     },
     {
@@ -158,7 +158,7 @@ const houseBuildRoles = () => {
       name: "买卖期房",
       show: true,
       fn: () => {
-        this.$router.push("ctt/yw/pubyw?ywxh=12225");
+        router.push("ctt/yw/pubyw?ywxh=12225");
       }
     },
     {

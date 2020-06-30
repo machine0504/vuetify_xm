@@ -11,7 +11,7 @@
 						<!-- <v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 							回退
 						</v-btn> -->
-						<v-btn v-if="item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+						<v-btn v-if="item.zt == 0 && activeBtn == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
 							提交
 						</v-btn>
 						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -68,7 +68,7 @@
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
-            if(this.ywxh == "6110" || this.ywxh == "6210" || this.ywxh == "6756" || this.ywxh == "12225"){//存量房、期房网签、现房网签、买卖抵现房
+            if(this.ywxh == "6110" || this.ywxh == "6210" || this.ywxh == "13128" || this.ywxh == "12225"){//存量房、期房网签、现房网签、买卖抵现房
 				this.headers =[{
 						text: '业务编号',
 						value: 'ywbh',
