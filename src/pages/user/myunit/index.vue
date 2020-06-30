@@ -8,55 +8,37 @@
         <v-container>
           <v-row>
             <v-col cols="12" sm="6">
-              <v-text-field
-                label="单位名称"
-                disabled
-                dense
-                prepend-icon="mdi-account-outline"
-                :value="dwqch"
-              ></v-text-field>
+              <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" :value="dwqch"></v-text-field>
             </v-col>
             <v-col cols="12" sm="6">
               <v-text-field
                 label="统一社会信用代码"
                 disabled
                 dense
-                prepend-icon="mdi-account-outline"
+                prepend-icon="mdi-badge-account-horizontal-outline"
                 :value="zjhm"
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6">
-              <v-text-field
-                label="单位类别"
-                dense
-                prepend-icon="mdi-account-outline"
-                v-model="dwlb"
-                disabled
-              ></v-text-field>
+            <v-col cols="12" sm="6" v-if="memberShow">
+              <v-text-field label="单位类别" dense prepend-icon="mdi-podium" v-model="dwlb" disabled></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" v-if="memberShow">
               <v-text-field
                 label="所属行业"
                 dense
-                prepend-icon="mdi-account-outline"
+                prepend-icon="mdi-book-open-outline"
                 v-model="sshy"
                 disabled
               ></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6">
-              <v-text-field
-                label="单位序号"
-                dense
-                prepend-icon="mdi-account-outline"
-                v-model="dwxh"
-                disabled
-              ></v-text-field>
+            <v-col cols="12" sm="6" v-if="memberShow">
+              <v-text-field label="单位序号" dense prepend-icon="mdi-matrix" v-model="dwxh" disabled></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" v-if="memberShow">
               <v-text-field
                 label="发证机关"
                 dense
-                prepend-icon="mdi-account-outline"
+                prepend-icon="mdi-account-tie"
                 v-model="fzjg"
                 disabled
               ></v-text-field>
@@ -66,15 +48,19 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="green" disabled>信息修改</v-btn>
-        <v-btn color="blue darken-1" dark @click="visitMember">邀请成员</v-btn>
+        <v-btn color="green" disabled v-if="memberShow">信息修改</v-btn>
+        <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title>
         <span class="headline">单位成员列表</span>
       </v-card-title>
       <v-card-text>
-        <v-expansion-panels popout>
-          <v-expansion-panel v-for="(item,i) in memberData" :key="i" @click="sureMember(i,item.grxh)">
+        <v-expansion-panels popout focusable>
+          <v-expansion-panel
+            v-for="(item,i) in memberData"
+            :key="i"
+            @click="sureMember(i,item.grxh)"
+          >
             <v-expansion-panel-header>{{item.grqch}}</v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
@@ -83,7 +69,7 @@
                     dense
                     disabled
                     v-model="item.grlb"
-                    prepend-icon="mdi-account-outline"
+                    prepend-icon="mdi-podium"
                     label="个人类别"
                   ></v-text-field>
                 </v-col>
@@ -92,7 +78,7 @@
                     dense
                     disabled
                     v-model="item.grxh"
-                    prepend-icon="mdi-account-outline"
+                    prepend-icon="mdi-book-open-outline"
                     label="个人序号"
                   ></v-text-field>
                 </v-col>
@@ -101,7 +87,7 @@
                     dense
                     disabled
                     v-model="item.lxdh"
-                    prepend-icon="mdi-account-outline"
+                    prepend-icon="mdi-tablet-android"
                     label="联系电话"
                   ></v-text-field>
                 </v-col>
@@ -121,8 +107,14 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled">移除成员</v-btn>
-        <v-btn color="blue darken-1" dark @click="unbind">解除绑定</v-btn>
+        <v-btn
+          color="red"
+          :disabled="disabled"
+          @click="detach"
+          :dark="!disabled"
+          v-if="memberShow"
+        >移除成员</v-btn>
+        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow">解除绑定</v-btn>
       </v-card-actions>
     </v-card>
   </v-container>
@@ -140,27 +132,56 @@ export default {
       //邀请成员
       memberData: [],
       //个人序号
-      grxh:"",
-      disabled:true
+      grxh: "",
+      disabled: true,
+      index: "",
+      //判断是不是单位管理员
+      memberShow: true
     };
   },
   async created() {
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
-        console.log(res)
-        this.dwqch = res.dwinfo.dwqch;
-        this.zjhm = res.dwinfo.zjhm;
-        this.dwlb = res.dwinfo.dwlb;
-        this.sshy = res.dwinfo.sshy;
-        this.dwxh = res.dwinfo.dwxh;
-        this.fzjg = res.dwinfo.fzjg;
+        console.log(res);
+        if (res.dwinfo !== undefined) {
+          this.dwqch = res.dwinfo.dwqch;
+          this.zjhm = res.dwinfo.zjhm;
+          this.dwlb = res.dwinfo.dwlb;
+          this.sshy = res.dwinfo.sshy;
+          this.dwxh = res.dwinfo.dwxh;
+          this.fzjg = res.dwinfo.fzjg;
+          this.$http
+            .post("/organization/management/getAllPerson", {})
+            .then(res => {
+              this.memberData = res.rows;
+            });
+        } else {
+          this.$confirm("暂未注册/绑定单位!", [
+            {
+              text: "前往注册",
+              onPress: () => {
+                this.$router.replace("/unitregister");
+              }
+            },
+            {
+              text: "暂不需要",
+              onPress: () => {
+                this.$router.replace("/user");
+              }
+            }
+          ]);
+        }
+        if (res.userinfo.shm === "单位管理员") {
+          this.memberShow = true;
+        } else {
+          this.memberShow = false;
+        }
       });
-      await this.$http
-        .post("/organization/management/getAllPerson", {})
-        .then(res => {
-          console.log(res);
-          this.memberData = res.rows;
-        });
+      // await this.$http
+      //   .post("/organization/management/getAllPerson", {})
+      //   .then(res => {
+      //     this.memberData = res.rows;
+      //   });
     } else {
       this.$router.push("login");
     }
@@ -186,19 +207,41 @@ export default {
       ]);
     },
     //选中成员
-    sureMember(i,grxh){
-      console.log(i)
-      this.disabled=false
-      this.grxh=grxh
+    sureMember(i, grxh) {
+      if (this.index !== i) {
+        this.disabled = false;
+        this.index = i;
+        this.grxh = grxh;
+      } else {
+        this.disabled = true;
+        this.index = "";
+      }
     },
     //移除成员
-    detach(){
-      this.$http.post('/organization/management/removeUser',{
-        grxh:this.grxh
-      }).then(res=>{
-        console.log(res)
-        this.disabled=true
-      })
+    async detach() {
+      console.log(this.index);
+      this.$confirm("确认移除成员?", [
+        { text: "取消" },
+        {
+          text: "确认",
+          onPress: () => {
+            this.$http
+              .post("/organization/management/removeUser", {
+                grxh: this.grxh
+              })
+              .then(res => {
+                this.disabled = true;
+                let newarr = [];
+                newarr.push(this.memberData[this.index]);
+                this.memberData = this.memberData.filter(item => {
+                  let list = newarr.map(v => v.grxh);
+                  return !list.includes(item.grxh);
+                });
+                // this.index=""
+              });
+          }
+        }
+      ]);
     }
   }
 };

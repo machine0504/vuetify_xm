@@ -164,6 +164,27 @@
                     }else{
                         this.htnr = {}
                     }
+					//单价和总价款
+					this.htnr.t6p3_2 = this.ywInfo.t6p3_2;
+					this.htnr.t6p3_4 = this.ywInfo.t6p3_4;
+					//处理预售信息
+					this.htnr.t1p1_1 = this.ywInfo.ysxx.zdqlxz;
+					this.htnr.t1p1_2 = this.ywInfo.ysxx.zd;
+					this.htnr.t1p1_3 = this.ywInfo.ysxx.zhlx;
+					this.htnr.t1p1_4 = this.ywInfo.ysxx.zhao;
+					this.htnr.t1p1_5 = this.ywInfo.ysxx.zdmj;
+					this.htnr.t1p1_6 = this.ywInfo.ysxx.tdyt;
+					this.htnr.t1p1_7 = this.ywInfo.ysxx.zdsyqqsrq;
+					this.htnr.t1p1_8 = this.ywInfo.ysxx.zdsyqzzrq;
+					
+					this.htnr.t1p2_1 = this.ywInfo.ysxx.xmmc;
+					this.htnr.t1p2_2 = this.ywInfo.ysxx.zh1;
+					this.htnr.t1p2_3 = this.ywInfo.ysxx.zh2;
+					
+					this.htnr.t2p1_1 = this.ywInfo.ysxx.fzjg;
+					this.htnr.ysxkzh = this.ywInfo.ysxx.ysxkzh;
+					
+					
                 })
             }
         },
@@ -178,7 +199,8 @@
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr;
-					console.log("this.htnr",this.htnr)
+					console.log("this.htnr",this.htnr);
+					//预售许可信息this.ywInfo.ysxx
 					//未保存过的合同预存数据，默认加载999的模板
 					if(!this.htnr.f2p2_1){
 						this.applyTemplateOnZh();

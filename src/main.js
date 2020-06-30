@@ -65,6 +65,11 @@ Vue.use(BitTitle)
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
 
+//自定义滚动条
+import ScrollBar from '@/common/scrollbar'
+//对应的css
+import "perfect-scrollbar/css/perfect-scrollbar.css";
+Vue.directive('fixed-scroll', ScrollBar)
 
 
 new Vue({

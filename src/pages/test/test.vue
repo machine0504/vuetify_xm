@@ -1,4 +1,4 @@
-<template>
+<template style="">
   <v-container style="padding:0px;">
     <v-container style="text-align: center;padding:0px;">
       
@@ -9,7 +9,7 @@
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-              <v-col class="pa-3" cols="3" style="border-right: solid 3px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
+              <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
                 <v-col class="pa-3" cols="2">
                   <!-- <small>1/3</small> -->
@@ -42,16 +42,16 @@
 
         <v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
-            <v-container no-gutters style="height:100%;overflow: hidden;">
+            <v-container no-gutters style="height:100%;overflow-y: hidden;">
     
-              <v-row cols="12" style="height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+              <v-row id="waibu_row" v-fixed-scroll="test" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="border: solid 1px #d1d4d6;" class="chaoChu">
-                  <v-col v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
+                <v-col class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
+                  <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                      <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.hh}}
+                      <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card>
                     </div>
                   </v-col>
@@ -65,11 +65,19 @@
 
     </v-container>
   </v-container>
-  
 
 </template>
 <script>
 
+import Vue from 'vue'
+
+//VueTouch鼠標滑動
+import VueTouch from 'vue-touch'
+Vue.use(VueTouch, {name: 'v-touch'})
+
+//animate动画
+import animate from 'animate.css'
+Vue.use(animate)
 export default {
   components: {
 
@@ -97,45 +105,369 @@ export default {
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"hh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
                   ],
               },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                  ],
+              },
+
+
+
           ],
           dy: "0"
         }
@@ -163,27 +495,29 @@ export default {
   created() {
     // console.log("query=====");
     // console.log(this.$route.query);
-    // this.ZXH = this.$route.query.zxh;
-    // this.ywxh = this.$route.query.ywxh;
-    this.ZXH = 1000002098;
-    this.ywxh = 2031;
-    
-    // this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
-    //   console.log("getlpb=====");
-    //   console.log(res);
-    //   this.listData = res.dy;
-    //   console.log("listData=====");
-    //   console.log(this.listData);
-    //   // for(let i = 0;this.listData.length > i; i++){
-    //   //       this.listData[i].c = this.listData[i].c.reverse();//倒序
-    //   // }
-    //   this.danYuanHao = this.listData[this.danyuanIndex].dy;
-    // });
+    this.ZXH = this.$route.query.zxh;
+    this.ywxh = this.$route.query.ywxh;
+    // this.ZXH = 78166;
+    // this.ywxh = 2211;
+    this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
+      console.log("getlpb=====");
+      console.log(res);
+      this.listData = res.dy;
+      console.log("listData=====");
+      console.log(this.listData);
+      // for(let i = 0;this.listData.length > i; i++){
+      //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+      // }
+      this.danYuanHao = this.listData[this.danyuanIndex].dy;
+    });
   },
   async mounted() { 
 
   },
   methods: {
+    test() {
+      console.log(`scroll bar update`);
+    },
     getAngle(angx, angy) {
         return Math.atan2(angy, angx) * 180 / Math.PI;
     },
@@ -319,9 +653,6 @@ export default {
       this.animateOut = 'animate__animated animate__rotateOutDownLeft';
       this.visible = !this.visible;
     },
-    test(){
-
-    },
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
@@ -338,7 +669,11 @@ export default {
   }
 };
 </script>
-<style scoped>
+<style>
+.ps__rail-x {
+  display: block;
+  z-index: 99; /*大于fixed table 的z-index*/
+}
 .aaa{
   color:#007ae1;
   border: solid 1px #d1d4d6;
@@ -360,6 +695,10 @@ export default {
 }
 .choosedFang{
   background-color: #f1f2f3;
+}
+.neibu_col{
+  position: relative;
+  top: 0;
 }
 </style>
  
