@@ -9,10 +9,13 @@
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="业务大类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
+								<bit-input disabled auto-grow label="业务大类" value="预购商品房转移"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="业务小类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
+								<bit-input disabled auto-grow label="业务小类" value="商品房买卖"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled  label="成交价格" :value="applyData.hd.cjjg"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -202,12 +205,16 @@ export default {
 			await this.init();
 		}
 	},
+	
+
 	async activated(){
 		 this.validatecodeCanNext = await this.$bit.session.getItem('validatecodeCanNext');
 	},
 	async beforeRouteLeave(to,from,next){
 		if(to.path=='/ctt/ht/qf'){
 			await this.$bit.session.setItem('validatecodeCanNext','1');
+		}else{
+			await this.$bit.session.removeItem('validatecodeCanNext');
 		}
 		next();
 	},

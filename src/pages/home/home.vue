@@ -166,6 +166,7 @@
 <script>
 import YeWu from "./yewu";
 import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
+import {companyRoles} from './roles'
 export default {
   components: {
     YeWu
@@ -219,10 +220,10 @@ export default {
       overlay: false,
       typeArray: [
         {
-          name: "买现房",
+          name: "买期房",
           show: true,
           fn: () => {
-            this.$router.push("list?ywxh=2211");
+            this.$router.push("list?ywxh=12223");
           }
         }
       ],
@@ -279,10 +280,10 @@ export default {
           if (res.dwinfo.dwlb === "开发企业") {
             let addroles = [
               {
-                name: "卖现房",
+                name: "卖期房",
                 show: true,
                 fn: () => {
-                  this.$router.push("list?ywxh=2211");
+                  this.$router.push("list?ywxh=12223");
                 }
               },
               {
@@ -298,6 +299,13 @@ export default {
                 fn: () => {
                   this.$router.push("ctt/hu/list");
                 }
+              },
+              {
+                name:"工作列表",
+                show:true,
+                fn:()=>{
+                  this.$router.push('list')
+                }
               }
             ];
             this.typeArray = this.typeArray.concat(addroles);
@@ -310,6 +318,13 @@ export default {
                 fn: () => {
                   this.$router.push("houses/?ywxh=2031");
                 }
+              },
+                            {
+                name:"工作列表",
+                show:true,
+                fn:()=>{
+                  this.$router.push('list')
+                }
               }
             ];
             this.typeArray = this.typeArray.concat(addroles);
@@ -317,31 +332,38 @@ export default {
           } else if (res.dwinfo.dwlb === "住建/房管") {
             let addroles = [
               {
-                name: "买卖现房",
-                show: true,
+                name: "买卖抵期房",
+                show: false,
                 fn: () => {
                   this.$router.push("ctt/yw/pubyw?ywxh=6360");
+                }
+              },
+              {
+                name: "买卖现房",
+                show: false,
+                fn: () => {
+                  this.$router.push("ctt/yw/pubyw?ywxh=6210");
                 }
               },
               {
                 name: "买卖期房",
                 show: true,
                 fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6210");
-                }
-              },
-              {
-                name: "买卖现房",
-                show: true,
-                fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6310");
+                  this.$router.push("ctt/yw/pubyw?ywxh=12225");
                 }
               },
               {
                 name: "转移存量房",
-                show: true,
+                show: false,
                 fn: () => {
                   this.$router.push("ctt/yw/pubyw?ywxh=6110");
+                }
+              },
+                            {
+                name:"工作列表",
+                show:true,
+                fn:()=>{
+                  this.$router.push('list')
                 }
               }
             ];

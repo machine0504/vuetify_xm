@@ -29,6 +29,7 @@
             lg: Boolean,
             xl: Boolean,
             xxl: Boolean,
+			xxxl: Boolean,
             fluid:Boolean,
             size:Number
         },
@@ -44,6 +45,7 @@
               lgNum: 260,
               xlNum: 270,
               xxlNum: 320,
+			  xxxlNum: 520,
               default: 220
           }
         },
@@ -81,6 +83,9 @@
                 if(this.xxl){
                     return this.xxlNum
                 }
+				if(this.xxxl){
+				    return this.xxxlNum
+				}
                 return this.default
 
             },

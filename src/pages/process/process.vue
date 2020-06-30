@@ -122,10 +122,12 @@ export default {
 				this.ywbh = res.jbxx.ywbh;
 				this.ywmc = res.jbxx.llywmc;
 				this.isLoad = false;
+				await this.$loading.hide();
 			})
 		},
 		//刷新
 		async refreshFn(){
+			await this.$loading.show();
 			await this.getProcessFn();
 		},
 		//查看合同

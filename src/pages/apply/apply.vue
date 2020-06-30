@@ -9,10 +9,13 @@
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="业务大类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
+								<bit-input disabled auto-grow label="业务大类" value="预购商品房转移"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="业务小类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
+								<bit-input disabled auto-grow label="业务小类" value="商品房买卖"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input label="成交价格" v-model="hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -180,15 +183,8 @@ export default {
 			ywxh:'',
 			ywbh:'',
 			hdjdydm:'',
-			applyData:{
-				hd:null,
-				yd_gr:null,
-				jd_gr:null,
-				yd_h:null,
-				jd_h:null,
-				yd_ql:null,
-				jd_ql:null
-			},
+			applyData:{},
+			hd:{},
 			zjlbData:[]
 	    }
 	},
@@ -217,12 +213,11 @@ export default {
 		async init(){
 			await this.$loading.show();
 			await this.getApplyData();
-			//this.getZjlbFn();
 		},
 		//获取房屋信息
 		async getApplyData(){
 			await this.$api.getHouseDetail({hdjdydm:this.hdjdydm}).then(async res=>{
-				this.applyData = res;
+				this.applyData = {...res};
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
@@ -246,14 +241,14 @@ export default {
 			if(this.$refs.form.validate()){
 				await this.$loading.show();
 				//组装数据
-				let postData = {};
 				this.applyData.ywxh = this.ywxh;
 				this.applyData.ywbh = this.ywbh;
+				this.applyData.hd = this.hd;
 				console.log('提交的数据:',this.applyData)
 				await this.$api.saveData(this.applyData).then(async res => {
 					this.ywbh = res;
 					//跳往合同维护
-					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}&zhbm=999`);
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();

@@ -11,7 +11,7 @@
             地块的建设用地使用权。该地块
             <ht-radio-group v-model="htnr.t1p1_3" :items="['国有土地使用证号','不动产权证书号']"/>
             为
-            <ht-input v-model="htnr.t1p1_4"/>
+            <ht-input xxl v-model="htnr.t1p1_4"/>
             ，土地使用权面积为
             <ht-input v-model="htnr.t1p1_5"/>
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为

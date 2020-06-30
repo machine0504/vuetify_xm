@@ -4,7 +4,7 @@
 		<div class="history-div">
 			<bit-title title="最近办理">
 				<template slot="btn">
-					<v-btn depressed text color="primary" @click="refreshFn">
+					<v-btn depressed text color="primary">
 						<span style="line-height: 20px;">更多></span>
 					</v-btn>
 				</template>
@@ -100,7 +100,7 @@ export default {
 			// 	}).catch(err => {
 			// 		this.$message.error('注册用户失败,请重试!');
 			// 	});
-			this.getGridData()
+			
 		},
 		//获取历史记录
 		async getGridData(){

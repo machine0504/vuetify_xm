@@ -147,6 +147,18 @@ export default [
 				meta:{ title: '层详情',cttBar: true}
 			},
 			{
+				path: 'c1/list',
+				name: 'ctt-c1-list',
+				component: () => import('../pages/ctt/c1/list'),
+				meta:{ title: '层列表',cttBar: true}
+			},
+			{
+				path: 'c1/merge',
+				name: 'ctt-c1-merge',
+				component: () => import('../pages/ctt/c1/merge'),
+				meta:{ title: '层合并',cttBar: true}
+			},
+			{
 				path: 'c1/split',
 				name: 'ctt-c1-split',
 				component: () => import('../pages/ctt/c1/split'),
@@ -223,6 +235,12 @@ export default [
 			    name: 'ctt-pubyw-detail',
 			    component: () => import('../pages/ctt/yw/pubyw/detail'),
 			    meta:{ title: '详细',cttBar: true}
+			},
+			{
+			    path: 'zh/qzx',
+			    name: 'ctt-zh-qzx',
+			    component: () => import('../pages/ctt/zh/qzx'),
+			    meta:{ title: '期转现',cttBar: true}
 			}
         ]
     }

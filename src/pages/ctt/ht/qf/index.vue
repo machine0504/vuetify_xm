@@ -25,7 +25,7 @@
             </template>
         </v-stepper>
         <v-btn
-                v-if="zhbm"
+                v-if="zhbm==555"
                 @click="applyTemplateOnZh"
                 fixed
                 fab
@@ -154,7 +154,7 @@
             },
             applyTemplateOnZh(){
                 let data = {
-                    "ywbh": this.zhbm,
+                    "ywbh": 999,
                     "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
                 }
                 queryContractDataByYwbh(data).then((res) => {
@@ -164,7 +164,6 @@
                     }else{
                         this.htnr = {}
                     }
-                    this.$message.success('模板应用成功')
                 })
             }
         },
@@ -178,7 +177,12 @@
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
-                    this.htnr = this.ywInfo.htnr
+                    this.htnr = this.ywInfo.htnr;
+					console.log("this.htnr",this.htnr)
+					//未保存过的合同预存数据，默认加载999的模板
+					if(!this.htnr.f2p2_1){
+						this.applyTemplateOnZh();
+					}
                 })
             } else {
                 this.$message.error('未获取到 ywbh的值')
@@ -206,4 +210,19 @@
     .ht-step label {
         text-indent: 0;
     }
+	
+/* 	.theme--light.v-input input, .theme--light.v-input textarea {
+	    color: rgba(0, 0, 255, 0.9);
+		background-color: #abdfff;
+	}
+	.theme--light.v-input--is-disabled input{
+		color: rgba(85, 85, 0, 0.9);
+		background-color: rgba(135, 135, 135, 0.0);
+	} */
+	
+	.some_edit{
+		color: rgba(0, 0, 255, 0.9);
+		background-color: #c1e8ff;
+	}
+	
 </style>

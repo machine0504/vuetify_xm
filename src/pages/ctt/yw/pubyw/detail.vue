@@ -10,7 +10,12 @@
 							<v-row class="pa-0 ma-0">
 								<template>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled label="业务编号" :value="ywbh"></bit-input></v-col>
-									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"><bit-input disabled label="业务状态" :value="status.str"></bit-input></v-col> -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="业务大类" value="预购商品房转移"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="业务小类" value="商品房买卖"></bit-input>
+									</v-col>
 								</template>
 							</v-row>
 						</v-card-text>
@@ -83,7 +88,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled label="成交金额" :value="bussinfo.cjjg" suffix="元"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
 									<bit-input disabled label="买受方首付款金额" :value="bussinfo.ht_dk_sfk" suffix="元"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
@@ -104,20 +109,20 @@
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="资金监管银行名称" :value="bussinfo.ht_zjjg_khyh"></bit-input>
-								</v-col>
+								</v-col> -->
 								<!-- 卖方填写的 end -->
 								<!-- 买方填写的 start -->
 								<template v-if="jiangdeng.length > 0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="付款方姓名" :value="bussinfo.fk_fkr"></bit-input></v-col>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="付款方姓名" :value="bussinfo.fk_fkr"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled label="付款方银行卡号" :value="bussinfo.fk_fkryhzh"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="付款方银行开户行" :value="bussinfo.fk_fkrkhh"></bit-input>
-									</v-col>
+									</v-col> -->
 									<!-- 贷款方式付款 -->
 									<template v-if="bussinfo.fkfs == '贷款方式付款'">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled label="贷款金额(总)" :value="bussinfo.ht_dk_dkje" suffix="元"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -125,7 +130,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled label="商业贷款金额" :value="bussinfo.ht_dk_dkje_sydk" suffix="元"></bit-input>
-										</v-col>
+										</v-col> -->
 									</template>
 								</template>
 								<!-- 买方填写的 end -->
@@ -151,7 +156,7 @@
             <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
-		<template v-if="yw_xh == 6110">
+		<template v-if="yw_xh == 12225">
 		    <div class="bit-title"><bit-title title="备案证明PDF"></bit-title></div>
 		    <iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
 		</template>
@@ -225,7 +230,7 @@ export default {
 				this.isShow ='-1';
 				this.pdfname='存量房合同PDF';
 			}
-			if (this.yw_xh == "6210") {
+			if (this.yw_xh == "12225") {
 				id='1005';
 				this.isShow ='-1';
 				this.pdfname='期房网签合同PDF';
