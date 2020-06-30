@@ -154,7 +154,7 @@
             },
             applyTemplateOnZh(){
                 let data = {
-                    "ywbh": this.zhbm,
+                    "ywbh": 999,
                     "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
                 }
                 queryContractDataByYwbh(data).then((res) => {
@@ -178,7 +178,11 @@
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr;
-					this.applyTemplateOnZh();
+					console.log("this.htnr",this.htnr)
+					//未保存过的合同预存数据，默认加载999的模板
+					if(!this.htnr.f2p2_1){
+						this.applyTemplateOnZh();
+					}
                 })
             } else {
                 this.$message.error('未获取到 ywbh的值')
