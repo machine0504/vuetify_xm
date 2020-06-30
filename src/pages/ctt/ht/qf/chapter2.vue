@@ -2,7 +2,27 @@
     <div>
         <h3>第一条 项目建设依据</h3>
         <!--   t1p1      -->
-        <p>
+        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.zdqlxz">
+
+            1、出卖人以
+            <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz" :items="['出让','划拨']"/>
+            方式取得坐落于
+            <ht-input v-model="ywInfo.ysxx.zd" xl/>
+            地块的建设用地使用权。该地块
+            <ht-radio-group v-model="ywInfo.ysxx.zhlx" :items="['国有土地使用证号','不动产权证书号']"/>
+            为
+            <ht-input xxl v-model="ywInfo.ysxx.zhao"/>
+            ，土地使用权面积为
+            <ht-input v-model="ywInfo.ysxx.zdmj"/>
+            平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
+            <ht-input v-model="ywInfo.ysxx.tdyt"/>
+            ，土地使用权起始日期为
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq"/>
+            ，土地使用权终止日期为
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq"/>
+            。
+        </p>
+        <p v-else>
 
             1、出卖人以
             <ht-radio-group-input v-model="htnr.t1p1_1" :items="['出让','划拨']"/>
@@ -21,9 +41,19 @@
             ，土地使用权终止日期为
             <ht-date-picker v-model="htnr.t1p1_8"/>
             。
-        </p>
+        </p>		
         <!--   t1p2      -->
-        <p>
+        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.xmmc">
+
+            2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
+            <ht-input v-model="ywInfo.ysxx.xmmc"/>
+            ，建设工程规划许可证号为
+            <ht-input v-model="ywInfo.ysxx.zh1"/>
+            ，建筑工程施工许可证号为
+            <ht-input v-model="ywInfo.ysxx.zh2"/>
+            。
+        </p>
+		<p v-else>
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
             <ht-input v-model="htnr.t1p2_1"/>
@@ -34,16 +64,22 @@
             。
         </p>
 
-
         <h3>第二条 预售依据</h3>
         <!--   t2p1      -->
-        <p>
+        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.fzjg">
             该商品房已由
-            <ht-input v-model="htnr.t2p1_1"/>
+            <ht-input v-model="ywInfo.ysxx.fzjg"/>
             批准预售，预售许可证号为
-            <ht-input v-model="htnr.t2p1_2"/>
+            <ht-input v-model="ywInfo.ysxx.ysxkzh"/>
             。
         </p>
+		<p v-else>
+		    该商品房已由
+		    <ht-input v-model="htnr.t2p1_1"/>
+		    批准预售，预售许可证号为
+		    <ht-input v-model="htnr.ysxkzh"/>
+		    。
+		</p>
 
 
         <h3>第三条 商品房基本情况</h3>

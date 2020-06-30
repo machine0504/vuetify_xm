@@ -24,12 +24,12 @@
         <p> 2．按照建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems" v-model="htnr.t6p3_1"></ht-select>
             （币种）
-            <ht-input v-model="htnr.t6p3_2" number sm/>
+            <ht-input class="some_edit" v-model="htnr.t6p3_2" number sm/>
             元，
             总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p3_3"></ht-select>
             （币种）
-            <ht-input v-model="htnr.t6p3_4" number sm/>
+            <ht-input class="some_edit" v-model="htnr.t6p3_4" number sm/>
             元（大写
             <ht-money-uppercase :value="htnr.t6p3_4"/>
             ）。
