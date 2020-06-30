@@ -132,8 +132,8 @@ export default {
     };
   },
   created() {
-    // console.log("query=====");
-    // console.log(this.$route.query);
+    console.log("query=====");
+    console.log(this.$route.query);
     this.lhName = decodeURIComponent(this.$route.query.lh);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
@@ -327,7 +327,7 @@ export default {
 }
 .chaoChu_col{
   display:inline-block;
-  width: 80px;
+  width: 100px;
   margin-right: 10px;
 }
 .topClass{
