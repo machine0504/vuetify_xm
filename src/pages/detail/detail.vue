@@ -206,7 +206,6 @@ export default {
 		}
 	},
 	async activated(){
-		console.log(this.ywbh+''!=this.$route.query.ywbh+'')
 		if(this.ywbh+''!=this.$route.query.ywbh+''){
 			this.ywbh = this.$route.query.ywbh;
 			this.init()
@@ -246,7 +245,7 @@ export default {
 		async shareFn(){
 			//先保存数据拿到业务编号 在跳转
 			await document.activeElement.blur();
-			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`)})
+			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`),ywbh:this.ywbh})
 		},
 		//提交审核
 		async submitFn(){
