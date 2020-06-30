@@ -71,7 +71,8 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<template v-if="lc.hdmc=='税务受理,登记受理,交易受理'">
+											<template v-if="index=='2'">
+												<!-- //"登记受理,交易受理,税务受理" -->
 												<v-btn small outlined color="primary" @click="wqHeTong">网签合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='缴费'">
