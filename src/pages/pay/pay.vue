@@ -104,7 +104,8 @@ export default {
         });
     },
     getPayList(){
-        this.ywbh = "2020063000006";
+        this.ywbh = this.$route.query.ywbh;
+        // this.ywbh = "2020063000006";
         this.$http.post("/sfzj/list", {"ywbh": this.ywbh}).then(res => {
             console.log("获取税费列表");
             console.log(res);
