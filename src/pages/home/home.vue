@@ -134,14 +134,14 @@ export default {
           name: "买期房",
           show: true,
           fn: () => {
-            this.$router.push("chart");
+            this.$router.push("list?ywxh=12223");
           }
         },
         {
           name: "买抵期房",
           show: true,
           fn: () => {
-            this.$router.push("list?ywxh=13123");
+            this.$router.push("list?ywxh=13122");
           }
         }
       ],

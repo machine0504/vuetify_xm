@@ -156,11 +156,11 @@
             <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
-		<template v-if="yw_xh == 12225 || yw_xh == 13128">
+		<template v-if="yw_xh == 12225 || yw_xh == 13125">
 		    <div class="bit-title"><bit-title title="备案证明PDF"></bit-title></div>
 		    <iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
 		</template>
-		<template v-if="yw_xh == 13128">
+		<template v-if="yw_xh == 13125">
 		    <div class="bit-title"><bit-title title="抵押合同PDF"></bit-title></div>
 		    <iframe class="pdf-iframe" :src="allUrl_dyht" id="pdfIframe" ref="pdfIframe"></iframe>
 		</template>
@@ -235,7 +235,7 @@ export default {
 				this.isShow ='-1';
 				this.pdfname='存量房合同PDF';
 			}
-			if (this.yw_xh == "12225" || this.yw_xh == "13128") {
+			if (this.yw_xh == "12225" || this.yw_xh == "13125") {
 				id='1005';
 				this.isShow ='-1';
 				this.pdfname='期房网签合同PDF';
