@@ -1,35 +1,6 @@
 <template>
   <v-container fluid class="pa-4">
     <v-row no-gutters>
-      <div @touchmove.prevent>
-        <v-overlay :value="overlay">
-          <v-card dense>
-            <v-img src="@/assets/overlayImg.jpg" class width="340">
-              <v-row no-gutters>
-                <v-col align-self="end">
-                  <v-btn style="float:right;" icon @click="overlay = false">
-                    <v-icon>mdi-close</v-icon>
-                  </v-btn>
-                </v-col>
-              </v-row>
-              <v-row no-gutters align="end">
-                <v-spacer></v-spacer>
-                <v-col
-                  cols="10"
-                  style="color:#ffffff;background-color: #18181850;border-radius:15px;"
-                  class="pa-7"
-                >一体化平台已与多家政府机构及银行部门达成合作协议，只为让您在卖房的过程更加省心，省力</v-col>
-                <v-spacer></v-spacer>
-              </v-row>
-              <v-row no-gutters style="position:absolute;right:0;bottom:0;">
-                <v-col>
-                  <v-btn outlined color="#ffffff" ripple center>点击卖房</v-btn>
-                </v-col>
-              </v-row>
-            </v-img>
-          </v-card>
-        </v-overlay>
-      </div>
       <v-col cols="12">
         <v-form>
           <v-row cols="12" class="pa-6 headerImg">
@@ -46,9 +17,7 @@
               :key="k"
               md="2"
             >
-              <v-card width="40" height="40" :color="cardColors[k]" style="margin-bottom:2px;">
-                <v-icon color="#ffffff" size="40" @click="item.fn">{{ iconNames[k] }}</v-icon>
-              </v-card>
+              <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
 
@@ -62,40 +31,7 @@
               >
                 <v-icon color="#ffffff" size="40">mdi-view-grid-plus</v-icon>
               </v-card>
-              <span style="font-size:14px">更多</span>
-            </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
-              <!-- <v-card
-                width="40"
-                height="40"
-                color="#9E9E9E"
-                style="margin-bottom:2px;"
-                @click="openDialog"
-              >
-                <v-icon color="#ffffff" size="40">mdi-view-grid-plus</v-icon>
-              </v-card>-->
-              <v-img src="../../assets/buysell.svg" width="40" height="40"></v-img>
-              <span style="font-size:14px">袁虹买卖期房</span>
-            </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
-              <v-img src="../../assets/buy.svg" width="40" height="40"></v-img>
-              <span style="font-size:14px">袁虹买期房</span>
-            </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
-              <v-img src="../../assets/sell.svg" width="40" height="40"></v-img>
-              <span style="font-size:14px">袁虹卖期房</span>
-            </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
-              <v-img src="../../assets/buysell1.svg" width="40" height="40"></v-img>
-              <span style="font-size:14px">龙伟买卖期房</span>
-            </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
-              <v-img src="../../assets/buy1.svg" width="40" height="40"></v-img>
-              <span style="font-size:14px">龙伟卖期房</span>
-            </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
-              <v-img src="../../assets/sell1.svg" width="40" height="40"></v-img>
-              <span style="font-size:14px">龙伟卖期房</span>
+              <span style="font-size:14px">更多选择</span>
             </v-col>
           </v-row>
           <!-- <v-row justify="center" v-if="expanArray.length>0">
@@ -132,7 +68,7 @@
         </v-form>
       </v-col>
     </v-row>
-    <!-- <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
+    <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
           <v-btn icon dark @click="closeDialog">
@@ -142,17 +78,8 @@
         </v-toolbar>
         <v-list three-line subheader>
           <v-row justify="start" class="wrap">
-            <v-col cols="3" xs="3">
-              <v-checkbox v-model="right1" class="mx-2" label="抵押权" @change="selectData1" dense></v-checkbox>
-            </v-col>
-            <v-col cols="3" xs="3">
-              <v-checkbox v-model="right2" class="mx-2" label="用益权" @change="selectData2" dense></v-checkbox>
-            </v-col>
-            <v-col cols="3" xs="3">
-              <v-checkbox v-model="right3" class="mx-2" label="限制权" @change="selectData3" dense></v-checkbox>
-            </v-col>
-            <v-col cols="3" xs="3">
-              <v-checkbox v-model="right4" class="mx-2" label="所有权" @change="selectData4" dense></v-checkbox>
+            <v-col cols="6" md="4" lg="" v-for="(item,index) in rolesArray" :key="index">
+              <v-checkbox v-model="item.show" class="mx-2" :label="item.lb" @change="selectData1" dense></v-checkbox>
             </v-col>
           </v-row>
           <v-row align="center">
@@ -161,7 +88,7 @@
 
           <v-list-item>
             <v-row>
-              <template v-if="!updateShow">
+              <template>
                 <template v-for="(item, k) in typeArray">
                   <v-chip
                     :key="k"
@@ -170,21 +97,6 @@
                     color="orange"
                     label
                     outlined
-                  >{{ item.name }}</v-chip>
-                </template>
-              </template>
-
-              <template v-if="updateShow">
-                <template v-for="(item, k) in typeArray">
-                  <v-chip
-                    :key="k"
-                    v-if="item.show"
-                    close
-                    style="margin:4px;"
-                    color="orange"
-                    label
-                    outlined
-                    @click:close="deleteIcon(k)"
                   >{{ item.name }}</v-chip>
                 </template>
               </template>
@@ -193,13 +105,13 @@
         </v-list>
         <v-divider></v-divider>
       </v-card>
-    </v-dialog>-->
+    </v-dialog>
   </v-container>
 </template>
 <script>
 import YeWu from "./yewu";
 import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
-import { companyRoles } from "./roles";
+import { companyRoles,houseBuildRoles,moneyRoles} from "./roles";
 export default {
   components: {
     YeWu
@@ -250,7 +162,7 @@ export default {
       expanArray: [],
       //删除的图标
       deleteArray: [],
-      overlay: false,
+      //普通用户角色
       typeArray: [
         {
           name: "买期房",
@@ -260,35 +172,22 @@ export default {
           }
         }
       ],
-      cardColors: [
-        "#ecb620",
-        "#20c3ec",
-        "#4520ec",
-        "#d42aeb",
-        "#eb2a9b",
-        "#f06e23",
-        "#36dd14",
-        "#26A69A"
-      ],
-      iconNames: [
-        "mdi-castle",
-        "mdi-bank",
-        "mdi-factory",
-        "mdi-office-building",
-        "mdi-office-building",
-        "mdi-store",
-        "mdi-warehouse",
-        "mdi-water-well",
-        "mdi-wardrobe-outline",
-        "mdi-floppy"
+      imgNames:[
+        require('../../assets/buysell.svg'),
+        require('../../assets/buy.svg'),
+        require('../../assets/sell.svg'),
+        require('../../assets/buysell1.svg'),
+        require('../../assets/buy1.svg'),
+        require('../../assets/sell1.svg'),
       ],
       initeTypeArray: [],
-      updateShow: false,
       dialog: false,
-      showOkBt: false
+      // 角色
+      rolesArray:[]
     };
   },
   async created() {
+    //注册直接模拟登录
     if (this.$route.params.account !== undefined) {
       await this.$http
         .post("/sys/login/login", {
@@ -306,101 +205,30 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
+        //添加用户角色
+        let userRoles={
+          lb:res.userinfo.grlb,
+          show:true
+        }
+        this.rolesArray.push(userRoles)
         //存到vuex
         this.$store.commit("userInfo/set", res);
         if (res.dwinfo !== undefined) {
+          //添加单位角色
+          let unitRoles={
+            lb:res.dwinfo.dwlb,
+            show:true
+          }
+          this.rolesArray.push(unitRoles)
           //角色 开发企业
           if (res.dwinfo.dwlb === "开发企业") {
-            let addroles = [
-              {
-                name: "卖期房",
-                show: true,
-                fn: () => {
-                  this.$router.push("list?ywxh=12223");
-                }
-              },
-              {
-                name: "幢新建",
-                show: true,
-                fn: () => {
-                  this.$router.push("ctt/zh/zhList");
-                }
-              },
-              {
-                name: "户新建",
-                show: true,
-                fn: () => {
-                  this.$router.push("ctt/hu/list");
-                }
-              },
-              {
-                name: "工作列表",
-                show: true,
-                fn: () => {
-                  this.$router.push("list");
-                }
-              }
-            ];
-            this.typeArray = this.typeArray.concat(addroles);
+            this.typeArray = this.typeArray.concat(companyRoles());
             this.inite();
           } else if (res.dwinfo.dwlb === "银行") {
-            let addroles = [
-              {
-                name: "现房抵押",
-                show: true,
-                fn: () => {
-                  this.$router.push("houses/?ywxh=2031");
-                }
-              },
-              {
-                name: "工作列表",
-                show: true,
-                fn: () => {
-                  this.$router.push("list");
-                }
-              }
-            ];
-            this.typeArray = this.typeArray.concat(addroles);
+            this.typeArray = this.typeArray.concat(moneyRoles());
             this.inite();
           } else if (res.dwinfo.dwlb === "住建/房管") {
-            let addroles = [
-              {
-                name: "买卖抵期房",
-                show: false,
-                fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6360");
-                }
-              },
-              {
-                name: "买卖现房",
-                show: false,
-                fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6210");
-                }
-              },
-              {
-                name: "买卖期房",
-                show: true,
-                fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=12225");
-                }
-              },
-              {
-                name: "转移存量房",
-                show: false,
-                fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6110");
-                }
-              },
-              {
-                name: "工作列表",
-                show: true,
-                fn: () => {
-                  this.$router.push("list");
-                }
-              }
-            ];
-            this.typeArray = this.typeArray.concat(addroles);
+            this.typeArray = this.typeArray.concat(houseBuildRoles());
             this.inite();
           }
         } else {
@@ -631,36 +459,6 @@ export default {
     openDialog() {
       this.dialog = true;
     },
-    updateOk() {
-      this.updateShow = false;
-      this.showOkBt = false;
-    },
-    //删除图标
-    // deleteIcon(k){
-    //   this.deleteArray.push(this.typeArray[k])
-    //   this.typeArray=this.typeArray.filter(item=>{
-    //     if(this.typeArray[k].name!==item.name){
-    //       return true
-    //     }
-    //   })
-    //   this.inite()
-    // },
-    //添加图标
-    // addIcon(k){
-    //   this.typeArray.push(this.deleteArray[k])
-    //   this.deleteArray=this.deleteArray.filter(item=>{
-    //     if(this.deleteArray[k].name!==item.name){
-    //       return true
-    //     }
-    //   })
-    //   this.inite()
-    // },
-    goCTT() {
-      this.$router.push("ctt");
-    },
-    goFn(path, data) {
-      this.$bit.router.push(path, data);
-    }
   }
 };
 </script>
@@ -670,9 +468,6 @@ export default {
   background-repeat: no-repeat; /*   背景略平铺1_1 */
   background-size: 100% 100%; /*   背景略平铺1_2 */
   -moz-background-size: 100% 100%; /*   背景略平铺1_3 */
-}
-.aaaa {
-  color: #36dd14;
 }
 .icon-text {
   overflow: hidden; /*自动隐藏文字*/

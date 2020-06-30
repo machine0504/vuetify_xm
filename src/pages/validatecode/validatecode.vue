@@ -246,7 +246,7 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(){
 			await this.$loading.show();
-			await this.$api.getZjList({ywbh:'2020062700011'}).then(async res => {
+			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 				this.zjlbData = res.buyer;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
@@ -290,3 +290,4 @@ export default {
 		color: #999;
 	}
 </style>
+
