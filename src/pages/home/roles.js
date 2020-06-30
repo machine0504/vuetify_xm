@@ -1,128 +1,216 @@
+import router from '../../router/router.js'
 //开发企业
-const companyRoles=()=>{
-    let companyArray=[
-        {
-            name:'预售许可新建',
-            show:true
-        },
-        {
-            name:'预售许可注销',
-            show:true
-        },
-        {
-            name:'现售许可新建',
-            show:true
-        },
-        {
-            name:'现售许可注销',
-            show:true
-        },
-        {
-            name:'首次登记',
-            show:true
-        },
-        {
-            name:'注销登记',
-            show:true
-        },
-        //
-        {
-            name:'卖期房',
-            show:true
-        },
-        {
-            name:'撤期房',
-            show:true
-        },
-        {
-            name:'卖现房',
-            show:true
-        },
-        {
-            name:'撤现房',
-            show:true
-        },
-        //
-        {
-            name:'更名',
-            show:true
-        },
-        //
-        {
-            name:'在建工程抵押',
-            show:true
-        },
-        {
-            name:'在建工程抵押注销',
-            show:true
-        },
-        {
-            name:'现房抵押',
-            show:true
-        },
-        {
-            name:'现房抵押注销',
-            show:true
-        },
-        //
-        {
-            name:'期房出租',
-            show:true
-        },
-        {
-            name:'期房撤租',
-            show:true
-        },
-        {
-            name:'现房出租',
-            show:true
-        },
-        {
-            name:'现房撤租',
-            show:true
-        },
-        //
-        {
-            name:'卖抵期房',
-            show:true
-        },
-        {
-            name:'撤卖抵期房',
-            show:true
-        },
-        {
-            name:'卖抵现房',
-            show:true
-        },
-        {
-            name:'撤卖抵现房',
-            show:true
-        }
-    ]
-    return companyArray
+const companyRoles = () => {
+  let companyArray = [
+    // {
+    //     name:'预售许可新建',
+    //     show:true
+    // },
+    // {
+    //     name:'预售许可注销',
+    //     show:true
+    // },
+    // {
+    //     name:'现售许可新建',
+    //     show:true
+    // },
+    // {
+    //     name:'现售许可注销',
+    //     show:true
+    // },
+    // {
+    //     name:'首次登记',
+    //     show:true
+    // },
+    // {
+    //     name:'注销登记',
+    //     show:true
+    // },
+    // //
+    // {
+    //     name:'卖期房',
+    //     show:true
+    // },
+    // {
+    //     name:'撤期房',
+    //     show:true
+    // },
+    // {
+    //     name:'卖现房',
+    //     show:true
+    // },
+    // {
+    //     name:'撤现房',
+    //     show:true
+    // },
+    // //
+    // {
+    //     name:'更名',
+    //     show:true
+    // },
+    // //
+    // {
+    //     name:'在建工程抵押',
+    //     show:true
+    // },
+    // {
+    //     name:'在建工程抵押注销',
+    //     show:true
+    // },
+    // {
+    //     name:'现房抵押',
+    //     show:true
+    // },
+    // {
+    //     name:'现房抵押注销',
+    //     show:true
+    // },
+    // //
+    // {
+    //     name:'期房出租',
+    //     show:true
+    // },
+    // {
+    //     name:'期房撤租',
+    //     show:true
+    // },
+    // {
+    //     name:'现房出租',
+    //     show:true
+    // },
+    // {
+    //     name:'现房撤租',
+    //     show:true
+    // },
+    // //
+    // {
+    //     name:'卖抵期房',
+    //     show:true
+    // },
+    // {
+    //     name:'撤卖抵期房',
+    //     show:true
+    // },
+    // {
+    //     name:'卖抵现房',
+    //     show:true
+    // },
+    // {
+    //     name:'撤卖抵现房',
+    //     show:true
+    // }
+    {
+      name: "卖期房",
+      show: true,
+      fn: () => {
+        router.push("list?ywxh=12223");
+      }
+    },
+    {
+      name: "卖抵期房",
+      show: true,
+      fn: () => {
+        router.push("list?ywxh=13123");
+      }
+    },
+    // {
+    //   name: "幢新建",
+    //   show: true,
+    //   fn: () => {
+    //     router.push("ctt/zh/zhList");
+    //   }
+    // },
+    // {
+    //   name: "户新建",
+    //   show: true,
+    //   fn: () => {
+    //     router.push("ctt/hu/list");
+    //   }
+    // },
+    {
+      name: "工作列表",
+      show: true,
+      fn: () => {
+        router.push("list");
+      }
+    },
+  ]
+  return companyArray
 }
 //住建/房管
-const houseBuildRoles=()=>{
-    let houseBuildArrays=[
-        {
-            name:'测绘成果备案新建',
-            show:true
-        },
-        {
-            name:'测绘成果备案注销',
-            show:true
-        },
-        {
-            name:'预售许可新建',
-            show:true
-        },
-        {
-            name:'预售许可注销',
-            show:true
-        },
-    ]
-    return houseBuildArrays
+const houseBuildRoles = () => {
+  let houseBuildArrays = [
+    {
+      name: "买卖抵期房",
+      show: true,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=13128");
+      }
+    },
+    {
+      name: "买卖现房",
+      show: false,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=6210");
+      }
+    },
+    {
+      name: "买卖期房",
+      show: true,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=12225");
+      }
+    },
+    {
+      name: "转移存量房",
+      show: false,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=6110");
+      }
+    },
+    {
+      name: "工作列表",
+      show: true,
+      fn: () => {
+        router.push("list");
+      }
+    }
+  ]
+  return houseBuildArrays
 }
-export{
-    companyRoles,houseBuildRoles
+//银行 
+const moneyRoles = () => {
+  let moneyArrays = [
+    {
+      name: "现房抵押",
+      show: true,
+      fn: () => {
+        router.push("houses/?ywxh=2031");
+      }
+    },
+    {
+      name: "工作列表",
+      show: true,
+      fn: () => {
+        router.push("list");
+      }
+    }
+  ]
+  return moneyArrays
+}
+//资规局
+const resouceRoles=()=>{
+  let resouceArrays=[
+    {
+      name:'预审',
+      show:true,
+      fn:()=>{
+        router.push("examine")
+      }
+    }
+  ]
+  return resouceArrays
+}
+export {
+  companyRoles, houseBuildRoles, moneyRoles,resouceRoles
 }

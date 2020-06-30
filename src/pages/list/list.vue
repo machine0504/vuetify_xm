@@ -12,7 +12,7 @@
 			<!-- 结果 -->
 			<div class="result-div mt-4 mt-md-8 mt-lg-10">
 				<v-data-table class="bit-table" :headers="headers"  :items="listData"  item-key="listitem" :search="keyword"  
-				:page="+pageSize" 
+				:page="+currPageNo" 
 				:items-per-page="+pageSize" 
 				mobile-breakpoint="960" 
 				hide-default-footer 
@@ -25,7 +25,7 @@
 						</template>
 						<!-- 单位历史 -->
 						<template v-if="listType=='DW'">
-							<v-btn class="ml-1" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<v-btn class="ml-1" v-if="+grInfo.grxh==+item.cjrxh&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn>
 							<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 							<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
@@ -53,7 +53,8 @@
 					</template>
 					<!-- 未获取到或匹配到数据 end -->
 				</v-data-table>
-				<v-pagination v-if="+pageTotal>1" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"  v-model="currPageNo" :length="+pageTotal"></v-pagination>
+				<v-pagination v-if="+pageTotal>1&&listType!='KFQY'" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"  v-model="currPageNo" :length="+pageTotal"></v-pagination>
+				<v-pagination v-if="listType=='KFQY'" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"   v-model="currPageNo" :length="Math.ceil(+listData.length/+pageSize)"></v-pagination>
 			</div>
 		</template>
 
@@ -84,9 +85,9 @@ export default {
 		if(this.$route.query.ywxh){
 			this.ywxh = this.$route.query.ywxh;
 		}
-		let getDw = this.$bit.session.getItem('_dwinfo');
+		let getDw = this.$bit.storage.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
-		if(this.ywxh == 12223){
+		if(this.ywxh == 12223||this.ywxh == 13123){
 			this.listType = 'KFQY'
 		}else if(this.dwInfo){
 			this.listType = 'DW'
@@ -98,10 +99,7 @@ export default {
 	},
 	watch:{
 		currPageNo(nV,oV){
-			this.$loading.show();
-			if(this.listType=='KFQY'){
-				this.getZhDataFn();
-			}else if(this.listType=='DW'){
+			if(this.listType=='DW'){
 				this.getGridData();
 			}else if(this.listType=='GR'){
 				this.getMyHistory()
@@ -145,6 +143,7 @@ export default {
 		},
 		//获取幢列表
 		async getZhDataFn(){
+			this.$loading.show();
 			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
 				if(res.zh1){
 					this.listData = res.zh1;
@@ -159,10 +158,11 @@ export default {
 		},
 		//楼盘表
 		goLPBFn(item){
-			this.$bit.router.push('/louPanBiao',{zxh:encodeURIComponent(item.zxh),ywxh:this.ywxh})
+			this.$bit.router.push('/louPanBiao',{lh:encodeURIComponent(item.lh),zxh:item.zxh,ywxh:this.ywxh})
 		},
 		//获取历史记录（单位）
 		async getGridData(){
+			this.$loading.show();
 			await this.$api.getGridData({dwqch:this.dwInfo.dwqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
 				this.listData = res.rows;
 				this.pageSize = +res.pageSize;
@@ -175,6 +175,7 @@ export default {
 		},
 		//获取历史记录（个人）
 		async getMyHistory(){
+			this.$loading.show();
 			await this.$api.getMyHistory({pageSize:this.pageSize,currPageNo:this.currPageNo,query:{}}).then(async res=>{
 				
 			}).catch(err=>{this.isLoad = false;})

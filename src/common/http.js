@@ -8,7 +8,7 @@ import baseconf from '@/common/baseurl.js';
 
 const service = axios.create({
 	baseURL: baseconf.baseUrl,
-	timeout: 6000000,//超时15s
+	timeout: 30000,//超时15s
 });
 //请求之前
 service.interceptors.request.use(async config => {
@@ -38,9 +38,9 @@ service.interceptors.response.use(async response => {
 			await Vue.prototype.$loading.hide();
 		}
 		if(res.data){
-		    return res.data
+		    return Promise.resolve(res.data);
         }else{
-            return res
+             return Promise.resolve(res);
         }
 	}else if(res.type==='nologin'||res.type==='expire'){
 		//console.log(2)
@@ -62,15 +62,16 @@ service.interceptors.response.use(async response => {
 
 	}
 },async error => {
-	//console.log(4,error.response)
 	await Vue.prototype.$loading.hide();
-	if(error.response&&+error.response.status==403){
+	if(error.response&&+error.response.status==401){
 		await Vue.prototype.$message.error('未登录或登录已过期!');
 		let timer = setTimeout(()=>{
 			clearTimeout(timer)
 			session.clear();
 			storage.clear();
-		},3000)
+			console.log(Router)
+			Router.replace('/login')
+		},1000)
 	}else if(error.response){
 		//console.log(5)
 		if(error.response.data.msg){
