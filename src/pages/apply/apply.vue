@@ -199,7 +199,7 @@ export default {
 		if(applyCanNext&&+applyCanNext==1){
 			this.applyCanNext = applyCanNext;
 			await this.getZjlbFn();
-			console.log(222)
+			console.log(this.ywbh)
 		}
 	},
 	async beforeRouteLeave(to,from,next){
