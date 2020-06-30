@@ -71,6 +71,9 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
+											<template v-if="lc.hdmc=='税务受理,登记受理,交易受理'">
+												<v-btn small outlined color="primary" @click="wqHeTong">网签合同</v-btn>
+											</template>
 											<template v-if="lc.hdmc=='缴费'">
 												<v-btn small outlined color="primary" @click="goToPay">去支付</v-btn>
 											</template>
@@ -91,13 +94,33 @@
 				</div>
 			</div>
 		</template>
+
+		<v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
+		<v-card>
+			<v-toolbar dark color="primary">
+				<v-btn icon dark @click="closeDialog">
+					<v-icon large>mdi-close</v-icon>
+				</v-btn>
+				<v-spacer></v-spacer>
+			</v-toolbar>
+			<v-list three-line subheader>
+				<v-row justify="start" class="wrap">
+					<iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
+				</v-row>
+			</v-list>
+			<v-divider></v-divider>
+		</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
+import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
 		return {
+			allUrlBazm:null,
+			dialog: false,
 			isLoad:true,
 			paramData:null,
 			ywbh:'',
@@ -114,7 +137,22 @@ export default {
 		}
 		await this.$loading.hide();
 	},
+	created() {
+
+	},
 	methods: {
+		closeDialog() {
+			this.dialog = false;
+		},
+		wqHeTong(){
+			let idBazm = "1006";
+			let ywbh = "0000";
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${idBazm}&ywbh=${ywbh}`
+			console.log("pdfUrlBazm",pdfUrlBazm)
+			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+			this.dialog = true;
+		},
 		//去支付
 		goToPay(){
 			this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
@@ -123,6 +161,8 @@ export default {
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
 				this.processData = res.ywlc;
+				console.log("processData");
+				console.log(this.processData);
 				this.ywbh = res.jbxx.ywbh;
 				this.ywmc = res.jbxx.llywmc;
 				this.isLoad = false;
@@ -156,4 +196,11 @@ export default {
 	.zw{
 		min-height: 30px;
 	}
+    .pdf-iframe{
+        width: 100%;
+        height: calc(100vh - 60px);
+        padding: 0;
+        margin: 0;
+        background-color: black;
+    }   
 </style>

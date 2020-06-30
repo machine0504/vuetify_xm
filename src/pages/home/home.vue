@@ -109,7 +109,7 @@
 <script>
 import YeWu from "./yewu";
 import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
-import { companyRoles, houseBuildRoles, moneyRoles } from "./roles";
+import { companyRoles, houseBuildRoles, moneyRoles ,resouceRoles} from "./roles";
 export default {
   components: {
     YeWu
@@ -134,7 +134,7 @@ export default {
           name: "买期房",
           show: true,
           fn: () => {
-            this.$router.push("list?ywxh=12223");
+            this.$router.push("chart");
           }
         },
         {
@@ -207,6 +207,9 @@ export default {
           } else if (res.dwinfo.dwlb === "住建/房管") {
             this.typeArray = this.typeArray.concat(houseBuildRoles());
             this.inite();
+          }else if(res.dwinfo.dwlb==="资规局"){
+            this.typeArray=this.typeArray.concat(resouceRoles())
+            this.inite()
           }
         } else {
           this.inite();
@@ -274,7 +277,6 @@ export default {
       }else{
         switch(index){
           case 1:
-            console.log(this.filterData)
             this.typeArray=this.typeArray.concat(this.filterData)
             this.inite()
             break;

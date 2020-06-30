@@ -11,7 +11,7 @@ import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import baseconf from '@/common/baseurl.js';
-
+import wfq from './chart_wfq.js';
 Vue.use(Router)
 // const routerList=[];
 // function importAll(r){
@@ -34,6 +34,7 @@ let router = new Router({
   ...regisRouter,
   ...userRouter,
   ...RouterHzj,
+  ...wfq
   ]
 });
 
