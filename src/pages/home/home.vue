@@ -90,7 +90,7 @@
               <span style="font-size:14px">龙伟买卖期房</span>
             </v-col>
             <v-col cols="3" align="center" justify="center" md="2">
-              <v-img src="../../assets/sell1.svg" width="40" height="40"></v-img>
+              <v-img src="../../assets/buy1.svg" width="40" height="40"></v-img>
               <span style="font-size:14px">龙伟卖期房</span>
             </v-col>
             <v-col cols="3" align="center" justify="center" md="2">
