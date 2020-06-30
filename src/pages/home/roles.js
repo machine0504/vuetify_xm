@@ -110,7 +110,7 @@ const companyRoles = () => {
       name: "卖抵期房",
       show: true,
       fn: () => {
-        router.push("list?ywxh=13123");
+        router.push("list?ywxh=13122");
       }
     },
     // {
@@ -174,6 +174,13 @@ const houseBuildRoles = () => {
       fn: () => {
         router.push("list");
       }
+    },
+    {
+      name:"效率统计",
+      show:true,
+      fn:()=>{
+        router.push('chart')
+      }
     }
   ]
   return houseBuildArrays
@@ -206,6 +213,13 @@ const resouceRoles=()=>{
       show:true,
       fn:()=>{
         router.push("examine")
+      }
+    },
+    {
+      name:"效率统计",
+      show:true,
+      fn:()=>{
+        router.push('chart')
       }
     }
   ]
