@@ -142,9 +142,9 @@ const houseBuildRoles = () => {
   let houseBuildArrays = [
     {
       name: "买卖抵期房",
-      show: false,
+      show: true,
       fn: () => {
-        router.push("ctt/yw/pubyw?ywxh=6360");
+        router.push("ctt/yw/pubyw?ywxh=13128");
       }
     },
     {
