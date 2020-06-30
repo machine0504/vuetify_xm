@@ -128,11 +128,10 @@
 					<bit-title title="合同">
 						<template slot="btn">
 							<v-btn depressed text color="primary" @click="goNextFn">
-								<span style="line-height: 20px;">填写合同></span>
+								<span style="line-height: 20px;">预览合同></span>
 							</v-btn>
 						</template>
 					</bit-title>
-					<bit-tip tip="温馨提示:请点击填写合同,并如实填写相关信息!"></bit-tip>
 				</div>
 			</div>
 			<!-- 上传资料 拉取-->
@@ -205,18 +204,9 @@ export default {
 			await this.init();
 		}
 	},
-	
 
 	async activated(){
 		 this.validatecodeCanNext = await this.$bit.session.getItem('validatecodeCanNext');
-	},
-	async beforeRouteLeave(to,from,next){
-		if(to.path=='/ctt/ht/qf'){
-			await this.$bit.session.setItem('validatecodeCanNext','1');
-		}else{
-			await this.$bit.session.removeItem('validatecodeCanNext');
-		}
-		next();
 	},
 	methods:{
 		//初始化
@@ -254,7 +244,7 @@ export default {
 		},
 		//维护合同
 		goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
 		//保存
 		async saveFn(){

@@ -141,7 +141,7 @@ export default {
           name: "买抵期房",
           show: true,
           fn: () => {
-            this.$router.push("list?ywxh=13123");
+            this.$router.push("list?ywxh=13122");
           }
         }
       ],
