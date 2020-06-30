@@ -74,7 +74,7 @@
       </v-card-title>
       <v-card-text>
         <v-expansion-panels popout>
-          <v-expansion-panel v-for="(item,i) in memberData" :key="i">
+          <v-expansion-panel v-for="(item,i) in memberData" :key="i" @click="sureMember(i,item.grxh)">
             <v-expansion-panel-header>{{item.grqch}}</v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
@@ -121,8 +121,8 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="red" disabled>移除成员</v-btn>
-        <v-btn color="red" dark @click="unbind">解除绑定</v-btn>
+        <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled">移除成员</v-btn>
+        <v-btn color="blue darken-1" dark @click="unbind">解除绑定</v-btn>
       </v-card-actions>
     </v-card>
   </v-container>
@@ -138,12 +138,16 @@ export default {
       dwxh: "",
       fzjg: "",
       //邀请成员
-      memberData: []
+      memberData: [],
+      //个人序号
+      grxh:"",
+      disabled:true
     };
   },
   async created() {
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
+        console.log(res)
         this.dwqch = res.dwinfo.dwqch;
         this.zjhm = res.dwinfo.zjhm;
         this.dwlb = res.dwinfo.dwlb;
@@ -180,6 +184,21 @@ export default {
           }
         }
       ]);
+    },
+    //选中成员
+    sureMember(i,grxh){
+      console.log(i)
+      this.disabled=false
+      this.grxh=grxh
+    },
+    //移除成员
+    detach(){
+      this.$http.post('/organization/management/removeUser',{
+        grxh:this.grxh
+      }).then(res=>{
+        console.log(res)
+        this.disabled=true
+      })
     }
   }
 };

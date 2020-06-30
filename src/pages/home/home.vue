@@ -299,6 +299,13 @@ export default {
                 fn: () => {
                   this.$router.push("ctt/hu/list");
                 }
+              },
+              {
+                name:"工作列表",
+                show:true,
+                fn:()=>{
+                  this.$router.push('list')
+                }
               }
             ];
             this.typeArray = this.typeArray.concat(addroles);
@@ -310,6 +317,13 @@ export default {
                 show: true,
                 fn: () => {
                   this.$router.push("houses/?ywxh=2031");
+                }
+              },
+                            {
+                name:"工作列表",
+                show:true,
+                fn:()=>{
+                  this.$router.push('list')
                 }
               }
             ];
@@ -335,7 +349,7 @@ export default {
                 name: "买卖期房",
                 show: true,
                 fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6756");
+                  this.$router.push("ctt/yw/pubyw?ywxh=12225");
                 }
               },
               {
@@ -343,6 +357,13 @@ export default {
                 show: false,
                 fn: () => {
                   this.$router.push("ctt/yw/pubyw?ywxh=6110");
+                }
+              },
+                            {
+                name:"工作列表",
+                show:true,
+                fn:()=>{
+                  this.$router.push('list')
                 }
               }
             ];
