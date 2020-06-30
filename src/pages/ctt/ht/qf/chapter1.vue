@@ -72,7 +72,7 @@
                 <ht-input v-model="srf.srfyzbm" disabled />
             </p>
             <p>共有方式为
-            <ht-radio-group v-model="srf.srfgyfs" :items=" ['按份共有', '共同共有']" disabled />
+            <ht-radio-group v-model="srf.srfgyfs" :items=" ['单独所有', '按份共有', '共同共有']" disabled />
             ，按份共有份额为
             <ht-input v-model="srf.srfqlfe" disabled /></p>
             <span v-for="(srfdlr,dlrIndex) in srf.srfdlr" :key="'dlr'+dlrIndex" >

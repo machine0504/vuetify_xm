@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <Code :url="url"></Code>
+    <Code :url="url" :dwqch="dwqch" :shm="shm" :grqch="grqch"></Code>
   </v-container>
 </template>
 <script>
@@ -13,7 +13,9 @@ export default {
       url:'',
       dwid:0,
       userid:0,
-      dwqch:''
+      dwqch:'',
+      shm:"",
+      grqch:"",
     };
   },
   components: {
@@ -23,6 +25,8 @@ export default {
     //console.log(`${window.location.href.replace(window.location.hash,'')}#/user/joinunit`)
     await this.$http.get("/v1/user/getSession").then(res=>{
         console.log(res)
+        this.shm=res.userinfo.shm
+        this.grqch=res.userinfo.grqch
         this.dwid=res.dwid
         this.userid=res.userid
         this.dwqch=res.dwinfo.dwqch

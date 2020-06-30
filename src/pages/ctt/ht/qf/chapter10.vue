@@ -17,12 +17,12 @@
         <p>（三）双方对其他配套设施约定如下：</p>
         <!--   t22p7     -->
         <p>1．规划的车位、车库：
-            <ht-input v-model="htnr.t22p7_1"/>
+            <ht-text-area v-model="htnr.t22p7_1"/>
             ；
         </p>
         <!--   t22p8     -->
         <p>2．会所：
-            <ht-input v-model="htnr.t22p8_1"/>
+            <ht-text-area v-model="htnr.t22p8_1"/>
             ；
         </p>
         <!--   t22p9     -->
@@ -187,7 +187,7 @@
         <p>双方就装饰装修主要材料和设备的品牌、产地、规格、数量等内容约定如下： </p>
         <!--   f6p3     -->
         <p>1．外墙：
-            <ht-radio-group-input v-model="htnr.f6p3_1" :items="['瓷砖','涂料','玻璃幕墙']"/>
+            <ht-radio-group-input xxxl v-model="htnr.f6p3_1" :items="['瓷砖','涂料','玻璃幕墙']"/>
             ；
         </p>
         <!--   f6p4     -->
@@ -254,7 +254,7 @@
         </p>
         <!--   f6p19     -->
         <p>（4）厨具：
-            <ht-input xxl v-model="htnr.f6p19_1"/>
+            <ht-input xxxl v-model="htnr.f6p19_1"/>
             。
         </p>
         <!--   f6p20     -->
@@ -288,7 +288,7 @@
         </p>
         <!--   f6p26     -->
         <p>（4）卫生器具：
-            <ht-input xxl v-model="htnr.f6p26_1"/>
+            <ht-input xxxl v-model="htnr.f6p26_1"/>
             。
         </p>
         <!--   f6p27     -->
@@ -369,7 +369,7 @@
         <p>保修期限为：
             <ht-input sm v-model="htnr.f7p10_1"/>
             （不得低于2个采暖期、供冷期）；
-            <ht-input v-model="htnr.f7p10_2"/>
+            <ht-text-area v-model="htnr.f7p10_2"/>
             。
         </p>
         <!--   f7p11     -->
@@ -390,17 +390,17 @@
         </p>
         <!--   f7p17     -->
         <p>6．
-            <ht-input xxl v-model="htnr.f7p17_1"/>
+            <ht-text-area xxl v-model="htnr.f7p17_1"/>
         </p>
 
         <!--   f7p18     -->
         <p>7．
-            <ht-input xxl v-model="htnr.f7p18_1"/>
+            <ht-text-area xxl v-model="htnr.f7p18_1"/>
         </p>
 
         <!--   f7p19     -->
         <p>8．
-            <ht-input xxl v-model="htnr.f7p19_1"/>
+            <ht-text-area xxl v-model="htnr.f7p19_1"/>
         </p>
         <!--   f7p20     -->
         <p>（二）其他约定。</p>
