@@ -49,7 +49,10 @@ export default [
 	},{
 		path: '/detail',
 		name: 'detail',
-		component: () => import('@/pages/detail/detail')
+		component: () => import('@/pages/detail/detail'),
+		meta: {
+		    keepAlive: true
+		}
 	},{
 		path: '/process',
 		name: 'process',

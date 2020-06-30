@@ -132,7 +132,7 @@
 							</v-btn>
 						</template>
 					</bit-title>
-					<bit-tip tip="温馨提示:请点击填写合同,并如实填写相关信息!"></bit-tip>
+					<bit-tip tip="温馨提示:请确认合同信息如实有效!"></bit-tip>
 				</div>
 			</div>
 			<!-- 上传资料 拉取-->
@@ -150,18 +150,18 @@
 				<template v-if="zjlbLoadSt=='success'">
 					<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
 						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-						<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
+						<up-load :display="false" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 					</div>
 				</template>	
 			</div>
 			
 			<!-- 按钮 -->
-			<div class="apply-div">
+			<div class="apply-div" v-if="applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col cols="12" sm="8" md="4" lg="2">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="saveFn">提交有关管理部门审核</v-btn>
+							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交有关管理部门审核</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -185,10 +185,8 @@ export default {
 			confirmContract:null,
 			zjlbLoadSt:'',
 			ywbh:'',
+			ywxh:'',
 			applyData:{},
-			pageData:{
-				jd_gr:[]
-			},
 			zjlbData:[]
 	    }
 	},
@@ -225,6 +223,7 @@ export default {
 		async getBusinessDataFn(){
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
 				this.ywbh=res.ywbh;
+				this.ywxh=res.ywxh;
 				this.applyData = res;
 				this.isLoad = false;
 				await this.$loading.hide();
@@ -233,7 +232,7 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(){
 			await this.$loading.show();
-			await this.$api.getZjList({ywbh:'2020062700011'}).then(async res => {
+			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 				this.zjlbData = res.buyer;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
@@ -244,21 +243,19 @@ export default {
 			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
 		//保存
-		async saveFn(){
+		async submitFn(){
 			await document.activeElement.blur();
 			if(+this.confirmContract==1){
 				if(this.$refs.form.validate()){
-					this.applyData.jd_gr = this.pageData.jd_gr;
-					console.log('提交的数据:',this.applyData)
-					await this.$api.saveData(this.applyData).then(async res => {
+					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 						this.$message.success('提交成功!');
-						this.$bit.router.replace('/index');
+						this.$bit.router.replace('/detail',{ywbh:this.ywbh});
 					}).catch(err=>{});
 				}else{
 					await this.$bit.scrollToErr();
 				}
 			}else{
-				await this.$message.warning('请先如实填写合同相关信息!');
+				await this.$message.warning('请先确认合同信息如实有效!');
 			}
 			
 		}
