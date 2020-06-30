@@ -155,12 +155,25 @@ export default {
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
+        if(res.dwinfo!==undefined){
         this.dwqch = res.dwinfo.dwqch;
         this.zjhm = res.dwinfo.zjhm;
         this.dwlb = res.dwinfo.dwlb;
         this.sshy = res.dwinfo.sshy;
         this.dwxh = res.dwinfo.dwxh;
         this.fzjg = res.dwinfo.fzjg;
+        }else{
+          this.$confirm('暂未注册/绑定单位!',[
+            {text:'前往注册',
+            onPress:()=>{
+              this.$router.replace('/unitregister')
+            }},
+            {text:'暂不需要',
+            onPress:()=>{
+              this.$router.replace('/user')
+            }}
+          ])
+        }
         if(res.userinfo.shm==='单位管理员'){
           this.memberShow=true
         }else{
