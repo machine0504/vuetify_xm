@@ -5,7 +5,7 @@
         <v-container>
           <v-card>
             <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-              {{ZXH}}幢
+              <!-- {{ZXH}}幢 -->{{lhName}}
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -92,7 +92,7 @@ export default {
         'orange',
       ],
       carouselModel: 0,
-
+      lhName:'',
       animateIn:'',
       animateOut:'',
       visible:true,
@@ -134,6 +134,7 @@ export default {
   created() {
     // console.log("query=====");
     // console.log(this.$route.query);
+    this.lhName = decodeURIComponent(this.$route.query.lh);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
     // this.ZXH = 78166;
