@@ -266,8 +266,8 @@ export default {
       if (!show) {
         switch (index) {
           case 1:
-            this.filterData=this.typeArray.splice(index)
-            this.typeArray = this.typeArray.splice(0,1);
+            this.filterData=this.typeArray.splice(index+1)
+            this.typeArray = this.typeArray.splice(0,2);
             this.inite();
             break;
         }
