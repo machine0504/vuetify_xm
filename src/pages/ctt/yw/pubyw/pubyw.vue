@@ -8,9 +8,9 @@
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
-						<v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
+						<!-- <v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 							回退
-						</v-btn>
+						</v-btn> -->
 						<v-btn v-if="item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
 							提交
 						</v-btn>
@@ -31,7 +31,7 @@
 			</v-btn>
 
 			<v-btn @click="resetFresh_1()">
-				<span>已完成</span>
+				<span>已审核</span>
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
