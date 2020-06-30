@@ -78,8 +78,8 @@
 				</div>
 			</div>
 			
-			<!-- 已登权利 -->
-			<div class="apply-div" v-if="applyData.yd_ql">
+			<!-- 已登权利 所有权-->
+			<div class="apply-div" v-if="applyData.yd_ql.syq">
 				<div class="bit-title"><bit-title title="已登权利(所有权)"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
@@ -90,6 +90,153 @@
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-date disabled label="结束日期" :value="applyData.yd_ql.syq.qljsrq"></bit-date>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 已登权利 抵押权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="已登权利(抵押权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期" value=""></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期" value=""></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="债权数额" value=""></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 已登权利 限制权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="已登权利(限制权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 已登权利 用益权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="已登权利(用益权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 将登权利 所有权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="将登权利(所有权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 将登权利 抵押权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="将登权利(抵押权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 将登权利 限制权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="将登权利(限制权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			<!-- 将登权利 用益权-->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="将登权利(用益权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="起始日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date disabled label="结束日期"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled label="成交金额" :value="applyData.jd_ql.yyq.cjje"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -156,12 +303,16 @@
 			</div>
 			
 			<!-- 按钮 -->
-			<div class="apply-div" v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh">
+			<div class="apply-div">
 				<div class="btn-div">
 					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2">
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交有关管理部门审核</v-btn>
+						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="!applyData.hd">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">分享二维码</v-btn>
 						</v-col>
 					</v-row>
 				</div>
