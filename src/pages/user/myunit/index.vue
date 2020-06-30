@@ -8,13 +8,7 @@
         <v-container>
           <v-row>
             <v-col cols="12" sm="6">
-              <v-text-field
-                label="单位名称"
-                disabled
-                dense
-                prepend-icon="mdi-domain"
-                :value="dwqch"
-              ></v-text-field>
+              <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" :value="dwqch"></v-text-field>
             </v-col>
             <v-col cols="12" sm="6">
               <v-text-field
@@ -26,13 +20,7 @@
               ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
-              <v-text-field
-                label="单位类别"
-                dense
-                prepend-icon="mdi-podium"
-                v-model="dwlb"
-                disabled
-              ></v-text-field>
+              <v-text-field label="单位类别" dense prepend-icon="mdi-podium" v-model="dwlb" disabled></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
               <v-text-field
@@ -44,19 +32,13 @@
               ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
-              <v-text-field
-                label="单位序号"
-                dense
-                prepend-icon="mdi-matrix"
-                v-model="dwxh"
-                disabled
-              ></v-text-field>
+              <v-text-field label="单位序号" dense prepend-icon="mdi-matrix" v-model="dwxh" disabled></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
               <v-text-field
                 label="发证机关"
                 dense
-                prepend-icon="mdi-book-open-outline"
+                prepend-icon="mdi-account-tie"
                 v-model="fzjg"
                 disabled
               ></v-text-field>
@@ -125,7 +107,13 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow">移除成员</v-btn>
+        <v-btn
+          color="red"
+          :disabled="disabled"
+          @click="detach"
+          :dark="!disabled"
+          v-if="memberShow"
+        >移除成员</v-btn>
         <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow">解除绑定</v-btn>
       </v-card-actions>
     </v-card>
@@ -155,23 +143,45 @@ export default {
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
-        this.dwqch = res.dwinfo.dwqch;
-        this.zjhm = res.dwinfo.zjhm;
-        this.dwlb = res.dwinfo.dwlb;
-        this.sshy = res.dwinfo.sshy;
-        this.dwxh = res.dwinfo.dwxh;
-        this.fzjg = res.dwinfo.fzjg;
-        if(res.userinfo.shm==='单位管理员'){
-          this.memberShow=true
-        }else{
-          this.memberShow=false
+        if (res.dwinfo !== undefined) {
+          this.dwqch = res.dwinfo.dwqch;
+          this.zjhm = res.dwinfo.zjhm;
+          this.dwlb = res.dwinfo.dwlb;
+          this.sshy = res.dwinfo.sshy;
+          this.dwxh = res.dwinfo.dwxh;
+          this.fzjg = res.dwinfo.fzjg;
+          this.$http
+            .post("/organization/management/getAllPerson", {})
+            .then(res => {
+              this.memberData = res.rows;
+            });
+        } else {
+          this.$confirm("暂未注册/绑定单位!", [
+            {
+              text: "前往注册",
+              onPress: () => {
+                this.$router.replace("/unitregister");
+              }
+            },
+            {
+              text: "暂不需要",
+              onPress: () => {
+                this.$router.replace("/user");
+              }
+            }
+          ]);
+        }
+        if (res.userinfo.shm === "单位管理员") {
+          this.memberShow = true;
+        } else {
+          this.memberShow = false;
         }
       });
-      await this.$http
-        .post("/organization/management/getAllPerson", {})
-        .then(res => {
-          this.memberData = res.rows;
-        });
+      // await this.$http
+      //   .post("/organization/management/getAllPerson", {})
+      //   .then(res => {
+      //     this.memberData = res.rows;
+      //   });
     } else {
       this.$router.push("login");
     }
@@ -209,7 +219,7 @@ export default {
     },
     //移除成员
     async detach() {
-      console.log(this.index)
+      console.log(this.index);
       this.$confirm("确认移除成员?", [
         { text: "取消" },
         {
@@ -221,12 +231,12 @@ export default {
               })
               .then(res => {
                 this.disabled = true;
-                let newarr=[]
-                newarr.push(this.memberData[this.index])
-                this.memberData=this.memberData.filter(item=>{
-                  let list=newarr.map(v=>v.grxh)
-                  return !list.includes(item.grxh)
-                })
+                let newarr = [];
+                newarr.push(this.memberData[this.index]);
+                this.memberData = this.memberData.filter(item => {
+                  let list = newarr.map(v => v.grxh);
+                  return !list.includes(item.grxh);
+                });
                 // this.index=""
               });
           }

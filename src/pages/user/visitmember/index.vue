@@ -31,7 +31,7 @@ export default {
         this.userid=res.userid
         this.dwqch=res.dwinfo.dwqch
     })
-    let content = `${window.location.href.replace(window.location.hash,'')}/#/user/joinunit?dwid=${this.dwid}&dwqch=${this.dwqch}`;
+    let content = `${window.location.href.replace(window.location.hash,'')}#/user/joinunit?dwid=${this.dwid}&dwqch=${this.dwqch}`;
     let formdata = new FormData();
     formdata.append("content", content);
     formdata.append("type", "base64");

@@ -23,6 +23,7 @@
           </v-row>
         </v-img>
       </v-col>
+      <!-- <v-img :src="valueUrl"></v-img> -->
       <v-col cols="4" lg="2" xl="1" v-if="display">
         <div class="upload">
           <img src="../../assets/add.png" alt />
@@ -122,7 +123,7 @@ export default {
             reader.onload = function() {
               // 文件读取完成后
               // 读取完成后，将结果赋值给img的src
-              //console.log(this.result)
+              console.log(this.result)
               that.valueUrl = this.result;
               //   that.$http
               //     .post("/file/upload", {

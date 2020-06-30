@@ -64,6 +64,39 @@
               </v-card>
               <span style="font-size:14px">更多</span>
             </v-col>
+            <v-col cols="3" align="center" justify="center" md="2">
+              <!-- <v-card
+                width="40"
+                height="40"
+                color="#9E9E9E"
+                style="margin-bottom:2px;"
+                @click="openDialog"
+              >
+                <v-icon color="#ffffff" size="40">mdi-view-grid-plus</v-icon>
+              </v-card>-->
+              <v-img src="../../assets/buysell.svg" width="40" height="40"></v-img>
+              <span style="font-size:14px">袁虹买卖期房</span>
+            </v-col>
+            <v-col cols="3" align="center" justify="center" md="2">
+              <v-img src="../../assets/buy.svg" width="40" height="40"></v-img>
+              <span style="font-size:14px">袁虹买期房</span>
+            </v-col>
+            <v-col cols="3" align="center" justify="center" md="2">
+              <v-img src="../../assets/sell.svg" width="40" height="40"></v-img>
+              <span style="font-size:14px">袁虹卖期房</span>
+            </v-col>
+            <v-col cols="3" align="center" justify="center" md="2">
+              <v-img src="../../assets/buysell1.svg" width="40" height="40"></v-img>
+              <span style="font-size:14px">龙伟买卖期房</span>
+            </v-col>
+            <v-col cols="3" align="center" justify="center" md="2">
+              <v-img src="../../assets/buy1.svg" width="40" height="40"></v-img>
+              <span style="font-size:14px">龙伟卖期房</span>
+            </v-col>
+            <v-col cols="3" align="center" justify="center" md="2">
+              <v-img src="../../assets/sell1.svg" width="40" height="40"></v-img>
+              <span style="font-size:14px">龙伟卖期房</span>
+            </v-col>
           </v-row>
           <!-- <v-row justify="center" v-if="expanArray.length>0">
             <v-expansion-panels focusable>
@@ -166,7 +199,7 @@
 <script>
 import YeWu from "./yewu";
 import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
-import {companyRoles} from './roles'
+import { companyRoles } from "./roles";
 export default {
   components: {
     YeWu
@@ -301,10 +334,10 @@ export default {
                 }
               },
               {
-                name:"工作列表",
-                show:true,
-                fn:()=>{
-                  this.$router.push('list')
+                name: "工作列表",
+                show: true,
+                fn: () => {
+                  this.$router.push("list");
                 }
               }
             ];
@@ -319,11 +352,11 @@ export default {
                   this.$router.push("houses/?ywxh=2031");
                 }
               },
-                            {
-                name:"工作列表",
-                show:true,
-                fn:()=>{
-                  this.$router.push('list')
+              {
+                name: "工作列表",
+                show: true,
+                fn: () => {
+                  this.$router.push("list");
                 }
               }
             ];
@@ -359,11 +392,11 @@ export default {
                   this.$router.push("ctt/yw/pubyw?ywxh=6110");
                 }
               },
-                            {
-                name:"工作列表",
-                show:true,
-                fn:()=>{
-                  this.$router.push('list')
+              {
+                name: "工作列表",
+                show: true,
+                fn: () => {
+                  this.$router.push("list");
                 }
               }
             ];
