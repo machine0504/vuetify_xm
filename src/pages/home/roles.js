@@ -107,26 +107,26 @@ const companyRoles = () => {
       }
     },
     {
-      name: "幢新建",
-      show: true,
-      fn: () => {
-        router.push("ctt/zh/zhList");
-      }
-    },
-    {
-      name: "户新建",
-      show: true,
-      fn: () => {
-        router.push("ctt/hu/list");
-      }
-    },
-    {
       name: "卖抵期房",
       show: true,
       fn: () => {
-        router.push("ctt/hu/list?ywxh=13123");
+        router.push("list?ywxh=13123");
       }
     },
+    // {
+    //   name: "幢新建",
+    //   show: true,
+    //   fn: () => {
+    //     router.push("ctt/zh/zhList");
+    //   }
+    // },
+    // {
+    //   name: "户新建",
+    //   show: true,
+    //   fn: () => {
+    //     router.push("ctt/hu/list");
+    //   }
+    // },
     {
       name: "工作列表",
       show: true,
@@ -198,6 +198,19 @@ const moneyRoles = () => {
   ]
   return moneyArrays
 }
+//资规局
+const resouceRoles=()=>{
+  let resouceArrays=[
+    {
+      name:'预审',
+      show:true,
+      fn:()=>{
+        router.push("examine")
+      }
+    }
+  ]
+  return resouceArrays
+}
 export {
-  companyRoles, houseBuildRoles, moneyRoles
+  companyRoles, houseBuildRoles, moneyRoles,resouceRoles
 }
