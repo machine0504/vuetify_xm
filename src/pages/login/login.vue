@@ -121,8 +121,7 @@ export default {
 				//获取用户信息
 				await this.$api.getGrInfo().then(async res=>{
 					//存到vuex
-					this.$store.commit("userInfo/set", res);
-					console.log(this.$route.query)
+					await this.$store.commit("userInfo/set", res);
 					if(this.$route.query._topath){
 						let _topath = decodeURIComponent(this.$route.query._topath);
 						this.$router.replace(`${_topath}`);

@@ -72,7 +72,7 @@
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
 											<template v-if="lc.hdmc=='缴费'">
-												<v-btn small outlined color="primary" @click="goPdfViewFn">去支付</v-btn>
+												<v-btn small outlined color="primary" @click="goToPay">去支付</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='办结'">
 												<v-btn disabled small outlined color="primary">查看物流</v-btn>
@@ -115,6 +115,10 @@ export default {
 		await this.$loading.hide();
 	},
 	methods: {
+		//去支付
+		goToPay(){
+			this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+		},
 		//获取流程
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
