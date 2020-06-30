@@ -283,10 +283,11 @@ export default {
 </script>
 <style lang="scss" scoped>
     .pdf-iframe{
-        width: 100%;
+        width: 90%;
         height: 500px;
         padding: 0;
         margin: 0;
+		margin-left: 5%;
         background-color: black;
     }    
     
