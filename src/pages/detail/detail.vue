@@ -187,7 +187,6 @@ export default {
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			isLoad:true,
-			confirmContract:null,
 			zjlbLoadSt:'',
 			ywbh:'',
 			ywxh:'',
@@ -212,15 +211,6 @@ export default {
 			this.ywbh = this.$route.query.ywbh;
 			this.init()
 		}
-		 this.confirmContract = await this.$bit.session.getItem('confirmContract');
-	},
-	async beforeRouteLeave(to,from,next){
-		if(to.path=='/ctt/ht/qf'){
-			await this.$bit.session.setItem('confirmContract','1');
-		}else{
-			await this.$bit.session.removeItem('confirmContract');
-		}
-		next();
 	},
 	methods:{
 		//初始化
@@ -248,7 +238,7 @@ export default {
 				await this.$loading.hide();
 			}).catch(err=>{});
 		},
-		//维护合同
+		//查看合同
 		goNextFn(){
 			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
@@ -261,17 +251,13 @@ export default {
 		//提交审核
 		async submitFn(){
 			await document.activeElement.blur();
-			if(+this.confirmContract==1){
-				if(this.$refs.form.validate()){
-					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-						this.$message.success('提交成功!');
-						this.$bit.router.replace('/detail',{ywbh:this.ywbh});
-					}).catch(err=>{});
-				}else{
-					await this.$bit.scrollToErr();
-				}
+			if(this.$refs.form.validate()){
+				await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+					this.$message.success('提交成功!');
+					await this.init();
+				}).catch(err=>{});
 			}else{
-				await this.$message.warning('请先确认合同信息如实有效!');
+				await this.$bit.scrollToErr();
 			}
 			
 		}
