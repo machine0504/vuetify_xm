@@ -156,7 +156,7 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
 								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码</v-btn>
+								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码给购房人</v-btn>
 							</v-col>
 						</v-row>
 					</div>

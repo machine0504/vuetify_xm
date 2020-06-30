@@ -159,7 +159,7 @@ export default {
 		},
 		//楼盘表
 		goLPBFn(item){
-			this.$bit.router.push('/louPanBiao',{zxh:encodeURIComponent(item.zxh),ywxh:this.ywxh})
+			this.$bit.router.push('/louPanBiao',{lh:encodeURIComponent(item.lh),zxh:item.zxh,ywxh:this.ywxh})
 		},
 		//获取历史记录（单位）
 		async getGridData(){

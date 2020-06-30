@@ -15,7 +15,7 @@
 								<bit-input disabled auto-grow label="业务小类" value="商品房买卖"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="成交价格" :value="applyData.hd.cjjg" suffix="元"></bit-input>
+								<bit-input disabled auto-grow label="成交价格" :value="applyData.yd_ql.syq.cjjg" suffix="元"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -98,7 +98,7 @@
 			</div>
 			
 			<!-- 将登人 -->
-			<div class="apply-div" v-if="applyData.jd_gr">
+			<div class="apply-div" v-if="applyData.jd_gr.length>0">
 				<div class="bit-title"><bit-title title="将登人"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
@@ -149,14 +149,14 @@
 				</template>
 				<template v-if="zjlbLoadSt=='success'">
 					<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
-						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+						<div class="zj-title"><span>{{up.wjmc}}({{up.lb}}上传):</span></div>
 						<up-load :display="false" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 					</div>
 				</template>	
 			</div>
 			
 			<!-- 按钮 -->
-			<div class="apply-div" v-if="applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh">
+			<div class="apply-div" v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col cols="12" sm="8" md="4" lg="2">
@@ -224,7 +224,7 @@ export default {
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
 				this.ywbh=res.ywbh;
 				this.ywxh=res.ywxh;
-				this.applyData = res;
+				this.applyData = {...res};
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(err=>{})
@@ -233,7 +233,7 @@ export default {
 		async getZjlbFn(){
 			await this.$loading.show();
 			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-				this.zjlbData = res.buyer;
+				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
 			}).catch(err=>{});
