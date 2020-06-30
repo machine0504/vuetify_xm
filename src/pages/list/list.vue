@@ -39,7 +39,14 @@
 					
 					<!-- 未获取到或匹配到数据 start -->
 					<template v-slot:no-data>
-						<bit-empty tip="未获取到数据"></bit-empty>
+						<bit-empty tip="未获取到数据">
+							<template v-slot:btn>
+								<v-btn depressed small color="primary" @click="init">
+									<v-icon size="18">mdi-refresh</v-icon>
+									<span style="line-height: 20px;">刷新</span>
+								</v-btn>
+							</template>
+						</bit-empty>
 					</template>
 					<template v-slot:no-results>
 						<bit-empty tip="未匹配到数据"></bit-empty>
@@ -104,6 +111,7 @@ export default {
 	methods: {
 		//初始化
 		async init(){
+			await this.$loading.show();
 			console.log('列表类型:',this.listType)
 			if(this.listType=='KFQY'){
 				this.headers = [
@@ -163,13 +171,13 @@ export default {
 				this.total = +res.total;
 				this.isLoad = false;
 				await this.$loading.hide();
-			})
+			}).catch(err=>{this.isLoad = false;})
 		},
 		//获取历史记录（个人）
 		async getMyHistory(){
 			await this.$api.getMyHistory({pageSize:this.pageSize,currPageNo:this.currPageNo,query:{}}).then(async res=>{
 				
-			})
+			}).catch(err=>{this.isLoad = false;})
 		},
 		//撤销
 		cancelFn(){

@@ -283,7 +283,7 @@ export default {
                 name: "卖期房",
                 show: true,
                 fn: () => {
-                  this.$router.push("list?ywxh=2211");
+                  this.$router.push("list?ywxh=12223");
                 }
               },
               {

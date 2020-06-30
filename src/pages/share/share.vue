@@ -1,17 +1,17 @@
 <template>
   <v-container class="pa-3" v-if="!isLoad">
-   <v-card class="mx-auto pa-2 py-6" max-width="400" elevation="12">
-     <v-row justify="center">
-       <v-img class="white--text align-end" :src="codeUrl" max-width="200" max-height="200"></v-img>
+   <v-card class="mx-auto" max-width="500" elevation="12">
+     <v-row justify="center" style="padding-top:30px">
+       <v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img>
      </v-row>
-     <v-row justify="center" class="mt-5">
+     <v-row justify="center">
        <v-card-actions>
          <v-btn color="indigo" class="ma-2 white--text" outlined>
            <v-icon right dark>mdi-share-variant</v-icon>分享
          </v-btn>
-		 <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
-		   <v-icon right dark>mdi-refresh</v-icon>刷新
-		 </v-btn>
+         <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
+           <v-icon right dark>mdi-reply-outline</v-icon>刷新
+         </v-btn>
        </v-card-actions>
      </v-row>
    </v-card>

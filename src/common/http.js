@@ -64,7 +64,7 @@ service.interceptors.response.use(async response => {
 },async error => {
 	//console.log(4,error.response)
 	await Vue.prototype.$loading.hide();
-	if(+error.response.status==403){
+	if(error.response&&+error.response.status==403){
 		await Vue.prototype.$message.error('未登录或登录已过期!');
 		let timer = setTimeout(()=>{
 			clearTimeout(timer)
