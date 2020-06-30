@@ -223,7 +223,7 @@ export default {
           name: "买期房",
           show: true,
           fn: () => {
-            this.$router.push("list?ywxh=12223");
+            this.$router.push("chart");
           }
         }
       ],
