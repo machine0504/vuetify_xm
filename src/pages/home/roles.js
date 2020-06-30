@@ -121,13 +121,6 @@ const companyRoles = () => {
       }
     },
     {
-      name: "预售许可新建",
-      show: true,
-      fn:()=>{
-
-      }
-    },
-    {
       name: "工作列表",
       show: true,
       fn: () => {

@@ -159,7 +159,9 @@ export default {
       initeTypeArray: [],
       dialog: false,
       // 角色
-      rolesArray: []
+      rolesArray: [],
+      //接受暂存数据
+      filterData:[]
     };
   },
   async created() {
@@ -265,8 +267,17 @@ export default {
       if (!show) {
         switch (index) {
           case 1:
+            this.filterData=this.typeArray.splice(index)
             this.typeArray = this.typeArray.splice(0,1);
             this.inite();
+            break;
+        }
+      }else{
+        switch(index){
+          case 1:
+            console.log(this.filterData)
+            this.typeArray=this.typeArray.concat(this.filterData)
+            this.inite()
             break;
         }
       }

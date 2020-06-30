@@ -177,11 +177,6 @@ export default {
           this.memberShow = false;
         }
       });
-      // await this.$http
-      //   .post("/organization/management/getAllPerson", {})
-      //   .then(res => {
-      //     this.memberData = res.rows;
-      //   });
     } else {
       this.$router.push("login");
     }
@@ -198,10 +193,9 @@ export default {
         {
           text: "确认",
           onPress: () => {
-            this.$http
-              .get("/v1/user/account/unbindOrg")
-              .then(res => {})
-              .catch(err => {});
+            this.$http.get("/v1/user/account/unbindOrg").then(res => {
+              this.$router.replace("/user");
+            });
           }
         }
       ]);
