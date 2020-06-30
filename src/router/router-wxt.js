@@ -64,6 +64,10 @@ export default [
 	},{
 		path: '/examine',
 		name: 'examine',
-		component: () => import('@/pages/examine/examine')
+		component: () => import('@/pages/examine/examine'),
+		meta: {
+		    keepAlive: true,
+			auth:true
+		}
 	}
 ]

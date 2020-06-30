@@ -156,9 +156,13 @@
             <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
             <iframe class="pdf-iframe" :src="allUrl" id="pdfIframe" ref="pdfIframe"></iframe>
         </template>
-		<template v-if="yw_xh == 12225">
+		<template v-if="yw_xh == 12225 || yw_xh == 13128">
 		    <div class="bit-title"><bit-title title="备案证明PDF"></bit-title></div>
 		    <iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
+		</template>
+		<template v-if="yw_xh == 13128">
+		    <div class="bit-title"><bit-title title="抵押合同PDF"></bit-title></div>
+		    <iframe class="pdf-iframe" :src="allUrl_dyht" id="pdfIframe" ref="pdfIframe"></iframe>
 		</template>
 		<!-- <template v-if="yw_xh == 6410 && ywzt == -1 && ywbz == '尾活动'">
 		    <div class="bit-title"><bit-title :title="pdfname"></bit-title></div>
@@ -190,6 +194,7 @@ export default {
 			upLoadList: [],
             allUrl:null,
 			allUrlBazm:null,
+			allUrl_dyht:null,
 		};
 	},
 	async mounted() {
@@ -230,7 +235,7 @@ export default {
 				this.isShow ='-1';
 				this.pdfname='存量房合同PDF';
 			}
-			if (this.yw_xh == "12225") {
+			if (this.yw_xh == "12225" || this.yw_xh == "13128") {
 				id='1005';
 				this.isShow ='-1';
 				this.pdfname='期房网签合同PDF';
@@ -273,7 +278,10 @@ export default {
 			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${idBazm}&ywbh=${ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
-			
+			//抵押合同
+			let pdfUrl_dyht = baseUrl.baseUrl + `/export/file/download?id=`+1006+`&ywbh=${ywbh}`
+			console.log("pdfUrl_dyht",pdfUrl_dyht)
+			this.allUrl_dyht = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl_dyht);
 		}
 	},
 	methods: {
@@ -283,10 +291,11 @@ export default {
 </script>
 <style lang="scss" scoped>
     .pdf-iframe{
-        width: 100%;
+        width: 90%;
         height: 500px;
         padding: 0;
         margin: 0;
+		margin-left: 5%;
         background-color: black;
     }    
     
