@@ -48,7 +48,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="green" disabled v-if="memberShow">信息修改</v-btn>
+        <!-- <v-btn color="green" disabled v-if="memberShow">信息修改</v-btn> -->
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title>
