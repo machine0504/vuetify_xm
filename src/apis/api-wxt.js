@@ -31,6 +31,8 @@ const getMyHistory = async (data) => http.post('/v1/business/myHistory/page',dat
 //获取流程进度
 const getProcess = async (data) => http.get('/workflow/status/v2',{params:data,bitload:false});
 
+//申请提交 流程
+
 
 
 export default {
