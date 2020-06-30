@@ -21,16 +21,8 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col cols="3" align="center" justify="center" md="2">
-              <v-card
-                width="40"
-                height="40"
-                color="#9E9E9E"
-                style="margin-bottom:2px;"
-                @click="openDialog"
-              >
-                <v-icon color="#ffffff" size="40">mdi-view-grid-plus</v-icon>
-              </v-card>
-              <span style="font-size:14px">更多选择</span>
+              <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
+              <span class="icon-text">更多选择</span>
             </v-col>
           </v-row>
           <!-- <v-row justify="center" v-if="expanArray.length>0">
@@ -143,6 +135,13 @@ export default {
           show: true,
           fn: () => {
             this.$router.push("list?ywxh=12223");
+          }
+        },
+        {
+          name: "买抵期房",
+          show: true,
+          fn: () => {
+            this.$router.push("list?ywxh=13123");
           }
         }
       ],

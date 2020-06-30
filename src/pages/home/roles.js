@@ -121,6 +121,13 @@ const companyRoles = () => {
       }
     },
     {
+      name: "卖抵期房",
+      show: true,
+      fn: () => {
+        router.push("ctt/hu/list?ywxh=13123");
+      }
+    },
+    {
       name: "工作列表",
       show: true,
       fn: () => {
