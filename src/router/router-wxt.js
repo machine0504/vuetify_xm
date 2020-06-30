@@ -58,5 +58,9 @@ export default [
 		path: '/pdf-view',
 		name: 'pdf-view',
 		component: () => import('@/pages/pdfView/pdfView')
+	},{
+		path: '/examine',
+		name: 'examine',
+		component: () => import('@/pages/examine/examine')
 	}
 ]

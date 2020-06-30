@@ -9,10 +9,13 @@
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="业务大类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
+								<bit-input disabled auto-grow label="业务大类" value="预购商品房转移"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="业务小类" value="商品现房：网签资管备案|收款|登记新建"></bit-input>
+								<bit-input disabled auto-grow label="业务小类" value="商品房买卖"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="成交价格" :value="applyData.hd.cjjg" suffix="元"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -125,7 +128,7 @@
 					<bit-title title="合同">
 						<template slot="btn">
 							<v-btn depressed text color="primary" @click="goNextFn">
-								<span style="line-height: 20px;">填写合同></span>
+								<span style="line-height: 20px;">查看合同></span>
 							</v-btn>
 						</template>
 					</bit-title>
