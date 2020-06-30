@@ -34,5 +34,11 @@ export default [
         name: 'ctt-ht-clfzxjy',
         component: () => import('@/pages/ctt/ht/clfwqzxjy'),
         meta:{ title: '存量房买卖合同',cttBar: true}
+    },
+    {
+        path: 'ht/zl',
+        name: 'ctt-ht-zl',
+        component: () => import('@/pages/ctt/ht/zl'),
+        meta:{ title: '租赁合同',cttBar: true}
     }
 ]
