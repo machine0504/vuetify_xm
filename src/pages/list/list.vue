@@ -163,7 +163,7 @@ export default {
 		},
 		//获取历史记录（单位）
 		async getGridData(){
-			await this.$api.getGridData({_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
+			await this.$api.getGridData({dwqch:this.dwInfo.dwqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
 				this.listData = res.rows;
 				this.pageSize = +res.pageSize;
 				this.currPageNo = +res.currPageNo;
