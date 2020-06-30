@@ -248,7 +248,7 @@ export default {
 				await this.$loading.hide();
 			}).catch(err=>{});
 		},
-		//维护合同
+		//查看合同
 		goNextFn(){
 			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
