@@ -15,7 +15,7 @@
 								<bit-input disabled auto-grow label="业务小类" value="商品房买卖"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled  label="成交价格" :value="applyData.hd.cjjg"></bit-input>
+								<bit-input disabled  label="成交价格" :value="applyData.yd_ql.syq.cjjg" suffix="元"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -64,7 +64,7 @@
 									<bit-input disabled label="名称" :value="yd.grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled :label="yd.zjlb" :value="yd.zjhm"></bit-input>
+									<bit-input disabled auto-grow :label="yd.zjlb" :value="yd.zjhm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input>
@@ -261,12 +261,14 @@ export default {
 			await document.activeElement.blur();
 			if(+this.validatecodeCanNext==1){
 				if(this.$refs.form.validate()){
+					await this.$loading.show();
 					this.applyData.jd_gr = this.pageData.jd_gr;
 					console.log('提交的数据:',this.applyData)
 					await this.$api.saveData(this.applyData).then(async res => {
+						await this.$loading.hide();
 						this.$message.success('提交成功!');
 						this.$bit.router.replace('/index');
-					}).catch(err=>{});
+					}).catch(err=>{this.$loading.hide();});
 				}else{
 					await this.$bit.scrollToErr();
 				}

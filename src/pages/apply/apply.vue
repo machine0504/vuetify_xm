@@ -195,9 +195,11 @@ export default {
 	},
 	async activated(){
 		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
-		if(this.applyCanNext!==1&&+applyCanNext==1){
+		console.log(applyCanNext)
+		if(applyCanNext&&+applyCanNext==1){
 			this.applyCanNext = applyCanNext;
 			await this.getZjlbFn();
+			console.log(222)
 		}
 	},
 	async beforeRouteLeave(to,from,next){
