@@ -158,7 +158,7 @@ const houseBuildRoles = () => {
       name: "买卖期房",
       show: true,
       fn: () => {
-        this.$router.push("ctt/yw/pubyw?ywxh=12225");
+        router.push("ctt/yw/pubyw?ywxh=12225");
       }
     },
     {
