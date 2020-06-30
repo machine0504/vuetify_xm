@@ -20,7 +20,6 @@
               <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
-
             <v-col cols="3" align="center" justify="center" md="2">
               <v-card
                 width="40"
@@ -78,8 +77,15 @@
         </v-toolbar>
         <v-list three-line subheader>
           <v-row justify="start" class="wrap">
-            <v-col cols="6" md="4" lg="" v-for="(item,index) in rolesArray" :key="index">
-              <v-checkbox v-model="item.show" class="mx-2" :label="item.lb" @change="selectData1" dense></v-checkbox>
+            <v-col cols="6" md="4" lg="3" v-for="(item,index) in rolesArray" :key="index">
+              <v-checkbox
+                v-model="item.show"
+                :disabled="index===0"
+                class="mx-2"
+                :label="item.lb"
+                @change="selectData(item.show,index)"
+                dense
+              ></v-checkbox>
             </v-col>
           </v-row>
           <v-row align="center">
@@ -111,48 +117,16 @@
 <script>
 import YeWu from "./yewu";
 import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
-import { companyRoles,houseBuildRoles,moneyRoles} from "./roles";
+import { companyRoles, houseBuildRoles, moneyRoles } from "./roles";
 export default {
   components: {
     YeWu
   },
   data() {
     return {
-      items1: [
-        { name: "抵押权1", show: true },
-        { name: "抵押权2", show: true },
-        { name: "抵押权3", show: true }
-      ],
-      items2: [
-        { name: "用益权1", show: true },
-        { name: "用益权2", show: true },
-        { name: "用益权3", show: true }
-      ],
-      items3: [
-        { name: "限制权1", show: true },
-        { name: "限制权2", show: true },
-        { name: "限制权3", show: true }
-      ],
-      items4: [
-        { name: "所有权1", show: true },
-        { name: "所有权2", show: true },
-        { name: "所有权3", show: true }
-      ],
       right1:
         localStorage["menu"] !== undefined
           ? Boolean(JSON.parse(localStorage["menu"]).right1)
-          : false,
-      right2:
-        localStorage["menu"] !== undefined
-          ? Boolean(JSON.parse(localStorage["menu"]).right2)
-          : false,
-      right3:
-        localStorage["menu"] !== undefined
-          ? Boolean(JSON.parse(localStorage["menu"]).right3)
-          : false,
-      right4:
-        localStorage["menu"] !== undefined
-          ? Boolean(JSON.parse(localStorage["menu"]).right4)
           : false,
       //用户ID
       dlzh: "",
@@ -172,18 +146,20 @@ export default {
           }
         }
       ],
-      imgNames:[
-        require('../../assets/buysell.svg'),
-        require('../../assets/buy.svg'),
-        require('../../assets/sell.svg'),
-        require('../../assets/buysell1.svg'),
-        require('../../assets/buy1.svg'),
-        require('../../assets/sell1.svg'),
+      imgNames: [
+        require("../../assets/buysell.svg"),
+        require("../../assets/buy.svg"),
+        require("../../assets/sell.svg"),
+        require("../../assets/buysell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg")
       ],
       initeTypeArray: [],
       dialog: false,
       // 角色
-      rolesArray:[]
+      rolesArray: []
     };
   },
   async created() {
@@ -206,20 +182,20 @@ export default {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
         //添加用户角色
-        let userRoles={
-          lb:res.userinfo.grlb,
-          show:true
-        }
-        this.rolesArray.push(userRoles)
+        let userRoles = {
+          lb: res.userinfo.grlb,
+          show: true
+        };
+        this.rolesArray.push(userRoles);
         //存到vuex
         this.$store.commit("userInfo/set", res);
         if (res.dwinfo !== undefined) {
           //添加单位角色
-          let unitRoles={
-            lb:res.dwinfo.dwlb,
-            show:true
-          }
-          this.rolesArray.push(unitRoles)
+          let unitRoles = {
+            lb: res.dwinfo.dwlb,
+            show: true
+          };
+          this.rolesArray.push(unitRoles);
           //角色 开发企业
           if (res.dwinfo.dwlb === "开发企业") {
             this.typeArray = this.typeArray.concat(companyRoles());
@@ -285,6 +261,16 @@ export default {
     }
   },
   methods: {
+    selectData(show, index) {
+      if (!show) {
+        switch (index) {
+          case 1:
+            this.typeArray = this.typeArray.splice(0,1);
+            this.inite();
+            break;
+        }
+      }
+    },
     selectData1() {
       if (this.right1) {
         let menu = {
@@ -458,7 +444,7 @@ export default {
     },
     openDialog() {
       this.dialog = true;
-    },
+    }
   }
 };
 </script>

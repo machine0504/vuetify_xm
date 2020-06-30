@@ -78,8 +78,8 @@
 				</div>
 			</div>
 			
-			<!-- 已登权利 -->
-			<div class="apply-div" v-if="applyData.yd_ql">
+			<!-- 已登权利 所有权-->
+			<div class="apply-div" v-if="applyData.yd_ql.syq">
 				<div class="bit-title"><bit-title title="已登权利(所有权)"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
@@ -96,6 +96,7 @@
 					</v-card>
 				</div>
 			</div>
+			
 			
 			<!-- 将登人 -->
 			<div class="apply-div" v-if="applyData.jd_gr.length>0">
@@ -156,12 +157,16 @@
 			</div>
 			
 			<!-- 按钮 -->
-			<div class="apply-div" v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh">
+			<div class="apply-div">
 				<div class="btn-div">
 					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2">
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh&&applyData.jd_gr.length>0">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交有关管理部门审核</v-btn>
+						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh&&applyData.jd_gr.length==0">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -202,6 +207,11 @@ export default {
 		}
 	},
 	async activated(){
+		console.log(this.ywbh+''!=this.$route.query.ywbh+'')
+		if(this.ywbh+''!=this.$route.query.ywbh+''){
+			this.ywbh = this.$route.query.ywbh;
+			this.init()
+		}
 		 this.confirmContract = await this.$bit.session.getItem('confirmContract');
 	},
 	async beforeRouteLeave(to,from,next){
@@ -242,7 +252,13 @@ export default {
 		goNextFn(){
 			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
-		//保存
+		//分享二维码
+		async shareFn(){
+			//先保存数据拿到业务编号 在跳转
+			await document.activeElement.blur();
+			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`)})
+		},
+		//提交审核
 		async submitFn(){
 			await document.activeElement.blur();
 			if(+this.confirmContract==1){
