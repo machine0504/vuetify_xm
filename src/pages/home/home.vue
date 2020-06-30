@@ -319,14 +319,14 @@ export default {
             let addroles = [
               {
                 name: "买卖抵期房",
-                show: true,
+                show: false,
                 fn: () => {
                   this.$router.push("ctt/yw/pubyw?ywxh=6360");
                 }
               },
               {
                 name: "买卖现房",
-                show: true,
+                show: false,
                 fn: () => {
                   this.$router.push("ctt/yw/pubyw?ywxh=6210");
                 }
@@ -335,12 +335,12 @@ export default {
                 name: "买卖期房",
                 show: true,
                 fn: () => {
-                  this.$router.push("ctt/yw/pubyw?ywxh=6310");
+                  this.$router.push("ctt/yw/pubyw?ywxh=6756");
                 }
               },
               {
                 name: "转移存量房",
-                show: true,
+                show: false,
                 fn: () => {
                   this.$router.push("ctt/yw/pubyw?ywxh=6110");
                 }
