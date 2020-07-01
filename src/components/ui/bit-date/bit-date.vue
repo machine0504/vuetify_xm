@@ -107,6 +107,7 @@ export default {
 		if(!this.value){
 			let dateobj = await this.returnTodayFn();
 			this.inputVal = `${dateobj.year}-${dateobj.month>9?dateobj.month:('0'+dateobj.month)}-${dateobj.day>9?dateobj.day:('0'+dateobj.day)}`;
+			this.$emit('input', this.inputVal);
 		}
 	},
 	methods: {

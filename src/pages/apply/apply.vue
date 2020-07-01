@@ -194,7 +194,8 @@ export default {
 		await this.init();
 	},
 	async activated(){
-		if(this.hdjdydm+''!=this.$route.query.hdjdydm+''){
+		if(this.hdjdydm+''!= this.$route.query.hdjdydm+''||this.ywxh+'' != this.$route.query.ywxh+''){
+			this.ywxh = this.$route.query.ywxh;
 			this.hdjdydm = this.$route.query.hdjdydm;
 			this.init();
 		}else{
@@ -286,7 +287,7 @@ export default {
 				await this.$api.saveData(this.applyData).then(async res => {
 					this.ywbh = res;
 					//跳往合同维护
-					this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`),ywbh:this.ywbh})
+					this.$bit.router.replace('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();

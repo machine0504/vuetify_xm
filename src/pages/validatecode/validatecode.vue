@@ -183,8 +183,8 @@ export default {
 			isLoad:true,
 			validatecodeCanNext:null,
 			zjlbLoadSt:'',
-			code:'',
 			ywbh:'',
+			ywxh:'',
 			applyData:{},
 			pageData:{
 				jd_gr:[]
@@ -198,15 +198,18 @@ export default {
 		}
 	},
 	async mounted() {
-		if(this.$route.query.code){
-			console.log(this.$route.query.code)
-			this.code = this.$route.query.code;
+		if(this.$route.query.ywbh){
+			//this.ywxh = this.$route.query.ywxh?this.$route.query.ywxh:'';
+			this.ywbh = this.$route.query.ywbh?this.$route.query.ywbh:'';
 			await this.init();
 		}
 	},
 
 	async activated(){
-		 this.validatecodeCanNext = await this.$bit.session.getItem('validatecodeCanNext');
+		 if(this.ywbh+''!=this.$route.query.ywbh+''){
+		 	this.ywbh = this.$route.query.ywbh;
+		 	await this.init();
+		 }
 	},
 	methods:{
 		//初始化
@@ -217,7 +220,7 @@ export default {
 		},
 		//根据业务编号获取信息
 		async getBusinessDataFn(){
-			await this.$api.queryDetailData({ywbh:this.code}).then(async res=>{
+			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
 				this.ywbh=res.ywbh;
 				this.applyData = res;
 				this.pageData.jd_gr.push({
@@ -242,28 +245,24 @@ export default {
 				await this.$loading.hide();
 			}).catch(err=>{});
 		},
-		//维护合同
+		//查看合同
 		goNextFn(){
 			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
 		//保存
 		async saveFn(){
 			await document.activeElement.blur();
-			if(+this.validatecodeCanNext==1){
-				if(this.$refs.form.validate()){
-					await this.$loading.show();
-					this.applyData.jd_gr = this.pageData.jd_gr;
-					console.log('提交的数据:',this.applyData)
-					await this.$api.saveData(this.applyData).then(async res => {
-						await this.$loading.hide();
-						this.$message.success('提交成功!');
-						this.$bit.router.replace('/index');
-					}).catch(err=>{this.$loading.hide();});
-				}else{
-					await this.$bit.scrollToErr();
-				}
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				this.applyData.jd_gr = this.pageData.jd_gr;
+				console.log('提交的数据:',this.applyData)
+				await this.$api.saveData(this.applyData).then(async res => {
+					await this.$loading.hide();
+					this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				}).catch(err=>{this.$loading.hide();});
 			}else{
-				await this.$message.warning('请先如实填写合同相关信息!');
+				await this.$bit.scrollToErr();
 			}
 			
 		}
