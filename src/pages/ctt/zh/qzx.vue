@@ -57,7 +57,7 @@
 						<v-menu v-model="menu1" :close-on-content-click="false" :nudge-right="40" transition="scale-transition" offset-y
 						 min-width="290px">
 							<template v-slot:activator="{ on, attrs }">
-								<v-text-field outlined label="建成年代" color="#9575cd" v-model="zhxx.jcnd" v-bind="attrs" v-on="on" dense disabled></v-text-field>
+								<v-text-field outlined label="建成年代" v-model="zhxx.jcnd" v-bind="attrs" v-on="on" dense disabled></v-text-field>
 							</template>
 							<v-date-picker v-model="zhxx.jcnd" @input="menu1 = false"></v-date-picker>
 						</v-menu>
@@ -154,90 +154,85 @@
 					<v-row>
 						<!-- 楼栋信息 -->
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="幢序号" v-model="zhxx_xf.zxh" clearable outlined dense disabled></v-text-field>
+							<bit-input label="幢序号" v-model="zhxx_xf.zxh" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="建筑物状态" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.jzhwzht" hint="必填"
-							 persistent-hint item-text="text" item-value="value" :items="qxfItems" outlined dense></v-select>
+							<bit-select label="建筑物状态" v-model="zhxx_xf.jzhwzht" item-text="text" item-value="value" :items="qxfItems"
+							 disabled></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-textarea label="幢登记单元代码" v-model="zhxx_xf.zhdjdydm" auto-grow outlined :rows="rows" dense disabled></v-textarea>
+							<bit-input label="幢登记单元代码" v-model="zhxx_xf.zhdjdydm" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="幢编码" v-model="zhxx_xf.zhbm" clearable outlined dense disabled></v-text-field>
+							<bit-input label="幢编码" v-model="zhxx_xf.zhbm" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="宗地坐落" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.zdxh" hint="必填"
-							 persistent-hint item-text="zl" item-value="zdxh" :items="zdxhItems" outlined dense></v-select>
+							<!-- <v-select label="宗地坐落" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.zdxh" hint="必填"
+							 persistent-hint item-text="zl" item-value="zdxh" :items="zdxhItems" outlined dense></v-select> -->
+							<bit-select label="宗地坐落" v-model="zhxx_xf.zdxh" item-text="zl" item-value="zdxh" :items="zdxhItems" disabled></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="项目名称" maxlength="50" :counter="50" v-model="zhxx_xf.xmmc" :readonly="!isEditing_1"
-							 :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="项目名称" v-model="zhxx_xf.xmmc" maxlength="50" :counter="50" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-textarea label="路街巷" v-model="zhxx_xf.ljx" maxlength="100" :counter="100" hint="必填" persistent-hint :readonly="!isEditing_1"
-							 :clearable="isEditing_1" auto-grow outlined :rows="rows" dense></v-textarea>
+							<!-- <v-textarea label="路街巷" v-model="zhxx_xf.ljx" maxlength="100" :counter="100" hint="必填" persistent-hint :readonly="!isEditing_1"
+							 :clearable="isEditing_1" auto-grow outlined :rows="rows" dense></v-textarea> -->
+							<bit-input label="路街巷" v-model="zhxx_xf.ljx" maxlength="100" :counter="100" clearable auto-grow></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="小区/院号" v-model="zhxx_xf.xqyh" maxlength="20" :counter="20" hint="必填" persistent-hint
-							 :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="小区/院号" v-model="zhxx_xf.xqyh" maxlength="20" :counter="20" clearable auto-grow></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="楼号" v-model="zhxx_xf.lh" maxlength="100" :counter="100" hint="必填" persistent-hint :readonly="!isEditing_1"
-							 :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="楼号" v-model="zhxx_xf.lh" maxlength="100" :counter="100" clearable auto-grow></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-textarea label="坐落" v-model="zhxx_xf.zl" auto-grow outlined :rows="rows" dense disabled></v-textarea>
+							<bit-input label="坐落" v-model="zhxx_xf.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="总层数" v-model="zhxx_xf.zcs" maxlength="6" :counter="6" hint="必填" persistent-hint :readonly="!isEditing_1"
-							 :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="总层数" v-model="zhxx_xf.zcs" maxlength="3" :counter="3" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="地上层数" v-model="zhxx_xf.dscs" maxlength="4" :counter="4" hint="必填" persistent-hint :readonly="!isEditing_1"
-							 :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="地上层数" v-model="zhxx_xf.dscs" maxlength="3" :counter="3" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="地下层数" v-model="zhxx_xf.dxcs" maxlength="4" :counter="4" hint="必填" persistent-hint :readonly="!isEditing_1"
-							 :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="地下层数" v-model="zhxx_xf.dxcs" maxlength="3" :counter="3" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-menu v-model="menu1" :close-on-content-click="false" :nudge-right="40" transition="scale-transition" offset-y
+							<!-- <v-menu v-model="menu1" :close-on-content-click="false" :nudge-right="40" transition="scale-transition" offset-y
 							 min-width="290px">
 								<template v-slot:activator="{ on, attrs }">
-									<v-text-field outlined label="建成年代" color="#9575cd" v-model="zhxx_xf.jcnd" v-bind="attrs" v-on="on" dense
+									<v-text-field outlined label="建成年代"  v-model="zhxx_xf.jcnd" v-bind="attrs" v-on="on" dense
 									 disabled></v-text-field>
 								</template>
 								<v-date-picker v-model="zhxx_xf.jcnd" @input="menu1 = false"></v-date-picker>
-							</v-menu>
+							</v-menu> -->
+							<bit-date label="建成年代" :value="zhxx_xf.jcnd"></bit-date>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="面积单位" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.mjdw" hint="必填"
-							 persistent-hint item-text="dickey" item-value="dickey" :items="$selectList.mjdw" outlined dense></v-select>
+							<!-- <v-select label="面积单位" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.mjdw" hint="必填"
+							 persistent-hint item-text="dickey" item-value="dickey" :items="$selectList.mjdw" outlined dense></v-select> -->
+							<bit-select label="面积单位" v-model="zhxx_xf.mjdw" item-text="dickey" item-value="dickey" :items="$selectList.mjdw"
+							 disabled></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="建筑面积" v-model="zhxx_xf.jzmj" maxlength="15" :counter="15" hint="必填" persistent-hint
-							 :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="建筑面积" v-model="zhxx_xf.jzmj" maxlength="15" :counter="15" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="地上面积" v-model="zhxx_xf.dsmj" maxlength="15" :counter="15" hint="必填" persistent-hint
-							 :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="地上面积" v-model="zhxx_xf.dsmj" maxlength="15" :counter="15" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="地下面积" v-model="zhxx_xf.dxmj" maxlength="15" :counter="15" hint="必填" persistent-hint
-							 :readonly="!isEditing_1" :clearable="isEditing_1" outlined dense></v-text-field>
+							<bit-input label="地下面积" v-model="zhxx_xf.dxmj" maxlength="15" :counter="15" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="建筑结构" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.jzjg1" hint="必填"
-							 persistent-hint item-text="dickey" item-value="dickey" :items="$selectList.jzjg" outlined dense></v-select>
+							<bit-select label="建筑结构" v-model="zhxx_xf.jzjg1" item-text="dickey" item-value="dickey" :items="$selectList.jzjg"
+							 disabled></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="规划用途" :readonly="!isEditing_1" :clearable="isEditing_1" v-model="zhxx_xf.ghyt1" hint="必填"
-							 persistent-hint item-text="dickey" item-value="dickey" :items="$selectList.ghyt" outlined dense></v-select>
+							 <bit-select label="规划用途" v-model="zhxx_xf.ghyt1" item-text="dickey" item-value="dickey" :items="$selectList.ghyt"
+							  disabled></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-text-field label="分摊系数" v-model="zhxx_xf.ftxs" :readonly="!isEditing_1" :clearable="isEditing_1" type="number"
-							 maxlength="15" :counter="15" outlined dense></v-text-field>
+							<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" maxlength="15" :counter="15" type="number" clearable></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="共有土地面积" v-model="zhxx_xf.gytdmj" :readonly="!isEditing_1" :clearable="isEditing_1" type="number"
@@ -309,7 +304,7 @@
 		},
 		data: () => ({
 			//底部导航
-			activeBtn: 0,
+			activeBtn: 2,
 			//是否正在编辑
 			isEditing_1: false, //拆分前区域
 			isEditing_2: true, //拆分后区域
@@ -364,7 +359,9 @@
 				console.log(this.zhxx)
 				//默认将原幢信息复制两份到拆分后的幢
 				this.zhxx_xf = JSON.parse(JSON.stringify(this.zhxx));
+				//现房的信息修改
 				this.zhxx_xf.jzhwzht = 3;
+				this.zhxx_xf.zxh = null;
 			});
 		},
 		watch: {
