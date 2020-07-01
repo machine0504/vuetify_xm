@@ -256,12 +256,13 @@ export default {
 	async activated(){
 		if(this.ywbh+''!=this.$route.query.ywbh+''){
 			this.ywbh = this.$route.query.ywbh;
-			this.init()
+			await this.init();
 		}
 	},
 	methods:{
 		//初始化
 		async init(){
+			this.isLoad = true;
 			await this.$loading.show();
 			this.getBusinessDataFn();
 			this.getZjlbFn();

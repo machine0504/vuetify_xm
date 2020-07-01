@@ -227,6 +227,7 @@ export default {
 	methods:{
 		//初始化
 		async init(){
+			this.isLoad = true;
 			await this.$loading.show();
 			await this.getApplyData();
 		},
