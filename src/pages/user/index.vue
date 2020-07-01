@@ -92,7 +92,7 @@
               </v-expansion-panel-content>
             </v-expansion-panel>
           </v-expansion-panels>-->
-          <v-list-item-content v-if="i===6" @click="logout">
+          <v-list-item-content v-if="i===7" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
           <v-list-item-content v-else>

@@ -7,7 +7,7 @@
         </v-list-item-avatar>
         <v-list-item-content>
           <v-list-item-title class="headline">{{grqch}}之家</v-list-item-title>
-          <v-list-item-subtitle>{{zjlb}}:{{zjhm}}</v-list-item-subtitle>
+          <v-list-item-subtitle>{{zjlb}}:{{zjhm.replace(/^(.{6})(?:\d+)(.{4})$/, "$1********$2")}}</v-list-item-subtitle>
         </v-list-item-content>
       </v-list-item>
       <!-- 配偶信息 -->
@@ -63,15 +63,6 @@
           <v-card-actions>
             <span style="margin-left:8px">{{cgrqch}}</span>
             <v-spacer></v-spacer>
-            <!-- <v-btn dark color="green" fab x-small @click="addchild" v-if="childshow">
-              <v-icon size="24">mdi-plus</v-icon>
-            </v-btn>
-            <v-btn dark color="green" fab x-small @click="csure" v-if="ceditshow">
-              <v-icon size="24">mdi-check</v-icon>
-            </v-btn>
-            <v-btn dark color="red" fab x-small @click="cclose" v-if="ceditshow">
-              <v-icon size="24">mdi-close</v-icon>
-            </v-btn> -->
             <v-btn dark color="pink" fab x-small @click="cdelete(i)" v-if="csaveshow">
               <v-icon size="24">mdi-minus</v-icon>
             </v-btn>
@@ -153,9 +144,6 @@
           <v-btn dark color="red" fab x-small @click="cclose" v-if="ceditshow">
             <v-icon size="24">mdi-close</v-icon>
           </v-btn>
-          <!-- <v-btn dark color="pink" fab x-small @click="cdelete" v-if="csaveshow">
-            <v-icon size="24">mdi-minus</v-icon>
-          </v-btn> -->
         </v-card-actions>
         <v-form v-if="!childshow" ref="cform" lazy-validation v-model="valid">
           <v-container>
@@ -257,7 +245,7 @@ export default {
           this.wsaveshow = true;
           this.wname = res.poxx.grqch;
           this.wlxdh = res.poxx.lxdh;
-          this.wzjhm = res.poxx.zjhm;
+          this.wzjhm = res.poxx.zjhm.replace(/^(.{6})(?:\d+)(.{4})$/, "$1********$2");
           this.wdisable = true;
           this.wgrqch = "配偶信息";
           this.wifedata = res.poxx;
