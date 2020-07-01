@@ -28,6 +28,7 @@ export default {
     };
   },
   async created() {
+	  window.scrollTo(0,0);
 	if(this.$route.query.share){
 		this.shareContent = decodeURIComponent(this.$route.query.share);
 		this.getCodeUrlFn()

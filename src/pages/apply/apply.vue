@@ -1,6 +1,6 @@
 <template>
     <div class="page-apply pa-4" v-if="!isLoad">
-		<v-form ref="form" lazy-validation>
+		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
 			<div class="apply-div">
@@ -42,10 +42,10 @@
 									<bit-input disabled auto-grow label="建筑结构" :value="applyData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="建筑面积" :value="applyData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
+									<bit-input disabled label="建筑面积" suffix="㎡" :value="applyData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="套内面积" :value="applyData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
+									<bit-input disabled label="套内面积" suffix="㎡" :value="applyData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -139,10 +139,6 @@
 						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
 					</template>
 					<template v-if="zjlbLoadSt=='success'">
-						<!-- <div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-							<up-load :imgdata="up.uploadList" @add="addZjlbFn($event,up)" @del="delZjlbFn($event,index,up)"></up-load>
-						</div> -->
 						<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
 							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
 							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
@@ -165,6 +161,16 @@
 			
 			
 		</v-form>
+		<template v-if="isErr">
+			<bit-empty tip="未获取到数据">
+				<template v-slot:btn>
+					<v-btn depressed small color="primary" @click="init">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-empty>
+		</template>
 		
 	</div>
 </template>
@@ -178,6 +184,7 @@ export default {
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			isLoad:true,
+			isErr:false,
 			applyCanNext:null,
 			zjlbLoadSt:'',
 			ywxh:'',
@@ -228,8 +235,9 @@ export default {
 			await this.$api.getHouseDetail({hdjdydm:this.hdjdydm}).then(async res=>{
 				this.applyData = {...res};
 				this.isLoad = false;
+				this.isErr = false;
 				await this.$loading.hide();
-			}).catch(err=>{this.isLoad = false;})
+			}).catch(err=>{this.isLoad = false;this.isErr = true;})
 		},
 		//获取资料上传列表
 		async getZjlbFn(){

@@ -100,23 +100,67 @@
 			
 			<!-- 将登人 -->
 			<div class="apply-div" v-if="applyData.jd_gr.length>0">
-				<div class="bit-title"><bit-title title="将登人"></bit-title></div>
+				<div class="bit-title"><bit-title title="将登人(所有权)"></bit-title></div>
+				<template  v-for="(jd,index) in applyData.jd_gr">
+					<div class="apply-content" :key="index" v-if="jd.qllb!='抵押权'">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="名称" v-model="jd.grqch"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="身份证" v-model="jd.zjhm"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="联系电话" v-model="jd.lxdh"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select disabled label="共有方式" v-model="jd.gyqk" :items="[{text:'单独所有',value:'单独所有'}]"></bit-select>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</template>
+			</div>
+			<!-- 将登人 -->
+			<div class="apply-div" v-if="applyData.jd_gr.length>0">
+				<div class="bit-title"><bit-title title="将登人(抵押权)"></bit-title></div>
+				<template  v-for="(jd,index) in applyData.jd_gr">
+					<div class="apply-content" :key="index" v-if="jd.qllb=='抵押权'">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="名称" v-model="jd.grqch"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled :label="jd.zjlb" v-model="jd.zjhm"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</template>
+			</div>
+			<!-- 将登权利 抵押权-->
+			<div class="apply-div" v-if="applyData.jd_ql&&applyData.jd_ql.dyq">
+				<div class="bit-title"><bit-title title="将登权利(抵押权)"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="名称" v-model="applyData.jd_gr[0].grqch"></bit-input>
+									<bit-date disabled label="起始日期" :value="applyData.jd_ql.dyq.qlqsrq"></bit-date>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="身份证" v-model="applyData.jd_gr[0].zjhm"></bit-input>
+									<bit-date disabled label="结束日期" :value="applyData.jd_ql.dyq.qljsrq"></bit-date>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled label="联系电话" v-model="applyData.jd_gr[0].lxdh"></bit-input>
+									<bit-input disabled label="债权数额" :value="applyData.jd_ql.dyq.cjjg" suffix="元"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select disabled label="共有方式" v-model="applyData.jd_gr[0].gyqk" :items="[{text:'单独所有',value:'单独所有'}]"></bit-select>
-								</v-col>
+								
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -128,7 +172,7 @@
 				<div class="bit-title">
 					<bit-title title="合同">
 						<template slot="btn">
-							<v-btn depressed text color="primary" @click="goNextFn">
+							<v-btn depressed text color="primary" @click="goContractFn">
 								<span style="line-height: 20px;">查看合同></span>
 							</v-btn>
 						</template>
@@ -168,9 +212,9 @@
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
 						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&+applyData.ywxh==12123">
+						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&+applyData.ywxh==13123">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给银行</v-btn>
+							<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -239,9 +283,9 @@ export default {
 				this.zjlbLoadSt = 'success';
 			}).catch(err=>{});
 		},
-		//查看合同
-		goNextFn(){
-			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+		//查看合同  http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
+		goContractFn(){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent('http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024')});
 		},
 		//分享二维码给购房人
 		async shareFn(){
@@ -251,11 +295,13 @@ export default {
 		//提交审核
 		async submitFn(){
 			await document.activeElement.blur();
+			await this.$loading.show();
 			if(this.$refs.form.validate()){
 				await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+					await this.$loading.hide();
 					this.$message.success('提交成功!');
 					await this.init();
-				}).catch(err=>{});
+				}).catch(err=>{this.$loading.hide();});
 			}else{
 				await this.$bit.scrollToErr();
 			}	
@@ -264,7 +310,7 @@ export default {
 		async shareToBankFn(){
 			if (+this.ywxh == 13123){
 				await document.activeElement.blur();
-				this.$bit.router.push('/examine',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
+				this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
 			}
 		}
 	}
