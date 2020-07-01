@@ -46,7 +46,7 @@
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='抵押信息录入'">
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51445')">抵押合同</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1006')">抵押合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='交易受理'">
 												<!-- //"登记受理,交易受理,税务受理" -->
@@ -88,7 +88,7 @@
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='抵押信息录入'">
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51445')">抵押合同</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1006')">抵押合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='交易受理'">
 												<!-- //"登记受理,交易受理,税务受理" -->
@@ -124,7 +124,7 @@
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='抵押信息录入'">
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51445')">抵押合同</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1006')">抵押合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='交易受理'">
 												<!-- //"登记受理,交易受理,税务受理" -->
