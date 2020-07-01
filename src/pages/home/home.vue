@@ -143,6 +143,13 @@ export default {
           fn: () => {
             this.$router.push("list?ywxh=13122");
           }
+        },
+        {
+          name:"买现房",
+          show:true,
+          fn:()=>{
+            this.$router.push("list?ywxh=13483");
+          }
         }
       ],
       imgNames: [
@@ -153,6 +160,8 @@ export default {
         require("../../assets/buy1.svg"),
         require("../../assets/sell1.svg"),
         require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg")
       ],
       initeTypeArray: [],

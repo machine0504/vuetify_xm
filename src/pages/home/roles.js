@@ -113,6 +113,13 @@ const companyRoles = () => {
         router.push("list?ywxh=13122");
       }
     },
+    {
+      name:"卖现房",
+      show:true,
+      fn:()=>{
+        router.push("list?ywxh=13483");
+      }
+    },
     // {
     //   name: "幢新建",
     //   show: true,
@@ -149,9 +156,9 @@ const houseBuildRoles = () => {
     },
     {
       name: "买卖现房",
-      show: false,
+      show: true,
       fn: () => {
-        router.push("ctt/yw/pubyw?ywxh=6210");
+        router.push("ctt/yw/pubyw?ywxh=13488");
       }
     },
     {
