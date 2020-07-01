@@ -42,10 +42,9 @@
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
-                  <v-btn fab @click="reduce" x-small color="#77b5e9">
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-double-right</v-icon>
                   </v-btn>
-
                 </v-col>
           </v-row>
           </v-touch>
@@ -60,7 +59,7 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col :id="listScrollIds[danyuanIndex]" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
+                <v-col ref="listScrollRef" id="listScrolla" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
@@ -104,10 +103,6 @@ export default {
         'orange',
       ],
       carouselModel: 0,
-      
-      animateIn:'',
-      animateOut:'',
-      visible:true,
       danyuanIndex:0,
       danYuanHao:1,
       chooseHdjdydm:'',
@@ -345,111 +340,6 @@ export default {
                     {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
           ],
           dy: "2"
         }
@@ -494,7 +384,10 @@ export default {
     // });
   },
   mounted() { 
-
+    
+  },
+  updated() {
+    
   },
   methods: {
     test() {
@@ -551,12 +444,22 @@ export default {
     },
 
     moveLeft(){
-      document.getElementById('listScrolla').scrollLeft =  document.getElementById('listScrolla').scrollLeft - 88;
+      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
     },
     moveRight(){
-      console.log("moveRight");
-      console.log(this.listScrollIds[this.danyuanIndex]);
-      document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft =  document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft + 88;
+      // console.log("moveRight1");
+      // let _this = this; 
+      // console.log(_this.$el.querySelector('#listScrolla'));
+      // _this.$refs.listScrollRef.$el.scrollLeft = '300';
+      // console.log("listScrollRef");
+      // console.log(this.$refs.listScrollRef[this.danyuanIndex]);
+      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
+      // console.log("moveRight");
+      // console.log(document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft);
+      // document.getElementById(_this.listScrollIds[_this.danyuanIndex]).scrollLeft =  document.getElementById(_this.listScrollIds[_this.danyuanIndex]).scrollLeft + 88;
+      // _this.$el.querySelector('#listScrolla').scrollLeft =  _this.$el.querySelector('#listScrolla').scrollLeft + 88;
+      // console.log("moveRight2");
+      // console.log( _this.$el.querySelector('#listScrolla').scrollLeft);
     },
     listScroll($event) {               
       var _this = this                 
@@ -588,32 +491,19 @@ export default {
     add2($event){
 
     },
-    reduce2(){
-        console.log("reduce2")
-    },
      async add(){
+       this.$el.querySelector('#listScrolla').scrollLeft = 0;
       if(this.listData.length < 2){//单元数量少于2时，不切换
         return;
       }
       this.carouselModel++;
 
-      this.animateIn = '';
-      this.animateOut = '';
       if( (this.danyuanIndex + 1) == this.listData.length){
         this.danyuanIndex = 0;
       }else{
         this.danyuanIndex++;
       }
       this.danYuanHao = this.listData[this.danyuanIndex].dy;
-
-      this.animateIn = 'animate__animated animate__rotateInDownRight';
-      this.animateOut = 'animate__animated animate__rotateOutDownRight';
-      this.visible = !this.visible;
-      // this.visible = false;
-      // await setTimeout(function(){
-      //   this.visible = true;
-      //   console.log("setTimeout")
-      // },100);
       
     },
     reduce(){
@@ -628,18 +518,12 @@ export default {
       }
   
       
-      this.animateIn = '';
-      this.animateOut = '';
       if( this.danyuanIndex == 0){
         this.danyuanIndex = this.listData.length - 1;
       }else{
         this.danyuanIndex--;
       }
       this.danYuanHao = this.listData[this.danyuanIndex].dy;
-
-      this.animateIn = 'animate__animated animate__rotateInDownLeft';
-      this.animateOut = 'animate__animated animate__rotateOutDownLeft';
-      this.visible = !this.visible;
     },
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;

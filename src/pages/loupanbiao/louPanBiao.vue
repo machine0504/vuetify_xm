@@ -11,13 +11,19 @@
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
-                <v-col class="pa-3" cols="2">
-                  <!-- <small>1/3</small> -->
-                  <!-- <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon> -->
+                <!-- <v-col class="pa-3" cols="2">
                   <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
-                </v-col> 
+                </v-col>  -->
+                <v-col cols="2">
+                  <v-btn fab @click="moveLeft" x-small color="#77b5e9">
+                    <v-icon color="#fff">mdi-chevron-left</v-icon>
+                  </v-btn>
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-double-left</v-icon>
+                  </v-btn>
+                </v-col>
                 <v-col class="pa-3" cols="5">
                   {{danYuanHao}}
                   <!-- <transition 
@@ -28,11 +34,12 @@
                   </transition> -->
                   单元
                 </v-col>
-                <v-col class="pa-3" cols="2">
-                  <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
-                  <!-- <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon> -->
-                  <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
+                <v-col cols="2">
+                  <v-btn fab @click="moveRight" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
+                  </v-btn>
+                  <v-btn fab @click="add" x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-double-right</v-icon>
                   </v-btn>
                 </v-col>
           </v-row>
@@ -155,6 +162,13 @@ export default {
 
   },
   methods: {
+    moveLeft(){
+      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
+    },
+    moveRight(){
+      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
+      // console.log(document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft);
+    },
     test() {
       console.log(`scroll bar update`);
     },
