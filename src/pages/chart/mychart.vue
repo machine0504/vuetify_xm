@@ -20,9 +20,9 @@
 				this.$http.post('/restGridController/getAllGridData.do?_code=202007010001', {}).then(
 					function(res) {
 						//console.log(res);
-						var sj = res[0].sj + 0;
+						var sj = res[0].sj;
 						console.log(sj);
-						var sj1 = res[0].sj1 + 0;
+						var sj1 = res[0].sj1;
 						charts.setOption({
 							title: {
 								text: '案例用时统计'
@@ -31,33 +31,29 @@
 								backgroundColor:'#000080',
 								formatter: function(params) {
 									//console.log(params);
-									if (params.name == '铜陵') {
-										return params.name + sj1 + "秒"
-									} else {
-										return params.name + params.data + "小时"
-									}
+									return params.name + params.data + "分钟"
 
 								}
 							},
 							legend: {
 								x: "200px",
 								y: '15px',
-								data: ['单位:小时']
+								data: ['单位:分钟']
 							},
 							xAxis: {
 								data: ["铜陵", "全网", "全国"]
 							},
 							yAxis: {
-								max: 4,
+								max: 200,
 								axisLabel: {
-									formatter: '{value}小时'
+									formatter: '{value}分'
 								}
 							},
 							series: [{
-								name: '单位:小时',
+								name: '单位:分钟',
 								type: 'bar',
 								barWidth: 20,
-								data: [sj, 0.5, 4],
+								data: [sj, 30, 200],
 								itemStyle: {
 									normal: {
 										color: function(params) {
@@ -69,11 +65,11 @@
 											if (params.name == '全国') {
 												return "#FF8C00";
 											} else
-											if (params.name == '铜陵' && params.data > 0.5) {
+											if (params.name == '铜陵' && params.data > 30) {
 												color = "#C71585";
-											} else if (params.name == '铜陵' && params.data == 0.5) {
+											} else if (params.name == '铜陵' && params.data == 30) {
 												color = "#FF8C00";
-											} else if (params.name == '铜陵' && params.data < 0.5) {
+											} else if (params.name == '铜陵' && params.data < 30) {
 												color = "#32CD32";
 											}
 											return color;
