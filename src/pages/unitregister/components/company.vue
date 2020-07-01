@@ -20,7 +20,6 @@
         filled
         item-color
         @change="sureData"
-        background-color="blue"
       ></v-autocomplete>
     </v-col>
     <v-col cols="12" sm="6">
