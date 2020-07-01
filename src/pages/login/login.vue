@@ -10,7 +10,6 @@
             <v-text-field
               prepend-icon="mdi-account"
               name="login"
-              dark
               v-model="username"
               :rules="usernameRules"
               label="账号"
@@ -25,7 +24,6 @@
               v-model="password"
               :rules="passwordRules"
               name="password"
-              dark
               label="密码"
               color="#9575cd"
               :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'"
@@ -36,8 +34,8 @@
         </v-row>
       </v-form>
       <v-row justify="space-between">
-        <v-btn text @click="goPage" dark>注册账号</v-btn>
-        <v-btn text @click="forgetPassworld" dark>忘记密码</v-btn>
+        <v-btn text @click="goPage">注册账号</v-btn>
+        <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row justify="center">
         <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
@@ -69,11 +67,6 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
-
-      <v-snackbar v-model="snackbar" top color="#069bff">
-        {{ snackbarText }}
-        <v-btn color="#fff" text @click="snackbar = false">Ok</v-btn>
-      </v-snackbar>
     </v-container>
   </v-container>
 </template>
@@ -84,8 +77,6 @@ import { baseconf } from "../../common/baseurl";
 export default {
   data() {
     return {
-      snackbar: false,
-      snackbarText: "",
       dialog: false,
       valid: true,
       username: "",
@@ -159,7 +150,7 @@ export default {
   padding-top: 24px;
 }
 #content {
-  background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%);
+  /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
 }
 </style>
