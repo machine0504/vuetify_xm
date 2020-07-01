@@ -168,6 +168,10 @@
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
 						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&+applyData.ywxh==12123">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给银行</v-btn>
+						</v-col>
 					</v-row>
 				</div>
 			</div>
@@ -215,7 +219,7 @@ export default {
 		//初始化
 		async init(){
 			await this.$loading.show();
-			await this.getBusinessDataFn();
+			this.getBusinessDataFn();
 			this.getZjlbFn();
 		},
 		//根据业务编号获取信息
@@ -230,22 +234,19 @@ export default {
 		},
 		//获取资料上传列表
 		async getZjlbFn(){
-			await this.$loading.show();
 			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
-				await this.$loading.hide();
 			}).catch(err=>{});
 		},
 		//查看合同
 		goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
-		//分享二维码
+		//分享二维码给购房人
 		async shareFn(){
-			//先保存数据拿到业务编号 在跳转
 			await document.activeElement.blur();
-			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`),ywbh:this.ywbh})
+			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
 		},
 		//提交审核
 		async submitFn(){
@@ -257,8 +258,14 @@ export default {
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();
+			}	
+		},
+		//分享二维码给银行
+		async shareToBankFn(){
+			if (+this.ywxh == 13123){
+				await document.activeElement.blur();
+				this.$bit.router.push('/examine',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
 			}
-			
 		}
 	}
 	
