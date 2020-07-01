@@ -208,13 +208,14 @@ const moneyRoles = () => {
 //资规局
 const resouceRoles=()=>{
   let resouceArrays=[
-    {
-      name:'预审',
-      show:true,
-      fn:()=>{
-        router.push("examine")
-      }
-    },
+    // {
+    //   name:'预审',
+    //   show:true,
+    //   fn:()=>{
+    //     // router.push("examine")
+    //     router.push("ctt/yw/pubyw?ywxh=13124");
+    //   }
+    // },
     {
       name:"效率统计",
       show:true,

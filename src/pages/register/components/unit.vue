@@ -117,7 +117,7 @@ export default {
       dlmm: "",
       uuid: "",
       code: "",
-      noteCodeText: "点击获取", //获取验证码按钮的文字
+      noteCodeText: "点击获取", //获取验证码按钮的文字,
       timer: null, //短信验证码的定时器
       terms: false,
       pasShow: false,
