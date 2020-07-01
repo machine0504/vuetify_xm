@@ -15,7 +15,8 @@
 			drawPie(id) {
 				//console.log(id);
 				this.charts = echarts.init(document.getElementById(id))
-				var that=this;
+				var that = this;
+
 				this.$http.post('/restGridController/getAllGridData.do?_code=202007010001', {}).then(
 					function(res) {
 						var sj = res[0].sj;
@@ -28,13 +29,42 @@
 								data: ['时间']
 							},
 							xAxis: {
-								data: ["铜陵", "全国"]
+								data: ["铜陵", "全网", "全国"]
 							},
-							yAxis: {},
+							yAxis: {
+								max: 200,
+								axisLabel: {
+									formatter: '{value}'
+								}
+							},
 							series: [{
 								name: '时间',
 								type: 'bar',
-								data: [sj, 20]
+								barWidth: 20,
+								data: [60, 30, 200],
+								itemStyle: {
+									normal: {
+										color: function(params) {
+											var color;
+											//console.log(params);
+											if (params.name == '全网') {
+												return "#1E90FF";
+											} else
+											if (params.name == '全国') {
+												return "#FF8C00";
+												
+											} else
+											if (params.data > 30) {
+												color = "#C71585";
+											} else if (params.data == 30) {
+												color = "#FF8C00";
+											} else {
+												color = "#32CD32";
+											}
+											return color;
+										}
+									}
+								}
 							}]
 						})
 					}
@@ -56,7 +86,8 @@
 		padding: 0;
 		list-style: none;
 	}
-	.mychart{
+
+	.mychart {
 		width: 100%;
 		height: 100%;
 	}
