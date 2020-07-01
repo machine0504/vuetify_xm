@@ -17,7 +17,7 @@
                   <v-btn fab @click="reduce" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-double-left</v-icon>
                   </v-btn>
-                  <v-btn fab @click="reduce" x-small color="#77b5e9">
+                  <v-btn fab @click="moveLeft" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
                 </v-col> 
@@ -39,10 +39,10 @@
                   <!-- <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn> -->
-                  <v-btn fab @click="reduce" x-small color="#77b5e9">
+                  <v-btn fab @click="moveRight" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
-                  <v-btn fab @click="moveRight" x-small color="#77b5e9">
+                  <v-btn fab @click="reduce" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-double-right</v-icon>
                   </v-btn>
 
@@ -60,7 +60,7 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col ref="listScrolla" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
+                <v-col :id="listScrollIds[danyuanIndex]" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
@@ -104,384 +104,354 @@ export default {
         'orange',
       ],
       carouselModel: 0,
-
+      
       animateIn:'',
       animateOut:'',
       visible:true,
       danyuanIndex:0,
-      danYuanHao:0,
+      danYuanHao:1,
       chooseHdjdydm:'',
+      listScrollIds:['aaa','bbb'],
       listData:[
         {
           c:[
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
               {
                 "qsc": 0,
                 "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                  ],
-              },              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
                   ],
               },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0000","choose":false,hdjdydm: "000000000000"},
-                  ],
-              },
-
-
-
           ],
-          dy: "0"
+          dy: "1"
+        },
+        {
+          c:[
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+              {
+                "qsc": 0,
+                "h":[
+                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                  ],
+              },
+          ],
+          dy: "2"
         }
       ],
       ifChangeDanyuan:true,
@@ -511,19 +481,19 @@ export default {
     this.ywxh = this.$route.query.ywxh;
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
-      console.log("getlpb=====");
-      console.log(res);
-      this.listData = res.dy;
-      console.log("listData=====");
-      console.log(this.listData);
-      // for(let i = 0;this.listData.length > i; i++){
-      //       this.listData[i].c = this.listData[i].c.reverse();//倒序
-      // }
-      this.danYuanHao = this.listData[this.danyuanIndex].dy;
-    });
+    // this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
+    //   console.log("getlpb=====");
+    //   console.log(res);
+    //   this.listData = res.dy;
+    //   console.log("listData=====");
+    //   console.log(this.listData);
+    //   // for(let i = 0;this.listData.length > i; i++){
+    //   //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+    //   // }
+    //   this.danYuanHao = this.listData[this.danyuanIndex].dy;
+    // });
   },
-  async mounted() { 
+  mounted() { 
 
   },
   methods: {
@@ -580,10 +550,13 @@ export default {
         let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
     },
 
-
+    moveLeft(){
+      document.getElementById('listScrolla').scrollLeft =  document.getElementById('listScrolla').scrollLeft - 88;
+    },
     moveRight(){
       console.log("moveRight");
-      console.log(this.$refs.listScrolla);
+      console.log(this.listScrollIds[this.danyuanIndex]);
+      document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft =  document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft + 88;
     },
     listScroll($event) {               
       var _this = this                 
