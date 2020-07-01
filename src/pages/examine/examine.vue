@@ -1,7 +1,7 @@
 <template>
     <div class="page-validatecode pa-4" v-if="!isLoad">
 		<v-form ref="form" lazy-validation>
-			
+		
 			<!-- 活动 -->
 			<div class="apply-div">
 				<div class="bit-title"><bit-title title="活动"></bit-title></div>
@@ -156,17 +156,59 @@
 				</template>	
 			</div>
 			
-			<!-- 按钮 -->
+			<!-- 将登权利 抵押权-->
+			<div class="apply-div" v-if="+ywxh==12123">
+				<div class="bit-title"><bit-title title="将登权利(抵押权)"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date label="起始日期" v-model="jd_ql.dyq.qlqsrq"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-date label="结束日期" v-model="jd_ql.dyq.qljsrq"></bit-date>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input label="债权数额" v-model="jd_ql.dyq.cjje" suffix="元" :rules="formRules.moneyRules"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			
+			<!-- 意见内容 -->
+			<div class="apply-div">
+				<div class="bit-title"><bit-title title="意见内容"></bit-title></div>
+				<div class="apply-content">
+					<v-card outlined>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-0" cols="12" sm="12" md="12" lg="12">
+									<v-chip class="ma-1 l0" color="primary" @click="setYJFn('同意','同意')"> 同意 </v-chip>
+									<v-chip class="ma-1 l0" color="error" @click="setYJFn('资料不全','不同意')"> 资料不全 </v-chip>
+									<v-chip class="ma-1 l0" color="error" @click="setYJFn('资料错误','不同意')"> 资料错误 </v-chip>
+									<v-chip class="ma-1 l0" color="error" @click="setYJFn('资料模糊','不同意')"> 资料模糊 </v-chip>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+									<bit-input class="mb-1" auto-grow :error="yijian.error" rows="4" v-model="yijian.val" placeholder="请输入意见内容!"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+			
+			<!-- 按钮 --> <!-- v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&ywxh==12123" -->
 			<div class="apply-div">
 				<div class="btn-div">
 					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh&&applyData.jd_gr.length>0">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交有关管理部门审核</v-btn>
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='申请'&&+applyData.hd.cjrxh==+grInfo.grxh&&applyData.jd_gr.length==0">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
+						<v-col cols="12" sm="8" md="5" lg="3"  >
+							<div class="my-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+								<v-btn x-large color="error" width="46%" @click="ysDisagreeFn">返回</v-btn>
+								<v-btn x-large color="primary" width="46%" @click="ysAgreeFn">提交</v-btn>
+							</div>
 						</v-col>
 					</v-row>
 				</div>
@@ -187,12 +229,21 @@ export default {
 			grInfo: this.$store.getters['userInfo/get'],
 			formRules,
 			isLoad:true,
-			confirmContract:null,
 			zjlbLoadSt:'',
 			ywbh:'',
 			ywxh:'',
 			applyData:{},
-			zjlbData:[]
+			zjlbData:[],
+			jd_ql:{
+				dyq:{
+					qlqsrq:'',
+					qljsrq:''
+				}
+			},
+			yijian:{
+				error:false,
+				val:''
+			}
 	    }
 	},
 	created(){
@@ -207,25 +258,16 @@ export default {
 		}
 	},
 	async activated(){
-		console.log(this.ywbh+''!=this.$route.query.ywbh+'')
 		if(this.ywbh+''!=this.$route.query.ywbh+''){
 			this.ywbh = this.$route.query.ywbh;
-			this.init()
+			await this.init();
 		}
-	},
-	async beforeRouteLeave(to,from,next){
-		if(to.path=='/ctt/ht/qf'){
-			await this.$bit.session.setItem('confirmContract','1');
-		}else{
-			await this.$bit.session.removeItem('confirmContract');
-		}
-		next();
 	},
 	methods:{
 		//初始化
 		async init(){
 			await this.$loading.show();
-			await this.getBusinessDataFn();
+			this.getBusinessDataFn();
 			this.getZjlbFn();
 		},
 		//根据业务编号获取信息
@@ -240,39 +282,55 @@ export default {
 		},
 		//获取资料上传列表
 		async getZjlbFn(){
-			await this.$loading.show();
 			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
-				await this.$loading.hide();
 			}).catch(err=>{});
 		},
-		//维护合同
+		//查看合同
 		goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
-		//分享二维码
-		async shareFn(){
-			//先保存数据拿到业务编号 在跳转
-			await document.activeElement.blur();
-			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`)})
-		},
-		//提交审核
-		async submitFn(){
-			await document.activeElement.blur();
-			if(+this.confirmContract==1){
-				if(this.$refs.form.validate()){
-					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-						this.$message.success('提交成功!');
-						this.$bit.router.replace('/detail',{ywbh:this.ywbh});
-					}).catch(err=>{});
+		//快捷输入意见
+		setYJFn(yj,type){
+			if(this.yijian.type){
+				if(this.yijian.type == type){
+					let yjStr = this.yijian.val + (this.yijian.val?';':'') + yj;
+					this.$set(this.yijian,'val',yjStr);
 				}else{
-					await this.$bit.scrollToErr();
+					this.yijian.type = type;
+					let yjStr = yj;
+					this.$set(this.yijian,'val',yjStr);
 				}
 			}else{
-				await this.$message.warning('请先确认合同信息如实有效!');
+				this.yijian.type = type;
+				let yjStr = yj;
+				this.$set(this.yijian,'val',yjStr);
 			}
-			
+		},
+		//预审审核
+		async ysDisagreeFn(){
+			//不同意时 先返回
+			this.$bit.router.replace('/index');
+		},
+		async ysAgreeFn(){
+			//同意时 审核意见默认同意
+			await document.activeElement.blur();
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				this.yijian.error = false;
+				this.applyData.jd_ql.dyq = this.jd_ql.dyq
+				await this.$api.saveData(this.applyData).then(async res=>{
+					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:(this.yijian.val!='')?this.yijian.val:'同意'}).then(async res => {
+						await this.$loading.hide();
+						this.$message.success('提交成功!');
+						this.$bit.router.replace('/index');
+					}).catch(err=>{this.$loading.hide();});
+				}).catch(err=>{this.$loading.hide();});
+				
+			}else{
+				await this.$bit.scrollToErr();
+			}	
 		}
 	}
 	
@@ -285,5 +343,8 @@ export default {
 	.zj-title{
 		padding: 0 10px;
 		color: #999;
+	}
+	.l0{
+		letter-spacing: 0 !important;
 	}
 </style>

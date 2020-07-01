@@ -26,7 +26,7 @@ export default {
 </script>
 <style scoped>
 #wrap {
-  background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%);
+  /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
 }
 .applogo1 {

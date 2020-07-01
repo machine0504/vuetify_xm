@@ -57,6 +57,23 @@
 				</div>
 			</div>
 		</template>
+		<!-- 抵押权人信息 -->
+		<template v-if="dyqr && dyqr.length > 0 && isShow=='-1' ">
+			<div class="bit-title"><bit-title title="抵押权人信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3" v-for="(jd, index) in dyqr" :key="index">
+					<v-card class="pt-2">
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<bit-input disabled auto-grow label="抵押权人" :value="jd.grqch + '（' + jd.zjhm + '）'"></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>		
 		<template v-if="isShow=='0'">
 			<div class="bit-title"><bit-title title="开发企业信息"></bit-title></div>
 			<div class="seller-content">
@@ -88,13 +105,13 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled label="成交金额" :value="bussinfo.cjjg" suffix="元"></bit-input>
 								</v-col>
-								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('抵押') != -1">
 									<bit-input disabled label="买受方首付款金额" :value="bussinfo.ht_dk_sfk" suffix="元"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') != -1">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('抵押') != -1">
 									<bit-input disabled label="买受方首付款时间" :value="bussinfo.ht_zjjg_scsksj"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('含抵押') == -1">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywmc.indexOf('抵押') == -1">
 									<bit-input disabled label="买受方付款时间" :value="bussinfo.ht_zjjg_scsksj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="收款方姓名" :value="bussinfo.sk_skr"></bit-input></v-col>
@@ -171,6 +188,9 @@
         <template>
             <bit-tip class="py-2 text-center" tip="------------我是底线------------"></bit-tip>
         </template>
+		<v-btn v-if="yw_xh == ywxh" color="blue darken-3" fab fixed dark right bottom @click="tijiao()">
+			提交
+		</v-btn>
 	</div>
 </template>
 <script>
@@ -190,11 +210,13 @@ export default {
 			house: null,
 			yideng: [],
 			jiangdeng: [],
+			dyqr:[],
 			bussinfo: {},
 			upLoadList: [],
             allUrl:null,
 			allUrlBazm:null,
 			allUrl_dyht:null,
+			activeBtn:null,
 		};
 	},
 	async mounted() {
@@ -211,6 +233,7 @@ export default {
 				this.house = resp.house;
 				this.yideng = resp.yideng;
 				this.jiangdeng = resp.jiangdeng;
+				this.dyqr = resp.dyqr;
 				this.bussinfo = resp.bussinfo;
 				this.isLoad = false;
 			}).catch((err) => {
@@ -268,10 +291,10 @@ export default {
             console.log("ywbh",ywbh)
             console.log("id",id)
             let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-            let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
-            console.log("pdfUrl",pdfUrl)
-            this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
-			
+            // let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${ywbh}`
+            // console.log("pdfUrl",pdfUrl)
+            // this.allUrl = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+			this.allUrl = this.$getPDFSrc(id,ywbh);
 			//备案证明
 			let idBazm = 1012;
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
@@ -285,7 +308,12 @@ export default {
 		}
 	},
 	methods: {
-		
+		tijiao() {
+			this.$ctt_workflow_submit(this.yw_xh, this.ywbh).then(resp => {
+				this.$message.success(this.$CT.OPER_SUCCESS);
+				this.resetFresh_0();
+			});
+		}
 	}
 };
 </script>
