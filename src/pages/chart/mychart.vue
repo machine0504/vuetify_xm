@@ -14,20 +14,21 @@
 		methods: {
 			drawPie(id) {
 				//console.log(id);
-				this.charts = echarts.init(document.getElementById(id))
+				var charts = echarts.init(document.getElementById(id))
 				var that = this;
 
 				this.$http.post('/restGridController/getAllGridData.do?_code=202007010001', {}).then(
 					function(res) {
 						//console.log(res);
-						var sj = res[0].sj+0;
+						var sj = res[0].sj + 0;
 						console.log(sj);
-						var sj1 = res[0].sj1+0;
-						that.charts.setOption({
+						var sj1 = res[0].sj1 + 0;
+						charts.setOption({
 							title: {
 								text: '案例用时统计'
 							},
 							tooltip: {
+								backgroundColor:'#000080',
 								formatter: function(params) {
 									//console.log(params);
 									if (params.name == '铜陵') {
@@ -81,6 +82,19 @@
 								}
 							}]
 						})
+						var that=this;
+						var index = 0; //播放所在下标
+						var mTime = setInterval(function() {
+							charts.dispatchAction({
+								type: 'showTip',
+								seriesIndex: 0,
+								dataIndex: index
+							});
+							index++;
+							if (index > 2) {
+								index = 0;
+							}
+						}, 3000);
 					}
 				)
 
@@ -90,6 +104,7 @@
 		mounted() {
 			this.$nextTick(function() {
 				this.drawPie('main')
+				
 			})
 		}
 	}
