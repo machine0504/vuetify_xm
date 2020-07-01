@@ -194,13 +194,19 @@ export default {
 		await this.init();
 	},
 	async activated(){
-		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
-		console.log(applyCanNext)
-		if(applyCanNext&&+applyCanNext==1){
-			this.applyCanNext = applyCanNext;
-			await this.getZjlbFn();
-			console.log(this.ywbh)
+		if(this.hdjdydm+''!=this.$route.query.hdjdydm+''){
+			this.hdjdydm = this.$route.query.hdjdydm;
+			this.init();
+		}else{
+			let applyCanNext = await this.$bit.session.getItem('applyCanNext');
+			console.log(applyCanNext)
+			if(applyCanNext&&+applyCanNext==1){
+				this.applyCanNext = applyCanNext;
+				await this.getZjlbFn();
+				console.log(this.ywbh)
+			}
 		}
+		
 	},
 	async beforeRouteLeave(to,from,next){
 		if(to.path=='/ctt/ht/qf'){
@@ -280,7 +286,7 @@ export default {
 				await this.$api.saveData(this.applyData).then(async res => {
 					this.ywbh = res;
 					//跳往合同维护
-					this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`)})
+					this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?code=${this.ywbh}`)}`),ywbh:this.ywbh})
 				}).catch(err=>{});
 			}else{
 				await this.$bit.scrollToErr();
