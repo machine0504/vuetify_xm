@@ -188,6 +188,9 @@
         <template>
             <bit-tip class="py-2 text-center" tip="------------我是底线------------"></bit-tip>
         </template>
+		<v-btn v-if="yw_xh == ywxh" color="blue darken-3" fab fixed dark right bottom @click="tijiao()">
+			提交
+		</v-btn>
 	</div>
 </template>
 <script>
@@ -213,6 +216,7 @@ export default {
             allUrl:null,
 			allUrlBazm:null,
 			allUrl_dyht:null,
+			activeBtn:null,
 		};
 	},
 	async mounted() {
@@ -304,7 +308,12 @@ export default {
 		}
 	},
 	methods: {
-		
+		tijiao() {
+			this.$ctt_workflow_submit(this.yw_xh, this.ywbh).then(resp => {
+				this.$message.success(this.$CT.OPER_SUCCESS);
+				this.resetFresh_0();
+			});
+		}
 	}
 };
 </script>
