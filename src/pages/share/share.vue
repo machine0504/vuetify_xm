@@ -39,6 +39,7 @@ export default {
 		await this.$loading.show();
 		let formdata = new FormData();
 		formdata.append("content", this.shareContent);
+		formdata.append("ywbh", this.$route.query.ywbh?this.$route.query.ywbh:'');
 		formdata.append("type", "base64");
 		let timer = setTimeout(async ()=>{
 			clearTimeout(timer)

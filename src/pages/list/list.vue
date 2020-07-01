@@ -21,19 +21,19 @@
 					<template v-slot:item.btns="{ item }">
 						<!-- 开发企业 -->
 						<template v-if="listType=='KFQY'">
-							<v-btn class="ml-1" color="primary" @click="goLPBFn(item)">楼盘表<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">楼盘表<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
 						<!-- 单位历史 -->
 						<template v-if="listType=='DW'">
-							<v-btn class="ml-1" v-if="+grInfo.grxh==+item.cjrxh&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn>
-							<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
-							<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1 l0" v-if="+grInfo.grxh==+item.cjrxh&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
 						<!-- 个人历史 -->
 						<template v-if="listType=='GR'">
-							<v-btn class="ml-1" color="error" @click="cancelFn(item)">撤销</v-btn>
-							<v-btn class="ml-1" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
-							<v-btn class="ml-1" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
+							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
 					</template>
 					
@@ -87,7 +87,7 @@ export default {
 		}
 		let getDw = this.$bit.storage.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
-		if(this.ywxh == 12223||this.ywxh == 13123){
+		if(this.ywxh == 12223||this.ywxh == 13122){
 			this.listType = 'KFQY'
 		}else if(this.dwInfo){
 			this.listType = 'DW'
@@ -144,7 +144,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn(){
 			this.$loading.show();
-			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.grInfo.dwinfo.dwqch}).then(async res=>{
+			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.dwInfo.dwqch,dwxh:this.dwInfo.dwxh}).then(async res=>{
 				if(res.zh1){
 					this.listData = res.zh1;
 					this.isLoad = false;
@@ -163,7 +163,7 @@ export default {
 		//获取历史记录（单位）
 		async getGridData(){
 			this.$loading.show();
-			await this.$api.getGridData({dwqch:this.dwInfo.dwqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
+			await this.$api.getGridData({dwxh:this.dwInfo.dwxh,dwqch:this.dwInfo.dwqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
 				this.listData = res.rows;
 				this.pageSize = +res.pageSize;
 				this.currPageNo = +res.currPageNo;
@@ -201,5 +201,8 @@ export default {
 	display: flex;
 	justify-content: flex-end;
 	align-items: center;
+}
+.l0{
+	letter-spacing: 0 !important;
 }
 </style>
