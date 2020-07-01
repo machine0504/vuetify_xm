@@ -245,7 +245,7 @@ export default {
           this.wsaveshow = true;
           this.wname = res.poxx.grqch;
           this.wlxdh = res.poxx.lxdh;
-          this.wzjhm = res.poxx.zjhm.replace(/^(.{6})(?:\d+)(.{4})$/, "$1********$2");
+          this.wzjhm = res.poxx.zjhm;
           this.wdisable = true;
           this.wgrqch = "配偶信息";
           this.wifedata = res.poxx;

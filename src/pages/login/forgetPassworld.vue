@@ -10,7 +10,6 @@
             <v-text-field
               dense
               prepend-icon="mdi-tablet-android"
-              dark
               placeholder="请输入手机号"
               color="#9575cd"
               v-model="mobilePhone"
@@ -21,7 +20,6 @@
           <v-col cols="12" sm="6" style="display:flex">
             <v-text-field
               prepend-icon="mdi-whatsapp"
-              dark
               placeholder="请输入验证码"
               color="#9575cd"
               v-model="noteCode"
@@ -31,14 +29,13 @@
               dense
             ></v-text-field>
 
-            <v-btn depressed color="#64b5f6" dark @click="getNoteCode1" ripple>{{noteCodeText}}</v-btn>
+            <v-btn depressed color="#64b5f6"  @click="getNoteCode1" ripple dark>{{noteCodeText}}</v-btn>
           </v-col>
 
           <v-col cols="12" sm="6">
             <v-text-field
               dense
               prepend-icon="mdi-lock"
-              dark
               placeholder="请输入登录密码"
               color="#9575cd"
               v-model="passworld"
@@ -57,11 +54,6 @@
           <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
         </v-btn>
       </v-row>
-
-      <v-snackbar v-model="snackbar" top color="#069bff">
-        {{ snackbarText }}
-        <v-btn color="#fff" text @click="snackbar = false">Ok</v-btn>
-      </v-snackbar>
     </v-container>
   </v-container>
 </template>
@@ -77,8 +69,6 @@ export default {
       valid: true,
       pasShow: false,
       noteCodeText: "点击获取",
-      snackbar: false,
-      snackbarText: "",
       mobilePhone: "",
       uuid: "",
       checkbox: false,
@@ -163,7 +153,7 @@ export default {
 </script>
 <style scoped>
 #wrap {
-  background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%);
+  /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
 }
 #content {
