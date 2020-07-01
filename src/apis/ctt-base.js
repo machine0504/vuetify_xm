@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import http from '../common/http'
+import baseUrl from '@/common/baseurl.js';
 
 const $APPCONSTANT = {
 	OPER_SUCCESS: "操作成功",
@@ -9,6 +10,16 @@ const $APPCONSTANT = {
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
+
+//获取合同PDF路径
+export const getPDFSrc = (mbid, ywbh) => {
+	console.log("getPDFSrc", mbid, ywbh);
+	let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+	let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=`+mbid+`&ywbh=`+ywbh
+	let pdfSrc = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+	return pdfSrc;
+};
+Vue.prototype.$getPDFSrc = getPDFSrc;
 
 //提交
 export const ctt_workflow_submit = (hdxh, ywbh, yijian) => {
