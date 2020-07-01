@@ -39,6 +39,7 @@
            加载<br/>模板
         </v-btn>
         <v-speed-dial
+		v-if="ifshow"
                 v-model="operation"
                 bottom
                 right
@@ -101,6 +102,7 @@
         },
         data() {
             return {
+				ifshow: true,
                 operation: true,
                 stepNow: 1,
                 steps,
@@ -190,6 +192,7 @@
         },
         mounted() {
             this.zhbm = this.$route.query.zhbm
+			this.ifshow = this.$route.query.ifshow?false:true;
             //获取请求数据
             if (this.$route.query.ywbh) {
                 let data = {

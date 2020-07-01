@@ -4,7 +4,6 @@
       <v-text-field
         dense
         prepend-icon="mdi-domain"
-        dark
         placeholder="*请输入单位名称"
         color="#9575cd"
         v-model="name"
@@ -15,7 +14,6 @@
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
-        dark
         placeholder="*统一社会信用代码"
         color="#9575cd"
         clearable

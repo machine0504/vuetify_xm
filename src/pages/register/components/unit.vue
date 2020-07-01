@@ -7,7 +7,6 @@
           <v-text-field
             dense
             prepend-icon="mdi-account-outline"
-            dark
             placeholder="请输入姓名"
             color="#9575cd"
             :rules="Namerules"
@@ -18,7 +17,6 @@
           <v-text-field
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
-            dark
             placeholder="请输入身份证号"
             maxlength="18"
             :counter="18"
@@ -33,7 +31,6 @@
           <v-text-field
             dense
             prepend-icon="mdi-tablet-android"
-            dark
             placeholder="请输入手机号"
             color="#9575cd"
             maxlength="11"
@@ -46,7 +43,6 @@
           <v-text-field
             dense
             prepend-icon="mdi-whatsapp"
-            dark
             placeholder="请输入验证码"
             color="#9575cd"
             style="width:60%"
@@ -60,7 +56,6 @@
             depressed
             :disabled="!check_phone || !canSendCode"
             color="#64B5F6"
-            dark
             ripple
             @click="sendCode"
           >{{noteCodeText}}</v-btn>
@@ -69,7 +64,6 @@
           <v-text-field
             dense
             prepend-icon="mdi-lock"
-            dark
             placeholder="请输入登录密码"
             :maxlength="18"
             color="#9575cd"
@@ -87,7 +81,6 @@
           v-model="checkbox"
           :rules="[v => !!v || '请同意注册相关协议']"
           required
-          dark
           color="green"
         >
           <template v-slot:label>
@@ -106,7 +99,7 @@
       </v-btn>
     </v-row>
     <v-row justify="center">
-      <v-btn text dark to="/login">已有帐号去登录</v-btn>
+      <v-btn text to="/login">已有帐号去登录</v-btn>
     </v-row>
 
   </v-container>
@@ -124,7 +117,7 @@ export default {
       dlmm: "",
       uuid: "",
       code: "",
-      noteCodeText: "点击获取", //获取验证码按钮的文字
+      noteCodeText: "点击获取", //获取验证码按钮的文字,
       timer: null, //短信验证码的定时器
       terms: false,
       pasShow: false,

@@ -1,17 +1,5 @@
 <template>
   <v-row>
-    <!-- <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-domain"
-        dark
-        placeholder="*请输入单位名称"
-        color="#9575cd"
-        v-model="name"
-        :rules="unitrules"
-        @blur="selectName"
-      ></v-text-field>
-    </v-col>-->
     <v-col cols="12" sm="6">
       <v-autocomplete
         v-model="name"
@@ -25,7 +13,6 @@
         item-value="API"
         placeholder="请输入单位名称"
         prepend-icon="mdi-domain"
-        dark
         dense
         flat
         cache-items
@@ -39,7 +26,6 @@
       <v-text-field
         dense
         prepend-icon="mdi-account"
-        dark
         placeholder="请输入法定代表人"
         color="#9575cd"
         v-model="person"
@@ -49,7 +35,6 @@
       <v-text-field
         dense
         prepend-icon="mdi-book-open-outline"
-        dark
         placeholder="请输入法人代表证件名称"
         color="#9575cd"
         v-model="frdbzjmc"
@@ -58,8 +43,7 @@
                 <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-book-open-outline"
-        dark
+        prepend-icon="mdi-numeric"
         placeholder="请输入法人代表证件号码"
         color="#9575cd"
         v-model="frdbzjhm"
@@ -68,8 +52,7 @@
                     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-book-open-outline"
-        dark
+        prepend-icon="mdi-phone"
         placeholder="请输入法人代表联系电话"
         color="#9575cd"
         v-model="frdblxdh"
@@ -79,10 +62,8 @@
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
-        dark
         placeholder="请输入统一社会信用代码"
         color="#9575cd"
-        clearable
         v-model="card"
         :rules="Companyrules"
         @blur="testUnitIsExist"
@@ -91,8 +72,7 @@
                     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-book-open-outline"
-        dark
+        prepend-icon="mdi-book-open-page-variant"
         placeholder="请输入所属行业"
         color="#9575cd"
         v-model="sshy"
@@ -101,8 +81,7 @@
                     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-book-open-outline"
-        dark
+        prepend-icon="mdi-book-variant"
         placeholder="请输入发证机关"
         color="#9575cd"
         v-model="fzjg"

@@ -120,7 +120,7 @@
 					{
 						name: '期转现',
 						show: true,
-						path: "/ctt/zh/qzx?ywxh=123&zxh=1000002627"
+						path: "/ctt/zh/qzx?ywxh=123&zxh=1000001025"
 					}
 				],
 				cardColors: [

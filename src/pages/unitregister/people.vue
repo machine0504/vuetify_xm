@@ -13,7 +13,6 @@
             :items="items"
             color="pink"
             label="请选择单位类型*"
-            dark
             dense
             :rules="typerules"
             prepend-icon="mdi-podium"
@@ -35,7 +34,6 @@
           v-model="checkbox"
           :rules="[v => !!v || 'You must agree to continue!']"
           required
-          dark
           color="green"
         >
           <template v-slot:label>
@@ -47,9 +45,6 @@
         </v-checkbox>
       </v-row>
     </v-form>
-    <v-row justify="center">
-      <big style="color:#ffffff">*为必填项</big>
-    </v-row>
     <v-row justify="center">
       <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
         注册

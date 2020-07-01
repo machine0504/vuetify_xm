@@ -11,10 +11,13 @@
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
-                <v-col class="pa-3" cols="2">
+                <v-col cols="2" style="padding: 0;margin:0;">
                   <!-- <small>1/3</small> -->
                   <!-- <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon> -->
-                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                  <v-btn fab @click="reduce" x-small color="#77b5e9">
+                    <v-icon color="#fff">mdi-chevron-double-left</v-icon>
+                  </v-btn>
+                  <v-btn fab @click="reduce" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
                 </v-col> 
@@ -28,12 +31,21 @@
                   </transition> -->
                   单元
                 </v-col>
-                <v-col class="pa-3" cols="2">
+
+                <!-- <v-col class="pa-3" cols="2"> -->
+                  <v-col cols="2">
                   <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
                   <!-- <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon> -->
-                  <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
+                  <!-- <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-right</v-icon>
+                  </v-btn> -->
+                  <v-btn fab @click="reduce" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
+                  <v-btn fab @click="moveRight" x-small color="#77b5e9">
+                    <v-icon color="#fff">mdi-chevron-double-right</v-icon>
+                  </v-btn>
+
                 </v-col>
           </v-row>
           </v-touch>
@@ -48,7 +60,7 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
+                <v-col ref="listScrolla" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
@@ -569,7 +581,10 @@ export default {
     },
 
 
-
+    moveRight(){
+      console.log("moveRight");
+      console.log(this.$refs.listScrolla);
+    },
     listScroll($event) {               
       var _this = this                 
       this.ifChangeDanyuan = false;
