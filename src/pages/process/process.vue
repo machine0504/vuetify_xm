@@ -56,7 +56,7 @@
 											<template v-if="lc.hdmc=='缴费'">
 												<!-- 缴费 -->
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51445')">登记费收据</v-btn>
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('')">完税证明</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51446')">完税证明</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goToPay">去支付</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='簿记'">
@@ -98,7 +98,7 @@
 											<template v-if="lc.hdmc=='缴费'">
 												<!-- 缴费 -->
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51445')">登记费收据</v-btn>
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('')">完税证明</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51446')">完税证明</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goToPay">去支付</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='簿记'">
@@ -134,7 +134,7 @@
 											<template v-if="lc.hdmc=='缴费'">
 												<!-- 缴费 -->
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51445')">登记费收据</v-btn>
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('')">完税证明</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('51446')">完税证明</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goToPay">去支付</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='簿记'">
