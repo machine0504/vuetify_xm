@@ -1,0 +1,128 @@
+<template>
+    <v-autocomplete hide-details
+                    single-line
+                    dense
+                    hide-no-data
+                    :readonly="disabled"
+                    :label="label"
+                    :items="itemsContent"
+                    v-model="val"
+                    :style="{width: width + 'px'}"
+                    :search-input.sync="search"
+                    @blur="inputComplete"
+                    style="display: inline-block">
+    </v-autocomplete>
+</template>
+
+<script>
+    export default {
+        name: "HtAutoComplete",
+        props: {
+            label: String,
+            items: {
+                default: () => []
+            },
+            value: String,
+            disabled: Boolean,
+            ssm: Boolean,
+            sm: Boolean,
+            md: Boolean,
+            lg: Boolean,
+            xl: Boolean,
+            xxl:Boolean,
+            size: Number,
+            itemsSize: {
+                type: [Number, String],
+                default: 50,
+            },
+            accent: Boolean,
+        },
+        computed: {
+            val: {
+                get() {
+                    return this.value
+                },
+                set(val) {
+                    console.log('valSet')
+                    this.$emit('input', val)
+                    //更新历史数据
+                    let resItems = [...this.itemsContent]
+                    let itemIndex = resItems.indexOf(val)
+                    if( itemIndex !== -1){
+                        resItems.splice(itemIndex,1)
+                    }
+                    resItems.unshift(val)
+                    //限制长度
+                    if (resItems.length > this.itemsLength) {
+                        resItems = resItems.slice(0, this.itemsLength)
+                    }
+                    console.log('resItems',resItems)
+                    this.$emit('update:items', resItems)
+                }
+            },
+            width() {
+                if (this.size) {
+                    return this.size
+                }
+                if (this.ssm) {
+                    return this.ssmNum
+                }
+                if (this.sm) {
+                    return this.smNum
+                }
+                if (this.md) {
+                    return this.mdNum
+                }
+                if (this.lg) {
+                    return this.lgNum
+                }
+                if (this.xl) {
+                    return this.xlNum
+                }
+                if (this.xxl) {
+                    return this.xxlNum
+                }
+                return this.default
+
+            },
+            itemsLength() {
+                return +this.itemsSize
+            },
+            itemsContent() {
+                let res;
+                if (this.items && this.items instanceof Array) {
+                    res = this.items
+                } else {
+                    res = []
+                }
+                console.log('itemContent', res)
+                return res
+            }
+        },
+        data() {
+            return {
+                search: '',
+                ssmNum: 70,
+                smNum :120,
+                mdNum: 170,
+                lgNum: 260,
+                xlNum: 270,
+                xxlNum: 320,
+                xxxlNum: 520,
+                default: 220
+            }
+        },
+        methods:{
+            inputComplete(){
+                console.log('blur',this.search)
+                if(this.search){
+                    this.val = this.search
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+
+</style>

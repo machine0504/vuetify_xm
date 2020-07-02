@@ -20,6 +20,7 @@
                     <component :is="steps[n-1].name"
                                v-model="htnr"
                                :yw-info="ywInfo"
+                                :ycnr.sync="ycnr"
                                class="ht-step"></component>
                 </v-stepper-content>
             </template>
@@ -93,7 +94,7 @@
 
 <script>
     import {steps, chapters} from './cfg'
-    import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
+    import {queryContractDataByYwbh, saveContractData,queryContractHistoryData,saveContractHistoryData,htlx} from '@/apis/ctt-ht'
 
     export default {
         name: "qfht",
@@ -116,6 +117,7 @@
                     h: [{}]
                 },
                 htnr: {},
+                ycnr:{},
                 //幢编码用于模板使用
                 zhbm: undefined,
             }
@@ -150,9 +152,10 @@
                 let data = {...this.ywInfo}
                 data.htnr = this.htnr
                 //发送请求
-                saveContractData(data).then(() => {
-                    this.$message.success('保存成功！')
-                })
+                // saveContractData(data).then(() => {
+                //     this.$message.success('保存成功！')
+                // })
+                saveContractHistoryData(this.htlx,this.ycnr)
             },
             applyTemplateOnZh(){
                 let data = {
@@ -178,15 +181,15 @@
 					this.htnr.t1p1_6 = this.ywInfo.ysxx.tdyt;
 					this.htnr.t1p1_7 = this.ywInfo.ysxx.zdsyqqsrq;
 					this.htnr.t1p1_8 = this.ywInfo.ysxx.zdsyqzzrq;
-					
+
 					this.htnr.t1p2_1 = this.ywInfo.ysxx.xmmc;
 					this.htnr.t1p2_2 = this.ywInfo.ysxx.zh1;
 					this.htnr.t1p2_3 = this.ywInfo.ysxx.zh2;
-					
+
 					this.htnr.t2p1_1 = this.ywInfo.ysxx.fzjg;
 					this.htnr.ysxkzh = this.ywInfo.ysxx.ysxkzh;
-					
-					
+
+
                 })
             }
         },
@@ -197,7 +200,7 @@
             if (this.$route.query.ywbh) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,
-                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                    "htlx": htlx.spqfht
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
@@ -212,6 +215,11 @@
             } else {
                 this.$message.error('未获取到 ywbh的值')
             }
+
+            //加载预存数据
+            queryContractHistoryData(htlx.spqfht).then(resp => {
+                this.ycnr = resp.ycnr
+            })
         }
     }
 </script>
@@ -235,19 +243,10 @@
     .ht-step label {
         text-indent: 0;
     }
-	
-/* 	.theme--light.v-input input, .theme--light.v-input textarea {
-	    color: rgba(0, 0, 255, 0.9);
-		background-color: #abdfff;
-	}
-	.theme--light.v-input--is-disabled input{
-		color: rgba(85, 85, 0, 0.9);
-		background-color: rgba(135, 135, 135, 0.0);
-	} */
-	
+
 	.some_edit{
 		color: rgba(0, 0, 255, 0.9);
 		background-color: #c1e8ff;
 	}
-	
+
 </style>
