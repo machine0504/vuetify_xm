@@ -182,17 +182,38 @@ const companyRoles = () => {
 const houseBuildRoles = () => {
   let houseBuildArrays = [
     {
-      name: "买卖抵期房",
+      name: "测绘成果备案新建",
       show: true,
       fn: () => {
-        router.push("ctt/yw/pubyw?ywxh=13125");
+        
       }
     },
     {
-      name: "买卖现房",
+      name: "测绘成果备案注销",
       show: true,
       fn: () => {
-        router.push("ctt/yw/pubyw?ywxh=13488");
+        
+      }
+    },
+    {
+      name: "预售许可新建",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "预售许可注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "预售许可注销",
+      show: true,
+      fn: () => {
+        
       }
     },
     {
@@ -203,10 +224,220 @@ const houseBuildRoles = () => {
       }
     },
     {
+      name: "注销买卖期房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "变更",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "在建工程抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "在建工程抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房按揭",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房按揭注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房租赁",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房租赁注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "出租变更",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵期房",
+      show: true,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=13125");
+      }
+    },
+    {
+      name: "买卖抵期房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现售许可新建",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现售许可注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖现房",
+      show: true,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=13488");
+      }
+    },
+    {
+      name: "注销买卖现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
       name: "转移存量房",
       show: true,
       fn: () => {
         router.push("ctt/yw/pubyw?ywxh=13843");
+      }
+    },
+    {
+      name: "注销存量房转移",
+      show: true,
+      fn: () => {
+        router.push("ctt/yw/pubyw?ywxh=13843");
+      }
+    },
+    {
+      name: "现房抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房租赁",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房租赁注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房租赁",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房租赁注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵现房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移抵现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移抵现房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房限制",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房限制注销",
+      show: true,
+      fn: () => {
+        
       }
     },
     {
