@@ -53,7 +53,7 @@
 						 active-class="">
 							<v-row>
 								<v-col v-show="!huItem._is_chaifen" class="pa-0 " cols="2" sm="2">
-									<v-checkbox class="d-block" v-model="huItem._check">
+									<v-checkbox class="d-block ml-8" v-model="huItem._check">
 									</v-checkbox>
 								</v-col>
 								<v-col class="pa-0 " cols="10" sm="10">
