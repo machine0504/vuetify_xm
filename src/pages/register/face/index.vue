@@ -17,7 +17,7 @@
         </v-row>
         <v-row>
           <v-col align="center" justify="center">
-            <h1 style="color:#ffffff;" @click="getRandomNumFn">{{randomNum.random_number}}</h1>
+            <h1 style="color:#000000;" @click="getRandomNumFn">{{randomNum.random_number}}</h1>
           </v-col>
         </v-row>
         <v-row justify="center">

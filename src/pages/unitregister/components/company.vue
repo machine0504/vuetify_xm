@@ -64,7 +64,6 @@
         prepend-icon="mdi-badge-account-horizontal-outline"
         placeholder="请输入统一社会信用代码"
         color="#9575cd"
-        clearable
         v-model="card"
         :rules="Companyrules"
         @blur="testUnitIsExist"

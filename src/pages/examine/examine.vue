@@ -157,7 +157,7 @@
 			</div>
 			
 			<!-- 将登权利 抵押权-->
-			<div class="apply-div" v-if="+ywxh==12123">
+			<div class="apply-div" v-if="+ywxh==13123&&grInfo.dwinfo.dwlb=='银行'">
 				<div class="bit-title"><bit-title title="将登权利(抵押权)"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
@@ -179,7 +179,7 @@
 			</div>
 			
 			<!-- 意见内容 -->
-			<div class="apply-div">
+			<div class="apply-div" v-if="+ywxh==13123&&grInfo.dwinfo.dwlb=='银行'">
 				<div class="bit-title"><bit-title title="意见内容"></bit-title></div>
 				<div class="apply-content">
 					<v-card outlined>
@@ -200,8 +200,8 @@
 				</div>
 			</div>
 			
-			<!-- 按钮 --> <!-- v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&ywxh==12123" -->
-			<div class="apply-div">
+			<!-- 按钮 -->
+			<div class="apply-div" v-if="+ywxh==13123&&grInfo.dwinfo.dwlb=='银行'">
 				<div class="btn-div">
 					<v-row justify="center">
 						<v-col cols="12" sm="8" md="5" lg="3"  >
@@ -222,6 +222,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
+import baseUrlProcess from '@/common/baseurl.js';
 export default {
     components:{upLoad},
 	data(){
@@ -262,10 +263,12 @@ export default {
 			this.ywbh = this.$route.query.ywbh;
 			await this.init();
 		}
+		console.log(this.grInfo)
 	},
 	methods:{
 		//初始化
 		async init(){
+			this.isLoad = true;
 			await this.$loading.show();
 			this.getBusinessDataFn();
 			this.getZjlbFn();
@@ -289,7 +292,7 @@ export default {
 		},
 		//查看合同
 		goNextFn(){
-			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + '/export/file/download?id=1005&ywbh='+this.ywbh)});
 		},
 		//快捷输入意见
 		setYJFn(yj,type){
@@ -320,13 +323,23 @@ export default {
 				await this.$loading.show();
 				this.yijian.error = false;
 				this.applyData.jd_ql.dyq = this.jd_ql.dyq
-				await this.$api.saveData(this.applyData).then(async res=>{
-					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:(this.yijian.val!='')?this.yijian.val:'同意'}).then(async res => {
-						await this.$loading.hide();
-						this.$message.success('提交成功!');
-						this.$bit.router.replace('/index');
+				this.applyData.jd_gr.push({
+					qllb:'抵押权',
+					grlb:'企业',
+					grqch:this.grInfo.dwinfo.dwqch,
+					zjlb:this.grInfo.dwinfo.zjlb,
+					zjhm:this.grInfo.dwinfo.zjhm,
+				})
+				if(+this.ywxh==13123&&this.grInfo.dwinfo.dwlb=='银行'){
+					// console.log(this.applyData)
+					await this.$api.saveData(this.applyData).then(async res=>{
+						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:(this.yijian.val!='')?this.yijian.val:'同意'}).then(async res => {
+							await this.$loading.hide();
+							this.$message.success('提交成功!');
+							this.$bit.router.replace('/index');
+						}).catch(err=>{this.$loading.hide();});
 					}).catch(err=>{this.$loading.hide();});
-				}).catch(err=>{this.$loading.hide();});
+				}
 				
 			}else{
 				await this.$bit.scrollToErr();

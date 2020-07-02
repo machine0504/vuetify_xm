@@ -88,6 +88,7 @@ export default {
         await this.$http.post("/pay/createOrder", data).then(res => {
             console.log("发起下单");
             console.log(res);
+            window.open(res.payUrl, '_blank');
         });
     },
     async chenShouZhifu(){
@@ -101,6 +102,7 @@ export default {
         await this.$http.post("/pay/createOrder", data).then(res => {
             console.log("发起下单");
             console.log(res);
+            window.open(res.payUrl, '_blank');
         });
     },
     getPayList(){

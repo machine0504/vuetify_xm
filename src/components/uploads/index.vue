@@ -2,12 +2,13 @@
   <v-container>
     <v-form>
       <v-row align="center">
-        <v-col v-for="(item1,index1) in imgdata" :key="index1" cols="4" lg="2" xl="1">
+        <v-col v-for="(item1,index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1">
           <v-img
             :src="$bit.returnImgUrl(item1)"
             v-if="item1.zjlj"
             width="100"
             height="100"
+            :lazy-src="imgload"
             @click="previewImg(index1)"
             class="content"
             @error="imgError(item1)"
@@ -23,6 +24,14 @@
               </v-col>
             </v-row>
           </v-img>
+          <!-- <v-img
+            :src="imgload"
+            v-else
+            width="100"
+            height="100"
+            class="content"
+          >
+          </v-img> -->
         </v-col>
         <v-col cols="4" lg="2" xl="1" v-if="display">
           <div class="upload">
@@ -36,11 +45,12 @@
               :rules="[v => !!v || '文件必选']"
               show-size
               accept=".jpg, .png, .jpeg"
-              @change="uploadFile()"
+              @change="uploadFile"
               :disabled="loading.uploadIsLoading"
               :loading="loading.uploadIsLoading"
               label="点击选择文件，文件格后缀为：.jpg、.png .jpeg"
             ></v-file-input>
+            <!-- <input type="file" @change="uploadFile1($event)" class="upload-file"/> -->
           </div>
         </v-col>
       </v-row>
@@ -60,7 +70,9 @@ export default {
         uploadIsLoading: false
       },
       show: false,
-      imgshow: false
+      imgshow: false,
+      imgload:require('../../assets/loading.gif'),
+      uoloadList:this.imgdata
     };
   },
   props: {
@@ -90,7 +102,30 @@ export default {
     }
   },
   methods: {
-    uploadFile(zjxh, zjmc, index) {
+    uploadFile1(e){
+          console.log(e)
+            const that = this;
+            const reader = new FileReader(); // 创建读取文件对
+            reader.readAsDataURL(e.target.value); // 发起异步请求，读取文件
+            reader.onload = function() {
+              // 文件读取完成后
+              // 读取完成后，将结果赋值给img的src
+              that.valueUrl = this.result;
+              that.$http
+                .post("/file/upload", {
+                  zjxh: that.wjxh,
+                  ywbh: that.ywbh,
+                  zjmc: that.wjmc,
+                  imgdata: that.valueUrl.split(",")[1]
+                })
+                .then(res => {
+                  console.log(res);
+                  that.uoloadList.push(res);
+                  that.loading.uploadIsLoading = false;
+                });
+            };
+    },
+    uploadFile() {
       //检测是否选择文件
       if (this.fileInfo !== undefined) {
         //超过10M，无法上传
@@ -100,7 +135,6 @@ export default {
           //超过2M，压缩上传
           if (Math.floor(this.fileInfo.size / 1024) > 1024 * 2) {
             this.loading.uploadIsLoading = true;
-            console.log(this.fileInfo);
             const that = this;
             const reader = new FileReader(); // 创建读取文件对
             reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
@@ -119,15 +153,14 @@ export default {
             };
           } else {
             this.loading.uploadIsLoading = true;
-            console.log(this.fileInfo);
             const that = this;
             const reader = new FileReader(); // 创建读取文件对
             reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
             reader.onload = function() {
               // 文件读取完成后
               // 读取完成后，将结果赋值给img的src
-              console.log(this.result)
               that.valueUrl = this.result;
+              console.log('456',that.wjxh)
               that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
@@ -137,7 +170,7 @@ export default {
                 })
                 .then(res => {
                   console.log(res);
-                  that.imgdata.push(res);
+                  that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
                 });
             };
@@ -184,7 +217,7 @@ export default {
         })
         .then(res => {
           console.log(res);
-          this.uploadList.push(res);
+          this.uoloadList.push(res);
           this.loading.uploadIsLoading = false;
         });
     },
@@ -204,22 +237,23 @@ export default {
       //阻止冒泡
       e.stopPropagation();
       this.$http.get(`/file/delete?id=${item}`).then(res => {
-        console.log(res);
+        console.log('123',res);
         let newarr = [];
-        for (let i in this.imgdata) {
-          if (this.imgdata[i].wjxh !== item) {
-            newarr.push(this.imgdata[i]);
+        for (let i in this.uoloadList) {
+          if (this.uoloadList[i].wjxh !== item) {
+            newarr.push(this.uoloadList[i]);
           }
         }
-        this.imgdata = newarr;
+        // this.imgdata = newarr;
+        this.uoloadList=JSON.parse(JSON.stringify(newarr))
       });
     },
     //预览图片
     previewImg(index) {
       let newarray = [];
-      for (let i in this.imgdata) {
+      for (let i in this.uoloadList) {
         //newarray.push(this.imgdata[i].zjlj);
-        newarray.push(this.$bit.returnImgUrl(this.imgdata[i]));
+        newarray.push(this.$bit.returnImgUrl(this.uoloadList[i]));
       }
       console.log(newarray)
       this.$imagePreview({
