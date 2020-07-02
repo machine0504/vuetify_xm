@@ -82,17 +82,19 @@ export default {
 	},
 	async created() {
 		await this.$loading.show();
+		console.log(this.$route.query)
 		if(this.$route.query.ywxh){
 			this.ywxh = this.$route.query.ywxh;
 		}
 		let getDw = this.$bit.storage.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
-		if(this.ywxh == 12223||this.ywxh == 13122){
+		
+		if(this.ywxh == 12223||this.ywxh == 13122||this.ywxh==13843){
 			this.listType = 'KFQY'
+		}else if(this.$route.query&&this.$route.query.code&&this.$route.query.code=='gRLbList'){
+			this.listType = 'GR'
 		}else if(this.dwInfo){
 			this.listType = 'DW'
-		}else{
-			this.listType = 'GR'
 		}
 		await this.init();
 		await this.$loading.hide();
@@ -113,7 +115,7 @@ export default {
 			console.log('列表类型:',this.listType)
 			if(this.listType=='KFQY'){
 				this.headers = [
-					{ text: '幢登记单元代码', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'zhdjdydm' },
+					{ text: '小区名称', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'xmmc' },
 					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'lh' },
 					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'zl' },
 					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
@@ -123,7 +125,7 @@ export default {
 				this.headers = [
 					{ text: '创建时间', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'cjsj' },
 					{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'ywbh' },
-					{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'llywmc' },
+					{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'sjywmc' },
 					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'zl' },
 					{ text: '当前步骤', align: 'center', sortable: false, class:'bit-table-header',width:"", value: 'hdmc' },
 					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'btns' }
@@ -163,7 +165,7 @@ export default {
 		//获取历史记录（单位）
 		async getGridData(){
 			this.$loading.show();
-			await this.$api.getGridData({dwxh:this.dwInfo.dwxh,dwqch:this.dwInfo.dwqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
+			await this.$api.getGridData({zjhm:this.dwInfo.zjhm,qc:this.dwInfo.dwqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
 				this.listData = res.rows;
 				this.pageSize = +res.pageSize;
 				this.currPageNo = +res.currPageNo;
@@ -176,8 +178,14 @@ export default {
 		//获取历史记录（个人）
 		async getMyHistory(){
 			this.$loading.show();
-			await this.$api.getMyHistory({pageSize:this.pageSize,currPageNo:this.currPageNo,query:{}}).then(async res=>{
-				
+			await this.$api.getGridData({zjhm:this.grInfo.zjhm,qc:this.grInfo.grqch,_code:202006230001,rows:this.pageSize,page:this.currPageNo}).then(async res=>{
+				this.listData = res.rows;
+				this.pageSize = +res.pageSize;
+				this.currPageNo = +res.currPageNo;
+				this.pageTotal = +res.pageTotal;
+				this.total = +res.total;
+				this.isLoad = false;
+				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
 		},
 		//撤销

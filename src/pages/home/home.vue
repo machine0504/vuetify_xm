@@ -9,8 +9,9 @@
             </v-col>
           </v-row>
           <v-row>
+            <!-- 兼容更小的手机 -->
             <v-col
-              cols="3"
+              :cols="cols"
               align="center"
               justify="center"
               v-for="(item, k) in initeTypeArray"
@@ -20,45 +21,38 @@
               <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
-            <v-col cols="3" align="center" justify="center" md="2">
+            <v-col :cols="cols" align="center" justify="center" md="2">
               <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
               <span class="icon-text">更多选择</span>
             </v-col>
           </v-row>
-          <!-- <v-row justify="center" v-if="expanArray.length>0">
-            <v-expansion-panels focusable>
-              <v-expansion-panel v-for="(item,i) in 1" :key="i">
-                <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
-                <v-expansion-panel-content class="expan">
-                  <v-row>
-                    <v-col
-                      cols="3"
-                      align="center"
-                      justify="center"
-                      v-for="(item, k) in expanArray"
-                      :key="k"
-                      md="2"
-                    >
-                      <v-card
-                        width="40"
-                        height="40"
-                        :color="cardColors[k]"
-                        style="margin-bottom:2px;"
-                      >
-                        <v-icon color="#ffffff" size="40">{{ iconNames[k] }}</v-icon>
-                      </v-card>
-                      <span class="icon-text">{{ item.name }}</span>
-                    </v-col>
-                  </v-row>
-                </v-expansion-panel-content>
-              </v-expansion-panel>
-            </v-expansion-panels>
-          </v-row>-->
-
           <YeWu class="mt-5" />
         </v-form>
       </v-col>
     </v-row>
+    <v-row justify="center" v-if="expanArray.length>0">
+      <v-expansion-panels focusable>
+        <v-expansion-panel v-for="(item,i) in 1" :key="i">
+          <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
+          <v-expansion-panel-content class="expan">
+            <v-row>
+              <v-col
+                :cols="cols"
+                align="center"
+                justify="center"
+                v-for="(item, k) in expanArray"
+                :key="k"
+                md="2"
+              >
+                <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
+                <span class="icon-text">{{ item.name }}</span>
+              </v-col>
+            </v-row>
+          </v-expansion-panel-content>
+        </v-expansion-panel>
+      </v-expansion-panels>
+    </v-row>
+
     <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
@@ -72,7 +66,6 @@
             <v-col cols="6" md="4" lg="3" v-for="(item,index) in rolesArray" :key="index">
               <v-checkbox
                 v-model="item.show"
-                :disabled="index===0"
                 class="mx-2"
                 :label="item.lb"
                 @change="selectData(item.show,index)"
@@ -108,20 +101,22 @@
 </template>
 <script>
 import YeWu from "./yewu";
-import { addExpandArray, deleteExpandArray, selectExpandArray } from "./array";
-import { companyRoles, houseBuildRoles, moneyRoles ,resouceRoles} from "./roles";
+import {
+  companyRoles,
+  houseBuildRoles,
+  moneyRoles,
+  resouceRoles
+} from "./roles";
+import {userRoles} from './roles1'
 export default {
   components: {
     YeWu
   },
   data() {
     return {
-      right1:
-        localStorage["menu"] !== undefined
-          ? Boolean(JSON.parse(localStorage["menu"]).right1)
-          : false,
       //用户ID
       dlzh: "",
+      cols: 3,
       //是否展开面板
       expanShow: true,
       //扩展面板数据
@@ -129,29 +124,7 @@ export default {
       //删除的图标
       deleteArray: [],
       //普通用户角色
-      typeArray: [
-        {
-          name: "买期房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=12223");
-          }
-        },
-        {
-          name: "买抵期房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=13122");
-          }
-        },
-        {
-          name:"买现房",
-          show:true,
-          fn:()=>{
-            this.$router.push("list?ywxh=13483");
-          }
-        }
-      ],
+      typeArray: userRoles(),
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),
@@ -162,6 +135,24 @@ export default {
         require("../../assets/buy1.svg"),
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/sell.svg"),
+        require("../../assets/buysell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/sell.svg"),
+        require("../../assets/buysell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/sell.svg"),
+        require("../../assets/buysell1.svg"),
+        require("../../assets/buy1.svg"),
+        require("../../assets/sell1.svg"),
+        require("../../assets/buy1.svg"),
         require("../../assets/sell1.svg")
       ],
       initeTypeArray: [],
@@ -169,10 +160,16 @@ export default {
       // 角色
       rolesArray: [],
       //接受暂存数据
-      filterData:[]
+      filterData: []
     };
   },
   async created() {
+    //判断屏幕大小 向下兼容5s等小屏设备
+    if (document.body.clientWidth <= 320) {
+      this.cols = 4;
+    } else {
+      this.cols = 3;
+    }
     //注册直接模拟登录
     if (this.$route.params.account !== undefined) {
       await this.$http
@@ -209,6 +206,7 @@ export default {
           //角色 开发企业
           if (res.dwinfo.dwlb === "开发企业") {
             this.typeArray = this.typeArray.concat(companyRoles());
+            console.log('789',this.typeArray)
             this.inite();
           } else if (res.dwinfo.dwlb === "银行") {
             this.typeArray = this.typeArray.concat(moneyRoles());
@@ -216,45 +214,13 @@ export default {
           } else if (res.dwinfo.dwlb === "住建/房管") {
             this.typeArray = this.typeArray.concat(houseBuildRoles());
             this.inite();
-          }else if(res.dwinfo.dwlb==="资规局"){
-            this.typeArray=this.typeArray.concat(resouceRoles())
-            this.inite()
+          } else if (res.dwinfo.dwlb === "资规局") {
+            this.typeArray = this.typeArray.concat(resouceRoles());
+            this.inite();
           }
         } else {
           this.inite();
         }
-        // this.dlzh = res.userinfo.dlzh;
-        // if (this.dlzh !== localStorage["dlzh"]) {
-        //   this.right1 = true;
-        //   this.right2 = true;
-        //   this.right3 = true;
-        //   this.right4 = true;
-        //   let menu = {
-        //     right1: this.right1,
-        //     right2: this.right2,
-        //     right3: this.right3,
-        //     right4: this.right4
-        //   };
-        //   localStorage["dlzh"] = this.dlzh;
-        //   localStorage["menu"] = JSON.stringify(menu);
-        //   this.selectData1();
-        //   this.selectData2();
-        //   this.selectData3();
-        //   this.selectData4();
-        // } else {
-        //   let menu = {
-        //     right1: this.right1,
-        //     right2: this.right2,
-        //     right3: this.right3,
-        //     right4: this.right4
-        //   };
-        //   localStorage["dlzh"] = this.dlzh;
-        //   localStorage["menu"] = JSON.stringify(menu);
-        //   this.selectData1();
-        //   this.selectData2();
-        //   this.selectData3();
-        //   this.selectData4();
-        // }
       });
     }
   },
@@ -277,167 +243,47 @@ export default {
     selectData(show, index) {
       if (!show) {
         switch (index) {
+          case 0:
+            this.filterData = this.typeArray.slice(0,userRoles().length);
+            this.typeArray = this.typeArray.slice(userRoles().length);
+            console.log(this.typeArray)
+            this.inite();
+            break;
           case 1:
-            this.filterData=this.typeArray.splice(index+1)
-            this.typeArray = this.typeArray.splice(0,2);
+            this.filterData = this.typeArray.slice(userRoles().length);
+            this.typeArray = this.typeArray.slice(0, userRoles().length);
+            console.log(this.typeArray)
             this.inite();
             break;
         }
-      }else{
-        switch(index){
+      } else {
+        switch (index) {
+          case 0:
+            this.typeArray = this.typeArray.concat(this.filterData);
+            console.log(this.typeArray)
+            this.inite();
+            break;
           case 1:
-            this.typeArray=this.typeArray.concat(this.filterData)
-            this.inite()
+            this.typeArray = this.typeArray.concat(this.filterData);
+            console.log(this.typeArray)
+            this.inite();
             break;
         }
       }
     },
-    selectData1() {
-      if (this.right1) {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.concat(this.items1);
-        this.inite();
-      } else {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.filter(item => {
-          let list = this.items1.map(v => v.name);
-          return !list.includes(item.name);
-        });
-        if (this.expanArray.length > 0) {
-          this.expanArray = this.expanArray.filter(item => {
-            let list = this.items1.map(v => v.name);
-            return !list.includes(item.name);
-          });
-        }
-        this.inite();
-      }
-    },
-    selectData2() {
-      if (this.right2) {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.concat(this.items2);
-        this.inite();
-      } else {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.filter(item => {
-          let list = this.items2.map(v => v.name);
-          return !list.includes(item.name);
-        });
-        if (this.expanArray.length > 0) {
-          this.expanArray = this.expanArray.filter(item => {
-            let list = this.items2.map(v => v.name);
-            return !list.includes(item.name);
-          });
-        }
-        this.inite();
-      }
-    },
-    selectData3() {
-      if (this.right3) {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.concat(this.items3);
-        this.inite();
-      } else {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.filter(item => {
-          let list = this.items3.map(v => v.name);
-          return !list.includes(item.name);
-        });
-        if (this.expanArray.length > 0) {
-          this.expanArray = this.expanArray.filter(item => {
-            let list = this.items3.map(v => v.name);
-            return !list.includes(item.name);
-          });
-        }
-        this.inite();
-      }
-    },
-    selectData4() {
-      //console.log('ss')
-      if (this.right4) {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.concat(this.items4);
-        this.inite();
-      } else {
-        let menu = {
-          right1: this.right1,
-          right2: this.right2,
-          right3: this.right3,
-          right4: this.right4
-        };
-        localStorage["menu"] = JSON.stringify(menu);
-        this.typeArray = this.typeArray.filter(item => {
-          let list = this.items4.map(v => v.name);
-          return !list.includes(item.name);
-        });
-        if (this.expanArray.length > 0) {
-          this.expanArray = this.expanArray.filter(item => {
-            let list = this.items4.map(v => v.name);
-            return !list.includes(item.name);
-          });
-        }
-        this.inite();
-      }
-    },
     inite() {
-      if (document.body.clientWidth > 960) {
-        if (this.typeArray.length > 11) {
-          this.expanArray = [];
-        }
-      } else {
-        if (this.typeArray.length > 7) {
-          this.expanArray = [];
-        }
-      }
+      this.expanArray=[]
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
+          if (i > 16) {
+            this.expanArray.push(this.typeArray[i]);
+          }
+        } else if (document.body.clientWidth>320) {
           if (i > 10) {
             this.expanArray.push(this.typeArray[i]);
           }
         } else {
-          if (i > 6) {
+          if (i > 7) {
             this.expanArray.push(this.typeArray[i]);
           }
         }
@@ -449,15 +295,19 @@ export default {
           this.initeTypeArray.push(this.typeArray[i]);
           num++;
         }
-        // if (document.body.clientWidth > 960) {
-        //   if (num == 11) {
-        //     break;
-        //   }
-        // } else {
-        //   if (num == 7) {
-        //     break;
-        //   }
-        // }
+        if (document.body.clientWidth > 960) {
+          if (num === 17) {
+            break;
+          }
+        } else if (document.body.clientWidth > 320) {
+          if (num === 11) {
+            break;
+          }
+        } else {
+          if (num === 8) {
+            break;
+          }
+        }
       }
     },
     closeDialog() {

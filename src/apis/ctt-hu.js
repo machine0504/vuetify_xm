@@ -47,3 +47,13 @@ export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + 
 		...newhu
 	}]
 });
+
+//业务列表查询-按业务序号
+export const yw_querylist = (ywxh, pageNo = '1', pageSize = '10', data = {}) => http.post('v1/h/getAllzyyw/page', {
+	currPageNo: pageNo,
+	pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
+	query: {
+		ywxh: ywxh,
+		...data
+	}
+});
