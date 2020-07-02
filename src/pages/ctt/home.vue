@@ -126,6 +126,11 @@
 						name: '宗地新建',
 						show: true,
 						path: "/ctt/ziyuan/zd/list?ywxh=3410",
+					},
+					{
+						name: '户变更',
+						show: true,
+						path: "/ctt/ziyuan/h/list?ywxh=3720"
 					}
 				],
 				cardColors: [
