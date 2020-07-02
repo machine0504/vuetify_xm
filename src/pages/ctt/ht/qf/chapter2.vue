@@ -41,7 +41,7 @@
             ，土地使用权终止日期为
             <ht-date-picker v-model="htnr.t1p1_8"/>
             。
-        </p>		
+        </p>
         <!--   t1p2      -->
         <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.xmmc">
 
@@ -207,7 +207,8 @@
         <p> 3．该商品房没有司法查封或其他限制转让的情况； </p>
         <!--   t5p4      -->
         <p> 4．
-            <ht-input v-model="htnr.t5p4_1" xxl/></p>
+<!--            <ht-input v-model="htnr.t5p4_1" xxl/></p>-->
+            <ht-auto-complete v-model="htnr.t5p4_1" :items.sync="history.t5p4_1" xxl/></p>
         <!--   t5p5      -->
         <p> 5．
             <ht-input v-model="htnr.t5p5_1" xxl/>
@@ -231,13 +232,17 @@
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtDatePicker from '../components/HtDatePicker'
+    import HtAutoComplete from '../components/HtAutoComplete'
 
     export default {
         name: "chapter2",
-        components: {HtInput, HtRadioGroupInput, HtRadioGroup,HtDatePicker},
+        components: {HtInput, HtRadioGroupInput, HtRadioGroup,HtDatePicker,HtAutoComplete},
         props: {
             value: Object,
-            ywInfo: Object
+            ywInfo: Object,
+            ycnr:{
+                type:Object
+            },
         },
         data() {
             return {}
@@ -249,6 +254,17 @@
                 },
                 set(val) {
                     this.$emit('input', val)
+                }
+            },
+            history:{
+                get(){
+                    if(this.ycnr){
+                        return this.ycnr
+                    }
+                    return {}
+                },
+                set(val){
+                    this.$emit('update:ycnr',val)
                 }
             }
         },

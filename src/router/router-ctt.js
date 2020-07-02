@@ -241,7 +241,43 @@ export default [
 			    name: 'ctt-zh-qzx',
 			    component: () => import('../pages/ctt/zh/qzx'),
 			    meta:{ title: '期转现',cttBar: true}
-			}
+			},
+			{
+				path: 'ziyuan/zd/list',
+				name: 'ctt-ziyuan-zd-list',
+				component: () => import('../pages/ctt/ziyuan/zd/list'),
+				meta:{ title: '宗地列表',cttBar: true}
+			},
+			{
+				path: 'ziyuan/zd/detail',
+				name: 'ctt-ziyuan-zd-detail',
+				component: () => import('../pages/ctt/ziyuan/zd/detail'),
+				meta:{ title: '宗地详情',cttBar: true}
+			},
+			{
+				path: 'ziyuan/h/list',
+				name: 'ctt-ziyuan-h-list',
+				component: () => import('../pages/ctt/ziyuan/h/list'),
+				meta:{ title: '户变更列表',cttBar: true}
+			},
+			{
+				path: 'ziyuan/h/detail',
+				name: 'ctt-ziyuan-h-detail',
+				component: () => import('../pages/ctt/ziyuan/h/detail'),
+				meta:{ title: '户变更详情',cttBar: true}
+			},
+			{
+				path: 'ziyuan/dw',
+				name: 'ctt-dw',
+				component: () => import('../pages/ctt/ziyuan/dw/list'),
+				meta:{ title: '单位列表',cttBar: true ,keepAlive: false}
+			},
+			{
+				path: 'dw/detail',
+				name: 'ctt-dw-detail',
+				component: () => import('../pages/ctt/ziyuan/dw/detail'),
+				meta:{ title: '单位详细',cttBar: true}
+			},
         ]
     }
 ]
