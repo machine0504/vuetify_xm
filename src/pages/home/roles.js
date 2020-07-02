@@ -2,138 +2,172 @@ import router from '../../router/router.js'
 //开发企业
 const companyRoles = () => {
   let companyArray = [
-    // {
-    //     name:'预售许可新建',
-    //     show:true
-    // },
-    // {
-    //     name:'预售许可注销',
-    //     show:true
-    // },
-    // {
-    //     name:'现售许可新建',
-    //     show:true
-    // },
-    // {
-    //     name:'现售许可注销',
-    //     show:true
-    // },
-    // {
-    //     name:'首次登记',
-    //     show:true
-    // },
-    // {
-    //     name:'注销登记',
-    //     show:true
-    // },
-    // //
-    // {
-    //     name:'卖期房',
-    //     show:true
-    // },
-    // {
-    //     name:'撤期房',
-    //     show:true
-    // },
-    // {
-    //     name:'卖现房',
-    //     show:true
-    // },
-    // {
-    //     name:'撤现房',
-    //     show:true
-    // },
-    // //
-    // {
-    //     name:'更名',
-    //     show:true
-    // },
-    // //
-    // {
-    //     name:'在建工程抵押',
-    //     show:true
-    // },
-    // {
-    //     name:'在建工程抵押注销',
-    //     show:true
-    // },
-    // {
-    //     name:'现房抵押',
-    //     show:true
-    // },
-    // {
-    //     name:'现房抵押注销',
-    //     show:true
-    // },
-    // //
-    // {
-    //     name:'期房出租',
-    //     show:true
-    // },
-    // {
-    //     name:'期房撤租',
-    //     show:true
-    // },
-    // {
-    //     name:'现房出租',
-    //     show:true
-    // },
-    // {
-    //     name:'现房撤租',
-    //     show:true
-    // },
-    // //
-    // {
-    //     name:'卖抵期房',
-    //     show:true
-    // },
-    // {
-    //     name:'撤卖抵期房',
-    //     show:true
-    // },
-    // {
-    //     name:'卖抵现房',
-    //     show:true
-    // },
-    // {
-    //     name:'撤卖抵现房',
-    //     show:true
-    // }
     {
-      name: "卖期房",
-      show: true,
-      fn: () => {
-        router.push("list?ywxh=12223");
-      }
+        name:'预售许可新建',
+        show:true,
+        fn:()=>{
+
+        }
     },
     {
-      name: "卖抵期房",
-      show: true,
-      fn: () => {
-        router.push("list?ywxh=13122");
-      }
+        name:'预售许可注销',
+        show:true,
+        fn:()=>{
+          
+        }
     },
     {
-      name:"卖现房",
-      show:true,
-      fn:()=>{
-        router.push("list?ywxh=13483");
-      }
+        name:'现售许可新建',
+        show:true,
+        fn:()=>{
+          
+        }
     },
-    // {
-    //   name: "幢新建",
-    //   show: true,
-    //   fn: () => {
-    //     router.push("ctt/zh/zhList");
-    //   }
-    // },
-    // {
-    //   name: "户新建",
-    //   show: true,
-    //   fn: () => {
-    //     router.push("ctt/hu/list");
-    //   }
-    // },
+    {
+        name:'现售许可注销',
+        show:true,
+        fn:()=>{
+          
+        }
+    },
+    {
+        name:'首次登记',
+        show:true,
+        fn:()=>{
+          
+        }
+    },
+    {
+        name:'注销登记',
+        show:true,
+        fn:()=>{
+          
+        }
+    },
+    //
+    {
+        name:'卖期房',
+        show:true,
+        fn: () => {
+          router.push("list?ywxh=12223");
+        }
+    },
+    {
+        name:'撤期房',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'卖现房',
+        show:true,
+        fn:()=>{
+          router.push("list?ywxh=13483");
+        }
+    },
+    {
+        name:'撤现房',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    //
+    {
+        name:'更名',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    //
+    {
+        name:'在建工程抵押',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'在建工程抵押注销',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'现房抵押',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'现房抵押注销',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    //
+    {
+        name:'期房出租',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'期房撤租',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'现房出租',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'现房撤租',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    //
+    {
+        name:'卖抵期房',
+        show:true,
+        fn: () => {
+          router.push("list?ywxh=13122");
+        }
+    },
+    {
+        name:'撤卖抵期房',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'卖抵现房',
+        show:true,
+        fn:()=>{
+
+        }
+    },
+    {
+        name:'撤卖抵现房',
+        show:true,
+        fn:()=>{
+
+        }
+    },
     {
       name: "工作列表",
       show: true,
@@ -170,9 +204,9 @@ const houseBuildRoles = () => {
     },
     {
       name: "转移存量房",
-      show: false,
+      show: true,
       fn: () => {
-        router.push("ctt/yw/pubyw?ywxh=6110");
+        router.push("ctt/yw/pubyw?ywxh=13843");
       }
     },
     {
