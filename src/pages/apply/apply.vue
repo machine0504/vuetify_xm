@@ -30,7 +30,7 @@
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="单元代码" :value="applyData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
+									<bit-input disabled auto-grow label="登记代码" :value="applyData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="坐落" :value="applyData.yd_f.zhlist[0].hlist[0].zl"></bit-input>
@@ -230,6 +230,9 @@ export default {
 			this.isLoad = true;
 			await this.$loading.show();
 			await this.getApplyData();
+			await this.$http.get('/ywdy/getYwdy',{params:{ywmcxh:this.ywxh}}).then(async res=>{
+				console.log(77777,res)
+			})
 		},
 		//获取房屋信息
 		async getApplyData(){

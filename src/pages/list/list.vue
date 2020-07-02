@@ -87,7 +87,8 @@ export default {
 		}
 		let getDw = this.$bit.storage.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
-		if(this.ywxh == 12223||this.ywxh == 13122){
+		
+		if(this.ywxh == 12223||this.ywxh == 13122||this.ywxh==13843){
 			this.listType = 'KFQY'
 		}else if(this.dwInfo){
 			this.listType = 'DW'
@@ -113,7 +114,7 @@ export default {
 			console.log('列表类型:',this.listType)
 			if(this.listType=='KFQY'){
 				this.headers = [
-					{ text: '幢登记单元代码', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'zhdjdydm' },
+					{ text: '小区名称', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'xmmc' },
 					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'lh' },
 					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'zl' },
 					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
@@ -123,7 +124,7 @@ export default {
 				this.headers = [
 					{ text: '创建时间', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'cjsj' },
 					{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'ywbh' },
-					{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'llywmc' },
+					{ text: '业务名称', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'sjywmc' },
 					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'zl' },
 					{ text: '当前步骤', align: 'center', sortable: false, class:'bit-table-header',width:"", value: 'hdmc' },
 					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'btns' }

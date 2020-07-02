@@ -228,6 +228,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
+import baseUrlProcess from '@/common/baseurl.js';
 export default {
     components:{upLoad},
 	data(){
@@ -284,9 +285,9 @@ export default {
 				this.zjlbLoadSt = 'success';
 			}).catch(err=>{});
 		},
-		//查看合同  http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
+		//查看合同
 		goContractFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent('http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024')});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + '/export/file/download?id=1005&ywbh='+this.ywbh)});
 		},
 		//分享二维码给购房人
 		async shareFn(){

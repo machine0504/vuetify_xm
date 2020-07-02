@@ -34,6 +34,8 @@ const getProcess = async (data) => http.get('/workflow/status/v2',{params:data,b
 //申请提交 流程 
 const submitData =  async (data) => http.post('/workflow/submit',data,{bitload:false});
 
+//业务定义
+const getYwdy = async (data) => http.get('/ywdy/getYwdy',{params:data,bitload:false});
 
 export default {
 	getGrInfo,
@@ -46,5 +48,6 @@ export default {
 	getGridData,
 	getMyHistory,
 	getProcess,
-	submitData
+	submitData,
+	getYwdy
 }
