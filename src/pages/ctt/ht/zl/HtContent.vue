@@ -5,7 +5,7 @@
              <p>出租方：<ht-input v-model="zrf.zrfqch"
                               disabled />（以下简称甲方）：</p>
             <p>证件类型：
-                <ht-input v-model="zrf.zrfzj"
+                <ht-input v-model="zrf.zrfzjlb"
                           disabled />
             </p>
              <p>证件号码：
@@ -24,29 +24,33 @@
                           disabled />
              </p>
 
-             <p>授权代理人：
-                <ht-input v-model="zrf.zrfwtr"
-                          disabled />
-            </p>
-             <p>证件类型：
-                <ht-input v-model="zrf.zrfwtrzjlb"
-                          disabled />
-            </p>
-             <p>证件号码：
-                 <ht-input v-model="zrf.zrfwtrzjhm"
-                           disabled />
-             </p>
-            <p>地&nbsp;&nbsp;址：
-                <ht-input v-model="zrf.zrfwtrlxdz"
-                          lg
-                          disabled />
+           <span v-for="(zrfdlr,index) in zrf.zrfdlr"
+                 :key="'zrfdlr-'+ index">
 
-            </p>
-             <p>
-              电&nbsp;&nbsp;话：
-                <ht-input v-model="zrf.zrfwtrlxdh"
+               <p>授权代理人：
+                <ht-input v-model="zrfdlr.dlrqch"
                           disabled />
-             </p>
+                </p>
+                 <p>证件类型：
+                    <ht-input v-model="zrfdlr.dlrzjlb"
+                              disabled />
+                </p>
+                 <p>证件号码：
+                     <ht-input v-model="zrfdlr.dlrzjhm"
+                               disabled />
+                 </p>
+                <p>地&nbsp;&nbsp;址：
+                    <ht-input v-model="zrfdlr.dlrlxdz"
+                              lg
+                              disabled />
+                </p>
+                 <p>
+                  电&nbsp;&nbsp;话：
+                    <ht-input v-model="zrfdlr.dlrlxdh"
+                              disabled />
+                 </p>
+
+            </span>
 
          </span>
         <span v-for="(srf,index) in ywInfo.srf"
@@ -148,14 +152,10 @@
         </span>
 
         <h3>第二条 房屋用途</h3>
-        <!--    t2p1    -->
-        <p>（1）经甲乙双方协商一致，同意该房屋成交价格为人民币
-            <ht-input sm
-                      number
-                      v-model="htnr.t2p1_1" />
-            (大写:
-            <ht-money-uppercase :value="htnr.t2p1_1" />
-            )元。
+        <p>该房屋用途为
+            <ht-input xxl
+                      v-model="htnr.t2d1" />
+            。 除双方另有约定外，乙方不得任改变房屋用途。
         </p>
 
 
@@ -283,7 +283,7 @@
 
         <h3>第十三条 提前终止合同</h3>
         <p>租赁期间，任何一方提出终止合同，需提前
-            <ht-input v-model="htnr.t13d2"
+            <ht-input v-model="htnr.t13d1"
                       number
                       ssm />
             月书面通知对方，经双方协商后签订终止合同书，在终止合同书签订前，本合同仍有效。如因国家建设、不可抗力因素或出现本合同第十条规定的情形，甲方必须终止合同时，一般应提前
