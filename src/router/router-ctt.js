@@ -241,6 +241,18 @@ export default [
 			    name: 'ctt-zh-qzx',
 			    component: () => import('../pages/ctt/zh/qzx'),
 			    meta:{ title: '期转现',cttBar: true}
+			},
+			{
+				path: 'ziyuan/zd/list',
+				name: 'ctt-ziyuan-zd-list',
+				component: () => import('../pages/ctt/ziyuan/zd/list'),
+				meta:{ title: '宗地列表',cttBar: true}
+			},
+			{
+				path: 'ziyuan/zd/detail',
+				name: 'ctt-ziyuan-zd-detail',
+				component: () => import('../pages/ctt/ziyuan/zd/detail'),
+				meta:{ title: '宗地详情',cttBar: true}
 			}
         ]
     }
