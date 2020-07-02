@@ -43,7 +43,7 @@ const storage = window.localStorage || localStorage;
 //路由拦截
 router.beforeEach((to, from, next) => {
 	
-	if(to.path=='/index'){
+	if(to.path=='/index'||to.path=='/login'){
 		next()
 	}else{
 		if (Boolean(localStorage['isLogin'])&&Boolean(localStorage['_userinfo'])) {
