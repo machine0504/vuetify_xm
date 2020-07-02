@@ -461,10 +461,59 @@ const houseBuildRoles = () => {
 const moneyRoles = () => {
   let moneyArrays = [
     {
+      name: "在建工程抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "在建工程抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房按揭",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "变更",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
       name: "现房抵押",
       show: true,
       fn: () => {
         router.push("houses/?ywxh=2031");
+      }
+    },
+    {
+      name: "现房抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押注销",
+      show: true,
+      fn: () => {
+        
       }
     },
     {
@@ -480,14 +529,6 @@ const moneyRoles = () => {
 //资规局
 const resouceRoles=()=>{
   let resouceArrays=[
-    // {
-    //   name:'预审',
-    //   show:true,
-    //   fn:()=>{
-    //     // router.push("examine")
-    //     router.push("ctt/yw/pubyw?ywxh=13124");
-    //   }
-    // },
     {
       name:"效率统计",
       show:true,
@@ -498,6 +539,215 @@ const resouceRoles=()=>{
   ]
   return resouceArrays
 }
+//资规
+const natureRoles=()=>{
+  let natureArrays=[
+    {
+      name: "权籍调查成果备案新建",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "权籍调查成果备案注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖期房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "注销买卖期房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "变更",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "在建工程抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "在建工程抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房按揭",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房按揭注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房限制",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房限制注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵期房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵期房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "首次登记",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "注销登记",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "注销买卖现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移存量房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "注销存量房转移",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房限制",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房限制注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵现房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移抵存量房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移抵存量房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    }
+  ]
+  return natureArrays
+}
 export {
-  companyRoles, houseBuildRoles, moneyRoles,resouceRoles
+  companyRoles, houseBuildRoles, moneyRoles,resouceRoles,natureRoles
 }
