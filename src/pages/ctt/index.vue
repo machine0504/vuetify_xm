@@ -8,13 +8,6 @@
     export default {
         name: "ctt-home",
         computed: {
-            showBar() {
-                return this.$store.state.CTTBar.bar
-            },
-            barTitle() {
-                return this.$store.state.CTTBar.title
-            },
-
         },
         created() {
             // console.log(this.$router)
