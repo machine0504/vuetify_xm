@@ -131,6 +131,11 @@
 						name: '户变更',
 						show: true,
 						path: "/ctt/ziyuan/h/list?ywxh=3720"
+					},
+					{
+						name: '单位新建',
+						show: true,
+						path: "/ctt/ziyuan/dw?ywxh=1110"
 					}
 				],
 				cardColors: [
