@@ -6,7 +6,7 @@ module.exports = {
   productionSourceMap:false,
   //打包路径配置
   // 项目基础路径 '/ii'
-  publicPath: '/ii',
+  publicPath: '/',
   // 项目输出文件名 'dist'
   outputDir: 'dist',
   //资源路径
