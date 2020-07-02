@@ -68,7 +68,7 @@
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
-            if(this.ywxh == "6110" || this.ywxh == "6210" || this.ywxh == "13125" || this.ywxh == "12225"){//存量房、期房网签、现房网签、买卖抵现房
+            if(this.ywxh == "13488" || this.ywxh == "13848" || this.ywxh == "13125" || this.ywxh == "12225"){//存量房、期房网签、现房网签、买卖抵现房
 				this.headers =[{
 						text: '业务编号',
 						value: 'ywbh',
