@@ -117,7 +117,7 @@ export default {
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
       { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
       { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-      { text: "我的业务", icon: "mdi-chart-line", to: "/list" },
+      { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
       { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "" }

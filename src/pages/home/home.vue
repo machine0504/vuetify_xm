@@ -107,6 +107,7 @@ import {
   moneyRoles,
   resouceRoles
 } from "./roles";
+import {userRoles} from './roles1'
 export default {
   components: {
     YeWu
@@ -123,53 +124,7 @@ export default {
       //删除的图标
       deleteArray: [],
       //普通用户角色
-      typeArray: [
-        {
-          name: "买期房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=12223");
-          }
-        },
-        {
-          name: "买抵期房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=13122");
-          }
-        },
-        {
-          name: "买现房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=13483");
-          }
-        }
-      ],
-      //消费者角色
-        userRoles: [
-        {
-          name: "买期房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=12223");
-          }
-        },
-        {
-          name: "买抵期房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=13122");
-          }
-        },
-        {
-          name: "买现房",
-          show: true,
-          fn: () => {
-            this.$router.push("list?ywxh=13483");
-          }
-        }
-      ],
+      typeArray: userRoles(),
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),
@@ -251,6 +206,7 @@ export default {
           //角色 开发企业
           if (res.dwinfo.dwlb === "开发企业") {
             this.typeArray = this.typeArray.concat(companyRoles());
+            console.log('789',this.typeArray)
             this.inite();
           } else if (res.dwinfo.dwlb === "银行") {
             this.typeArray = this.typeArray.concat(moneyRoles());
@@ -288,13 +244,15 @@ export default {
       if (!show) {
         switch (index) {
           case 0:
-            this.filterData = this.typeArray.splice(0,this.userRoles.length);
-            this.typeArray = this.typeArray.splice(this.userRoles.length);
+            this.filterData = this.typeArray.slice(0,userRoles().length);
+            this.typeArray = this.typeArray.slice(userRoles().length);
+            console.log(this.typeArray)
             this.inite();
             break;
           case 1:
-            this.filterData = this.typeArray.splice(this.userRoles.length);
-            this.typeArray = this.typeArray.splice(0, this.userRoles.length);
+            this.filterData = this.typeArray.slice(userRoles().length);
+            this.typeArray = this.typeArray.slice(0, userRoles().length);
+            console.log(this.typeArray)
             this.inite();
             break;
         }
@@ -302,29 +260,18 @@ export default {
         switch (index) {
           case 0:
             this.typeArray = this.typeArray.concat(this.filterData);
+            console.log(this.typeArray)
             this.inite();
             break;
           case 1:
             this.typeArray = this.typeArray.concat(this.filterData);
+            console.log(this.typeArray)
             this.inite();
             break;
         }
       }
     },
     inite() {
-      // if (document.body.clientWidth > 960) {
-      //   if (this.typeArray.length > 17) {
-      //     this.expanArray = [];
-      //   }
-      // } else if (document.body.clientWidth > 320) {
-      //   if (this.typeArray.length > 11) {
-      //     this.expanArray = [];
-      //   }
-      // } else {
-      //   if (this.typeArray.length > 8) {
-      //     this.expanArray = [];
-      //   }
-      // }
       this.expanArray=[]
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
