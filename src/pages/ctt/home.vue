@@ -64,7 +64,7 @@
 					},
 					{
 						name: '期房合同',
-						show: false,
+						show: true,
 						path: "/ctt/ht/qf?ywbh=2020020300002"
 					},
 					{
@@ -131,6 +131,11 @@
 						name: '户变更',
 						show: true,
 						path: "/ctt/ziyuan/h/list?ywxh=3720"
+					},
+					{
+						name: '单位新建',
+						show: true,
+						path: "/ctt/ziyuan/dw?ywxh=1110"
 					}
 				],
 				cardColors: [

@@ -265,7 +265,19 @@ export default [
 				name: 'ctt-ziyuan-h-detail',
 				component: () => import('../pages/ctt/ziyuan/h/detail'),
 				meta:{ title: '户变更详情',cttBar: true}
-			}
+			},
+			{
+				path: 'ziyuan/dw',
+				name: 'ctt-dw',
+				component: () => import('../pages/ctt/ziyuan/dw/list'),
+				meta:{ title: '单位列表',cttBar: true ,keepAlive: false}
+			},
+			{
+				path: 'dw/detail',
+				name: 'ctt-dw-detail',
+				component: () => import('../pages/ctt/ziyuan/dw/detail'),
+				meta:{ title: '单位详细',cttBar: true}
+			},
         ]
     }
 ]
