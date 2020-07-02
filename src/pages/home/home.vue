@@ -171,8 +171,8 @@ export default {
 	//每次进入都要重新登录 切勿频繁进入
 	//await this.$loading.show();
 	//清除 缓存
-	this.$bit.storage.clear();
-	this.$bit.session.clear();
+	// this.$bit.storage.clear();
+	// this.$bit.session.clear();
 	//获取皖事通返回的token 并登陆我们的系统
 	this.href = window.location.href;
 	if(this.$route.query&&this.$route.query.token){
