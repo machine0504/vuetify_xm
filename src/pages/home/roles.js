@@ -357,6 +357,90 @@ const houseBuildRoles = () => {
       }
     },
     {
+      name: "存量房抵押",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房抵押注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房租赁",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "现房租赁注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房租赁",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "存量房租赁注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "买卖抵现房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移抵现房",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "转移抵现房注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房限制",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
+      name: "期房限制注销",
+      show: true,
+      fn: () => {
+        
+      }
+    },
+    {
       name: "工作列表",
       show: true,
       fn: () => {
