@@ -174,6 +174,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
+import baseUrlProcess from '@/common/baseurl.js';
 export default {
     components:{upLoad},
 	data(){
@@ -248,7 +249,7 @@ export default {
 		},
 		//查看合同
 		goNextFn(){
-			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + '/export/file/download?id=1005&ywbh='+this.ywbh)});
 		},
 		//保存
 		async saveFn(){
