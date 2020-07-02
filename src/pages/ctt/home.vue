@@ -64,7 +64,7 @@
 					},
 					{
 						name: '期房合同',
-						show: false,
+						show: true,
 						path: "/ctt/ht/qf?ywbh=2020020300002"
 					},
 					{
