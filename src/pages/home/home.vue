@@ -30,6 +30,29 @@
         </v-form>
       </v-col>
     </v-row>
+    <v-row justify="center" v-if="expanArray.length>0">
+      <v-expansion-panels focusable>
+        <v-expansion-panel v-for="(item,i) in 1" :key="i">
+          <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
+          <v-expansion-panel-content class="expan">
+            <v-row>
+              <v-col
+                :cols="cols"
+                align="center"
+                justify="center"
+                v-for="(item, k) in expanArray"
+                :key="k"
+                md="2"
+              >
+                <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
+                <span class="icon-text">{{ item.name }}</span>
+              </v-col>
+            </v-row>
+          </v-expansion-panel-content>
+        </v-expansion-panel>
+      </v-expansion-panels>
+    </v-row>
+
     <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
       <v-card>
         <v-toolbar dark color="primary">
@@ -43,7 +66,6 @@
             <v-col cols="6" md="4" lg="3" v-for="(item,index) in rolesArray" :key="index">
               <v-checkbox
                 v-model="item.show"
-                :disabled="index===0"
                 class="mx-2"
                 :label="item.lb"
                 @change="selectData(item.show,index)"
@@ -79,7 +101,12 @@
 </template>
 <script>
 import YeWu from "./yewu";
-import { companyRoles, houseBuildRoles, moneyRoles ,resouceRoles} from "./roles";
+import {
+  companyRoles,
+  houseBuildRoles,
+  moneyRoles,
+  resouceRoles
+} from "./roles";
 export default {
   components: {
     YeWu
@@ -88,7 +115,7 @@ export default {
     return {
       //用户ID
       dlzh: "",
-      cols:3,
+      cols: 3,
       //是否展开面板
       expanShow: true,
       //扩展面板数据
@@ -112,9 +139,33 @@ export default {
           }
         },
         {
-          name:"买现房",
-          show:true,
-          fn:()=>{
+          name: "买现房",
+          show: true,
+          fn: () => {
+            this.$router.push("list?ywxh=13483");
+          }
+        }
+      ],
+      //消费者角色
+        userRoles: [
+        {
+          name: "买期房",
+          show: true,
+          fn: () => {
+            this.$router.push("list?ywxh=12223");
+          }
+        },
+        {
+          name: "买抵期房",
+          show: true,
+          fn: () => {
+            this.$router.push("list?ywxh=13122");
+          }
+        },
+        {
+          name: "买现房",
+          show: true,
+          fn: () => {
             this.$router.push("list?ywxh=13483");
           }
         }
@@ -147,22 +198,22 @@ export default {
         require("../../assets/buy1.svg"),
         require("../../assets/sell1.svg"),
         require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
+        require("../../assets/sell1.svg")
       ],
       initeTypeArray: [],
       dialog: false,
       // 角色
       rolesArray: [],
       //接受暂存数据
-      filterData:[]
+      filterData: []
     };
   },
   async created() {
     //判断屏幕大小 向下兼容5s等小屏设备
-    if(document.body.clientWidth<=320){
-      this.cols=4
-    }else{
-      this.cols=3
+    if (document.body.clientWidth <= 320) {
+      this.cols = 4;
+    } else {
+      this.cols = 3;
     }
     //注册直接模拟登录
     if (this.$route.params.account !== undefined) {
@@ -207,9 +258,9 @@ export default {
           } else if (res.dwinfo.dwlb === "住建/房管") {
             this.typeArray = this.typeArray.concat(houseBuildRoles());
             this.inite();
-          }else if(res.dwinfo.dwlb==="资规局"){
-            this.typeArray=this.typeArray.concat(resouceRoles())
-            this.inite()
+          } else if (res.dwinfo.dwlb === "资规局") {
+            this.typeArray = this.typeArray.concat(resouceRoles());
+            this.inite();
           }
         } else {
           this.inite();
@@ -236,26 +287,79 @@ export default {
     selectData(show, index) {
       if (!show) {
         switch (index) {
+          case 0:
+            this.filterData = this.typeArray.splice(0,this.userRoles.length);
+            this.typeArray = this.typeArray.splice(this.userRoles.length);
+            this.inite();
+            break;
           case 1:
-            this.filterData=this.typeArray.splice(index+2)
-            this.typeArray = this.typeArray.splice(0,3);
+            this.filterData = this.typeArray.splice(this.userRoles.length);
+            this.typeArray = this.typeArray.splice(0, this.userRoles.length);
             this.inite();
             break;
         }
-      }else{
-        switch(index){
+      } else {
+        switch (index) {
+          case 0:
+            this.typeArray = this.typeArray.concat(this.filterData);
+            this.inite();
+            break;
           case 1:
-            this.typeArray=this.typeArray.concat(this.filterData)
-            this.inite()
+            this.typeArray = this.typeArray.concat(this.filterData);
+            this.inite();
             break;
         }
       }
     },
     inite() {
+      // if (document.body.clientWidth > 960) {
+      //   if (this.typeArray.length > 17) {
+      //     this.expanArray = [];
+      //   }
+      // } else if (document.body.clientWidth > 320) {
+      //   if (this.typeArray.length > 11) {
+      //     this.expanArray = [];
+      //   }
+      // } else {
+      //   if (this.typeArray.length > 8) {
+      //     this.expanArray = [];
+      //   }
+      // }
+      this.expanArray=[]
+      for (let i in this.typeArray) {
+        if (document.body.clientWidth > 960) {
+          if (i > 16) {
+            this.expanArray.push(this.typeArray[i]);
+          }
+        } else if (document.body.clientWidth>320) {
+          if (i > 10) {
+            this.expanArray.push(this.typeArray[i]);
+          }
+        } else {
+          if (i > 7) {
+            this.expanArray.push(this.typeArray[i]);
+          }
+        }
+      }
       this.initeTypeArray = [];
+      let num = 0;
       for (let i = 0; this.typeArray.length > i; i++) {
         if (this.typeArray[i].show == true) {
           this.initeTypeArray.push(this.typeArray[i]);
+          num++;
+        }
+        if (document.body.clientWidth > 960) {
+          if (num === 17) {
+            break;
+          }
+        } else if (document.body.clientWidth > 320) {
+          if (num === 11) {
+            break;
+          }
+        } else {
+          if (num === 8) {
+            break;
+          }
         }
       }
     },
