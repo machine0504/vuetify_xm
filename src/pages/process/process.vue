@@ -38,13 +38,33 @@
 							<v-stepper vertical class="bit-stepper">
 								<div v-for="(lc,index) in processData" :key="index">
 									<template v-if="lc.zt+''=='1'">
+										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<template v-if="lc.hdmc=='网签备案'">
-												<v-btn small outlined color="primary">查看网签合同</v-btn>
+											<template v-if="lc.hdmc=='申请'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1011')">申请表</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='资金监管'">
-												<v-btn small outlined color="primary">查看资金监管协议</v-btn>
+											<template v-if="lc.hdmc=='抵押信息录入'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1006')">抵押合同</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='交易受理'">
+												<!-- //"登记受理,交易受理,税务受理" -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1012')">买卖证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1010')">抵押证明</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='缴费'">
+												<!-- 缴费 -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('51445')">登记费收据</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('51446')">完税证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='簿记'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong2">预抵押登记证明</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='归档'">
+												<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
 											</template>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -53,13 +73,39 @@
 										</v-stepper-content>
 									</template>
 									<template v-if="lc.zt+''=='0'">
+										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<template v-if="lc.hdmc=='网签备案'">
+											<!-- <template v-if="lc.hdmc=='网签备案'">
 												<v-btn disabled small outlined color="primary" @click="goPdfViewFn">查看网签合同</v-btn>
 											</template>
 											<template v-if="lc.hdmc=='资金监管'">
 												<v-btn :disabled="lc.yjnr!='资金监管系统已受理'" small outlined color="primary"  @click="goPdfViewFn">查看资金监管协议</v-btn>
+											</template> -->
+											<template v-if="lc.hdmc=='申请'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1011')">申请表</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='抵押信息录入'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1006')">抵押合同</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='交易受理'">
+												<!-- //"登记受理,交易受理,税务受理" -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1012')">买卖证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1010')">抵押证明</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='缴费'">
+												<!-- 缴费 -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('51445')">登记费收据</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('51446')">完税证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='簿记'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong2">预抵押登记证明</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='归档'">
+												<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
 											</template>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -71,11 +117,32 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<template v-if="lc.hdmc=='缴费'">
-												<v-btn small outlined color="primary" @click="goPdfViewFn">去支付</v-btn>
+											<template v-if="lc.hdmc=='申请'">
+												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1011')">申请表</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn> -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1011')">申请表</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1005')">网签合同</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='办结'">
-												<v-btn disabled small outlined color="primary">查看物流</v-btn>
+											<template v-if="lc.hdmc=='抵押信息录入'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1006')">抵押合同</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='交易受理'">
+												<!-- //"登记受理,交易受理,税务受理" -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1012')">买卖证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('1010')">抵押证明</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='缴费'">
+												<!-- 缴费 -->
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('51445')">登记费收据</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong('51446')">完税证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='簿记'">
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
+												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong2">预抵押登记证明</v-btn>
+											</template>
+											<template v-if="lc.hdmc=='归档'">
+												<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
 											</template>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -91,13 +158,33 @@
 				</div>
 			</div>
 		</template>
+
+		<v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
+		<v-card>
+			<v-toolbar dark color="primary">
+				<v-btn icon dark @click="closeDialog">
+					<v-icon large>mdi-close</v-icon>
+				</v-btn>
+				<v-spacer></v-spacer>
+			</v-toolbar>
+			<v-list three-line subheader>
+				<v-row justify="start" class="wrap">
+					<iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
+				</v-row>
+			</v-list>
+			<v-divider></v-divider>
+		</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
+import baseUrlProcess from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
 		return {
+			allUrlBazm:null,
+			dialog: false,
 			isLoad:true,
 			paramData:null,
 			ywbh:'',
@@ -114,11 +201,47 @@ export default {
 		}
 		await this.$loading.hide();
 	},
+	created() {
+
+	},
 	methods: {
+		closeDialog() {
+			this.dialog = false;
+		},
+		wqHeTong1(){
+			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
+			console.log("pdfUrlBazm",pdfUrlBazm)
+			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+			this.dialog = true;
+		},
+		wqHeTong2(){
+			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=1023&qlzl=dyyg&ywbh=${this.paramData.ywbh}`
+			console.log("pdfUrlBazm",pdfUrlBazm)
+			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+			this.dialog = true;
+		},
+		wqHeTong(id){
+			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
+			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
+			console.log("pdfUrlBazm",pdfUrlBazm)
+			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+			this.dialog = true;
+		},
+		//去支付
+		goToPay(){
+			this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+		},
 		//获取流程
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
 				this.processData = res.ywlc;
+				console.log("processData");
+				console.log(this.processData);
 				this.ywbh = res.jbxx.ywbh;
 				this.ywmc = res.jbxx.llywmc;
 				this.isLoad = false;
@@ -152,4 +275,11 @@ export default {
 	.zw{
 		min-height: 30px;
 	}
+    .pdf-iframe{
+        width: 100%;
+        height: calc(100vh - 60px);
+        padding: 0;
+        margin: 0;
+        background-color: black;
+    }   
 </style>

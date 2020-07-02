@@ -184,7 +184,7 @@ export default {
         })
         .then(res => {
           console.log(res);
-          this.uploadList.push(res);
+          this.imgdata.push(res);
           this.loading.uploadIsLoading = false;
         });
     },

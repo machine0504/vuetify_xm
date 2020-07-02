@@ -128,11 +128,10 @@
 					<bit-title title="合同">
 						<template slot="btn">
 							<v-btn depressed text color="primary" @click="goNextFn">
-								<span style="line-height: 20px;">填写合同></span>
+								<span style="line-height: 20px;">预览合同></span>
 							</v-btn>
 						</template>
 					</bit-title>
-					<bit-tip tip="温馨提示:请点击填写合同,并如实填写相关信息!"></bit-tip>
 				</div>
 			</div>
 			<!-- 上传资料 拉取-->
@@ -184,8 +183,8 @@ export default {
 			isLoad:true,
 			validatecodeCanNext:null,
 			zjlbLoadSt:'',
-			code:'',
 			ywbh:'',
+			ywxh:'',
 			applyData:{},
 			pageData:{
 				jd_gr:[]
@@ -199,35 +198,30 @@ export default {
 		}
 	},
 	async mounted() {
-		if(this.$route.query.code){
-			console.log(this.$route.query.code)
-			this.code = this.$route.query.code;
+		if(this.$route.query.ywbh){
+			//this.ywxh = this.$route.query.ywxh?this.$route.query.ywxh:'';
+			this.ywbh = this.$route.query.ywbh?this.$route.query.ywbh:'';
 			await this.init();
 		}
 	},
-	
 
 	async activated(){
-		 this.validatecodeCanNext = await this.$bit.session.getItem('validatecodeCanNext');
-	},
-	async beforeRouteLeave(to,from,next){
-		if(to.path=='/ctt/ht/qf'){
-			await this.$bit.session.setItem('validatecodeCanNext','1');
-		}else{
-			await this.$bit.session.removeItem('validatecodeCanNext');
-		}
-		next();
+		 if(this.ywbh+''!=this.$route.query.ywbh+''){
+		 	this.ywbh = this.$route.query.ywbh;
+		 	await this.init();
+		 }
 	},
 	methods:{
 		//初始化
 		async init(){
+			this.isLoad = true;
 			await this.$loading.show();
 			await this.getBusinessDataFn();
 			this.getZjlbFn();
 		},
 		//根据业务编号获取信息
 		async getBusinessDataFn(){
-			await this.$api.queryDetailData({ywbh:this.code}).then(async res=>{
+			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
 				this.ywbh=res.ywbh;
 				this.applyData = res;
 				this.pageData.jd_gr.push({
@@ -246,34 +240,30 @@ export default {
 		//获取资料上传列表
 		async getZjlbFn(){
 			await this.$loading.show();
-			await this.$api.getZjList({ywbh:'2020062700011'}).then(async res => {
+			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 				this.zjlbData = res.buyer;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
 			}).catch(err=>{});
 		},
-		//维护合同
+		//查看合同
 		goNextFn(){
-			this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+			//this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 		},
 		//保存
 		async saveFn(){
 			await document.activeElement.blur();
-			if(+this.validatecodeCanNext==1){
-				if(this.$refs.form.validate()){
-					await this.$loading.show();
-					this.applyData.jd_gr = this.pageData.jd_gr;
-					console.log('提交的数据:',this.applyData)
-					await this.$api.saveData(this.applyData).then(async res => {
-						await this.$loading.hide();
-						this.$message.success('提交成功!');
-						this.$bit.router.replace('/index');
-					}).catch(err=>{this.$loading.hide();});
-				}else{
-					await this.$bit.scrollToErr();
-				}
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				this.applyData.jd_gr = this.pageData.jd_gr;
+				console.log('提交的数据:',this.applyData)
+				await this.$api.saveData(this.applyData).then(async res => {
+					await this.$loading.hide();
+					this.$message.success('提交成功!');
+					this.$bit.router.replace('/index');
+				}).catch(err=>{this.$loading.hide();});
 			}else{
-				await this.$message.warning('请先如实填写合同相关信息!');
+				await this.$bit.scrollToErr();
 			}
 			
 		}
@@ -290,3 +280,4 @@ export default {
 		color: #999;
 	}
 </style>
+

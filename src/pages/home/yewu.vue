@@ -1,7 +1,7 @@
 <template>
 	<div class="yw-div">
 		<!-- 最近办理 -->
-		<div class="history-div">
+		<!-- <div class="history-div">
 			<bit-title title="最近办理">
 				<template slot="btn">
 					<v-btn depressed text color="primary">
@@ -9,7 +9,7 @@
 					</v-btn>
 				</template>
 			</bit-title>
-		</div>
+		</div> -->
 		<div style="width: 100%;height: 0;overflow: hidden;">
 				  <v-btn class="ma-1" outlined color="primary" @click="signFn(0)">卖方1</v-btn>
 				  <v-btn class="ma-1" outlined color="primary" @click="signFn(1)">卖方2</v-btn>

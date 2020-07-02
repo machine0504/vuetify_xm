@@ -39,6 +39,7 @@
            加载<br/>模板
         </v-btn>
         <v-speed-dial
+		v-if="ifshow"
                 v-model="operation"
                 bottom
                 right
@@ -66,7 +67,7 @@
                     color="green"
                     @click="saveHt"
             >
-                提交
+                保存
             </v-btn>
             <v-btn
                     fab
@@ -101,7 +102,8 @@
         },
         data() {
             return {
-                operation: false,
+				ifshow: true,
+                operation: true,
                 stepNow: 1,
                 steps,
                 //业务Json数据
@@ -190,6 +192,7 @@
         },
         mounted() {
             this.zhbm = this.$route.query.zhbm
+			this.ifshow = this.$route.query.ifshow?false:true;
             //获取请求数据
             if (this.$route.query.ywbh) {
                 let data = {

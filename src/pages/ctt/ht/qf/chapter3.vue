@@ -24,12 +24,12 @@
         <p> 2．按照建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems" v-model="htnr.t6p3_1"></ht-select>
             （币种）
-            <ht-input class="some_edit" v-model="htnr.t6p3_2" number sm/>
+            <ht-input v-model="htnr.t6p3_2" number sm/>
             元，
             总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p3_3"></ht-select>
             （币种）
-            <ht-input class="some_edit" v-model="htnr.t6p3_4" number sm/>
+            <ht-input v-model="htnr.t6p3_4" number sm/>
             元（大写
             <ht-money-uppercase :value="htnr.t6p3_4"/>
             ）。
@@ -64,19 +64,19 @@
             元（大写
             <ht-money-uppercase :value="htnr.t7p1_2"/>
             ），该定金于
-            <ht-radio-group-input :items="['本合同签订时','交付首付款时']" v-model="htnr.t7p1_3" i-append="时"/>
+            <ht-radio-group-input class="some_edit" :items="['本合同签订时','交付首付款时']" v-model="htnr.t7p1_3" i-append="时"/>
             ，
             <ht-radio-group-input :items="['抵作商品房价款']" v-model="htnr.t7p1_4"/>
             商品房价款。
         </p>
         <!--   t7p2     -->
         <p>（二）买受人采取下列第
-            <ht-input v-model="htnr.t7p2_1" ssm number/>
+            <ht-input class="some_edit" v-model="htnr.t7p2_1" ssm number/>
             种方式付款：
         </p>
         <!--   t7p3     -->
         <p>1．一次性付款。买受人应当在
-            <ht-input v-model="htnr.t7p3_1"/>
+            <ht-input class="some_edit" v-model="htnr.t7p3_1"/>
             前支付该商品房全部价款。
         </p>
         <!--   t7p4     -->
@@ -100,7 +100,7 @@
         </p>
         <!--   t7p6     -->
         <p>3．贷款方式付款：
-            <ht-radio-group-input :items="['商业贷款','公积金贷款','商业和公积金组合贷款']" v-model="htnr.t7p6_1"/>
+            <ht-radio-group-input  :items="['商业贷款','公积金贷款','商业和公积金组合贷款']" v-model="htnr.t7p6_1"/>
             。买受人应当于
             <ht-input v-model="htnr.t7p6_2"/>
             前支付首期房价款

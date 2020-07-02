@@ -7,7 +7,7 @@
 		    </v-alert>
 		  </div>
 		</template>
-		<v-card class="light-blue lighten-3">
+		<v-card class="">
 			<v-form ref="form" v-model="valid">
 				<v-container>
 					<v-row>

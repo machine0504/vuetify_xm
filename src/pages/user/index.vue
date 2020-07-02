@@ -55,7 +55,7 @@
                 </v-list>
               </v-expansion-panel-content>
             </v-expansion-panel>
-          </v-expansion-panels> -->
+          </v-expansion-panels>-->
           <!-- <v-expansion-panels accordion v-if="i===3" flat>
             <v-expansion-panel class="unit-expan">
               <v-expansion-panel-header>我的家庭</v-expansion-panel-header>
@@ -91,8 +91,8 @@
                 </v-list>
               </v-expansion-panel-content>
             </v-expansion-panel>
-          </v-expansion-panels> -->
-          <v-list-item-content v-if="i===6" @click="logout">
+          </v-expansion-panels>-->
+          <v-list-item-content v-if="i===7" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
           <v-list-item-content v-else>
@@ -117,6 +117,7 @@ export default {
       { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
       { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
       { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
+      { text: "我的业务", icon: "mdi-chart-line", to: "/list" },
       { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
       { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
       { text: "退出登录", icon: "mdi-handball", to: "" }
@@ -131,7 +132,7 @@ export default {
     zjhm: "",
     grqch: "",
     lxdh: "",
-    dwinfo:{}
+    dwinfo: {}
   }),
   created() {
     if (baseconf.sysid !== "yth") {
@@ -143,7 +144,7 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
-        this.dwinfo=res.dwinfo
+        this.dwinfo = res.dwinfo;
         this.grqch = res.userinfo.grqch;
         this.lxdh = res.userinfo.lxdh;
         if (res.dwinfo === undefined) {
@@ -152,8 +153,8 @@ export default {
           this.data.push(res.dwinfo);
         }
       });
-    }else{
-      this.$router.push('/')
+    } else {
+      this.$router.push("/");
     }
   },
   components: {
@@ -223,7 +224,7 @@ export default {
       sessionStorage.clear();
       this.$store.commit("isToken", "");
       this.$router.push("/login");
-    },
+    }
   }
 };
 </script>

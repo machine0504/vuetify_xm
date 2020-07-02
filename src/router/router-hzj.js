@@ -19,6 +19,11 @@ export default [
 		path: '/louPanBiao',
 		name: 'louPanBiao',
 		component: () => import('@/pages/loupanbiao/louPanBiao')
-	}
+	},
+	{
+		path: '/pay',
+		name: 'pay',
+		component: () => import('@/pages/pay/pay')
+	},
 ] 
    

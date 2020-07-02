@@ -17,7 +17,7 @@
         </v-row>
         <v-row>
           <v-col align="center" justify="center">
-            <h1 style="color:#ffffff;" @click="getRandomNumFn">{{randomNum.random_number}}</h1>
+            <h1 style="color:#000000;" @click="getRandomNumFn">{{randomNum.random_number}}</h1>
           </v-col>
         </v-row>
         <v-row justify="center">
@@ -186,7 +186,7 @@ export default {
   visibility: hidden;
 }
 #wrap {
-  background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%);
+  /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
 }
 .applogo1 {

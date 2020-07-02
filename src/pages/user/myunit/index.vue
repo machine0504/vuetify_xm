@@ -48,7 +48,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="green" disabled v-if="memberShow">信息修改</v-btn>
+        <!-- <v-btn color="green" disabled v-if="memberShow">信息修改</v-btn> -->
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title>
@@ -177,11 +177,6 @@ export default {
           this.memberShow = false;
         }
       });
-      // await this.$http
-      //   .post("/organization/management/getAllPerson", {})
-      //   .then(res => {
-      //     this.memberData = res.rows;
-      //   });
     } else {
       this.$router.push("login");
     }
@@ -198,10 +193,9 @@ export default {
         {
           text: "确认",
           onPress: () => {
-            this.$http
-              .get("/v1/user/account/unbindOrg")
-              .then(res => {})
-              .catch(err => {});
+            this.$http.get("/v1/user/account/unbindOrg").then(res => {
+              this.$router.replace("/user");
+            });
           }
         }
       ]);

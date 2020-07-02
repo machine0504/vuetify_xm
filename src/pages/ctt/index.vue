@@ -19,21 +19,23 @@
         created() {
             // console.log(this.$router)
             console.log("CTT初始", Vue.prototype)
-            //数据字典
-            this.$http.get("/dictionary/all").then(res => {
-                // console.log("dictionary", res)
-                let tempSelectList = {};
-                for (let dicObj of res) {
-                    if (tempSelectList[dicObj.dictype]) {
-                        tempSelectList[dicObj.dictype].push(dicObj);
-                    } else {
-                        tempSelectList[dicObj.dictype] = [];
-                        tempSelectList[dicObj.dictype].push(dicObj);
-                    }
-                }
-                console.log("$selectList",tempSelectList);
-                Vue.prototype.$selectList = tempSelectList
-            });
+			if(!Vue.prototype.$selectList){
+				//数据字典
+				this.$http.get("/dictionary/all",{bitload:false}).then(res => {
+				    // console.log("dictionary", res)
+				    let tempSelectList = {};
+				    for (let dicObj of res) {
+				        if (tempSelectList[dicObj.dictype]) {
+				            tempSelectList[dicObj.dictype].push(dicObj);
+				        } else {
+				            tempSelectList[dicObj.dictype] = [];
+				            tempSelectList[dicObj.dictype].push(dicObj);
+				        }
+				    }
+				    console.log("$selectList",tempSelectList);
+				    Vue.prototype.$selectList = tempSelectList
+				});
+			}
         },
         methods: {
 

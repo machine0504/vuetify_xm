@@ -28,6 +28,7 @@ export default {
     };
   },
   async created() {
+	  window.scrollTo(0,0);
 	if(this.$route.query.share){
 		this.shareContent = decodeURIComponent(this.$route.query.share);
 		this.getCodeUrlFn()
@@ -39,6 +40,7 @@ export default {
 		await this.$loading.show();
 		let formdata = new FormData();
 		formdata.append("content", this.shareContent);
+		formdata.append("ywbh", this.$route.query.ywbh?this.$route.query.ywbh:'');
 		formdata.append("type", "base64");
 		let timer = setTimeout(async ()=>{
 			clearTimeout(timer)

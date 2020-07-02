@@ -6,17 +6,19 @@ const state = {
 	grqch: '',
 	zjhm: '',
 	lxdh: '',
+	grxh:'',
 	dwinfo:null
 	
 }
 
 const getters = {
 	get(state) {
-		state.dwinfo = JSON.parse(session.getItem('_dwinfo'));
+		state.dwinfo = JSON.parse(storage.getItem('_dwinfo'));
 		state.token = storage.getItem('isToken');
-		state.grqch = JSON.parse(session.getItem('_userinfo')).grqch;
-		state.zjhm = JSON.parse(session.getItem('_userinfo')).zjhm;
-		state.lxdh = JSON.parse(session.getItem('_userinfo')).lxdh;
+		state.grqch = JSON.parse(storage.getItem('_userinfo')).grqch;
+		state.zjhm = JSON.parse(storage.getItem('_userinfo')).zjhm;
+		state.lxdh = JSON.parse(storage.getItem('_userinfo')).lxdh;
+		state.grxh = JSON.parse(storage.getItem('_userinfo')).grxh;
 		return state;
 	}
 }
@@ -27,10 +29,10 @@ const mutations = {
 		state.dwinfo = data.dwinfo;
 		state.userinfo = data.userinfo;
 		if(data.dwinfo){
-			session.setItem('_dwinfo', JSON.stringify(data.dwinfo))
+			storage.setItem('_dwinfo', JSON.stringify(data.dwinfo))
 		}
 		if(data.userinfo){
-			session.setItem('_userinfo', JSON.stringify(data.userinfo))
+			storage.setItem('_userinfo', JSON.stringify(data.userinfo))
 		}
 	}
 }

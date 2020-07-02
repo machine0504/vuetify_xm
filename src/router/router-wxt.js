@@ -49,7 +49,10 @@ export default [
 	},{
 		path: '/detail',
 		name: 'detail',
-		component: () => import('@/pages/detail/detail')
+		component: () => import('@/pages/detail/detail'),
+		meta: {
+		    keepAlive: true
+		}
 	},{
 		path: '/process',
 		name: 'process',
@@ -61,6 +64,10 @@ export default [
 	},{
 		path: '/examine',
 		name: 'examine',
-		component: () => import('@/pages/examine/examine')
+		component: () => import('@/pages/examine/examine'),
+		meta: {
+		    keepAlive: true,
+			auth:true
+		}
 	}
 ]
