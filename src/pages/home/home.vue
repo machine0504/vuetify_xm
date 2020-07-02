@@ -307,13 +307,11 @@ export default {
           case 0:
             this.filterData = this.typeArray.slice(0,userRoles().length);
             this.typeArray = this.typeArray.slice(userRoles().length);
-            console.log(this.typeArray)
             this.inite();
             break;
           case 1:
             this.filterData = this.typeArray.slice(userRoles().length);
             this.typeArray = this.typeArray.slice(0, userRoles().length);
-            console.log(this.typeArray)
             this.inite();
             break;
         }
@@ -321,12 +319,10 @@ export default {
         switch (index) {
           case 0:
             this.typeArray = this.typeArray.concat(this.filterData);
-            console.log(this.typeArray)
             this.inite();
             break;
           case 1:
             this.typeArray = this.typeArray.concat(this.filterData);
-            console.log(this.typeArray)
             this.inite();
             break;
         }
