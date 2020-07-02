@@ -21,6 +21,6 @@ pnpm-debug.log*
 *.sln
 *.sw?
 /package-lock.json
-/src/common/baseurl.js
 alias.config.js
 /ui
+/ii

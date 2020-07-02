@@ -164,65 +164,126 @@ export default {
     };
   },
   async created() {
-    //判断屏幕大小 向下兼容5s等小屏设备
-    if (document.body.clientWidth <= 320) {
-      this.cols = 4;
-    } else {
-      this.cols = 3;
-    }
-    //注册直接模拟登录
-    if (this.$route.params.account !== undefined) {
-      await this.$http
-        .post("/sys/login/login", {
-          account: this.$route.params.account,
-          password: this.$route.params.password
-        })
-        .then(res => {
-          localStorage["isLogin"] = true;
-          localStorage["isToken"] = res;
-          let isLogin = Boolean(localStorage["isLogin"]);
-          this.$store.commit("isLogin", isLogin);
-          this.$store.commit("isToken", res);
-        });
-    }
-    if (localStorage["isToken"] !== undefined) {
-      await this.$http.get("/v1/user/getSession").then(res => {
-        console.log(res);
-        //添加用户角色
-        let userRoles = {
-          lb: res.userinfo.grlb,
-          show: true
-        };
-        this.rolesArray.push(userRoles);
-        //存到vuex
-        this.$store.commit("userInfo/set", res);
-        if (res.dwinfo !== undefined) {
-          //添加单位角色
-          let unitRoles = {
-            lb: res.dwinfo.dwlb,
-            show: true
-          };
-          this.rolesArray.push(unitRoles);
-          //角色 开发企业
-          if (res.dwinfo.dwlb === "开发企业") {
-            this.typeArray = this.typeArray.concat(companyRoles());
-            console.log('789',this.typeArray)
-            this.inite();
-          } else if (res.dwinfo.dwlb === "银行") {
-            this.typeArray = this.typeArray.concat(moneyRoles());
-            this.inite();
-          } else if (res.dwinfo.dwlb === "住建/房管") {
-            this.typeArray = this.typeArray.concat(houseBuildRoles());
-            this.inite();
-          } else if (res.dwinfo.dwlb === "资规局") {
-            this.typeArray = this.typeArray.concat(resouceRoles());
-            this.inite();
-          }
-        } else {
-          this.inite();
-        }
-      });
-    }
+	  //判断屏幕大小 向下兼容5s等小屏设备
+	  if (document.body.clientWidth <= 320) {
+	    this.cols = 4;
+	  } else {
+	    this.cols = 3;
+	  }
+	//每次进入都要重新登录 切勿频繁进入
+	//await this.$loading.show();
+	//清除 缓存
+	// this.$bit.storage.clear();
+	// this.$bit.session.clear();
+	//获取皖事通返回的token 并登陆我们的系统
+	//单点登录  开始
+	// if(this.$route.query&&this.$route.query.token){
+	// 	await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res1=>{
+	// 		this.$bit.storage.setItem('isLogin',true);
+	// 		this.$bit.storage.setItem('isToken',res1.token);
+	// 		await this.$api.getGrInfo().then(async res=>{
+	// 			//添加用户角色
+	// 			let userRoles = {
+	// 			  lb: res.userinfo.grlb,
+	// 			  show: true
+	// 			};
+	// 			this.rolesArray.push(userRoles);
+	// 			//存到vuex
+	// 			this.$store.commit("userInfo/set", res);
+	// 			if (res.dwinfo !== undefined) {
+	// 			  //添加单位角色
+	// 			  let unitRoles = {
+	// 			    lb: res.dwinfo.dwlb,
+	// 			    show: true
+	// 			  };
+	// 			  this.rolesArray.push(unitRoles);
+	// 			  //角色 开发企业
+	// 			  if (res.dwinfo.dwlb === "开发企业") {
+	// 			    this.typeArray = this.typeArray.concat(companyRoles());
+	// 			    console.log('789',this.typeArray)
+	// 			    this.inite();
+	// 			  } else if (res.dwinfo.dwlb === "银行") {
+	// 			    this.typeArray = this.typeArray.concat(moneyRoles());
+	// 			    this.inite();
+	// 			  } else if (res.dwinfo.dwlb === "住建/房管") {
+	// 			    this.typeArray = this.typeArray.concat(houseBuildRoles());
+	// 			    this.inite();
+	// 			  } else if (res.dwinfo.dwlb === "资规局") {
+	// 			    this.typeArray = this.typeArray.concat(resouceRoles());
+	// 			    this.inite();
+	// 			  }
+	// 			} else {
+	// 			  this.inite();
+	// 			}
+	// 			await this.$loading.hide();
+	// 		}).catch(async err=>{
+	// 			await this.$loading.hide();
+	// 		})
+	// 	}).catch(async err=>{
+	// 		await this.$loading.hide();
+	// 	})
+	// }else{
+	// 	await this.$loading.hide();
+	// 	this.$message.error('未获取到token');
+	// }
+	//单点登录  结束
+	
+	//注册直接模拟登录
+	if (this.$route.params.account !== undefined) {
+	  await this.$http
+	    .post("/sys/login/login", {
+	      account: this.$route.params.account,
+	      password: this.$route.params.password
+	    })
+	    .then(res => {
+	      localStorage["isLogin"] = true;
+	      localStorage["isToken"] = res;
+	      let isLogin = Boolean(localStorage["isLogin"]);
+	      this.$store.commit("isLogin", isLogin);
+	      this.$store.commit("isToken", res);
+	    });
+	}
+	if (localStorage["isToken"] !== undefined) {
+	  await this.$http.get("/v1/user/getSession").then(res => {
+	    console.log(res);
+	    //添加用户角色
+	    let userRoles = {
+	      lb: res.userinfo.grlb,
+	      show: true
+	    };
+	    this.rolesArray.push(userRoles);
+	    //存到vuex
+	    this.$store.commit("userInfo/set", res);
+	    if (res.dwinfo !== undefined) {
+	      //添加单位角色
+	      let unitRoles = {
+	        lb: res.dwinfo.dwlb,
+	        show: true
+	      };
+	      this.rolesArray.push(unitRoles);
+	      //角色 开发企业
+	      if (res.dwinfo.dwlb === "开发企业") {
+	        this.typeArray = this.typeArray.concat(companyRoles());
+	        console.log('789',this.typeArray)
+	        this.inite();
+	      } else if (res.dwinfo.dwlb === "银行") {
+	        this.typeArray = this.typeArray.concat(moneyRoles());
+	        this.inite();
+	      } else if (res.dwinfo.dwlb === "住建/房管") {
+	        this.typeArray = this.typeArray.concat(houseBuildRoles());
+	        this.inite();
+	      } else if (res.dwinfo.dwlb === "资规局") {
+	        this.typeArray = this.typeArray.concat(resouceRoles());
+	        this.inite();
+	      }
+	    } else {
+	      this.inite();
+	    }
+	  });
+	}
+	
+	
+    
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖

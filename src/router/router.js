@@ -42,49 +42,23 @@ const storage = window.localStorage || localStorage;
 
 //路由拦截
 router.beforeEach((to, from, next) => {
-    //ctt 路由处理
- //    if(to.path.indexOf('/ctt') === 0){
- //        console.log(to.path)
- //        if('cttBar' in to.meta && !to.meta.cttBar){
- //            store.commit('CTTBar/setBar',false)
- //            store.commit('barShow',true)
- //        }else{
- //            store.commit('CTTBar/setBar',true)
- //            store.commit('barShow',false)
- //        }
- //        store.commit('CTTBar/setTitle',to.meta.title)
- //        document.title = '云TT'
- //        next()
- //        return
- //    }
 	
-	if(to.path=='/index'||to.path=='/ctt'){
-		store.commit('appBar/set',{
-			logoType:1,
-			title:to.path=='/ctt'?'云TT':'一体化平台'
-		})
+	if(to.path=='/index'||to.path=='/login'){
+		next()
 	}else{
-		store.commit('appBar/set',{
-			logoType:2,
-			title:to.meta.title?to.meta.title:(baseconf.baseconf.sysid == "ctt"?'云TT':'一体化平台')
-		})
+		if (Boolean(localStorage['isLogin'])&&Boolean(localStorage['_userinfo'])) {
+			if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'||to.path==='/user'||to.path==='/unitregister'||to.path==='/registerFace'||to.path==='/checking'){
+			  let barShow=false
+			  store.commit('barShow',barShow)
+			}else{
+			  let barShow=true
+			  store.commit('barShow',barShow)
+			}
+			next()
+		} else {
+		  //next(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
+		  next('/index')
+		}
 	}
-	
-  if (to.meta.auth) {
-    if (Boolean(localStorage['isLogin'])) {
-      next()
-    } else {
-      next(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
-    }
-  }else {
-    if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'||to.path==='/user'||to.path==='/unitregister'||to.path==='/registerFace'||to.path==='/checking'){
-      let barShow=false
-      store.commit('barShow',barShow)
-    }else{
-      let barShow=true
-      store.commit('barShow',barShow)
-    }
-    next()
-  }
 })
 export default router;
