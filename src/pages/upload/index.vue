@@ -1,11 +1,11 @@
 <template>
   <v-container>
-    <myUpload :imgdata="imgdata1"></myUpload>
+    <myUpload :imgdata="imgdata1" :ywbh="ywbh" :wjxh="wjxh" :wjmc="wjmc"></myUpload>
   </v-container>
 </template>
 <script>
 /*eslint-disable*/
-import myUpload from "../../components/uploads/test";
+import myUpload from "../../components/uploads/index";
 export default {
   data() {
     return {
