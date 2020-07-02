@@ -279,7 +279,7 @@
 			goDetail: function(obj) {
 				this.$store.commit('CTTYw/zy/clearTarget')
 				this.$store.commit('CTTYw/zy/setTarget',obj)
-				this.$router.push('/ctt/ziyuan/hu/detail')
+				this.$router.push('/ctt/ziyuan/h/detail')
 			},
 		}
 	}
