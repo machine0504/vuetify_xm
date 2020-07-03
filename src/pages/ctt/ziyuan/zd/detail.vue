@@ -21,7 +21,7 @@
 		</template>
 		<!-- 户信息 -->
 		<template>
-			<div class="bit-title"><bit-title title="户信息"></bit-title></div>
+			<div class="bit-title"><bit-title title="宗地信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
 					<v-card class="pt-2">
