@@ -24,4 +24,3 @@ pnpm-debug.log*
 alias.config.js
 /ui
 /ii
-src/common/baseurl.js
