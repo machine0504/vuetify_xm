@@ -509,7 +509,7 @@ export default {
       this.danYuanHao = this.listData[this.danyuanIndex].dy;
       
     },
-    reduce(){
+    reduce(){  
       if(this.listData.length < 2){//单元数量少于2时，不切换
         return;
       }
