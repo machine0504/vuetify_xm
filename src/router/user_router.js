@@ -53,5 +53,9 @@ export default [{
   path: '/user/myunit',
   name: 'myunit',
   component: () => import('../pages/user/myunit/index')
+},{
+  path: '/user/myunit/treeview',
+  name: 'treeview',
+  component: () => import('../pages/user/myunit/treeview/index')
 }
 ]
