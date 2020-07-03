@@ -262,8 +262,7 @@
 			},
 			//拆分
 			goSplit(_item){
-				this.$message.success('开发中')
-				console.log('打印待拆分数据:',_item)
+				this.$bit.router.push("/ctt/ziyuan/zd/split", _item, true);
 			},
 			/**
 			 * 合并
