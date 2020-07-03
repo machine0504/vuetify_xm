@@ -1,43 +1,63 @@
 <template>
     <div>
-         <span v-for="(zrf,index) in ywInfo.zrf" :key="'zrf'+index">
+         <span v-for="(zrf,index) in ywInfo.zrf"
+               :key="'zrf'+index">
             <p>甲方(卖方)：
-                <ht-input v-model="zrf.zrfqch" disabled/>
+                <ht-input v-model="zrf.zrfqch"
+                          disabled />
             </p>
              <p>【身份证】：
-                 <ht-input v-model="zrf.zrfzjhm" disabled/>
+                 <ht-input v-model="zrf.zrfzjhm"
+                           disabled />
              </p>
-             <p>【代理人】：
-                <ht-input v-model="zrf.zrfwtr" disabled/>
-            </p>
-             <p>【身份证】：
-                 <ht-input v-model="zrf.zrfwtrzjhm" disabled/>
-             </p>
-            <p>通讯地址：
-                <ht-input v-model="zrf.zrflxdz" lg disabled/>
-                <span class="ml-12">联系电话：</span>
-                <ht-input v-model="zrf.zrflxdh" disabled/>
-            </p>
-         </span>
-        <span v-for="(srf,index) in ywInfo.srf" :key="'srf'+index">
-            <p>乙方(买方)：
-                <ht-input v-model="srf.srfqch" disabled/>
-            </p>
-             <p>【身份证】：
-                 <ht-input v-model="srf.srfzjhm" disabled/>
-             </p>
-            <span v-for="(dlr,index) in srf.srfdlr" :key="'dlr'+index">
+              <span v-for="(dlr,index) in zrf.zrfdlr"
+                    :key="'zrfdlr'+index">
                  <p>【代理人】：
-                    <ht-input v-model="dlr.dlrqch" disabled/>
+                    <ht-input v-model="dlr.dlrqch"
+                              disabled />
                 </p>
                  <p>【身份证】：
-                     <ht-input v-model="dlr.dlrzjhm" disabled/>
+                     <ht-input v-model="dlr.dlrzjhm"
+                               disabled />
                  </p>
             </span>
             <p>通讯地址：
-                <ht-input v-model="srf.srflxdz" lg disabled/>
+                <ht-input v-model="zrf.zrflxdz"
+                          lg
+                          disabled />
                 <span class="ml-12">联系电话：</span>
-                <ht-input v-model="srf.srflxdh" disabled/>
+                <ht-input v-model="zrf.zrflxdh"
+                          disabled />
+            </p>
+         </span>
+        <span v-for="(srf,index) in ywInfo.srf"
+              :key="'srf'+index">
+            <p>乙方(买方)：
+                <ht-input v-model="srf.srfqch"
+                          disabled />
+            </p>
+             <p>【身份证】：
+                 <ht-input v-model="srf.srfzjhm"
+                           disabled />
+             </p>
+            <span v-for="(dlr,index) in srf.srfdlr"
+                  :key="'srfdlr'+index">
+                 <p>【代理人】：
+                    <ht-input v-model="dlr.dlrqch"
+                              disabled />
+                </p>
+                 <p>【身份证】：
+                     <ht-input v-model="dlr.dlrzjhm"
+                               disabled />
+                 </p>
+            </span>
+            <p>通讯地址：
+                <ht-input v-model="srf.srflxdz"
+                          lg
+                          disabled />
+                <span class="ml-12">联系电话：</span>
+                <ht-input v-model="srf.srflxdh"
+                          disabled />
             </p>
 
         </span>
@@ -47,13 +67,19 @@
 
         <h3>第一条 房屋基本情况</h3>
         <!--   t2p1      -->
-        <span v-for="(h,index) in ywInfo.h" :key="'h'+index">
+        <span v-for="(h,index) in ywInfo.h"
+              :key="'h'+index">
             <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-                <ht-input v-model="h.syqzzh" disabled/>
+                <ht-input v-model="h.syqzzh"
+                          disabled />
                 ,坐落为:
-                <ht-input xxl v-model="h.zl" disabled/>
+                <ht-input xxl
+                          v-model="h.zl"
+                          disabled />
                 ,房屋建筑面积为:
-                <ht-input ssm v-model="h.jzmj" disabled/>
+                <ht-input ssm
+                          v-model="h.jzmj"
+                          disabled />
                 平方米。
             </p>
         </span>
@@ -61,62 +87,72 @@
         <h3>第二条 成交价格、付款方式及期限</h3>
         <!--    t2p1    -->
         <p>（1）经甲乙双方协商一致，同意该房屋成交价格为人民币
-            <ht-input sm number v-model="htnr.t2p1_1"/>
+            <ht-input sm
+                      number
+                      v-model="htnr.t2p1_1" />
             (大写:
-            <ht-money-uppercase :value="htnr.t2p1_1"/>
+            <ht-money-uppercase :value="htnr.t2p1_1" />
             )元。
         </p>
         <!--    t2p2    -->
         <p>（2）甲方： </p>
         <!--    t2p3    -->
         <p style="text-indent: 6em">开户行:
-            <ht-input v-model="htnr.t2p3_1"/>
+            <ht-input v-model="htnr.t2p3_1" />
             <span class="ml-2">开户名:</span>
-            <ht-input v-model="htnr.t2p3_2"/>
+            <ht-input v-model="htnr.t2p3_2" />
         </p>
         <!--    t2p4    -->
         <p style="text-indent: 6em"> 账 号:
-            <ht-input v-model="htnr.t2p4_1"/>
+            <ht-input v-model="htnr.t2p4_1" />
         </p>
         <!--    t2p5    -->
         <p style="text-indent: 4em">乙方：</p>
         <!--    t2p6    -->
         <p style="text-indent: 6em">开户行:
-            <ht-input v-model="htnr.t2p6_1"/>
+            <ht-input v-model="htnr.t2p6_1" />
             <span class="ml-2">开户名:</span>
-            <ht-input v-model="htnr.t2p6_2"/>
+            <ht-input v-model="htnr.t2p6_2" />
         </p>
         <!--    t2p7    -->
         <p style="text-indent: 6em"> 账 号:
-            <ht-input v-model="htnr.t2p7_1"/>
+            <ht-input v-model="htnr.t2p7_1" />
         </p>
         <!--    t2p8    -->
         <p>（3）自本合同签订之日起，甲乙双方按下述第
-            <ht-input ssm number v-model="htnr.t2p8_1"/>
+            <ht-input ssm
+                      number
+                      v-model="htnr.t2p8_1" />
             种方式将房款存入：存量房交易结算资金监管专用账户（以下简称“监管账户”）开户行：
-            <ht-input v-model="htnr.t2p8_2"/>
+            <ht-input v-model="htnr.t2p8_2" />
             ，户名：
-            <ht-input v-model="htnr.t2p8_3"/>
+            <ht-input v-model="htnr.t2p8_3" />
             ，账号：
-            <ht-input v-model="htnr.t2p8_4"/>
+            <ht-input v-model="htnr.t2p8_4" />
             。资金监管不向甲、乙双方收取服务费，完成转移登记后，监管机构将及时通知银行将监管资金及活期利息一并划转。
         </p>
         <!--    t2p9    -->
         <p>1、乙方于合同签订后三日内将全部房款人民币：
-            <ht-input sm number v-model="htnr.t2p9_1"/>
+            <ht-input sm
+                      number
+                      v-model="htnr.t2p9_1" />
             (大写：
-            <ht-money-uppercase :value="htnr.t2p9_1"/>
+            <ht-money-uppercase :value="htnr.t2p9_1" />
             )元,存入监管账户。该房产转移登记完成后，甲方向监管机构申请划转交易监管资金。
         </p>
         <!--    t2p10    -->
         <p>2、乙方于合同签订后三日内将购房首付款人民币：
-            <ht-input sm number v-model="htnr.t2p10_1"/>
+            <ht-input sm
+                      number
+                      v-model="htnr.t2p10_1" />
             (大写：
-            <ht-money-uppercase :value="htnr.t2p10_1"/>
+            <ht-money-uppercase :value="htnr.t2p10_1" />
             )元,存入监管账户， 委托贷款银行（公积金）将买方贷款额人民币：
-            <ht-input sm number v-model="htnr.t2p10_2"/>
+            <ht-input sm
+                      number
+                      v-model="htnr.t2p10_2" />
             (大写：
-            <ht-money-uppercase :value="htnr.t2p10_2"/>
+            <ht-money-uppercase :value="htnr.t2p10_2" />
             )元,划转到监管账户。该房产转移登记完成，甲方向监管机构申请划转交易监管资金。 注：买卖双方同意不监管贷款资金。
         </p>
         <!--    t2p11    -->
@@ -125,7 +161,7 @@
 
         <h3>第三条 房屋交付</h3>
         <p>甲方在取得房款后于
-            <ht-input v-model="htnr.t3p1_1"/>
+            <ht-input v-model="htnr.t3p1_1" />
             之前结清与该房产相关的费用，交付房屋。
         </p>
 
@@ -150,6 +186,20 @@
 
         <h3>第八条 合同生效 </h3>
         <p>本合同自甲、乙双方签字盖章之日起生效。</p>
+        <p>本合同一式
+            <ht-input sm
+                      number
+                      v-model="htnr.t8p2_1" />
+            份，其中甲方
+            <ht-input sm
+                      number
+                      v-model="htnr.t8p2_2" />
+            份，乙方
+            <ht-input sm
+                      number
+                      v-model="htnr.t8p2_3" />
+            份。
+        </p>
 
 
     </div>
@@ -167,8 +217,8 @@
         props: {
             value: Object,
             ywInfo: Object,
-            ycnr:{
-                type:Object
+            ycnr: {
+                type: Object
             },
         },
         data() {
@@ -183,15 +233,15 @@
                     this.$emit('input', val)
                 }
             },
-            history:{
-                get(){
-                    if(this.ycnr){
+            history: {
+                get() {
+                    if (this.ycnr) {
                         return this.ycnr
                     }
                     return {}
                 },
-                set(val){
-                    this.$emit('update:ycnr',val)
+                set(val) {
+                    this.$emit('update:ycnr', val)
                 }
             }
         },
