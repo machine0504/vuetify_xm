@@ -269,7 +269,6 @@ export default {
 	      //角色 开发企业
 	      if (res.dwinfo.dwlb === "开发企业") {
 	        this.typeArray = this.typeArray.concat(companyRoles());
-	        console.log('789',this.typeArray)
 	        this.inite();
 	      } else if (res.dwinfo.dwlb === "银行") {
 	        this.typeArray = this.typeArray.concat(moneyRoles());
@@ -323,7 +322,7 @@ export default {
       } else {
         switch (index) {
           case 0:
-            this.typeArray = this.typeArray.concat(this.filterData);
+            this.typeArray = this.filterData.concat(this.typeArray);
             this.inite();
             break;
           case 1:

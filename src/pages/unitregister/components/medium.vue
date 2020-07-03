@@ -21,7 +21,6 @@
         clearable
         v-model="card"
         :rules="Companyrules"
-        @blur="testUnitIsExist"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -89,20 +88,7 @@ export default {
     };
   },
   methods: {
-    //查询单位是否已注册过
-    testUnitIsExist() {
-      // this.$http
-      //   .post("/organization/isExist", {
-      //     dwqch: this.name,
-      //     zjlb: this.zjlb,
-      //     zjhm: this.card
-      //   })
-      //   .then(res => {
-      //     if (res.data) {
-      //       this.$message.show("单位已经注册过");
-      //     }
-      //   });
-    }
+
   }
 };
 </script>
