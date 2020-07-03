@@ -19,8 +19,8 @@
 							<v-text-field label="幢编码" v-model="zhxx.zhbm" clearable outlined dense disabled></v-text-field>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<v-select label="宗地坐落" :disabled="!is_edit" v-model="zhxx.zdxh" hint="必填" persistent-hint item-text="zl"
-							 item-value="zdxh" :rules="validateRules.NOEmpty" :items="zdxhItems" clearable outlined dense></v-select>
+							<v-select label="宗地坐落" :disabled="!is_edit" v-model="zhxx.zdxh" persistent-hint item-text="zl"
+							 item-value="zdxh" :items="zdxhItems" clearable outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
 							<v-text-field label="项目名称" maxlength="50" :counter="50" v-model="zhxx.xmmc" :disabled="!is_edit" clearable outlined dense></v-text-field>
@@ -229,7 +229,7 @@
         			let zhList = []
         			zhList.push(this.zhxx)
         			const postData = {
-        				ywxh: "6636",
+        				ywxh: "6658",
         				ywbh: null,
         				zh1: zhList
         			}
