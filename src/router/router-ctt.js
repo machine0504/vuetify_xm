@@ -261,6 +261,12 @@ export default [
 				meta:{ title: '宗地详情',cttBar: true}
 			},
 			{
+				path: 'ziyuan/zd/merge',
+				name: 'ctt-ziyuan-zd-merge',
+				component: () => import('../pages/ctt/ziyuan/zd/merge'),
+				meta:{ title: '宗地合并',cttBar: true}
+			},
+			{
 				path: 'ziyuan/h/list',
 				name: 'ctt-ziyuan-h-list',
 				component: () => import('../pages/ctt/ziyuan/h/list'),

@@ -574,6 +574,6 @@ export default {
 .neibu_col{
   position: relative;
   top: 0;
-}
+}  
 </style>
  
