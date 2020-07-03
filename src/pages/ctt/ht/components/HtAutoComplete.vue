@@ -7,7 +7,7 @@
                     :label="label"
                     :items="itemsContent"
                     v-model="val"
-                    :style="{width: width + 'px'}"
+                    :style="{width: width }"
                     auto-select-first
                     clearable
                     :search-input.sync="search"
@@ -34,6 +34,7 @@
             lg: Boolean,
             xl: Boolean,
             xxl:Boolean,
+            xxxl:Boolean,
             size: Number,
             itemsSize: {
                 type: [Number, String],
@@ -42,6 +43,7 @@
             //强调突出
             accent: Boolean,
             number:Boolean,
+            fullWidth:Boolean,
         },
         computed: {
             val: {
@@ -74,27 +76,33 @@
             },
             width() {
                 if (this.size) {
-                    return this.size
+                    return this.size + 'px'
                 }
                 if (this.ssm) {
-                    return this.ssmNum
+                    return this.ssmNum + 'px'
                 }
                 if (this.sm) {
-                    return this.smNum
+                    return this.smNum + 'px'
                 }
                 if (this.md) {
-                    return this.mdNum
+                    return this.mdNum + 'px'
                 }
                 if (this.lg) {
-                    return this.lgNum
+                    return this.lgNum + 'px'
                 }
                 if (this.xl) {
-                    return this.xlNum
+                    return this.xlNum + 'px'
                 }
                 if (this.xxl) {
-                    return this.xxlNum
+                    return this.xxlNum + 'px'
                 }
-                return this.default
+                if (this.xxxl) {
+                    return this.xxxlNum + 'px'
+                }
+                if(this.fullWidth){
+                    return '100%'
+                }
+                return this.default + 'px'
 
             },
             itemsLength() {

@@ -6,7 +6,7 @@
               :label="label"
               :items="items"
               v-model="val"
-              :style="{width: width + 'px'}"
+              :style="{width: width +''}"
               :class="accent ? 'light-green lighten-4':''"
               style="display: inline-block"></v-select>
 </template>
@@ -26,6 +26,7 @@
             xl: Boolean,
             size: Number,
             accent:Boolean,
+            fullWidth:Boolean,
         },
         computed: {
             val: {
@@ -38,35 +39,38 @@
             },
             width() {
                 if (this.size) {
-                    return this.size
+                    return this.size + 'px'
                 }
                 if (this.ssm) {
-                    return this.ssmNum
+                    return this.ssmNum + 'px'
                 }
                 if (this.sm) {
-                    return this.smNum
+                    return this.smNum + 'px'
                 }
                 if (this.md) {
-                    return this.mdNum
+                    return this.mdNum + 'px'
                 }
                 if (this.lg) {
-                    return this.lgNum
+                    return this.lgNum + 'px'
                 }
                 if (this.xl) {
-                    return this.xlNum
+                    return this.xlNum + 'px'
                 }
-                return this.default
+                if(this.fullWidth){
+                    return '100%'
+                }
+                return this.default + 'px'
 
             }
         },
         data() {
             return {
-                ssmNum: 30,
-                smNum: 60,
-                mdNum: 90,
-                lgNum: 170,
+                ssmNum: 80,
+                smNum: 100,
+                mdNum: 120,
+                lgNum: 200,
                 xlNum: 230,
-                default: 120
+                default: 150
             }
         }
     }
