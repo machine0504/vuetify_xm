@@ -158,7 +158,7 @@ export default {
   async created() {
     await this.$http.get("/qx/menus/all").then(res=>{
       for(let i in res){
-        this.typeArray.push({name:res[i].hdmc,fn:()=>{this.$router.push(`list?ywxh=${res[i].ywdyxh}`)},show:true})
+        this.typeArray.push({name:res[i].hdmc,fn:()=>{this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`)},show:true})
       }
       this.inite()
     })
