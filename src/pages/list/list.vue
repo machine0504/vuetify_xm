@@ -54,7 +54,7 @@
 					<!-- 未获取到或匹配到数据 end -->
 				</v-data-table>
 				<v-pagination v-if="+pageTotal>1&&listType!='KFQY'" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"  v-model="currPageNo" :length="+pageTotal"></v-pagination>
-				<v-pagination v-if="listType=='KFQY'" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"   v-model="currPageNo" :length="Math.ceil(+listData.length/+pageSize)"></v-pagination>
+				<v-pagination v-if="listType=='KFQY'&&+listData.length>0" class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10" style="justify-content: flex-end;"   v-model="currPageNo" :length="Math.ceil(+listData.length/+pageSize)"></v-pagination>
 			</div>
 		</template>
 
@@ -89,7 +89,7 @@ export default {
 		let getDw = this.$bit.storage.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
 		
-		if(this.ywxh == 12223||this.ywxh == 13122||this.ywxh==13843){
+		if(this.dwInfo&&(this.ywxh == 12223||this.ywxh == 13122||this.ywxh==13843)){
 			this.listType = 'KFQY'
 		}else if(this.$route.query&&this.$route.query.code&&this.$route.query.code=='gRLbList'){
 			this.listType = 'GR'
