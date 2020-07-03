@@ -68,15 +68,15 @@ router.beforeEach((to, from, next) => {
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
-		if(to.path=='/index'||to.path == '/login'){
-			store.commit('appBar/set', {
-				logoType: 1,
-				title:'一体化平台'
-			});
-			if(to.path == '/login'){
-				store.commit('barShow', false);
-			}else{
+		if(to.path=='/index'||to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+			if(to.path=='/index'){
+				store.commit('appBar/set', {
+					logoType: 1,
+					title:'一体化平台'
+				});
 				store.commit('barShow', true);
+			}else{
+				store.commit('barShow', false);
 			}
 			next();
 		}else{
@@ -85,11 +85,6 @@ router.beforeEach((to, from, next) => {
 					logoType: 2,
 					title: to.meta.title ? to.meta.title : '一体化平台'
 				})
-				if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
-					store.commit('barShow', false);
-				}else{
-					store.commit('barShow', true);
-				}
 				next();
 			}else{
 				next('/login');

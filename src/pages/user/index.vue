@@ -32,17 +32,7 @@ import { baseconf } from "../../common/baseurl";
 export default {
   data: () => ({
     src: require("../../assets/buyInBg.png"),
-    items: [
-      { text: "返回首页", icon: "mdi-home", to: "/index" },
-      //{ text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-      //{ text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
-      { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
-      { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
-      { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-      { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-      { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
-      // { text: "退出登录", icon: "mdi-handball", to: "" }
-    ],
+    items: [],
     height: 150,
     data: [],
     terms: false,
@@ -56,6 +46,29 @@ export default {
     dwinfo: {}
   }),
   created() {
+	  //配置菜单
+	  if(baseconf.login=='wanshitong'){
+		  this.items=[
+			  { text: "返回首页", icon: "mdi-home", to: "/index" },
+			  { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+			  { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
+			  { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
+			  { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" }
+		  ]
+	  }else if(baseconf.login=='amazon'){
+		  this.items=[
+			  { text: "返回首页", icon: "mdi-home", to: "/index" },
+			  { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
+			  { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
+			  { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+			  { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
+			  { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
+			  { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
+			  { text: "退出登录", icon: "mdi-handball", to: "" }
+		  ]
+	  }else{
+		  this.$message.error('配置文件出错!');
+	  }
     if (baseconf.sysid !== "yth") {
       this.items[0].to = "/ctt";
     }
