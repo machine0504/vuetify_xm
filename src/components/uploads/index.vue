@@ -5,7 +5,7 @@
         <v-col v-for="(item1,index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1">
           <v-img
             :src="$bit.returnImgUrl(item1)"
-            v-if="item1.zjlj"
+            v-if="item1"
             width="100"
             height="100"
             :lazy-src="imgload"
@@ -24,19 +24,11 @@
               </v-col>
             </v-row>
           </v-img>
-          <!-- <v-img
-            :src="imgload"
-            v-else
-            width="100"
-            height="100"
-            class="content"
-          >
-          </v-img> -->
         </v-col>
         <v-col cols="4" lg="2" xl="1" v-if="display">
           <div class="upload">
             <img src="../../assets/add.png" alt />
-            <v-file-input
+            <!-- <v-file-input
               class="upload-file"
               v-model="fileInfo"
               required
@@ -49,8 +41,8 @@
               :disabled="loading.uploadIsLoading"
               :loading="loading.uploadIsLoading"
               label="点击选择文件，文件格后缀为：.jpg、.png .jpeg"
-            ></v-file-input>
-            <!-- <input type="file" @change="uploadFile1($event)" class="upload-file"/> -->
+            ></v-file-input>-->
+            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*"/>
           </div>
         </v-col>
       </v-row>
@@ -71,8 +63,8 @@ export default {
       },
       show: false,
       imgshow: false,
-      imgload:require('../../assets/loading.gif'),
-      uoloadList:this.imgdata
+      imgload: require("../../assets/loading.gif"),
+      uoloadList: this.imgdata
     };
   },
   props: {
@@ -102,14 +94,32 @@ export default {
     }
   },
   methods: {
-    uploadFile1(e){
-          console.log(e)
+    uploadFile1(e) {
+      let file = e.target.files[0];
+      let type = file.type.split("/")[0];
+      if (type === "image") {
+        if (Math.floor(file.size / 1024) > 1024 * 10) {
+          this.$message.error("图片大于10m,无法上传");
+        } else {
+          if (Math.floor(file.size / 1024) > 1024 * 2) {
+            let reader = new FileReader();
+            reader.readAsDataURL(file);
             const that = this;
-            const reader = new FileReader(); // 创建读取文件对
-            reader.readAsDataURL(e.target.value); // 发起异步请求，读取文件
             reader.onload = function() {
-              // 文件读取完成后
-              // 读取完成后，将结果赋值给img的src
+              that.valueUrl = this.result;
+              let img=new Image()
+              img.src=that.valueUrl
+              img.onload=function(){
+                  that.compressEvent(img, dataurl => {
+                  that.uploadImg(dataurl, file);
+                });
+              }
+            };
+          } else {
+            let reader = new FileReader();
+            reader.readAsDataURL(file);
+            const that = this;
+            reader.onload = function() {
               that.valueUrl = this.result;
               that.$http
                 .post("/file/upload", {
@@ -119,11 +129,15 @@ export default {
                   imgdata: that.valueUrl.split(",")[1]
                 })
                 .then(res => {
-                  console.log(res);
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
                 });
             };
+          }
+        }
+      } else {
+        this.$message.error("上传了非图片");
+      }
     },
     uploadFile() {
       //检测是否选择文件
@@ -160,7 +174,6 @@ export default {
               // 文件读取完成后
               // 读取完成后，将结果赋值给img的src
               that.valueUrl = this.result;
-              console.log('456',that.wjxh)
               that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
@@ -169,7 +182,6 @@ export default {
                   imgdata: that.valueUrl.split(",")[1]
                 })
                 .then(res => {
-                  console.log(res);
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
                 });
@@ -194,20 +206,9 @@ export default {
       callback ? callback(dataURL) : null; //调用回调函数
     },
     uploadImg(dataURL, file, zjxh, zjmc, index) {
-      console.log(dataURL);
       let blob = this.dataURItoBlob(dataURL);
       let formData = new FormData();
       formData.append("file", blob, file.name);
-      //   const instance = axios.create({ withCredentials: true });
-      //   let config = { headers: { "Content-Type": "multipart/form-data" } };
-      //   instance
-      //     .post("/api/msgreply/UploadImg", formData, config)
-      //     .then(res => {
-      //       //success
-      //     })
-      //     .catch(err => {
-      //       //fail
-      //     });
       this.$http
         .post("/file/upload", {
           zjxh: this.wjxh,
@@ -237,7 +238,6 @@ export default {
       //阻止冒泡
       e.stopPropagation();
       this.$http.get(`/file/delete?id=${item}`).then(res => {
-        console.log('123',res);
         let newarr = [];
         for (let i in this.uoloadList) {
           if (this.uoloadList[i].wjxh !== item) {
@@ -245,7 +245,7 @@ export default {
           }
         }
         // this.imgdata = newarr;
-        this.uoloadList=JSON.parse(JSON.stringify(newarr))
+        this.uoloadList = JSON.parse(JSON.stringify(newarr));
       });
     },
     //预览图片
@@ -255,7 +255,6 @@ export default {
         //newarray.push(this.imgdata[i].zjlj);
         newarray.push(this.$bit.returnImgUrl(this.uoloadList[i]));
       }
-      console.log(newarray)
       this.$imagePreview({
         images: newarray,
         index: index
