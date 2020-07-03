@@ -14,7 +14,13 @@
 
 <script>
     import HtContent from './HtContent'
-    import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
+    import {
+        queryContractDataByYwbh,
+        saveContractData,
+        htlx,
+        saveContractHistoryData,
+        queryContractHistoryData
+    } from '../../../../apis/ctt-ht'
 
 
     export default {
@@ -33,12 +39,11 @@
                     jjjg:{},
                     h:[{}]
                 },
-                htnr: {}
+                htnr: {},
+                ycnr:{},
             }
         },
         computed: {},
-
-
         methods: {
             saveHt() {
                 let data = {...this.ywInfo}
@@ -48,13 +53,14 @@
                     //todo 保存成功后操作
                     this.$message.success(res)
                 })
+                saveContractHistoryData(this.htlx,this.ycnr)
             }
         },
         created() {
             if(this.$route.query.ywbh ) {
                 let data = {
-                    "ywbh": this.$route.query.ywbh,
-                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                    ywbh: this.$route.query.ywbh,
+                    htlx: htlx.clfjyht_zxjy
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
@@ -63,6 +69,11 @@
             }else{
                 this.$message.error('未获取到 ywbh的值')
             }
+
+            //加载预存数据
+            queryContractHistoryData(htlx.spqfht).then(resp => {
+                this.ycnr = resp.ycnr
+            })
         }
     }
 </script>
