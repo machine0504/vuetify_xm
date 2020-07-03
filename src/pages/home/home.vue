@@ -175,11 +175,8 @@ export default {
 	  } else {
 	    this.cols = 3;
 	  }
-	//每次进入都要重新登录 切勿频繁进入
-	//await this.$loading.show();
-	//清除 缓存
-	// this.$bit.storage.clear();
-	// this.$bit.session.clear();
+	// alert(window.location.href)
+	// alert(JSON.stringify(this.$route.query))
 	//获取皖事通返回的token 并登陆我们的系统
 	//单点登录  开始
 	// if(this.$route.query&&this.$route.query.token){
@@ -284,10 +281,34 @@ export default {
 	      this.inite();
 	    }
 	  });
+	if(this.$route.query&&this.$route.query.token){
+		//每次进入都要重新登录 切勿频繁进入
+		await this.$loading.show();
+		//清除 缓存
+		this.$bit.storage.clear();
+		this.$bit.session.clear();
+		this.$store.commit('isLogin', false);
+		await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res=>{
+			this.$bit.storage.setItem('isLogin',true);
+			this.$bit.storage.setItem('isToken',res.token);
+			this.$bit.storage.setItem('wstToken',this.$route.query.token);
+			this.$store.commit('isLogin', true);
+			await this.useInitFn();
+		}).catch(async err=>{
+			await this.$loading.hide();
+		})
+	}else {
+		//url不存在token时 本地存在wstToken时
+		if(this.$bit.storage.getItem('wstToken')&&this.$bit.storage.getItem('isToken')){
+			this.$store.commit('isLogin', true);
+			await this.useInitFn();
+		}else{
+			this.$message.error('未获取到token');
+		}
+>>>>>>> 8078dccc092da87f36204aeffad11b1d24a15ab2
 	}
-	
-	
-    
+	//单点登录  结束
+    //await this.useInitFn();
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖
@@ -305,6 +326,46 @@ export default {
     }
   },
   methods: {
+	 async useInitFn(){
+		  await this.$api.getGrInfo().then(async res=>{
+		  	//添加用户角色
+		  	let userRoles = {
+		  	  lb: res.userinfo.grlb,
+		  	  show: true
+		  	};
+		  	this.rolesArray.push(userRoles);
+		  	//存到vuex
+		  	this.$store.commit("userInfo/set", res);
+		  	if (res.dwinfo !== undefined) {
+		  	  //添加单位角色
+		  	  let unitRoles = {
+		  	    lb: res.dwinfo.dwlb,
+		  	    show: true
+		  	  };
+		  	  this.rolesArray.push(unitRoles);
+		  	  //角色 开发企业
+		  	  if (res.dwinfo.dwlb === "开发企业") {
+		  	    this.typeArray = this.typeArray.concat(companyRoles());
+		  	    console.log('789',this.typeArray)
+		  	    this.inite();
+		  	  } else if (res.dwinfo.dwlb === "银行") {
+		  	    this.typeArray = this.typeArray.concat(moneyRoles());
+		  	    this.inite();
+		  	  } else if (res.dwinfo.dwlb === "住建/房管") {
+		  	    this.typeArray = this.typeArray.concat(houseBuildRoles());
+		  	    this.inite();
+		  	  } else if (res.dwinfo.dwlb === "资规局") {
+		  	    this.typeArray = this.typeArray.concat(resouceRoles());
+		  	    this.inite();
+		  	  }
+		  	} else {
+		  	  this.inite();
+		  	}
+		  	await this.$loading.hide();
+		  }).catch(async err=>{
+		  	await this.$loading.hide();
+		  })
+	  },
     selectData(show, index) {
       if (!show) {
         switch (index) {

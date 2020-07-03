@@ -3,7 +3,7 @@ module.exports = {
     "vuetify"
   ],
   //打包去除map文件
-  productionSourceMap:false,
+  productionSourceMap:true,
   //打包路径配置
   // 项目基础路径 '/ii'
   publicPath: '/',

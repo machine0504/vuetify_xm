@@ -49,6 +49,7 @@ const companyRoles = () => {
       name: '卖期房',
       show: true,
       fn: () => {
+		  console.log(123)
         router.push("list?ywxh=12223");
       }
     },
