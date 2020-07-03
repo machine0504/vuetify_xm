@@ -208,7 +208,7 @@
         <!--   t5p4      -->
         <p> 4．
 <!--            <ht-input v-model="htnr.t5p4_1" xxl/></p>-->
-            <ht-auto-complete v-model="htnr.t5p4_1" :items.sync="history.t5p4_1" xxl/></p>
+            <ht-auto-complete v-model="htnr.t5p4_1" :items.sync="history.t5p4_1" xxl accent/></p>
         <!--   t5p5      -->
         <p> 5．
             <ht-input v-model="htnr.t5p5_1" xxl/>

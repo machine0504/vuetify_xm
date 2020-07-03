@@ -22,6 +22,10 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2">
+              <v-img width="40" height="40" :src="imgNames[4]" @click="mylist"></v-img>
+              <span class="icon-text">工作列表</span>
+            </v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2">
               <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
               <span class="icon-text">更多选择</span>
             </v-col>
@@ -114,6 +118,7 @@ export default {
   },
   data() {
     return {
+      tooltip:false,
       //用户ID
       dlzh: "",
       cols: 3,
@@ -264,13 +269,11 @@ export default {
           case 0:
             this.filterData = this.typeArray.slice(0,userRoles().length);
             this.typeArray = this.typeArray.slice(userRoles().length);
-            console.log(this.typeArray)
             this.inite();
             break;
           case 1:
             this.filterData = this.typeArray.slice(userRoles().length);
             this.typeArray = this.typeArray.slice(0, userRoles().length);
-            console.log(this.typeArray)
             this.inite();
             break;
         }
@@ -278,12 +281,10 @@ export default {
         switch (index) {
           case 0:
             this.typeArray = this.typeArray.concat(this.filterData);
-            console.log(this.typeArray)
             this.inite();
             break;
           case 1:
             this.typeArray = this.typeArray.concat(this.filterData);
-            console.log(this.typeArray)
             this.inite();
             break;
         }
@@ -293,15 +294,15 @@ export default {
       this.expanArray=[]
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
-          if (i > 16) {
+          if (i > 15) {
             this.expanArray.push(this.typeArray[i]);
           }
         } else if (document.body.clientWidth>320) {
-          if (i > 10) {
+          if (i > 9) {
             this.expanArray.push(this.typeArray[i]);
           }
         } else {
-          if (i > 7) {
+          if (i > 6) {
             this.expanArray.push(this.typeArray[i]);
           }
         }
@@ -314,15 +315,15 @@ export default {
           num++;
         }
         if (document.body.clientWidth > 960) {
-          if (num === 17) {
+          if (num === 16) {
             break;
           }
         } else if (document.body.clientWidth > 320) {
-          if (num === 11) {
+          if (num === 10) {
             break;
           }
         } else {
-          if (num === 8) {
+          if (num === 7) {
             break;
           }
         }
@@ -333,6 +334,9 @@ export default {
     },
     openDialog() {
       this.dialog = true;
+    },
+    mylist(){
+      this.$router.push('list')
     }
   }
 };

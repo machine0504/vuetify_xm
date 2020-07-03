@@ -48,14 +48,14 @@
             </p>
          </span>
         <span v-for="(srf,index) in ywInfo.srf" :key="'srf'+index">
-            <p>买方（下称“乙方”）：
+            <p class="mt-10">买方（下称“乙方”）：
                 <ht-input v-model="srf.srfqch" disabled />
             </p>
             <p>国籍/户籍所在地：
                 <ht-input v-model="srf.gjhjszd" disabled />
             </p>
             <!--  证件类型      -->
-            <p>证件类型：
+            <p>证件类型：{{srf.srfzjlb}}
                 <ht-radio-group-input v-model="srf.srfzjlb" :items="['居民身份证', '护照', '企业统一社会信用代码']" disabled />
             </p>
             <p>证件号码：
