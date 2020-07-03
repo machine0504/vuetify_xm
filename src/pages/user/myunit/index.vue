@@ -107,6 +107,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
+        <v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow" @click="authorRity">权限管理</v-btn>
         <v-btn
           color="red"
           :disabled="disabled"
@@ -153,6 +154,7 @@ export default {
           this.$http
             .post("/organization/management/getAllPerson", {})
             .then(res => {
+              console.log(res)
               this.memberData = res.rows;
             });
         } else {
@@ -210,6 +212,11 @@ export default {
         this.disabled = true;
         this.index = "";
       }
+    },
+    //权限管理
+    authorRity(){
+      console.log(this.grxh)
+      this.$router.replace('/user/myunit/treeview')
     },
     //移除成员
     async detach() {

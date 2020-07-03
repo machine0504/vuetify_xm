@@ -3,7 +3,7 @@
 //除了baseUrl 其他的不要修改 谢谢
 
 const baseUrlProcess = 'http://111.38.12.221/ii-ui';
-const baseUrl = 'http://111.38.12.221/ii-ui';
+const baseUrl = 'http://192.168.125.4:8080/ii-ui';
 //const baseUrl = 'http://192.168.125.2:8080/ii-ui';
 //const baseUrl = 'http://192.168.125.21:8888/ii-ui';
 
