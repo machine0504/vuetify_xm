@@ -7,6 +7,7 @@
             auto-grow
             clearable
             clear-icon="mdi-cancel"
+            :class="accent ? 'light-green lighten-4':''"
             style="display: inline-block;width: 100%;"
     ></v-textarea>
 </template>
@@ -15,6 +16,7 @@
     export default {
         name: "HtTextArea",
         props: {
+            accent:Boolean,
             value: String,
             label: String,
             disabled: Boolean,

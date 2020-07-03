@@ -7,11 +7,12 @@
                     :label="label"
                     :items="itemsContent"
                     v-model="val"
-                    :style="{width: width + 'px'}"
+                    :style="{width: width }"
                     auto-select-first
                     clearable
                     :search-input.sync="search"
                     @blur="inputComplete"
+                    :type="number ? 'tel' : 'text'"
                     :class="accent ? 'light-green lighten-4':''"
                     style="display: inline-block">
     </v-autocomplete>
@@ -33,6 +34,7 @@
             lg: Boolean,
             xl: Boolean,
             xxl:Boolean,
+            xxxl:Boolean,
             size: Number,
             itemsSize: {
                 type: [Number, String],
@@ -40,6 +42,8 @@
             },
             //强调突出
             accent: Boolean,
+            number:Boolean,
+            fullWidth:Boolean,
         },
         computed: {
             val: {
@@ -72,27 +76,33 @@
             },
             width() {
                 if (this.size) {
-                    return this.size
+                    return this.size + 'px'
                 }
                 if (this.ssm) {
-                    return this.ssmNum
+                    return this.ssmNum + 'px'
                 }
                 if (this.sm) {
-                    return this.smNum
+                    return this.smNum + 'px'
                 }
                 if (this.md) {
-                    return this.mdNum
+                    return this.mdNum + 'px'
                 }
                 if (this.lg) {
-                    return this.lgNum
+                    return this.lgNum + 'px'
                 }
                 if (this.xl) {
-                    return this.xlNum
+                    return this.xlNum + 'px'
                 }
                 if (this.xxl) {
-                    return this.xxlNum
+                    return this.xxlNum + 'px'
                 }
-                return this.default
+                if (this.xxxl) {
+                    return this.xxxlNum + 'px'
+                }
+                if(this.fullWidth){
+                    return '100%'
+                }
+                return this.default + 'px'
 
             },
             itemsLength() {
@@ -112,14 +122,14 @@
         data() {
             return {
                 search: '',
-                ssmNum: 70,
-                smNum :120,
-                mdNum: 170,
-                lgNum: 260,
-                xlNum: 270,
-                xxlNum: 320,
+                ssmNum: 100,
+                smNum :150,
+                mdNum: 200,
+                lgNum: 300,
+                xlNum: 350,
+                xxlNum: 420,
                 xxxlNum: 520,
-                default: 220
+                default: 250
             }
         },
         methods:{

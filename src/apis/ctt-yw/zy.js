@@ -46,3 +46,11 @@ export const yw_goDetail = (_this, ywxh, item) => {
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
 
+//宗地合并
+export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
+	ywxh: "1315",
+	"oldzd": oldList,
+	"zd": [{
+		...newZd
+	}]
+})

@@ -498,7 +498,7 @@ export default {
        this.$el.querySelector('#listScrolla').scrollLeft = 0;
       if(this.listData.length < 2){//单元数量少于2时，不切换
         return;
-      }
+      }   
       this.carouselModel++;
 
       if( (this.danyuanIndex + 1) == this.listData.length){
@@ -574,6 +574,6 @@ export default {
 .neibu_col{
   position: relative;
   top: 0;
-}
+}  
 </style>
  

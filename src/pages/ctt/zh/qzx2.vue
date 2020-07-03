@@ -59,7 +59,7 @@
 								<v-col class="pa-0 " cols="10" sm="10">
 									<v-expansion-panel-header>户序号{{huItem.hxh}}
 										<v-btn v-show="!huItem._check" float max-width="50" right class="ml-12 blue lighten-1 float-right" rounded
-										 dark @click.stop="bianGeng(i,huItem)">拆分</v-btn>
+										 dark @click.stop="bianGeng(i,huItem)">变更</v-btn>
 									</v-expansion-panel-header>
 								</v-col>
 
@@ -79,7 +79,7 @@
 							</v-expansion-panel-content>
 						</v-expansion-panel>
 					</v-expansion-panels>
-					<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="hebing()">
+					<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue lighten-1" fab fixed dark right bottom @click="hebing()">
 						合并
 					</v-btn>
 				</v-col>
@@ -100,6 +100,7 @@
 									<!-- {{huItem._oldArray?'合并来的，' + huItem._oldArray.map(item => item.hxh):huItem.biaoti}} -->
 									{{huItem.biaoti}}
 									<v-btn float max-width="50" right class="ml-12 blue lighten-1 float-right" rounded dark @click.stop="huanyuan(i,huItem)">还原</v-btn>
+									<v-btn float max-width="50" right class="ml-2 blue lighten-1 float-right" rounded dark @click.stop="chaifen(i,huItem)">拆分</v-btn>
 								</v-expansion-panel-header>
 								<v-expansion-panel-content>
 									<v-card class="light-blue lighten-5">
@@ -256,6 +257,17 @@
 			 */
 			bianGeng(i, huItem) {
 				console.log("变更")
+				huItem._is_chaifen = true;
+				let newHu1 = JSON.parse(JSON.stringify(huItem));
+				newHu1.biaoti = "户序号" + newHu1.old_hxh + "-拆分"
+				newHu1.old_hxh = newHu1.hxh;
+				newHu1.hxh = null;
+				newHu1._oldObj = huItem;
+				this.newHuList.push(newHu1);
+			},
+			//拆分
+			chaifen(i, huItem) {
+				console.log("拆分")
 				huItem._is_chaifen = true;
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
 				newHu1.biaoti = "户序号" + newHu1.hxh + "-变更"

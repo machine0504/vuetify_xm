@@ -29,6 +29,9 @@ export const queryContractDataByYwbh = (data) => {
             if (!result.htnr) {
                 result.htnr = {}
             }
+            if (!result.ysxx) {
+                result.ysxx = {}
+            }
             if (!result.zrf || result.zrf.length === 0) {
                 result.zrf = [{}]
             }

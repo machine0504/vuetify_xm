@@ -265,10 +265,27 @@
 				this.$message.success('开发中')
 				console.log('打印待拆分数据:',_item)
 			},
-			//合并
+			/**
+			 * 合并
+			 */
 			goMerge(){
-				this.$message.success('开发中')
-				console.log('打印待合并数据:',this.selectedItems)
+				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
+				    this.$message.error('待合并宗地不能少于2个,请确认!')
+					return false
+				}else if(this.selectedItems.length >= 5){
+					this.$message.error("目前待合并宗地最多为5个,请确认!");
+					return false
+				}else {
+					for (let i=0;i<this.selectedItems.length-1;i++) {
+						if(this.selectedItems[i].djzqxh!=this.selectedItems[i+1].djzqxh){
+							this.$message.error('待合并宗地必须在同一地籍子区下,请确认!')
+							return false
+						}
+					}
+							this.$store.commit('CTTYw/zd/clearZdList')
+							this.$store.commit('CTTYw/zd/setZdList',this.selectedItems)
+							this.$router.push('/ctt/ziyuan/zd/merge')
+				}
 			}
 		}
 	}

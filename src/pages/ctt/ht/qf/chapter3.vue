@@ -3,14 +3,14 @@
         <h3>第六条 计价方式与价款</h3>
         <!--   t6p1     -->
         <p>出卖人与买受人按照下列第
-            <ht-input v-model="htnr.t6p1_1" ssm number/>
+            <ht-select v-model="htnr.t6p1_1" :items="['1','2','3','4']"/>
             种方式计算该商品房价款：
         </p>
         <!--   t6p2     -->
         <p> 1．按照套内建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems" v-model="htnr.t6p2_1"></ht-select>
             （币种）
-            <ht-input v-model="htnr.t6p2_2" number sm/>
+            <ht-input v-model="htnr.t6p2_2" number sm />
             元，
             总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p2_3"></ht-select>
@@ -45,7 +45,7 @@
         </p>
         <!--   t6p5     -->
         <p> 4．按照
-            <ht-input v-model="htnr.t6p5_1"/>
+            <ht-auto-complete v-model="htnr.t6p5_1" :items.sync="history.t6p5_1"/>
             计算，该商品房总价款为
             <ht-select :items="bzItems" v-model="htnr.t6p5_2"></ht-select>
             （币种）
@@ -64,26 +64,26 @@
             元（大写
             <ht-money-uppercase :value="htnr.t7p1_2"/>
             ），该定金于
-            <ht-radio-group-input class="some_edit" :items="['本合同签订时','交付首付款时']" v-model="htnr.t7p1_3" i-append="时"/>
+            <ht-radio-group-input accent :items="['本合同签订时','交付首付款时']" v-model="htnr.t7p1_3" i-append="时"/>
             ，
             <ht-radio-group-input :items="['抵作商品房价款']" v-model="htnr.t7p1_4"/>
             商品房价款。
         </p>
         <!--   t7p2     -->
         <p>（二）买受人采取下列第
-            <ht-input class="some_edit" v-model="htnr.t7p2_1" ssm number/>
+            <ht-select :items="['1','2','3','4']" v-model="htnr.t7p2_1" accent/>
             种方式付款：
         </p>
         <!--   t7p3     -->
         <p>1．一次性付款。买受人应当在
-            <ht-input class="some_edit" v-model="htnr.t7p3_1"/>
+            <ht-date-picker accent v-model="htnr.t7p3_1"/>
             前支付该商品房全部价款。
         </p>
         <!--   t7p4     -->
         <p>2．分期付款。买受人应当在
-            <ht-input v-model="htnr.t7p4_1"/>
+            <ht-date-picker v-model="htnr.t7p4_1"/>
             前分
-            <ht-input v-model="htnr.t7p4_2" ssm/>
+            <ht-auto-complete v-model="htnr.t7p4_2" number :items.sync="history.t7p4_2" ssm/>
             期支付该商品房全部价款，首期房价款
             <ht-select :items="bzItems" v-model="htnr.t7p4_3"/>
             （币种）
@@ -91,7 +91,7 @@
             元（大写：
             <ht-money-uppercase :value="htnr.t7p4_4"/>
             ），应当于
-            <ht-input v-model="htnr.t7p4_5"/>
+            <ht-date-picker v-model="htnr.t7p4_5"/>
             前支付。
         </p>
         <!--   t7p5     -->
@@ -102,7 +102,7 @@
         <p>3．贷款方式付款：
             <ht-radio-group-input  :items="['商业贷款','公积金贷款','商业和公积金组合贷款']" v-model="htnr.t7p6_1"/>
             。买受人应当于
-            <ht-input v-model="htnr.t7p6_2"/>
+            <ht-date-picker v-model="htnr.t7p6_2"/>
             前支付首期房价款
             <ht-select :items="bzItems" v-model="htnr.t7p6_3"/>
             （币种）
@@ -121,17 +121,19 @@
             元（大写
             <ht-money-uppercase :value="htnr.t7p7_2"/>
             ）向
-            <ht-input v-model="htnr.t7p7_3"/>
+            <ht-auto-complete v-model="htnr.t7p7_3" :items.sync="history.t7p7_3"/>
             （贷款机构）申请贷款支付。
         </p>
         <!--   t7p8     -->
         <p>4．其他方式：
-            <ht-input v-model="htnr.t7p8_1" xxl/>
+            <ht-auto-complete v-model="htnr.t7p8_1" xxl :items.sync="history.t7p8_1"/>
         </p>
         <!--   t7p9     -->
         <p>（三）出售该商品房的全部房价款应当存入预售资金监管账户，用于本工程建设。</p>
         <!--   t7p10     -->
-        <p>该商品房的预售资金监管机构为<ht-input v-model="htnr.t7p10_1"/>，预售资金监管账户名称为
+        <p>该商品房的预售资金监管机构为
+            <ht-auto-complete v-model="htnr.t7p10_1" :items.sync="history.t7p10_1"/>
+            ，预售资金监管账户名称为
             <ht-input v-model="htnr.t7p10_2"/>
             ，账号为
             <ht-input v-model="htnr.t7p10_3"/>
@@ -151,23 +153,23 @@
         <p>1．按照逾期时间，分别处理（（1）和（2）不作累加）。</p>
         <!--    t8p3    -->
         <p>（1）逾期在
-            <ht-input v-model="htnr.t8p3_1" ssm number/>
+            <ht-auto-complete v-model="htnr.t8p3_1" ssm number :items.sync="history.t8p3_1"/>
             日之内，买受人按日计算向出卖人支付逾期应付款万分之
-            <ht-input v-model="htnr.t8p3_2" ssm number/>
+            <ht-input v-model="htnr.t8p3_2" ssm number :items.sync="history.t8p3_2"/>
             的违约金。
         </p>
         <!--    t8p4    -->
         <p>（2）逾期超过
-            <ht-input v-model="htnr.t8p4_1" ssm number/>
+            <ht-input v-model="htnr.t8p4_1" ssm number :items.sync="history.t8p4_1"/>
             日（该期限应当与本条第（1）项中的期限相同）后，出卖人有权解除合同。出卖人解除合同的，应当书面通知买受人。买受人应当自解除合同通知送达之日起
-            <ht-input v-model="htnr.t8p4_2" ssm number/>
+            <ht-input v-model="htnr.t8p4_2" ssm number :items.sync="history.t8p4_2"/>
             日内按照累计应付款的
-            <ht-input v-model="htnr.t8p4_3" ssm number/>
+            <ht-input v-model="htnr.t8p4_3" ssm number :items.sync="history.t8p4_3"/>
             %向出卖人支付违约金，同时，出卖人退还买受人已付全部房款（含已付贷款部分）。
         </p>
         <!--    t8p5    -->
         <p>出卖人不解除合同的，买受人按日计算向出卖人支付逾期应付款万分之
-            <ht-input v-model="htnr.t8p5_1" ssm number/>
+            <ht-input v-model="htnr.t8p5_1" ssm number :items.sync="history.t8p5_1"/>
             （该比率不低于第（1）项中的比率）的违约金。
         </p>
         <!--    t8p6    -->
@@ -186,10 +188,12 @@
     import HtSelect from '../components/HtSelect'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtTextArea from '../components/HtTextArea'
+    import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
+    import HtDatePicker from '@/pages/ctt/ht/components/HtDatePicker'
 
     export default {
         name: "chapter3",
-        components: {HtInput, HtMoneyUppercase, HtSelect, HtRadioGroupInput, HtTextArea},
+        components: {HtDatePicker, HtInput, HtMoneyUppercase, HtSelect, HtRadioGroupInput, HtTextArea,HtAutoComplete},
         props: {
             value: Object,
             ywInfo: Object,

@@ -6,11 +6,11 @@
         <!--   t16p2     -->
         <p>
             出卖人承诺该商品房地基基础和主体结构合格，并符合国家及行业标准。经检测不合格的，买受人有权解除合同。买受人解除合同的，应当书面通知出卖人。出卖人应当自解除合同通知送达之日起15日内退还买受人已付全部房款（含已付贷款部分），并自买受人付款之日起，按照
-            <ht-input ssm v-model="htnr.t16p2_1" number/>
+            <ht-auto-complete ssm v-model="htnr.t16p2_1" number :items.sync="history.t16p2_1" />
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，由出卖人支付
             <ht-radio-group :items="['已付房价款一倍','买受人全部损失']" v-model="htnr.t16p2_2"/>
             的赔偿金。因此而发生的检测费用由出卖人承担。买受人不解除合同的，
-            <ht-text-area v-model="htnr.t16p2_3" xxxl/>
+            <ht-text-area v-model="htnr.t16p2_3" />
             。
         </p>
         <!--   t16p3     -->
@@ -26,12 +26,12 @@
         <!--   t16p7     -->
         <p>
             （2）经过更换、修理，仍然严重影响正常使用的，买受人有权解除合同。买受人解除合同的，应当书面通知出卖人。出卖人应当自解除合同通知送达之日起15日内退还买受人已付全部房款（含已付贷款部分），并自买受人付款之日起，按照
-            <ht-input ssm v-model="htnr.t16p7_1" number/>
+            <ht-auto-complete ssm v-model="htnr.t16p7_1" number :items.sync="history.t16p7_1"/>
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，由出卖人承担相应赔偿责任。因此而发生的检测费用由出卖人承担。
         </p>
         <!--   t16p8     -->
         <p>买受人不解除合同，
-            <ht-input v-model="htnr.t16p8_1"/>
+            <ht-auto-complete v-model="htnr.t16p8_1" :items.sync="history.t16p8_1"/>
             。
         </p>
         <!--   t16p9     -->
@@ -54,12 +54,12 @@
         <p>（2）出卖人赔偿双倍的装饰、设备差价；</p>
         <!--   t16p13     -->
         <p>（3）
-            <ht-input xxl v-model="htnr.t16p13_1"/>
+            <ht-auto-complete xxl v-model="htnr.t16p13_1" :items.sync="history.t16p13_1"/>
             ；
         </p>
         <!--   t16p14     -->
         <p>（4）
-            <ht-input xxl v-model="htnr.t16p14_1"/>
+            <ht-auto-complete xxl v-model="htnr.t16p14_1" :items.sync="history.t16p14_1"/>
             。
         </p>
         <!--   t16p15     -->
@@ -70,24 +70,24 @@
         <p>1．该商品房室内空气质量符合
             <ht-radio-group :items="['国家','地方标准']" v-model="htnr.t16p17_1"/>
             标准，标准名称：
-            <ht-input v-model="htnr.t16p17_2" xxl=""/>
+            <ht-auto-complete v-model="htnr.t16p17_2" xxl :items.sync="history.t16p17_2"/>
             ，标准文号：
-            <ht-input v-model="htnr.t16p17_3"/>
+            <ht-auto-complete v-model="htnr.t16p17_3" :items.sync="history.t16p17_3"/>
             。
         </p>
         <!--   t16p18     -->
         <p>该商品房为住宅的，建筑隔声情况符合
             <ht-radio-group :items="['国家','地方标准']" v-model="htnr.t16p18_1"/>
             标准，标准名称：
-            <ht-input v-model="htnr.t16p18_2"/>
+            <ht-auto-complete v-model="htnr.t16p18_2" :items.sync="history.t16p18_2"/>
             ，标准文号：
-            <ht-input v-model="htnr.t16p18_3"/>
+            <ht-auto-complete v-model="htnr.t16p18_3" :items.sync="history.t16p18_3"/>
             。
         </p>
         <!--   t16p19     -->
         <p>
             该商品房室内空气质量或建筑隔声情况经检测不符合标准，由出卖人负责整改，整改后仍不符合标准的，买受人有权解除合同。买受人解除合同的，应当书面通知出卖人。出卖人应当自解除合同通知送达之日起15日内退还买受人已付全部房款（含已付贷款部分），并自买受人付款之日起，按照
-            <ht-input ssm v-model="htnr.t16p19_1" number/>
+            <ht-auto-complete ssm v-model="htnr.t16p19_1" number :items.sync="history.t16p19_1"/>
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，由出卖人承担相应赔偿责任。经检测不符合标准的，检测费用由出卖人承担，整改后再次检测发生的费用仍由出卖人承担。因整改导致该商品房逾期交付的，出卖人应当承担逾期交付责任。
         </p>
         <!--   t16p20     -->
@@ -113,14 +113,14 @@
         </p>
         <!--   t17p6     -->
         <p>（三）在保修期内，买受人要求维修的书面通知送达出卖人
-            <ht-input sm number v-model="htnr.t17p6_1" />
+            <ht-auto-complete sm number v-model="htnr.t17p6_1" :items.sync="history.t17p6_1"/>
             日内，出卖人既不履行保修义务也不提出书面异议的，买受人可以自行或委托他人进行维修，维修费用及维修期间造成的其他损失由出卖人承担。
         </p>
 
         <h3>第十八条 质量担保</h3>
         <!--   t18p1     -->
         <p>出卖人不按照第十六条、第十七条约定承担相关责任的，由
-            <ht-input v-model="htnr.t18p1_1"/>
+            <ht-auto-complete v-model="htnr.t18p1_1" :items.sync="history.t18p1_1"/>
             承担连带责任。
         </p>
         <!--   t18p2     -->
@@ -135,10 +135,11 @@
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtCheckbox from '../components/HtCheckbox'
     import HtTextArea from '../components/HtTextArea'
+    import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
 
     export default {
         name: "chapter7",
-        components: {HtInput, HtRadioGroup, HtCheckbox, HtTextArea},
+        components: {HtAutoComplete, HtRadioGroup, HtCheckbox, HtTextArea},
         props: {
             value: Object,
             ywInfo: Object,
