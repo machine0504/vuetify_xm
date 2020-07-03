@@ -8,8 +8,11 @@
                     :items="itemsContent"
                     v-model="val"
                     :style="{width: width + 'px'}"
+                    auto-select-first
+                    clearable
                     :search-input.sync="search"
                     @blur="inputComplete"
+                    :class="accent ? 'light-green lighten-4':''"
                     style="display: inline-block">
     </v-autocomplete>
 </template>
@@ -35,6 +38,7 @@
                 type: [Number, String],
                 default: 50,
             },
+            //强调突出
             accent: Boolean,
         },
         computed: {
@@ -43,21 +47,27 @@
                     return this.value
                 },
                 set(val) {
-                    console.log('valSet')
+                    // console.log('valSet')
                     this.$emit('input', val)
                     //更新历史数据
-                    let resItems = [...this.itemsContent]
-                    let itemIndex = resItems.indexOf(val)
-                    if( itemIndex !== -1){
-                        resItems.splice(itemIndex,1)
+                    if(val){
+                        let resItems = [...this.itemsContent]
+                        let itemIndex = resItems.indexOf(val)
+                        if(itemIndex !== 0) {
+                            if (itemIndex !== -1) {
+                                resItems.splice(itemIndex, 1)
+                            }
+                            resItems.unshift(val)
+
+                            //限制长度
+                            if (resItems.length > this.itemsLength) {
+                                resItems = resItems.slice(0, this.itemsLength)
+                            }
+
+                            // console.log('resItems',resItems)
+                            this.$emit('update:items', resItems)
+                        }
                     }
-                    resItems.unshift(val)
-                    //限制长度
-                    if (resItems.length > this.itemsLength) {
-                        resItems = resItems.slice(0, this.itemsLength)
-                    }
-                    console.log('resItems',resItems)
-                    this.$emit('update:items', resItems)
                 }
             },
             width() {
@@ -95,7 +105,7 @@
                 } else {
                     res = []
                 }
-                console.log('itemContent', res)
+                // console.log('itemContent', res)
                 return res
             }
         },
@@ -114,7 +124,7 @@
         },
         methods:{
             inputComplete(){
-                console.log('blur',this.search)
+                // console.log('blur',this.search)
                 if(this.search){
                     this.val = this.search
                 }

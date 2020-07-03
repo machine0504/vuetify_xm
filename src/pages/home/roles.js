@@ -49,6 +49,7 @@ const companyRoles = () => {
       name: '卖期房',
       show: true,
       fn: () => {
+		  console.log(123)
         router.push("list?ywxh=12223");
       }
     },
@@ -215,13 +216,6 @@ const companyRoles = () => {
       show: true,
       fn: () => {
 
-      }
-    },
-    {
-      name: "工作列表",
-      show: true,
-      fn: () => {
-        router.push("list");
       }
     },
   ]
@@ -490,13 +484,6 @@ const houseBuildRoles = () => {
     //   }
     // },
     // {
-    //   name: "工作列表",
-    //   show: true,
-    //   fn: () => {
-    //     router.push("list");
-    //   }
-    // },
-    // {
     //   name: "效率统计",
     //   show: true,
     //   fn: () => {
@@ -628,13 +615,6 @@ const moneyRoles = () => {
 
       }
     },
-    {
-      name: "工作列表",
-      show: true,
-      fn: () => {
-        router.push("list");
-      }
-    }
   ]
   return moneyArrays
 }
