@@ -170,9 +170,6 @@ export default {
     };
   },
   async created() {
-    await this.$http.get('/restGridController/getAllGridData?_code=202007030001').then(res=>{
-      console.log('456',res)
-    })
 	  //判断屏幕大小 向下兼容5s等小屏设备
 	  if (document.body.clientWidth <= 320) {
 	    this.cols = 4;
@@ -198,6 +195,14 @@ export default {
 				await this.useInitFn();
 			}).catch(async err=>{
 				await this.$loading.hide();
+				this.$confirm('获取个人信息失败!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							
+						}
+					}
+				])
 			})
 		}else {
 			//本地存在wstToken时 表示已登录
@@ -207,7 +212,14 @@ export default {
 			}else{
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
-				this.$message.error('未获取到token');
+				this.$confirm('未获取到token!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							
+						}
+					}
+				])
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){

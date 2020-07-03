@@ -541,7 +541,7 @@ export default {
               }
             });
     },
-  }
+  } 
 };
 </script>
 <style>
