@@ -5,7 +5,7 @@
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>权限管控</v-toolbar-title>
       </v-toolbar>
-      <v-treeview selectable selected-color="red" :items="items" @update:active="selectData"></v-treeview>
+      <v-treeview selectable selected-color="red" :items="items" @input="selectData"></v-treeview>
     </v-card>
   </v-container>
 </template>
