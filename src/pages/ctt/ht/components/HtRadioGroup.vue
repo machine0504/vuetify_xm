@@ -1,6 +1,11 @@
 <template>
-    <v-radio-group row style="display: inline-block"
-                   dense hide-details v-model="val" :disabled="disabled">
+    <v-radio-group row
+                   style="display: inline-block"
+                   dense
+                   hide-details
+                   v-model="val"
+                   :class="accent ? 'light-green lighten-4':''"
+                   :disabled="disabled">
         <v-radio
                 v-for="n in radioNum"
                 :key="n"
@@ -14,6 +19,7 @@
     export default {
         name: "HtRadioGroup",
         props: {
+            accent:Boolean,
             value: String,
             disabled: Boolean,
             items: {
@@ -47,7 +53,7 @@
 </script>
 
 <style>
-    label{
+    label {
         text-indent: 0;
     }
 </style>

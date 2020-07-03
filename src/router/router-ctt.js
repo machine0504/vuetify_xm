@@ -261,6 +261,12 @@ export default [
 				meta:{ title: '宗地详情',cttBar: true}
 			},
 			{
+				path: 'ziyuan/zd/merge',
+				name: 'ctt-ziyuan-zd-merge',
+				component: () => import('../pages/ctt/ziyuan/zd/merge'),
+				meta:{ title: '宗地合并',cttBar: true}
+			},
+			{
 				path: 'ziyuan/h/list',
 				name: 'ctt-ziyuan-h-list',
 				component: () => import('../pages/ctt/ziyuan/h/list'),
@@ -283,6 +289,12 @@ export default [
 				name: 'ctt-dw-detail',
 				component: () => import('../pages/ctt/ziyuan/dw/detail'),
 				meta:{ title: '单位详细',cttBar: true}
+			},
+			{
+				path: 'ziyuan/zd/split',
+				name: 'ctt-ziyuan-zd-split',
+				component: () => import('../pages/ctt/ziyuan/zd/split'),
+				meta:{ title: '宗地拆分',cttBar: true}
 			},
         ]
     }

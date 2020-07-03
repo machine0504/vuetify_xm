@@ -2,24 +2,24 @@
     <div>
         <h3>第一条 项目建设依据</h3>
         <!--   t1p1      -->
-        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.zdqlxz">
+        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.zdqlxz" >
 
             1、出卖人以
-            <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz" :items="['出让','划拨']"/>
+            <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz" :items="['出让','划拨']" disabled/>
             方式取得坐落于
-            <ht-input v-model="ywInfo.ysxx.zd" xl/>
+            <ht-input v-model="ywInfo.ysxx.zd" xl disabled/>
             地块的建设用地使用权。该地块
-            <ht-radio-group v-model="ywInfo.ysxx.zhlx" :items="['国有土地使用证号','不动产权证书号']"/>
+            <ht-radio-group v-model="ywInfo.ysxx.zhlx" :items="['国有土地使用证号','不动产权证书号']" disabled/>
             为
-            <ht-input xxl v-model="ywInfo.ysxx.zhao"/>
+            <ht-input xxl v-model="ywInfo.ysxx.zhao" disabled/>
             ，土地使用权面积为
-            <ht-input v-model="ywInfo.ysxx.zdmj"/>
+            <ht-input v-model="ywInfo.ysxx.zdmj" disabled/>
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
-            <ht-input v-model="ywInfo.ysxx.tdyt"/>
+            <ht-input v-model="ywInfo.ysxx.tdyt" disabled/>
             ，土地使用权起始日期为
-            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq"/>
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq" disabled/>
             ，土地使用权终止日期为
-            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq"/>
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq" disabled/>
             。
         </p>
         <p v-else>
@@ -27,15 +27,15 @@
             1、出卖人以
             <ht-radio-group-input v-model="htnr.t1p1_1" :items="['出让','划拨']"/>
             方式取得坐落于
-            <ht-input v-model="htnr.t1p1_2" xl/>
+            <ht-auto-complete v-model="htnr.t1p1_2" xl :items.sync="history.t1p1_2"/>
             地块的建设用地使用权。该地块
             <ht-radio-group v-model="htnr.t1p1_3" :items="['国有土地使用证号','不动产权证书号']"/>
             为
-            <ht-input xxl v-model="htnr.t1p1_4"/>
+            <ht-auto-complete xxl v-model="htnr.t1p1_4" :items.sync="history.t1p1_4"/>
             ，土地使用权面积为
-            <ht-input v-model="htnr.t1p1_5"/>
+            <ht-auto-complete v-model="htnr.t1p1_5" :items.sync="history.t1p1_5"/>
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
-            <ht-input v-model="htnr.t1p1_6"/>
+            <ht-auto-complete v-model="htnr.t1p1_6" :items.sync="history.t1p1_6"/>
             ，土地使用权起始日期为
             <ht-date-picker v-model="htnr.t1p1_7"/>
             ，土地使用权终止日期为
@@ -46,21 +46,21 @@
         <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.xmmc">
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
-            <ht-input v-model="ywInfo.ysxx.xmmc"/>
+            <ht-input v-model="ywInfo.ysxx.xmmc" disabled/>
             ，建设工程规划许可证号为
-            <ht-input v-model="ywInfo.ysxx.zh1"/>
+            <ht-input v-model="ywInfo.ysxx.zh1" disabled/>
             ，建筑工程施工许可证号为
-            <ht-input v-model="ywInfo.ysxx.zh2"/>
+            <ht-input v-model="ywInfo.ysxx.zh2" disabled/>
             。
         </p>
 		<p v-else>
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
-            <ht-input v-model="htnr.t1p2_1"/>
+            <ht-auto-complete v-model="htnr.t1p2_1" :items.sync="history.t1p2_1"/>
             ，建设工程规划许可证号为
-            <ht-input v-model="htnr.t1p2_2"/>
+            <ht-auto-complete v-model="htnr.t1p2_2" :items.sync="history.t1p2_2"/>
             ，建筑工程施工许可证号为
-            <ht-input v-model="htnr.t1p2_3"/>
+            <ht-auto-complete v-model="htnr.t1p2_3" :items.sync="history.t1p2_3"/>
             。
         </p>
 
@@ -68,16 +68,16 @@
         <!--   t2p1      -->
         <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.fzjg">
             该商品房已由
-            <ht-input v-model="ywInfo.ysxx.fzjg"/>
+            <ht-input v-model="ywInfo.ysxx.fzjg" disabled/>
             批准预售，预售许可证号为
-            <ht-input v-model="ywInfo.ysxx.ysxkzh"/>
+            <ht-input v-model="ywInfo.ysxx.ysxkzh" disabled/>
             。
         </p>
 		<p v-else>
 		    该商品房已由
-		    <ht-input v-model="htnr.t2p1_1"/>
+		    <ht-auto-complete v-model="htnr.t2p1_1" :items.sync="history.t2p1_1"/>
 		    批准预售，预售许可证号为
-		    <ht-input v-model="htnr.ysxkzh"/>
+		    <ht-auto-complete v-model="htnr.t2p1_2" :items.sync="history.t2p1_2"/>
 		    。
 		</p>
 
@@ -150,17 +150,17 @@
         <p>
 
             抵押类型：
-            <ht-input v-model="htnr.t4p2_1"/>
+            <ht-auto-complete v-model="htnr.t4p2_1" :items.sync="history.t4p2_1"/>
             ，抵押人：
-            <ht-input v-model="htnr.t4p2_2"/>
+            <ht-auto-complete v-model="htnr.t4p2_2" :items.sync="history.t4p2_2"/>
         </p>
         <!--   t4p3      -->
         <p>
 
             抵押权人：
-            <ht-input v-model="htnr.t4p3_1"/>
+            <ht-auto-complete v-model="htnr.t4p3_1" :items.sync="history.t4p3_1"/>
             ，抵押登记机构：
-            <ht-input v-model="htnr.t4p3_2"/>
+            <ht-auto-complete v-model="htnr.t4p3_2" :items.sync="history.t4p3_2"/>
         </p>
         <!--   t4p4      -->
         <p>
@@ -168,23 +168,23 @@
             抵押登记日期：
             <ht-date-picker v-model="htnr.t4p4_1"/>
             ，债务履行期限：
-            <ht-input v-model="htnr.t4p4_2"/>
+            <ht-auto-complete v-model="htnr.t4p4_2" :items.sync="history.t4p4_2"/>
         </p>
         <!--   t4p5      -->
         <p>
 
             抵押类型：
-            <ht-input v-model="htnr.t4p5_1"/>
+            <ht-auto-complete v-model="htnr.t4p5_1" :items.sync="history.t4p5_1"/>
             ，抵押人：
-            <ht-input v-model="htnr.t4p5_2"/>
+            <ht-auto-complete v-model="htnr.t4p5_2" :items.sync="history.t4p5_2"/>
         </p>
         <!--   t4p6      -->
         <p>
 
             抵押权人：
-            <ht-input v-model="htnr.t4p6_1"/>
+            <ht-input v-model="htnr.t4p6_1" :items="history.t4p6_1"/>
             ，抵押登记机构：
-            <ht-input v-model="htnr.t4p6_2"/>
+            <ht-auto-complete v-model="htnr.t4p6_2" :items.sync="history.t4p6_2"/>
         </p>
         <!--   t4p7      -->
         <p>
@@ -192,7 +192,7 @@
             抵押登记日期：
             <ht-date-picker v-model="htnr.t4p7_1"/>
             ，债务履行期限：
-            <ht-input v-model="htnr.t4p7_2"/>
+            <ht-auto-complete v-model="htnr.t4p7_2" :items.sync="history.t4p7_2"/>
         </p>
         <!--   t4p8      -->
         <p>抵押权人同意该商品房转让的证明及关于抵押的相关约定见附件三</p>
@@ -207,11 +207,10 @@
         <p> 3．该商品房没有司法查封或其他限制转让的情况； </p>
         <!--   t5p4      -->
         <p> 4．
-<!--            <ht-input v-model="htnr.t5p4_1" xxl/></p>-->
-            <ht-auto-complete v-model="htnr.t5p4_1" :items.sync="history.t5p4_1" xxl accent/></p>
+            <ht-auto-complete v-model="htnr.t5p4_1" :items.sync="history.t5p4_1" xxl /></p>
         <!--   t5p5      -->
         <p> 5．
-            <ht-input v-model="htnr.t5p5_1" xxl/>
+            <ht-auto-complete v-model="htnr.t5p5_1" xxl :items.sync="history.t5p5_1"/>
         </p>
         <!--   t5p6      -->
         <p> 如该商品房权利状况与上述情况不符，导致不能完成本合同登记备案或房屋所有权转移登记的，买受人有权解除合同。买受人解除合同的，应当书面通知出卖人。

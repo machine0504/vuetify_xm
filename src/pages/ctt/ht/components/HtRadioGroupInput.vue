@@ -4,6 +4,7 @@
                    dense
                    hide-details
                    v-model="index"
+                   :class="accent ? 'light-green lighten-4':''"
                    :disabled="disabled">
         <v-radio
                 v-for="n in items.length"
@@ -36,6 +37,7 @@
         name: "HtRadioGroupInput",
         components: {HtInput},
         props: {
+            accent:Boolean,
             value: {
                 type: [Object, String],
                 default: () => {
