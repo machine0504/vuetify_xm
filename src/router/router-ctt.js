@@ -290,6 +290,12 @@ export default [
 				component: () => import('../pages/ctt/ziyuan/dw/detail'),
 				meta:{ title: '单位详细',cttBar: true}
 			},
+			{
+				path: 'ziyuan/zd/split',
+				name: 'ctt-ziyuan-zd-split',
+				component: () => import('../pages/ctt/ziyuan/zd/split'),
+				meta:{ title: '宗地拆分',cttBar: true}
+			},
         ]
     }
 ]
