@@ -187,6 +187,14 @@ export default {
 				await this.useInitFn();
 			}).catch(async err=>{
 				await this.$loading.hide();
+				this.$confirm('获取个人信息失败!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							
+						}
+					}
+				])
 			})
 		}else {
 			//本地存在wstToken时 表示已登录
@@ -196,7 +204,14 @@ export default {
 			}else{
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
-				this.$message.error('未获取到token');
+				this.$confirm('未获取到token!',[
+					{
+						text:'知道了',
+						onPress:()=>{
+							
+						}
+					}
+				])
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
