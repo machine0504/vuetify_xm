@@ -210,11 +210,10 @@
 					let postData = {
 						zt: this.activeBtn
 					}
-					this.$message.success('查询接口待部署')
-					// zyyw_querylist(this.ywxh,'zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					// 	this.tableItems = resp.rows
-					// 	this.itemsTotal = resp.total ? resp.total : 0
-					// })
+					zyyw_querylist(this.ywxh, this.pageNo, this.itemsPerPage, postData).then(resp => {
+						this.tableItems = resp.rows
+						this.itemsTotal = resp.total ? resp.total : 0
+					})
 				}
 				
 			},
@@ -238,12 +237,11 @@
 				// this.$router.push("/ctt/pubyw/detail?ywxh=" + this.ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh+ "&htbh=" +item.htbh)
 				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
 				
-				this.$message.success('开发中')
-				// if(_item){
-				// 	this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + _item.ywbh)
-				// }else{
-				// 	this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh)
-				// }
+				if(_item){
+					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh + "&ywbh=" + _item.ywbh)
+				}else{
+					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh)
+				}
 			},
 			zyDetail(_item){
 				this.$message.success('开发中')
