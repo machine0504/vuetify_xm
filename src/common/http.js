@@ -69,8 +69,6 @@ service.interceptors.response.use(async response => {
 			clearTimeout(timer)
 			session.clear();
 			storage.clear();
-			console.log(Router)
-			Router.replace('/login')
 		},1000)
 	}else if(error.response){
 		//console.log(5)
