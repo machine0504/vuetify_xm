@@ -217,13 +217,6 @@ const companyRoles = () => {
 
       }
     },
-    {
-      name: "工作列表",
-      show: true,
-      fn: () => {
-        router.push("list");
-      }
-    },
   ]
   return companyArray
 }
@@ -490,13 +483,6 @@ const houseBuildRoles = () => {
     //   }
     // },
     // {
-    //   name: "工作列表",
-    //   show: true,
-    //   fn: () => {
-    //     router.push("list");
-    //   }
-    // },
-    // {
     //   name: "效率统计",
     //   show: true,
     //   fn: () => {
@@ -628,13 +614,6 @@ const moneyRoles = () => {
 
       }
     },
-    {
-      name: "工作列表",
-      show: true,
-      fn: () => {
-        router.push("list");
-      }
-    }
   ]
   return moneyArrays
 }
