@@ -11,6 +11,8 @@ import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
+import baseconf from '@/common/baseurl.js';
+
 Vue.use(Router)
 // const routerList=[];
 // function importAll(r){
@@ -40,60 +42,62 @@ const storage = window.localStorage || localStorage;
 
 //路由拦截
 router.beforeEach((to, from, next) => {
-	
-	//单点登录
-	if(to.path=='/index'){
-		store.commit('appBar/set', {
-			logoType: 1,
-			title:'一体化平台'
-		});
-		store.commit('barShow', true);
-		next()
-	}else{
-		if(localStorage['wstToken']&&localStorage['isLogin']){
+	if(baseconf.baseconf.login=='wanshitong'){
+		//皖事通登录
+		if(to.path=='/index'){
 			store.commit('appBar/set', {
-				logoType: 2,
-				title: to.meta.title ? to.meta.title : '一体化平台'
-			})
-			if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+				logoType: 1,
+				title:'一体化平台'
+			});
+			store.commit('barShow', true);
+			next();
+		}else{
+			if(localStorage['wstToken']&&localStorage['isLogin']){
+				store.commit('appBar/set', {
+					logoType: 2,
+					title: to.meta.title ? to.meta.title : '一体化平台'
+				})
+				if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+					store.commit('barShow', false);
+				}else{
+					store.commit('barShow', true);
+				}
+				next();
+			}else{
+				next('/index');
+			}
+		}
+	}else if(baseconf.baseconf.login=='amazon'){
+		if(to.path=='/index'||to.path == '/login'){
+			store.commit('appBar/set', {
+				logoType: 1,
+				title:'一体化平台'
+			});
+			if(to.path == '/login'){
 				store.commit('barShow', false);
 			}else{
 				store.commit('barShow', true);
 			}
-			next()
+			next();
 		}else{
-			next('/index')
+			if(localStorage['isLogin']){
+				store.commit('appBar/set', {
+					logoType: 2,
+					title: to.meta.title ? to.meta.title : '一体化平台'
+				})
+				if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+					store.commit('barShow', false);
+				}else{
+					store.commit('barShow', true);
+				}
+				next();
+			}else{
+				next('/login');
+			}
 		}
+	}else{
+		alert('配置文件出错!');
 	}
 	
-	
-	// if (to.path == '/index') {
-	// 	store.commit('appBar/set', {
-	// 		logoType: 1,
-	// 		title:'一体化平台'
-	// 	})
-	// } else {
-	// 	store.commit('appBar/set', {
-	// 		logoType: 2,
-	// 		title: to.meta.title ? to.meta.title : '一体化平台'
-	// 	})
-	// }
-
-	// if (to.meta.auth) {
-	// 	if (Boolean(localStorage['isLogin'])) {
-	// 		next()
-	// 	} else {
-	// 		next(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
-	// 	}
-	// } else {
-	// 	if (to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking') {
-	// 		let barShow = false;
-	// 		store.commit('barShow', barShow)
-	// 	} else {
-	// 		let barShow = true;
-	// 		store.commit('barShow', barShow)
-	// 	}
-	// 	next()
-	// }
 })
 export default router;

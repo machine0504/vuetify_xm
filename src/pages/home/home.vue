@@ -105,6 +105,7 @@
 </template>
 <script>
 import YeWu from "./yewu";
+import baseconf from '@/common/baseurl.js';
 import {
   companyRoles,
   houseBuildRoles,
@@ -175,37 +176,42 @@ export default {
 	  } else {
 	    this.cols = 3;
 	  }
-	// alert(window.location.href)
-	// alert(JSON.stringify(this.$route.query))
-	//获取皖事通返回的token 并登陆我们的系统
-	//单点登录  开始
-	if(this.$route.query&&this.$route.query.token){
-		//每次进入都要重新登录 切勿频繁进入
-		await this.$loading.show();
-		//清除 缓存
-		this.$bit.storage.clear();
-		this.$bit.session.clear();
-		this.$store.commit('isLogin', false);
-		await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res=>{
-			this.$bit.storage.setItem('isLogin',true);
-			this.$bit.storage.setItem('isToken',res.token);
-			this.$bit.storage.setItem('wstToken',this.$route.query.token);
-			this.$store.commit('isLogin', true);
-			await this.useInitFn();
-		}).catch(async err=>{
-			await this.$loading.hide();
-		})
-	}else {
-		//url不存在token时 本地存在wstToken时
-		if(this.$bit.storage.getItem('wstToken')&&this.$bit.storage.getItem('isToken')){
-			this.$store.commit('isLogin', true);
-			await this.useInitFn();
-		}else{
-			this.$message.error('未获取到token');
+	if(baseconf.baseconf.login=='wanshitong'){
+		// alert(window.location.href)
+		// alert(JSON.stringify(this.$route.query))
+		//皖事通 单点登录
+		if(this.$route.query&&this.$route.query.token){
+			//每次进入都要重新登录 切勿频繁进入
+			await this.$loading.show();
+			//清除 缓存
+			this.$bit.storage.clear();
+			this.$bit.session.clear();
+			this.$store.commit('isLogin', false);
+			await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res=>{
+				this.$bit.storage.setItem('isLogin',true);
+				this.$bit.storage.setItem('isToken',res.token);
+				this.$bit.storage.setItem('wstToken',this.$route.query.token);
+				this.$store.commit('isLogin', true);
+				await this.useInitFn();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		}else {
+			//本地存在wstToken时 表示已登录
+			if(this.$bit.storage.getItem('wstToken')&&this.$bit.storage.getItem('isToken')){
+				this.$store.commit('isLogin', true);
+				await this.useInitFn();
+			}else{
+				this.$bit.storage.clear();
+				this.$bit.session.clear();
+				this.$message.error('未获取到token');
+			}
 		}
+	}else if(baseconf.baseconf.login=='amazon'){
+		 await this.useInitFn();
+	}else{
+		this.$message.error('配置文件出错!');
 	}
-	//单点登录  结束
-    //await this.useInitFn();
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖
