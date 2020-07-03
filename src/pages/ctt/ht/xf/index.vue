@@ -20,6 +20,7 @@
                     <component :is="steps[n-1].name"
                                v-model="htnr"
                                :yw-info="ywInfo"
+                               :ycnr.sync="ycnr"
                                class="ht-step"></component>
                 </v-stepper-content>
             </template>
@@ -92,7 +93,13 @@
 
 <script>
     import {steps, chapters} from './cfg'
-    import {queryContractDataByYwbh, saveContractData} from '../../../../apis/ctt-ht'
+    import {
+        queryContractDataByYwbh,
+        saveContractData,
+        htlx,
+        queryContractHistoryData,
+        saveContractHistoryData
+    } from '@/apis/ctt-ht'
 
     export default {
         name: "xfht",
@@ -114,6 +121,7 @@
                     h: [{}]
                 },
                 htnr: {},
+                ycnr:{},
                 //幢编码用于模板使用
                 zhbm: undefined,
             }
@@ -151,6 +159,7 @@
                 saveContractData(data).then(() => {
                     this.$message.success('保存成功！')
                 })
+                saveContractHistoryData(this.htlx,this.ycnr)
             },
             applyTemplateOnZh(){
                 let data = {
@@ -174,7 +183,7 @@
             if (this.$route.query.ywbh) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,
-                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                    "htlx": htlx.spxfht
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
@@ -183,6 +192,10 @@
             } else {
                 this.$message.error('未获取到 ywbh的值')
             }
+            //加载预存数据
+            queryContractHistoryData(htlx.spxfht).then(resp => {
+                this.ycnr = resp.ycnr
+            })
         }
     }
 </script>

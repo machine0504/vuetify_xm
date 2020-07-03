@@ -208,7 +208,10 @@
         components: {HtInput, HtRadioGroupInput, HtRadioGroup, HtTextArea, HtDatePicker},
         props: {
             value: Object,
-            ywInfo: Object
+            ywInfo: Object,
+            ycnr:{
+                type:Object
+            },
         },
         data() {
             return {}
@@ -220,6 +223,17 @@
                 },
                 set(val) {
                     this.$emit('input', val)
+                }
+            },
+            history:{
+                get(){
+                    if(this.ycnr){
+                        return this.ycnr
+                    }
+                    return {}
+                },
+                set(val){
+                    this.$emit('update:ycnr',val)
                 }
             }
         },
