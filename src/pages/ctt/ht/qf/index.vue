@@ -152,9 +152,9 @@
                 let data = {...this.ywInfo}
                 data.htnr = this.htnr
                 //发送请求
-                // saveContractData(data).then(() => {
-                //     this.$message.success('保存成功！')
-                // })
+                saveContractData(data).then(() => {
+                    this.$message.success('保存成功！')
+                })
                 saveContractHistoryData(this.htlx,this.ycnr)
             },
             applyTemplateOnZh(){
@@ -205,8 +205,6 @@
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr;
-					console.log("this.htnr",this.htnr);
-					//预售许可信息this.ywInfo.ysxx
                 })
             } else {
                 this.$message.error('未获取到 ywbh的值')

@@ -1,5 +1,6 @@
 <template>
-    <div style="display: inline-block;width: 150px" >
+    <div style="display: inline-block;width: 150px"
+         :class="accent ? 'light-green lighten-4':''">
         <v-menu
                 v-model="menu"
                 :close-on-content-click="false"
@@ -16,10 +17,14 @@
                         v-on="on"
                         single-line
                         hide-details
+                        :disabled="disabled"
                         dense
                 ></v-text-field>
             </template>
-            <v-date-picker locale="zh-cn" v-model="val" @input="menu = false"></v-date-picker>
+            <v-date-picker locale="zh-cn"
+                           v-model="val"
+                           @input="menu = false">
+            </v-date-picker>
         </v-menu>
     </div>
 </template>
@@ -32,7 +37,8 @@
             label: String,
             disabled: Boolean,
             future: Boolean,
-            month: Boolean
+            month: Boolean,
+            accent: Boolean,
         },
         model: {
             prop: 'value',
