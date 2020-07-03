@@ -21,7 +21,9 @@
                                v-model="htnr"
                                :yw-info="ywInfo"
                                 :ycnr.sync="ycnr"
-                               class="ht-step"></component>
+                               class="ht-step"
+                               v-if="n === stepNow"
+                    ></component>
                 </v-stepper-content>
             </template>
         </v-stepper>
@@ -40,7 +42,7 @@
            加载<br/>模板
         </v-btn>
         <v-speed-dial
-		v-if="ifshow"
+		v-if="ifShow"
                 v-model="operation"
                 bottom
                 right
@@ -103,7 +105,7 @@
         },
         data() {
             return {
-				ifshow: true,
+				ifShow: true,
                 operation: true,
                 stepNow: 1,
                 steps,
@@ -195,7 +197,7 @@
         },
         mounted() {
             this.zhbm = this.$route.query.zhbm
-			this.ifshow = this.$route.query.ifshow?false:true;
+			this.ifShow = this.$route.query.ifshow?false:true;
             //获取请求数据
             if (this.$route.query.ywbh) {
                 let data = {

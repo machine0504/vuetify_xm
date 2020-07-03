@@ -11,29 +11,29 @@
         <p>2．该商品房所在建筑区划内的道路（属于城镇公共道路的除外）、绿地（属于城镇公共绿地或者明示属于个人的除外）、占用业主共有的道路或者其他场地用于停放汽车的车位、物业服务用房；</p>
         <!--   t22p5     -->
         <p>3．
-            <ht-input xxl v-model="htnr.t22p5_1"/>
+            <ht-auto-complete xxl v-model="htnr.t22p5_1" :items.sync="history.t22p5_1"/>
         </p>
         <!--   t22p6     -->
         <p>（三）双方对其他配套设施约定如下：</p>
         <!--   t22p7     -->
         <p>1．规划的车位、车库：
-            <ht-text-area v-model="htnr.t22p7_1"/>
+            <ht-text-area-auto-complete v-model="htnr.t22p7_1" :items.sync="history.t22p7_1"/>
             ；
         </p>
         <!--   t22p8     -->
         <p>2．会所：
-            <ht-text-area v-model="htnr.t22p8_1"/>
+            <ht-text-area-auto-complete v-model="htnr.t22p8_1" :items.sync="history.t22p8_1"/>
             ；
         </p>
         <!--   t22p9     -->
         <p>3．
-            <ht-input xxl v-model="htnr.t22p9_1"/>
+            <ht-auto-complete xxl v-model="htnr.t22p9_1" :items.sync="history.t22p9_1"/>
         </p>
 
         <h3>第二十三条 税费</h3>
         <!--   t23p1     -->
         <p>双方应当按照国家的有关规定，向相应部门缴纳因该商品房买卖发生的税费。因预测面积与实测面积差异，导致买受人不能享受税收优惠政策而增加的税收负担，由
-            <ht-input v-model="htnr.t23p1_1"/>
+            <ht-auto-complete v-model="htnr.t23p1_1" :items.sync="history.t23p1_1"/>
             承担。
         </p>
         <p></p>
@@ -51,11 +51,11 @@
         <p>5．买受人使用该商品房期间，不得擅自改变该商品房的用途、建筑主体结构和承重结构。</p>
         <!--   t24p6     -->
         <p>6．
-            <ht-input xxl v-model="htnr.t24p6_1"/>
+            <ht-auto-complete xxl v-model="htnr.t24p6_1" :items.sync="history.t24p6_1"/>
         </p>
         <!--   t24p7     -->
         <p>7．
-            <ht-input xxl v-model="htnr.t24p7_1"/>
+            <ht-auto-complete xxl v-model="htnr.t24p7_1" :items.sync="history.t24p7_1"/>
         </p>
 
         <h3>第二十五条 送达</h3>
@@ -63,7 +63,7 @@
         <p>出卖人和买受人保证在本合同中记载的通讯地址、联系电话均真实有效。任何根据本合同发出的文件，均应采用书面形式，以
             <ht-radio-group-input v-model="htnr.t25p1_1" :items="['邮政快递','邮寄挂号信','电子邮件']"/>
             方式送达对方。任何一方变更通讯地址、联系电话的，应在变更之日起
-            <ht-input sm v-model="htnr.t25p1_2" number/>
+            <ht-auto-complete sm v-model="htnr.t25p1_2" number :items.sync="history.t25p1_2"/>
             日内书面通知对方。变更的一方未履行通知义务导致送达不能的，应承担相应的法律责任。
         </p>
 
@@ -75,14 +75,14 @@
         <h3>第二十七条 争议解决方式</h3>
         <!--   t27p1     -->
         <p>本合同在履行过程中发生的争议，由双方当事人协商解决，也可通过消费者协会等相关机构调解; 或按照下列第
-            <ht-input ssm v-model="htnr.t27p1_1" number/>
+            <ht-auto-complete ssm v-model="htnr.t27p1_1" number :items.sync="history.t27p1_1"/>
             种方式解决：
         </p>
         <!--   t27p2     -->
         <p>1．依法向房屋所在地人民法院起诉。</p>
         <!--   t27p3     -->
         <p>2．提交
-            <ht-input v-model="htnr.t27p3_1"/>
+            <ht-auto-complete v-model="htnr.t27p3_1" :items.sync="history.t27p3_1"/>
             仲裁委员会仲裁。
         </p>
 
@@ -97,17 +97,17 @@
         <p>本合同自双方签字或盖章之日起生效。本合同的解除应当采用书面形式。</p>
         <!--   t29p2     -->
         <p>本合同一式
-            <ht-input ssm v-model="htnr.t29p2_1" number/>
+            <ht-auto-complete ssm v-model="htnr.t29p2_1" number :items.sync="history.t29p2_1"/>
             份，其中出卖人
-            <ht-input ssm v-model="htnr.t29p2_2" number/>
+            <ht-auto-complete ssm v-model="htnr.t29p2_2" number :items.sync="history.t29p2_2"/>
             份，买受人
-            <ht-input ssm v-model="htnr.t29p2_3" number/>
+            <ht-auto-complete ssm v-model="htnr.t29p2_3" number :items.sync="history.t29p2_3"/>
             份，【
             <ht-input md v-model="htnr.t29p2_4"/>
             】
-            <ht-input ssm v-model="htnr.t29p2_5" number/>
+            <ht-input ssm v-model="htnr.t29p2_5" number />
             份，【
-            <ht-input md v-model="htnr.t29p2_6"/>
+            <ht-input md v-model="htnr.t29p2_6" />
             】
             <ht-input ssm v-model="htnr.t29p2_7" number/>
             份。合同附件与本合同具有同等法律效力。
@@ -128,13 +128,13 @@
         <p>1．纳入该商品房分摊的共用部位的名称、面积和所在位置</p>
         <!--   f2p2     -->
         <p>
-            <ht-text-area v-model="htnr.f2p2_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f2p2_1" :items.sync="history.f2p2_1"/>
         </p>
         <!--   f2p3     -->
         <p>2．未纳入该商品房分摊的共用部位的名称、所在位置</p>
         <!--   f2p4     -->
         <p>
-            <ht-text-area v-model="htnr.f2p4_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f2p4_1" :items.sync="history.f2p4_1"/>
         </p>
 
         <h3>附件三 抵押权人同意该商品房转让的证明及关于抵押的相关约定</h3>
@@ -154,14 +154,14 @@
         <p>3．关于抵押的其他约定</p>
         <!--   f3p6     -->
         <p>
-            <ht-text-area v-model="htnr.f3p6_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f3p6_1" :items.sync="history.f3p6_1"/>
         </p>
 
 
         <h3>附件四 关于该商品房价款的计价方式、总价款、付款方式及期限的具体约定</h3>
         <!--   f4p1     -->
         <p>
-            <ht-text-area v-model="htnr.f4p1_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f4p1_1" :items.sync="history.f4p1_1"/>
         </p>
 
 
@@ -170,13 +170,13 @@
         <p>1．相关设施的位置及用途</p>
         <!--   f5p2     -->
         <p>
-            <ht-text-area v-model="htnr.f5p2_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f5p2_1" :items.sync="history.f5p2_1"/>
         </p>
         <!--   f5p3     -->
         <p>2．其他约定</p>
         <!--   f5p4     -->
         <p>
-            <ht-text-area v-model="htnr.f5p4_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f5p4_1" :items.sync="history.f5p4_1"/>
         </p>
 
 
@@ -192,7 +192,7 @@
         </p>
         <!--   f6p4     -->
         <p>
-            <ht-text-area v-model="htnr.f6p4_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p4_1" :items.sync="history.f6p4_1"/>
         </p>
         <!--   f6p5     -->
         <p>2．起居室：</p>
@@ -203,7 +203,7 @@
         </p>
         <!--   f6p7     -->
         <p>
-            <ht-text-area v-model="htnr.f6p7_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p7_1" :items.sync="history.f6p7_1"/>
         </p>
         <!--   f6p8     -->
         <p>（2）顶棚：
@@ -212,7 +212,7 @@
         </p>
         <!--   f6p9     -->
         <p>
-            <ht-text-area v-model="htnr.f6p9_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p9_1" :items.sync="history.f6p9_1"/>
         </p>
         <!--   f6p10     -->
         <p>3）室内地面：
@@ -221,7 +221,7 @@
         </p>
         <!--   f6p11     -->
         <p>
-            <ht-text-area v-model="htnr.f6p11_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p11_1" :items.sync="history.f6p11_1"/>
         </p>
         <!--   f6p12     -->
         <p>3．厨房：</p>
@@ -232,7 +232,7 @@
         </p>
         <!--   f6p14     -->
         <p>
-            <ht-text-area v-model="htnr.f6p14_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p14_1" :items.sync="history.f6p14_1"/>
         </p>
         <!--   f6p15     -->
         <p>（2）墙面：
@@ -241,7 +241,7 @@
         </p>
         <!--   f6p16     -->
         <p>
-            <ht-text-area v-model="htnr.f6p16_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p16_1" :items.sync="history.f6p16_1"/>
         </p>
         <!--   f6p17     -->
         <p>（3）顶棚：
@@ -250,11 +250,11 @@
         </p>
         <!--   f6p18     -->
         <p>
-            <ht-text-area v-model="htnr.f6p18_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p18_1" :items.sync="history.f6p18_1"/>
         </p>
         <!--   f6p19     -->
         <p>（4）厨具：
-            <ht-input xxxl v-model="htnr.f6p19_1"/>
+            <ht-auto-complete xxxl v-model="htnr.f6p19_1" :items.sync="history.f6p19_1"/>
             。
         </p>
         <!--   f6p20     -->
@@ -266,7 +266,7 @@
         </p>
         <!--   f6p21     -->
         <p>
-            <ht-text-area v-model="htnr.f6p21_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p21_1" :items.sync="history.f6p21_1"/>
         </p>
         <!--   f6p22     -->
         <p>（2）墙面：
@@ -275,7 +275,7 @@
         </p>
         <!--   f6p23     -->
         <p>
-            <ht-text-area v-model="htnr.f6p23_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p23_1" :items.sync="history.f6p23_1"/>
         </p>
         <!--   f6p24     -->
         <p>（3）顶棚：
@@ -284,11 +284,11 @@
         </p>
         <!--   f6p25     -->
         <p>
-            <ht-text-area v-model="htnr.f6p25_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p25_1" :items.sync="history.f6p25_1"/>
         </p>
         <!--   f6p26     -->
         <p>（4）卫生器具：
-            <ht-input xxxl v-model="htnr.f6p26_1"/>
+            <ht-auto-complete xxxl v-model="htnr.f6p26_1" :items.sync="history.f6p26_1"/>
             。
         </p>
         <!--   f6p27     -->
@@ -298,38 +298,38 @@
         </p>
         <!--   f6p28     -->
         <p>
-            <ht-text-area v-model="htnr.f6p28_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f6p28_1" :items.sync="history.f6p28_1"/>
         </p>
         <!--   f6p29     -->
         <p>6．电梯：</p>
         <!--   f6p30     -->
         <p>（1）品牌：
-            <ht-input v-model="htnr.f6p30_1"/>
+            <ht-auto-complete v-model="htnr.f6p30_1" :items.sync="history.f6p30_1"/>
             ；
         </p>
         <!--   f6p31     -->
         <p>（2）型号：
-            <ht-input v-model="htnr.f6p31_1"/>
+            <ht-auto-complete v-model="htnr.f6p31_1" :items.sync="history.f6p31_1"/>
             ；
         </p>
         <!--   f6p32     -->
         <p>7．管道：
-            <ht-input xxl v-model="htnr.f6p32_1"/>
+            <ht-auto-complete xxl v-model="htnr.f6p32_1" :items.sync="history.f6p32_1"/>
             。
         </p>
         <!--   f6p33     -->
         <p>8．窗户：
-            <ht-input xxl v-model="htnr.f6p33_1"/>
+            <ht-auto-complete xxl v-model="htnr.f6p33_1" :items.sync="history.f6p33_1"/>
             。
         </p>
         <!--   f6p34     -->
         <p>9．
-            <ht-input xxl v-model="htnr.f6p34_1"/>
+            <ht-auto-complete xxl v-model="htnr.f6p34_1" :items.sync="history.f6p34_1"/>
             。
         </p>
         <!--   f6p35     -->
         <p>10．
-            <ht-input xxl v-model="htnr.f6p35_1"/>
+            <ht-auto-complete xxl v-model="htnr.f6p35_1" :items.sync="history.f6p35_1"/>
             。
         </p>
 
@@ -344,74 +344,81 @@
         <p>1．地基基础和主体结构：</p>
         <!--   f7p4     -->
         <p>保修期限为：
-            <ht-input sm v-model="htnr.f7p4_1"/>
+            <ht-auto-complete sm v-model="htnr.f7p4_1" :items.sync="history.f7p4_1"/>
             （不得低于设计文件规定的该工程的合理使用年限）；
 
         </p>
         <!--   f7p5     -->
         <p>
-            <ht-text-area v-model="htnr.f7p5_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f7p5_1" :items.sync="history.f7p5_1"/>
         </p>
         <!--   f7p6     -->
         <p>2．屋面防水工程、有防水要求的卫生间、房间和外墙面的防渗漏： </p>
         <!--   f7p7     -->
         <p> 保修期限为：
-            <ht-input sm v-model="htnr.f7p7_1"/>
+            <ht-auto-complete sm v-model="htnr.f7p7_1" :items.sync="history.f7p7_1"/>
             （不得低于5年）；
         </p>
         <!--   f7p8     -->
         <p>
-            <ht-text-area v-model="htnr.f7p8_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f7p8_1" :items.sync="history.f7p8_1"/>
         </p>
         <!--   f7p9     -->
         <p>3．供热、供冷系统和设备：</p>
         <!--   f7p10     -->
         <p>保修期限为：
-            <ht-input sm v-model="htnr.f7p10_1"/>
+            <ht-auto-complete sm v-model="htnr.f7p10_1" :items.sync="history.f7p10_1"/>
             （不得低于2个采暖期、供冷期）；
-            <ht-text-area v-model="htnr.f7p10_2"/>
+            <ht-text-area-auto-complete v-model="htnr.f7p10_2" :items.sync="history.f7p10_2"/>
             。
         </p>
         <!--   f7p11     -->
         <p>4．电气管线、给排水管道、设备安装：</p>
         <!--   f7p12     -->
-        <p>保修期限为：<ht-input sm v-model="htnr.f7p12_1"/>（不得低于2年）；</p>
+        <p>保修期限为：
+            <ht-auto-complete sm v-model="htnr.f7p12_1" :items.sync="history.f7p12_1"/>
+            （不得低于2年）；
+        </p>
         <!--   f7p13     -->
         <p>
-            <ht-text-area v-model="htnr.f7p14_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f7p14_1" :items.sync="history.f7p14_1"/>
         </p>
         <!--   f7p14     -->
         <p>5．装修工程：</p>
         <!--   f7p15     -->
-        <p>保修期限为：<ht-input sm v-model="htnr.f7p15_1"/>（不得低于2年）；</p>
+        <p>保修期限为：
+            <ht-auto-complete sm v-model="htnr.f7p15_1" :items.sync="history.f7p15_1"/>
+            （不得低于2年）；
+        </p>
         <!--   f7p16     -->
         <p>
-            <ht-text-area v-model="htnr.f7p16_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f7p16_1" :items.sync="history.f7p16_1"/>
         </p>
         <!--   f7p17     -->
         <p>6．
-            <ht-text-area xxl v-model="htnr.f7p17_1"/>
+            <ht-text-area-auto-complete xxl v-model="htnr.f7p17_1" :items.sync="history.f7p17_1"/>
         </p>
 
         <!--   f7p18     -->
         <p>7．
-            <ht-text-area xxl v-model="htnr.f7p18_1"/>
+            <ht-text-area-auto-complete xxl v-model="htnr.f7p18_1" :items.sync="history.f7p18_1"/>
         </p>
 
         <!--   f7p19     -->
         <p>8．
-            <ht-text-area xxl v-model="htnr.f7p19_1"/>
+            <ht-text-area-auto-complete xxl v-model="htnr.f7p19_1" :items.sync="history.f7p19_1"/>
         </p>
         <!--   f7p20     -->
         <p>（二）其他约定。</p>
         <!--   f7p21     -->
-        <p><ht-text-area v-model="htnr.f7p21_1"/></p>
+        <p><ht-text-area-auto-complete v-model="htnr.f7p21_1" :items.sync="history.f7p21_1"/>
+        </p>
 
 
         <h3>附件八 关于质量担保的证明</h3>
         <!--   f8p1     -->
         <p>
-            <ht-text-area v-model="htnr.f8p1_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f8p1_1" :items.sync="history.f8p1_1"/>
         </p>
 
 
@@ -420,13 +427,13 @@
         <p>1．前期物业服务合同</p>
         <!--   f9p2     -->
         <p>
-            <ht-text-area v-model="htnr.f9p2_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f9p2_1" :items.sync="history.f9p2_1"/>
         </p>
         <!--   f9p3     -->
         <p>2.临时管理规约</p>
         <!--   f9p4     -->
         <p>
-            <ht-text-area v-model="htnr.f9p4_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f9p4_1" :items.sync="history.f9p4_1"/>
         </p>
 
 
@@ -435,14 +442,14 @@
         <p>（如：该商品房公共管道检修口、柱子、变电箱等有遮挡或妨碍房屋正常使用的情况）</p>
         <!--   f10p1     -->
         <p>
-            <ht-text-area v-model="htnr.f10p2_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f10p2_1" :items.sync="history.f10p2_1"/>
         </p>
 
 
         <h3>附件十一 补充协议</h3>
         <!--   f11p1     -->
         <p>
-            <ht-text-area v-model="htnr.f11p1_1"/>
+            <ht-text-area-auto-complete v-model="htnr.f11p1_1" :items.sync="history.f11p1_1"/>
         </p>
 
 
@@ -453,10 +460,12 @@
     import HtInput from '../components/HtInput'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtTextArea from '../components/HtTextArea'
+    import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
+    import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
 
     export default {
         name: "chapter10",
-        components: {HtRadioGroupInput, HtInput, HtTextArea},
+        components: {HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput, HtInput, HtTextArea},
         props: {
             value: Object,
             ywInfo: Object,
