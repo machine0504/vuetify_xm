@@ -554,7 +554,7 @@ export default {
   border: solid 1px #d1d4d6;
   text-align: center;
   background-color: #f56839;
-  overflow-x: hidden;
+  overflow-x: hidden; 
 }
 .chaoChu{
   white-space: nowrap;
@@ -574,6 +574,6 @@ export default {
 .neibu_col{
   position: relative;
   top: 0;
-}  
+}
 </style>
  
