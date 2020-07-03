@@ -8,7 +8,7 @@
 			</v-toolbar-title>
 			<v-spacer></v-spacer>
 			<v-toolbar-items v-if="+appBar.logoType==1">
-				<v-btn text to="/login" v-if="!$store.state.login.isLogin.login">登录</v-btn>
+				<v-btn text to="/login" v-if="!isLogin">登录</v-btn>
 				<v-btn icon color="pink" v-else to="/user"><v-icon>mdi-account</v-icon></v-btn>
 			</v-toolbar-items>
 			<v-toolbar-items style="display: flex;justify-content: center;align-items: center;" v-if="+appBar.logoType>1">
@@ -37,6 +37,9 @@ export default {
 	computed:{
 		appBar(){
 			return this.$store.getters['appBar/get'];
+		},
+		isLogin(){
+			return this.$store.state.login.isLogin.login;
 		}
 	},
 	created() {

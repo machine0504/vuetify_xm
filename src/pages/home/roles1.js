@@ -7,7 +7,7 @@ const userRoles = () => {
             show: true,
             fn: () => {
                 router.push("list?ywxh=12223");
-            }
+            },
         },
         {
             name: '退期房',
@@ -156,6 +156,20 @@ const userRoles = () => {
 
             }
         },
+        {
+            name: '存量房承租',
+            show: true,
+            fn: () => {
+
+            }
+        },
+        {
+            name: '存量房退租',
+            show: true,
+            fn: () => {
+
+            }
+        }
     ]
     return userArrays
 }
@@ -200,6 +214,94 @@ const landlordRoles = () => {
     ]
     return landlordArrays
 }
+//测绘
+const surveyRoles=()=>{
+    let surveyArrays=[
+        {
+            name:'测绘成果备案新建',
+            show:true,
+            fn:()=>{
+
+            }
+        },
+        {
+            name:'测绘成果备案注销',
+            show:true,
+            fn:()=>{
+
+            }
+        }
+    ]
+    return surveyArrays
+}
+//法院
+const lawRoles=()=>{
+    let lawArrays=[
+        {
+            name:'期房限制',
+            show:true,
+            fn:()=>{
+
+            }
+        },
+        {
+            name:'期房限制注销',
+            show:true,
+            fn:()=>{
+                
+            }
+        },
+        {
+            name:'现房限制',
+            show:true,
+            fn:()=>{
+                
+            }
+        },
+        {
+            name:'现房限制注销',
+            show:true,
+            fn:()=>{
+                
+            }
+        },
+        {
+            name:'存量房限制',
+            show:true,
+            fn:()=>{
+                
+            }
+        },
+        {
+            name:'存量房限制注销',
+            show:true,
+            fn:()=>{
+                
+            }
+        }
+    ]
+    return lawArrays
+}
+//权籍调查
+const titleRoles=()=>{
+    let titleArrays=[
+        {
+            name:'权籍调查成果备案新建',
+            show:true,
+            fn:()=>{
+
+            }
+        },
+        {
+            name:'权籍调查成果备案注销',
+            show:true,
+            fn:()=>{
+                
+            }
+        }
+    ]
+    return titleArrays
+}
 export {
-    userRoles,landlordRoles
+    userRoles,landlordRoles,surveyRoles,lawRoles,titleRoles
 }

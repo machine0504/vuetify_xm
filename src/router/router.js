@@ -10,8 +10,9 @@ import regisRouter from './register_router'
 import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
-import baseconf from '@/common/baseurl.js';
 import wfq from './chart_wfq.js';
+import baseconf from '@/common/baseurl.js';
+
 Vue.use(Router)
 // const routerList=[];
 // function importAll(r){
@@ -22,43 +23,76 @@ Vue.use(Router)
 // importAll(require.context('../router',true,/\_router\.js/))
 // console.log('....',...routerList)
 let router = new Router({
-  routes: [
-	{
-	  path: '/',
-	  redirect:'/login'
-  },
-	...RouterCtt,
-	...RouterWxt,
-  ...loginRouter,
-  ...indexRouter,
-  ...regisRouter,
-  ...userRouter,
-  ...RouterHzj,
-  ...wfq
-  ]
+	routes: [{
+			path: '/',
+			redirect: '/login'
+		},
+		...RouterCtt,
+		...RouterWxt,
+		...loginRouter,
+		...indexRouter,
+		...regisRouter,
+		...userRouter,
+		...RouterHzj,
+		...wfq
+	]
 });
 
 const storage = window.localStorage || localStorage;
 
 //路由拦截
 router.beforeEach((to, from, next) => {
-	
-	if(to.path=='/index'||to.path=='/login'){
-		next()
-	}else{
-		if (Boolean(localStorage['isLogin'])&&Boolean(localStorage['_userinfo'])) {
-			if(to.path==='/login'||to.path==='/register' || to.path==='/forgetPassworld'||to.path==='/user'||to.path==='/unitregister'||to.path==='/registerFace'||to.path==='/checking'){
-			  let barShow=false
-			  store.commit('barShow',barShow)
+	if(baseconf.baseconf.login=='wanshitong'){
+		//皖事通登录
+		if(to.path=='/index'){
+			store.commit('appBar/set', {
+				logoType: 1,
+				title:'一体化平台'
+			});
+			store.commit('barShow', true);
+			next();
+		}else{
+			if(localStorage['wstToken']&&localStorage['isLogin']){
+				store.commit('appBar/set', {
+					logoType: 2,
+					title: to.meta.title ? to.meta.title : '一体化平台'
+				})
+				if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+					store.commit('barShow', false);
+				}else{
+					store.commit('barShow', true);
+				}
+				next();
 			}else{
-			  let barShow=true
-			  store.commit('barShow',barShow)
+				next('/index');
 			}
-			next()
-		} else {
-		  //next(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
-		  next('/index')
 		}
+	}else if(baseconf.baseconf.login=='amazon'){
+		if(to.path=='/index'||to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+			if(to.path=='/index'){
+				store.commit('appBar/set', {
+					logoType: 1,
+					title:'一体化平台'
+				});
+				store.commit('barShow', true);
+			}else{
+				store.commit('barShow', false);
+			}
+			next();
+		}else{
+			if(localStorage['isLogin']){
+				store.commit('appBar/set', {
+					logoType: 2,
+					title: to.meta.title ? to.meta.title : '一体化平台'
+				})
+				next();
+			}else{
+				next('/login');
+			}
+		}
+	}else{
+		alert('配置文件出错!');
 	}
+	
 })
 export default router;

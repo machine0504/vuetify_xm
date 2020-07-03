@@ -5,6 +5,7 @@
 				<v-text-field v-model="zdxh" label="输入宗地序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
+				<v-btn v-if="ywxh==6648" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -15,16 +16,16 @@
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<template v-if="czBtn">
-							<v-btn class="ml-1" color="red lighten-4" small rounded @click="zyDetail(item)">
+							<v-btn class="ml-1" color="green lighten-4" small rounded @click="zyDetail(item)">
 								详细
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="zyDetail(item)">
-								变更
-							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="zyDetail(item)">
+							<v-btn v-if="ywxh==6638" class="ml-1" color="blue lighten-4" small rounded @click="goCancel(item)">
 								注销
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="zyDetail(item)">
+							<v-btn v-if="ywxh==6643" class="ml-1" color="blue lighten-4" small rounded @click="goChange(item)">
+								变更
+							</v-btn>
+							<v-btn v-if="ywxh==6653" class="ml-1" color="blue lighten-4" small rounded @click="goSplit(item)">
 								拆分
 							</v-btn>
 						</template>
@@ -47,13 +48,13 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==6633" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
 			<v-btn @click="zdFresh()">
 				<span>宗地列表</span>
-				<v-icon>mdi-clipboard-arrow-right</v-icon>
+				<v-icon>mdi-locker-multiple</v-icon>
 			</v-btn>
 			
 			<v-btn @click="resetFresh_0()">
@@ -104,6 +105,9 @@
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh
+			if(this.ywxh ==6648){
+				this.showSelect = true
+			}
 			this.queryByPage()
 		},
 		computed: {
@@ -210,11 +214,10 @@
 					let postData = {
 						zt: this.activeBtn
 					}
-					this.$message.success('查询接口待部署')
-					// zyyw_querylist(this.ywxh,'zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					// 	this.tableItems = resp.rows
-					// 	this.itemsTotal = resp.total ? resp.total : 0
-					// })
+					zyyw_querylist(this.ywxh, this.pageNo, this.itemsPerPage, postData).then(resp => {
+						this.tableItems = resp.rows
+						this.itemsTotal = resp.total ? resp.total : 0
+					})
 				}
 				
 			},
@@ -238,15 +241,34 @@
 				// this.$router.push("/ctt/pubyw/detail?ywxh=" + this.ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh+ "&htbh=" +item.htbh)
 				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
 				
-				this.$message.success('开发中')
-				// if(_item){
-				// 	this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + _item.ywbh)
-				// }else{
-				// 	this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh)
-				// }
+				if(_item){
+					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh + "&ywbh=" + _item.ywbh)
+				}else{
+					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh)
+				}
 			},
 			zyDetail(_item){
 				this.$message.success('开发中')
+			},
+			//注销
+			goCancel(_item){
+				this.$message.success('开发中')
+				console.log('打印待注销数据:',_item)
+			},
+			//变更
+			goChange(_item){
+				this.$message.success('开发中')
+				console.log('打印待变更数据:',_item)
+			},
+			//拆分
+			goSplit(_item){
+				this.$message.success('开发中')
+				console.log('打印待拆分数据:',_item)
+			},
+			//合并
+			goMerge(){
+				this.$message.success('开发中')
+				console.log('打印待合并数据:',this.selectedItems)
 			}
 		}
 	}

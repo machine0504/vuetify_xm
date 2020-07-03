@@ -22,6 +22,10 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2">
+              <v-img width="40" height="40" :src="imgNames[4]" @click="mylist"></v-img>
+              <span class="icon-text">工作列表</span>
+            </v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2">
               <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
               <span class="icon-text">更多选择</span>
             </v-col>
@@ -101,6 +105,7 @@
 </template>
 <script>
 import YeWu from "./yewu";
+import baseconf from '@/common/baseurl.js';
 import {
   companyRoles,
   houseBuildRoles,
@@ -114,6 +119,7 @@ export default {
   },
   data() {
     return {
+      tooltip:false,
       //用户ID
       dlzh: "",
       cols: 3,
@@ -164,126 +170,58 @@ export default {
     };
   },
   async created() {
+    await this.$http.get('/restGridController/getAllGridData?_code=202007030001').then(res=>{
+      console.log('456',res)
+    })
 	  //判断屏幕大小 向下兼容5s等小屏设备
 	  if (document.body.clientWidth <= 320) {
 	    this.cols = 4;
 	  } else {
 	    this.cols = 3;
 	  }
-	//每次进入都要重新登录 切勿频繁进入
-	//await this.$loading.show();
-	//清除 缓存
-	// this.$bit.storage.clear();
-	// this.$bit.session.clear();
-	//获取皖事通返回的token 并登陆我们的系统
-	//单点登录  开始
-	// if(this.$route.query&&this.$route.query.token){
-	// 	await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res1=>{
-	// 		this.$bit.storage.setItem('isLogin',true);
-	// 		this.$bit.storage.setItem('isToken',res1.token);
-	// 		await this.$api.getGrInfo().then(async res=>{
-	// 			//添加用户角色
-	// 			let userRoles = {
-	// 			  lb: res.userinfo.grlb,
-	// 			  show: true
-	// 			};
-	// 			this.rolesArray.push(userRoles);
-	// 			//存到vuex
-	// 			this.$store.commit("userInfo/set", res);
-	// 			if (res.dwinfo !== undefined) {
-	// 			  //添加单位角色
-	// 			  let unitRoles = {
-	// 			    lb: res.dwinfo.dwlb,
-	// 			    show: true
-	// 			  };
-	// 			  this.rolesArray.push(unitRoles);
-	// 			  //角色 开发企业
-	// 			  if (res.dwinfo.dwlb === "开发企业") {
-	// 			    this.typeArray = this.typeArray.concat(companyRoles());
-	// 			    console.log('789',this.typeArray)
-	// 			    this.inite();
-	// 			  } else if (res.dwinfo.dwlb === "银行") {
-	// 			    this.typeArray = this.typeArray.concat(moneyRoles());
-	// 			    this.inite();
-	// 			  } else if (res.dwinfo.dwlb === "住建/房管") {
-	// 			    this.typeArray = this.typeArray.concat(houseBuildRoles());
-	// 			    this.inite();
-	// 			  } else if (res.dwinfo.dwlb === "资规局") {
-	// 			    this.typeArray = this.typeArray.concat(resouceRoles());
-	// 			    this.inite();
-	// 			  }
-	// 			} else {
-	// 			  this.inite();
-	// 			}
-	// 			await this.$loading.hide();
-	// 		}).catch(async err=>{
-	// 			await this.$loading.hide();
-	// 		})
-	// 	}).catch(async err=>{
-	// 		await this.$loading.hide();
-	// 	})
-	// }else{
-	// 	await this.$loading.hide();
-	// 	this.$message.error('未获取到token');
-	// }
-	//单点登录  结束
-	
-	//注册直接模拟登录
-	if (this.$route.params.account !== undefined) {
-	  await this.$http
-	    .post("/sys/login/login", {
-	      account: this.$route.params.account,
-	      password: this.$route.params.password
-	    })
-	    .then(res => {
-	      localStorage["isLogin"] = true;
-	      localStorage["isToken"] = res;
-	      let isLogin = Boolean(localStorage["isLogin"]);
-	      this.$store.commit("isLogin", isLogin);
-	      this.$store.commit("isToken", res);
-	    });
+	if(baseconf.baseconf.login=='wanshitong'){
+		// alert(window.location.href)
+		// alert(JSON.stringify(this.$route.query))
+		//皖事通 单点登录
+		if(this.$route.query&&this.$route.query.token){
+			//每次进入都要重新登录 切勿频繁进入
+			await this.$loading.show();
+			//清除 缓存
+			this.$bit.storage.clear();
+			this.$bit.session.clear();
+			this.$store.commit('isLogin', false);
+			await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res=>{
+				this.$bit.storage.setItem('isLogin',true);
+				this.$bit.storage.setItem('isToken',res.token);
+				this.$bit.storage.setItem('wstToken',this.$route.query.token);
+				this.$store.commit('isLogin', true);
+				await this.useInitFn();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		}else {
+			//本地存在wstToken时 表示已登录
+			if(this.$bit.storage.getItem('wstToken')&&this.$bit.storage.getItem('isToken')){
+				this.$store.commit('isLogin', true);
+				await this.useInitFn();
+			}else{
+				this.$bit.storage.clear();
+				this.$bit.session.clear();
+				this.$message.error('未获取到token');
+			}
+		}
+	}else if(baseconf.baseconf.login=='amazon'){
+		if(this.$bit.storage.getItem('isToken')){
+			this.$store.commit('isLogin', true);
+			await this.useInitFn();
+		}else{
+			this.$bit.storage.clear();
+			this.$bit.session.clear();
+			this.$bit.router.push('/login')
+		}
+	}else{
+		this.$message.error('配置文件出错!');
 	}
-	if (localStorage["isToken"] !== undefined) {
-	  await this.$http.get("/v1/user/getSession").then(res => {
-	    console.log(res);
-	    //添加用户角色
-	    let userRoles = {
-	      lb: res.userinfo.grlb,
-	      show: true
-	    };
-	    this.rolesArray.push(userRoles);
-	    //存到vuex
-	    this.$store.commit("userInfo/set", res);
-	    if (res.dwinfo !== undefined) {
-	      //添加单位角色
-	      let unitRoles = {
-	        lb: res.dwinfo.dwlb,
-	        show: true
-	      };
-	      this.rolesArray.push(unitRoles);
-	      //角色 开发企业
-	      if (res.dwinfo.dwlb === "开发企业") {
-	        this.typeArray = this.typeArray.concat(companyRoles());
-	        console.log('789',this.typeArray)
-	        this.inite();
-	      } else if (res.dwinfo.dwlb === "银行") {
-	        this.typeArray = this.typeArray.concat(moneyRoles());
-	        this.inite();
-	      } else if (res.dwinfo.dwlb === "住建/房管") {
-	        this.typeArray = this.typeArray.concat(houseBuildRoles());
-	        this.inite();
-	      } else if (res.dwinfo.dwlb === "资规局") {
-	        this.typeArray = this.typeArray.concat(resouceRoles());
-	        this.inite();
-	      }
-	    } else {
-	      this.inite();
-	    }
-	  });
-	}
-	
-	
-    
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖
@@ -301,6 +239,45 @@ export default {
     }
   },
   methods: {
+	 async useInitFn(){
+		  await this.$api.getGrInfo().then(async res=>{
+		  	//添加用户角色
+		  	let userRoles = {
+		  	  lb: res.userinfo.grlb,
+		  	  show: true
+		  	};
+		  	this.rolesArray.push(userRoles);
+		  	//存到vuex
+		  	this.$store.commit("userInfo/set", res);
+		  	if (res.dwinfo !== undefined) {
+		  	  //添加单位角色
+		  	  let unitRoles = {
+		  	    lb: res.dwinfo.dwlb,
+		  	    show: true
+		  	  };
+		  	  this.rolesArray.push(unitRoles);
+		  	  //角色 开发企业
+		  	  if (res.dwinfo.dwlb === "开发企业") {
+		  	    this.typeArray = this.typeArray.concat(companyRoles());
+		  	    this.inite();
+		  	  } else if (res.dwinfo.dwlb === "银行") {
+		  	    this.typeArray = this.typeArray.concat(moneyRoles());
+		  	    this.inite();
+		  	  } else if (res.dwinfo.dwlb === "住建/房管") {
+		  	    this.typeArray = this.typeArray.concat(houseBuildRoles());
+		  	    this.inite();
+		  	  } else if (res.dwinfo.dwlb === "资规局") {
+		  	    this.typeArray = this.typeArray.concat(resouceRoles());
+		  	    this.inite();
+		  	  }
+		  	} else {
+		  	  this.inite();
+		  	}
+		  	await this.$loading.hide();
+		  }).catch(async err=>{
+		  	await this.$loading.hide();
+		  })
+	  },
     selectData(show, index) {
       if (!show) {
         switch (index) {
@@ -332,15 +309,15 @@ export default {
       this.expanArray=[]
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
-          if (i > 16) {
+          if (i > 15) {
             this.expanArray.push(this.typeArray[i]);
           }
         } else if (document.body.clientWidth>320) {
-          if (i > 10) {
+          if (i > 9) {
             this.expanArray.push(this.typeArray[i]);
           }
         } else {
-          if (i > 7) {
+          if (i > 6) {
             this.expanArray.push(this.typeArray[i]);
           }
         }
@@ -353,15 +330,15 @@ export default {
           num++;
         }
         if (document.body.clientWidth > 960) {
-          if (num === 17) {
+          if (num === 16) {
             break;
           }
         } else if (document.body.clientWidth > 320) {
-          if (num === 11) {
+          if (num === 10) {
             break;
           }
         } else {
-          if (num === 8) {
+          if (num === 7) {
             break;
           }
         }
@@ -372,6 +349,9 @@ export default {
     },
     openDialog() {
       this.dialog = true;
+    },
+    mylist(){
+      this.$router.push('list')
     }
   }
 };
