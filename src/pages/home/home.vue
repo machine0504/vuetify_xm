@@ -170,6 +170,9 @@ export default {
     };
   },
   async created() {
+    await this.$http.get('/restGridController/getAllGridData?_code=202007030001').then(res=>{
+      console.log('456',res)
+    })
 	  //判断屏幕大小 向下兼容5s等小屏设备
 	  if (document.body.clientWidth <= 320) {
 	    this.cols = 4;
@@ -208,7 +211,14 @@ export default {
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
-		 await this.useInitFn();
+		if(this.$bit.storage.getItem('isToken')){
+			this.$store.commit('isLogin', true);
+			await this.useInitFn();
+		}else{
+			this.$bit.storage.clear();
+			this.$bit.session.clear();
+			this.$bit.router.push('/login')
+		}
 	}else{
 		this.$message.error('配置文件出错!');
 	}
@@ -249,7 +259,6 @@ export default {
 		  	  //角色 开发企业
 		  	  if (res.dwinfo.dwlb === "开发企业") {
 		  	    this.typeArray = this.typeArray.concat(companyRoles());
-		  	    console.log('789',this.typeArray)
 		  	    this.inite();
 		  	  } else if (res.dwinfo.dwlb === "银行") {
 		  	    this.typeArray = this.typeArray.concat(moneyRoles());

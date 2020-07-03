@@ -125,7 +125,27 @@
 					{
 						name: '宗地新建',
 						show: true,
-						path: "/ctt/ziyuan/zd/list?ywxh=3410",
+						path: "/ctt/ziyuan/zd/list?ywxh=6633",
+					},
+					{
+						name: '宗地注销',
+						show: true,
+						path: "/ctt/ziyuan/zd/list?ywxh=6638",
+					},
+					{
+						name: '宗地变更',
+						show: true,
+						path: "/ctt/ziyuan/zd/list?ywxh=6643",
+					},
+					{
+						name: '宗地合并',
+						show: true,
+						path: "/ctt/ziyuan/zd/list?ywxh=6648",
+					},
+					{
+						name: '宗地拆分',
+						show: true,
+						path: "/ctt/ziyuan/zd/list?ywxh=6653",
 					},
 					{
 						name: '户变更',
