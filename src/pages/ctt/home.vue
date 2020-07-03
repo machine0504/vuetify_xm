@@ -125,7 +125,7 @@
 					{
 						name: '宗地新建',
 						show: true,
-						path: "/ctt/ziyuan/zd/list?ywxh=3410",
+						path: "/ctt/ziyuan/zd/list?ywxh=6633",
 					},
 					{
 						name: '户变更',

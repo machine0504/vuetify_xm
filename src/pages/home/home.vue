@@ -211,7 +211,14 @@ export default {
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
-		 await this.useInitFn();
+		if(this.$bit.storage.getItem('isToken')){
+			this.$store.commit('isLogin', true);
+			await this.useInitFn();
+		}else{
+			this.$bit.storage.clear();
+			this.$bit.session.clear();
+			this.$bit.router.push('/login')
+		}
 	}else{
 		this.$message.error('配置文件出错!');
 	}
