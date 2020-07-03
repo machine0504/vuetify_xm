@@ -1,5 +1,14 @@
 <template>
-    <v-select hide-details single-line dense :disabled="disabled" :label="label" :items="items" v-model="val" :style="{width: width + 'px'}"   style="display: inline-block"></v-select>
+    <v-select hide-details
+              single-line
+              dense
+              :disabled="disabled"
+              :label="label"
+              :items="items"
+              v-model="val"
+              :style="{width: width + 'px'}"
+              :class="accent ? 'light-green lighten-4':''"
+              style="display: inline-block"></v-select>
 </template>
 
 <script>
@@ -10,12 +19,13 @@
             items: Array,
             value: String,
             disabled: Boolean,
-            ssm :Boolean,
-            sm :Boolean,
+            ssm: Boolean,
+            sm: Boolean,
             md: Boolean,
             lg: Boolean,
             xl: Boolean,
-            size:Number
+            size: Number,
+            accent:Boolean,
         },
         computed: {
             val: {
@@ -62,6 +72,6 @@
     }
 </script>
 
-<style >
+<style>
 
 </style>

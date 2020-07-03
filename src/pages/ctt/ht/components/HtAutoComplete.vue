@@ -12,6 +12,7 @@
                     clearable
                     :search-input.sync="search"
                     @blur="inputComplete"
+                    :type="number ? 'tel' : 'text'"
                     :class="accent ? 'light-green lighten-4':''"
                     style="display: inline-block">
     </v-autocomplete>
@@ -40,6 +41,7 @@
             },
             //强调突出
             accent: Boolean,
+            number:Boolean,
         },
         computed: {
             val: {
@@ -112,14 +114,14 @@
         data() {
             return {
                 search: '',
-                ssmNum: 70,
-                smNum :120,
-                mdNum: 170,
-                lgNum: 260,
-                xlNum: 270,
-                xxlNum: 320,
+                ssmNum: 100,
+                smNum :150,
+                mdNum: 200,
+                lgNum: 300,
+                xlNum: 350,
+                xxlNum: 420,
                 xxxlNum: 520,
-                default: 220
+                default: 250
             }
         },
         methods:{

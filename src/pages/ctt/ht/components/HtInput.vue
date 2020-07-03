@@ -9,7 +9,7 @@
             :disabled="disabled"
             style="display: inline-block"
             :style=" fluid ? {width: '100%'} :{width: width + 'px'}"
-            :class="noMargin ? '' : 'ml-1 mr-1'"
+            :class="dyClass"
     ></v-text-field>
 </template>
 
@@ -31,7 +31,8 @@
             xxl: Boolean,
 			xxxl: Boolean,
             fluid:Boolean,
-            size:Number
+            size:Number,
+            accent:Boolean,
         },
         model: {
             prop: 'value',
@@ -42,9 +43,9 @@
               ssmNum: 70,
               smNum :120,
               mdNum: 170,
-              lgNum: 260,
-              xlNum: 270,
-              xxlNum: 320,
+              lgNum: 270,
+              xlNum: 320,
+              xxlNum: 420,
 			  xxxlNum: 520,
               default: 220
           }
@@ -91,12 +92,22 @@
             },
             type(){
                 if(this.number){
-                    return 'number'
+                    return 'tel'
                 }
                 if(this.date){
                     return 'date'
                 }
                 return 'text'
+            },
+            dyClass(){
+                let res = ''
+                if(this.accent){
+                    res += 'light-green lighten-4'
+                }
+                if(this.noMargin){
+                    res += 'ml-1 mr-1'
+                }
+                return res
             }
         }
     }
