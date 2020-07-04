@@ -212,7 +212,7 @@
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
 						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&+applyData.ywxh==13123">
+						<v-col cols="12" sm="8" md="4" lg="2" v-if="applyData.hd&&applyData.hd.hdmc=='抵押信息录入'&&applyData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押')!=-1">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
 						</v-col>
@@ -274,6 +274,9 @@ export default {
 				this.ywbh=res.ywbh;
 				this.ywxh=res.ywxh;
 				this.applyData = {...res};
+				await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+					this.ywdy = res;
+				}).catch(async err => {});
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(err=>{})
@@ -292,7 +295,17 @@ export default {
 		//分享二维码给购房人
 		async shareFn(){
 			await document.activeElement.blur();
-			this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
+			let shareConfig = {
+				config1:'坐落:',
+				config2:this.applyData.yd_f.zhlist[0].hlist[0].zl,
+				config3:'请向购房人展示或分享此二维码'
+			}
+			let sessionId = 'shareConfig_'+this.$bit.uuid();
+			await this.$bit.session.setItem(sessionId,JSON.stringify(shareConfig));
+			this.$bit.router.push('/share',{
+				share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+				shareType:sessionId
+			})
 		},
 		//提交审核
 		async submitFn(){
@@ -310,9 +323,19 @@ export default {
 		},
 		//分享二维码给银行
 		async shareToBankFn(){
-			if (+this.ywxh == 13123){
+			if (this.ywdy.hddy.hdczqllb.indexOf('抵押')!=-1){
 				await document.activeElement.blur();
-				this.$bit.router.push('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
+				let shareConfig = {
+					config1:'坐落:',
+					config2:this.applyData.yd_f.zhlist[0].hlist[0].zl,
+					config3:'请向银行展示或分享此二维码'
+				}
+				let sessionId = 'shareConfig_'+this.$bit.uuid();
+				await this.$bit.session.setItem(sessionId,JSON.stringify(shareConfig));
+				this.$bit.router.push('/share',{
+					share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+					shareType:sessionId
+				})
 			}
 		}
 	}

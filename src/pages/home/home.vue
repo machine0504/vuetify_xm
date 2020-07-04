@@ -190,6 +190,7 @@ export default {
             this.$bit.storage.setItem("isToken", res.token);
             this.$bit.storage.setItem("wstToken", this.$route.query.token);
             this.$store.commit("isLogin", true);
+			this.$router.replace('/index');
             await this.useInitFn();
           })
           .catch(async err => {
