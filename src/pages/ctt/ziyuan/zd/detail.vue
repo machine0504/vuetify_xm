@@ -188,6 +188,7 @@ djzqxhItems:[
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//相当于原来的业务大类
 			paramObj: null,
+			yw_obj:{}
 		}
 	},
 	created() {
@@ -209,8 +210,9 @@ djzqxhItems:[
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zdxh || this.paramObj.ywbh){
 			this.getZdAndYw()
+		}else{
+			this.checkIfEdit()
 		}
-		this.checkIfEdit()
 	},
 	methods: {
 		//查询数据
@@ -225,6 +227,7 @@ djzqxhItems:[
 				console.log('页面初始化数据',resp)
 				//获取数据并校验数据
 				if(resp && resp.rows && resp.rows.length>0){
+					this.yw_obj = resp
 					let obj = resp.rows[0]
 					let tzm = obj.zdtzm
 					obj.djzqxh +=''
@@ -241,11 +244,12 @@ djzqxhItems:[
 				}else{
 					this.$message.error("查询成功,但是返回宗地数据为空")
 				}
+				this.checkIfEdit()
 			})
 		},
 		//校验是否编辑
 		checkIfEdit(){
-			if(this.ywbh_yw && this.bussinfo && this.bussinfo.ztmc && this.bussinfo.ztmc =='进行中' && this.bussinfo.hdwzh && this.bussinfo.hdwzh =='首活动'){//业务列表至详细
+			if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
 				this.is_success = false
 				this.is_show_btn = true
 			}else if(this.ywxh == 6638 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
