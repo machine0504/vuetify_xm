@@ -207,7 +207,8 @@
 			zdxhItems: [],
 			//新户是否操作完毕老户
 			operedHxhList: [],
-			chaifen_sunList: {}
+			chaifen_sunList: {},
+			zhujian: 0
 		}),
 		created() {
 			//获取宗地
@@ -263,7 +264,7 @@
 				newHu1.ywbh = null;
 				newHu1.hdjdydm = null;
 				newHu1._oldObj = huItem;
-				newHu1._sun = 1;//注意
+				newHu1._sun = 1; //注意
 				newHu1._sunList = [];
 				newHu1._pk = 0;
 				this.chaifen_sunList[newHu1.old_hxh] = [];
@@ -274,13 +275,14 @@
 			chaifen(i, huItem) {
 				console.log("拆分");
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
-				newHu1.biaoti = "原户序号" + newHu1.old_hxh + "-拆分";
+				this.zhujian = this.zhujian + 1;
+				newHu1._pk = this.zhujian;
+				newHu1.biaoti = newHu1._pk;
 				newHu1._is_chaifen = true;
 				newHu1._sun = null;
-				newHu1._pk = this.chaifen_sunList[huItem.old_hxh].length + 1;
 				//将拆分对象挂靠到界面对象上
 				this.chaifen_sunList[huItem.old_hxh].push(newHu1);
-				huItem._sun = this.chaifen_sunList[huItem.old_hxh].length;//更新儿子数量
+				huItem._sun = this.chaifen_sunList[huItem.old_hxh].length; //更新儿子数量
 				//新户list增加拆分对象
 				this.newHuList.splice(i + 1, 0, newHu1);
 			},
@@ -292,9 +294,9 @@
 				this.newHuList.splice(i, 1);
 				// sunObj._copy_obj._sun = sunObj._copy_obj._sun - 1;
 				// this.chaifen_sunList[sunObj.old_hxh].splice(sunObj._pk, 1);
-				for(let index in this.chaifen_sunList[sunObj.old_hxh]){
+				for (let index in this.chaifen_sunList[sunObj.old_hxh]) {
 					console.log("删除判断");
-					if(this.chaifen_sunList[sunObj.old_hxh][index]._pk == sunObj._pk){
+					if (this.chaifen_sunList[sunObj.old_hxh][index]._pk == sunObj._pk) {
 						this.chaifen_sunList[sunObj.old_hxh].splice(index, 1);
 					}
 				}
