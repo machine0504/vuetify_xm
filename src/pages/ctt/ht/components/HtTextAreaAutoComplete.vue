@@ -1,32 +1,33 @@
 <template>
     <v-menu
             v-model="menuState"
-            transition="scale-transition"
             :close-on-click="false"
             offset-y
+            bottom
     >
         <template v-slot:activator="{ on, attrs }">
             <v-textarea
-                    :value="val"
+                    v-model="search"
                     :label="label"
                     :disabled="disabled"
                     rows="1"
                     auto-grow
+                    hide-details
+                    dense
                     clearable
-                    clear-icon="mdi-cancel"
+                    clear-icon="mdi-close"
                     :class="accent ? 'light-green lighten-4':''"
                     v-bind="attrs"
                     v-on="{...on,keydown:stopDefaultHandler(on.keydown),click:stopDefaultHandler(on.click)}"
                     @blur="textAreaBlur"
-                    @input="textAreaInput"
+                    @input="menu = true"
             ></v-textarea>
         </template>
         <v-list>
             <v-list-item
                     v-for="(item, index) in filterItems"
                     :key="index"
-                    @click.stop="menuListClick(item)"
-            >
+                    @click="menuListClick(item)"            >
                 <v-list-item-title>{{ item}}</v-list-item-title>
             </v-list-item>
         </v-list>
@@ -97,11 +98,13 @@
                 let res
                 let that = this
                 if (that.search && that.search.length) {
-                    res = that.itemsContent.filter(item => (item + '').indexOf(that.search) > -1)
+                    res = that.itemsContent.filter(
+                        item => (item + '').indexOf(that.search) > -1 && (item + '') !== that.search
+                    )
                 } else {
                     res = that.itemsContent
                 }
-                console.log('filterItems', res)
+                // console.log('filterItems', res)
                 return res
             },
             menuState: {
@@ -118,7 +121,7 @@
             return {
                 menu: false,
                 search: '',
-                selectedIndex: 0,
+                timer: undefined,
             }
         },
         methods: {
@@ -128,36 +131,46 @@
                     this.val = this.search
                 }
             },
-            textAreaInput(val) {
-                // console.log('textAreaInput', val)
-                if (val) {
-                    this.search = val
-                    this.menuState = true
-                    this.selectedIndex = 0
-                }
-            },
+
             textAreaBlur() {
-                if(!this.menuState){
-                    // console.log('textAreaBlur')
-                    this.menuState = false
-                    this.val = this.search
+                // console.log('textAreaBlur')
+                if(this.menu){
+                    this.closeMenuTimer()
                 }
+                this.val = this.search
+
             },
             menuListClick(val) {
-                if(this.menuState) {
-                    // console.log('menuListClick', val)
-                    this.menuState = false
-                    this.val = val
-                }
+                // console.log('menuListClick', val)
+                this.closeMenuTimer()
+                this.search = val
+                this.val = val
             },
             //组织menu在没有历史数据情况下的默认行为
             stopDefaultHandler(defaultHandler){
+                // console.log('stopDefaultHandler',this.filterItems.length > 0)
                 if(this.filterItems.length > 0){
                     return defaultHandler
                 }
                 return  ()=>{}
 
-            }
+            },
+            closeMenuTimer(){
+                // console.log('closeMenu',!this.timer)
+                if(!this.timer){
+                    let that = this
+                    this.timer = setTimeout(() => {
+                        // console.log('timer')
+                        that.timer = undefined
+                        that.menu = false
+                    },250)
+                }
+
+            },
+
+        },
+        created() {
+            this.search = this.val
         }
     }
 </script>

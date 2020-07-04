@@ -3,10 +3,7 @@
 		<!-- 期幢 -->
 		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
-				<v-col class="py-0 mt-2" cols="12" sm="6">
-					<div class="bit-title">
-						<bit-title title="期幢"></bit-title>
-					</div>
+				<v-col class="py-0 mt-2" cols="12">
 					<v-card v-if="zhxx" class="pa-3">
 						<v-row>
 							<!-- 楼栋信息 -->
@@ -19,12 +16,14 @@
 						</v-row>
 					</v-card>
 				</v-col>
-				<v-col class="py-0 mt-2" cols="12" sm="6">
+			</v-row>
+		</v-container>
+		<!-- 现幢 -->
+		<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+			<v-row>
+				<v-col class="py-0 mt-2" cols="12">
 					<v-form ref="form" v-model="valid_zh">
-						<div class="bit-title">
-							<bit-title title="现幢"></bit-title>
-						</div>
-						<v-card v-if="zhxx" class="pa-3">
+						<v-card v-if="zhxx_xf" class="pa-3">
 							<v-row>
 								<!-- 楼栋信息 -->
 								<v-col class="py-0" cols="12" sm="6">
@@ -42,23 +41,23 @@
 		</v-container>
 		<!-- 期幢-户列表 -->
 
-		<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-show="activeBtn == 2" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12" sm="12">
 					<div class="bit-title">
 						<bit-title title="期户"></bit-title>
 					</div>
 					<v-expansion-panels>
-						<v-expansion-panel v-show="!huItem._is_chaifen && !huItem._is_hebing" v-for="(huItem,i) in oldHuList" :key="i"
+						<v-expansion-panel v-show="!huItem._is_biangeng && !huItem._is_hebing" v-for="(huItem,i) in oldHuList" :key="i"
 						 active-class="">
 							<v-row>
-								<v-col v-show="!huItem._is_chaifen" class="pa-0 " cols="2" sm="2">
+								<v-col v-show="!huItem._is_biangeng" class="pa-0 " cols="2" sm="2">
 									<v-checkbox class="d-block ml-8" v-model="huItem._check">
 									</v-checkbox>
 								</v-col>
 								<v-col class="pa-0 " cols="10" sm="10">
 									<v-expansion-panel-header>户序号{{huItem.hxh}}
-										<v-btn v-show="!huItem._check" float max-width="50" right class="ml-12 blue lighten-1 float-right" rounded
+										<v-btn :disabled="huItem._check" float max-width="50" right class="ml-12 blue lighten-1 float-right" rounded
 										 dark @click.stop="bianGeng(i,huItem)">变更</v-btn>
 									</v-expansion-panel-header>
 								</v-col>
@@ -87,7 +86,7 @@
 		</v-container>
 
 		<!-- 现幢-户列表 -->
-		<v-container v-show="activeBtn == 2" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-show="activeBtn == 3" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12" sm="12">
 					<div class="bit-title">
@@ -97,10 +96,14 @@
 						<v-expansion-panels>
 							<v-expansion-panel v-for="(huItem,i) in newHuList" :key="i" active-class="">
 								<v-expansion-panel-header>
-									<!-- {{huItem._oldArray?'合并来的，' + huItem._oldArray.map(item => item.hxh):huItem.biaoti}} -->
 									{{huItem.biaoti}}
-									<v-btn float max-width="50" right class="ml-12 blue lighten-1 float-right" rounded dark @click.stop="huanyuan(i,huItem)">还原</v-btn>
-									<v-btn float max-width="50" right class="ml-2 blue lighten-1 float-right" rounded dark @click.stop="chaifen(i,huItem)">拆分</v-btn>
+									<v-btn v-if="!huItem._is_chaifen && !huItem._oldArray" float max-width="50" right class="ml-2 blue lighten-1 float-right"
+									 rounded dark @click.stop="chaifen(i,huItem)">拆分</v-btn>
+									<v-btn v-if="!huItem._is_chaifen && huItem._sun == 1" float max-width="50" right class="ml-2 blue lighten-1 float-right"
+									 rounded dark @click.stop="huanyuan(i,huItem)">还原</v-btn>
+									<v-btn v-if="huItem._is_chaifen" float max-width="50" right class="ml-2 red lighten-1 float-right" rounded
+									 dark @click.stop="shanchu(i,huItem)">删除</v-btn>
+
 								</v-expansion-panel-header>
 								<v-expansion-panel-content>
 									<v-card class="light-blue lighten-5">
@@ -128,7 +131,11 @@
 
 		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
 			<v-btn>
-				<span>幢</span>
+				<span>期幢</span>
+				<v-icon>mdi-text-box</v-icon>
+			</v-btn>
+			<v-btn>
+				<span>现幢</span>
 				<v-icon>mdi-text-box</v-icon>
 			</v-btn>
 			<v-btn>
@@ -162,7 +169,7 @@
 	export default {
 		data: () => ({
 			//底部导航
-			activeBtn: 1,
+			activeBtn: 2,
 			//是否正在编辑
 			isEditing_1: false, //期幢、期房的区域
 			//是否操作成功
@@ -181,7 +188,6 @@
 			newHuList: [],
 			valid_zh: false, //form表单校验结果
 			valid_hu: false, //form2表单校验结果
-			rows: 1, //textarea默认一行
 			menu1: false, //日期组件
 			qxfItems: [{
 					text: '期房',
@@ -194,7 +200,8 @@
 			],
 			zdxhItems: [],
 			//新户是否操作完毕老户
-			operedHxhList: []
+			operedHxhList: [],
+			chaifen_sunList: {}
 		}),
 		created() {
 			//获取宗地
@@ -236,45 +243,54 @@
 
 		},
 		methods: {
-			/**
-			 * 添加
-			 */
-			addNew() {
-				if (this.newItems.length >= 5) {
-					this.$message.error("目前最多拆分为5个!", 2000);
-				} else {
-					let newZh1 = JSON.parse(JSON.stringify(this.zhxx));
-					newZh1.ywbh = null;
-					newZh1.zxh = null;
-					newZh1.zhdjdydm = null;
-					newZh1.zhbm = null;
-					newZh1.zl = null;
-					this.newItems.push(newZh1);
-				}
-			},
 			/**变更
 			 * @param {Object} i
 			 */
 			bianGeng(i, huItem) {
 				console.log("变更")
-				huItem._is_chaifen = true;
+				huItem._is_biangeng = true;
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
-				newHu1.biaoti = "户序号" + newHu1.old_hxh + "-拆分"
+				newHu1.biaoti = "原户序号" + newHu1.hxh + "-变更"
 				newHu1.old_hxh = newHu1.hxh;
 				newHu1.hxh = null;
+				newHu1.ywbh = null;
 				newHu1._oldObj = huItem;
+				newHu1._sun = 1;//注意
+				newHu1._sunList = [];
+				newHu1._pk = 0;
+				this.chaifen_sunList[newHu1.old_hxh] = [];
+				this.chaifen_sunList[newHu1.old_hxh].push(newHu1);
 				this.newHuList.push(newHu1);
 			},
 			//拆分
 			chaifen(i, huItem) {
-				console.log("拆分")
-				huItem._is_chaifen = true;
+				console.log("拆分");
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
-				newHu1.biaoti = "户序号" + newHu1.hxh + "-变更"
-				newHu1.old_hxh = newHu1.hxh;
-				newHu1.hxh = null;
-				newHu1._oldObj = huItem;
-				this.newHuList.push(newHu1);
+				newHu1.biaoti = "原户序号" + newHu1.old_hxh + "-拆分";
+				newHu1._is_chaifen = true;
+				newHu1._sun = null;
+				newHu1._pk = this.chaifen_sunList[huItem.old_hxh].length + 1;
+				//将拆分对象挂靠到界面对象上
+				this.chaifen_sunList[huItem.old_hxh].push(newHu1);
+				huItem._sun = this.chaifen_sunList[huItem.old_hxh].length;//更新儿子数量
+				//新户list增加拆分对象
+				this.newHuList.splice(i + 1, 0, newHu1);
+			},
+			/**删除
+			 * @param {Object} i
+			 */
+			shanchu(i, sunObj) {
+				console.log("shanchu")
+				this.newHuList.splice(i, 1);
+				// sunObj._copy_obj._sun = sunObj._copy_obj._sun - 1;
+				// this.chaifen_sunList[sunObj.old_hxh].splice(sunObj._pk, 1);
+				for(let index in this.chaifen_sunList[sunObj.old_hxh]){
+					console.log("删除判断");
+					if(this.chaifen_sunList[sunObj.old_hxh][index]._pk == sunObj._pk){
+						this.chaifen_sunList[sunObj.old_hxh].splice(index, 1);
+					}
+				}
+				this.chaifen_sunList[sunObj.old_hxh][0]._sun = this.chaifen_sunList[sunObj.old_hxh].length;
 			},
 			//勾选
 			gouXuan(i) {
@@ -290,6 +306,7 @@
 						if (!newHu1) {
 							newHu1 = JSON.parse(JSON.stringify(old)); //以第一个选中的为对象进行复制
 							newHu1.hxh = null;
+							newHu1.ywbh = null;
 							newHu1._oldArray = [];
 						}
 						newHu1._oldArray.push(old);
@@ -303,13 +320,13 @@
 				for (let old of newHu1._oldArray) {
 					old._is_hebing = true; //标记为合并
 				}
-				newHu1.biaoti = "户序号" + (newHu1._oldArray.map(item => item.hxh)) + "-合并";
+				newHu1.biaoti = "原户序号" + (newHu1._oldArray.map(item => item.hxh)) + "-合并";
 				this.newHuList.push(newHu1);
 			},
 			//还原
 			huanyuan(i, obj) {
 				if (obj._oldObj) { //变更，拆分而来的
-					obj._oldObj._is_chaifen = false;
+					obj._oldObj._is_biangeng = false;
 				} else { //合并来的
 					for (let old_hebing of obj._oldArray) {
 						old_hebing._is_hebing = false;
@@ -319,12 +336,7 @@
 
 				this.newHuList.splice(i, 1);
 			},
-			/**删除
-			 * @param {Object} i
-			 */
-			delItem(i) {
-				this.newItems.splice(i, 1);
-			},
+
 			/**
 			 * 保存
 			 */
@@ -333,6 +345,8 @@
 					this.$message.error("请操作期户列表，完成期转现！");
 					return false;
 				}
+				//准备户操作数据
+				let hs = [];
 				//校验-户是否变更完毕
 				this.operedHxhList = [];
 				for (let hu of this.newHuList) {
@@ -342,14 +356,33 @@
 						} else {
 							this.operedHxhList.push(hu.old_hxh);
 						}
-					}else{
-						for(let oldHu of hu._oldArray){
+						//组装发送数据
+						if (hu._sun == 1) { //一对一变更
+							let temp = {
+								oldh: [],
+								h: []
+							};
+							temp.oldh.push(hu._oldObj);
+							temp.h.push(hu);
+							hs.push(temp);
+						} else if (hu._sun > 1) { //一对多变更
+							let temp = {
+								oldh: [],
+								h: []
+							};
+							temp.oldh.push(hu._oldObj);
+							temp.h = this.chaifen_sunList[hu._oldObj.hxh];
+							hs.push(temp);
+						}
+					} else {
+						for (let oldHu of hu._oldArray) {
 							if (this.operedHxhList.indexOf(oldHu.hxh) > -1) {
 								console.log("已经包含");
 							} else {
 								this.operedHxhList.push(oldHu.hxh);
 							}
 						}
+						//组装一对多变更数据
 					}
 
 				}
@@ -357,7 +390,11 @@
 					this.$message.error("还有户没有完成期转现！");
 					return false;
 				}
-				console.log("初步校验通过",this.newHuList)
+				console.log("初步校验通过", this.newHuList);
+				console.log("临时数据_sunList", this.chaifen_sunList)
+				console.log("组装的数据", hs);
+
+				let postData = {};
 			}
 		},
 	}

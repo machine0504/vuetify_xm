@@ -23,11 +23,11 @@
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" :src="imgNames[4]" @click="mylist"></v-img>
-              <span class="icon-text">工作列表</span>
+              <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
-              <span class="icon-text">更多选择</span>
+              <span class="icon-text" style="color:red">更多选择</span>
             </v-col>
           </v-row>
           <YeWu class="mt-5" />
