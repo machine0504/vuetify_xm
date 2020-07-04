@@ -100,10 +100,13 @@
 							<v-expansion-panel v-for="(huItem,i) in newHuList" :key="i" active-class="">
 								<v-expansion-panel-header>
 									{{huItem.biaoti}}
+									<!-- 变更的对象显示拆分:拿儿子条件判断，因为父亲的条件，儿子生成时会带过去 -->
 									<v-btn v-if="!huItem._is_chaifen && !huItem._oldArray" float max-width="50" right class="ml-2 blue lighten-1 float-right"
 									 rounded dark @click.stop="chaifen(i,huItem)">拆分</v-btn>
-									<v-btn v-if="!huItem._is_chaifen && huItem._sun == 1" float max-width="50" right class="ml-2 blue lighten-1 float-right"
+									<!-- 1.变更/拆分的情况，如何显示还原：拿儿子条件判断，因为父亲的条件，儿子生成时会带过去；2.合并的情况显示还原。 -->
+									<v-btn v-if="(!huItem._is_chaifen && huItem._sun == 1) || huItem._oldArray" float max-width="50" right class="ml-2 blue lighten-1 float-right"
 									 rounded dark @click.stop="huanyuan(i,huItem)">还原</v-btn>
+									<!-- 拆分后的对象才显示删除 -->
 									<v-btn v-if="huItem._is_chaifen" float max-width="50" right class="ml-2 red lighten-1 float-right" rounded
 									 dark @click.stop="shanchu(i,huItem)">删除</v-btn>
 
@@ -273,7 +276,7 @@
 			},
 			//拆分
 			chaifen(i, huItem) {
-				console.log("拆分");
+				console.log("拆分"+i);
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
 				this.zhujian = this.zhujian + 1;
 				newHu1._pk = this.zhujian;
@@ -281,10 +284,14 @@
 				newHu1._is_chaifen = true;
 				newHu1._sun = null;
 				//将拆分对象挂靠到界面对象上
+				console.log("儿子数量",this.chaifen_sunList[huItem.old_hxh].length)
+				this.newHuList.splice(i + this.chaifen_sunList[huItem.old_hxh].length, 0, newHu1);
 				this.chaifen_sunList[huItem.old_hxh].push(newHu1);
 				huItem._sun = this.chaifen_sunList[huItem.old_hxh].length; //更新儿子数量
+				console.log("儿子数量",this.chaifen_sunList[huItem.old_hxh].length)
 				//新户list增加拆分对象
-				this.newHuList.splice(i + 1, 0, newHu1);
+				// this.newHuList.splice(i + 1, 0, newHu1);
+				
 			},
 			/**删除
 			 * @param {Object} i
@@ -292,8 +299,6 @@
 			shanchu(i, sunObj) {
 				console.log("shanchu")
 				this.newHuList.splice(i, 1);
-				// sunObj._copy_obj._sun = sunObj._copy_obj._sun - 1;
-				// this.chaifen_sunList[sunObj.old_hxh].splice(sunObj._pk, 1);
 				for (let index in this.chaifen_sunList[sunObj.old_hxh]) {
 					console.log("删除判断");
 					if (this.chaifen_sunList[sunObj.old_hxh][index]._pk == sunObj._pk) {
@@ -309,7 +314,7 @@
 			},
 			//合并
 			hebing() {
-				let newHu1 = null;
+				let newHu1 = null; //定义一个合并操作对象
 				for (let old of this.oldHuList) {
 					if (old._check && old._is_hebing != true) {
 						// old._is_hebing = true; //标记为合并
@@ -332,7 +337,7 @@
 				for (let old of newHu1._oldArray) {
 					old._is_hebing = true; //标记为合并
 				}
-				newHu1.biaoti = "原户序号" + (newHu1._oldArray.map(item => item.hxh)) + "-合并";
+				newHu1.biaoti = "原户序号(" + (newHu1._oldArray.map(item => item.hxh)) + ")-合并";
 				this.newHuList.push(newHu1);
 			},
 			//还原
@@ -395,8 +400,14 @@
 							}
 						}
 						//组装一对多变更数据
+						let temp = {
+							oldh: [],
+							h: []
+						};
+						temp.oldh = hu._oldArray;
+						temp.h.push(hu);
+						hs.push(temp);
 					}
-
 				}
 				if (this.operedHxhList.length !== this.oldHuList.length) {
 					this.$message.error("还有户没有完成期转现！");
