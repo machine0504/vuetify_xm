@@ -146,7 +146,7 @@
         <h3>第八条 逾期付款责任</h3>
         <!--    t8p1    -->
         <p>除不可抗力外，买受人未按照约定时间付款的，双方同意按照下列第
-            <ht-input v-model="htnr.t8p1_1" ssm number/>
+            <ht-select v-model="htnr.t8p1_1" ssm :items="['1','2']"/>
             种方式处理：
         </p>
         <!--    t8p2    -->

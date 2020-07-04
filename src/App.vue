@@ -9,7 +9,7 @@
 			<v-spacer></v-spacer>
 			<v-toolbar-items v-if="+appBar.logoType==1">
 				<v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-				<v-btn icon color="pink" v-else to="/user"><v-icon>mdi-account</v-icon></v-btn>
+				<v-btn icon color="pink" v-if='isLogin' to="/user"><v-icon>mdi-account</v-icon></v-btn>
 			</v-toolbar-items>
 			<v-toolbar-items style="display: flex;justify-content: center;align-items: center;" v-if="+appBar.logoType>1">
 				<v-img width=47 height=25 src="@/assets/applogo3.jpg"></v-img>
@@ -31,7 +31,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
-			
+
 		};
 	},
 	computed:{
@@ -42,7 +42,7 @@ export default {
 			return this.$store.state.login.isLogin.login;
 		}
 	},
-	created() {
+	async created() {
 		if (localStorage['isLogin'] !== undefined) {
 			let isLogin = Boolean(localStorage['isLogin']);
 			this.$store.commit('isLogin', isLogin);
@@ -59,6 +59,10 @@ export default {
 				}
 
 			}
+		},
+		//切换角色
+		selectData(e){
+			console.log(e)
 		}
 	}
 };
