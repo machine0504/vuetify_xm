@@ -12,7 +12,7 @@ const baseUrl = 'http://yth.tlsbdc.cn/ii-ui';
 
 export const baseconf = {
 	sysid: "yth",
-	login:'wanshitong' //amazon亚马逊 自己系统的登录（face++) //wanshitong 皖事通单点登录
+	login:'amazon' //amazon亚马逊 自己系统的登录（face++) //wanshitong 皖事通单点登录
 };
 
 export default {
