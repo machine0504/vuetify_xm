@@ -40,7 +40,7 @@
 										<bit-input disabled auto-grow label="坐落" :value="modulesData.yd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="规划用途" :value="modulesData.yd_f.zhlist[0].hlist[0].zl"></bit-input>
+										<bit-input disabled auto-grow label="规划用途" :value="modulesData.yd_f.zhlist[0].hlist[0].ghyt"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="建筑结构" :value="modulesData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
@@ -68,7 +68,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" :value="yd.grqch"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="yd.zjlb" :value="yd.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="yd.lxdh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="所占份额" :value="yd.qlfe"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
@@ -319,7 +319,7 @@
 					<div class="bit-title">
 						<bit-title title="合同">
 							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goNextFn">
+								<v-btn depressed text color="primary" @click="goContractFn">
 									<span style="line-height: 20px;">修改合同></span>
 								</v-btn>
 							</template>
@@ -351,14 +351,14 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.yd_gr.length==1">
+							<v-col cols="12" sm="8" md="4" lg="2">
 								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码给购房人</v-btn>
 							</v-col>
-							<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.yd_gr.length>1">
+							<!-- <v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.yd_gr.length>1">
 								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,提交给共有人确认</v-btn>
-							</v-col>
+								<v-btn class="mt-3" x-large block color="primary" @click="sureFn">已确认,提交给共有人确认</v-btn>
+							</v-col> -->
 						</v-row>
 					</div>
 				</div>
@@ -421,9 +421,10 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				await this.getHouseDetail();
-			}).catch(err => {
+			}).catch(async err => {
 					this.isLoad = false;
 					this.isErr = true;
+					await this.$loading.hide();
 				});
 		},
 		//根据hdjdydm获取房屋信息
@@ -434,9 +435,10 @@ export default {
 					this.isErr = false;
 					console.log('数据:',this.modulesData)
 					await this.$loading.hide();
-				}).catch(err => {
+				}).catch(async err => {
 					this.isLoad = false;
 					this.isErr = true;
+					await this.$loading.hide();
 				});
 		},
 		//保存业务
@@ -481,12 +483,32 @@ export default {
 		async confirmFn(callback) {
 			if(callback== void 0){callback = ()=>{}}
 			await this.$loading.show();
-			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
-				callback()
-			}).catch(async err=>{});
+			callback();
+			// await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
+			// 	callback()
+			// }).catch(async err=>{});
 		},
 		//提交给共有人同意
-		
+		async sureFn(){
+			await document.activeElement.blur();
+			if(this.$refs.form.validate()){
+				await this.$loading.show();
+				//保存
+				await this.saveFn(async ()=>{
+					await this.$loading.hide();
+					await this.$message.success('提交成功!');
+					await this.$bit.router.back();
+					//确认同意
+					await this.confirmFn(async ()=>{
+						await this.$loading.hide();
+						await this.$message.success('提交成功!');
+						await this.$bit.router.back();
+					})
+				})
+			}else{
+				await this.$bit.scrollToErr();
+			}
+		},
 		//分享二维码给购房人
 		async shareFn(){
 			await document.activeElement.blur();
