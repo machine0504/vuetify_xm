@@ -270,13 +270,13 @@ export default [
 				path: 'ziyuan/h/list',
 				name: 'ctt-ziyuan-h-list',
 				component: () => import('../pages/ctt/ziyuan/h/list'),
-				meta:{ title: '户变更列表',cttBar: true}
+				meta:{ title: '户列表',cttBar: true}
 			},
 			{
 				path: 'ziyuan/h/detail',
 				name: 'ctt-ziyuan-h-detail',
 				component: () => import('../pages/ctt/ziyuan/h/detail'),
-				meta:{ title: '户变更详情',cttBar: true}
+				meta:{ title: '户详情',cttBar: true}
 			},
 			{
 				path: 'ziyuan/dw',

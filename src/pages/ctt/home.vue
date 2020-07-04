@@ -155,7 +155,7 @@
 					{
 						name: '户变更',
 						show: true,
-						path: "/ctt/ziyuan/h/list?ywxh=3720"
+						path: "/ctt/ziyuan/h/list?ywxh=6718"
 					},
 					{
 						name: '单位新建',

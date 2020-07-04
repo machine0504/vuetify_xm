@@ -45,7 +45,7 @@ service.interceptors.response.use(async response => {
 	}else if(res.type==='nologin'||res.type==='expire'){
 		//console.log(2)
 		await Vue.prototype.$loading.hide();
-		await Vue.prototype.$message.error('未登录或登录已过期!');
+		await Vue.prototype.$message.error('未登录或登录已过期!code_001');
 		return Promise.reject(res.msg)
 	}else{
 		await Vue.prototype.$loading.hide();
@@ -64,7 +64,7 @@ service.interceptors.response.use(async response => {
 },async error => {
 	await Vue.prototype.$loading.hide();
 	if(error.response&&+error.response.status==401){
-		await Vue.prototype.$message.error('未登录或登录已过期!');
+		await Vue.prototype.$message.error('未登录或登录已过期!code_002');
 		let timer = setTimeout(()=>{
 			clearTimeout(timer)
 			session.clear();
