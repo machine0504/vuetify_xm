@@ -89,6 +89,7 @@ router.beforeEach((to, from, next) => {
 			}else{
 				next('/login');
 			}
+			store.commit('barShow', true);
 		}
 	}else{
 		alert('配置文件出错!');
