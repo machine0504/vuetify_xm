@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<v-row class="mb-12">
-			<v-col cols="12 pb-0" class="d-flex">
+			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="zdxh" label="输入宗地序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
@@ -100,7 +100,7 @@
 			//业务序号 ywxh
 			ywxh:null,
 			//操作按钮显示
-			czBtn:true
+			czBtn:true,
 
 		}),
 		created() {
@@ -242,23 +242,43 @@
 				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
 				
 				if(_item){
-					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh + "&ywbh=" + _item.ywbh)
+					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+						ywbh:_item.ywbh,
+						ywxh:this.ywxh
+					},true)
 				}else{
-					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh)
+					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+						type:'zdxj',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh
+					},true)
 				}
 			},
 			zyDetail(_item){
-				this.$message.success('开发中')
+				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+					type:'zyxx',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+					zdxh:_item.zdxh
+				},true)
 			},
 			//注销
 			goCancel(_item){
-				this.$message.success('开发中')
+				// this.$message.success('开发中')
 				console.log('打印待注销数据:',_item)
+				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+					type:'zyzx',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+					zdxh:_item.zdxh
+				},true)
 			},
 			//变更
 			goChange(_item){
-				this.$message.success('开发中')
+				// this.$message.success('开发中')
 				console.log('打印待变更数据:',_item)
+				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+					type:'zybg',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+					zdxh:_item.zdxh
+				},true)
 			},
 			//拆分
 			goSplit(_item){

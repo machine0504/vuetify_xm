@@ -14,7 +14,11 @@ export const zy_querybycjr = (zy, pageno, pagesize, data) => http.post('/busines
 		}
 	});
 //资源条件查询
-export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', data);
+export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
+	query: { ...data,
+		issfyx: "1"
+	}
+});
 //资源新建
 export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
@@ -29,7 +33,7 @@ export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', dat
 // 	}
 // });
 //资源业务列表查询-按业务序号
-export const zyyw_querylist = (ywxh, pageNo , pageSize, data = {}) => http.post('v1/business/getAllyw/page', {
+export const zyyw_querylist = (ywxh, pageNo , pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
 	currPageNo: pageNo ? pageNo : '1',
 	pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
 	query: {
