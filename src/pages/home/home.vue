@@ -156,12 +156,6 @@ export default {
     };
   },
   async created() {
-    await this.$http.get("/qx/menus/all").then(res=>{
-      for(let i in res){
-        this.typeArray.push({name:res[i].hdmc,fn:()=>{this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`)},show:true})
-      }
-      this.inite()
-    })
 	  //判断屏幕大小 向下兼容5s等小屏设备
 	  if (document.body.clientWidth <= 320) {
 	    this.cols = 4;
@@ -226,7 +220,17 @@ export default {
 		}
 	}else{
 		this.$message.error('配置文件出错!');
-	}
+  }
+  //角色菜单
+      await this.$http.get("/qx/menus/auth").then(res=>{
+      for(let i in res){
+        this.typeArray.push({name:res[i].hdmc,fn:()=>{this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`)},show:true})
+      }
+      this.inite()
+    })
+    // await this.$http.get('/qx/menus/auth').then(res=>{
+    //   console.log(789,res)
+    // })
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖
@@ -246,39 +250,8 @@ export default {
   methods: {
 	 async useInitFn(){
 		  await this.$api.getGrInfo().then(async res=>{
-		  	//添加用户角色
-		  	// let userRoles = {
-		  	//   lb: res.userinfo.grlb,
-		  	//   show: true
-		  	// };
-		  	// this.rolesArray.push(userRoles);
 		  	//存到vuex
 		  	this.$store.commit("userInfo/set", res);
-		  	// if (res.dwinfo !== undefined) {
-		  	//   //添加单位角色
-		  	//   let unitRoles = {
-		  	//     lb: res.dwinfo.dwlb,
-		  	//     show: true
-		  	//   };
-		  	//   this.rolesArray.push(unitRoles);
-		  	//   //角色 开发企业
-		  	//   if (res.dwinfo.dwlb === "开发企业") {
-		  	//     this.typeArray = this.typeArray.concat(companyRoles());
-		  	//     this.inite();
-		  	//   } else if (res.dwinfo.dwlb === "银行") {
-		  	//     this.typeArray = this.typeArray.concat(moneyRoles());
-		  	//     this.inite();
-		  	//   } else if (res.dwinfo.dwlb === "住建/房管") {
-		  	//     this.typeArray = this.typeArray.concat(houseBuildRoles());
-		  	//     this.inite();
-		  	//   } else if (res.dwinfo.dwlb === "资规局") {
-		  	//     this.typeArray = this.typeArray.concat(resouceRoles());
-		  	//     this.inite();
-		  	//   }
-		  	// } else {
-		  	//   this.inite();
-		  	// }
-        // this.inite()
 		  	await this.$loading.hide();
 		  }).catch(async err=>{
 		  	await this.$loading.hide();
@@ -312,7 +285,6 @@ export default {
       }
     },
     inite() {
-      console.log('ss',this.typeArray)
       this.expanArray=[]
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
