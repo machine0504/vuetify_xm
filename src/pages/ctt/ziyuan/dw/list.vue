@@ -2,8 +2,8 @@
 	<v-container fluid>
 		<v-row class="mb-12" v-if="activeBtn == 0">
 			<v-col cols="12 pb-0" class="d-flex">
-				<bit-input v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
-				</bit-input>
+				<v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
+				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
@@ -64,7 +64,7 @@
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
-		<v-btn color="blue darken-3" fab fixed dark right bottom :to="'/ctt/sqdw/xj?ywxh=' + ywxh">
+		<v-btn color="blue darken-3" fab fixed dark right bottom @click="goAdd()">
 			新建
 		</v-btn>
 	</v-container>
@@ -96,7 +96,7 @@
 			//每页展现的具体数据
 			tableItems: [],
 
-			showSelect: false,
+			showSelect: true,
 			selectedItems: [],
 			headers: [{
 					text: '单位序号',
@@ -205,7 +205,7 @@
 				}
 			},
 			
-			//筛选户信息（搜索框）
+			//筛选信息（搜索框）
 			resetTable() {
 				this.pageNo = 1;
 			    this.itemsPerPage = 10;
@@ -254,18 +254,51 @@
 				this.queryYwByPage()
 			},
 			
-			//详细
+			//详情
 			goDwDetail: function(obj) {
-				/* this.$store.commit('CTTYw/zy/clearTarget')
-				this.$store.commit('CTTYw/zy/setTarget',obj)
-				this.$router.push('/ctt/dw/detail') */
+				this.$bit.router.push("/ctt/dw/detail", {
+					dwxh: obj.dwxh,
+					xxlx: 1,
+					ywxh: this.ywxh
+				}, true);
+			},
+			
+			//新建
+			goAdd: function(obj) {
+				this.$bit.router.push("/ctt/dw/detail", {
+					xxlx: 2,
+					ywxh: this.ywxh
+				}, true);
 			},
 			
 			// 业务详情
 			detail(item) {
 				yw_goDetail(this, this.ywxh, item);
 			},
+			/**
+			 * 合并
+			 */
+			goMerge(obj) {
+				console.log("goMerge", this.selected);
+				if (!this.selected.length || this.selected.length < 2) {
+					this.$message.error('待合并单位不能少于2个,请确认!')
+					return false
+				} else if (this.selected.length >= 5) {
+					this.$message.error("目前待合并单位最多为5个,请确认!");
+					return false
+				} else {
+					for (let i = 0; i < this.selected.length - 1; i++) {
+						if (this.selected[i].fjdwxh != this.selected[i + 1].fjdwxh) {
+							this.$message.error('待合并单位必须处于同一单位下,请确认!')
+							return false
+						}
+					}
+					this.$store.commit('CTTYw/base/clearArray')
+					this.$store.commit('CTTYw/base/setArray', this.selected)
+					this.$router.push('/ctt/sqdw/merge' + "?ywxh=" + this.ywxh)
+				}
 			
+			},
 			//提交
 			tijiao(item) {
 				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
