@@ -132,6 +132,8 @@
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
 										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
 									</v-col>
+									<v-col class="py-0 d-flex justify-space-around" cols="12">
+									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-form>
@@ -192,6 +194,18 @@ djzqxhItems:[
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
+		//初始化地籍子区数据
+		// this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
+		// .then(res => {
+		// 	console.log('初始化',res)
+		// 	if(res && res.rows && res.rows.length>0){
+		// 		let itemList = res.rows
+		// 		for (let i in itemList){
+		// 			itemList[i].djzqxh+=''
+		// 		}
+		// 		this.djzqxhItems = itemList
+		// 	}
+		// })
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zdxh || this.paramObj.ywbh){
 			this.getZdAndYw()
