@@ -199,7 +199,7 @@
 					let postData = {
 						zt: this.activeBtn
 					}
-					zyyw_querylist(this.ywxh, this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylist(this.ywxh,'h', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
