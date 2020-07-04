@@ -241,20 +241,117 @@
 										 dark @click.stop="bianGeng(i,huItem)">变更</v-btn>
 									</v-expansion-panel-header>
 								</v-col>
-
 							</v-row>
 							<v-expansion-panel-content>
-								<v-card class="light-blue lighten-5">
+								<v-card class="pa-4">
 									<v-row>
 										<!-- 户信息 -->
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="幢坐落" v-model="huItem.zxh" disabled></bit-input>
+										</v-col> -->
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="建筑物状态" v-model="huItem.jzhwzht" item-text="text" item-value="value" :items="qxfItems"
+											 disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
-											<bit-input label="建筑面积" v-model="huItem.jzmj" maxlength="15" :counter="15" clearable></bit-input>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="户编码" v-model="huItem.fbm" auto-grow disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="户号" v-model="huItem.hh" :rules="validateRules.intRules" maxlength="6" :counter="6"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="起始层" v-model="huItem.qsc" :rules="validateRules.floorRules" maxlength="3" :counter="3"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="终止层" v-model="huItem.zhzhc" :rules="validateRules.floorRules" maxlength="3" :counter="3"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="名义层" v-model="huItem.mylc" :rules="validateRules.floorRules" maxlength="3" :counter="3"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="单元" v-model="huItem.dy" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="室号/部位" v-model="huItem.fh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="建筑结构" v-model="huItem.jzjg" :items="$selectList.jzjg" item-text="dickey" item-value="dickey"
+											 :rules="validateRules.NOEmpty" disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="规划用途" v-model="huItem.ghyt" :items="$selectList.ghyt" item-text="dickey" item-value="dickey"
+											 :rules="validateRules.NOEmpty" disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="房屋类型" v-model="huItem.fwlx" :items="$selectList.fwlx" item-text="dickey" item-value="dickey"
+											 :rules="validateRules.NOEmpty" disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="户型" v-model="huItem.hx" :items="$selectList.hx" item-text="dickey" item-value="dickey"
+											 :rules="validateRules.NOEmpty" disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="户型结构" v-model="huItem.hxjg" :items="$selectList.hxjg" item-text="dickey" item-value="dickey"
+											 :rules="validateRules.NOEmpty" disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-select label="面积单位" v-model="huItem.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey"
+											 :rules="validateRules.NOEmpty" disabled></bit-select>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="建筑面积" v-model="huItem.jzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="套内建筑面积" v-model="huItem.tnjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="分摊建筑面积" v-model="huItem.ftjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="地下部分建筑面积" v-model="huItem.dxbfjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="其他建筑面积" v-model="huItem.qtjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="分摊系数" v-model="huItem.ftxs" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="共有土地面积" v-model="huItem.gytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="分摊土地面积" v-model="huItem.fttdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="独用土地面积" v-model="huItem.dytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+											 disabled></bit-input>
+										</v-col>
+										<v-col class="py-0" cols="12" sm="6" lg="4">
+											<bit-input label="说明" v-model="huItem.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="500" :counter="500"
+											 disabled></bit-input>
 										</v-col>
 									</v-row>
 								</v-card>
@@ -292,17 +389,115 @@
 
 								</v-expansion-panel-header>
 								<v-expansion-panel-content>
-									<v-card class="light-blue lighten-5">
+									<v-card class="pa-4">
 										<v-row>
 											<!-- 户信息 -->
-											<v-col class="py-0" cols="12" sm="6">
+											<v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 											</v-col>
-											<v-col class="py-0" cols="12" sm="6">
+											<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="幢坐落" v-model="huItem.zxh" disabled></bit-input>
+											</v-col> -->
+											<v-col  class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="建筑物状态" v-model="huItem.jzhwzht" item-text="text" item-value="value" :items="qxfItems"
+												 disabled></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 											</v-col>
-											<v-col class="py-0" cols="12" sm="6">
-												<bit-input label="建筑面积" v-model="huItem.jzmj" maxlength="15" :counter="15" clearable></bit-input>
+											<v-col  class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="户编码" v-model="huItem.fbm" auto-grow disabled></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="户号" v-model="huItem.hh" :rules="validateRules.intRules" maxlength="6" :counter="6"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="起始层" v-model="huItem.qsc" :rules="validateRules.floorRules" maxlength="3" :counter="3"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="终止层" v-model="huItem.zhzhc" :rules="validateRules.floorRules" maxlength="3" :counter="3"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="名义层" v-model="huItem.mylc" :rules="validateRules.floorRules" maxlength="3" :counter="3"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="单元" v-model="huItem.dy" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="室号/部位" v-model="huItem.fh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="建筑结构" v-model="huItem.jzjg" :items="$selectList.jzjg" item-text="dickey" item-value="dickey"
+												 :rules="validateRules.NOEmpty" ></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="规划用途" v-model="huItem.ghyt" :items="$selectList.ghyt" item-text="dickey" item-value="dickey"
+												 :rules="validateRules.NOEmpty" ></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="房屋类型" v-model="huItem.fwlx" :items="$selectList.fwlx" item-text="dickey" item-value="dickey"
+												 :rules="validateRules.NOEmpty" ></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="户型" v-model="huItem.hx" :items="$selectList.hx" item-text="dickey" item-value="dickey"
+												 :rules="validateRules.NOEmpty" ></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="户型结构" v-model="huItem.hxjg" :items="$selectList.hxjg" item-text="dickey" item-value="dickey"
+												 :rules="validateRules.NOEmpty" ></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-select label="面积单位" v-model="huItem.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey"
+												 :rules="validateRules.NOEmpty" disabled></bit-select>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="建筑面积" v-model="huItem.jzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="套内建筑面积" v-model="huItem.tnjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="分摊建筑面积" v-model="huItem.ftjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="地下部分建筑面积" v-model="huItem.dxbfjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="其他建筑面积" v-model="huItem.qtjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="分摊系数" v-model="huItem.ftxs" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="共有土地面积" v-model="huItem.gytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="分摊土地面积" v-model="huItem.fttdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="独用土地面积" v-model="huItem.dytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+												 ></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6" lg="4">
+												<bit-input label="说明" v-model="huItem.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="500" :counter="500"
+												 ></bit-input>
 											</v-col>
 										</v-row>
 									</v-card>
@@ -345,7 +540,8 @@
 		floatRules,
 		float3Rules,
 		float6Rules,
-		intRules
+		intRules,
+		mjRules
 	} from '../../../common/validate-rules'
 	import {
 		getZh1ByTj,
@@ -369,7 +565,8 @@
 				floatRules,
 				float3Rules,
 				float6Rules,
-				intRules
+				intRules,
+				mjRules
 			},
 			zhxx: null, //期幢
 			zhxx_xf: null, //现幢
@@ -445,7 +642,7 @@
 				//新房某些信息置空
 				newHu1.hxh = null;
 				newHu1.ywbh = null;
-				newHu1.hdjdydm = null;
+				newHu1.jzhwzht = 3;
 				newHu1._oldObj = huItem;
 				newHu1._sun = 1; //注意
 				newHu1._sunList = [];
@@ -503,7 +700,9 @@
 							//新房某些信息置空
 							newHu1.hxh = null;
 							newHu1.ywbh = null;
+							newHu1.jzhwzht = 3;
 							newHu1.hdjdydm = null;
+							newHu1.fbm = null;
 							newHu1._oldArray = [];
 						}
 						newHu1._oldArray.push(old);
@@ -572,13 +771,12 @@
 					this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
 					return false
 				}
-
+				//未操作期户列表
 				if (this.newHuList.length == 0) {
 					this.$message.error("请操作期户列表，完成期转现！");
 					this.activeBtn = 2;
 					return false;
 				}
-
 				//准备户操作数据
 				let hs = [];
 				//校验-户是否变更完毕
@@ -630,6 +828,13 @@
 					this.$message.error("还有户没有完成期转现！");
 					return false;
 				}
+				//完全转换后，判断现户数据，基本校验是否通过
+				this.$refs.form2.validate();
+				if (!this.valid_hu) {
+					this.$message.error("现户列表必填信息不能为空！");
+					return false;
+				}
+				
 				console.log("初步校验通过", this.newHuList);
 				console.log("临时数据_sunList", this.chaifen_sunList)
 				console.log("新=幢数据", this.zhxx_xf);
