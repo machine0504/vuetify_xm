@@ -25,13 +25,13 @@
 						</template>
 						<!-- 单位历史 -->
 						<template v-if="listType=='DW'">
-							<v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<!-- <v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn> -->
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
 						<!-- 个人历史 -->
 						<template v-if="listType=='GR'">
-							<v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<!-- <v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn> -->
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>

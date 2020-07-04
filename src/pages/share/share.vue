@@ -1,7 +1,10 @@
 <template>
   <v-container class="pa-3" v-if="!isLoad">
-   <v-card class="mx-auto" max-width="500" elevation="12">
-     <v-row justify="center" style="padding-top:30px">
+   <v-card class="mx-auto" max-width="450" elevation="12">
+	 <v-row justify="center" style="padding-top:30px">
+		 <span></span>
+	 </v-row>
+     <v-row justify="center" style="padding-top:15px">
        <v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img>
      </v-row>
      <v-row justify="center">
