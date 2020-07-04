@@ -105,7 +105,7 @@
 </template>
 <script>
 import YeWu from "./yewu";
-import baseconf from '@/common/baseurl.js';
+import baseconf from "@/common/baseurl.js";
 import {
   companyRoles,
   houseBuildRoles,
@@ -113,15 +113,22 @@ import {
   resouceRoles,
   natureRoles
 } from "./roles";
-import {userRoles,landlordRoles,surveyRoles,lawRoles,titleRoles,homeRoles} from './roles1'
+import {
+  userRoles,
+  landlordRoles,
+  surveyRoles,
+  lawRoles,
+  titleRoles,
+  homeRoles
+} from "./roles1";
 export default {
   components: {
     YeWu
   },
   data() {
     return {
-      listshow:true,
-      tooltip:false,
+      listshow: true,
+      tooltip: false,
       //用户ID
       dlzh: "",
       cols: 3,
@@ -134,7 +141,7 @@ export default {
       //普通用户角色
       // typeArray: userRoles().concat(landlordRoles()).concat(surveyRoles()).concat(lawRoles()).concat(titleRoles()).concat(homeRoles()).concat(companyRoles())
       // .concat(houseBuildRoles()).concat(moneyRoles()).concat(resouceRoles()).concat(natureRoles()),
-      typeArray:[],
+      typeArray: [],
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),
@@ -145,7 +152,7 @@ export default {
         require("../../assets/buy1.svg"),
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg"),
-        require("../../assets/sell1.svg"),
+        require("../../assets/sell1.svg")
       ],
       initeTypeArray: [],
       dialog: false,
@@ -156,71 +163,75 @@ export default {
     };
   },
   async created() {
-	  //判断屏幕大小 向下兼容5s等小屏设备
-	  if (document.body.clientWidth <= 320) {
-	    this.cols = 4;
-	  } else {
-	    this.cols = 3;
-	  }
-	if(baseconf.baseconf.login=='wanshitong'){
-		// alert(window.location.href)
-		// alert(JSON.stringify(this.$route.query))
-		//皖事通 单点登录
-		if(this.$route.query&&this.$route.query.token){
-			//每次进入都要重新登录 切勿频繁进入
-			await this.$loading.show();
-			//清除 缓存
-			this.$bit.storage.clear();
-			this.$bit.session.clear();
-			this.$store.commit('isLogin', false);
-			await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res=>{
-				this.$bit.storage.setItem('isLogin',true);
-				this.$bit.storage.setItem('isToken',res.token);
-				this.$bit.storage.setItem('wstToken',this.$route.query.token);
-				this.$store.commit('isLogin', true);
-				await this.useInitFn();
-			}).catch(async err=>{
-				await this.$loading.hide();
-				this.$confirm('获取个人信息失败!',[
-					{
-						text:'知道了',
-						onPress:()=>{
-							
-						}
-					}
-				])
-			})
-		}else {
-			//本地存在wstToken时 表示已登录
-			if(this.$bit.storage.getItem('wstToken')&&this.$bit.storage.getItem('isToken')){
-				this.$store.commit('isLogin', true);
-				await this.useInitFn();
-			}else{
-				this.$bit.storage.clear();
-				this.$bit.session.clear();
-				this.$confirm('未获取到token!',[
-					{
-						text:'知道了',
-						onPress:()=>{
-							
-						}
-					}
-				])
-			}
-		}
-	}else if(baseconf.baseconf.login=='amazon'){
-		if(this.$bit.storage.getItem('isToken')){
-			this.$store.commit('isLogin', true);
-			await this.useInitFn();
-		}else{
-      this.listshow=false
-			this.$bit.storage.clear();
-			this.$bit.session.clear();
-			this.$bit.router.push('/login')
-		}
-	}else{
-		this.$message.error('配置文件出错!');
-  }
+    //判断屏幕大小 向下兼容5s等小屏设备
+    if (document.body.clientWidth <= 320) {
+      this.cols = 4;
+    } else {
+      this.cols = 3;
+    }
+    if (baseconf.baseconf.login == "wanshitong") {
+      // alert(window.location.href)
+      // alert(JSON.stringify(this.$route.query))
+      //皖事通 单点登录
+      if (this.$route.query && this.$route.query.token) {
+        //每次进入都要重新登录 切勿频繁进入
+        await this.$loading.show();
+        //清除 缓存
+        this.$bit.storage.clear();
+        this.$bit.session.clear();
+        this.$store.commit("isLogin", false);
+        await this.$http
+          .get(`/signIn/tls/signIn/${this.$route.query.token}`)
+          .then(async res => {
+            this.$bit.storage.setItem("isLogin", true);
+            this.$bit.storage.setItem("isToken", res.token);
+            this.$bit.storage.setItem("wstToken", this.$route.query.token);
+            this.$store.commit("isLogin", true);
+            await this.useInitFn();
+          })
+          .catch(async err => {
+            await this.$loading.hide();
+            this.$confirm("获取个人信息失败!", [
+              {
+                text: "知道了",
+                onPress: () => {}
+              }
+            ]);
+          });
+      } else {
+        //本地存在wstToken时 表示已登录
+        if (
+          this.$bit.storage.getItem("wstToken") &&
+          this.$bit.storage.getItem("isToken")
+        ) {
+          this.$store.commit("isLogin", true);
+          await this.useInitFn();
+        } else {
+          this.$bit.storage.clear();
+          this.$bit.session.clear();
+          this.$confirm("未获取到token!", [
+            {
+              text: "知道了",
+              onPress: () => {}
+            }
+          ]);
+        }
+      }
+    } else if (baseconf.baseconf.login == "amazon") {
+      if (this.$bit.storage.getItem("isToken")) {
+        this.$store.commit("isLogin", true);
+        await this.useInitFn();
+      } else {
+        this.listshow = false;
+        this.$bit.storage.clear();
+        this.$bit.session.clear();
+        this.$bit.router.push("/login");
+      }
+    } else {
+      this.$message.error("配置文件出错!");
+    }
+    //角色菜单
+    await this.rolesData();
   },
   async mounted() {
     //弹出绑定单位 勾选菜单或推荐买卖
@@ -238,27 +249,39 @@ export default {
     }
   },
   methods: {
-	 async useInitFn(){
-		  await this.$api.getGrInfo().then(async res=>{
-		  	//存到vuex
-		  	this.$store.commit("userInfo/set", res);
-			//角色菜单
-			    await this.$http.get("/qx/menus/auth").then(res=>{
-			    for(let i in res){
-			      this.typeArray.push({name:res[i].hdmc,fn:()=>{this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`)},show:true})
-			    }
-			    this.inite()
-			  })
-		  	await this.$loading.hide();
-		  }).catch(async err=>{
-		  	await this.$loading.hide();
-		  })
-	  },
+    //角色菜单
+    async rolesData() {
+      await this.$http.get("/qx/menus/auth").then(res => {
+        console.log(res);
+        for (let i in res) {
+          this.typeArray.push({
+            name: res[i].hdmc,
+            fn: () => {
+              this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
+            },
+            show: true
+          });
+        }
+        this.inite();
+      });
+    },
+    async useInitFn() {
+      await this.$api
+        .getGrInfo()
+        .then(async res => {
+          //存到vuex
+          this.$store.commit("userInfo/set", res);
+          await this.$loading.hide();
+        })
+        .catch(async err => {
+          await this.$loading.hide();
+        });
+    },
     selectData(show, index) {
       if (!show) {
         switch (index) {
           case 0:
-            this.filterData = this.typeArray.slice(0,userRoles().length);
+            this.filterData = this.typeArray.slice(0, userRoles().length);
             this.typeArray = this.typeArray.slice(userRoles().length);
             this.inite();
             break;
@@ -282,13 +305,13 @@ export default {
       }
     },
     inite() {
-      this.expanArray=[]
+      this.expanArray = [];
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
           if (i > 15) {
             this.expanArray.push(this.typeArray[i]);
           }
-        } else if (document.body.clientWidth>320) {
+        } else if (document.body.clientWidth > 320) {
           if (i > 9) {
             this.expanArray.push(this.typeArray[i]);
           }
@@ -326,8 +349,8 @@ export default {
     openDialog() {
       this.dialog = true;
     },
-    mylist(){
-      this.$router.push('list')
+    mylist() {
+      this.$router.push("list");
     }
   }
 };
@@ -339,14 +362,14 @@ export default {
   background-size: 100% 100%; /*   背景略平铺1_2 */
   -moz-background-size: 100% 100%; /*   背景略平铺1_3 */
 }
-.icon-text {
-  overflow: hidden; /*自动隐藏文字*/
-  text-overflow: ellipsis; /*文字隐藏后添加省略号*/
-  white-space: nowrap; /*强制不换行*/
-  width: 100%;
-  display: inline-block;
-  font-size: 14px;
-}
+// .icon-text {
+//   overflow: hidden; /*自动隐藏文字*/
+//   text-overflow: ellipsis; /*文字隐藏后添加省略号*/
+//   white-space: nowrap; /*强制不换行*/
+//   width: 100%;
+//   display: inline-block;
+//   font-size: 14px;
+// }
 .expan {
   .v-expansion-panel-content__wrap {
     padding-right: 12px;
