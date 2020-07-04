@@ -5,7 +5,7 @@
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>权限管控</v-toolbar-title>
       </v-toolbar>
-      <v-treeview selectable selected-color="red" :items="items" @input="selectData"></v-treeview>
+      <v-treeview selectable selected-color="red" :items="items" @input="selectData" hoverable rounded></v-treeview>
     </v-card>
   </v-container>
 </template>
@@ -17,7 +17,6 @@ export default {
   }),
   async created() {
     await this.$http.get("/qx/menus/all").then(res => {
-      console.log(res);
       this.items = res;
       this.items.forEach(value => {
         value.id = value.ywdyxh;

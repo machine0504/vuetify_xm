@@ -295,7 +295,6 @@
 <script>
     import HtInput from '../components/HtInput'
     import HtCheckbox from '../components/HtCheckbox'
-    import HtTextArea from '../components/HtTextArea'
     import HtDatePicker from '../components/HtDatePicker'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
     import HtSelect from '@/pages/ctt/ht/components/HtSelect'

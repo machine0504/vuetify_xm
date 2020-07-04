@@ -89,7 +89,7 @@ export default {
 		let getDw = this.$bit.storage.getItem('_dwinfo');
 		this.dwInfo = (getDw&&getDw!='{}')?JSON.parse(getDw):null;
 		
-		if(this.dwInfo&&(this.ywxh == 12223||this.ywxh == 13122||this.ywxh==13843)){
+		if(this.ywxh){
 			this.listType = 'KFQY'
 		}else if(this.$route.query&&this.$route.query.code&&this.$route.query.code=='gRLbList'){
 			this.listType = 'GR'

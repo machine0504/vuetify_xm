@@ -119,20 +119,20 @@
         </p>
         <!--   t4p2      -->
         <p>抵押人：
-            <ht-input v-model="htnr.t4p2_1"/>
+            <ht-auto-complete v-model="htnr.t4p2_1" :items.sync="history.t4p2_1"/>
             ，
             抵押权人：
-            <ht-input v-model="htnr.t4p2_2"/>
+            <ht-auto-complete v-model="htnr.t4p2_2" :items.sync="history.t4p2_2"/>
         </p>
         <!--   t4p3      -->
         <p>抵押登记机构：
-            <ht-input v-model="htnr.t4p3_1"/>
+            <ht-auto-complete v-model="htnr.t4p3_1" :items.sync="history.t4p3_1"/>
             ， 抵押登记日期：
             <ht-date-picker v-model="htnr.t4p3_2"/>
         </p>
         <!--   t4p4      -->
         <p>债务履行期限：
-            <ht-input v-model="htnr.t4p4_1"/>
+            <ht-auto-complete v-model="htnr.t4p4_1" :items.sync="history.t4p4_1"/>
         </p>
 
         <!--   t4p5      -->
@@ -161,7 +161,7 @@
         </p>
         <!--   t5p4      -->
         <p>
-            <ht-text-area v-model="htnr.t5p4_1"/>
+            <ht-text-area-auto-complete v-model="htnr.t5p4_1" :items.sync="history.t5p4_1"/>
         </p>
         <!--   t5p5      -->
         <p>出卖人提供的承租人放弃优先购买权的声明见附件四。 </p>
@@ -176,17 +176,17 @@
         <p> 3．该商品房没有司法查封或其他限制转让的情况； </p>
         <!--   t6p4      -->
         <p> 4．
-            <ht-input v-model="htnr.t6p4_1" xxl/>
+            <ht-auto-complete v-model="htnr.t6p4_1" xxl :items.sync="history.t6p4_1"/>
         </p>
         <!--   t6p5      -->
         <p> 5．
-            <ht-input v-model="htnr.t6p5_1" xxl/>
+            <ht-auto-complete v-model="htnr.t6p5_1" xxl :items.sync="history.t6p5_1"/>
         </p>
         <!--   t6p6      -->
         <p> 如该商品房权利状况与上述情况不符，导致不能完成本合同登记备案或房屋所有权转移登记的，买受人有权解除合同。买受人解除合同的，应当书面通知出卖人。
             出卖人应当自解除合同通知送达之日起15日内退还买受人已付全部房款（含已付贷款部分），并自买受人付款之日起，
             按照
-            <ht-input v-model="htnr.t6p6_1" ssm/>
+            <ht-auto-complete v-model="htnr.t6p6_1" ssm :items.sync="history.t6p6_1"/>
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，
             由出卖人支付
             <ht-radio-group :items="['已付房价款一倍','买受人全部损失']" v-model="htnr.t6p6_2"/>
@@ -200,12 +200,15 @@
     import HtInput from '../components/HtInput'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtRadioGroup from '../components/HtRadioGroup'
-    import HtTextArea from '../components/HtTextArea'
     import HtDatePicker from '../components/HtDatePicker'
+    import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
+    import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
 
     export default {
         name: "chapter2",
-        components: {HtInput, HtRadioGroupInput, HtRadioGroup, HtTextArea, HtDatePicker},
+        components: {
+            HtTextAreaAutoComplete,
+            HtAutoComplete, HtInput, HtRadioGroupInput, HtRadioGroup, HtDatePicker},
         props: {
             value: Object,
             ywInfo: Object,

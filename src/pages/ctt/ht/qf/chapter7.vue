@@ -131,7 +131,6 @@
 </template>
 
 <script>
-    import HtInput from '../components/HtInput'
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtCheckbox from '../components/HtCheckbox'
     import HtTextArea from '../components/HtTextArea'
