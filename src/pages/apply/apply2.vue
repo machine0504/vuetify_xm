@@ -207,11 +207,9 @@ export default {
 			this.init();
 		}else{
 			let applyCanNext = await this.$bit.session.getItem('applyCanNext');
-			console.log(applyCanNext)
 			if(applyCanNext&&+applyCanNext==1){
 				this.applyCanNext = applyCanNext;
 				await this.getZjlbFn();
-				console.log(this.ywbh)
 			}
 		}
 		
@@ -253,7 +251,7 @@ export default {
 				//....
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
-			}).catch(err=>{});
+			}).catch(async err=>{});
 		},
 		//下一步 维护合同
 		async goNextFn(){
@@ -298,7 +296,6 @@ export default {
 				console.log('提交的数据:',this.applyData)
 				await this.$api.saveData(this.applyData).then(async res => {
 					this.ywbh = res;
-					//跳往合同维护
 					this.$bit.router.replace('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})
 				}).catch(err=>{});
 			}else{
