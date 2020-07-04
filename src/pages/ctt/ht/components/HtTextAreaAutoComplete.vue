@@ -3,6 +3,7 @@
             v-model="menuState"
             :close-on-click="false"
             offset-y
+            bottom
     >
         <template v-slot:activator="{ on, attrs }">
             <v-textarea
@@ -19,6 +20,7 @@
                     v-bind="attrs"
                     v-on="{...on,keydown:stopDefaultHandler(on.keydown),click:stopDefaultHandler(on.click)}"
                     @blur="textAreaBlur"
+                    @input="menu = true"
             ></v-textarea>
         </template>
         <v-list>

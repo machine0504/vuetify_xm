@@ -39,7 +39,7 @@
         </p>
         <!--   t10p3     -->
         <p>
-            <ht-auto-complete full-width v-model="htnr.t10p3_1" :items.sync="history.t10p3_1"/>
+            <ht-text-area-auto-complete  v-model="htnr.t10p3_1" :items.sync="history.t10p3_1"/>
         </p>
         <!--   t10p4     -->
         <p>
@@ -48,7 +48,7 @@
         </p>
         <!--   t10p5     -->
         <p>
-            <ht-auto-complete full-width v-model="htnr.t10p5_1" :items.sync="history.t10p5_1"/>
+            <ht-text-area-auto-complete  v-model="htnr.t10p5_1" :items.sync="history.t10p5_1"/>
         </p>
         <!--   t10p6     -->
         <p>
@@ -57,7 +57,7 @@
         </p>
         <!--   t10p7     -->
         <p>
-            <ht-auto-complete full-width v-model="htnr.t10p7_1" :items.sync="history.t10p7_1"/>
+            <ht-text-area-auto-complete  v-model="htnr.t10p7_1" :items.sync="history.t10p7_1"/>
         </p>
         <!--   t10p8     -->
         <p>
@@ -66,7 +66,7 @@
         </p>
         <!--   t10p9     -->
         <p>
-            <ht-auto-complete full-width v-model="htnr.t10p9_1" :items.sync="history.t10p9_1"/>
+            <ht-text-area-auto-complete  v-model="htnr.t10p9_1" :items.sync="history.t10p9_1"/>
         </p>
         <!--   t10p10     -->
         <p>
@@ -106,7 +106,7 @@
         </p>
         <!--   t10p17     -->
         <p>（2）
-            <ht-auto-complete full-width v-model="htnr.t10p17_1" :items.sync="history.t10p17_1"/>
+            <ht-text-area-auto-complete  v-model="htnr.t10p17_1" :items.sync="history.t10p17_1"/>
         </p>
         <!--   t10p18     -->
         <p>（二）公共服务及其他配套设施（以建设工程规划许可为准）</p>
@@ -213,7 +213,7 @@
         </p>
         <!--   t11p3     -->
         <p>
-            <ht-auto-complete full-width v-model="htnr.t11p3_1" :items.sync="history.t11p3_1"/>
+            <ht-text-area-auto-complete  v-model="htnr.t11p3_1" :items.sync="history.t11p3_1"/>
         </p>
         <!--   t11p4     -->
         <p>交付该商品房时，出卖人应当出示满足第九条约定的证明文件。出卖人不出示证明文件或者出示的证明文件不齐全，不能满足第九条约定条件的，买受人有权拒绝接收，由此产生的逾期交付责任由出卖人承担，并按照第十二条处理。</p>
@@ -299,10 +299,11 @@
     import HtDatePicker from '../components/HtDatePicker'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
     import HtSelect from '@/pages/ctt/ht/components/HtSelect'
+    import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
 
     export default {
         name: "chapter4",
-        components: {HtSelect, HtDatePicker, HtCheckbox, HtInput,HtAutoComplete},
+        components: {HtTextAreaAutoComplete, HtSelect, HtDatePicker, HtCheckbox, HtInput,HtAutoComplete},
         props: {
             value: Object,
             ywInfo: Object,
