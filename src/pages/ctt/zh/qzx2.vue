@@ -73,6 +73,9 @@
 										<v-col class="py-0" cols="12" sm="6">
 											<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 										</v-col>
+										<v-col class="py-0" cols="12" sm="6">
+											<bit-input label="建筑面积" v-model="huItem.jzmj" maxlength="15" :counter="15" clearable></bit-input>
+										</v-col>
 									</v-row>
 								</v-card>
 							</v-expansion-panel-content>
@@ -109,11 +112,14 @@
 									<v-card class="light-blue lighten-5">
 										<v-row>
 											<!-- 户信息 -->
-											<v-col class="py-0" cols="12" sm="12">
+											<v-col class="py-0" cols="12" sm="6">
 												<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 											</v-col>
-											<v-col class="py-0" cols="12" sm="12">
+											<v-col class="py-0" cols="12" sm="6">
 												<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
+											</v-col>
+											<v-col class="py-0" cols="12" sm="6">
+												<bit-input label="建筑面积" v-model="huItem.jzmj" maxlength="15" :counter="15" clearable></bit-input>
 											</v-col>
 										</v-row>
 									</v-card>
@@ -252,8 +258,10 @@
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
 				newHu1.biaoti = "原户序号" + newHu1.hxh + "-变更"
 				newHu1.old_hxh = newHu1.hxh;
+				//新房某些信息置空
 				newHu1.hxh = null;
 				newHu1.ywbh = null;
+				newHu1.hdjdydm = null;
 				newHu1._oldObj = huItem;
 				newHu1._sun = 1;//注意
 				newHu1._sunList = [];
@@ -305,8 +313,10 @@
 						// old._is_hebing = true; //标记为合并
 						if (!newHu1) {
 							newHu1 = JSON.parse(JSON.stringify(old)); //以第一个选中的为对象进行复制
+							//新房某些信息置空
 							newHu1.hxh = null;
 							newHu1.ywbh = null;
+							newHu1.hdjdydm = null;
 							newHu1._oldArray = [];
 						}
 						newHu1._oldArray.push(old);
