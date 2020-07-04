@@ -35,7 +35,7 @@
 </template>
 
 <script>
-
+    import htComponentColor from './ht-componet-color'
     export default {
         name: "HtTextAreaAutoComplete",
         props: {
@@ -122,6 +122,7 @@
                 menu: false,
                 search: '',
                 timer: undefined,
+
             }
         },
         methods: {
@@ -174,7 +175,3 @@
         }
     }
 </script>
-
-<style>
-
-</style>

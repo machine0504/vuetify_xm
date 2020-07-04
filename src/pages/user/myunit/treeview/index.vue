@@ -17,6 +17,7 @@ export default {
   }),
   async created() {
     await this.$http.get("/qx/menus/auth").then(res => {
+      console.log(res)
       this.items = res;
       this.items.forEach(value => {
         value.id = value.ywdyxh;
@@ -35,11 +36,19 @@ export default {
   methods:{
     selectData(e){
       console.log(e)
-      this.$http.post('/qx/management/menus/tree',{
-        xtmc:''
-      }).then(res=>{
-        console.log(res)
+      this.items.forEach(item=>{
+        item.children.forEach(val=>{
+          if(e.includes(val.id)){
+            console.log('父级',item.id)
+          }
+
+        })
       })
+      // this.$http.post('/qx/management/menus/tree',{
+      //   xtmc:''
+      // }).then(res=>{
+      //   console.log(res)
+      // })
     }
   }
 };

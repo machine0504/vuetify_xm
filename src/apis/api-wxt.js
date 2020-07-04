@@ -31,6 +31,9 @@ const getGridData = async (data) => http.get('/restGridController/getGridData.do
 //获取历史记录(个人)
 const getMyHistory = async (data) => http.post('/v1/business/myHistory/page',data,{bitload:false});
 
+//撤销业务
+const ywCancel = async (data) => http.get('/v1/business/cancel',{params:data,bitload:false});
+
 //获取流程进度
 const getProcess = async (data) => http.get('/workflow/status/v2',{params:data,bitload:false});
 
@@ -51,6 +54,7 @@ export default {
 	queryDetailData,
 	getGridData,
 	getMyHistory,
+	ywCancel,
 	getProcess,
 	submitData,
 	getYwdy

@@ -61,7 +61,7 @@
             :key="i"
             @click="sureMember(i,item.grxh)"
           >
-            <v-expansion-panel-header>{{item.grqch}}</v-expansion-panel-header>
+            <v-expansion-panel-header>{{item.grqch}}<span v-if="item.isadmin===1">(管理员)</span></v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
                 <v-col cols="12" sm="6">
