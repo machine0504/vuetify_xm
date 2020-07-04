@@ -3,7 +3,7 @@
                    style="display: inline-block"
                    dense
                    hide-details
-                   v-model="index"
+                   v-model="radio"
                    :class="backgroundColor"
                    :disabled="disabled">
         <v-radio
@@ -19,7 +19,7 @@
                         single-line
                         dense
                         hide-details
-                        :disabled="isInputSelected || disabled"
+                        :disabled="!isInputSelected || disabled"
                         :style=" {width: iSize ? iSize + 'px' : defaultInputWidth + 'px'}"
                         class="ml-1 mr-1"
                         @input="qt = input"
@@ -64,8 +64,14 @@
         data() {
             return {
                 defaultInputWidth: 120,
-                input: ''
+                input: '',
+                radio: undefined,
             }
+        },
+        watch:{
+          radio(val){
+              this.index = val
+          }
         },
         computed: {
             index: {
@@ -84,15 +90,15 @@
                             break
                         }
                     }
-                    if (isQt) {
-                        res = this.items.length
+                    if (isQt && res) {
+                        res = this.items.length + 1
                     }
 
                     // console.log('getIndex',res)
                     return res + '' //转化为字符串
                 },
                 set(val) {
-                    // console.log('setIndex', val)
+                    console.log('setIndex', val)
                     let qt = ''
                     if (val === (this.items.length + 1)) {
                         qt = this.qt
@@ -125,7 +131,7 @@
                     }
                 },
                 set(val) {
-                    // console.log('setQt', val)
+                    console.log('setQt', val)
                     this.$emit('input', {
                         index: this.items.length + 1,
                         qt: val
@@ -138,7 +144,7 @@
 
             },
             isInputSelected() {
-                return this.index == (this.items.length + 1)
+                return this.index === (this.items.length + 1 + '')
             },
             backgroundColor() {
                 if (this.disabled) {
@@ -150,7 +156,7 @@
                 if (this.accent) {
                     return HtComponentColor.primaryColor
                 }
-                if (!this.index && !this.history) {
+                if (!this.radio && !this.history) {
                     return HtComponentColor.secondaryColor
                 }
                 return HtComponentColor.defaultColor
@@ -163,6 +169,7 @@
                 this.$emit('input', this.history)
             }
             this.input = this.qt
+            this.radio = this.inde
         }
     }
 </script>
