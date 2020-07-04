@@ -41,7 +41,8 @@ let router = new Router({
 const storage = window.localStorage || localStorage;
 
 //路由拦截
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
+	await Vue.prototype.$loading.hide();
 	if(baseconf.baseconf.login=='wanshitong'){
 		//皖事通登录
 		if(to.path=='/index'){
