@@ -13,6 +13,87 @@
 							<v-col class="py-0" cols="12" sm="6">
 								<bit-select label="建筑物状态" v-model="zhxx.jzhwzht" item-text="text" item-value="value" :items="qxfItems" disabled></bit-select>
 							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="幢登记单元代码" v-model="zhxx.zhdjdydm" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="幢编码" v-model="zhxx.zhbm" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-select label="宗地坐落" v-model="zhxx.zdxh" item-text="zl" item-value="zdxh" :items="zdxhItems" disabled></bit-select>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="项目名称" v-model="zhxx.xmmc" maxlength="50" :counter="50" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="开发单位" v-model="zhxx.kfdwmc" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="路街巷" v-model="zhxx.ljx" maxlength="100" :counter="100" disabled auto-grow></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="小区/院号" v-model="zhxx.xqyh" maxlength="20" :counter="20" disabled auto-grow></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="楼号" v-model="zhxx.lh" maxlength="100" :counter="100" disabled auto-grow></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="坐落" v-model="zhxx.zl" maxlength="100" :counter="100" disabled auto-grow></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="总层数" v-model="zhxx.zcs" maxlength="3" :counter="3" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="地上层数" v-model="zhxx.dscs" maxlength="3" :counter="3" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="地下层数" v-model="zhxx.dxcs" maxlength="3" :counter="3" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-date label="建成年代" :value="zhxx.jcnd" disabled></bit-date>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-select label="面积单位" v-model="zhxx.mjdw" item-text="dickey" item-value="dickey" :items="$selectList.mjdw"
+								 disabled></bit-select>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="建筑面积" v-model="zhxx.jzmj" maxlength="15" :counter="15" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="地上面积" v-model="zhxx.dsmj" maxlength="15" :counter="15" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="地下面积" v-model="zhxx.dxmj" maxlength="15" :counter="15" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-select label="建筑结构" v-model="zhxx.jzjg1" item-text="dickey" item-value="dickey" :items="$selectList.jzjg"
+								 disabled></bit-select>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-select label="规划用途" v-model="zhxx.ghyt1" item-text="dickey" item-value="dickey" :items="$selectList.ghyt"
+								 disabled></bit-select>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="分摊系数" v-model="zhxx.ftxs" maxlength="15" :counter="15" type="number" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="共有土地面积" v-model="zhxx.gytdmj" maxlength="15" :counter="15" type="number" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="分摊土地面积" v-model="zhxx.fttdmj" maxlength="15" :counter="15" type="number" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="独用土地面积" v-model="zhxx.dytdmj" maxlength="15" :counter="15" type="number" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="幢图元序号" v-model="zhxx.ztyxh" maxlength="20" :counter="20" type="number" disabled></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="幢图元编码" v-model="zhxx.ztybm" maxlength="100" :counter="100" disabled auto-grow></bit-input>
+							</v-col>
+							<v-col class="py-0" cols="12" sm="6">
+								<bit-input label="说明" v-model="zhxx.shm" maxlength="100" :counter="100" disabled auto-grow></bit-input>
+							</v-col>
 						</v-row>
 					</v-card>
 				</v-col>
@@ -32,6 +113,105 @@
 								<v-col class="py-0" cols="12" sm="6">
 									<bit-select label="建筑物状态" v-model="zhxx_xf.jzhwzht" item-text="text" item-value="value" :items="qxfItems"
 									 disabled></bit-select>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="幢登记单元代码" v-model="zhxx_xf.zhdjdydm" disabled></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="幢编码" v-model="zhxx_xf.zhbm" disabled></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-select label="宗地坐落" v-model="zhxx_xf.zdxh" item-text="zl" item-value="zdxh" :items="zdxhItems"></bit-select>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="项目名称" v-model="zhxx_xf.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="开发单位" v-model="zhxx_xf.kfdwmc" disabled></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="路街巷" v-model="zhxx_xf.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									 clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="小区/院号" v-model="zhxx_xf.xqyh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+									 clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="楼号" v-model="zhxx_xf.lh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									 clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="坐落" v-model="zhxx_xf.zl" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									 clearable auto-grow disabled></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="总层数" v-model="zhxx_xf.zcs" :rules="validateRules.NOEmpty" maxlength="3" :counter="3"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="地上层数" v-model="zhxx_xf.dscs" :rules="validateRules.NOEmpty" maxlength="3" :counter="3"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="地下层数" v-model="zhxx_xf.dxcs" :rules="validateRules.NOEmpty" maxlength="3" :counter="3"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-date label="建成年代" :value="zhxx_xf.jcnd" :rules="validateRules.NOEmpty"></bit-date>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-select label="面积单位" v-model="zhxx_xf.mjdw" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+									 :items="$selectList.mjdw" disabled></bit-select>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="建筑面积" v-model="zhxx_xf.jzmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="地上面积" v-model="zhxx_xf.dsmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="地下面积" v-model="zhxx_xf.dxmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-select label="建筑结构" v-model="zhxx_xf.jzjg1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+									 :items="$selectList.jzjg"></bit-select>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-select label="规划用途" v-model="zhxx_xf.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+									 :items="$selectList.ghyt"></bit-select>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+									 type="number" clearable></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									 clearable auto-grow></bit-input>
+								</v-col>
+								<v-col class="py-0" cols="12" sm="6">
+									<bit-input label="说明" v-model="zhxx_xf.shm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									 clearable auto-grow></bit-input>
 								</v-col>
 							</v-row>
 						</v-card>
@@ -358,10 +538,47 @@
 			 * 保存
 			 */
 			qzx() {
-				if (this.newHuList.length == 0) {
-					this.$message.error("请操作期户列表，完成期转现！");
+				console.log("期转现保存")
+				//校验幢信息
+				this.$refs.form.validate();
+				if (!this.valid_zh) {
+					this.$message.error("现幢必填信息不能为空！");
+					this.activeBtn = 1;
 					return false;
 				}
+				let dsmj = parseFloat(this.zhxx_xf.dsmj)
+				let jzmj = parseFloat(this.zhxx_xf.jzmj)
+				let dxmj = parseFloat(this.zhxx_xf.dxmj)
+				let dscs = parseInt(this.zhxx_xf.dscs)
+				let zcs = parseInt(this.zhxx_xf.zcs)
+				let dxcs = parseInt(this.zhxx_xf.dxcs)
+				if (dsmj > jzmj) {
+					this.$message.error('地上面积大于建筑面积，不合理，请确认!')
+					return false
+				} else if (dxmj > jzmj) {
+					this.$message.error('地下面积大于建筑面积，不合理，请确认!')
+					return false
+				} else if (jzmj != (dsmj + dxmj)) {
+					this.$message.error('建筑面积不等于地上面积加地下面积，不合理，请确认!')
+					return false
+				}
+				if (dscs > zcs) {
+					this.$message.error('地上层数大于总层数，不合理，请确认!')
+					return false
+				} else if (dxcs > zcs) {
+					this.$message.error('地下层数大于总层数，不合理，请确认!')
+					return false
+				} else if (zcs != (dscs + dxcs)) {
+					this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
+					return false
+				}
+
+				if (this.newHuList.length == 0) {
+					this.$message.error("请操作期户列表，完成期转现！");
+					this.activeBtn = 2;
+					return false;
+				}
+
 				//准备户操作数据
 				let hs = [];
 				//校验-户是否变更完毕
@@ -415,17 +632,17 @@
 				}
 				console.log("初步校验通过", this.newHuList);
 				console.log("临时数据_sunList", this.chaifen_sunList)
-				console.log("组装的数据hs", hs);
-
+				console.log("新=幢数据", this.zhxx_xf);
+				console.log("新=户数据hs", hs);
 				let postData = {
 					ywxh: 6733,
 					ywbh: null,
 					oldzh1: [this.zhxx],
 					zh1: [this.zhxx_xf],
-					hs:hs
+					hs: hs
 				};
 				console.log("封装请求数据postData", postData);
-
+				this.$message.success("准备发送数据");
 			}
 		},
 	}
