@@ -268,24 +268,23 @@
 			 * 合并
 			 */
 			goMerge(){
-				this.$message.success('开发中')
-				// if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				//     this.$message.error('待合并户不能少于2个,请确认!')
-				// 	return false
-				// }else if(this.selectedItems.length >= 5){
-				// 	this.$message.error("目前待合并户最多为5个,请确认!");
-				// 	return false
-				// }else {
-				// 	for (let i=0;i<this.selectedItems.length-1;i++) {
-				// 		if(this.selectedItems[i].djzqxh!=this.selectedItems[i+1].djzqxh){
-				// 			this.$message.error('待合并户必须在同一幢下,请确认!')
-				// 			return false
-				// 		}
-				// 	}
-				// 	this.$store.commit('CTTYw/h/clearhList')
-				// 	this.$store.commit('CTTYw/h/sethList',this.selectedItems)
-				// 	this.$router.push('/ctt/ziyuan/h/merge')
-				// }
+				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
+					this.$message.error('待合并户不能少于2个,请确认!')
+					return false
+				}else if(this.selectedItems.length >= 5){
+					this.$message.error("目前待合并户最多为5个,请确认!");
+					return false
+				}else {
+					for (let i=0;i<this.selectedItems.length-1;i++) {
+						if(this.selectedItems[i].zxh!=this.selectedItems[i+1].zxh){
+							this.$message.error('待合并户必须处于同一幢下,请确认!')
+							return false
+						}
+					}
+					this.$store.commit('CTTYw/zy/clearOrigins')
+					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
+					this.$router.push('/ctt/ziyuan/h/merge')
+				}
 			}
 		}
 	}
