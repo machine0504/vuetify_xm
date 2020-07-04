@@ -92,6 +92,7 @@ export default {
 			  this.$store.commit("isLogin", true);
 			  this.$store.commit("isToken", res);
 			  await this.$loading.hide();
+			  await this.$message.success('角色切换成功!')
 			  this.$router.replace('/index');
 		  }).catch(async err=>{
 			  await this.$loading.hide();
