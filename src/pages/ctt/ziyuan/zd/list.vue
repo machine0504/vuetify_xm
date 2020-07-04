@@ -10,7 +10,7 @@
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="dealtableItems" item-key="zdxh"
+				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zdxh"
 				 no-data-text="未查询到任何数据" :show-select="showSelect" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
@@ -112,20 +112,6 @@
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
-			dealtableItems() {
-				if(this.activeBtn == -1){
-				}else{
-					for (let item of this.tableItems) {
-						if (item.zt == 1) {
-							item.ztmc = "已完成"
-						} else {
-							item.ztmc = "进行中"
-						}
-					}
-				}
-				return this.tableItems
-			},
-			
 		},
 		methods: {
 			//改变每页多少条
