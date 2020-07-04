@@ -71,7 +71,7 @@
         <h3>第二十四条 争议解决方式</h3>
         <!--   t24p1     -->
         <p>本合同在履行过程中发生的争议，由双方当事人协商解决，也可通过消费者协会等相关机构调解; 或按照下列第
-            <ht-auto-complete ssm v-model="htnr.t24p1_1" number :items.sync="history.t24p1_1"/>
+            <ht-select ssm v-model="htnr.t24p1_1"  :items="['1','2']"/>
             种方式解决：
         </p>
         <!--   t24p2     -->
@@ -463,10 +463,11 @@
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
     import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
+    import HtSelect from '@/pages/ctt/ht/components/HtSelect'
 
     export default {
         name: "chapter8",
-        components: {HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput, HtInput},
+        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput, HtInput},
         props: {
             value: Object,
             ywInfo: Object,

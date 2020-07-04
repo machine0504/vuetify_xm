@@ -7,7 +7,7 @@
         <p>（二）因出卖人的原因，买受人未能在该商品房交付之日起
             <ht-auto-complete ssm v-model="htnr.t17p2_1" number :items.sync="history.t17p2_1"/>
             日内取得该商品房的房屋所有权证书的，双方同意按照下列第
-            <ht-auto-complete ssm v-model="htnr.t17p2_2" number :items.sync="history.t17p2_2"/>
+            <ht-select ssm v-model="htnr.t17p2_2" :items="['1','2']"/>
             种方式处理：
         </p>
         <!--   t17p3     -->
@@ -31,10 +31,11 @@
 <script>
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
     import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
+    import HtSelect from '@/pages/ctt/ht/components/HtSelect'
 
     export default {
         name: "chapter6",
-        components: {HtTextAreaAutoComplete, HtAutoComplete},
+        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete},
         props: {
             value: Object,
             ywInfo: Object,
