@@ -157,7 +157,7 @@
                 saveContractData(data).then(() => {
                     this.$message.success('保存成功！')
                 })
-                saveContractHistoryData(this.htlx,this.ycnr)
+                saveContractHistoryData(htlx.spqfht,this.ycnr)
             },
             applyTemplateOnZh(){
                 let data = {

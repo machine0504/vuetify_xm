@@ -53,7 +53,7 @@
                     //todo 保存成功后操作
                     this.$message.success(res)
                 })
-                saveContractHistoryData(this.htlx,this.ycnr)
+                saveContractHistoryData(htlx.clfjyht_zxjy,this.ycnr)
             }
         },
         created() {
@@ -71,7 +71,7 @@
             }
 
             //加载预存数据
-            queryContractHistoryData(htlx.spqfht).then(resp => {
+            queryContractHistoryData(htlx.clfjyht_zxjy).then(resp => {
                 this.ycnr = resp.ycnr
             })
         }
