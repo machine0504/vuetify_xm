@@ -276,7 +276,7 @@
 			},
 			//拆分
 			chaifen(i, huItem) {
-				console.log("拆分"+i);
+				console.log("拆分" + i);
 				let newHu1 = JSON.parse(JSON.stringify(huItem));
 				this.zhujian = this.zhujian + 1;
 				newHu1._pk = this.zhujian;
@@ -284,14 +284,14 @@
 				newHu1._is_chaifen = true;
 				newHu1._sun = null;
 				//将拆分对象挂靠到界面对象上
-				console.log("儿子数量",this.chaifen_sunList[huItem.old_hxh].length)
+				console.log("儿子数量", this.chaifen_sunList[huItem.old_hxh].length)
 				this.newHuList.splice(i + this.chaifen_sunList[huItem.old_hxh].length, 0, newHu1);
 				this.chaifen_sunList[huItem.old_hxh].push(newHu1);
 				huItem._sun = this.chaifen_sunList[huItem.old_hxh].length; //更新儿子数量
-				console.log("儿子数量",this.chaifen_sunList[huItem.old_hxh].length)
+				console.log("儿子数量", this.chaifen_sunList[huItem.old_hxh].length)
 				//新户list增加拆分对象
 				// this.newHuList.splice(i + 1, 0, newHu1);
-				
+
 			},
 			/**删除
 			 * @param {Object} i
@@ -415,9 +415,17 @@
 				}
 				console.log("初步校验通过", this.newHuList);
 				console.log("临时数据_sunList", this.chaifen_sunList)
-				console.log("组装的数据", hs);
+				console.log("组装的数据hs", hs);
 
-				let postData = {};
+				let postData = {
+					ywxh: 6733,
+					ywbh: null,
+					oldzh1: [this.zhxx],
+					zh1: [this.zhxx_xf],
+					hs:hs
+				};
+				console.log("封装请求数据postData", postData);
+
 			}
 		},
 	}
