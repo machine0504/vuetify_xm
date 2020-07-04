@@ -123,6 +123,11 @@
 						path: "/ctt/zh/qzx?ywxh=123&zxh=1000001025"
 					},
 					{
+						name: '期转现-2',
+						show: true,
+						path: "/ctt/zh/qzx2"
+					},
+					{
 						name: '宗地新建',
 						show: true,
 						path: "/ctt/ziyuan/zd/list?ywxh=6633",
