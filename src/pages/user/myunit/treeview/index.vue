@@ -12,6 +12,7 @@
         @input="selectData"
         hoverable
         rounded
+        v-model="itemKey"
       ></v-treeview>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -25,7 +26,8 @@
 export default {
   data: () => ({
     items: [],
-    newarr: []
+    newarr: [],
+    itemKey:[]
   }),
   async created() {
     await this.$http.get("/qx/menus/auth").then(res => {
@@ -44,6 +46,10 @@ export default {
         });
       });
     });
+    //获取权限
+    await this.$http.get(`/qx/getGrantMenuIDsByGrxh?grxh=${this.$route.query.grxh}`).then(res=>{
+      this.itemKey=res
+    })
   },
   methods: {
     selectData(e) {
@@ -76,7 +82,7 @@ export default {
           authList: this.newarr
         })
         .then(res => {
-          console.log(res);
+          this.$router.replace('/index')
         });
     }
   }
