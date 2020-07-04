@@ -145,8 +145,8 @@ export default {
 		},
 		//获取幢列表
 		async getZhDataFn(){
-			this.$loading.show();
-			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.dwInfo.dwqch,dwxh:this.dwInfo.dwxh}).then(async res=>{
+			await this.$loading.show();
+			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.dwInfo?this.dwInfo.dwqch:'000'}).then(async res=>{
 				if(res.zh1){
 					this.listData = res.zh1;
 					this.isLoad = false;

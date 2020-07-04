@@ -14,7 +14,11 @@ export const zy_querybycjr = (zy, pageno, pagesize, data) => http.post('/busines
 		}
 	});
 //资源条件查询
-export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', data);
+export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
+	query: { ...data,
+		issfyx: "1"
+	}
+});
 //资源新建
 export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
@@ -29,7 +33,7 @@ export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', dat
 // 	}
 // });
 //资源业务列表查询-按业务序号
-export const zyyw_querylist = (ywxh, pageNo , pageSize, data = {}) => http.post('v1/business/getAllyw/page', {
+export const zyyw_querylist = (ywxh, pageNo , pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
 	currPageNo: pageNo ? pageNo : '1',
 	pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
 	query: {
@@ -48,9 +52,30 @@ export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
 //宗地合并
 export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
-	ywxh: "1315",
+	ywxh: "6648",
+	ywbh:null,
 	"oldzd": oldList,
 	"zd": [{
 		...newZd
 	}]
 })
+
+//户合并
+export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + '/merge', {
+	ywxh: "6723",
+	ywbh:null,
+	"oldh": oldList,
+	"h": [{
+		...newhu
+	}]
+});
+
+//单位合并
+export const sqdw_merge = (ywxh, oldList, newObj) => http.post('/businesszy/dw/merge', {
+	ywxh:"6533",
+	ywbh:null,
+	"olddw": oldList,
+	"dw": [{
+		...newObj
+	}]
+});

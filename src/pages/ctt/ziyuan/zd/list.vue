@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<v-row class="mb-12">
-			<v-col cols="12 pb-0" class="d-flex">
+			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="zdxh" label="输入宗地序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
@@ -10,7 +10,7 @@
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="dealtableItems" item-key="zdxh"
+				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zdxh"
 				 no-data-text="未查询到任何数据" :show-select="showSelect" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
@@ -100,7 +100,7 @@
 			//业务序号 ywxh
 			ywxh:null,
 			//操作按钮显示
-			czBtn:true
+			czBtn:true,
 
 		}),
 		created() {
@@ -112,20 +112,6 @@
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
-			dealtableItems() {
-				if(this.activeBtn == -1){
-				}else{
-					for (let item of this.tableItems) {
-						if (item.zt == 1) {
-							item.ztmc = "已完成"
-						} else {
-							item.ztmc = "进行中"
-						}
-					}
-				}
-				return this.tableItems
-			},
-			
 		},
 		methods: {
 			//改变每页多少条
@@ -242,23 +228,43 @@
 				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
 				
 				if(_item){
-					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh + "&ywbh=" + _item.ywbh)
+					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+						ywbh:_item.ywbh,
+						ywxh:this.ywxh
+					},true)
 				}else{
-					this.$router.push("/ctt/ziyuan/zd/detail?ywxh=" + this.ywxh)
+					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+						type:'zdxj',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh
+					},true)
 				}
 			},
 			zyDetail(_item){
-				this.$message.success('开发中')
+				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+					type:'zyxx',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+					zdxh:_item.zdxh
+				},true)
 			},
 			//注销
 			goCancel(_item){
-				this.$message.success('开发中')
+				// this.$message.success('开发中')
 				console.log('打印待注销数据:',_item)
+				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+					type:'zyzx',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+					zdxh:_item.zdxh
+				},true)
 			},
 			//变更
 			goChange(_item){
-				this.$message.success('开发中')
+				// this.$message.success('开发中')
 				console.log('打印待变更数据:',_item)
+				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+					type:'zybg',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+					zdxh:_item.zdxh
+				},true)
 			},
 			//拆分
 			goSplit(_item){

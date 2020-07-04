@@ -85,7 +85,7 @@ export default {
             {
               text: "前往购买",
               onPress: () => {
-                this.$router.replace("/login");
+                this.$router.replace("/list");
               }
             }
           ]);

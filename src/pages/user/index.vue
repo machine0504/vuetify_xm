@@ -33,17 +33,9 @@ export default {
   data: () => ({
     src: require("../../assets/buyInBg.png"),
     items: [],
-    height: 150,
-    data: [],
-    terms: false,
-    forms: false,
-    isbind: true,
     //单位信息修改参数
-    dwqch: "",
-    zjhm: "",
     grqch: "",
     lxdh: "",
-    dwinfo: {}
   }),
   created() {
 	  //配置菜单
@@ -57,7 +49,7 @@ export default {
 		  ]
 	  }else if(baseconf.login=='amazon'){
 		  this.items=[
-			  { text: "返回首页", icon: "mdi-home", to: "/index" },
+        { text: "返回首页", icon: "mdi-home", to: "/index" },
 			  { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
 			  { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
 			  { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
@@ -78,13 +70,15 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
-        this.dwinfo = res.dwinfo;
         this.grqch = res.userinfo.grqch;
         this.lxdh = res.userinfo.lxdh;
-        if (res.dwinfo === undefined) {
-          this.isbind = false;
-        } else {
-          this.data.push(res.dwinfo);
+        //切换
+        for(let i in res.roles){
+          if(res.roles[i].id===999999){
+            this.items.push({
+              text:"切换角色",icon:"mdi-account-search",to:'/user/swtichuser'
+            })
+          }
         }
       });
     } else {
@@ -96,12 +90,9 @@ export default {
     async logout() {
       //清除后台token
       await this.$http.get("/sys/login/logout").then(res => {});
-      localStorage.removeItem("isLogin");
-      this.$store.commit("isLogin", false);
-      localStorage.removeItem("isToken");
-      sessionStorage.clear();
-      this.$store.commit("isToken", "");
-      this.$router.push("/login");
+        localStorage.clear()
+        sessionStorage.clear();
+        this.$router.push("/login");
     }
   }
 };

@@ -1,7 +1,7 @@
 <template>
 	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
-		<template v-if="bussinfo.ywbh">
+		<template v-if="ywbh_yw">
 			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -10,7 +10,7 @@
 							<v-row class="pa-0 ma-0">
 								<template>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-										<bit-input disabled label="业务编号" :value="bussinfo.ywbh"></bit-input>
+										<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
 									</v-col>
 								</template>
 							</v-row>
@@ -32,7 +32,7 @@
 										<bit-input label="宗地序号" v-model="bussinfo.zdxh" disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="地籍子区名称" v-model="bussinfo.djzqxh" :items="djzqxhItems" :readonly="is_success" item-text="djzqmc" item-value="djzqxh"
+										<bit-select label="地籍子区名称" v-model="bussinfo.djzqxh" :items="djzqxhItems" :disabled="is_success" item-text="djzqmc" item-value="djzqxh"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col v-if="bussinfo.zddjdydm" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -42,95 +42,97 @@
 										<bit-input label="宗地代码" v-model="bussinfo.zddm" auto-grow disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="宗地特征码1" v-model="bussinfo.zdtzm1" :items="$selectList.zdtzm1" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="宗地特征码1" v-model="bussinfo.zdtzm1" :items="$selectList.zdtzm1" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="宗地特征码2" v-model="bussinfo.zdtzm" :items="$selectList.zdtzm" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="宗地特征码2" v-model="bussinfo.zdtzm" :items="$selectList.zdtzm" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="路街巷" v-model="bussinfo.ljx" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success" auto-grow></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="小区/院号" v-model="bussinfo.xqyh" :rules="validateRules.NOEmpty" 
-										maxlength="20" :counter="20" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="东至" v-model="bussinfo.dz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="西至" v-model="bussinfo.xz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="南至" v-model="bussinfo.nz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="北至" v-model="bussinfo.bz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="坐落" v-model="bussinfo.zl" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success" auto-grow></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="面积单位" v-model="bussinfo.mjdw" :items="$selectList.mjdw" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="面积单位" v-model="bussinfo.mjdw" :items="$selectList.mjdw" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="宗地面积" v-model="bussinfo.zdmj" :rules="validateRules.float2Rules"
-										maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="宗地用途" v-model="bussinfo.tdyt" :items="$selectList.zdyt" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="宗地用途" v-model="bussinfo.tdyt" :items="$selectList.zdyt" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="土地等级" v-model="bussinfo.tddj" :items="$selectList.tddj" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="土地等级" v-model="bussinfo.tddj" :items="$selectList.tddj" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="建筑总面积" v-model="bussinfo.jzzmj" :rules="validateRules.float2Rules"
-										maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="容积率" v-model="bussinfo.rjl" :rules="validateRules.float2Rules"
-										maxlength="5" :counter="5" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="建筑密度" v-model="bussinfo.jzmd" :rules="validateRules.floatRules"
-										maxlength="5" :counter="5" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="建筑限高" v-model="bussinfo.jzxg" :rules="validateRules.float2Rules"
-										maxlength="5" :counter="5" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="要素代码" v-model="bussinfo.ysdm" :rules="validateRules.NOEmpty"
-										maxlength="10" :counter="10" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="10" :counter="10" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="图幅号" v-model="bussinfo.tfh" :rules="validateRules.NOEmpty"
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="宗地图元序号" v-model="bussinfo.zdtyxh" :rules="validateRules.intRules"
-										maxlength="20" :counter="20" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="宗地图元编码" v-model="bussinfo.zdtybm" :rules="validateRules.NOEmpty"
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="说明" v-model="bussinfo.shm" :rules="validateRules.NOEmpty" auto-grow
-										maxlength="500" :counter="500" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
-										<v-btn width="40%" color="blue darken-1" v-show="!is_success" dark @click="save()">保存</v-btn>
+										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
+									</v-col>
+									<v-col class="py-0 d-flex justify-space-around" cols="12">
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -147,9 +149,8 @@
 <script>
 import {
 	zy_add,
-	// zy_querybycjrzh,
+	zy_query,
 } from '../../../../apis/ctt-yw/zy.js'
-//详细接口不能用
 import baseUrl from '@/common/baseurl.js';
 import {
 		NOEmpty,
@@ -162,9 +163,9 @@ export default {
 		return {
 			//form表单校验结果
 			valid: true,
-			ywxh: '',
 			bussinfo: {},
-			is_success: false,
+			is_success: true,//默认不可编辑,不保存
+			is_show_btn: false,
 			// djzqxhItems:[],
 //手动增加地籍子区,要删除的代码   item-text="djzqmc" item-value="djzqxh"
 djzqxhItems:[
@@ -184,29 +185,82 @@ djzqxhItems:[
 				float2Rules,
 				intRules
 			},
-		};
+			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
+			ywxh: null,//相当于原来的业务大类
+			paramObj: null,
+		}
 	},
-	async mounted() {
-		this.ywxh = this.$route.query.ywxh;
+	created() {
+		this.paramObj = this.$bit.router.get(this)
+		console.log('列表至详细的参数',this.paramObj)
+		this.ywxh = this.paramObj.ywxh
+		//初始化地籍子区数据
 		// this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
-		// 	.then(res => {
-		// 		this.djzqxhItems = res
-		// 	});
-		// if (this.$route.query.ywbh) {
-		// 	let pData = {
-		// 		"ywbh":this.$route.query.ywbh
+		// .then(res => {
+		// 	console.log('初始化',res)
+		// 	if(res && res.rows && res.rows.length>0){
+		// 		let itemList = res.rows
+		// 		for (let i in itemList){
+		// 			itemList[i].djzqxh+=''
+		// 		}
+		// 		this.djzqxhItems = itemList
 		// 	}
-		// 	//获取详细
-		// 	getDetail(pData).then(resp => {
-		// 	    console.log(resp)
-		// 		this.bussinfo.ywbh = resp.ywbh;
-		// 		this.bussinfo = resp.bussinfo;
-		// 	}).catch((err) => {
-		// 		this.$message.error(err);
-		// 	})
-		// }
+		// })
+		//资源列表过来的  或者业务列表的详细过来
+		if(this.paramObj.zdxh || this.paramObj.ywbh){
+			this.getZdAndYw()
+		}
+		this.checkIfEdit()
 	},
 	methods: {
+		//查询数据
+		getZdAndYw(){
+			let postData = {}
+			if(this.paramObj.zdxh){
+				postData.zdxh = this.paramObj.zdxh
+			}else if(this.paramObj.ywbh){
+				postData.ywbh = this.paramObj.ywbh
+			}
+			zy_query('zd',postData).then(resp => {
+				console.log('页面初始化数据',resp)
+				//获取数据并校验数据
+				if(resp && resp.rows && resp.rows.length>0){
+					let obj = resp.rows[0]
+					let tzm = obj.zdtzm
+					obj.djzqxh +=''
+					if(tzm.length==2){
+						obj.zdtzm1 = tzm.substring(0,1)
+						obj.zdtzm = tzm.substring(1)
+					}else{
+						obj.zdtzm1 = ''
+					}
+					if(this.paramObj.ywbh){
+						this.ywbh_yw = this.paramObj.ywbh
+					}
+					this.bussinfo = obj
+				}else{
+					this.$message.error("查询成功,但是返回宗地数据为空")
+				}
+			})
+		},
+		//校验是否编辑
+		checkIfEdit(){
+			if(this.ywbh_yw && this.bussinfo && this.bussinfo.ztmc && this.bussinfo.ztmc =='进行中' && this.bussinfo.hdwzh && this.bussinfo.hdwzh =='首活动'){//业务列表至详细
+				this.is_success = false
+				this.is_show_btn = true
+			}else if(this.ywxh == 6638 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
+				this.is_show_btn = true
+			}else if(this.ywxh == 6643 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
+				this.is_success = false
+				this.is_show_btn = true
+			}else if(this.ywxh == 6633 && this.paramObj.type && this.paramObj.type == 'zdxj'){//新建first
+				this.is_success = false
+				this.is_show_btn = true
+			}else{
+				this.is_success = true
+				this.is_show_btn = false
+			}
+		},
 		//保存
 		save() {
 			//校验
@@ -218,17 +272,25 @@ djzqxhItems:[
 			   zdList.push(this.bussinfo)
 			   const postData = {
 				   ywxh: this.ywxh,
-				   ywbh: this.bussinfo.ywbh,
+				   ywbh: this.ywbh_yw,
 				   zd: zdList
 			   }
 			   zy_add('zd',postData).then(resp => {
-				let zd = resp.zd[0]
-				this.bussinfo.ywbh = zd.ywbh
-				this.bussinfo.zdxh = zd.zdxh
-				this.bussinfo.zddjdydm = zd.zddjdydm
-				this.bussinfo.zddm = zd.zddm
-				// this.is_success = true
-				this.$message.success("操作成功");
+				    console.log('保存返回值:',resp)
+					if(resp){
+						this.ywbh_yw = resp.ywbh
+						if(resp.zd && resp.zd.length>0){
+							let zd = resp.zd[0]
+							this.bussinfo.zdxh = zd.zdxh
+							this.bussinfo.zddjdydm = zd.zddjdydm
+							this.bussinfo.zddm = zd.zddm
+							this.$message.success("操作成功")
+						}else{
+							this.$message.error("操作成功,但是返回宗地数据为空")
+						}
+					}else{
+						this.$message.error("操作成功,但是返回数据为空")
+					}
 			   }).catch((err) => {
 				   this.$message.error(err)
 			   })
@@ -238,11 +300,11 @@ djzqxhItems:[
 		},
 		//提交
 		tijiao() {
-			// this.$ctt_workflow_submit(this.ywxh, this.bussinfo.ywbh).then(resp => {
-			this.$ctt_workflow_submit(7873, this.bussinfo.ywbh).then(resp => {
-				this.$message.success(this.$CT.OPER_SUCCESS);
-				// this.resetFresh_0();
-			});
+			// this.$ctt_workflow_submit(this.ywxh, this.ywbh_yw).then(resp => {
+			this.$ctt_workflow_submit(7873, this.ywbh_yw).then(resp => {
+				this.$message.success(this.$CT.OPER_SUCCESS)
+				// this.resetFresh_0()
+			})
 		},
 	}
 };
