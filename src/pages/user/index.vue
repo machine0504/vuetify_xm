@@ -90,12 +90,9 @@ export default {
     async logout() {
       //清除后台token
       await this.$http.get("/sys/login/logout").then(res => {});
-      localStorage.removeItem("isLogin");
-      this.$store.commit("isLogin", false);
-      localStorage.removeItem("isToken");
-      sessionStorage.clear();
-      this.$store.commit("isToken", "");
-      this.$router.push("/login");
+        localStorage.clear()
+        sessionStorage.clear();
+        this.$router.push("/login");
     }
   }
 };

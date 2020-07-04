@@ -4,7 +4,7 @@
 
 const baseUrlProcess = 'http://111.38.12.221/ii-ui';
 
-//const baseUrl = 'http://yth.tlsbdc.cn/ii-ui';
+const baseUrl = 'http://yth.tlsbdc.cn/ii-ui';
 const baseUrl = 'http://192.168.125.4:8080/ii-ui';
 
 //亚马逊

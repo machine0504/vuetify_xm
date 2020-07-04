@@ -25,10 +25,10 @@
               <v-img width="40" height="40" :src="imgNames[4]" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+            <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
               <span class="icon-text" style="color:red">更多选择</span>
-            </v-col>
+            </v-col> -->
           </v-row>
           <YeWu class="mt-5" />
         </v-form>
@@ -225,7 +225,6 @@ export default {
         this.$store.commit("isLogin", true);
         await this.useInitFn();
       } else {
-        this.listshow = false;
         this.$bit.storage.clear();
         this.$bit.session.clear();
         this.$bit.router.push("/login");
@@ -275,6 +274,12 @@ export default {
         .then(async res => {
           //存到vuex
           this.$store.commit("userInfo/set", res);
+          await this.rolesData();
+          if(localStorage['isToken']!==undefined&&res.dwinfo!==undefined){
+            this.listshow=true
+          }else{
+            this.listshow=false
+          }
           await this.$loading.hide();
         })
         .catch(async err => {

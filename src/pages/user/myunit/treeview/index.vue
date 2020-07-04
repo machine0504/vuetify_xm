@@ -16,7 +16,7 @@ export default {
     items: []
   }),
   async created() {
-    await this.$http.get("/qx/menus/all").then(res => {
+    await this.$http.get("/qx/menus/auth").then(res => {
       this.items = res;
       this.items.forEach(value => {
         value.id = value.ywdyxh;
@@ -35,6 +35,11 @@ export default {
   methods:{
     selectData(e){
       console.log(e)
+      this.$http.post('/qx/management/menus/tree',{
+        xtmc:''
+      }).then(res=>{
+        console.log(res)
+      })
     }
   }
 };
