@@ -7,16 +7,18 @@
             auto-grow
             clearable
             clear-icon="mdi-cancel"
-            :class="accent ? 'light-green lighten-4':''"
+            :class="backgroundColor"
             style="display: inline-block;width: 100%;"
     ></v-textarea>
 </template>
 
 <script>
+    import {HtComponentColor} from './ht-component-color'
+
     export default {
         name: "HtTextArea",
         props: {
-            accent:Boolean,
+            accent: Boolean,
             value: String,
             label: String,
             disabled: Boolean,
@@ -25,9 +27,10 @@
             prop: 'value',
             event: 'input'
         },
-        data(){
-          return {
-          }
+        data() {
+            return {
+                backgroundColor: ''
+            }
         },
         computed: {
             val: {
@@ -37,6 +40,15 @@
                 set(val) {
                     this.$emit('input', val)
                 }
+            }
+        },
+        created() {
+            if (this.disabled) {
+                this.backgroundColor = HtComponentColor.disabledColor
+            } else if (this.accent) {
+                this.backgroundColor = HtComponentColor.primaryColor
+            } else {
+                this.backgroundColor = HtComponentColor.defaultColor
             }
         }
     }

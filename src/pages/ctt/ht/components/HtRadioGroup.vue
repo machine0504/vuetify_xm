@@ -4,7 +4,7 @@
                    dense
                    hide-details
                    v-model="val"
-                   :class="accent ? 'light-green lighten-4':''"
+                   :class="backgroundColor"
                    :disabled="disabled">
         <v-radio
                 v-for="n in radioNum"
@@ -16,10 +16,13 @@
 </template>
 
 <script>
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtRadioGroup",
         props: {
             accent:Boolean,
+            ordinary: Boolean,
             value: String,
             disabled: Boolean,
             items: {
@@ -27,26 +30,52 @@
                 default: () => {
                     return []
                 }
-            }
+            },
+            history,
         },
         computed: {
             val: {
                 get() {
                     let i = 0;
-                    for (; i < this.items.length; i++) {
-                        if (this.value === this.items[i]) {
-                            return i + 1 + '' //转化成字符串
+                    if(this.value !== undefined && this.value != null){
+                        for (; i < this.items.length; i++) {
+                            if (this.value === this.items[i]) {
+                                return i + 1 + '' //转化成字符串
+                            }
                         }
                     }
                     return this.value
                 },
                 set(val) {
                     this.$emit('input', val)
+                    this.$emit('update:history', val)
                 }
             },
             radioNum() {
                 return this.items.length
 
+            },
+            backgroundColor(){
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if(this.ordinary){
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if ((this.val === undefined || this.val === null)
+                    && (this.history === undefined || this.history === null)) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
+            }
+        },
+        created() {
+            if((this.val === undefined || this.val === null)
+                && (this.history !== undefined || this.history != null)){
+                this.val = this.history
             }
         }
     }

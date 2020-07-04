@@ -14,6 +14,7 @@
 </template>
 
 <script>
+    import {HtComponentColor} from './ht-component-color'
     export default {
         name: "HtInput",
         props: {
@@ -101,11 +102,15 @@
             },
             dyClass(){
                 let res = ''
-                if(this.accent){
-                    res += 'light-green lighten-4'
+                if(this.disabled){
+                    res += HtComponentColor.disabledColor
+                }else if(this.accent){
+                    res += HtComponentColor.primaryColor
+                }else{
+                    res += HtComponentColor.defaultColor
                 }
                 if(this.noMargin){
-                    res += 'ml-1 mr-1'
+                    res += ' ml-1 mr-1'
                 }
                 return res
             }

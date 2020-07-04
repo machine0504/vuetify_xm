@@ -14,12 +14,14 @@
                     :search-input.sync="search"
                     @blur="inputComplete"
                     :type="number ? 'tel' : 'text'"
-                    :class="accent ? 'light-green lighten-4':''"
+                    :class="backgroundColor"
                     style="display: inline-block">
     </v-autocomplete>
 </template>
 
 <script>
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtAutoComplete",
         props: {
@@ -34,17 +36,18 @@
             md: Boolean,
             lg: Boolean,
             xl: Boolean,
-            xxl:Boolean,
-            xxxl:Boolean,
+            xxl: Boolean,
+            xxxl: Boolean,
             size: Number,
-            itemsSize: {
+            itemsMax: {
                 type: [Number, String],
-                default: 50,
+                default: 10,
             },
             //强调突出
             accent: Boolean,
-            number:Boolean,
-            fullWidth:Boolean,
+            ordinary: Boolean,
+            number: Boolean,
+            fullWidth: Boolean,
         },
         computed: {
             val: {
@@ -55,18 +58,18 @@
                     // console.log('valSet')
                     this.$emit('input', val)
                     //更新历史数据
-                    if(val){
+                    if (val) {
                         let resItems = [...this.itemsContent]
                         let itemIndex = resItems.indexOf(val)
-                        if(itemIndex !== 0) {
+                        if (itemIndex !== 0) {
                             if (itemIndex !== -1) {
                                 resItems.splice(itemIndex, 1)
                             }
                             resItems.unshift(val)
 
                             //限制长度
-                            if (resItems.length > this.itemsLength) {
-                                resItems = resItems.slice(0, this.itemsLength)
+                            if (resItems.length > this.itemsMaxLength) {
+                                resItems = resItems.slice(0, this.itemsMaxLength)
                             }
 
                             // console.log('resItems',resItems)
@@ -100,14 +103,14 @@
                 if (this.xxxl) {
                     return this.xxxlNum + 'px'
                 }
-                if(this.fullWidth){
+                if (this.fullWidth) {
                     return '100%'
                 }
                 return this.default + 'px'
 
             },
-            itemsLength() {
-                return +this.itemsSize
+            itemsMaxLength() {
+                return +this.itemsMax
             },
             itemsContent() {
                 let res;
@@ -118,27 +121,48 @@
                 }
                 // console.log('itemContent', res)
                 return res
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if(this.ordinary){
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (!this.val && this.itemsContent.length < 1) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
             }
         },
         data() {
             return {
                 search: '',
                 ssmNum: 100,
-                smNum :150,
+                smNum: 150,
                 mdNum: 200,
                 lgNum: 300,
                 xlNum: 350,
                 xxlNum: 420,
                 xxxlNum: 520,
-                default: 250
+                default: 250,
             }
         },
-        methods:{
-            inputComplete(){
+        methods: {
+            inputComplete() {
                 // console.log('blur',this.search)
-                if(this.search){
+                if (this.search) {
                     this.val = this.search
                 }
+            }
+        },
+        created() {
+            if (!this.val && this.itemsContent.length > 1) {
+                //默认用历史数据
+                this.val = this.itemsContent[0]
             }
         }
     }

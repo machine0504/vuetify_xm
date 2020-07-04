@@ -1,6 +1,6 @@
 <template>
     <div style="display: inline-block;width: 150px"
-         :class="accent ? 'light-green lighten-4':''">
+         :class="backgroundColor">
         <v-menu
                 v-model="menu"
                 :close-on-content-click="false"
@@ -30,6 +30,8 @@
 </template>
 
 <script>
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtDatePicker",
         props: {
@@ -39,6 +41,7 @@
             future: Boolean,
             month: Boolean,
             accent: Boolean,
+            ordinary: Boolean,
         },
         model: {
             prop: 'value',
@@ -46,7 +49,8 @@
         },
         data() {
             return {
-                menu: false
+                menu: false,
+                backgroundColor: ''
             }
         },
         computed: {
@@ -63,6 +67,17 @@
                     return 'month'
                 }
                 return 'date'
+            },
+        },
+        created() {
+            if (this.disabled) {
+                this.backgroundColor = HtComponentColor.disabledColor
+            } else if (this.ordinary) {
+                this.backgroundColor = HtComponentColor.defaultColor
+            } else if (this.accent) {
+                this.backgroundColor = HtComponentColor.primaryColor
+            } else {
+                this.backgroundColor = HtComponentColor.defaultColor
             }
         }
     }

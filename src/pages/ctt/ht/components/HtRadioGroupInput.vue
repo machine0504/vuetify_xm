@@ -32,12 +32,14 @@
 
 <script>
     import HtInput from './HtInput'
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
 
     export default {
         name: "HtRadioGroupInput",
         components: {HtInput},
         props: {
             accent:Boolean,
+            ordinary: Boolean,
             value: {
                 type: [Object, String],
                 default: () => {
@@ -63,7 +65,8 @@
             iLg: Boolean,
             iXl: Boolean,
             iXxl: Boolean,
-            iSize: Number
+            iSize: Number,
+            history,
 
         },
         data() {
@@ -141,6 +144,26 @@
             },
             isInputSelected() {
                 return this.index == (this.items.length + 1)
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if(this.ordinary){
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (!this.index && !this.history) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
+            }
+        },
+        created() {
+            if (!this.index && this.history) {
+                this.$emit('input', this.history)
             }
         }
     }

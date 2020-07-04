@@ -11,6 +11,8 @@
 
 <script>
 
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtCheckbox",
         data() {
@@ -24,6 +26,8 @@
             disabled: Boolean,
             noMargin: Boolean,
             accent:Boolean,
+            ordinary: Boolean,
+            history,
         },
         model: {
             prop: 'value',
@@ -36,17 +40,37 @@
                 },
                 set(val) {
                     this.$emit('input', val)
+                    this.$emit('update:history', val)
                 }
             },
             dyClass(){
-                let res = ''
-                if(this.accent){
-                    res += 'light-green lighten-4'
-                }
+                let res = this.backgroundColor
                 if(this.noMargin){
-                    res += 'ml-1 mr-1'
+                    res += ' ml-1 mr-1'
                 }
                 return res
+            },
+            backgroundColor(){
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if(this.ordinary){
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if ((this.val === undefined || this.val === null)
+                    && (this.history === undefined || this.history === null)) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
+            }
+        },
+        created() {
+            if ((this.val === undefined || this.val === null)
+                && (this.history !== undefined && this.history !== null)) {
+                this.val = this.history
             }
         }
     }

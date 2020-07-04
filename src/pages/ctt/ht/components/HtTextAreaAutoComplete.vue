@@ -16,7 +16,7 @@
                     dense
                     clearable
                     clear-icon="mdi-close"
-                    :class="accent ? 'light-green lighten-4':''"
+                    :class="backgroundColor"
                     v-bind="attrs"
                     v-on="{...on,keydown:stopDefaultHandler(on.keydown),click:stopDefaultHandler(on.click)}"
                     @blur="textAreaBlur"
@@ -27,7 +27,7 @@
             <v-list-item
                     v-for="(item, index) in filterItems"
                     :key="index"
-                    @click="menuListClick(item)"            >
+                    @click="menuListClick(item)">
                 <v-list-item-title>{{ item}}</v-list-item-title>
             </v-list-item>
         </v-list>
@@ -35,7 +35,8 @@
 </template>
 
 <script>
-    import htComponentColor from './ht-componet-color'
+    import {HtComponentColor} from './ht-component-color'
+
     export default {
         name: "HtTextAreaAutoComplete",
         props: {
@@ -45,12 +46,13 @@
             },
             value: String,
             disabled: Boolean,
-            itemsSize: {
+            itemsMax: {
                 type: [Number, String],
                 default: 10,
             },
             //强调突出
             accent: Boolean,
+            ordinary: Boolean,
             number: Boolean,
         },
         computed: {
@@ -72,8 +74,8 @@
                             resItems.unshift(val)
 
                             //限制长度
-                            if (resItems.length > this.itemsLength) {
-                                resItems = resItems.slice(0, this.itemsLength)
+                            if (resItems.length > this.itemsMaxLength) {
+                                resItems = resItems.slice(0, this.itemsMaxLength)
                             }
                             // console.log('resItems',resItems)
                             this.$emit('update:items', resItems)
@@ -81,8 +83,8 @@
                     }
                 }
             },
-            itemsLength() {
-                return +this.itemsSize
+            itemsMaxLength() {
+                return +this.itemsMax
             },
             itemsContent() {
                 let res;
@@ -115,6 +117,21 @@
                 set(val) {
                     this.menu = val
                 }
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if(this.ordinary){
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (!this.val && this.itemsContent.length < 1) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
             }
         },
         data() {
@@ -122,7 +139,6 @@
                 menu: false,
                 search: '',
                 timer: undefined,
-
             }
         },
         methods: {
@@ -135,7 +151,7 @@
 
             textAreaBlur() {
                 // console.log('textAreaBlur')
-                if(this.menu){
+                if (this.menu) {
                     this.closeMenuTimer()
                 }
                 this.val = this.search
@@ -148,29 +164,34 @@
                 this.val = val
             },
             //组织menu在没有历史数据情况下的默认行为
-            stopDefaultHandler(defaultHandler){
+            stopDefaultHandler(defaultHandler) {
                 // console.log('stopDefaultHandler',this.filterItems.length > 0)
-                if(this.filterItems.length > 0){
+                if (this.filterItems.length > 0) {
                     return defaultHandler
                 }
-                return  ()=>{}
+                return () => {
+                }
 
             },
-            closeMenuTimer(){
+            closeMenuTimer() {
                 // console.log('closeMenu',!this.timer)
-                if(!this.timer){
+                if (!this.timer) {
                     let that = this
                     this.timer = setTimeout(() => {
                         // console.log('timer')
                         that.timer = undefined
                         that.menu = false
-                    },250)
+                    }, 250)
                 }
 
             },
 
         },
         created() {
+            if (!this.val && this.itemsContent.length > 1) {
+                //默认用历史数据
+                this.val = this.itemsContent[0]
+            }
             this.search = this.val
         }
     }
