@@ -73,38 +73,38 @@ export const createPreviewFile = (data) => http.post('/export/createPreviewFile'
 window.localStorage.setItem('ycnr', '{}')
 
 //读取预存数据
-// export const queryContractHistoryData = (htlx) => {
-//     return new Promise( resolve => {
-//         http.post('/queryContractHistoryData', {htlx}).then( resp => {
-//             if(!resp){
-//               resp = {}
-//             }
-//             if(!resp.ycnr){
-//                 resp.ycnr = {}
-//             }
-//             resolve(resp)
-//         })
-//     })
-// }
-export const queryContractHistoryData = (htlx) =>{
-    return new Promise((resolve,reject) =>{
-        let yncrStr = window.sessionStorage.getItem('ycnr')
-        console.log('queryYcnr',yncrStr)
-        if(!yncrStr){
-            yncrStr = '{}'
-        }
-        console.log('queryYcnr1',yncrStr)
-        resolve({ycnr:JSON.parse(yncrStr)})
+export const queryContractHistoryData = (htlx) => {
+    return new Promise( resolve => {
+        http.post('/queryContractHistoryData', {htlx}).then( resp => {
+            if(!resp){
+              resp = {}
+            }
+            if(!resp.ycnr){
+                resp.ycnr = {}
+            }
+            resolve(resp)
+        })
     })
 }
+// export const queryContractHistoryData = (htlx) =>{
+//     return new Promise((resolve,reject) =>{
+//         let yncrStr = window.sessionStorage.getItem('ycnr')
+//         console.log('queryYcnr',yncrStr)
+//         if(!yncrStr){
+//             yncrStr = '{}'
+//         }
+//         console.log('queryYcnr1',yncrStr)
+//         resolve({ycnr:JSON.parse(yncrStr)})
+//     })
+// }
 
 
 //合同预存数据的保存
-// export const saveContractHistoryData = (htlx,ycnr) => http.post('/saveContractHistoryData',{htlx,ycnr})
-export const saveContractHistoryData = (htlx, ycnr) => {
-    return new Promise((resolve, reject) => {
-        console.log('saveYcnr', ycnr)
-        window.sessionStorage.setItem('ycnr', JSON.stringify(ycnr))
-        resolve()
-    })
-}
+export const saveContractHistoryData = (htlx,ycnr) => http.post('/saveContractHistoryData',{htlx,ycnr})
+// export const saveContractHistoryData = (htlx, ycnr) => {
+//     return new Promise((resolve, reject) => {
+//         console.log('saveYcnr', ycnr)
+//         window.sessionStorage.setItem('ycnr', JSON.stringify(ycnr))
+//         resolve()
+//     })
+// }

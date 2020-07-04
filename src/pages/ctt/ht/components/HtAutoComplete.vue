@@ -10,6 +10,7 @@
                     :style="{width: width }"
                     auto-select-first
                     clearable
+                    append-icon=""
                     :search-input.sync="search"
                     @blur="inputComplete"
                     :type="number ? 'tel' : 'text'"
