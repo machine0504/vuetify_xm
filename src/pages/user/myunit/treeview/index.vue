@@ -5,7 +5,18 @@
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>权限管控</v-toolbar-title>
       </v-toolbar>
-      <v-treeview selectable selected-color="red" :items="items" @input="selectData" hoverable rounded></v-treeview>
+      <v-treeview
+        selectable
+        selected-color="red"
+        :items="items"
+        @input="selectData"
+        hoverable
+        rounded
+      ></v-treeview>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="success" @click="saveData">保存</v-btn>
+      </v-card-actions>
     </v-card>
   </v-container>
 </template>
@@ -13,11 +24,12 @@
 <script>
 export default {
   data: () => ({
-    items: []
+    items: [],
+    newarr: []
   }),
   async created() {
     await this.$http.get("/qx/menus/auth").then(res => {
-      console.log(res)
+      console.log(res);
       this.items = res;
       this.items.forEach(value => {
         value.id = value.ywdyxh;
@@ -33,22 +45,39 @@ export default {
       });
     });
   },
-  methods:{
-    selectData(e){
-      console.log(e)
-      this.items.forEach(item=>{
-        item.children.forEach(val=>{
-          if(e.includes(val.id)){
-            console.log('父级',item.id)
+  methods: {
+    selectData(e) {
+      console.log(e);
+      let newarr = [];
+      this.items.forEach(item => {
+        item.children.forEach(val => {
+          if (e.includes(val.id)) {
+            newarr.push(item.id);
           }
-
-        })
-      })
-      // this.$http.post('/qx/management/menus/tree',{
-      //   xtmc:''
+        });
+      });
+      this.newarr = [...new Set(this.newarr)];
+      this.newarr = newarr.concat(e);
+      console.log(this.newarr);
+    },
+    //保存数据
+    saveData() {
+      //超级管理员
+      // this.$http.post('/qx/management/grant/forDefault',{
+      //   ssdwlb:'',
+      //   authList:''
       // }).then(res=>{
       //   console.log(res)
       // })
+      //单位管理员
+      this.$http
+        .post("/qx/grant2user", {
+          targetUserIds: [this.$route.query.grxh],
+          authList: this.newarr
+        })
+        .then(res => {
+          console.log(res);
+        });
     }
   }
 };

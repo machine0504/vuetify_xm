@@ -215,8 +215,7 @@ export default {
     },
     //权限管理
     authorRity(){
-      console.log(this.grxh)
-      this.$router.replace('/user/myunit/treeview')
+      this.$router.replace(`/user/myunit/treeview?grxh=${this.grxh}`)
     },
     //移除成员
     async detach() {
