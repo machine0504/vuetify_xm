@@ -48,14 +48,14 @@
             </p>
          </span>
         <span v-for="(srf,index) in ywInfo.srf" :key="'srf'+index">
-            <p>买方（下称“乙方”）：
+            <p class="mt-10">买方（下称“乙方”）：
                 <ht-input v-model="srf.srfqch" disabled />
             </p>
             <p>国籍/户籍所在地：
                 <ht-input v-model="srf.gjhjszd" disabled />
             </p>
             <!--  证件类型      -->
-            <p>证件类型：
+            <p>证件类型：{{srf.srfzjlb}}
                 <ht-radio-group-input v-model="srf.srfzjlb" :items="['居民身份证', '护照', '企业统一社会信用代码']" disabled />
             </p>
             <p>证件号码：
@@ -72,7 +72,7 @@
                 <ht-input v-model="srf.srfyzbm" disabled />
             </p>
             <p>共有方式为
-            <ht-radio-group v-model="srf.srfgyfs" :items=" ['按份共有', '共同共有']" disabled />
+            <ht-radio-group v-model="srf.srfgyfs" :items=" ['单独所有', '按份共有', '共同共有']" disabled />
             ，按份共有份额为
             <ht-input v-model="srf.srfqlfe" disabled /></p>
             <span v-for="(srfdlr,dlrIndex) in srf.srfdlr" :key="'dlr'+dlrIndex" >
@@ -113,10 +113,7 @@
         components: {HtInput, HtRadioGroup, HtRadioGroupInput},
         props: {
             value: Object,
-            ywInfo: Object,
-            ycnr:{
-                type:Object
-            },
+            ywInfo: Object
         },
         data() {
             return {}
@@ -128,17 +125,6 @@
                 },
                 set(val) {
                     this.$emit('input', val)
-                }
-            },
-            history:{
-                get(){
-                    if(this.ycnr){
-                        return this.ycnr
-                    }
-                    return {}
-                },
-                set(val){
-                    this.$emit('update:ycnr',val)
                 }
             }
         },

@@ -50,7 +50,6 @@
 </template>
 
 <script>
-    import HtInput from '../components/HtInput'
     import HtTextArea from '../components/HtTextArea'
     import HtSelect from '@/pages/ctt/ht/components/HtSelect'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
