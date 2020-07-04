@@ -1,19 +1,27 @@
 <template>
-  <v-container class="pa-3" v-if="!isLoad">
-   <v-card class="mx-auto" max-width="450" elevation="12">
-	 <v-row justify="center" style="padding-top:30px">
-		 <span></span>
+  <v-container class="pa-5 pa-md-6 pa-lg-10" style="display: flex;justify-content: center;align-items: center;" v-if="!isLoad">
+   <v-card max-width="450" elevation="12" style="position: relative;width: 100%;">
+	 <v-row class="ma-0 px-5" justify="center" style="padding-top:20px">
+		 <template v-if="shareConfig">
+			 <div class="t">
+			 			 <div class="l"><span>{{shareConfig.config1}}</span></div>
+			 			 <div class="r"><span>{{shareConfig.config2}}</span></div>
+			 </div>
+			 <div class="b">
+			 			 <bit-tip :tip="shareConfig.config3" center></bit-tip>
+			 </div>
+		 </template>
 	 </v-row>
-     <v-row justify="center" style="padding-top:15px">
+     <v-row class="ma-0" justify="center" style="padding-top:5px">
        <v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img>
      </v-row>
-     <v-row justify="center">
+     <v-row class="ma-0" justify="center">
        <v-card-actions>
          <v-btn color="indigo" class="ma-2 white--text" outlined>
            <v-icon right dark>mdi-share-variant</v-icon>分享
          </v-btn>
          <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
-           <v-icon right dark>mdi-reply-outline</v-icon>刷新
+           <v-icon right dark>mdi-refresh</v-icon>刷新
          </v-btn>
        </v-card-actions>
      </v-row>
@@ -26,15 +34,19 @@ export default {
   data() {
     return {
 		isLoad:true,
+		shareConfig:null,
       shareContent:'',
 	  codeUrl:''
     };
   },
   async created() {
-	  window.scrollTo(0,0);
+	  window.scrollTo(0,50);
 	if(this.$route.query.share){
 		this.shareContent = decodeURIComponent(this.$route.query.share);
 		this.getCodeUrlFn()
+	}
+	if(this.$route.query.shareType){
+		this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 	}
   },
   methods: {
@@ -57,3 +69,20 @@ export default {
   }
 };
 </script>
+<style lang="scss" scoped>
+	.t{
+		display: flex;
+		justify-content: flex-start;
+		align-items: flex-start;
+		line-height: 22px;
+		.l{
+			white-space: nowrap;
+			letter-spacing: 5px;
+		}
+		.r{
+			word-break: break-all;
+			margin-bottom: 15px;
+			letter-spacing: .5px;
+		}
+	}
+</style>

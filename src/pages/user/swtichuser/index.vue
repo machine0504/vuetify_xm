@@ -29,8 +29,10 @@ export default {
           text: "开发企业",
           icon: "mdi-domain",
           fn: () => {
+			let wstToken = localStorage["wstToken"];
             localStorage.clear();
             sessionStorage.clear();
+			if(wstToken){localStorage["wstToken"] = wstToken}
             this.$http
               .post("/sys/login/login", {
                 account: "13880605025",
@@ -50,8 +52,10 @@ export default {
           text: "消费者",
           icon: "mdi-account",
           fn: () => {
+			  let wstToken = localStorage["wstToken"];
             localStorage.clear();
             sessionStorage.clear();
+			if(wstToken){localStorage["wstToken"] = wstToken}
             this.$http
               .post("/sys/login/login", {
                 account: "18384235086",
@@ -71,8 +75,10 @@ export default {
           text: "银行",
           icon: "mdi-city",
           fn: () => {
+			  let wstToken = localStorage["wstToken"];
             localStorage.clear();
             sessionStorage.clear();
+			if(wstToken){localStorage["wstToken"] = wstToken}
             this.$http
               .post("/sys/login/login", {
                 account: "15208343404",
@@ -92,8 +98,10 @@ export default {
           text: "住建局",
           icon: "mdi-garage",
           fn: () => {
+			  let wstToken = localStorage["wstToken"];
             localStorage.clear();
             sessionStorage.clear();
+			if(wstToken){localStorage["wstToken"] = wstToken}
             this.$http
               .post("/sys/login/login", {
                 account: "18792647289",
@@ -113,8 +121,10 @@ export default {
           text: "资规局",
           icon: "mdi-office-building",
           fn: () => {
+			  let wstToken = localStorage["wstToken"];
             localStorage.clear();
             sessionStorage.clear();
+			if(wstToken){localStorage["wstToken"] = wstToken}
             this.$http
               .post("/sys/login/login", {
                 account: "18086822012",
