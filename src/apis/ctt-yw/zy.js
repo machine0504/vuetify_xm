@@ -52,9 +52,30 @@ export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
 //宗地合并
 export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
-	ywxh: "1315",
+	ywxh: "6648",
+	ywbh:null,
 	"oldzd": oldList,
 	"zd": [{
 		...newZd
 	}]
 })
+
+//户合并
+export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + '/merge', {
+	ywxh: "6723",
+	ywbh:null,
+	"oldh": oldList,
+	"h": [{
+		...newhu
+	}]
+});
+
+//单位合并
+export const sqdw_merge = (ywxh, oldList, newObj) => http.post('/businesszy/dw/merge', {
+	ywxh:"6533",
+	ywbh:null,
+	"olddw": oldList,
+	"dw": [{
+		...newObj
+	}]
+});

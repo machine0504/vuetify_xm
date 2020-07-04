@@ -5,6 +5,7 @@
 				<v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
+				<v-btn v-if="ywxh==6533" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -280,22 +281,22 @@
 			 */
 			goMerge(obj) {
 				console.log("goMerge", this.selected);
-				if (!this.selected.length || this.selected.length < 2) {
+				if (!this.selectedItems.length || this.selectedItems.length < 2) {
 					this.$message.error('待合并单位不能少于2个,请确认!')
 					return false
-				} else if (this.selected.length >= 5) {
+				} else if (this.selectedItems.length >= 5) {
 					this.$message.error("目前待合并单位最多为5个,请确认!");
 					return false
 				} else {
-					for (let i = 0; i < this.selected.length - 1; i++) {
-						if (this.selected[i].fjdwxh != this.selected[i + 1].fjdwxh) {
+					for (let i = 0; i < this.selectedItems.length - 1; i++) {
+						if (this.selectedItems[i].fjdwxh != this.selectedItems[i + 1].fjdwxh) {
 							this.$message.error('待合并单位必须处于同一单位下,请确认!')
 							return false
 						}
 					}
 					this.$store.commit('CTTYw/base/clearArray')
-					this.$store.commit('CTTYw/base/setArray', this.selected)
-					this.$router.push('/ctt/sqdw/merge' + "?ywxh=" + this.ywxh)
+					this.$store.commit('CTTYw/base/setArray', this.selectedItems)
+					this.$router.push('/ctt/ziyuan/dw/merge' + "?ywxh=" + this.ywxh)
 				}
 			
 			},
