@@ -57,5 +57,9 @@ export default [{
   path: '/user/myunit/treeview',
   name: 'treeview',
   component: () => import('../pages/user/myunit/treeview/index')
+},{
+  path: '/user/swtichuser',
+  name: 'swtichuser',
+  component: () => import('../pages/user/swtichuser/index')
 }
 ]

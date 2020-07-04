@@ -47,7 +47,7 @@
             disabled: Boolean,
             itemsSize: {
                 type: [Number, String],
-                default: 50,
+                default: 10,
             },
             //强调突出
             accent: Boolean,

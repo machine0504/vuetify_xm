@@ -21,7 +21,10 @@
                                v-model="htnr"
                                :yw-info="ywInfo"
                                :ycnr.sync="ycnr"
-                               class="ht-step"></component>
+                               class="ht-step"
+                               v-if="n === stepNow"
+                    >
+                    </component>
                 </v-stepper-content>
             </template>
         </v-stepper>
