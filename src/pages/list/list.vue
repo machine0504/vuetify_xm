@@ -25,13 +25,13 @@
 						</template>
 						<!-- 单位历史 -->
 						<template v-if="listType=='DW'">
-							<v-btn class="ml-1 l0" v-if="+grInfo.grxh==+item.cjrxh&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<!-- <v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn> -->
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
 						<!-- 个人历史 -->
 						<template v-if="listType=='GR'">
-							<v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">撤销</v-btn>
+							<!-- <v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn> -->
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">流程进度<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">详情<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon></v-btn>
 						</template>
@@ -189,8 +189,23 @@ export default {
 			}).catch(err=>{this.isLoad = false;})
 		},
 		//撤销
-		cancelFn(){
-			console.log('撤销')
+		async cancelFn(item){
+			let ywbh = item.ywbh;
+			await this.$confirm(`确定要撤销业务编号：${ywbh} 的申请?`,[
+				{
+					text:'暂不撤销'
+				},
+				{
+					text:'撤销申请',
+					onPress:async ()=>{
+						await this.$loading.show();
+						await this.$api.ywCancel({ywbh}).then(async res=>{
+							console.log(res)
+							await this.$loading.hide();
+						}).catch(err=>{})
+					}
+				}
+			])
 		},
 		//流程进度
 		goProcessFn(item){

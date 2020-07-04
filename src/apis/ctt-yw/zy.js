@@ -33,9 +33,10 @@ export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', dat
 // 	}
 // });
 //资源业务列表查询-按业务序号
-export const zyyw_querylist = (ywxh, pageNo , pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
+export const zyyw_querylist = (ywxh, zy, pageNo , pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
 	currPageNo: pageNo ? pageNo : '1',
 	pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
+	zylx: zy,
 	query: {
 		ywxh: ywxh,
 		...data

@@ -194,7 +194,7 @@ export default {
           })
           .catch(async err => {
             await this.$loading.hide();
-            this.$confirm("获取个人信息失败!", [
+            this.$confirm("数据获取失败,请退出重试!", [
               {
                 text: "知道了",
                 onPress: () => {}

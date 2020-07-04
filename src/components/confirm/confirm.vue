@@ -27,7 +27,6 @@ export default {
   methods: {
     async handleBtn(index) {
       this.isShow = false;
-      console.log(index);
       if (this.btns[index].onPress) {
         this.btns[index].onPress();
       }
