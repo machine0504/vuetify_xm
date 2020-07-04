@@ -5,6 +5,7 @@
 			<v-col cols="12 pb-0" class="d-flex">
 				<bit-input v-model="hxh" label="户序号" class="mx-4" clearable></bit-input>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
+				<!-- <v-btn v-show="showSelect" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn> -->
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -26,17 +27,13 @@
 		</v-row>
 		<!-- 进行中/已完成 -->
 		<v-row class="mb-12" v-show="activeBtn == 1 || activeBtn == 2">
-			<v-col cols="12 pb-0" class="d-flex">
+			<!-- <v-col cols="12 pb-0" class="d-flex">
 				<bit-input v-model="ywbh" label="业务编号" class="mx-4" clearable></bit-input>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetYwTable()">查询</v-btn>
 			</v-col>
-			<v-divider class="mx-3"></v-divider>
+			<v-divider class="mx-3"></v-divider> -->
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
-				<!-- <v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="items" item-key="ywxh"
-				no-data-text="未查询到任何数据" show-select :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
-				@update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage" disable-sort> -->
-				
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="dealtableItems" item-key="ywbh"
 					no-data-text="未查询到任何数据" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
 					:server-items-length="ywItemsTotal" :page.sync="ywPageNo" :items-per-page.sync="ywItemsPerPage" disable-sort
@@ -58,7 +55,9 @@
 				</v-data-table>
 			</v-col>
 		</v-row>
-		
+		<v-btn v-show="ywxh == 6708" color="blue darken-3" class="fab2" fab fixed dark right bottom to="/ctt/ziyuan/h/detail">
+			新建
+		</v-btn>
 		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
 			<v-btn @click="resetFresh_0()">
 				<span>户变更</span>
@@ -149,9 +148,21 @@
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
-			if("3720" == this.ywxh){
+			if("6708" == this.ywxh){
+				this.showSelect = false
+				this.operation = "详细"
+			}else if("6718" == this.ywxh){
 				this.showSelect = false
 				this.operation = "变更"
+			}else if("6713" == this.ywxh){
+				this.showSelect = false
+				this.operation = "注销"
+			}else if("6728" == this.ywxh){
+				this.showSelect = false
+				this.operation = "拆分"
+			}else if("6723" == this.ywxh){
+				this.showSelect = true
+				this.operation = "详细"
 			}
 			// this.queryByPage()
 			zy_querybycjr("h", this.pageNo, this.itemsPerPage,{zxh:this.$route.query.zxh}).then(resp => {
@@ -216,7 +227,6 @@
 									{text: '坐落',value: 'zl',align: 'center',filterable: false},
 									{text: '操作',value: 'actions',align: 'center',sortable: false}]
 								this.queryYwByPage()
-								this.$message.success('查询接口待部署')
 			},
 			// 已完成重置且刷新
 			resetFresh_2() {
@@ -233,7 +243,6 @@
 									{text: '坐落',value: 'zl',align: 'center',filterable: false},
 									{text: '操作',value: 'actions',align: 'center',sortable: false}]
 								this.queryYwByPage()
-								this.$message.success('查询接口待部署')
 			},
 			queryZyByPage() {
 				zy_querybycjr("h", this.pageNo, this.itemsPerPage,{hxh: this.hxh}).then(resp => {
@@ -277,13 +286,36 @@
 			
 			},
 			goDetail: function(obj) {
-				this.$store.commit('CTTYw/zy/clearTarget')
-				this.$store.commit('CTTYw/zy/setTarget',obj)
-				this.$router.push('/ctt/ziyuan/h/detail')
+				if("6708" == this.ywxh){
+					this.$bit.router.push("/ctt/ziyuan/h/detail", obj, true);
+					// this.$store.commit('CTTYw/zy/clearTarget')
+					// this.$store.commit('CTTYw/zy/setTarget',obj)
+					// this.$router.push('/ctt/ziyuan/h/detail')
+				}else if("6713" == this.ywxh){
+					this.$bit.router.push("/ctt/ziyuan/h/detail", obj, true);
+					// this.$store.commit('CTTYw/zy/clearTarget')
+					// this.$store.commit('CTTYw/zy/setTarget',obj)
+					// this.$router.push('/ctt/ziyuan/h/detail')
+				}else if("6718" == this.ywxh){
+					this.$bit.router.push("/ctt/ziyuan/h/detail", obj, true);
+					// this.$store.commit('CTTYw/zy/clearTarget')
+					// this.$store.commit('CTTYw/zy/setTarget',obj)
+					// this.$router.push('/ctt/ziyuan/h/detail')
+				}else if("6723" == this.ywxh){
+					
+					
+				}else if("6728" == this.ywxh){
+					this.$bit.router.push("/ctt/ziyuan/h/split", obj, true);
+					
+				}
+				
 			},
 		}
 	}
 </script>
 
 <style>
+	.fab2 {
+		bottom: calc(72px + 16px) !important;
+	}
 </style>

@@ -138,7 +138,7 @@
 										</v-col>
 										<!-- 按钮区 -->
 										<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
-											<v-btn width="60%" color="blue darken-1" :disabled="is_success" dark @click="change(3721)">变更申请</v-btn>
+											<v-btn width="60%" color="blue darken-1" :disabled="is_success" dark @click="change()">保存</v-btn>
 											<!-- <v-btn v-show="" width="60%" color="blue darken-1" :disabled="is_success" dark @click="change(3722)">变更审核</v-btn> -->
 										</v-col>
 										<v-col v-if="isEditing" class="py-0 d-flex justify-space-around" cols="12">
@@ -207,23 +207,24 @@
 		}),
 		created() {
 			
-			this.obj=this.$store.state.CTTYw.zy.target
-			this.zxh = this.obj.zxh + ""
-			zy_querybycjrzh("zh1").then(resp => {
-				for(let i in resp){
-					resp[i].zxh=resp[i].zxh+""
-				}
-				this.zh1 = resp;
-				for(let i in this.zh1){
-					if (this.obj.zxh == this.zh1[i].zxh){
-						this.jzhwzht = this.zh1[i].qxfmc
-						break;
-					}
-				}
+			// this.obj=this.$bit.router.get(this);
+			// this.zxh = this.obj.zxh + ""
+			// zy_querybycjrzh("zh1").then(resp => {
+			// 	console.log(resp)
+			// 	for(let i in resp){
+			// 		resp[i].zxh=resp[i].zxh+""
+			// 	}
+			// 	this.zh1 = resp;
+			// 	for(let i in this.zh1){
+			// 		if (this.obj.zxh == this.zh1[i].zxh){
+			// 			this.jzhwzht = this.zh1[i].qxfmc
+			// 			break;
+			// 		}
+			// 	}
 				
-			}).catch((err) => {
-				this.$message.error(err);
-			});
+			// }).catch((err) => {
+			// 	this.$message.error(err);
+			// });
 			
 		},
 		computed: {
@@ -239,6 +240,35 @@
 					}
 				}
 			},
+			
+			save() {
+				//校验
+				this.$refs.form.validate()
+				if(this.obj.jzmj != parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)){
+					this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
+					return false
+				}
+				if (this.valid) {
+					const postData = {
+						ywxh: "8023",
+						ywbh: null,
+						h: [this.obj]
+					}
+					zy_add("h", postData).then(resp => {
+						this.obj.hxh = resp.h[0].hxh;
+						this.obj.fbm = resp.h[0].fbm;
+						this.obj.hdjdydm = resp.h[0].hdjdydm;
+						this.obj.zl = resp.h[0].zl;
+						this.is_success = true;
+						this.$message.success(this.$CT.OPER_SUCCESS);
+					}).catch((err) => {
+						this.$message.error(err);
+					});
+				} else {
+					this.$message.error(this.$CT.ERR_NOT_NULL);
+				}
+			},
+			
 			/**
 			 * 变更申请/审核
 			 */
