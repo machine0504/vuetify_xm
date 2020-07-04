@@ -191,7 +191,7 @@ const landlordRoles = () => {
             }
         },
         {
-            name: "存量房变更",
+            name: "存量房租赁",
             show: true,
             fn: () => {
                 
@@ -302,6 +302,33 @@ const titleRoles=()=>{
     ]
     return titleArrays
 }
+//存量房主
+const homeRoles=()=>{
+    let homeArrays=[
+        {
+            name:'转出存量房',
+            show:true,
+            fn:()=>{
+
+            }
+        },
+        {
+            name:'撤转出存量房',
+            show:true,
+            fn:()=>{
+
+            }
+        },
+        {
+            name:'存量房转移',
+            show:true,
+            fn:()=>{
+
+            }
+        },
+    ]
+    return homeArrays
+}
 export {
-    userRoles,landlordRoles,surveyRoles,lawRoles,titleRoles
+    userRoles,landlordRoles,surveyRoles,lawRoles,titleRoles,homeRoles
 }

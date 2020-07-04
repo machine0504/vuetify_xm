@@ -18,14 +18,14 @@
               :key="k"
               md="2"
             >
-              <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
+              <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2">
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" :src="imgNames[4]" @click="mylist"></v-img>
               <span class="icon-text">工作列表</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2">
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
               <span class="icon-text">更多选择</span>
             </v-col>
@@ -48,7 +48,7 @@
                 :key="k"
                 md="2"
               >
-                <v-img width="40" height="40" :src="imgNames[k]" @click="item.fn"></v-img>
+                <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
             </v-row>
@@ -110,15 +110,17 @@ import {
   companyRoles,
   houseBuildRoles,
   moneyRoles,
-  resouceRoles
+  resouceRoles,
+  natureRoles
 } from "./roles";
-import {userRoles} from './roles1'
+import {userRoles,landlordRoles,surveyRoles,lawRoles,titleRoles,homeRoles} from './roles1'
 export default {
   components: {
     YeWu
   },
   data() {
     return {
+      listshow:true,
       tooltip:false,
       //用户ID
       dlzh: "",
@@ -130,7 +132,9 @@ export default {
       //删除的图标
       deleteArray: [],
       //普通用户角色
-      typeArray: userRoles(),
+      // typeArray: userRoles().concat(landlordRoles()).concat(surveyRoles()).concat(lawRoles()).concat(titleRoles()).concat(homeRoles()).concat(companyRoles())
+      // .concat(houseBuildRoles()).concat(moneyRoles()).concat(resouceRoles()).concat(natureRoles()),
+      typeArray:[],
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),
@@ -142,24 +146,6 @@ export default {
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg"),
-        require("../../assets/sell.svg"),
-        require("../../assets/buysell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/sell.svg"),
-        require("../../assets/buysell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/sell.svg"),
-        require("../../assets/buysell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg")
       ],
       initeTypeArray: [],
       dialog: false,
@@ -170,6 +156,12 @@ export default {
     };
   },
   async created() {
+    await this.$http.get("/qx/menus/all").then(res=>{
+      for(let i in res){
+        this.typeArray.push({name:res[i].hdmc,fn:()=>{this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`)},show:true})
+      }
+      this.inite()
+    })
 	  //判断屏幕大小 向下兼容5s等小屏设备
 	  if (document.body.clientWidth <= 320) {
 	    this.cols = 4;
@@ -227,6 +219,7 @@ export default {
 			this.$store.commit('isLogin', true);
 			await this.useInitFn();
 		}else{
+      this.listshow=false
 			this.$bit.storage.clear();
 			this.$bit.session.clear();
 			this.$bit.router.push('/login')
@@ -254,37 +247,38 @@ export default {
 	 async useInitFn(){
 		  await this.$api.getGrInfo().then(async res=>{
 		  	//添加用户角色
-		  	let userRoles = {
-		  	  lb: res.userinfo.grlb,
-		  	  show: true
-		  	};
-		  	this.rolesArray.push(userRoles);
+		  	// let userRoles = {
+		  	//   lb: res.userinfo.grlb,
+		  	//   show: true
+		  	// };
+		  	// this.rolesArray.push(userRoles);
 		  	//存到vuex
 		  	this.$store.commit("userInfo/set", res);
-		  	if (res.dwinfo !== undefined) {
-		  	  //添加单位角色
-		  	  let unitRoles = {
-		  	    lb: res.dwinfo.dwlb,
-		  	    show: true
-		  	  };
-		  	  this.rolesArray.push(unitRoles);
-		  	  //角色 开发企业
-		  	  if (res.dwinfo.dwlb === "开发企业") {
-		  	    this.typeArray = this.typeArray.concat(companyRoles());
-		  	    this.inite();
-		  	  } else if (res.dwinfo.dwlb === "银行") {
-		  	    this.typeArray = this.typeArray.concat(moneyRoles());
-		  	    this.inite();
-		  	  } else if (res.dwinfo.dwlb === "住建/房管") {
-		  	    this.typeArray = this.typeArray.concat(houseBuildRoles());
-		  	    this.inite();
-		  	  } else if (res.dwinfo.dwlb === "资规局") {
-		  	    this.typeArray = this.typeArray.concat(resouceRoles());
-		  	    this.inite();
-		  	  }
-		  	} else {
-		  	  this.inite();
-		  	}
+		  	// if (res.dwinfo !== undefined) {
+		  	//   //添加单位角色
+		  	//   let unitRoles = {
+		  	//     lb: res.dwinfo.dwlb,
+		  	//     show: true
+		  	//   };
+		  	//   this.rolesArray.push(unitRoles);
+		  	//   //角色 开发企业
+		  	//   if (res.dwinfo.dwlb === "开发企业") {
+		  	//     this.typeArray = this.typeArray.concat(companyRoles());
+		  	//     this.inite();
+		  	//   } else if (res.dwinfo.dwlb === "银行") {
+		  	//     this.typeArray = this.typeArray.concat(moneyRoles());
+		  	//     this.inite();
+		  	//   } else if (res.dwinfo.dwlb === "住建/房管") {
+		  	//     this.typeArray = this.typeArray.concat(houseBuildRoles());
+		  	//     this.inite();
+		  	//   } else if (res.dwinfo.dwlb === "资规局") {
+		  	//     this.typeArray = this.typeArray.concat(resouceRoles());
+		  	//     this.inite();
+		  	//   }
+		  	// } else {
+		  	//   this.inite();
+		  	// }
+        // this.inite()
 		  	await this.$loading.hide();
 		  }).catch(async err=>{
 		  	await this.$loading.hide();
@@ -318,6 +312,7 @@ export default {
       }
     },
     inite() {
+      console.log('ss',this.typeArray)
       this.expanArray=[]
       for (let i in this.typeArray) {
         if (document.body.clientWidth > 960) {
