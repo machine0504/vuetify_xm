@@ -59,7 +59,7 @@
           <v-expansion-panel
             v-for="(item,i) in memberData"
             :key="i"
-            @click="sureMember(i,item.grxh)"
+            @click="sureMember(i,item.grxh,item.isadmin)"
           >
             <v-expansion-panel-header>{{item.grqch}}<span v-if="item.isadmin===1">(管理员)</span></v-expansion-panel-header>
             <v-expansion-panel-content>
@@ -203,8 +203,9 @@ export default {
       ]);
     },
     //选中成员
-    sureMember(i, grxh) {
-      if (this.index !== i) {
+    sureMember(i, grxh,isadmin) {
+      console.log(isadmin)
+      if (this.index !== i&&isadmin!==1) {
         this.disabled = false;
         this.index = i;
         this.grxh = grxh;

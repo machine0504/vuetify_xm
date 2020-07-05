@@ -96,3 +96,23 @@ export const sqdw_merge = (ywxh, oldList, newObj) => http.post('/businesszy/dw/m
 		...newObj
 	}]
 });
+
+//宗地拆分
+export const zdSplit = (oldZd, newList) => http.post('/businesszy/zd/split',{
+	ywxh: "6653",
+	ywbh:null,
+	"oldzd": [{
+		...oldZd
+	}],
+	"zd": newList
+})
+
+//户拆分
+export const hSplit = (oldZd, newList) => http.post('/businesszy/h/split',{
+	ywxh: "6728",
+	ywbh:null,
+	"oldh": [{
+		...oldZd
+	}],
+	"h": newList
+})
