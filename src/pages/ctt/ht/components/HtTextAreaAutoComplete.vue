@@ -203,7 +203,7 @@
                     if (val) {
                         this.val = ''
                     } else {
-                        if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+                        if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                             //默认用历史数据
                             this.val = this.itemsContent[0]
                         }
@@ -213,7 +213,7 @@
             }
         },
         created() {
-            if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+            if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
             }
