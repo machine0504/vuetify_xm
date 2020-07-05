@@ -22,7 +22,7 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img width="40" height="40" :src="imgNames[4]" @click="mylist"></v-img>
+              <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
@@ -255,7 +255,10 @@ export default {
   methods: {
     //角色菜单
     async rolesData() {
-      await this.$http.get("/qx/menus/auth").then(res => {
+      console.log(this.$xtmc)
+      await this.$http.post("/qx/tree/getGrantMenus",{
+        xtmc:this.$xtmc
+      }).then(res => {
         console.log(res);
         for (let i in res) {
           this.typeArray.push({
