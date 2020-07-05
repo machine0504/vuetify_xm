@@ -4,12 +4,10 @@
 			<!-- 查询 --> 
 			<template v-if="listType=='XFZ'">
 				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
-					<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
+					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
 						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
-							<v-text-field class="pt-0 mt-0" outlined hide-details v-model="keyword" placeholder="输入业务编号搜索"></v-text-field>
-						</v-col>
-						<v-col class="py-0 px-4" cols="12" xs="12" sm="2" md="2" lg="1" style="display: flex;justify-content:space-between;align-items: center;">
-							<v-btn color="primary" @click="searchFn"><v-icon style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>搜索</v-btn>
+							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" placeholder="输入业务编号搜索"></v-text-field>
+							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>搜索</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -242,15 +240,21 @@ export default {
 		},
 		//搜索业务编号
 		async searchFn(){
-			await this.$loading.show();
-			await this.$api.queryDetailData({ywbh:this.keyword}).then(async res=>{
-				await this.$loading.hide();
-				if(res.ywbh&&res.ywxh){
-					this.$bit.router.push('/validatecode',{ywbh:res.ywbh,ywxh:res.ywxh})
-				}else{
-					await this.$message.error('未查询到该业务编号!');
-				}
-			})
+			await document.activeElement.blur();
+			if(this.keyword!=''){
+				await this.$loading.show();
+				await this.$api.queryDetailData({ywbh:this.keyword}).then(async res=>{
+					await this.$loading.hide();
+					if(res.ywbh&&res.ywxh){
+						this.$bit.router.push('/validatecode',{ywbh:res.ywbh,ywxh:res.ywxh})
+					}else{
+						await this.$message.error('未查询到该业务编号!');
+					}
+				})
+			}else{
+				await this.$message.warning('请输入业务编号!');
+			}
+			
 		}
 		
 	}
