@@ -17,10 +17,10 @@
     </v-card>
     <v-row>
       <v-col cols="12" md="6">
-        <v-select label="选择系统名称" :items="xtmc" @change="selectXtmc"></v-select>
+        <v-select label="选择系统名称" :items="xtmc" @change="selectXtmc" v-model="val1" shaped></v-select>
       </v-col>
       <v-col cols="12" md="6">
-        <v-select label="选择单位类别" :items="dwlb" @change="selectDwlb"></v-select>
+        <v-select label="选择单位类别" :items="dwlb" @change="selectDwlb" v-model="val2" shaped></v-select>
       </v-col>
       <v-col cols="12">
         <v-card>
@@ -38,9 +38,9 @@ export default {
   data() {
     return {
       dwlb: ["开发企业", "银行", "住建/房管", "资规局"],
-      xtmc: ["一体化", "交易", "公共"],
-      val1: "",
-      val2: "",
+      xtmc: ["全部","一体化", "交易", "公共"],
+      val1: "全部",
+      val2: "开发企业",
       items: [],
       newarr: [],
       itemKey: []
@@ -52,7 +52,7 @@ export default {
   },
   methods: {
     //获取系统菜单
-    async selectSystem(val=this.$xtmc) {
+    async selectSystem(val='') {
       await this.$http.get(`/qx/menus/all?xtmc=${val}`).then(res => {
         console.log(res);
         this.items = res;
@@ -71,11 +71,11 @@ export default {
       });
     },
     //获取单位菜单
-    async selectMenu() {
+    async selectMenu(val='开发企业',itm='') {
       await this.$http
         .post("/qx/management/getGrantBySsdwlb", {
-          ssdwlb: "开发企业",
-          xtmc: this.$xtmc
+          ssdwlb: val,
+          xtmc: itm
         })
         .then(res => {
           console.log(res);
@@ -84,12 +84,17 @@ export default {
     },
     //选择系统名称
     selectXtmc(e) {
-      this.val1 = e;
+        if(e==='全部'){
+            this.val1=''
+        }else{
+            this.val1 = e;
+        }
       this.selectSystem(this.val1)
     },
     //选择单位类别
     selectDwlb(e) {
       this.val2 = e;
+      this.selectMenu(this.val2,this.val1)
     },
     //确认授权
     sureData() {
