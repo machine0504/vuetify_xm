@@ -42,7 +42,7 @@
               :loading="loading.uploadIsLoading"
               label="点击选择文件，文件格后缀为：.jpg、.png .jpeg"
             ></v-file-input>-->
-            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*"/>
+            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/>
           </div>
         </v-col>
       </v-row>

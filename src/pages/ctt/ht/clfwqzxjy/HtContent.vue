@@ -3,61 +3,61 @@
          <span v-for="(zrf,index) in ywInfo.zrf"
                :key="'zrf'+index">
             <p>甲方(卖方)：
-                <ht-input v-model="zrf.zrfqch"
-                          disabled />
+                <ht-auto-complete v-model="zrf.zrfqch"
+                                  read-only />
             </p>
              <p>【身份证】：
-                 <ht-input v-model="zrf.zrfzjhm"
-                           disabled />
+                 <ht-auto-complete v-model="zrf.zrfzjhm"
+                                   read-only />
              </p>
               <span v-for="(dlr,index) in zrf.zrfdlr"
                     :key="'zrfdlr'+index">
                  <p>【代理人】：
-                    <ht-input v-model="dlr.dlrqch"
-                              disabled />
+                    <ht-auto-complete v-model="dlr.dlrqch"
+                                      read-only />
                 </p>
                  <p>【身份证】：
-                     <ht-input v-model="dlr.dlrzjhm"
-                               disabled />
+                     <ht-auto-complete v-model="dlr.dlrzjhm"
+                                       read-only />
                  </p>
             </span>
             <p>通讯地址：
-                <ht-input v-model="zrf.zrflxdz"
-                          lg
-                          disabled />
+                <ht-auto-complete v-model="zrf.zrflxdz"
+                                  lg
+                                  read-only />
                 <span class="ml-12">联系电话：</span>
-                <ht-input v-model="zrf.zrflxdh"
-                          disabled />
+                <ht-auto-complete v-model="zrf.zrflxdh"
+                                  read-only />
             </p>
          </span>
         <span v-for="(srf,index) in ywInfo.srf"
               :key="'srf'+index">
             <p>乙方(买方)：
-                <ht-input v-model="srf.srfqch"
-                          disabled />
+                <ht-auto-complete v-model="srf.srfqch"
+                                  read-only />
             </p>
              <p>【身份证】：
-                 <ht-input v-model="srf.srfzjhm"
-                           disabled />
+                 <ht-auto-complete v-model="srf.srfzjhm"
+                                   read-only />
              </p>
             <span v-for="(dlr,index) in srf.srfdlr"
                   :key="'srfdlr'+index">
                  <p>【代理人】：
-                    <ht-input v-model="dlr.dlrqch"
-                              disabled />
+                    <ht-auto-complete v-model="dlr.dlrqch"
+                                      read-only />
                 </p>
                  <p>【身份证】：
-                     <ht-input v-model="dlr.dlrzjhm"
-                               disabled />
+                     <ht-auto-complete v-model="dlr.dlrzjhm"
+                                       read-only />
                  </p>
             </span>
             <p>通讯地址：
-                <ht-input v-model="srf.srflxdz"
-                          lg
-                          disabled />
+                <ht-auto-complete v-model="srf.srflxdz"
+                                  lg
+                                  read-only />
                 <span class="ml-12">联系电话：</span>
-                <ht-input v-model="srf.srflxdh"
-                          disabled />
+                <ht-auto-complete v-model="srf.srflxdh"
+                                  read-only />
             </p>
 
         </span>
@@ -70,16 +70,16 @@
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
             <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-                <ht-input v-model="h.syqzzh"
-                          disabled />
+                <ht-auto-complete v-model="h.syqzzh"
+                                  read-only />
                 ,坐落为:
-                <ht-input xxl
-                          v-model="h.zl"
-                          disabled />
+                <ht-auto-complete xxl
+                                  v-model="h.zl"
+                                  read-only />
                 ,房屋建筑面积为:
-                <ht-input ssm
-                          v-model="h.jzmj"
-                          disabled />
+                <ht-auto-complete ssm
+                                  v-model="h.jzmj"
+                                  read-only />
                 平方米。
             </p>
         </span>
@@ -87,9 +87,11 @@
         <h3>第二条 成交价格、付款方式及期限</h3>
         <!--    t2p1    -->
         <p>（1）经甲乙双方协商一致，同意该房屋成交价格为人民币
-            <ht-input sm
-                      number
-                      v-model="htnr.t2p1_1" />
+            <ht-auto-complete sm
+                              accent
+                              number
+                              :history.sync="history.t2p1_1"
+                              v-model="htnr.t2p1_1" />
             (大写:
             <ht-money-uppercase :value="htnr.t2p1_1" />
             )元。
@@ -98,61 +100,78 @@
         <p>（2）甲方： </p>
         <!--    t2p3    -->
         <p style="text-indent: 6em">开户行:
-            <ht-input v-model="htnr.t2p3_1" />
+            <ht-auto-complete v-model="htnr.t2p3_1"
+                              :history.sync="history.t2p3_1" />
             <span class="ml-2">开户名:</span>
-            <ht-input v-model="htnr.t2p3_2" />
+            <ht-auto-complete v-model="htnr.t2p3_2"
+                              :history.sync="history.t2p3_2" />
         </p>
         <!--    t2p4    -->
         <p style="text-indent: 6em"> 账 号:
-            <ht-input v-model="htnr.t2p4_1" />
+            <ht-auto-complete v-model="htnr.t2p4_1"
+                              :history.sync="history.t2p4_1" />
         </p>
         <!--    t2p5    -->
         <p style="text-indent: 4em">乙方：</p>
         <!--    t2p6    -->
         <p style="text-indent: 6em">开户行:
-            <ht-input v-model="htnr.t2p6_1" />
+            <ht-auto-complete v-model="htnr.t2p6_1"
+                              :history.sync="history.t2p6_1" />
             <span class="ml-2">开户名:</span>
-            <ht-input v-model="htnr.t2p6_2" />
+            <ht-auto-complete v-model="htnr.t2p6_2"
+                              :history.sync="history.t2p6_2" />
         </p>
         <!--    t2p7    -->
         <p style="text-indent: 6em"> 账 号:
-            <ht-input v-model="htnr.t2p7_1" />
+            <ht-auto-complete v-model="htnr.t2p7_1"
+                              :history.sync="history.t2p7_1" />
         </p>
         <!--    t2p8    -->
         <p>（3）自本合同签订之日起，甲乙双方按下述第
-            <ht-input ssm
-                      number
-                      v-model="htnr.t2p8_1" />
+            <ht-select ssm
+                              :items="['1','2']"
+                              v-model="htnr.t2p8_1"
+                              :history.sync="history.t2p8_1" />
             种方式将房款存入：存量房交易结算资金监管专用账户（以下简称“监管账户”）开户行：
-            <ht-input v-model="htnr.t2p8_2" />
+            <ht-auto-complete v-model="htnr.t2p8_2"
+                              :history.sync="history.t2p8_2" />
             ，户名：
-            <ht-input v-model="htnr.t2p8_3" />
+            <ht-auto-complete v-model="htnr.t2p8_3"
+                              :history.sync="history.t2p8_3" />
             ，账号：
-            <ht-input v-model="htnr.t2p8_4" />
+            <ht-auto-complete v-model="htnr.t2p8_4"
+                              :history.sync="history.t2p8_4" />
             。资金监管不向甲、乙双方收取服务费，完成转移登记后，监管机构将及时通知银行将监管资金及活期利息一并划转。
         </p>
         <!--    t2p9    -->
         <p>1、乙方于合同签订后三日内将全部房款人民币：
-            <ht-input sm
-                      number
-                      v-model="htnr.t2p9_1" />
+            <ht-auto-complete sm
+                              number
+                              :disabled="htnr.t2p8_1 !== '1'"
+                              v-model="htnr.t2p9_1"
+                              :history.sync="history.t2p9_1" />
             (大写：
             <ht-money-uppercase :value="htnr.t2p9_1" />
             )元,存入监管账户。该房产转移登记完成后，甲方向监管机构申请划转交易监管资金。
         </p>
         <!--    t2p10    -->
         <p>2、乙方于合同签订后三日内将购房首付款人民币：
-            <ht-input sm
-                      number
-                      v-model="htnr.t2p10_1" />
+            <ht-auto-complete sm
+                              number
+                              :disabled="htnr.t2p8_1 !== '2'"
+                              v-model="htnr.t2p10_1"
+                              :history.sync="history.t2p10_1" />
             (大写：
             <ht-money-uppercase :value="htnr.t2p10_1" />
             )元,存入监管账户， 委托贷款银行（公积金）将买方贷款额人民币：
-            <ht-input sm
-                      number
-                      v-model="htnr.t2p10_2" />
+            <ht-auto-complete sm
+                              number
+                              :disabled="htnr.t2p8_1 !== '2'"
+                              v-model="htnr.t2p10_2"
+                              :history.sync="history.t2p10_2" />
             (大写：
-            <ht-money-uppercase :value="htnr.t2p10_2" />
+            <ht-money-uppercase :value="htnr.t2p10_2"
+            />
             )元,划转到监管账户。该房产转移登记完成，甲方向监管机构申请划转交易监管资金。 注：买卖双方同意不监管贷款资金。
         </p>
         <!--    t2p11    -->
@@ -161,7 +180,8 @@
 
         <h3>第三条 房屋交付</h3>
         <p>甲方在取得房款后于
-            <ht-input v-model="htnr.t3p1_1" />
+            <ht-auto-complete v-model="htnr.t3p1_1"
+                              :history.sync="history.t3p1_1" />
             之前结清与该房产相关的费用，交付房屋。
         </p>
 
@@ -187,17 +207,20 @@
         <h3>第八条 合同生效 </h3>
         <p>本合同自甲、乙双方签字盖章之日起生效。</p>
         <p>本合同一式
-            <ht-input sm
-                      number
-                      v-model="htnr.t8p2_1" />
+            <ht-auto-complete sm
+                              number
+                              v-model="htnr.t8p2_1"
+                              :history.sync="history.t8p2_1" />
             份，其中甲方
-            <ht-input sm
-                      number
-                      v-model="htnr.t8p2_2" />
+            <ht-auto-complete sm
+                              number
+                              v-model="htnr.t8p2_2"
+                              :history.sync="history.t8p2_2" />
             份，乙方
-            <ht-input sm
-                      number
-                      v-model="htnr.t8p2_3" />
+            <ht-auto-complete sm
+                              number
+                              v-model="htnr.t8p2_3"
+                              :history.sync="history.t8p2_3" />
             份。
         </p>
 
@@ -206,14 +229,13 @@
 </template>
 
 <script>
-    import HtInput from '../components/HtInput'
     import HtMoneyUppercase from '../components/HtMoneyUppercase'
-    import HtRadioGroup from '../components/HtRadioGroup'
-    import HtRadioGroupInput from '../components/HtRadioGroupInput'
+    import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
+    import HtSelect from '@/pages/ctt/ht/components/HtSelect'
 
     export default {
         name: "htContent",
-        components: {HtInput, HtMoneyUppercase},
+        components: {HtSelect, HtAutoComplete, HtMoneyUppercase},
         props: {
             value: Object,
             ywInfo: Object,

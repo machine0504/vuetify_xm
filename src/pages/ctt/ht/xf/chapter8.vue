@@ -68,6 +68,7 @@
         <!--   t22p1     -->
         <p>出卖人和买受人保证在本合同中记载的通讯地址、联系电话均真实有效。任何根据本合同发出的文件，均应采用书面形式，以
             <ht-radio-group-input v-model="htnr.t22p1_1"
+                                  :history.sync="history.t22p1_2"
                                   :items="['邮政快递','邮寄挂号信','电子邮件']" />
             方式送达对方。任何一方变更通讯地址、联系电话的，应在变更之日起
             <ht-auto-complete sm
@@ -87,6 +88,7 @@
         <p>本合同在履行过程中发生的争议，由双方当事人协商解决，也可通过消费者协会等相关机构调解; 或按照下列第
             <ht-select ssm
                        v-model="htnr.t24p1_1"
+                       :history.sync="history.t24p1_1"
                        :items="['1','2']" />
             种方式解决：
         </p>
@@ -95,6 +97,7 @@
         <!--   t24p3     -->
         <p>2．提交
             <ht-auto-complete v-model="htnr.t24p3_1"
+                              :disabled="htnr.t24p1_1 !== '2'"
                               :history.sync="history.t24p3_1" />
             仲裁委员会仲裁。
         </p>
@@ -125,19 +128,23 @@
                               number
                               :history.sync="history.t26p2_3" />
             份，【
-            <ht-input md
-                      v-model="htnr.t26p2_4" />
+            <ht-auto-complete md
+                              :history.sync="history.t26p2_4"
+                              v-model="htnr.t26p2_4" />
             】
-            <ht-input ssm
-                      v-model="htnr.t26p2_5"
-                      number />
+            <ht-auto-complete ssm
+                              :history.sync="history.t26p2_5"
+                              v-model="htnr.t26p2_5"
+                              number />
             份，【
-            <ht-input md
-                      v-model="htnr.t26p2_6" />
+            <ht-auto-complete md
+                              :history.sync="history.t26p2_6"
+                              v-model="htnr.t26p2_6" />
             】
-            <ht-input ssm
-                      v-model="htnr.t26p2_7"
-                      number />
+            <ht-auto-complete ssm
+                              :history.sync="history.t26p2_7"
+                              v-model="htnr.t26p2_7"
+                              number />
             份。合同附件与本合同具有同等法律效力。
         </p>
 
@@ -233,6 +240,7 @@
         <!--   f7p3     -->
         <p>1．外墙：
             <ht-radio-group-input v-model="htnr.f7p3_1"
+                                  :history.sync="history.f7p3_1"
                                   :items="['瓷砖','涂料','玻璃幕墙']" />
             ；
         </p>
@@ -246,6 +254,7 @@
         <!--   f7p6     -->
         <p>（1）内墙：
             <ht-radio-group-input v-model="htnr.f7p6_1"
+                                  :history.sync="history.f7p6_1"
                                   :items="['涂料','壁纸']" />
             ；
         </p>
@@ -257,6 +266,7 @@
         <!--   f7p8     -->
         <p>（2）顶棚：
             <ht-radio-group-input v-model="htnr.f7p8_1"
+                                  :history.sync="history.f7p8_1"
                                   :items="['石膏板吊顶','涂料']" />
             ；
         </p>
@@ -268,6 +278,7 @@
         <!--   f7p10     -->
         <p>3）室内地面：
             <ht-radio-group-input v-model="htnr.f7p10_1"
+                                  :history.sync="history.f7p10_1"
                                   :items="['大理石','花岗岩','水泥抹面','实木地板']" />
             ；
         </p>
@@ -281,6 +292,7 @@
         <!--   f7p13     -->
         <p>（1）地面：
             <ht-radio-group-input v-model="htnr.f7p13_1"
+                                  :history.sync="history.f7p13_1"
                                   :items="['水泥抹面','瓷砖']" />
             ；
         </p>
@@ -292,6 +304,7 @@
         <!--   f7p15     -->
         <p>（2）墙面：
             <ht-radio-group-input v-model="htnr.f7p15_1"
+                                  :history.sync="history.f7p15_1"
                                   :items="['耐水腻子','瓷砖']" />
             ；
         </p>
@@ -303,6 +316,7 @@
         <!--   f7p17     -->
         <p>（3）顶棚：
             <ht-radio-group-input v-model="htnr.f7p17_1"
+                                  :history.sync="history.f7p17_1"
                                   :items="['水泥抹面','石膏吊顶']" />
             ；
         </p>
@@ -323,6 +337,7 @@
         <!--   f7p20     -->
         <p>（1）地面：
             <ht-radio-group-input v-model="htnr.f7p20_1"
+                                  :history.sync="history.f7p20_1"
                                   :items="['水泥抹面','瓷砖']" />
             ；
         </p>
@@ -334,6 +349,7 @@
         <!--   f7p22     -->
         <p>（2）墙面：
             <ht-radio-group-input v-model="htnr.f7p22_1"
+                                  :history.sync="history.f7p22_1"
                                   :items="['耐水腻子','瓷砖']" />
             ；
         </p>
@@ -345,6 +361,7 @@
         <!--   f7p24     -->
         <p>（3）顶棚：
             <ht-radio-group-input v-model="htnr.f7p24_1"
+                                  :history.sync="history.f7p24_1"
                                   :items="['水泥抹面','石膏吊顶']" />
             ；
         </p>
@@ -363,6 +380,7 @@
         <!--   f7p27     -->
         <p>5．阳台：
             <ht-radio-group-input v-model="htnr.f7p27_1"
+                                  :history.sync="history.f7p27_1"
                                   :items="['塑钢封闭','铝合金封闭','断桥铝合金封闭','不封闭']" />
             ；
         </p>
@@ -566,7 +584,6 @@
 </template>
 
 <script>
-    import HtInput from '../components/HtInput'
     import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
     import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
@@ -574,7 +591,7 @@
 
     export default {
         name: "chapter8",
-        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput, HtInput},
+        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput},
         props: {
             value: Object,
             ywInfo: Object,

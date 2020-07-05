@@ -13,7 +13,7 @@
 										<bit-input disabled auto-grow label="业务大类" :value="ywdy.ywdy.hdmc"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="业务小类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
+										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="成交价格" v-model="hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
@@ -390,9 +390,11 @@ export default {
 		};
 	},
 	async activated() {
+		let grInfo = this.$store.getters['userInfo/get'];
 		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
 		this.applyCanNext = applyCanNext;
-		if (this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+		if (grInfo.zjhm!=this.grInfo.zjhm||this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+			this.grInfo = grInfo;
 			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
 			await this.init();
@@ -523,6 +525,8 @@ export default {
 						let shareConfig = {
 							config1:'坐落:',
 							config2:this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+							config11:'业务编号:',
+							config22:this.ywbh,
 							config3:'请向购房人展示或分享此二维码'
 						}
 						let sessionId = 'shareConfig_'+this.$bit.uuid();
