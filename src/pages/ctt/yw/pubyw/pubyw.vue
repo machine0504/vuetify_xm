@@ -24,7 +24,7 @@
 				</v-data-table>
 			</v-col>
 		</v-row>
-		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
+		<v-bottom-navigation :value="0" fixed color="blue lighten-1">
 			<v-btn @click="resetFresh_0()">
 				<span>进行中</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
