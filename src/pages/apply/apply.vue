@@ -340,7 +340,7 @@
 						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
 					</template>
 					<template v-if="zjlbLoadSt=='success'">
-						<div class="apply-content" v-for="(up, index) in zjlbData" :key="index">
+						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
 							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
 							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 						</div>
@@ -371,7 +371,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 export default {
-	components: {},
+	components: {upLoad},
 	data() {
 		return {
 			grInfo: this.$store.getters['userInfo/get'],
