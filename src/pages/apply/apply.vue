@@ -390,16 +390,15 @@ export default {
 		};
 	},
 	async activated() {
+		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
+		this.applyCanNext = applyCanNext;
 		if (this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
 			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
 			await this.init();
 		}else{
-			let applyCanNext = await this.$bit.session.getItem('applyCanNext');
-			if(applyCanNext&&+applyCanNext==1){
-				this.applyCanNext = applyCanNext;
+			if(this.applyCanNext&&+this.applyCanNext==1){
 				await this.getZjlbFn();
-				console.log(this.ywbh)
 			}
 		}
 	},
@@ -407,6 +406,9 @@ export default {
 		if(to.path=='/ctt/ht/qf'){
 			await this.$bit.session.setItem('applyCanNext','1');
 		}else{
+			this.hd={};
+			this.ywbh='';
+			this.$refs.form.resetValidation();
 			await this.$bit.session.removeItem('applyCanNext');
 		}
 		next();
@@ -518,8 +520,18 @@ export default {
 				await this.saveFn(async ()=>{
 					//确认同意
 					await this.confirmFn(async ()=>{
+						let shareConfig = {
+							config1:'坐落:',
+							config2:this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+							config3:'请向购房人展示或分享此二维码'
+						}
+						let sessionId = 'shareConfig_'+this.$bit.uuid();
+						await this.$bit.session.setItem(sessionId,JSON.stringify(shareConfig));
 						await this.$loading.hide();
-						this.$bit.router.replace('/share',{share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),ywbh:this.ywbh})   
+						this.$bit.router.replace('/share',{
+							share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+							shareType:sessionId
+							})   
 					})
 				})
 			}else{

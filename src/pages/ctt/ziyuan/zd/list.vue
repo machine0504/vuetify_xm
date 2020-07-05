@@ -51,7 +51,7 @@
 		<v-btn v-if="ywxh==6633" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
+		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
 			<v-btn @click="zdFresh()">
 				<span>宗地列表</span>
 				<v-icon>mdi-locker-multiple</v-icon>
@@ -72,7 +72,7 @@
 
 <script>
 	import {
-		// zy_query,
+		zy_query_fy,
 		zy_querybycjr,
 		zyyw_querylist
 	} from '../../../../apis/ctt-yw/zy.js'
@@ -81,6 +81,7 @@
 		data: () => ({
 			//底部导航
 			activeBtn: -1,
+			qhbtn:-1,
 			//查询区域
 			zdxh: null,
 			//data-table控制区
@@ -148,7 +149,6 @@
 			},
 			//查询条件
 			resetTable() {
-				this.activeBtn = this.activeBtn - 1
 				this.pageNo = 1
 			    this.itemsPerPage = 10
 				this.queryByPage()
@@ -188,7 +188,7 @@
 					if(this.zdxh){
 						postData.zdxh = this.zdxh
 					}
-					zy_querybycjr('zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_query_fy('zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -200,7 +200,7 @@
 					let postData = {
 						zt: this.activeBtn
 					}
-					zyyw_querylist(this.ywxh, this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylist(this.ywxh, 'zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -228,10 +228,17 @@
 				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
 				
 				if(_item){
-					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
-						ywbh:_item.ywbh,
-						ywxh:this.ywxh
-					},true)
+					if(this.ywxh == 6653){
+						this.$bit.router.push('/ctt/ziyuan/zd/split',{
+							ywbh:_item.ywbh,
+							ywxh:null
+						},true)
+					}else{
+						this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+							ywbh:_item.ywbh,
+							ywxh:this.ywxh
+						},true)
+					}
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
 						type:'zdxj',//区分资源列表中详细和注销与变更的
@@ -268,7 +275,11 @@
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/zd/split", _item, true);
+				this.$bit.router.push("/ctt/ziyuan/zd/split", {
+					// zdxh:_item.zdxh,
+					item:_item,
+					ywxh:this.ywxh
+				}, true);
 			},
 			/**
 			 * 合并

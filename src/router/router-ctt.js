@@ -243,12 +243,6 @@ export default [
 			    meta:{ title: '期转现',cttBar: true}
 			},
 			{
-			    path: 'zh/qzx2',
-			    name: 'ctt-zh-qzx2',
-			    component: () => import('../pages/ctt/zh/qzx2'),
-			    meta:{ title: '期转现-交互demo',cttBar: true}
-			},
-			{
 				path: 'ziyuan/zd/list',
 				name: 'ctt-ziyuan-zd-list',
 				component: () => import('../pages/ctt/ziyuan/zd/list'),

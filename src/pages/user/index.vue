@@ -35,32 +35,36 @@ export default {
     items: [],
     //单位信息修改参数
     grqch: "",
-    lxdh: "",
+    lxdh: ""
   }),
-  created() {
-	  //配置菜单
-	  if(baseconf.login=='wanshitong'){
-		  this.items=[
-			  { text: "返回首页", icon: "mdi-home", to: "/index" },
-			  { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
-			  { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-			  { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-			  { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" }
-		  ]
-	  }else if(baseconf.login=='amazon'){
-		  this.items=[
+  async created() {
+    //配置菜单
+    if (baseconf.login == "wanshitong") {
+      this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
-			  { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-			  { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
-			  { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
-			  { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-			  { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-			  { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
-			  { text: "退出登录", icon: "mdi-handball", to: "" }
-		  ]
-	  }else{
-		  this.$message.error('配置文件出错!');
-	  }
+        { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+        { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
+        { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
+        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" }
+      ];
+    } else if (baseconf.login == "amazon") {
+      this.items = [
+        { text: "返回首页", icon: "mdi-home", to: "/index" },
+        { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
+        {
+          text: "修改手机",
+          icon: "mdi-tablet-android",
+          to: "/user/resetmobile"
+        },
+        { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
+        { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
+        { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
+        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
+        { text: "退出登录", icon: "mdi-handball", to: "" }
+      ];
+    } else {
+      this.$message.error("配置文件出错!");
+    }
     if (baseconf.sysid !== "yth") {
       this.items[0].to = "/ctt";
     }
@@ -68,19 +72,23 @@ export default {
       this.src = require("../../assets/userbg.jpg");
     }
     if (localStorage["isToken"] !== undefined) {
-      this.$http.get("/v1/user/getSession").then(res => {
+      await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
         this.grqch = res.userinfo.grqch;
         this.lxdh = res.userinfo.lxdh;
-        //切换
-        for(let i in res.roles){
-          if(res.roles[i].id===999999){
-            this.items.push({
-              text:"切换角色",icon:"mdi-account-search",to:'/user/swtichuser'
-            })
-          }
-        }
       });
+      //切换角色
+      await this.$http
+        .get("/restGridController/getAllGridData?_code=202007050001")
+        .then(res => {
+          if (res.length > 0) {
+            this.items.push({
+              text: "切换角色",
+              icon: "mdi-account-search",
+              to: "/user/swtichuser"
+            });
+          }
+        });
     } else {
       this.$router.push("/");
     }
@@ -90,9 +98,9 @@ export default {
     async logout() {
       //清除后台token
       await this.$http.get("/sys/login/logout").then(res => {});
-        localStorage.clear()
-        sessionStorage.clear();
-        this.$router.push("/login");
+      localStorage.clear();
+      sessionStorage.clear();
+      this.$router.push("/login");
     }
   }
 };

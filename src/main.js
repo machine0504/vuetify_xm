@@ -70,6 +70,8 @@ import ScrollBar from '@/common/scrollbar'
 //对应的css
 import "perfect-scrollbar/css/perfect-scrollbar.css";
 Vue.directive('fixed-scroll', ScrollBar)
+//xtmc
+Vue.prototype.$xtmc='一体化'
 
 
 new Vue({

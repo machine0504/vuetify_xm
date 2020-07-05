@@ -29,102 +29,77 @@ export default {
           text: "开发企业",
           icon: "mdi-domain",
           fn: () => {
-            this.$http
-              .post("/sys/login/login", {
-                account: "13880605025",
-                password: "123456"
-              })
-              .then(res => {
-                localStorage["isLogin"] = true;
-                localStorage["isToken"] = res;
-                let isLogin = Boolean(localStorage["isLogin"]);
-                this.$store.commit("isLogin", isLogin);
-                this.$store.commit("isToken", res);
-                this.$router.replace("/index");
-              });
+			  this.loginFn({
+				  account: "13880605025",
+				  password: "123456"
+			  })
           }
         },
         {
           text: "消费者",
           icon: "mdi-account",
           fn: () => {
-            this.$http
-              .post("/sys/login/login", {
-                account: "18384235086",
-                password: "123456"
-              })
-              .then(res => {
-                localStorage["isLogin"] = true;
-                localStorage["isToken"] = res;
-                let isLogin = Boolean(localStorage["isLogin"]);
-                this.$store.commit("isLogin", isLogin);
-                this.$store.commit("isToken", res);
-                this.$router.replace("/index");
-              });
+			  this.loginFn({
+				  account: "18384235086",
+				  password: "123456"
+			  })
           }
         },
         {
           text: "银行",
           icon: "mdi-city",
           fn: () => {
-            this.$http
-              .post("/sys/login/login", {
-                account: "15208343404",
-                password: "123456"
-              })
-              .then(res => {
-                localStorage["isLogin"] = true;
-                localStorage["isToken"] = res;
-                let isLogin = Boolean(localStorage["isLogin"]);
-                this.$store.commit("isLogin", isLogin);
-                this.$store.commit("isToken", res);
-                this.$router.replace("/index");
-              });
+			  this.loginFn({
+				  account: "15208343404",
+				  password: "123456"
+			  })
           }
         },
         {
           text: "住建局",
           icon: "mdi-garage",
           fn: () => {
-            this.$http
-              .post("/sys/login/login", {
-                account: "18792647289",
-                password: "123456"
-              })
-              .then(res => {
-                localStorage["isLogin"] = true;
-                localStorage["isToken"] = res;
-                let isLogin = Boolean(localStorage["isLogin"]);
-                this.$store.commit("isLogin", isLogin);
-                this.$store.commit("isToken", res);
-                this.$router.replace("/index");
-              });
+			  this.loginFn({
+			  	account: "18792647289",
+			  	password: "123456"
+			  })
           }
         },
         {
           text: "资规局",
           icon: "mdi-office-building",
           fn: () => {
-            this.$http
-              .post("/sys/login/login", {
-                account: "18086822012",
-                password: "123456"
-              })
-              .then(res => {
-                localStorage["isLogin"] = true;
-                localStorage["isToken"] = res;
-                let isLogin = Boolean(localStorage["isLogin"]);
-                this.$store.commit("isLogin", isLogin);
-                this.$store.commit("isToken", res);
-                this.$router.replace("/index");
-              });
+			  this.loginFn({
+				  account: "18086822012",
+				  password: "123456"
+			  })
           }
         }
       ]
     };
   },
-  created(){
-
+  created() {},
+  methods:{
+	  async loginFn(logData){
+		  await this.$loading.show();
+		  let wstToken =  this.$bit.storage.getItem('wstToken');
+		  await this.$http.post('/sys/login/login',logData).then(async res=>{
+			  this.$bit.storage.clear();
+			  this.$bit.session.clear();
+			  this.$bit.storage.setItem("isLogin", true);
+			  this.$bit.storage.setItem("isToken", res);
+			  if(wstToken){this.$bit.storage.setItem("wstToken", wstToken);}
+			  this.$store.commit("isLogin", true);
+			  this.$store.commit("isToken", res);
+			  await this.$loading.hide();
+			  await this.$message.success('角色切换成功!')
+			  this.$router.replace('/index');
+		  }).catch(async err=>{
+			  await this.$loading.hide();
+			  await this.$message.error('角色切换失败,请重试!')
+		  })
+	  }
   }
+  
 };
 </script>

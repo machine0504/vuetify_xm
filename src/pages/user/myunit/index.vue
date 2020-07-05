@@ -59,9 +59,9 @@
           <v-expansion-panel
             v-for="(item,i) in memberData"
             :key="i"
-            @click="sureMember(i,item.grxh)"
+            @click="sureMember(i,item.grxh,item.isadmin)"
           >
-            <v-expansion-panel-header>{{item.grqch}}</v-expansion-panel-header>
+            <v-expansion-panel-header>{{item.grqch}}<span v-if="item.isadmin===1">(管理员)</span></v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
                 <v-col cols="12" sm="6">
@@ -141,6 +141,9 @@ export default {
     };
   },
   async created() {
+    this.$http.get('/restGridController/getAllGridData?_code=202007050001').then(res=>{
+      console.log(res)
+    })
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);
@@ -203,8 +206,9 @@ export default {
       ]);
     },
     //选中成员
-    sureMember(i, grxh) {
-      if (this.index !== i) {
+    sureMember(i, grxh,isadmin) {
+      console.log(isadmin)
+      if (this.index !== i&&isadmin!==1) {
         this.disabled = false;
         this.index = i;
         this.grxh = grxh;
@@ -215,8 +219,7 @@ export default {
     },
     //权限管理
     authorRity(){
-      console.log(this.grxh)
-      this.$router.replace('/user/myunit/treeview')
+      this.$router.replace(`/user/myunit/treeview?grxh=${this.grxh}`)
     },
     //移除成员
     async detach() {

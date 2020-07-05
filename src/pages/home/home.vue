@@ -190,11 +190,12 @@ export default {
             this.$bit.storage.setItem("isToken", res.token);
             this.$bit.storage.setItem("wstToken", this.$route.query.token);
             this.$store.commit("isLogin", true);
+			this.$router.replace('/index');
             await this.useInitFn();
           })
           .catch(async err => {
             await this.$loading.hide();
-            this.$confirm("获取个人信息失败!", [
+            this.$confirm("数据获取失败,请退出重试!", [
               {
                 text: "知道了",
                 onPress: () => {}
