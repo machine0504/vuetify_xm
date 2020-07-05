@@ -111,7 +111,7 @@
 		<!-- 拆分后 -->
 		<v-form ref="form" v-model="valid">
 			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
-				<v-expansion-panels>
+				<v-expansion-panels v-model="panel">
 					<v-expansion-panel v-for="(zdItem,i) in newItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}
 							<v-btn v-show="i > 1 && !ywbh_yw" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
@@ -264,6 +264,7 @@
 	} from '../../../../apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
+			panel: 0,
 			paramObj:null,
 			ywbh_yw:null,
 			ywobj:null,
