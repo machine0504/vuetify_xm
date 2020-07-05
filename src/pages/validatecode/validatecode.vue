@@ -351,10 +351,10 @@ import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
 export default {
-    components:{upLoad},
+  components:{upLoad},
 	data(){
 	    return{
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
@@ -369,7 +369,8 @@ export default {
 	    }
 	},
 	async activated(){
-		let grInfo = this.$store.getters['userInfo/get'];
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+		console.log(this.grInfo.zjhm,grInfo.zjhm)
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
 			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
@@ -377,13 +378,14 @@ export default {
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
 				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
-					this.grInfo = grInfo;
 					this.ywbh = this.$route.query.ywbh;
 					this.ywxh = this.$route.query.ywxh;
 					this.hd = {};
 					this.modulesData = {};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
+					this.isLoad = true;
+					this.isErr = false;
 					this.init();
 				}
 			}else{
@@ -410,7 +412,24 @@ export default {
 				this.ywbh = res1.ywbh;
 				this.modulesData = { ...res1 };
 				//添加当前登录人为已登
-				let isExist = false;
+				this.setGrToJdFn();
+				//获取资料
+				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+					this.zjlbData = res.buyer;
+					this.isLoad = false;
+					this.isErr = false;
+					console.log('数据:',this.modulesData)
+					await this.$loading.hide();
+				}).catch(async err=>{});
+			}).catch(async err => {
+					this.isLoad = false;
+					this.isErr = true;
+					await this.$loading.hide();
+				});
+		},
+		//设置当前登录人为将登
+		setGrToJdFn(){
+			let isExist = false;
 				let yyQlfe = 0;
 				this.modulesData.jd_gr.forEach(val=>{
 					yyQlfe = yyQlfe +(val.qlfe?(+val.qlfe):0);
@@ -433,19 +452,6 @@ export default {
 				}else{
 					this.gyqkOpts = [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}]
 				}
-				//获取资料
-				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-					this.zjlbData = res.buyer;
-					this.isLoad = false;
-					this.isErr = false;
-					console.log('数据:',this.modulesData)
-					await this.$loading.hide();
-				}).catch(async err=>{});
-			}).catch(async err => {
-					this.isLoad = false;
-					this.isErr = true;
-					await this.$loading.hide();
-				});
 		},
 		//共有情况change
 		gyqkChangeFn(e){

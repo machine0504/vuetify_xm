@@ -10,7 +10,7 @@
 			:error="error"
 			:hint="hint" 
 			:error-messages="errorMessages"
-			:prefix="label"
+			:prefix="label+' '"
 			v-model="selectVal"
 			:placeholder="placeholder"
 			:items="items"

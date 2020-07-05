@@ -2,115 +2,61 @@
     <div>
         <h3>第一条 项目建设依据</h3>
         <!--   t1p1      -->
-        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.zdqlxz">
+        <p>
 
             1、出卖人以
             <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz"
-                                  :items="['出让','划拨']"
-                                  read-only />
-            方式取得坐落于
-            <ht-auto-complete v-model="ywInfo.ysxx.zd"
-                              xl
-                              read-only />
-            地块的建设用地使用权。该地块
-            <ht-radio-group v-model="ywInfo.ysxx.zhlx"
-                            :items="['国有土地使用证号','不动产权证书号']"
-                            read-only />
-            为
-            <ht-auto-complete xxl
-                              v-model="ywInfo.ysxx.zhao"
-                              read-only />
-            ，土地使用权面积为
-            <ht-auto-complete v-model="ywInfo.ysxx.zdmj"
-                              read-only />
-            平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
-            <ht-auto-complete v-model="ywInfo.ysxx.tdyt"
-                              read-only />
-            ，土地使用权起始日期为
-            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq"
-                            read-only />
-            ，土地使用权终止日期为
-            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq"
-                            read-only />
-            。
-        </p>
-        <p v-else>
-
-            1、出卖人以
-            <ht-radio-group-input v-model="htnr.t1p1_1"
                                   :history.sync="history.t1p1_1"
                                   :items="['出让','划拨']" />
             方式取得坐落于
-            <ht-auto-complete v-model="htnr.t1p1_2"
+            <ht-auto-complete v-model="ywInfo.ysxx.zd"
                               xl
                               :history.sync="history.t1p1_2" />
             地块的建设用地使用权。该地块
-            <ht-radio-group v-model="htnr.t1p1_3"
+            <ht-radio-group v-model="ywInfo.ysxx.zhlx"
                             :history.sync="history.t1p1_3"
                             :items="['国有土地使用证号','不动产权证书号']" />
             为
             <ht-auto-complete xxl
-                              v-model="htnr.t1p1_4"
+                              v-model="ywInfo.ysxx.zhao"
                               :history.sync="history.t1p1_4" />
             ，土地使用权面积为
-            <ht-auto-complete v-model="htnr.t1p1_5"
+            <ht-auto-complete v-model="ywInfo.ysxx.zdmj"
                               :history.sync="history.t1p1_5" />
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
-            <ht-auto-complete v-model="htnr.t1p1_6"
+            <ht-auto-complete v-model="ywInfo.ysxx.tdyt"
                               :history.sync="history.t1p1_6" />
             ，土地使用权起始日期为
-            <ht-date-picker v-model="htnr.t1p1_7"
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq"
                             :history.sync="history.t1p1_7" />
             ，土地使用权终止日期为
-            <ht-date-picker v-model="htnr.t1p1_8"
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq"
                             :history.sync="history.t1p1_8" />
             。
         </p>
         <!--   t1p2      -->
-        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.xmmc">
+        <p>
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
             <ht-auto-complete v-model="ywInfo.ysxx.xmmc"
-                              read-only />
-            ，建设工程规划许可证号为
-            <ht-auto-complete v-model="ywInfo.ysxx.zh1"
-                              read-only />
-            ，建筑工程施工许可证号为
-            <ht-auto-complete v-model="ywInfo.ysxx.zh2"
-                              read-only />
-            。
-        </p>
-        <p v-else>
-
-            2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
-            <ht-auto-complete v-model="htnr.t1p2_1"
                               :history.sync="history.t1p2_1" />
             ，建设工程规划许可证号为
-            <ht-auto-complete v-model="htnr.t1p2_2"
+            <ht-auto-complete v-model="ywInfo.ysxx.zh1"
                               :history.sync="history.t1p2_2" />
             ，建筑工程施工许可证号为
-            <ht-auto-complete v-model="htnr.t1p2_3"
+            <ht-auto-complete v-model="ywInfo.ysxx.zh2"
                               :history.sync="history.t1p2_3" />
             。
         </p>
 
         <h3>第二条 预售依据</h3>
         <!--   t2p1      -->
-        <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.fzjg">
+        <p>
             该商品房已由
             <ht-auto-complete v-model="ywInfo.ysxx.fzjg"
-                              read-only />
-            批准预售，预售许可证号为
-            <ht-auto-complete v-model="ywInfo.ysxx.ysxkzh"
-                              read-only />
-            。
-        </p>
-        <p v-else>
-            该商品房已由
-            <ht-auto-complete v-model="htnr.t2p1_1"
                               :history.sync="history.t2p1_1" />
             批准预售，预售许可证号为
-            <ht-auto-complete v-model="htnr.t2p1_2"
+            <ht-auto-complete v-model="ywInfo.ysxx.ysxkzh"
                               :history.sync="history.t2p1_2" />
             。
         </p>

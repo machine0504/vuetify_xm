@@ -27,20 +27,6 @@
                 </v-stepper-content>
             </template>
         </v-stepper>
-        <v-btn
-                v-if="zhbm==555"
-                @click="applyTemplateOnZh"
-                fixed
-                fab
-                bottom
-                right
-                dark
-                color="primary"
-                style="bottom: 76px"
-
-        >
-           加载<br/>模板
-        </v-btn>
         <v-speed-dial
 		v-if="ifShow"
                 v-model="operation"
@@ -159,41 +145,6 @@
                 })
                 saveContractHistoryData(htlx.spqfht,this.ycnr)
             },
-            applyTemplateOnZh(){
-                let data = {
-                    "ywbh": 999,
-                    htlx:htlx.spqfht
-                }
-                queryContractDataByYwbh(data).then((res) => {
-                    //只替编辑的换合同内容
-                    if(res.htnr){
-                        this.htnr = res.htnr
-                    }else{
-                        this.htnr = {}
-                    }
-					//单价和总价款
-					this.htnr.t6p3_2 = this.ywInfo.t6p3_2;
-					this.htnr.t6p3_4 = this.ywInfo.t6p3_4;
-					//处理预售信息
-                    if(this.ywInfo.ysxx){
-                        this.htnr.t1p1_1 = this.ywInfo.ysxx.zdqlxz;
-                        this.htnr.t1p1_2 = this.ywInfo.ysxx.zd;
-                        this.htnr.t1p1_3 = this.ywInfo.ysxx.zhlx;
-                        this.htnr.t1p1_4 = this.ywInfo.ysxx.zhao;
-                        this.htnr.t1p1_5 = this.ywInfo.ysxx.zdmj;
-                        this.htnr.t1p1_6 = this.ywInfo.ysxx.tdyt;
-                        this.htnr.t1p1_7 = this.ywInfo.ysxx.zdsyqqsrq;
-                        this.htnr.t1p1_8 = this.ywInfo.ysxx.zdsyqzzrq;
-
-                        this.htnr.t1p2_1 = this.ywInfo.ysxx.xmmc;
-                        this.htnr.t1p2_2 = this.ywInfo.ysxx.zh1;
-                        this.htnr.t1p2_3 = this.ywInfo.ysxx.zh2;
-
-                        this.htnr.t2p1_1 = this.ywInfo.ysxx.fzjg;
-                        this.htnr.ysxkzh = this.ywInfo.ysxx.ysxkzh;
-                    }
-                })
-            }
         },
         mounted() {
             this.zhbm = this.$route.query.zhbm
@@ -216,6 +167,8 @@
             queryContractHistoryData(htlx.spqfht).then(resp => {
                 this.ycnr = resp.ycnr
             })
+			
+			
         }
     }
 </script>
