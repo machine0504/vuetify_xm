@@ -3,9 +3,11 @@
                    style="display: inline-block"
                    dense
                    hide-details
-                   v-model="index"
-                   :class="accent ? 'light-green lighten-4':''"
-                   :disabled="disabled">
+                   v-model="radio"
+                   :class="backgroundColor"
+                   :disabled="disabled"
+                   :readonly="readOnly"
+    >
         <v-radio
                 v-for="n in items.length"
                 :key="n"
@@ -14,16 +16,16 @@
         ></v-radio>
         <v-radio :value="(items.length + 1) + ''">
             <template v-slot:label>
-                <ht-input v-model="qt"
-                          :ssm="iSsm"
-                          :sm="iSm"
-                          :md="iMd"
-                          :lg="iLg"
-                          :xl="iXl"
-                          :xxl="iXxl"
-                          :size="inputSize"
-                          :disabled=" !isInputSelected || disabled"
-                          no-margin />
+                <v-text-field
+                        v-model="input"
+                        single-line
+                        dense
+                        hide-details
+                        :disabled="!isInputSelected || disabled || readOnly"
+                        :style=" {width: iSize ? iSize + 'px' : defaultInputWidth + 'px'}"
+                        class="ml-1 mr-1"
+                        @input="qt = input"
+                ></v-text-field>
                 <label>{{iAppend}}</label>
             </template>
         </v-radio>
@@ -31,13 +33,13 @@
 </template>
 
 <script>
-    import HtInput from './HtInput'
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
 
     export default {
         name: "HtRadioGroupInput",
-        components: {HtInput},
         props: {
-            accent:Boolean,
+            accent: Boolean,
+            ordinary: Boolean,
             value: {
                 type: [Object, String],
                 default: () => {
@@ -48,6 +50,7 @@
                 }
             },
             disabled: Boolean,
+            readOnly:Boolean,
             items: {
                 type: Array,
                 default: () => {
@@ -57,60 +60,85 @@
             //输入框后追加得描述信息
             iAppend: String,
             //输入框大小
-            iSsm: Boolean,
-            iSm: Boolean,
-            iMd: Boolean,
-            iLg: Boolean,
-            iXl: Boolean,
-            iXxl: Boolean,
-            iSize: Number
+            iSize: [Number,String],
+            history:Object,
+            clearOnDisabled:{
+                type: Boolean,
+                default: true,
+            }
 
         },
         data() {
             return {
-                defaultInputWidth: 120
+                defaultInputWidth: 120,
+                input: '',
+                radio: undefined,
             }
         },
+        watch:{
+          radio(val){
+              if(!this.disabled){
+                  this.index = val
+              }
+          },
+          disabled(val){
+             if(this.clearOnDisabled){
+                 if(val){
+                     this.$emit('input', {
+                         index: null,
+                         qt: null
+                     })
+                 }else {
+                     if (!this.index && this.history && !this.readOnly) {
+                         this.$emit('input', this.history)
+                     }
+                     if(this.index === (this.items.length + 1 + '')){
+                         if(this.qt){
+                             this.input = this.qt
+                             this.radio = this.index
+                         }
+                     }else{
+                         this.radio = this.index
+                     }
+                 }
+             }
+          }
+        },
         computed: {
-            inputSize() {
-                if (this.iSize) {
-                    return this.iSize
-                }
-                if (this.iSsm || this.iSm || this.iMd || this.iLg || this.iXl || this.iXxl) {
-                    return null
-                }
-                return this.defaultInputWidth
-            },
             index: {
                 get() {
                     let res
-                    let isQt = true
                     if (this.value instanceof Object && this.value.index) {
-                        res = this.value.index
+                        res =  this.value.index
                     } else {
+                        let isQt = true
                         res = this.value
-                    }
-                    for (let i = 0; i < this.items.length; i++) {
-                        if (res === this.items[i] || +res === i) {
-                            res = i + 1
-                            isQt = false
-                            break
+                        for (let i = 0; i < this.items.length; i++) {
+                            if (res === this.items[i] || +res === i) {
+                                res = i + 1
+                                isQt = false
+                                break
+                            }
+                        }
+                        if (isQt && res ) {
+                            res = this.items.length + 1
                         }
                     }
-                    if(isQt){
-                        res = this.items.length
-                    }
-
-                    // console.log('getIndex',res)
-                    return res + '' //转化为字符串
+                    return res + ''
                 },
                 set(val) {
-                    // console.log('setIndex', val)
+                    console.log('setIndex', val)
                     let qt = ''
                     if (val === (this.items.length + 1)) {
                         qt = this.qt
+                    }else{
+                        this.input = ''
                     }
                     this.$emit('input', {
+                        index: val,
+                        qt: qt
+                    })
+                    this.$emit('update:history', {
                         index: val,
                         qt: qt
                     })
@@ -122,9 +150,9 @@
                         if (
                             this.value instanceof Object) {
                             return this.value.qt
-                        } else if('null' !== this.value && 'undefined' !== this.value) {
+                        } else if ('null' !== this.value && 'undefined' !== this.value) {
                             return this.value
-                        }else{
+                        } else {
                             return ''
                         }
                     } else {
@@ -132,16 +160,54 @@
                     }
                 },
                 set(val) {
+                    console.log('setQt', val)
                     this.$emit('input', {
-                        index: this.index,
+                        index: this.items.length + 1,
+                        qt: val
+                    })
+                    this.$emit('update:history', {
+                        index: this.items.length + 1,
                         qt: val
                     })
                 }
 
             },
             isInputSelected() {
-                return this.index == (this.items.length + 1)
+                return this.index === (this.items.length + 1 + '')
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if (this.ordinary) {
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
+                }
+                if (!this.radio && !this.history) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
+            },
+        },
+        methods: {
+        },
+        created() {
+            if (!this.index && this.history && !this.readOnly) {
+                this.$emit('input', this.history)
             }
+           if(this.index === (this.items.length + 1 + '')){
+               if(this.qt){
+                   this.input = this.qt
+                   this.radio = this.index
+               }
+           }else{
+               this.radio = this.index
+           }
         }
     }
 </script>

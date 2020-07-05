@@ -3,15 +3,18 @@
               single-line
               dense
               :disabled="disabled"
+              :readonly="readOnly"
               :label="label"
               :items="items"
               v-model="val"
               :style="{width: width +''}"
-              :class="accent ? 'light-green lighten-4':''"
+              :class="backgroundColor"
               style="display: inline-block"></v-select>
 </template>
 
 <script>
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtSelect",
         props: {
@@ -19,6 +22,7 @@
             items: Array,
             value: String,
             disabled: Boolean,
+            readOnly:Boolean,
             ssm: Boolean,
             sm: Boolean,
             md: Boolean,
@@ -26,7 +30,13 @@
             xl: Boolean,
             size: Number,
             accent:Boolean,
+            ordinary: Boolean,
             fullWidth:Boolean,
+            history:String,
+            clearOnDisabled: {
+                type:Boolean,
+                default:true,
+            }
         },
         computed: {
             val: {
@@ -34,7 +44,12 @@
                     return this.value
                 },
                 set(val) {
+                    // console.log('setVal',val)
                     this.$emit('input', val)
+                    if(val){
+                        this.$emit('update:history', val)
+                    }
+
                 }
             },
             width() {
@@ -61,6 +76,24 @@
                 }
                 return this.default + 'px'
 
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if(this.ordinary){
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
+                }
+                if (!this.val && !this.history) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
             }
         },
         data() {
@@ -71,6 +104,22 @@
                 lgNum: 200,
                 xlNum: 230,
                 default: 150
+            }
+        },
+        watch:{
+          disabled(val){
+              if(this.clearOnDisabled){
+                  if(val){
+                      this.val = ''
+                  }else if (!this.val && this.history && !this.readOnly) {
+                      this.val = this.history
+                  }
+              }
+          }
+        },
+        created() {
+            if (!this.val && this.history && !this.readOnly) {
+               this.val = this.history
             }
         }
     }

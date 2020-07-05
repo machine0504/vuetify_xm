@@ -141,6 +141,9 @@ export default {
     };
   },
   async created() {
+    this.$http.get('/restGridController/getAllGridData?_code=202007050001').then(res=>{
+      console.log(res)
+    })
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         console.log(res);

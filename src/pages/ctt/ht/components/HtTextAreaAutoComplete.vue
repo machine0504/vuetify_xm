@@ -10,13 +10,15 @@
                     v-model="search"
                     :label="label"
                     :disabled="disabled"
+                    :readonly="readOnly"
                     rows="1"
                     auto-grow
                     hide-details
                     dense
                     clearable
                     clear-icon="mdi-close"
-                    :class="accent ? 'light-green lighten-4':''"
+                    class="mb-2"
+                    :class="backgroundColor"
                     v-bind="attrs"
                     v-on="{...on,keydown:stopDefaultHandler(on.keydown),click:stopDefaultHandler(on.click)}"
                     @blur="textAreaBlur"
@@ -27,7 +29,7 @@
             <v-list-item
                     v-for="(item, index) in filterItems"
                     :key="index"
-                    @click="menuListClick(item)"            >
+                    @click="menuListClick(item)">
                 <v-list-item-title>{{ item}}</v-list-item-title>
             </v-list-item>
         </v-list>
@@ -35,23 +37,30 @@
 </template>
 
 <script>
-    import htComponentColor from './ht-componet-color'
+    import {HtComponentColor} from './ht-component-color'
+
     export default {
         name: "HtTextAreaAutoComplete",
         props: {
             label: String,
-            items: {
+            history: {
                 default: () => []
             },
             value: String,
             disabled: Boolean,
-            itemsSize: {
+            readOnly: Boolean,
+            historyMax: {
                 type: [Number, String],
                 default: 10,
             },
             //强调突出
             accent: Boolean,
+            ordinary: Boolean,
             number: Boolean,
+            clearOnDisabled: {
+                type: Boolean,
+                default: true,
+            }
         },
         computed: {
             val: {
@@ -72,22 +81,22 @@
                             resItems.unshift(val)
 
                             //限制长度
-                            if (resItems.length > this.itemsLength) {
-                                resItems = resItems.slice(0, this.itemsLength)
+                            if (resItems.length > this.historyMaxLength) {
+                                resItems = resItems.slice(0, this.historyMaxLength)
                             }
                             // console.log('resItems',resItems)
-                            this.$emit('update:items', resItems)
+                            this.$emit('update:history', resItems)
                         }
                     }
                 }
             },
-            itemsLength() {
-                return +this.itemsSize
+            historyMaxLength() {
+                return +this.historyMax
             },
             itemsContent() {
                 let res;
-                if (this.items && this.items instanceof Array) {
-                    res = this.items
+                if (this.history && this.history instanceof Array) {
+                    res = this.history
                 } else {
                     res = []
                 }
@@ -115,6 +124,24 @@
                 set(val) {
                     this.menu = val
                 }
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if (this.ordinary) {
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
+                }
+                if (!this.val && this.itemsContent.length < 1) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
             }
         },
         data() {
@@ -122,7 +149,6 @@
                 menu: false,
                 search: '',
                 timer: undefined,
-
             }
         },
         methods: {
@@ -135,7 +161,7 @@
 
             textAreaBlur() {
                 // console.log('textAreaBlur')
-                if(this.menu){
+                if (this.menu) {
                     this.closeMenuTimer()
                 }
                 this.val = this.search
@@ -148,29 +174,49 @@
                 this.val = val
             },
             //组织menu在没有历史数据情况下的默认行为
-            stopDefaultHandler(defaultHandler){
+            stopDefaultHandler(defaultHandler) {
                 // console.log('stopDefaultHandler',this.filterItems.length > 0)
-                if(this.filterItems.length > 0){
+                if (this.filterItems.length > 0) {
                     return defaultHandler
                 }
-                return  ()=>{}
+                return () => {
+                }
 
             },
-            closeMenuTimer(){
+            closeMenuTimer() {
                 // console.log('closeMenu',!this.timer)
-                if(!this.timer){
+                if (!this.timer) {
                     let that = this
                     this.timer = setTimeout(() => {
                         // console.log('timer')
                         that.timer = undefined
                         that.menu = false
-                    },250)
+                    }, 250)
                 }
 
             },
 
         },
+        watch: {
+            disabled(val) {
+                if (this.clearOnDisabled) {
+                    if (val) {
+                        this.val = ''
+                    } else {
+                        if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+                            //默认用历史数据
+                            this.val = this.itemsContent[0]
+                        }
+                        this.search = this.val
+                    }
+                }
+            }
+        },
         created() {
+            if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+                //默认用历史数据
+                this.val = this.itemsContent[0]
+            }
             this.search = this.val
         }
     }
