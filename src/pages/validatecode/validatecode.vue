@@ -219,7 +219,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" :value="jd.grqch"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" :value="jd.zjhm"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占份额" v-model="jd.qlfe"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="jd.gyqk" :items="gyqkOpts"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -345,7 +346,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
-import baseUrlProcess from '@/common/baseurl.js';
+import baseUrl from '@/common/baseurl.js';
 export default {
     components:{upLoad},
 	data(){
@@ -361,6 +362,7 @@ export default {
 			ywbh: '',
 			modulesData: {},
 			hd:{},
+			gyqkOpts:[],
 			zjlbData:[]
 	    }
 	},
@@ -377,6 +379,7 @@ export default {
 					this.hd = {};
 					this.modulesData = {};
 					this.zjlbData = {};
+					this.gyqkOpts = [];
 					this.init();
 				}
 			}else{
@@ -384,6 +387,10 @@ export default {
 			}
 			
 		}
+	},
+	async beforeRouteLeave(to,from,next){
+		this.$refs.form.resetValidation();
+		next();
 	},
 	methods:{
 		//初始化
@@ -416,6 +423,8 @@ export default {
 						qlfe:100 - yyQlfe
 					})
 				}
+				//共有情况
+				
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 					this.zjlbData = res.buyer;
@@ -441,7 +450,7 @@ export default {
 		},
 		//查看合同
 		goContractFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + '/export/file/download?id=1005&ywbh='+this.ywbh)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + '/export/file/download?id=1005&ywbh='+this.ywbh)});
 		},
 		//保存业务
 		async saveFn(){

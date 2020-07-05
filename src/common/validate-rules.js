@@ -225,6 +225,14 @@ export const nullableAndLength = (len) => {
     ]
 }
 
+//权利份额
+export const qlfeRules = [
+    v => !!v || '权利份额不能为空',
+    v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
+    v => (+v>0 && +v<=100) || '只能输入0(不含0)至100(含100)之间',
+]
+
+
 export const formRules = {
     NOEmpty,
     IDRules,
@@ -241,7 +249,9 @@ export const formRules = {
     moneyRules,
     minLength,
     maxLength,
-    length
+    length,
+	checkIdNumberValid,
+	qlfeRules
 }
 
 export default {
@@ -264,5 +274,6 @@ export default {
     minLength,
     maxLength,
     length,
-    checkIdNumberValid
+    checkIdNumberValid,
+	qlfeRules
 }
