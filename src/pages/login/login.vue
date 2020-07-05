@@ -115,9 +115,11 @@ export default {
 					await this.$store.commit("userInfo/set", res);
 					if(this.$route.query._topath){
 						let _topath = decodeURIComponent(this.$route.query._topath);
-						this.$router.replace(`${_topath}`);
+            this.$router.replace(`${_topath}`);
+            console.log(123)
 					}else if(this.$route.query.id === "1"){
-						this.userid = res.userid;
+            this.userid = res.userid;
+            console.log(456)
 						this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
 					}else{
 						this.$router.replace("/index");

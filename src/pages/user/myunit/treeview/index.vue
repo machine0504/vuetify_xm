@@ -47,7 +47,10 @@ export default {
       });
     });
     //获取权限
-    await this.$http.get(`/qx/getGrantMenuIDsByGrxh?grxh=${this.$route.query.grxh}`).then(res=>{
+    await this.$http.post('/qx/getGrantMenuIDsByGrxh',{
+      xtmc:this.$xtmc,
+      grxh:this.$route.query.grxh
+    }).then(res=>{
       this.itemKey=res
     })
   },
