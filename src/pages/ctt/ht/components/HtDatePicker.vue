@@ -43,6 +43,7 @@
             month: Boolean,
             accent: Boolean,
             ordinary: Boolean,
+            history: String,
             clearOnDisabled: {
                 type: Boolean,
                 default: true,
@@ -64,6 +65,9 @@
                 },
                 set(val) {
                     this.$emit('input', val)
+                    if(val){
+                        this.$emit('update:history', val)
+                    }
                 }
             },
             type() {
@@ -88,13 +92,19 @@
         },
         watch: {
             disabled(val) {
-                if (this.clearOnDisabled && val) {
-                    this.val = null
+                if(this.clearOnDisabled){
+                    if(val){
+                        this.val = null
+                    }else if (!this.val && this.history) {
+                        this.val = this.history
+                    }
                 }
             }
         },
         created() {
-
+            if (!this.val && this.history) {
+                this.val = this.history
+            }
         }
     }
 </script>

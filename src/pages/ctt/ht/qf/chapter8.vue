@@ -14,7 +14,7 @@
         <!--   t19p3     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t19p3_1"
-                                        :items.sync="history.t19p3_1" />
+                                        :history.sync="history.t19p3_1" />
         </p>
 
         <h3>第二十条 房屋登记</h3>
@@ -25,7 +25,7 @@
             <ht-auto-complete ssm
                               v-model="htnr.t20p2_1"
                               number
-                              :items.sync="history.t20p2_1" />
+                              :history.sync="history.t20p2_1" />
             日内取得该商品房的房屋所有权证书的，双方同意按照下列第
             <ht-select ssm
                               v-model="htnr.t20p2_2"
@@ -38,18 +38,18 @@
             <ht-auto-complete ssm
                               v-model="htnr.t20p3_1"
                               number
-                              :items.sync="history.t20p3_1" />
+                              :history.sync="history.t20p3_1" />
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。买受人不解除合同的，自买受人应当完成房屋所有权登记的期限届满之次日起至实际完成房屋所有权登记之日止，出卖人按日计算向买受人支付全部房价款万分之
             <ht-auto-complete ssm
                               v-model="htnr.t20p3_2"
                               number
-                              :items.sync="history.t20p3_2" />
+                              :history.sync="history.t20p3_2" />
             的违约金。
         </p>
         <!--   t20p4     -->
         <p>2．
             <ht-text-area-auto-complete v-model="htnr.t20p4_1"
-                                        :items.sync="history.t20p4_1" />
+                                        :history.sync="history.t20p4_1" />
         </p>
         <!--   t20p5     -->
         <p>（三）因买受人的原因未能在约定期限内完成该商品房的房屋所有权转移登记的，出卖人不承担责任。</p>

@@ -27,7 +27,7 @@
         name: "HtAutoComplete",
         props: {
             label: String,
-            items: {
+            history: {
                 default: () => []
             },
             value: String,
@@ -41,7 +41,7 @@
             xxl: Boolean,
             xxxl: Boolean,
             size: Number,
-            itemsMax: {
+            historyMax: {
                 type: [Number, String],
                 default: 10,
             },
@@ -74,12 +74,12 @@
                             resItems.unshift(val)
 
                             //限制长度
-                            if (resItems.length > this.itemsMaxLength) {
-                                resItems = resItems.slice(0, this.itemsMaxLength)
+                            if (resItems.length > this.historyMaxLength) {
+                                resItems = resItems.slice(0, this.historyMaxLength)
                             }
 
                             // console.log('resItems',resItems)
-                            this.$emit('update:items', resItems)
+                            this.$emit('update:history', resItems)
                         }
                     }
                 }
@@ -115,13 +115,13 @@
                 return this.default + 'px'
 
             },
-            itemsMaxLength() {
-                return +this.itemsMax
+            historyMaxLength() {
+                return +this.historyMax
             },
             itemsContent() {
                 let res;
-                if (this.items && this.items instanceof Array) {
-                    res = this.items
+                if (this.history && this.history instanceof Array) {
+                    res = this.history
                 } else {
                     res = []
                 }

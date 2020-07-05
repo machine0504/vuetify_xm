@@ -102,25 +102,23 @@
             index: {
                 get() {
                     let res
-                    let isQt = true
                     if (this.value instanceof Object && this.value.index) {
-                        res = this.value.index
+                        res =  this.value.index
                     } else {
+                        let isQt = true
                         res = this.value
-                    }
-                    for (let i = 0; i < this.items.length; i++) {
-                        if (res === this.items[i] || +res === i) {
-                            res = i + 1
-                            isQt = false
-                            break
+                        for (let i = 0; i < this.items.length; i++) {
+                            if (res === this.items[i] || +res === i) {
+                                res = i + 1
+                                isQt = false
+                                break
+                            }
+                        }
+                        if (isQt && res ) {
+                            res = this.items.length + 1
                         }
                     }
-                    if (isQt && res) {
-                        res = this.items.length + 1
-                    }
-
-                    // console.log('getIndex',res)
-                    return res + '' //转化为字符串
+                    return res + ''
                 },
                 set(val) {
                     console.log('setIndex', val)
@@ -196,8 +194,14 @@
             if (!this.index && this.history) {
                 this.$emit('input', this.history)
             }
-            this.input = this.qt
-            this.radio = this.index
+           if(this.index === (this.items.length + 1 + '')){
+               if(this.qt){
+                   this.input = this.qt
+                   this.radio = this.index
+               }
+           }else{
+               this.radio = this.index
+           }
         }
     }
 </script>

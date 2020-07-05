@@ -3,7 +3,7 @@
         <h3>第二十一条 前期物业管理</h3>
         <!--   t21p1     -->
         <p>（一）出卖人依法选聘的前期物业服务企业为
-            <ht-auto-complete v-model="htnr.t21p1_1" :items.sync="history.t21p1_1"/>
+            <ht-auto-complete v-model="htnr.t21p1_1" :history.sync="history.t21p1_1"/>
             。
         </p>
         <!--   t21p2     -->
@@ -17,7 +17,7 @@
         <p>（三）物业服务期间，物业收费计费方式为
             <ht-radio-group-input v-model="htnr.t21p3_1" :items="['包干制','酬金制']"/>
             。物业服务费为
-            <ht-auto-complete ssm v-model="htnr.t21p3_2" number :items.sync="history.t21p3_2"/>
+            <ht-auto-complete ssm v-model="htnr.t21p3_2" number :history.sync="history.t21p3_2"/>
             元/月·平方米（建筑面积）。
         </p>
         <!--   t21p4     -->
