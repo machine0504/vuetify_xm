@@ -1,5 +1,5 @@
 <template>
-    <div style="display: inline-block;width: 150px"
+    <div style="display: inline-block;width: 170px"
          :class="backgroundColor">
         <v-menu
                 v-model="menu"
@@ -17,6 +17,7 @@
                         v-on="on"
                         single-line
                         hide-details
+                        clearable
                         :disabled="disabled || readOnly"
                         dense
                 ></v-text-field>
@@ -65,7 +66,7 @@
                 },
                 set(val) {
                     this.$emit('input', val)
-                    if(val){
+                    if (val) {
                         this.$emit('update:history', val)
                     }
                 }
@@ -85,6 +86,8 @@
                     return HtComponentColor.primaryColor
                 } else if (this.readOnly) {
                     return HtComponentColor.readOnlyColor
+                // } else if (!this.val && !this.history) {
+                //     return HtComponentColor.secondaryColor
                 } else {
                     return HtComponentColor.defaultColor
                 }
@@ -92,10 +95,10 @@
         },
         watch: {
             disabled(val) {
-                if(this.clearOnDisabled){
-                    if(val){
+                if (this.clearOnDisabled) {
+                    if (val) {
                         this.val = null
-                    }else if (!this.val && this.history && !this.readOnly) {
+                    } else if (!this.val && this.history && !this.readOnly) {
                         this.val = this.history
                     }
                 }

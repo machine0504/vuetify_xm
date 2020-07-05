@@ -13,9 +13,9 @@
                     clearable
                     append-icon=""
                     :search-input.sync="search"
-                    @blur="inputComplete"
-                    :type="number ? 'tel' : 'text'"
+                    :type="number ? 'number' : 'text'"
                     :class="backgroundColor"
+                    @blur="inputComplete"
                     style="display: inline-block">
     </v-autocomplete>
 </template>
@@ -166,10 +166,6 @@
                 if (this.search) {
                     this.val = this.search
                 }
-                if (!this.val && this.itemsContent.length > 1) {
-
-                }
-
             },
         },
         watch: {
@@ -177,7 +173,7 @@
                 if (this.clearOnDisabled) {
                     if (val) {
                         this.val = ''
-                    } else {
+                    } else  if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
                         //默认用历史数据
                         this.val = this.itemsContent[0]
                     }
@@ -185,7 +181,10 @@
             }
         },
         created() {
-            if (!this.val && this.itemsContent.length > 1) {
+            //初始化时赋值，防止里数据中不包含
+            this.val = this.value
+
+            if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
             }
