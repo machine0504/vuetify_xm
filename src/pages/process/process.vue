@@ -178,7 +178,7 @@
 	</div>
 </template>
 <script>
-import baseUrlProcess from '@/common/baseurl.js';
+import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
@@ -211,7 +211,7 @@ export default {
 		wqHeTong1(){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
@@ -219,7 +219,7 @@ export default {
 		wqHeTong2(){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=1023&qlzl=dyyg&ywbh=${this.paramData.ywbh}`
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=dyyg&ywbh=${this.paramData.ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
@@ -227,7 +227,7 @@ export default {
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
