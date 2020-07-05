@@ -2,52 +2,52 @@
     <div>
          <span v-for="(zrf,index) in ywInfo.zrf"
                :key="'zrf'+index">
-             <p>出租方：<ht-input v-model="zrf.zrfqch"
-                              disabled />（以下简称甲方）：</p>
+             <p>出租方：<ht-auto-complete v-model="zrf.zrfqch"
+                                      read-only />（以下简称甲方）：</p>
             <p>证件类型：
-                <ht-input v-model="zrf.zrfzjlb"
-                          disabled />
+                <ht-auto-complete v-model="zrf.zrfzjlb"
+                                  read-only />
             </p>
              <p>证件号码：
-                 <ht-input v-model="zrf.zrfzjhm"
-                           disabled />
+                 <ht-auto-complete v-model="zrf.zrfzjhm"
+                                   read-only />
              </p>
              <p>地&nbsp;&nbsp;址：
-                <ht-input v-model="zrf.zrflxdz"
-                          lg
-                          disabled />
+                <ht-auto-complete v-model="zrf.zrflxdz"
+                                  lg
+                                  read-only />
 
             </p>
              <p>
               电&nbsp;&nbsp;话：
-                <ht-input v-model="zrf.zrflxdh"
-                          disabled />
+                <ht-auto-complete v-model="zrf.zrflxdh"
+                                  read-only />
              </p>
 
            <span v-for="(zrfdlr,index) in zrf.zrfdlr"
                  :key="'zrfdlr-'+ index">
 
                <p>授权代理人：
-                <ht-input v-model="zrfdlr.dlrqch"
-                          disabled />
+                <ht-auto-complete v-model="zrfdlr.dlrqch"
+                                  read-only />
                 </p>
                  <p>证件类型：
-                    <ht-input v-model="zrfdlr.dlrzjlb"
-                              disabled />
+                    <ht-auto-complete v-model="zrfdlr.dlrzjlb"
+                                      read-only />
                 </p>
                  <p>证件号码：
-                     <ht-input v-model="zrfdlr.dlrzjhm"
-                               disabled />
+                     <ht-auto-complete v-model="zrfdlr.dlrzjhm"
+                                       read-only />
                  </p>
                 <p>地&nbsp;&nbsp;址：
-                    <ht-input v-model="zrfdlr.dlrlxdz"
-                              lg
-                              disabled />
+                    <ht-auto-complete v-model="zrfdlr.dlrlxdz"
+                                      lg
+                                      read-only />
                 </p>
                  <p>
                   电&nbsp;&nbsp;话：
-                    <ht-input v-model="zrfdlr.dlrlxdh"
-                              disabled />
+                    <ht-auto-complete v-model="zrfdlr.dlrlxdh"
+                                      read-only />
                  </p>
 
             </span>
@@ -55,51 +55,51 @@
          </span>
         <span v-for="(srf,index) in ywInfo.srf"
               :key="'srf'+index">
-           <p>承租租方：<ht-input v-model="srf.srfqch"
-                             disabled />（以下简称甲方）：</p>
+           <p>承租租方：<ht-auto-complete v-model="srf.srfqch"
+                                     read-only />（以下简称甲方）：</p>
             <p>证件类型：
-                <ht-input v-model="srf.srfzjlb"
-                          disabled />
+                <ht-auto-complete v-model="srf.srfzjlb"
+                                  read-only />
             </p>
              <p>证件号码：
-                 <ht-input v-model="srf.srfzjhm"
-                           disabled />
+                 <ht-auto-complete v-model="srf.srfzjhm"
+                                   read-only />
              </p>
              <p>地&nbsp;&nbsp;址：
-                <ht-input v-model="srf.srflxdz"
-                          lg
-                          disabled />
+                <ht-auto-complete v-model="srf.srflxdz"
+                                  lg
+                                  read-only />
 
             </p>
              <p>
               电&nbsp;&nbsp;话：
-                <ht-input v-model="srf.srflxdh"
-                          disabled />
+                <ht-auto-complete v-model="srf.srflxdh"
+                                  read-only />
              </p>
             <span v-for="(srfdlr,index) in srf.srfdlr"
                   :key="'srfdlr-'+ index">
 
                <p>授权代理人：
-                <ht-input v-model="srfdlr.dlrqch"
-                          disabled />
+                <ht-auto-complete v-model="srfdlr.dlrqch"
+                                  read-only />
                 </p>
                  <p>证件类型：
-                    <ht-input v-model="srfdlr.dlrzjlb"
-                              disabled />
+                    <ht-auto-complete v-model="srfdlr.dlrzjlb"
+                                      read-only />
                 </p>
                  <p>证件号码：
-                     <ht-input v-model="srfdlr.dlrzjhm"
-                               disabled />
+                     <ht-auto-complete v-model="srfdlr.dlrzjhm"
+                                       read-only />
                  </p>
                 <p>地&nbsp;&nbsp;址：
-                    <ht-input v-model="srfdlr.dlrlxdz"
-                              lg
-                              disabled />
+                    <ht-auto-complete v-model="srfdlr.dlrlxdz"
+                                      lg
+                                      read-only />
                 </p>
                  <p>
                   电&nbsp;&nbsp;话：
-                    <ht-input v-model="srfdlr.dlrlxdh"
-                              disabled />
+                    <ht-auto-complete v-model="srfdlr.dlrlxdh"
+                                      read-only />
                  </p>
 
             </span>
@@ -116,45 +116,49 @@
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
             <p>甲方房屋（以下简称该房屋）坐落于
-                <ht-input xxl
-                          v-model="h.zl"
-                          disabled />
+                <ht-auto-complete xxl
+                                  v-model="h.zl"
+                                  read-only />
                 ；位于第
-                <ht-input v-model="h.qcs"
-                          ssm
-                          disabled />
+                <ht-auto-complete v-model="h.qcs"
+                                  ssm
+                                  read-only />
                 层，房屋结构为
-                <ht-input v-model="h.jzjg"
-                          md
-                          disabled />
+                <ht-auto-complete v-model="h.jzjg"
+                                  md
+                                  read-only />
                 ，建筑面积
-                <ht-input v-model="h.jzmj"
-                          sm
-                          disabled />
+                <ht-auto-complete v-model="h.jzmj"
+                                  sm
+                                  read-only />
                 平方米（其中实际建筑面积
-                <ht-input v-model="h.tnjzmj"
-                          sm
-                          disabled />
+                <ht-auto-complete v-model="h.tnjzmj"
+                                  sm
+                                  read-only />
                 平方米，公共部位与公用房屋分摊建筑面积
-                <ht-input v-model="h.ftjzmj"
-                          sm
-                          disabled />
+                <ht-auto-complete v-model="h.ftjzmj"
+                                  sm
+                                  read-only />
                 平方米）；该房屋的土地使用权以
                 <ht-radio-group v-model="htnr.t1d8"
+                                :history.sync="history.t1d8"
                                 :items="['出让','划拨']" />
                 方式取得；该房屋平面图见本合同附件一，该房屋附着设施见附件二；房屋权属证件名称为
-                <ht-input xxl
-                          v-model="htnr.t1d9" />
+                <ht-auto-complete xxl
+                                  :history.sync="history.t1d9"
+                                  v-model="htnr.t1d9" />
                 ，证号为
-                <ht-input xxl
-                          v-model="htnr.t1d10" />。
+                <ht-auto-complete xxl
+                                  :history.sync="history.t1d10"
+                                  v-model="htnr.t1d10" />。
             </p>
         </span>
 
         <h3>第二条 房屋用途</h3>
         <p>该房屋用途为
-            <ht-input xxl
-                      v-model="htnr.t2d1" />
+            <ht-auto-complete xxl
+                              :history.sync="history.t2d1"
+                              v-model="htnr.t2d1" />
             。 除双方另有约定外，乙方不得任改变房屋用途。
         </p>
 
@@ -162,9 +166,11 @@
         <h3>第三条 租赁期限</h3>
         <!--t3p1-->
         <p>租赁期限自
-            <ht-date-picker v-model="htnr.qsrq" />
+            <ht-date-picker v-model="htnr.qsrq"
+                            :history.sync="history.qsrq" />
             至
-            <ht-date-picker v-model="htnr.jsrq" />
+            <ht-date-picker v-model="htnr.jsrq"
+                            :history.sync="history.jsrq" />
             止。
         </p>
 
@@ -172,11 +178,13 @@
         <h3>第四条 租金 </h3>
         <p>该房屋租金为
             <ht-select items="['人民币']"
-                       v-model="htnr.t4d1" />
+                       v-model="htnr.t4d1"
+                       :history.sync="history.t4d1" />
             （币种）
-            <ht-input v-model="htnr.t4d2"
-                      ssm
-                      number />
+            <ht-auto-complete v-model="htnr.t4d2"
+                              :history.sync="history.t4d2"
+                              ssm
+                              number />
             元（大写
             <ht-money-uppercase :value="htnr.t4d2" />
             ）。 租赁期间，如遇市场变化，双方可协商调整租金；除此之外，出租方不得以任何理由任意调整租金。
@@ -186,35 +194,42 @@
         <h3>第五条 付款方式</h3>
         <p>乙方应于本合同生效之日向甲方支付定金
             <ht-select items="['人民币']"
+                       :history.sync="history.t5d1"
                        v-model="t5d1" />
             （币种）
-            <ht-input v-model="htnr.t5d2"
-                      number
-                      sm />
+            <ht-auto-complete v-model="htnr.t5d2"
+                              :history.sync="history.t5d2"
+                              number
+                              sm />
             元（大写
             <ht-money-uppercase :value="htnr.t5d2" />
             ）。租金按
             <ht-radio-group :items="['月','季','年']"
+                            :history.sync="history.t5d3"
                             v-model="htnr.t5d3" />
             结算，由乙方于每
             <ht-radio-group :items="['月','季','年']"
+                            :history.sync="history.t5d4"
                             v-model="htnr.t5d4" />
             的第
-            <ht-input v-model="htnr.t5d5"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t5d5"
+                              :history.sync="history.t5d5"
+                              number
+                              ssm />
             个月的
-            <ht-input v-model="htnr.t5d6"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t5d6"
+                              :history.sync="history.t5d6"
+                              number
+                              ssm />
             日交付给甲方。
         </p>
 
         <h3>第六条 交付房屋期限</h3>
         <p>甲方于本合同生效之日起
-            <ht-input v-model="htnr.t6d1"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t6d1"
+                              :history.sync="history.t6d1"
+                              number
+                              ssm />
             日内，将该房屋交付给乙方。
         </p>
 
@@ -224,10 +239,12 @@
 
         <h3>第八条 维修养护责任</h3>
         <p>租赁期间，甲方对房屋及其附着设施每隔
-            <ht-input v-model="htnr.t8d1"
-                      ssm
-                      number />
+            <ht-auto-complete v-model="htnr.t8d1"
+                              :history.sync="history.t8d1"
+                              ssm
+                              number />
             <ht-radio-group :items="['月','年']"
+                            :history.sync="history.t8d2"
                             v-model="htnr.t8d2" />
             检查、修缮一次，乙方应予积极协助，不得阻挠施工。正常的房屋大修理费用由甲方承担；日常的房屋维修由甲方承担。因乙方管理使用不善造成房屋及其相连设备的损失和维修费用，由乙方承担责任并赔偿损失。租赁期间，防火安全、门前三包、综合治理及安全、保卫等工作，乙方应执行当地有关部门规定并承担全部责任和服从甲方监督检查。
         </p>
@@ -242,23 +259,27 @@
         <p>3．电话费；</p>
         <p>4．物业管理费；</p>
         <p>5．
-            <ht-input v-model="htnr.t10d1" />
+            <ht-auto-complete v-model="htnr.t10d1"
+                              :history.sync="history.t10d1" />
         </p>
         <p>6．
-            <ht-input v-model="htnr.t10d2" />
+            <ht-auto-complete v-model="htnr.t10d2"
+                              :history.sync="history.t10d2" />
         </p>
         <p>在租赁期，如果发生政府有关部门征收本合同未列出项目但与使用该房屋有关的费用，均由乙方支付。</p>
 
 
         <h3>第十一条 租赁期满</h3>
         <p>租赁期满后，本合同即终止，届时乙方须将房屋退还甲方。如乙方要求继续租赁，则须提前
-            <ht-input v-model="htnr.t11d1"
-                      ssm
-                      number />
+            <ht-auto-complete v-model="htnr.t11d1"
+                              :history.sync="history.t11d1"
+                              ssm
+                              number />
             个月书面向甲方提出，甲方在合同期满前
-            <ht-input v-model="htnr.t11d2"
-                      ssm
-                      number />
+            <ht-auto-complete v-model="htnr.t11d2"
+                              :history.sync="history.t11d2"
+                              ssm
+                              number />
             个月内向乙方正式书面答复，如同意继续租赁，则续签租赁合同。
         </p>
 
@@ -268,40 +289,46 @@
         <p>2．擅自将承租的房屋转让、转借他人或擅自调换使用的；</p>
         <p>3．擅自拆改承租房屋结构或改变承租房屋用途的；</p>
         <p>4．拖欠租金累计达
-            <ht-input v-model="htnr.t12d1"
-                      ssm
-                      number />
+            <ht-auto-complete v-model="htnr.t12d1"
+                              :history.sync="history.t12d1"
+                              ssm
+                              number />
             个月；
         </p>
         <p>5．利用承租房屋进行违法活动的；</p>
         <p>6．故意损坏承租房屋的；</p>
         <p>7．
-            <ht-input v-model="htnr.t12d2" />
+            <ht-auto-complete v-model="htnr.t12d2"
+                              :history.sync="history.t12d2" />
             。
         </p>
 
 
         <h3>第十三条 提前终止合同</h3>
         <p>租赁期间，任何一方提出终止合同，需提前
-            <ht-input v-model="htnr.t13d1"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t13d1"
+                              :history.sync="history.t13d1"
+                              number
+                              ssm />
             月书面通知对方，经双方协商后签订终止合同书，在终止合同书签订前，本合同仍有效。如因国家建设、不可抗力因素或出现本合同第十条规定的情形，甲方必须终止合同时，一般应提前
-            <ht-input v-model="htnr.t13d2"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t13d2"
+                              :history.sync="history.t13d2"
+                              number
+                              ssm />
             个月书面通知乙方。乙方的经济损失甲方不予补偿。
         </p>
 
         <h3>第十四条 违约责任</h3>
         <p>租赁期间双方必须信守合同，任何一方违反本合同的规定，按年度须向对方交纳年度租金的
-            <ht-input v-model="htnr.t14d1"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t14d1"
+                              :history.sync="history.t14d1"
+                              number
+                              ssm />
             %作为违约金。乙方逾期未交付租金的，每逾期一日，甲方有权按月租金的
-            <ht-input v-model="htnr.t14d2"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t14d2"
+                              :history.sync="history.t14d2"
+                              number
+                              ssm />
             %向乙方加收滞纳金。
         </p>
 
@@ -319,15 +346,18 @@
 
         <h3>第十九条 合同份数</h3>
         <p>本合同连同附件一式
-            <ht-input v-model="htnr.t19d1"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t19d1"
+                              :history.sync="history.t19d1"
+                              number
+                              ssm />
             份，甲、乙双方各执一份，
-            <ht-input v-model="htnr.t19d2" />
+            <ht-auto-complete v-model="htnr.t19d2"
+                              :history.sync="history.t19d2" />
             持
-            <ht-input v-model="htnr.t19d3"
-                      number
-                      ssm />
+            <ht-auto-complete v-model="htnr.t19d3"
+                              :history.sync="history.t19d3"
+                              number
+                              ssm />
             份，均具有同等效力。
         </p>
 
@@ -336,19 +366,20 @@
 </template>
 
 <script>
-    import HtInput from '../components/HtInput'
     import HtMoneyUppercase from '../components/HtMoneyUppercase'
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtDatePicker from '../components/HtDatePicker'
     import HtSelect from '../components/HtSelect'
+    import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
 
 
     export default {
         name: "htContent",
-        components: {HtRadioGroup, HtSelect, HtDatePicker, HtInput, HtMoneyUppercase},
+        components: {HtAutoComplete, HtRadioGroup, HtSelect, HtDatePicker, HtMoneyUppercase},
         props: {
             value: Object,
-            ywInfo: Object
+            ywInfo: Object,
+            ycnr: Object,
         },
         data() {
             return {}
@@ -360,6 +391,17 @@
                 },
                 set(val) {
                     this.$emit('input', val)
+                }
+            },
+            history: {
+                get() {
+                    if (this.ycnr) {
+                        return this.ycnr
+                    }
+                    return {}
+                },
+                set(val) {
+                    this.$emit('update:ycnr', val)
                 }
             }
         },

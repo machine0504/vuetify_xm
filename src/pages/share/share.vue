@@ -3,11 +3,15 @@
    <v-card max-width="450" elevation="12" style="position: relative;width: 100%;">
 	 <v-row class="ma-0 px-5" justify="center" style="padding-top:20px">
 		 <template v-if="shareConfig">
-			 <div class="t">
+			 <div class="t" v-if="shareConfig.config1">
 			 			 <div class="l"><span>{{shareConfig.config1}}</span></div>
 			 			 <div class="r"><span>{{shareConfig.config2}}</span></div>
 			 </div>
-			 <div class="b">
+			 <div class="t" v-if="shareConfig.config11">
+			 			 <div class="l"><span>{{shareConfig.config11}}</span></div>
+			 			 <div class="r"><span>{{shareConfig.config22}}</span></div>
+			 </div>
+			 <div class="b"  v-if="shareConfig.config3">
 			 			 <bit-tip :tip="shareConfig.config3" center></bit-tip>
 			 </div>
 		 </template>
