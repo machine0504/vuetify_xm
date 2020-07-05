@@ -23,15 +23,18 @@
             value: String,
             label: String,
             disabled: Boolean,
-            readOnly:Boolean,
+            readOnly: Boolean,
+            clearOnDisabled: {
+                type: Boolean,
+                default: true,
+            }
         },
         model: {
             prop: 'value',
             event: 'input'
         },
         data() {
-            return {
-            }
+            return {}
         },
         computed: {
             val: {
@@ -42,27 +45,27 @@
                     this.$emit('input', val)
                 }
             },
-            backgroundColor(){
+            backgroundColor() {
                 if (this.disabled) {
                     return HtComponentColor.disabledColor
                 } else if (this.accent) {
                     return HtComponentColor.primaryColor
-                } else if(this.readOnly){
+                } else if (this.readOnly) {
                     return HtComponentColor.readOnlyColor
-                }else{
+                } else {
                     return HtComponentColor.defaultColor
                 }
             }
         },
-        watch:{
-            disabled(val){
-                if(val && this.clearOnDisabled){
+        watch: {
+            disabled(val) {
+                if (val && this.clearOnDisabled) {
                     this.val = ''
                 }
             }
         },
         created() {
-            if(this.disabled && this.clearOnDisabled){
+            if (this.disabled && this.clearOnDisabled) {
                 this.val = ''
             }
         }

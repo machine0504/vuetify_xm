@@ -38,11 +38,15 @@
             value: String,
             label: String,
             disabled: Boolean,
-            readOnly:Boolean,
+            readOnly: Boolean,
             future: Boolean,
             month: Boolean,
             accent: Boolean,
             ordinary: Boolean,
+            clearOnDisabled: {
+                type: Boolean,
+                default: true,
+            }
         },
         model: {
             prop: 'value',
@@ -68,17 +72,24 @@
                 }
                 return 'date'
             },
-            backgroundColor(){
+            backgroundColor() {
                 if (this.disabled) {
                     return HtComponentColor.disabledColor
                 } else if (this.ordinary) {
                     return HtComponentColor.defaultColor
                 } else if (this.accent) {
                     return HtComponentColor.primaryColor
-                }else if (this.readOnly) {
+                } else if (this.readOnly) {
                     return HtComponentColor.readOnlyColor
                 } else {
                     return HtComponentColor.defaultColor
+                }
+            }
+        },
+        watch: {
+            disabled(val) {
+                if (this.clearOnDisabled && val) {
+                    this.val = null
                 }
             }
         },

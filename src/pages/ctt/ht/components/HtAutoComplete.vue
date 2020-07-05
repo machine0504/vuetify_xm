@@ -32,7 +32,7 @@
             },
             value: String,
             disabled: Boolean,
-            readOnly:Boolean,
+            readOnly: Boolean,
             ssm: Boolean,
             sm: Boolean,
             md: Boolean,
@@ -50,6 +50,10 @@
             ordinary: Boolean,
             number: Boolean,
             fullWidth: Boolean,
+            clearOnDisabled: {
+                type: Boolean,
+                default: true,
+            }
         },
         computed: {
             val: {
@@ -128,7 +132,7 @@
                 if (this.disabled) {
                     return HtComponentColor.disabledColor
                 }
-                if(this.ordinary){
+                if (this.ordinary) {
                     return HtComponentColor.defaultColor
                 }
                 if (this.accent) {
@@ -161,6 +165,22 @@
                 // console.log('blur',this.search)
                 if (this.search) {
                     this.val = this.search
+                }
+                if (!this.val && this.itemsContent.length > 1) {
+
+                }
+
+            },
+        },
+        watch: {
+            disabled(val) {
+                if (this.clearOnDisabled) {
+                    if (val) {
+                        this.val = ''
+                    } else {
+                        //默认用历史数据
+                        this.val = this.itemsContent[0]
+                    }
                 }
             }
         },

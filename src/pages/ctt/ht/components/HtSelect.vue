@@ -33,6 +33,10 @@
             ordinary: Boolean,
             fullWidth:Boolean,
             history:String,
+            clearOnDisabled: {
+                type:Boolean,
+                default:true,
+            }
         },
         computed: {
             val: {
@@ -101,6 +105,17 @@
                 xlNum: 230,
                 default: 150
             }
+        },
+        watch:{
+          disabled(val){
+              if(this.clearOnDisabled){
+                  if(val){
+                      this.val = ''
+                  }else if (!this.val && this.history) {
+                      this.val = this.history
+                  }
+              }
+          }
         },
         created() {
             if (!this.val && this.history) {

@@ -62,6 +62,10 @@
             //输入框大小
             iSize: [Number,String],
             history:Object,
+            clearOnDisabled:{
+                type: Boolean,
+                default: true,
+            }
 
         },
         data() {
@@ -73,7 +77,25 @@
         },
         watch:{
           radio(val){
-              this.index = val
+              if(!this.disabled){
+                  this.index = val
+              }
+          },
+          disabled(val){
+             if(this.clearOnDisabled){
+                 if(val){
+                     this.$emit('input', {
+                         index: null,
+                         qt: null
+                     })
+                 }else {
+                     if (!this.index && this.history) {
+                         this.$emit('input', this.history)
+                     }
+                     this.input = this.qt
+                     this.radio = this.index
+                 }
+             }
           }
         },
         computed: {
@@ -175,7 +197,7 @@
                 this.$emit('input', this.history)
             }
             this.input = this.qt
-            this.radio = this.inde
+            this.radio = this.index
         }
     }
 </script>

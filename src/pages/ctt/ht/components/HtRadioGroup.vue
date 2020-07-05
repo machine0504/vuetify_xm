@@ -35,6 +35,10 @@
                 }
             },
             history:String,
+            clearOnDisabled:{
+                type: Boolean,
+                default: true,
+            }
         },
         computed: {
             val: {
@@ -76,6 +80,18 @@
                     return HtComponentColor.secondaryColor
                 }
                 return HtComponentColor.defaultColor
+            }
+        },
+        watch:{
+            disabled(val){
+                if(this.clearOnDisabled){
+                    if(val){
+                        this.val = null
+                    }else if((this.val === undefined || this.val === null)
+                        && (this.history !== undefined || this.history != null)){
+                        this.val = this.history
+                    }
+                }
             }
         },
         created() {
