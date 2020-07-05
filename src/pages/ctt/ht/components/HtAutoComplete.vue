@@ -3,7 +3,8 @@
                     single-line
                     dense
                     hide-no-data
-                    :readonly="disabled"
+                    :disabled="disabled"
+                    :readonly="readOnly"
                     :label="label"
                     :items="itemsContent"
                     v-model="val"
@@ -12,39 +13,47 @@
                     clearable
                     append-icon=""
                     :search-input.sync="search"
+                    :type="number ? 'number' : 'text'"
+                    :class="backgroundColor"
                     @blur="inputComplete"
-                    :type="number ? 'tel' : 'text'"
-                    :class="accent ? 'light-green lighten-4':''"
                     style="display: inline-block">
     </v-autocomplete>
 </template>
 
 <script>
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtAutoComplete",
         props: {
             label: String,
-            items: {
+            history: {
                 default: () => []
             },
             value: String,
             disabled: Boolean,
+            readOnly: Boolean,
             ssm: Boolean,
             sm: Boolean,
             md: Boolean,
             lg: Boolean,
             xl: Boolean,
-            xxl:Boolean,
-            xxxl:Boolean,
+            xxl: Boolean,
+            xxxl: Boolean,
             size: Number,
-            itemsSize: {
+            historyMax: {
                 type: [Number, String],
-                default: 50,
+                default: 10,
             },
             //强调突出
             accent: Boolean,
-            number:Boolean,
-            fullWidth:Boolean,
+            ordinary: Boolean,
+            number: Boolean,
+            fullWidth: Boolean,
+            clearOnDisabled: {
+                type: Boolean,
+                default: true,
+            }
         },
         computed: {
             val: {
@@ -55,22 +64,22 @@
                     // console.log('valSet')
                     this.$emit('input', val)
                     //更新历史数据
-                    if(val){
+                    if (val) {
                         let resItems = [...this.itemsContent]
                         let itemIndex = resItems.indexOf(val)
-                        if(itemIndex !== 0) {
+                        if (itemIndex !== 0) {
                             if (itemIndex !== -1) {
                                 resItems.splice(itemIndex, 1)
                             }
                             resItems.unshift(val)
 
                             //限制长度
-                            if (resItems.length > this.itemsLength) {
-                                resItems = resItems.slice(0, this.itemsLength)
+                            if (resItems.length > this.historyMaxLength) {
+                                resItems = resItems.slice(0, this.historyMaxLength)
                             }
 
                             // console.log('resItems',resItems)
-                            this.$emit('update:items', resItems)
+                            this.$emit('update:history', resItems)
                         }
                     }
                 }
@@ -100,45 +109,84 @@
                 if (this.xxxl) {
                     return this.xxxlNum + 'px'
                 }
-                if(this.fullWidth){
+                if (this.fullWidth) {
                     return '100%'
                 }
                 return this.default + 'px'
 
             },
-            itemsLength() {
-                return +this.itemsSize
+            historyMaxLength() {
+                return +this.historyMax
             },
             itemsContent() {
                 let res;
-                if (this.items && this.items instanceof Array) {
-                    res = this.items
+                if (this.history && this.history instanceof Array) {
+                    res = this.history
                 } else {
                     res = []
                 }
                 // console.log('itemContent', res)
                 return res
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                }
+                if (this.ordinary) {
+                    return HtComponentColor.defaultColor
+                }
+                if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
+                }
+                if (!this.val && this.itemsContent.length < 1) {
+                    return HtComponentColor.secondaryColor
+                }
+                return HtComponentColor.defaultColor
             }
         },
         data() {
             return {
                 search: '',
                 ssmNum: 100,
-                smNum :150,
+                smNum: 150,
                 mdNum: 200,
                 lgNum: 300,
                 xlNum: 350,
                 xxlNum: 420,
                 xxxlNum: 520,
-                default: 250
+                default: 250,
             }
         },
-        methods:{
-            inputComplete(){
+        methods: {
+            inputComplete() {
                 // console.log('blur',this.search)
-                if(this.search){
+                if (this.search) {
                     this.val = this.search
                 }
+            },
+        },
+        watch: {
+            disabled(val) {
+                if (this.clearOnDisabled) {
+                    if (val) {
+                        this.val = ''
+                    } else  if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+                        //默认用历史数据
+                        this.val = this.itemsContent[0]
+                    }
+                }
+            }
+        },
+        created() {
+            //初始化时赋值，防止里数据中不包含
+            this.val = this.value
+
+            if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+                //默认用历史数据
+                this.val = this.itemsContent[0]
             }
         }
     }
