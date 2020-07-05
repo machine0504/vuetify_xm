@@ -35,3 +35,12 @@
 .ctt.v-data-table td, .ctt.v-data-table th{
 	padding: 0px 2px !important;
 }
+
+/*去除 number类型输入框的 箭头*/
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}

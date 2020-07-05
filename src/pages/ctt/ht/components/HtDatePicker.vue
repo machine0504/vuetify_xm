@@ -1,6 +1,6 @@
 <template>
-    <div style="display: inline-block;width: 150px"
-         :class="accent ? 'light-green lighten-4':''">
+    <div style="display: inline-block;width: 170px"
+         :class="backgroundColor">
         <v-menu
                 v-model="menu"
                 :close-on-content-click="false"
@@ -17,7 +17,8 @@
                         v-on="on"
                         single-line
                         hide-details
-                        :disabled="disabled"
+                        clearable
+                        :disabled="disabled || readOnly"
                         dense
                 ></v-text-field>
             </template>
@@ -30,15 +31,24 @@
 </template>
 
 <script>
+    import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
+
     export default {
         name: "HtDatePicker",
         props: {
             value: String,
             label: String,
             disabled: Boolean,
+            readOnly: Boolean,
             future: Boolean,
             month: Boolean,
             accent: Boolean,
+            ordinary: Boolean,
+            history: String,
+            clearOnDisabled: {
+                type: Boolean,
+                default: true,
+            }
         },
         model: {
             prop: 'value',
@@ -46,7 +56,7 @@
         },
         data() {
             return {
-                menu: false
+                menu: false,
             }
         },
         computed: {
@@ -56,6 +66,9 @@
                 },
                 set(val) {
                     this.$emit('input', val)
+                    if (val) {
+                        this.$emit('update:history', val)
+                    }
                 }
             },
             type() {
@@ -63,6 +76,37 @@
                     return 'month'
                 }
                 return 'date'
+            },
+            backgroundColor() {
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                } else if (this.ordinary) {
+                    return HtComponentColor.defaultColor
+                } else if (this.accent) {
+                    return HtComponentColor.primaryColor
+                } else if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
+                // } else if (!this.val && !this.history) {
+                //     return HtComponentColor.secondaryColor
+                } else {
+                    return HtComponentColor.defaultColor
+                }
+            }
+        },
+        watch: {
+            disabled(val) {
+                if (this.clearOnDisabled) {
+                    if (val) {
+                        this.val = null
+                    } else if (!this.val && this.history && !this.readOnly) {
+                        this.val = this.history
+                    }
+                }
+            }
+        },
+        created() {
+            if (!this.val && this.history && !this.readOnly) {
+                this.val = this.history
             }
         }
     }

@@ -3,7 +3,7 @@
         <h3>第十八条  物业管理</h3>
         <!--   t18p1     -->
         <p>（一）出卖人依法选聘的前期物业服务企业为
-            <ht-auto-complete v-model="htnr.t18p1_1" :items.sync="history.t18p1_1"/>
+            <ht-auto-complete v-model="htnr.t18p1_1" :history.sync="history.t18p1_1"/>
             。
         </p>
         <!--   t18p2     -->
@@ -17,7 +17,7 @@
         <p>（三）物业服务期间，物业收费计费方式为
             <ht-radio-group-input v-model="htnr.t18p3_1" :items="['包干制','酬金制']"/>
             。物业服务费为
-            <ht-auto-complete ssm v-model="htnr.t18p3_2" number :items.sync="history.t18p3_2"/>
+            <ht-auto-complete ssm v-model="htnr.t18p3_2" number :history.sync="history.t18p3_2"/>
             元/月·平方米（建筑面积）。
         </p>
         <!--   t18p4     -->
