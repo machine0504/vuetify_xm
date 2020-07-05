@@ -51,7 +51,7 @@
 		<v-btn v-if="ywxh==6518" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
+		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
 			<v-btn @click="dwFresh()">
 				<span>单位列表</span>
 				<v-icon>mdi-locker-multiple</v-icon>
@@ -81,6 +81,7 @@
 		data: () => ({
 			//底部导航
 			activeBtn: -1,
+			qhbtn:-1,
 			//查询区域
 			dwqch: null,
 			//data-table控制区
@@ -148,7 +149,6 @@
 			},
 			//查询条件
 			resetTable() {
-				this.activeBtn = this.activeBtn - 1
 				this.pageNo = 1
 			    this.itemsPerPage = 10
 				this.queryByPage()
@@ -188,7 +188,7 @@
 					if(this.dwqch){
 						postData.dwqch = this.dwqch
 					}
-					zy_querybycjr('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_query_fy('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
