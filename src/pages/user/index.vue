@@ -76,6 +76,12 @@ export default {
         console.log(res);
         this.grqch = res.userinfo.grqch;
         this.lxdh = res.userinfo.lxdh;
+        //超级管理员
+        if(res.userinfo.grxh===1){
+          this.items.push({
+            text:'管理设置',icon:'mdi-youtube-studio',to:'/user/setting'
+          })
+        }
       });
       //切换角色
       await this.$http

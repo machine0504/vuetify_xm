@@ -30,7 +30,10 @@ export default {
     itemKey:[]
   }),
   async created() {
-    await this.$http.get("/qx/menus/auth").then(res => {
+    //获取用户所有菜单
+    await this.$http.post("/qx/management/menus/tree",{
+      xtmc:this.$xtmc
+    }).then(res => {
       console.log(res);
       this.items = res;
       this.items.forEach(value => {
@@ -46,7 +49,7 @@ export default {
         });
       });
     });
-    //获取权限
+    //获取当前用户权限
     await this.$http.post('/qx/getGrantMenuIDsByGrxh',{
       xtmc:this.$xtmc,
       grxh:this.$route.query.grxh
@@ -69,7 +72,7 @@ export default {
       this.newarr = newarr.concat(e);
       console.log(this.newarr);
     },
-    //保存数据
+    //保存用户数据
     saveData() {
       //超级管理员
       // this.$http.post('/qx/management/grant/forDefault',{
@@ -82,7 +85,8 @@ export default {
       this.$http
         .post("/qx/grant2user", {
           targetUserIds: [this.$route.query.grxh],
-          authList: this.newarr
+          authList: this.newarr,
+          xtmc:this.$xtmc
         })
         .then(res => {
           this.$router.replace('/index')
