@@ -13,8 +13,22 @@ export const zy_querybycjr = (zy, pageno, pagesize, data) => http.post('/busines
 			issfyx: "1"
 		}
 	});
-//资源条件查询
+//资源条件查询-有效-但不分页
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
+	query: { ...data,
+		issfyx: "1"
+	}
+});
+//详细界面使用ywbh
+export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
+	query: { 
+		...data
+	}
+});
+//资源条件查询-分页
+export const zy_query_fy = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/query', {
+	pageno: pageno,
+	pagesize: pagesize ? pagesize : Vue.prototype.$CT.ITEMSPERPAGE,
 	query: { ...data,
 		issfyx: "1"
 	}
@@ -50,6 +64,8 @@ export const yw_goDetail = (_this, ywxh, item) => {
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
+//资源注销
+export const zyCancel = (zy,data) => http.post('/businesszy/' + zy + '/cancel',data)
 
 //宗地合并
 export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
