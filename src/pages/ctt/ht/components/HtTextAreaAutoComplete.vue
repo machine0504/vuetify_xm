@@ -17,6 +17,7 @@
                     dense
                     clearable
                     clear-icon="mdi-close"
+                    class="mb-2"
                     :class="backgroundColor"
                     v-bind="attrs"
                     v-on="{...on,keydown:stopDefaultHandler(on.keydown),click:stopDefaultHandler(on.click)}"
@@ -202,7 +203,7 @@
                     if (val) {
                         this.val = ''
                     } else {
-                        if (!this.val && this.itemsContent.length > 1) {
+                        if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
                             //默认用历史数据
                             this.val = this.itemsContent[0]
                         }
@@ -212,7 +213,7 @@
             }
         },
         created() {
-            if (!this.val && this.itemsContent.length > 1) {
+            if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
             }

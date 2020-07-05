@@ -87,7 +87,7 @@
                 if(this.clearOnDisabled){
                     if(val){
                         this.val = null
-                    }else if((this.val === undefined || this.val === null)
+                    }else if((this.val === undefined || this.val === null) && !this.readOnly
                         && (this.history !== undefined || this.history != null)){
                         this.val = this.history
                     }
@@ -95,7 +95,7 @@
             }
         },
         created() {
-            if((this.val === undefined || this.val === null)
+            if((this.val === undefined || this.val === null && !this.readOnly)
                 && (this.history !== undefined || this.history != null)){
                 this.val = this.history
             }

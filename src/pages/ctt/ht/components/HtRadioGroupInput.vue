@@ -89,11 +89,17 @@
                          qt: null
                      })
                  }else {
-                     if (!this.index && this.history) {
+                     if (!this.index && this.history && !this.readOnly) {
                          this.$emit('input', this.history)
                      }
-                     this.input = this.qt
-                     this.radio = this.index
+                     if(this.index === (this.items.length + 1 + '')){
+                         if(this.qt){
+                             this.input = this.qt
+                             this.radio = this.index
+                         }
+                     }else{
+                         this.radio = this.index
+                     }
                  }
              }
           }
@@ -191,7 +197,7 @@
         methods: {
         },
         created() {
-            if (!this.index && this.history) {
+            if (!this.index && this.history && !this.readOnly) {
                 this.$emit('input', this.history)
             }
            if(this.index === (this.items.length + 1 + '')){

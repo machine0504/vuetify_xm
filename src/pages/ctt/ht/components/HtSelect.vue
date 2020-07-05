@@ -111,14 +111,14 @@
               if(this.clearOnDisabled){
                   if(val){
                       this.val = ''
-                  }else if (!this.val && this.history) {
+                  }else if (!this.val && this.history && !this.readOnly) {
                       this.val = this.history
                   }
               }
           }
         },
         created() {
-            if (!this.val && this.history) {
+            if (!this.val && this.history && !this.readOnly) {
                this.val = this.history
             }
         }

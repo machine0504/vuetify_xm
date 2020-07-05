@@ -7,6 +7,8 @@
             rows="1"
             auto-grow
             clearable
+            hide-details
+            class="mb-2"
             clear-icon="mdi-cancel"
             :class="backgroundColor"
             style="display: inline-block;width: 100%;"
