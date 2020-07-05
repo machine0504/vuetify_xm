@@ -1,16 +1,28 @@
 <template>
 	<div class="page-list pa-4" v-if="!isLoad">
 		<template v-if="listData.length>=0">
-			<!-- 查询 -->
-			<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
-				<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
-					<v-col class="py-0 px-4" cols="12" xs="12" sm="12" md="5" lg="4" style="display: flex;justify-content:space-between;align-items: center;">
-						<v-text-field class="pt-0 mt-0" clearable outlined hide-details v-model="keyword" placeholder="输入关键词筛选" append-icon="mdi-filter"></v-text-field>
-					</v-col>
-				</v-row>
-			</div>
+			<!-- 查询 --> 
+			<template v-if="listType=='XFZ'">
+				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
+					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
+						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
+							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" placeholder="输入业务编号搜索"></v-text-field>
+							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>搜索</v-btn>
+						</v-col>
+					</v-row>
+				</div>
+			</template>
+			<template v-else>
+				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
+					<v-row style="display: flex;flex-wrap: wrap;justify-content: flex-start;align-items: center;">
+						<v-col class="py-0 px-4" cols="12" xs="12" sm="12" md="5" lg="4" style="display: flex;justify-content:space-between;align-items: center;">
+							<v-text-field class="pt-0 mt-0" clearable outlined hide-details v-model="keyword" placeholder="输入关键词筛选" append-icon="mdi-filter"></v-text-field>
+						</v-col>
+					</v-row>
+				</div>
+			</template>
 			<!-- 结果 -->
-			<div class="result-div mt-4 mt-md-8 mt-lg-10">
+			<div class="result-div mt-4 mt-md-8 mt-lg-10"  v-if="listType!='XFZ'">
 				<v-data-table class="bit-table" :headers="headers"  :items="listData"  item-key="listitem" :search="keyword"  
 				:page="+currPageNo" 
 				:items-per-page="+pageSize" 
@@ -91,9 +103,9 @@ export default {
 		
 		if(this.ywxh){
 			this.listType = 'KFQY'
-		}else if(this.$route.query&&this.$route.query.code&&this.$route.query.code=='gRLbList'){
+		}else if(!this.ywxh&&this.$route.query&&this.$route.query.code&&this.$route.query.code=='gRLbList'){
 			this.listType = 'GR'
-		}else if(this.dwInfo){
+		}else if(!this.ywxh&&this.dwInfo){
 			this.listType = 'DW'
 		}
 		await this.init();
@@ -104,7 +116,9 @@ export default {
 			if(this.listType=='DW'){
 				this.getGridData();
 			}else if(this.listType=='GR'){
-				this.getMyHistory()
+				this.getMyHistory();
+			}else{
+				this.getZhDataFn();
 			}
 		}
 	},
@@ -113,15 +127,7 @@ export default {
 		async init(){
 			await this.$loading.show();
 			console.log('列表类型:',this.listType)
-			if(this.listType=='KFQY'){
-				this.headers = [
-					{ text: '小区名称', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'xmmc' },
-					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'lh' },
-					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'zl' },
-					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
-				];
-				await this.getZhDataFn();
-			}else if(this.listType=='DW'){
+			if(this.listType=='DW'){
 				this.headers = [
 					{ text: '创建时间', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'cjsj' },
 					{ text: '业务编号', align: 'center', sortable: false, class:'bit-table-header', width:"", value: 'ywbh' },
@@ -141,26 +147,39 @@ export default {
 					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'btns' }
 				];
 				await this.getMyHistory();
+			}else{
+				this.headers = [
+					{ text: '小区名称', align: 'center', sortable: false, class:'bit-table-header', width:"20%", value: 'xmmc' },
+					{ text: '幢号', align: 'center', sortable: false, class:'bit-table-header', width:"30%", value: 'lh' },
+					{ text: '坐落', align: 'center', sortable: false, class:'bit-table-header',width:"30%", value: 'zl' },
+					{ text: '操作', align: 'center', sortable: false, class:'bit-table-header',width:"20%", value: 'btns' }
+				];
+				await this.getZhDataFn();
 			}
 		},
 		//获取幢列表
 		async getZhDataFn(){
 			await this.$loading.show();
 			await this.$api.getLpbZh1({ywxh:this.ywxh,dwqch:this.dwInfo?this.dwInfo.dwqch:'000'}).then(async res=>{
-				if(res.zh1){
+				if(res.zh1.length>0){
 					this.listData = res.zh1;
 					this.isLoad = false;
 					await this.$loading.hide();
 				}else{
-					await this.$loading.hide();
-					this.isLoad = false;
-					await this.$message.error('未查询到房屋信息!')
+					// 判断是不是消费者
+					if(!this.dwInfo||this.dwInfo.dwqch=='000'){
+						this.listType = 'XFZ'
+						console.log('列表类型:',this.listType)
+						await this.$loading.hide();
+						this.isLoad = false;
+					}else{
+						await this.$loading.hide();
+						this.isLoad = false;
+						await this.$message.error('未查询到房屋信息!')
+					}
+					
 				}
 			}).catch(err=>{this.isLoad = false;})
-		},
-		//楼盘表
-		goLPBFn(item){
-			this.$bit.router.push('/louPanBiao',{lh:encodeURIComponent(item.lh),zxh:item.zxh,ywxh:this.ywxh})
 		},
 		//获取历史记录（单位）
 		async getGridData(){
@@ -188,6 +207,10 @@ export default {
 				await this.$loading.hide();
 			}).catch(err=>{this.isLoad = false;})
 		},
+		//楼盘表
+		goLPBFn(item){
+			this.$bit.router.push('/louPanBiao',{lh:encodeURIComponent(item.lh),zxh:item.zxh,ywxh:this.ywxh})
+		},
 		//撤销
 		async cancelFn(item){
 			let ywbh = item.ywbh;
@@ -214,7 +237,26 @@ export default {
 		//详情
 		goDetailFn(item){
 			this.$bit.router.push('/detail',{ywbh:item.ywbh})
+		},
+		//搜索业务编号
+		async searchFn(){
+			await document.activeElement.blur();
+			if(this.keyword!=''){
+				await this.$loading.show();
+				await this.$api.queryDetailData({ywbh:this.keyword}).then(async res=>{
+					await this.$loading.hide();
+					if(res.ywbh&&res.ywxh){
+						this.$bit.router.push('/validatecode',{ywbh:res.ywbh,ywxh:res.ywxh})
+					}else{
+						await this.$message.error('未查询到该业务编号!');
+					}
+				})
+			}else{
+				await this.$message.warning('请输入业务编号!');
+			}
+			
 		}
+		
 	}
 };
 </script>
