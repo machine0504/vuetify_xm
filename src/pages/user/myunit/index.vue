@@ -91,7 +91,7 @@
                     label="联系电话"
                   ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6">
+                <!-- <v-col cols="12" sm="6">
                   <v-text-field
                     dense
                     disabled
@@ -99,7 +99,7 @@
                     prepend-icon="mdi-account-outline"
                     label="居民身份证"
                   ></v-text-field>
-                </v-col>
+                </v-col> -->
               </v-row>
             </v-expansion-panel-content>
           </v-expansion-panel>
