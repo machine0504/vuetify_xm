@@ -1,7 +1,7 @@
 <template>
     <v-container >
         <v-row  class="ht-step">
-            <HtContent v-model="htnr" :yw-info="ywInfo"/>
+            <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="history"/>
         </v-row>
         <v-btn
                 @click="saveHt"
@@ -20,7 +20,13 @@
 
 <script>
     import HtContent from './HtContent'
-    import {queryContractDataByYwbh, saveContractData} from '@/apis/ctt-ht'
+    import {
+        htlx,
+        queryContractDataByYwbh,
+        queryContractHistoryData,
+        saveContractData,
+        saveContractHistoryData
+    } from '@/apis/ctt-ht'
 
 
     export default {
@@ -52,6 +58,7 @@
                     //保存成功后操作
                     this.$message.success(res)
                 })
+                saveContractHistoryData(htlx.zlht,this.ycnr)
             }
         },
         created() {
@@ -67,6 +74,10 @@
             }else{
                 this.$message.error('未获取到 ywbh的值')
             }
+            //加载预存数据
+            queryContractHistoryData(htlx.zlht).then(resp => {
+                this.ycnr = resp.ycnr
+            })
         }
     }
 </script>

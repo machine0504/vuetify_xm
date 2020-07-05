@@ -5,31 +5,31 @@
         <p>
             1、出卖人以
             <ht-radio-group-input v-model="htnr.t1p1_1"
-                                  :history="history.t1p1_1"
+                                  :history.sync="history.t1p1_1"
                                   :items="['出让','划拨']" />
             方式取得坐落于
             <ht-auto-complete v-model="htnr.t1p1_2"
-                              :history="history.t1p1_2"
+                              :history.sync="history.t1p1_2"
                               xl />
             地块的建设用地使用权。该地块
             <ht-radio-group v-model="htnr.t1p1_3"
-                            :history="history.t1p1_3"
+                            :history.sync="history.t1p1_3"
                             :items="['国有土地使用证号','不动产权证书号']" />
             为
             <ht-auto-complete v-model="htnr.t1p1_4"
-                              :history="history.t1p1_4" />
+                              :history.sync="history.t1p1_4" />
             ，土地使用权面积为
             <ht-auto-complete v-model="htnr.t1p1_5"
-                              :history="history.t1p1_5" />
+                              :history.sync="history.t1p1_5" />
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
             <ht-auto-complete v-model="htnr.t1p1_6"
-                              :history="history.t1p1_6" />
+                              :history.sync="history.t1p1_6" />
             ，土地使用权起始日期为
             <ht-date-picker v-model="htnr.t1p1_7"
-                            :history="history.t1p1_7" />
+                            :history.sync="history.t1p1_7" />
             ，土地使用权终止日期为
             <ht-date-picker v-model="htnr.t1p1_8"
-                            :history="history.t1p1_8" />
+                            :history.sync="history.t1p1_8" />
             。
         </p>
         <!--   t1p2      -->
@@ -37,13 +37,13 @@
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
             <ht-auto-complete v-model="htnr.t1p2_1"
-                              :history="history.t1p2_1" />
+                              :history.sync="history.t1p2_1" />
             ，建设工程规划许可证号为
             <ht-auto-complete v-model="htnr.t1p2_2"
-                              :history="history.t1p2_2" />
+                              :history.sync="history.t1p2_2" />
             ，建筑工程施工许可证号为
             <ht-auto-complete v-model="htnr.t1p2_3"
-                              :history="history.t1p2_3" />
+                              :history.sync="history.t1p2_3" />
             。
         </p>
 
@@ -52,25 +52,25 @@
         <!--   t2p1      -->
         <p> 该商品房已取得
             <ht-radio-group v-model="htnr.t2p1_1"
-                            :history="history.t2p1_1"
+                            :history.sync="history.t2p1_1"
                             :items="['建设工程竣工验收备案证明文件','《房屋所有权证》']" />
             ,
             <ht-radio-group v-model="htnr.t2p1_2"
-                            :history="history.t2p1_2"
+                            :history.sync="history.t2p1_2"
                             :items="['备案号','《房屋所有权证》证号']" />
             为
             <ht-auto-complete v-model="htnr.t2p1_3"
-                              :history="history.t2p1_3" />
+                              :history.sync="history.t2p1_3" />
             。
         </p>
         <!--   t2p2      -->
         <p>
             <ht-radio-group v-model="htnr.t2p2_1"
-                            :history="history.t2p2_1"
+                            :history.sync="history.t2p2_1"
                             :items="['备案机构','房屋登记机构']" />
             为
             <ht-auto-complete v-model="htnr.t2p2_2"
-                              :history="history.t2p2_2" />
+                              :history.sync="history.t2p2_2" />
             。
         </p>
 
@@ -166,7 +166,7 @@
         <p>
             与该商品房有关的抵押情况为
             <ht-radio-group :items="['抵押','未抵押']"
-                            :history="history.t4p1_1"
+                            :history.sync="history.t4p1_1"
                             v-model="htnr.t4p1_1" />
         </p>
         <!--   t4p2      -->
@@ -184,7 +184,7 @@
                               :history.sync="history.t4p3_1" />
             ， 抵押登记日期：
             <ht-date-picker v-model="htnr.t4p3_2"
-                            :history="history.t4p3_2" />
+                            :history.sync="history.t4p3_2" />
         </p>
         <!--   t4p4      -->
         <p>债务履行期限：
@@ -200,27 +200,27 @@
         <!--   t5p1      -->
         <p>该商品房的租赁情况为
             <ht-radio-group v-model="htnr.t5p1_1"
-                            :history="history.t5p1_1"
+                            :history.sync="history.t5p1_1"
                             :items="['已出租','未出租']" />
             。
         </p>
         <!--   t5p2      -->
         <p>出卖人与买受人已将该商品房出租，
             <ht-radio-group v-model="htnr.t5p2_1"
-                            :history="history.t5p2_1"
+                            :history.sync="history.t5p2_1"
                             :items="['买受人为该商品房承租人','承租人放弃优先购买权']" />
             。
         </p>
         <!--   t5p3      -->
         <p>租赁期限：
             <ht-date-picker v-model="htnr.t5p3_1"
-                            :history="history.t5p3_1" />
+                            :history.sync="history.t5p3_1" />
             至
             <ht-date-picker v-model="htnr.t5p3_2"
-                            :history="history.t5p3_2" />
+                            :history.sync="history.t5p3_2" />
             。出卖人与买受人经协商一致，自本合同约定的交付日至租赁期限届满期间的房屋收益归
             <ht-radio-group :items="['出卖人','买受人']"
-                            :history="history.t5p3_3"
+                            :history.sync="history.t5p3_3"
                             v-model="htnr.t5p3_3" />
             所有。
         </p>
@@ -262,7 +262,7 @@
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，
             由出卖人支付
             <ht-radio-group :items="['已付房价款一倍','买受人全部损失']"
-                            :history="history.t6p6_2"
+                            :history.sync="history.t6p6_2"
                             v-model="htnr.t6p6_2" />
             的赔偿金。
         </p>
