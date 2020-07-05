@@ -158,6 +158,7 @@
                 xxlNum: 420,
                 xxxlNum: 520,
                 default: 250,
+                isHasHistory:false,
             }
         },
         methods: {
@@ -173,7 +174,7 @@
                 if (this.clearOnDisabled) {
                     if (val) {
                         this.val = ''
-                    } else  if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+                    } else  if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                         //默认用历史数据
                         this.val = this.itemsContent[0]
                     }
@@ -183,10 +184,16 @@
         created() {
             //初始化时赋值，防止里数据中不包含
             this.val = this.value
+            this.search = this.value
 
-            if (!this.val && this.itemsContent.length > 1 && !this.readOnly) {
+            if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
+            }
+            this.isHasHistory = {
+                val : this.val,
+                item: this.itemsContent,
+                read: this.readOnly
             }
         }
     }
