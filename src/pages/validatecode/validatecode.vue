@@ -3,7 +3,7 @@
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="ywdy">
+			<template v-if="modulesData && modulesData.hd &&ywdy">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -17,7 +17,7 @@
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="成交价格" :value="hd.cjjg"></bit-input>
+										<bit-input disabled label="成交价格" :value="modulesData.hd.cjjg"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -387,7 +387,7 @@ export default {
 					this.init();
 				}
 			}else{
-				this.$confirm('参数错误!'[{text:'知道了'}])
+				this.$confirm('参数错误!',[{text:'知道了'}])
 			}
 			
 		}

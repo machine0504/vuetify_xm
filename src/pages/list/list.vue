@@ -232,11 +232,11 @@ export default {
 		},
 		//流程进度
 		goProcessFn(item){
-			this.$bit.router.push('/process',{ywbh:item.ywbh})
+			this.$bit.router.push('/process',{ywbh:item.ywbh,ywxh:item.ywmcxh})
 		},
 		//详情
 		goDetailFn(item){
-			this.$bit.router.push('/detail',{ywbh:item.ywbh})
+			this.$bit.router.push('/detail',{ywbh:item.ywbh,ywxh:item.ywmcxh})
 		},
 		//搜索业务编号
 		async searchFn(){
