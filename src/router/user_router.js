@@ -61,5 +61,9 @@ export default [{
   path: '/user/swtichuser',
   name: 'swtichuser',
   component: () => import('../pages/user/swtichuser/index')
+},{
+  path: '/user/setting',
+  name: 'setting',
+  component: () => import('../pages/user/setting/index')
 }
 ]
