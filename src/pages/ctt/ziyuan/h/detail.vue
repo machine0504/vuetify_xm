@@ -9,7 +9,7 @@
 						<v-card-text class="py-2 px-0 pb-0" elevation="5">
 							<v-row class="pa-0 ma-0">
 								<template>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
 										<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
 									</v-col>
 								</template>
@@ -138,6 +138,7 @@
 										</v-col>
 										<v-col class="py-0 d-flex justify-space-around" cols="12">
 											<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
+											<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
 										</v-col>
 										<v-col class="py-0 d-flex justify-space-around" cols="12">
 										</v-col>
@@ -168,6 +169,8 @@
 	import {
 		zy_add,
 		zy_query,
+		zyCancel,
+		zy_query_ywbh
 	} from '../../../../apis/ctt-yw/zy.js'
 
 
@@ -176,6 +179,7 @@
 		data: () => ({
 			is_success: true,//默认不可编辑,不保存
 			is_show_btn: false,
+			is_btn_zx: false,
 			//form表单校验结果
 			valid: true,
 			//form 输入项
@@ -241,10 +245,11 @@
 				let postData = {}
 				if(this.paramObj.hxh){
 					postData.hxh = this.paramObj.hxh
+					postData.issfyx = "1"
 				}else if(this.paramObj.ywbh){
 					postData.ywbh = this.paramObj.ywbh
 				}
-				zy_query('h',postData).then(resp => {
+				zy_query_ywbh('h',postData).then(resp => {
 					this.yw_obj = resp
 					console.log('页面初始化数据',resp)
 					//获取数据并校验数据
@@ -256,7 +261,7 @@
 						obj.zxh +=''
 						this.bussinfo = obj
 					}else{
-						this.$message.error("查询成功,但是返回户数据为空")
+						// this.$message.error("查询成功,但是返回户数据为空")
 					}
 					this.checkIfEdit()
 				})
@@ -264,10 +269,12 @@
 			//校验是否编辑
 			checkIfEdit(){
 				if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-					this.is_success = false
-					this.is_show_btn = true
+					if(this.ywxh == 6708 || this.ywxh == 6718 || this.ywxh == 6723 || this.ywxh == 6728){
+						this.is_success = false
+						this.is_show_btn=true
+					}
 				}else if(this.ywxh == 6713 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
-					this.is_show_btn = true
+					this.is_btn_zx=true
 				}else if(this.ywxh == 6718 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
 					this.is_success = false
 					this.is_show_btn = true
@@ -277,6 +284,7 @@
 				}else{
 					this.is_success = true
 					this.is_show_btn = false
+					this.is_btn_zx = false
 				}
 			},
 			//保存
@@ -304,10 +312,10 @@
 								this.bussinfo.zl = resp.h[0].zl;
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}else{
-								this.$message.error("操作成功,但是返回户数据为空")
+								// this.$message.error("操作成功,但是返回户数据为空")
 							}
 						}else{
-							this.$message.error("操作成功,但是返回数据为空")
+							// this.$message.error("操作成功,但是返回数据为空")
 						}
 				   }).catch((err) => {
 					   this.$message.error(err)
@@ -315,6 +323,23 @@
 				} else {
 				    this.$message.error('输入校验不合格!')
 				}
+			},
+			//注销
+			cancel(){
+				let hList = []
+				hList.push(this.bussinfo)
+				const postData = {
+				   ywxh: this.ywxh,
+				   ywbh: this.ywbh_yw,
+				   h: hList
+				}
+				console.log(postData)
+				zyCancel('h',postData).then(resp => {
+					this.ywbh_yw = resp.ywbh
+					this.$message.success("操作成功")
+				}).catch((err) => {
+					this.$message.error(err)
+				})
 			},
 		}
 	}
