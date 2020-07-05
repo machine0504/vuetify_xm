@@ -259,7 +259,7 @@ djzqxhItems:[
 		//校验是否编辑
 		checkIfEdit(){
 			if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-				if(this.ywxh == 6633 || this.ywxh == 6643){
+				if(this.ywxh == 6633 || this.ywxh == 6643 || this.ywxh == 6648 || this.ywxh == 6653){
 					this.is_success = false
 					this.is_show_btn=true
 				}
