@@ -3,6 +3,7 @@
                 v-model="checkbox"
                 :label="label"
                 :disabled="disabled"
+                :readonly="readOnly"
                 dense
                 hide-details
                 style="display: inline-block">
@@ -24,10 +25,11 @@
             value: Boolean,
             label: String,
             disabled: Boolean,
+            readOnly:Boolean,
             noMargin: Boolean,
             accent:Boolean,
             ordinary: Boolean,
-            history,
+            history:Boolean,
         },
         model: {
             prop: 'value',
@@ -59,6 +61,9 @@
                 }
                 if (this.accent) {
                     return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
                 }
                 if ((this.val === undefined || this.val === null)
                     && (this.history === undefined || this.history === null)) {

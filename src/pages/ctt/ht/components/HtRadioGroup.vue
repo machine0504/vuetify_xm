@@ -5,7 +5,9 @@
                    hide-details
                    v-model="val"
                    :class="backgroundColor"
-                   :disabled="disabled">
+                   :disabled="disabled"
+                   :readonly="readOnly"
+    >
         <v-radio
                 v-for="n in radioNum"
                 :key="n"
@@ -25,13 +27,14 @@
             ordinary: Boolean,
             value: String,
             disabled: Boolean,
+            readOnly:Boolean,
             items: {
                 type: Array,
                 default: () => {
                     return []
                 }
             },
-            history,
+            history:String,
         },
         computed: {
             val: {
@@ -64,6 +67,9 @@
                 }
                 if (this.accent) {
                     return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
                 }
                 if ((this.val === undefined || this.val === null)
                     && (this.history === undefined || this.history === null)) {

@@ -3,6 +3,7 @@
             v-model="val"
             :label="label"
             :disabled="disabled"
+            :readonly="readOnly"
             rows="1"
             auto-grow
             clearable
@@ -22,6 +23,7 @@
             value: String,
             label: String,
             disabled: Boolean,
+            readOnly:Boolean,
         },
         model: {
             prop: 'value',
@@ -29,7 +31,6 @@
         },
         data() {
             return {
-                backgroundColor: ''
             }
         },
         computed: {
@@ -40,15 +41,29 @@
                 set(val) {
                     this.$emit('input', val)
                 }
+            },
+            backgroundColor(){
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                } else if (this.accent) {
+                    return HtComponentColor.primaryColor
+                } else if(this.readOnly){
+                    return HtComponentColor.readOnlyColor
+                }else{
+                    return HtComponentColor.defaultColor
+                }
+            }
+        },
+        watch:{
+            disabled(val){
+                if(val && this.clearOnDisabled){
+                    this.val = ''
+                }
             }
         },
         created() {
-            if (this.disabled) {
-                this.backgroundColor = HtComponentColor.disabledColor
-            } else if (this.accent) {
-                this.backgroundColor = HtComponentColor.primaryColor
-            } else {
-                this.backgroundColor = HtComponentColor.defaultColor
+            if(this.disabled && this.clearOnDisabled){
+                this.val = ''
             }
         }
     }

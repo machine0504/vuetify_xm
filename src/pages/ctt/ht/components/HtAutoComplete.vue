@@ -3,7 +3,8 @@
                     single-line
                     dense
                     hide-no-data
-                    :readonly="disabled"
+                    :disabled="disabled"
+                    :readonly="readOnly"
                     :label="label"
                     :items="itemsContent"
                     v-model="val"
@@ -31,6 +32,7 @@
             },
             value: String,
             disabled: Boolean,
+            readOnly:Boolean,
             ssm: Boolean,
             sm: Boolean,
             md: Boolean,
@@ -131,6 +133,9 @@
                 }
                 if (this.accent) {
                     return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
                 }
                 if (!this.val && this.itemsContent.length < 1) {
                     return HtComponentColor.secondaryColor

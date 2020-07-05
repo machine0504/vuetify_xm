@@ -5,21 +5,21 @@
         <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.zdqlxz" >
 
             1、出卖人以
-            <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz" :items="['出让','划拨']" disabled/>
+            <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz" :items="['出让','划拨']" read-only/>
             方式取得坐落于
-            <ht-input v-model="ywInfo.ysxx.zd" xl disabled/>
+            <ht-input v-model="ywInfo.ysxx.zd" xl read-only/>
             地块的建设用地使用权。该地块
-            <ht-radio-group v-model="ywInfo.ysxx.zhlx" :items="['国有土地使用证号','不动产权证书号']" disabled/>
+            <ht-radio-group v-model="ywInfo.ysxx.zhlx" :items="['国有土地使用证号','不动产权证书号']" read-only/>
             为
-            <ht-input xxl v-model="ywInfo.ysxx.zhao" disabled/>
+            <ht-input xxl v-model="ywInfo.ysxx.zhao" read-only/>
             ，土地使用权面积为
-            <ht-input v-model="ywInfo.ysxx.zdmj" disabled/>
+            <ht-input v-model="ywInfo.ysxx.zdmj" read-only/>
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
-            <ht-input v-model="ywInfo.ysxx.tdyt" disabled/>
+            <ht-input v-model="ywInfo.ysxx.tdyt" read-only/>
             ，土地使用权起始日期为
-            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq" disabled/>
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq" read-only/>
             ，土地使用权终止日期为
-            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq" disabled/>
+            <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq" read-only/>
             。
         </p>
         <p v-else>
@@ -46,11 +46,11 @@
         <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.xmmc">
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
-            <ht-input v-model="ywInfo.ysxx.xmmc" disabled/>
+            <ht-input v-model="ywInfo.ysxx.xmmc" read-only/>
             ，建设工程规划许可证号为
-            <ht-input v-model="ywInfo.ysxx.zh1" disabled/>
+            <ht-input v-model="ywInfo.ysxx.zh1" read-only/>
             ，建筑工程施工许可证号为
-            <ht-input v-model="ywInfo.ysxx.zh2" disabled/>
+            <ht-input v-model="ywInfo.ysxx.zh2" read-only/>
             。
         </p>
 		<p v-else>
@@ -68,9 +68,9 @@
         <!--   t2p1      -->
         <p v-if="ywInfo.ysxx22 && ywInfo.ysxx.fzjg">
             该商品房已由
-            <ht-input v-model="ywInfo.ysxx.fzjg" disabled/>
+            <ht-input v-model="ywInfo.ysxx.fzjg" read-only/>
             批准预售，预售许可证号为
-            <ht-input v-model="ywInfo.ysxx.ysxkzh" disabled/>
+            <ht-input v-model="ywInfo.ysxx.ysxkzh" read-only/>
             。
         </p>
 		<p v-else>
@@ -88,53 +88,53 @@
             <p>
 
                 1、该商品房的规划用途为
-                <ht-radio-group-input v-model="h.ghyt" :items="['一般住宅','办公','商业']" disabled/>
+                <ht-radio-group-input v-model="h.ghyt" :items="['一般住宅','办公','商业']" read-only/>
                 。
             </p>
             <!--   t3p2      -->
             <p>
 
                 2、该商品房所在建筑物的主体结构为
-                <ht-input v-model="h.jzjg" sm disabled/>
+                <ht-input v-model="h.jzjg" sm read-only/>
                 ，建筑总层数为
-                <ht-input v-model="h.zcs" ssm disabled/>
+                <ht-input v-model="h.zcs" ssm read-only/>
                 层，其中地上
-                <ht-input v-model="h.dscs" ssm disabled/>
+                <ht-input v-model="h.dscs" ssm read-only/>
                 层，地下
-                <ht-input v-model="h.dxcs" ssm disabled/>
+                <ht-input v-model="h.dxcs" ssm read-only/>
                 层。
             </p>
             <!--   t3p3      -->
             <p>
 
                 3、该商品房为第一条规定项目中的
-                <ht-input v-model="h.zl" xxl disabled/>
+                <ht-input v-model="h.zl" xxl read-only/>
                 。房屋竣工后，如房号发生改变，不影响该商品房的特定位置。该商品房的平面图见附件一。
             </p>
             <!--   t3p4      -->
             <p>
 
                 4、该商品房的房产测绘机构为
-                <ht-input v-model="h.chjg" disabled/>
+                <ht-input v-model="h.chjg" read-only/>
                 ，其预测建筑面积共
-                <ht-input v-model="h.jzmj" ssm disabled/>
+                <ht-input v-model="h.jzmj" ssm read-only/>
                 平方米，其中套内建筑面积
-                <ht-input v-model="h.tnjzmj" ssm disabled/>
+                <ht-input v-model="h.tnjzmj" ssm read-only/>
                 平方米，分摊共有建筑面积
-                <ht-input v-model="h.ftjzmj" ssm disabled/>
+                <ht-input v-model="h.ftjzmj" ssm read-only/>
                 平方米。该商品房共用部位见附件二。
             </p>
             <!--   t3p5      -->
             <p>
 
                 该商品房层高为
-                <ht-input v-model="h.cg" disabled ssm/>
+                <ht-input v-model="h.cg" read-only ssm/>
                 米，有
-                <ht-input v-model="h.ytsl" ssm disabled/>
+                <ht-input v-model="h.ytsl" ssm read-only/>
                 个阳台，其中
-                <ht-input v-model="h.fbytsl" ssm disabled/>
+                <ht-input v-model="h.fbytsl" ssm read-only/>
                 个阳台为封闭式，
-                <ht-input v-model="h.kfytsl" ssm disabled/>
+                <ht-input v-model="h.kfytsl" ssm read-only/>
                 个阳台为非封闭式。阳台是否封闭以规划设计文件为准。
             </p>
         </span>

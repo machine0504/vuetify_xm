@@ -10,6 +10,7 @@
                     v-model="search"
                     :label="label"
                     :disabled="disabled"
+                    :readonly="readOnly"
                     rows="1"
                     auto-grow
                     hide-details
@@ -46,6 +47,7 @@
             },
             value: String,
             disabled: Boolean,
+            readOnly:Boolean,
             itemsMax: {
                 type: [Number, String],
                 default: 10,
@@ -127,6 +129,9 @@
                 }
                 if (this.accent) {
                     return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
                 }
                 if (!this.val && this.itemsContent.length < 1) {
                     return HtComponentColor.secondaryColor

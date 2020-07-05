@@ -3,6 +3,7 @@
               single-line
               dense
               :disabled="disabled"
+              :readonly="readOnly"
               :label="label"
               :items="items"
               v-model="val"
@@ -21,6 +22,7 @@
             items: Array,
             value: String,
             disabled: Boolean,
+            readOnly:Boolean,
             ssm: Boolean,
             sm: Boolean,
             md: Boolean,
@@ -30,7 +32,7 @@
             accent:Boolean,
             ordinary: Boolean,
             fullWidth:Boolean,
-            history,
+            history:String,
         },
         computed: {
             val: {
@@ -38,10 +40,12 @@
                     return this.value
                 },
                 set(val) {
+                    // console.log('setVal',val)
                     this.$emit('input', val)
-                    if(val !== this.history){
+                    if(val){
                         this.$emit('update:history', val)
                     }
+
                 }
             },
             width() {
@@ -78,6 +82,9 @@
                 }
                 if (this.accent) {
                     return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
                 }
                 if (!this.val && !this.history) {
                     return HtComponentColor.secondaryColor

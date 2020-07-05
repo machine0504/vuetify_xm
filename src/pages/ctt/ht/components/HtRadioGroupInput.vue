@@ -5,7 +5,9 @@
                    hide-details
                    v-model="radio"
                    :class="backgroundColor"
-                   :disabled="disabled">
+                   :disabled="disabled"
+                   :readonly="readOnly"
+    >
         <v-radio
                 v-for="n in items.length"
                 :key="n"
@@ -19,7 +21,7 @@
                         single-line
                         dense
                         hide-details
-                        :disabled="!isInputSelected || disabled"
+                        :disabled="!isInputSelected || disabled || readOnly"
                         :style=" {width: iSize ? iSize + 'px' : defaultInputWidth + 'px'}"
                         class="ml-1 mr-1"
                         @input="qt = input"
@@ -48,6 +50,7 @@
                 }
             },
             disabled: Boolean,
+            readOnly:Boolean,
             items: {
                 type: Array,
                 default: () => {
@@ -58,7 +61,7 @@
             iAppend: String,
             //输入框大小
             iSize: [Number,String],
-            history,
+            history:Object,
 
         },
         data() {
@@ -155,6 +158,9 @@
                 }
                 if (this.accent) {
                     return HtComponentColor.primaryColor
+                }
+                if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
                 }
                 if (!this.radio && !this.history) {
                     return HtComponentColor.secondaryColor

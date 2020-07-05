@@ -3,55 +3,55 @@
         <h3>第六条 计价方式与价款</h3>
         <!--   t6p1     -->
         <p>出卖人与买受人按照下列第
-            <ht-select v-model="htnr.t6p1_1" :items="['1','2','3','4']"/>
+            <ht-select v-model="htnr.t6p1_1" :items="['1','2','3','4']" ssm accent/>
             种方式计算该商品房价款：
         </p>
         <!--   t6p2     -->
         <p> 1．按照套内建筑面积计算，该商品房单价为每平方米
-            <ht-select :items="bzItems" v-model="htnr.t6p2_1"></ht-select>
+            <ht-select :items="bzItems" v-model="htnr.t6p2_1" :disabled="htnr.t6p1_1 !== '1'" :history.sync="history.t6p2_1"/>
             （币种）
-            <ht-input v-model="htnr.t6p2_2" number sm />
+            <ht-input v-model="htnr.t6p2_2" number sm  accent :disabled="htnr.t6p1_1 !== '1'" clear-on-disabled/>
             元，
             总价款为
-            <ht-select :items="bzItems" v-model="htnr.t6p2_3"></ht-select>
+            <ht-select :items="bzItems" v-model="htnr.t6p2_3" :disabled="htnr.t6p1_1 !== '1'"/>
             （币种）
-            <ht-input v-model="htnr.t6p2_4" number sm/>
+            <ht-input v-model="htnr.t6p2_4" number sm  accent :disabled="htnr.t6p1_1 !== '1'"/>
             元（大写
-            <ht-money-uppercase :value="htnr.t6p2_4"/>
+            <ht-money-uppercase :value="htnr.t6p2_4" />
             ）。
         </p>
         <!--   t6p3     -->
         <p> 2．按照建筑面积计算，该商品房单价为每平方米
-            <ht-select :items="bzItems" v-model="htnr.t6p3_1"></ht-select>
+            <ht-select :items="bzItems" v-model="htnr.t6p3_1" :disabled="htnr.t6p1_1 !== '2'"/>
             （币种）
-            <ht-input v-model="htnr.t6p3_2" number sm/>
+            <ht-input v-model="htnr.t6p3_2" number sm :disabled="htnr.t6p1_1 !== '2'"/>
             元，
             总价款为
-            <ht-select :items="bzItems" v-model="htnr.t6p3_3"></ht-select>
+            <ht-select :items="bzItems" v-model="htnr.t6p3_3" :disabled="htnr.t6p1_1 !== '2'"/>
             （币种）
-            <ht-input v-model="htnr.t6p3_4" number sm/>
+            <ht-input v-model="htnr.t6p3_4" number sm :disabled="htnr.t6p1_1 !== '2'"/>
             元（大写
-            <ht-money-uppercase :value="htnr.t6p3_4"/>
+            <ht-money-uppercase :value="htnr.t6p3_4" />
             ）。
         </p>
         <!--   t6p4     -->
         <p> 3．按照套计算，该商品房总价款为
-            <ht-select :items="bzItems" v-model="htnr.t6p4_1"></ht-select>
+            <ht-select :items="bzItems" v-model="htnr.t6p4_1" :disabled="htnr.t6p1_1 !== '3'"/>
             （币种）
-            <ht-input v-model="htnr.t6p4_2" number sm/>
+            <ht-input v-model="htnr.t6p4_2" number sm :disabled="htnr.t6p1_1 !== '3'"/>
             元（大写
-            <ht-money-uppercase :value="htnr.t6p4_2"/>
+            <ht-money-uppercase :value="htnr.t6p4_2" />
             ）。
         </p>
         <!--   t6p5     -->
         <p> 4．按照
-            <ht-auto-complete v-model="htnr.t6p5_1" :items.sync="history.t6p5_1"/>
+            <ht-auto-complete v-model="htnr.t6p5_1" :items.sync="history.t6p5_1" :disabled="htnr.t6p1_1 !== '4'"/>
             计算，该商品房总价款为
-            <ht-select :items="bzItems" v-model="htnr.t6p5_2"></ht-select>
+            <ht-select :items="bzItems" v-model="htnr.t6p5_2" :disabled="htnr.t6p1_1 !== '4'"/>
             （币种）
-            <ht-input v-model="htnr.t6p5_3" number sm/>
+            <ht-input v-model="htnr.t6p5_3" number sm :disabled="htnr.t6p1_1 !== '4'"/>
             元（大写
-            <ht-money-uppercase :value="htnr.t6p5_3"/>
+            <ht-money-uppercase :value="htnr.t6p5_3" />
             ）。
         </p>
 

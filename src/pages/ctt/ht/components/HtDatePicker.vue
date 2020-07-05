@@ -17,7 +17,7 @@
                         v-on="on"
                         single-line
                         hide-details
-                        :disabled="disabled"
+                        :disabled="disabled || readOnly"
                         dense
                 ></v-text-field>
             </template>
@@ -38,6 +38,7 @@
             value: String,
             label: String,
             disabled: Boolean,
+            readOnly:Boolean,
             future: Boolean,
             month: Boolean,
             accent: Boolean,
@@ -50,7 +51,6 @@
         data() {
             return {
                 menu: false,
-                backgroundColor: ''
             }
         },
         computed: {
@@ -68,17 +68,22 @@
                 }
                 return 'date'
             },
+            backgroundColor(){
+                if (this.disabled) {
+                    return HtComponentColor.disabledColor
+                } else if (this.ordinary) {
+                    return HtComponentColor.defaultColor
+                } else if (this.accent) {
+                    return HtComponentColor.primaryColor
+                }else if (this.readOnly) {
+                    return HtComponentColor.readOnlyColor
+                } else {
+                    return HtComponentColor.defaultColor
+                }
+            }
         },
         created() {
-            if (this.disabled) {
-                this.backgroundColor = HtComponentColor.disabledColor
-            } else if (this.ordinary) {
-                this.backgroundColor = HtComponentColor.defaultColor
-            } else if (this.accent) {
-                this.backgroundColor = HtComponentColor.primaryColor
-            } else {
-                this.backgroundColor = HtComponentColor.defaultColor
-            }
+
         }
     }
 </script>

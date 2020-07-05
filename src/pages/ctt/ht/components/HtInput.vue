@@ -7,6 +7,7 @@
             dense
             hide-details
             :disabled="disabled"
+            :readonly="readOnly"
             style="display: inline-block"
             :style=" fluid ? {width: '100%'} :{width: width + 'px'}"
             :class="dyClass"
@@ -22,6 +23,7 @@
             label: String,
             noMargin:Boolean,
             disabled: Boolean,
+            readOnly: Boolean,
             number:Boolean,
             date:Boolean,
             ssm :Boolean,
@@ -34,6 +36,7 @@
             fluid:Boolean,
             size:Number,
             accent:Boolean,
+            clearOnDisabled:Boolean,
         },
         model: {
             prop: 'value',
@@ -106,6 +109,8 @@
                     res += HtComponentColor.disabledColor
                 }else if(this.accent){
                     res += HtComponentColor.primaryColor
+                }else if(this.readOnly){
+                    res += HtComponentColor.readOnlyColor
                 }else{
                     res += HtComponentColor.defaultColor
                 }
@@ -113,6 +118,18 @@
                     res += ' ml-1 mr-1'
                 }
                 return res
+            }
+        },
+        watch:{
+            disabled(val){
+                if(val && this.clearOnDisabled){
+                    this.val = ''
+                }
+            }
+        },
+        created() {
+            if(this.disabled && this.clearOnDisabled){
+                this.val = ''
             }
         }
     }

@@ -5,6 +5,8 @@ export const HtComponentColor = {
     secondaryColor:'amber lighten-4',
     //默认
     defaultColor:'grey lighten-4',
-    //禁用的，数据不可编辑的，数据来源于业务
-    disabledColor: 'light-green lighten-4',
+    //只读的，数据不可编辑的，数据来源于业务
+    readOnlyColor: 'light-green lighten-4',
+    //禁用的
+    disabledColor: '',
 }
