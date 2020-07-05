@@ -1,7 +1,7 @@
 <template>
 	<div class="page-detail pa-3">
 	<!-- 业务基本信息 -->
-	<template>
+	<template v-if="ywbh_yw">
 		<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
 		<div class="seller-content">
 			<div class="seller-div mb-3">
@@ -10,7 +10,7 @@
 						<v-row class="pa-0 ma-0">
 							<template>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled label="业务编号"></bit-input>
+									<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
 								</v-col>
 							</template>
 						</v-row>
@@ -25,8 +25,8 @@
 			<div class="seller-div mb-3">
 				<v-card class="pt-2">
 		<!-- 拆分前 -->
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
-				<v-row class="pa-0 ma-0">
+		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4">
+				<v-row class="pa-0 ma-0" v-if="!ywbh_yw">
 					<!-- 宗地信息 -->
 					<v-col class="py-0" cols="12" sm="6">
 						<bit-input label="宗地序号" v-model="bussinfo.zdxh" disabled></bit-input>
@@ -114,7 +114,7 @@
 				<v-expansion-panels>
 					<v-expansion-panel v-for="(zdItem,i) in newItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}
-							<v-btn v-show="i > 1 && !is_success" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
+							<v-btn v-show="i > 1 && !ywbh_yw" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
 						</v-expansion-panel-header>
 						<v-expansion-panel-content>
 								<v-row class="pa-0 ma-0">
@@ -123,7 +123,7 @@
 										<bit-input label="宗地序号" v-model="zdItem.zdxh" disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="地籍子区名称" v-model="zdItem.djzqxh" :items="djzqxhItems" :readonly="is_success" item-text="djzqmc" item-value="djzqxh"
+										<bit-select label="地籍子区名称" v-model="zdItem.djzqxh" :items="djzqxhItems" :disabled="is_success" item-text="djzqmc" item-value="djzqxh"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col v-if="zdItem.zddjdydm" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -133,92 +133,92 @@
 										<bit-input label="宗地代码" v-model="zdItem.zddm" auto-grow disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="宗地特征码1" v-model="zdItem.zdtzm1" :items="$selectList.zdtzm1" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="宗地特征码1" v-model="zdItem.zdtzm1" :items="$selectList.zdtzm1" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="宗地特征码2" v-model="zdItem.zdtzm" :items="$selectList.zdtzm" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="宗地特征码2" v-model="zdItem.zdtzm" :items="$selectList.zdtzm" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="路街巷" v-model="zdItem.ljx" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success" auto-grow></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="小区/院号" v-model="zdItem.xqyh" :rules="validateRules.NOEmpty" 
-										maxlength="20" :counter="20" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="东至" v-model="zdItem.dz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="西至" v-model="zdItem.xz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="南至" v-model="zdItem.nz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="北至" v-model="zdItem.bz" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="坐落" v-model="zdItem.zl" :rules="validateRules.NOEmpty" 
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success" auto-grow></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="面积单位" v-model="zdItem.mjdw" :items="$selectList.mjdw" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="面积单位" v-model="zdItem.mjdw" :items="$selectList.mjdw" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="宗地面积" v-model="zdItem.zdmj" :rules="validateRules.float2Rules"
-										maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="宗地用途" v-model="zdItem.tdyt" :items="$selectList.zdyt" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="宗地用途" v-model="zdItem.tdyt" :items="$selectList.zdyt" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="土地等级" v-model="zdItem.tddj" :items="$selectList.tddj" :readonly="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="土地等级" v-model="zdItem.tddj" :items="$selectList.tddj" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="建筑总面积" v-model="zdItem.jzzmj" :rules="validateRules.float2Rules"
-										maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="容积率" v-model="zdItem.rjl" :rules="validateRules.float2Rules"
-										maxlength="5" :counter="5" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="建筑密度" v-model="zdItem.jzmd" :rules="validateRules.floatRules"
-										maxlength="5" :counter="5" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="建筑限高" v-model="zdItem.jzxg" :rules="validateRules.float2Rules"
-										maxlength="5" :counter="5" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="要素代码" v-model="zdItem.ysdm" :rules="validateRules.NOEmpty"
-										maxlength="10" :counter="10" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="10" :counter="10" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="图幅号" v-model="zdItem.tfh" :rules="validateRules.NOEmpty"
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh" :rules="validateRules.intRules"
-										maxlength="20" :counter="20" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="宗地图元编码" v-model="zdItem.zdtybm" :rules="validateRules.NOEmpty"
-										maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="说明" v-model="zdItem.shm" :rules="validateRules.NOEmpty" auto-grow
-										maxlength="500" :counter="500" :readonly="is_success" :clearable="!is_success"></bit-input>
+										maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 
 								</v-row>
@@ -231,9 +231,12 @@
 				<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
 					保存
 				</v-btn>
+				<v-btn v-show="ywbh_yw && !is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="save()">
+					保存
+				</v-btn>
 			</v-container>
 		</v-form>
-		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
+		<v-bottom-navigation v-show="!ywbh_yw" v-model="activeBtn" fixed color="blue lighten-1">
 			<v-btn>
 				<span>拆分前</span>
 				<v-icon>mdi-text-box</v-icon>
@@ -253,10 +256,17 @@
 
 <script>
 	import {NOEmpty, floatRules, float2Rules,float2NullRules, float3Rules, float6Rules, intRules} from '../../../../common/validate-rules'
-	import { getZdByTj,zdSplit } from '../../../../apis/zd'
+	import { getZdByTj } from '../../../../apis/zd'
+	import {
+		zy_add,
+		zdSplit,
+		zy_query
+	} from '../../../../apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
-			
+			paramObj:null,
+			ywbh_yw:null,
+			ywobj:null,
 			//底部导航
 			activeBtn: 0,
 			//是否正在编辑
@@ -289,7 +299,6 @@
 		}),
 		created() {
 			//获取地籍子区
-			console.log("created")
 			// this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
 			// 	.then(res => {
 			// 		for(let i in res){
@@ -297,42 +306,96 @@
 			// 		}
 			// 		this.djzqxhItems = res
 			// 	})
-			// 通过接口获取
-			// let pData = {"query": {}}
-			// pData.query.zdxh = this.$route.query.zdxh
-			// pData.query.issfyx = "1"
-			// getZdByTj(pData).then(resp => {
-			// 	//获取数据并校验数据
-			// 	console.log(pData)
-			// 	let obj = resp[0]
-			// 	let tzm = obj.zdtzm
-			// 	if(tzm.length==2){
-			// 		obj.zdtzm1 = tzm.substring(0,1)
-			// 		obj.zdtzm = tzm.substring(1)
-			// 	}else{
-			// 		obj.zdtzm1 = ''
-			// 	}
-				this.bussinfo = this.$bit.router.get(this);
-				this.bussinfo.djzqxh = this.bussinfo.djzqxh + ""
-				// 默认将原幢信息复制两份到拆分后的幢
-				let newzd1 = JSON.parse(JSON.stringify(this.bussinfo));
-				newzd1.ywbh = null;
-				newzd1.zdxh = null;
-				newzd1.zddjdydm = null;
-				newzd1.zddm = null;
-				this.newItems.push(newzd1);
-				let newzd2 = JSON.parse(JSON.stringify(this.bussinfo));
-				newzd2.ywbh = null;
-				newzd2.zdxh = null;
-				newzd2.zddjdydm = null;
-				newzd2.zddm = null;
-				this.newItems.push(newzd2);
-			// });
+			this.paramObj = this.$bit.router.get(this);
+			//首次拆分
+			if(this.paramObj.item){
+				let postData = {
+					zdxh:this.paramObj.item.zdxh
+				}
+				zy_query('zd',postData).then(resp => {
+					//获取数据并校验数据
+					if(resp && resp.rows && resp.rows.length>0){
+						this.yw_obj = resp
+						let obj = resp.rows[0]
+						let tzm = obj.zdtzm
+						obj.djzqxh +=''
+						if(tzm.length==2){
+							obj.zdtzm1 = tzm.substring(0,1)
+							obj.zdtzm = tzm.substring(1)
+						}else{
+							obj.zdtzm1 = ''
+						}
+						this.bussinfo = obj
+						let newzd1 = JSON.parse(JSON.stringify(this.bussinfo));
+						newzd1.ywbh = null;
+						newzd1.zdxh = null;
+						newzd1.zddjdydm = null;
+						newzd1.zddm = null;
+						this.newItems.push(newzd1);
+						let newzd2 = JSON.parse(JSON.stringify(this.bussinfo));
+						newzd2.ywbh = null;
+						newzd2.zdxh = null;
+						newzd2.zddjdydm = null;
+						newzd2.zddm = null;
+						this.newItems.push(newzd2);
+					}else{
+						this.$message.error("查询成功,但是返回宗地数据为空")
+					}
+				})
+				
+			}else{
+				let postData = {}
+				postData.ywbh = this.paramObj.ywbh
+				zy_query('zd',postData).then(resp => {
+					//获取数据并校验数据
+					if(resp && resp.rows && resp.rows.length>0){
+						this.ywobj = resp
+						console.log(this.ywobj)
+						this.activeBtn =1
+						this.newItems = resp.rows
+						for(let i=0;i<resp.rows.length;i++){
+							resp.rows[i].djzqxh += ''
+							if(resp.rows[i].zdtzm.length == 2){
+								this.newItems[i].zdtzm1 = resp.rows[i].zdtzm.substring(0,1)
+								this.newItems[i].zdtzm = resp.rows[i].zdtzm.substring(1)
+							}else{
+								this.newItems[i].zdtzm1 = ''
+							}
+							
+						}
+						if(resp.ywbh){
+							this.ywbh_yw = resp.ywbh
+						}
+					}else{
+						this.$message.error("查询成功,但是返回宗地数据为空")
+					}
+					this.checkIfEdit()
+				})
+				
+				
+			}
+			
 		},
 		watch: {
 
 		},
 		methods: {
+			
+			//校验是否编辑
+			checkIfEdit(){
+				console.log(this.paramObj.ywbh)
+				console.log(this.ywobj)
+				if(this.paramObj.ywbh && this.ywobj && this.ywobj.ztmc && this.ywobj.ztmc =='进行中' && this.ywobj.hdwzh && this.ywobj.hdwzh =='首活动'){//业务列表至详细
+					this.is_success = false
+					this.is_show_btn = true
+					console.log(111)
+				}else{
+					this.is_success = true
+					this.is_show_btn = false
+					
+					console.log(222)
+				}
+			},
 			/**
 			 * 添加
 			 */
@@ -340,7 +403,7 @@
 				if (this.newItems.length >= 5) {
 					this.$message.error("目前最多拆分为5个!", 2000);
 				} else {
-					let newzd1 = JSON.parse(JSON.stringify(this.bussinfo));
+					let newzd1 = JSON.parse(JSON.stringify(this.newItems[0]));
 					newzd1.ywbh = null;
 					newzd1.zdxh = null;
 					newzd1.zddjdydm = null;
@@ -370,12 +433,58 @@
 						objList.push(obj)
 					}
 					zdSplit(this.bussinfo, objList).then(resp => {
+						this.ywbh_yw = resp.ywbh
 						console.log(resp)
 						if(resp && resp.zd && resp.zd.length>0){
 							this.newItems=[]
 							for (let i=0;i < resp.zd.length;i++){
 								let obj = resp.zd[i]
 								let tzm = obj.zdtzm
+								if(tzm.length==2){
+									obj.zdtzm1 = tzm.substring(0,1)
+									obj.zdtzm = tzm.substring(1)
+								}else{
+									obj.zdtzm1 = ''
+								}
+								this.newItems.push(obj)
+							}
+						}
+						this.is_success = true;
+						
+						this.$message.success("拆分成功");
+					});
+				} else {
+					this.$message.error("输入校验不合格!");
+				}
+			},
+			
+			save(){
+				this.$refs.form.validate()
+				if (this.valid) {
+					let objList = []
+					for(let i=0;i<this.newItems.length;i++){
+						let obj = this.newItems[i]
+						if(obj.zdtzm1 && obj.zdtzm){
+							obj.zdtzm = obj.zdtzm1+obj.zdtzm
+						}
+						objList.push(obj)
+					}
+					console.log(objList)
+					const postData = {
+						ywxh: 6653,
+						ywbh: this.ywbh_yw,
+						zd: objList
+					}
+					console.log(postData)
+					zy_add('zd', postData).then(resp => {
+						this.ywbh_yw = resp.ywbh
+						console.log(resp)
+						if(resp && resp.zd && resp.zd.length>0){
+							this.newItems=[]
+							for (let i=0;i < resp.zd.length;i++){
+								let obj = resp.zd[i]
+								let tzm = obj.zdtzm
+								obj.djzqxh += ''
 								if(tzm.length==2){
 									obj.zdtzm1 = tzm.substring(0,1)
 									obj.zdtzm = tzm.substring(1)

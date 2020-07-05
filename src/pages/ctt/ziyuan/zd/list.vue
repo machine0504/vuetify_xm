@@ -72,7 +72,7 @@
 
 <script>
 	import {
-		// zy_query,
+		zy_query_fy,
 		zy_querybycjr,
 		zyyw_querylist
 	} from '../../../../apis/ctt-yw/zy.js'
@@ -228,10 +228,17 @@
 				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
 				
 				if(_item){
-					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
-						ywbh:_item.ywbh,
-						ywxh:this.ywxh
-					},true)
+					if(this.ywxh == 6653){
+						this.$bit.router.push('/ctt/ziyuan/zd/split',{
+							ywbh:_item.ywbh,
+							ywxh:null
+						},true)
+					}else{
+						this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+							ywbh:_item.ywbh,
+							ywxh:this.ywxh
+						},true)
+					}
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
 						type:'zdxj',//区分资源列表中详细和注销与变更的
@@ -268,7 +275,11 @@
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/zd/split", _item, true);
+				this.$bit.router.push("/ctt/ziyuan/zd/split", {
+					// zdxh:_item.zdxh,
+					item:_item,
+					ywxh:this.ywxh
+				}, true);
 			},
 			/**
 			 * 合并
