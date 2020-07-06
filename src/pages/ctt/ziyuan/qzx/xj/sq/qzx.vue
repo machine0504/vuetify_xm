@@ -528,19 +528,19 @@
 		float6Rules,
 		intRules,
 		mjRules
-	} from '../../../common/validate-rules'
+	} from '../../../../../../common/validate-rules'
 	import {
 		getZh1ByTj,
 		zh1Split
-	} from '../../../apis/ctt-zh'
+	} from '../../../../../../apis/ctt-zh'
 	import {
 		zy_query,
 		zy_querybycjr
-	} from '../../../apis/ctt-hu.js'
+	} from '../../../../../../apis/ctt-hu.js'
 	export default {
 		data: () => ({
 			//底部导航
-			activeBtn: 2,
+			activeBtn: 0,
 			//是否正在编辑
 			isEditing_1: false, //期幢、期房的区域
 			//是否操作成功
@@ -574,11 +574,18 @@
 			//新户是否操作完毕老户
 			operedHxhList: [],
 			chaifen_sunList: {},
-			zhujian: 0
+			zhujian: 0,
+			
+			paramObj: null,
+			ywxh: null,
+			zxh: null,
 		}),
 		created() {
 			//获取宗地
 			console.log("created")
+			this.paramObj = this.$bit.router.get(this)
+			this.ywxh = this.paramObj.ywxh;
+			this.zxh = this.paramObj.zxh;
 			this.$http.post("/businesszy/zd/query", {
 					"query": {
 						"issfyx": "1"
@@ -591,8 +598,7 @@
 			let pData = {
 				"query": {}
 			}
-			this.$route.query.zxh = 480;
-			pData.query.zxh = this.$route.query.zxh
+			pData.query.zxh = this.zxh
 			pData.query.issfyx = "1"
 			getZh1ByTj(pData).then(resp => {
 				//获取数据并校验数据
@@ -607,7 +613,7 @@
 				this.zhxx_xf.zxh = null;
 			});
 			zy_querybycjr("h", this.pageNo, 9999, {
-				zxh: this.$route.query.zxh
+				zxh: this.zxh
 			}).then(resp => {
 				this.oldHuList = resp.rows;
 			})
