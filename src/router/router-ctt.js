@@ -292,21 +292,7 @@ export default [
 				component: () => import('../pages/ctt/ziyuan/zd/split'),
 				meta:{ title: '宗地拆分',cttBar: true}
 			},
-			{
-				path: 'ziyuan/qzx/xj/sq',
-				component: () => import('../pages/ctt/ziyuan/qzx/xj/sq/zhList'),
-				meta:{ title: '期转现新建申请',cttBar: true}
-			},
-			{
-				path: 'ziyuan/qzx/xj/sq/zhDetail',
-				component: () => import('../pages/ctt/ziyuan/qzx/xj/sq/zhDetail'),
-				meta:{ title: '幢详细',cttBar: true}
-			},
-			{
-				path: 'ziyuan/qzx/xj/sq/qzx',
-				component: () => import('../pages/ctt/ziyuan/qzx/xj/sq/qzx'),
-				meta:{ title: '期转现新建',cttBar: true}
-			}
+			
         ]
     }
 ]

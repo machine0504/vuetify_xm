@@ -603,7 +603,7 @@
 			getZh1ByTj(pData).then(resp => {
 				//获取数据并校验数据
 				console.log(pData)
-				this.zhxx = resp[0];
+				this.zhxx = resp.rows[0];
 				console.log(this.zhxx)
 				this.zhxx.jzhwzht = this.zhxx.jzhwzht + "";
 				//默认将原幢信息复制两份到拆分后的幢
