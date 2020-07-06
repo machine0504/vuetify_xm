@@ -27,13 +27,17 @@ export default {
     };
   },
   async created() {
+    console.log(this.$route.query)
     if (localStorage["isLogin"] === undefined) {
-    //   await this.$http.get("/v1/user/getSession").then(res => {
-    //     this.userid = res.userid;
-    //   });
-      this.$router.replace(
-        `/login?id=1&dwid=${this.$route.query.dwid}&dwqch=${this.$route.query.dwqch}`
-      );
+      // this.$router.replace(`/login?_id=1&dwid=${this.$route.query.dwid}&dwqch=${this.$route.query.dwqch}`);
+      this.$router.push({
+        name:'login',
+        query:{
+          _id:1,
+          dwid:this.$route.query.dwid,
+          dwqch:this.$route.query.dwqch
+        }
+      })
     } else {
       await this.$http.get("/v1/user/getSession").then(res => {
         this.userid = res.userid;

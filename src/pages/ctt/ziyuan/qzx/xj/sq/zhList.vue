@@ -4,12 +4,12 @@
 			<v-col cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="searchxx" label="输入幢序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="query()">查询</v-btn>
+				<v-btn class="mr-4 blue darken-3" dark @click="queryByPage()">查询</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示 -->
-				<v-data-table class="ctt" show-select v-model="selected" :headers="headers" :items="items" item-key="zxh"
+				<v-data-table class="ctt" v-model="selected" :headers="headers" :items="items" item-key="zxh"
 				 no-data-text="未查询到任何数据" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
 				 :page.sync="pageNo" :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
 				 disable-sort>
@@ -41,8 +41,7 @@
 		data() {
 			return {
 				selected: [],
-				searchxx: '',
-				search: "",
+				searchxx: null,
 				page: 1,
 				//数据总条数
 				itemsTotal: 0,
@@ -119,14 +118,17 @@
 			changePageNum(val) {
 				this.pageNo = val
 				this.queryByPage()
-
 			},
+			/**
+			 * 幢的分页查询
+			 */
 			queryByPage() {
 				let pData = {
 					pageno: this.pageNo,
 					pagesize: this.itemsPerPage,
 					"query": {
-						"issfyx": "1"
+						"issfyx": "1",
+						"zxh": this.searchxx
 					}
 				}
 				getZh1ByCjr(pData).then(resp => {
@@ -135,28 +137,6 @@
 				}).catch((err) => {
 					this.$message.error(err);
 				});
-			},
-			query() {
-				this.pageNo = 1;
-				this.itemsPerPage = 10;
-				if (this.searchxx) {
-					let pData = {
-						pageno: this.pageNo,
-						pagesize: this.itemsPerPage,
-						"query": {
-							"issfyx": "1",
-							"zxh": this.searchxx
-						}
-					}
-					getZh1ByTj(pData).then(resp => {
-						this.items = resp.rows;
-						this.itemsTotal = resp.total;
-					}).catch((err) => {
-						this.$message.error(err)
-					})
-				} else {
-					this.queryByPage();
-				}
 			},
 			//详情
 			goToZhxx(item) {
