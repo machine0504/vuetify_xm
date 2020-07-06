@@ -88,7 +88,12 @@ router.beforeEach(async (to, from, next) => {
 				})
 				next();
 			}else{
-				next('/login');
+				//邀请成员未登录传参
+				if(to.path==='/user/joinunit'){
+					next()
+				}else{
+					next(`/login?_topath=${encodeURIComponent(to.fullPath)}`);
+				}
 			}
 			store.commit('barShow', true);
 		}

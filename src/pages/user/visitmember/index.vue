@@ -22,7 +22,6 @@ export default {
     Code
   },
   async created() {
-    //console.log(`${window.location.href.replace(window.location.hash,'')}#/user/joinunit`)
     await this.$http.get("/v1/user/getSession").then(res=>{
         console.log(res)
         this.shm=res.userinfo.shm

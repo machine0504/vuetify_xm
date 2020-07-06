@@ -48,8 +48,9 @@ export default {
   width: 80%;
   max-width: 400px;
   /* height: 150px; */
-  height: 40%;
-  max-height: 150px;
+  /* height: 40%;
+  max-height: 150px; */
+  height: auto;
   background-color: #2e3846;
   position: absolute;
   z-index: 1;
@@ -61,7 +62,7 @@ export default {
 .confirm-wrap .message {
   text-align: center;
   font-size: 18px;
-  margin-top: 30px;
+  margin: 30px 15px 0;
   font-weight: bold;
   color: #ffffff;
 }
@@ -71,9 +72,10 @@ export default {
   justify-content: center;
   margin-top: 25px;
   box-sizing: border-box;
+  margin-bottom: 25px;
 }
 .confirm-wrap .handle .btn {
-  background-color: #f44a56;
+  background-color: #CFD8DC;
   font-size: 16px;
   cursor: pointer;
   color: #ffffff;
@@ -84,7 +86,7 @@ export default {
   line-height: 45px;
 }
 .confirm-wrap .handle .active {
-  background-color: #795aac;
+  background-color: #4CAF50;
   margin-left: 10px;
   color: #ffffff;
 }

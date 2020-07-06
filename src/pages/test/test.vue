@@ -62,11 +62,17 @@
                 <v-col ref="listScrollRef" id="listScrolla" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;padding:0;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                      <v-card v-if="!items2.yaoCeng" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
+                      <v-card v-if="!items2.choose" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
+                      </v-card>
+
+                      <v-card v-if="items2.choose" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
+                      </v-card>
+
+                      <!-- <v-card v-if="!items2.yaoCeng" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card>
 
                       <v-card v-if="items2.yaoCeng" style="width: 80px;margin-left:12px;margin-right:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
-                      </v-card>
+                      </v-card> -->
                     </div>
                   </v-col>
                 </v-col>
@@ -117,7 +123,7 @@ export default {
                 "qsc": 0,
                 "h":[
                     {"fh":"0001","choose":false,hdjdydm: "000000000000","yaoCeng": true},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
+                    {"fh":"0002","choose":true,hdjdydm: "000000000000"},
                     {"fh":"0003","choose":false,hdjdydm: "000000000000"},
                     {"fh":"0004","choose":false,hdjdydm: "000000000000"},
                     {"fh":"0005","choose":false,hdjdydm: "000000000000"},

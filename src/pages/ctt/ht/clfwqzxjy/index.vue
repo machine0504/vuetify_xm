@@ -46,12 +46,13 @@
         computed: {},
         methods: {
             saveHt() {
-                let data = {...this.ywInfo}
+                let data = {...this.ywInfo,hashSaved:true,}
                 data.htnr = this.htnr
                 //发送请求
                 saveContractData(data).then((res) => {
                     //todo 保存成功后操作
                     this.$message.success(res)
+                    this.ywInfo.hasSaved = true
                 })
                 saveContractHistoryData(htlx.clfjyht_zxjy,this.ycnr)
             }
@@ -74,6 +75,11 @@
             queryContractHistoryData(htlx.clfjyht_zxjy).then(resp => {
                 this.ycnr = resp.ycnr
             })
+        },
+        beforeRouteLeave(){
+            if(!this.ywInfo.hasSaved){
+                this.saveHt()
+            }
         }
     }
 </script>
