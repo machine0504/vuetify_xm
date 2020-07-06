@@ -255,13 +255,13 @@
 </template>
 
 <script>
-	import {NOEmpty, floatRules, float2Rules,float2NullRules, float3Rules, float6Rules, intRules} from '../../../../../common/validate-rules'
-	import { getZdByTj } from '../../../../../apis/zd'
+	import {NOEmpty, floatRules, float2Rules,float2NullRules, float3Rules, float6Rules, intRules} from '@/common/validate-rules'
+	import { getZdByTj } from '@/apis/zd'
 	import {
 		zy_add,
 		zdSplit,
 		zy_query
-	} from '../../../../../apis/ctt-yw/zy.js'
+	} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
 			panel: 0,

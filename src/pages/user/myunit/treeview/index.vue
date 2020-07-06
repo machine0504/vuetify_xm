@@ -34,7 +34,6 @@ export default {
     await this.$http.post("/qx/management/menus/tree",{
       xtmc:this.$xtmc
     }).then(res => {
-      console.log(res);
       this.items = res;
       this.items.forEach(value => {
         value.id = value.ywdyxh;
@@ -54,12 +53,15 @@ export default {
       xtmc:this.$xtmc,
       grxh:this.$route.query.grxh
     }).then(res=>{
-      this.itemKey=res
+      res=res.filter(item=>{
+        let list=this.items.map(v=>v.id)
+        return !list.includes(item)
+      })
+      this.itemKey=[...new Set(res)]
     })
   },
   methods: {
     selectData(e) {
-      console.log(e);
       let newarr = [];
       this.items.forEach(item => {
         item.children.forEach(val => {
@@ -68,19 +70,11 @@ export default {
           }
         });
       });
-      this.newarr = [...new Set(this.newarr)];
       this.newarr = newarr.concat(e);
-      console.log(this.newarr);
+      this.newarr = [...new Set(this.newarr)];
     },
     //保存用户数据
     saveData() {
-      //超级管理员
-      // this.$http.post('/qx/management/grant/forDefault',{
-      //   ssdwlb:'',
-      //   authList:''
-      // }).then(res=>{
-      //   console.log(res)
-      // })
       //单位管理员
       this.$http
         .post("/qx/grant2user", {
@@ -89,7 +83,7 @@ export default {
           xtmc:this.$xtmc
         })
         .then(res => {
-          this.$router.replace('/index')
+          this.$router.replace('/user/myunit')
         });
     }
   }
