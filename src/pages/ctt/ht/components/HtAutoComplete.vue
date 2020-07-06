@@ -158,7 +158,6 @@
                 xxlNum: 420,
                 xxxlNum: 520,
                 default: 250,
-                isHasHistory:false,
             }
         },
         methods: {
@@ -189,11 +188,6 @@
             if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
-            }
-            this.isHasHistory = {
-                val : this.val,
-                item: this.itemsContent,
-                read: this.readOnly
             }
         }
     }
