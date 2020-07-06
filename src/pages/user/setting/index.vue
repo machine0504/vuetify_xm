@@ -4,6 +4,16 @@
     <v-toolbar color="primary" dark flat>
       <v-icon>mdi-silverware</v-icon>
       <v-toolbar-title>权限管控</v-toolbar-title>
+      <v-text-field
+        v-model="search"
+        label="查询菜单ID"
+        dark
+        flat
+        solo-inverted
+        hide-details
+        clearable
+        clear-icon="mdi-close-circle-outline"
+      ></v-text-field>
     </v-toolbar>
     <v-card max-height="400" style="overflow:auto">
       <v-treeview
@@ -14,6 +24,8 @@
         rounded
         v-model="itemKey"
         @input="selectData"
+        :search="search"
+        :filter="filter"
       ></v-treeview>
     </v-card>
     <v-row>
@@ -38,24 +50,31 @@
 export default {
   data() {
     return {
-      dwlb: ["开发企业", "银行", "住建/房管", "资规局","消费者"],
+      dwlb: ["开发企业", "银行", "住建/房管", "资规局", "消费者"],
       xtmc: ["全部", "一体化", "交易", "公共"],
       val1: "全部",
       val2: "开发企业",
       items: [],
       newarr: [],
       itemKey: [],
+      //搜索功能
+      search: null,
+      select: null
     };
   },
   async created() {
     await this.selectSystem();
     await this.selectMenu();
   },
+  computed: {
+    filter() {
+      return (item, search, textKey) => item[textKey].indexOf(search) > -1;
+    }
+  },
   methods: {
     //获取系统菜单
     async selectSystem(val = "") {
       await this.$http.get(`/qx/menus/all?xtmc=${val}`).then(res => {
-        console.log(res);
         this.items = res;
         this.items.forEach(value => {
           value.id = value.ywdyxh;
@@ -86,7 +105,6 @@ export default {
           xtmc: itm
         })
         .then(res => {
-          console.log(res);
           this.itemKey = res;
         });
     },
@@ -106,7 +124,6 @@ export default {
     },
     //选中数据
     selectData(e) {
-      console.log(e);
       let newarr = [];
       this.items.forEach(item => {
         item.children.forEach(val => {
@@ -117,7 +134,6 @@ export default {
       });
       this.newarr = [...new Set(this.newarr)];
       this.newarr = newarr.concat(e);
-      console.log(this.newarr);
     },
     //确认授权
     sureData() {
@@ -128,7 +144,8 @@ export default {
           authList: this.newarr
         })
         .then(res => {
-          console.log(res);
+            this.$message.success('授权成功')
+            this.$router.replace('/index')
         });
     }
   }
