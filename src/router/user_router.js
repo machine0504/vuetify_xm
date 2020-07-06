@@ -65,5 +65,9 @@ export default [{
   path: '/user/setting',
   name: 'setting',
   component: () => import('../pages/user/setting/index')
+},{
+  path: '/user/express',
+  name: 'express',
+  component: () => import('../pages/user/express/index')
 }
 ]
