@@ -362,7 +362,7 @@ export default {
     components:{upLoad},
 	data(){
 	    return{
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
@@ -377,8 +377,7 @@ export default {
 	    }
 	},
 	async activated(){
-		let grInfo = this.$store.getters['userInfo/get'];
-		console.log(grInfo.zjhm,this.grInfo.zjhm)
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
 			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
@@ -444,7 +443,15 @@ export default {
 		},
 		//查看合同
 		goContractFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + '/export/file/download?id=1005&ywbh='+this.ywbh)});
+			let mbid = null;
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					mbid = 1016
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+					mbid = 1001
+				}else{
+					mbid = 1005
+				}
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
 		},
 //分享二维码给购房人
 		async shareFn(){

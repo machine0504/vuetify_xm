@@ -374,7 +374,7 @@ export default {
 	components: {upLoad},
 	data() {
 		return {
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
@@ -390,7 +390,7 @@ export default {
 		};
 	},
 	async activated() {
-		let grInfo = this.$store.getters['userInfo/get'];
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
 		this.applyCanNext = applyCanNext;
 		if (grInfo.zjhm!=this.grInfo.zjhm||this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
@@ -471,7 +471,14 @@ export default {
 			//保存数据后再跳转
 			await this.saveFn(async ()=>{
 				await this.$loading.show();
-				this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}&zhbm=999`);
+				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					this.$bit.router.push(`/ctt/ht/clfzxjy?ywbh=${this.ywbh}`);
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+					this.$bit.router.push(`/ctt/ht/xf?ywbh=${this.ywbh}`);
+				}else{
+					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
+				}
+				
 			})
 		},
 		//获取资料上传列表

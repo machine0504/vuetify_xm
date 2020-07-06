@@ -158,17 +158,20 @@ export default {
         this.$bit.storage.clear();
         this.$bit.session.clear();
         this.$store.commit("isLogin", false);
-        await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res => {
+        await this.$http
+          .get(`/signIn/tls/signIn/${this.$route.query.token}`)
+          .then(async res => {
             this.$bit.storage.setItem("isLogin", true);
             this.$bit.storage.setItem("isToken", res.token);
             this.$bit.storage.setItem("wstToken", this.$route.query.token);
             this.$store.commit("isLogin", true);
             this.$store.commit("isLogin", true);
             //存到vuex
-					  await this.$store.commit("userInfo/set", res);
+            await this.$store.commit("userInfo/set", res);
             this.$router.replace("/index");
             await this.useInitFn();
-          }).catch(async err => {
+          })
+          .catch(async err => {
             await this.$loading.hide();
             this.$confirm("数据获取失败,请退出重试!", [
               {

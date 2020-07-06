@@ -156,6 +156,11 @@
 						name: '单位新建',
 						show: true,
 						path: "/ctt/ziyuan/dw?ywxh=1110"
+					},
+					{
+						name: '期转现新建申请',
+						show: true,
+						path: "/ctt/ziyuan/qzx/xj/sq?ywxh=6733"
 					}
 				],
 				cardColors: [
