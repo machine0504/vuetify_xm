@@ -9,13 +9,16 @@
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示 -->
-				<v-data-table class="ctt" v-model="selected" :headers="headers" :items="items" item-key="zxh"
-				 no-data-text="未查询到任何数据" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
+				<v-data-table class="ctt" v-model="selected" :headers="headers" :items="items" item-key="zxh" no-data-text="未查询到任何数据"
+				 :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
 				 :page.sync="pageNo" :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goToZhxx(item)">
 							详情
+						</v-btn>
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goQzx(item)">
+							期转现新建
 						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -25,9 +28,6 @@
 				<!-- 分页区 -->
 			</v-col>
 		</v-row>
-		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/zhxj/xj">
-			新建
-		</v-btn>
 	</v-container>
 </template>
 
@@ -103,10 +103,12 @@
 						sortable: false
 					},
 				],
-				items: []
+				items: [],
+				ywxh: null
 			}
 		},
 		created() {
+			this.ywxh = this.$route.query.ywxh;
 			this.queryByPage()
 		},
 		methods: {
@@ -140,10 +142,19 @@
 			},
 			//详情
 			goToZhxx(item) {
-				this.$store.commit('CTTYw/zh/clearZh')
-				this.$store.commit('CTTYw/zh/setZh', item)
-				this.$router.push('/ctt/zh/zhxx')
+				console.log("详情跳转前",item)
+				this.$store.commit('CTTYw/base/setObj', item)
+				this.$router.push('/ctt/ziyuan/qzx/xj/sq/zhDetail')
 			},
+			/**
+			 * 对某幢进行期转现操作
+			 */
+			goQzx(item) {
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
+					ywxh: this.ywxh,
+					zxh: item.zxh,
+				}, true)
+			}
 		}
 	}
 </script>
