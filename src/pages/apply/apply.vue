@@ -2,19 +2,15 @@
 	<div class="page-apply pa-4" v-if="!isLoad">
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			<!-- 活动 -->
-			<template v-if="ywdy">
+			<template v-if="modulesData && ywdy">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="业务大类" :value="ywdy.ywdy.hdmc"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" :value="ywdy.ywdy.hdmc"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input label="成交价格" v-model="hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
@@ -85,12 +81,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.dyq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.dyq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.yd_ql.dyq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.yd_ql.dyq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -106,12 +98,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.syq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.syq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.yd_ql.syq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.yd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -127,12 +115,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.xzq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.xzq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.yd_ql.xzq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.yd_ql.xzq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -148,12 +132,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.yyq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.yyq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.yd_ql.yyq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.yd_ql.yyq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -221,12 +201,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.dyq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.dyq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.jd_ql.dyq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.jd_ql.dyq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -242,12 +218,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.syq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.syq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -263,12 +235,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.xzq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.xzq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.jd_ql.xzq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.jd_ql.xzq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -284,22 +252,17 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.yyq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.yyq.qljsrq"></bit-date>
-									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" :value="modulesData.jd_ql.yyq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :value="modulesData.jd_ql.yyq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
 					</div>
 				</div>
 			</template>
-		
-		
+
 			<!-- 下一步 填写合同-->
-			<template v-if="+applyCanNext!=1||this.ywbh==''">
+			<template v-if="+applyCanNext != 1 || this.ywbh == ''">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -311,17 +274,15 @@
 					</div>
 				</div>
 			</template>
-			
+
 			<!-- 从填写合同后返回 -->
-			<template v-if="+applyCanNext==1&&this.ywbh!=''">
+			<template v-if="+applyCanNext == 1 && this.ywbh != ''">
 				<!-- 维护合同 -->
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同">
 							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goContractFn">
-									<span style="line-height: 20px;">修改合同></span>
-								</v-btn>
+								<v-btn depressed text color="primary" @click="goContractFn"><span style="line-height: 20px;">修改合同></span></v-btn>
 							</template>
 						</bit-title>
 						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
@@ -329,24 +290,24 @@
 				</div>
 				<!-- 上传资料 拉取-->
 				<div class="modules-div">
-					<div class="bit-title">
-						<bit-title title="附件资料"></bit-title>
-					</div>
-					<template v-if="zjlbLoadSt!='success'">
+					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
+					<template v-if="zjlbLoadSt != 'success'">
 						<!-- 骨架加载 -->
-						 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
-						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
-						 <v-skeleton-loader class="bit-skeleton-title mx-0" type="heading" ></v-skeleton-loader>
-						 <v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2" ></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
 					</template>
-					<template v-if="zjlbLoadSt=='success'">
+					<template v-if="zjlbLoadSt == 'success'">
 						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
+							<div class="zj-title">
+								<span>{{ up.wjmc }}:</span>
+							</div>
 							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 						</div>
-					</template>	
+					</template>
 				</div>
-				
+
 				<!-- 按钮 -->
 				<div class="modules-div">
 					<div class="btn-div">
@@ -363,7 +324,6 @@
 					</div>
 				</div>
 			</template>
-		
 		</v-form>
 	</div>
 </template>
@@ -371,45 +331,45 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 export default {
-	components: {upLoad},
+	components: { upLoad },
 	data() {
 		return {
-			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
-			applyCanNext:null,
+			applyCanNext: null,
 			ywdy: null,
 			hdjdydm: '',
 			ywxh: '',
 			ywbh: '',
 			modulesData: {},
-			hd:{},
-			zjlbLoadSt:'',
-			zjlbData:[]
+			hd: {},
+			zjlbLoadSt: '',
+			zjlbData: []
 		};
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
 		this.applyCanNext = applyCanNext;
-		if (grInfo.zjhm!=this.grInfo.zjhm||this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+		if (grInfo.zjhm != this.grInfo.zjhm || this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
 			this.grInfo = grInfo;
 			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
 			await this.init();
-		}else{
-			if(this.applyCanNext&&+this.applyCanNext==1){
+		} else {
+			if (this.applyCanNext && +this.applyCanNext == 1) {
 				await this.getZjlbFn();
 			}
 		}
 	},
-	async beforeRouteLeave(to,from,next){
-		if(to.path=='/ctt/ht/qf'){
-			await this.$bit.session.setItem('applyCanNext','1');
-		}else{
-			this.hd={};
-			this.ywbh='';
+	async beforeRouteLeave(to, from, next) {
+		if (to.path == '/ctt/ht/qf') {
+			await this.$bit.session.setItem('applyCanNext', '1');
+		} else {
+			this.hd = {};
+			this.ywbh = '';
 			this.$refs.form.resetValidation();
 			await this.$bit.session.removeItem('applyCanNext');
 		}
@@ -420,12 +380,12 @@ export default {
 		async init() {
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
-				this.ywdy = res;
-				if(this.ywdy.ywxl.length==0){
-					this.ywdy.ywxl.push(this.ywdy.hddy);
-				}
-				await this.getHouseDetail();
-			}).catch(async err => {
+					this.ywdy = res;
+					if (this.ywdy.ywxl.length == 0) {
+						this.ywdy.ywxl.push(this.ywdy.hddy);
+					}
+					await this.getHouseDetail();
+				}).catch(async err => {
 					this.isLoad = false;
 					this.isErr = true;
 					await this.$loading.hide();
@@ -433,66 +393,77 @@ export default {
 		},
 		//根据hdjdydm获取房屋信息
 		async getHouseDetail() {
-			await this.$api.getHouseDetail({ hdjdydm: this.hdjdydm ,dwqch:this.grInfo.dwinfo.dwqch}).then(async res => {
+			await this.$api
+				.getHouseDetail({ hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo.dwqch })
+				.then(async res => {
 					this.modulesData = { ...res };
 					this.isLoad = false;
 					this.isErr = false;
-					console.log('数据:',this.modulesData)
+					console.log('数据:', this.modulesData);
 					await this.$loading.hide();
-				}).catch(async err => {
+				})
+				.catch(async err => {
 					this.isLoad = false;
 					this.isErr = true;
 					await this.$loading.hide();
 				});
 		},
 		//保存业务
-		async saveFn(callback){
+		async saveFn(callback) {
 			await document.activeElement.blur();
-			if(this.$refs.form.validate()){
+			if (this.$refs.form.validate()) {
 				await this.$loading.show();
-				if(callback== void 0){callback = ()=>{}}
+				if (callback == void 0) {
+					callback = () => {};
+				}
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				this.modulesData.hd = this.hd;
-				await this.$api.saveData(this.modulesData).then(async res=>{
-					this.ywbh = res;
-					callback();
-				}).catch(async err=>{
-					await this.$loading.hide();
-				})
-			}else{
+				await this.$api
+					.saveData(this.modulesData)
+					.then(async res => {
+						this.ywbh = res;
+						callback();
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			} else {
 				await this.$bit.scrollToErr();
 			}
-			
 		},
 		//填写合同
-		async goContractFn(){
+		async goContractFn() {
 			//保存数据后再跳转
-			await this.saveFn(async ()=>{
+			await this.saveFn(async () => {
 				await this.$loading.show();
-				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+				if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
 					this.$bit.router.push(`/ctt/ht/clfzxjy?ywbh=${this.ywbh}`);
-				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+				} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
 					this.$bit.router.push(`/ctt/ht/xf?ywbh=${this.ywbh}`);
-				}else{
+				} else {
 					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 				}
-				
-			})
+			});
 		},
 		//获取资料上传列表
-		async getZjlbFn(){
+		async getZjlbFn() {
 			await this.$loading.show();
-			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-				this.zjlbData = res.seller;
-				this.zjlbLoadSt = 'success';
-				await this.$loading.hide();
-			}).catch(async err=>{});
+			await this.$api
+				.getZjList({ ywbh: this.ywbh })
+				.then(async res => {
+					this.zjlbData = res.seller;
+					this.zjlbLoadSt = 'success';
+					await this.$loading.hide();
+				})
+				.catch(async err => {});
 		},
 		//确认同意
 		async confirmFn(callback) {
-			if(callback== void 0){callback = ()=>{}}
+			if (callback == void 0) {
+				callback = () => {};
+			}
 			await this.$loading.show();
 			callback();
 			// await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
@@ -500,52 +471,52 @@ export default {
 			// }).catch(async err=>{});
 		},
 		//提交给共有人同意
-		async sureFn(){
+		async sureFn() {
 			await document.activeElement.blur();
-			if(this.$refs.form.validate()){
+			if (this.$refs.form.validate()) {
 				await this.$loading.show();
 				//保存
-				await this.saveFn(async ()=>{
+				await this.saveFn(async () => {
 					await this.$loading.hide();
 					await this.$message.success('提交成功!');
 					await this.$bit.router.back();
 					//确认同意
-					await this.confirmFn(async ()=>{
+					await this.confirmFn(async () => {
 						await this.$loading.hide();
 						await this.$message.success('提交成功!');
 						await this.$bit.router.back();
-					})
-				})
-			}else{
+					});
+				});
+			} else {
 				await this.$bit.scrollToErr();
 			}
 		},
 		//分享二维码给购房人
-		async shareFn(){
+		async shareFn() {
 			await document.activeElement.blur();
-			if(this.$refs.form.validate()){
+			if (this.$refs.form.validate()) {
 				await this.$loading.show();
 				//保存
-				await this.saveFn(async ()=>{
+				await this.saveFn(async () => {
 					//确认同意
-					await this.confirmFn(async ()=>{
+					await this.confirmFn(async () => {
 						let shareConfig = {
-							config1:'坐落:',
-							config2:this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11:'业务编号:',
-							config22:this.ywbh,
-							config3:'请向购房人展示或分享此二维码'
-						}
-						let sessionId = 'shareConfig_'+this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId,JSON.stringify(shareConfig));
+							config1: '坐落:',
+							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+							config11: '业务编号:',
+							config22: this.ywbh,
+							config3: '请向购房人展示或分享此二维码'
+						};
+						let sessionId = 'shareConfig_' + this.$bit.uuid();
+						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 						await this.$loading.hide();
-						this.$bit.router.replace('/share',{
-							share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
-							shareType:sessionId
-							})   
-					})
-				})
-			}else{
+						this.$bit.router.replace('/share', {
+							share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+							shareType: sessionId
+						});
+					});
+				});
+			} else {
 				await this.$bit.scrollToErr();
 			}
 		}
@@ -553,11 +524,11 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-	.modules-content{
-		margin: 8px auto;
-	}
-	.zj-title{
-		padding: 0 10px;
-		color: #999;
-	}
+.modules-content {
+	margin: 8px auto;
+}
+.zj-title {
+	padding: 0 10px;
+	color: #999;
+}
 </style>
