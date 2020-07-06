@@ -15,7 +15,7 @@
 					:error="error"
 					:hint="hint"
 					:error-messages="errorMessages"
-					:prefix="label"
+					:prefix="label+' '"
 					:clearable="clearable"
 					v-model="inputVal"
 					v-bind="attrs"

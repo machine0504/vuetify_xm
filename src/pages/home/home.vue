@@ -10,14 +10,7 @@
           </v-row>
           <v-row>
             <!-- 兼容更小的手机 -->
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              v-for="(item, k) in initeTypeArray"
-              :key="k"
-              md="2"
-            >
+            <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in initeTypeArray" :key="k" md="2">
               <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
@@ -40,14 +33,7 @@
           <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
           <v-expansion-panel-content class="expan">
             <v-row>
-              <v-col
-                :cols="cols"
-                align="center"
-                justify="center"
-                v-for="(item, k) in expanArray"
-                :key="k"
-                md="2"
-              >
+              <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
                 <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
@@ -68,13 +54,8 @@
         <v-list three-line subheader>
           <v-row justify="start" class="wrap">
             <v-col cols="6" md="4" lg="3" v-for="(item,index) in rolesArray" :key="index">
-              <v-checkbox
-                v-model="item.show"
-                class="mx-2"
-                :label="item.lb"
-                @change="selectData(item.show,index)"
-                dense
-              ></v-checkbox>
+              <v-checkbox v-model="item.show" class="mx-2" :label="item.lb" @change="selectData(item.show,index)" dense>
+              </v-checkbox>
             </v-col>
           </v-row>
           <v-row align="center">
@@ -85,14 +66,8 @@
             <v-row>
               <template>
                 <template v-for="(item, k) in typeArray">
-                  <v-chip
-                    :key="k"
-                    v-if="item.show"
-                    style="margin:4px;"
-                    color="orange"
-                    label
-                    outlined
-                  >{{ item.name }}</v-chip>
+                  <v-chip :key="k" v-if="item.show" style="margin:4px;" color="orange" label outlined>{{ item.name }}
+                  </v-chip>
                 </template>
               </template>
             </v-row>
@@ -163,9 +138,9 @@ export default {
     };
   },
   async created() {
-	 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-	 //!!!created 不要添加任何代码!!!
-	 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    //!!!created 不要添加任何代码!!!
+    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //判断屏幕大小 向下兼容5s等小屏设备
     if (document.body.clientWidth <= 320) {
       this.cols = 4;
@@ -183,17 +158,17 @@ export default {
         this.$bit.storage.clear();
         this.$bit.session.clear();
         this.$store.commit("isLogin", false);
-        await this.$http
-          .get(`/signIn/tls/signIn/${this.$route.query.token}`)
-          .then(async res => {
+        await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res => {
             this.$bit.storage.setItem("isLogin", true);
             this.$bit.storage.setItem("isToken", res.token);
             this.$bit.storage.setItem("wstToken", this.$route.query.token);
             this.$store.commit("isLogin", true);
-			this.$router.replace('/index');
+            this.$store.commit("isLogin", true);
+            //存到vuex
+					  await this.$store.commit("userInfo/set", res);
+            this.$router.replace("/index");
             await this.useInitFn();
-          })
-          .catch(async err => {
+          }).catch(async err => {
             await this.$loading.hide();
             this.$confirm("数据获取失败,请退出重试!", [
               {
@@ -255,22 +230,24 @@ export default {
   methods: {
     //角色菜单
     async rolesData() {
-      console.log(this.$xtmc)
-      await this.$http.post("/qx/tree/getGrantMenus",{
-        xtmc:this.$xtmc
-      }).then(res => {
-        console.log(res);
-        for (let i in res) {
-          this.typeArray.push({
-            name: res[i].hdmc,
-            fn: () => {
-              this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
-            },
-            show: true
-          });
-        }
-        this.inite();
-      });
+      console.log(this.$xtmc);
+      await this.$http
+        .post("/qx/tree/getGrantMenus", {
+          xtmc: this.$xtmc
+        })
+        .then(res => {
+          console.log(res);
+          for (let i in res) {
+            this.typeArray.push({
+              name: res[i].hdmc,
+              fn: () => {
+                this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
+              },
+              show: true
+            });
+          }
+          this.inite();
+        });
     },
     async useInitFn() {
       await this.$api
@@ -279,10 +256,13 @@ export default {
           //存到vuex
           this.$store.commit("userInfo/set", res);
           await this.rolesData();
-          if(localStorage['isToken']!==undefined&&res.dwinfo!==undefined){
-            this.listshow=true
-          }else{
-            this.listshow=false
+          if (
+            localStorage["isToken"] !== undefined &&
+            res.dwinfo !== undefined
+          ) {
+            this.listshow = true;
+          } else {
+            this.listshow = false;
           }
           await this.$loading.hide();
         })

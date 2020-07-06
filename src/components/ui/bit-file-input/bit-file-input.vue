@@ -12,7 +12,7 @@
                 :hint="hint"
                 :error-messages="errorMessages"
                 :suffix="suffix"
-                :label="label"
+                :label="label+' '"
                 v-model="inputVal"
                 :placeholder="placeholder"
                 @input="inputFn"
