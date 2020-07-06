@@ -101,4 +101,28 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/zd/hb/merge'),
 		meta:{ title: '宗地合并详情',cttBar: true}
 	},
+	{
+		path: 'ziyuan/zd/split/list/sq',
+		name: 'ctt-ziyuan-zd-split-list-sq',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/list'),
+		meta:{ title: '宗地拆分申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/list/sh',
+		name: 'ctt-ziyuan-zd-split-list-sh',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/list'),
+		meta:{ title: '宗地拆分审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/detail',
+		name: 'ctt-ziyuan-zd-split-detail',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/detail'),
+		meta:{ title: '宗地详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/split',
+		name: 'ctt-ziyuan-zd-split-split',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/split'),
+		meta:{ title: '宗地拆分详情',cttBar: true}
+	},
 ]

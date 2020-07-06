@@ -182,6 +182,26 @@
 						show: true,
 						path: "/ctt/ziyuan/zdhb/sh?ywxh=7908",
 					},
+					{
+						name: '宗地变更申请',
+						show: true,
+						path: "/ctt/ziyuan/zd/change/list/sq?ywxh=7893",
+					},
+					{
+						name: '宗地变更审核',
+						show: true,
+						path: "/ctt/ziyuan/zd/change/list/sh?ywxh=7898",
+					},
+					{
+						name: '宗地拆分申请',
+						show: true,
+						path: "/ctt/ziyuan/zd/split/list/sq?ywxh=7913",
+					},
+					{
+						name: '宗地拆分审核',
+						show: true,
+						path: "/ctt/ziyuan/zd/split/list/sh?ywxh=7918",
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14'
