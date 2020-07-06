@@ -57,7 +57,7 @@ export default {
           }
         },
         {
-          text: "住建局",
+          text: "住建/房管",
           icon: "mdi-garage",
           fn: () => {
 			  this.loginFn({
