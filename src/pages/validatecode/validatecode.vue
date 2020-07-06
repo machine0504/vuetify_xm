@@ -3,7 +3,7 @@
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="ywdy">
+			<template v-if="modulesData && modulesData.hd &&ywdy">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -17,7 +17,7 @@
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="成交价格" :value="hd.cjjg"></bit-input>
+										<bit-input disabled label="成交价格" :value="modulesData.hd.cjjg"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -351,10 +351,10 @@ import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
 export default {
-    components:{upLoad},
+  components:{upLoad},
 	data(){
 	    return{
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
@@ -369,7 +369,7 @@ export default {
 	    }
 	},
 	async activated(){
-		let grInfo = this.$store.getters['userInfo/get'];
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
 			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
@@ -384,10 +384,12 @@ export default {
 					this.modulesData = {};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
+					this.isLoad = true;
+					this.isErr = false;
 					this.init();
 				}
 			}else{
-				this.$confirm('参数错误!'[{text:'知道了'}])
+				this.$confirm('参数错误!',[{text:'知道了'}])
 			}
 			
 		}
@@ -410,7 +412,24 @@ export default {
 				this.ywbh = res1.ywbh;
 				this.modulesData = { ...res1 };
 				//添加当前登录人为已登
-				let isExist = false;
+				this.setGrToJdFn();
+				//获取资料
+				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+					this.zjlbData = res.buyer;
+					this.isLoad = false;
+					this.isErr = false;
+					console.log('数据:',this.modulesData)
+					await this.$loading.hide();
+				}).catch(async err=>{});
+			}).catch(async err => {
+					this.isLoad = false;
+					this.isErr = true;
+					await this.$loading.hide();
+				});
+		},
+		//设置当前登录人为将登
+		setGrToJdFn(){
+			let isExist = false;
 				let yyQlfe = 0;
 				this.modulesData.jd_gr.forEach(val=>{
 					yyQlfe = yyQlfe +(val.qlfe?(+val.qlfe):0);
@@ -433,19 +452,6 @@ export default {
 				}else{
 					this.gyqkOpts = [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}]
 				}
-				//获取资料
-				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-					this.zjlbData = res.buyer;
-					this.isLoad = false;
-					this.isErr = false;
-					console.log('数据:',this.modulesData)
-					await this.$loading.hide();
-				}).catch(async err=>{});
-			}).catch(async err => {
-					this.isLoad = false;
-					this.isErr = true;
-					await this.$loading.hide();
-				});
 		},
 		//共有情况change
 		gyqkChangeFn(e){
@@ -464,7 +470,15 @@ export default {
 		},
 		//查看合同
 		goContractFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + '/export/file/download?id=1005&ywbh='+this.ywbh)});
+			let mbid = null;
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					mbid = 1016
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+					mbid = 1001
+				}else{
+					mbid = 1005
+				}
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
 		},
 		//保存业务
 		async saveFn(){

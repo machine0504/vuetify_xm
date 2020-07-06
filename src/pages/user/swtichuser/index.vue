@@ -91,6 +91,8 @@ export default {
 			  if(wstToken){this.$bit.storage.setItem("wstToken", wstToken);}
 			  this.$store.commit("isLogin", true);
 			  this.$store.commit("isToken", res);
+        //存到vuex
+				await this.$store.commit("userInfo/set", res);
 			  await this.$loading.hide();
 			  await this.$message.success('角色切换成功!')
 			  this.$router.replace('/index');

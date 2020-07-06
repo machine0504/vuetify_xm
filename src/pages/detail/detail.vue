@@ -1,9 +1,9 @@
 <template>
-    <div class="page-validatecode pa-4" v-if="!isLoad">
-		<v-form ref="form" lazy-validation  v-if="!isErr">
+    <div class="page-detail pa-4" v-if="!isLoad">
+		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="ywdy">
+			<template v-if="modulesData && modulesData.hd &&ywdy">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -17,7 +17,7 @@
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="成交价格" :value="hd.cjjg"></bit-input>
+										<bit-input disabled label="成交价格" :value="modulesData.hd.cjjg"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -212,7 +212,7 @@
 			</template>
 			
 			<!-- 将登人 -->
-			<template v-if="modulesData && modulesData.jd_gr">
+			<template v-if="modulesData && modulesData.jd_gr &&modulesData.jd_gr.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
@@ -221,9 +221,9 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" :value="jd.grqch"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" :value="jd.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="jd.gyqk" :items="gyqkOpts" @change="gyqkChangeFn"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="jd.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="jd.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="共有情况" :value="jd.gyqk"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="权利份额" :value="jd.qlfe"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -319,11 +319,11 @@
 			<template v-if="zjlbData.length>0">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="附件资料"></bit-title>
+						<bit-title title="已上传附件资料"></bit-title>
 					</div>
 					<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-						<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
+						<div class="zj-title"><span>{{up.wjmc}}({{up.lb}}上传):</span></div>
+						<up-load :display="false" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 					</div>
 				</div>
 			</template>
@@ -332,16 +332,24 @@
 			<template>
 				<div class="modules-div">
 					<div class="btn-div">
-						<v-row justify="center">
-							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="saveFn">已确认,保存</v-btn>
-							</v-col>
-						</v-row>
-					</div>
+					<v-row justify="center">
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh==+grInfo.grxh&&modulesData.jd_gr.length>0">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交有关管理部门审核</v-btn>
+						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh==+grInfo.grxh&&modulesData.jd_gr.length==0">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
+						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.hd&&modulesData.hd.hdmc=='抵押信息录入'&&modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押')!=-1">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+						</v-col>
+					</v-row>
+				</div>
 				</div>
 			</template>
-			
+
 		</v-form>
 		
 	</div>
@@ -351,10 +359,10 @@ import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
 export default {
-    components:{},
+    components:{upLoad},
 	data(){
 	    return{
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
@@ -368,61 +376,91 @@ export default {
 			zjlbData:[]
 	    }
 	},
-	created(){
-		if(!this.$bit.storage.getItem('isToken')){
-			return false;
-		}
-	},
-	async mounted() {
-		if(this.$route.query.ywbh){
-			this.ywbh = this.$route.query.ywbh;
-			await this.init();
-		}
-	},
 	async activated(){
-		if(this.ywbh+''!=this.$route.query.ywbh+''){
-			this.ywbh = this.$route.query.ywbh;
-			await this.init();
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+		//必须得登录
+		if(!this.$bit.storage.getItem('isToken')){
+			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+			return false;
+		}else{
+			if(this.$route.query.ywbh&&this.$route.query.ywxh){
+				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
+					this.grInfo = grInfo;
+					this.ywbh = this.$route.query.ywbh;
+					this.ywxh = this.$route.query.ywxh;
+					this.hd = {};
+					this.modulesData = {};
+					this.zjlbData = {};
+					this.gyqkOpts = [];
+					this.isLoad = true;
+					this.isErr = false;
+					this.init();
+				}
+			}else{
+				this.$confirm('参数错误!',[{text:'知道了'}])
+			}
+			
 		}
+	},
+	async beforeRouteLeave(to,from,next){
+		this.$refs.form.resetValidation();
+		next();
 	},
 	methods:{
 		//初始化
 		async init(){
-			this.isLoad = true;
+			await this.getYwdyFn();
+			await this.getDetailDataFn();
+		},
+		//根据ywbh获取详情
+		async getDetailDataFn(){
 			await this.$loading.show();
-			this.getBusinessDataFn();
-			this.getZjlbFn();
+			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
+				this.ywxh = res1.ywxh;
+				this.ywbh = res1.ywbh;
+				this.modulesData = { ...res1 };
+				//获取资料
+				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+					this.zjlbData = res.buyer;
+					this.isLoad = false;
+					this.isErr = false;
+					await this.$loading.hide();
+				}).catch(async err=>{});
+			}).catch(async err => {
+					this.isLoad = false;
+					this.isErr = true;
+					await this.$loading.hide();
+				});
 		},
-		//根据业务编号获取信息
-		async getBusinessDataFn(){
-			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
-				this.ywbh=res.ywbh;
-				this.ywxh=res.ywxh;
-				this.applyData = {...res};
-				await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-					this.ywdy = res;
-				}).catch(async err => {});
-				this.isLoad = false;
-				await this.$loading.hide();
-			}).catch(err=>{})
-		},
-		//获取资料上传列表
-		async getZjlbFn(){
-			await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-				this.zjlbData = res.total;
-				this.zjlbLoadSt = 'success';
-			}).catch(err=>{});
+		//根据ywxh 获取定义
+		async getYwdyFn(){
+			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(res=>{
+				this.ywdy = res;
+				if(this.ywdy.ywxl.length==0){
+					this.ywdy.ywxl.push(this.ywdy.hddy);
+				}
+			})
 		},
 		//查看合同
 		goContractFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + '/export/file/download?id=1005&ywbh='+this.ywbh)});
+			let mbid = null;
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					mbid = 1016
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+					mbid = 1001
+				}else{
+					mbid = 1005
+				}
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
 		},
-		//分享二维码给购房人
+//分享二维码给购房人
 		async shareFn(){
 			await document.activeElement.blur();
 			let shareConfig = {
 				config1:'坐落:',
-				config2:this.applyData.yd_f.zhlist[0].hlist[0].zl,
+				config2:this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11:'业务编号:',
+				config22:this.ywbh,
 				config3:'请向购房人展示或分享此二维码'
 			}
 			let sessionId = 'shareConfig_'+this.$bit.uuid();
@@ -452,7 +490,9 @@ export default {
 				await document.activeElement.blur();
 				let shareConfig = {
 					config1:'坐落:',
-					config2:this.applyData.yd_f.zhlist[0].hlist[0].zl,
+					config2:this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11:'业务编号:',
+					config22:this.ywbh,
 					config3:'请向银行展示或分享此二维码'
 				}
 				let sessionId = 'shareConfig_'+this.$bit.uuid();
@@ -463,16 +503,19 @@ export default {
 				})
 			}
 		}
+		
+		
 	}
 	
 }
 </script>
 <style lang="scss" scoped>
-    .apply-content{
-		margin: 8px auto;
-	}
-	.zj-title{
-		padding: 0 10px;
-		color: #999;
-	}
+   .modules-content{
+   	margin: 8px auto;
+   }
+   .zj-title{
+   	padding: 0 10px;
+   	color: #999;
+   }
 </style>
+

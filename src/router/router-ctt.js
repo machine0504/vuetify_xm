@@ -292,6 +292,12 @@ export default [
 				component: () => import('../pages/ctt/ziyuan/zd/split'),
 				meta:{ title: '宗地拆分',cttBar: true}
 			},
+			{
+				path: 'ziyuan/qzx/xj/sq',
+				name: 'ctt-ziyuan-zd-split',
+				component: () => import('../pages/ctt/ziyuan/qzx/xj/sq/zhList'),
+				meta:{ title: '期转现新建申请',cttBar: true}
+			},
         ]
     }
 ]
