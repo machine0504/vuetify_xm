@@ -28,10 +28,11 @@ const mutations = {
 		state.token = storage.getItem('isToken')?storage.getItem('isToken'):'';
 		state.dwinfo = data.dwinfo;
 		state.userinfo = data.userinfo;
-		if(data.dwinfo){
-			storage.setItem('_dwinfo', JSON.stringify(data.dwinfo))
-		}
 		if(data.userinfo){
+			if(data.dwinfo){
+				storage.setItem('_dwinfo', JSON.stringify(data.dwinfo))
+				data.userinfo.dwinfo = data.dwinfo;
+			}
 			storage.setItem('_userinfo', JSON.stringify(data.userinfo))
 		}
 	}

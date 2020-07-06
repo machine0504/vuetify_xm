@@ -24,9 +24,13 @@
 			<div class="bit-title"><bit-title title="宗地信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
-					<v-card class="pt-2">
+					<!-- <v-card class="pt-2"> -->
 						<v-form ref="form" v-model="valid">
-							<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<!-- <v-card-text class="py-2 px-0 pb-0" elevation="5"> -->
+								<v-expansion-panels :disabled="ifExpan" v-model="panel">
+								<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
+								<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+								<v-expansion-panel-content>
 								<v-row class="pa-0 ma-0">
 									<v-col v-if="bussinfo.zdxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="宗地序号" v-model="bussinfo.zdxh" disabled></bit-input>
@@ -129,18 +133,24 @@
 										<bit-input label="说明" v-model="bussinfo.shm" :rules="validateRules.NOEmpty" auto-grow
 										maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
+								</v-row>
+								</v-expansion-panel-content>
+								</v-expansion-panel>
+								</v-expansion-panels>
+								<v-card v-if="showBtn" class="pt-2">
+								<v-card-text class="py-2 px-0 pb-0" elevation="5">
+								<v-container>
+								<v-row class="pa-0 ma-0">
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
 										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
 										<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
 										<!-- <v-btn width="40%" color="blue darken-1" v-show="is_btn_bg" dark @click="save()">变更</v-btn> -->
 									</v-col>
-									
-									<v-col class="py-0 d-flex justify-space-around" cols="12">
-									</v-col>
 								</v-row>
-							</v-card-text>
+								</v-container>
+								</v-card-text>
+								</v-card>
 						</v-form>
-					</v-card>
 				</div>
 			</div>
 		</template>
@@ -166,10 +176,12 @@ import {
 export default {
 	data() {
 		return {
+			ifExpan:true,
+			panel: 0,
 			//form表单校验结果
 			valid: true,
-			bussinfo: {},
 			is_success: true,//默认不可编辑,不保存
+			showBtn: false,
 			is_show_btn: false,
 			// is_btn_xj: false,
 			is_btn_zx: false,
@@ -196,7 +208,8 @@ djzqxhItems:[
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//相当于原来的业务大类
 			paramObj: null,
-			yw_obj:{}
+			yw_obj:{},
+			bussinfoItems: []
 		}
 	},
 	created() {
@@ -240,16 +253,22 @@ djzqxhItems:[
 					this.ywbh_yw = this.paramObj.ywbh
 				}
 				if(resp && resp.rows && resp.rows.length>0){
-					let obj = resp.rows[0]
-					let tzm = obj.zdtzm
-					obj.djzqxh +=''
-					if(tzm.length==2){
-						obj.zdtzm1 = tzm.substring(0,1)
-						obj.zdtzm = tzm.substring(1)
-					}else{
-						obj.zdtzm1 = ''
+					let lsList = resp.rows
+					for (let i=0;i < lsList.length;i++){
+						let obj = lsList[i]
+						obj.djzqxh+=''
+						let tzm = obj.zdtzm
+						if(tzm && tzm.length==2){
+							obj.zdtzm1 = tzm.substring(0,1)
+							obj.zdtzm = tzm.substring(1)
+						}else{
+							obj.zdtzm1 = ''
+						}
+						this.bussinfoItems.push(obj)
+						if(this.bussinfoItems.length>1){
+							this.ifExpan = false
+						}
 					}
-					this.bussinfo = obj
 				}else{
 					// this.$message.error("查询成功,但是返回宗地数据为空")
 				}
@@ -272,6 +291,8 @@ djzqxhItems:[
 				this.is_success = false
 				this.is_show_btn = true
 			}else if(this.ywxh == 6633 && this.paramObj.type && this.paramObj.type == 'zdxj'){//新建first
+				let obj = {}
+				this.bussinfoItems.push(obj)
 				this.is_success = false
 				this.is_show_btn = true
 			}else{
@@ -279,31 +300,51 @@ djzqxhItems:[
 				this.is_show_btn = false
 				this.is_btn_zx = false
 			}
+			//有一个true,就展开
+			if(this.is_show_btn || this.is_btn_zx){
+				this.showBtn=true
+			}
 		},
 		//保存
 		save() {
 			//校验
+			this.$refs.form.validate()
 			if (this.valid) {
-			   if(this.bussinfo.zdtzm1 && this.bussinfo.zdtzm){
-					this.bussinfo.zdtzm = this.bussinfo.zdtzm1+this.bussinfo.zdtzm
-			   }
-			   let zdList = []
-			   zdList.push(this.bussinfo)
+				let objList = []
+				for(let i=0;i<this.bussinfoItems.length;i++){
+					let obj = this.bussinfoItems[i]
+					if(obj.zdtzm1 && obj.zdtzm){
+						obj.zdtzm = obj.zdtzm1+obj.zdtzm
+					}
+					objList.push(obj)
+				}
 			   const postData = {
 				   ywxh: this.ywxh,
 				   ywbh: this.ywbh_yw,
-				   zd: zdList
+				   zd: objList
 			   }
 			   zy_add('zd',postData).then(resp => {
 				    console.log('保存返回值:',resp)
 					if(resp){
 						this.ywbh_yw = resp.ywbh
 						if(resp.zd && resp.zd.length>0){
-							let zd = resp.zd[0]
-							this.bussinfo.zdxh = zd.zdxh
-							this.bussinfo.zddjdydm = zd.zddjdydm
-							this.bussinfo.zddm = zd.zddm
-							
+							this.bussinfoItems=[]
+							let lsList = resp.zd
+							for (let i=0;i < lsList.length;i++){
+								let obj = lsList[i]
+								obj.djzqxh+=''
+								let tzm = obj.zdtzm
+								if(tzm && tzm.length==2){
+									obj.zdtzm1 = tzm.substring(0,1)
+									obj.zdtzm = tzm.substring(1)
+								}else{
+									obj.zdtzm1 = ''
+								}
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
+							}
 						}else{
 							// this.$message.error("操作成功,但是返回宗地数据为空")
 						}
@@ -320,12 +361,10 @@ djzqxhItems:[
 		},
 		//注销
 		cancel(){
-			let zdList = []
-			zdList.push(this.bussinfo)
 			const postData = {
 			   ywxh: this.ywxh,
 			   ywbh: this.ywbh_yw,
-			   zd: zdList
+			   zd: this.bussinfoItems
 			}
 			console.log(postData)
 			zyCancel('zd',postData).then(resp => {

@@ -1,9 +1,9 @@
 <template>
     <div class="page-validatecode pa-4" v-if="!isLoad">
-		<v-form ref="form" lazy-validation  v-if="!isErr">
+		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="ywdy">
+			<template v-if="modulesData && modulesData.hd &&ywdy">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -14,7 +14,10 @@
 										<bit-input disabled auto-grow label="业务大类" :value="ywdy.ywdy.hdmc"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="业务小类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
+										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="成交价格" :value="modulesData.hd.cjjg"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -219,8 +222,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" :value="jd.grqch"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" :value="jd.zjhm"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="jd.gyqk" :items="gyqkOpts"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="jd.gyqk" :items="gyqkOpts" @change="gyqkChangeFn"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="jd.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -348,14 +351,13 @@ import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
 export default {
-    components:{upLoad},
+  components:{upLoad},
 	data(){
 	    return{
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			isLoad: true,
 			isErr: false,
-			validatecodeCanNext:null,
 			ywdy: null,
 			hdjdydm: '',
 			ywxh: '',
@@ -367,23 +369,27 @@ export default {
 	    }
 	},
 	async activated(){
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+		console.log(this.grInfo.zjhm,grInfo.zjhm)
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
 			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				if(this.ywbh+''!=this.$route.query.ywbh+''&&this.ywxh+''!=this.$route.query.ywxh+''){
+				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
 					this.ywbh = this.$route.query.ywbh;
 					this.ywxh = this.$route.query.ywxh;
 					this.hd = {};
 					this.modulesData = {};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
+					this.isLoad = true;
+					this.isErr = false;
 					this.init();
 				}
 			}else{
-				this.$confirm('参数错误!'[{text:'知道了'}])
+				this.$confirm('参数错误!',[{text:'知道了'}])
 			}
 			
 		}
@@ -406,7 +412,24 @@ export default {
 				this.ywbh = res1.ywbh;
 				this.modulesData = { ...res1 };
 				//添加当前登录人为已登
-				let isExist = false;
+				this.setGrToJdFn();
+				//获取资料
+				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+					this.zjlbData = res.buyer;
+					this.isLoad = false;
+					this.isErr = false;
+					console.log('数据:',this.modulesData)
+					await this.$loading.hide();
+				}).catch(async err=>{});
+			}).catch(async err => {
+					this.isLoad = false;
+					this.isErr = true;
+					await this.$loading.hide();
+				});
+		},
+		//设置当前登录人为将登
+		setGrToJdFn(){
+			let isExist = false;
 				let yyQlfe = 0;
 				this.modulesData.jd_gr.forEach(val=>{
 					yyQlfe = yyQlfe +(val.qlfe?(+val.qlfe):0);
@@ -423,21 +446,18 @@ export default {
 						qlfe:100 - yyQlfe
 					})
 				}
-				//共有情况
-				
-				//获取资料
-				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-					this.zjlbData = res.buyer;
-					this.isLoad = false;
-					this.isErr = false;
-					console.log('数据:',this.modulesData)
-					await this.$loading.hide();
-				}).catch(async err=>{});
-			}).catch(async err => {
-					this.isLoad = false;
-					this.isErr = true;
-					await this.$loading.hide();
-				});
+				//共有情况 gyqkOpts
+				if(this.modulesData.jd_gr.length==1){
+					this.gyqkOpts = [{text:'单独所有',value:'单独所有'}]
+				}else{
+					this.gyqkOpts = [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}]
+				}
+		},
+		//共有情况change
+		gyqkChangeFn(e){
+			this.modulesData.jd_gr.forEach(val=>{
+				val.gyqk = e;
+			})
 		},
 		//根据ywxh 获取定义
 		getYwdyFn(){
