@@ -66,8 +66,8 @@ export default [
 		meta:{ title: '宗地详情',cttBar: true}
 	},
 	{
-		path: 'ziyuan/zd/zx/detail/bg',
-		name: 'ctt-ziyuan-zd-zx-detail-bg',
+		path: 'ziyuan/zd/zx/detail/zx',
+		name: 'ctt-ziyuan-zd-zx-detail-zx',
 		component: () => import('@/pages/ctt/ziyuan/zd/zx/detail'),
 		meta:{ title: '宗地注销详情',cttBar: true}
 	},
