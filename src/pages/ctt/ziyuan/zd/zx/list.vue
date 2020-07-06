@@ -240,7 +240,7 @@
 			detail(_item) {
 				
 				if(_item){
-					this.$bit.router.push('/ctt/ziyuan/zd/zx/detail',{
+					this.$bit.router.push('/ctt/ziyuan/zd/zx/detail/zx',{
 						ywbh:_item.ywbh,
 						ywxh:this.ywxh
 					},true)
@@ -261,7 +261,7 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/zd/zx/detail',{
+				this.$bit.router.push('/ctt/ziyuan/zd/zx/detail/zx',{
 					type:'zyzx',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
 					zdxh:_item.zdxh
