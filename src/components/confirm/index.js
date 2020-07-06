@@ -4,7 +4,6 @@ export default{
     install(Vue){
         let ConfirmObj = Vue.extend(Confirm)
         Vue.prototype.$confirm = (msg, btns) => {
-          console.log(msg, btns)
           let ConfirmInit = new ConfirmObj().$mount(document.createElement('div'))
           document.body.appendChild(ConfirmInit.$el)
           ConfirmInit.msg=msg

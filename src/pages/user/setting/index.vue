@@ -1,4 +1,3 @@
-
 <template>
   <v-container>
     <v-toolbar color="primary" dark flat>
@@ -105,7 +104,11 @@ export default {
           xtmc: itm
         })
         .then(res => {
-          this.itemKey = res;
+                res=res.filter(item=>{
+        let list=this.items.map(v=>v.id)
+        return !list.includes(item)
+      })
+      this.itemKey=[...new Set(res)]
         });
     },
     //选择系统名称
@@ -132,8 +135,8 @@ export default {
           }
         });
       });
-      this.newarr = [...new Set(this.newarr)];
       this.newarr = newarr.concat(e);
+            this.newarr = [...new Set(this.newarr)];
     },
     //确认授权
     sureData() {
@@ -145,9 +148,10 @@ export default {
         })
         .then(res => {
             this.$message.success('授权成功')
-            this.$router.replace('/index')
+            this.$router.replace('/user')
         });
     }
   }
 };
 </script>
+

@@ -181,7 +181,7 @@ export default {
 			// is_btn_xj: false,
 			is_btn_zx: false,
 			// is_btn_bg: false,
-			// djzqxhItems:[],
+			 djzqxhItems:[],
 //手动增加地籍子区,要删除的代码   item-text="djzqmc" item-value="djzqxh"
 /* djzqxhItems:[
 	{
@@ -212,17 +212,17 @@ export default {
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
 		//初始化地籍子区数据
-		 this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
-		 .then(res => {
-		 	console.log('初始化',res)
-		 	if(res && res.rows && res.rows.length>0){
-		 		let itemList = res.rows
-		 		for (let i in itemList){
-		 			itemList[i].djzqxh+=''
-		 		}
-		 		this.djzqxhItems = itemList
-		 	}
-		 })
+		this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
+		.then(res => {
+			console.log('初始化',res)
+			if(res && res.rows && res.rows.length>0){
+				let itemList = res.rows
+				for (let i in itemList){
+					itemList[i].djzqxh+=''
+				}
+				this.djzqxhItems = itemList
+			}
+		})
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zdxh || this.paramObj.ywbh){
 			this.getZdAndYw()
