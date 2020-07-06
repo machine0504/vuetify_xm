@@ -457,6 +457,7 @@ export default {
 		gyqkChangeFn(e){
 			this.modulesData.jd_gr.forEach(val=>{
 				val.gyqk = e;
+				val.qlfe = val.qlfe+'';
 			})
 		},
 		//根据ywxh 获取定义

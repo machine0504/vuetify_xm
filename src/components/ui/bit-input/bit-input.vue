@@ -130,6 +130,7 @@ export default {
 	watch: {
 		value(nVal, oVal) {
 			this.inputVal = nVal;
+			this.$emit('input', this.inputVal);
 		}
 	},
 	methods: {
