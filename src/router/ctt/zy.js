@@ -37,7 +37,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/zd/detail',
-		name: 'ctt-ziyuan-zd-detail',
+		name: 'ctt-ziyuan-zd-xj-detail',
 		component: () => import('@/pages/ctt/ziyuan/zd/xj/detail'),
 		meta:{ title: '宗地详情',cttBar: true}
 	},
@@ -46,5 +46,29 @@ export default [
 		name: 'ctt-ziyuan-zd-xj-detail',
 		component: () => import('@/pages/ctt/ziyuan/zd/xj/detail'),
 		meta:{ title: '宗地新建详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/zx/list/sq',
+		name: 'ctt-ziyuan-zd-zx-list-sq',
+		component: () => import('@/pages/ctt/ziyuan/zd/zx/list'),
+		meta:{ title: '宗地注销申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/zx/list/sh',
+		name: 'ctt-ziyuan-zd-zx-list-sh',
+		component: () => import('@/pages/ctt/ziyuan/zd/zx/list'),
+		meta:{ title: '宗地注销审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/zx/detail',
+		name: 'ctt-ziyuan-zd-zx-detail',
+		component: () => import('@/pages/ctt/ziyuan/zd/zx/detail'),
+		meta:{ title: '宗地详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/zx/detail/bg',
+		name: 'ctt-ziyuan-zd-zx-detail-bg',
+		component: () => import('@/pages/ctt/ziyuan/zd/zx/detail'),
+		meta:{ title: '宗地注销详情',cttBar: true}
 	},
 ]
