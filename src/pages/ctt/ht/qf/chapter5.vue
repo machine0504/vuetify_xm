@@ -55,13 +55,17 @@
         <p>3.根据第六条按照套计价的，出卖人承诺在房屋平面图中标明详细尺寸，并约定误差范围。该商品房交付时，套型与设计图纸不一致或者相关尺寸超出约定的误差范围，双方约定如下：</p>
         <!--   t13p15     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t13p15_1"  :disabled="htnr.t13p1_1 !== '3'"/>
+            <ht-text-area-auto-complete v-model="htnr.t13p15_1"
+                                        :history.sync="history.t13p15_1"
+                                        :disabled="htnr.t13p1_1 !== '3'" />
         </p>
         <!--   t13p16     -->
         <p>4．双方自行约定：</p>
         <!--   t13p17     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t13p17_1"  :disabled="htnr.t13p1_1 !== '4'"/>
+            <ht-text-area-auto-complete v-model="htnr.t13p17_1"
+                                        :history.sync="history.t13p17_1"
+                                        :disabled="htnr.t13p1_1 !== '4'" />
         </p>
         <p></p>
 

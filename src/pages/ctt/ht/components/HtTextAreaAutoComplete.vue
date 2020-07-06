@@ -203,21 +203,23 @@
                     if (val) {
                         this.val = ''
                     } else {
+                        this.search = this.val
                         if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                             //默认用历史数据
-                            this.val = this.itemsContent[0]
+                            this.$emit('input', this.itemsContent[0])
+                            this.search = this.itemsContent[0]
                         }
-                        this.search = this.val
                     }
                 }
             }
         },
         created() {
+            this.search = this.val
             if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                 //默认用历史数据
-                this.val = this.itemsContent[0]
+                this.$emit('input', this.itemsContent[0])
+                this.search = this.itemsContent[0]
             }
-            this.search = this.val
         }
     }
 </script>
