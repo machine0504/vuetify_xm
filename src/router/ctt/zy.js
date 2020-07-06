@@ -1,17 +1,28 @@
 export default [
-    // {
-    // 	path: 'ziyuan/zd/change/list',
-    // 	name: 'ctt-ziyuan-zd-change-list',
-    // 	component: () => import('@/pages/ctt/ziyuan/zd/change/list'),
-    // 	meta:{ title: '宗地列表',cttBar: true}
-    // },
-    // {
-    // 	path: 'ziyuan/zd/change/detail',
-    // 	name: 'ctt-ziyuan-zd-change-detail',
-    // 	component: () => import('@/pages/ctt/ziyuan/zd/change/detail'),
-    // 	meta:{ title: '宗地详情',cttBar: true}
-    // },
-	
+    {
+    	path: 'ziyuan/zd/change/list/sq',
+    	name: 'ctt-ziyuan-zd-change-list-sq',
+    	component: () => import('@/pages/ctt/ziyuan/zd/change/list'),
+    	meta:{ title: '宗地变更申请',cttBar: true}
+    },
+	{
+		path: 'ziyuan/zd/change/list/sh',
+		name: 'ctt-ziyuan-zd-change-list-sh',
+		component: () => import('@/pages/ctt/ziyuan/zd/change/list'),
+		meta:{ title: '宗地变更审核',cttBar: true}
+	},
+    {
+    	path: 'ziyuan/zd/change/detail',
+    	name: 'ctt-ziyuan-zd-change-detail',
+    	component: () => import('@/pages/ctt/ziyuan/zd/change/detail'),
+    	meta:{ title: '宗地详情',cttBar: true}
+    },
+	{
+		path: 'ziyuan/zd/change/detail/bg',
+		name: 'ctt-ziyuan-zd-change-detail-bg',
+		component: () => import('@/pages/ctt/ziyuan/zd/change/detail'),
+		meta:{ title: '宗地变更详情',cttBar: true}
+	},
 	{
 		path: 'ziyuan/zdxj/sq',
 		name: 'ctt-ziyuan-zd-xj-sq-list',
