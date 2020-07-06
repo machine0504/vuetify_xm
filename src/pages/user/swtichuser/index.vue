@@ -6,7 +6,7 @@
         <v-toolbar-title>角色切换</v-toolbar-title>
       </v-toolbar>
       <v-list shaped rounded>
-        <v-list-item-group color="primary">
+        <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
             <v-list-item-icon>
               <v-icon v-text="item.icon" color="info"></v-icon>
@@ -24,6 +24,7 @@
 export default {
   data() {
     return {
+      item:0,
       items: [
         {
           text: "开发企业",
@@ -78,7 +79,16 @@ export default {
       ]
     };
   },
-  created() {},
+  async created() {
+    //默认进来选中角色
+    await this.$http.get("/v1/user/getSession").then(res=>{
+      for(let i in this.items){
+        if(this.items[i].text===res.dwinfo.dwlb){
+          this.item=Number(i)
+        }
+      }
+    })
+  },
   methods:{
 	  async loginFn(logData){
 		  await this.$loading.show();
