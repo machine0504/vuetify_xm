@@ -92,7 +92,7 @@ router.beforeEach(async (to, from, next) => {
 				if(to.path==='/user/joinunit'){
 					next()
 				}else{
-					next('/login');
+					next(`/login?_topath=${encodeURIComponent(to.fullPath)}`);
 				}
 			}
 			store.commit('barShow', true);

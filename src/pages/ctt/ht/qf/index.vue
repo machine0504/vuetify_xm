@@ -170,10 +170,11 @@
             })
 
         },
-        beforeRouteLeave(){
+        beforeRouteLeave(to,from,next){
            if(!this.ywInfo.hasSaved){
                this.saveHt()
            }
+           next()
         }
 
     }
