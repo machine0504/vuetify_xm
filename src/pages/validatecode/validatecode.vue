@@ -370,7 +370,6 @@ export default {
 	},
 	async activated(){
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-		console.log(this.grInfo.zjhm,grInfo.zjhm)
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
 			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
@@ -378,6 +377,7 @@ export default {
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
 				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
+					this.grInfo = grInfo;
 					this.ywbh = this.$route.query.ywbh;
 					this.ywxh = this.$route.query.ywxh;
 					this.hd = {};
@@ -470,7 +470,15 @@ export default {
 		},
 		//查看合同
 		goContractFn(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + '/export/file/download?id=1005&ywbh='+this.ywbh)});
+			let mbid = null;
+			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+					mbid = 1016
+				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+					mbid = 1001
+				}else{
+					mbid = 1005
+				}
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
 		},
 		//保存业务
 		async saveFn(){
