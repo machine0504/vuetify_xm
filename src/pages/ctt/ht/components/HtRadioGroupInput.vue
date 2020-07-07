@@ -3,7 +3,7 @@
                    style="display: inline-block"
                    dense
                    hide-details
-                   v-model="radio"
+                   v-model="index"
                    :class="backgroundColor"
                    :disabled="disabled"
                    :readonly="readOnly"
@@ -14,7 +14,7 @@
                 :label="items[n -1]"
                 :value="n + ''"
         ></v-radio>
-        <v-radio :value="(items.length + 1) + ''">
+        <v-radio :value="(items.length + 1) + ''" >
             <template v-slot:label>
                 <v-text-field
                         v-model="input"
@@ -72,15 +72,10 @@
             return {
                 defaultInputWidth: 120,
                 input: '',
-                radio: undefined,
             }
         },
         watch:{
-          radio(val){
-              if(!this.disabled){
-                  this.index = val
-              }
-          },
+
           disabled(val){
              if(this.clearOnDisabled){
                  if(val){
@@ -95,10 +90,7 @@
                      if(this.index === (this.items.length + 1 + '')){
                          if(this.qt){
                              this.input = this.qt
-                             this.radio = this.index
                          }
-                     }else{
-                         this.radio = this.index
                      }
                  }
              }
@@ -188,7 +180,7 @@
                 if (this.readOnly) {
                     return HtComponentColor.readOnlyColor
                 }
-                if (!this.radio && !this.history) {
+                if (!this.index && !this.history) {
                     return HtComponentColor.secondaryColor
                 }
                 return HtComponentColor.defaultColor
@@ -203,10 +195,7 @@
            if(this.index === (this.items.length + 1 + '')){
                if(this.qt){
                    this.input = this.qt
-                   this.radio = this.index
                }
-           }else{
-               this.radio = this.index
            }
         }
     }
