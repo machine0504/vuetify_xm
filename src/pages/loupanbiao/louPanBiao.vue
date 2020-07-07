@@ -317,7 +317,7 @@ export default {
       // this.chooseHdjdydm = Hdjdydm;//顏色改變
             this.$router.push({
               path: "/apply",
-              query:this.$route.query
+              query:{ hdjdydm:Hdjdydm, ...this.$route.query}
             });
     },
   }

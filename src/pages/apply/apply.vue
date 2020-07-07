@@ -11,9 +11,6 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input label="成交价格" v-model="hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -150,22 +147,22 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="登记代码" v-model="modulesData.jd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
+										<bit-input auto-grow label="登记代码" v-model="modulesData.jd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="坐落" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
+										<bit-input auto-grow label="坐落" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="规划用途" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
+										<bit-input auto-grow label="规划用途" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
+										<bit-input auto-grow label="建筑结构" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="建筑面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzmj"></bit-input>
+										<bit-input label="建筑面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzmj"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="套内面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
+										<bit-input label="套内面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -177,15 +174,23 @@
 			<!-- 将登人 -->
 			<template v-if="showData && showData.jd_gr">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
+					<div class="bit-title"><bit-title title="将登人">
+						<template slot="btn">
+							<v-btn class="add-btn" depressed text color="primary" @click="addJdFn">
+								<v-icon size="36">mdi-plus-circle</v-icon>
+							</v-btn>
+						</template>
+					</bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
 						<v-card outlined>
+							<v-btn class="del-btn" depressed text color="error" @click="delJdFn(jd)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" v-model="jd.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" v-model="jd.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="grInfo.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="所占份额" v-model="jd.qlfe"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="名称" v-model="jd.grqch" ></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="jd.zjlb" v-model="jd.zjhm" :rules="formRules.IDRules1"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="jd.lxdh" :rules="formRules.mobileRules1"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="jd.gyqk" :items="gyqkOpts" @change="gyqkChangeFn"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="jd.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -201,8 +206,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.dyq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.dyq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.dyq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.dyq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -218,8 +223,9 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -235,8 +241,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.xzq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.xzq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.xzq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.xzq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -252,8 +258,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.yyq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.yyq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -355,7 +361,7 @@ export default {
 					yyq:{}
 				},
 				jd_f:{},
-				jd_gr:[],
+				jd_gr:[{grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'}],
 				jd_ql:{
 					dyq:{},
 					syq:{},
@@ -364,17 +370,39 @@ export default {
 				}	
 			},
 			zjlbLoadSt: '',
-			zjlbData: []
+			zjlbData: [],
+			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
 		};
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
 		this.applyCanNext = applyCanNext;
-		if (grInfo.zjhm != this.grInfo.zjhm || this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+		if ((grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
+			this.isLoad = true;
+			this.isErr = false;
 			this.grInfo = grInfo;
 			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
+			this.modulesData = {
+				hd:{},
+				yd_f:{},
+				yd_gr:[],
+				yd_ql:{
+					dyq:{},
+					syq:{},
+					xzq:{},
+					yyq:{}
+				},
+				jd_f:{},
+				jd_gr:[{grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'}],
+				jd_ql:{
+					dyq:{},
+					syq:{},
+					xzq:{},
+					yyq:{}
+				}	
+			}
 			await this.init();
 		} else {
 			if (this.applyCanNext && +this.applyCanNext == 1) {
@@ -414,7 +442,7 @@ export default {
 			await this.$api
 				.getHouseDetail({ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' })
 				.then(async res => {
-					this.modulesData = { ...res };
+					this.modulesData = {...this.modulesData, ...res };
 					this.showData = this.$bit.moduleShow(this.ywdy.hddy);
 					console.log('模块展示:',this.showData)
 					this.isLoad = false;
@@ -428,6 +456,67 @@ export default {
 					await this.$loading.hide();
 				});
 		},
+		//共有情况change
+		gyqkChangeFn(e){
+			this.modulesData.jd_gr.forEach(val=>{
+				val.gyqk = e;
+				val.qlfe = val.qlfe+'';
+			})
+		},
+		//将登人改变
+		jdGrChangeFn(){
+			if(this.modulesData.jd_gr.length==1){
+				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+				this.modulesData.jd_gr[0].gyqk='单独所有';
+			}else if(this.modulesData.jd_gr.length>1){
+				this.modulesData.jd_gr.forEach(val=>{
+					this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
+					if(this.modulesData.jd_gr[0].gyqk!='共同共有'&&this.modulesData.jd_gr[0].gyqk!='按份共有'){
+						this.gyqkChangeFn('共同共有')
+					}else{
+						this.gyqkChangeFn(this.modulesData.jd_gr[0].gyqk)
+					}
+				})
+			}
+		},
+		//添加将登人
+		addJdFn(){
+			let jdObj = {grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'};
+			if(this.modulesData.jd_gr.length>0){
+				let canAdd = true;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.grqch==''||val.zjhm==''||val.lxdh==''){
+						canAdd = false;
+					}
+				});
+				if(canAdd){
+					this.modulesData.jd_gr.push(jdObj)
+				}else{
+					this.$message.warning('请先完善已添加信息!')
+				}
+			}else{
+				this.modulesData.jd_gr.push(jdObj)
+			}
+			let timer = setTimeout(()=>{
+				clearTimeout(timer)
+				this.jdGrChangeFn();
+			})
+		},
+		//删除将登人
+		delJdFn(jd){
+			jd.sfyx = '0';
+			let lsArr = [];
+			this.modulesData.jd_gr.forEach(val=>{
+				if(val.sfyx=='1'){
+					lsArr.push(val)
+				}
+			});
+			this.modulesData.jd_gr = [...lsArr];
+			let timer = setTimeout(()=>{
+				clearTimeout(timer)
+				this.jdGrChangeFn();
+			})
+		},
 		//保存业务
 		async saveFn(callback) {
 			await document.activeElement.blur();
@@ -440,9 +529,8 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				this.modulesData.hd = this.hd;
-				await this.$api
-					.saveData(this.modulesData)
-					.then(async res => {
+				console.log(999888,this.modulesData)
+				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
 						callback();
 					})
@@ -550,5 +638,17 @@ export default {
 .zj-title {
 	padding: 0 10px;
 	color: #999;
+}
+.add-btn{
+	min-width: initial !important;
+	padding: 0 !important;
+}
+.del-btn{
+	position: absolute;
+	right: 0;
+	top: 0;
+	z-index: 1;
+	min-width: initial !important;
+	padding: 0 !important;
 }
 </style>

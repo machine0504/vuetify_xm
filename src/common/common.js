@@ -497,7 +497,6 @@
 						showData.jd_gr = true;
 						showData.yd_f = true;
 						showData.yd_ql.syq = true;
-						showData.yd_ql.dyq = true;
 						showData.jd_ql.syq = true;
 						showData.jd_ql.dyq = true;
 					}

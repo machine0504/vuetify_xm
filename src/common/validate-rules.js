@@ -159,10 +159,19 @@ export const bankRules = [
     v => ((/^[+]{0,1}(\d+)$/.test(v)) && v && v.length >= 16 && v.length <= 20) || '银行卡号格式不正确',
 ]
 
+//身份证号
+export const IDRules1 = [
+    v => (v==''|| /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v)) || '身份证格式不正确',
+]
+
+//手机号
+export const mobileRules1 = [
+    v => (v==''|| /^1[3456789]\d{9}$/.test(v)) || '手机号格式不正确'
+]
+
 //金额
 export const moneyRules = [
-    v => !!v || '金额不能为空',
-    v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
+    v =>  (v==''|| /^\d+(\.\d{0,2})?$/.test(v)) || '只能输入数字且小数位不超过两位',
 ]
 
 //最大长度
@@ -227,9 +236,8 @@ export const nullableAndLength = (len) => {
 
 //权利份额
 export const qlfeRules = [
-    v => !!v || '权利份额不能为空',
-    v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
-    v => (+v>0 && +v<=100) || '只能输入0(不含0)至100(含100)之间',
+    v => (v==''||/^\d+(\.\d{0,2})?$/.test(v)) || '只能输入数字且小数位不超过两位',
+    v => (v=''||(+v>0 && +v<=100)) || '只能输入0(不含0)至100(含100)之间',
 ]
 
 
@@ -251,7 +259,9 @@ export const formRules = {
     maxLength,
     length,
 	checkIdNumberValid,
-	qlfeRules
+	qlfeRules,
+	IDRules1,
+	mobileRules1
 }
 
 export default {
