@@ -77,6 +77,16 @@ export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
 	}]
 })
 
+//幢合并
+export const zh1Merge = (oldList, newZh) => http.post('/businesszy/zh1/merge',{
+	ywxh: "6673",
+	ywbh:null,
+	"oldzh1": oldList,
+	"zh1": [{
+		...newZh
+	}]
+})
+
 //户合并
 export const zy_merge = (zy, oldList, newhu) => http.post('/businesszy/' + zy + '/merge', {
 	ywxh: "6723",

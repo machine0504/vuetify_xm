@@ -69,7 +69,6 @@ export default {
     }
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
-        console.log(res);
         this.grqch = res.userinfo.grqch;
         this.lxdh = res.userinfo.lxdh;
         //超级管理员
@@ -83,7 +82,6 @@ export default {
       await this.$http
         .get("/restGridController/getAllGridData?_code=202007050001")
         .then(res => {
-          console.log(res)
           if (res.length > 0) {
             this.items.push({
               text: "切换角色",

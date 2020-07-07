@@ -15,7 +15,7 @@
                     auto-grow
                     hide-details
                     dense
-                    clearable
+                    :clearable="!readOnly"
                     clear-icon="mdi-close"
                     class="mb-2"
                     :class="backgroundColor"

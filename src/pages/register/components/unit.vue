@@ -88,9 +88,13 @@
     </v-form>
     <v-row justify="center">
       <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
-        注册
+        提交并人脸核验
         <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
       </v-btn>
+      <!-- <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
+        注册注册
+        <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
+      </v-btn> -->
     </v-row>
     <v-row justify="center">
       <v-btn text to="/login">已有帐号去登录</v-btn>
@@ -99,7 +103,8 @@
 </template>
 <script>
 /*eslint-disable*/
-
+import Vue from 'vue';
+import { baseconf } from "../../../common/baseurl";
 export default {
   data() {
     return {
@@ -137,7 +142,9 @@ export default {
       model: null,
       dwxh: 0,
       search: null,
-      timer: ""
+      timer: "",
+      smrz_uuid:"",
+      smrz_auth:"",
     };
   },
   computed: {
@@ -167,19 +174,85 @@ export default {
           })
           .then(res => {
             console.log(res);
-            this.$router.push({
-              path: "/registerFace",
-              query: {
-                grqch: this.grqch,
-                zjlb: "居民身份证",
-                zjhm: this.Idcard,
-                lxdh: this.lxdh,
-                dlzh: this.lxdh,
-                dlmm: this.dlmm
-              }
-            });
+            // this.$router.push({
+            //   path: "/registerFace",
+            //   query: {
+            //     grqch: this.grqch,
+            //     zjlb: "居民身份证",
+            //     zjhm: this.Idcard,
+            //     lxdh: this.lxdh,
+            //     dlzh: this.lxdh,
+            //     dlmm: this.dlmm
+            //   }
+            // });
+
+            //人脸识别-----------
+            this.faceConfirm();
           });
       }
+    },
+    //人脸识别-----------
+    faceConfirm(){
+        this.$bit.bitKyc({
+          grqch: this.grqch,//姓名
+          zjhm: this.Idcard//身份证号
+        }).then(res=>{
+          // alert(res)
+          let res = JSON.parse(res);//字符串转对象
+          if(res.msg == "活体核验成功"){
+            this.smrz_uuid == res.data.smrz_uuid;
+            this.smrz_auth == res.data.smrz_auth;
+            this.faceConfirmOk();
+          }else{
+            this.$message.error(res.msg);
+          }
+        }).catch(err=>{
+          // alert(res)
+          this.$message.error(res);
+          
+        })
+    },
+    //人脸识别成功
+    async faceConfirmOk(){
+      await this.$http
+        .post("/v1/user/register", {
+          grqch: this.grqch,
+          zjlb: "居民身份证",
+          zjhm: this.Idcard,
+          lxdh: this.lxdh,
+          dlzh: this.lxdh,
+          dlmm: this.dlmm,
+          smrz: 1,
+          smrz_uuid: this.smrz_uuid,
+          smrz_auth: this.smrz_auth
+        })
+        .then(res => {
+          this.$message.success("注册成功!");
+          console.log(1,this.dlzh)
+          if (baseconf.sysid == "yth") {
+            this.$router.push({
+              name:'index',
+              params:{
+                account: this.dlzh,
+                password: this.dlmm,
+                firstlogin: 1
+              }
+            })
+          } else {
+            this.$router.push({
+              name:'ctt',
+              params:{
+                account: this.dlzh,
+                password: this.dlmm,
+                firstlogin: 1
+              }
+            })
+          }
+        })
+        .catch(err => {
+          this.$message.error(err);
+          console.log(err);
+        });
     },
     IdcardTest() {
       this.$http

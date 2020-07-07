@@ -6,8 +6,8 @@
 				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
 					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
 						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
-							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" placeholder="输入业务编号搜索"></v-text-field>
-							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn">
+							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" :placeholder="placeholder"></v-text-field>
+							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn" v-if="listType!='KFQY'">
 								<v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
@@ -23,8 +23,8 @@
 						:headers="headers"
 						:items="listData"
 						item-key="listitem"
-						:search="keyword"
 						:page="+currPageNo"
+						:search="listType=='KFQY'?keyword:''"
 						:items-per-page="+pageSize"
 						mobile-breakpoint="960"
 						hide-default-footer
@@ -98,6 +98,7 @@ export default {
 			ywdy: null,
 			ywxh: '',
 			listType: null,
+			placeholder:'搜索...',
 			isLoad: true,
 			keyword: '',
 			currPageNo: 1, //当前页
@@ -107,6 +108,13 @@ export default {
 			headers: [],
 			listData: []
 		};
+	},
+	watch:{
+		currPageNo(nV,oV){
+			if(this.listType!=='KFQY'){
+				this.init();
+			}
+		}
 	},
 	async mounted() {
 		//判断类别 业务类:KFQY开发企业;YH银行;ZJFG住建/房管;ZGJ资规局;XFZ消费者  历史记录:GR个人;DW单位
@@ -118,6 +126,7 @@ export default {
 			if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb && this.grInfo.dwinfo.dwqch != '000') {
 				if (this.grInfo.dwinfo.dwlb == '开发企业') {
 					this.listType = 'KFQY';
+					this.placeholder = '筛选关键词...'
 				} else if (this.grInfo.dwinfo.dwlb == '银行') {
 					this.listType = 'YH';
 				} else if (this.grInfo.dwinfo.dwlb == '住建/房管') {
@@ -137,6 +146,7 @@ export default {
 			} else {
 				this.listType = 'GR';
 			}
+			this.placeholder = '搜索业务编号...'
 		}
 		await this.init();
 	},
@@ -183,7 +193,10 @@ export default {
 					qc: this.grInfo.dwinfo.dwqch,
 					_code: 202006230001,
 					rows: this.pageSize,
-					page: this.currPageNo
+					page: this.currPageNo,
+					query:{
+						ywbh:this.keyword
+					}
 				};
 			} else if (this.listType == 'GR') {
 				gridData = {
@@ -191,7 +204,10 @@ export default {
 					qc: this.grInfo.grqch,
 					_code: 202006230001,
 					rows: this.pageSize,
-					page: this.currPageNo
+					page: this.currPageNo,
+					query:{
+						ywbh:this.keyword
+					}
 				};
 			}
 			await this.$api
@@ -220,9 +236,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			await this.$api
-				.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' })
-				.then(async res => {
+			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
 					if (res.zh1.length > 0) {
 						this.headers = [
 							{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
@@ -248,21 +262,12 @@ export default {
 					this.isLoad = false;
 				});
 		},
-		//搜索业务编号
+		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
 			if (this.keyword != '') {
 				await this.$loading.show();
-				await this.$api.queryDetailData({ ywbh: this.keyword }).then(async res => {
-					await this.$loading.hide();
-					if (res.ywbh && res.ywxh) {
-						this.$bit.router.push('/validatecode', { ywbh: res.ywbh, ywxh: res.ywxh });
-					} else {
-						await this.$message.error('未查询到该业务编号!');
-					}
-				});
-			} else {
-				await this.$message.warning('请输入业务编号!');
+				await this.init()
 			}
 		},
 		//楼盘表
