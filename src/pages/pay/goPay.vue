@@ -79,6 +79,8 @@ export default {
         this.$http.post('/workflow/submit', data).then(res => {
             console.log('立即支付');
             console.log(res);
+            this.$message.success("支付成功!");
+            this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
         });
     }
   }
