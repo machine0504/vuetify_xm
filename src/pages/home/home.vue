@@ -308,8 +308,8 @@ export default {
 		faceFn(){
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.$bit.bitKyc({
-				grqch:grInfo.grqch,
-				zjhm:grInfo.zjhm
+				grqch:grInfo.grqch,//姓名
+				zjhm:grInfo.zjhm//身份证号
 			}).then(res=>{
 				alert(JSON.stringify(res))
 			}).catch(err=>{
