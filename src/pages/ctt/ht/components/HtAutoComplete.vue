@@ -10,7 +10,7 @@
                     v-model="val"
                     :style="{width: width }"
                     auto-select-first
-                    clearable
+                    :clearable="!readOnly"
                     append-icon=""
                     :search-input.sync="search"
                     :type="number ? 'number' : 'text'"
@@ -28,7 +28,7 @@
         props: {
             label: String,
             history: {
-                default: () => []
+                default: () => [],
             },
             value: String,
             disabled: Boolean,
@@ -119,6 +119,13 @@
                 return +this.historyMax
             },
             itemsContent() {
+                if(this.readOnly ){
+                    if(this.value){
+                        return [this.value]
+                    }else{
+                        return []
+                    }
+                }
                 let res;
                 if (this.history && this.history instanceof Array) {
                     res = this.history
@@ -182,12 +189,14 @@
         },
         created() {
             //初始化时赋值，防止里数据中不包含
-            this.val = this.value
-            this.search = this.value
+            if(!this.readonly){
+                this.val = this.value
+                this.search = this.value
 
-            if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
-                //默认用历史数据
-                this.val = this.itemsContent[0]
+                if (!this.val && this.itemsContent.length > 0 ) {
+                    //默认用历史数据
+                    this.val = this.itemsContent[0]
+                }
             }
         }
     }
