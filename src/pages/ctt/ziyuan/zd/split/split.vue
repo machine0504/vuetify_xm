@@ -322,7 +322,7 @@
 						let obj = resp.rows[0]
 						let tzm = obj.zdtzm
 						obj.djzqxh +=''
-						if(tzm.length==2){
+						if(tzm&&tzm.length==2){
 							obj.zdtzm1 = tzm.substring(0,1)
 							obj.zdtzm = tzm.substring(1)
 						}else{
@@ -357,7 +357,7 @@
 						this.newItems = resp.rows
 						for(let i=0;i<resp.rows.length;i++){
 							resp.rows[i].djzqxh += ''
-							if(resp.rows[i].zdtzm.length == 2){
+							if(resp.rows[i].zdtzm&&resp.rows[i].zdtzm.length == 2){
 								this.newItems[i].zdtzm1 = resp.rows[i].zdtzm.substring(0,1)
 								this.newItems[i].zdtzm = resp.rows[i].zdtzm.substring(1)
 							}else{
@@ -441,7 +441,7 @@
 							for (let i=0;i < resp.zd.length;i++){
 								let obj = resp.zd[i]
 								let tzm = obj.zdtzm
-								if(tzm.length==2){
+								if(tzm&&tzm.length==2){
 									obj.zdtzm1 = tzm.substring(0,1)
 									obj.zdtzm = tzm.substring(1)
 								}else{
@@ -483,7 +483,7 @@
 								let obj = resp.zd[i]
 								let tzm = obj.zdtzm
 								obj.djzqxh += ''
-								if(tzm.length==2){
+								if(tzm&&tzm.length==2){
 									obj.zdtzm1 = tzm.substring(0,1)
 									obj.zdtzm = tzm.substring(1)
 								}else{
