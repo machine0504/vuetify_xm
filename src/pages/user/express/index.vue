@@ -1,7 +1,7 @@
 <template>
   <v-container>
     <v-timeline dense>
-      <v-timeline-item v-for="(item,i) in emsData" :key="i" :color="i===0?'#FFA726':'#9E9E9E'" :icon="i===0?'mdi-account-check':'mdi-car-pickup'" fill-dot>
+      <v-timeline-item v-for="(item,i) in emsData" :key="i" :color="i===0?'#FFA726':'#9E9E9E'" :icon="i===0?'mdi-check':'mdi-car-pickup'" fill-dot>
         <template v-slot:opposite>
           <span>Tus eu perfecto</span>
         </template>
