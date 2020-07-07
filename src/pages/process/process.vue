@@ -53,8 +53,8 @@
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='缴费'">
-												<!-- 缴费 -->
+											<template v-if="lc.hdmc=='收款'">
+												<!-- 收款 -->
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
@@ -94,8 +94,8 @@
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='缴费'">
-												<!-- 缴费 -->
+											<template v-if="lc.hdmc=='收款'">
+												<!-- 收款 -->
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
@@ -131,8 +131,8 @@
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='缴费'">
-												<!-- 缴费 -->
+											<template v-if="lc.hdmc=='收款'">
+												<!-- 收款 -->
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
@@ -178,7 +178,7 @@
 	</div>
 </template>
 <script>
-import baseUrlProcess from '@/common/baseurl.js';
+import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
@@ -211,14 +211,26 @@ export default {
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
+			let pdfUrlBazm = baseUrl.baseUrlProcess + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
 		},
 		//去支付
 		goToPay(){
-			this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			console.log("baseUrl",baseUrl)
+			if(baseUrl.version == "test"){
+                this.$router.push({
+                path: "/goPay",
+                query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+                }
+                });
+			}else{
+				this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			}
+			
 		},
 		//获取流程
 		async getProcessFn(){
@@ -239,21 +251,21 @@ export default {
 		},
 		//查看合同
 		goPdfViewFn(mbid){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + `/export/file/download?id=${mbid}&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrlProcess + `/export/file/download?id=${mbid}&ywbh=${this.paramData.ywbh}`)});
 		},
 		wqHeTong1(){
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			// let pdfUrlBazm = baseUrlProcess.baseUrlProcess + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
+			// let pdfUrlBazm = baseUrl.baseUrlProcess + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
 			// console.log("pdfUrlBazm",pdfUrlBazm)
 			// this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			// this.dialog = true;
 			
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrlProcess + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
 		},
 		wqHeTong2(){
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrlProcess.baseUrlProcess + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrlProcess + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
 		},
 	}
 };
