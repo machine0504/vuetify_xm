@@ -1,0 +1,133 @@
+<template>
+
+    <v-data-table
+            class="elevation-2"
+            v-model="selectedItems"
+            :headers="headers"
+            :items="tableItems"
+            :server-items-length="itemsTotal"
+            :item-key="itemsKey"
+            :page.sync="initPageNo"
+            :show-select="showSelect && !!itemsKey"
+            no-data-text="未查询到任何数据"
+            :mobile-breakpoint="mobileBreakpoint || this.$vuetify.breakpoint.thresholds.sm"
+            :footer-props="footerProps"
+            disable-sort
+            @update:items-per-page="changeItemPerPage"
+            @update:page="changePageNum">
+        <slot name="item.<name>"></slot>
+        <template #[name]="slotProps"  v-for="(name) in itemNames" >
+            <slot :name="name" v-bind="{...slotProps}">{{slotProps.value}}</slot>
+        </template>
+        <!--    tableFooter        -->
+        <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+            {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
+        </template>
+    </v-data-table>
+</template>
+
+<script>
+    export default {
+        name: "ServerPageDataTable",
+        props: {
+            itemName: {
+                type: String
+            },
+            showSelect: {
+                type: Boolean,
+                default: true,
+            },
+            mobileBreakpoint: {
+                type: Number,
+            },
+            queryByPage: {
+                type: Function,
+                required: true,
+            },
+            reset: {
+                type: Boolean,
+                default: false,
+            },
+            headers: {
+                type: Array,
+                required: true
+            }
+        },
+        computed: {
+            itemsKey() {
+                if (this.headers.length > 0 && this.headers[0] && this.headers[0].value) {
+                    return this.headers[0].value
+                }
+                return undefined
+            },
+            itemNames() {
+                let res = []
+                for (let oneHeader of this.headers) {
+                    res.push(`item.${oneHeader.value}`)
+                }
+                return res
+            }
+        },
+        watch: {
+            reset(val) {
+                if (val) {
+                    this.$emit('update:reset', false)
+                    this.resetTable()
+                }
+            }
+        },
+        data() {
+            return {
+                //table选中的数据
+                selectedItems: [],
+                show: true,
+                //数据总条数
+                itemsTotal: 0,
+                //每页数据量
+                itemsPerPage: 10,
+                //当前页号
+                pageNo: 1,
+                //初始化页号
+                initPageNo: 1,
+                //每页展现的具体数据
+                tableItems: [],
+                footerProps: {itemsPerPageText: '每页数量', itemsPerPageOptions: [10, 15, 20, 25, 30, -1]}
+            }
+        },
+        methods: {
+            /*table 分页查询管理*/
+            resetTable() {
+                this.selectedItems = []
+                if (this.pageNo === 1) {
+                    this.queryPageData()
+                } else {
+                    this.initPageNo = 1
+                }
+            },
+            changeItemPerPage(val) {
+                this.itemsPerPage = val === -1 ? this.itemsTotal : val;
+                this.pageNo = 1
+                this.queryPageData()
+            },
+            changePageNum(val) {
+                this.pageNo = val
+                this.queryPageData()
+
+            },
+            queryPageData() {
+                this.selectedItems = []
+                this.queryByPage().then((onePageItems, itemsTotalNum) => {
+                    this.tableItems = onePageItems;
+                    this.itemsTotal = itemsTotalNum;
+                })
+            }
+        },
+        created() {
+            this.queryPageData()
+        }
+    }
+</script>
+
+<style scoped>
+
+</style>
