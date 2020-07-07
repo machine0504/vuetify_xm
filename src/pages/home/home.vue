@@ -253,7 +253,6 @@ export default {
             xtmc: this.$xtmc
           })
           .then(res => {
-            console.log(458, res);
             for (let i in res) {
               //住建
               this.typeArray.push({
@@ -332,21 +331,18 @@ export default {
     mylist() {
       this.$router.push("list");
     },
-    //人脸测试
-    faceFn() {
-      let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
-      this.$bit
-        .bitKyc({
-          grqch: grInfo.grqch,
-          zjhm: grInfo.zjhm
-        })
-        .then(res => {
-          alert(JSON.stringify(res));
-        })
-        .catch(err => {
-          alert(JSON.stringify(err));
-        });
-    }
+		//人脸测试
+		faceFn(){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			this.$bit.bitKyc({
+				grqch:grInfo.grqch,//姓名
+				zjhm:grInfo.zjhm//身份证号
+			}).then(res=>{
+				alert(JSON.stringify(res))
+			}).catch(err=>{
+				alert(JSON.stringify(err))
+			})
+		}
   }
 };
 </script>
