@@ -26,10 +26,6 @@
               <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img width="40" height="40" src="../../assets/worklist.svg" @click="faceFn"></v-img>
-              <span class="icon-text" style="color:red">人脸测试</span>
-            </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img
                 width="40"
                 height="40"
@@ -219,8 +215,8 @@ export default {
                 this.typeArray.push({
                   name: res[i].hdmc,
                   fn: () => {
-                    this.$router.push(
-                      `ctt/yw/pubyw?ywxh=${res[i].children[0].ywdyxh}`
+                    this.$router.push(`${res[i].children.length === 1? "ctt/yw/pubyw?ywxh=" + res[i].children[0].ywdyxh
+                        :"filecard?data=" + JSON.stringify(res[i].children)}`
                     );
                   },
                   show: true
@@ -234,12 +230,15 @@ export default {
               xtmc: this.$xtmc
             })
             .then(res => {
+              console.log(res);
               for (let i in res) {
-                //住建
                 this.typeArray.push({
                   name: res[i].hdmc,
                   fn: () => {
-                    this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
+                    this.$router.push(
+                      `${res[i].children.length === 1? "list?ywxh=" + res[i].children[0].ywdyxh
+                        : "filecard?data=" + JSON.stringify(res[i].children)}`
+                    );
                   },
                   show: true
                 });
@@ -258,7 +257,9 @@ export default {
               this.typeArray.push({
                 name: res[i].hdmc,
                 fn: () => {
-                  this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
+                  this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
+                    :"filecard?data=" + JSON.stringify(res[i].children)}`
+                  );
                 },
                 show: true
               });
@@ -330,19 +331,7 @@ export default {
     },
     mylist() {
       this.$router.push("list");
-    },
-		//人脸测试
-		faceFn(){
-			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			this.$bit.bitKyc({
-				grqch:grInfo.grqch,//姓名
-				zjhm:grInfo.zjhm//身份证号
-			}).then(res=>{
-				alert(JSON.stringify(res))
-			}).catch(err=>{
-				alert(JSON.stringify(err))
-			})
-		}
+    }
   }
 };
 </script>

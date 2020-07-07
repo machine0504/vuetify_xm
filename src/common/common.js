@@ -334,178 +334,178 @@
 			switch (hdczqllb) {
 				case '所有':
 					if(hdbgdnr=='初始'){
-						this.showData.hd = true;
-						this.showData.jd_gr = true;
-						this.showData.jd_f = true;
-						this.showData.jd_ql.dyq = true;
-						this.showData.jd_ql.syq = true;
-						this.showData.jd_ql.xzq = true;
-						this.showData.jd_ql.yyq = true;
+						showData.showData.hd = true;
+						showData.showData.jd_gr = true;
+						showData.showData.jd_f = true;
+						showData.showData.jd_ql.dyq = true;
+						showData.showData.jd_ql.syq = true;
+						showData.showData.jd_ql.xzq = true;
+						showData.showData.jd_ql.yyq = true;
 					}
 					if(hdbgdnr=='注销'){
-						this.showData.hd = true;
-						this.showData.yd_gr = true;
-						this.showData.yd_f = true;
-						this.showData.yd_ql.dyq = true;
-						this.showData.yd_ql.syq = true;
-						this.showData.yd_ql.xzq = true;
-						this.showData.yd_ql.yyq = true;
+						showData.showData.hd = true;
+						showData.showData.yd_gr = true;
+						showData.showData.yd_f = true;
+						showData.showData.yd_ql.dyq = true;
+						showData.showData.yd_ql.syq = true;
+						showData.showData.yd_ql.xzq = true;
+						showData.showData.yd_ql.yyq = true;
 					}
 					break;
 				case '所有权':
 					if(hdbgdnr=='转移'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.jd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.syq = true;
-						this.jd_ql.syq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.jd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.syq = true;
+						showData.jd_ql.syq = true;
 					}
 					if(hdbgdnr=='更名'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.jd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.syq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.jd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.syq = true;
 					}
 					if(hdbgdnr=='更物'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.jd_f = true;
-						this.yd_ql.syq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.jd_f = true;
+						showData.yd_ql.syq = true;
 					}
 					if(hdbgdnr=='更内容'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.syq = true;
-						this.jd_ql.syq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.syq = true;
+						showData.jd_ql.syq = true;
 					}
 					if(hdbgdnr=='注销'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
 					}
 					break;
 				case '抵押权':
 					if(hdbgdnr=='转移'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.dyq = true;
-						this.jd_ql.dyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.dyq = true;
+						showData.jd_ql.dyq = true;
 					}
 					if(hdbgdnr=='更名'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.dyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.dyq = true;
 					}
 					if(hdbgdnr=='更物'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.jd_f = true;
-						this.yd_ql.syq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.jd_f = true;
+						showData.yd_ql.syq = true;
 					}
 					if(hdbgdnr=='更内容'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.dyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.dyq = true;
 					}
 					if(hdbgdnr=='注销'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.dyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.dyq = true;
 					}
 					break;
 				case '用益权':
 					if(hdbgdnr=='转移'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.yyq = true;
-						this.jd_ql.yyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.yyq = true;
+						showData.jd_ql.yyq = true;
 					}
 					if(hdbgdnr=='更名'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.yyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.yyq = true;
 					}
 					if(hdbgdnr=='更物'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.jd_f = true;
-						this.yd_ql.yyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.jd_f = true;
+						showData.yd_ql.yyq = true;
 					}
 					if(hdbgdnr=='更内容'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.yyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.yyq = true;
 					}
 					if(hdbgdnr=='注销'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.yyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.yyq = true;
 					}
 					break;
 				case '限制权':
 					if(hdbgdnr=='转移'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.xzq = true;
-						this.jd_ql.xzq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.xzq = true;
+						showData.jd_ql.xzq = true;
 					}
 					if(hdbgdnr=='更名'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.xzq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.xzq = true;
 					}
 					if(hdbgdnr=='更物'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.jd_f = true;
-						this.yd_ql.xzq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.jd_f = true;
+						showData.yd_ql.xzq = true;
 					}
 					if(hdbgdnr=='更内容'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.xzq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.xzq = true;
 					}
 					if(hdbgdnr=='注销'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.xzq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.xzq = true;
 					}
 					break;
 				case '所有权抵押权':
 					if(hdbgdnr=='转移'){
-						this.hd = true;
-						this.yd_gr = true;
-						this.jd_gr = true;
-						this.yd_f = true;
-						this.yd_ql.syq = true;
-						this.yd_ql.dyq = true;
-						this.jd_ql.syq = true;
-						this.jd_ql.dyq = true;
+						showData.hd = true;
+						showData.yd_gr = true;
+						showData.jd_gr = true;
+						showData.yd_f = true;
+						showData.yd_ql.syq = true;
+						showData.yd_ql.dyq = true;
+						showData.jd_ql.syq = true;
+						showData.jd_ql.dyq = true;
 					}
 					break;
 				default:
 					break;
 			}
-			return showData;
+			return showData
 		}
 
 		//cordova face++ 人脸识别
