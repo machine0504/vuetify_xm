@@ -22,9 +22,6 @@
 						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goChaifen(item)">
 							拆分
 						</v-btn>
-						<v-btn class=" ml-2" color="blue lighten-4" small rounded @click="goHtmb(item)">
-							{{item.qxfmc}}模板
-						</v-btn>
 						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goToHu(item)">
 							户列表
 						</v-btn>
@@ -162,21 +159,6 @@
 				this.$store.commit('CTTYw/zh/setZhList',this.selected)
 				this.$router.push('/ctt/zh/merge')
 		  	}
-		  },
-		  //合同模板
-		  goHtmb(item){
-			  if(item.jzhwzht){
-				  //2期房  3现房
-				  if(item.jzhwzht==2){
-					  this.$router.push(`/ctt/ht/qfmb?ywbh=${item.zhbm}&&ywmcxh=3101`);
-				  }else if(item.jzhwzht==3){
-				  	  this.$router.push(`/ctt/ht/xfmb?ywbh=${item.zhbm}&&ywmcxh=3101`);
-				  }else{
-					  this.$message.error('对幢的建筑物状态值为1和4的暂时未做处理!')
-				  }
-			  }else{
-				  this.$message.error('此幢的建筑物状态值不合理,请确认!')
-			  }
 		  },
 		  //户列表
 		  goToHu(item){
