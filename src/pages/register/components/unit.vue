@@ -1,7 +1,6 @@
 <template>
   <v-container id="content">
-
-          <v-form ref="form" lazy-validation v-model="valid">
+    <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col cols="12" sm="6">
           <v-text-field
@@ -77,12 +76,7 @@
       </v-row>
 
       <v-row justify="center" align="center">
-        <v-checkbox
-          v-model="checkbox"
-          :rules="[v => !!v || '请同意注册相关协议']"
-          required
-          color="green"
-        >
+        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
           <template v-slot:label>
             <div @click.stop>
               是否同意?
@@ -101,7 +95,6 @@
     <v-row justify="center">
       <v-btn text to="/login">已有帐号去登录</v-btn>
     </v-row>
-
   </v-container>
 </template>
 <script>
@@ -160,61 +153,11 @@ export default {
       return false;
     }
   },
-  watch: {
-    // search(val) {
-    //   val && val !== this.model && this.selectUnit(val);
-    // }
-  },
   methods: {
     seeAgreement() {
       this.$router.replace("/agreement?id=1");
     },
-    // selectUnit(v) {
-    //   console.log(v);
-    //   if (this.timer) {
-    //     clearTimeout(this.timer);
-    //   }
-    //   this.timer = setTimeout(() => {
-    //     this.$http
-    //       .post("/organization/query", {
-    //         dwqch: v
-    //       })
-    //       .then(res => {
-    //         console.log(res);
-    //         this.items = [];
-    //         for (let i in res) {
-    //           this.items.push(
-    //             `${res[i].dwqch}  序号:${res[i].dwxh}  证件号:${res[i].zjhm}`
-    //           );
-    //         }
-    //         this.loading = true;
-    //       });
-    //     clearTimeout(this.timer);
-    //   }, 2000);
-    // },
     goPage() {
-      // if (this.model !== null) {
-      //   this.dwxh = this.model.replace(/\s+/g, "");
-      //   this.dwxh = this.dwxh.match(/序号:(\S*?)证件/)[1];
-      //   console.log(this.dwxh);
-      // }
-
-      // if (this.$refs.form.validate()) {
-      //   this.$http
-      //     .post("/v1/user/register", {
-      //       grqch: this.grqch,
-      //       zjlb: "居民身份证",
-      //       zjhm: this.Idcard,
-      //       lxdh: this.lxdh,
-      //       dlzh: this.lxdh,
-      //       dlmm: this.dlmm,
-      //     })
-      //     .then(res => {
-      //       this.$router.replace("/index");
-      //     })
-      //     .catch(err => {
-      //       console.log(err);
-      //     });
       if (this.$refs.form.validate()) {
         this.$http
           .post("/v1/user/register/validateCode", {
@@ -305,5 +248,4 @@ export default {
 };
 </script>
 <style scoped>
-
 </style>

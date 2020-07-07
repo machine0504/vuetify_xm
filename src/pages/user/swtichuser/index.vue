@@ -75,6 +75,16 @@ export default {
               password: "123456"
             });
           }
+        },
+        {
+          text: "存量房主",
+          icon: "mdi-garage-variant",
+          fn: () => {
+            this.loginFn({
+              account: "17628076876",
+              password: "12345678"
+            });
+          }
         }
       ]
     };
@@ -82,14 +92,15 @@ export default {
   async created() {
     //默认进来选中角色
     await this.$http.get("/v1/user/getSession").then(res => {
+      console.log(res)
       for (let i in this.items) {
         if (res.dwinfo !== undefined) {
           if (this.items[i].text === res.dwinfo.dwlb) {
             this.item = Number(i);
           }
-        }else{
-          if(this.items[i].text==='消费者'){
-          this.item=Number(i)
+        } else {
+          if (this.items[i].text === "消费者") {
+            this.item = Number(i);
           }
         }
       }
