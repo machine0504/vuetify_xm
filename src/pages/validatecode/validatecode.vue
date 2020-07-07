@@ -3,7 +3,7 @@
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="modulesData && modulesData.hd &&ywdy">
+			<template v-if="showData && showData.hd">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -11,13 +11,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="业务大类" :value="ywdy.ywdy.hdmc"></bit-input>
+										<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="成交价格" :value="modulesData.hd.cjjg"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -27,7 +24,7 @@
 			</template>
 			
 			<!-- 已登房 -->
-			<template v-if="modulesData && modulesData.yd_f">
+			<template v-if="showData && showData.yd_f">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登房"></bit-title></div>
 					<div class="modules-content">
@@ -35,22 +32,22 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="登记代码" :value="modulesData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
+										<bit-input disabled auto-grow label="登记代码" v-model="modulesData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="坐落" :value="modulesData.yd_f.zhlist[0].hlist[0].zl"></bit-input>
+										<bit-input disabled auto-grow label="坐落" v-model="modulesData.yd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="规划用途" :value="modulesData.yd_f.zhlist[0].hlist[0].ghyt"></bit-input>
+										<bit-input disabled auto-grow label="规划用途" v-model="modulesData.yd_f.zhlist[0].hlist[0].ghyt"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="建筑结构" :value="modulesData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
+										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="建筑面积" suffix="㎡" :value="modulesData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
+										<bit-input disabled label="建筑面积" suffix="㎡" v-model="modulesData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="套内面积" suffix="㎡" :value="modulesData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
+										<bit-input disabled label="套内面积" suffix="㎡" v-model="modulesData.yd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -60,17 +57,17 @@
 			</template>
 			
 			<!-- 已登人 -->
-			<template v-if="modulesData && modulesData.yd_gr">
+			<template v-if="showData && showData.yd_gr">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登人"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" :value="yd.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="yd.zjlb" :value="yd.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="yd.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="所占份额" :value="yd.qlfe"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" v-model="yd.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="yd.zjlb" v-model="yd.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="yd.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="所占份额" v-model="yd.qlfe"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -79,7 +76,7 @@
 			</template>
 			
 			<!-- 已登权利（抵押权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.dyq">
+			<template v-if="showData && showData.yd_ql.dyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -87,10 +84,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.dyq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.dyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.dyq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -100,7 +97,7 @@
 			</template>
 			
 			<!-- 已登权利（所有权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.syq">
+			<template v-if="showData && showData.yd_ql.syq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -108,10 +105,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.syq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.syq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.syq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.syq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -121,7 +118,7 @@
 			</template>
 			
 			<!-- 已登权利（限制权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.xzq">
+			<template v-if="showData && showData.yd_ql.xzq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -129,10 +126,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.xzq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.xzq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.xzq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.xzq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -142,7 +139,7 @@
 			</template>
 			
 			<!-- 已登权利（用益权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.yyq">
+			<template v-if="showData && showData.yd_ql.yyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -150,10 +147,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.yd_ql.yyq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.yyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.yd_ql.yyq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.yyq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -163,7 +160,7 @@
 			</template>
 			
 			<!-- 合同 -->
-			<template>
+			<template v-if="showData">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同">
@@ -179,7 +176,7 @@
 			</template>
 			
 			<!-- 将登房 -->
-			<template v-if="modulesData && modulesData.jd_f">
+			<template v-if="showData && showData.jd_f">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
 					<div class="modules-content">
@@ -187,22 +184,22 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="登记代码" :value="modulesData.jd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
+										<bit-input disabled auto-grow label="登记代码" v-model="modulesData.jd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="坐落" :value="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
+										<bit-input disabled auto-grow label="坐落" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="规划用途" :value="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
+										<bit-input disabled auto-grow label="规划用途" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="建筑结构" :value="modulesData.jd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
+										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="建筑面积" suffix="㎡" :value="modulesData.jd_f.zhlist[0].hlist[0].jzmj"></bit-input>
+										<bit-input disabled label="建筑面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzmj"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="套内面积" suffix="㎡" :value="modulesData.jd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
+										<bit-input disabled label="套内面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].tnjzmj"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -212,18 +209,18 @@
 			</template>
 			
 			<!-- 将登人 -->
-			<template v-if="modulesData && modulesData.jd_gr">
+			<template v-if="showData && showData.jd_gr">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" :value="jd.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" :value="jd.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="grInfo.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" v-model="jd.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" v-model="jd.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="grInfo.lxdh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="jd.gyqk" :items="gyqkOpts" @change="gyqkChangeFn"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="jd.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="jd.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="[...formRules.qlfeRules,...formRules.NOEmpty]"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -232,7 +229,7 @@
 			</template>
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.dyq">
+			<template v-if="showData && showData.jd_ql.dyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -240,10 +237,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.dyq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.jd_ql.dyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.dyq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.jd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -253,7 +250,7 @@
 			</template>
 			
 			<!-- 将登权利（所有权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.syq">
+			<template v-if="showData && showData.jd_ql.syq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -261,10 +258,13 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.syq.qlqsrq"></bit-date>
+										<bit-input label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="[...formRules.NOEmpty,...formRules.moneyRules]"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.syq.qljsrq"></bit-date>
+										<bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -274,7 +274,7 @@
 			</template>
 			
 			<!-- 将登权利（限制权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.xzq">
+			<template v-if="showData && showData.jd_ql.xzq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -282,10 +282,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.xzq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.jd_ql.xzq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.xzq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.jd_ql.xzq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -295,7 +295,7 @@
 			</template>
 			
 			<!-- 将登权利（用益权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.yyq">
+			<template v-if="showData && showData.jd_ql.yyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -303,10 +303,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.yyq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" :value="modulesData.jd_ql.yyq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.jd_ql.yyq.qljsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -362,8 +362,26 @@ export default {
 			hdjdydm: '',
 			ywxh: '',
 			ywbh: '',
-			modulesData: {},
-			hd:{},
+			modulesData:{
+				hd:{},
+				yd_f:{},
+				yd_gr:[],
+				yd_ql:{
+					dyq:{},
+					syq:{},
+					xzq:{},
+					yyq:{}
+				},
+				jd_f:{},
+				jd_gr:[],
+				jd_ql:{
+					dyq:{},
+					syq:{},
+					xzq:{},
+					yyq:{}
+				}	
+			},
+			showData:null,
 			gyqkOpts:[],
 			zjlbData:[]
 	    }
@@ -376,7 +394,7 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
+				if((grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
 					this.grInfo = grInfo;
 					this.ywbh = this.$route.query.ywbh;
 					this.ywxh = this.$route.query.ywxh;
@@ -410,12 +428,27 @@ export default {
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
 				this.ywxh = res1.ywxh;
 				this.ywbh = res1.ywbh;
-				this.modulesData = { ...res1 };
-				//添加当前登录人为已登
+				
+				if(res1.jd_ql){
+					for(let key in res1.jd_ql){
+						if(!res1.jd_ql[key]){res1.jd_ql[key]={}}
+					}
+				}
+				if(res1.yd_ql){
+					for(let key1 in res1.yd_ql){
+						if(!res1.yd_ql[key1]){res1.yd_ql[key1]={}}
+					}
+				}
+				
+				this.modulesData = { ...this.modulesData,...res1 };
+				this.showData = this.$bit.moduleShow(this.ywdy.hddy);
+				console.log('模块展示:',this.showData)
+				console.log('数据:',this.modulesData)
+				//添加当前登录人为将登
 				this.setGrToJdFn();
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-					this.zjlbData = res.buyer;
+					this.zjlbData = res.total;
 					this.isLoad = false;
 					this.isErr = false;
 					console.log('数据:',this.modulesData)

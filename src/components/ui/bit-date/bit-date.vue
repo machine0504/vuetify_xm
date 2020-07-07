@@ -56,7 +56,7 @@ export default {
 		},
 		placeholder: {
 			type: String,
-			default: '请选择'
+			default: '未获取到值'
 		},
 		disabled: {
 			type: Boolean,
@@ -89,6 +89,10 @@ export default {
 		dense:{
 			type: Boolean,
 			default: false
+		},
+		today:{
+			type: Boolean,
+			default: false
 		}
 	},
 	data() {
@@ -104,7 +108,7 @@ export default {
 	},
 	async created() {
 		//默认返回今天
-		if(!this.value){
+		if(!this.value&&this.today){
 			let dateobj = await this.returnTodayFn();
 			this.inputVal = `${dateobj.year}-${dateobj.month>9?dateobj.month:('0'+dateobj.month)}-${dateobj.day>9?dateobj.day:('0'+dateobj.day)}`;
 			this.$emit('input', this.inputVal);
