@@ -144,6 +144,7 @@ export default {
       search: null,
       timer: "",
       smrz_uuid:"",
+      smrz_auth:"",
     };
   },
   computed: {
@@ -198,7 +199,8 @@ export default {
         }).then(res=>{
           // alert(JSON.stringify(res))
           if(res.msg == "活体核验成功"){
-            this.smrz_uuid == res.data;
+            this.smrz_uuid == res.smrz_uuid;
+            this.smrz_auth == res.smrz_auth;
             this.faceConfirmOk();
           }else{
             this.$message.error(res.msg);
@@ -218,9 +220,9 @@ export default {
           lxdh: this.lxdh,
           dlzh: this.lxdh,
           dlmm: this.dlmm,
-          // smrz: 1
-          smrz_uuid: this.smrz_uuid
-          // smrz_auth: this.registerData.smrz_auth
+          smrz: 1,
+          smrz_uuid: this.smrz_uuid,
+          smrz_auth: this.smrz_auth
         })
         .then(res => {
           this.$message.success("注册成功!");
