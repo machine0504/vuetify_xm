@@ -137,12 +137,12 @@
                 }
             },
             saveHt() {
-                let data = {...this.ywInfo,hashSaved:true,}
+                let data = {...this.ywInfo}
+                this.htnr.hasSaved = true
                 data.htnr = this.htnr
                 //发送请求
                 saveContractData(data).then(() => {
                     this.$message.success('保存成功！')
-                    this.ywInfo.hasSaved = true
                 })
                 saveContractHistoryData(htlx.spqfht,this.ycnr)
             },
@@ -171,7 +171,7 @@
 
         },
         beforeRouteLeave(to,from,next){
-           if(!this.ywInfo.hasSaved){
+           if(!this.htnr.hasSaved){
                this.saveHt()
            }
            next()
@@ -199,10 +199,4 @@
     .ht-step label {
         text-indent: 0;
     }
-
-	.some_edit{
-		color: rgba(0, 0, 255, 0.9);
-		background-color: #c1e8ff;
-	}
-
 </style>

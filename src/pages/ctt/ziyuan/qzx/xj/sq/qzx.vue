@@ -186,31 +186,31 @@
 									 :items="$selectList.ghyt"></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh"  maxlength="20" :counter="20"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm"  maxlength="100" :counter="100"
 									 clearable auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="说明" v-model="zhxx_xf.shm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									<bit-input label="说明" v-model="zhxx_xf.shm"  maxlength="100" :counter="100"
 									 clearable auto-grow></bit-input>
 								</v-col>
 							</v-row>
@@ -563,11 +563,11 @@
 			menu1: false, //日期组件
 			qxfItems: [{
 					text: '期房',
-					value: 2,
+					value: "2",
 				},
 				{
 					text: '现房',
-					value: 3,
+					value: "3",
 				}
 			],
 			zdxhItems: [],

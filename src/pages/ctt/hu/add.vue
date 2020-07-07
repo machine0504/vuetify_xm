@@ -232,7 +232,7 @@
 			
 				   
 			zy_querybycjrzh("zh1").then(resp => {
-				this.zh1 = resp;
+				this.zh1 = resp.rows;
 			}).catch((err) => {
 				this.$message.error(err);
 			});
@@ -294,7 +294,7 @@
 				}
 				if (this.valid) {
 					const postData = {
-						ywxh: "1331",
+						ywxh: "6708",
 						ywbh: null,
 						h: [this.obj]
 					}

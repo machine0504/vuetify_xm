@@ -2,7 +2,7 @@ export default [
     {
         path: 'djq/list',
         name: 'ctt-djq-list',
-        component: () => import('@/pages/ctt/djq'),
+        component: () => import('@/pages/ctt/ziyuan/djq'),
         meta:{ title: '地籍区列表',cttBar: true}
     },
     {
