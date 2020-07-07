@@ -1,4 +1,5 @@
 export default [
+	//宗地
     {
     	path: 'ziyuan/zd/change/list/sq',
     	name: 'ctt-ziyuan-zd-change-list-sq',
@@ -140,5 +141,78 @@ export default [
 		path: 'ziyuan/qzx/xj/sq/qzx',
 		component: () => import('@/pages/ctt/ziyuan/qzx/xj/sq/qzx'),
 		meta:{ title: '期转现新建',cttBar: true}
-	}
+	},
+	//幢
+	{
+		path: 'ziyuan/zh1/xjsq',
+		name: 'ctt-ziyuan-zh1-xjsq',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢新建申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/xjsh',
+		name: 'ctt-ziyuan-zh1-xjsh',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢新建审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/zxsq',
+		name: 'ctt-ziyuan-zh1-zxsq',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢注销申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/zxsh',
+		name: 'ctt-ziyuan-zh1-zxsh',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢注销审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/bgsq',
+		name: 'ctt-ziyuan-zh1-bgsq',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢变更申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/bgsh',
+		name: 'ctt-ziyuan-zh1-bgsh',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢变更审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/cfsq',
+		name: 'ctt-ziyuan-zh1-cfsq',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢拆分申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/cfsh',
+		name: 'ctt-ziyuan-zh1-cfsh',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢拆分审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/hbsq',
+		name: 'ctt-ziyuan-zh1-hbsq',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢合并申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/hbsh',
+		name: 'ctt-ziyuan-zh1-hbsh',
+		component: () => import('@/pages/ctt/ziyuan/zh1/list'),
+		meta:{ title: '幢合并审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/detail',
+		name: 'ctt-ziyuan-zh1-detail',
+		component: () => import('@/pages/ctt/ziyuan/zh1/detail'),
+		meta:{ title: '幢详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zh1/yw/detail',
+		name: 'ctt-ziyuan-zh1-yw-detail',
+		component: () => import('@/pages/ctt/ziyuan/zh1/detail'),
+		meta:{ title: '幢业务详情',cttBar: true}
+	},
 ]

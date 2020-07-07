@@ -105,16 +105,6 @@
 						path: "/ctt/ziyuan/zd/zx/list/sh?ywxh=7888"
 					},
 					{
-						name: '宗地合并申请',
-						show: true,
-						path: "/ctt/ziyuan/zdhb/sq?ywxh=7903",
-					},
-					{
-						name: '宗地合并审核',
-						show: true,
-						path: "/ctt/ziyuan/zdhb/sh?ywxh=7908",
-					},
-					{
 						name: '宗地变更申请',
 						show: true,
 						path: "/ctt/ziyuan/zd/change/list/sq?ywxh=7893",
@@ -123,6 +113,16 @@
 						name: '宗地变更审核',
 						show: true,
 						path: "/ctt/ziyuan/zd/change/list/sh?ywxh=7898",
+					},
+					{
+						name: '宗地合并申请',
+						show: true,
+						path: "/ctt/ziyuan/zdhb/sq?ywxh=7903",
+					},
+					{
+						name: '宗地合并审核',
+						show: true,
+						path: "/ctt/ziyuan/zdhb/sh?ywxh=7908",
 					},
 					{
 						name: '宗地拆分申请',
@@ -138,7 +138,59 @@
 						name: '期转现新建申请',
 						show: true,
 						path: "/ctt/ziyuan/qzx/xj/sq?ywxh=6733"
-					}
+					},
+					
+					
+					{
+						name: '幢新建申请',
+						show: true,
+						path: "/ctt/ziyuan/zh1/xjsq?ywdl=6658&ywxh=7923",
+					},
+					{
+						name: '幢新建审核',
+						show: true,
+						path: "/ctt/ziyuan/zh1/xjsh?ywdl=6658&ywxh=7928",
+					},
+					{
+						name: '幢注销申请',
+						show: true,
+						path: "/ctt/ziyuan/zh1/zxsq?ywdl=6663&ywxh=7933",
+					},
+					{
+						name: '幢注销审核',
+						show: true,
+						path: "/ctt/ziyuan/zh1/zxsh?ywdl=6663&ywxh=7938",
+					},
+					{
+						name: '幢变更申请',
+						show: true,
+						path: "/ctt/ziyuan/zh1/bgsq?ywdl=6668&ywxh=7943",
+					},
+					{
+						name: '幢变更审核',
+						show: true,
+						path: "/ctt/ziyuan/zh1/bgsh?ywdl=6668&ywxh=7948",
+					},
+					{
+						name: '幢合并申请',
+						show: true,
+						path: "/ctt/ziyuan/zh1/hbsq?ywdl=6673&ywxh=7953",
+					},
+					{
+						name: '幢合并审核',
+						show: true,
+						path: "/ctt/ziyuan/zh1/hbsh?ywdl=6673&ywxh=7958",
+					},
+					{
+						name: '幢拆分申请',
+						show: true,
+						path: "/ctt/ziyuan/zh1/cfsq?ywdl=6678&ywxh=7963",
+					},
+					{
+						name: '幢拆分审核',
+						show: true,
+						path: "/ctt/ziyuan/zh1/cfsh?ywdl=6678&ywxh=7968",
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500'
