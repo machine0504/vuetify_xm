@@ -131,7 +131,7 @@
 								<v-expansion-panels v-model="panel">
 									<v-expansion-panel v-for="(zhItem,i) in newItems" :key="i" active-class="">
 										<v-expansion-panel-header>序号{{i+1}}
-											<v-btn v-show="i > 1 && !ywbh_yw" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
+											<!-- <v-btn v-show="i > 1 && !ywbh_yw" absolute="" right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn> -->
 										</v-expansion-panel-header>
 										<v-expansion-panel-content>
 												<v-row class="pa-0 ma-0">
@@ -485,7 +485,7 @@
 							this.newItems = resp.zh1
 						}
 						// this.is_success = true;
-
+						this.is_show_btn = false
 						this.$message.success("拆分成功");
 					});
 				} else {

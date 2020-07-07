@@ -308,11 +308,11 @@
 			},
 			//拆分
 			goSplit(_item){
-				// this.$bit.router.push("/ctt/ziyuan/zh1/split", {
-				// 	// zxh:_item.zxh,
-				// 	item:_item,
-				// 	ywxh:this.ywxh,
-				// }, true);
+				this.$bit.router.push("/ctt/ziyuan/zh1/split", {
+					// zxh:_item.zxh,
+					item:_item,
+					ywxh:this.ywxh,
+				}, true);
 			},
 			/**
 			 * 合并
