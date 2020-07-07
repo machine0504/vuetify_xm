@@ -39,7 +39,6 @@ export default {
 	components: {},
 	data() {
 		return {
-			ywbh: '',
 			shuiData: [],
 			zhuanRangZongJi: 0,
 			zhuanRangData: [],
