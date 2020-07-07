@@ -41,31 +41,11 @@
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<template v-if="lc.hdmc=='申请'">
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='抵押信息录入'">
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1006')">抵押合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='交易受理'">
-												<!-- //"登记受理,交易受理,税务受理" -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='收款'">
-												<!-- 收款 -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='簿记'">
-												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong2">预抵押登记证明</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='归档'">
-												<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
-											</template>
+											<div class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<template v-if="lc.hdmc==ht.jd">
+													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+												</template>
+											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
@@ -82,31 +62,11 @@
 											<template v-if="lc.hdmc=='资金监管'">
 												<v-btn :disabled="lc.yjnr!='资金监管系统已受理'" small outlined color="primary"  @click="goPdfViewFn">查看资金监管协议</v-btn>
 											</template> -->
-											<template v-if="lc.hdmc=='申请'">
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='抵押信息录入'">
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1006')">抵押合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='交易受理'">
-												<!-- //"登记受理,交易受理,税务受理" -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='收款'">
-												<!-- 收款 -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='簿记'">
-												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong2">预抵押登记证明</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='归档'">
-												<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
-											</template>
+											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<template v-if="lc.hdmc==ht.jd">
+													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+												</template>
+											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
@@ -117,33 +77,13 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<template v-if="lc.hdmc=='申请'">
 												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='抵押信息录入'">
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1006')">抵押合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='交易受理'">
-												<!-- //"登记受理,交易受理,税务受理" -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='收款'">
-												<!-- 收款 -->
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='簿记'">
-												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
-												<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong2">预抵押登记证明</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='归档'">
-												<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
-											</template>
+											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<template v-if="lc.hdmc==ht.jd">
+													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+												</template>
+											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="zw"></div>
@@ -190,6 +130,7 @@ export default {
 			ywbh:'',
 			ywmc:'',
 			processData:[],
+			processHtData:[],
 			indexBz:0
 		};
 	},
@@ -198,6 +139,7 @@ export default {
 		if(this.$route.query){
 			this.paramData = this.$route.query;
 			await this.getProcessFn();
+			await this.getProcessHt();
 		}
 		await this.$loading.hide();
 	},
@@ -263,6 +205,14 @@ export default {
 			}
 			
 		},
+		//获取流程合同信息
+		async getProcessHt(){
+			await this.$http.post("/v1/business/queryPdfForWorkflow", {ywbh:this.paramData.ywbh}).then(res => {
+				console.log("流程合同信息=====");
+				console.log(res);
+				this.processHtData = res;
+			});
+		},
 		//获取流程
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
@@ -323,4 +273,10 @@ export default {
         margin: 0;
         background-color: black;
     }   
+	.btPosition{
+		display: block;
+		position: absolute;
+		right: 0;
+		max-width: 60%;
+	}
 </style>

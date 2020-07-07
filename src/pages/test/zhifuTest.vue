@@ -16,18 +16,19 @@
     </v-container>
     <v-speed-dial
       v-model="fab"
-      :top="top"
-      :bottom="bottom"
-      :right="right"
-      :left="left"
-      :direction="direction"
-      :open-on-hover="hover"
-      :transition="transition"
+      :top="false"
+      :bottom="true"
+      :right="true"
+      :left="false"
+      direction="left"
+      :open-on-hover="false"
+      transition="slide-y-reverse-transition"
     >
       <template v-slot:activator>
         <v-btn
           v-model="fab"
           color="blue darken-2"
+          small
           dark
           fab
         >
@@ -38,29 +39,27 @@
       <v-btn
         dark
         small
-        color="green"
+        color="indigo"
       >
         <span>网签合同</span>
       </v-btn>
 
       <v-btn
-        fab
         dark
         small
         color="indigo"
       >
-        <v-icon>mdi-plus</v-icon>
+        <span>网签合同</span>
       </v-btn>
 
       <v-btn
-        fab
         dark
         small
-        color="red"
+        color="indigo"
       >
-        <v-icon>mdi-delete</v-icon>
+        <span>网签合同</span>
       </v-btn>
-
+      
     </v-speed-dial>
   </v-card>
 </template>
