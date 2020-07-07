@@ -101,7 +101,8 @@
         saveContractData,
         htlx,
         queryContractHistoryData,
-        saveContractHistoryData
+        saveContractHistoryData,
+		SAVE_SUCCESS_MSG
     } from '@/apis/ctt-ht'
 
     export default {
@@ -161,7 +162,7 @@
                 data.htnr = this.htnr
                 //发送请求
                 saveContractData(data).then(() => {
-                    this.$message.success('保存成功！')
+                    this.$message.success(SAVE_SUCCESS_MSG)
                 })
                 saveContractHistoryData(htlx.spxfht,this.ycnr)
             },
@@ -201,10 +202,11 @@
                 this.ycnr = resp.ycnr
             })
         },
-        beforeRouteLeave(){
+        beforeRouteLeave(to,from,next){
             if(!this.htnr.hasSaved){
                 this.saveHt()
             }
+						next()
         }
     }
 </script>

@@ -1,5 +1,8 @@
 import http from '../common/http'
 
+//保存合同成功，提示信息
+export const SAVE_SUCCESS_MSG = "保存合同成功！";
+
 //合同类型字典表
 export const htlx = {
     zlht: 400001,

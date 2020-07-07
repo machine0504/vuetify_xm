@@ -82,7 +82,7 @@
 
 <script>
     import {steps, chapters} from './cfg'
-    import {queryContractDataByYwbh, saveContractData,queryContractHistoryData,saveContractHistoryData,htlx} from '@/apis/ctt-ht'
+    import {queryContractDataByYwbh, saveContractData,queryContractHistoryData,saveContractHistoryData,htlx,SAVE_SUCCESS_MSG} from '@/apis/ctt-ht'
 
     export default {
         name: "qfht",
@@ -142,7 +142,7 @@
                 data.htnr = this.htnr
                 //发送请求
                 saveContractData(data).then(() => {
-                    this.$message.success('保存成功！')
+                    this.$message.success(SAVE_SUCCESS_MSG)
                 })
                 saveContractHistoryData(htlx.spqfht,this.ycnr)
             },
