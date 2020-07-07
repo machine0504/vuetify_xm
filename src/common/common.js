@@ -1,202 +1,542 @@
 //公共的方法 挂载VUE $bit
-import Router from '@/router/router.js';
-import Vue from 'vue'
-import baseconf from '@/common/baseurl.js';
-const session = window.sessionStorage || sessionStorage;
+		import Router from '@/router/router.js';
+		import Vue from 'vue'
+		import baseconf from '@/common/baseurl.js';
+		const session = window.sessionStorage || sessionStorage;
 
-const storage = window.localStorage || localStorage;
+		const storage = window.localStorage || localStorage;
 
-//返回证件图片url
-const returnImgUrl = (img)=>{
-	let url = img.zjlj;
-	if(url){
-		if(url.indexOf('http')==0){
-			return url;
-		}else{
-			console.log(baseconf.baseUrl + '/file/download?id='+img.wjxh)
-			return  baseconf.baseUrl + '/file/download?id='+img.wjxh;
-		}
-	}else{
-		return url;
-	}
-}
-
-//随机uuid
-const uuid = () => {
-	function ran() {
-		return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
-	}
-	return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
-}
-
-//路由封装 针对传参比较大需要使用session 路由为path 非name push replace
-const retrunRouterParamId = (param) => {
-	let paramUuid = uuid();
-	let paramIdStr = `paramId_${paramUuid}`;
-	session.setItem(paramIdStr, JSON.stringify(param));
-	return {
-		paramId: encodeURIComponent(paramIdStr)
-	}
-}
-
-const router = {
-	push:(path,data,session)=>{
-		if(data==void 0){
-			Router.push({path: path})
-		}else{
-			if(session===true){
-				Router.push({path: path,query: retrunRouterParamId(data)})
-			}else{
-				Router.push({path: path,query:data})
+		//返回证件图片url
+		const returnImgUrl = (img) => {
+			let url = img.zjlj;
+			if (url) {
+				if (url.indexOf('http') == 0) {
+					return url;
+				} else {
+					console.log(baseconf.baseUrl + '/file/download?id=' + img.wjxh)
+					return baseconf.baseUrl + '/file/download?id=' + img.wjxh;
+				}
+			} else {
+				return url;
 			}
 		}
-	},
-	//获取路由传参的实际对象
-	get:(_this) => {
-		let strTemp = session.getItem(_this.$route.query.paramId)
-		let paramObj = JSON.parse(strTemp);
-		return paramObj;
-	},
-	replace:(path,data,session)=>{
-		if(data==void 0){
-			Router.replace({path: path})
-		}else{
-			if(session===true){
-				Router.replace({path: path,query: retrunRouterParamId(data)})			
-			}else{
-				Router.replace({path: path,query:data})	
+
+		//随机uuid
+		const uuid = () => {
+			function ran() {
+				return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+			}
+			return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
+		}
+
+		//路由封装 针对传参比较大需要使用session 路由为path 非name push replace
+		const retrunRouterParamId = (param) => {
+			let paramUuid = uuid();
+			let paramIdStr = `paramId_${paramUuid}`;
+			session.setItem(paramIdStr, JSON.stringify(param));
+			return {
+				paramId: encodeURIComponent(paramIdStr)
 			}
 		}
-	},
-	back:(num)=>{
-		if(num ==void 0) {num = -1}
-		if(window.history.length>1){
-			Router.back(num);
-		}else{
-			 window.close()
+
+		const router = {
+			push: (path, data, session) => {
+				if (data == void 0) {
+					Router.push({
+						path: path
+					})
+				} else {
+					if (session === true) {
+						Router.push({
+							path: path,
+							query: retrunRouterParamId(data)
+						})
+					} else {
+						Router.push({
+							path: path,
+							query: data
+						})
+					}
+				}
+			},
+			//获取路由传参的实际对象
+			get: (_this) => {
+				let strTemp = session.getItem(_this.$route.query.paramId)
+				let paramObj = JSON.parse(strTemp);
+				return paramObj;
+			},
+			replace: (path, data, session) => {
+				if (data == void 0) {
+					Router.replace({
+						path: path
+					})
+				} else {
+					if (session === true) {
+						Router.replace({
+							path: path,
+							query: retrunRouterParamId(data)
+						})
+					} else {
+						Router.replace({
+							path: path,
+							query: data
+						})
+					}
+				}
+			},
+			back: (num) => {
+				if (num == void 0) {
+					num = -1
+				}
+				if (window.history.length > 1) {
+					Router.back(num);
+				} else {
+					window.close()
+				}
+			}
 		}
-	}
-}
 
-//字符截取
-const subStr = (str) =>{
-	let returnStr;
-	if(typeof str == 'string'){
-		returnStr = (str+'').split(' ')[0];
-	}else{
-		returnStr = '';
-	}	
-	return returnStr;
-} 
+		//字符截取
+		const subStr = (str) => {
+			let returnStr;
+			if (typeof str == 'string') {
+				returnStr = (str + '').split(' ')[0];
+			} else {
+				returnStr = '';
+			}
+			return returnStr;
+		}
 
-//交易list状态返回 1已登申请 2 已登共有 3将登
-const listStatus = (list) =>{
-	let returnData={str:'未知1',sta:99};
-	if(list.bzmc=='申请'){
-		//申请步骤
-		if(+list.zt==1){
-			returnData={str:'完成',sta:100};
-		}else if(+list.zt==-1){
-			returnData={str:'终止',sta:97};
-		}else if(+list.zt==0){
-			if(list.login_sfyd=='已登'){
-				//已登
-				if(list.sfsqr=='是'){
-					if(+list.brsfty==0){
-						returnData={str:'待本人确认',sta:10};
-					}else if(+list.brsfty==1){
-						if(+list.yd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:11};}
-						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:12};}
-						if(+list.yd_qlrsfty==1){
-							if(list.grqch==''||!list.grqch){
-								returnData={str:'待分享二维码给买受人',sta:13};
-							}else{
-								if(+list.jd_qlrsfty==-1){returnData={str:'买受人已拒绝',sta:14};}
-								if(+list.jd_qlrsfty==0){returnData={str:'待买受人确认',sta:15};}
-								if(+list.jd_qlrsfty==1){returnData={str:'待提交登记交易管理部门审核',sta:16};}
+		//交易list状态返回 1已登申请 2 已登共有 3将登
+		const listStatus = (list) => {
+			let returnData = {
+				str: '未知1',
+				sta: 99
+			};
+			if (list.bzmc == '申请') {
+				//申请步骤
+				if (+list.zt == 1) {
+					returnData = {
+						str: '完成',
+						sta: 100
+					};
+				} else if (+list.zt == -1) {
+					returnData = {
+						str: '终止',
+						sta: 97
+					};
+				} else if (+list.zt == 0) {
+					if (list.login_sfyd == '已登') {
+						//已登
+						if (list.sfsqr == '是') {
+							if (+list.brsfty == 0) {
+								returnData = {
+									str: '待本人确认',
+									sta: 10
+								};
+							} else if (+list.brsfty == 1) {
+								if (+list.yd_qlrsfty == -1) {
+									returnData = {
+										str: '其他权利人已拒绝',
+										sta: 11
+									};
+								}
+								if (+list.yd_qlrsfty == 0) {
+									returnData = {
+										str: '待其他权利人确认',
+										sta: 12
+									};
+								}
+								if (+list.yd_qlrsfty == 1) {
+									if (list.grqch == '' || !list.grqch) {
+										returnData = {
+											str: '待分享二维码给买受人',
+											sta: 13
+										};
+									} else {
+										if (+list.jd_qlrsfty == -1) {
+											returnData = {
+												str: '买受人已拒绝',
+												sta: 14
+											};
+										}
+										if (+list.jd_qlrsfty == 0) {
+											returnData = {
+												str: '待买受人确认',
+												sta: 15
+											};
+										}
+										if (+list.jd_qlrsfty == 1) {
+											returnData = {
+												str: '待提交登记交易管理部门审核',
+												sta: 16
+											};
+										}
+									}
+								}
+							}
+						} else if (list.sfsqr == '否') {
+							if (+list.brsfty == -1) {
+								returnData = {
+									str: '本人已拒绝',
+									sta: 20
+								};
+							}
+							if (+list.brsfty == 0) {
+								returnData = {
+									str: '待本人确认',
+									sta: 21
+								};
+							}
+							if (+list.brsfty == 1) {
+								if (+list.yd_qlrsfty == -1) {
+									returnData = {
+										str: '其他权利人已拒绝',
+										sta: 22
+									};
+								}
+								if (+list.yd_qlrsfty == 0) {
+									returnData = {
+										str: '待其他权利人确认',
+										sta: 23
+									};
+								}
+								if (+list.yd_qlrsfty == 1) {
+									if (list.grqch == '' || !list.grqch) {
+										returnData = {
+											str: '待发起人分享二维码给买受人',
+											sta: 24
+										};
+									} else {
+										if (+list.jd_qlrsfty == -1) {
+											returnData = {
+												str: '买受人已拒绝',
+												sta: 25
+											};
+										}
+										if (+list.jd_qlrsfty == 0) {
+											returnData = {
+												str: '待买受人确认',
+												sta: 26
+											};
+										}
+										if (+list.jd_qlrsfty == 1) {
+											returnData = {
+												str: '待发起人提交审核',
+												sta: 27
+											};
+										}
+									}
+								}
+							}
+						} else {
+							returnData = {
+								str: '未知4',
+								sta: 99
+							};
+						}
+					} else if (list.login_sfyd == '将登') {
+						//将登
+						if (+list.brsfty == -1) {
+							returnData = {
+								str: '本人已拒绝',
+								sta: 30
+							};
+						}
+						if (+list.brsfty == 0) {
+							returnData = {
+								str: '待本人确认',
+								sta: 31
+							};
+						}
+						if (+list.brsfty == 1) {
+							if (+list.jd_qlrsfty == -1) {
+								returnData = {
+									str: '其他权利人已拒绝',
+									sta: 32
+								};
+							}
+							if (+list.jd_qlrsfty == 0) {
+								returnData = {
+									str: '待其他权利人确认',
+									sta: 33
+								};
+							}
+							if (+list.jd_qlrsfty == 1) {
+								returnData = {
+									str: '待发起人提交审核',
+									sta: 34
+								};
 							}
 						}
+					} else {
+						//暂无中介状态
+						returnData = {
+							str: '未知3',
+							sta: 99
+						};
 					}
-				}else if(list.sfsqr=='否'){
-					if(+list.brsfty==-1){returnData={str:'本人已拒绝',sta:20};}
-					if(+list.brsfty==0){returnData={str:'待本人确认',sta:21};}
-					if(+list.brsfty==1){
-						if(+list.yd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:22};}
-						if(+list.yd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:23};}
-						if(+list.yd_qlrsfty==1){
-							if(list.grqch==''||!list.grqch){
-								returnData={str:'待发起人分享二维码给买受人',sta:24};
-							}else{
-								if(+list.jd_qlrsfty==-1){returnData={str:'买受人已拒绝',sta:25};}
-								if(+list.jd_qlrsfty==0){returnData={str:'待买受人确认',sta:26};}
-								if(+list.jd_qlrsfty==1){returnData={str:'待发起人提交审核',sta:27};}
-							}
-						}
-					}
-				}else{
-					returnData={str:'未知4',sta:99};
+				} else {
+					returnData = {
+						str: '未知2',
+						sta: 99
+					};
 				}
-			}else if(list.login_sfyd=='将登'){
-				//将登
-				if(+list.brsfty==-1){returnData={str:'本人已拒绝',sta:30};}
-				if(+list.brsfty==0){returnData={str:'待本人确认',sta:31};}
-				if(+list.brsfty==1){
-					if(+list.jd_qlrsfty==-1){returnData={str:'其他权利人已拒绝',sta:32};}
-					if(+list.jd_qlrsfty==0){returnData={str:'待其他权利人确认',sta:33};}
-					if(+list.jd_qlrsfty==1){returnData={str:'待发起人提交审核',sta:34};}
+			} else {
+				//申请之后
+				returnData = {
+					str: list.bzmc,
+					sta: 98
 				}
-			}else{
-				//暂无中介状态
-				returnData={str:'未知3',sta:99};
 			}
-		}else{
-			returnData={str:'未知2',sta:99};
+			return returnData
 		}
-	}else{
-		//申请之后
-		returnData = {str:list.bzmc,sta:98}
-	}
-	return returnData
-}
 
-//页面 定位 报错输入框
-const scrollToErr = (selector) =>{
-	if(selector==void 0){selector = '.bit-input-com.error--text'}
-	document.activeElement.blur();
-	setTimeout(() => {
-		let el = document.querySelector(selector);
-		let h = window.screen.availHeight;
-		let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
-		let scrollTop2 = el.parentElement.parentElement.offsetTop;
-		window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
-	}, 0);
-}
+		//页面 定位 报错输入框
+		const scrollToErr = (selector) => {
+			if (selector == void 0) {
+				selector = '.bit-input-com.error--text'
+			}
+			document.activeElement.blur();
+			setTimeout(() => {
+				let el = document.querySelector(selector);
+				let h = window.screen.availHeight;
+				let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
+				let scrollTop2 = el.parentElement.parentElement.offsetTop;
+				window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
+			}, 0);
+		}
 
-//cordova face++ 人脸识别
-const bitKyc = async (kycObj)=>{
-	 let kycobj = {url:baseconf.baseUrl,...kycObj}
-		 return new Promise((resolve, reject)=>{
-			 let bitkyc = window.bitKycFn;
-			 if(bitkyc){
-				 bitkyc(kycobj,function(res){
-				 				 resolve(res)
-				 },function(err){
-				 				 reject(err)
-				 })
-			 }else{
-				 reject('cordova 不存在 bitkyc')
-			 }
-	})
-}
+		//模块显示
+		const moduleShow = (hddy) => {
+			let showData = {
+				hd: false,
+				yd_f: false,
+				yd_gr: false,
+				yd_ql: {
+					dyq: false,
+					syq: false,
+					xzq: false,
+					yyq: false
+				},
+				jd_f: false,
+				jd_gr: false,
+				jd_ql: {
+					dyq: false,
+					syq: false,
+					xzq: false,
+					yyq: false
+				}
+			}
+			let hdczqllb = hddy.hdczqllb;
+			let index = hddy.hdbgdnr.lastIndexOf("-");
+			let hdbgdnr = hddy.hdbgdnr.substring(index + 1);
+			switch (hdczqllb) {
+				case '所有':
+					if(hdbgdnr=='初始'){
+						this.showData.hd = true;
+						this.showData.jd_gr = true;
+						this.showData.jd_f = true;
+						this.showData.jd_ql.dyq = true;
+						this.showData.jd_ql.syq = true;
+						this.showData.jd_ql.xzq = true;
+						this.showData.jd_ql.yyq = true;
+					}
+					if(hdbgdnr=='注销'){
+						this.showData.hd = true;
+						this.showData.yd_gr = true;
+						this.showData.yd_f = true;
+						this.showData.yd_ql.dyq = true;
+						this.showData.yd_ql.syq = true;
+						this.showData.yd_ql.xzq = true;
+						this.showData.yd_ql.yyq = true;
+					}
+					break;
+				case '所有权':
+					if(hdbgdnr=='转移'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.jd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.syq = true;
+						this.jd_ql.syq = true;
+					}
+					if(hdbgdnr=='更名'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.jd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.syq = true;
+					}
+					if(hdbgdnr=='更物'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.jd_f = true;
+						this.yd_ql.syq = true;
+					}
+					if(hdbgdnr=='更内容'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.syq = true;
+						this.jd_ql.syq = true;
+					}
+					if(hdbgdnr=='注销'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+					}
+					break;
+				case '抵押权':
+					if(hdbgdnr=='转移'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.dyq = true;
+						this.jd_ql.dyq = true;
+					}
+					if(hdbgdnr=='更名'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.dyq = true;
+					}
+					if(hdbgdnr=='更物'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.jd_f = true;
+						this.yd_ql.syq = true;
+					}
+					if(hdbgdnr=='更内容'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.dyq = true;
+					}
+					if(hdbgdnr=='注销'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.dyq = true;
+					}
+					break;
+				case '用益权':
+					if(hdbgdnr=='转移'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.yyq = true;
+						this.jd_ql.yyq = true;
+					}
+					if(hdbgdnr=='更名'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.yyq = true;
+					}
+					if(hdbgdnr=='更物'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.jd_f = true;
+						this.yd_ql.yyq = true;
+					}
+					if(hdbgdnr=='更内容'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.yyq = true;
+					}
+					if(hdbgdnr=='注销'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.yyq = true;
+					}
+					break;
+				case '限制权':
+					if(hdbgdnr=='转移'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.xzq = true;
+						this.jd_ql.xzq = true;
+					}
+					if(hdbgdnr=='更名'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.xzq = true;
+					}
+					if(hdbgdnr=='更物'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.jd_f = true;
+						this.yd_ql.xzq = true;
+					}
+					if(hdbgdnr=='更内容'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.xzq = true;
+					}
+					if(hdbgdnr=='注销'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.xzq = true;
+					}
+					break;
+				case '所有权抵押权':
+					if(hdbgdnr=='转移'){
+						this.hd = true;
+						this.yd_gr = true;
+						this.jd_gr = true;
+						this.yd_f = true;
+						this.yd_ql.syq = true;
+						this.yd_ql.dyq = true;
+						this.jd_ql.syq = true;
+						this.jd_ql.dyq = true;
+					}
+					break;
+				default:
+					break;
+			}
+			return showData;
+		}
 
-export default {
-	session,
-	storage,
-	returnImgUrl,
-	uuid,
-	router,
-	subStr,
-	listStatus,
-	scrollToErr,
-	bitKyc
-}
+		//cordova face++ 人脸识别
+		const bitKyc = async (kycObj) => {
+			let kycobj = {
+				url: baseconf.baseUrl,
+				...kycObj
+			}
+			return new Promise((resolve, reject) => {
+				let bitkyc = window.bitKycFn;
+				if (bitkyc) {
+					bitkyc(kycobj, function(res) {
+						resolve(res)
+					}, function(err) {
+						reject(err)
+					})
+				} else {
+					reject('cordova 不存在 bitkyc')
+				}
+			})
+		}
+
+		export default {
+			session,
+			storage,
+			returnImgUrl,
+			uuid,
+			router,
+			subStr,
+			listStatus,
+			scrollToErr,
+			moduleShow,
+			bitKyc
+		}

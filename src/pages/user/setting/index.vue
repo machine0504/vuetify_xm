@@ -1,5 +1,11 @@
 <template>
   <v-container>
+    <v-tabs fixed-tabs background-color="indigo" dark>
+      <v-tab v-for="(item,i) in xtmc" :key="i" @click="selectXtmc(item)">{{item}}</v-tab>
+    </v-tabs>
+    <v-tabs fixed-tabs background-color="deep-purple accent-4" dark>
+      <v-tab v-for="(item,i) in dwlb" :key="i" @click="selectDwlb(item)">{{item}}</v-tab>
+    </v-tabs>
     <v-toolbar color="primary" dark flat>
       <v-icon>mdi-silverware</v-icon>
       <v-toolbar-title>权限管控</v-toolbar-title>
@@ -28,12 +34,6 @@
       ></v-treeview>
     </v-card>
     <v-row>
-      <v-col cols="12" md="6">
-        <v-select label="选择系统名称" :items="xtmc" @change="selectXtmc" v-model="val1"></v-select>
-      </v-col>
-      <v-col cols="12" md="6">
-        <v-select label="选择单位类别" :items="dwlb" @change="selectDwlb" v-model="val2"></v-select>
-      </v-col>
       <v-col cols="12">
         <v-card>
           <v-card-actions>
@@ -104,11 +104,11 @@ export default {
           xtmc: itm
         })
         .then(res => {
-                res=res.filter(item=>{
-        let list=this.items.map(v=>v.id)
-        return !list.includes(item)
-      })
-      this.itemKey=[...new Set(res)]
+          res = res.filter(item => {
+            let list = this.items.map(v => v.id);
+            return !list.includes(item);
+          });
+          this.itemKey = [...new Set(res)];
         });
     },
     //选择系统名称
@@ -136,7 +136,7 @@ export default {
         });
       });
       this.newarr = newarr.concat(e);
-            this.newarr = [...new Set(this.newarr)];
+      this.newarr = [...new Set(this.newarr)];
     },
     //确认授权
     sureData() {
@@ -147,8 +147,8 @@ export default {
           authList: this.newarr
         })
         .then(res => {
-            this.$message.success('授权成功')
-            this.$router.replace('/user')
+          this.$message.success("授权成功");
+          this.$router.replace("/user");
         });
     }
   }

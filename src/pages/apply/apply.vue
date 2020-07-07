@@ -381,6 +381,7 @@ export default {
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 					this.ywdy = res;
+					this.$bit.moduleShow(this.ywdy.hddy)
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
