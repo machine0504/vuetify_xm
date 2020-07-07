@@ -214,7 +214,7 @@ export default {
               for (let i in res) {
                 //住建
                 this.typeArray.push({
-                  name: res[i].hdmc,
+                  name: res[i].llywmc,
                   fn: () => {
                     this.$router.push(`${res[i].children.length === 1? "ctt/yw/pubyw?ywxh=" + res[i].children[0].ywdyxh
                         :"filecard?data=" + JSON.stringify(res[i].children)}`
@@ -254,9 +254,9 @@ export default {
           })
           .then(res => {
             for (let i in res) {
-              //住建
+              //消费者
               this.typeArray.push({
-                name: res[i].llywmc,
+                name: res[i].hdmc,
                 fn: () => {
                   this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
                     :"filecard?data=" + JSON.stringify(res[i].children)}`
