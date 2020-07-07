@@ -25,7 +25,8 @@
         queryContractDataByYwbh,
         queryContractHistoryData,
         saveContractData,
-        saveContractHistoryData
+        saveContractHistoryData,
+		SAVE_SUCCESS_MSG
     } from '@/apis/ctt-ht'
 
 
@@ -57,7 +58,7 @@
                 //发送请求
                 saveContractData(data).then((res) => {
                     //保存成功后操作
-                    this.$message.success('保存成功！')
+                    this.$message.success(SAVE_SUCCESS_MSG)
                 })
                 saveContractHistoryData(htlx.zlht,this.ycnr)
             }
