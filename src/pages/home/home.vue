@@ -187,17 +187,17 @@ export default {
       ]);
     }
     //每次登录弹出提示，是否需要切换角色
-    await this.$http.get("/v1/user/getSession").then(res => {
-      if (res.dwid !== undefined) {
-        if (sessionStorage["roles"] === undefined) {
-          sessionStorage["roles"] = true;
-          this.$confirm("是否需要切换角色?", [
-            { text: "暂不需要" },
-            { text: "好的,去切换", onPress: () => [this.$router.push("user")] }
-          ]);
-        }
-      }
-    });
+    // await this.$http.get("/v1/user/getSession").then(res => {
+    //   if (res.dwid !== undefined) {
+    //     if (sessionStorage["roles"] === undefined) {
+    //       sessionStorage["roles"] = true;
+    //       this.$confirm("是否需要切换角色?", [
+    //         { text: "暂不需要" },
+    //         { text: "好的,去切换", onPress: () => [this.$router.push("user")] }
+    //       ]);
+    //     }
+    //   }
+    // });
   },
   methods: {
     //角色菜单
