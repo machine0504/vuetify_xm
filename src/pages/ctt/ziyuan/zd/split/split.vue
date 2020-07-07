@@ -225,15 +225,18 @@
 						</v-expansion-panel-content>
 					</v-expansion-panel>
 				</v-expansion-panels>
-				<v-btn v-show="!is_success" class="nav_btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="addNew()">
-					添加
-				</v-btn>
-				<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
-					保存
-				</v-btn>
-				<v-btn v-show="ywbh_yw && !is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="save()">
-					保存
-				</v-btn>
+				<!-- <div v-show="!ywbh_yw"> -->
+					<v-btn v-show="is_show_btn" class="nav_btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="addNew()">
+						添加
+					</v-btn>
+					<v-btn v-show="is_show_btn" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
+						保存
+					</v-btn>
+					<v-btn v-show="ywbh_yw && !is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="save()">
+						保存
+					</v-btn>
+				<!-- </div> -->
+				
 			</v-container>
 		</v-form>
 		<v-bottom-navigation v-show="!ywbh_yw" v-model="activeBtn" fixed color="blue lighten-1">
@@ -275,18 +278,12 @@
 			isEditing_2: true, //拆分后区域
 			//是否变更成功
 			is_success: false,
+			is_show_btn:true,
 			bussinfo: null, //拆分前幢
 			newItems: [], //拆分后幢集合
 			valid: true, //form表单校验结果
 			rows: 1,//textarea默认一行
-			djzqxhItems:[{
-		djzqmc:'地级子区测试1',
-		djzqxh:'1111'
-	},
-	{
-		djzqmc:'地级子区测试2',
-		djzqxh:'2222'
-	}],
+			djzqxhItems:[],
 			//校验规则
 			validateRules: {
 			    NOEmpty,
@@ -299,15 +296,20 @@
 			}
 		}),
 		created() {
-			//获取地籍子区
-			// this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
-			// 	.then(res => {
-			// 		for(let i in res){
-			// 			res[i].djzqxh=res[i].djzqxh+""
-			// 		}
-			// 		this.djzqxhItems = res
-			// 	})
+			
 			this.paramObj = this.$bit.router.get(this);
+			// 初始化地籍子区数据
+			this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
+			.then(res => {
+				console.log('初始化',res)
+				if(res && res.rows && res.rows.length>0){
+					let itemList = res.rows
+					for (let i in itemList){
+						itemList[i].djzqxh+=''
+					}
+					this.djzqxhItems = itemList
+				}
+			})
 			//首次拆分
 			if(this.paramObj.item){
 				let postData = {
@@ -351,7 +353,6 @@
 					//获取数据并校验数据
 					if(resp && resp.rows && resp.rows.length>0){
 						this.ywobj = resp
-						console.log(this.ywobj)
 						this.activeBtn =1
 						this.newItems = resp.rows
 						for(let i=0;i<resp.rows.length;i++){
@@ -367,8 +368,8 @@
 						if(resp.ywbh){
 							this.ywbh_yw = resp.ywbh
 						}
-					}else{
-						this.$message.error("查询成功,但是返回宗地数据为空")
+						
+						
 					}
 					this.checkIfEdit()
 				})
@@ -384,18 +385,18 @@
 			
 			//校验是否编辑
 			checkIfEdit(){
-				console.log(this.paramObj.ywbh)
-				console.log(this.ywobj)
 				if(this.paramObj.ywbh && this.ywobj && this.ywobj.ztmc && this.ywobj.ztmc =='进行中' && this.ywobj.hdwzh && this.ywobj.hdwzh =='首活动'){//业务列表至详细
 					this.is_success = false
 					this.is_show_btn = true
-					console.log(111)
 				}else{
 					this.is_success = true
 					this.is_show_btn = false
-					
-					console.log(222)
 				}
+				if(this.paramObj.ywxh == 6653){
+					this.is_success = true
+					this.is_show_btn = false
+				}
+				
 			},
 			/**
 			 * 添加
@@ -435,7 +436,6 @@
 					}
 					zdSplit(this.bussinfo, objList).then(resp => {
 						this.ywbh_yw = resp.ywbh
-						console.log(resp)
 						if(resp && resp.zd && resp.zd.length>0){
 							this.newItems=[]
 							for (let i=0;i < resp.zd.length;i++){
@@ -450,7 +450,7 @@
 								this.newItems.push(obj)
 							}
 						}
-						this.is_success = true;
+						// this.is_success = true;
 						
 						this.$message.success("拆分成功");
 					});
@@ -470,16 +470,13 @@
 						}
 						objList.push(obj)
 					}
-					console.log(objList)
 					const postData = {
 						ywxh: 6653,
 						ywbh: this.ywbh_yw,
 						zd: objList
 					}
-					console.log(postData)
 					zy_add('zd', postData).then(resp => {
 						this.ywbh_yw = resp.ywbh
-						console.log(resp)
 						if(resp && resp.zd && resp.zd.length>0){
 							this.newItems=[]
 							for (let i=0;i < resp.zd.length;i++){
@@ -495,7 +492,7 @@
 								this.newItems.push(obj)
 							}
 						}
-						this.is_success = true;
+						// this.is_success = true;
 						
 						this.$message.success("拆分成功");
 					});

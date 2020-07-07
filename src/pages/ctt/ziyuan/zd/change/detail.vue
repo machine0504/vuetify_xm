@@ -154,9 +154,6 @@
 				</div>
 			</div>
 		</template>
-		<!-- <v-btn color="blue darken-3" fab fixed dark right bottom @click="tijiao()">
-			提交
-		</v-btn> -->
 	</div>
 </template>
 <script>
@@ -187,15 +184,8 @@ export default {
 			is_btn_zx: false,
 			// is_btn_bg: false,
 			// djzqxhItems:[],
-			//手动增加地籍子区,要删除的代码   item-text="djzqmc" item-value="djzqxh"
-			djzqxhItems:[{
-		djzqmc:'地级子区测试1',
-		djzqxh:'1111'
-	},
-	{
-		djzqmc:'地级子区测试2',
-		djzqxh:'2222'
-	}],
+			//地籍子区
+			djzqxhItems:[],
 			//校验规则
 			validateRules: {
 				NOEmpty,
@@ -215,17 +205,17 @@ export default {
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
 		// 初始化地籍子区数据
-		// this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
-		// .then(res => {
-		// 	console.log('初始化',res)
-		// 	if(res && res.rows && res.rows.length>0){
-		// 		let itemList = res.rows
-		// 		for (let i in itemList){
-		// 			itemList[i].djzqxh+=''
-		// 		}
-		// 		this.djzqxhItems = itemList
-		// 	}
-		// })
+		this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
+		.then(res => {
+			console.log('初始化',res)
+			if(res && res.rows && res.rows.length>0){
+				let itemList = res.rows
+				for (let i in itemList){
+					itemList[i].djzqxh+=''
+				}
+				this.djzqxhItems = itemList
+			}
+		})
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zdxh || this.paramObj.ywbh){
 			this.getZdAndYw()
@@ -242,7 +232,7 @@ export default {
 				postData.issfyx = "1"
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
-				postData.issfyx = "1"
+				// postData.issfyx = "1"
 			}
 			zy_query_ywbh('zd',postData).then(resp => {
 				console.log('页面初始化数据',resp)
@@ -317,7 +307,6 @@ export default {
 					}
 					objList.push(obj)
 				}
-				console.log(this.ywxh)
 			   const postData = {
 				   // ywxh: this.ywxh,
 				   ywxh:6643,
@@ -359,29 +348,6 @@ export default {
 			} else {
 			    this.$message.error('输入校验不合格!')
 			}
-		},
-		//注销
-		cancel(){
-			const postData = {
-			   ywxh: this.ywxh,
-			   ywbh: this.ywbh_yw,
-			   zd: this.bussinfoItems
-			}
-			console.log(postData)
-			zyCancel('zd',postData).then(resp => {
-				this.ywbh_yw = resp.ywbh
-				this.$message.success("操作成功")
-			}).catch((err) => {
-				this.$message.error(err)
-			})
-		},
-		//提交
-		tijiao() {
-			// this.$ctt_workflow_submit(this.ywxh, this.ywbh_yw).then(resp => {
-			this.$ctt_workflow_submit(7873, this.ywbh_yw).then(resp => {
-				this.$message.success(this.$CT.OPER_SUCCESS)
-				// this.resetFresh_0()
-			})
 		},
 	}
 };
