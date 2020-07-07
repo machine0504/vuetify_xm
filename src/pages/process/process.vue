@@ -44,6 +44,7 @@
 											<div class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
 													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+													<v-btn v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 												</template>
 											</div>
 										</v-stepper-step>
@@ -65,6 +66,7 @@
 											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
 													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+													<v-btn v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 												</template>
 											</div>
 										</v-stepper-step>
@@ -82,7 +84,9 @@
 											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
 													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+													<v-btn v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 												</template>
+
 											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -153,7 +157,7 @@ export default {
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrl.baseUrlProcess + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
+			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
@@ -231,22 +235,22 @@ export default {
 			await this.getProcessFn();
 		},
 		//查看合同
-		goPdfViewFn(mbid){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrlProcess + `/export/file/download?id=${mbid}&ywbh=${this.paramData.ywbh}`)});
+		goPdfViewFn(url){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url + this.paramData.ywbh)});
 		},
 		wqHeTong1(){
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			// let pdfUrlBazm = baseUrl.baseUrlProcess + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
+			// let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
 			// console.log("pdfUrlBazm",pdfUrlBazm)
 			// this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			// this.dialog = true;
 			
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrlProcess + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
 		},
 		wqHeTong2(){
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrlProcess + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
 		},
 	}
 };
