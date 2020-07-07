@@ -3,7 +3,7 @@
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="modulesData && modulesData.hd &&ywdy">
+			<template v-if="showData && showData.hd">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -27,7 +27,7 @@
 			</template>
 			
 			<!-- 已登房 -->
-			<template v-if="modulesData && modulesData.yd_f">
+			<template v-if="showData && showData.yd_f">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登房"></bit-title></div>
 					<div class="modules-content">
@@ -60,7 +60,7 @@
 			</template>
 			
 			<!-- 已登人 -->
-			<template v-if="modulesData && modulesData.yd_gr">
+			<template v-if="showData && showData.yd_gr">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登人"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
@@ -79,7 +79,7 @@
 			</template>
 			
 			<!-- 已登权利（抵押权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.dyq">
+			<template v-if="showData && showData.yd_ql.dyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -100,7 +100,7 @@
 			</template>
 			
 			<!-- 已登权利（所有权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.syq">
+			<template v-if="showData && showData.yd_ql.syq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -121,7 +121,7 @@
 			</template>
 			
 			<!-- 已登权利（限制权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.xzq">
+			<template v-if="showData && showData.yd_ql.xzq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -142,7 +142,7 @@
 			</template>
 			
 			<!-- 已登权利（用益权） -->
-			<template v-if="modulesData && modulesData.yd_ql && modulesData.yd_ql.yyq">
+			<template v-if="showData && showData.yd_ql.yyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -163,7 +163,7 @@
 			</template>
 			
 			<!-- 合同 -->
-			<template>
+			<template v-if="showData">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同">
@@ -179,7 +179,7 @@
 			</template>
 			
 			<!-- 将登房 -->
-			<template v-if="modulesData && modulesData.jd_f">
+			<template v-if="showData && showData.jd_f">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
 					<div class="modules-content">
@@ -212,7 +212,7 @@
 			</template>
 			
 			<!-- 将登人 -->
-			<template v-if="modulesData && modulesData.jd_gr &&modulesData.jd_gr.length>0">
+			<template v-if="showData && showData.jd_gr">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
@@ -232,7 +232,7 @@
 			</template>
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.dyq">
+			<template v-if="showData && showData.jd_ql.dyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -253,7 +253,7 @@
 			</template>
 			
 			<!-- 将登权利（所有权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.syq">
+			<template v-if="showData && showData.jd_ql.syq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -274,7 +274,7 @@
 			</template>
 			
 			<!-- 将登权利（限制权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.xzq">
+			<template v-if="showData && showData.jd_ql.xzq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -295,7 +295,7 @@
 			</template>
 			
 			<!-- 将登权利（用益权） -->
-			<template v-if="modulesData && modulesData.jd_ql && modulesData.jd_ql.yyq">
+			<template v-if="showData && showData.jd_ql.yyq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -371,6 +371,7 @@ export default {
 			ywxh: '',
 			ywbh: '',
 			modulesData: {},
+			showData:null,
 			hd:{},
 			gyqkOpts:[],
 			zjlbData:[]
@@ -419,6 +420,8 @@ export default {
 				this.ywxh = res1.ywxh;
 				this.ywbh = res1.ywbh;
 				this.modulesData = { ...res1 };
+				this.showData = this.$bit.moduleShow(this.ywdy.hddy);
+				console.log('模块展示:',this.showData)
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 					this.zjlbData = res.buyer;

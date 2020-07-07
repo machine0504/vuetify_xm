@@ -6,5 +6,10 @@ export default [{
     path: '/upload',
     name: 'upload',
     component: () => import('../pages/upload/index'),
+},
+{
+    path: '/filecard',
+    name: 'filecard',
+    component: () => import('../pages/home/filecard'), 
 }
 ]

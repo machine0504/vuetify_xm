@@ -1,9 +1,9 @@
 <template>
   <v-container>
-    <v-tabs fixed-tabs background-color="indigo" dark>
+    <v-tabs fixed-tabs background-color="#4FC3F7" dark>
       <v-tab v-for="(item,i) in xtmc" :key="i" @click="selectXtmc(item)">{{item}}</v-tab>
     </v-tabs>
-    <v-tabs fixed-tabs background-color="deep-purple accent-4" dark>
+    <v-tabs fixed-tabs background-color="#81D4FA" dark>
       <v-tab v-for="(item,i) in dwlb" :key="i" @click="selectDwlb(item)">{{item}}</v-tab>
     </v-tabs>
     <v-toolbar color="primary" dark flat>

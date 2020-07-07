@@ -32,7 +32,7 @@
 					>
 						<template v-slot:item.btns="{ item }">
 							<!-- 开发企业 -->
-							<template v-if="listType == 'KFQY'">
+							<template v-if="listType == 'KFQY'||listType == 'XFZ'">
 								<v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">
 									楼盘表
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
