@@ -256,11 +256,22 @@
 					cs = 'tx'//填写
 				}
 				if(_item){
-					this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
+					if(this.ywxh == 7963){
+						let ywxh = this.ywxh
+						if(this.activeBtn == 1){
+							ywxh = 6678
+						}
+						this.$bit.router.push('/ctt/ziyuan/zh1/split',{
+							ywbh:_item.ywbh,
+							ywxh:ywxh
+						},true)
+					}else{
+						this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
 						type:cs,
 						ywbh:_item.ywbh,
 						ywxh:this.ywxh,
 					},true)
+					}
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
 						type:'zyxj',//区分资源列表中详细和注销与变更的
@@ -297,11 +308,11 @@
 			},
 			//拆分
 			goSplit(_item){
-				// this.$bit.router.push("/ctt/ziyuan/zh1/split", {
-				// 	// zxh:_item.zxh,
-				// 	item:_item,
-				// 	ywxh:this.ywxh,
-				// }, true);
+				this.$bit.router.push("/ctt/ziyuan/zh1/split", {
+					// zxh:_item.zxh,
+					item:_item,
+					ywxh:this.ywxh,
+				}, true);
 			},
 			/**
 			 * 合并

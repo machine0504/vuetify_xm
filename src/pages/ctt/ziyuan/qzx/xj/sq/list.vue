@@ -23,11 +23,11 @@
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
-							<!-- <v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded
+							<!-- <v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded
 							 @click="huitui(item)">
 								回退
 							</v-btn> -->
-							<v-btn v-if="activeBtn == 0 && cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -74,7 +74,6 @@
 			//查询区域
 			xmmc: null,
 			//data-table控制区
-			expanded: [],
 			//数据总条数
 			itemsTotal: 0,
 			//每页数据量
@@ -90,8 +89,7 @@
 			//业务序号 ywxh
 			ywxh: null,
 			//操作按钮显示
-			czBtn: true,
-			cantCz: false
+			czBtn: true,//发起业务，操作按钮的控制显示
 
 		}),
 		created() {
@@ -282,12 +280,11 @@
 					this.czBtn = false
 					let ywxh = this.ywxh
 					let postData = {}
-					if (this.activeBtn == 0) {//填写，查询进行中zt=0，可以提交
+					//填写步骤，查询进行中zt=0，可以提交
+					if (this.activeBtn == 0) {
 						postData.zt = this.activeBtn
-						this.cantCz = true
-					} else {//反馈，查询所有，但是不能操作
-						this.cantCz = false
 					}
+					//反馈，查询所有，但是不能操作
 					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
