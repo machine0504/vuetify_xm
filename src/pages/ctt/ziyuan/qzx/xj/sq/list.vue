@@ -23,11 +23,11 @@
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
-							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded
+							<!-- <v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded
 							 @click="huitui(item)">
 								回退
-							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							</v-btn> -->
+							<v-btn v-if="activeBtn == 0 && cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -212,11 +212,6 @@
 							align: 'center'
 						},
 						{
-							text: '坐落',
-							value: 'zl',
-							align: 'center'
-						},
-						{
 							text: '操作',
 							value: 'actions',
 							align: 'center',
@@ -255,11 +250,6 @@
 							align: 'center'
 						},
 						{
-							text: '坐落',
-							value: 'zl',
-							align: 'center'
-						},
-						{
 							text: '操作',
 							value: 'actions',
 							align: 'center',
@@ -292,11 +282,10 @@
 					this.czBtn = false
 					let ywxh = this.ywxh
 					let postData = {}
-					if (this.activeBtn == 0) {
+					if (this.activeBtn == 0) {//填写，查询进行中zt=0，可以提交
 						postData.zt = this.activeBtn
 						this.cantCz = true
-					} else {
-						ywxh = 6733 //业务大类
+					} else {//反馈，查询所有，但是不能操作
 						this.cantCz = false
 					}
 					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
