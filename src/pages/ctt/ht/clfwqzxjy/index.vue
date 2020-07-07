@@ -3,12 +3,18 @@
         <v-row  class="ht-step">
             <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="ycnr"/>
         </v-row>
-        <v-row justify="center">
-            <v-btn color="primary" @click="saveHt(n)" class="mt-6 ml-3">
-                提交
-            </v-btn>
-        </v-row>
+		<v-btn
+                @click="saveHt"
+                fixed
+                fab
+                bottom
+                right
+                dark
+                color="primary"
 
+        >
+           保存
+        </v-btn>
     </v-container>
 </template>
 
@@ -52,7 +58,7 @@
                 //发送请求
                 saveContractData(data).then((res) => {
                     //todo 保存成功后操作
-                    this.$message.success(res)
+                    this.$message.success("保存成功！")
                     this.ywInfo.hasSaved = true
                 })
                 saveContractHistoryData(htlx.clfjyht_zxjy,this.ycnr)
@@ -77,10 +83,11 @@
                 this.ycnr = resp.ycnr
             })
         },
-        beforeRouteLeave(){
+        beforeRouteLeave(to,from,next){
             if(!this.htnr.hasSaved){
                 this.saveHt()
             }
+						next()
         }
     }
 </script>

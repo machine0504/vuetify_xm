@@ -192,6 +192,12 @@ export default [
 		meta:{ title: '幢拆分审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/zh1/split',
+		name: 'ctt-ziyuan-zh1-xx',
+		component: () => import('@/pages/ctt/ziyuan/zh1/split'),
+		meta:{ title: '幢拆分详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/zh1/hbsq',
 		name: 'ctt-ziyuan-zh1-hbsq',
 		component: () => import('@/pages/ctt/ziyuan/zh1/list'),

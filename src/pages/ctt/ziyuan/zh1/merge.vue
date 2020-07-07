@@ -372,6 +372,7 @@
 						console.log(resp)
 						this.zhxx = resp.zh1[0]
 						this.is_success = true;
+						this.ywbh=resp.ywbh
 						this.$message.success("合并成功");
 					}).catch((err) => {
 						this.$message.error(err);

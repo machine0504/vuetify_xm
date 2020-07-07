@@ -13,7 +13,7 @@
                 color="primary"
 
         >
-           提交
+           保存
         </v-btn>
     </v-container>
 </template>
@@ -57,7 +57,7 @@
                 //发送请求
                 saveContractData(data).then((res) => {
                     //保存成功后操作
-                    this.$message.success(res)
+                    this.$message.success('保存成功！')
                 })
                 saveContractHistoryData(htlx.zlht,this.ycnr)
             }
@@ -80,10 +80,11 @@
                 this.ycnr = resp.ycnr
             })
         },
-        beforeRouteLeave(){
+        beforeRouteLeave(to,from,next){
             if(!this.htnr.hasSaved){
                 this.saveHt()
             }
+						next()
         }
     }
 </script>

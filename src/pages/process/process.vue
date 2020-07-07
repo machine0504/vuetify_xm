@@ -218,7 +218,32 @@ export default {
 		},
 		//去支付
 		goToPay(){
-			console.log("baseUrl",baseUrl)
+			//人脸识别----
+			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			// this.$bit.bitKyc({
+			// grqch: grInfo.grqch,//姓名
+			// zjhm: grInfo.zjhm//身份证号
+			// }).then(res=>{
+			// res = JSON.parse(res);//字符串转对象
+			// if(res.msg == "活体核验成功"){
+			// 	if(baseUrl.version == "test"){
+			// 		this.$router.push({
+			// 		path: "/goPay",
+			// 		query: {
+			// 			ywbh:this.paramData.ywbh,
+			// 			ywxh:this.paramData.ywxh
+			// 		}
+			// 		});
+			// 	}else{
+			// 		this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			// 	}
+			// }else{
+			// 	this.$message.error(res.msg);
+			// }
+			// }).catch(err=>{
+			// this.$message.error(res);
+			
+			// })
 			if(baseUrl.version == "test"){
                 this.$router.push({
                 path: "/goPay",
@@ -228,7 +253,13 @@ export default {
                 }
                 });
 			}else{
-				this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+                this.$router.push({
+                path: "/pay",
+                query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+                }
+                });
 			}
 			
 		},
