@@ -126,3 +126,13 @@ export const hSplit = (oldZd, newList) => http.post('/businesszy/h/split',{
 	}],
 	"h": newList
 })
+
+//幢拆分
+export const zhSplit = (oldZh, newList) => http.post('/businesszy/zh1/split',{
+	ywxh: "6678",
+	ywbh:null,
+	"oldzh1": [{
+		...oldZh
+	}],
+	"zh1": newList
+})
