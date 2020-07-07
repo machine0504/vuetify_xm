@@ -210,7 +210,8 @@
 					if(this.zxh){
 						postData.zxh = this.zxh
 					}
-					zy_query_fy('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					//先改为按创建者查询，后面调整
+					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
