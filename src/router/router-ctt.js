@@ -14,7 +14,7 @@ export default [
                 path: '/',
                 name: 'ctt-index',
                 component: () => import('../pages/ctt/home'),
-                meta:{ title: '云TT',cttBar: true}
+                meta:{ title: '公共',cttBar: true}
             },
             {
                 path: 'register', //访问地址 /ctt/register
@@ -292,12 +292,7 @@ export default [
 				component: () => import('../pages/ctt/ziyuan/zd/split'),
 				meta:{ title: '宗地拆分',cttBar: true}
 			},
-			{
-				path: 'ziyuan/qzx/xj/sq',
-				name: 'ctt-ziyuan-zd-split',
-				component: () => import('../pages/ctt/ziyuan/qzx/xj/sq/zhList'),
-				meta:{ title: '期转现新建申请',cttBar: true}
-			},
+			
         ]
     }
 ]

@@ -71,4 +71,74 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/zd/zx/detail'),
 		meta:{ title: '宗地注销详情',cttBar: true}
 	},
+	{
+		path: 'ziyuan/zdhb/sq',
+		name: 'ctt-ziyuan-zd-hb-sq-list',
+		component: () => import('@/pages/ctt/ziyuan/zd/hb/list'),
+		meta:{ title: '宗地合并申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zdhb/sh',
+		name: 'ctt-ziyuan-zd-hb-sh-list',
+		component: () => import('@/pages/ctt/ziyuan/zd/hb/list'),
+		meta:{ title: '宗地合并审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/h/detail',
+		name: 'ctt-ziyuan-zd-hb-detail',
+		component: () => import('@/pages/ctt/ziyuan/zd/hb/detail'),
+		meta:{ title: '宗地详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/hb/detail',
+		name: 'ctt-ziyuan-zd-hb-detail',
+		component: () => import('@/pages/ctt/ziyuan/zd/hb/detail'),
+		meta:{ title: '宗地合并详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/hb/merge',
+		name: 'ctt-ziyuan-zd-hb-merge',
+		component: () => import('@/pages/ctt/ziyuan/zd/hb/merge'),
+		meta:{ title: '宗地合并详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/list/sq',
+		name: 'ctt-ziyuan-zd-split-list-sq',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/list'),
+		meta:{ title: '宗地拆分申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/list/sh',
+		name: 'ctt-ziyuan-zd-split-list-sh',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/list'),
+		meta:{ title: '宗地拆分审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/detail',
+		name: 'ctt-ziyuan-zd-split-detail',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/detail'),
+		meta:{ title: '宗地详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/zd/split/split',
+		name: 'ctt-ziyuan-zd-split-split',
+		component: () => import('@/pages/ctt/ziyuan/zd/split/split'),
+		meta:{ title: '宗地拆分详情',cttBar: true}
+	},
+	//期转现分区
+	{
+		path: 'ziyuan/qzx/xj/sq',
+		component: () => import('@/pages/ctt/ziyuan/qzx/xj/sq/list'),
+		meta:{ title: '期转现新建申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/qzx/xj/sq/zhDetail',
+		component: () => import('@/pages/ctt/ziyuan/qzx/xj/sq/zhDetail'),
+		meta:{ title: '幢详细',cttBar: true}
+	},
+	{
+		path: 'ziyuan/qzx/xj/sq/qzx',
+		component: () => import('@/pages/ctt/ziyuan/qzx/xj/sq/qzx'),
+		meta:{ title: '期转现新建',cttBar: true}
+	}
 ]

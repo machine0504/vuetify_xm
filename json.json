@@ -1,0 +1,82 @@
+{
+"result": {
+"head": {
+"tran_id": "TAX.INTEGRATE.JY.FIRSTHOUSEINFO",
+"channel_id": "AH.TAX.BDCJY.XX",
+"tran_seq": "adbc7d3b-afd1-47c1-ae2e-16caae0016f2", 
+"tran_date": "20191226",
+"rtn_code": "200",
+"rtn_msg": "查询成功"
+},
+"body": {
+"skmxcxlb": [{
+"nsrsbh": "341802199205140555",
+"jyskblb": [{
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "nsr_id": "fe9c061a10784a95bce292a9bb660009", "zsxm_dm": "10119",
+"zrfcsfbz": "1",
+"ynse": "5401.85",
+"jsje": "540184.919",
+"sl": 0.01,
+"jyfe": 0.5,
+"zsxmmc": "契税"
+}],
+"nsrmc": "童棋",
+"fwwzdz": "安徽合肥市",
+"jyjg": "1000",
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "zrfcsfbz": "1",
+"jzmj": "125",
+"ynse": "5401.85"
+}, {
+"nsrsbh": "341802199205140555",
+"jyskblb": [{
+"fwuuid": "d889bb7237594c3336fb28bcdd00003"
+"nsr_id": "fe9c061a10784a95bce292a9bb660012", "zsxm_dm": "10101",
+"zrfcsfbz": "0",
+"ynse": "27009.25",
+"jsje": "540184.919",
+"sl": 0.05,
+"jyfe": 0.5,
+"zsxmmc": "增值税"
+}, {
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "nsr_id": "fe9c061a10784a95bce292a9bb660012", "zsxm_dm": "10106",
+"zrfcsfbz": "0",
+"ynse": "5401.85",
+"jsje": "540184.919",
+"sl": 0.01,
+"jyfe": 0.5,
+"zsxmmc": "个人所得税"
+}, {
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "nsr_id": "fe9c061a10784a95bce292a9bb660012", "zsxm_dm": "10109",
+"zrfcsfbz": "0",
+"ynse": "945.32",
+"jsje": "27009.245",
+"sl": 0.07,
+"jyfe": 0.5,
+"zsxmmc": "城市维护建设税"
+}, {
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "nsr_id": "fe9c061a10784a95bce292a9bb660012", "zsxm_dm": "30203",
+"zrfcsfbz": "0",
+"ynse": "405.14",
+"jsje": "27009.245",
+"sl": 0.03,
+"jyfe": 0.5,
+"zsxmmc": "教育费附加"
+}, {
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "nsr_id": "fe9c061a10784a95bce292a9bb660012", "zsxm_dm": "30216",
+"zrfcsfbz": "0",
+"ynse": "270.09",
+"jsje": "27009.245",
+"sl": 0.02,
+"jyfe": 0.5,
+"zsxmmc": "地方教育附加"
+}],
+"nsrmc": "赵忠祥",
+"fwwzdz": "安徽合肥市",
+"jyjg": "1000",
+"fwuuid": "d889bb7237594c3336fb28bcdd00003", "zrfcsfbz": "0",
+"jzmj": "125",
+"ynse": "34031.65"
+}]
+}
+}
+}
