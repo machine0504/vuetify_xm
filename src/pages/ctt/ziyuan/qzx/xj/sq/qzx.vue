@@ -186,31 +186,31 @@
 									 :items="$selectList.ghyt"></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj"  maxlength="15" :counter="15"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh"  maxlength="20" :counter="20"
 									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm"  maxlength="100" :counter="100"
 									 clearable auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="说明" v-model="zhxx_xf.shm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									<bit-input label="说明" v-model="zhxx_xf.shm"  maxlength="100" :counter="100"
 									 clearable auto-grow></bit-input>
 								</v-col>
 							</v-row>
@@ -528,19 +528,19 @@
 		float6Rules,
 		intRules,
 		mjRules
-	} from '../../../common/validate-rules'
+	} from '../../../../../../common/validate-rules'
 	import {
 		getZh1ByTj,
 		zh1Split
-	} from '../../../apis/ctt-zh'
+	} from '../../../../../../apis/ctt-zh'
 	import {
 		zy_query,
 		zy_querybycjr
-	} from '../../../apis/ctt-hu.js'
+	} from '../../../../../../apis/ctt-hu.js'
 	export default {
 		data: () => ({
 			//底部导航
-			activeBtn: 2,
+			activeBtn: 0,
 			//是否正在编辑
 			isEditing_1: false, //期幢、期房的区域
 			//是否操作成功
@@ -563,22 +563,29 @@
 			menu1: false, //日期组件
 			qxfItems: [{
 					text: '期房',
-					value: 2,
+					value: "2",
 				},
 				{
 					text: '现房',
-					value: 3,
+					value: "3",
 				}
 			],
 			zdxhItems: [],
 			//新户是否操作完毕老户
 			operedHxhList: [],
 			chaifen_sunList: {},
-			zhujian: 0
+			zhujian: 0,
+			
+			paramObj: null,
+			ywxh: null,
+			zxh: null,
 		}),
 		created() {
 			//获取宗地
 			console.log("created")
+			this.paramObj = this.$bit.router.get(this)
+			this.ywxh = this.paramObj.ywxh;
+			this.zxh = this.paramObj.zxh;
 			this.$http.post("/businesszy/zd/query", {
 					"query": {
 						"issfyx": "1"
@@ -591,13 +598,12 @@
 			let pData = {
 				"query": {}
 			}
-			this.$route.query.zxh = 480;
-			pData.query.zxh = this.$route.query.zxh
+			pData.query.zxh = this.zxh
 			pData.query.issfyx = "1"
 			getZh1ByTj(pData).then(resp => {
 				//获取数据并校验数据
 				console.log(pData)
-				this.zhxx = resp[0];
+				this.zhxx = resp.rows[0];
 				console.log(this.zhxx)
 				this.zhxx.jzhwzht = this.zhxx.jzhwzht + "";
 				//默认将原幢信息复制两份到拆分后的幢
@@ -607,7 +613,7 @@
 				this.zhxx_xf.zxh = null;
 			});
 			zy_querybycjr("h", this.pageNo, 9999, {
-				zxh: this.$route.query.zxh
+				zxh: this.zxh
 			}).then(resp => {
 				this.oldHuList = resp.rows;
 			})

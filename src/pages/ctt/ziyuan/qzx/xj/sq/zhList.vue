@@ -9,13 +9,16 @@
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示 -->
-				<v-data-table class="ctt" v-model="selected" :headers="headers" :items="items" item-key="zxh"
-				 no-data-text="未查询到任何数据" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
+				<v-data-table class="ctt" v-model="selected" :headers="headers" :items="items" item-key="zxh" no-data-text="未查询到任何数据"
+				 :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,15,20,25,30,-1]}"
 				 :page.sync="pageNo" :items-per-page.sync="itemsPerPage" @update:items-per-page="changeItemPerPage" @update:page="changePageNum"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<v-btn class="" color="blue lighten-4" small rounded @click="goToZhxx(item)">
 							详情
+						</v-btn>
+						<v-btn class="ml-2" color="blue lighten-4" small rounded @click="goQzx(item)">
+							期转现新建
 						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -25,9 +28,22 @@
 				<!-- 分页区 -->
 			</v-col>
 		</v-row>
-		<v-btn color="blue darken-3" fab fixed dark right bottom to="/ctt/zhxj/xj">
-			新建
-		</v-btn>
+		<v-bottom-navigation value="0" fixed color="blue lighten-1">
+			<v-btn @click="queryByPage()">
+				<span>幢列表</span>
+				<v-icon>mdi-locker-multiple</v-icon>
+			</v-btn>
+
+			<v-btn @click="shenQing()">
+				<span>申请</span>
+				<v-icon>mdi-clipboard-arrow-right</v-icon>
+			</v-btn>
+
+			<v-btn @click="fanKui()">
+				<span>反馈</span>
+				<v-icon>mdi-clipboard-check</v-icon>
+			</v-btn>
+		</v-bottom-navigation>
 	</v-container>
 </template>
 
@@ -36,10 +52,16 @@
 		getZh1ByCjr,
 		getZh1ByTj
 	} from '../../../../../../apis/ctt-zh'
-
+	import {
+		zy_query_fy,
+		zy_querybycjr,
+		zyyw_querylist
+	} from '../../../../../../apis/ctt-yw/zy.js'
 	export default {
 		data() {
 			return {
+				//界面分区标记
+				activeBtn: -1,
 				selected: [],
 				searchxx: null,
 				page: 1,
@@ -49,7 +71,30 @@
 				itemsPerPage: 10,
 				//当前页号
 				pageNo: 1,
-				headers: [{
+				headers: null,
+				items: [],
+				ywxh: null
+			}
+		},
+		created() {
+			this.ywxh = this.$route.query.ywxh;
+			this.queryByPage()
+		},
+		methods: {
+			changeItemPerPage(val) {
+				this.itemsPerPage = val === -1 ? this.itemsTotal : val;
+				this.pageNo = 1
+				this.queryByPage()
+			},
+			changePageNum(val) {
+				this.pageNo = val
+				this.queryByPage()
+			},
+			/**
+			 * 幢的分页查询
+			 */
+			queryByPage() {
+				this.headers = [{
 						text: '幢序号',
 						value: 'zxh',
 						align: 'center'
@@ -102,27 +147,7 @@
 						align: 'center',
 						sortable: false
 					},
-				],
-				items: []
-			}
-		},
-		created() {
-			this.queryByPage()
-		},
-		methods: {
-			changeItemPerPage(val) {
-				this.itemsPerPage = val === -1 ? this.itemsTotal : val;
-				this.pageNo = 1
-				this.queryByPage()
-			},
-			changePageNum(val) {
-				this.pageNo = val
-				this.queryByPage()
-			},
-			/**
-			 * 幢的分页查询
-			 */
-			queryByPage() {
+				]
 				let pData = {
 					pageno: this.pageNo,
 					pagesize: this.itemsPerPage,
@@ -140,10 +165,75 @@
 			},
 			//详情
 			goToZhxx(item) {
-				this.$store.commit('CTTYw/zh/clearZh')
-				this.$store.commit('CTTYw/zh/setZh', item)
-				this.$router.push('/ctt/zh/zhxx')
+				console.log("详情跳转前", item)
+				this.$store.commit('CTTYw/base/setObj', item)
+				this.$router.push('/ctt/ziyuan/qzx/xj/sq/zhDetail')
 			},
+			/**
+			 * 对某幢进行期转现操作
+			 */
+			goQzx(item) {
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
+					ywxh: this.ywxh,
+					zxh: item.zxh,
+				}, true)
+			},
+			//申请步骤查询
+			shenQing() {
+				this.headers = [{
+						text: '业务编号',
+						value: 'ywbh',
+						align: 'center'
+					},
+					{
+						text: '创建者',
+						value: "cjrmc",
+						align: 'center'
+					},
+					{
+						text: '申请时间',
+						value: "cjsj",
+						align: 'center'
+					},
+					{
+						text: '办结时间',
+						value: "wcsj",
+						align: 'center'
+					},
+					{
+						text: '业务状态',
+						value: "ztmc",
+						align: 'center'
+					},
+					{
+						text: '步骤名称',
+						value: 'bzmc',
+						align: 'center'
+					},
+					{
+						text: '坐落',
+						value: 'zl',
+						align: 'center'
+					},
+					{
+						text: '操作',
+						value: 'actions',
+						align: 'center',
+						sortable: false
+					}
+				]
+				let postData = {
+					zt: 0
+				}
+				zyyw_querylist("6633", 'zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					this.items = resp.rows;
+					this.itemsTotal = resp.total;
+				})
+				// zyyw_querylist(this.ywxh, 'zh', this.pageNo, this.itemsPerPage, postData).then(resp => {
+				// 	this.tableItems = resp.rows;
+				// 	this.itemsTotal = resp.total ? resp.total : 0
+				// })
+			}
 		}
 	}
 </script>

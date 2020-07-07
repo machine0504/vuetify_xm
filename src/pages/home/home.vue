@@ -10,7 +10,14 @@
           </v-row>
           <v-row>
             <!-- 兼容更小的手机 -->
-            <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in initeTypeArray" :key="k" md="2">
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              v-for="(item, k) in initeTypeArray"
+              :key="k"
+              md="2"
+            >
               <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
@@ -18,10 +25,14 @@
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
-            <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img width="40" height="40" :src="imgNames[5]" @click="openDialog"></v-img>
-              <span class="icon-text" style="color:red">更多选择</span>
-            </v-col> -->
+						<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+						  <v-img width="40" height="40" src="../../assets/worklist.svg" @click="faceFn"></v-img>
+						  <span class="icon-text" style="color:red">人脸测试</span>
+						</v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+              <v-img width="40" height="40" src="../../assets/public.png" @click="()=>{this.$router.push('ctt')}"></v-img>
+              <span class="icon-text" style="color:red">公共</span>
+            </v-col>
           </v-row>
           <YeWu class="mt-5" />
         </v-form>
@@ -33,7 +44,14 @@
           <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
           <v-expansion-panel-content class="expan">
             <v-row>
-              <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
+              <v-col
+                :cols="cols"
+                align="center"
+                justify="center"
+                v-for="(item, k) in expanArray"
+                :key="k"
+                md="2"
+              >
                 <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
@@ -42,60 +60,11 @@
         </v-expansion-panel>
       </v-expansion-panels>
     </v-row>
-
-    <v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
-      <v-card>
-        <v-toolbar dark color="primary">
-          <v-btn icon dark @click="closeDialog">
-            <v-icon large>mdi-chevron-left</v-icon>
-          </v-btn>
-          <v-spacer></v-spacer>
-        </v-toolbar>
-        <v-list three-line subheader>
-          <v-row justify="start" class="wrap">
-            <v-col cols="6" md="4" lg="3" v-for="(item,index) in rolesArray" :key="index">
-              <v-checkbox v-model="item.show" class="mx-2" :label="item.lb" @change="selectData(item.show,index)" dense>
-              </v-checkbox>
-            </v-col>
-          </v-row>
-          <v-row align="center">
-            <v-subheader>我的业务类型</v-subheader>
-          </v-row>
-
-          <v-list-item>
-            <v-row>
-              <template>
-                <template v-for="(item, k) in typeArray">
-                  <v-chip :key="k" v-if="item.show" style="margin:4px;" color="orange" label outlined>{{ item.name }}
-                  </v-chip>
-                </template>
-              </template>
-            </v-row>
-          </v-list-item>
-        </v-list>
-        <v-divider></v-divider>
-      </v-card>
-    </v-dialog>
   </v-container>
 </template>
 <script>
 import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
-import {
-  companyRoles,
-  houseBuildRoles,
-  moneyRoles,
-  resouceRoles,
-  natureRoles
-} from "./roles";
-import {
-  userRoles,
-  landlordRoles,
-  surveyRoles,
-  lawRoles,
-  titleRoles,
-  homeRoles
-} from "./roles1";
 export default {
   components: {
     YeWu
@@ -107,15 +76,8 @@ export default {
       //用户ID
       dlzh: "",
       cols: 3,
-      //是否展开面板
-      expanShow: true,
       //扩展面板数据
       expanArray: [],
-      //删除的图标
-      deleteArray: [],
-      //普通用户角色
-      // typeArray: userRoles().concat(landlordRoles()).concat(surveyRoles()).concat(lawRoles()).concat(titleRoles()).concat(homeRoles()).concat(companyRoles())
-      // .concat(houseBuildRoles()).concat(moneyRoles()).concat(resouceRoles()).concat(natureRoles()),
       typeArray: [],
       imgNames: [
         require("../../assets/buysell.svg"),
@@ -129,12 +91,7 @@ export default {
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg")
       ],
-      initeTypeArray: [],
-      dialog: false,
-      // 角色
-      rolesArray: [],
-      //接受暂存数据
-      filterData: []
+      initeTypeArray: []
     };
   },
   async created() {
@@ -229,36 +186,68 @@ export default {
         }
       ]);
     }
+    //每次登录弹出提示，是否需要切换角色
+    await this.$http.get("/v1/user/getSession").then(res => {
+      if (res.dwid !== undefined) {
+        if (sessionStorage["roles"] === undefined) {
+          sessionStorage["roles"] = true;
+          this.$confirm("是否需要切换角色?", [
+            { text: "暂不需要" },
+            { text: "好的,去切换", onPress: () => [this.$router.push("user")] }
+          ]);
+        }
+      }
+    });
   },
   methods: {
     //角色菜单
-    async rolesData() {
-      console.log(this.$xtmc);
-      await this.$http
-        .post("/qx/tree/getGrantMenus", {
-          xtmc: this.$xtmc
-        })
-        .then(res => {
-          console.log(res);
-          for (let i in res) {
-            this.typeArray.push({
-              name: res[i].hdmc,
-              fn: () => {
-                this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
-              },
-              show: true
-            });
-          }
-          this.inite();
-        });
+    async rolesData(e) {
+      if (e === "住建/房管") {
+        await this.$http
+          .post("/qx/tree/getGrantMenus", {
+            xtmc: this.$xtmc
+          })
+          .then(res => {
+            for (let i in res) {
+              //住建
+              this.typeArray.push({
+                name: res[i].hdmc,
+                fn: () => {
+                  this.$router.push(`ctt/yw/pubyw?ywxh=${res[i].children[0].ywdyxh}`);
+                },
+                show: true
+              });
+            }
+            this.inite();
+          });
+      } else {
+        await this.$http
+          .post("/qx/tree/getGrantMenus", {
+            xtmc: this.$xtmc
+          })
+          .then(res => {
+            for (let i in res) {
+              //住建
+              this.typeArray.push({
+                name: res[i].hdmc,
+                fn: () => {
+                  this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
+                },
+                show: true
+              });
+            }
+            this.inite();
+          });
+      }
     },
     async useInitFn() {
       await this.$api
         .getGrInfo()
         .then(async res => {
+          console.log(res);
           //存到vuex
           this.$store.commit("userInfo/set", res);
-          await this.rolesData();
+          await this.rolesData(res.dwinfo.dwlb);
           if (
             localStorage["isToken"] !== undefined &&
             res.dwinfo !== undefined
@@ -272,33 +261,6 @@ export default {
         .catch(async err => {
           await this.$loading.hide();
         });
-    },
-    selectData(show, index) {
-      if (!show) {
-        switch (index) {
-          case 0:
-            this.filterData = this.typeArray.slice(0, userRoles().length);
-            this.typeArray = this.typeArray.slice(userRoles().length);
-            this.inite();
-            break;
-          case 1:
-            this.filterData = this.typeArray.slice(userRoles().length);
-            this.typeArray = this.typeArray.slice(0, userRoles().length);
-            this.inite();
-            break;
-        }
-      } else {
-        switch (index) {
-          case 0:
-            this.typeArray = this.typeArray.concat(this.filterData);
-            this.inite();
-            break;
-          case 1:
-            this.typeArray = this.typeArray.concat(this.filterData);
-            this.inite();
-            break;
-        }
-      }
     },
     inite() {
       this.expanArray = [];
@@ -339,15 +301,21 @@ export default {
         }
       }
     },
-    closeDialog() {
-      this.dialog = false;
-    },
-    openDialog() {
-      this.dialog = true;
-    },
     mylist() {
       this.$router.push("list");
-    }
+    },
+		//人脸测试
+		faceFn(){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			this.$bit.bitKyc({
+				grqch:grInfo.grqch,
+				zjhm:grInfo.zjhm
+			}).then(res=>{
+				alert(JSON.stringify(res))
+			}).catch(err=>{
+				alert(JSON.stringify(err))
+			})
+		}
   }
 };
 </script>

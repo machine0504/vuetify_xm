@@ -44,9 +44,15 @@
         </v-btn>
       </v-row>
       <v-row justify="center">
-        <v-btn outlined color="#0099e1" ripple large min-width="250" center @click="dialog=true">
-          其它登录方式
-        </v-btn>
+        <v-btn
+          outlined
+          color="#0099e1"
+          ripple
+          large
+          min-width="250"
+          center
+          @click="dialog=true"
+        >其它登录方式</v-btn>
       </v-row>
       <v-dialog v-model="dialog" width="70%">
         <v-card>
@@ -85,22 +91,23 @@ export default {
       password: "",
       passwordRules: [v => !!v || "密码不能为空"],
       //接口返回参数
-      userid:0
+      userid: 0
     };
   },
-  created(){
-    console.log(window.location.href.replace(window.location.hash, ''))
+  created() {
+
   },
   methods: {
-    yanzhen(){
-      this.$router.push('checking')
+    yanzhen() {
+      this.$router.push("checking");
     },
-    finger(){
-      this.$router.push('finger')
+    finger() {
+      this.$router.push("finger");
     },
     async testapi() {
       if (this.$refs.form.validate()) {
-        await loginApi({ account: this.username, password: this.password }).then(async res => {
+        await loginApi({ account: this.username, password: this.password })
+          .then(async res => {
             localStorage["isLogin"] = true;
             localStorage["isToken"] = res;
             let isLogin = Boolean(localStorage["isLogin"]);
@@ -108,29 +115,31 @@ export default {
             this.$store.commit("isToken", res);
             //依据本地配置参数，跳转不同首页
             if (baseconf.sysid == "yth") {
-				//登陆之后 有目标路由就跳往目标路由
-				//获取用户信息
-				await this.$api.getGrInfo().then(async res=>{
-					//存到vuex
-					await this.$store.commit("userInfo/set", res);
-					if(this.$route.query._topath){
-						let _topath = decodeURIComponent(this.$route.query._topath);
-            this.$router.replace(`${_topath}`);
-            console.log(123)
-					}else if(this.$route.query.id === "1"){
-            this.userid = res.userid;
-            console.log(456)
-						this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
-					}else{
-						this.$router.replace("/index");
-					}
-				});
+              //登陆之后 有目标路由就跳往目标路由
+              //获取用户信息
+              await this.$api.getGrInfo().then(async res => {
+                //存到vuex
+                await this.$store.commit("userInfo/set", res);
+                if (this.$route.query._topath) {
+                  let _topath = decodeURIComponent(this.$route.query._topath);
+                  this.$router.replace(`${_topath}`);
+                } else if (this.$route.query._id) {
+                  this.userid = res.userid;
+                  this.$router.replace(
+                    `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
+                  );
+                } 
+                else {
+                  this.$router.replace("/index");
+                }
+              });
             } else if (baseconf.sysid == "ctt") {
               this.$router.replace("/ctt");
             } else {
               this.$router.replace("/index");
             }
-          }).catch(err => {
+          })
+          .catch(err => {
             this.$message.error(err);
           });
       }

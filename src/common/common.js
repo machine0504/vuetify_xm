@@ -172,9 +172,22 @@ const scrollToErr = (selector) =>{
 	}, 0);
 }
 
-
-
-
+//cordova face++ 人脸识别
+const bitKyc = async (kycObj)=>{
+	 let kycobj = {url:baseconf.baseUrl,...kycObj}
+		 return new Promise((resolve, reject)=>{
+			 let bitkyc = window.bitKycFn;
+			 if(bitkyc){
+				 bitkyc(kycobj,function(res){
+				 				 resolve(res)
+				 },function(err){
+				 				 reject(err)
+				 })
+			 }else{
+				 reject('cordova 不存在 bitkyc')
+			 }
+	})
+}
 
 export default {
 	session,
@@ -184,5 +197,6 @@ export default {
 	router,
 	subStr,
 	listStatus,
-	scrollToErr
+	scrollToErr,
+	bitKyc
 }

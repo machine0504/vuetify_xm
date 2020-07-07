@@ -276,8 +276,8 @@
 			float3Rules,
 			float6Rules,
 			intRules
-		} from '../../../../common/validate-rules';
-	import { zdMerge } from '../../../../apis/ctt-yw/zy.js'
+		} from '@/common/validate-rules';
+	import { zdMerge } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 		data: () => ({
