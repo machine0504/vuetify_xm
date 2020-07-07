@@ -53,8 +53,8 @@
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='缴费'">
-												<!-- 缴费 -->
+											<template v-if="lc.hdmc=='收款'">
+												<!-- 收款 -->
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
@@ -94,8 +94,8 @@
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='缴费'">
-												<!-- 缴费 -->
+											<template v-if="lc.hdmc=='收款'">
+												<!-- 收款 -->
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
@@ -131,8 +131,8 @@
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
 											</template>
-											<template v-if="lc.hdmc=='缴费'">
-												<!-- 缴费 -->
+											<template v-if="lc.hdmc=='收款'">
+												<!-- 收款 -->
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
 												<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
@@ -179,6 +179,7 @@
 </template>
 <script>
 import baseUrlProcess from '@/common/baseurl.js';
+import version from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
@@ -218,7 +219,18 @@ export default {
 		},
 		//去支付
 		goToPay(){
-			this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			if(version == "test"){
+                this.$router.push({
+                path: "/goPay",
+                query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+                }
+                });
+			}else{
+				this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			}
+			
 		},
 		//获取流程
 		async getProcessFn(){

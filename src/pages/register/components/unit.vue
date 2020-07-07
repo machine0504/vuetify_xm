@@ -197,16 +197,17 @@ export default {
           grqch: this.grqch,//姓名
           zjhm: this.Idcard//身份证号
         }).then(res=>{
-          // alert(JSON.stringify(res))
+          // alert(res)
+          let res = JSON.parse(res);//字符串转对象
           if(res.msg == "活体核验成功"){
-            this.smrz_uuid == res.smrz_uuid;
-            this.smrz_auth == res.smrz_auth;
+            this.smrz_uuid == res.data.smrz_uuid;
+            this.smrz_auth == res.data.smrz_auth;
             this.faceConfirmOk();
           }else{
             this.$message.error(res.msg);
           }
         }).catch(err=>{
-          // alert(JSON.stringify(err))
+          // alert(res)
           this.$message.error(res.msg);
         })
     },
