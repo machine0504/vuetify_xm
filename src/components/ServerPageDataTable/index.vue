@@ -16,8 +16,11 @@
             @update:items-per-page="changeItemPerPage"
             @update:page="changePageNum">
         <slot name="item.<name>"></slot>
-        <template #[name]="slotProps"  v-for="(name) in itemNames" >
-            <slot :name="name" v-bind="{...slotProps}">{{slotProps.value}}</slot>
+        <template #[name]="slotProps"
+                  v-for="(name) in itemNames">
+            <slot :name="name"
+                  v-bind="{...slotProps}">{{slotProps.value}}
+            </slot>
         </template>
         <!--    tableFooter        -->
         <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -116,7 +119,8 @@
             },
             queryPageData() {
                 this.selectedItems = []
-                this.queryByPage().then((onePageItems, itemsTotalNum) => {
+                this.queryByPage(this.pageNo, this.itemsPerPage).then(({onePageItems, itemsTotalNum}) => {
+                    console.log('queryResult', onePageItems, itemsTotalNum)
                     this.tableItems = onePageItems;
                     this.itemsTotal = itemsTotalNum;
                 })
