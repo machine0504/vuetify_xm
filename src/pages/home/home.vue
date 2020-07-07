@@ -18,6 +18,10 @@
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
+						<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+						  <v-img width="40" height="40" src="../../assets/worklist.svg" @click="faceFn"></v-img>
+						  <span class="icon-text" style="color:red">人脸测试</span>
+						</v-col>
           </v-row>
           <YeWu class="mt-5" />
         </v-form>
@@ -264,7 +268,19 @@ export default {
     },
     mylist() {
       this.$router.push("list");
-    }
+    },
+		//人脸测试
+		faceFn(){
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			this.$bit.bitKyc({
+				grqch:grInfo.grqch,
+				zjhm:grInfo.zjhm
+			}).then(res=>{
+				alert(JSON.stringify(res))
+			}).catch(err=>{
+				alert(JSON.stringify(err))
+			})
+		}
   }
 };
 </script>
