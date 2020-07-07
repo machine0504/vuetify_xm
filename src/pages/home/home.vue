@@ -10,7 +10,14 @@
           </v-row>
           <v-row>
             <!-- 兼容更小的手机 -->
-            <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in initeTypeArray" :key="k" md="2">
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              v-for="(item, k) in initeTypeArray"
+              :key="k"
+              md="2"
+            >
               <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
@@ -22,6 +29,10 @@
 						  <v-img width="40" height="40" src="../../assets/worklist.svg" @click="faceFn"></v-img>
 						  <span class="icon-text" style="color:red">人脸测试</span>
 						</v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+              <v-img width="40" height="40" src="../../assets/public.png" @click="()=>{this.$router.push('ctt')}"></v-img>
+              <span class="icon-text" style="color:red">公共</span>
+            </v-col>
           </v-row>
           <YeWu class="mt-5" />
         </v-form>
@@ -33,7 +44,14 @@
           <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
           <v-expansion-panel-content class="expan">
             <v-row>
-              <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
+              <v-col
+                :cols="cols"
+                align="center"
+                justify="center"
+                v-for="(item, k) in expanArray"
+                :key="k"
+                md="2"
+              >
                 <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
@@ -73,7 +91,7 @@ export default {
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg")
       ],
-      initeTypeArray: [],
+      initeTypeArray: []
     };
   },
   async created() {
@@ -169,50 +187,67 @@ export default {
       ]);
     }
     //每次登录弹出提示，是否需要切换角色
-    await this.$http.get('/v1/user/getSession').then(res=>{
-      if(res.dwid!==undefined){
-        if(sessionStorage['roles']===undefined){
-          sessionStorage['roles']=true
-          this.$confirm('是否需要切换角色?',[
-            {text:'暂不需要'},
-            {text:'好的,去切换',
-            onPress:()=>[
-              this.$router.push('user')
-            ]}
-          ])
+    await this.$http.get("/v1/user/getSession").then(res => {
+      if (res.dwid !== undefined) {
+        if (sessionStorage["roles"] === undefined) {
+          sessionStorage["roles"] = true;
+          this.$confirm("是否需要切换角色?", [
+            { text: "暂不需要" },
+            { text: "好的,去切换", onPress: () => [this.$router.push("user")] }
+          ]);
         }
       }
-    })
+    });
   },
   methods: {
     //角色菜单
-    async rolesData() {
-      console.log(this.$xtmc);
-      await this.$http
-        .post("/qx/tree/getGrantMenus", {
-          xtmc: this.$xtmc
-        })
-        .then(res => {
-          console.log(res);
-          for (let i in res) {
-            this.typeArray.push({
-              name: res[i].hdmc,
-              fn: () => {
-                this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
-              },
-              show: true
-            });
-          }
-          this.inite();
-        });
+    async rolesData(e) {
+      if (e === "住建/房管") {
+        await this.$http
+          .post("/qx/tree/getGrantMenus", {
+            xtmc: this.$xtmc
+          })
+          .then(res => {
+            for (let i in res) {
+              //住建
+              this.typeArray.push({
+                name: res[i].hdmc,
+                fn: () => {
+                  this.$router.push(`ctt/yw/pubyw?ywxh=${res[i].children[0].ywdyxh}`);
+                },
+                show: true
+              });
+            }
+            this.inite();
+          });
+      } else {
+        await this.$http
+          .post("/qx/tree/getGrantMenus", {
+            xtmc: this.$xtmc
+          })
+          .then(res => {
+            for (let i in res) {
+              //住建
+              this.typeArray.push({
+                name: res[i].hdmc,
+                fn: () => {
+                  this.$router.push(`list?ywxh=${res[i].children[0].ywdyxh}`);
+                },
+                show: true
+              });
+            }
+            this.inite();
+          });
+      }
     },
     async useInitFn() {
       await this.$api
         .getGrInfo()
         .then(async res => {
+          console.log(res);
           //存到vuex
           this.$store.commit("userInfo/set", res);
-          await this.rolesData();
+          await this.rolesData(res.dwinfo.dwlb);
           if (
             localStorage["isToken"] !== undefined &&
             res.dwinfo !== undefined

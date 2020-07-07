@@ -165,14 +165,14 @@ import {
 	zy_query,
 	zyCancel,
 	zy_query_ywbh
-} from '../../../../apis/ctt-yw/zy.js'
+} from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
 		NOEmpty,
 		floatRules,
 		float2Rules,
 		intRules
-	} from '../../../../common/validate-rules';
+	} from '@/common/validate-rules';
 export default {
 	data() {
 		return {

@@ -24,56 +24,56 @@
 export default {
   data() {
     return {
-      item:0,
+      item: 0,
       items: [
         {
           text: "开发企业",
           icon: "mdi-domain",
           fn: () => {
-			  this.loginFn({
-				  account: "13880605025",
-				  password: "123456"
-			  })
+            this.loginFn({
+              account: "13880605025",
+              password: "123456"
+            });
           }
         },
         {
           text: "消费者",
           icon: "mdi-account",
           fn: () => {
-			  this.loginFn({
-				  account: "18384235086",
-				  password: "123456"
-			  })
+            this.loginFn({
+              account: "18384235086",
+              password: "123456"
+            });
           }
         },
         {
           text: "银行",
           icon: "mdi-city",
           fn: () => {
-			  this.loginFn({
-				  account: "15208343404",
-				  password: "123456"
-			  })
+            this.loginFn({
+              account: "15208343404",
+              password: "123456"
+            });
           }
         },
         {
-          text: "住建局",
+          text: "住建/房管",
           icon: "mdi-garage",
           fn: () => {
-			  this.loginFn({
-			  	account: "18792647289",
-			  	password: "123456"
-			  })
+            this.loginFn({
+              account: "18792647289",
+              password: "123456"
+            });
           }
         },
         {
           text: "资规局",
           icon: "mdi-office-building",
           fn: () => {
-			  this.loginFn({
-				  account: "18086822012",
-				  password: "123456"
-			  })
+            this.loginFn({
+              account: "18086822012",
+              password: "123456"
+            });
           }
         }
       ]
@@ -81,37 +81,47 @@ export default {
   },
   async created() {
     //默认进来选中角色
-    await this.$http.get("/v1/user/getSession").then(res=>{
-      for(let i in this.items){
-        if(this.items[i].text===res.dwinfo.dwlb){
+    await this.$http.get("/v1/user/getSession").then(res => {
+      for (let i in this.items) {
+        if (res.dwinfo !== undefined) {
+          if (this.items[i].text === res.dwinfo.dwlb) {
+            this.item = Number(i);
+          }
+        }else{
+          if(this.items[i].text==='消费者'){
           this.item=Number(i)
+          }
         }
       }
-    })
+    });
   },
-  methods:{
-	  async loginFn(logData){
-		  await this.$loading.show();
-		  let wstToken =  this.$bit.storage.getItem('wstToken');
-		  await this.$http.post('/sys/login/login',logData).then(async res=>{
-			  this.$bit.storage.clear();
-			  this.$bit.session.clear();
-			  this.$bit.storage.setItem("isLogin", true);
-			  this.$bit.storage.setItem("isToken", res);
-			  if(wstToken){this.$bit.storage.setItem("wstToken", wstToken);}
-			  this.$store.commit("isLogin", true);
-			  this.$store.commit("isToken", res);
-        //存到vuex
-				await this.$store.commit("userInfo/set", res);
-			  await this.$loading.hide();
-			  await this.$message.success('角色切换成功!')
-			  this.$router.replace('/index');
-		  }).catch(async err=>{
-			  await this.$loading.hide();
-			  await this.$message.error('角色切换失败,请重试!')
-		  })
-	  }
+  methods: {
+    async loginFn(logData) {
+      await this.$loading.show();
+      let wstToken = this.$bit.storage.getItem("wstToken");
+      await this.$http
+        .post("/sys/login/login", logData)
+        .then(async res => {
+          this.$bit.storage.clear();
+          this.$bit.session.clear();
+          this.$bit.storage.setItem("isLogin", true);
+          this.$bit.storage.setItem("isToken", res);
+          if (wstToken) {
+            this.$bit.storage.setItem("wstToken", wstToken);
+          }
+          this.$store.commit("isLogin", true);
+          this.$store.commit("isToken", res);
+          //存到vuex
+          await this.$store.commit("userInfo/set", res);
+          await this.$loading.hide();
+          await this.$message.success("角色切换成功!");
+          this.$router.replace("/index");
+        })
+        .catch(async err => {
+          await this.$loading.hide();
+          await this.$message.error("角色切换失败,请重试!");
+        });
+    }
   }
-  
 };
 </script>

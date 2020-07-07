@@ -8,9 +8,7 @@
         <v-row>
           <v-col cols="12">
             <v-text-field
-              dense
               prepend-icon="mdi-tablet-android"
-              dark
               placeholder="请输入手机号"
               color="#9575cd"
               v-model="mobile"
@@ -26,7 +24,6 @@
             <v-text-field
               dense
               prepend-icon="mdi-whatsapp"
-              dark
               placeholder="请输入验证码"
               color="#9575cd"
               v-model="code"
@@ -39,7 +36,6 @@
               depressed
               :disabled="!check_phone || !canSendCode"
               color="#64B5F6"
-              dark
               ripple
               @click="sendCode"
             >{{noteCodeText}}</v-btn>
@@ -176,7 +172,7 @@ export default {
   padding-top: 24px;
 }
 #content {
-  background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%);
+  /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
 }
 </style>
