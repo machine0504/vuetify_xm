@@ -198,7 +198,7 @@ export default {
           zjhm: this.Idcard//身份证号
         }).then(res=>{
           // alert(res)
-          let res = JSON.parse(res);//字符串转对象
+          res = JSON.parse(res);//字符串转对象
           if(res.msg == "活体核验成功"){
             this.smrz_uuid == res.data.smrz_uuid;
             this.smrz_auth == res.data.smrz_auth;

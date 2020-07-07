@@ -150,7 +150,7 @@ export default {
     this.ywxh = this.$route.query.ywxh;
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
+    this.$http.post("/businesslpb/getlpb", this.$route.query).then(res => {
       console.log("getlpb=====");
       console.log(res);
       this.listData = res.dy;
@@ -317,10 +317,7 @@ export default {
       // this.chooseHdjdydm = Hdjdydm;//顏色改變
             this.$router.push({
               path: "/apply",
-              query: {
-                ywxh: this.ywxh,
-                hdjdydm: Hdjdydm
-              }
+              query:this.$route.query
             });
     },
   }
