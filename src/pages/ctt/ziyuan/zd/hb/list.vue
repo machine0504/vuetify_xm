@@ -5,13 +5,13 @@
 				<v-text-field v-model="zdxh" label="输入宗地序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-				<v-btn class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+				<v-btn v-if="showSelect && ywxh==7903" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zdxh"
-				 no-data-text="未查询到任何数据" :show-select="showSelect" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7903" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">

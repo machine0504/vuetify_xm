@@ -25,5 +25,10 @@ export default [
 		name: 'pay',
 		component: () => import('@/pages/pay/pay')
 	},
+	{
+		path: '/goPay',
+		name: 'goPay',
+		component: () => import('@/pages/pay/goPay')
+	},
 ] 
    

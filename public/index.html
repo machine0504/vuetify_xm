@@ -6,7 +6,7 @@
 				<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
 				<meta name="renderer" content="webkit">
 				<meta name="force-rendering" content="webkit">
-				<meta http-equiv="Content-Security-Policy" content="default-src *; style-src 'self' http://* 'unsafe-inline'; script-src 'self' http://* 'unsafe-inline' 'unsafe-eval'" />
+				<meta http-equiv="Content-Security-Policy" content="default-src *; img-src 'self' 'unsafe-inline' http://* data:; style-src 'self' http://* 'unsafe-inline'; script-src 'self' http://* 'unsafe-inline' 'unsafe-eval'" />
 				<link rel="icon" href="./logo.ico">
 				<title> </title>
 				<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900">
@@ -22,11 +22,10 @@
 						if (Cordova) {
 							document.addEventListener('deviceready', function() {
 								Cordova.plugins.KYCPlugin.kyc(kycObj, function(res) {
-									callBack(res)
-								})
-							}, function(err) {
-								errBack(err)
-							}, false);
+									callBack(res);
+								}, function(err) {
+								errBack(err);
+							})}, false);
 						}
 					}		
 				</script>
