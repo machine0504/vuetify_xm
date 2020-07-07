@@ -307,23 +307,23 @@
 			 * 合并
 			 */
 			goMerge(){
-				// if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				//     this.$message.error('待合并幢不能少于2个,请确认!')
-				// 	return false
-				// }else if(this.selectedItems.length >= 5){
-				// 	this.$message.error("目前待合并幢最多为5个,请确认!");
-				// 	return false
-				// }else {
-				// 	for (let i=0;i<this.selectedItems.length-1;i++) {
-				// 		if(this.selectedItems[i].zdxh!=this.selectedItems[i+1].zdxh){
-				// 			this.$message.error('待合并幢必须在同一宗地下,请确认!')
-				// 			return false
-				// 		}
-				// 	}
-				// 	this.$store.commit('CTTYw/zh1/clearzh1List')
-				// 	this.$store.commit('CTTYw/zh1/setzh1List',this.selectedItems)
-				// 	this.$router.push('/ctt/ziyuan/zh1/merge')
-				// }
+				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
+				     this.$message.error('待合并幢不能少于2个,请确认!')
+				 	return false
+				 }else if(this.selectedItems.length >= 5){
+				 	this.$message.error("目前待合并幢最多为5个,请确认!");
+				 	return false
+				 }else {
+				 	for (let i=0;i<this.selectedItems.length-1;i++) {
+				 		if(this.selectedItems[i].zdxh!=this.selectedItems[i+1].zdxh){
+				 			this.$message.error('待合并幢必须在同一宗地下,请确认!')
+				 			return false
+				 		}
+				 	}
+				 	this.$store.commit('CTTYw/zh/clearZhList')
+					this.$store.commit('CTTYw/zh/setZhList',this.selectedItems)
+					this.$router.push('/ctt/ziyuan/zh1/merge')
+				 }
 			}
 		}
 	}

@@ -204,6 +204,12 @@ export default [
 		meta:{ title: '幢合并审核',cttBar: true}
 	},
 	{
+	    path: 'ziyuan/zh1/merge',
+	    name: 'ctt-ziyuan-zh1-merge',
+	    component: () => import('@/pages/ctt/ziyuan/zh1/merge'),
+	    meta:{ title: '幢合并详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/zh1/detail',
 		name: 'ctt-ziyuan-zh1-detail',
 		component: () => import('@/pages/ctt/ziyuan/zh1/detail'),
