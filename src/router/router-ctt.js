@@ -14,7 +14,7 @@ export default [
                 path: '/',
                 name: 'ctt-index',
                 component: () => import('../pages/ctt/home'),
-                meta:{ title: '云TT',cttBar: true}
+                meta:{ title: '公共',cttBar: true}
             },
             {
                 path: 'register', //访问地址 /ctt/register
