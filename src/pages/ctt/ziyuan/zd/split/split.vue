@@ -279,7 +279,7 @@
 			//是否变更成功
 			is_success: false,
 			is_show_btn:true,
-			bussinfo: null, //拆分前幢
+			bussinfo: {}, //拆分前幢
 			newItems: [], //拆分后幢集合
 			valid: true, //form表单校验结果
 			rows: 1,//textarea默认一行

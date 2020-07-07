@@ -51,7 +51,7 @@ export default {
     return {
       dwlb: ["开发企业", "银行", "住建/房管", "资规局", "消费者"],
       xtmc: ["全部", "一体化", "交易", "公共"],
-      val1: "全部",
+      val1: "",
       val2: "开发企业",
       items: [],
       newarr: [],

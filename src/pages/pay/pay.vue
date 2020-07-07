@@ -39,16 +39,19 @@ export default {
 	components: {},
 	data() {
 		return {
-			ywbh: '',
 			shuiData: [],
 			zhuanRangZongJi: 0,
 			zhuanRangData: [],
 			chenShouZongJi: 0,
 			chenShouData: [],
-			ifNeedConfirm: false
+			ifNeedConfirm: false,
+			ywxh:"",
+			ywbh:""
 		};
 	},
 	created() {
+		this.ywxh = this.$route.query.ywxh;
+		this.ywbh = this.$route.query.ywbh;
 		this.getPayList();
 	},
 	async mounted() {},
@@ -76,6 +79,7 @@ export default {
 				console.log('发起下单');
 				console.log(res);
 				window.open(res.payUrl, '_blank');
+				this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
 			});
 		},
 		async chenShouZhifu() {
@@ -90,11 +94,10 @@ export default {
 				console.log('发起下单');
 				console.log(res);
 				window.open(res.payUrl, '_blank');
+				this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
 			});
 		},
 		getPayList() {
-			this.ywbh = this.$route.query.ywbh;
-			// this.ywbh = "2020063000006";
 			this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
 				console.log('获取税费列表');
 				console.log(res);
