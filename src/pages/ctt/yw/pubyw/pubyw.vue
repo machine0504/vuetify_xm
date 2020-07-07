@@ -31,7 +31,7 @@
 			</v-btn>
 
 			<v-btn @click="resetFresh_1()">
-				<span>已审核</span>
+				<span>已完成</span>
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
