@@ -229,9 +229,13 @@
 			// 详情
 			detail(_item) {
 				if(_item){
+					let ywxh = this.ywxh
+					if(this.activeBtn == 1){
+						ywxh = 6643
+					}
 					this.$bit.router.push('/ctt/ziyuan/zd/change/detail/bg',{
 						ywbh:_item.ywbh,
-						ywxh:this.ywxh
+						ywxh:ywxh
 					},true)
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/zd/detail',{

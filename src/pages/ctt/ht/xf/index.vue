@@ -156,12 +156,12 @@
                 }
             },
             saveHt() {
-                let data = {...this.ywInfo,hashSaved:true,}
+                let data = {...this.ywInfo}
+                this.htnr.hasSaved = true
                 data.htnr = this.htnr
                 //发送请求
                 saveContractData(data).then(() => {
                     this.$message.success('保存成功！')
-                    this.ywInfo.hasSaved = true
                 })
                 saveContractHistoryData(htlx.spxfht,this.ycnr)
             },
@@ -202,7 +202,7 @@
             })
         },
         beforeRouteLeave(){
-            if(!this.ywInfo.hasSaved){
+            if(!this.htnr.hasSaved){
                 this.saveHt()
             }
         }
