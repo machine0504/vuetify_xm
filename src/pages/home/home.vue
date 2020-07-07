@@ -25,6 +25,10 @@
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">工作列表</span>
             </v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+              <v-img width="40" height="40" src="../../assets/public.png" @click="()=>{this.$router.push('ctt')}"></v-img>
+              <span class="icon-text" style="color:red">公共</span>
+            </v-col>
           </v-row>
           <YeWu class="mt-5" />
         </v-form>
