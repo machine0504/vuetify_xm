@@ -81,11 +81,11 @@
 										<bit-input label="地下层数" v-model="bussinfo.dxcs" :rules="validateRules.intRules"
 										maxlength="4" :counter="4" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
-									
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-date label="建成年代" v-model="bussinfo.jcnd" :rules="validateRules.NOEmpty" :disabled="is_success"/>
+										<!-- 公共组件取不到值换成下面组件 -->
+									<!-- <bit-date label="建成年代" :value="bussinfo.jcnd" :rules="validateRules.NOEmpty" :disabled="is_success"></bit-date> -->
+										<date-picker label="建成年代" placeholder="未获取到值" v-model="bussinfo.jcnd" :rules="validateRules.NOEmpty" :disabled="is_success"/>
 									</v-col>
-									
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-select label="面积单位" v-model="bussinfo.mjdw" :items="$selectList.mjdw" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
@@ -178,7 +178,10 @@ import {
 		float2Rules,
 		intRules
 	} from '@/common/validate-rules';
+	
+import  DatePicker from '@/components/date/DatePicker.vue'
 export default {
+	components: {DatePicker},
 	data() {
 		return {
 			ifExpan:true,
@@ -292,7 +295,9 @@ export default {
 				this.is_show_btn = true
 			}else if(this.ywxh == 7923 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				let obj = {}
-				// obj.kfdwmc = JSON.parse(this.$bit.session.getItem("_dwinfo")).dwqch;
+				if(this.$bit.storage && this.$bit.storage.getItem("_dwinfo") && JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch){
+					obj.kfdwmc = JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch
+				}
 				this.bussinfoItems.push(obj)
 				this.is_success = false
 				this.is_show_btn = true

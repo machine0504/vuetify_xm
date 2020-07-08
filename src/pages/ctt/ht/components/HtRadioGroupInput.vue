@@ -99,27 +99,29 @@
         computed: {
             index: {
                 get() {
-                    let res
-                    if (this.value instanceof Object && this.value.index) {
-                        res =  this.value.index
+                    let res = null
+                    if (this.value instanceof Object) {
+                        if(this.value.index){
+                            res =  this.value.index + ''
+                        }
                     } else {
                         let isQt = true
                         res = this.value
                         for (let i = 0; i < this.items.length; i++) {
                             if (res === this.items[i] || +res === i) {
-                                res = i + 1
+                                res = i + 1 + ''
                                 isQt = false
                                 break
                             }
                         }
                         if (isQt && res ) {
-                            res = this.items.length + 1
+                            res = this.items.length + 1 + ''
                         }
                     }
-                    return res + ''
+                    return res
                 },
                 set(val) {
-                    console.log('setIndex', val)
+                    // console.log('setIndex', val)
                     let qt = ''
                     if (val === (this.items.length + 1)) {
                         qt = this.qt
@@ -152,7 +154,7 @@
                     }
                 },
                 set(val) {
-                    console.log('setQt', val)
+                    // console.log('setQt', val)
                     this.$emit('input', {
                         index: this.items.length + 1,
                         qt: val
@@ -189,7 +191,7 @@
         methods: {
         },
         created() {
-            if (!this.index && this.history && !this.readOnly) {
+            if (!this.index && this.history && !this.readOnly && !this.disabled) {
                 this.$emit('input', this.history)
             }
            if(this.index === (this.items.length + 1 + '')){

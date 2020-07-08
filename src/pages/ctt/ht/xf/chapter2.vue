@@ -83,7 +83,7 @@
 
                 1、该商品房的规划用途为
                 <ht-radio-group-input v-model="h.ghyt"
-                                      :items="['一般住宅','办公','商业']"
+                                      :items="['住宅','办公','商业']"
                                       read-only />
                 。
             </p>
@@ -123,7 +123,7 @@
                 4、该商品房的房产测绘机构为
                 <ht-auto-complete v-model="h.chjg"
                                   read-only />
-                ，其预测建筑面积共
+                ，其实测建筑面积共
                 <ht-auto-complete v-model="h.jzmj"
                                   ssm
                                   read-only />

@@ -70,7 +70,7 @@
 
                 1、该商品房的规划用途为
                 <ht-radio-group-input v-model="h.ghyt"
-                                      :items="['一般住宅','办公','商业']"
+                                      :items="['住宅','办公','商业']"
                                       read-only />
                 。
             </p>
