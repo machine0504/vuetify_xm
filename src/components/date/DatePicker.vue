@@ -9,14 +9,18 @@
 	>
 		<template v-slot:activator="{ on, attrs }">
 			<v-text-field
-				outlined
+				class="bit-input-com bit-date-com"
+				hide-details="auto"
+				append-icon="mdi-calendar-month"
+				:disabled="disabled"
 				v-model="val"
-				:label="label"
+				:prefix="label+' '"
 				color="#9575cd"
 				readonly
 				v-bind="attrs"
 				v-on="on"
-				dense
+				:placeholder="placeholder"
+				:dense="dense"
 			></v-text-field>
 		</template>
 		<v-date-picker v-model="val" @input="menu = false"></v-date-picker>
@@ -27,11 +31,31 @@
     export default {
         name: "DatePicker",
         props: {
-            value: String,
-            label: String,
-            disabled: Boolean,
-            future: Boolean,
-            month: Boolean
+			rules: {
+				type: Array,
+				default: function() {
+					return [];
+				}
+			},
+			label: {
+				type: String,
+				default: ''
+			},
+			value: {
+				default: ''
+			},
+			placeholder: {
+				type: String,
+				default: '未获取到值'
+			},
+			disabled: {
+				type: Boolean,
+				default: false
+			},
+			dense:{
+				type: Boolean,
+				default: false
+			}
         },
         model: {
             prop: 'value',

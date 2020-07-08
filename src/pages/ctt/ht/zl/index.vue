@@ -1,7 +1,7 @@
 <template>
     <v-container >
         <v-row  class="ht-step">
-            <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="history"/>
+            <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="history" v-if="showContent"/>
         </v-row>
         <v-btn
                 @click="saveHt"
@@ -46,7 +46,11 @@
                     jjjg:{},
                     h:[{}]
                 },
-                htnr: {}
+                htnr: {},
+                //控制合同数据收到后显示合同
+                ywInfoIsOk:false,
+                ycnrIsOk:false,
+                showContent:false,
             }
         },
         computed: {},
@@ -72,6 +76,7 @@
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr
+                    this.ywInfoIsOk = true
                 })
             }else{
                 this.$message.error('未获取到 ywbh的值')
@@ -79,7 +84,20 @@
             //加载预存数据
             queryContractHistoryData(htlx.zlht).then(resp => {
                 this.ycnr = resp.ycnr
+                this.ycnrIsOk = true
             })
+        },
+        watch:{
+            ywInfoIsOk(val){
+                if(val && this.ycnrIsOk){
+                    this.showContent = true
+                }
+            },
+            ycnrIsOk(val){
+                if(val && this.ywInfoIsOk){
+                    this.showContent = true
+                }
+            }
         },
         beforeRouteLeave(to,from,next){
             if(!this.htnr.hasSaved){

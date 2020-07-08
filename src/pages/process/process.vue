@@ -43,8 +43,8 @@
 											<span class="bz">{{lc.hdmc}}</span>
 											<div class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
+													<v-btn :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-													<v-btn v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 												</template>
 											</div>
 										</v-stepper-step>
@@ -65,8 +65,8 @@
 											</template> -->
 											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
+													<v-btn :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-													<v-btn v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 												</template>
 											</div>
 										</v-stepper-step>
@@ -83,8 +83,8 @@
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
 											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
+													<v-btn :disabled="lc.zt+''=='null'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-													<v-btn v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 												</template>
 
 											</div>
@@ -281,6 +281,6 @@ export default {
 		display: block;
 		position: absolute;
 		right: 0;
-		max-width: 60%;
+		max-width: 65%;
 	}
 </style>

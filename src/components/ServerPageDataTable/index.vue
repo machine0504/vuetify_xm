@@ -26,6 +26,22 @@
         <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
             {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
         </template>
+
+        <!-- 未获取到或匹配到数据 start -->
+        <template v-slot:no-data>
+            <bit-empty tip="未获取到数据">
+                <template v-slot:btn>
+                    <v-btn depressed small color="primary" @click="queryPageData">
+                        <v-icon size="18">mdi-refresh</v-icon>
+                        <span style="line-height: 20px;">刷新</span>
+                    </v-btn>
+                </template>
+            </bit-empty>
+        </template>
+        <template v-slot:no-results>
+            <bit-empty tip="未匹配到数据"></bit-empty>
+        </template>
+        <!-- 未获取到或匹配到数据 end -->
     </v-data-table>
 </template>
 
