@@ -25,6 +25,10 @@
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">查询</span>
             </v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+              <v-img width="40" height="40" src="../../assets/sendmoney.svg" @click="()=>{$router.replace('/jiaoKuan')}"></v-img>
+              <span class="icon-text" style="color:red">交款</span>
+            </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img
                 width="40"
@@ -277,10 +281,7 @@ export default {
           //存到vuex
           this.$store.commit("userInfo/set", res);
           await this.rolesData(res);
-          if (
-            localStorage["isToken"] !== undefined &&
-            res.dwinfo !== undefined&&res.dwinfo.dwlb!=='住建/房管'&&res.dwinfo.dwlb!=='资规局'
-          ) {
+          if (res.dwinfo.dwlb!=='住建/房管'&&res.dwinfo.dwlb!=='资规局') {
             this.listshow = true;
           } else {
             this.listshow = false;
