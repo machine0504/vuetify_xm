@@ -234,7 +234,7 @@ export default {
               console.log(res);
               for (let i in res) {
                 this.typeArray.push({
-                  name: res[i].hdmc,
+                  name: res[i].hdmc.match(/(\S*)\//)[1],
                   fn: () => {
                     this.$router.push(
                       `${res[i].children.length === 1? "list?ywxh=" + res[i].children[0].ywdyxh
@@ -256,7 +256,7 @@ export default {
             for (let i in res) {
               //消费者
               this.typeArray.push({
-                name: res[i].hdmc,
+                name: res[i].hdmc.match(/\/(\S*)/)[1],
                 fn: () => {
                   this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
                     :"filecard?data=" + JSON.stringify(res[i].children)}`

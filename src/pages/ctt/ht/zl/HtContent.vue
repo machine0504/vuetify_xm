@@ -150,7 +150,7 @@
                 ，证号为
                 <ht-auto-complete xxl
                                   :history.sync="history.t1d10"
-                                  v-model="htnr.t1d10" />。
+                                  accent />。
             </p>
         </span>
 
@@ -167,10 +167,10 @@
         <!--t3p1-->
         <p>租赁期限自
             <ht-date-picker v-model="htnr.qsrq"
-                            :history.sync="history.qsrq" />
+                            accent />
             至
             <ht-date-picker v-model="htnr.jsrq"
-                            :history.sync="history.jsrq" />
+                           accent/>
             止。
         </p>
 
@@ -182,7 +182,7 @@
                        :history.sync="history.t4d1" />
             （币种）
             <ht-auto-complete v-model="htnr.t4d2"
-                              :history.sync="history.t4d2"
+                              accent
                               ssm
                               number />
             元（大写
