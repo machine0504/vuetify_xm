@@ -43,7 +43,7 @@
 											<span class="bz">{{lc.hdmc}}</span>
 											<div class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
 												</template>
 											</div>
@@ -65,7 +65,7 @@
 											</template> -->
 											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
 												</template>
 											</div>
@@ -76,17 +76,53 @@
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
 										</v-stepper-content>
 									</template>
+									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
 												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
-											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+											<!-- <div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="lc.zt+''=='null'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
 												</template>
 
+											</div> -->
+											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<v-speed-dial
+												v-model="fab"
+												v-if="lc.hdmc==ht.jd"
+												:top="false"
+												:bottom="true"
+												:right="true"
+												:left="false"
+												direction="top"
+												:open-on-hover="false"
+												transition="slide-y-reverse-transition"
+												>
+													<template v-slot:activator>
+														<v-btn
+														v-model="fab"
+														color="blue darken-2"
+														small
+														dark
+														fab
+														>
+														<v-icon v-if="fab">mdi-close</v-icon>
+														<span v-else>合同</span>
+														</v-btn>
+													</template>
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</v-speed-dial>
 											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -282,5 +318,9 @@ export default {
 		position: absolute;
 		right: 0;
 		max-width: 65%;
+	}
+	.btPosition2{
+		position: absolute;
+		right: 0;
 	}
 </style>
