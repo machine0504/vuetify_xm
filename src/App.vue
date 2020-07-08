@@ -24,7 +24,7 @@
           v-if="+appBar.logoType>1"
           @click.prevent="backFn"
         >mdi-chevron-left</v-icon>
-        <span @click="goHomeFn(appBar.title)">{{appBar.title}}</span>
+        <span @click="()=>{$router.replace('/index')}">{{appBar.title}}</span>
       </v-toolbar-title>
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
@@ -78,13 +78,6 @@ export default {
     }
   },
   methods: {
-		//返回首页
-		goHomeFn(title){
-			if(title=='一体化平台'){
-				this.$bit.router.replace('/index');
-			}
-		},
-		//返回上一级
     backFn() {
       document.activeElement.blur();
       if (this.$route.Path !== "/index") {
@@ -104,23 +97,15 @@ export default {
       if (cordova) {
         cordova.plugins.barcodeScanner.scan(
           result => {
-            //   alert(
-            //     "We got a barcode\n" +
-            //       "Result: " +
-            //       result.text +
-            //       "\n" +
-            //       "Format: " +
-            //       result.format +
-            //       "\n" +
-            //       "Cancelled: " +
-            //       result.cancelled
-			//   );
-			alert(result.text)
-            this.$router.replace(`/${result.text}`);
+            result.text=result.text.match(/#(\S*)/)[1]
+            this.$router.replace(result.text);
           },
           error => {
-            //   alert("Scanning failed: " + error);
-            this.$message.error("扫描识别失败");
+            if(error==='请允许摄像头权限'){
+              return
+            }else{
+              this.$message.error("扫描识别失败");
+            }
           }
         );
       } else {

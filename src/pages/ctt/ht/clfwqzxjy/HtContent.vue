@@ -66,13 +66,14 @@
             根据《中华人民共和国合同法》、《中华人民共和国城市房地产管理法》及其他相关法律、法规的规定，甲方自愿将下列房产出售给乙方，乙方已对甲方所出售的房产做了充分了解，自愿购买。经甲、乙双方协商订立本合同。</p>
 
         <h3>第一条 房屋基本情况</h3>
+        <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
+            <ht-auto-complete v-model="htnr.syqzzh"  accent/>。
+        </p>
         <!--   t2p1      -->
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
-            <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-                <ht-auto-complete v-model="h.syqzzh"
-                                  read-only />
-                ,坐落为:
+            <p>
+                坐落为:
                 <ht-auto-complete xxl
                                   v-model="h.zl"
                                   read-only />
@@ -101,30 +102,30 @@
         <!--    t2p3    -->
         <p style="text-indent: 6em">开户行:
             <ht-auto-complete v-model="htnr.t2p3_1"
-                              :history.sync="history.t2p3_1" />
+                              accent/>
             <span class="ml-2">开户名:</span>
             <ht-auto-complete v-model="htnr.t2p3_2"
-                              :history.sync="history.t2p3_2" />
+                             accent/>
         </p>
         <!--    t2p4    -->
         <p style="text-indent: 6em"> 账 号:
             <ht-auto-complete v-model="htnr.t2p4_1"
-                              :history.sync="history.t2p4_1" />
+                              accent />
         </p>
         <!--    t2p5    -->
         <p style="text-indent: 4em">乙方：</p>
         <!--    t2p6    -->
         <p style="text-indent: 6em">开户行:
             <ht-auto-complete v-model="htnr.t2p6_1"
-                              :history.sync="history.t2p6_1" />
+                              accent />
             <span class="ml-2">开户名:</span>
             <ht-auto-complete v-model="htnr.t2p6_2"
-                              :history.sync="history.t2p6_2" />
+                              accent />
         </p>
         <!--    t2p7    -->
         <p style="text-indent: 6em"> 账 号:
             <ht-auto-complete v-model="htnr.t2p7_1"
-                              :history.sync="history.t2p7_1" />
+                              accent />
         </p>
         <!--    t2p8    -->
         <p>（3）自本合同签订之日起，甲乙双方按下述第

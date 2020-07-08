@@ -191,6 +191,69 @@
 						show: true,
 						path: "/ctt/ziyuan/zh1/cfsh?ywdl=6678&ywxh=7968",
 					},
+					// 层
+					{
+						name: '层新建申请',
+						show: true,
+						path: "/ctt/ziyuan/c1/xjsq?ywdl=6683&ywxh=7973",
+					},
+					{
+						name: '层新建审核',
+						show: true,
+						path: "/ctt/ziyuan/c1/xjsh?ywdl=6683&ywxh=7978",
+					},
+					{
+						name: '层注销申请',
+						show: true,
+						path: "/ctt/ziyuan/c1/zxsq?ywdl=6688&ywxh=7983",
+					},
+					{
+						name: '层注销审核',
+						show: true,
+						path: "/ctt/ziyuan/c1/zxsh?ywdl=6688&ywxh=7988",
+					},
+					//户
+					{
+						name: '户新建申请',
+						show: true,
+						path: "/ctt/ziyuan/h/xjsq?ywdl=6708&ywxh=8023",
+					},
+					{
+						name: '户新建审核',
+						show: true,
+						path: "/ctt/ziyuan/h/xjsh?ywdl=6708&ywxh=8028",
+					},
+					{
+						name: '户注销申请',
+						show: true,
+						path: "/ctt/ziyuan/h/zxsq?ywdl=6713&ywxh=8033",
+					},
+					{
+						name: '户注销审核',
+						show: true,
+						path: "/ctt/ziyuan/h/zxsh?ywdl=6713&ywxh=8038",
+					},
+					//单位
+					{
+						name: '单位新建申请',
+						show: true,
+						path: "/ctt/ziyuan/dw/xjsq?ywdl=6518&ywxh=7643",
+					},
+					{
+						name: '单位新建审核',
+						show: true,
+						path: "/ctt/ziyuan/dw/xjsh?ywdl=6518&ywxh=7648",
+					},
+					{
+						name: '单位注销申请',
+						show: true,
+						path: "/ctt/ziyuan/dw/zxsq?ywdl=6523&ywxh=7653",
+					},
+					{
+						name: '单位注销审核',
+						show: true,
+						path: "/ctt/ziyuan/dw/zxsh?ywdl=6523&ywxh=7658",
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500'

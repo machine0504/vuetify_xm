@@ -23,7 +23,7 @@
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
-              <span class="icon-text" style="color:red">工作列表</span>
+              <span class="icon-text" style="color:red">查询</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img
@@ -204,7 +204,7 @@ export default {
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === "住建/房管") {
+        if (e.dwinfo.dwlb === "住建/房管"||e.dwinfo.dwlb === "资规局") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
@@ -234,7 +234,7 @@ export default {
               console.log(res);
               for (let i in res) {
                 this.typeArray.push({
-                  name: res[i].hdmc,
+                  name: res[i].hdmc.match(/(\S*)\//)[1],
                   fn: () => {
                     this.$router.push(
                       `${res[i].children.length === 1? "list?ywxh=" + res[i].children[0].ywdyxh
@@ -256,7 +256,7 @@ export default {
             for (let i in res) {
               //消费者
               this.typeArray.push({
-                name: res[i].hdmc,
+                name: res[i].hdmc.match(/\/(\S*)/)[1],
                 fn: () => {
                   this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
                     :"filecard?data=" + JSON.stringify(res[i].children)}`
@@ -279,7 +279,7 @@ export default {
           await this.rolesData(res);
           if (
             localStorage["isToken"] !== undefined &&
-            res.dwinfo !== undefined&&res.dwinfo.dwlb!=='住建/房管'
+            res.dwinfo !== undefined&&res.dwinfo.dwlb!=='住建/房管'&&res.dwinfo.dwlb!=='资规局'
           ) {
             this.listshow = true;
           } else {

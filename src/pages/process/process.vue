@@ -39,13 +39,44 @@
 								<div v-for="(lc,index) in processData" :key="index">
 									<template v-if="lc.zt+''=='1'">
 										<!-- 已完成的业务 -->
-										<v-stepper-step complete step="">
+										<v-stepper-step complete step="" v-if="lc.hdmc != '抵押信息录入'">
 											<span class="bz">{{lc.hdmc}}</span>
-											<div class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-												</template>
+											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<v-speed-dial
+												class="speed_dial"
+												v-model="fab"
+												v-if="lc.hdmc==ht.jd"
+												:top="false"
+												:bottom="true"
+												:right="true"
+												:left="false"
+												:direction="directionGet(htIndex)"
+												:open-on-hover="false"
+												transition="slide-y-reverse-transition"
+												>
+													<template v-slot:activator>
+														<v-btn
+														v-model="fab"
+														color="blue darken-2"
+														small
+														dark
+														fab
+														>
+														<v-icon v-if="fab">mdi-close</v-icon>
+														<span v-else>合同</span>
+														</v-btn>
+													</template>
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</v-speed-dial>
 											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -55,19 +86,44 @@
 									</template>
 									<template v-if="lc.zt+''=='0'">
 										<!-- 进行中的业务 -->
-										<v-stepper-step complete complete-icon="" step="">
+										<v-stepper-step complete complete-icon="" step="" v-if="lc.hdmc != '抵押信息录入'">
 											<span class="bz">{{lc.hdmc}}</span>
-											<!-- <template v-if="lc.hdmc=='网签备案'">
-												<v-btn disabled small outlined color="primary" @click="goPdfViewFn">查看网签合同</v-btn>
-											</template>
-											<template v-if="lc.hdmc=='资金监管'">
-												<v-btn :disabled="lc.yjnr!='资金监管系统已受理'" small outlined color="primary"  @click="goPdfViewFn">查看资金监管协议</v-btn>
-											</template> -->
-											<div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-													<v-btn style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-												</template>
+											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<v-speed-dial
+												class="speed_dial"
+												v-model="fab"
+												v-if="lc.hdmc==ht.jd"
+												:top="false"
+												:bottom="true"
+												:right="true"
+												:left="false"
+												:direction="directionGet(htIndex)"
+												:open-on-hover="false"
+												transition="slide-y-reverse-transition"
+												>
+													<template v-slot:activator>
+														<v-btn
+														v-model="fab"
+														color="blue darken-2"
+														small
+														dark
+														fab
+														>
+														<v-icon v-if="fab">mdi-close</v-icon>
+														<span v-else>合同</span>
+														</v-btn>
+													</template>
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</v-speed-dial>
 											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
@@ -78,7 +134,7 @@
 									</template>
 									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
-										<v-stepper-step step="">
+										<v-stepper-step step=""  v-if="lc.hdmc != '抵押信息录入'">
 											<span class="bz">{{lc.hdmc}}</span>
 												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
@@ -89,15 +145,17 @@
 												</template>
 
 											</div> -->
+											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
+												class="speed_dial"
 												v-model="fab"
 												v-if="lc.hdmc==ht.jd"
 												:top="false"
 												:bottom="true"
 												:right="true"
 												:left="false"
-												direction="top"
+												:direction="directionGet(htIndex)"
 												:open-on-hover="false"
 												transition="slide-y-reverse-transition"
 												>
@@ -187,6 +245,14 @@ export default {
 
 	},
 	methods: {
+		directionGet(index){
+			console.log("index",index)
+			if(index == "1"){//第一个
+				return "bottom"
+			}else{
+				return "top"
+			}
+		},
 		closeDialog() {
 			this.dialog = false;
 		},
@@ -322,5 +388,9 @@ export default {
 	.btPosition2{
 		position: absolute;
 		right: 0;
+	}
+	.speed_dial{
+		margin-top: 28px;
+		margin-right: 22px;
 	}
 </style>
