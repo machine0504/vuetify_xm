@@ -11,8 +11,8 @@
             <v-list-item-icon>
               <v-icon v-text="item.icon" color="info"></v-icon>
             </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title v-text="item.text" @click="item.fn"></v-list-item-title>
+            <v-list-item-content  @click="item.fn">
+              <v-list-item-title v-text="item.text"></v-list-item-title>
             </v-list-item-content>
           </v-list-item>
         </v-list-item-group>
@@ -92,7 +92,7 @@ export default {
   async created() {
     //默认进来选中角色
     await this.$http.get("/v1/user/getSession").then(res => {
-      console.log(res)
+      console.log(res);
       for (let i in this.items) {
         if (res.dwinfo !== undefined) {
           if (this.items[i].text === res.dwinfo.dwlb) {
@@ -100,6 +100,8 @@ export default {
           }
         } else {
           if (this.items[i].text === "消费者") {
+            this.item = Number(i);
+          } else if (this.items[i].text === "存量房主") {
             this.item = Number(i);
           }
         }

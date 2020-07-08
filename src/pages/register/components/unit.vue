@@ -178,7 +178,7 @@ export default {
             //   path: "/registerFace",
             //   query: {
             //     grqch: this.grqch,
-            //     zjlb: "居民身份证",
+            //     zjlb: "身份证",
             //     zjhm: this.Idcard,
             //     lxdh: this.lxdh,
             //     dlzh: this.lxdh,
@@ -217,7 +217,7 @@ export default {
       await this.$http
         .post("/v1/user/register", {
           grqch: this.grqch,
-          zjlb: "居民身份证",
+          zjlb: "身份证",
           zjhm: this.Idcard,
           lxdh: this.lxdh,
           dlzh: this.lxdh,

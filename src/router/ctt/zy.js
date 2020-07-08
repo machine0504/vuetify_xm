@@ -142,6 +142,11 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/qzx/xj/sq/qzx'),
 		meta:{ title: '期转现新建',cttBar: true}
 	},
+	{
+		path: 'ziyuan/qzx/xj/sh',
+		component: () => import('@/pages/ctt/ziyuan/qzx/xj/sh/list'),
+		meta:{ title: '期转现新建审核',cttBar: true}
+	},
 	//幢
 	{
 		path: 'ziyuan/zh1/xjsq',

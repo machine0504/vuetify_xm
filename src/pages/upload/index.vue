@@ -13,7 +13,7 @@ export default {
       imgdata1: [],
       imgdata2: [],
       wjxh: 113,
-      wjmc: "居民身份证",
+      wjmc: "身份证",
       display: true,
       terms: true,
       url: "http://192.168.125.14:1989/adi/jkpz/pdf/111.pdf",
