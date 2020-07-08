@@ -23,8 +23,8 @@
 							 :items="$selectList.personzjlb"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<!-- 居民身份证校验 -->
-							<bit-input v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" :validate-on-blur="toUper()" :rules="validateRules.IDRules"
+							<!-- 身份证校验 -->
+							<bit-input v-if="gr.zjlb == '身份证'" label="证件号码" v-model="gr.zjhm" :validate-on-blur="toUper()" :rules="validateRules.IDRules"
 							 maxlength="18" :counter="18" clearable></bit-input>
 							<!-- 其他只有非空校验 -->
 							<bit-input v-else label="证件号码" v-model="gr.zjhm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
@@ -130,7 +130,7 @@
 				dwqch: null,
 				grlb: null,
 				grqch: null,
-				zjlb: "居民身份证",
+				zjlb: "身份证",
 				zjhm: "",
 				hj: null,
 				s: "",
@@ -214,7 +214,7 @@
 				//校验
 				this.$refs.form.validate();
 				if (this.valid) {
-					if (this.gr.zjlb == "居民身份证" && !checkIdNumberValid(this.gr.zjhm)) {
+					if (this.gr.zjlb == "身份证" && !checkIdNumberValid(this.gr.zjhm)) {
 						this.$message.error("身份证号码不规范");
 						return false;
 					}

@@ -97,7 +97,7 @@
                     disabled
                     v-model="item.zjhm"
                     prepend-icon="mdi-account-outline"
-                    label="居民身份证"
+                    label="身份证"
                   ></v-text-field>
                 </v-col> -->
               </v-row>
