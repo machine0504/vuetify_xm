@@ -325,4 +325,42 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/h/detail'),
 		meta:{ title: '户业务详情',cttBar: true}
 	},
+	//单位
+	{
+		path: 'ziyuan/dw/xjsq',
+		name: 'ctt-ziyuan-dw-xjsq',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位新建申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/xjsh',
+		name: 'ctt-ziyuan-dw-xjsh',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位新建审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/zxsq',
+		name: 'ctt-ziyuan-dw-zxsq',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位注销申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/zxsh',
+		name: 'ctt-ziyuan-dw-zxsh',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位注销审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/detail',
+		name: 'ctt-ziyuan-dw-detail',
+		component: () => import('@/pages/ctt/ziyuan/dw/detail'),
+		meta:{ title: '单位详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/yw/detail',
+		name: 'ctt-ziyuan-dw-yw-detail',
+		component: () => import('@/pages/ctt/ziyuan/dw/detail'),
+		meta:{ title: '单位业务详情',cttBar: true}
+	},
+
 ]
