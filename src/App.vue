@@ -109,7 +109,8 @@ export default {
             //       result.cancelled
 			//   );
 			alert(result.text)
-            this.$router.replace(`/${result.text}`);
+			newstr=result.text.match(/#(\S*)/)[1]
+            this.$router.replace(newstr);
           },
           error => {
             //   alert("Scanning failed: " + error);
