@@ -174,7 +174,6 @@
                 xxlNum: 420,
                 xxxlNum: 520,
                 default: 250,
-                test: [],
             }
         },
         methods: {
@@ -201,7 +200,6 @@
                         }
 
                         // console.log('resItems',resItems)
-                        this.test.push({name: 'updateHistory', data: resItems})
                         this.$emit('update:history', resItems)
                     }
                 }
@@ -227,8 +225,9 @@
                 if (this.clearOnDisabled) {
                     if (val) {
                         //将当前值加入历史
-                        this.updateHistory(this.val)
-                        this.val = ''
+                        this.$emit('update:history', this.itemsContent)
+                        //更新val值
+                        this.$emit('input', '')
                     } else if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                         //默认用历史数据
                         this.val = this.itemsContent[0]
@@ -238,7 +237,7 @@
         },
         created() {
             //初始化时赋值
-            if (!this.val && this.itemsContent.length > 0 && !this.readonly) {
+            if (!this.val && this.itemsContent.length > 0 && !this.readonly&& !this.disabled) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
             }

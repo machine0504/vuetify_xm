@@ -118,7 +118,7 @@
           }
         },
         created() {
-            if (!this.val && this.history && !this.readOnly) {
+            if (!this.val && this.history && !this.readOnly && !this.disabled) {
                this.val = this.history
             }
         }
