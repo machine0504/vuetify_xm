@@ -356,11 +356,22 @@
 					<v-row justify="center">
 						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh==+grInfo.grxh&&modulesData.jd_gr.length>0">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交给管理部门审核</v-btn>
+							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
+								<v-btn :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
+								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
+							</div>
+						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh!=+grInfo.grxh&&modulesData.jd_gr.length>0">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<v-btn class="mt-3" x-large block color="primary" @click="saveFn">保存</v-btn>
 						</v-col>
 						<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh==+grInfo.grxh&&modulesData.jd_gr.length==0">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="shareFn">分享二维码给购房人</v-btn>
+							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
+								<v-btn  :block="isEdit=='0'" class="mt-3" x-large  color="primary" @click="shareFn">分享二维码给购房人</v-btn>
+								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
+							</div>
+
 						</v-col>
 						<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.hd&&modulesData.hd.hdmc=='抵押信息录入'&&modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押')!=-1">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
@@ -519,15 +530,25 @@ export default {
 		},
 		//查看合同
 		goContractFn(){
-			let mbid = null;
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-					mbid = 1016
-				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-					mbid = 1001
-				}else{
-					mbid = 1005
+			if(this.isEdit=='0'){
+				let mbid = null;
+					if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+							mbid = 1016
+						}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+							mbid = 1001
+						}else{
+							mbid = 1005
+						}
+					this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
+			}else{
+				if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
+					this.$bit.router.push(`/ctt/ht/clfzxjy?ywbh=${this.ywbh}`);
+				} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
+					this.$bit.router.push(`/ctt/ht/xf?ywbh=${this.ywbh}`);
+				} else {
+					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
 				}
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
+			}
 		},
 		//将登人改变
 		jdGrChangeFn(){
@@ -546,10 +567,11 @@ export default {
 		},
 		//添加将登人
 		addJdFn(){
-			let jdObj = {grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'};
+			let jdObj = {grqch:'',zjlb:'身份证',lxdh:'',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'};
 			if(this.modulesData.jd_gr.length>0){
 				let canAdd = true;
 				this.modulesData.jd_gr.forEach(val=>{
+					console.log(val.lxdh)
 					if(val.grqch==''||val.zjhm==''||val.lxdh==''){
 						canAdd = false;
 					}
