@@ -94,26 +94,30 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      cordova.plugins.barcodeScanner.scan(
-        result=> {
-        //   alert(
-        //     "We got a barcode\n" +
-        //       "Result: " +
-        //       result.text +
-        //       "\n" +
-        //       "Format: " +
-        //       result.format +
-        //       "\n" +
-        //       "Cancelled: " +
-        //       result.cancelled
-		//   );
-		this.$router.replace(`/${result.text}`)
-        },
-        error=>{
-		//   alert("Scanning failed: " + error);
-		this.$message.error('扫描识别失败')
-        }
-	  );
+      if (cordova) {
+        cordova.plugins.barcodeScanner.scan(
+          result => {
+            //   alert(
+            //     "We got a barcode\n" +
+            //       "Result: " +
+            //       result.text +
+            //       "\n" +
+            //       "Format: " +
+            //       result.format +
+            //       "\n" +
+            //       "Cancelled: " +
+            //       result.cancelled
+            //   );
+            this.$router.replace(`/${result.text}`);
+          },
+          error => {
+            //   alert("Scanning failed: " + error);
+            this.$message.error("扫描识别失败");
+          }
+        );
+      } else {
+		  this.$message.error('此设备暂不支持扫描')
+      }
     }
   }
 };
