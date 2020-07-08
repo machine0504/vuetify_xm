@@ -58,7 +58,10 @@
         computed: {
             val: {
                 get() {
-                    return this.value + ''
+                    if(this.value){
+                        return this.value + ''
+                    }
+                    return this.value
                 },
                 set(val) {
                     // console.log('valSet')
