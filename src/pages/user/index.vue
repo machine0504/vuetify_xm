@@ -98,7 +98,7 @@ export default {
     //退出登录
     async logout() {
       //清除后台token
-      await this.$http.get("/sys/login/logout").then(res => {});
+      // await this.$http.get("/sys/login/logout").then(res => {});
       localStorage.clear();
       sessionStorage.clear();
       this.$router.push("/login");
