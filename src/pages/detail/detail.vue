@@ -16,9 +16,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="成交价格" :value="modulesData.hd.cjjg"></bit-input>
-									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -223,7 +220,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" :value="jd.zjhm"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" :value="jd.lxdh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="共有情况" :value="jd.gyqk"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="权利份额" :value="jd.qlfe"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-if="jd.gyqk!='单独所有'" label="权利份额" :value="jd.qlfe"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -260,6 +257,9 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled label="成交价格" :value="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date disabled label="起始日期" :value="modulesData.jd_ql.syq.qlqsrq"></bit-date>
 									</v-col>
@@ -322,7 +322,7 @@
 						<bit-title title="已上传附件资料"></bit-title>
 					</div>
 					<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-						<div class="zj-title"><span>{{up.wjmc}}({{up.lb}}上传):</span></div>
+						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
 						<up-load :display="false" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 					</div>
 				</div>
@@ -370,9 +370,26 @@ export default {
 			hdjdydm: '',
 			ywxh: '',
 			ywbh: '',
-			modulesData: {},
+			modulesData:{
+				hd:{},
+				yd_f:{},
+				yd_gr:[],
+				yd_ql:{
+					dyq:{},
+					syq:{},
+					xzq:{},
+					yyq:{}
+				},
+				jd_f:{},
+				jd_gr:[],
+				jd_ql:{
+					dyq:{},
+					syq:{},
+					xzq:{},
+					yyq:{}
+				}	
+			},
 			showData:null,
-			hd:{},
 			gyqkOpts:[],
 			zjlbData:[]
 	    }
@@ -385,12 +402,30 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
+				if((grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
 					this.grInfo = grInfo;
 					this.ywbh = this.$route.query.ywbh;
 					this.ywxh = this.$route.query.ywxh;
 					this.hd = {};
-					this.modulesData = {};
+					this.modulesData = {
+						hd:{},
+						yd_f:{},
+						yd_gr:[],
+						yd_ql:{
+							dyq:{},
+							syq:{},
+							xzq:{},
+							yyq:{}
+						},
+						jd_f:{},
+						jd_gr:[{grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'}],
+						jd_ql:{
+							dyq:{},
+							syq:{},
+							xzq:{},
+							yyq:{}
+						}	
+					};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
 					this.isLoad = true;
@@ -419,12 +454,23 @@ export default {
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
 				this.ywxh = res1.ywxh;
 				this.ywbh = res1.ywbh;
-				this.modulesData = { ...res1 };
+				if(res1.jd_ql){
+					for(let key in res1.jd_ql){
+						if(!res1.jd_ql[key]){res1.jd_ql[key]={}}
+					}
+				}
+				if(res1.yd_ql){
+					for(let key1 in res1.yd_ql){
+						if(!res1.yd_ql[key1]){res1.yd_ql[key1]={}}
+					}
+				}
+				this.modulesData = { ...this.modulesData,...res1 };
 				this.showData = this.$bit.moduleShow(this.ywdy.hddy);
 				console.log('模块展示:',this.showData)
+				console.log('数据:',this.modulesData)
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
-					this.zjlbData = res.buyer;
+					this.zjlbData = res.total;
 					this.isLoad = false;
 					this.isErr = false;
 					await this.$loading.hide();

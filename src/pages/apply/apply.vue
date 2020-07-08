@@ -411,7 +411,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		if (to.path == '/ctt/ht/qf') {
+		if (to.path.indexOf('/ctt/ht')!=-1) {
 			await this.$bit.session.setItem('applyCanNext', '1');
 		} else {
 			this.hd = {};
@@ -442,6 +442,16 @@ export default {
 			await this.$api
 				.getHouseDetail({ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' })
 				.then(async res => {
+					if(res.jd_ql){
+						for(let key in res.jd_ql){
+							if(!res.jd_ql[key]){res.jd_ql[key]={}}
+						}
+					}
+					if(res.yd_ql){
+						for(let key1 in res.yd_ql){
+							if(!res.yd_ql[key1]){res.yd_ql[key1]={}}
+						}
+					}
 					this.modulesData = {...this.modulesData, ...res };
 					this.showData = this.$bit.moduleShow(this.ywdy.hddy);
 					console.log('模块展示:',this.showData)
@@ -561,7 +571,7 @@ export default {
 			await this.$api
 				.getZjList({ ywbh: this.ywbh })
 				.then(async res => {
-					this.zjlbData = res.seller;
+					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
 				})
