@@ -45,7 +45,7 @@
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
-												v-model="fab"
+												v-model="ht.fab"
 												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
 												:top="false"
 												:bottom="true"
@@ -57,13 +57,13 @@
 												>
 													<template v-slot:activator>
 														<v-btn
-														v-model="fab"
+														v-model="ht.fab"
 														color="blue darken-2"
 														small
 														dark
 														fab
 														>
-														<v-icon v-if="fab">mdi-close</v-icon>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
 														<v-icon v-else>mdi-plus</v-icon>
 														</v-btn>
 													</template>
@@ -92,7 +92,7 @@
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
-												v-model="fab"
+												v-model="ht.fab"
 												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
 												:top="false"
 												:bottom="true"
@@ -104,13 +104,13 @@
 												>
 													<template v-slot:activator>
 														<v-btn
-														v-model="fab"
+														v-model="ht.fab"
 														color="blue darken-2"
 														small
 														dark
 														fab
 														>
-														<v-icon v-if="fab">mdi-close</v-icon>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
 														<v-icon v-else>mdi-plus</v-icon>
 														</v-btn>
 													</template>
@@ -149,7 +149,7 @@
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
-												v-model="fab"
+												v-model="ht.fab"
 												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
 												:top="false"
 												:bottom="true"
@@ -161,13 +161,13 @@
 												>
 													<template v-slot:activator>
 														<v-btn
-														v-model="fab"
+														v-model="ht.fab"
 														color="blue darken-2"
 														small
 														dark
 														fab
 														>
-														<v-icon v-if="fab">mdi-close</v-icon>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
 														<!-- <span v-else>合同</span> -->
 														<v-icon v-else>mdi-plus</v-icon>
 														</v-btn>
@@ -217,6 +217,7 @@
 	</div>
 </template>
 <script>
+import Vue from 'vue'
 import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
@@ -247,7 +248,6 @@ export default {
 	},
 	methods: {
 		directionGet(index){
-			console.log("index",index)
 			if(index == "0"){//第一个
 				return "bottom"
 			}else{
@@ -318,6 +318,10 @@ export default {
 				console.log("流程合同信息=====");
 				console.log(res);
 				this.processHtData = res;
+				for(let i = 0; this.processHtData.length > i; i++){
+					// this.processHtData[i].fab = false;
+					Vue.set(this.processHtData[i],"fab",false);
+				}
 			});
 		},
 		//获取流程
