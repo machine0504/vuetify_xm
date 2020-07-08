@@ -97,23 +97,15 @@ export default {
       if (cordova) {
         cordova.plugins.barcodeScanner.scan(
           result => {
-            //   alert(
-            //     "We got a barcode\n" +
-            //       "Result: " +
-            //       result.text +
-            //       "\n" +
-            //       "Format: " +
-            //       result.format +
-            //       "\n" +
-            //       "Cancelled: " +
-            //       result.cancelled
-			//   );
-			alert(result.text)
-            this.$router.replace(`/${result.text}`);
+            result.text=result.text.match(/#(\S*)/)[1]
+            this.$router.replace(result.text);
           },
           error => {
-            //   alert("Scanning failed: " + error);
-            this.$message.error("扫描识别失败");
+            if(error==='请允许摄像头权限'){
+              return
+            }else{
+              this.$message.error("扫描识别失败");
+            }
           }
         );
       } else {
