@@ -189,6 +189,7 @@
             <ht-money-uppercase :value="htnr.t7p4_4" />
             ），应当于
             <ht-date-picker v-model="htnr.t7p4_5"
+                            :history.sync="history.t7p4_5"
                             :disabled="htnr.t7p2_1 !== '2'"
                             accent />
             前支付。
@@ -203,22 +204,22 @@
         <p>3．贷款方式付款：
             <ht-radio-group-input :items="['商业贷款','公积金贷款','商业和公积金组合贷款']"
                                   v-model="htnr.t7p6_1"
-                                  history.sync="history.t7p6_1"
+                                  :history.sync="history.t7p6_1"
                                   :disabled="htnr.t7p2_1 !== '3'"
             />
             。买受人应当于
             <ht-date-picker v-model="htnr.t7p6_2"
                             accent
-                            history.sync="history.t7p6_2"
+                            :history.sync="history.t7p6_2"
                             :disabled="htnr.t7p2_1 !== '3'" />
             前支付首期房价款
             <ht-select :items="bzItems"
                        v-model="htnr.t7p6_3"
-                       history.sync="history.t7p6_3"
+                       :history.sync="history.t7p6_3"
                        :disabled="htnr.t7p2_1 !== '3'" />
             （币种）
             <ht-auto-complete v-model="htnr.t7p6_4"
-                              history.sync="history.t7p6_4"
+                              :history.sync="history.t7p6_4"
                               :disabled="htnr.t7p2_1 !== '3'"
                               number
                               accent
@@ -227,7 +228,7 @@
             <ht-money-uppercase :value="htnr.t7p6_4" />
             ），占全部房价款的
             <ht-auto-complete v-model="htnr.t7p6_5"
-                              history.sync="history.t7p6_5"
+                              :history.sync="history.t7p6_5"
                               :disabled="htnr.t7p2_1 !== '3'"
                               number
                               ssm
@@ -238,11 +239,11 @@
         <p>余款
             <ht-select :items="bzItems"
                        v-model="htnr.t7p7_1"
-                       history.sync="history.t7p7_1"
+                       :history.sync="history.t7p7_1"
                        :disabled="htnr.t7p2_1 !== '3'" />
             （币种）
             <ht-auto-complete v-model="htnr.t7p7_2"
-                              history.sync="history.t7p7_2"
+                              :history.sync="history.t7p7_2"
                               :disabled="htnr.t7p2_1 !== '3'"
                               number
                               sm />
@@ -251,7 +252,6 @@
             ）向
             <ht-auto-complete v-model="htnr.t7p7_3"
                               :history.sync="history.t7p7_3"
-                              history.sync="history.t7p6_5"
                               :disabled="htnr.t7p2_1 !== '3'" />
             （贷款机构）申请贷款支付。
         </p>
@@ -285,6 +285,7 @@
         <!--    t8p1    -->
         <p>除不可抗力外，买受人未按照约定时间付款的，双方同意按照下列第
             <ht-select v-model="htnr.t8p1_1"
+                       :history.sync="history.t8p1_1"
                        ssm
                        accent
                        :items="['1','2']" />
