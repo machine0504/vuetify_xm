@@ -50,7 +50,7 @@
             />
             （币种）
             <ht-auto-complete v-model="htnr.t6p3_2"
-                              :history.sync="history.t6p3_3"
+                              :history.sync="history.t6p3_2"
                               number
                               sm
                               :disabled="htnr.t6p1_1 !== '2'"
