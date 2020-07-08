@@ -301,7 +301,7 @@ export default {
 			this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 		},
 		//详情
-		goDetailFn(item) {
+		async goDetailFn(item) {
 			this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 		}
 	}

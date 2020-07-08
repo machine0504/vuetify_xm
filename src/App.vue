@@ -24,7 +24,7 @@
           v-if="+appBar.logoType>1"
           @click.prevent="backFn"
         >mdi-chevron-left</v-icon>
-        <span>{{appBar.title}}</span>
+        <span @click="goHomeFn(appBar.title)">{{appBar.title}}</span>
       </v-toolbar-title>
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
@@ -78,6 +78,13 @@ export default {
     }
   },
   methods: {
+		//返回首页
+		goHomeFn(title){
+			if(title=='一体化平台'){
+				this.$bit.router.replace('/index');
+			}
+		},
+		//返回上一级
     backFn() {
       document.activeElement.blur();
       if (this.$route.Path !== "/index") {
