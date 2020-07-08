@@ -23,8 +23,8 @@
 							 :items="$selectList.personzjlb" :readonly="!isEditing" :clearable="isEditing" outlined dense></v-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6">
-							<!-- 居民身份证校验 -->
-							<v-text-field v-if="gr.zjlb == '居民身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
+							<!-- 身份证校验 -->
+							<v-text-field v-if="gr.zjlb == '身份证'" label="证件号码" v-model="gr.zjhm" hint="必填" :validate-on-blur="toUper()"
 							 persistent-hint :rules="validateRules.IDRules" maxlength="18" :counter="18" :readonly="!isEditing" :clearable="isEditing"
 							 outlined dense></v-text-field>
 							<!-- 其他只有非空校验 -->
@@ -239,7 +239,7 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					if (this.gr.zjlb == "居民身份证" && !checkIdNumberValid(this.gr.zjhm )) {
+					if (this.gr.zjlb == "身份证" && !checkIdNumberValid(this.gr.zjhm )) {
 						this.$message.error("身份证号码不规范");
 						return false;
 					}
