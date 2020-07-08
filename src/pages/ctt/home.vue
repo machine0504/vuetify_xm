@@ -212,6 +212,27 @@
 						show: true,
 						path: "/ctt/ziyuan/c1/zxsh?ywdl=6688&ywxh=7988",
 					},
+					//户
+					{
+						name: '户新建申请',
+						show: true,
+						path: "/ctt/ziyuan/h/xjsq?ywdl=6708&ywxh=8023",
+					},
+					{
+						name: '户新建审核',
+						show: true,
+						path: "/ctt/ziyuan/h/xjsh?ywdl=6708&ywxh=8028",
+					},
+					{
+						name: '户注销申请',
+						show: true,
+						path: "/ctt/ziyuan/h/zxsq?ywdl=6713&ywxh=8033",
+					},
+					{
+						name: '户注销审核',
+						show: true,
+						path: "/ctt/ziyuan/h/zxsh?ywdl=6713&ywxh=8038",
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500'
