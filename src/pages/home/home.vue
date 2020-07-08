@@ -21,7 +21,7 @@
               <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
+            <v-col :cols="cols" align="center" justify="center" md="2">
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text" style="color:red">查询</span>
             </v-col>
