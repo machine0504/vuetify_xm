@@ -40,7 +40,7 @@
 									<template v-if="lc.zt+''=='1'">
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
-											<span class="bz">{{lc.hdmc}}</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
@@ -87,7 +87,7 @@
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{lc.hdmc}}</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
@@ -135,7 +135,7 @@
 									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
-											<span class="bz">{{lc.hdmc}}</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
 											<!-- <div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -229,7 +229,68 @@ export default {
 			paramData:null,
 			ywbh:'',
 			ywmc:'',
-			processData:[],
+			processData:[
+				{
+					"cjrmc": "王小天",
+					"cjsj": "2020-07-08 18:05:34",
+					"hdmc": "1.申请",
+					"tips": "",
+					"tjfx": 1,
+					"wcrmc": "王小天",
+					"wcsj": "2020-07-08 18:55:52",
+					"yjnr": "同意",
+					"ywxh": "14164",
+					"zt": 1
+				},
+				{
+					"cjrmc": "王小天",
+					"cjsj": "2020-07-08 18:05:34",
+					"hdmc": "2.受理",
+					"tips": "",
+					"tjfx": 1,
+					"wcrmc": "王小天",
+					"wcsj": "2020-07-08 18:55:52",
+					"yjnr": "同意",
+					"ywxh": "14164",
+					"zt": 1
+				},
+				{
+					"cjrmc": "王小天",
+					"cjsj": "2020-07-08 18:05:34",
+					"hdmc": "3.交款",
+					"tips": "",
+					"tjfx": 1,
+					"wcrmc": "王小天",
+					"wcsj": "2020-07-08 18:55:52",
+					"yjnr": "同意",
+					"ywxh": "14164",
+					"zt": 1
+				},
+				{
+					"cjrmc": "王小天",
+					"cjsj": "2020-07-08 18:05:34",
+					"hdmc": "4.审批",
+					"tips": "",
+					"tjfx": 1,
+					"wcrmc": "王小天",
+					"wcsj": "2020-07-08 18:55:52",
+					"yjnr": "同意",
+					"ywxh": "14164",
+					"zt": 1
+				},
+				{
+					"cjrmc": "王小天",
+					"cjsj": "2020-07-08 18:05:34",
+					"hdmc": "5.出证",
+					"tips": "",
+					"tjfx": 1,
+					"wcrmc": "王小天",
+					"wcsj": "2020-07-08 18:55:52",
+					"yjnr": "同意",
+					"ywxh": "14164",
+					"zt": 1
+				},
+			],
 			processHtData:[],
 			indexBz:0
 		};
