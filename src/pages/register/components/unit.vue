@@ -234,7 +234,6 @@ export default {
         })
         .then(res => {
           this.$message.success("注册成功!");
-          console.log(1,this.dlzh)
           if (baseconf.sysid == "yth") {
             this.$router.push({
               name:'index',
