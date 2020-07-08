@@ -8,7 +8,7 @@
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
-						<v-btn class="ml-1" color="blue lighten-4" small rounded @click.stop="shenpi(item)">
+						<v-btn class="ml-1" color="blue lighten-2" small rounded @click.stop="shenpi(item)">
 							{{item.bzmc}}
 						</v-btn>
 						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -84,7 +84,7 @@
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
-			this.headers = yw_headers[1];
+			this.headers = yw_headers[1].concat(yw_headers[2]);
 			this.queryByPage();
 		},
 		computed: {
