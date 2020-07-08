@@ -86,6 +86,60 @@
         v-model="fzjg"
       ></v-text-field>
     </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-map-marker"
+        placeholder="请输入通讯地址"
+        color="#9575cd"
+        v-model="txdz"
+      ></v-text-field>
+    </v-col>
+        <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-format-list-numbered"
+        placeholder="请输入邮政编码"
+        color="#9575cd"
+        v-model="txdz"
+      ></v-text-field>
+    </v-col>
+        <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-clipboard-text-outline"
+        placeholder="请输入营业执照注册号"
+        color="#9575cd"
+        v-model="txdz"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-clipboard-list-outline"
+        placeholder="请输入企业资质证书号"
+        color="#9575cd"
+        v-model="txdz"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-card-account-phone-outline"
+        placeholder="请输入委托代理人"
+        color="#9575cd"
+        v-model="txdz"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-cellphone-iphone"
+        placeholder="请输入委托代理人联系电话"
+        color="#9575cd"
+        v-model="txdz"
+      ></v-text-field>
+    </v-col>
   </v-row>
 </template>
 <script>
@@ -115,6 +169,7 @@ export default {
       frdblxdh: "",
       sshy: "",
       fzjg: "",
+      txdz: ""
     };
   },
   components: {
