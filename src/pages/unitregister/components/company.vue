@@ -101,7 +101,7 @@
         prepend-icon="mdi-format-list-numbered"
         placeholder="请输入邮政编码"
         color="#9575cd"
-        v-model="txdz"
+        v-model="yzbm"
       ></v-text-field>
     </v-col>
         <v-col cols="12" sm="6">
@@ -110,7 +110,7 @@
         prepend-icon="mdi-clipboard-text-outline"
         placeholder="请输入营业执照注册号"
         color="#9575cd"
-        v-model="txdz"
+        v-model="yyzzzch"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -119,7 +119,7 @@
         prepend-icon="mdi-clipboard-list-outline"
         placeholder="请输入企业资质证书号"
         color="#9575cd"
-        v-model="txdz"
+        v-model="qyzjzsh"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -128,7 +128,7 @@
         prepend-icon="mdi-card-account-phone-outline"
         placeholder="请输入委托代理人"
         color="#9575cd"
-        v-model="txdz"
+        v-model="wtdlr"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -137,7 +137,7 @@
         prepend-icon="mdi-cellphone-iphone"
         placeholder="请输入委托代理人联系电话"
         color="#9575cd"
-        v-model="txdz"
+        v-model="wtdlrdh"
       ></v-text-field>
     </v-col>
   </v-row>
@@ -169,7 +169,12 @@ export default {
       frdblxdh: "",
       sshy: "",
       fzjg: "",
-      txdz: ""
+      txdz: "",
+      yzbm:"",
+      yyzzzch:"",
+      qyzjzsh:"",
+      wtdlr:"",
+      wtdlrdh:''
     };
   },
   components: {

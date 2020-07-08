@@ -23,7 +23,7 @@
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
-              <span class="icon-text" style="color:red">工作列表</span>
+              <span class="icon-text" style="color:red">查询</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img
