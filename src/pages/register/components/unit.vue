@@ -174,20 +174,26 @@ export default {
           })
           .then(res => {
             console.log(res);
-            // this.$router.push({
-            //   path: "/registerFace",
-            //   query: {
-            //     grqch: this.grqch,
-            //     zjlb: "身份证",
-            //     zjhm: this.Idcard,
-            //     lxdh: this.lxdh,
-            //     dlzh: this.lxdh,
-            //     dlmm: this.dlmm
-            //   }
-            // });
+
 
             //人脸识别-----------
-            this.faceConfirm();
+            let Cordova = window.cordova;
+            if(Cordova){
+              this.faceConfirm();//人脸识别
+            }else{
+              this.$router.push({//face++
+                path: "/registerFace",
+                query: {
+                  grqch: this.grqch,
+                  zjlb: "身份证",
+                  zjhm: this.Idcard,
+                  lxdh: this.lxdh,
+                  dlzh: this.lxdh,
+                  dlmm: this.dlmm
+                }
+              });
+            }
+            
           });
       }
     },
