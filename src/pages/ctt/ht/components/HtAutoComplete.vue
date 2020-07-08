@@ -13,7 +13,6 @@
                     :clearable="!readOnly"
                     append-icon=""
                     :search-input.sync="search"
-                    :type="number ? 'number' : 'text'"
                     :class="backgroundColor"
                     @blur="inputComplete"
                     style="display: inline-block">
@@ -62,25 +61,35 @@
                 },
                 set(val) {
                     // console.log('valSet')
-                    this.$emit('input', val)
-                    //更新历史数据
                     if (val) {
-                        let resItems = [...this.itemsContent]
-                        let itemIndex = resItems.indexOf(val)
-                        if (itemIndex !== 0) {
-                            if (itemIndex !== -1) {
-                                resItems.splice(itemIndex, 1)
-                            }
-                            resItems.unshift(val)
-
-                            //限制长度
-                            if (resItems.length > this.historyMaxLength) {
-                                resItems = resItems.slice(0, this.historyMaxLength)
-                            }
-
-                            // console.log('resItems',resItems)
-                            this.$emit('update:history', resItems)
+                        let isUpdate = true
+                        //校验数字
+                        if (this.number && !this.numberPattern.test(val)) {
+                            isUpdate = false
                         }
+                        if (isUpdate) {
+                            this.$emit('input', val)
+                            //更新历史数据
+                            let resItems = [...this.itemsContent]
+                            let itemIndex = resItems.indexOf(val)
+                            if (itemIndex !== 0) {
+                                if (itemIndex !== -1) {
+                                    resItems.splice(itemIndex, 1)
+                                }
+                                resItems.unshift(val)
+
+                                //限制长度
+                                if (resItems.length > this.historyMaxLength) {
+                                    resItems = resItems.slice(0, this.historyMaxLength)
+                                }
+
+                                // console.log('resItems',resItems)
+                                this.$emit('update:history', resItems)
+                            }
+
+                        }
+                    } else if (!this.val) {
+                        this.$emit('input', val)
                     }
                 }
             },
@@ -119,10 +128,10 @@
                 return +this.historyMax
             },
             itemsContent() {
-                if(this.readOnly ){
-                    if(this.value){
+                if (this.readOnly) {
+                    if (this.value) {
                         return [this.value]
-                    }else{
+                    } else {
                         return []
                     }
                 }
@@ -156,6 +165,7 @@
         },
         data() {
             return {
+                numberPattern: /^[0-9]+([.]{1}[0-9]+){0,1}$/,
                 search: '',
                 ssmNum: 100,
                 smNum: 150,
@@ -180,20 +190,26 @@
                 if (this.clearOnDisabled) {
                     if (val) {
                         this.val = ''
-                    } else  if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
+                    } else if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                         //默认用历史数据
                         this.val = this.itemsContent[0]
                     }
+                }
+            },
+            search(val,old) {
+                //校验数字
+                if (this.number && !this.numberPattern.test(val)) {
+                    this.search = old
                 }
             }
         },
         created() {
             //初始化时赋值，防止里数据中不包含
-            if(!this.readonly){
+            if (!this.readonly) {
                 this.val = this.value
                 this.search = this.value
 
-                if (!this.val && this.itemsContent.length > 0 ) {
+                if (!this.val && this.itemsContent.length > 0) {
                     //默认用历史数据
                     this.val = this.itemsContent[0]
                 }
