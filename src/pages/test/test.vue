@@ -561,6 +561,7 @@ export default {
   text-align: center;
   background-color: #f56839;
   overflow-x: hidden; 
+  float: right;
 }
 .chaoChu{
   white-space: nowrap;
