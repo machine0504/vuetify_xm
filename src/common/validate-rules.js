@@ -1,289 +1,313 @@
-//不可为空
-export const NOEmpty = [
-    v => !!v || '不能为空',
-]
-//身份证号
-export const IDRules = [
-    v => !!v || '身份证不能为空',
-    v => /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) || '身份证格式不正确',
-]
+		//不可为空
+		export const NOEmpty = [
+			v => !!v || '不能为空',
+		]
+		//身份证号
+		export const IDRules = [
+			v => !!v || '身份证不能为空',
+			v => /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) || '身份证格式不正确',
+		]
 
-//校验身份证号码规范性
-export const checkIdNumberValid=(tex)=>{
-    let num = tex;
-    num = num.toUpperCase();
-    let len, re;
-    len = num.length;
-    if(len == 0) return true;
+		//校验身份证号码规范性
+		export const checkIdNumberValid = (tex) => {
+			let num = tex;
+			num = num.toUpperCase();
+			let len, re;
+			len = num.length;
+			if (len == 0) return true;
 
-    //身份证号码为15位或者18位，15位时全为数字，18位前17位为数字，最后一位是校验位，可能为数字或字符X。
-    if (!(/(^\d{15}$)|(^\d{17}([0-9]|X)$)/.test(num))){
-        return false;
-    }
+			//身份证号码为15位或者18位，15位时全为数字，18位前17位为数字，最后一位是校验位，可能为数字或字符X。
+			if (!(/(^\d{15}$)|(^\d{17}([0-9]|X)$)/.test(num))) {
+				return false;
+			}
 
-    //验证前两位地区是否有效
-    let aCity= {11:"北京",12:"天津",13:"河北",14:"山西",15:"内蒙古",21:"辽宁",22:"吉林",23:"黑龙江",31:"上海",
-        32:"江苏",33:"浙江",34:"安徽",35:"福建",36:"江西",37:"山东",41:"河南",42:"湖北",43:"湖南",
-        44:"广东",45:"广西",46:"海南",50:"重庆",51:"四川",52:"贵州",53:"云南",54:"西藏",61:"陕西",
-        62:"甘肃",63:"青海",64:"宁夏",65:"新疆",71:"台湾",81:"香港",82:"澳门",91:"国外"}
+			//验证前两位地区是否有效
+			let aCity = {
+				11: "北京",
+				12: "天津",
+				13: "河北",
+				14: "山西",
+				15: "内蒙古",
+				21: "辽宁",
+				22: "吉林",
+				23: "黑龙江",
+				31: "上海",
+				32: "江苏",
+				33: "浙江",
+				34: "安徽",
+				35: "福建",
+				36: "江西",
+				37: "山东",
+				41: "河南",
+				42: "湖北",
+				43: "湖南",
+				44: "广东",
+				45: "广西",
+				46: "海南",
+				50: "重庆",
+				51: "四川",
+				52: "贵州",
+				53: "云南",
+				54: "西藏",
+				61: "陕西",
+				62: "甘肃",
+				63: "青海",
+				64: "宁夏",
+				65: "新疆",
+				71: "台湾",
+				81: "香港",
+				82: "澳门",
+				91: "国外"
+			}
 
-    if(aCity[parseInt(num.substr(0,2))] == null){
-        return false;
-    }
+			if (aCity[parseInt(num.substr(0, 2))] == null) {
+				return false;
+			}
 
-    //当身份证为15位时的验证出生日期。
-    if (len == 15){
-        re = new RegExp(/^(\d{6})(\d{2})(\d{2})(\d{2})(\d{3})$/);
-        let arrSplit = num.match(re);
+			//当身份证为15位时的验证出生日期。
+			if (len == 15) {
+				re = new RegExp(/^(\d{6})(\d{2})(\d{2})(\d{2})(\d{3})$/);
+				let arrSplit = num.match(re);
 
-        //检查生日日期是否正确
-        let dtmBirth = new Date('19' + arrSplit[2] + '/' + arrSplit[3] + '/' + arrSplit[4]);
-        let bGoodDay;
-        bGoodDay = (dtmBirth.getYear() == Number(arrSplit[2])) && ((dtmBirth.getMonth() + 1) == Number(arrSplit[3])) && (dtmBirth.getDate() == Number(arrSplit[4]));
-        if (!bGoodDay){
-            return false;
-        }
-    }
+				//检查生日日期是否正确
+				let dtmBirth = new Date('19' + arrSplit[2] + '/' + arrSplit[3] + '/' + arrSplit[4]);
+				let bGoodDay;
+				bGoodDay = (dtmBirth.getYear() == Number(arrSplit[2])) && ((dtmBirth.getMonth() + 1) == Number(arrSplit[3])) && (
+					dtmBirth.getDate() == Number(arrSplit[4]));
+				if (!bGoodDay) {
+					return false;
+				}
+			}
 
-    //当身份证号为18位时，校验出生日期和校验位。
-    if (len == 18){
-        re = new RegExp(/^(\d{6})(\d{4})(\d{2})(\d{2})(\d{3})([0-9]|X)$/);
-        let arrSplit = num.match(re);
-        //检查生日日期是否正确
-        let dtmBirth = new Date(arrSplit[2] + "/" + arrSplit[3] + "/" + arrSplit[4]);
-        let bGoodDay;
-        bGoodDay = (dtmBirth.getFullYear() == Number(arrSplit[2])) && ((dtmBirth.getMonth() + 1) == Number(arrSplit[3])) && (dtmBirth.getDate() == Number(arrSplit[4]));
-        if (!bGoodDay){
-            return false;
-        }
-        else{
-            //检验18位身份证的校验码是否正确。
-            //校验位按照ISO 7064:1983.MOD 11-2的规定生成，X可以认为是数字10。
-            let valnum;
-            let arrInt = new Array(7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2);
-            let arrCh = new Array('1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2');
-            let nTemp = 0, i;
-            for(i = 0; i < 17; i ++){
-                nTemp += num.substr(i, 1) * arrInt[i];
-            }
-            valnum = arrCh[nTemp % 11];
-            if (valnum != num.substr(17, 1)){
-                return false;
-            }
-        }
-    }
-    return true;
-}
+			//当身份证号为18位时，校验出生日期和校验位。
+			if (len == 18) {
+				re = new RegExp(/^(\d{6})(\d{4})(\d{2})(\d{2})(\d{3})([0-9]|X)$/);
+				let arrSplit = num.match(re);
+				//检查生日日期是否正确
+				let dtmBirth = new Date(arrSplit[2] + "/" + arrSplit[3] + "/" + arrSplit[4]);
+				let bGoodDay;
+				bGoodDay = (dtmBirth.getFullYear() == Number(arrSplit[2])) && ((dtmBirth.getMonth() + 1) == Number(arrSplit[3])) &&
+					(dtmBirth.getDate() == Number(arrSplit[4]));
+				if (!bGoodDay) {
+					return false;
+				} else {
+					//检验18位身份证的校验码是否正确。
+					//校验位按照ISO 7064:1983.MOD 11-2的规定生成，X可以认为是数字10。
+					let valnum;
+					let arrInt = new Array(7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2);
+					let arrCh = new Array('1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2');
+					let nTemp = 0,
+						i;
+					for (i = 0; i < 17; i++) {
+						nTemp += num.substr(i, 1) * arrInt[i];
+					}
+					valnum = arrCh[nTemp % 11];
+					if (valnum != num.substr(17, 1)) {
+						return false;
+					}
+				}
+			}
+			return true;
+		}
 
-//用户姓名
-export const nameRules = [
-    v => !!v || '姓名不能为空'
-]
-//手机号
-export const mobileRules = [
-    v => !!v || '手机号不能为空',
-    v => /^1[3456789]\d{9}$/.test(v) || '手机号格式不正确'
-]
-//验证码
-export const validateCodeRules = [
-    v => !!v || '验证码不能为空',
-]
-//密码
-export const pasRules = [
-    v => !!v || '密码不能为空',
-    v => (v && v.length <= 12 && v.length >= 6) || '密码长度应在6-12位',
-]
+		//用户姓名
+		export const nameRules = [
+			v => !!v || '姓名不能为空'
+		]
+		//手机号
+		export const mobileRules = [
+			v => !!v || '手机号不能为空',
+			v => /^1[3456789]\d{9}$/.test(v) || '手机号格式不正确'
+		]
+		//验证码
+		export const validateCodeRules = [
+			v => !!v || '验证码不能为空',
+		]
+		//密码
+		export const pasRules = [
+			v => !!v || '密码不能为空',
+			v => (v && v.length <= 12 && v.length >= 6) || '密码长度应在6-12位',
+		]
 
-//只能输入数字
-export const NUMRules = [
-    v => !!v || '不能为空',
-    v => /^\d+$|^\d+[.]?\d+$/.test(v) || '只能输入数字',
-]
+		//只能输入数字
+		export const NUMRules = [
+			v => !!v || '不能为空',
+			v => /^\d+$|^\d+[.]?\d+$/.test(v) || '只能输入数字',
+		]
 
-//面积数字
-export const mjRules = [
-    v => !!v || '不能为空',
-    v => /^[0-9](\d{0,14}|\d{0,12}(\.\d{0,2})?|\d{0,13}(\.\d{0,1})?)$/.test(v) || '数字长度应在15位内包含两位小数',
-]
+		//面积数字
+		export const mjRules = [
+			v => !!v || '不能为空',
+			v => /^[0-9](\d{0,14}|\d{0,12}(\.\d{0,2})?|\d{0,13}(\.\d{0,1})?)$/.test(v) || '数字长度应在15位内包含两位小数',
+		]
 
-//只能输入非零整数,最多三位
-export const floorRules = [
-    v => !!v || '不能为空',
-    // v => /^[+]{0,1}([1-9]\d{0,2})$/.test(v) || '只能输入正整数,最多三位',
-    v => /^-?[1-9]\d{0,2}$/.test(v) || '只能输入非零整数,最多三位',
-]
+		//只能输入非零整数,最多三位
+		export const floorRules = [
+			v => !!v || '不能为空',
+			// v => /^[+]{0,1}([1-9]\d{0,2})$/.test(v) || '只能输入正整数,最多三位',
+			v => /^-?[1-9]\d{0,2}$/.test(v) || '只能输入非零整数,最多三位',
+		]
 
-//只能输入正整数,最多三位
-export const int3Rules = [
-    v => !!v || '不能为空',
-    // v => /^[+]{0,1}([1-9]\d{0,2})$/.test(v) || '只能输入正整数,最多三位',
-    v => /^[1-9]\d{0,2}$/.test(v) || '只能输入正整数,最多三位',
-]
+		//只能输入正整数,最多三位
+		export const int3Rules = [
+			v => !!v || '不能为空',
+			// v => /^[+]{0,1}([1-9]\d{0,2})$/.test(v) || '只能输入正整数,最多三位',
+			v => /^[1-9]\d{0,2}$/.test(v) || '只能输入正整数,最多三位',
+		]
 
-//只能输入数字且小数位不超过三位
-export const floatRules = [
-    v => !!(v + '') || '不能为空',
-    v => /^\d+(\.\d{0,3})?$/.test(v) || '只能输入数字且小数位不超过三位',
-]
+		//只能输入数字且小数位不超过三位
+		export const floatRules = [
+			v => !!(v + '') || '不能为空',
+			v => /^\d+(\.\d{0,3})?$/.test(v) || '只能输入数字且小数位不超过三位',
+		]
 
-//输入数字，小数位不超过三位
-export const float3Rules = [
-    v => /^\d+(\.\d{0,3})?$/.test(v) || '输入数字，小数位不超过三位',
-]
+		//输入数字，小数位不超过三位
+		export const float3Rules = [
+			v => /^\d+(\.\d{0,3})?$/.test(v) || '输入数字，小数位不超过三位',
+		]
 
-//只能输入数字且小数位不超过两位
-export const float2Rules = [
-    v => !!(v+'') || '不能为空',
-    v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
-]
+		//只能输入数字且小数位不超过两位
+		export const float2Rules = [
+			v => !!(v + '') || '不能为空',
+			v => /^\d+(\.\d{0,2})?$/.test(v) || '只能输入数字且小数位不超过两位',
+		]
 
-//输入数字，小数位不超过两位
-export const float2NullRules = [
-    v => /^\d+(\.\d{0,2})?$/.test(v) || '输入数字，小数位不超过两位',
-]
+		//输入数字，小数位不超过两位
+		export const float2NullRules = [
+			v => /^\d+(\.\d{0,2})?$/.test(v) || '输入数字，小数位不超过两位',
+		]
 
-//只能输入数字且小数位不超过六位
-export const float6Rules = [
-    v => /^\d+(\.\d{0,6})?$/.test(v) || '输入数字，小数位不超过六位',
-]
+		//只能输入数字且小数位不超过六位
+		export const float6Rules = [
+			v => /^\d+(\.\d{0,6})?$/.test(v) || '输入数字，小数位不超过六位',
+		]
 
-//只能输入正整数
-export const intRules = [
-    v => !!(v + '') || '不能为空',
-    v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
-]
+		//只能输入正整数
+		export const intRules = [
+			v => !!(v + '') || '不能为空',
+			v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
+		]
 
-//银行卡号
-export const bankRules = [
-    v => !!v || '银行卡不能为空',
-    v => ((/^[+]{0,1}(\d+)$/.test(v)) && v && v.length >= 16 && v.length <= 20) || '银行卡号格式不正确',
-]
+		//银行卡号
+		export const bankRules = [
+			v => !!v || '银行卡不能为空',
+			v => ((/^[+]{0,1}(\d+)$/.test(v)) && v && v.length >= 16 && v.length <= 20) || '银行卡号格式不正确',
+		]
 
-//身份证号
-export const IDRules1 = [
-    v => (v==''|| /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v)) || '身份证格式不正确',
-]
+		//金额
+		export const moneyRules = [
+			v => !!v || '金额不能为空',
+			v => /^\d+(\.\d{0,2})?$/.test(v) || '金额只能输入数字且小数位不超过两位',
+		]
 
-//手机号
-export const mobileRules1 = [
-    v => (v==''|| /^1[3456789]\d{9}$/.test(v)) || '手机号格式不正确'
-]
+		//最大长度
+		export const maxLength = (len) => {
+			return [
+				v => {
+					v = v + ''
+					return (v && v.length && v.length <= len) || `长度最大为${len}位`
+				},
+			]
+		}
 
-//金额
-export const moneyRules = [
-    v =>  (v==''|| /^\d+(\.\d{0,2})?$/.test(v)) || '只能输入数字且小数位不超过两位',
-]
+		//最小长度
+		export const minLength = (len) => {
+			return [
+				v => {
+					v = v + ''
+					return (v && v.length && v.length >= len) || `长度最小为${len}位`
+				},
+			]
+		}
 
-//最大长度
-export const maxLength = (len) => {
-    return [
-        v => {
-            v = v + ''
-            return (v && v.length && v.length <= len) || `长度最大为${len}位`
-        },
-    ]
-}
+		//长度
+		export const length = (len) => {
+			return [
+				v => {
+					v = v + ''
+					return (v && v.length && v.length === len) || `长度应为${len}位`
+				}
+			]
+		}
 
-//最小长度
-export const minLength = (len) => {
-    return [
-        v => {
-            v = v + ''
-            return (v && v.length && v.length >= len) || `长度最小为${len}位`
-        },
-    ]
-}
+		//可为空，如果不为空最小长度
+		export const nullableAndMinLength = (len) => {
+			return [
+				v => {
+					v = v + ''
+					return v === 'null' || v === 'undefined' || (v && v.length && v.length >= len) || `长度最小为${len}位`
+				},
+			]
+		}
 
-//长度
-export const length = (len) => {
-    return [
-        v => {
-            v = v + ''
-            return (v && v.length && v.length === len) || `长度应为${len}位`
-        }
-    ]
-}
+		//可为空，如果不为空最大长度
+		export const nullableAndMaxLength = (len) => {
+			return [
+				v => {
+					v = v + ''
+					return v === 'null' || v === 'undefined' || (v && v.length && v.length <= len) || `长度最小为${len}位`
+				},
+			]
+		}
 
-//可为空，如果不为空最小长度
-export const nullableAndMinLength = (len) => {
-    return [
-        v => {
-            v = v + ''
-            return v === 'null' || v === 'undefined' ||  (v && v.length && v.length >= len ) || `长度最小为${len}位`
-        },
-    ]
-}
+		//可为空，如果不为空长度位固定值
+		export const nullableAndLength = (len) => {
+			return [
+				v => {
+					v = v + ''
+					return v === 'null' || v === 'undefined' || (v && v.length && v.length === len) || `长度最小为${len}位`
+				},
+			]
+		}
 
-//可为空，如果不为空最大长度
-export const nullableAndMaxLength = (len) => {
-    return [
-        v => {
-            v = v + ''
-            return v === 'null' || v === 'undefined' || (v && v.length && v.length <= len) || `长度最小为${len}位`
-        },
-    ]
-}
-
-//可为空，如果不为空长度位固定值
-export const nullableAndLength = (len) => {
-    return [
-        v => {
-            v = v + ''
-            return v === 'null' || v === 'undefined' || (v && v.length && v.length === len) || `长度最小为${len}位`
-        },
-    ]
-}
-
-//权利份额
-export const qlfeRules = [
-    v => (v==''||/^\d+(\.\d{0,2})?$/.test(v)) || '只能输入数字且小数位不超过两位',
-    v => (v=''||(+v>0 && +v<=100)) || '只能输入0(不含0)至100(含100)之间',
-]
+		//权利份额
+		export const qlfeRules = [
+			v => !!v || '权利份额不能为空',
+			v => (+v > 0 && +v <= 100) || '权利份额只能大于0至100',
+		]
 
 
-export const formRules = {
-    NOEmpty,
-    IDRules,
-    nameRules,
-    mobileRules,
-    validateCodeRules,
-    pasRules,
-    NUMRules,
-    mjRules,
-    floatRules,
-    float6Rules,
-    intRules,
-    bankRules,
-    moneyRules,
-    minLength,
-    maxLength,
-    length,
-	checkIdNumberValid,
-	qlfeRules,
-	IDRules1,
-	mobileRules1
-}
+		export const formRules = {
+			NOEmpty,
+			IDRules,
+			nameRules,
+			mobileRules,
+			validateCodeRules,
+			pasRules,
+			NUMRules,
+			mjRules,
+			floatRules,
+			float6Rules,
+			intRules,
+			bankRules,
+			moneyRules,
+			minLength,
+			maxLength,
+			length,
+			checkIdNumberValid,
+			qlfeRules
+		}
 
-export default {
-    NOEmpty,
-    IDRules,
-    nameRules,
-    mobileRules,
-    validateCodeRules,
-    pasRules,
-    NUMRules,
-    mjRules,
-    floatRules,
-    float6Rules,
-    intRules,
-    bankRules,
-    moneyRules,
-    nullableAndMinLength,
-    nullableAndLength,
-    nullableAndMaxLength,
-    minLength,
-    maxLength,
-    length,
-    checkIdNumberValid,
-	qlfeRules
-}
+		export default {
+			NOEmpty,
+			IDRules,
+			nameRules,
+			mobileRules,
+			validateCodeRules,
+			pasRules,
+			NUMRules,
+			mjRules,
+			floatRules,
+			float6Rules,
+			intRules,
+			bankRules,
+			moneyRules,
+			nullableAndMinLength,
+			nullableAndLength,
+			nullableAndMaxLength,
+			minLength,
+			maxLength,
+			length,
+			checkIdNumberValid,
+			qlfeRules
+		}

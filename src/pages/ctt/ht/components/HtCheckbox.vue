@@ -90,7 +90,7 @@
         },
         created() {
             if ((this.val === undefined || this.val === null) && !this.readOnly
-                && (this.history !== undefined && this.history !== null)) {
+                && (this.history !== undefined && this.history !== null) && !this.disabled) {
                 this.val = this.history
             }
         }

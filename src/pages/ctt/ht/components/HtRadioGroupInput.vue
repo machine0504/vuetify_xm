@@ -121,7 +121,7 @@
                     return res
                 },
                 set(val) {
-                    console.log('setIndex', val)
+                    // console.log('setIndex', val)
                     let qt = ''
                     if (val === (this.items.length + 1)) {
                         qt = this.qt
@@ -154,7 +154,7 @@
                     }
                 },
                 set(val) {
-                    console.log('setQt', val)
+                    // console.log('setQt', val)
                     this.$emit('input', {
                         index: this.items.length + 1,
                         qt: val
@@ -191,7 +191,7 @@
         methods: {
         },
         created() {
-            if (!this.index && this.history && !this.readOnly) {
+            if (!this.index && this.history && !this.readOnly && !this.disabled) {
                 this.$emit('input', this.history)
             }
            if(this.index === (this.items.length + 1 + '')){
