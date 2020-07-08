@@ -237,7 +237,7 @@
         },
         created() {
             //初始化时赋值
-            if (!this.val && this.itemsContent.length > 0 && !this.readonly) {
+            if (!this.val && this.itemsContent.length > 0 && !this.readonly&& !this.disabled) {
                 //默认用历史数据
                 this.val = this.itemsContent[0]
             }
