@@ -574,23 +574,22 @@ export default {
 				await this.$loading.show();
 				//保存
 				await this.saveFn(async () => {
-					//确认同意
-					await this.confirmFn(async () => {
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: '请向购房人展示或分享此二维码'
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
-							shareType: sessionId
-						});
+					let shareConfig = {
+						config1: '坐落:',
+						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+						config11: '业务编号:',
+						config22: this.ywbh,
+						config3: '请向购房人展示或分享此二维码'
+					};
+					let sessionId = 'shareConfig_' + this.$bit.uuid();
+					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+					await this.$loading.hide();
+					this.$bit.router.replace('/share', {
+						share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+						shareType: sessionId
 					});
+				}).catch(async err=>{
+					await this.$loading.hide();
 				});
 			} else {
 				await this.$bit.scrollToErr();
