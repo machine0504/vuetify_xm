@@ -18,7 +18,7 @@
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="zyDetail(item)">
 								详细
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="goQzx(item)">
+							<v-btn v-if="item.jzhwzht == 2" class="ml-1" color="blue lighten-4" small rounded @click="goQzx(item)">
 								期转现新建
 							</v-btn>
 						</template>
@@ -43,7 +43,7 @@
 		</v-row>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
 			<v-btn @click="fresh()">
-				<span>期幢列表</span>
+				<span>幢列表</span>
 				<v-icon>mdi-locker-multiple</v-icon>
 			</v-btn>
 
@@ -87,13 +87,15 @@
 			selectedItems: [],
 			headers: null,
 			//业务序号 ywxh
+			fywxh: null,
 			ywxh: null,
 			//操作按钮显示
 			czBtn: true,//发起业务，操作按钮的控制显示
 
 		}),
 		created() {
-			this.ywxh = this.$route.query.ywxh
+			this.fywxh = this.$route.query.fywxh;
+			this.ywxh = this.$route.query.ywxh;
 			this.queryByPage()
 		},
 		computed: {
@@ -266,7 +268,7 @@
 				if (this.activeBtn == -1) {
 					this.czBtn = true
 					let postData = {
-						jzhwzht: "2",
+						// jzhwzht: "2",
 						xmmc: this.xmmc
 					}
 					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
@@ -316,7 +318,7 @@
 			 */
 			goQzx(item) {
 				this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
-					ywxh: this.ywxh,
+					ywxh: this.fywxh,
 					zxh: item.zxh,
 				}, true)
 			},
