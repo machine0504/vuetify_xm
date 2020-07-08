@@ -113,7 +113,17 @@ export default {
               zjlb: this.$refs.company.zjlb,
               zjhm: this.$refs.company.card,
               sshy:this.$refs.company.sshy,
-              fzjg:this.$refs.company.fzjg
+              fzjg:this.$refs.company.fzjg,
+              fddbrqc:this.$refs.company.person,
+              fddbrzjlb:this.$refs.company.frdbzjmc,
+              fddbrzjhm:this.$refs.company.frdbzjhm,
+              fddbrlxdh:this.$refs.company.frdblxdh,
+              txdz:this.$refs.company.txdz,
+              yzbm:this.$refs.company.yzbm,
+              yyzzzch:this.$refs.company.yyzzzch,
+              qyzzzsh:this.$refs.company.qyzzzsh,
+              wtdlrqc:this.$refs.company.wtdlrqc,
+              wtdlrlxdh:this.$refs.company.wtdlrlxdh,
             })
             .then(res => {
               this.$router.replace("/index");

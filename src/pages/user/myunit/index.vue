@@ -8,7 +8,7 @@
         <v-container>
           <v-row>
             <v-col cols="12" sm="6">
-              <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" :value="dwqch"></v-text-field>
+              <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" v-model="dwqch"></v-text-field>
             </v-col>
             <v-col cols="12" sm="6">
               <v-text-field
