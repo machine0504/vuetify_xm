@@ -12,6 +12,7 @@
                     auto-select-first
                     :clearable="!readOnly"
                     append-icon=""
+                    :type="isChrome && number ? 'number' : 'text'"
                     :search-input.sync="search"
                     :class="backgroundColor"
                     @blur="inputComplete"
@@ -57,14 +58,17 @@
         computed: {
             val: {
                 get() {
-                    return this.value + ''
+                    if(this.value){
+                        return this.value + ''
+                    }
+                    return this.value
                 },
                 set(val) {
                     // console.log('valSet')
                     if (val) {
                         let isUpdate = true
                         //校验数字
-                        if (this.number && !this.numberPattern.test(val)) {
+                        if (!this.isChrome && this.number && !this.numberPattern.test(val)) {
                             isUpdate = false
                         }
                         if (isUpdate) {
@@ -113,14 +117,18 @@
             itemsContent() {
                 if (this.readOnly) {
                     if (this.value) {
-                        return [this.value]
+                        return [this.value + '']
                     } else {
                         return []
                     }
                 }
                 let res;
                 if (this.history && this.history instanceof Array) {
-                    res = this.history
+                    res = []
+                    //将数组内数据全部转化为字符传，防止传值错误导致不匹配
+                    for(let item of this.history){
+                       res.push(item + '')
+                    }
                 } else {
                     res = []
                 }
@@ -145,6 +153,13 @@
                     return HtComponentColor.secondaryColor
                 }
                 return HtComponentColor.defaultColor
+            },
+            isChrome(){
+                if(navigator && navigator.userAgent){
+                    return  navigator.userAgent.indexOf("Chrome") > -1
+                        && navigator.userAgent.indexOf("Safari") > -1;
+                }
+                return false
             }
         },
         data() {
@@ -202,8 +217,7 @@
                         }
                     }
                     if(!isHave){
-
-                        history.unshift(val)
+                        history.unshift(val + '')
                     }
                 }
             }

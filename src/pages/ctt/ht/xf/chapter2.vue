@@ -123,7 +123,7 @@
                 4、该商品房的房产测绘机构为
                 <ht-auto-complete v-model="h.chjg"
                                   read-only />
-                ，其预测建筑面积共
+                ，其实测建筑面积共
                 <ht-auto-complete v-model="h.jzmj"
                                   ssm
                                   read-only />
