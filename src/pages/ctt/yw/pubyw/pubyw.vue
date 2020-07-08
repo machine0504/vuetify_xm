@@ -41,12 +41,12 @@
 		</v-row>
 		<v-bottom-navigation :value="0" fixed color="blue lighten-1">
 			<v-btn @click="resetFresh_0()">
-				<span>进行中</span>
+				<span>待处理</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
 			</v-btn>
 
 			<v-btn @click="resetFresh_1()">
-				<span>已完成</span>
+				<span>已处理</span>
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
