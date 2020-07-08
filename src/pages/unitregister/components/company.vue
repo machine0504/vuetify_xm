@@ -1,7 +1,7 @@
 <template>
   <v-row>
     <v-col cols="12" sm="6">
-      <v-autocomplete
+      <!-- <v-autocomplete
         v-model="name"
         :items="items"
         :loading="isLoading"
@@ -21,7 +21,9 @@
         item-color
         @change="sureData"
         :rules="rules"
-      ></v-autocomplete>
+      ></v-autocomplete> -->
+      <v-text-field dense prepend-icon="mdi-domain" placeholder="请输入单位名称" color="#9575cd" v-model="name" :rules="rules">
+      </v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
@@ -207,21 +209,21 @@ export default {
   },
   methods: {
     selectUnit(v) {
-      this.$http
-        .post("/commonQuery/company/query/ah_tls", {
-          qc: v
-        })
-        .then(res => {
-          this.items = [];
-          for (let i in res.resultData) {
-            if (i > 9) {
-              break;
-            } else {
-              this.items.push(`${res.resultData[i].QYQCH}`);
-            }
-          }
-          this.isLoading = false;
-        });
+      // this.$http
+      //   .post("/commonQuery/company/query/ah_tls", {
+      //     qc: v
+      //   })
+      //   .then(res => {
+      //     this.items = [];
+      //     for (let i in res.resultData) {
+      //       if (i > 9) {
+      //         break;
+      //       } else {
+      //         this.items.push(`${res.resultData[i].QYQCH}`);
+      //       }
+      //     }
+      //     this.isLoading = false;
+      //   })
     },
     sureData() {
       this.$http
