@@ -47,7 +47,9 @@
           </v-col>
         </v-row>
       </v-form>
-
+      <v-row justify="center">
+        <v-btn text @click="()=>{$router.replace('/')}">去登录</v-btn>
+      </v-row>
       <v-row justify="center">
         <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
           确定
