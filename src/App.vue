@@ -107,7 +107,8 @@ export default {
             //       "\n" +
             //       "Cancelled: " +
             //       result.cancelled
-            //   );
+			//   );
+			alert(result.text)
             this.$router.replace(`/${result.text}`);
           },
           error => {
