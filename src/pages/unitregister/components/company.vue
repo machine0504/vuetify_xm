@@ -20,15 +20,17 @@
         filled
         item-color
         @change="sureData"
+        :rules="rules"
       ></v-autocomplete>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-account"
-        placeholder="请输入法定代表人"
+        placeholder="请输入法定代表人名称"
         color="#9575cd"
         v-model="person"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -38,6 +40,7 @@
         placeholder="请输入法人代表证件名称"
         color="#9575cd"
         v-model="frdbzjmc"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -47,6 +50,7 @@
         placeholder="请输入法人代表证件号码"
         color="#9575cd"
         v-model="frdbzjhm"
+        :rules="Idrules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -56,6 +60,7 @@
         placeholder="请输入法人代表联系电话"
         color="#9575cd"
         v-model="frdblxdh"
+        :rules="Mobilerules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -65,7 +70,7 @@
         placeholder="请输入统一社会信用代码"
         color="#9575cd"
         v-model="card"
-        :rules="Companyrules"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -75,6 +80,7 @@
         placeholder="请输入所属行业"
         color="#9575cd"
         v-model="sshy"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -84,6 +90,7 @@
         placeholder="请输入发证机关"
         color="#9575cd"
         v-model="fzjg"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -93,24 +100,27 @@
         placeholder="请输入通讯地址"
         color="#9575cd"
         v-model="txdz"
+        :rules="rules"
       ></v-text-field>
     </v-col>
-        <v-col cols="12" sm="6">
+    <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-format-list-numbered"
         placeholder="请输入邮政编码"
         color="#9575cd"
         v-model="yzbm"
+        :rules="rules"
       ></v-text-field>
     </v-col>
-        <v-col cols="12" sm="6">
+    <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-clipboard-text-outline"
         placeholder="请输入营业执照注册号"
         color="#9575cd"
         v-model="yyzzzch"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -119,7 +129,8 @@
         prepend-icon="mdi-clipboard-list-outline"
         placeholder="请输入企业资质证书号"
         color="#9575cd"
-        v-model="qyzjzsh"
+        v-model="qyzzzsh"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -128,7 +139,8 @@
         prepend-icon="mdi-card-account-phone-outline"
         placeholder="请输入委托代理人"
         color="#9575cd"
-        v-model="wtdlr"
+        v-model="wtdlrqc"
+        :rules="rules"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -137,7 +149,8 @@
         prepend-icon="mdi-cellphone-iphone"
         placeholder="请输入委托代理人联系电话"
         color="#9575cd"
-        v-model="wtdlrdh"
+        v-model="wtdlrlxdh"
+        :rules="Mobilerules"
       ></v-text-field>
     </v-col>
   </v-row>
@@ -147,6 +160,7 @@
 export default {
   data() {
     return {
+      rules: [v => !!v || "不能为空"],
       unitrules: [v => !!v || "单位名称不能为空"],
       Companyrules: [v => !!v || "社会信用代码不能为空"],
       bookrules: [v => !!v || "企业资质证书号不能为空"],
@@ -154,6 +168,12 @@ export default {
       Mobilerules: [
         v => !!v || "手机号不能为空",
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+      ],
+      Idrules: [
+        v => !!v || "身份证不能为空",
+        v =>
+          /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
+          "身份证格式不正确"
       ],
       name: "",
       zjlb: "统一社会信用代码",
@@ -170,11 +190,11 @@ export default {
       sshy: "",
       fzjg: "",
       txdz: "",
-      yzbm:"",
-      yyzzzch:"",
-      qyzjzsh:"",
-      wtdlr:"",
-      wtdlrdh:''
+      yzbm: "",
+      yyzzzch: "",
+      qyzzzsh: "",
+      wtdlrqc: "",
+      wtdlrlxdh: ""
     };
   },
   components: {
