@@ -24,7 +24,7 @@
           v-if="+appBar.logoType>1"
           @click.prevent="backFn"
         >mdi-chevron-left</v-icon>
-        <span>{{appBar.title}}</span>
+        <span @click="()=>{$router.push('index')}">{{appBar.title}}</span>
       </v-toolbar-title>
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
