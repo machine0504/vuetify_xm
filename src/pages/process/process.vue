@@ -39,32 +39,32 @@
 								<div v-for="(lc,index) in processData" :key="index">
 									<template v-if="lc.zt+''=='1'">
 										<!-- 已完成的业务 -->
-										<v-stepper-step complete step="" v-if="lc.hdmc != '抵押信息录入'">
+										<v-stepper-step complete step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
-												v-model="fab"
-												v-if="lc.hdmc==ht.jd"
+												v-model="ht.fab"
+												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
 												:top="false"
 												:bottom="true"
 												:right="true"
 												:left="false"
-												:direction="directionGet(htIndex)"
+												:direction="directionGet(index)"
 												:open-on-hover="false"
 												transition="slide-y-reverse-transition"
 												>
 													<template v-slot:activator>
 														<v-btn
-														v-model="fab"
+														v-model="ht.fab"
 														color="blue darken-2"
 														small
 														dark
 														fab
 														>
-														<v-icon v-if="fab">mdi-close</v-icon>
-														<span v-else>合同</span>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
+														<v-icon v-else>mdi-plus</v-icon>
 														</v-btn>
 													</template>
 													<v-btn
@@ -84,34 +84,34 @@
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
 										</v-stepper-content>
 									</template>
-									<template v-if="lc.zt+''=='0'">
+									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
-										<v-stepper-step complete complete-icon="" step="" v-if="lc.hdmc != '抵押信息录入'">
+										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{lc.hdmc}}</span>
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
-												v-model="fab"
-												v-if="lc.hdmc==ht.jd"
+												v-model="ht.fab"
+												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
 												:top="false"
 												:bottom="true"
 												:right="true"
 												:left="false"
-												:direction="directionGet(htIndex)"
+												:direction="directionGet(index)"
 												:open-on-hover="false"
 												transition="slide-y-reverse-transition"
 												>
 													<template v-slot:activator>
 														<v-btn
-														v-model="fab"
+														v-model="ht.fab"
 														color="blue darken-2"
 														small
 														dark
 														fab
 														>
-														<v-icon v-if="fab">mdi-close</v-icon>
-														<span v-else>合同</span>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
+														<v-icon v-else>mdi-plus</v-icon>
 														</v-btn>
 													</template>
 													<v-btn
@@ -134,7 +134,7 @@
 									</template>
 									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
-										<v-stepper-step step=""  v-if="lc.hdmc != '抵押信息录入'">
+										<v-stepper-step step="">
 											<span class="bz">{{lc.hdmc}}</span>
 												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
@@ -145,30 +145,31 @@
 												</template>
 
 											</div> -->
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
-												v-model="fab"
-												v-if="lc.hdmc==ht.jd"
+												v-model="ht.fab"
+												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
 												:top="false"
 												:bottom="true"
 												:right="true"
 												:left="false"
-												:direction="directionGet(htIndex)"
+												:direction="directionGet(index)"
 												:open-on-hover="false"
 												transition="slide-y-reverse-transition"
 												>
 													<template v-slot:activator>
 														<v-btn
-														v-model="fab"
+														v-model="ht.fab"
 														color="blue darken-2"
 														small
 														dark
 														fab
 														>
-														<v-icon v-if="fab">mdi-close</v-icon>
-														<span v-else>合同</span>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
+														<!-- <span v-else>合同</span> -->
+														<v-icon v-else>mdi-plus</v-icon>
 														</v-btn>
 													</template>
 													<v-btn
@@ -216,6 +217,7 @@
 	</div>
 </template>
 <script>
+import Vue from 'vue'
 import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
@@ -246,8 +248,7 @@ export default {
 	},
 	methods: {
 		directionGet(index){
-			console.log("index",index)
-			if(index == "1"){//第一个
+			if(index == "0"){//第一个
 				return "bottom"
 			}else{
 				return "top"
@@ -317,6 +318,10 @@ export default {
 				console.log("流程合同信息=====");
 				console.log(res);
 				this.processHtData = res;
+				for(let i = 0; this.processHtData.length > i; i++){
+					// this.processHtData[i].fab = false;
+					Vue.set(this.processHtData[i],"fab",false);
+				}
 			});
 		},
 		//获取流程
