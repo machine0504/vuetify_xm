@@ -29,7 +29,7 @@
             history: {
                 default: () => [],
             },
-            value: String,
+            value: [String, Number],
             disabled: Boolean,
             readOnly: Boolean,
             ssm: Boolean,
@@ -57,7 +57,7 @@
         computed: {
             val: {
                 get() {
-                    return this.value
+                    return this.value + ''
                 },
                 set(val) {
                     // console.log('valSet')
@@ -69,24 +69,7 @@
                         }
                         if (isUpdate) {
                             this.$emit('input', val)
-                            //更新历史数据
-                            let resItems = [...this.itemsContent]
-                            let itemIndex = resItems.indexOf(val)
-                            if (itemIndex !== 0) {
-                                if (itemIndex !== -1) {
-                                    resItems.splice(itemIndex, 1)
-                                }
-                                resItems.unshift(val)
-
-                                //限制长度
-                                if (resItems.length > this.historyMaxLength) {
-                                    resItems = resItems.slice(0, this.historyMaxLength)
-                                }
-
-                                // console.log('resItems',resItems)
-                                this.$emit('update:history', resItems)
-                            }
-
+                            this.updateHistory(val)
                         }
                     } else if (!this.val) {
                         this.$emit('input', val)
@@ -141,6 +124,7 @@
                 } else {
                     res = []
                 }
+                this.addValueToHistory(this.value,res)
                 // console.log('itemContent', res)
                 return res
             },
@@ -175,6 +159,7 @@
                 xxlNum: 420,
                 xxxlNum: 520,
                 default: 250,
+                test: [],
             }
         },
         methods: {
@@ -184,35 +169,64 @@
                     this.val = this.search
                 }
             },
+            updateHistory(val) {
+                if (val) {
+                    //更新历史数据
+                    let resItems = [...this.itemsContent]
+                    let itemIndex = resItems.indexOf(val)
+                    if (itemIndex !== 0) {
+                        if (itemIndex !== -1) {
+                            resItems.splice(itemIndex, 1)
+                        }
+                        resItems.unshift(val)
+
+                        //限制长度
+                        if (resItems.length > this.historyMaxLength) {
+                            resItems = resItems.slice(0, this.historyMaxLength)
+                        }
+
+                        // console.log('resItems',resItems)
+                        this.test.push({name: 'updateHistory', data: resItems})
+                        this.$emit('update:history', resItems)
+                    }
+                }
+            },
+            //将value值添加到历史中防止不显示
+            addValueToHistory(val,history){
+                if(val){
+                    let isHave = false
+                    for(let item of history){
+                        if(item === val){
+                            isHave = true
+                            break
+                        }
+                    }
+                    if(!isHave){
+
+                        history.unshift(val)
+                    }
+                }
+            }
         },
         watch: {
             disabled(val) {
                 if (this.clearOnDisabled) {
                     if (val) {
+                        //将当前值加入历史
+                        this.updateHistory(this.val)
                         this.val = ''
                     } else if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {
                         //默认用历史数据
                         this.val = this.itemsContent[0]
                     }
                 }
-            },
-            search(val,old) {
-                //校验数字
-                if (this.number && !this.numberPattern.test(val)) {
-                    this.search = old
-                }
             }
         },
         created() {
-            //初始化时赋值，防止里数据中不包含
-            if (!this.readonly) {
-                this.val = this.value
-                this.search = this.value
-
-                if (!this.val && this.itemsContent.length > 0) {
-                    //默认用历史数据
-                    this.val = this.itemsContent[0]
-                }
+            //初始化时赋值
+            if (!this.val && this.itemsContent.length > 0 && !this.readonly) {
+                //默认用历史数据
+                this.val = this.itemsContent[0]
             }
         }
     }
