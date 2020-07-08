@@ -190,7 +190,7 @@
                 },
                 //form 选择列表
                 gjItems: ['中国'],
-                zjlxItems: ['居民身份证', '军官证'],
+                zjlxItems: ['身份证', '军官证'],
 
                 //用户须知 checkbox
                 checkbox: false,

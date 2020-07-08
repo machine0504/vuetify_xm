@@ -204,7 +204,7 @@ export default {
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === "住建/房管") {
+        if (e.dwinfo.dwlb === "住建/房管"||e.dwinfo.dwlb === "资规局") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
@@ -279,7 +279,7 @@ export default {
           await this.rolesData(res);
           if (
             localStorage["isToken"] !== undefined &&
-            res.dwinfo !== undefined&&res.dwinfo.dwlb!=='住建/房管'
+            res.dwinfo !== undefined&&res.dwinfo.dwlb!=='住建/房管'&&res.dwinfo.dwlb!=='资规局'
           ) {
             this.listshow = true;
           } else {
