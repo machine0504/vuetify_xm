@@ -51,7 +51,7 @@
 												:bottom="true"
 												:right="true"
 												:left="false"
-												direction="top"
+												:direction="directionGet(htIndex)"
 												:open-on-hover="false"
 												transition="slide-y-reverse-transition"
 												>
@@ -155,7 +155,7 @@
 												:bottom="true"
 												:right="true"
 												:left="false"
-												direction="top"
+												:direction="directionGet(htIndex)"
 												:open-on-hover="false"
 												transition="slide-y-reverse-transition"
 												>
@@ -246,6 +246,7 @@ export default {
 	},
 	methods: {
 		directionGet(index){
+			console.log("index",index)
 			if(index == "1"){//第一个
 				return "bottom"
 			}else{
