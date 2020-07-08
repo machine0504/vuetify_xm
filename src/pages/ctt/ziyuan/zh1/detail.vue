@@ -361,9 +361,9 @@ export default {
 								obj.zdxh+=''
 								obj.jzhwzht+=''
 								this.bussinfoItems.push(obj)
-								if(this.bussinfoItems.length>1){
-									this.ifExpan = false
-								}
+							}
+							if(this.bussinfoItems.length>1){
+								this.ifExpan = false
 							}
 						}else{
 							// this.$message.error("操作成功,但是返回宗地数据为空")
@@ -389,6 +389,8 @@ export default {
 			console.log(postData)
 			zyCancel('zh1',postData).then(resp => {
 				this.ywbh_yw = resp.ywbh
+				this.is_btn_zx=false
+				this.showBtn=false
 				this.$message.success("操作成功")
 			}).catch((err) => {
 				this.$message.error(err)

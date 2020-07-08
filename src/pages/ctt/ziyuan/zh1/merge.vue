@@ -37,13 +37,13 @@
 									 item-value="value" :items="qxfItems" disabled></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6" lg="4">
-									<bit-input label="幢登记单元代码" v-model="zhItem.zhdjdydm" auto-grow outlined :rows="rows" dense readonly></bit-input>
+									<bit-input label="幢登记单元代码" v-model="zhItem.zhdjdydm" auto-grow outlined :rows="rows" dense disabled></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6" lg="4">
 									<bit-input label="幢编码" v-model="zhItem.zhbm" disabled></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6" lg="4">
-									<bit-select label="宗地坐落" readonly  v-model="zhItem.zdxh"  item-text="zl"
+									<bit-select label="宗地坐落" v-model="zhItem.zdxh"  item-text="zl"
 									 item-value="zdxh" :items="zdxhItems" disabled></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6" lg="4">

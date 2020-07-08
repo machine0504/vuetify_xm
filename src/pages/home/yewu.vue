@@ -87,7 +87,7 @@ export default {
 		async regFn(){
 			// let regData = {
 			// 	grqch:'朱云芝',
-			// 	zjlb:'居民身份证',
+			// 	zjlb:'身份证',
 			// 	zjhm:'340702192802285027',
 			// 	lxdh:'13880808005',
 			// 	dlzh:'13880808005',

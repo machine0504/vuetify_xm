@@ -252,10 +252,10 @@
 										<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="幢坐落" v-model="huItem.zxh" disabled></bit-input>
 										</v-col> -->
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select label="建筑物状态" v-model="huItem.jzhwzht" item-text="text" item-value="value" :items="qxfItems"
 											 disabled></bit-select>
-										</v-col>
+										</v-col> -->
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 										</v-col>
@@ -398,10 +398,10 @@
 											<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-input label="幢坐落" v-model="huItem.zxh" disabled></bit-input>
 											</v-col> -->
-											<v-col class="py-0" cols="12" sm="6" lg="4">
+											<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-select label="建筑物状态" v-model="huItem.jzhwzht" item-text="text" item-value="value" :items="qxfItems"
 												 disabled></bit-select>
-											</v-col>
+											</v-col> -->
 											<v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 											</v-col>
