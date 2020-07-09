@@ -182,7 +182,7 @@
 
         <h3>第四条 租金 </h3>
         <p>该房屋租金为
-            <ht-select items="['人民币']"
+            <ht-select :items="['人民币']"
                        v-model="htnr.t4d1"
                        :history.sync="history.t4d1" />
             （币种）
@@ -198,7 +198,7 @@
 
         <h3>第五条 付款方式</h3>
         <p>乙方应于本合同生效之日向甲方支付定金
-            <ht-select items="['人民币']"
+            <ht-select :items="['人民币']"
                        :history.sync="history.t5d1"
                        v-model="t5d1" />
             （币种）
