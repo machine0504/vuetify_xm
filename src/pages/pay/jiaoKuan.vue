@@ -318,7 +318,7 @@ export default {
 					this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
 				})
             }else{
-				this.$message.error("请在手机上进行交款!");
+				this.$message.error("请用手机交款!");
             }
 
 			
