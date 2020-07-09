@@ -35,4 +35,9 @@ export default [
 		name: 'jiaoKuan',
 		component: () => import('@/pages/pay/jiaoKuan')
 	},
+	{
+		path: '/detailPay',
+		name: 'detailPay',
+		component: () => import('@/pages/pay/detailPay')
+	},
 ] 
