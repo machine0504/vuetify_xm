@@ -23,7 +23,14 @@
 				:dense="dense"
 			></v-text-field>
 		</template>
-		<v-date-picker v-model="val" @input="menu = false"></v-date-picker>
+		<v-date-picker
+			class="bit-date-picker"
+			v-model="val" 
+			:first-day-of-week="0"
+			locale="zh-cn" 
+			:day-format="val => {return val.split('-')[2]}"
+			@input="menu = false"
+		></v-date-picker>
 	</v-menu>
 </template>
 

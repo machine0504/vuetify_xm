@@ -271,6 +271,42 @@ export default [
 		meta:{ title: '层变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/c1/cfsq',
+		name: 'ctt-ziyuan-c1-cfsq',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层拆分申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/cfsh',
+		name: 'ctt-ziyuan-c1-cfsh',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层拆分审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/split',
+		name: 'ctt-ziyuan-c1-xx',
+		component: () => import('@/pages/ctt/ziyuan/c1/split'),
+		meta:{ title: '层拆分详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/hbsq',
+		name: 'ctt-ziyuan-c1-hbsq',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层合并申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/hbsh',
+		name: 'ctt-ziyuan-c1-hbsh',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层合并审核',cttBar: true}
+	},
+	{
+	    path: 'ziyuan/c1/merge',
+	    name: 'ctt-ziyuan-c1-merge',
+	    component: () => import('@/pages/ctt/ziyuan/c1/merge'),
+	    meta:{ title: '层合并详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/c1/detail',
 		name: 'ctt-ziyuan-c1-detail',
 		component: () => import('@/pages/ctt/ziyuan/c1/detail'),

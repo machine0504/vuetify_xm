@@ -257,14 +257,19 @@
 					cs = 'tx'//填写
 				}
 				if(_item){
-					if(this.ywxh == 8013){//层拆分
-						let ywxh = this.ywxh
-						if(this.activeBtn == 1){
-							ywxh = 6703
-						}
-						this.$bit.router.push('/ctt/ziyuan/c1/split',{
+					if(this.ywdl == 6698){//层合并
+						this.$bit.router.push('/ctt/ziyuan/c1/merge',{
+							type:cs,
 							ywbh:_item.ywbh,
-							ywxh:ywxh
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6703){//层拆分
+						this.$bit.router.push('/ctt/ziyuan/c1/split',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
 						},true)
 					}else{
 						this.$bit.router.push('/ctt/ziyuan/c1/yw/detail',{
@@ -307,40 +312,45 @@
 			},
 			//拆分
 			goSplit(_item){
-				this.$message.success('开发中')
-				// this.$bit.router.push("/ctt/ziyuan/c1/split", {
-				// 	// zrzh:_item.zrzh,
-				// 	item:_item,
-				// 	ywxh:this.ywxh,
-				// }, true);
+				this.$bit.router.push("/ctt/ziyuan/c1/split", {
+					type:'zycf',
+					ywxh:this.ywxh,
+					ywdl:this.ywdl,
+					item:_item,
+				}, true);
 			},
 			/**
 			 * 合并
 			 */
 			goMerge(){
-				this.$message.success('开发中')
-				 // if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				 //     this.$message.error('待合并层不能少于2个,请确认!')
-				 // 	return false
-				 // }else if(this.selectedItems.length >= 5){
-				 // 	this.$message.error("目前待合并层最多为5个,请确认!");
-				 // 	return false
-				 // }else {
-				 // 	for (let i=0;i<this.selectedItems.length-1;i++) {
-				 // 		if(this.selectedItems[i].zxh && this.selectedItems[i+1].zxh){
-				 // 			if(this.selectedItems[i].zxh!=this.selectedItems[i+1].zxh){
-				 // 				this.$message.error('待合并层必须在同一幢下,请确认!')
-				 // 				return false
-				 // 			}
-				 // 		}else{
-				 // 			this.$message.error('待合并层没有隶属幢信息,不能合并,请确认!')
-				 // 			return false
-				 // 		}
-				 // 	}
-				 // 	this.$store.commit('CTTYw/zh/clearZhList')
-					// this.$store.commit('CTTYw/zh/setZhList',this.selectedItems)
+				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
+				     this.$message.error('待合并层不能少于2个,请确认!')
+				 	return false
+				 }else if(this.selectedItems.length >= 5){
+				 	this.$message.error("目前待合并层最多为5个,请确认!");
+				 	return false
+				 }else {
+					 console.log('打印下合并数据',this.selectedItems)
+				 	for (let i=0;i<this.selectedItems.length-1;i++) {
+				 		if(this.selectedItems[i].ch && this.selectedItems[i+1].ch){
+				 			if(this.selectedItems[i].ch!=this.selectedItems[i+1].ch){
+				 				this.$message.error('待合并层必须在同一幢下,请确认!')
+				 				return false
+				 			}
+				 		}else{
+				 			this.$message.error('待合并层没有隶属幢信息,不能合并,请确认!')
+				 			return false
+				 		}
+				 	}
+				 	this.$store.commit('CTTYw/zy/clearOrigins')
+					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
 					// this.$router.push('/ctt/ziyuan/c1/merge')
-				 // }
+					this.$bit.router.push('/ctt/ziyuan/c1/merge',{
+						type:'zyhb',
+						ywdl:this.ywdl,
+						ywxh:this.ywxh
+					},true)
+				 }
 			}
 		}
 	}

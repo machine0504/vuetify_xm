@@ -67,6 +67,12 @@ export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 //资源注销
 export const zyCancel = (zy,data) => http.post('/businesszy/' + zy + '/cancel',data)
 
+//资源合并
+export const zyMerge = (zy,data) => http.post('/businesszy/' + zy + '/merge',data)
+
+//资源拆分
+export const zySplit = (zy,data) => http.post('/businesszy/' + zy + '/split',data)
+
 //宗地合并
 export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
 	ywxh: "6648",
