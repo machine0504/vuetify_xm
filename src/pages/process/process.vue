@@ -607,7 +607,7 @@ export default {
 				let index = 0;
 				this.processData[3].yjnr = "";
 				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc == "登记审批"){
+					if((res.ywlc[i].hdmc == "登记审批") && res.ywlc[i].yjnr){
 						if(index == 0){
 							this.processData[3].yjnr =res.ywlc[i].yjnr;
 						}else{
@@ -615,7 +615,7 @@ export default {
 						}
 						index ++;
 					}
-					if(res.ywlc[i].hdmc == "税务审批"){
+					if((res.ywlc[i].hdmc == "税务审批" && res.ywlc[i].yjnr)){
 						if(index == 0){
 							this.processData[3].yjnr =res.ywlc[i].yjnr;
 						}else{
@@ -623,7 +623,7 @@ export default {
 						}
 						index ++;
 					}
-					if(res.ywlc[i].hdmc == "交易审批"){
+					if((res.ywlc[i].hdmc == "交易审批" && res.ywlc[i].yjnr)){
 						if(index == 0){
 							this.processData[3].yjnr =res.ywlc[i].yjnr;
 						}else{
