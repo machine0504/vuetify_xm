@@ -266,8 +266,8 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :disabled="(isEdit=='0')|| !isJD" label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -359,7 +359,7 @@
 						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isCjr">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')>0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')>0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn2">分享二维码给银行</v-btn>
 								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')<=0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
 								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
 							</div>
@@ -378,8 +378,15 @@
 								</template>
 								<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1 && isJD">
 									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+								</template>	
+							</div>	
+						</v-col>
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='买方确认'">
+							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
+								<template v-if="isJD">
+									<v-btn class="mt-3" x-large block color="primary" @click="jdSubmitFn">确认</v-btn>
 								</template>
-								
 							</div>	
 						</v-col>
 					</v-row>
@@ -485,6 +492,7 @@ export default {
 	methods:{
 		//初始化
 		async init(){
+			window.scrollTo(0,0)
 			await this.getYwdyFn();
 			await this.getDetailDataFn();
 		},
@@ -735,10 +743,29 @@ export default {
 				})
 			}
 		},
-		
-		
-		
-		
+		//提交 分享给银行
+		async shareToBankFn2(){
+			if(this.isEdit !='0'){
+				await this.saveFn(async ()=>{
+					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+						await this.shareToBankFn1()
+					}).catch(err=>{this.$loading.hide();});
+				})
+			}else{
+				await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+					await this.shareToBankFn1()
+				}).catch(err=>{this.$loading.hide();});
+			}
+		},
+		//买方确认
+		async jdSubmitFn(){
+			await this.$loading.show();
+			await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+				await this.$loading.hide();
+				this.$message.success('确认成功!');
+				await this.init();
+			}).catch(err=>{this.$loading.hide();});
+		}	
 	}
 	
 }
