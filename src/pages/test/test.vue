@@ -62,7 +62,13 @@
                 <v-col ref="listScrollRef" id="listScrolla" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;padding:0;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                      <v-card v-if="!items2.choose" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
+                      <v-card class="classCard" v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
+                        <span class="spanZi">{{items2.fh}}</span>
+                        <span class="spanZuoShang"></span>
+                        <span class="spanZuoXia"></span>
+                        <span class="spanYouShang"></span>
+                        <span class="spanYouXia"></span>
+                        
                       </v-card>
 
                       <v-card v-if="items2.choose" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
@@ -550,7 +556,7 @@ export default {
   } 
 };
 </script>
-<style>
+<style scoped>
 .ps__rail-x {
   display: block;
   z-index: 99; /*大于fixed table 的z-index*/
@@ -583,8 +589,65 @@ export default {
   top: 0;
 }
 
-
-
+.classCard{
+  /* background-color: #007ae1!important;
+  color: #000; */
+  width: 100px;
+  height: 25px;
+  margin:12px;
+  color: #000000;
+}
+.spanZi{
+  position: absolute;
+  top:0;
+  bottom: 0%;
+  left: 0;
+  right: 0%;
+  z-index: 4;
+}
+.spanZuoShang{
+  position: absolute;
+  top:0;
+  bottom: 50%;
+  left: 0;
+  right: 50%;
+  background-color: blue!important;
+  z-index: 1;
+  opacity:0.8;
+}
+.spanZuoXia{
+  position: absolute;
+  top:50%;
+  bottom: 0;
+  left: 0;
+  right: 50%;
+  background-color: red!important;
+  z-index: 1;
+  opacity:0.8;
+}
+.spanYouShang{
+  position: absolute;
+  top:0;
+  bottom: 50%;
+  left: 50%;
+  right: 0;
+  background-color: orange!important;
+  z-index: 1;
+  opacity:0.8;
+}
+.spanYouXia{
+  position: absolute;
+  top:50%;
+  bottom: 0%;
+  left: 50%;
+  right: 0;
+  background-color: purple!important;
+  z-index: 1;
+  opacity:0.8;
+}
+/* .theme--light.v-card{
+  background-color: #007ae1!important;
+} */
 .test{
   color: #000;
 }

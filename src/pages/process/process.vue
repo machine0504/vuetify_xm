@@ -42,7 +42,7 @@
 										<v-stepper-step complete step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
-											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
@@ -82,6 +82,7 @@
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
+											<div class="sj" v-if="lc.hdmc == '审批'">审批意见: {{lc.yjnr}}</div>
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">
@@ -89,7 +90,7 @@
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
-											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
@@ -146,7 +147,7 @@
 
 											</div> -->
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
-											<div  class="btPosition2" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
@@ -315,6 +316,13 @@ export default {
 				return "top"
 			}
 		},
+		btPositionGet(index){
+			if(index == "0"){//第一个
+				return "btPositionOne"
+			}else{
+				return "btPositionNoOne"
+			}
+		},
 		closeDialog() {
 			this.dialog = false;
 		},
@@ -410,7 +418,36 @@ export default {
 					if(res.ywlc[i].length == 14){
 						this.processData[1] = res.ywlc[i];
 					}
+
+					//修改受理的状态------------
+					if(res.ywlc[i].hdmc == "税务受理"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+						}
+					}
+					if(res.ywlc[i].hdmc == "交易受理"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+						}
+					}
+					if(res.ywlc[i].hdmc == "交易受理"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+						}
+					}
+					if(res.ywlc[i].hdmc == "抵押信息录入"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+						}
+					}
+					if(res.ywlc[i].length == 14){// "税务受理,交易受理,登记受理"
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+						}
+					}
+					//修改受理的状态------------
 				}
+
 				this.processData[1].hdmc = "受理"
 				this.processData[1].cjsj = res.ywlc[1].cjsj;//开始时间
 				// this.processData = res.ywlc;
@@ -479,9 +516,20 @@ export default {
 	.btPosition2{
 		position: absolute;
 		right: 0;
+		// z-index: 11!important;
+	}
+	.btPositionOne{
+		position: absolute;
+		right: 0;
+	}
+	.btPositionNoOne{
+		position: absolute;
+		right: 0;
+		z-index: 0;
 	}
 	.speed_dial{
 		margin-top: 28px;
 		margin-right: 22px;
+		// z-index: 55!important;
 	}
 </style>

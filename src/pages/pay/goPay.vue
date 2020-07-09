@@ -36,7 +36,7 @@
 
 
         <!-- <v-col style="font-size:34px;font-weight: bolder;" class="pa-3" cols="12" align="start" justify="start">
-            ￥{{zje}}
+            元{{zje}}
         </v-col> -->
         <v-row cols="12" style="margin:10px;">
             <v-col style="color:#c0c0c0;" cols="4">订单信息</v-col>
@@ -65,7 +65,10 @@ export default {
         realMoney:null,
         zje:0,
         ywxh:"",
-        ywbh:""
+        ywbh:"",
+        ids:[],
+        payOrderNo:"",
+        orderNo:"",
     };
   },
   created() {
@@ -88,41 +91,65 @@ export default {
             this.chenShouZongJi = 0;
             this.chenShouData = [];
             this.ifNeedConfirm = false;
-            // for (let i = 0; this.shuiData.length > i; i++) {
-            //     this.zje = this.zje + this.shuiData[i].xzhbqfs;
-            // }
-            // this.zje = this.zje.toFixed(2);//保留两位小数
+
+            for (let i = 0; this.shuiData.length > i; i++) {
+                this.ids.push(this.shuiData[i].sfzjxh);
+            }
         });
     },
     async submit(){
+        // this.payOrderNo = "";
+        // this.orderNo = "";
+        // for(let i = 0;8 > i; i++){
+        //     this.payOrderNo = this.payOrderNo + "" + Math.floor(Math.random() * 10 + 0);
+        // }
+        // for(let i = 0;8 > i; i++){
+        //     this.orderNo = this.orderNo + "" + Math.floor(Math.random() * 10 + 0);
+        // }
+
         let data = {};
         data.hdxh = this.ywxh;
         data.ywbh = this.ywbh;
         data.yijian = "同意";
 
+        // let data2 = {};
+        // data2.ids = this.ids;
+        // data2.ywbh = this.ywbh;
+        // data2.orderInfo = {};
+        // data2.orderInfo.payOrderNo = this.payOrderNo;
+        // data2.orderInfo.orderNo = this.orderNo;
         if(!this.realMoney){
             this.$message.error("请填入本次付款金额!");
             return;
         }
-        if(baseUrl.version == "test"){
+        this.$http.post('/workflow/submit', data).then(res => {
+            console.log('立即支付');
+            console.log(res);
             this.$message.success("支付成功!");
-            console.log("2222");
-            Vue.prototype.$loading.show();
-            await setTimeout(()=>{
-                console.log("3333");
-                Vue.prototype.$loading.hide();
-                this.$bit.router.push('/jiaoKuan');
-                console.log("1111");
-            },3000);
-            
-        }else{
-            this.$http.post('/workflow/submit', data).then(res => {
-                console.log('立即支付');
-                console.log(res);
-                this.$message.success("支付成功!");
-                this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
-            });
-        }
+            this.$bit.router.push('/jiaoKuan');
+        });
+        // if(baseUrl.version == "test"){
+        //     //  this.$http2.post('/sfzj/paying', data2).then(res => {
+        //     // });
+
+        //     this.$message.success("支付成功!");
+        //     console.log("2222");
+        //     Vue.prototype.$loading.show();
+        //     await setTimeout(()=>{
+        //         console.log("3333");
+        //         Vue.prototype.$loading.hide();
+        //         this.$bit.router.push('/jiaoKuan');
+        //         console.log("1111");
+        //     },3000);
+
+        // }else{
+        //     this.$http.post('/workflow/submit', data).then(res => {
+        //         console.log('立即支付');
+        //         console.log(res);
+        //         this.$message.success("支付成功!");
+        //         this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
+        //     });
+        // }
 
 
 
