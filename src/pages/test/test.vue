@@ -582,5 +582,11 @@ export default {
   position: relative;
   top: 0;
 }
+
+
+
+.test{
+  color: #000;
+}
 </style>
  

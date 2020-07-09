@@ -16,7 +16,8 @@
                             :history.sync="history.t16p2_2" />
             的赔偿金。因此而发生的检测费用由出卖人承担。买受人不解除合同的，
             <ht-text-area-auto-complete v-model="htnr.t16p2_3"
-                                        :history.sync="history.t16p2_3" />
+                                        :history.sync="history.t16p2_3"
+                                        label="请填写出卖方具体的赔偿方案" />
             。
         </p>
         <!--   t16p3     -->
@@ -28,7 +29,8 @@
         <!--   t16p6     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t16p6_1"
-                                        :history.sync="history.t16p6_1" />
+                                        :history.sync="history.t16p6_1"
+                                        label="请填写具体的赔偿方案" />
         </p>
         <!--   t16p7     -->
         <p>
@@ -42,7 +44,8 @@
         <!--   t16p8     -->
         <p>买受人不解除合同，
             <ht-auto-complete v-model="htnr.t16p8_1"
-                              :history.sync="history.t16p8_1" />
+                              :history.sync="history.t16p8_1"
+                              label="请填写出卖方具体的赔偿方案" />
             。
         </p>
         <!--   t16p9     -->
@@ -130,7 +133,8 @@
         <!--   t16p21     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t16p21_1"
-                                        :history.sync="history.t16p21_1" />
+                                        :history.sync="history.t16p21_1"
+                                        label="请填写补充约定,若无留空即可" />
         </p>
 
         <h3>第十七条 保修责任</h3>
@@ -145,7 +149,9 @@
         <p>2．因买受人不当使用造成的房屋及其附属设施的损害；</p>
         <!--   t17p5     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t17p5_1" :history.sync="history.t17p5_1" />
+            <ht-text-area-auto-complete v-model="htnr.t17p5_1"
+                                        :history.sync="history.t17p5_1"
+                                        label="请填写补充约定,若无留空即可" />
         </p>
         <!--   t17p6     -->
         <p>（三）在保修期内，买受人要求维修的书面通知送达出卖人
@@ -160,7 +166,8 @@
         <!--   t18p1     -->
         <p>出卖人不按照第十六条、第十七条约定承担相关责任的，由
             <ht-auto-complete v-model="htnr.t18p1_1"
-                              :history.sync="history.t18p1_1" />
+                              :history.sync="history.t18p1_1"
+                              label="请填写担保人或担保机构" />
             承担连带责任。
         </p>
         <!--   t18p2     -->
