@@ -212,6 +212,36 @@
 						show: true,
 						path: "/ctt/ziyuan/c1/zxsh?ywdl=6688&ywxh=7988",
 					},
+					{
+						name: '层变更申请',
+						show: true,
+						path: "/ctt/ziyuan/c1/bgsq?ywdl=6693&ywxh=7993",
+					},
+					{
+						name: '层变更审核',
+						show: true,
+						path: "/ctt/ziyuan/c1/bgsh?ywdl=6693&ywxh=7998",
+					},
+					{
+						name: '层合并申请',
+						show: true,
+						path: "/ctt/ziyuan/c1/hbsq?ywdl=6698&ywxh=8003",
+					},
+					{
+						name: '层合并审核',
+						show: true,
+						path: "/ctt/ziyuan/c1/hbsh?ywdl=6698&ywxh=8008",
+					},
+					{
+						name: '层拆分申请',
+						show: true,
+						path: "/ctt/ziyuan/c1/cfsq?ywdl=6703&ywxh=8013",
+					},
+					{
+						name: '层拆分审核',
+						show: true,
+						path: "/ctt/ziyuan/c1/cfsh?ywdl=6703&ywxh=8018",
+					},
 					//户
 					{
 						name: '户新建申请',
@@ -256,12 +286,19 @@
 					},
 				],
 				cardColors: [
-					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14','#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500'
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', 
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14',
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14',
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500',
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500',
+					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', '#55ffff', '#005500'
 				],
 				iconNames: [
 					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 					'mdi-city','mdi-home-city','mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 					'mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
+					'mdi-city','mdi-home-city','mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
+					'mdi-city','mdi-home-city','mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 					'mdi-city','mdi-home-city','mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 					'mdi-city','mdi-home-city','mdi-castle', 'mdi-bank', 'mdi-factory', 'mdi-office-building', 'mdi-store', 'mdi-warehouse', 'mdi-water-well','mdi-wardrobe-outline',
 				],
