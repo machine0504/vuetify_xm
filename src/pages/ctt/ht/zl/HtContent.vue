@@ -54,8 +54,8 @@
 
          </span>
         <span v-for="(srf,index) in ywInfo.srf"
-              :key="'srf'+index">
-           <p>承租租方：<ht-auto-complete v-model="srf.srfqch"
+              :key="'srf'+index" >
+           <p class="mt-10">承租方：<ht-auto-complete v-model="srf.srfqch"
                                      read-only />（以下简称甲方）：</p>
             <p>证件类型：
                 <ht-auto-complete v-model="srf.srfzjlb"
