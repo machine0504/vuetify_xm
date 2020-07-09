@@ -423,7 +423,7 @@ export default {
   z-index: 99; /*大于fixed table 的z-index*/
 }
 .aaa{
-  color:#007ae1;
+  color:#1976d2;
   border: solid 1px #d1d4d6;
   text-align: center;
   background-color: #f56839;

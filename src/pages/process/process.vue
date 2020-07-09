@@ -82,9 +82,9 @@
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (jysp.length>0)">交易审批: <span >{{lc.yjnr}}</span></div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (swsp.length>0)">税务审批: <span>{{lc.yjnr}}</span></div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (djsp.length>0)">登记审批: <span>{{lc.yjnr}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (jysp.length>0)">房管意见: <span >{{jysp}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (swsp.length>0)">税务意见: <span>{{swsp}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (djsp.length>0)">登记意见: <span>{{djsp}}</span></div>
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">
