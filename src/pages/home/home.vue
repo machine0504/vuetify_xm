@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid class="pa-4">
+  <v-container fluid style="padding:0">
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
@@ -23,11 +23,11 @@
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2">
               <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
-              <span class="icon-text" style="color:red">查询</span>
+              <span class="icon-text">查询</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img width="40" height="40" src="../../assets/sendmoney.svg" @click="()=>{$router.replace('/jiaoKuan')}"></v-img>
-              <span class="icon-text" style="color:red">交款</span>
+              <span class="icon-text">交款</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
               <v-img

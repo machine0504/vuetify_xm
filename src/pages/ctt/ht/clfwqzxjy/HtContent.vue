@@ -32,7 +32,7 @@
          </span>
         <span v-for="(srf,index) in ywInfo.srf"
               :key="'srf'+index">
-            <p>乙方(买方)：
+            <p class="mt-10">乙方(买方)：
                 <ht-auto-complete v-model="srf.srfqch"
                                   read-only />
             </p>
