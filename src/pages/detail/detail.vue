@@ -289,6 +289,9 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input :disabled="isEdit=='0'" label="债权数额" v-model="modulesData.jd_ql.dyq.cjjg"></bit-input>
+									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
