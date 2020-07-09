@@ -315,10 +315,10 @@ export default {
 	},
 	methods: {
 		directionGet(index){
-			if(index == "0"){//第一个
-				return "bottom"
-			}else{
+			if(index == this.processData.length - 1){//最后一个
 				return "top"
+			}else{
+				return "bottom"
 			}
 		},
 		btPositionGet(index){
@@ -647,7 +647,7 @@ export default {
 
 
 				if(this.processData[4].zt == 0){
-					this.processData[4].zt == 1;
+					this.processData[4].zt = 1;
 					let aaa = this.processData[4].cjsj;
 					aaa = aaa.substr(0, aaa.length - 1);
 					aaa = aaa + "" + "9"
