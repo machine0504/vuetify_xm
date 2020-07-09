@@ -418,7 +418,8 @@ html {
 body {
   height: 100%;
   width: 100%;
-  background-color: #404040;
+  /*background-color: #404040;*/
+    background-color: white;
   background-image: url(images/texture.png);
 }
 
