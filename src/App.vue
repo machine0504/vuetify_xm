@@ -80,6 +80,7 @@ export default {
   methods: {
     backFn() {
       document.activeElement.blur();
+			console.log(this.$router)
       if (this.$route.Path !== "/index") {
         if (window.history.length > 1) {
           this.$router.back();
