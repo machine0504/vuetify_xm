@@ -12,7 +12,7 @@
             方式取得坐落于
             <ht-auto-complete v-model="ywInfo.ysxx.zd"
                               xxxl
-							  label="省+市+区县+街道/路/小区+院门牌号"
+							  label="省+市+区县+街道/路+院门牌号"
                               :history.sync="history.t1p1_2" />
             地块的建设用地使用权。该地块
             <ht-radio-group v-model="ywInfo.ysxx.zhlx"

@@ -324,9 +324,9 @@
 				 	this.$message.error("目前待合并单位最多为5个,请确认!");
 				 	return false
 				 }else {
-				 	this.$store.commit('CTTYw/dw/cleardwList')
-				 	this.$store.commit('CTTYw/dw/setdwList',this.selectedItems)
-				 	this.$router.push('/ctt/ziyuan/dw/merge')
+				 	this.$store.commit('CTTYw/base/clearArray')
+				 	this.$store.commit('CTTYw/base/setArray',this.selectedItems)
+				 	this.$router.push('/ctt/ziyuan/dw/merge'+ "?ywxh=" + this.ywdl)
 				 }
 			}
 		}
