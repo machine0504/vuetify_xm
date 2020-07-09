@@ -305,16 +305,22 @@ export default {
 		},
 		//流程进度
 		goJiaoKuan(item) {
-			//人脸识别----
-			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			this.$bit.bitKyc({
-			grqch: grInfo.grqch,//姓名
-			zjhm: grInfo.zjhm//身份证号
-			}).then(res=>{
-				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
-			}).catch(err=>{
-				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
-			})
+            let Cordova = window.cordova;
+            if(Cordova){
+				//人脸识别----
+				let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+				this.$bit.bitKyc({
+				grqch: grInfo.grqch,//姓名
+				zjhm: grInfo.zjhm//身份证号
+				}).then(res=>{
+					this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
+				}).catch(err=>{
+					this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
+				})
+            }else{
+				this.$message.error("请在手机上进行交款!");
+            }
+
 			
 		},
 		//详情
