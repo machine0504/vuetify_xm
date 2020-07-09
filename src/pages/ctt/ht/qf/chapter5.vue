@@ -57,6 +57,7 @@
         <p>
             <ht-text-area-auto-complete v-model="htnr.t13p15_1"
                                         :history.sync="history.t13p15_1"
+                                        label="请按照双方约定填写"
                                         :disabled="htnr.t13p1_1 !== '3'" />
         </p>
         <!--   t13p16     -->
@@ -65,6 +66,7 @@
         <p>
             <ht-text-area-auto-complete v-model="htnr.t13p17_1"
                                         :history.sync="history.t13p17_1"
+                                        label="请按照双方约定填写"
                                         :disabled="htnr.t13p1_1 !== '4'" />
         </p>
         <p></p>
