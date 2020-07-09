@@ -35,22 +35,22 @@
 									<!-- 单位信息 -->
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<v-autocomplete label="父级单位名称" v-model="bussinfo.fjdwxh" :items="items" :loading="isLoading" :search-input.sync="search"
-										 no-data-text="未匹配到信息,请切换关键字" item-text="show_text" item-value="dwxh" :clearable="!is_success"  flat cache-items></v-autocomplete>
+										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success"  flat cache-items></v-autocomplete>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-select label="单位类别" :disabled="is_success" v-model="bussinfo.dwlb"  persistent-hint item-text="dickey"
+										<bit-select label="单位类别" :disabled="is_success" v-model="bussinfo.dwlb"   item-text="dickey"
 										 item-value="dickey" :rules="validateRules.NOEmpty" :items="$ctt_computed_dwlb(ywxh)" :clearable="!is_success" outlined dense></bit-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="单位全称" :disabled="is_success" v-model="bussinfo.dwqch"  persistent-hint :rules="validateRules.NOEmpty"
+										<bit-input label="单位全称" :disabled="is_success" v-model="bussinfo.dwqch"   :rules="validateRules.NOEmpty"
 										 maxlength="50" :counter="50" autofocus="" :clearable="!is_success" outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-select label="证件类别" :disabled="is_success" v-model="bussinfo.zjlb"  persistent-hint item-text="dickey"
-										 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" :clearable="!is_success" outlined dense></bit-select>
+										<bit-select label="证件类别" :disabled="is_success" v-model="bussinfo.zjlb"   item-text="dickey"
+										 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" :clearable="!is_success" outlined dense></bit-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm"  persistent-hint :rules="validateRules.NOEmpty"
+										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm"   :rules="validateRules.NOEmpty"
 										 :counter="50" :clearable="!is_success" outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -61,23 +61,36 @@
 										<bit-input label="发证机关" :disabled="is_success" v-model="bussinfo.fzjg" maxlength="50" :counter="50" :clearable="!is_success"
 										 outlined dense></bit-input>
 									</v-col>
+									
+									<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+										<bit-input v-model="bussinfo.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6" lg="4">
+										<bit-input v-model="bussinfo.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6" lg="4">
+										<date-picker label="资质生效日期" placeholder="未获取到值" v-model="bussinfo.zzsx1rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
+									</v-col>
+									<v-col class="py-0" cols="12" sm="6" lg="4">
+										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
+									</v-col> -->
 					
 									<!-- 联系信息 -->
 									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" :clearable="!is_success"  outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.yddhhm" :disabled="is_success" maxlength="11" :counter="11" label="移动电话" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.yddhhm" :disabled="is_success" maxlength="11" :counter="11" label="移动电话" :clearable="!is_success"  outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.qqh" :disabled="is_success" maxlength="20" :counter="20" label="QQ号" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.qqh" :disabled="is_success" maxlength="20" :counter="20" label="QQ号" :clearable="!is_success"  outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.wxh" :disabled="is_success" maxlength="50" :counter="50" label="微信号" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.yox" :disabled="is_success" maxlength="50" :counter="50" label="邮箱" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.yx" :disabled="is_success" maxlength="50" :counter="50" label="邮箱" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select v-model="lxObj.s" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lxObj)" label="省"
@@ -92,51 +105,15 @@
 											 :clearable="!is_success" outlined dense></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.jdb" :disabled="is_success" maxlength="50" :counter="50" label="街道办" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="街道办" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.xxdz" :disabled="is_success" maxlength="100" :counter="100" label="详细地址" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.lxxxdz" :disabled="is_success" maxlength="100" :counter="100" label="详细地址" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.yzbm" :disabled="is_success" maxlength="6" :counter="6" label="邮政编码" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="lxObj.yzbm" :disabled="is_success" maxlength="6" :counter="6" label="邮政编码" :clearable="!is_success"  outlined dense></bit-input>
 										</v-col>
 									</v-row>
-									<!--<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.yddhhm" :disabled="is_success" maxlength="11" :counter="11" label="移动电话" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.qqh" :disabled="is_success" maxlength="20" :counter="20" label="QQ号" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.wxh" :disabled="is_success" maxlength="50" :counter="50" label="微信号" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.yox" :disabled="is_success" maxlength="50" :counter="50" label="邮箱" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-select v-model="bussinfo.lx.s" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lx[i])" label="省"
-										 :clearable="!is_success" outlined dense></bit-select>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-select v-model="bussinfo.lx.sh" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lx[i])" label="市"
-										 :clearable="!is_success" outlined dense></bit-select>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-select v-model="bussinfo.lx.qx" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lx[i])" label="区县"
-										 :clearable="!is_success" outlined dense></bit-select>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.jdb" :disabled="is_success" maxlength="50" :counter="50" label="街道办" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.xxdz" :disabled="is_success" maxlength="100" :counter="100" label="详细地址" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.lx.yzbm" :disabled="is_success" maxlength="6" :counter="6" label="邮政编码" :clearable="!is_success" outlined dense></bit-input>
-									</v-col>-->
 								</v-row>
 								</v-expansion-panel-content>
 								</v-expansion-panel>
@@ -174,6 +151,7 @@
 		intRules,
 		floorRules
 	} from '@/common/validate-rules';
+	//import  DatePicker from '@/components/date/DatePicker.vue'
 	import baseUrl from '@/common/baseurl.js';
 	import {
 		zy_add,
@@ -183,7 +161,7 @@
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
-
+		//components: {DatePicker},
 		data: () => ({
 			ifExpan:true,
 			panel: 0,
@@ -200,6 +178,7 @@
 				nameRules,
 				mobileRules,
 				pasRules,
+				intRules,
 				validateCodeRules
 			},
 			//自动补全
@@ -214,14 +193,29 @@
 			paramObj: null,
 			yw_obj:{},
 			bussinfoItems: [{
-				lx:[{}]
+				lx:[{
+					s: "",
+					sh: "",
+					qx: "",
+				}]
 			}],
-					//lx:[{}]
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
+			//初始化单位数据
+			this.$http.post("/businesszy/dw/query", {"query":{"issfyx":"1"}})
+			.then(res => {
+				console.log('初始化',res)
+				if(res && res.rows && res.rows.length>0){
+					let itemList = res.rows
+					for (let i in itemList){
+						itemList[i].zdxh+=''
+					}
+					this.zdxhItems = itemList
+				}
+			})
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw()
@@ -265,7 +259,7 @@
 							this.items = [];
 							for (let i in res) {
 								//详情界面时，过滤掉结果集中包含自己的那一条
-								if (this.dw.dwxh != res[i].dwxh) {
+								if (this.bussinfo.dwxh != res[i].dwxh) {
 									//封装显示的下拉数据具体显示值
 									res[i].item_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
 									res[i].item_value = res[i].dwxh;
@@ -311,7 +305,13 @@
 							//obj.lx=lxlist[0]
 							if(!obj.lx || obj.lx.length<1){
 								obj.lx=[{}]
-							}
+							}/* else{
+								for (let j in obj.lx){
+									obj.lx[j].s=obj.lx[j].lxs
+									obj.lx[j].sh=obj.lx[j].lxshi
+									obj.lx[j].qx=obj.lx[j].lxqx
+								}
+							} */
 							this.bussinfoItems.push(obj)
 							if(this.bussinfoItems.length>1){
 								this.ifExpan = false
@@ -357,10 +357,15 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					console.log(this.lx);
-					//for (let i=0;i < this.bussinfoItems.length;i++){
-					//	this.bussinfoItems[i].lx=this.lx 
-					//}
+					console.log('市',this.bussinfoItems);
+				/* 
+					for(let i in this.bussinfoItems){
+						for (let j in this.bussinfoItems[i].lx){
+							this.bussinfoItems[i].lx[j].lxs=this.bussinfoItems[i].lx[j].s
+							this.bussinfoItems[i].lx[j].lxshi=this.bussinfoItems[i].lx[j].sh
+							this.bussinfoItems[i].lx[j].lxqx=this.bussinfoItems[i].lx[j].qx
+						}
+					} */
 					const postData = {
 					   ywxh: this.ywxh,
 					   ywbh: this.ywbh_yw,
@@ -370,7 +375,8 @@
 						if(resp){
 							this.ywbh_yw = resp.ywbh
 							if(resp.dw && resp.dw.length>0){
-								this.bussinfoItems=[]
+								this.$message.success("操作成功")
+								/*this.bussinfoItems=[]
 								let lsList = resp.dw
 								for (let i=0;i < lsList.length;i++){
 									let obj = lsList[i]
@@ -384,7 +390,7 @@
 									if(this.bussinfoItems.length>1){
 										this.ifExpan = false
 									}
-								}
+								}*/
 							}else{
 								// this.$message.error("操作成功,但是返回宗地数据为空")
 							}
