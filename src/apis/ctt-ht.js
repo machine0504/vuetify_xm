@@ -36,7 +36,9 @@ export const queryContractDataByYwbh = (data) => {
                 result.ysxx = {}
             }
             if (!result.zrf || result.zrf.length === 0) {
-                result.zrf = [{}]
+                result.zrf = [{
+                    rfdlr: [{}]
+                }]
             }else{
                 for (let i = 0; i < result.zrf.length; i++) {
                     if (!result.zrf[i].zrfdlr) {

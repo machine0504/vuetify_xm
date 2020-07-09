@@ -199,6 +199,7 @@
         <p>
             <ht-text-area-auto-complete v-model="htnr.t7p5_1"
                                         :history.sync="history.t7p5_1"
+                                        label="此处为补充内容，可留空"
                                         :disabled="htnr.t7p2_1 !== '2'" />
         </p>
         <!--   t7p6     -->
@@ -269,13 +270,16 @@
         <!--   t7p10     -->
         <p>该商品房的预售资金监管机构为
             <ht-auto-complete v-model="htnr.t7p10_1"
-                              :history.sync="history.t7p10_1" />
+                              :history.sync="history.t7p10_1"
+                              label="未使用资金监管此处留空" />
             ，预售资金监管账户名称为
             <ht-auto-complete v-model="htnr.t7p10_2"
-                              :history.sync="history.t7p10_2" />
+                              :history.sync="history.t7p10_2"
+                              label="未使用资金监管此处留空" />
             ，账号为
             <ht-auto-complete v-model="htnr.t7p10_3"
-                              :history.sync="history.t7p10_3" />
+                              :history.sync="history.t7p10_3"
+                              label="未使用资金监管此处留空" />
             。
         </p>
         <!--   t7p11     -->
@@ -346,6 +350,7 @@
         <p>2.
             <ht-text-area-auto-complete v-model="htnr.t8p7_1"
                                         :history.sync="history.t8p7_1"
+                                        label="请详细填写双方关于逾期付款预定，若没有预定此处留空"
                                         :disabled="htnr.t8p1_1 !== '2'" />
         </p>
 
