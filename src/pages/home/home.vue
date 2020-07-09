@@ -18,15 +18,16 @@
               :key="k"
               md="2"
             >
-              <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img>
+              <!-- <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img> -->
+              <v-img width="40" height="40" :src="item.src" @click="item.fn"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2">
-              <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
+              <v-img width="32" height="32" src="../../assets/worklist.svg" @click="mylist"></v-img>
               <span class="icon-text">查询</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img width="40" height="40" src="../../assets/sendmoney.svg" @click="()=>{$router.replace('/jiaoKuan')}"></v-img>
+              <v-img width="32" height="32" src="../../assets/sendmoney.svg" @click="()=>{$router.replace('/jiaoKuan')}"></v-img>
               <span class="icon-text">交款</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
@@ -95,6 +96,33 @@ export default {
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg"),
         require("../../assets/sell1.svg")
+      ],
+      kfqy:[
+        require('../../assets/icons/卖期房.jpg'),
+        require('../../assets/icons/卖抵期房.jpg'),
+        require('../../assets/icons/卖现房.jpg'),
+        require('../../assets/icons/卖抵现房.jpg'),
+      ],
+      xfz:[
+        require('../../assets/icons/买抵现房.jpg'),
+        require('../../assets/icons/买期房.jpg'),
+        require('../../assets/icons/买现房.jpg'),
+        require('../../assets/icons/买抵期房.jpg'),
+        require('../../assets/icons/存量房承租.jpg'),
+        require('../../assets/icons/转入抵存量房.jpg'),
+        require('../../assets/icons/转入抵存量房.jpg'),
+      ],
+      zjfg:[
+        require('../../assets/icons/存量房抵押.jpg'),
+        require('../../assets/icons/现房抵押.jpg'),
+        require('../../assets/icons/在建工程抵押.jpg'),
+      ],
+      yh:[
+        require('../../assets/icons/y在建工程抵押.jpg'),
+        require('../../assets/icons/y在建工程最高额抵押.jpg'),
+        require('../../assets/icons/y期房按揭.jpg'),
+        require('../../assets/icons/y现房抵押.jpg'),
+        require('../../assets/icons/y存量房抵押.jpg'),
       ],
       initeTypeArray: []
     };
@@ -224,28 +252,56 @@ export default {
                         :"filecard?data=" + JSON.stringify(res[i].children)}`
                     );
                   },
-                  show: true
+                  show: true,
+                  src:this.zjfg[i]
                 });
               }
               this.inite();
             });
-        } else {
+        } else if(e.dwinfo.dwlb==='开发企业') {
+          //开发企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
             })
+            //.get('/qx/menus/all?xtmc=一体化')
             .then(res => {
-              console.log(res);
               for (let i in res) {
                 this.typeArray.push({
                   name: res[i].hdmc.match(/(\S*)\//)[1],
+                  //name:res[i].hdmc,
                   fn: () => {
                     this.$router.push(
                       `${res[i].children.length === 1? "list?ywxh=" + res[i].children[0].ywdyxh
                         : "filecard?data=" + JSON.stringify(res[i].children)}`
                     );
                   },
-                  show: true
+                  show: true,
+                  src:this.kfqy[i]
+                });
+              }
+              this.inite();
+            });
+        }else if(e.dwinfo.dwlb==='银行'){
+          //银行
+                    await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc
+            })
+            //.get('/qx/menus/all?xtmc=一体化')
+            .then(res => {
+              for (let i in res) {
+                this.typeArray.push({
+                  name: res[i].hdmc,
+                  //name:res[i].hdmc,
+                  fn: () => {
+                    this.$router.push(
+                      `${res[i].children.length === 1? "list?ywxh=" + res[i].children[0].ywdyxh
+                        : "filecard?data=" + JSON.stringify(res[i].children)}`
+                    );
+                  },
+                  show: true,
+                  src:this.yh[i]
                 });
               }
               this.inite();
@@ -257,17 +313,45 @@ export default {
             xtmc: this.$xtmc
           })
           .then(res => {
+            console.log(res)
             for (let i in res) {
               //消费者
-              this.typeArray.push({
-                name: res[i].hdmc.match(/\/(\S*)/)[1],
+              // this.typeArray.push({
+              // name: res[i].hdmc.match(/\/(\S*)/)[1],
+              //   // name:res[i].hdmc,
+              //   fn: () => {
+              //     this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
+              //       :"filecard?data=" + JSON.stringify(res[i].children)}`
+              //     );
+              //   },
+              //   show: true,
+              //   src:this.xfz[i]
+              // });
+              if(res[i].hdmc==='转出抵存量房/转入抵存量房'){
+                this.typeArray.push({
+                name: res[i].hdmc.match(/(\S*)\//)[1],
+                // name:res[i].hdmc,
                 fn: () => {
                   this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
                     :"filecard?data=" + JSON.stringify(res[i].children)}`
                   );
                 },
-                show: true
+                show: true,
+                src:this.xfz[i]
+                })
+              }else{
+              this.typeArray.push({
+              name: res[i].hdmc.match(/\/(\S*)/)[1],
+                // name:res[i].hdmc,
+                fn: () => {
+                  this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
+                    :"filecard?data=" + JSON.stringify(res[i].children)}`
+                  );
+                },
+                show: true,
+                src:this.xfz[i]
               });
+              }
             }
             this.inite();
           });

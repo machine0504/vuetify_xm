@@ -99,10 +99,10 @@ export default {
             this.item = Number(i);
           }
         } else {
-          if (this.items[i].text === "消费者") {
-            this.item = Number(i);
-          } else if (this.items[i].text === "存量房主") {
-            this.item = Number(i);
+          if(res.userinfo.grxh===71162){
+            this.item=5
+          }else{
+            this.item=1
           }
         }
       }
