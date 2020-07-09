@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid class="pa-4">
+  <v-container fluid style="padding:0">
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>

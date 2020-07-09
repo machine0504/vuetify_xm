@@ -7,10 +7,12 @@
             1、出卖人以
             <ht-radio-group-input v-model="ywInfo.ysxx.zdqlxz"
                                   :history.sync="history.t1p1_1"
+								  label= "块地取得方式"
                                   :items="['出让','划拨']" />
             方式取得坐落于
             <ht-auto-complete v-model="ywInfo.ysxx.zd"
-                              xl
+                              xxxl
+							  label="省+市+区县+街道/路+院门牌号"
                               :history.sync="history.t1p1_2" />
             地块的建设用地使用权。该地块
             <ht-radio-group v-model="ywInfo.ysxx.zhlx"
@@ -19,12 +21,15 @@
             为
             <ht-auto-complete xxl
                               v-model="ywInfo.ysxx.zhao"
+							  label="省简称（20XX）市简称不动产权第XXXXXX号"
                               :history.sync="history.t1p1_4" />
             ，土地使用权面积为
             <ht-auto-complete v-model="ywInfo.ysxx.zdmj"
+							label="数字"
                               :history.sync="history.t1p1_5" />
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
             <ht-auto-complete v-model="ywInfo.ysxx.tdyt"
+			label="城镇住宅用地/其他商服用地"
                               :history.sync="history.t1p1_6" />
             ，土地使用权起始日期为
             <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq"
@@ -39,6 +44,7 @@
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
             <ht-auto-complete v-model="ywInfo.ysxx.xmmc"
+			label="项目核准名称"
                               :history.sync="history.t1p2_1" />
             ，建设工程规划许可证号为
             <ht-auto-complete v-model="ywInfo.ysxx.zh1"

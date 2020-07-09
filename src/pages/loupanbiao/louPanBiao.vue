@@ -55,14 +55,21 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
+                <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <!-- <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card> -->
-                      <v-card v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
-                      </v-card>
-                      <v-card v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
+                      <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
+
+
+                      </div>
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
+                        <span class="spanZi">{{items2.fh}}</span>
+                        <span v-if="items2.syq == true" class="spanZuoShang"></span>
+                        <span v-if="items2.xzq == true" class="spanZuoXia"></span>
+                        <span v-if="items2.dyq == true" class="spanYouShang"></span>
+                        <span v-if="items2.yyq == true" class="spanYouXia"></span>
                       </v-card>
                     </div>
                   </v-col>
@@ -353,6 +360,78 @@ export default {
 .neibu_col{
   position: relative;
   top: 0;
+  height:100%;
+  overflow-x: scroll;
+  white-space: nowrap;
+  padding: 0;
+}
+
+
+.classCard{
+  /* background-color: #007ae1!important;
+  color: #000; */
+  width: 100px;
+  height: 25px;
+  color: #000000;
+}
+.classCardWu{
+  width: 100px;
+  height: 25px;
+  border: dashed 1px #66CDAA;
+}
+.spanZi{
+  position: absolute;
+  top:0;
+  bottom: 0%;
+  left: 0;
+  right: 0%;
+  z-index: 4;
+  font-weight: bold;
+}
+.spanZuoShang{
+  position: absolute;
+  top:0;
+  bottom: 50%;
+  left: 0;
+  right: 50%;
+  background-color: #66CDAA!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanZuoXia{
+  position: absolute;
+  top:50%;
+  bottom: 0;
+  left: 0;
+  right: 50%;
+  background-color: #e17f50!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanYouShang{
+  position: absolute;
+  top:0;
+  bottom: 50%;
+  left: 50%;
+  right: 0;
+  background-color: #FFD700!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanYouXia{
+  position: absolute;
+  top:50%;
+  bottom: 0%;
+  left: 50%;
+  right: 0;
+  background-color: #4169E1!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+#bbb{
+  padding: 0;
+  margin-top: 16.5px;
+  margin-left: 10px;
 }
 </style>
  

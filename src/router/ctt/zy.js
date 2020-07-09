@@ -271,6 +271,42 @@ export default [
 		meta:{ title: '层变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/c1/cfsq',
+		name: 'ctt-ziyuan-c1-cfsq',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层拆分申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/cfsh',
+		name: 'ctt-ziyuan-c1-cfsh',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层拆分审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/split',
+		name: 'ctt-ziyuan-c1-xx',
+		component: () => import('@/pages/ctt/ziyuan/c1/split'),
+		meta:{ title: '层拆分详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/hbsq',
+		name: 'ctt-ziyuan-c1-hbsq',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层合并申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/hbsh',
+		name: 'ctt-ziyuan-c1-hbsh',
+		component: () => import('@/pages/ctt/ziyuan/c1/list'),
+		meta:{ title: '层合并审核',cttBar: true}
+	},
+	{
+	    path: 'ziyuan/c1/merge',
+	    name: 'ctt-ziyuan-c1-merge',
+	    component: () => import('@/pages/ctt/ziyuan/c1/merge'),
+	    meta:{ title: '层合并详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/c1/detail',
 		name: 'ctt-ziyuan-c1-detail',
 		component: () => import('@/pages/ctt/ziyuan/c1/detail'),
@@ -349,6 +385,54 @@ export default [
 		name: 'ctt-ziyuan-dw-zxsh',
 		component: () => import('@/pages/ctt/ziyuan/dw/list'),
 		meta:{ title: '单位注销审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/bgsq',
+		name: 'ctt-ziyuan-dw-bgsq',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位变更申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/bgsh',
+		name: 'ctt-ziyuan-dw-bgsh',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位变更审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/hbsq',
+		name: 'ctt-ziyuan-dw-hbsh',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位合并申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/hbsh',
+		name: 'ctt-ziyuan-dw-hbsh',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位合并审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/merge',
+		name: 'ctt-ziyuan-dw-merge',
+		component: () => import('@/pages/ctt/ziyuan/dw/merge'),
+		meta:{ title: '单位合并详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/cfsq',
+		name: 'ctt-ziyuan-dw-cfsq',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位拆分申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/cfsh',
+		name: 'ctt-ziyuan-dw-cfsh',
+		component: () => import('@/pages/ctt/ziyuan/dw/list'),
+		meta:{ title: '单位拆分审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/dw/split',
+		name: 'ctt-ziyuan-dw-xx',
+		component: () => import('@/pages/ctt/ziyuan/dw/split'),
+		meta:{ title: '单位拆分详情',cttBar: true}
 	},
 	{
 		path: 'ziyuan/dw/detail',

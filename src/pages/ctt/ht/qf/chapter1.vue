@@ -48,7 +48,7 @@
             </p>
          </span>
         <span v-for="(srf,index) in ywInfo.srf" :key="'srf'+index">
-            <p class="mt-10">买方（下称“乙方”）：
+            <p class="mt-10">买受人：
                 <ht-auto-complete v-model="srf.srfqch" read-only />
             </p>
             <p>国籍/户籍所在地：
