@@ -291,7 +291,7 @@
 										<bit-date label="结束日期" v-model="jd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="债权数额" v-model="jd_ql.dyq.cjje" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									<bit-input label="债权数额" v-model="jd_ql.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 								</v-col>
 								</v-row>
 							</v-card-text>
@@ -579,7 +579,7 @@ export default {
 			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
 		},
 		goContractFn1(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}&cjje=${this.jd_ql.dyq.cjje}&qlqsrq=${this.jd_ql.dyq.qlqsrq}&qljsrq=${this.jd_ql.dyq.qljsrq}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}&cjjg=${this.jd_ql.dyq.cjjg}&qlqsrq=${this.jd_ql.dyq.qlqsrq}&qljsrq=${this.jd_ql.dyq.qljsrq}`)});
 		},
 		//快捷输入意见
 		setYJFn(yj,type){
