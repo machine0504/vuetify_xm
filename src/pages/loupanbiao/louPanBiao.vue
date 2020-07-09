@@ -66,10 +66,10 @@
                       </div>
                       <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
                         <span class="spanZi">{{items2.fh}}</span>
-                        <span v-if="items2.syq == true" class="spanZuoShang"></span>
-                        <span v-if="items2.xzq == true" class="spanZuoXia"></span>
-                        <span v-if="items2.dyq == true" class="spanYouShang"></span>
-                        <span v-if="items2.yyq == true" class="spanYouXia"></span>
+                        <span v-if="items2.syq != true" class="spanZuoShang"></span>
+                        <span v-if="items2.xzq != true" class="spanZuoXia"></span>
+                        <span v-if="items2.dyq != true" class="spanYouShang"></span>
+                        <span v-if="items2.yyq != true" class="spanYouXia"></span>
                       </v-card>
                     </div>
                   </v-col>

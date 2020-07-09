@@ -402,9 +402,6 @@ export default {
 					if(res.ywlc[i].hdmc == "申请"){
 						this.processData[0] = res.ywlc[i];
 					}
-					if(res.ywlc[i].hdmc == "抵押信息录入"){
-						this.processData[0] = res.ywlc[i];
-					}
 
 					if(res.ywlc[i].hdmc == "交款"){
 						this.processData[2] = res.ywlc[i];
@@ -414,8 +411,24 @@ export default {
 					}
 					if(res.ywlc[i].hdmc == "交易受理"){//交易受理
 						this.processData[1] = res.ywlc[i];
-						console.log("交易受理000");
 					}
+					if(res.ywlc[i].hdmc == "登记受理"){//登记受理
+						this.processData[1] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "税务受理"){//税务受理
+						this.processData[1] = res.ywlc[i];
+					}
+
+					if(res.ywlc[i].hdmc == "登记审批"){//登记审批
+						this.processData[3] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "税务审批"){//税务审批
+						this.processData[3] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "交易审批"){//交易审批
+						this.processData[3] = res.ywlc[i];
+					}
+
 					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
 						let aaa = res.ywlc[i].hdmc.split(',');
 						for(let i = 0; aaa.length > i; i++){
@@ -427,14 +440,6 @@ export default {
 							}
 						}
 					}
-
-					//修改申请状态的状态------------
-					if(res.ywlc[i].hdmc == "申请"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[0].zt = 0;
-						}
-					}
-					//修改申请状态的状态------------
 					
 
 					//修改受理的状态------------
@@ -473,6 +478,25 @@ export default {
 					}
 					//修改审批的状态------------
 
+				}
+				for(let i = 0; res.ywlc.length > i; i++){
+					//修改申请状态的状态------------
+					if(res.ywlc[i].hdmc == "申请"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[0].zt = 0;
+						}
+					}
+					if(res.ywlc[i].hdmc == "抵押信息录入"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[0].zt = 0;
+							break;
+						}
+						if(res.ywlc[i].zt == 1){
+							this.processData[0].zt = 1;
+							break;
+						}
+					}
+					//修改申请状态的状态------------
 				}
 				//修改申请的开始时间------------
 				this.processData[0].hdmc = "申请"
