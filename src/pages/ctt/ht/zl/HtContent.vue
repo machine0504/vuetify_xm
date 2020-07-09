@@ -200,7 +200,7 @@
         <p>乙方应于本合同生效之日向甲方支付定金
             <ht-select :items="['人民币']"
                        :history.sync="history.t5d1"
-                       v-model="t5d1" />
+                       v-model="htnr.t5d1" />
             （币种）
             <ht-auto-complete v-model="htnr.t5d2"
                               :history.sync="history.t5d2"
