@@ -163,11 +163,30 @@ export default {
         require('../../assets/icons/在建工程抵押.jpg'),
       ],
       yh:[
-        require('../../assets/icons/y在建工程抵押.jpg'),
-        require('../../assets/icons/y在建工程最高额抵押.jpg'),
-        require('../../assets/icons/y期房按揭.jpg'),
-        require('../../assets/icons/y现房抵押.jpg'),
-        require('../../assets/icons/y存量房抵押.jpg'),
+        require('../../assets/yh/在建工程抵押.jpg'),
+        require('../../assets/yh/在建工程抵押注销.jpg'),
+        require('../../assets/yh/在建工程抵押.jpg'),
+        require('../../assets/yh/在建工程抵押注销.jpg'),
+        require('../../assets/yh/期房按揭.jpg'),
+        require('../../assets/yh/期房按揭注销.jpg'),
+        require('../../assets/yh/更名.jpg'),
+        require('../../assets/yh/注销更名.jpg'),
+        require('../../assets/yh/更内容.png'),
+        require('../../assets/yh/注销更内容.jpg'),
+        require('../../assets/yh/现房抵押.jpg'),
+        require('../../assets/yh/现房抵押注销.jpg'),
+        require('../../assets/yh/更名.jpg'),
+        require('../../assets/yh/注销更名.jpg'),
+        require('../../assets/yh/更内容.png'),
+        require('../../assets/yh/注销更内容.jpg'),
+        require('../../assets/yh/存量房抵押.jpg'),
+        require('../../assets/yh/存量房抵押注销.jpg'),
+        require('../../assets/yh/存量房抵押.jpg'),
+        require('../../assets/yh/存量房抵押注销.jpg'),
+        require('../../assets/yh/更名.jpg'),
+        require('../../assets/yh/注销更名.jpg'),
+        require('../../assets/yh/更内容.png'),
+        require('../../assets/yh/注销更内容.jpg'),
       ],
       initeTypeArray: []
     };
@@ -363,18 +382,7 @@ export default {
             console.log(res)
             for (let i in res) {
               //消费者
-              // this.typeArray.push({
-              // name: res[i].hdmc.match(/\/(\S*)/)[1],
-              //   // name:res[i].hdmc,
-              //   fn: () => {
-              //     this.$router.push(`${res[i].children.length === 1?"list?ywxh=" + res[i].children[0].ywdyxh
-              //       :"filecard?data=" + JSON.stringify(res[i].children)}`
-              //     );
-              //   },
-              //   show: true,
-              //   src:this.xfz[i]
-              // });
-              if(res[i].hdmc==='转出抵存量房/转入抵存量房'){
+              if(res[i].hdmc==='转出抵存量房/转入抵存量房'&&e.userinfo.grxh===71162){
                 this.typeArray.push({
                 name:res[i].hdmc.match(/(\S*)\//)[1],
                 fn: () => {
