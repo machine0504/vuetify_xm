@@ -390,7 +390,9 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		this.$refs.form.resetValidation();
+		if(this.$refs.form){
+			this.$refs.form.resetValidation();
+		}
 		next();
 	},
 	methods: {
@@ -427,8 +429,22 @@ export default {
 					this.showData = this.$bit.moduleShow(this.ywdy.hddy);
 					console.log('模块展示:', this.showData);
 					console.log('数据:', this.modulesData);
-					//添加当前登录人为将登
-					this.setGrToJdFn();
+					//共有情况 设置
+					this.setGyqkOptsFn();
+					//当前登录人是否为将登
+					let isJD = false;
+					if(this.modulesData.jd_gr.length>0){
+						this.modulesData.jd_gr.forEach(val=>{
+							if(val.zjhm == this.grInfo.zjhm){
+								isJD = true;
+							}
+						})
+					}
+					if(!isJD){
+						console.log(123)
+						await this.$loading.hide();
+						await this.$bit.router.replace('/index');
+					}
 					//获取资料
 					await this.$api
 						.getZjList({ ywbh: this.ywbh })
@@ -447,25 +463,8 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//设置当前登录人为将登
-		setGrToJdFn() {
-			let isExist = false;
-			let yyQlfe = 0;
-			this.modulesData.jd_gr.forEach(val => {
-				yyQlfe = yyQlfe + (val.qlfe ? +val.qlfe : 0);
-				if (val.zjhm && val.zjhm == this.grInfo.zjhm) {
-					isExist = true;
-				}
-			});
-			if (!isExist) {
-				this.modulesData.jd_gr.push({
-					grqch: this.grInfo.grqch,
-					zjlb: '身份证',
-					zjhm: this.grInfo.zjhm,
-					lxdh: this.grInfo.lxdh,
-					qlfe: 100 - yyQlfe
-				});
-			}
+		//共有情况 设置
+		setGyqkOptsFn() {
 			//共有情况 gyqkOpts
 			if(this.modulesData.jd_gr.length==0){
 				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];

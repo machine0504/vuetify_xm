@@ -50,7 +50,34 @@
 					</div>
 				</div>
 			</template>
-
+			
+			<!-- 水、电、气、有线电视过户 -->
+			<template v-if="showData && showData.yd_f && ywdy.hddy.llywmc.indexOf('存量房')!=-1">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="水、电、气、有线电视过户"></bit-title></div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="自来水用户号" v-model="ldgh.shh" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="供电用户号" v-model="ldgh.shh" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="燃气用户号" v-model="ldgh.shh" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="有线电视用户号" v-model="ldgh.shh" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
+			
 			<!-- 已登人 -->
 			<template v-if="showData && showData.yd_gr">
 				<div class="modules-div">
@@ -373,6 +400,12 @@ export default {
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
+			ldgh:{
+				shh:'',
+				dhh:'',
+				qhh:'',
+				yxdshh:''
+			}
 		};
 	},
 	async activated() {
@@ -456,6 +489,7 @@ export default {
 					console.log('模块展示:',this.showData)
 					this.isLoad = false;
 					this.isErr = false;
+					this.$forceUpdate();
 					console.log('数据:', this.modulesData);
 					await this.$loading.hide();
 				}).catch(async err => {

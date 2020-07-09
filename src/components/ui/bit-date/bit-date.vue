@@ -104,7 +104,11 @@ export default {
 	watch: {
 		value(nVal, oVal) {
 			this.inputVal = nVal;
-		}
+		},
+		inputVal(nVal, oVal) {
+			this.inputVal = nVal;
+			this.$emit('input', this.inputVal);
+		},
 	},
 	async created() {
 		//默认返回今天
