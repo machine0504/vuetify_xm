@@ -66,10 +66,10 @@
                       </div>
                       <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
                         <span class="spanZi">{{items2.fh}}</span>
-                        <span v-if="items2.syq == true" class="spanZuoShang"></span>
-                        <span v-if="items2.xzq == true" class="spanZuoXia"></span>
-                        <span v-if="items2.dyq == true" class="spanYouShang"></span>
-                        <span v-if="items2.yyq == true" class="spanYouXia"></span>
+                        <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
+                        <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
+                        <span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
+                        <span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
                       </v-card>
                     </div>
                   </v-col>
@@ -150,6 +150,11 @@ export default {
     };
   },
   created() {
+    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    console.log("dwInfo=====");
+    console.log(dwInfo);
+    let data = this.$route.query;
+    data.dwxh = dwInfo.dwxh;
     console.log("query=====");
     console.log(this.$route.query);
     this.lhName = decodeURIComponent(this.$route.query.lh);
@@ -157,7 +162,7 @@ export default {
     this.ywxh = this.$route.query.ywxh;
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    this.$http.post("/businesslpb/getlpb", this.$route.query).then(res => {
+    this.$http.post("/businesslpb/getlpb", data).then(res => {
       console.log("getlpb=====");
       console.log(res);
       this.listData = res.dy;
