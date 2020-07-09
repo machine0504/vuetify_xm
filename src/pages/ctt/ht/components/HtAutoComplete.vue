@@ -15,6 +15,8 @@
                     :type="isChrome && number ? 'number' : 'text'"
                     :search-input.sync="search"
                     :class="backgroundColor"
+                    :suffix="suffix"
+                    open-on-clear
                     @blur="inputComplete"
                     style="display: inline-block">
     </v-autocomplete>
@@ -30,6 +32,7 @@
             history: {
                 default: () => [],
             },
+            suffix:String,
             value: [String, Number],
             disabled: Boolean,
             readOnly: Boolean,
