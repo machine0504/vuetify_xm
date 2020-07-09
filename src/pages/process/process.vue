@@ -431,9 +431,7 @@ export default {
 
 
 				}
-				console.log("processData000");
-				console.log(this.processData);
-				return;
+
 				for(let i = 0; res.ywlc.length > i; i++){
 					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
 						let aaa = res.ywlc[i].hdmc.split(',');
@@ -444,7 +442,12 @@ export default {
 						}
 					}
 				}
-
+				//修改申请的开始时间------------
+				this.processData[1].hdmc = "受理"
+				//修改申请的开始时间------------
+				console.log("processData000");
+				console.log(this.processData);
+				return;
 				
 				for(let i = 0; res.ywlc.length > i; i++){
 					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
