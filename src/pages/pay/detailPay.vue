@@ -34,7 +34,7 @@
 			</v-card>
 
 			<v-col cols="12" style="margin-top:25px;" align="center" justify="center">
-				<v-btn @click="Confirm" width="100%" style="color:#fff" light color="#385F73">
+				<v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
 					<v-icon dark left>mdi-keyboard-return</v-icon>
 					返回
 				</v-btn>
