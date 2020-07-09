@@ -12,18 +12,32 @@
       </v-row>
 
       <v-card>
-        <v-col style="font-size:34px;font-weight: bolder;" class="pa-3" cols="12" align="start" justify="start">
+        <v-row cols="12" style="margin:10px;" align="center" justify="center">
+            <v-col style="color:#c0c0c0;" cols="4">实付金额</v-col>
+            <v-col cols="8" align="end">
+                <v-text-field v-model="realMoney">
+                    <v-icon slot="append">￥</v-icon>
+                </v-text-field>
+            </v-col>
+        </v-row>
+
+        <v-row cols="12" style="margin:10px;" align="center" justify="center">
+            <v-col style="color:#c0c0c0;" cols="4">收款银行</v-col>
+            <v-col cols="8" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
+        </v-row>
+
+        <v-row cols="12" style="margin:10px;">
+            <v-col style="color:#c0c0c0;" cols="4">应付金额</v-col>
+            <v-col cols="8" align="end">￥{{money}}</v-col>
+        </v-row>
+        <!-- <v-col style="font-size:34px;font-weight: bolder;" class="pa-3" cols="12" align="start" justify="start">
             ￥{{money}}
-        </v-col>
+        </v-col> -->
         <v-row cols="12" style="margin:10px;">
             <v-col style="color:#c0c0c0;" cols="4">订单信息</v-col>
             <v-col cols="8" align="end">一体化平台-消费</v-col>
         </v-row>
-        <v-row cols="12" style="margin:10px;">
-            <v-col style="color:#c0c0c0;" cols="4">付款方式</v-col>
-            <v-col cols="8" align="end">建设银行信用卡(8950) 〉</v-col>
-        </v-row>
-        <v-col style="margin-top:100px;" class="pa-10" cols="12" align="center" justify="center">
+        <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
             <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
                 立即支付
             </v-btn>
@@ -41,6 +55,9 @@ export default {
   },
   data() {
     return {
+        selectModel:'建设银行',
+        items: ['建设银行', '中国银行', '招商银行', '工商银行'],
+        realMoney:null,
         money:0,
         ywxh:"",
         ywbh:""

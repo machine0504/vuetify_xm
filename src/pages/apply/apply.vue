@@ -11,6 +11,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="成交价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -172,7 +173,7 @@
 			</template>
 
 			<!-- 将登人 -->
-			<template v-if="showData && showData.jd_gr">
+			<template v-if="showData && !showData.jd_gr">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人">
 						<template slot="btn">
@@ -206,7 +207,7 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
@@ -361,7 +362,7 @@ export default {
 					yyq:{}
 				},
 				jd_f:{},
-				jd_gr:[{grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'}],
+				jd_gr:[],
 				jd_ql:{
 					dyq:{},
 					syq:{},
@@ -395,7 +396,7 @@ export default {
 					yyq:{}
 				},
 				jd_f:{},
-				jd_gr:[{grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'}],
+				jd_gr:[],
 				jd_ql:{
 					dyq:{},
 					syq:{},
@@ -457,8 +458,7 @@ export default {
 					this.isErr = false;
 					console.log('数据:', this.modulesData);
 					await this.$loading.hide();
-				})
-				.catch(async err => {
+				}).catch(async err => {
 					this.isLoad = false;
 					this.isErr = true;
 					await this.$loading.hide();
@@ -567,38 +567,6 @@ export default {
 				})
 				.catch(async err => {});
 		},
-		//确认同意
-		async confirmFn(callback) {
-			if (callback == void 0) {
-				callback = () => {};
-			}
-			await this.$loading.show();
-			callback();
-			// await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true }).then(async res => {
-			// 	callback()
-			// }).catch(async err=>{});
-		},
-		//提交给共有人同意
-		async sureFn() {
-			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
-				await this.$loading.show();
-				//保存
-				await this.saveFn(async () => {
-					await this.$loading.hide();
-					await this.$message.success('提交成功!');
-					await this.$bit.router.back();
-					//确认同意
-					await this.confirmFn(async () => {
-						await this.$loading.hide();
-						await this.$message.success('提交成功!');
-						await this.$bit.router.back();
-					});
-				});
-			} else {
-				await this.$bit.scrollToErr();
-			}
-		},
 		//分享二维码给购房人
 		async shareFn() {
 			await document.activeElement.blur();
@@ -606,23 +574,22 @@ export default {
 				await this.$loading.show();
 				//保存
 				await this.saveFn(async () => {
-					//确认同意
-					await this.confirmFn(async () => {
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: '请向购房人展示或分享此二维码'
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
-							shareType: sessionId
-						});
+					let shareConfig = {
+						config1: '坐落:',
+						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+						config11: '业务编号:',
+						config22: this.ywbh,
+						config3: '请向购房人展示或分享此二维码'
+					};
+					let sessionId = 'shareConfig_' + this.$bit.uuid();
+					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+					await this.$loading.hide();
+					this.$bit.router.replace('/share', {
+						share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+						shareType: sessionId
 					});
+				}).catch(async err=>{
+					await this.$loading.hide();
 				});
 			} else {
 				await this.$bit.scrollToErr();

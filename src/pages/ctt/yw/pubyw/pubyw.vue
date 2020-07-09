@@ -8,11 +8,8 @@
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
-						<v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
-							回退
-						</v-btn>
-						<v-btn v-if="item.zt == 0 && activeBtn == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
-							提交
+						<v-btn class="ml-1" color="blue lighten-2" small rounded @click.stop="shenpi(item)">
+							{{item.bzmc}}
 						</v-btn>
 						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 							详细
@@ -22,16 +19,34 @@
 						{{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
 					</template>
 				</v-data-table>
+				<!-- 录入意见 -->
+				<v-dialog v-model="dialog" max-width="90%">
+					<v-card>
+						<v-card-title class="headline">{{click_item.bzmc}}</v-card-title>
+						<v-card-text>
+							<v-textarea v-model="yjnr" placeholder="请输入意见内容" maxlength="50" :counter="50" rows="3" clearable outlined></v-textarea>
+						</v-card-text>
+						<v-card-actions>
+							<v-spacer></v-spacer>
+							<v-btn v-if="click_item.zt == 0 && click_item.hdwzh && click_item.hdwzh != '首活动'" color="red lighten-4" rounded @click="huitui(click_item)">
+								回退
+							</v-btn>
+							<v-btn v-if="click_item.zt == 0 && activeBtn == 0" color="blue lighten-4" rounded @click="tijiao(click_item)">
+								提交
+							</v-btn>
+						</v-card-actions>
+					</v-card>
+				</v-dialog>
 			</v-col>
 		</v-row>
 		<v-bottom-navigation :value="0" fixed color="blue lighten-1">
 			<v-btn @click="resetFresh_0()">
-				<span>进行中</span>
+				<span>待处理</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
 			</v-btn>
 
 			<v-btn @click="resetFresh_1()">
-				<span>已完成</span>
+				<span>已处理</span>
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
@@ -49,7 +64,7 @@
 		data: () => ({
 			//底部导航
 			activeBtn: 0,
-
+			dialog: false,
 			//data-table控制区
 			expanded: [],
 			//数据总条数
@@ -63,12 +78,13 @@
 
 			showSelect: false,
 			selectedItems: [],
-			headers:null
-
+			headers: null,
+			click_item: {},//选中某行进行处理
+			yjnr:"",//意见内容
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
-			this.headers = yw_headers[1];
+			this.headers = yw_headers[1].concat(yw_headers[2]);
 			this.queryByPage();
 		},
 		computed: {
@@ -83,7 +99,7 @@
 				}
 				return this.tableItems;
 			},
-			
+
 		},
 		methods: {
 			//改变每页多少条
@@ -127,21 +143,29 @@
 			},
 			//提交
 			tijiao(item) {
-				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+				this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
 					this.$message.success(this.$CT.OPER_SUCCESS);
+					this.dialog = false;
 					this.resetFresh_0();
 				});
 			},
 			//回退
 			huitui(item) {
-				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
+				this.$ctt_workflow_back(item.ywxh, item.ywbh, this.yjnr).then(resp => {
 					this.$message.success(this.$CT.OPER_SUCCESS);
+					this.dialog = false;
 					this.resetFresh_0();
 				});
 			},
 			// 详情
 			detail(item) {
 				yw_goDetail(this, this.ywxh, item);
+			},
+			
+			//打开审批对话框，数据预处理
+			shenpi(item) {
+				this.click_item = item;
+				this.dialog = true;
 			}
 		}
 	}

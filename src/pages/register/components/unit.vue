@@ -174,20 +174,26 @@ export default {
           })
           .then(res => {
             console.log(res);
-            // this.$router.push({
-            //   path: "/registerFace",
-            //   query: {
-            //     grqch: this.grqch,
-            //     zjlb: "身份证",
-            //     zjhm: this.Idcard,
-            //     lxdh: this.lxdh,
-            //     dlzh: this.lxdh,
-            //     dlmm: this.dlmm
-            //   }
-            // });
+
 
             //人脸识别-----------
-            this.faceConfirm();
+            let Cordova = window.cordova;
+            if(Cordova){
+              this.faceConfirm();//人脸识别
+            }else{
+              this.$router.push({//face++
+                path: "/registerFace",
+                query: {
+                  grqch: this.grqch,
+                  zjlb: "身份证",
+                  zjhm: this.Idcard,
+                  lxdh: this.lxdh,
+                  dlzh: this.lxdh,
+                  dlmm: this.dlmm
+                }
+              });
+            }
+            
           });
       }
     },
@@ -200,8 +206,8 @@ export default {
           // alert(res)
           res = JSON.parse(res);//字符串转对象
           if(res.msg == "活体核验成功"){
-            this.smrz_uuid == res.data.smrz_uuid;
-            this.smrz_auth == res.data.smrz_auth;
+            this.smrz_uuid = res.data.smrz_uuid;
+            this.smrz_auth = res.data.smrz_auth;
             this.faceConfirmOk();
           }else{
             this.$message.error(res.msg);
@@ -228,7 +234,6 @@ export default {
         })
         .then(res => {
           this.$message.success("注册成功!");
-          console.log(1,this.dlzh)
           if (baseconf.sysid == "yth") {
             this.$router.push({
               name:'index',
