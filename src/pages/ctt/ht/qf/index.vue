@@ -159,6 +159,15 @@
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr;
+					//未保存过当前业务的合同数据，【计价方式，单价币种，单价，总价币种，总价】，取返回的数据
+					if(!this.htnr || !this.htnr.hasSaved){
+						console.log("未保存过当前业务的合同数据");
+						this.htnr.t6p1_1 = this.ywInfo.t6p1_1;
+						this.htnr.t6p3_1 = this.ywInfo.t6p3_1;
+						this.htnr.t6p3_2 = this.ywInfo.t6p3_2;
+						this.htnr.t6p3_3 = this.ywInfo.t6p2_3;
+						this.htnr.t6p3_4 = this.ywInfo.t6p3_4;
+					}
                 })
             } else {
                 this.$message.error('未获取到 ywbh的值')
