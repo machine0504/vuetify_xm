@@ -1,5 +1,5 @@
 <template>
-    <div style="display: inline-block;width: 170px"
+    <div style="display: inline-block;"
          :class="backgroundColor">
         <v-menu
                 v-model="menu"
@@ -10,7 +10,7 @@
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field
                         v-model="val"
-                        :label="label"
+                        :placeholder="disabled || readOnly? '' : label"
                         readonly
                         v-bind="attrs"
                         prepend-icon="mdi-calendar"
@@ -18,6 +18,7 @@
                         single-line
                         hide-details
                         clearable
+                        :style="{width: width }"
                         :disabled="disabled || readOnly"
                         dense
                 ></v-text-field>
@@ -48,7 +49,11 @@
             clearOnDisabled: {
                 type: Boolean,
                 default: true,
-            }
+            },
+            lg: Boolean,
+            xl: Boolean,
+            xxl: Boolean,
+            size: [Number,String],
         },
         model: {
             prop: 'value',
@@ -57,6 +62,10 @@
         data() {
             return {
                 menu: false,
+                lgNum: 220,
+                xlNum: 280,
+                xxlNum: 340,
+                default: 170,
             }
         },
         computed: {
@@ -91,7 +100,23 @@
                 } else {
                     return HtComponentColor.defaultColor
                 }
-            }
+            },
+            width() {
+                if(this.size){
+                    return this.size + 'px'
+                }
+                if (this.lg) {
+                    return this.lgNum + 'px'
+                }
+                if (this.xl) {
+                    return this.xlNum + 'px'
+                }
+                if (this.xxl) {
+                    return this.xxlNum + 'px'
+                }
+                return this.default + 'px'
+
+            },
         },
         watch: {
             disabled(val) {

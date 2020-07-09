@@ -139,20 +139,25 @@
                 <ht-auto-complete v-model="h.ftjzmj"
                                   sm
                                   read-only />
-                平方米）；该房屋的土地使用权以
-                <ht-radio-group v-model="htnr.t1d8"
-                                :history.sync="history.t1d8"
-                                :items="['出让','划拨']" />
-                方式取得；该房屋平面图见本合同附件一，该房屋附着设施见附件二；房屋权属证件名称为
-                <ht-auto-complete xxl
-                                  :history.sync="history.t1d9"
-                                  v-model="htnr.t1d9" />
-                ，证号为
-                <ht-auto-complete xxl
-                                  :history.sync="history.t1d10"
-                                  accent />。
+                平方米）；
             </p>
         </span>
+        <p>该房屋的土地使用权以
+            <ht-radio-group v-model="htnr.t1d8"
+                            :history.sync="history.t1d8"
+                            :items="['出让','划拨']" />
+            方式取得；该房屋平面图见本合同附件一，该房屋附着设施见附件二；房屋权属证件名称为
+            <ht-auto-complete xxl
+                              :history.sync="history.t1d9"
+                              v-model="htnr.t1d9" />
+            ，证号为
+            <ht-auto-complete xxl
+                              v-model="htnr.t1d10"
+                              :history.sync="history.t1d10"
+                              accent />
+            。
+        </p>
+
 
         <h3>第二条 房屋用途</h3>
         <p>该房屋用途为
@@ -170,7 +175,7 @@
                             accent />
             至
             <ht-date-picker v-model="htnr.jsrq"
-                           accent/>
+                            accent />
             止。
         </p>
 

@@ -5,6 +5,7 @@
         <p>出卖人与买受人按照下列第
             <ht-select v-model="htnr.t6p1_1"
                        :items="['1','2','3','4']"
+                       :history.sync="history.t6p1_1"
                        ssm
                        accent />
             种方式计算该商品房价款：

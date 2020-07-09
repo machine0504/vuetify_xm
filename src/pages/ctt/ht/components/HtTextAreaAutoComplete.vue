@@ -8,7 +8,7 @@
         <template v-slot:activator="{ on, attrs }">
             <v-textarea
                     v-model="search"
-                    :label="label"
+                    :placeholder="disabled || readOnly? '': label"
                     :disabled="disabled"
                     :readonly="readOnly"
                     rows="1"
