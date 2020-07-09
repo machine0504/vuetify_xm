@@ -649,8 +649,11 @@ export default {
 				if(this.processData[4].zt == 0){
 					this.processData[4].zt == 1;
 					let aaa = this.processData[4].cjsj;
+					aaa = aaa.substr(0, aaa.length - 1);
+					aaa = aaa + "" + "9"
 					this.processData[4].wcsj = aaa;
 				}
+				
 				console.log("processData");
 				console.log(this.processData);
 				this.ywbh = res.jbxx.ywbh;
