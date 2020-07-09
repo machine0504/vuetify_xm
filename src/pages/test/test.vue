@@ -1,26 +1,28 @@
 <template style="">
   <v-container style="padding:0px;">
     <v-container style="text-align: center;padding:0px;">
-      
         <v-container>
           <v-card>
             <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-              {{ZXH}}幢
+              <!-- {{ZXH}}幢 -->{{lhName}}
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
-                <v-col cols="2" style="padding: 0;margin:0;">
-                  <!-- <small>1/3</small> -->
-                  <!-- <v-icon @click="reduce" color="#111">mdi-format-horizontal-align-left</v-icon> -->
-                  <v-btn fab @click="reduce" x-small color="#77b5e9">
-                    <v-icon color="#fff">mdi-chevron-double-left</v-icon>
+                <!-- <v-col class="pa-3" cols="2">
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
+                </v-col>  -->
+                <v-col cols="2">
                   <v-btn fab @click="moveLeft" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
-                </v-col> 
+                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                    <v-icon color="#fff">mdi-chevron-double-left</v-icon>
+                  </v-btn>
+                </v-col>
                 <v-col class="pa-3" cols="5">
                   {{danYuanHao}}
                   <!-- <transition 
@@ -31,18 +33,11 @@
                   </transition> -->
                   单元
                 </v-col>
-
-                <!-- <v-col class="pa-3" cols="2"> -->
-                  <v-col cols="2">
-                  <!-- <v-icon color="#111">mdi-fast-forward</v-icon> -->
-                  <!-- <v-icon @click="add" color="#111">mdi-format-horizontal-align-right</v-icon> -->
-                  <!-- <v-btn  @click="add" fab x-small color="#77b5e9" v-if="listData.length > 1">
-                    <v-icon color="#fff">mdi-chevron-right</v-icon>
-                  </v-btn> -->
+                <v-col cols="2">
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
-                  <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
+                  <v-btn fab @click="add" x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-double-right</v-icon>
                   </v-btn>
                 </v-col>
@@ -59,26 +54,22 @@
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
-                <v-col ref="listScrollRef" id="listScrolla" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="height:100%;overflow-x: scroll;white-space: nowrap;">
-                  <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;padding:0;">
+                <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
+                  <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-                      <v-card class="classCard" v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
-                        <span class="spanZi">{{items2.fh}}</span>
-                        <span class="spanZuoShang"></span>
-                        <span class="spanZuoXia"></span>
-                        <span class="spanYouShang"></span>
-                        <span class="spanYouXia"></span>
-                        
-                      </v-card>
-
-                      <v-card v-if="items2.choose" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
-                      </v-card>
-
-                      <!-- <v-card v-if="!items2.yaoCeng" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
-                      </v-card>
-
-                      <v-card v-if="items2.yaoCeng" style="width: 80px;margin-left:12px;margin-right:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
+                      <!-- <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card> -->
+                      <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
+
+
+                      </div>
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
+                        <span class="spanZi">{{items2.fh}}</span>
+                        <span v-if="items2.syq == true" class="spanZuoShang"></span>
+                        <span v-if="items2.xzq == true" class="spanZuoXia"></span>
+                        <span v-if="items2.dyq == true" class="spanYouShang"></span>
+                        <span v-if="items2.yyq == true" class="spanYouXia"></span>
+                      </v-card>
                     </div>
                   </v-col>
                 </v-col>
@@ -118,176 +109,42 @@ export default {
         'orange',
       ],
       carouselModel: 0,
+      lhName:'',
+      animateIn:'',
+      animateOut:'',
+      visible:true,
       danyuanIndex:0,
-      danYuanHao:1,
+      danYuanHao:0,
       chooseHdjdydm:'',
-      listScrollIds:['aaa','bbb'],
       listData:[
         {
           c:[
               {
-                "qsc": 0,
+                "qsc": 1,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000","yaoCeng": true},
-                    {"fh":"0002","choose":true,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"1001","choose":true,hdjdydm: "000000000000","yaoCeng": true,"syq":false,"dyq":false,"yyq":false,"xzq":false},
+                    {"fh":"1002","choose":true,hdjdydm: "000000000000","syq":false,"dyq":true,"yyq":false,"xzq":false},
                   ],
               },
               {
-                "qsc": 0,
+                "qsc": 2,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000","yaoCeng": true},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"2001","choose":true,hdjdydm: "000000000000","yaoCeng": true,"syq":false,"dyq":false,"yyq":true,"xzq":false},
+                    {"fh":"2002","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":true},
                   ],
               },
               {
-                "qsc": 0,
+                "qsc": 3,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"3001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":true,"yyq":true,"xzq":false},
+                    {"fh":"3002","choose":true,hdjdydm: "000000000000","syq":false,"dyq":true,"yyq":false,"xzq":true},
                   ],
               },
               {
-                "qsc": 0,
+                "qsc": 4,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
-                  ],
-              },
-              {
-                "qsc": 0,
-                "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":false,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
                   ],
               },
           ],
@@ -380,13 +237,14 @@ export default {
     };
   },
   created() {
-    // console.log("query=====");
-    // console.log(this.$route.query);
+    console.log("query=====");
+    console.log(this.$route.query);
+    this.lhName = decodeURIComponent(this.$route.query.lh);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    // this.$http.post("/businesslpb/getlpb", {"zxh": this.ZXH}).then(res => {
+    // this.$http.post("/businesslpb/getlpb", this.$route.query).then(res => {
     //   console.log("getlpb=====");
     //   console.log(res);
     //   this.listData = res.dy;
@@ -398,13 +256,16 @@ export default {
     //   this.danYuanHao = this.listData[this.danyuanIndex].dy;
     // });
   },
-  mounted() { 
-    
-  },
-  updated() {
-    
+  async mounted() { 
+
   },
   methods: {
+    moveLeft(){
+        this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
+    },
+    moveRight(){
+        this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
+    },
     test() {
       console.log(`scroll bar update`);
     },
@@ -458,24 +319,8 @@ export default {
         let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
     },
 
-    moveLeft(){
-      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
-    },
-    moveRight(){
-      // console.log("moveRight1");
-      // let _this = this; 
-      // console.log(_this.$el.querySelector('#listScrolla'));
-      // _this.$refs.listScrollRef.$el.scrollLeft = '300';
-      // console.log("listScrollRef");
-      // console.log(this.$refs.listScrollRef[this.danyuanIndex]);
-      this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
-      // console.log("moveRight");
-      // console.log(document.getElementById(this.listScrollIds[this.danyuanIndex]).scrollLeft);
-      // document.getElementById(_this.listScrollIds[_this.danyuanIndex]).scrollLeft =  document.getElementById(_this.listScrollIds[_this.danyuanIndex]).scrollLeft + 88;
-      // _this.$el.querySelector('#listScrolla').scrollLeft =  _this.$el.querySelector('#listScrolla').scrollLeft + 88;
-      // console.log("moveRight2");
-      // console.log( _this.$el.querySelector('#listScrolla').scrollLeft);
-    },
+
+
     listScroll($event) {               
       var _this = this                 
       this.ifChangeDanyuan = false;
@@ -506,22 +351,35 @@ export default {
     add2($event){
 
     },
+    reduce2(){
+        console.log("reduce2")
+    },
      async add(){
-       this.$el.querySelector('#listScrolla').scrollLeft = 0;
       if(this.listData.length < 2){//单元数量少于2时，不切换
         return;
-      }   
+      }
       this.carouselModel++;
 
+      this.animateIn = '';
+      this.animateOut = '';
       if( (this.danyuanIndex + 1) == this.listData.length){
         this.danyuanIndex = 0;
       }else{
         this.danyuanIndex++;
       }
       this.danYuanHao = this.listData[this.danyuanIndex].dy;
+
+      this.animateIn = 'animate__animated animate__rotateInDownRight';
+      this.animateOut = 'animate__animated animate__rotateOutDownRight';
+      this.visible = !this.visible;
+      // this.visible = false;
+      // await setTimeout(function(){
+      //   this.visible = true;
+      //   console.log("setTimeout")
+      // },100);
       
     },
-    reduce(){  
+    reduce(){
       if(this.listData.length < 2){//单元数量少于2时，不切换
         return;
       }
@@ -533,12 +391,18 @@ export default {
       }
   
       
+      this.animateIn = '';
+      this.animateOut = '';
       if( this.danyuanIndex == 0){
         this.danyuanIndex = this.listData.length - 1;
       }else{
         this.danyuanIndex--;
       }
       this.danYuanHao = this.listData[this.danyuanIndex].dy;
+
+      this.animateIn = 'animate__animated animate__rotateInDownLeft';
+      this.animateOut = 'animate__animated animate__rotateOutDownLeft';
+      this.visible = !this.visible;
     },
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
@@ -547,16 +411,13 @@ export default {
       // this.chooseHdjdydm = Hdjdydm;//顏色改變
             this.$router.push({
               path: "/apply",
-              query: {
-                ywxh: this.ywxh,
-                hdjdydm: Hdjdydm
-              }
+              query:{ hdjdydm:Hdjdydm, ...this.$route.query}
             });
     },
-  } 
+  }
 };
 </script>
-<style scoped>
+<style>
 .ps__rail-x {
   display: block;
   z-index: 99; /*大于fixed table 的z-index*/
@@ -566,8 +427,7 @@ export default {
   border: solid 1px #d1d4d6;
   text-align: center;
   background-color: #f56839;
-  overflow-x: hidden; 
-  float: right;
+  overflow-x: hidden;
 }
 .chaoChu{
   white-space: nowrap;
@@ -575,7 +435,7 @@ export default {
 }
 .chaoChu_col{
   display:inline-block;
-  
+  width: 100px;
   margin-right: 10px;
 }
 .topClass{
@@ -587,15 +447,24 @@ export default {
 .neibu_col{
   position: relative;
   top: 0;
+  height:100%;
+  overflow-x: scroll;
+  white-space: nowrap;
+  padding: 0;
 }
+
 
 .classCard{
   /* background-color: #007ae1!important;
   color: #000; */
   width: 100px;
   height: 25px;
-  margin:12px;
   color: #000000;
+}
+.classCardWu{
+  width: 100px;
+  height: 25px;
+  border: dashed 1px #66CDAA;
 }
 .spanZi{
   position: absolute;
@@ -604,6 +473,7 @@ export default {
   left: 0;
   right: 0%;
   z-index: 4;
+  font-weight: bold;
 }
 .spanZuoShang{
   position: absolute;
@@ -611,9 +481,9 @@ export default {
   bottom: 50%;
   left: 0;
   right: 50%;
-  background-color: blue!important;
+  background-color: #66CDAA!important;
   z-index: 1;
-  opacity:0.8;
+  /* opacity:0.8; */
 }
 .spanZuoXia{
   position: absolute;
@@ -621,9 +491,9 @@ export default {
   bottom: 0;
   left: 0;
   right: 50%;
-  background-color: red!important;
+  background-color: #e17f50!important;
   z-index: 1;
-  opacity:0.8;
+  /* opacity:0.8; */
 }
 .spanYouShang{
   position: absolute;
@@ -631,9 +501,9 @@ export default {
   bottom: 50%;
   left: 50%;
   right: 0;
-  background-color: orange!important;
+  background-color: #FFD700!important;
   z-index: 1;
-  opacity:0.8;
+  /* opacity:0.8; */
 }
 .spanYouXia{
   position: absolute;
@@ -641,15 +511,14 @@ export default {
   bottom: 0%;
   left: 50%;
   right: 0;
-  background-color: purple!important;
+  background-color: #4169E1!important;
   z-index: 1;
-  opacity:0.8;
+  /* opacity:0.8; */
 }
-/* .theme--light.v-card{
-  background-color: #007ae1!important;
-} */
-.test{
-  color: #000;
+#bbb{
+  padding: 0;
+  margin-top: 16.5px;
+  margin-left: 10px;
 }
 </style>
  

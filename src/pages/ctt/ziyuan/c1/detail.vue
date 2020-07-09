@@ -38,16 +38,16 @@
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="自然起始层" v-model="bussinfo.zrqsc" :rules="validateRules.intRules"
-										maxlength="4" :counter="4" :disabled="is_success" :clearable="!is_success"></bit-input>
+										<bit-input label="自然起始层" v-model="bussinfo.zrqsc" :rules="validateRules.floorRules"
+										maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="自然终止层" v-model="bussinfo.zrzzc" :rules="validateRules.intRules"
-										maxlength="4" :counter="4" :disabled="is_success" :clearable="!is_success"></bit-input>
+										<bit-input label="自然终止层" v-model="bussinfo.zrzzc" :rules="validateRules.floorRules"
+										maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="名义层" v-model="bussinfo.myc" :rules="validateRules.intRules"
-										maxlength="4" :counter="4" :disabled="is_success" :clearable="!is_success"></bit-input>
+										<bit-input label="名义层" v-model="bussinfo.myc" :rules="validateRules.floorRules"
+										maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="层建筑面积" v-model="bussinfo.cjzmj" :rules="validateRules.floatRules"
@@ -119,7 +119,8 @@ import {
 		NOEmpty,
 		floatRules,
 		float2Rules,
-		intRules
+		intRules,
+		floorRules
 	} from '@/common/validate-rules';
 	
 export default {
@@ -138,7 +139,8 @@ export default {
 				NOEmpty,
 				floatRules,
 				float2Rules,
-				intRules
+				intRules,
+				floorRules
 			},
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//步骤序号
@@ -152,10 +154,9 @@ export default {
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
-		//初始化宗地数据
+		//初始化幢数据
 		this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
 		.then(res => {
-			console.log('初始化',res)
 			if(res && res.rows && res.rows.length>0){
 				let itemList = res.rows
 				for (let i in itemList){
@@ -165,7 +166,7 @@ export default {
 			}
 		})
 		//资源列表过来的  或者业务列表的详细过来
-		if(this.paramObj.zxh || this.paramObj.ywbh){
+		if(this.paramObj.zrzh || this.paramObj.ywbh){
 			this.getZdAndYw()
 		}else{
 			this.checkIfEdit()
@@ -175,13 +176,13 @@ export default {
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
-			if(this.paramObj.zxh){
-				postData.zxh = this.paramObj.zxh
+			if(this.paramObj.zrzh){
+				postData.zrzh = this.paramObj.zrzh
 				postData.issfyx = "1"
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 			}
-			zy_query_ywbh('zh1',postData).then(resp => {
+			zy_query_ywbh('c1',postData).then(resp => {
 				console.log('页面初始化数据',resp)
 				//获取数据并校验数据
 				this.yw_obj = resp
@@ -189,17 +190,18 @@ export default {
 					this.ywbh_yw = this.paramObj.ywbh
 				}
 				if(resp && resp.rows && resp.rows.length>0){
-					let lsList = resp.rows
-					for (let i=0;i < lsList.length;i++){
-						let obj = lsList[i]
-						obj.zxh+=''
-						this.bussinfoItems.push(obj)
-						if(this.bussinfoItems.length>1){
-							this.ifExpan = false
-						}
+					// let lsList = resp.rows
+					// for (let i=0;i < lsList.length;i++){
+					// 	let obj = lsList[i]
+					// 	obj.zxh+=''
+					// 	this.bussinfoItems.push(obj)
+					// }
+					this.bussinfoItems = resp.rows
+					if(this.bussinfoItems.length>1){
+						this.ifExpan = false
 					}
 				}else{
-					// this.$message.error("查询成功,但是返回宗地数据为空")
+					// this.$message.error("查询成功,但是返回幢数据为空")
 				}
 				this.checkIfEdit()
 			})
@@ -300,17 +302,18 @@ export default {
 						this.ywbh_yw = resp.ywbh
 						if(resp.c1 && resp.c1.length>0){
 							this.bussinfoItems=[]
-							let lsList = resp.c1
-							for (let i=0;i < lsList.length;i++){
-								let obj = lsList[i]
-								obj.zxh+=''
-								this.bussinfoItems.push(obj)
-							}
+							// let lsList = resp.c1
+							// for (let i=0;i < lsList.length;i++){
+							// 	let obj = lsList[i]
+							// 	obj.zxh+=''
+							// 	this.bussinfoItems.push(obj)
+							// }
+							this.bussinfoItems = resp.c1
 							if(this.bussinfoItems.length>1){
 								this.ifExpan = false
 							}
 						}else{
-							// this.$message.error("操作成功,但是返回宗地数据为空")
+							// this.$message.error("操作成功,但是返回幢数据为空")
 						}
 					}else{
 						// this.$message.error("操作成功,但是返回数据为空")
@@ -333,6 +336,8 @@ export default {
 			console.log(postData)
 			zyCancel('c1',postData).then(resp => {
 				this.ywbh_yw = resp.ywbh
+				this.is_btn_zx=false
+				this.showBtn=false
 				this.$message.success("操作成功")
 			}).catch((err) => {
 				this.$message.error(err)
