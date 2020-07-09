@@ -167,7 +167,10 @@
 						<bit-title title="合同">
 							<template slot="btn">
 								<v-btn depressed text color="primary" @click="goContractFn">
-									<span style="line-height: 20px;">预览合同></span>
+									<span style="line-height: 20px;">预览买卖合同</span>
+								</v-btn>
+								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1 && modulesData.hd.hdmc!='申请'" depressed text color="primary" @click="goContractFn1">
+									<span style="line-height: 20px;">预览抵押合同</span>
 								</v-btn>
 							</template>
 						</bit-title>
@@ -574,6 +577,9 @@ export default {
 					mbid = 1005
 				}
 			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
+		},
+		goContractFn1(){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}&cjje=${this.jd_ql.dyq.cjje}&qlqsrq=${this.jd_ql.dyq.qlqsrq}&qljsrq=${this.jd_ql.dyq.qljsrq}`)});
 		},
 		//快捷输入意见
 		setYJFn(yj,type){
