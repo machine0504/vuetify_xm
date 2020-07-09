@@ -7,7 +7,7 @@
 					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
 						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
 							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" :placeholder="placeholder"></v-text-field>
-							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn" v-if="listType!='KFQY'">
+							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn" v-if="listType != 'KFQY'">
 								<v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
@@ -24,7 +24,7 @@
 						:items="listData"
 						item-key="listitem"
 						:page="+currPageNo"
-						:search="listType=='KFQY'?keyword:''"
+						:search="listType == 'KFQY' ? keyword : ''"
 						:items-per-page="+pageSize"
 						mobile-breakpoint="960"
 						hide-default-footer
@@ -32,7 +32,7 @@
 					>
 						<template v-slot:item.btns="{ item }">
 							<!-- 开发企业 -->
-							<template v-if="listType == 'KFQY'||listType == 'XFZ'">
+							<template v-if="listType == 'KFQY' || listType == 'XFZ'">
 								<v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">
 									楼盘表
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -41,14 +41,20 @@
 							<!-- 历史记录 单位/个人 -->
 							<template v-if="listType == 'DW' || listType == 'GR'">
 								<!-- <v-btn class="ml-1 l0" v-if="(grInfo.grxh+''==item.cjrxh+'')&&item.hdmc=='申请'" color="error" @click="cancelFn(item)">撤销</v-btn> -->
-								<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
-									进度
+								<v-btn class="ml-1 l0" color="primary" @click="goJiaoKuan(item)">
+									交款
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
-								<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">
-									详情
+								<v-btn class="ml-1 l0" color="primary" @click="goDetailPay(item)">
+									明细
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
+							</template>
+						</template>
+
+						<template v-slot:item.zje="{ item }">
+							<template>
+								{{item.zje}}元
 							</template>
 						</template>
 
@@ -98,7 +104,7 @@ export default {
 			ywdy: null,
 			ywxh: '',
 			listType: null,
-			placeholder:'搜索...',
+			placeholder: '搜索...',
 			isLoad: true,
 			keyword: '',
 			currPageNo: 1, //当前页
@@ -109,9 +115,9 @@ export default {
 			listData: []
 		};
 	},
-	watch:{
-		currPageNo(nV,oV){
-			if(this.listType!=='KFQY'){
+	watch: {
+		currPageNo(nV, oV) {
+			if (this.listType !== 'KFQY') {
 				this.init();
 			}
 		}
@@ -126,7 +132,7 @@ export default {
 			if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb && this.grInfo.dwinfo.dwqch != '000') {
 				if (this.grInfo.dwinfo.dwlb == '开发企业') {
 					this.listType = 'KFQY';
-					this.placeholder = '筛选关键词...'
+					this.placeholder = '筛选关键词...';
 				} else if (this.grInfo.dwinfo.dwlb == '银行') {
 					this.listType = 'YH';
 				} else if (this.grInfo.dwinfo.dwlb == '住建/房管') {
@@ -146,7 +152,7 @@ export default {
 			} else {
 				this.listType = 'GR';
 			}
-			this.placeholder = '搜索业务编号...'
+			this.placeholder = '搜索业务编号...';
 		}
 		await this.init();
 	},
@@ -194,8 +200,8 @@ export default {
 					_code: 202007090001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					query:{
-						ywbh:this.keyword
+					query: {
+						ywbh: this.keyword
 					}
 				};
 			} else if (this.listType == 'GR') {
@@ -205,8 +211,8 @@ export default {
 					_code: 202007090001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					query:{
-						ywbh:this.keyword
+					query: {
+						ywbh: this.keyword
 					}
 				};
 			}
@@ -219,12 +225,11 @@ export default {
 					this.pageTotal = +res.pageTotal;
 					this.total = +res.total;
 					this.headers = [
-						{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
 						{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
 						{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-						{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
-						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'btns' }
+						{ text: '应交金额', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zje' },
+						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
 					];
 					this.isLoad = false;
 					await this.$loading.hide();
@@ -236,7 +241,9 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
+			await this.$api
+				.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' })
+				.then(async res => {
 					if (res.zh1.length > 0) {
 						this.headers = [
 							{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
@@ -267,7 +274,7 @@ export default {
 			await document.activeElement.blur();
 			if (this.keyword != '') {
 				await this.$loading.show();
-				await this.init()
+				await this.init();
 			}
 		},
 		//楼盘表
@@ -297,12 +304,12 @@ export default {
 			]);
 		},
 		//流程进度
-		goProcessFn(item) {
-			this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+		goJiaoKuan(item) {
+			this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh, zje: item.zje });
 		},
 		//详情
-		async goDetailFn(item) {
-			this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+		async goDetailPay(item) {
+			this.$bit.router.push('/detailPay', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 		}
 	}
 };

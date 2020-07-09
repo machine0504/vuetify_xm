@@ -71,7 +71,7 @@
             if(this.$route.query.ywbh ) {
                 let data = {
                     "ywbh": this.$route.query.ywbh,
-                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+                    "htlx": htlx.zlht
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res

@@ -231,64 +231,64 @@ export default {
 			ywmc:'',
 			processData:[
 				{
-					"cjrmc": "王小天",
-					"cjsj": "2020-07-08 18:05:34",
-					"hdmc": "1.申请",
-					"tips": "",
-					"tjfx": 1,
-					"wcrmc": "王小天",
-					"wcsj": "2020-07-08 18:55:52",
-					"yjnr": "同意",
-					"ywxh": "14164",
-					"zt": 1
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "申请",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjrmc": "王小天",
-					"cjsj": "2020-07-08 18:05:34",
-					"hdmc": "2.受理",
-					"tips": "",
-					"tjfx": 1,
-					"wcrmc": "王小天",
-					"wcsj": "2020-07-08 18:55:52",
-					"yjnr": "同意",
-					"ywxh": "14164",
-					"zt": 1
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "受理",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjrmc": "王小天",
-					"cjsj": "2020-07-08 18:05:34",
-					"hdmc": "3.交款",
-					"tips": "",
-					"tjfx": 1,
-					"wcrmc": "王小天",
-					"wcsj": "2020-07-08 18:55:52",
-					"yjnr": "同意",
-					"ywxh": "14164",
-					"zt": 1
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "交款",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjrmc": "王小天",
-					"cjsj": "2020-07-08 18:05:34",
-					"hdmc": "4.审批",
-					"tips": "",
-					"tjfx": 1,
-					"wcrmc": "王小天",
-					"wcsj": "2020-07-08 18:55:52",
-					"yjnr": "同意",
-					"ywxh": "14164",
-					"zt": 1
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "审批",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjrmc": "王小天",
-					"cjsj": "2020-07-08 18:05:34",
-					"hdmc": "5.出证",
-					"tips": "",
-					"tjfx": 1,
-					"wcrmc": "王小天",
-					"wcsj": "2020-07-08 18:55:52",
-					"yjnr": "同意",
-					"ywxh": "14164",
-					"zt": 1
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "出证",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 			],
 			processHtData:[],
@@ -388,7 +388,32 @@ export default {
 		//获取流程
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
-				this.processData = res.ywlc;
+				console.log("res");
+				console.log(res);
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc == "申请"){
+						this.processData[0] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "交款"){
+						this.processData[2] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "审批"){
+						this.processData[3] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "出证"){
+						this.processData[4] = res.ywlc[i];
+					}
+					if(res.ywlc[i].hdmc == "交易受理"){
+						this.processData[1] = res.ywlc[i];
+					}
+					// "税务受理,交易受理,登记受理"
+					if(res.ywlc[i].length == 14){
+						this.processData[1] = res.ywlc[i];
+					}
+				}
+				this.processData[1].hdmc = "受理"
+				this.processData[1].cjsj = res.ywlc[1].cjsj;//开始时间
+				// this.processData = res.ywlc;
 				console.log("processData");
 				console.log(this.processData);
 				this.ywbh = res.jbxx.ywbh;
