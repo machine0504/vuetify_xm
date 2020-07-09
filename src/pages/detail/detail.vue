@@ -15,9 +15,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input :disabled="isEdit=='0'" label="成交价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -215,20 +212,20 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人">
 						<template slot="btn">
-							<v-btn class="add-btn" depressed text color="primary" @click="addJdFn">
+							<v-btn v-if="!((isEdit=='0')|| !isCjr)" class="add-btn" depressed text color="primary" @click="addJdFn">
 								<v-icon size="36">mdi-plus-circle</v-icon>
 							</v-btn>
 						</template>
 					</bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
 						<v-card outlined>
-							<v-btn class="del-btn" depressed text color="error" @click="delJdFn(jd)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							<v-btn v-if="!((isEdit=='0')|| !isCjr)" class="del-btn" depressed text color="error" @click="delJdFn(jd)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="名称" v-model="jd.grqch" :rules="formRules.nameRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="jd.zjlb" v-model="jd.zjhm" :rules="formRules.IDRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="jd.lxdh" :rules="formRules.mobileRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.jd_ql.syq.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="名称" v-model="jd.grqch" :rules="formRules.nameRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" auto-grow :label="jd.zjlb" v-model="jd.zjhm" :rules="formRules.IDRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="联系电话" v-model="jd.lxdh" :rules="formRules.mobileRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.jd_ql.syq.gyqk=='按份共有'"><bit-input :disabled="(isEdit=='0')|| !isJD" label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -262,8 +259,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
-									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col> -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :disabled="(isEdit=='0')|| !isJD" label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
@@ -354,28 +351,31 @@
 				<div class="modules-div">
 					<div class="btn-div">
 					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh==+grInfo.grxh&&modulesData.jd_gr.length>0">
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isCjr">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
+								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')>0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')<=0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
 								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
 							</div>
 						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh!=+grInfo.grxh&&modulesData.jd_gr.length>0">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="saveFn">保存</v-btn>
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&&+modulesData.hd.cjrxh==+grInfo.grxh&&modulesData.jd_gr.length==0">
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isJD">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn  :block="isEdit=='0'" class="mt-3" x-large  color="primary" @click="shareFn">分享二维码给购房人</v-btn>
-								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
-							</div>
-
+								<v-btn v-if="isEdit!='0'" class="mt-3" x-large block color="primary" @click="saveFn">保存</v-btn>
+							</div>	
 						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.hd&&modulesData.hd.hdmc=='抵押信息录入'&&modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押')!=-1">
+						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='抵押信息录入'">
 							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
+								<template v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1) && isCjr">
+									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+								</template>
+								<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1 && isJD">
+									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+								</template>
+								
+							</div>	
 						</v-col>
 					</v-row>
 				</div>
@@ -424,7 +424,9 @@ export default {
 			},
 			showData:null,
 			gyqkOpts:[],
-			zjlbData:[]
+			zjlbData:[],
+			isJD:false,
+			isCjr:false,
 	    }
 	},
 	async activated(){
@@ -459,6 +461,7 @@ export default {
 						}	
 					};
 					this.zjlbData = {};
+					this.isJD = false;
 					this.gyqkOpts = [];
 					this.isLoad = true;
 					this.isErr = false;
@@ -498,6 +501,18 @@ export default {
 				}
 				this.modulesData = { ...this.modulesData,...res1 };
 				this.showData = this.$bit.moduleShow(this.ywdy.hddy);
+				//判断将登 创建人
+				if(this.modulesData.jd_gr.length>0){
+					this.modulesData.jd_gr.forEach(val=>{
+						if(val.zjhm == this.grInfo.zjhm){
+							this.isJD = true;
+						}
+					})
+				}
+				if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
+					this.isCjr = true;
+				}
+				this.jdGrChangeFn();
 				console.log('模块展示:',this.showData)
 				console.log('数据:',this.modulesData)
 				//是否可修改
@@ -615,7 +630,11 @@ export default {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
-				
+				if(this.modulesData.jd_gr.length<1){
+					await this.$loading.hide();
+					await this.$message.error('缺少将登人!')
+					return false;
+				}
 				console.log(999888,this.modulesData)
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
@@ -707,7 +726,9 @@ export default {
 					shareType:sessionId
 				})
 			}
-		}
+		},
+		
+		
 		
 		
 	}
