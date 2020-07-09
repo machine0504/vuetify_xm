@@ -154,7 +154,7 @@ export default {
     console.log(dwInfo);
     let data = this.$route.query;
     let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-    if(dwInfo.dwxh){
+    if(dwInfo){
       data.dwxh = dwInfo.dwxh;
     }else{
       data.dwxh = "000";
