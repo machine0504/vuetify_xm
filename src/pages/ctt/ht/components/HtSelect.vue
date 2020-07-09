@@ -7,6 +7,7 @@
               :placeholder="disabled || readOnly ? '' : label "
               :items="items"
               v-model="val"
+              clearable
               :style="{width: width +''}"
               :class="backgroundColor"
               style="display: inline-block"></v-select>
@@ -98,12 +99,12 @@
         },
         data() {
             return {
-                ssmNum: 80,
-                smNum: 100,
-                mdNum: 120,
-                lgNum: 200,
-                xlNum: 230,
-                default: 150
+                ssmNum: 120,
+                smNum: 140,
+                mdNum: 160,
+                lgNum: 220,
+                xlNum: 250,
+                default: 180
             }
         },
         watch:{
