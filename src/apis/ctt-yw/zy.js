@@ -142,3 +142,13 @@ export const zhSplit = (oldZh, newList) => http.post('/businesszy/zh1/split',{
 	}],
 	"zh1": newList
 })
+
+//单位拆分
+export const dwSplit = (oldDw, newList) => http.post('/businesszy/dw/split',{
+	ywxh: "6538",
+	ywbh:null,
+	"olddw": [{
+		...oldDw
+	}],
+	"dw": newList
+})

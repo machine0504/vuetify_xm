@@ -284,6 +284,36 @@
 						show: true,
 						path: "/ctt/ziyuan/dw/zxsh?ywdl=6523&ywxh=7658",
 					},
+					{
+						name: '单位变更申请',
+						show: true,
+						path: "/ctt/ziyuan/dw/bgsq?ywdl=6528&ywxh=7663",
+					},
+					{
+						name: '单位变更审核',
+						show: true,
+						path: "/ctt/ziyuan/dw/bgsh?ywdl=6528&ywxh=7668",
+					},
+					{
+						name: '单位合并申请',
+						show: true,
+						path: "/ctt/ziyuan/dw/hbsq?ywdl=6533&ywxh=7673",
+					},
+					{
+						name: '单位合并审核',
+						show: true,
+						path: "/ctt/ziyuan/dw/hbsh?ywdl=6533&ywxh=7678",
+					},
+					{
+						name: '单位拆分申请',
+						show: false,
+						path: "/ctt/ziyuan/dw/cfsq?ywdl=6538&ywxh=7683",
+					},
+					{
+						name: '单位拆分审核',
+						show: false,
+						path: "/ctt/ziyuan/dw/cfsh?ywdl=6538&ywxh=7688",
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', 
