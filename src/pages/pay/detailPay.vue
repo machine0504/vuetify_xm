@@ -9,6 +9,9 @@
 				<v-col style="margin-left:25px;" cols="12" v-for="(item, index) in zhuanRangData" :key="index">
 					<span>{{ item.sfzjlb }}：{{ item.xzhbqfs }}元</span>
 				</v-col>
+				<v-col style="margin-left:25px;" cols="12">
+					<span>总金额：{{ zhuanRangZongJi }}元</span>
+				</v-col>
 				<!-- <v-col v-if="!ifNeedConfirm" cols="12" align="center" justify="center">
 					<v-btn @click="zhuanRangZhifu" width="250" outlined light color="#fff">支付{{ zhuanRangZongJi }}元</v-btn>
 				</v-col> -->
@@ -21,6 +24,9 @@
 				</v-card-title>
 				<v-col style="margin-left:25px;" cols="12" v-for="(item, index) in chenShouData" :key="index">
 					<span>{{ item.sfzjlb }}：{{ item.xzhbqfs }}元</span>
+				</v-col>
+				<v-col style="margin-left:25px;" cols="12">
+					<span>总金额：{{ chenShouZongJi }}元</span>
 				</v-col>
 				<!-- <v-col v-if="!ifNeedConfirm" cols="12" align="center" justify="center">
 					<v-btn @click="chenShouZhifu" width="250" outlined light color="#fff">支付{{ chenShouZongJi }}元</v-btn>
