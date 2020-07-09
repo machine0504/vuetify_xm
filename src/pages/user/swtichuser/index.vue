@@ -82,7 +82,7 @@ export default {
           fn: () => {
             this.loginFn({
               account: "17628076876",
-              password: "12345678"
+              password: "123456"
             });
           }
         }
