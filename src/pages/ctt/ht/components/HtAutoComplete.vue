@@ -5,13 +5,13 @@
                     hide-no-data
                     :disabled="disabled"
                     :readonly="readOnly"
-                    :label="label"
                     :items="itemsContent"
                     v-model="val"
                     :style="{width: width }"
                     auto-select-first
                     :clearable="!readOnly"
                     append-icon=""
+                    :placeholder="disabled || readOnly? '':label"
                     :type="isChrome && number ? 'number' : 'text'"
                     :search-input.sync="search"
                     :class="backgroundColor"
@@ -40,7 +40,7 @@
             xl: Boolean,
             xxl: Boolean,
             xxxl: Boolean,
-            size: Number,
+            size: [Number,String],
             historyMax: {
                 type: [Number, String],
                 default: 10,

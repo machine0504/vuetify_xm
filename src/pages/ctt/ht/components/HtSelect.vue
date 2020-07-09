@@ -4,7 +4,7 @@
               dense
               :disabled="disabled"
               :readonly="readOnly"
-              :label="label"
+              :placeholder="disabled || readOnly ? '' : label "
               :items="items"
               v-model="val"
               :style="{width: width +''}"
