@@ -12,14 +12,6 @@
       </v-row>
 
       <v-card>
-        <v-row cols="12" style="margin:10px;" align="center" justify="center">
-            <v-col style="color:#c0c0c0;" cols="4">实付金额</v-col>
-            <v-col cols="8" align="end">
-                <v-text-field v-model="realMoney">
-                    <v-icon slot="append">￥</v-icon>
-                </v-text-field>
-            </v-col>
-        </v-row>
 
         <v-row cols="12" style="margin:10px;" align="center" justify="center">
             <v-col style="color:#c0c0c0;" cols="4">收款银行</v-col>
@@ -28,10 +20,23 @@
 
         <v-row cols="12" style="margin:10px;">
             <v-col style="color:#c0c0c0;" cols="4">应付金额</v-col>
-            <v-col cols="8" align="end">￥{{money}}</v-col>
+            <v-col cols="8" align="end">{{zje}}元</v-col>
         </v-row>
+
+        <v-row cols="12" style="margin:10px;" align="center" justify="center">
+            <v-col style="color:#c0c0c0;" cols="4">本次付款金额</v-col>
+            <v-col cols="8" align="end">
+                <v-text-field v-model="realMoney">
+                    <v-icon small slot="append">元</v-icon>
+                </v-text-field>
+            </v-col>
+        </v-row>
+
+
+
+
         <!-- <v-col style="font-size:34px;font-weight: bolder;" class="pa-3" cols="12" align="start" justify="start">
-            ￥{{money}}
+            ￥{{zje}}
         </v-col> -->
         <v-row cols="12" style="margin:10px;">
             <v-col style="color:#c0c0c0;" cols="4">订单信息</v-col>
@@ -47,7 +52,7 @@
 
 </template>
 <script>
-
+import baseUrl from '@/common/baseurl.js';
 import Vue from 'vue'
 export default {
   components: {
@@ -58,7 +63,7 @@ export default {
         selectModel:'建设银行',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
         realMoney:null,
-        money:0,
+        zje:0,
         ywxh:"",
         ywbh:""
     };
@@ -66,6 +71,7 @@ export default {
   created() {
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
+    this.zje = this.$route.query.zje;
     this.getPayList();
   },
   async mounted() { 
@@ -82,23 +88,45 @@ export default {
             this.chenShouZongJi = 0;
             this.chenShouData = [];
             this.ifNeedConfirm = false;
-            for (let i = 0; this.shuiData.length > i; i++) {
-                this.money = this.money + this.shuiData[i].xzhbqfs;
-            }
-            this.money = this.money.toFixed(2);//保留两位小数
+            // for (let i = 0; this.shuiData.length > i; i++) {
+            //     this.zje = this.zje + this.shuiData[i].xzhbqfs;
+            // }
+            // this.zje = this.zje.toFixed(2);//保留两位小数
         });
     },
-    submit(){
+    async submit(){
         let data = {};
         data.hdxh = this.ywxh;
         data.ywbh = this.ywbh;
         data.yijian = "同意";
-        this.$http.post('/workflow/submit', data).then(res => {
-            console.log('立即支付');
-            console.log(res);
+
+        if(!this.realMoney){
+            this.$message.error("请填入本次付款金额!");
+            return;
+        }
+        if(baseUrl.version == "test"){
             this.$message.success("支付成功!");
-            this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
-        });
+            console.log("2222");
+            Vue.prototype.$loading.show();
+            await setTimeout(()=>{
+                console.log("3333");
+                Vue.prototype.$loading.hide();
+                this.$bit.router.push('/jiaoKuan');
+                console.log("1111");
+            },3000);
+            
+        }else{
+            this.$http.post('/workflow/submit', data).then(res => {
+                console.log('立即支付');
+                console.log(res);
+                this.$message.success("支付成功!");
+                this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
+            });
+        }
+
+
+
+
     }
   }
 };
