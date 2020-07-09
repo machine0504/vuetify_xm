@@ -37,6 +37,12 @@ export const queryContractDataByYwbh = (data) => {
             }
             if (!result.zrf || result.zrf.length === 0) {
                 result.zrf = [{}]
+            }else{
+                for (let i = 0; i < result.zrf.length; i++) {
+                    if (!result.zrf[i].zrfdlr) {
+                        result.zrf[i].zrfdlr = [{}]
+                    }
+                }
             }
             if (!result.srf || result.srf.length === 0) {
                 result.srf = [{
