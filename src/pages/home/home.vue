@@ -85,6 +85,7 @@ export default {
       //扩展面板数据
       expanArray: [],
       typeArray: [],
+      newarr:[],
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),
@@ -330,6 +331,7 @@ export default {
             })
             // .get('/qx/menus/all?xtmc=一体化')
             .then(res => {
+              console.log(res)
               for (let i in res) {
                 this.typeArray.push({
                   // name: res[i].hdmc.match(/(\S*)\//)[1],
@@ -344,6 +346,13 @@ export default {
                   src:this.kfqy[i]
                 });
               }
+              
+              for(let k in this.typeArray){
+                if(this.typeArray[k].name==='卖抵期房'){
+                  this.newarr=this.typeArray.splice(k,1)
+                }
+              }
+              this.typeArray.unshift(this.newarr[0])
               this.inite();
             });
         }else if(e.dwinfo.dwlb==='银行'){
@@ -407,6 +416,12 @@ export default {
               });
               }
             }
+            for(let k in this.typeArray){
+                if(this.typeArray[k].name==='转出抵存量房'){
+                  this.newarr=this.typeArray.splice(k,1)
+                }
+              }
+              this.typeArray.unshift(this.newarr[0])
             this.inite();
           });
       }
