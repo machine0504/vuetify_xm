@@ -82,7 +82,9 @@
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div class="sj" v-if="lc.hdmc == '审批'">审批意见: {{lc.yjnr}}</div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (jysp.length>0)">交易审批: <span >{{lc.yjnr}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (swsp.length>0)">税务审批: <span>{{lc.yjnr}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (djsp.length>0)">登记审批: <span>{{lc.yjnr}}</span></div>
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">
@@ -224,6 +226,9 @@ export default {
 	components: {},
 	data() {
 		return {
+			jysp:"", 
+			swsp:"", 
+			djsp:"",
 			allUrlBazm:null,
 			dialog: false,
 			isLoad:true,
@@ -608,35 +613,44 @@ export default {
 				this.processData[3].yjnr = "";
 				for(let i = 0; res.ywlc.length > i; i++){
 					if((res.ywlc[i].hdmc == "登记审批") && res.ywlc[i].yjnr){
-						if(index == 0){
-							this.processData[3].yjnr =res.ywlc[i].yjnr;
-						}else{
-							this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
-						}
-						index ++;
+						// if(index == 0){
+						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
+						// }else{
+						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
+						// }
+						// index ++;
+						this.djsp = res.ywlc[i].yjnr;
 					}
 					if((res.ywlc[i].hdmc == "税务审批" && res.ywlc[i].yjnr)){
-						if(index == 0){
-							this.processData[3].yjnr =res.ywlc[i].yjnr;
-						}else{
-							this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
-						}
-						index ++;
+						// if(index == 0){
+						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
+						// }else{
+						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
+						// }
+						// index ++;
+						this.swsp = res.ywlc[i].yjnr;
 					}
 					if((res.ywlc[i].hdmc == "交易审批" && res.ywlc[i].yjnr)){
-						if(index == 0){
-							this.processData[3].yjnr =res.ywlc[i].yjnr;
-						}else{
-							this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
-						}
-						index ++;
+						// if(index == 0){
+						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
+						// }else{
+						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
+						// }
+						// index ++;
+						this.jysp = res.ywlc[i].yjnr;
 					}
 				}
 				//审批意见---------
+				console.log("djsp",this.djsp);
+				console.log("swsp",this.swsp);
+				console.log("jysp",this.jysp);
 
 
-
-
+				if(this.processData[4].zt == 0){
+					this.processData[4].zt == 1;
+					let aaa = this.processData[4].cjsj;
+					this.processData[4].wcsj = aaa;
+				}
 				console.log("processData");
 				console.log(this.processData);
 				this.ywbh = res.jbxx.ywbh;
