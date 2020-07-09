@@ -71,7 +71,9 @@
                         
                       </v-card>
 
-                      <v-card v-if="items2.choose" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
+                      <v-card class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">
+                        <span class="spanZi">{{items2.fh}}</span>
+                                                
                       </v-card>
 
                       <!-- <v-card v-if="!items2.yaoCeng" style="width: 80px;margin:12px;" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}

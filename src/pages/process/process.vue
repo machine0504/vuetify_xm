@@ -46,7 +46,7 @@
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
 												:top="false"
 												:bottom="true"
 												:right="true"
@@ -94,7 +94,7 @@
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
 												:top="false"
 												:bottom="true"
 												:right="true"
@@ -147,11 +147,11 @@
 
 											</div> -->
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
-											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+											<div :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.hdmc!='交款')"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
 												:top="false"
 												:bottom="true"
 												:right="true"
