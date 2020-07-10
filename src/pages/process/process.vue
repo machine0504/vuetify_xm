@@ -749,7 +749,7 @@ export default {
 	.btPositionOne{
 		position: absolute;
 		right: 0;
-		z-index: 99;
+		z-index: 11;
 	}
 	.btPositionNoOne{
 		position: absolute;
