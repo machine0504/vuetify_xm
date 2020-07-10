@@ -29,7 +29,6 @@
                 <v-text-field v-model="realMoney">
                     <v-icon small slot="append">元</v-icon>
                 </v-text-field>
-                <!-- <v-input v-model="realMoney" suffix="元"></v-input> -->
             </v-col>
         </v-row>
 

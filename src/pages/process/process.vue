@@ -21,7 +21,7 @@
 		<!-- 业务流程进度 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="业务流程进度">
+				<bit-title :title="'业务流程进度'+'(共用时:'+zongYongShi+')'">
 					<template slot="btn">
 						<v-btn depressed text color="primary" @click="refreshFn">
 							<v-icon size="18">mdi-refresh</v-icon>
@@ -40,7 +40,7 @@
 									<template v-if="lc.zt+''=='1'">
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
@@ -90,7 +90,7 @@
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
@@ -138,7 +138,7 @@
 									<!-- 未进行的业务 -->
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
 												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
 												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
 											<!-- <div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
@@ -220,12 +220,14 @@
 	</div>
 </template>
 <script>
+import {timeTypeChange} from '@/common/access'
 import Vue from 'vue'
 import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
 		return {
+			zongYongShi:0,
 			jysp:"", 
 			swsp:"", 
 			djsp:"",
@@ -654,8 +656,31 @@ export default {
 					this.processData[4].wcsj = aaa;
 				}
 				
+				this.zongYongShi = 0;
+				for(let i = 0; this.processData.length > i; i++){
+					if(this.processData[i].wcsj){
+						this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
+
+						this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
+
+						this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
+						// if(this.processData[i].yongShi > 59){
+						// 	this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
+						// }else{
+						// 	this.processData[i].yongShi = this.processData[i].yongShi + "秒";
+						// }
+					}else{
+						this.processData[i].yongShi = null;
+					}
+				}
+				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
+				// let aaa = timeTypeChange("2020-07-10 06:27:05");
+				// console.log("aaa");
+				
+
 				console.log("processData");
 				console.log(this.processData);
+
 				this.ywbh = res.jbxx.ywbh;
 				this.ywmc = res.jbxx.llywmc;
 				this.isLoad = false;
@@ -724,11 +749,12 @@ export default {
 	.btPositionOne{
 		position: absolute;
 		right: 0;
+		z-index: 99;
 	}
 	.btPositionNoOne{
 		position: absolute;
 		right: 0;
-		z-index: 0;
+		z-index: 2;
 	}
 	.speed_dial{
 		margin-top: 28px;
