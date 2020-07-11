@@ -2,12 +2,26 @@
   <v-container fluid style="padding:0">
     <v-row no-gutters>
       <v-col cols="12">
+        <v-carousel
+          cycle
+          :height="height"
+          hide-delimiter-background
+          show-arrows-on-hover
+          interval="5000"
+        >
+          <v-carousel-item v-for="(item, i) in slides" :key="i">
+              <v-row class="fill-height" align="center" justify="center">
+                <!-- <div class="display-3">{{ slide }} Slide</div> -->
+                <v-img :src="item.src" width="100%" height="100%"></v-img>
+              </v-row>
+          </v-carousel-item>
+        </v-carousel>
         <v-form>
-          <v-row cols="12" class="pa-6 headerImg">
+          <!-- <v-row cols="12" class="pa-6 headerImg">
             <v-col>
               <h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3>
             </v-col>
-          </v-row>
+          </v-row>-->
           <v-row>
             <!-- 兼容更小的手机 -->
             <v-col
@@ -17,22 +31,25 @@
               v-for="(item, k) in initeTypeArray"
               :key="k"
               md="2"
+              @click="item.fn"
             >
               <!-- <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img> -->
-              <v-img width="40" height="40" :src="item.src" @click="item.fn"></v-img>
+              <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2">
-              <v-img width="40" height="40" src="../../assets/worklist.svg" @click="mylist"></v-img>
+            <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
+              <v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">查询</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sendmoney.svg"
-                @click="()=>{$router.push('/jiaoKuan')}"
-              ></v-img>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click="()=>{$router.push('/jiaoKuan')}"
+            >
+              <v-img width="40" height="40" src="../../assets/sendmoney.svg" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">交款</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
@@ -82,6 +99,21 @@ export default {
   },
   data() {
     return {
+      slides: [
+        {
+          src: require("../../assets/pic.jpg"),
+          fn: () => {}
+        },
+        {
+          src: require("../../assets/buyInBg.png"),
+          fn: () => {}
+        },
+        {
+          src:require("../../assets/home_header_bg.jpg"),
+          fn:()=>{}
+        }
+      ],
+      height:150,
       listshow: true,
       tooltip: false,
       //用户ID
@@ -206,6 +238,11 @@ export default {
       this.cols = 4;
     } else {
       this.cols = 3;
+    }
+    if(document.body.clientWidth>600){
+      this.height=200
+    }else{
+      this.height=150
     }
     if (baseconf.baseconf.login == "wanshitong") {
       // alert(window.location.href)
