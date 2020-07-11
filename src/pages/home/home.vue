@@ -27,7 +27,7 @@
               <span class="icon-text">查询</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img width="40" height="40" src="../../assets/sendmoney.svg" @click="()=>{$router.replace('/jiaoKuan')}"></v-img>
+              <v-img width="40" height="40" src="../../assets/sendmoney.svg" @click="()=>{$router.push('/jiaoKuan')}"></v-img>
               <span class="icon-text">交款</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
