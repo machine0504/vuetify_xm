@@ -15,7 +15,7 @@
 					</v-row>
 				</div>
 			</template>
-			<!-- 结果 -->
+			<!-- 结果 search="listType == 'KFQY' ? keyword : ''"-->
 			<template>
 				<div class="result-div mt-4 mt-md-8 mt-lg-10">
 					<v-data-table
@@ -24,7 +24,7 @@
 						:items="listData"
 						item-key="listitem"
 						:page="+currPageNo"
-						:search="listType == 'KFQY' ? keyword : ''"
+						:search="keyword"
 						:items-per-page="+pageSize"
 						mobile-breakpoint="960"
 						hide-default-footer
@@ -102,7 +102,7 @@ export default {
 			isLoad: true,
 			keyword: '',
 			currPageNo: 1, //当前页
-			pageSize: 10, //每页显示多少
+			pageSize: 20, //每页显示多少
 			pageTotal: 0, //总页数
 			total: 0, //总数
 			headers: [],
@@ -194,9 +194,7 @@ export default {
 					_code: 202006230001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					query: {
-						ywbh: this.keyword
-					}
+					ywbh: this.keyword
 				};
 			} else if (this.listType == 'GR') {
 				gridData = {
@@ -205,9 +203,7 @@ export default {
 					_code: 202006230001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					query: {
-						ywbh: this.keyword
-					}
+					ywbh: this.keyword
 				};
 			}
 			await this.$api
@@ -267,10 +263,10 @@ export default {
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			if (this.keyword != '') {
-				await this.$loading.show();
-				await this.init();
-			}
+			// if (this.keyword != '') {
+			// 	await this.$loading.show();
+			// 	await this.init();
+			// }
 		},
 		//楼盘表
 		goLPBFn(item) {

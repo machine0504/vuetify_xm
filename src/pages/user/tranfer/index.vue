@@ -66,35 +66,36 @@ export default {
     };
   },
   created() {
-    this.$http
-      .post("/v1/business/searchHouse", {
-        // code: "A11B928E87E1913E7F346B3F63D740C5",
-        // grqch: "邹花叶",
-        // zjhm: "342823197001041948"
-      })
-      .then(res => {
-        console.log(res);
-        if (res.fwxx.length === 0) {
-          this.$confirm("暂未查询到房屋数据?", [
-            {
-              text: "暂不需要",
-              onPress: () => {
-                this.$router.replace("/user");
-              }
-            },
-            {
-              text: "前往购买",
-              onPress: () => {
-                this.$router.replace("/list");
-              }
-            }
-          ]);
-        } else {
-          for (let i in res.fwxx) {
-            this.houseInfo.push(res.fwxx[i].h);
-          }
-        }
-      });
+    // this.$http
+    //   .post("/v1/business/searchHouse", {
+    //     // code: "A11B928E87E1913E7F346B3F63D740C5",
+    //     // grqch: "邹花叶",
+    //     // zjhm: "342823197001041948"
+    //   })
+    //   .then(res => {
+    //     console.log(res);
+    //     if (res.fwxx.length === 0) {
+    //       this.$confirm("暂未查询到房屋数据?", [
+    //         {
+    //           text: "暂不需要",
+    //           onPress: () => {
+    //             this.$router.replace("/user");
+    //           }
+    //         },
+    //         {
+    //           text: "前往购买",
+    //           onPress: () => {
+    //             this.$router.replace("/list");
+    //           }
+    //         }
+    //       ]);
+    //     } else {
+    //       for (let i in res.fwxx) {
+    //         this.houseInfo.push(res.fwxx[i].h);
+    //       }
+    //     }
+    //   });
+    this.$router.replace('/entry')
   },
   methods: {
     //编辑

@@ -10,7 +10,7 @@
           <v-list-item-subtitle>{{zjlb}}:{{zjhm.replace(/^(.{6})(?:\d+)(.{4})$/, "$1********$2")}}</v-list-item-subtitle>
         </v-list-item-content>
       </v-list-item>
-      <!-- 配偶信息 -->
+      <!-- 配偶信息/监护人 -->
       <v-card-actions>
         <span style="margin-left:8px">{{wgrqch}}</span>
         <v-spacer></v-spacer>
@@ -179,9 +179,9 @@ export default {
       state: false,
       addstate: true,
       valid: true,
-      grqch: "王小天",
-      zjlb: "身份证",
-      zjhm: "510311199505042211",
+      grqch: "",
+      zjlb: "",
+      zjhm: "",
       //添加配偶信息
       wifeshow: true,
       weditshow: false,
@@ -240,21 +240,42 @@ export default {
     getMyfamily() {
       this.$http.get("/family/getMyFamily").then(res => {
         console.log(res);
+        let date = this.zjhm.substring(6, 10);
+        let newdate = new Date().getFullYear();
         if (res.poxx !== null) {
-          this.wifeshow = false;
-          this.wsaveshow = true;
-          this.wname = res.poxx.grqch;
-          this.wlxdh = res.poxx.lxdh;
-          this.wzjhm = res.poxx.zjhm;
-          this.wdisable = true;
-          this.wgrqch = "配偶信息";
-          this.wifedata = res.poxx;
+          if (newdate - date < 18) {
+            this.wifeshow = false;
+            this.wsaveshow = true;
+            this.wname = res.poxx.grqch;
+            this.wlxdh = res.poxx.lxdh;
+            this.wzjhm = res.poxx.zjhm;
+            this.wdisable = true;
+            this.wgrqch = "监护人信息";
+            this.wifedata = res.poxx;
+          } else {
+            this.wifeshow = false;
+            this.wsaveshow = true;
+            this.wname = res.poxx.grqch;
+            this.wlxdh = res.poxx.lxdh;
+            this.wzjhm = res.poxx.zjhm;
+            this.wdisable = true;
+            this.wgrqch = "配偶信息";
+            this.wifedata = res.poxx;
+          }
         } else {
-            this.wifedata=res.poxx
-          this.wgrqch='添加配偶信息'
-          this.wifeshow = true;
-          this.wsaveshow = false;
-          this.wdisable = false;
+          if (newdate - date < 18) {
+            this.wifedata = res.poxx;
+            this.wgrqch = "添加监护人信息";
+            this.wifeshow = true;
+            this.wsaveshow = false;
+            this.wdisable = false;
+          } else {
+            this.wifedata = res.poxx;
+            this.wgrqch = "配偶信息";
+            this.wifeshow = true;
+            this.wsaveshow = false;
+            this.wdisable = false;
+          }
         }
         if (res.wcnzn.length > 0) {
           this.childshow = false;
@@ -262,13 +283,13 @@ export default {
           this.cdisable = true;
           this.cgrqch = "未成年子女信息";
           this.childata = res.wcnzn;
-          this.addstate=true
+          this.addstate = true;
         } else {
-          this.cgrqch='添加未成年子女信息'
+          this.cgrqch = "添加未成年子女信息";
           this.childshow = true;
           this.csaveshow = false;
           this.cdisable = false;
-          this.childata=res.wcnzn
+          this.childata = res.wcnzn;
         }
       });
     },
@@ -296,8 +317,8 @@ export default {
             wcnzn: this.childata
           })
           .then(res => {
-            console.log(res)
-            this.getMyfamily()
+            console.log(res);
+            this.getMyfamily();
           });
       }
     },
@@ -324,7 +345,7 @@ export default {
     },
     //保存未成年子女信息
     async csure() {
-        console.log('uu',this.wifedata)
+      console.log("uu", this.wifedata);
       if (this.$refs.cform.validate()) {
         this.childshow = false;
         this.ceditshow = false;
@@ -376,8 +397,8 @@ export default {
       this.ceditshow1 = true;
     },
     async csure1() {
-        console.log(111)
-        console.log(this.addstate)
+      console.log(111);
+      console.log(this.addstate);
       if (this.$refs.cform.validate()) {
         this.childshow1 = true;
         this.ceditshow1 = false;
@@ -391,17 +412,17 @@ export default {
             zjhm: this.czjhm1
           }
         ];
-        this.childata.push.apply(this.childata,newarr)
-        console.log(this.childata)
+        this.childata.push.apply(this.childata, newarr);
+        console.log(this.childata);
         await this.$http
           .post("/family/saveFamilyMembers", {
             poxx: this.wifedata,
             wcnzn: this.childata
           })
           .then(res => {
-            this.addstate=false
+            this.addstate = false;
             console.log(res);
-            this.getMyfamily()
+            this.getMyfamily();
           });
       }
     },
@@ -409,9 +430,9 @@ export default {
       this.childshow1 = true;
       this.ceditshow1 = false;
     },
-    cdelete1(i){
-        console.log(i)
-        console.log('555')
+    cdelete1(i) {
+      console.log(i);
+      console.log("555");
     }
   }
 };

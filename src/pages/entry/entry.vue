@@ -1,21 +1,21 @@
 <template>
-	<div class="page-entry px-3 py-4">
+	<div class="page-entry px-3 py-4" v-if="!isLoad">
 		<v-form ref="form">
 			<v-card elevation="5" style="vertical-align: middle;">
-				<v-card-title class="pa-2" style="justify-content: space-between;">
+				<!-- <v-card-title class="pa-2" style="justify-content: space-between;">
 					<v-btn text color="primary"><v-icon size="20">mdi-crop-free</v-icon> <span style="line-height: 20px;">扫描产权证</span></v-btn>
 					<v-btn text color="error" @click="closeFn">关闭</v-btn>
-				</v-card-title>
+				</v-card-title> -->
 				<v-card-text class="pa-0 ma-0">
 					<v-row class="pa-0 ma-0">
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权证号" v-model="entryData.ywdjzmzsh" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input label="权利人" v-model="entryData.grqch" :value="grInfo.grqch" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input disabled label="权利人" v-model="entryData.grqch" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input disabled auto-grow label="身份证号码" v-model="entryData.zjhm" :value="grInfo.zjhm" :rules="formRules.NOEmpty"></bit-input>
+							<bit-input disabled auto-grow label="身份证号码" v-model="entryData.zjhm" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input disabled label="共有情况" v-model="entryData.gyqk" :rules="formRules.NOEmpty"></bit-input>
@@ -24,7 +24,7 @@
 							<bit-input auto-grow label="坐落" v-model="entryData.zl" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="不动产单元号" v-model="entryData.bdcdydjdm"></bit-input>
+							<bit-input auto-grow label="不动产单元号" v-model="entryData.bdcdydjdm" :rules="formRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利类型" ></bit-input>
@@ -47,6 +47,18 @@
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input label="产权来源" suffix="㎡" ></bit-input>
 						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="自来水户号"></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="国家电网户号"></bit-input>
+						</v-col>
+							<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="天燃气户号"></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="有线电视户号"></bit-input>
+						</v-col>
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="py-0">
@@ -65,8 +77,9 @@ export default {
 	components: {},
 	data() {
 		return {
-			grInfo: this.$store.getters['userInfo/get'],
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
+			isLoad:true,
 			entryData:{},
 			yideng: [],
 			bussinfo:{},
@@ -75,6 +88,16 @@ export default {
 			ywdjzmzsh:'',
 			ywxh:'2102'
 		};
+	},
+	async created() {
+		await this.$loading.show();
+	},
+	async mounted() {
+		await this.$loading.hide();
+		this.entryData.grqch= this.grInfo.grqch;
+		this.entryData.zjhm= this.grInfo.zjhm;
+		console.log(this.grInfo)
+		this.isLoad = false;
 	},
 	methods: {
 		//关闭
