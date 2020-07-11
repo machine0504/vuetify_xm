@@ -44,13 +44,17 @@
 
             2、出卖人经批准，在上述地块上建设的商品房项目核准名称为
             <ht-auto-complete v-model="ywInfo.ysxx.xmmc"
-			label="项目核准名称"
+			label="规划局核准的项目名称"
                               :history.sync="history.t1p2_1" />
             ，建设工程规划许可证号为
             <ht-auto-complete v-model="ywInfo.ysxx.zh1"
+			xl
+			label="建字第+6位行政区划代码+序列号"
                               :history.sync="history.t1p2_2" />
             ，建筑工程施工许可证号为
             <ht-auto-complete v-model="ywInfo.ysxx.zh2"
+			xxxl
+			label="6位行政区划代码+8位颁发日期代码+2位序列码+2位工程分类代码"
                               :history.sync="history.t1p2_3" />
             。
         </p>
@@ -60,10 +64,11 @@
         <p>
             该商品房已由
             <ht-auto-complete v-model="ywInfo.ysxx.fzjg"
-                              :history.sync="history.t2p1_1" />
+			read-only
+                             />
             批准预售，预售许可证号为
             <ht-auto-complete v-model="ywInfo.ysxx.ysxkzh"
-                              :history.sync="history.t2p1_2" />
+                              read-only />
             。
         </p>
 
@@ -166,61 +171,84 @@
         <p>
 
             抵押类型：
-            <ht-auto-complete v-model="htnr.t4p2_1"
-                              :history.sync="history.t4p2_1" />
+            <!-- <ht-auto-complete v-model="htnr.t4p2_1"
+                              :history.sync="history.t4p2_1" /> -->
+			<ht-radio-group :items="['该商品房所占用的土地使用权设定抵押','该商品房在建工程设定抵押']"
+			                :history.sync="history.t4p2_1"
+			                v-model="htnr.t4p2_1"
+							:disabled="htnr.t4p1_1 !== '1'" />
             ，抵押人：
             <ht-auto-complete v-model="htnr.t4p2_2"
-                              :history.sync="history.t4p2_2" />
+				label="开发企业名称"
+                              :history.sync="history.t4p2_2"
+							  :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p3      -->
         <p>
 
             抵押权人：
             <ht-auto-complete v-model="htnr.t4p3_1"
-                              :history.sync="history.t4p3_1" />
+			label="银行名称"
+                              :history.sync="history.t4p3_1" 
+							  :disabled="htnr.t4p1_1 !== '1'" />
             ，抵押登记机构：
             <ht-auto-complete v-model="htnr.t4p3_2"
-                              :history.sync="history.t4p3_2" />
+			label="自然资源和规划局名称"
+                              :history.sync="history.t4p3_2" 
+							  :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p4      -->
         <p>
 
             抵押登记日期：
             <ht-date-picker v-model="htnr.t4p4_1"
-                            :history.sync="history.t4p4_1" />
+                            :history.sync="history.t4p4_1" 
+							:disabled="htnr.t4p1_1 !== '1'" />
             ，债务履行期限：
             <ht-auto-complete v-model="htnr.t4p4_2"
-                              :history.sync="history.t4p4_2" />
+			xl
+			label="XXXX年XX月XX日起XXXX年XX月XX日止"
+                              :history.sync="history.t4p4_2" 
+							  :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p5      -->
         <p>
 
             抵押类型：
-            <ht-auto-complete v-model="htnr.t4p5_1"
-                              :history.sync="history.t4p5_1" />
+            <!-- <ht-auto-complete v-model="htnr.t4p5_1"
+                              :history.sync="history.t4p5_1" /> -->
+			<ht-radio-group :items="['该商品房所占用的土地使用权设定抵押','该商品房在建工程设定抵押']"
+			                :history.sync="history.t4p5_1"
+			                v-model="htnr.t4p5_1" :disabled="htnr.t4p1_1 !== '1'" />
             ，抵押人：
             <ht-auto-complete v-model="htnr.t4p5_2"
-                              :history.sync="history.t4p5_2" />
+			label="开发企业名称"
+                              :history.sync="history.t4p5_2" :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p6      -->
         <p>
 
             抵押权人：
             <ht-auto-complete v-model="htnr.t4p6_1"
-                              :history.sync="history.t4p6_1" />
+			label="银行名称"
+                              :history.sync="history.t4p6_1" :disabled="htnr.t4p1_1 !== '1'" />
             ，抵押登记机构：
             <ht-auto-complete v-model="htnr.t4p6_2"
-                              :history.sync="history.t4p6_2" />
+			label="自然资源和规划局名称"
+                              :history.sync="history.t4p6_2" :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p7      -->
         <p>
 
             抵押登记日期：
             <ht-date-picker v-model="htnr.t4p7_1"
-                            :history.sync="history.t4p7_1" />
+			
+                            :history.sync="history.t4p7_1" :disabled="htnr.t4p1_1 !== '1'" />
             ，债务履行期限：
             <ht-auto-complete v-model="htnr.t4p7_2"
-                              :history.sync="history.t4p7_2" />
+			xl
+			label="XXXX年XX月XX日起XXXX年XX月XX日止"
+                              :history.sync="history.t4p7_2" :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p8      -->
         <p>抵押权人同意该商品房转让的证明及关于抵押的相关约定见附件三</p>
@@ -236,12 +264,14 @@
         <!--   t5p4      -->
         <p> 4．
             <ht-auto-complete v-model="htnr.t5p4_1"
+			label="对房屋的权利状况进行承诺说明"
                               :history.sync="history.t5p4_1"
                               xxl />
         </p>
         <!--   t5p5      -->
         <p> 5．
             <ht-auto-complete v-model="htnr.t5p5_1"
+			label="对房屋的权利状况进行承诺说明"
                               xxl
                               :history.sync="history.t5p5_1" />
         </p>
