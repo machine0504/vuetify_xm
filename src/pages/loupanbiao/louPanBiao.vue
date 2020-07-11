@@ -150,11 +150,15 @@ export default {
     };
   },
   created() {
-    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
     console.log("dwInfo=====");
     console.log(dwInfo);
     let data = this.$route.query;
-    data.dwxh = dwInfo.dwxh;
+    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    if(dwInfo){
+      data.dwxh = dwInfo.dwxh;
+    }else{
+      data.dwxh = "000";
+    }
     console.log("query=====");
     console.log(this.$route.query);
     this.lhName = decodeURIComponent(this.$route.query.lh);

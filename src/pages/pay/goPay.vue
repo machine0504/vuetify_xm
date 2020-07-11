@@ -14,18 +14,18 @@
       <v-card>
 
         <v-row cols="12" style="margin:10px;" align="center" justify="center">
-            <v-col style="color:#c0c0c0;" cols="4">收款银行</v-col>
-            <v-col cols="8" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
+            <v-col style="color:#c0c0c0;" cols="6">收款银行</v-col>
+            <v-col cols="6" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
         </v-row>
 
         <v-row cols="12" style="margin:10px;">
-            <v-col style="color:#c0c0c0;" cols="4">应付金额</v-col>
-            <v-col cols="8" align="end">{{zje}}元</v-col>
+            <v-col style="color:#c0c0c0;" cols="6">应付金额</v-col>
+            <v-col cols="6" align="end">{{zje}}元</v-col>
         </v-row>
 
         <v-row cols="12" style="margin:10px;" align="center" justify="center">
-            <v-col style="color:#c0c0c0;" cols="4">本次付款金额</v-col>
-            <v-col cols="8" align="end">
+            <v-col style="color:#c0c0c0;" cols="6">本次付款金额</v-col>
+            <v-col cols="6" align="end">
                 <v-text-field v-model="realMoney">
                     <v-icon small slot="append">元</v-icon>
                 </v-text-field>
@@ -39,8 +39,8 @@
             元{{zje}}
         </v-col> -->
         <v-row cols="12" style="margin:10px;">
-            <v-col style="color:#c0c0c0;" cols="4">订单信息</v-col>
-            <v-col cols="8" align="end">一体化平台-消费</v-col>
+            <v-col style="color:#c0c0c0;" cols="6">订单信息</v-col>
+            <v-col cols="6" align="end">一体化平台-消费</v-col>
         </v-row>
         <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
             <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
