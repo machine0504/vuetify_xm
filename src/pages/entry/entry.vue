@@ -47,6 +47,18 @@
 						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
 							<bit-input label="产权来源" suffix="㎡" ></bit-input>
 						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="自来水户号"></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="国家电网户号"></bit-input>
+						</v-col>
+							<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="天燃气户号"></bit-input>
+						</v-col>
+						<v-col class="pa-2 ma-0 pb-0" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="有线电视户号"></bit-input>
+						</v-col>
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="py-0">
