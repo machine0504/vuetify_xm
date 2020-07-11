@@ -16,7 +16,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="成交价格" v-model="modulesData.hd.cjjg" suffix="元"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -291,8 +290,11 @@
 										<bit-date label="结束日期" v-model="jd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="债权数额" v-model="jd_ql.dyq.cjje" suffix="元" :rules="formRules.moneyRules"></bit-input>
-								</v-col>
+										<bit-input label="评估价格" v-model="jd_ql.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="债权数额" v-model="jd_ql.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -386,8 +388,8 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="5" lg="3"  >
 								<div class="my-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-									<v-btn x-large color="error" width="46%" @click="ysDisagreeFn">返回</v-btn>
-									<v-btn x-large color="primary" width="46%" @click="ysAgreeFn">提交</v-btn>
+									<v-btn x-large color="error" @click="ysDisagreeFn">返回</v-btn>
+									<v-btn x-large color="primary" @click="ysAgreeFn">{{grInfo.dwinfo.dwlb=='银行'?'提交并通知购房人':'提交'}}</v-btn>
 								</div>
 							</v-col>
 						</v-row>
@@ -579,7 +581,7 @@ export default {
 			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
 		},
 		goContractFn1(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}&cjje=${this.jd_ql.dyq.cjje}&qlqsrq=${this.jd_ql.dyq.qlqsrq}&qljsrq=${this.jd_ql.dyq.qljsrq}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}&cjjg=${this.jd_ql.dyq.cjjg}&qlqsrq=${this.jd_ql.dyq.qlqsrq}&qljsrq=${this.jd_ql.dyq.qljsrq}`)});
 		},
 		//快捷输入意见
 		setYJFn(yj,type){
@@ -614,9 +616,20 @@ export default {
 					// console.log(this.modulesData)
 					await this.$api.saveData(this.modulesData).then(async res=>{
 						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:(this.yijian.val!='')?this.yijian.val:'同意'}).then(async res => {
+							let shareConfig = {
+								config1: '坐落:',
+								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+								config11: '业务编号:',
+								config22: this.ywbh,
+								config3: '请向购房人展示或分享此二维码'
+							};
+							let sessionId = 'shareConfig_' + this.$bit.uuid();
+							await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 							await this.$loading.hide();
-							this.$message.success('提交成功!');
-							this.$bit.router.replace('/index');
+							this.$bit.router.replace('/share', {
+								share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+								shareType: sessionId
+							});
 						}).catch(err=>{this.$loading.hide();});
 					}).catch(err=>{this.$loading.hide();});
 				}
