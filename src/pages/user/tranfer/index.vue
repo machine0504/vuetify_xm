@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-row dense>
+    <v-row dense v-if="iserr">
       <v-col cols="12" v-for="(item,index) in houseInfo" :key="index">
         <v-card elevation="12">
           <v-card-title class="headline">我的房屋信息{{index+1}}</v-card-title>
@@ -44,7 +44,12 @@
                 ></v-text-field>
               </v-col>
             </v-row>
-            <v-chip class="ma-2" color="indigo" text-color="white" @click="test(item.yd_f.zhlist[0].hlist)">
+            <v-chip
+              class="ma-2"
+              color="indigo"
+              text-color="white"
+              @click="test(item.yd_f.zhlist[0].hlist)"
+            >
               <v-avatar left>
                 <v-icon>mdi-home-analytics</v-icon>
               </v-avatar>已登房屋
@@ -135,7 +140,7 @@
                 <v-icon>mdi-shield-key</v-icon>
               </v-avatar>已登权利
             </v-chip>
-            <!-- <v-row dense>
+            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -164,7 +169,7 @@
                   clearable
                 ></v-text-field>
               </v-col>
-            </v-row> -->
+            </v-row>
             <v-chip class="ma-2" color="indigo" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-clipboard-flow</v-icon>
@@ -233,11 +238,11 @@ export default {
       tnjzmj: "", //套内建筑面积
       djdydm: "", //登记单元代码
       qlxz: "", //权利性质
-      gyfe: "" ,//共有份额
-      zls:"",//自来水
-      gjdw:"",//国家电网
-      trq:"",//天然气
-      yxds:"",//有线电视
+      zls: "", //自来水
+      gjdw: "", //国家电网
+      trq: "", //天然气
+      yxds: "", //有线电视
+      iserr: false
     };
   },
   created() {
@@ -265,19 +270,18 @@ export default {
             }
           ]);
         } else {
-          for (let i in res.fwxx) {
-            this.houseInfo.push(res.fwxx[i]);
-          }
+          res.fwxx.forEach(item=>{
+            this.houseInfo.push(item)
+            this.iserr = true;
+          })
         }
       });
   },
   methods: {
     //保存
-    save(index) {
-
-    },
-    test(e){
-      console.log(e)
+    save(index) {},
+    test(e) {
+      console.log(e);
     }
   }
 };
