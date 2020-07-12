@@ -90,12 +90,21 @@ export default {
     },
     //扫描二维码
     fnScan() {
-			this.$bit.plugins.bitScan().then(result=>{
-				result.text=result.text.match(/bitscan(\S*)/)[1]
-				this.$router.replace(result.text);
-			}).catch(error=>{
-				this.$message.error(error);
-			})
+      if(this.$bit.plugins.bitScan()){
+        this.$bit.plugins.bitScan().then(result=>{
+          alert(result)
+          result.text=result.text.split('bitscan')[1]
+          this.$router.replace(result.text);
+        }).catch(error=>{
+          if(error==='请允许摄像头权限'){
+            return
+          }else{
+            this.$$message.error(error)
+          }
+        })
+      }else{
+        this.$$message.error('此设备暂不支持扫描')
+      }
     }
   }
 };
