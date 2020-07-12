@@ -309,7 +309,7 @@ export default {
             // if(Cordova){
 			// 	//人脸识别----
 			// 	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// 	this.$bit.bitKyc({
+			// 	this.$bit.plugins.bitKyc({
 			// 	grqch: grInfo.grqch,//姓名
 			// 	zjhm: grInfo.zjhm//身份证号
 			// 	}).then(res=>{
