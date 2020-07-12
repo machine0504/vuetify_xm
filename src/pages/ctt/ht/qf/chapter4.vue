@@ -52,7 +52,7 @@
         <!--   t10p3     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p3_1"
-			:label=wyzr
+			:label=WYZR
                                         :history.sync="history.t10p3_1" />
         </p>
         <!--   t10p4     -->
@@ -64,7 +64,7 @@
         <!--   t10p5     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p5_1"
-			:label=wyzr
+			:label=WYZR
                                         :history.sync="history.t10p5_1" />
         </p>
         <!--   t10p6     -->
@@ -76,7 +76,7 @@
         <!--   t10p7     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p7_1"
-			:label=wyzr
+			:label=WYZR
                                         :history.sync="history.t10p7_1" />
         </p>
         <!--   t10p8     -->
@@ -88,7 +88,7 @@
         <!--   t10p9     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p9_1"
-			:label=wyzr
+			:label=WYZR
                                         :history.sync="history.t10p9_1" />
         </p>
         <!--   t10p10     -->
@@ -157,7 +157,7 @@
         <p>（2）
             <ht-text-area-auto-complete v-model="htnr.t10p17_1"
                                         :disabled="htnr.t10p14_1 !== '2'"
-										label="双方自行约定的处理方式描述说明"
+										:label=SFYD
                                         :history.sync="history.t10p17_1" />
         </p>
         <!--   t10p18     -->
@@ -246,35 +246,35 @@
         <!--   t10p29     -->
         <p>1．小区内绿地率未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p29_1"
-			label="约定的处理内容描述说明"
+			:label=SFYD
                               :history.sync="history.t10p29_1" />
             。
         </p>
         <!--   t10p30     -->
         <p>2．小区内非市政道路未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p30_1"
-			label="约定的处理内容描述说明"
+			:label=SFYD
                               :history.sync="history.t10p30_1" />
             。
         </p>
         <!--   t10p31     -->
         <p>3．规划的车位、车库未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p31_1"
-			label="约定的处理内容描述说明"
+			:label=SFYD
                               :history.sync="history.t10p31_1" />
             。
         </p>
         <!--   t10p32     -->
         <p>4．物业服务用房未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p32_1"
-			label="约定的处理内容描述说明"
+			:label=SFYD
                               :history.sync="history.t10p32_1" />
             。
         </p>
         <!--   t10p33     -->
         <p>5．其他设施未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p33_1"
-			label="约定的处理内容描述说明"
+			:label=SFYD
                               :history.sync="history.t10p33_1" />
             。
         </p>
@@ -347,14 +347,14 @@
         <p>（1）
             <ht-auto-complete v-model="htnr.t11p15_1"
                               xxxl
-							  label="处理方式内容描述说明"
+							  :label=SFYD
                               :history.sync="history.t11p15_1" />
         </p>
         <!--   t11p16     -->
         <p>（2）
             <ht-auto-complete v-model="htnr.t11p16_1"
                               xxxl
-							  label="处理方式内容描述说明"
+							  :label=SFYD
                               :history.sync="history.t11p16_1" />
         </p>
 
@@ -420,7 +420,7 @@
         <p>2．
             <ht-auto-complete xxxl
                               v-model="htnr.t12p6_1"
-							  label="双方约定的处理方式内容描述说明"
+							  :label=SFYD
                               :disabled="htnr.t12p1_1 !== '2'"
                               :history.sync="history.t12p6_1" />
             。
@@ -447,7 +447,8 @@
         },
         data() {
             return {
-				wyzr: "填写双方协商不解决问题时，诉讼解决追究违约责任（违约责任是指合同当事人一方不履行合同义务或履行合同义务不符合合同约定所应承担的民事责任）"
+				WYZR: "填写双方协商不解决问题时，诉讼解决追究违约责任（违约责任是指合同当事人一方不履行合同义务或履行合同义务不符合合同约定所应承担的民事责任）",
+				SFYD: "请按照双方约定填写",
 			}
         },
         computed: {
