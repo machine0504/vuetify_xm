@@ -692,7 +692,7 @@ export default {
 			let sessionId = 'shareConfig_'+this.$bit.uuid();
 			await this.$bit.session.setItem(sessionId,JSON.stringify(shareConfig));
 			this.$bit.router.push('/share',{
-				share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+				share:encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
 				shareType:sessionId
 			})
 		},
@@ -744,7 +744,7 @@ export default {
 				let sessionId = 'shareConfig_'+this.$bit.uuid();
 				await this.$bit.session.setItem(sessionId,JSON.stringify(shareConfig));
 				this.$bit.router.push('/share',{
-					share:encodeURIComponent(`${window.location.href.replace(window.location.hash,`#/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+					share:encodeURIComponent(`bitscan/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
 					shareType:sessionId
 				})
 			}
