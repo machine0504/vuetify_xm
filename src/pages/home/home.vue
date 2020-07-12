@@ -10,10 +10,10 @@
           interval="5000"
         >
           <v-carousel-item v-for="(item, i) in slides" :key="i">
-              <v-row class="fill-height" align="center" justify="center">
-                <!-- <div class="display-3">{{ slide }} Slide</div> -->
-                <v-img :src="item.src" width="100%" height="100%"></v-img>
-              </v-row>
+            <v-row class="fill-height" align="center" justify="center">
+              <!-- <div class="display-3">{{ slide }} Slide</div> -->
+              <v-img :src="item.src" width="100%" height="100%"></v-img>
+            </v-row>
           </v-carousel-item>
         </v-carousel>
         <v-form>
@@ -38,7 +38,12 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
-              <v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/worklist.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
               <span class="icon-text">查询</span>
             </v-col>
             <v-col
@@ -49,7 +54,12 @@
               v-if="listshow"
               @click="()=>{$router.push('/jiaoKuan')}"
             >
-              <v-img width="40" height="40" src="../../assets/sendmoney.svg" lazy-src="../../assets/loading.gif"></v-img>
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
             <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
@@ -109,11 +119,11 @@ export default {
           fn: () => {}
         },
         {
-          src:require("../../assets/home_header_bg.jpg"),
-          fn:()=>{}
+          src: require("../../assets/home_header_bg.jpg"),
+          fn: () => {}
         }
       ],
-      height:150,
+      height: 150,
       listshow: true,
       tooltip: false,
       //用户ID
@@ -198,6 +208,9 @@ export default {
       zjfg: [
         require("../../assets/icons/存量房抵押.jpg"),
         require("../../assets/icons/现房抵押.jpg"),
+        require("../../assets/icons/在建工程抵押.jpg"),
+        require("../../assets/icons/存量房抵押.jpg"),
+        require("../../assets/icons/现房抵押.jpg"),
         require("../../assets/icons/在建工程抵押.jpg")
       ],
       yh: [
@@ -239,10 +252,10 @@ export default {
     } else {
       this.cols = 3;
     }
-    if(document.body.clientWidth>600){
-      this.height=200
-    }else{
-      this.height=150
+    if (document.body.clientWidth > 600) {
+      this.height = 200;
+    } else {
+      this.height = 150;
     }
     if (baseconf.baseconf.login == "wanshitong") {
       // alert(window.location.href)
@@ -350,23 +363,23 @@ export default {
             })
             .then(res => {
               console.log(res);
-              for (let i in res) {
+              res.forEach((item, i) => {
                 //住建
                 this.typeArray.push({
-                  name: res[i].llywmc,
+                  name: item.llywmc,
                   fn: () => {
                     this.$router.push(
                       `${
-                        res[i].children.length === 1
-                          ? "ctt/yw/pubyw?ywxh=" + res[i].children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(res[i].children)
+                        item.children.length === 1
+                          ? "ctt/yw/pubyw?ywxh=" + item.children[0].ywdyxh
+                          : "filecard?data=" + JSON.stringify(item.children)
                       }`
                     );
                   },
                   show: true,
                   src: this.zjfg[i]
                 });
-              }
+              });
               this.inite();
             });
         } else if (e.dwinfo.dwlb === "开发企业") {
@@ -378,32 +391,30 @@ export default {
             // .get('/qx/menus/all?xtmc=一体化')
             .then(res => {
               console.log(res);
-              for (let i in res) {
+              res.forEach((item, i) => {
                 this.typeArray.push({
-                  // name: res[i].hdmc.match(/(\S*)\//)[1],
                   name:
-                    res[i].hdmc.indexOf("/") === -1
-                      ? res[i].hdmc
-                      : res[i].hdmc.match(/(\S*)\//)[1],
+                    item.hdmc.indexOf("/") == -1
+                      ? item.hdmc
+                      : item.hdmc.split("/")[0],
                   fn: () => {
                     this.$router.push(
                       `${
-                        res[i].children.length === 1
-                          ? "list?ywxh=" + res[i].children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(res[i].children)
+                        item.children.length === 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard?data=" + JSON.stringify(item.children)
                       }`
                     );
                   },
                   show: true,
                   src: this.kfqy[i]
                 });
-              }
-
-              for (let k in this.typeArray) {
-                if (this.typeArray[k].name === "卖抵期房") {
-                  this.newarr = this.typeArray.splice(k, 1);
+              });
+              this.typeArray.forEach((item, i) => {
+                if (item.name === "卖抵期房") {
+                  this.newarr = this.typeArray.splice(i, 1);
                 }
-              }
+              });
               this.typeArray.unshift(this.newarr[0]);
               this.inite();
             });
@@ -413,26 +424,25 @@ export default {
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
             })
-            //.get('/qx/menus/all?xtmc=一体化')
             .then(res => {
               console.log(res);
-              for (let i in res) {
+              res.forEach((item, i) => {
+                //银行
                 this.typeArray.push({
-                  name: res[i].hdmc,
-                  //name:res[i].hdmc,
+                  name: item.hdmc,
                   fn: () => {
                     this.$router.push(
                       `${
-                        res[i].children.length === 1
-                          ? "list?ywxh=" + res[i].children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(res[i].children)
+                        item.children.length === 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard?data=" + JSON.stringify(item.children)
                       }`
                     );
                   },
                   show: true,
                   src: this.yh[i]
                 });
-              }
+              });
               this.inite();
             });
         }
@@ -444,45 +454,44 @@ export default {
           // .get('/qx/menus/all?xtmc=一体化')
           .then(res => {
             console.log(res);
-            for (let i in res) {
+            res.forEach((item, i) => {
               //消费者
               if (
-                res[i].hdmc === "转出抵存量房/转入抵存量房" &&
+                item.hdmc === "转出抵存量房/转入抵存量房" &&
                 e.userinfo.grxh === 71162
               ) {
                 this.typeArray.push({
-                  name: res[i].hdmc.match(/(\S*)\//)[1],
+                  name: item.hdmc.match(/(\S*)\//)[1],
                   fn: () => {
                     this.$router.push(
                       `${
-                        res[i].children.length === 1
-                          ? "list?ywxh=" + res[i].children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(res[i].children)
+                        item.children.length === 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard?data=" + JSON.stringify(item.children)
                       }`
                     );
                   },
                   show: true,
                   src: this.xfz[i]
                 });
-                for (let k in this.typeArray) {
-                  if (this.typeArray[k].name === "转出抵存量房") {
-                    this.newarr = this.typeArray.splice(k, 1);
+                this.typeArray.forEach((item, i) => {
+                  if (item.name === "转出抵存量房") {
+                    this.newarr = this.typeArray.splice(i, 1);
                   }
-                }
+                });
                 this.typeArray.unshift(this.newarr[0]);
               } else {
                 this.typeArray.push({
-                  // name: res[i].hdmc.match(/\/(\S*)/)[1],
                   name:
-                    res[i].hdmc.indexOf("/") === -1
-                      ? res[i].hdmc
-                      : res[i].hdmc.match(/\/(\S*)/)[1],
+                    item.hdmc.indexOf("/") === -1
+                      ? item.hdmc
+                      : item.hdmc.match(/\/(\S*)/)[1],
                   fn: () => {
                     this.$router.push(
                       `${
-                        res[i].children.length === 1
-                          ? "list?ywxh=" + res[i].children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(res[i].children)
+                        item.children.length === 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard?data=" + JSON.stringify(item.children)
                       }`
                     );
                   },
@@ -490,13 +499,7 @@ export default {
                   src: this.xfz[i]
                 });
               }
-            }
-            // for(let k in this.typeArray){
-            //     if(this.typeArray[k].name==='转出抵存量房'){
-            //       this.newarr=this.typeArray.splice(k,1)
-            //     }
-            //   }
-            //   this.typeArray.unshift(this.newarr[0])
+            });
             this.inite();
           });
       }

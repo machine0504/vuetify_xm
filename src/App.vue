@@ -91,7 +91,7 @@ export default {
     //扫描二维码
     fnScan() {
 			this.$bit.plugins.bitScan().then(result=>{
-				result.text=result.text.match(/#(\S*)/)[1]
+				result.text=result.text.match(/bitscan(\S*)/)[1]
 				this.$router.replace(result.text);
 			}).catch(error=>{
 				this.$message.error(error);
