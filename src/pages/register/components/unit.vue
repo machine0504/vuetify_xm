@@ -199,12 +199,12 @@ export default {
     },
     //人脸识别-----------
     faceConfirm(){
-        this.$bit.bitKyc({
-          grqch: this.grqch,//姓名
+        this.$bit.plugins.bitKyc({
+          name: this.grqch,//姓名
           zjhm: this.Idcard//身份证号
         }).then(res=>{
           // alert(res)
-          res = JSON.parse(res);//字符串转对象
+          // res = JSON.parse(res);//字符串转对象
           if(res.msg == "活体核验成功"){
             this.smrz_uuid = res.data.smrz_uuid;
             this.smrz_auth = res.data.smrz_auth;
