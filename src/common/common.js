@@ -520,7 +520,7 @@
 						let bitkyc = window.bitKycFn;
 						if (bitkyc) {
 							bitkyc(kycobj, function(res) {
-								resolve(res)
+								resolve(JSON.parse(res))
 							}, function(err) {
 								reject(err)
 							})
@@ -536,14 +536,13 @@
 							    action: 'ALIFacePlugin.faceConfirmParam',
 							    params: {name:kycObj.name,code:kycObj.zjhm},
 							    success: function (res) {
-										alert(JSON.stringify(res))
-							            if(res.flag  == true) {
-							             res.msg = '活体核验成功';
-													 resolve(res)
-							            }else{
-														res.msg = '活体核验失败';
-														reject(res)
-													}
+										if(res.flag  == true) {
+										 res.msg = '活体核验成功';
+										 resolve(res)
+										}else{
+											res.msg = '活体核验失败';
+											reject(res)
+										}
 							    },
 							    fail: function (msg) {
 										reject(msg)
