@@ -20,7 +20,7 @@
 								<bit-input label="幢编码" v-model="zhxx.zhbm" disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
-								<bit-select label="宗地坐落" v-model="zhxx.zdxh" item-text="zl" item-value="zdxh" :items="zdxhItems" disabled></bit-select>
+								<bit-input label="宗地坐落" v-model="zhxx.zdzl" auto-grow disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
 								<bit-input label="项目名称" v-model="zhxx.xmmc" maxlength="50" :counter="50" disabled></bit-input>
@@ -121,7 +121,7 @@
 									<bit-input label="幢编码" v-model="zhxx_xf.zhbm" disabled></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-select label="宗地坐落" v-model="zhxx_xf.zdxh" item-text="zl" item-value="zdxh" :items="zdxhItems"></bit-select>
+									<bit-input label="宗地坐落" v-model="zhxx_xf.zdzl" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
 									<bit-input label="项目名称" v-model="zhxx_xf.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
@@ -186,32 +186,25 @@
 									 :items="$selectList.ghyt"></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs"  maxlength="15" :counter="15"
-									 type="number" clearable></bit-input>
+									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" maxlength="15" :counter="15" type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj"  maxlength="15" :counter="15"
-									 type="number" clearable></bit-input>
+									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj" maxlength="15" :counter="15" type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj"  maxlength="15" :counter="15"
-									 type="number" clearable></bit-input>
+									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj" maxlength="15" :counter="15" type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj"  maxlength="15" :counter="15"
-									 type="number" clearable></bit-input>
+									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj" maxlength="15" :counter="15" type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh"  maxlength="20" :counter="20"
-									 type="number" clearable></bit-input>
+									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh" maxlength="20" :counter="20" type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm"  maxlength="100" :counter="100"
-									 clearable auto-grow></bit-input>
+									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm" maxlength="100" :counter="100" clearable auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="说明" v-model="zhxx_xf.shm"  maxlength="100" :counter="100"
-									 clearable auto-grow></bit-input>
+									<bit-input label="说明" v-model="zhxx_xf.shm" maxlength="100" :counter="100" clearable auto-grow></bit-input>
 								</v-col>
 							</v-row>
 						</v-card>
@@ -528,15 +521,14 @@
 		float6Rules,
 		intRules,
 		mjRules
-	} from '../../../../../../common/validate-rules'
+	} from '@/common/validate-rules'
 	import {
 		getZh1ByTj,
 		zh1Split
-	} from '../../../../../../apis/ctt-zh'
+	} from '@/apis/ctt-zh'
 	import {
 		zy_query,
-		zy_querybycjr
-	} from '../../../../../../apis/ctt-hu.js'
+	} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
 			//底部导航
@@ -570,12 +562,11 @@
 					value: "3",
 				}
 			],
-			zdxhItems: [],
 			//新户是否操作完毕老户
 			operedHxhList: [],
 			chaifen_sunList: {},
 			zhujian: 0,
-			
+
 			paramObj: null,
 			ywxh: null,
 			zxh: null,
@@ -586,20 +577,14 @@
 			this.paramObj = this.$bit.router.get(this)
 			this.ywxh = this.paramObj.ywxh;
 			this.zxh = this.paramObj.zxh;
-			this.$http.post("/businesszy/zd/query", {
-					"query": {
-						"issfyx": "1"
-					}
-				})
-				.then(res => {
-					this.zdxhItems = res
-				});
 			// 通过接口获取
 			let pData = {
 				"query": {}
 			}
 			pData.query.zxh = this.zxh
 			pData.query.issfyx = "1"
+
+			//获取幢详细信息
 			getZh1ByTj(pData).then(resp => {
 				//获取数据并校验数据
 				console.log(pData)
@@ -610,9 +595,14 @@
 				this.zhxx_xf = JSON.parse(JSON.stringify(this.zhxx));
 				//现房的信息修改
 				this.zhxx_xf.jzhwzht = "3";
+				this.zhxx_xf.qxfmc = "现房";
 				this.zhxx_xf.zxh = null;
+				this.zhxx_xf.ywbh = null;
+				
 			});
-			zy_querybycjr("h", this.pageNo, 9999, {
+
+			//获取幢下的户信息
+			zy_query("h", {
 				zxh: this.zxh
 			}).then(resp => {
 				this.oldHuList = resp.rows;
@@ -634,6 +624,8 @@
 				//新房某些信息置空
 				newHu1.hxh = null;
 				newHu1.ywbh = null;
+				// newHu1.hdjdydm = null;
+				// newHu1.fbm = null;
 				newHu1.jzhwzht = 3;
 				newHu1._oldObj = huItem;
 				newHu1._sun = 1; //注意
@@ -826,14 +818,15 @@
 					this.$message.error("现户列表必填信息不能为空！");
 					return false;
 				}
+				console.log("初步校验通过0", this.newHuList);
 				//建筑面积校验
-				for (let i in this.newHuList) {
-					if (this.newHuList[i].jzmj != parseFloat(this.newHuList[i].tnjzmj) + parseFloat(this.newHuList[i].ftjzmj)) {
-						this.$message.error('存在户标题[' + this.newHuList[i].biaoti + ']，建筑面积必须等于分摊建筑面积与套内建筑面积之和,请确认!')
+				for (let newHu of this.newHuList) {
+					if (newHu.jzmj != parseFloat(newHu.tnjzmj) + parseFloat(newHu.ftjzmj)) {
+						this.$message.error('存在户标题[' + newHu.biaoti + ']，建筑面积必须等于分摊建筑面积与套内建筑面积之和,请确认!')
 						return false
 					}
 				}
-				console.log("初步校验通过", this.newHuList);
+				console.log("初步校验通过1", this.newHuList);
 				console.log("临时数据_sunList", this.chaifen_sunList)
 				console.log("新=幢数据", this.zhxx_xf);
 				console.log("新=户数据hs", hs);
@@ -845,7 +838,8 @@
 					hs: hs
 				};
 				console.log("封装请求数据postData", postData);
-				this.$http.post("/xxx", postData).then(res => {
+				this.$http.post("/businesszy/qzx", postData).then(res => {
+					this.is_success = true;
 					this.$message.success("操作成功");
 				}).catch(err => {
 					this.$message.error(err);
