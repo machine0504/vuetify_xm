@@ -200,7 +200,7 @@ export default {
     //人脸识别-----------
     faceConfirm(){
         this.$bit.plugins.bitKyc({
-          name: this.grqch,//姓名
+          grqch: this.grqch,//姓名
           zjhm: this.Idcard//身份证号
         }).then(res=>{
           // alert(res)
