@@ -447,9 +447,9 @@ export default {
 					}
 				},
 				yijian:{
-				error:false,
-				val:''
-			}
+					error:false,
+					val:''
+				}
 	    }
 	},
 	async activated(){
@@ -491,6 +491,10 @@ export default {
 					};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
+					this.yijian = {
+						error:false,
+						val:''
+					}
 					this.isLoad = true;
 					this.isErr = false;
 					this.init();
