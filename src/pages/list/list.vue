@@ -102,7 +102,7 @@ export default {
 			isLoad: true,
 			keyword: '',
 			currPageNo: 1, //当前页
-			pageSize: 20, //每页显示多少
+			pageSize: 10, //每页显示多少
 			pageTotal: 0, //总页数
 			total: 0, //总数
 			headers: [],
