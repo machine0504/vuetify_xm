@@ -621,7 +621,7 @@ export default {
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 					await this.$loading.hide();
 					this.$bit.router.replace('/share', {
-						share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+						share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
 						shareType: sessionId
 					});
 				}).catch(async err=>{
