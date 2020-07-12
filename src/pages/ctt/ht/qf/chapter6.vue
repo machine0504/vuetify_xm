@@ -11,17 +11,19 @@
             <ht-auto-complete ssm
                               v-model="htnr.t14p3_1"
                               number
+							  label="数字"
                               :history.sync="history.t14p3_1" />
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息；同时，出卖人按照全部房价款的
             <ht-auto-complete ssm
                               v-model="htnr.t14p3_2"
                               number
+							  label="数字"
                               :history.sync="history.t14p3_2" />
             %向买受人支付违约金。买受人不解除合同的，有权要求出卖人赔偿由此造成的损失，双方约定如下：
         </p>
         <!--   t14p4     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t14p4_1"
+            <ht-text-area-auto-complete v-model="htnr.t14p4_1" :label=SFYD 
                                         :history.sync="history.t14p4_1" />
         </p>
 
@@ -36,19 +38,19 @@
         <!--   t15p4     -->
         <p>3．
             <ht-auto-complete xxl
-                              v-model="htnr.t15p4_1"
+                              v-model="htnr.t15p4_1" label="其他变更内容说明" 
                               :history.sync="history.t15p4_1" />
         </p>
         <!--   t15p5     -->
         <p>4．
             <ht-auto-complete xxl
-                              v-model="htnr.t15p5_1"
+                              v-model="htnr.t15p5_1" label="其他变更内容说明" 
                               :history.sync="history.t15p5_1" />
         </p>
         <!--   t15p6     -->
         <p>5．
             <ht-auto-complete xxl
-                              v-model="htnr.t15p6_1"
+                              v-model="htnr.t15p6_1" label="其他变更内容说明" 
                               :history.sync="history.t15p6_1" />
         </p>
         <!--   t15p7     -->
@@ -58,17 +60,19 @@
             <ht-auto-complete ssm
                               v-model="htnr.t15p8_1"
                               number
+							  label="数字"
                               :history.sync="history.t15p8_1" />
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息；同时，出卖人按照全部房价款的
             <ht-auto-complete ssm
                               v-model="htnr.t15p8_2"
                               number
+							  label="数字"
                               :history.sync="history.t15p8_2" />
             %向买受人支付违约金。买受人不解除合同的，有权要求出卖人赔偿由此造成的损失，双方约定如下：
         </p>
         <!--   t15p9     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t15p9_1"
+            <ht-text-area-auto-complete v-model="htnr.t15p9_1" :label=SFYD
                                         :history.sync="history.t15p9_1" />
         </p>
 
@@ -90,7 +94,9 @@
             },
         },
         data() {
-            return {}
+            return {
+				SFYD: "请按照双方约定填写",
+			}
         },
         computed: {
             htnr: {
