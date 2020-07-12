@@ -507,25 +507,91 @@
 			return showData
 		}
 
-		//cordova face++ 人脸识别
-		const bitKyc = async (kycObj) => {
-			let kycobj = {
-				url: baseconf.baseUrl,
-				...kycObj
-			}
-			return new Promise((resolve, reject) => {
-				let bitkyc = window.bitKycFn;
-				if (bitkyc) {
-					bitkyc(kycobj, function(res) {
-						resolve(res)
-					}, function(err) {
-						reject(err)
+		//调用原生方法
+		const plugins = {
+			//人脸识别 
+			bitKyc:async(kycObj)=>{
+				if(baseconf.baseconf.login=='amazon'){
+					let kycobj = {
+						url: baseconf.baseUrl,
+						...kycObj
+					}
+					return new Promise((resolve, reject) => {
+						let bitkyc = window.bitKycFn;
+						if (bitkyc) {
+							bitkyc(kycobj, function(res) {
+								resolve(JSON.parse(res))
+							}, function(err) {
+								reject(err)
+							})
+						} else {
+							reject('cordova 不存在 bitkyc')
+						}
 					})
-				} else {
-					reject('cordova 不存在 bitkyc')
+				}else if (baseconf.baseconf.login=='wanshitong'){
+					return new Promise((resolve, reject) => {
+						let Croods = window.croods;
+						if (Croods) {
+							Croods.customPlugin({
+							    action: 'ALIFacePlugin.faceConfirmParam',
+							    params: {name:kycObj.grqch,code:kycObj.zjhm},
+							    success: function (res) {
+										if(res.flag  == true) {
+										 res.msg = '活体核验成功';
+										 resolve(res)
+										}else{
+											res.msg = '活体核验失败';
+											reject(res)
+										}
+							    },
+							    fail: function (msg) {
+										reject(msg)
+							    }
+							});
+						} else {
+							reject('croods 不存在')
+						}
+					})
 				}
-			})
+			},
+			//扫描
+			bitScan:async () =>{
+				if(baseconf.baseconf.login=='amazon'){
+					return new Promise((resolve, reject) => {
+						let Cordova = window.cordova;
+						if (Cordova) {
+						  Cordova.plugins.barcodeScanner.scan(result => {
+						      resolve(result);
+						    },error => {
+						      reject('扫描调取失败,请重试!')
+						    }
+						  )
+						} else {
+							reject('cordova 不存在')
+						}
+					})
+				}else if(baseconf.baseconf.login=='wanshitong'){
+					return new Promise((resolve, reject) => {
+						let Croods = window.croods;
+						if (Croods) {
+							Croods.scanQRCode({
+							    success: function (res) {
+										res.text = res.result;
+										resolve(res);
+							    },
+							    fail: function (msg) {
+										reject(msg)
+							    }
+							});
+						} else {
+							reject('croods 不存在')
+						}
+					})
+				}
+			}
 		}
+
+		
 
 		export default {
 			session,
@@ -537,5 +603,5 @@
 			listStatus,
 			scrollToErr,
 			moduleShow,
-			bitKyc
+			plugins
 		}
