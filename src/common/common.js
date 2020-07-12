@@ -534,7 +534,7 @@
 						if (Croods) {
 							Croods.customPlugin({
 							    action: 'ALIFacePlugin.faceConfirmParam',
-							    params: {name:kycObj.name,code:kycObj.zjhm},
+							    params: {name:kycObj.grqch,code:kycObj.zjhm},
 							    success: function (res) {
 										if(res.flag  == true) {
 										 res.msg = '活体核验成功';
