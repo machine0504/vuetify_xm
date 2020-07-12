@@ -90,7 +90,7 @@
 			fywxh: null,
 			ywxh: null,
 			//操作按钮显示
-			czBtn: true,//发起业务，操作按钮的控制显示
+			czBtn: true, //发起业务，操作按钮的控制显示
 
 		}),
 		created() {
@@ -271,6 +271,7 @@
 						// jzhwzht: "2",
 						xmmc: this.xmmc
 					}
+					//幢列表查询，期幢、现幢都进行查询
 					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
@@ -280,11 +281,14 @@
 					 * 业务查询列表
 					 */
 					this.czBtn = false
-					let ywxh = this.ywxh
+					let ywxh = null;
 					let postData = {}
 					//填写步骤，查询进行中zt=0，可以提交
 					if (this.activeBtn == 0) {
+						ywxh = this.ywxh;
 						postData.zt = this.activeBtn
+					} else {
+						ywxh = this.fywxh;
 					}
 					//反馈，查询所有，但是不能操作
 					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
