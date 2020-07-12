@@ -33,8 +33,18 @@
                   :disabled="index!==i"
                 ></v-text-field>
               </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-account-circle"
+                  :value="item1.gyfe"
+                  label="共有份额"
+                  clearable
+                  :disabled="index!==i"
+                ></v-text-field>
+              </v-col>
             </v-row>
-            <v-chip class="ma-2" color="indigo" text-color="white">
+            <v-chip class="ma-2" color="indigo" text-color="white" @click="test(item.yd_f.zhlist[0].hlist)">
               <v-avatar left>
                 <v-icon>mdi-home-analytics</v-icon>
               </v-avatar>已登房屋
@@ -125,7 +135,7 @@
                 <v-icon>mdi-shield-key</v-icon>
               </v-avatar>已登权利
             </v-chip>
-            <v-row dense>
+            <!-- <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -154,16 +164,7 @@
                   clearable
                 ></v-text-field>
               </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-shield-key"
-                  v-model="gyfe"
-                  label="共有份额"
-                  clearable
-                ></v-text-field>
-              </v-col>
-            </v-row>
+            </v-row> -->
             <v-chip class="ma-2" color="indigo" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-clipboard-flow</v-icon>
@@ -274,6 +275,9 @@ export default {
     //保存
     save(index) {
 
+    },
+    test(e){
+      console.log(e)
     }
   }
 };
