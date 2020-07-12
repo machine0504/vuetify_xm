@@ -144,7 +144,11 @@
 						show: true,
 						path: "/ctt/ziyuan/qzx/xj/sh?ywxh=8078&fywxh=6733"
 					},
-					
+					{
+						name: '期转现注销申请',
+						show: true,
+						path: "/ctt/ziyuan/qzx/zx/sq?ywxh=8083&fywxh=6738&qzx_ywxh=6733"
+					},
 					{
 						name: '幢新建申请',
 						show: true,
