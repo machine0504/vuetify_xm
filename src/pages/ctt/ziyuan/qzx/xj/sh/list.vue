@@ -24,7 +24,7 @@
 							 @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -89,6 +89,7 @@
 
 		}),
 		created() {
+			this.fywxh = this.$route.query.fywxh;
 			this.ywxh = this.$route.query.ywxh
 			this.queryByPage();
 		},
@@ -273,11 +274,14 @@
 					 * 业务查询列表
 					 */
 					this.czBtn = false
-					let ywxh = this.ywxh
+					let ywxh = null;
 					let postData = {}
 					//填写步骤，查询进行中zt=0，可以提交
 					if (this.activeBtn == 0) {
+						ywxh = this.ywxh;
 						postData.zt = this.activeBtn
+					} else {
+						ywxh = this.fywxh;
 					}
 					//反馈，查询所有，但是不能操作
 					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {

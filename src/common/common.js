@@ -563,7 +563,11 @@
 						  Cordova.plugins.barcodeScanner.scan(result => {
 						      resolve(result);
 						    },error => {
-						      reject('扫描调取失败,请重试!')
+									if(error==='请允许摄像头权限'){
+										return false;
+									}else{
+										reject('扫描调取失败,请重试!')
+									} 
 						    }
 						  )
 						} else {
