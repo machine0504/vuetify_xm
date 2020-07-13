@@ -97,7 +97,7 @@
       </v-btn> -->
     </v-row>
     <v-row justify="center">
-      <v-btn text to="/login">已有帐号去登录</v-btn>
+      <v-btn text to="/login" color="primary">已有帐号去登录</v-btn>
     </v-row>
   </v-container>
 </template>
@@ -162,7 +162,8 @@ export default {
   },
   methods: {
     seeAgreement() {
-      this.$router.replace("/agreement?id=1");
+      // console.log(123)
+      this.$router.replace('/agreement?id=1')
     },
     goPage() {
       if (this.$refs.form.validate()) {

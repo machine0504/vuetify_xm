@@ -44,7 +44,7 @@
 				<v-icon>mdi-locker-multiple</v-icon>
 			</v-btn>
 			<v-btn @click="resetFresh_0()">
-				<span>审核</span>
+				<span>填写</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
 			</v-btn>
 
@@ -146,6 +146,11 @@
 							align: 'center'
 						},
 						{
+							text: '业务名称',
+							value: "llywmc",
+							align: 'center'
+						},
+						{
 							text: '创建者',
 							value: "cjrmc",
 							align: 'center'
@@ -176,6 +181,11 @@
 					this.headers = [{
 							text: '业务编号',
 							value: 'ywbh',
+							align: 'center'
+						},
+						{
+							text: '业务名称',
+							value: "llywmc",
 							align: 'center'
 						},
 						{
