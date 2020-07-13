@@ -119,7 +119,7 @@
           }
         },
         created() {
-            if (!this.val && this.history && !this.readOnly && !this.disabled && !this.parent.htnr.hasSaved) {
+            if (!this.val && this.history && !this.readOnly && !this.disabled && !this.$parent.htnr.hasSaved) {
                this.val = this.history
             }
         }

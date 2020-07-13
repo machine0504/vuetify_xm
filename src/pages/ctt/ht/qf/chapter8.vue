@@ -14,7 +14,7 @@
         <p>（二）有关预售合同登记备案的其他约定如下：</p>
         <!--   t19p3     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t19p3_1" :label=SFYD 
+            <ht-text-area-auto-complete v-model="htnr.t19p3_1" :label=SFYD
                                         :history.sync="history.t19p3_1" />
         </p>
 
@@ -107,7 +107,10 @@
                 }
             }
         },
-        methods: {}
+        methods: {},
+        mounted() {
+            this.htnr = {...this.htnr}
+        }
 
     }
 </script>

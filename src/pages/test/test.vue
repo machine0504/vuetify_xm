@@ -1,6 +1,17 @@
 <template style="">
   <v-container style="padding:0px;">
-    <v-container style="text-align: center;padding:0px;">
+    <v-row style="padding: 5px;margin-left:10px;margin-right:3px;" cols="12" align="center" justify="center">
+      <v-col cols="4" align="center" justify="center">
+        <v-col style="background-color: #FFD700;padding: 5px;">抵押权</v-col>
+      </v-col>
+      <v-col cols="4" align="center" justify="center">
+        <v-col style="background-color: #4169E1;padding: 5px;">用益权</v-col>
+      </v-col>
+      <v-col cols="4" align="center" justify="center">
+        <v-col style="background-color: #e17f50;padding: 5px;">限制权</v-col>
+      </v-col>
+    </v-row>
+    <v-container style="text-align: center;padding:0px;margin-top:-13px;">
         <v-container>
           <v-card>
             <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
@@ -15,7 +26,7 @@
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
                 </v-col>  -->
-                <v-col cols="2">
+                <v-col>
                   <v-btn fab @click="moveLeft" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
@@ -23,7 +34,7 @@
                     <v-icon color="#fff">mdi-chevron-double-left</v-icon>
                   </v-btn>
                 </v-col>
-                <v-col class="pa-3" cols="5">
+                <v-col class="pa-3" cols="4">
                   {{danYuanHao}}
                   <!-- <transition 
                     enter-active-class="animate__animated animate__bounceOut" 
@@ -33,7 +44,7 @@
                   </transition> -->
                   单元
                 </v-col>
-                <v-col cols="2">
+                <v-col>
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
@@ -50,7 +61,7 @@
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
             <v-container no-gutters style="height:100%;overflow-y: hidden;">
     
-              <v-row id="waibu_row" v-fixed-scroll="test" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+              <v-row id="waibu_row" v-fixed-scroll="test" cols="12" style="max-height:calc(100% - 24px);overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
@@ -74,13 +85,19 @@
                   </v-col>
                 </v-col>
               </v-row>
+    <v-row justify="center" style="margin-top:0px;">
+        <v-btn class="ma-2" dark ripple min-width="250" color="#64B5F6">
+          提交
+          <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
+        </v-btn>
+    </v-row>
             </v-container>
+
           </v-carousel-item>
         </v-carousel>
 
-
-
     </v-container>
+
   </v-container>
 
 </template>
@@ -153,67 +170,84 @@ export default {
         {
           c:[
               {
-                "qsc": 0,
+                "qsc": 1,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"1001","choose":true,hdjdydm: "000000000000","yaoCeng": true,"syq":false,"dyq":false,"yyq":false,"xzq":false},
+                    {"fh":"1002","choose":true,hdjdydm: "000000000000","syq":false,"dyq":true,"yyq":false,"xzq":false},
                   ],
               },
               {
-                "qsc": 0,
+                "qsc": 2,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"2001","choose":true,hdjdydm: "000000000000","yaoCeng": true,"syq":false,"dyq":false,"yyq":true,"xzq":false},
+                    {"fh":"2002","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":true},
                   ],
               },
               {
-                "qsc": 0,
+                "qsc": 3,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"3001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":true,"yyq":true,"xzq":false},
+                    {"fh":"3002","choose":true,hdjdydm: "000000000000","syq":false,"dyq":true,"yyq":false,"xzq":true},
                   ],
               },
               {
-                "qsc": 0,
+                "qsc": 5,
                 "h":[
-                    {"fh":"0001","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0002","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0003","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0004","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0005","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0006","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0007","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0008","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0009","choose":false,hdjdydm: "000000000000"},
-                    {"fh":"0010","choose":false,hdjdydm: "000000000000"}
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 4,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 4,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 4,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 4,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 4,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 5,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
+                  ],
+              },
+              {
+                "qsc": 6,
+                "h":[
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":true,"xzq":true},
+                    {"fh":"4001","choose":true,hdjdydm: "000000000000","syq":false,"dyq":false,"yyq":false,"xzq":false},
                   ],
               },
           ],
-          dy: "2"
+          dy: "1"
         }
       ],
       ifChangeDanyuan:true,
@@ -428,6 +462,8 @@ export default {
   text-align: center;
   background-color: #f56839;
   overflow-x: hidden;
+  display: block;
+
 }
 .chaoChu{
   white-space: nowrap;

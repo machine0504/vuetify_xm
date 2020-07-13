@@ -1,7 +1,17 @@
 <template style="">
   <v-container style="padding:0px;">
+    <v-row v-if="hasChoose" style="color:#313131;padding: 5px;margin-left:3px;margin-right:3px;margin-bottom:-15px;" cols="12" align="center" justify="center">
+      <v-col cols="4" align="center" justify="center">
+        <v-card style="background-color: #4169E1;padding: 5px;">用益权</v-card>
+      </v-col>
+      <v-col cols="4" align="center" justify="center">
+        <v-card style="background-color: #FFD700;padding: 5px;">抵押权</v-card>
+      </v-col>
+      <v-col cols="4" align="center" justify="center">
+        <v-card style="background-color: #e17f50;padding: 5px;">限制权</v-card>
+      </v-col>
+    </v-row>
     <v-container style="text-align: center;padding:0px;">
-      
         <v-container>
           <v-card>
             <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
@@ -9,14 +19,14 @@
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-              <v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
+              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
                   <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
                 </v-col>  -->
-                <v-col cols="2">
+                <v-col>
                   <v-btn fab @click="moveLeft" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-left</v-icon>
                   </v-btn>
@@ -24,7 +34,7 @@
                     <v-icon color="#fff">mdi-chevron-double-left</v-icon>
                   </v-btn>
                 </v-col>
-                <v-col class="pa-3" cols="5">
+                <v-col class="pa-3" cols="4">
                   {{danYuanHao}}
                   <!-- <transition 
                     enter-active-class="animate__animated animate__bounceOut" 
@@ -34,7 +44,7 @@
                   </transition> -->
                   单元
                 </v-col>
-                <v-col cols="2">
+                <v-col>
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
                     <v-icon color="#fff">mdi-chevron-right</v-icon>
                   </v-btn>
@@ -51,9 +61,9 @@
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
             <v-container no-gutters style="height:100%;overflow-y: hidden;">
     
-              <v-row id="waibu_row" v-fixed-scroll="test" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+              <v-row id="waibu_row" v-fixed-scroll="test" cols="12" style="max-height:calc(100% - 24px);overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
-                  <v-col style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
+                  <v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
                 <v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
                   <v-col id="bbb" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
@@ -61,27 +71,32 @@
                       <!-- <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card> -->
                       <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
-
-
                       </div>
-                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
                         <span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
                         <span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
+                        <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark>mdi-checkbox-marked-circle</v-icon></span>
                       </v-card>
                     </div>
                   </v-col>
                 </v-col>
+              </v-row>
+              <v-row v-if="hasChoose" justify="center" style="margin-top:0px;">
+                  <v-btn @click="submit" class="ma-2" dark ripple min-width="250" color="#64B5F6">
+                    提交
+                    <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
+                  </v-btn>
               </v-row>
             </v-container>
           </v-carousel-item>
         </v-carousel>
 
 
-
     </v-container>
+
   </v-container>
 
 </template>
@@ -95,6 +110,7 @@ Vue.use(VueTouch, {name: 'v-touch'})
 
 //animate动画
 import animate from 'animate.css'
+import { inherits } from 'util';
 Vue.use(animate)
 export default {
   components: {
@@ -147,6 +163,8 @@ export default {
           y:null,
           timeStemp:null
       },
+      allChoose:false,
+      hasChoose:true,
     };
   },
   created() {
@@ -182,6 +200,71 @@ export default {
 
   },
   methods: {
+    chooseFangHao(index0,index1,index2){//多選
+      this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
+    },
+    chooseFangHao2(Hdjdydm,index1,index2){//單選
+        if(this.hasChoose){
+          this.chooseFangBt("fang",index1,index2);
+        }else{
+          this.$router.push({
+            path: "/apply",
+            query:{ hdjdydm:Hdjdydm, ...this.$route.query}
+          });
+        }
+
+    },
+    chooseFangBt(type,louCengIndex,fangIndex){
+      if(!this.hasChoose){
+        return;
+      }
+      
+      if(type == "all")
+      {
+        if(this.allChoose){
+          for(let i = 0; this.listData.length > i; i++){
+            for(let j = 0; this.listData[i].c.length > j; j++){
+              for(let k = 0; this.listData[i].c[j].h.length > k; k++){
+                Vue.set(this.listData[i].c[j].h[k],"chooseFang",false);
+              }
+              Vue.set(this.listData[i].c[j],"chooseLouCeng",false);
+            }
+          }
+          this.allChoose = false;
+        }else{
+          for(let i = 0; this.listData.length > i; i++){
+            for(let j = 0; this.listData[i].c.length > j; j++){
+              for(let k = 0; this.listData[i].c[j].h.length > k; k++){
+                Vue.set(this.listData[i].c[j].h[k],"chooseFang",true);
+              }
+              Vue.set(this.listData[i].c[j],"chooseLouCeng",true);
+            }
+          }
+          this.allChoose = true;
+        }
+      }
+      if(type == "ceng")
+      {
+        if(this.listData[this.danyuanIndex].c[louCengIndex].chooseLouCeng){
+            for(let i = 0; this.listData[this.danyuanIndex].c[louCengIndex].h.length > i; i++){
+              Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",false);
+            }
+            Vue.set(this.listData[this.danyuanIndex].c[louCengIndex],"chooseLouCeng",false);
+        }else{
+            for(let i = 0; this.listData[this.danyuanIndex].c[louCengIndex].h.length > i; i++){
+              Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",true);
+            }
+            Vue.set(this.listData[this.danyuanIndex].c[louCengIndex],"chooseLouCeng",true);
+        }
+      }
+      if(type == "fang"){
+        if(this.listData[this.danyuanIndex].c[louCengIndex].h[fangIndex].chooseFang){
+          Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",false);
+        }else{
+          Vue.set(this.listData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",true);
+        }
+      }
+    },
     moveLeft(){
         this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
     },
@@ -189,7 +272,7 @@ export default {
         this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
     },
     test() {
-      console.log(`scroll bar update`);
+      // console.log(`scroll bar update`);
     },
     getAngle(angx, angy) {
         return Math.atan2(angy, angx) * 180 / Math.PI;
@@ -326,15 +409,17 @@ export default {
       this.animateOut = 'animate__animated animate__rotateOutDownLeft';
       this.visible = !this.visible;
     },
-    chooseFangHao(index0,index1,index2){//多選
-      this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
-    },
-    chooseFangHao2(Hdjdydm){//單選
-      // this.chooseHdjdydm = Hdjdydm;//顏色改變
-            this.$router.push({
-              path: "/apply",
-              query:{ hdjdydm:Hdjdydm, ...this.$route.query}
-            });
+    submit(){
+      let chooseArry = [];
+      for(let i = 0; this.listData.length > i; i++){
+        for(let j = 0; this.listData[i].c.length > j; j++){
+          for(let k = 0; this.listData[i].c[j].h.length > k; k++){
+            if(this.listData[i].c[j].h[k].chooseFang){
+              chooseArry.push(this.listData[i].c[j].h[k].chooseFang);
+            }
+          }
+        }
+      }
     },
   }
 };
@@ -380,12 +465,11 @@ export default {
   /* background-color: #007ae1!important;
   color: #000; */
   width: 100px;
-  height: 25px;
-  color: #000000;
+  height: 26px;
 }
 .classCardWu{
   width: 100px;
-  height: 25px;
+  height: 26px;
   border: dashed 1px #66CDAA;
 }
 .spanZi{
@@ -396,6 +480,7 @@ export default {
   right: 0%;
   z-index: 4;
   font-weight: bold;
+  color: #313131;
 }
 .spanZuoShang{
   position: absolute;
@@ -437,9 +522,14 @@ export default {
   z-index: 1;
   /* opacity:0.8; */
 }
+.spanIcon{
+  position: absolute;
+  left: 0%;
+  z-index: 5;
+}
 #bbb{
   padding: 0;
-  margin-top: 16.5px;
+  margin-top: 15.5px;
   margin-left: 10px;
 }
 </style>
