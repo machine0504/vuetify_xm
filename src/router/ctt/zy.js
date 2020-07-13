@@ -148,6 +148,11 @@ export default [
 		meta:{ title: '期转现新建审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/qzx/xj/qzxDetail',
+		component: () => import('@/pages/ctt/ziyuan/qzx/xj/qzxDetail'),
+		meta:{ title: '详细信息',cttBar: true}
+	},
+	{
 		path: 'ziyuan/qzx/zx/sq',
 		component: () => import('@/pages/ctt/ziyuan/qzx/zx/sq/list'),
 		meta:{ title: '期转现注销申请',cttBar: true}
