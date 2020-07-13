@@ -352,6 +352,37 @@
 						show: true,
 						path: "/ctt/ziyuan/dw/cfsh?ywdl=6538&ywxh=7688",
 					},
+					// 个人
+					{
+						name: '个人新建申请',
+						show: true,
+						path: "/ctt/ziyuan/gr/xjsq?ywdl=6543&ywxh=7693",
+					},
+					{
+						name: '个人新建审核',
+						show: true,
+						path: "/ctt/ziyuan/gr/xjsh?ywdl=6543&ywxh=7698",
+					},
+					{
+						name: '个人注销申请',
+						show: true,
+						path: "/ctt/ziyuan/gr/zxsq?ywdl=6548&ywxh=7703",
+					},
+					{
+						name: '个人注销审核',
+						show: true,
+						path: "/ctt/ziyuan/gr/zxsh?ywdl=6548&ywxh=7708",
+					},
+					{
+						name: '个人变更申请',
+						show: true,
+						path: "/ctt/ziyuan/gr/bgsq?ywdl=6553&ywxh=7713",
+					},
+					{
+						name: '个人变更审核',
+						show: true,
+						path: "/ctt/ziyuan/gr/bgsh?ywdl=6553&ywxh=7718",
+					},
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', 

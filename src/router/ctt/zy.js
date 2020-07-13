@@ -487,5 +487,55 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/dw/detail'),
 		meta:{ title: '单位业务详情',cttBar: true}
 	},
+	
+	//个人
+	{
+		path: 'ziyuan/gr/xjsq',
+		name: 'ctt-ziyuan-gr-xjsq',
+		component: () => import('@/pages/ctt/ziyuan/gr/list'),
+		meta:{ title: '个人新建申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/xjsh',
+		name: 'ctt-ziyuan-gr-xjsh',
+		component: () => import('@/pages/ctt/ziyuan/gr/list'),
+		meta:{ title: '个人新建审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/zxsq',
+		name: 'ctt-ziyuan-gr-zxsq',
+		component: () => import('@/pages/ctt/ziyuan/gr/list'),
+		meta:{ title: '个人注销申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/zxsh',
+		name: 'ctt-ziyuan-gr-zxsh',
+		component: () => import('@/pages/ctt/ziyuan/gr/list'),
+		meta:{ title: '个人注销审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/bgsq',
+		name: 'ctt-ziyuan-gr-bgsq',
+		component: () => import('@/pages/ctt/ziyuan/gr/list'),
+		meta:{ title: '个人变更申请',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/bgsh',
+		name: 'ctt-ziyuan-gr-bgsh',
+		component: () => import('@/pages/ctt/ziyuan/gr/list'),
+		meta:{ title: '个人变更审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/detail',
+		name: 'ctt-ziyuan-gr-detail',
+		component: () => import('@/pages/ctt/ziyuan/gr/detail'),
+		meta:{ title: '个人详情',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/yw/detail',
+		name: 'ctt-ziyuan-gr-yw-detail',
+		component: () => import('@/pages/ctt/ziyuan/gr/detail'),
+		meta:{ title: '个人业务详情',cttBar: true}
+	},
 
 ]
