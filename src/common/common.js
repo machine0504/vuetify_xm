@@ -599,11 +599,11 @@
 							"flashlightEnable": "true"         //(支持手电筒, 默认false)
 						   },
 						   result=>{
-							alert(JSON.stringify(result));
+							alert('1',JSON.stringify(result));
 							resolve(result)
 						   },
 						   error=>{
-							alert(JSON.stringify(error))
+							alert('2',JSON.stringify(error))
 						   }
 						  )
 						} else {

@@ -90,10 +90,10 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if(this.$bit.plugins.bitScan()){
+      if(this.$bit.plugins.bitScan){
         this.$bit.plugins.bitScan().then(result=>{
-          alert(result)
-          result.text=result.text.split('bitscan')[1]
+          alert('3',result)
+          result.text=result.text.split('#')[1]
           this.$router.replace(result.text);
         }).catch(err=>{
           this.$message.error(err)
