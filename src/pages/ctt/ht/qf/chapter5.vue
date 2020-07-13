@@ -113,7 +113,10 @@
                 }
             }
         },
-        methods: {}
+        methods: {},
+        mounted() {
+            this.htnr = {...this.htnr}
+        }
 
     }
 </script>
