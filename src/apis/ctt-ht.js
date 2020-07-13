@@ -6,7 +6,8 @@ export const SAVE_SUCCESS_MSG = "保存合同成功！";
 //合同类型字典表
 export const htlx = {
     zlht: 400001,
-    dyht: 300001,
+    dyjkht: 300001,
+    dydbht: 300002,
     spxfht: 264801,
     spqfht: 263801,
     clfjyht_zxjy: 264602,

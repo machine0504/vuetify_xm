@@ -2,7 +2,7 @@
     <div>
         <span v-for="(srf,index) in ywInfo.srf"
               :key="'srf'+index">
-            <p class="mt-10">贷款权人：
+            <p class="mt-10">贷款人：
                 <ht-auto-complete v-model="srf.srfqch"
                                   read-only />
             </p>
@@ -36,45 +36,10 @@
             </span>
 
         </span>
-        <span v-for="(zrf,index) in ywInfo.zrf"
-              :key="'zrf'+index">
-            <p class="mt-10">借款人：
-                <ht-auto-complete v-model="zrf.zrfqch"
-                                  read-only />
-            </p>
-             <p>证件类别：
-                 <ht-auto-complete v-model="zrf.zrfzjlb"
-                                   read-only />
-             </p>
-                <p>证件号码：
-                 <ht-auto-complete v-model="zrf.zrfzjhm"
-                                   read-only />
-             </p>
-            <p>联系地址：
-                <ht-auto-complete v-model="zrf.zrflxdz"
-                                  lg
-                                  read-only />
-            </p>
-            <p>联系电话：
-                <ht-auto-complete v-model="zrf.zrflxdh"
-                                  read-only />
-            </p>
-            <span v-for="(dlr,index) in zrf.zrfdlr"
-                  :key="'zrfdlr'+index">
-                 <p>法人代表：
-                    <ht-auto-complete v-model="dlr.dlrqch"
-                                      read-only />
-                </p>
-                 <p>联系电话：
-                     <ht-auto-complete v-model="dlr.dlrlxdh"
-                                       read-only />
-                 </p>
-            </span>
 
-        </span>
         <span v-for="(zwr,index) in ywInfo.zwr"
               :key="'zwr'+index">
-            <p class="mt-10">抵押人人：
+            <p class="mt-10">借款人：
                 <ht-auto-complete v-model="zwr.zwrqch"
                                   read-only />
             </p>
@@ -97,6 +62,41 @@
             </p>
             <span v-for="(dlr,index) in zwr.zwrdlr"
                   :key="'zwrdlr'+index">
+                 <p>法人代表：
+                    <ht-auto-complete v-model="dlr.dlrqch"
+                                      read-only />
+                </p>
+                 <p>联系电话：
+                     <ht-auto-complete v-model="dlr.dlrlxdh"
+                                       read-only />
+                 </p>
+            </span>
+        </span>
+        <span v-for="(zrf,index) in ywInfo.zrf"
+              :key="'zrf'+index">
+            <p class="mt-10">抵押人：
+                <ht-auto-complete v-model="zrf.zrfqch"
+                                  read-only />
+            </p>
+             <p>证件类别：
+                 <ht-auto-complete v-model="zrf.zrfzjlb"
+                                   read-only />
+             </p>
+                <p>证件号码：
+                 <ht-auto-complete v-model="zrf.zrfzjhm"
+                                   read-only />
+             </p>
+            <p>联系地址：
+                <ht-auto-complete v-model="zrf.zrflxdz"
+                                  lg
+                                  read-only />
+            </p>
+            <p>联系电话：
+                <ht-auto-complete v-model="zrf.zrflxdh"
+                                  read-only />
+            </p>
+            <span v-for="(dlr,index) in zrf.zrfdlr"
+                  :key="'zrfdlr'+index">
                  <p>法人代表：
                     <ht-auto-complete v-model="dlr.dlrqch"
                                       read-only />
