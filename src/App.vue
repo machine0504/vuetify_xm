@@ -29,9 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-				<v-btn icon v-if="isLogin" @click="fnScan">
-				  <v-icon>mdi-credit-card-scan-outline</v-icon>
-				</v-btn>
+        <v-btn icon v-if="isLogin" @click="fnScan">
+          <v-icon>mdi-credit-card-scan-outline</v-icon>
+        </v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
           <v-icon>mdi-account</v-icon>
         </v-btn>
@@ -90,13 +90,50 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if(this.$bit.plugins.bitScan){
-        this.$bit.plugins.bitScan().then(result=>{
-          let url=result.result.split('#')[1]
-          this.$router.replace(url);
-        })
-      }else{
-        this.$message.error('此设备暂不支持扫描')
+      // if(this.$bit.plugins.bitScan){
+      //   this.$bit.plugins.bitScan().then(result=>{
+      //     let url=result.result.split('#')[1]
+      //     this.$router.replace(url);
+      //   }).catch(err=>{
+      //     this.$message(err)
+      //   })
+      // }else{
+      //   this.$message.error('此设备暂不支持扫描')
+      // }
+      if (cordova) {
+        cordova.plugins.gizscanqrcode.scan(
+          {
+            //全部参数
+            baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
+            //bar
+            // "title": "我是标题",              //(标题文字)
+            barColor: "4e8dec", //(导航栏颜色)
+            statusBarColor: "white", //(状态栏字体颜色 white为白，不填为默认)
+            //describe string
+            // "describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
+            describeFontSize: "15", //(字体大小)
+            describeLineSpacing: "8", //(行间距)
+            describeColor: "ffffff", //(文字颜色)
+            //scan border
+            borderColor: "4e8dec", //(扫描框颜色)
+            borderScale: "0.6", //(边框大小，0.1 ~ 1)
+            //oose photo button
+            choosePhotoEnable: "true", //(支持相册选取, 默认false)
+            choosePhotoBtnTitle: "相册", //(选取按钮文字)
+            choosePhotoBtnColor: "4e8dec", //(选取按钮颜色)
+            //flashlight
+            flashlightEnable: "true" //(支持手电筒, 默认false)
+          },
+          res => {
+            let url = res.result.split("#")[1];
+            this.$router.replace(url);
+          },
+          error => {
+            this.$message.error('扫描失败')
+          }
+        );
+      } else {
+        this.$message.error("此设备暂不支持扫描");
       }
     }
   }
