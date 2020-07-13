@@ -19,8 +19,7 @@
 							<bit-input label="幢编码" v-model="zhxx.zhbm" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<bit-select label="宗地坐落" v-model="zhxx.zdxh" :items="zdxhItems" :disabled="is_success" item-text="zl" item-value="zdxh"
-							 :rules="validateRules.NOEmpty"></bit-select>
+							<bit-input label="宗地坐落" v-model="zhxx.zdzl" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="项目名称" v-model="zhxx.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"

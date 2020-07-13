@@ -16,7 +16,6 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="成交价格" v-model="modulesData.hd.cjjg" suffix="元"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -291,8 +290,11 @@
 										<bit-date label="结束日期" v-model="jd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input label="债权数额" v-model="jd_ql.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-								</v-col>
+										<bit-input label="评估价格" v-model="jd_ql.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input label="债权数额" v-model="jd_ql.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -445,9 +447,9 @@ export default {
 					}
 				},
 				yijian:{
-				error:false,
-				val:''
-			}
+					error:false,
+					val:''
+				}
 	    }
 	},
 	async activated(){
@@ -489,6 +491,10 @@ export default {
 					};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
+					this.yijian = {
+						error:false,
+						val:''
+					}
 					this.isLoad = true;
 					this.isErr = false;
 					this.init();
@@ -625,7 +631,7 @@ export default {
 							await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 							await this.$loading.hide();
 							this.$bit.router.replace('/share', {
-								share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+								share: encodeURIComponent(`bitscan/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
 								shareType: sessionId
 							});
 						}).catch(err=>{this.$loading.hide();});

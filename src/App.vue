@@ -29,9 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin" @click="fnScan">
-          <v-icon>mdi-qrcode-scan</v-icon>
-        </v-btn>
+				<v-btn icon v-if="isLogin" @click="fnScan">
+				  <v-icon>mdi-qrcode-scan</v-icon>
+				</v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
           <v-icon>mdi-account</v-icon>
         </v-btn>
@@ -88,28 +88,22 @@ export default {
         }
       }
     },
-    //切换角色
-    selectData(e) {
-      console.log(e);
-    },
     //扫描二维码
     fnScan() {
-      if (cordova) {
-        cordova.plugins.barcodeScanner.scan(
-          result => {
-            result.text=result.text.match(/#(\S*)/)[1]
-            this.$router.replace(result.text);
-          },
-          error => {
-            if(error==='请允许摄像头权限'){
-              return
-            }else{
-              this.$message.error("扫描识别失败");
-            }
+      if(this.$bit.plugins.bitScan()){
+        this.$bit.plugins.bitScan().then(result=>{
+          alert(result)
+          result.text=result.text.split('bitscan')[1]
+          this.$router.replace(result.text);
+        }).catch(error=>{
+          if(error==='请允许摄像头权限'){
+            return
+          }else{
+            this.$$message.error(error)
           }
-        );
-      } else {
-		  this.$message.error('此设备暂不支持扫描')
+        })
+      }else{
+        this.$$message.error('此设备暂不支持扫描')
       }
     }
   }

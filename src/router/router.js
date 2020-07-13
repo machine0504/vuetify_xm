@@ -69,7 +69,7 @@ router.beforeEach(async (to, from, next) => {
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
-		if(to.path=='/index'||to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+		if(to.path=='/index'||to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/registerFace' || to.path === '/checking'){
 			if(to.path=='/index'){
 				store.commit('appBar/set', {
 					logoType: 1,

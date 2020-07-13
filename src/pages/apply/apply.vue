@@ -79,7 +79,7 @@
 			</template> -->
 			
 			<!-- 已登人 -->
-			<template v-if="showData && showData.yd_gr">
+			<template v-if="showData && showData.yd_gr && modulesData.yd_gr.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登人"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
@@ -98,7 +98,7 @@
 			</template>
 
 			<!-- 已登权利（所有权） -->
-			<template v-if="showData && showData.yd_ql.syq">
+			<template v-if="showData && showData.yd_ql.syq && modulesData.yd_gr.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -472,8 +472,7 @@ export default {
 		},
 		//根据hdjdydm获取房屋信息
 		async getHouseDetail() {
-			await this.$api.getHouseDetail({ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' })
-				.then(async res => {
+			await this.$api.getHouseDetail({ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' }).then(async res => {
 					if(res.jd_ql){
 						for(let key in res.jd_ql){
 							if(!res.jd_ql[key]){res.jd_ql[key]={}}
@@ -621,7 +620,7 @@ export default {
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 					await this.$loading.hide();
 					this.$bit.router.replace('/share', {
-						share: encodeURIComponent(`${window.location.href.replace(window.location.hash, `#/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)}`),
+						share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
 						shareType: sessionId
 					});
 				}).catch(async err=>{
