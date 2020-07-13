@@ -138,16 +138,16 @@ export default {
       } else {
         this.$message.error("此设备暂不支持扫描");
       }
-    }
-  },
-	fnScan1(){
-		alert(1)
-		this.$bit.plugins.bitKyc({grqch:'王小天',zjhm:'513021198907262174s'}).then(res=>{
-			alert(JSON.stringify(res))
-		}).catch(err=>{
-			alert(JSON.stringify(err))
-		})
-	}
+    },
+		fnScan1(){
+			this.$bit.plugins.bitKyc({grqch:'王小天',zjhm:'513021198907262174s'}).then(res=>{
+				alert(JSON.stringify(res))
+			}).catch(err=>{
+				alert(JSON.stringify(err))
+			})
+		}
+  }
+	
 };
 </script>
 <style>
