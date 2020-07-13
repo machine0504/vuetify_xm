@@ -90,7 +90,7 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if(this.$bit.plugins.bitScan()){
+      if(this.$bit.plugins.bitScan){
         this.$bit.plugins.bitScan().then(result=>{
           alert('3',result)
           result.text=result.text.split('#')[1]
