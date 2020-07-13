@@ -163,12 +163,7 @@ export default {
   methods: {
     seeAgreement() {
       // console.log(123)
-      this.$router.push({
-        name:'agreement',
-        query:{
-          id:1
-        }
-      })
+      this.$router.replace('/agreement?id=1')
     },
     goPage() {
       if (this.$refs.form.validate()) {
