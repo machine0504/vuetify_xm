@@ -25,6 +25,9 @@ const qRCode = async (data) => http.post('/common/QRCode',data,{bitload:false});
 //根据业务编号获取详情
 const queryDetailData = async (data) => http.get('/v2/business/queryDetailData',{params:data,bitload:false});
 
+//获取历史记录(单位)(新)
+const getHandleBussDataList = async (data) => http.post('/v2/business/getHandleBussDataList',data,{bitload:false});
+
 //获取历史记录(单位)
 const getGridData = async (data) => http.get('/restGridController/getGridData.do',{params:data,bitload:false});
 
@@ -52,6 +55,7 @@ export default {
 	getZjList,
 	qRCode,
 	queryDetailData,
+	getHandleBussDataList,
 	getGridData,
 	getMyHistory,
 	ywCancel,
