@@ -95,12 +95,8 @@ export default {
           alert(result)
           result.text=result.text.split('bitscan')[1]
           this.$router.replace(result.text);
-        }).catch(error=>{
-          if(error==='请允许摄像头权限'){
-            return
-          }else{
-            this.$$message.error(error)
-          }
+        }).catch(err=>{
+          this.$$message.error(err)
         })
       }else{
         this.$$message.error('此设备暂不支持扫描')
