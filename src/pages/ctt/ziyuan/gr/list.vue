@@ -198,7 +198,7 @@
 					if(this.grqch){
 						postData.grqch = this.grqch
 					}
-					zy_querybycjr('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_query_fy('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})

@@ -170,7 +170,7 @@ Vue.prototype.$ctt_computed_lxs = ctt_computed_lxs;
 
 //市处理
 export const ctt_computed_lxshi = (_lx) => {
-	// console.log("全局ctt_computed_sh", _lx);
+	// console.log("全局ctt_computed_lxshi", _lx);
 	let newItems = [];
 	if (_lx.lxs) {
 		let lxs = (_lx.lxs + "").substr(0, 2);
@@ -180,7 +180,7 @@ export const ctt_computed_lxshi = (_lx) => {
 				newItems.push(item);
 			}
 		}
-		let old_lxs = (_lx.shi + "").substr(0, 2);
+		let old_lxs = (_lx.lxshi + "").substr(0, 2);
 		if(lxs != old_lxs){//省改变了，判断子孙是否与新省在同一个省份
 			_lx.lxshi = null;
 			_lx.lxqx = null;
@@ -195,9 +195,9 @@ Vue.prototype.$ctt_computed_lxshi = ctt_computed_lxshi;
 
 //区县处理
 export const ctt_computed_lxqx = (_lx) => {
-	// console.log("全局ctt_computed_qx", _lx);
+	// console.log("全局ctt_computed_lxqx", _lx);
 	let newItems = [];
-	if (_lx.shi) {
+	if (_lx.lxshi) {
 		let lxs = (_lx.lxs + "").substr(0, 2);
 		let lxshi = (_lx.lxshi + "").substr(0, 4);
 		for (let item of Vue.prototype.$selectList.sshqx) {
