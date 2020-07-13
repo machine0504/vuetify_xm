@@ -4,6 +4,7 @@
 			class="bit-select-com"
 			persistent-hint
 			hide-details="auto"
+			:rules="rules"
 			:no-data-text="noDataText"
 			:readonly="readonly"
 			:disabled="disabled"
@@ -25,6 +26,12 @@
 <script>
 export default {
 	props:{
+		rules: {
+			type: Array,
+			default: function() {
+				return [];
+			}
+		},
 		label:{
 			type: String,
 			default: ''

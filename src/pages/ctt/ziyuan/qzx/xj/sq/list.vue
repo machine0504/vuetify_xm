@@ -30,7 +30,7 @@
 							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
+							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="ywDetail(item)">
 								详细
 							</v-btn>
 						</template>
@@ -64,7 +64,8 @@
 	import {
 		zy_query_fy,
 		zy_querybycjr,
-		zyyw_querylist
+		zyyw_querylist,
+		zy_query_ywbh
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
 		data: () => ({
@@ -316,6 +317,12 @@
 			zyDetail(_item) {
 				this.$store.commit('CTTYw/base/setObj', _item)
 				this.$router.push('/ctt/ziyuan/qzx/xj/sq/zhDetail')
+			},
+			//以业务为主，查看相关资源
+			ywDetail(ywItem) {
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
+					ywbh: ywItem.ywbh,
+				}, true)
 			},
 			/**
 			 * 对某幢进行期转现操作

@@ -55,7 +55,7 @@ export default {
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
+        { text: "我的房屋", icon: "mdi-folder-home-outline", to: "/user/tranfer" },
         { text: "退出登录", icon: "mdi-handball", to: "" }
       ];
     } else {
