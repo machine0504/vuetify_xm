@@ -32,8 +32,8 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<v-autocomplete label="所属单位名称" v-model="bussinfo.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
-										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" disabled :clearable="!is_success"
-										 flat cache-items></v-autocomplete>
+										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :disabled="is_success" :clearable="!is_success" flat cache-items
+										></v-autocomplete>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-select label="个人类别" v-model="bussinfo.grlb" :items="$selectList.grlb" :disabled="is_success" item-text="dickey" item-value="dickey"
@@ -54,20 +54,14 @@
 										<bit-input label="证件号码" v-model="bussinfo.zjhm" :rules="validateRules.NOEmpty"
 										maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
-									
-									
-									<!-- 有问题的 -->
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="户籍-省" v-model="temp.s" :items="$ctt_computed_s(temp)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="户籍-省" v-model="bussinfo.lxs" :items="$ctt_computed_lxs(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="户籍-市" v-model="temp.sh" :items="$ctt_computed_sh(temp)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
+										<bit-select label="户籍-市" v-model="bussinfo.lxshi" :items="$ctt_computed_lxshi(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 										:rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
-									
-									
-									
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-select label="民族" v-model="bussinfo.mz" :items="$selectList.mz" :disabled="is_success" item-text="dickey" item-value="dickey"
 										:rules="validateRules.NOEmpty"></bit-select>
@@ -80,9 +74,6 @@
 										<bit-input label="发证机关" v-model="bussinfo.fzjg" :rules="validateRules.NOEmpty"
 										maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
-									
-									
-									
 									<!-- 联系信息 -->
 									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
 										<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -110,16 +101,16 @@
 											:rules="validateRules.intRules" :clearable="!is_success"></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.s" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lxObj)" label="联系地址-省"
-											 :clearable="!is_success"></bit-select>
+											<bit-select v-model="lxObj.lxs" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="联系地址-省"
+											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.sh" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lxObj)" label="联系地址-市"
-											 :clearable="!is_success"></bit-select>
+											<bit-select v-model="lxObj.lxshi" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="联系地址-市"
+											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.qx" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lxObj)" label="联系地址-区县"
-											 :clearable="!is_success"></bit-select>
+											<bit-select v-model="lxObj.lxqx" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
+											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="联系地址-街道办" 
@@ -203,16 +194,18 @@ export default {
 			search: null,
 			timer: "",
 			bussinfoItems: [{
+				lxs: "",
+				lxshi: "",
 				lx:[{
-					s: "",
-					sh: "",
-					qx: "",
+					lxs: "",
+					lxshi: "",
+					lxqx: "",
 				}]
 			}],
 			//有问题
 			temp: {
-				s: null,
-				sh: null
+				lxs: null,
+				lxshi: null
 			}
 		}
 	},
@@ -252,17 +245,17 @@ export default {
 				clearTimeout(this.timer);
 			}
 			this.timer = setTimeout(() => {
-				this.$http
-					.post("/organization/query", {
+				this.$http.post("/organization/query", {
 						dwqch: v
-					})
-					.then(res => {
-						// console.log(res);
+					}).then(res => {
+						// console.log('打印请求返回值',res);
 						this.items = [];
-						for (let i in res) {
+						for (let i=0; i<res.length; i++) {
 							//封装显示的下拉数据具体显示值
-							res[i].item_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
+							// res[i].item_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
+							res[i].item_text = res[i].dwqch;
 							res[i].item_value = res[i].dwxh;
+							// console.log('打印里面的循环值:',res[i])
 							this.items.push(res[i]);
 						}
 						this.loading = true;
@@ -274,11 +267,11 @@ export default {
 		 * 证件号码自动转大写
 		 */
 		//放到保存里
-		toUper() {
-			if (this.gr.zjhm) {
-				this.gr.zjhm = this.gr.zjhm.toUpperCase();
-			}
-		},
+		// toUper() {
+		// 	if (this.gr.zjhm) {
+		// 		this.gr.zjhm = this.gr.zjhm.toUpperCase();
+		// 	}
+		// },
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
@@ -307,14 +300,16 @@ export default {
 							}
 							this.items.push(dw)
 						}
-						
-						//有问题
 						if (obj.hj) {
-							this.temp.s = obj.hj.substr(0, 2) + "0000";
-							this.temp.sh = obj.hj;
+							obj.lxs = obj.hj.substr(0, 2) + "0000";
+							obj.lxshi = obj.hj;
 						}
 						if(!obj.lx || obj.lx.length<1){
-							obj.lx=[{}]
+							obj.lx=[{
+								lxs: "",
+								lxshi: "",
+								lxqx: "",
+							}]
 						}
 						this.bussinfoItems.push(obj)
 					}
@@ -357,12 +352,14 @@ export default {
 			//校验
 			this.$refs.form.validate()
 			if (this.valid) {
-				for(let i in this.bussinfoItems){
+				for(let i=0; i<this.bussinfoItems.length; i++){
 					if (this.bussinfoItems[i].zjlb == "居民身份证" && !checkIdNumberValid(this.bussinfoItems[i].zjhm)) {
 						this.$message.error("居民身份证号码不规范");
-						// return false;
+						return false;
 					}
-					this.bussinfoItems[i].hj=this.bussinfoItems[i].sh
+					this.bussinfoItems[i].hj=this.bussinfoItems[i].lxshi
+					console.log('打印此对象',this.bussinfoItems[i])
+					this.bussinfoItems[i].zjhm = this.bussinfoItems[i].zjhm.toUpperCase()
 				}
 				
 			   const postData = {
