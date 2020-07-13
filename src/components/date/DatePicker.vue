@@ -12,6 +12,7 @@
 				class="bit-input-com bit-date-com"
 				hide-details="auto"
 				append-icon="mdi-calendar-month"
+				:rules="rules"
 				:disabled="disabled"
 				v-model="val"
 				:prefix="label+' '"
