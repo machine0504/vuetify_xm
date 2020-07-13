@@ -271,6 +271,36 @@
 						show: true,
 						path: "/ctt/ziyuan/h/zxsh?ywdl=6713&ywxh=8038",
 					},
+					{
+						name: '户变更申请',
+						show: true,
+						path: "/ctt/ziyuan/h/bgsq?ywdl=6718&ywxh=8043",
+					},
+					{
+						name: '户变更审核',
+						show: true,
+						path: "/ctt/ziyuan/h/bgsh?ywdl=6718&ywxh=8048",
+					},
+					{
+						name: '户拆分申请',
+						show: true,
+						path: "/ctt/ziyuan/h/cfsq?ywdl=6728&ywxh=8063",
+					},
+					{
+						name: '户拆分审核',
+						show: true,
+						path: "/ctt/ziyuan/h/cfsh?ywdl=6728&ywxh=8068",
+					},
+					{
+						name: '户合并申请',
+						show: true,
+						path: "/ctt/ziyuan/h/hbsq?ywdl=6723&ywxh=8053",
+					},
+					{
+						name: '户合并审核',
+						show: true,
+						path: "/ctt/ziyuan/h/hbsh?ywdl=6723&ywxh=8058",
+					},
 					//单位
 					{
 						name: '单位新建申请',

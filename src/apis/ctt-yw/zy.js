@@ -73,6 +73,9 @@ export const zyMerge = (zy,data) => http.post('/businesszy/' + zy + '/merge',dat
 //资源拆分
 export const zySplit = (zy,data) => http.post('/businesszy/' + zy + '/split',data)
 
+//批量新建户
+export const quickCreateHu = (data) => http.post('/businesszy/quickCreateHu', data);
+
 //宗地合并
 export const zdMerge = (oldList, newZd) => http.post('/businesszy/zd/merge',{
 	ywxh: "6648",
