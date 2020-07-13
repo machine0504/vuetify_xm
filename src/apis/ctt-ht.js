@@ -37,7 +37,7 @@ export const queryContractDataByYwbh = (data) => {
             }
             if (!result.zrf || result.zrf.length === 0) {
                 result.zrf = [{
-                    rfdlr: [{}]
+                    zrfdlr: [{}]
                 }]
             }else{
                 for (let i = 0; i < result.zrf.length; i++) {
@@ -54,6 +54,18 @@ export const queryContractDataByYwbh = (data) => {
                 for (let i = 0; i < result.srf.length; i++) {
                     if (!result.srf[i].srfdlr) {
                         result.srf[i].srfdlr = [{}]
+                    }
+                }
+            }
+
+            if (!result.zwr || result.zwr.length === 0) {
+                result.zwr = [{
+                    zwrdlr: [{}]
+                }]
+            }else{
+                for (let i = 0; i < result.zwr.length; i++) {
+                    if (!result.zwr[i].zwrdlr) {
+                        result.zwr[i].zwrdlr = [{}]
                     }
                 }
             }
