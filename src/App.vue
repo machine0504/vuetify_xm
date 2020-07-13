@@ -92,9 +92,8 @@ export default {
     fnScan() {
       if(this.$bit.plugins.bitScan){
         this.$bit.plugins.bitScan().then(result=>{
-          alert(result)
-          // result.result=result.result.split('#')[1]
-          this.$router.replace(JSON.parse(result).result.split('#')[1]);
+          result.result=result.result.match(/#(\S*)/)[1]
+          this.$router.replace(result.result);
         }).catch(err=>{
           this.$message.error(err)
         })
