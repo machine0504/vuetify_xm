@@ -215,7 +215,7 @@
         },
         created() {
             this.search = this.val
-            if (!this.val && this.itemsContent.length > 0 && !this.readOnly && !this.disabled) {
+            if (!this.val && this.itemsContent.length > 0 && !this.readOnly && !this.disabled && !this.parent.htnr.hasSaved) {
                 //默认用历史数据
                 this.$emit('input', this.itemsContent[0])
                 this.search = this.itemsContent[0]
