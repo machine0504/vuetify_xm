@@ -152,3 +152,64 @@ export const dwSplit = (oldDw, newList) => http.post('/businesszy/dw/split',{
 	}],
 	"dw": newList
 })
+//省处理
+export const ctt_computed_lxs = (_lx) => {
+	// console.log("全局ctt_computed_s", _lx);
+	let newItems = [];
+	for (let item of Vue.prototype.$selectList.sshqx) {
+		if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
+			newItems.push(item)
+		}
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_computed_lxs = ctt_computed_lxs;
+
+//市处理
+export const ctt_computed_lxshi = (_lx) => {
+	// console.log("全局ctt_computed_sh", _lx);
+	let newItems = [];
+	if (_lx.lxs) {
+		let lxs = (_lx.lxs + "").substr(0, 2);
+		for (let item of Vue.prototype.$selectList.sshqx) {
+			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
+					4, 2) == "00") {
+				newItems.push(item);
+			}
+		}
+		let old_lxs = (_lx.shi + "").substr(0, 2);
+		if(lxs != old_lxs){//省改变了，判断子孙是否与新省在同一个省份
+			_lx.lxshi = null;
+			_lx.lxqx = null;
+		}
+	} else { //省改变为null,其他都变null
+		_lx.lxshi = null;
+		_lx.lxqx = null;
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_computed_lxshi = ctt_computed_lxshi;
+
+//区县处理
+export const ctt_computed_lxqx = (_lx) => {
+	// console.log("全局ctt_computed_qx", _lx);
+	let newItems = [];
+	if (_lx.shi) {
+		let lxs = (_lx.lxs + "").substr(0, 2);
+		let lxshi = (_lx.lxshi + "").substr(0, 4);
+		for (let item of Vue.prototype.$selectList.sshqx) {
+			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(0, 4) == lxshi && item.dicvalue.substr(
+					4, 2) != "00") {
+				newItems.push(item)
+			}
+		}
+		let old_lxshi = (_lx.lxqx + "").substr(0, 4);
+		if(lxshi != old_lxshi){//判断子孙是否与新市在同一个市区
+			_lx.lxqx = null;
+		}
+	} else { //市改变为null,区县变null
+		_lx.lxqx = null;
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_computed_lxqx = ctt_computed_lxqx;

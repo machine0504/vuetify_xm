@@ -314,12 +314,12 @@
 					},
 					{
 						name: '单位拆分申请',
-						show: false,
+						show: true,
 						path: "/ctt/ziyuan/dw/cfsq?ywdl=6538&ywxh=7683",
 					},
 					{
 						name: '单位拆分审核',
-						show: false,
+						show: true,
 						path: "/ctt/ziyuan/dw/cfsh?ywdl=6538&ywxh=7688",
 					},
 				],

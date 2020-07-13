@@ -62,7 +62,7 @@
 										 outlined dense></bit-input>
 									</v-col>
 									
-									<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<bit-input v-model="bussinfo.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -73,7 +73,7 @@
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
-									</v-col> -->
+									</v-col>
 					
 									<!-- 联系信息 -->
 									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
@@ -93,15 +93,15 @@
 											<bit-input v-model="lxObj.yx" :disabled="is_success" maxlength="50" :counter="50" label="邮箱" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.s" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_s(lxObj)" label="省"
+											<bit-select v-model="lxObj.lxs" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
 											 :clearable="!is_success" outlined dense></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.sh" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_sh(lxObj)" label="市"
+											<bit-select v-model="lxObj.lxshi" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="市"
 											 :clearable="!is_success" outlined dense></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.qx" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_qx(lxObj)" label="区县"
+											<bit-select v-model="lxObj.lxqx" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
 											 :clearable="!is_success" outlined dense></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -151,7 +151,7 @@
 		intRules,
 		floorRules
 	} from '@/common/validate-rules';
-	//import  DatePicker from '@/components/date/DatePicker.vue'
+	import  DatePicker from '@/components/date/DatePicker.vue'
 	import baseUrl from '@/common/baseurl.js';
 	import {
 		zy_add,
@@ -161,7 +161,7 @@
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
-		//components: {DatePicker},
+		components: {DatePicker},
 		data: () => ({
 			ifExpan:true,
 			panel: 0,
@@ -194,9 +194,9 @@
 			yw_obj:{},
 			bussinfoItems: [{
 				lx:[{
-					s: "",
-					sh: "",
-					qx: "",
+					lxs:"",
+					lxshi:"",
+					lxqx:"",
 				}]
 			}],
 		}),
@@ -205,7 +205,7 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			//初始化单位数据
-			this.$http.post("/businesszy/dw/query", {"query":{"issfyx":"1"}})
+			/* this.$http.post("/businesszy/dw/query", {"query":{"issfyx":"1"}})
 			.then(res => {
 				console.log('初始化',res)
 				if(res && res.rows && res.rows.length>0){
@@ -215,7 +215,7 @@
 					}
 					this.zdxhItems = itemList
 				}
-			})
+			}) */
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw()
@@ -358,14 +358,14 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					console.log('市',this.bussinfoItems);
-				/* 
+				
 					for(let i in this.bussinfoItems){
 						for (let j in this.bussinfoItems[i].lx){
-							this.bussinfoItems[i].lx[j].lxs=this.bussinfoItems[i].lx[j].s
+							/* this.bussinfoItems[i].lx[j].lxs=this.bussinfoItems[i].lx[j].s
 							this.bussinfoItems[i].lx[j].lxshi=this.bussinfoItems[i].lx[j].sh
-							this.bussinfoItems[i].lx[j].lxqx=this.bussinfoItems[i].lx[j].qx
+							this.bussinfoItems[i].lx[j].lxqx=this.bussinfoItems[i].lx[j].qx */
 						}
-					} */
+					}
 					const postData = {
 					   ywxh: this.ywxh,
 					   ywbh: this.ywbh_yw,
