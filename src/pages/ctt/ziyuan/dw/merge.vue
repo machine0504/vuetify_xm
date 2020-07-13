@@ -250,8 +250,9 @@
 	import {
 		sqdw_merge,
 	} from '@/apis/ctt-yw/zy.js'
+	//import  DatePicker from '@/components/date/DatePicker.vue'
 	export default {
-
+		//components: {DatePicker},
 		data: () => ({
 			//底部导航
 			activeBtn: 0,

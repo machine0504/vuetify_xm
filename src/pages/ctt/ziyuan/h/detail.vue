@@ -1,5 +1,12 @@
 <template>
 	<div class="page-detail pa-3">
+		<template>
+		  <div>
+		    <v-alert v-model="alert" dismissible close-icon="mdi-delete" color="cyan" border="left" elevation="2" colored-border dense icon="mdi-message-text">
+		      保存后可 <strong>批量生成</strong> !
+		    </v-alert>
+		  </div>
+		</template>
 		<!-- 业务基本信息 -->
 		<template v-if="ywbh_yw">
 			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
@@ -161,6 +168,53 @@
 								</v-card-text>
 								</v-card>
 						</v-form>
+						<template>
+						  <v-row justify="center" v-show="ywbh_yw && is_quickCreate && this.bussinfoItems.length == 1">
+						    <v-dialog v-model="dialog" max-width="600px">
+						      <template v-slot:activator="{ on, attrs }">
+						        <v-btn color="blue darken-3" dark v-bind="attrs" v-on="on" class="nav_btn_fab_b_1" fab fixed right bottom>批量</v-btn>
+						      </template>
+						      <v-card>
+								  <v-form ref="form" v-model="valid">
+						        <v-card-title>
+						          <span class="headline">批量生成户</span>
+						        </v-card-title>
+						        <v-card-text>
+						          <v-container>
+						            <v-row>
+						              <v-col cols="6">
+						                <v-text-field label="起始层-开始" hint="必填" persistent-hint type="number"
+										:rules="validateRules.floorRules" v-model="plobj.qsc_begin"></v-text-field>
+						              </v-col>
+						              <v-col cols="6">
+						                <v-text-field label="起始层-结束" hint="必填" persistent-hint type="number"
+										:rules="validateRules.floorRules" v-model="plobj.qsc_end"></v-text-field>
+						              </v-col>
+						              <v-col cols="6">
+						                <v-text-field label="户号-开始" hint="必填" persistent-hint type="number"
+										:rules="validateRules.int3Rules" v-model="plobj.hh_begin"></v-text-field>
+						              </v-col>
+						              <v-col cols="6">
+						                <v-text-field label="户号-结束" hint="必填" persistent-hint type="number"
+										:rules="validateRules.int3Rules" v-model="plobj.hh_end"></v-text-field>
+						              </v-col>
+						              <v-col cols="6">
+						                <v-select :items="['0', '-']" label="房号连接符" hint="必填" persistent-hint 
+										:rules="validateRules.NOEmpty" v-model="plobj.fhljf"></v-select>
+						              </v-col>
+						            </v-row>
+						          </v-container>
+						        </v-card-text>
+						        <v-card-actions>
+									<v-col class="py-0 d-flex justify-space-around" cols="12">
+										<v-btn width="40%" color="blue darken-1" dark @click="quickCreate()">批量生成</v-btn>
+									</v-col>
+						        </v-card-actions>
+								</v-form>
+						      </v-card>
+						    </v-dialog>
+						  </v-row>
+						</template>
 				</div>
 			</div>
 		</template>
@@ -184,14 +238,19 @@
 		zy_add,
 		zy_query,
 		zyCancel,
-		zy_query_ywbh
+		zy_query_ywbh,
+		quickCreateHu
 	} from '@/apis/ctt-yw/zy.js'
 
 
 	export default {
 
 		data: () => ({
+			plobj: {},
+			dialog: false,
+			alert:false,
 			ifExpan:true,
+			is_quickCreate:false,
 			panel: 0,
 			is_success: true,//默认不可编辑,不保存
 			showBtn: false,
@@ -226,6 +285,7 @@
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
+			console.log(this.ywxh)
 			//初始化幢数据
 			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
 			.then(res => {
@@ -258,6 +318,51 @@
 						break;
 					}
 				}
+			},
+			quickCreate(){
+				this.$refs.form.validate()
+				if (this.valid) {
+					if(this.plobj.qsc_begin>this.plobj.qsc_end){
+						this.$message.error('起始层-开始不能大于起始层-结束,请确认!')
+						return false
+					}
+					if(this.plobj.hh_begin>this.plobj.hh_end){
+						this.$message.error('户号-开始不能大于户号-结束,请确认!')
+						return false
+					}
+					const postData = {
+						ywxh: this.ywxh,
+						ywbh: this.ywbh_yw,
+						hxh: this.bussinfoItems[0].hxh,
+						qsc_begin: this.plobj.qsc_begin,
+						qsc_end: this.plobj.qsc_end,
+						hh_begin: this.plobj.hh_begin,
+						hh_end: this.plobj.hh_end,
+						fhljf: this.plobj.fhljf
+					}
+					console.log(postData)
+					quickCreateHu(postData).then(resp => {
+						this.is_quickCreate = false
+						this.dialog = false
+						this.alert = false
+						console.log(resp)
+						let lsList = resp
+						for (let i=0;i < lsList.length;i++){
+							let obj = lsList[i]
+							obj.zxh+=''
+							this.bussinfoItems.push(obj)
+							if(this.bussinfoItems.length>1){
+								this.ifExpan = false
+							}
+						}
+						this.$message.success(this.$CT.OPER_SUCCESS);
+					}).catch((err) => {
+						this.$message.error(err);
+					});
+				} else {
+					this.$message.error(this.$CT.ERR_NOT_NULL);
+				}
+				
 			},
 			//查询数据
 			getHAndYw(){
@@ -298,17 +403,26 @@
 					if(this.ywxh == 8023 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 						this.is_success = false
 						this.is_show_btn=true
+						this.alert = false
+						
+					}
+					if(this.ywxh == 8023){
+						this.is_quickCreate = true
 					}
 				}else if(this.ywxh == 8033 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 					this.is_btn_zx=true
+					this.is_quickCreate = false
 				}else if(this.ywxh == 8043 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
 					this.is_success = false
 					this.is_show_btn = true
+					this.is_quickCreate = false
 				}else if(this.ywxh == 8023 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 					let obj = {}
 					this.bussinfoItems.push(obj)
 					this.is_success = false
 					this.is_show_btn = true
+					this.alert = true
+					this.is_quickCreate = true
 				}else{
 					this.is_success = true
 					this.is_show_btn = false

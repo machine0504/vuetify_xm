@@ -40,5 +40,23 @@ export default [
         name: 'ctt-ht-zl',
         component: () => import('@/pages/ctt/ht/zl'),
         meta:{ title: '租赁合同',cttBar: true}
+    },
+    {
+        path: 'ht/zl',
+        name: 'ctt-ht-zl',
+        component: () => import('@/pages/ctt/ht/zl'),
+        meta:{ title: '租赁合同',cttBar: true}
+    },
+    {
+        path: 'ht/dyjk',
+        name: 'ctt-ht-dyjk',
+        component: () => import('@/pages/ctt/ht/dyjk'),
+        meta:{ title: '抵押借款合同',cttBar: true}
+    },
+    {
+        path: 'ht/dydb',
+        name: 'ctt-ht-dydb',
+        component: () => import('@/pages/ctt/ht/dydb'),
+        meta:{ title: '抵押担保合同',cttBar: true}
     }
 ]

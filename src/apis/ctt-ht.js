@@ -6,7 +6,8 @@ export const SAVE_SUCCESS_MSG = "保存合同成功！";
 //合同类型字典表
 export const htlx = {
     zlht: 400001,
-    dyht: 300001,
+    dyjkht: 300001,
+    dydbht: 300002,
     spxfht: 264801,
     spqfht: 263801,
     clfjyht_zxjy: 264602,
@@ -37,7 +38,7 @@ export const queryContractDataByYwbh = (data) => {
             }
             if (!result.zrf || result.zrf.length === 0) {
                 result.zrf = [{
-                    rfdlr: [{}]
+                    zrfdlr: [{}]
                 }]
             }else{
                 for (let i = 0; i < result.zrf.length; i++) {
@@ -54,6 +55,18 @@ export const queryContractDataByYwbh = (data) => {
                 for (let i = 0; i < result.srf.length; i++) {
                     if (!result.srf[i].srfdlr) {
                         result.srf[i].srfdlr = [{}]
+                    }
+                }
+            }
+
+            if (!result.zwr || result.zwr.length === 0) {
+                result.zwr = [{
+                    zwrdlr: [{}]
+                }]
+            }else{
+                for (let i = 0; i < result.zwr.length; i++) {
+                    if (!result.zwr[i].zwrdlr) {
+                        result.zwr[i].zwrdlr = [{}]
                     }
                 }
             }

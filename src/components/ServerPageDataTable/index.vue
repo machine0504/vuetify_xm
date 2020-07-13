@@ -136,7 +136,7 @@
             queryPageData() {
                 this.selectedItems = []
                 this.queryByPage(this.pageNo, this.itemsPerPage).then(({onePageItems, itemsTotalNum}) => {
-                    console.log('queryResult', onePageItems, itemsTotalNum)
+                    // console.log('queryResult', onePageItems, itemsTotalNum)
                     this.tableItems = onePageItems;
                     this.itemsTotal = itemsTotalNum;
                 })

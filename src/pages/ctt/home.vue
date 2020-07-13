@@ -144,7 +144,11 @@
 						show: true,
 						path: "/ctt/ziyuan/qzx/xj/sh?ywxh=8078&fywxh=6733"
 					},
-					
+					{
+						name: '期转现注销申请',
+						show: true,
+						path: "/ctt/ziyuan/qzx/zx/sq?ywxh=8083&fywxh=6738&qzx_ywxh=6733"
+					},
 					{
 						name: '幢新建申请',
 						show: true,
@@ -267,6 +271,36 @@
 						show: true,
 						path: "/ctt/ziyuan/h/zxsh?ywdl=6713&ywxh=8038",
 					},
+					{
+						name: '户变更申请',
+						show: true,
+						path: "/ctt/ziyuan/h/bgsq?ywdl=6718&ywxh=8043",
+					},
+					{
+						name: '户变更审核',
+						show: true,
+						path: "/ctt/ziyuan/h/bgsh?ywdl=6718&ywxh=8048",
+					},
+					{
+						name: '户拆分申请',
+						show: true,
+						path: "/ctt/ziyuan/h/cfsq?ywdl=6728&ywxh=8063",
+					},
+					{
+						name: '户拆分审核',
+						show: true,
+						path: "/ctt/ziyuan/h/cfsh?ywdl=6728&ywxh=8068",
+					},
+					{
+						name: '户合并申请',
+						show: true,
+						path: "/ctt/ziyuan/h/hbsq?ywdl=6723&ywxh=8053",
+					},
+					{
+						name: '户合并审核',
+						show: true,
+						path: "/ctt/ziyuan/h/hbsh?ywdl=6723&ywxh=8058",
+					},
 					//单位
 					{
 						name: '单位新建申请',
@@ -310,13 +344,44 @@
 					},
 					{
 						name: '单位拆分申请',
-						show: false,
+						show: true,
 						path: "/ctt/ziyuan/dw/cfsq?ywdl=6538&ywxh=7683",
 					},
 					{
 						name: '单位拆分审核',
-						show: false,
+						show: true,
 						path: "/ctt/ziyuan/dw/cfsh?ywdl=6538&ywxh=7688",
+					},
+					// 个人
+					{
+						name: '个人新建申请',
+						show: true,
+						path: "/ctt/ziyuan/gr/xjsq?ywdl=6543&ywxh=7693",
+					},
+					{
+						name: '个人新建审核',
+						show: true,
+						path: "/ctt/ziyuan/gr/xjsh?ywdl=6543&ywxh=7698",
+					},
+					{
+						name: '个人注销申请',
+						show: true,
+						path: "/ctt/ziyuan/gr/zxsq?ywdl=6548&ywxh=7703",
+					},
+					{
+						name: '个人注销审核',
+						show: true,
+						path: "/ctt/ziyuan/gr/zxsh?ywdl=6548&ywxh=7708",
+					},
+					{
+						name: '个人变更申请',
+						show: true,
+						path: "/ctt/ziyuan/gr/bgsq?ywdl=6553&ywxh=7713",
+					},
+					{
+						name: '个人变更审核',
+						show: true,
+						path: "/ctt/ziyuan/gr/bgsh?ywdl=6553&ywxh=7718",
 					},
 				],
 				cardColors: [

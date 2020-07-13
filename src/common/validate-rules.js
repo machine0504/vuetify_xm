@@ -119,6 +119,16 @@
 			v => !!v || '手机号不能为空',
 			v => /^1[3456789]\d{9}$/.test(v) || '手机号格式不正确'
 		]
+		//固定电话
+		export const fixedPhoneRules = [
+			v => !!v || '固定电话不能为空',
+			v => /^(\(\d{3,4}\)|\d{3,4}-|\s)?\d{7,14}$/.test(v) || '固定电话格式不正确'
+		]
+		//邮箱
+		export const emailRules = [
+			v => !!v || '邮箱不能为空',
+			v => /[0-9a-zA-Z_.-]+[@][0-9a-zA-Z_.-]+([.][a-zA-Z]+){1,2}$/.test(v) || '邮箱格式不正确'
+		]
 		//验证码
 		export const validateCodeRules = [
 			v => !!v || '验证码不能为空',
