@@ -239,7 +239,7 @@ export default {
             this.$router.push({
               name:'index',
               params:{
-                account: this.dlzh,
+                account: this.lxdh,
                 password: this.dlmm,
                 firstlogin: 1
               }
@@ -248,7 +248,7 @@ export default {
             this.$router.push({
               name:'ctt',
               params:{
-                account: this.dlzh,
+                account: this.lxdh,
                 password: this.dlmm,
                 firstlogin: 1
               }
