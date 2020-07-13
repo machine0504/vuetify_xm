@@ -191,7 +191,7 @@
         methods: {
         },
         created() {
-            if (!this.index && this.history && !this.readOnly && !this.disabled) {
+            if (!this.index && this.history && !this.readOnly && !this.disabled && !this.$parent.htnr.hasSaved) {
                 this.$emit('input', this.history)
             }
            if(this.index === (this.items.length + 1 + '')){

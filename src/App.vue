@@ -29,8 +29,11 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
+				<v-btn icon v-if="isLogin" @click="fnScan1">
+				  <v-icon>mdi-credit-card-scan-outline</v-icon>
+				</v-btn>
 				<v-btn icon v-if="isLogin" @click="fnScan">
-				  <v-icon>mdi-qrcode-scan</v-icon>
+				  <v-icon>mdi-credit-card-scan-outline</v-icon>
 				</v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
           <v-icon>mdi-account</v-icon>
@@ -90,23 +93,61 @@ export default {
     },
     //扫描二维码
     fnScan() {
-      if(this.$bit.plugins.bitScan()){
-        this.$bit.plugins.bitScan().then(result=>{
-          alert(result)
-          result.text=result.text.split('bitscan')[1]
-          this.$router.replace(result.text);
-        }).catch(error=>{
-          if(error==='请允许摄像头权限'){
-            return
-          }else{
-            this.$$message.error(error)
+      // if(this.$bit.plugins.bitScan){
+      //   this.$bit.plugins.bitScan().then(result=>{
+      //     let url=result.result.split('#')[1]
+      //     this.$router.replace(url);
+      //   }).catch(err=>{
+      //     this.$message(err)
+      //   })
+      // }else{
+      //   this.$message.error('此设备暂不支持扫描')
+      // }
+      if (cordova) {
+        cordova.plugins.gizscanqrcode.scan(
+          {
+            //全部参数
+            baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
+            //bar
+            // "title": "我是标题",              //(标题文字)
+            barColor: "4e8dec", //(导航栏颜色)
+            statusBarColor: "white", //(状态栏字体颜色 white为白，不填为默认)
+            //describe string
+            // "describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
+            describeFontSize: "15", //(字体大小)
+            describeLineSpacing: "8", //(行间距)
+            describeColor: "ffffff", //(文字颜色)
+            //scan border
+            borderColor: "4e8dec", //(扫描框颜色)
+            borderScale: "0.6", //(边框大小，0.1 ~ 1)
+            //oose photo button
+            choosePhotoEnable: "true", //(支持相册选取, 默认false)
+            choosePhotoBtnTitle: "相册", //(选取按钮文字)
+            choosePhotoBtnColor: "4e8dec", //(选取按钮颜色)
+            //flashlight
+            flashlightEnable: "true" //(支持手电筒, 默认false)
+          },
+          res => {
+            let url = JSON.parse(res)
+            this.$router.replace(url.result.split('#')[1]);
+          },
+          error => {
+            this.$message.error('扫描失败')
           }
-        })
-      }else{
-        this.$$message.error('此设备暂不支持扫描')
+        );
+      } else {
+        this.$message.error("此设备暂不支持扫描");
       }
     }
-  }
+  },
+	fnScan1(){
+		alert(1)
+		this.$bit.plugins.bitKyc({grqch:'王小天',zjhm:'513021198907262174s'}).then(res=>{
+			alert(JSON.stringify(res))
+		}).catch(err=>{
+			alert(JSON.stringify(err))
+		})
+	}
 };
 </script>
 <style>

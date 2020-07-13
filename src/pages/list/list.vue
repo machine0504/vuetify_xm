@@ -207,7 +207,7 @@ export default {
 				};
 			}
 			await this.$api
-				.getGridData(gridData)
+				.getHandleBussDataList(gridData)
 				.then(async res => {
 					this.listData = res.rows;
 					this.pageSize = +res.pageSize;

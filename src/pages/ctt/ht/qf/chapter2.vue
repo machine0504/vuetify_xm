@@ -189,12 +189,12 @@
             抵押权人：
             <ht-auto-complete v-model="htnr.t4p3_1"
 			label="银行名称"
-                              :history.sync="history.t4p3_1" 
+                              :history.sync="history.t4p3_1"
 							  :disabled="htnr.t4p1_1 !== '1'" />
             ，抵押登记机构：
             <ht-auto-complete v-model="htnr.t4p3_2"
 			label="自然资源和规划局名称"
-                              :history.sync="history.t4p3_2" 
+                              :history.sync="history.t4p3_2"
 							  :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p4      -->
@@ -202,13 +202,13 @@
 
             抵押登记日期：
             <ht-date-picker v-model="htnr.t4p4_1"
-                            :history.sync="history.t4p4_1" 
+                            :history.sync="history.t4p4_1"
 							:disabled="htnr.t4p1_1 !== '1'" />
             ，债务履行期限：
             <ht-auto-complete v-model="htnr.t4p4_2"
 			xl
 			label="XXXX年XX月XX日起XXXX年XX月XX日止"
-                              :history.sync="history.t4p4_2" 
+                              :history.sync="history.t4p4_2"
 							  :disabled="htnr.t4p1_1 !== '1'" />
         </p>
         <!--   t4p5      -->
@@ -242,7 +242,7 @@
 
             抵押登记日期：
             <ht-date-picker v-model="htnr.t4p7_1"
-			
+
                             :history.sync="history.t4p7_1" :disabled="htnr.t4p1_1 !== '1'" />
             ，债务履行期限：
             <ht-auto-complete v-model="htnr.t4p7_2"
@@ -333,7 +333,10 @@
                 }
             }
         },
-        methods: {}
+        methods: {},
+        mounted() {
+            this.htnr = {...this.htnr}
+        }
 
     }
 </script>

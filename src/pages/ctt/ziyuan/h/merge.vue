@@ -21,7 +21,7 @@
 		</template>
 		<!-- 合并前 -->
 		<template >
-			<div class="bit-title"><bit-title title="宗地信息"></bit-title></div>
+			<div class="bit-title"><bit-title title="户信息"></bit-title></div>
 		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
 			<v-expansion-panels>
 				<v-expansion-panel v-for="(huItem,i) in oldItems" :key="i" active-class="">
@@ -134,112 +134,117 @@
 							<bit-input label="户序号" v-model="obj.hxh" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="幢坐落" v-model="zxh" :items="zh1" :readonly="is_success" item-text="zl" item-value="zxh"
-							:rules="validateRules.NOEmpty" @change="getQxf(zxh)"></bit-select>
+							<bit-select label="幢坐落" v-model="obj.zxh" :items="zh1" :disabled="is_success" item-text="zl" item-value="zxh"
+							:rules="validateRules.NOEmpty" @change="getQxf(obj.zxh)"></bit-select>
 						</v-col>
 						<v-col v-show="jzhwzht" class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="建筑物状态" v-model="jzhwzht" readonly></bit-input>
+							<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
 						</v-col>
 						<v-col v-show="obj.hdjdydm" class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="户登记单元代码" v-model="obj.hdjdydm" auto-grow readonly></bit-input>
+							<bit-input label="户登记单元代码" v-model="obj.hdjdydm" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col v-show="obj.fbm" class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="户编码" v-model="obj.fbm" auto-grow readonly></bit-input>
+							<bit-input label="户编码" v-model="obj.fbm" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="户号" v-model="obj.hh" :rules="validateRules.intRules" 
-							maxlength="6" :counter="6" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="6" :counter="6" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="起始层" v-model="obj.qsc" :rules="validateRules.floorRules" 
-							maxlength="3" :counter="3" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="终止层" v-model="obj.zhzhc" :rules="validateRules.floorRules"
-							maxlength="3" :counter="3" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="名义层" v-model="obj.mylc" :rules="validateRules.floorRules"
-							maxlength="3" :counter="3" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="单元" v-model="obj.dy" :rules="validateRules.NOEmpty"
-							maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="室号/部位" v-model="obj.fh" :rules="validateRules.NOEmpty"
-							maxlength="100" :counter="100" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col v-show="obj.zl" class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="坐落" v-model="obj.zl" auto-grow readonly></bit-input>
+							<bit-input label="坐落" v-model="obj.zl" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="建筑结构" v-model="obj.jzjg" :items="$selectList.jzjg" :readonly="is_success" 
+							<bit-select label="建筑结构" v-model="obj.jzjg" :items="$selectList.jzjg" :disabled="is_success" 
 							item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="规划用途" v-model="obj.ghyt" :items="$selectList.ghyt" :readonly="is_success"
+							<bit-select label="规划用途" v-model="obj.ghyt" :items="$selectList.ghyt" :disabled="is_success"
 							item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="房屋类型" v-model="obj.fwlx" :items="$selectList.fwlx" :readonly="is_success"
+							<bit-select label="房屋类型" v-model="obj.fwlx" :items="$selectList.fwlx" :disabled="is_success"
 							item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="户型" v-model="obj.hx" :items="$selectList.hx" :readonly="is_success"
+							<bit-select label="户型" v-model="obj.hx" :items="$selectList.hx" :disabled="is_success"
 							item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="户型结构" v-model="obj.hxjg" :items="$selectList.hxjg" :readonly="is_success"
+							<bit-select label="户型结构" v-model="obj.hxjg" :items="$selectList.hxjg" :disabled="is_success"
 							item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="面积单位" v-model="obj.mjdw" :items="$selectList.mjdw" :readonly="is_success"
+							<bit-select label="面积单位" v-model="obj.mjdw" :items="$selectList.mjdw" :disabled="is_success"
 							item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="建筑面积" v-model="obj.jzmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="套内建筑面积" v-model="obj.tnjzmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="分摊建筑面积" v-model="obj.ftjzmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="地下部分建筑面积" v-model="obj.dxbfjzmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="其他建筑面积" v-model="obj.qtjzmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="分摊系数" v-model="obj.ftxs" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="共有土地面积" v-model="obj.gytdmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="分摊土地面积" v-model="obj.fttdmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="独用土地面积" v-model="obj.dytdmj" :rules="validateRules.mjRules"
-							maxlength="15" :counter="15" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="说明" v-model="obj.shm" :rules="validateRules.NOEmpty" auto-grow
-							maxlength="500" :counter="500" :readonly="is_success" :clearable="!is_success"></bit-input>
+							maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 					</v-row>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
-						<v-btn width="40%" color="blue darken-1" dark v-show="!is_success" @click="mergeSave()">保存</v-btn>
+						<v-btn width="40%" color="blue darken-1" dark v-show="!ywbh" @click="mergeSave()">保存</v-btn>
+					</v-col>
+					<v-col class="py-0 d-flex justify-space-around" cols="12">
+						<v-btn v-show="ywbh && !is_success" width="40%" color="blue darken-1" dark @click="save()">
+							保存
+						</v-btn>
 					</v-col>
 				</v-card>
 			</v-container>
@@ -271,15 +276,14 @@
 		int3Rules,
 		intRules,
 		floorRules
-	} from '../../../../common/validate-rules';
+	} from '@/common/validate-rules';
 	
-	import { zy_merge,zy_querybycjr } from '../../../../apis/ctt-yw/zy.js'
+	import { zy_merge,zy_querybycjr_f,zy_add } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 
 		data: () => ({
-			hherr:true,
-			fherr:true,
+			is_show_btn:true,
 			jzhwzht:'',
 			zzl:'',
 			zh1: [],
@@ -305,7 +309,7 @@
 				intRules,
 				floorRules
 			},
-			obj: null, //合并后户
+			obj: {}, //合并后户
 			oldItems: [], //合并前户集合
 			valid: true, //form表单校验结果
 		}),
@@ -314,7 +318,7 @@
 		created() {
 			//vuex获取待合并户信息
 			this.oldItems=this.$store.state.CTTYw.zy.origins;
-			zy_querybycjr("zh1").then(resp => {
+			zy_querybycjr_f("zh1").then(resp => {
 				this.zh1 = resp.rows;
 				
 				for(let i in this.zh1){
@@ -340,11 +344,13 @@
 
 		},
 		methods: {
-			hhchange(){
-				this.hherr = false;
-			},
-			fhchange(){
-				this.fherr = false;
+			getQxf(zxh){
+				for(let i in this.zh1){
+					if (zxh == this.zh1[i].zxh){
+						this.jzhwzht = this.zh1[i].qxfmc
+						break;
+					}
+				}
 			},
 			/**
 			 * 合并
@@ -367,14 +373,61 @@
 					}
 					zy_merge("h", this.oldItems, this.obj).then(resp => {
 						this.obj = resp.h[0]
-						this.is_success = true;
+						// this.is_success = true;
+						this.is_show_btn = false
 						this.ywbh=resp.ywbh
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					});
 				} else {
 					this.$message.error("必填信息不能为空或为变更需变更信息");
 				}
-			}
+			},
+			
+			save() {
+				//校验
+				this.$refs.form.validate()
+				if (this.valid) {
+					if(this.obj.jzmj != parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)){
+						this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
+						return false
+					}
+					
+					
+					for (let i=0;i<this.oldItems.length;i++) {
+						if(this.obj.hh == this.oldItems[i].hh || this.obj.fh == this.oldItems[i].fh){
+							this.$message.error('合并后户信息户号或室号/部位与待合并户序号' + (i+1) +'相同,需变更!')
+							return false
+						}
+					}
+				   const postData = {
+					   ywxh: "8053",
+					   ywbh: this.ywbh,
+					   h: [this.obj]
+				   }
+				   zy_add('h',postData).then(resp => {
+					    console.log('保存返回值:',resp)
+						if(resp){
+							this.ywbh = resp.ywbh
+							if(resp.h && resp.h.length>0){
+								this.obj = resp.h[0]
+								// this.is_success = true;
+								
+								
+								this.$message.success(this.$CT.OPER_SUCCESS);
+							}else{
+								// this.$message.error("操作成功,但是返回户数据为空")
+							}
+						}else{
+							// this.$message.error("操作成功,但是返回数据为空")
+						}
+				   }).catch((err) => {
+					   this.$message.error(err)
+				   })
+				} else {
+				    this.$message.error('输入校验不合格!')
+				}
+			},
+			
 		},
 	}
 </script>
