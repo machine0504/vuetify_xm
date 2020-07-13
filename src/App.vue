@@ -125,6 +125,8 @@ export default {
             flashlightEnable: "true" //(支持手电筒, 默认false)
           },
           res => {
+            alert(res.result)
+            alert(res.result.split('#')[1])
             let url = res.result.split("#")[1];
             this.$router.replace(url);
           },
