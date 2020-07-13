@@ -30,7 +30,7 @@
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
 				<v-btn icon v-if="isLogin" @click="fnScan">
-				  <v-icon>mdi-qrcode-scan</v-icon>
+				  <v-icon>mdi-credit-card-scan-outline</v-icon>
 				</v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
           <v-icon>mdi-account</v-icon>
@@ -96,10 +96,10 @@ export default {
           result.text=result.text.split('bitscan')[1]
           this.$router.replace(result.text);
         }).catch(err=>{
-          this.$$message.error(err)
+          this.$message.error(err)
         })
       }else{
-        this.$$message.error('此设备暂不支持扫描')
+        this.$message.error('此设备暂不支持扫描')
       }
     }
   }

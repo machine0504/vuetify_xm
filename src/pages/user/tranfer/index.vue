@@ -5,7 +5,7 @@
         <v-card elevation="12">
           <v-card-title class="headline">我的房屋信息{{index+1}}</v-card-title>
           <v-container>
-            <v-chip class="ma-2" color="indigo" text-color="white">
+            <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-account-circle</v-icon>
               </v-avatar>已登个人
@@ -46,7 +46,7 @@
             </v-row>
             <v-chip
               class="ma-2"
-              color="indigo"
+              color="primary"
               text-color="white"
               @click="test(item.yd_f.zhlist[0].hlist)"
             >
@@ -135,7 +135,7 @@
                 ></v-text-field>
               </v-col>
             </v-row>
-            <v-chip class="ma-2" color="indigo" text-color="white">
+            <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-shield-key</v-icon>
               </v-avatar>已登权利
@@ -170,7 +170,7 @@
                 ></v-text-field>
               </v-col>
             </v-row>
-            <v-chip class="ma-2" color="indigo" text-color="white">
+            <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-clipboard-flow</v-icon>
               </v-avatar>联动过户
@@ -220,7 +220,7 @@
           </v-container>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="#00BCD4" @click="save(index)" dark>保存</v-btn>
+            <v-btn color="success" @click="save(index)" dark>保存</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
