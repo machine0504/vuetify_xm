@@ -48,7 +48,7 @@
 			<ht-radio-group v-model="htnr.t23p1_1"
 			:history.sync="history.t23p1_1"
                                   :items="['出卖人','买受人']" />
-							  
+
             承担。
         </p>
         <p></p>
@@ -636,7 +636,10 @@
                 }
             }
         },
-        methods: {}
+        methods: {},
+        mounted() {
+            this.htnr = {...this.htnr}
+        }
 
     }
 </script>

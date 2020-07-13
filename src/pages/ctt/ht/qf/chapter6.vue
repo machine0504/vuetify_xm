@@ -23,7 +23,7 @@
         </p>
         <!--   t14p4     -->
         <p>
-            <ht-text-area-auto-complete v-model="htnr.t14p4_1" :label=SFYD 
+            <ht-text-area-auto-complete v-model="htnr.t14p4_1" :label=SFYD
                                         :history.sync="history.t14p4_1" />
         </p>
 
@@ -38,19 +38,19 @@
         <!--   t15p4     -->
         <p>3．
             <ht-auto-complete xxl
-                              v-model="htnr.t15p4_1" label="其他变更内容说明" 
+                              v-model="htnr.t15p4_1" label="其他变更内容说明"
                               :history.sync="history.t15p4_1" />
         </p>
         <!--   t15p5     -->
         <p>4．
             <ht-auto-complete xxl
-                              v-model="htnr.t15p5_1" label="其他变更内容说明" 
+                              v-model="htnr.t15p5_1" label="其他变更内容说明"
                               :history.sync="history.t15p5_1" />
         </p>
         <!--   t15p6     -->
         <p>5．
             <ht-auto-complete xxl
-                              v-model="htnr.t15p6_1" label="其他变更内容说明" 
+                              v-model="htnr.t15p6_1" label="其他变更内容说明"
                               :history.sync="history.t15p6_1" />
         </p>
         <!--   t15p7     -->
@@ -119,7 +119,10 @@
                 }
             }
         },
-        methods: {}
+        methods: {},
+        mounted() {
+            this.htnr = {...this.htnr}
+        }
 
     }
 </script>
