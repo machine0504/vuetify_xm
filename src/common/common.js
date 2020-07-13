@@ -580,11 +580,11 @@
 						  Cordova.plugins.gizscanqrcode.scan({ //全部参数
 							"baseColor": "#4e8dec",             //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
 							//bar
-							"title": "我是标题",                 //(标题文字)
+							// "title": "我是标题",                 //(标题文字)
 							"barColor": "4e8dec",               //(导航栏颜色)
 							"statusBarColor": "white",          //(状态栏字体颜色 white为白，不填为默认)
 							//describe string
-							"describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
+							// "describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
 							"describeFontSize": "15",          //(字体大小)
 							"describeLineSpacing": "8",        //(行间距)
 							"describeColor": "ffffff",         //(文字颜色)
@@ -599,7 +599,7 @@
 							"flashlightEnable": "true"         //(支持手电筒, 默认false)
 						   },
 						   result=>{
-							resolve(result)
+							resolve(JSON.stringify(result))
 						   },
 						   error=>{
 							alert(JSON.stringify(error))
