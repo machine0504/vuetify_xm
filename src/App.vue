@@ -92,10 +92,8 @@ export default {
     fnScan() {
       if(this.$bit.plugins.bitScan){
         this.$bit.plugins.bitScan().then(result=>{
-          result.result=result.result.match(/#(\S*)/)[1]
-          this.$router.replace(result.result);
-        }).catch(err=>{
-          this.$message.error(err)
+          let url=result.result.split('#')[1]
+          this.$router.replace(url);
         })
       }else{
         this.$message.error('此设备暂不支持扫描')
