@@ -258,13 +258,10 @@
 							// console.log(res);
 							this.items = [];
 							for (let i in res) {
-								//详情界面时，过滤掉结果集中包含自己的那一条
-								if (this.bussinfo.dwxh != res[i].dwxh) {
-									//封装显示的下拉数据具体显示值
-									res[i].item_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
-									res[i].item_value = res[i].dwxh;
-									this.items.push(res[i]);
-								}
+								//封装显示的下拉数据具体显示值
+								res[i].item_text = res[i].dwqch;
+								res[i].item_value = res[i].dwxh;
+								this.items.push(res[i]);
 							}
 							this.loading = true;
 						});
