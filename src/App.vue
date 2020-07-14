@@ -136,7 +136,7 @@ export default {
         this.$message.error("此设备暂不支持扫描");
       }
     }
-  }
+  } 
 	
 };
 </script>
