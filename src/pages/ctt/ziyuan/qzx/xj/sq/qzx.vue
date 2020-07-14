@@ -597,7 +597,7 @@
 					//新房某些信息置空
 					newHu1.hxh = null;
 					newHu1.ywbh = null;
-					newHu1.jzhwzht = 3;
+					newHu1.zxh = null;
 					this.newHuList.push(newHu1);
 				}
 			})
