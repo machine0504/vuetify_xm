@@ -11,7 +11,7 @@
             :rules="typerules"
             prepend-icon="mdi-podium"
             @change="selectType"
-            item-text="dickey" item-value="dickey" :items="$selectList.dwlb"
+            item-text="dickey" item-value="dickey" :items="$store.state.dicton.dicton.show.dwlx"
           ></v-select>
         </v-col>
       </v-row>
