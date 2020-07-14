@@ -183,7 +183,7 @@ export default {
 					}
 				});
 		},
-		//获取历史记录（单位/个人）
+		//获取历史记录（单位/个人） getHandleBussDataList
 		async getGridData() {
 			await this.$loading.show();
 			let gridData = {};
@@ -207,7 +207,7 @@ export default {
 				};
 			}
 			await this.$api
-				.getHandleBussDataList(gridData)
+				.getGridData(gridData)
 				.then(async res => {
 					this.listData = res.rows;
 					this.pageSize = +res.pageSize;
