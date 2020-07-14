@@ -2,15 +2,15 @@
   <v-container style="padding:0px;">
     <v-row v-if="hasChoose" style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
-          <div style="display:inline-block;padding:0;">用益权</div>
+          <div style="display:inline-block;padding:0;">有租赁</div>
           <v-card style="display:inline-block;background-color: #4169E1;width:60px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
-          <div style="display:inline-block;padding:0;">抵押权</div>
+          <div style="display:inline-block;padding:0;">有抵押</div>
           <v-card style="display:inline-block;background-color: #FFD700;width:60px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
-          <div style="display:inline-block;padding:0;">限制权</div>
+          <div style="display:inline-block;padding:0;">有限制</div>
           <v-card style="display:inline-block;background-color: #e17f50;width:60px;height:26px;"></v-card>
       </v-row>
     </v-row>

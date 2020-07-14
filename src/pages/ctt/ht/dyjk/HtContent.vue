@@ -176,9 +176,6 @@
             偿还。首期还款日为
             <ht-date-picker v-model="htnr.t3d2"
                             zh />
-            首期还款日为
-            <ht-date-picker v-model="htnr.t3d3"
-                            zh />
             ，首期还款金额为
             <ht-auto-complete v-model="htnr.t3d4"
                               number />
