@@ -19,8 +19,14 @@ export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', 
 		issfyx: "1"
 	}
 });
-//详细界面使用ywbh
+//详细界面使用ywbh-旧(后续替代)
 export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
+	query: { 
+		...data
+	}
+});
+//详细界面使用ywbh-新
+export const zy_queryywdetail = (zy, data) => http.post('/businesszy/' + zy + '/queryywdetail', {
 	query: { 
 		...data
 	}

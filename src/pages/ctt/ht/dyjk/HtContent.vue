@@ -153,12 +153,14 @@
                               :history.sync="htnr.t2d2" />
             ，贷款利率为月利率
             <ht-auto-complete v-model="htnr.t2d3"
-                              :history.sync="htnr.t23"
+                              :history.sync="htnr.t2d3"
                               number />
             ‰(如遇国家利率调整或借款人未按时向贷款人付息时，按中国人民银行有关规定办理)，借款期限由
-            <ht-date-picker v-model="htnr.t2d4" />
+            <ht-date-picker v-model="htnr.t2d4"
+                            zh />
             起至
-            <ht-date-picker v-model="htnr.t2d5" />
+            <ht-date-picker v-model="htnr.t2d5"
+                            zh />
             止。
         </p>
 
@@ -170,18 +172,20 @@
         <p>本合同项下贷款本息采用
             <ht-select v-model="htnr.t3d1"
                        :history.sync="history.t3d1"
-                       :items="['等额偿还法','递减偿还法']" />
+                       :items="['等额偿还法','递减偿还法']" lg/>
             偿还。首期还款日为
-            <ht-date-picker v-model="htnr.t3d2" />
+            <ht-date-picker v-model="htnr.t3d2"
+                            zh />
             首期还款日为
-            <ht-date-picker v-model="htnr.t3d3" />
+            <ht-date-picker v-model="htnr.t3d3"
+                            zh />
             ，首期还款金额为
-            <ht-date-picker v-model="htnr.t3d4"
-                            number />
+            <ht-auto-complete v-model="htnr.t3d4"
+                              number />
             元，剩余款项分
-            <ht-date-picker v-model="htnr.t3d5"
-                            :history.sync="history.t3d5"
-                            number />
+            <ht-auto-complete v-model="htnr.t3d5"
+                              :history.sync="history.t3d5"
+                              number />
             月偿还(具体还款日期及金额详见还款计划表)
         </p>
 
@@ -190,19 +194,21 @@
         <p>第六条 在借款期内，借款人须在贷款人处开设的存款账户上存有不少于两个月还款的款项，借款人不可撤销地授权贷款人在该账户扣收本合同项下的有关欠款。</p>
 
         <p>第七条 借款人应按本合同订立的还款计划按期足额归还贷款本息。如需延期还款，借款人必须在还款日前 5天提出延期申请，经贷款人同意后，办理延期还款手续，贷款人按本合同第二条订立的贷款利率收取利息。贷款人不同意延期还款或借款人不提出延期申请的，贷款逾期后，贷款人按规定计收逾期利息。借款人申请延期的次数不超过
-            <ht-date-picker v-model="htnr.t7d1"
-                            :history.sync="history.t7d1"
-                            number />
+            <ht-auto-complete v-model="htnr.t7d1"
+                              :history.sync="history.t7d1"
+                              number />
             次，且每次延期的期限不超过
-            <ht-date-picker v-model="htnr.t7d2"
-                            :history.sync="history.t7d2"
-                            number />
+            <ht-auto-complete v-model="htnr.t7d2"
+                              :history.sync="history.t7d2"
+                              number />
             个月。
         </p>
-        <p>借款人可以提前归还全部贷款，但必须提前<ht-date-picker v-model="htnr.t7d3"
-                                               :history.sync="history.t7d3"
-                                               number />
-            天书面通知贷款人，已计收的`贷款利息不再调整。</p>
+        <p>借款人可以提前归还全部贷款，但必须提前
+            <ht-auto-complete v-model="htnr.t7d3"
+                              :history.sync="history.t7d3"
+                              number />
+            天书面通知贷款人，已计收的`贷款利息不再调整。
+        </p>
 
         <p>第八条 借款人提出延期申请，经贷款人审查同意，办理延期还款手续后，抵押人自愿继续承担担保责任。</p>
         <p>第九条 抵押物清单所列的抵押财产在抵押期间由抵押人使用、保管并负责保养、保全，保持抵押物的完好无损，其费用开支由抵押人承担。贷款人有权随时对抵押人保管和使用的抵押物进行监督检查。</p>
