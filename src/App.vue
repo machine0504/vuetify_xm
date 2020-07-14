@@ -125,7 +125,7 @@ export default {
             flashlightEnable: "true" //(支持手电筒, 默认false)
           },
           res => {
-            let url = JSON.parse(res)
+            let url = JSON.parse(res);
             this.$router.replace(url.result.split('bitscan')[1]);
           },
           error => {
