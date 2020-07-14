@@ -58,6 +58,7 @@
 </template>
 <script>
 /*eslint-disable*/
+import Vue from 'vue'
 export default {
   name: "App",
   data() {
@@ -76,6 +77,23 @@ export default {
       let isLogin = Boolean(localStorage["isLogin"]);
       this.$store.commit("isLogin", isLogin);
     }
+	if(!Vue.prototype.$selectList){
+		//数据字典
+		this.$http.get("/dictionary/all",{bitload:false}).then(res => {
+		    // console.log("dictionary", res)
+		    let tempSelectList = {};
+		    for (let dicObj of res) {
+		        if (tempSelectList[dicObj.dictype]) {
+		            tempSelectList[dicObj.dictype].push(dicObj);
+		        } else {
+		            tempSelectList[dicObj.dictype] = [];
+		            tempSelectList[dicObj.dictype].push(dicObj);
+		        }
+		    }
+		    console.log("$selectList",tempSelectList);
+		    Vue.prototype.$selectList = tempSelectList
+		});
+	}
   },
   methods: {
     backFn() {
