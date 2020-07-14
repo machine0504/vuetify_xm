@@ -164,7 +164,7 @@ export default {
           timeStemp:null
       },
       allChoose:false,
-      hasChoose:false,
+      hasChoose:false, 
     };
   },
   created() {
