@@ -112,7 +112,8 @@ import {
 	zy_add,
 	zy_query,
 	zyCancel,
-	zy_query_ywbh
+	zy_query_ywbh,
+	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -179,32 +180,43 @@ export default {
 			if(this.paramObj.zrzh){
 				postData.zrzh = this.paramObj.zrzh
 				postData.issfyx = "1"
+				zy_query_ywbh('c1',postData).then(resp => {
+					console.log('页面初始化数据',resp)
+					//获取数据并校验数据
+					this.yw_obj = resp
+					if(this.paramObj.ywbh){
+						this.ywbh_yw = this.paramObj.ywbh
+					}
+					if(resp && resp.rows && resp.rows.length>0){
+						this.bussinfoItems = resp.rows
+						if(this.bussinfoItems.length>1){
+							this.ifExpan = false
+						}
+					}else{
+						// this.$message.error("查询成功,但是返回幢数据为空")
+					}
+					this.checkIfEdit()
+				})
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
-			}
-			zy_query_ywbh('c1',postData).then(resp => {
-				console.log('页面初始化数据',resp)
-				//获取数据并校验数据
-				this.yw_obj = resp
-				if(this.paramObj.ywbh){
-					this.ywbh_yw = this.paramObj.ywbh
-				}
-				if(resp && resp.rows && resp.rows.length>0){
-					// let lsList = resp.rows
-					// for (let i=0;i < lsList.length;i++){
-					// 	let obj = lsList[i]
-					// 	obj.zxh+=''
-					// 	this.bussinfoItems.push(obj)
-					// }
-					this.bussinfoItems = resp.rows
-					if(this.bussinfoItems.length>1){
-						this.ifExpan = false
+				zy_queryywdetail('c1',postData).then(resp => {
+					console.log('页面初始化数据',resp)
+					//获取数据并校验数据
+					this.yw_obj = resp
+					if(this.paramObj.ywbh){
+						this.ywbh_yw = this.paramObj.ywbh
 					}
-				}else{
-					// this.$message.error("查询成功,但是返回幢数据为空")
-				}
-				this.checkIfEdit()
-			})
+					if(resp && resp.c1 && resp.c1.length>0){
+						this.bussinfoItems = resp.c1
+						if(this.bussinfoItems.length>1){
+							this.ifExpan = false
+						}
+					}else{
+						// this.$message.error("查询成功,但是返回幢数据为空")
+					}
+					this.checkIfEdit()
+				})
+			}
 		},
 		//校验是否编辑
 		checkIfEdit(){
