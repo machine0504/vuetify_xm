@@ -369,11 +369,17 @@ export default {
                   name: item.llywmc,
                   fn: () => {
                     this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? item.children[0].hddyymxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                      // `${
+                      //   item.children.length === 1
+                      //     ? item.children[0].hddyymxh
+                      //     : "filecard?data=" + JSON.stringify(item.children)
+                      // }`
+                      {
+                        name:item.children.length === 1?item.children[0].hddyymxh:'filecard',
+                        params:{
+                          data:item.children.length === 1?'':item.children
+                        }
+                      }
                     );
                   },
                   show: true,
@@ -399,11 +405,17 @@ export default {
                       : item.hdmc.split("/")[0],
                   fn: () => {
                     this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                      // `${
+                      //   item.children.length === 1
+                      //     ? "list?ywxh=" + item.children[0].ywdyxh
+                      //     : "filecard?data=" + JSON.stringify(item.children)
+                      // }`
+                      {
+                        name:item.children.length === 1?'list':'filecard',
+                        params:{
+                          data:item.children.length === 1?'':item.children
+                        }
+                      }
                     );
                   },
                   show: true,
@@ -432,11 +444,12 @@ export default {
                   name: item.hdmc,
                   fn: () => {
                     this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                      {
+                        name:item.children.length === 1?'list':'filecard',
+                        params:{
+                          data:item.children.length === 1?'':item.children
+                        }
+                      }
                     );
                   },
                   show: true,
@@ -464,11 +477,12 @@ export default {
                   name: item.hdmc.match(/(\S*)\//)[1],
                   fn: () => {
                     this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                      {
+                        name:item.children.length === 1?'list':'filecard',
+                        params:{
+                          data:item.children.length === 1?'':item.children
+                        }
+                      }
                     );
                   },
                   show: true,
@@ -488,11 +502,12 @@ export default {
                       : item.hdmc.match(/\/(\S*)/)[1],
                   fn: () => {
                     this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                      {
+                        name:item.children.length === 1?'list':'filecard',
+                        params:{
+                          data:item.children.length === 1?'':item.children
+                        }
+                      }
                     );
                   },
                   show: true,
