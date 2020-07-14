@@ -69,5 +69,9 @@ export default [{
   path: '/user/express',
   name: 'express',
   component: () => import('../pages/user/express/index')
+},{
+  path: '/user/swtichroles',
+  name: 'swtichroles',
+  component: () => import('../pages/user/swtichroles/index')
 }
 ]
