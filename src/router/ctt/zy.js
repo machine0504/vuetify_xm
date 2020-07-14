@@ -281,6 +281,12 @@ export default [
 		meta:{ title: '层变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/c1/change',
+		name: 'ctt-ziyuan-c1-xx',
+		component: () => import('@/pages/ctt/ziyuan/c1/change'),
+		meta:{ title: '层变更详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/c1/cfsq',
 		name: 'ctt-ziyuan-c1-cfsq',
 		component: () => import('@/pages/ctt/ziyuan/c1/list'),

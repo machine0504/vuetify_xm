@@ -154,13 +154,14 @@
 					</v-row>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
 						<v-btn width="40%" color="blue darken-1" v-show="is_btn_hb" dark @click="mergeSave()">合并</v-btn>
-						<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
+						<!-- <v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn> -->
 					</v-col>
 				</v-card>
 			</v-container>
 		</v-form>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
-			<v-btn v-if="showhbq" @click="resetFresh_0()">
+			<!-- <v-btn v-if="showhbq" @click="resetFresh_0()"> -->
+			<v-btn @click="resetFresh_0()">
 				<span>合并前</span>
 				<v-icon>mdi-text-box-multiple</v-icon>
 			</v-btn>
@@ -182,7 +183,7 @@
 			float2Rules,
 			floorRules
 		} from '@/common/validate-rules';
-	import { zy_add,zy_query_ywbh,zyMerge } from '@/apis/ctt-yw/zy.js'
+	import { zy_add,zy_query_ywbh,zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 		data: () => ({
@@ -265,7 +266,7 @@
 				}else{
 					this.$message.error("业务编号为空,不能进行查询")
 				}
-				zy_query_ywbh('c1',postData).then(resp => {
+				zy_queryywdetail('c1',postData).then(resp => {
 					console.log('页面初始业务数据:',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
@@ -297,10 +298,10 @@
 					this.is_show_btn = false
 					this.is_btn_hb = false
 				}
-				if(this.oldItems && this.oldItems<1){
+				/* if(this.oldItems && this.oldItems<1){
 					this.showhbq = false
 					this.activeBtn = 1
-				}
+				} */
 			},
 			checkIfhl(){
 				let obj = this.bussinfo
@@ -331,7 +332,7 @@
 				}
 			},
 			//保存
-			save() {
+			/* save() {
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
@@ -361,7 +362,7 @@
 				} else {
 				    this.$message.error('输入校验不合格!')
 				}
-			},
+			}, */
 			
 			/**
 			 * 合并
@@ -375,8 +376,10 @@
 						let pData = {
 							ywxh: this.ywdl,
 							ywbh:null,
-							"oldc1": this.oldItems,
-							"c1": [this.bussinfo]
+							"c1s":[{
+								"oldc1": this.oldItems,
+								"c1": [this.bussinfo]
+							}]
 						}
 						
 						zyMerge('c1', pData).then(resp => {
@@ -384,7 +387,7 @@
 							this.ywbh_yw=resp.ywbh
 							this.bussinfo = resp.c1[0]
 							// this.is_success = true
-							this.is_show_btn = true
+							//this.is_show_btn = true
 							this.is_btn_hb = false
 							this.$message.success("合并成功");
 						}).catch((err) => {
