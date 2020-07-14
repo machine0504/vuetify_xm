@@ -157,6 +157,11 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/qzx/zx/sq/list'),
 		meta:{ title: '期转现注销申请',cttBar: true}
 	},
+	{
+		path: 'ziyuan/qzx/zx/sh',
+		component: () => import('@/pages/ctt/ziyuan/qzx/zx/sh/list'),
+		meta:{ title: '期转现注销审核',cttBar: true}
+	},
 	//幢
 	{
 		path: 'ziyuan/zh1/xjsq',
