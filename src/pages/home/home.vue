@@ -371,7 +371,7 @@ export default {
                     this.$router.push(
                       `${
                         item.children.length === 1
-                          ? "ctt/yw/pubyw?ywxh=" + item.children[0].ywdyxh
+                          ? item.children[0].hddyymxh
                           : "filecard?data=" + JSON.stringify(item.children)
                       }`
                     );
