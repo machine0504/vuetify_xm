@@ -21,7 +21,7 @@
 		<!-- 业务流程进度 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="业务流程进度">
+				<bit-title :title="'业务流程进度'+'(共用时:'+zongYongShi+')'">
 					<template slot="btn">
 						<v-btn depressed text color="primary" @click="refreshFn">
 							<v-icon size="18">mdi-refresh</v-icon>
@@ -34,178 +34,166 @@
 				<div class="process-div my-3">
 					<v-row class="pa-0 ma-0">
 						<v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
-
-
-
 						<v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length>0">
-							<!-- 申请 -->
 							<v-stepper vertical class="bit-stepper">
-								<template v-if="shenQing.zt+''=='1'">
-									<!-- 已完成的业务 -->
-									<v-stepper-step complete step="">
-										<span class="bz">{{shenQing.hdmc}}</span>
-										<template>
-											<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-										</template>
-									</v-stepper-step>
-									<v-stepper-content step="" class="py-0">
-										<div class="sj">开始时间: {{shenQing.cjsj}}</div>
-										<div class="sj">完成时间: {{shenQing.wcsj}}</div>
-									</v-stepper-content>
-								</template>
-								<template v-if="shenQing.zt+''=='0'">
-									<!-- 进行中的业务 -->
-									<v-stepper-step complete complete-icon="" step="">
-										<span class="bz">{{shenQing.hdmc}}</span>
-										<template>
-											<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-										</template>
-									</v-stepper-step>
-									<v-stepper-content step="" class="py-0">
-										<div class="sj">开始时间: {{shenQing.cjsj}}</div>
-										<div class="sj" v-if="!shenQing.tips">业务进行中</div>
-										<bit-tip v-if="shenQing.tips" :tip="'温馨提示: '+shenQing.tips"></bit-tip>
-									</v-stepper-content>
-								</template>
-								<template v-if="shenQing.zt+''=='null'">
-									<v-stepper-step step="">
-										<span class="bz">{{shenQing.hdmc}}</span>
-										<template>
-											<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-										</template>
-									</v-stepper-step>
-									<v-stepper-content step="" class="py-0">
-										<div class="zw"></div>
-									</v-stepper-content>
-								</template>
-								<v-divider v-if="false" style="display: none !important;"></v-divider>
+								<div v-for="(lc,index) in processData" :key="index">
+									<template v-if="lc.zt+''=='1'">
+										<!-- 已完成的业务 -->
+										<v-stepper-step complete step="">
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
+											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<v-speed-dial
+												class="speed_dial"
+												v-model="ht.fab"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
+												:top="false"
+												:bottom="true"
+												:right="true"
+												:left="false"
+												:direction="directionGet(index)"
+												:open-on-hover="false"
+												transition="slide-y-reverse-transition"
+												>
+													<template v-slot:activator>
+														<v-btn
+														v-model="ht.fab"
+														color="blue darken-2"
+														small
+														dark
+														fab
+														>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
+														<v-icon v-else>mdi-plus</v-icon>
+														</v-btn>
+													</template>
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</v-speed-dial>
+											</div>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div class="sj">开始时间: {{lc.cjsj}}</div>
+											<div class="sj">完成时间: {{lc.wcsj}}</div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (jysp.length>0)">房管意见: <span >{{jysp}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (swsp.length>0)">税务意见: <span>{{swsp}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && (djsp.length>0)">登记意见: <span>{{djsp}}</span></div>
+										</v-stepper-content>
+									</template>
+									<template v-if="(lc.zt+''=='0')">
+										<!-- 进行中的业务 -->
+										<v-stepper-step complete complete-icon="" step="">
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
+											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<v-speed-dial
+												class="speed_dial"
+												v-model="ht.fab"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
+												:top="false"
+												:bottom="true"
+												:right="true"
+												:left="false"
+												:direction="directionGet(index)"
+												:open-on-hover="false"
+												transition="slide-y-reverse-transition"
+												>
+													<template v-slot:activator>
+														<v-btn
+														v-model="ht.fab"
+														color="blue darken-2"
+														small
+														dark
+														fab
+														>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
+														<v-icon v-else>mdi-plus</v-icon>
+														</v-btn>
+													</template>
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</v-speed-dial>
+											</div>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div class="sj">开始时间: {{lc.cjsj}}</div>
+											<div class="sj" v-if="!lc.tips">业务进行中</div>
+											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
+										</v-stepper-content>
+									</template>
+									<!-- 未进行的业务 -->
+									<template v-if="lc.zt+''=='null'">
+										<v-stepper-step step="">
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
+												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
+											<!-- <div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<template v-if="lc.hdmc==ht.jd">
+													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
+													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
+												</template>
+
+											</div> -->
+											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
+											<div :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<v-speed-dial
+												class="speed_dial"
+												v-model="ht.fab"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
+												:top="false"
+												:bottom="true"
+												:right="true"
+												:left="false"
+												:direction="directionGet(index)"
+												:open-on-hover="false"
+												transition="slide-y-reverse-transition"
+												>
+													<template v-slot:activator>
+														<v-btn
+														v-model="ht.fab"
+														color="blue darken-2"
+														small
+														dark
+														fab
+														>
+														<v-icon v-if="ht.fab">mdi-close</v-icon>
+														<!-- <span v-else>合同</span> -->
+														<v-icon v-else>mdi-plus</v-icon>
+														</v-btn>
+													</template>
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</v-speed-dial>
+											</div>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div class="zw"></div>
+										</v-stepper-content>
+									</template>
+									<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
+								</div>
 							</v-stepper>
-
-							<v-expansion-panels>
-								<v-expansion-panel  
-								v-for="(item,i) in 3"
-								:key="i"
-								>
-								<v-expansion-panel-header>{{danYuan[item-1]}}</v-expansion-panel-header>
-								<v-expansion-panel-content>
-									<v-stepper vertical class="bit-stepper">
-										<div v-for="(lc,index) in processData" :key="index">
-											<template v-if="lc.zt+''=='1'">
-												<!-- 已完成的业务 -->
-												<v-stepper-step complete step="">
-													<span class="bz">{{lc.hdmc}}</span>
-													<template v-if="lc.hdmc=='申请'">
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='抵押信息录入'">
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1006')">抵押合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='交易受理'">
-														<!-- //"登记受理,交易受理,税务受理" -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='缴费'">
-														<!-- 缴费 -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='簿记'">
-														<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='归档'">
-														<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
-													</template>
-												</v-stepper-step>
-												<v-stepper-content step="" class="py-0">
-													<div class="sj">开始时间: {{lc.cjsj}}</div>
-													<div class="sj">完成时间: {{lc.wcsj}}</div>
-												</v-stepper-content>
-											</template>
-											<template v-if="lc.zt+''=='0'">
-												<!-- 进行中的业务 -->
-												<v-stepper-step complete complete-icon="" step="">
-													<span class="bz">{{lc.hdmc}}</span>
-													<!-- <template v-if="lc.hdmc=='网签备案'">
-														<v-btn disabled small outlined color="primary" @click="goPdfViewFn">查看网签合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='资金监管'">
-														<v-btn :disabled="lc.yjnr!='资金监管系统已受理'" small outlined color="primary"  @click="goPdfViewFn">查看资金监管协议</v-btn>
-													</template> -->
-													<template v-if="lc.hdmc=='申请'">
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='抵押信息录入'">
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1006')">抵押合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='交易受理'">
-														<!-- //"登记受理,交易受理,税务受理" -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='缴费'">
-														<!-- 缴费 -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='簿记'">
-														<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='归档'">
-														<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
-													</template>
-												</v-stepper-step>
-												<v-stepper-content step="" class="py-0">
-													<div class="sj">开始时间: {{lc.cjsj}}</div>
-													<div class="sj" v-if="!lc.tips">业务进行中</div>
-													<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
-												</v-stepper-content>
-											</template>
-											<template v-if="lc.zt+''=='null'">
-												<v-stepper-step step="">
-													<span class="bz">{{lc.hdmc}}</span>
-													<template v-if="lc.hdmc=='申请'">
-														<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-														<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='抵押信息录入'">
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1006')">抵押合同</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='交易受理'">
-														<!-- //"登记受理,交易受理,税务受理" -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1012')">买卖证明</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('1010')">抵押证明</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='缴费'">
-														<!-- 缴费 -->
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51445')">登记费收据</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goPdfViewFn('51446')">完税证明</v-btn>
-														<v-btn :disabled="false" small outlined color="primary" @click="goToPay">去支付</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='簿记'">
-														<v-btn :disabled="false" small outlined color="primary" @click="wqHeTong1">预告登记证明</v-btn>
-													</template>
-													<template v-if="lc.hdmc=='归档'">
-														<v-btn :disabled="true" small outlined color="primary">查看物流</v-btn>
-													</template>
-												</v-stepper-step>
-												<v-stepper-content step="" class="py-0">
-													<div class="zw"></div>
-												</v-stepper-content>
-											</template>
-											<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
-										</div>
-									</v-stepper>
-								</v-expansion-panel-content>
-								</v-expansion-panel>
-							</v-expansion-panels>
-
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
 					</v-row>
@@ -232,133 +220,118 @@
 	</div>
 </template>
 <script>
+import {timeTypeChange} from '@/common/access'
+import Vue from 'vue'
 import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
 		return {
+			zongYongShi:0,
+			jysp:"", 
+			swsp:"", 
+			djsp:"",
 			allUrlBazm:null,
 			dialog: false,
 			isLoad:true,
 			paramData:null,
 			ywbh:'',
 			ywmc:'',
-			danYuan:["交易","税收","登记"],
-			processData:[],
-			shenQing:{
-				"cjsj": "2020-07-06 15:22:32",
-				"wcsj": "2020-07-06 15:27:11",
-				"hdmc": "申请",
-				"cjrmc": "王小天",
-				"ywxh": "7387",
-				"zt": 1,
-				"tips": ""
-			},
-			processJiaoYi:[
+			processData:[
 				{
-					"cjsj": "2020-07-06 15:22:32",
-					"wcsj": "2020-07-06 15:27:11",
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "申请",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
+				},
+				{
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
 					"hdmc": "受理",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": 1,
-					"tips": ""
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjsj": "2020-07-06 15:22:32",
-					"wcsj": "2020-07-06 15:31:11",
-					"hdmc": "收款",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": 1,
-					"tips": ""
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "交款",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjsj": "2020-07-06 15:22:32",
-					"hdmc": "一审",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": 0,
-					"tips": ""
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
+					"hdmc": "审批",
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
 				{
-					"cjsj": "2020-07-06 15:22:32",
-					"hdmc": "二审",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": null,
-					"tips": ""
-				},
-				{
-					"cjsj": "2020-07-06 15:22:32",
-					"hdmc": "三审",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": null,
-					"tips": ""
-				},
-				{
-					"cjsj": "2020-07-06 15:22:32",
-					"hdmc": "簿记",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": null,
-					"tips": ""
-				},
-				{
-					"cjsj": "2020-07-06 15:22:32",
+					"cjrmc": null,//名称
+					"cjsj": null,//开始时间
 					"hdmc": "出证",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": null,
-					"tips": ""
+					"tips": "",//备注
+					"tjfx": null,
+					"wcrmc": null,//名称
+					"wcsj": null,//结束时间
+					"yjnr": null,//同意
+					"ywxh": "",//业务序号
+					"zt": null//状态
 				},
-				{
-					"cjsj": "2020-07-06 15:22:32",
-					"hdmc": "归档",
-					"cjrmc": "王小天",
-					"ywxh": "7387",
-					"zt": null,
-					"tips": ""
-				}
 			],
+			processHtData:[],
 			indexBz:0
 		};
 	},
 	async mounted() {
-				this.ywbh = "2020070600022";
-				this.ywmc = "aaa";
-				this.processData = this.processJiaoYi;
-				this.isLoad = false;
-		// await this.$loading.show();
-		// if(this.$route.query){
-		// 	this.paramData = this.$route.query;
-		// 	await this.getProcessFn();
-		// }
-		// await this.$loading.hide();
+		await this.$loading.show();
+		if(this.$route.query){
+			this.paramData = this.$route.query;
+			await this.getProcessFn();
+			await this.getProcessHt();
+		}
+		await this.$loading.hide();
 	},
 	created() {
 
 	},
 	methods: {
+		directionGet(index){
+			if(index == this.processData.length - 1){//最后一个
+				return "top"
+			}else{
+				return "bottom"
+			}
+		},
+		btPositionGet(index){
+			if(index == "0"){//第一个
+				return "btPositionOne"
+			}else{
+				return "btPositionNoOne"
+			}
+		},
 		closeDialog() {
 			this.dialog = false;
-		},
-		wqHeTong1(){
-			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
-			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
-			console.log("pdfUrlBazm",pdfUrlBazm)
-			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
-			this.dialog = true;
-		},
-		wqHeTong2(){
-			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
-			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=dyyg&ywbh=${this.paramData.ywbh}`
-			console.log("pdfUrlBazm",pdfUrlBazm)
-			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
-			this.dialog = true;
 		},
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
@@ -370,14 +343,343 @@ export default {
 		},
 		//去支付
 		goToPay(){
-			this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			//人脸识别----
+			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			// this.$bit.plugins.bitKyc({
+			// grqch: grInfo.grqch,//姓名
+			// zjhm: grInfo.zjhm//身份证号
+			// }).then(res=>{
+			// if(res.msg == "活体核验成功"){
+			// 	if(baseUrl.version == "test"){
+			// 		this.$router.push({
+			// 		path: "/goPay",
+			// 		query: {
+			// 			ywbh:this.paramData.ywbh,
+			// 			ywxh:this.paramData.ywxh
+			// 		}
+			// 		});
+			// 	}else{
+			// 		this.$bit.router.push('/pay',{ywbh:this.paramData.ywbh})
+			// 	}
+			// }else{
+			// 	this.$message.error(res.msg);
+			// }
+			// }).catch(err=>{
+			// this.$message.error(res);
+			
+			// })
+			if(baseUrl.version == "test"){
+                this.$router.push({
+                path: "/goPay",
+                query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+                }
+                });
+			}else{
+                this.$router.push({
+                path: "/pay",
+                query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+                }
+                });
+			}
+			
+		},
+		//获取流程合同信息
+		async getProcessHt(){
+			await this.$http.post("/v1/business/queryPdfForWorkflow", {ywbh:this.paramData.ywbh}).then(res => {
+				console.log("流程合同信息=====");
+				console.log(res);
+				this.processHtData = res;
+				for(let i = 0; this.processHtData.length > i; i++){
+					// this.processHtData[i].fab = false;
+					Vue.set(this.processHtData[i],"fab",false);
+				}
+			});
 		},
 		//获取流程
 		async getProcessFn(){
 			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
-				this.processData = res.ywlc;
+				console.log("res");
+				console.log(res);
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc == "申请"){
+						this.processData[0] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+
+					if(res.ywlc[i].hdmc == "交款"){
+						this.processData[2] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+					if(res.ywlc[i].hdmc == "出证"){
+						this.processData[4] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+					if(res.ywlc[i].hdmc == "交易受理"){//交易受理
+						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+					if(res.ywlc[i].hdmc == "登记受理"){//登记受理
+						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+					if(res.ywlc[i].hdmc == "税务受理"){//税务受理
+						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+
+					if(res.ywlc[i].hdmc == "登记审批"){//登记审批
+						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+					if(res.ywlc[i].hdmc == "税务审批"){//税务审批
+						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+					if(res.ywlc[i].hdmc == "交易审批"){//交易审批
+						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+					}
+
+
+				}
+
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
+						let aaa = res.ywlc[i].hdmc.split(',');
+						for(let k = 0; aaa.length > k; k++){
+							if(aaa[k] == "交易受理"){//税务受理,交易受理,登记受理
+								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+							}
+						}
+					}
+				}
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
+						let aaa = res.ywlc[i].hdmc.split(',');
+						for(let k = 0; aaa.length > k; k++){
+							if(aaa[k] == "交易受理"){//税务受理,交易受理,登记受理
+								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+								break;
+							}
+							if(aaa[k] == "登记受理"){//税务受理,交易受理,登记受理
+								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+								break;
+							}
+							if(aaa[k] == "税务受理"){//税务受理,交易受理,登记受理
+								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
+								break;
+							}
+						}
+					}
+				}
+				this.processData[1].hdmc = "受理"
+
+				
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
+						let aaa = res.ywlc[i].hdmc.split(',');
+						for(let k = 0; aaa.length > k; k++){
+							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
+								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+							}
+						}
+					}
+				}
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
+						let aaa = res.ywlc[i].hdmc.split(',');
+						for(let k = 0; aaa.length > k; k++){
+							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
+								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+								break;
+							}
+							if(aaa[k] == "税务审批"){//登记审批,税务审批,交易审批
+								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+								break;
+							}
+							if(aaa[k] == "交易审批"){//登记审批,税务审批,交易审批
+								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
+								break;
+							}
+						}
+					}
+				}
+				this.processData[3].hdmc = "审批"
+
+				for(let i = 0; res.ywlc.length > i; i++){
+					//修改申请状态的状态------------
+					if(res.ywlc[i].hdmc == "申请"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[0].zt = 0;
+							break;
+						}
+					}
+					if(res.ywlc[i].hdmc == "抵押信息录入"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[0].zt = 0;
+							break;
+						}
+					}
+					if(res.ywlc[i].hdmc == "买方确认"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[0].zt = 0;
+							break;
+						}
+					}
+					//修改申请状态的状态------------
+				}
+				this.processData[0].hdmc = "申请"
+
+				//修改受理的状态------------
+				for(let i = 0; res.ywlc.length > i; i++){
+					
+					if(res.ywlc[i].hdmc == "税务受理"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+							break;
+						}
+					}
+					if(res.ywlc[i].hdmc == "交易受理"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+							break;
+						}
+					}
+					if(res.ywlc[i].hdmc == "登记受理"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[1].zt = 0;
+							break;
+						}
+					}
+
+					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
+						let aaa = res.ywlc[i].hdmc.split(',');
+						for(let k = 0; aaa.length > k; k++){
+							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
+								this.processData[1].zt = 0;
+								break;
+							}
+							if(aaa[k] == "税务审批"){//登记审批,税务审批,交易审批
+								this.processData[1].zt = 0;
+								break;
+							}
+							if(aaa[k] == "交易审批"){//登记审批,税务审批,交易审批
+								this.processData[1].zt = 0;
+								break;
+							}
+						}
+					}
+
+				}
+				//修改受理的状态------------
+
+				//修改审批的状态------------
+				for(let i = 0; res.ywlc.length > i; i++){
+					if(res.ywlc[i].hdmc == "登记审批"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[3].zt = 0;
+							break;
+						}
+					}
+					if(res.ywlc[i].hdmc == "税务审批"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[3].zt = 0;
+							break;
+						}
+					}
+					if(res.ywlc[i].hdmc == "交易审批"){
+						if(res.ywlc[i].zt == 0){
+							this.processData[3].zt = 0;
+							break;
+						}
+					}
+
+					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
+						let aaa = res.ywlc[i].hdmc.split(',');
+						for(let k = 0; aaa.length > k; k++){
+							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
+								this.processData[3].zt = 0;
+								break;
+							}
+							if(aaa[k] == "税务审批"){//登记审批,税务审批,交易审批
+								this.processData[3].zt = 0;
+								break;
+							}
+							if(aaa[k] == "交易审批"){//登记审批,税务审批,交易审批
+								this.processData[3].zt = 0;
+								break;
+							}
+						}
+					}
+				}
+				//修改审批的状态------------
+
+				//审批意见---------
+				let index = 0;
+				this.processData[3].yjnr = "";
+				for(let i = 0; res.ywlc.length > i; i++){
+					if((res.ywlc[i].hdmc == "登记审批") && res.ywlc[i].yjnr){
+						// if(index == 0){
+						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
+						// }else{
+						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
+						// }
+						// index ++;
+						this.djsp = res.ywlc[i].yjnr;
+					}
+					if((res.ywlc[i].hdmc == "税务审批" && res.ywlc[i].yjnr)){
+						// if(index == 0){
+						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
+						// }else{
+						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
+						// }
+						// index ++;
+						this.swsp = res.ywlc[i].yjnr;
+					}
+					if((res.ywlc[i].hdmc == "交易审批" && res.ywlc[i].yjnr)){
+						// if(index == 0){
+						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
+						// }else{
+						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
+						// }
+						// index ++;
+						this.jysp = res.ywlc[i].yjnr;
+					}
+				}
+				//审批意见---------
+				console.log("djsp",this.djsp);
+				console.log("swsp",this.swsp);
+				console.log("jysp",this.jysp);
+
+
+				if(this.processData[4].zt == 0){
+					this.processData[4].zt = 1;
+					let aaa = this.processData[4].cjsj;
+					aaa = aaa.substr(0, aaa.length - 1);
+					aaa = aaa + "" + "9"
+					this.processData[4].wcsj = aaa;
+				}
+				
+				this.zongYongShi = 0;
+				for(let i = 0; this.processData.length > i; i++){
+					if(this.processData[i].wcsj){
+						this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
+
+						this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
+
+						this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
+						// if(this.processData[i].yongShi > 59){
+						// 	this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
+						// }else{
+						// 	this.processData[i].yongShi = this.processData[i].yongShi + "秒";
+						// }
+					}else{
+						this.processData[i].yongShi = null;
+					}
+				}
+				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
+				// let aaa = timeTypeChange("2020-07-10 06:27:05");
+				// console.log("aaa");
+				
+
 				console.log("processData");
 				console.log(this.processData);
+
 				this.ywbh = res.jbxx.ywbh;
 				this.ywmc = res.jbxx.llywmc;
 				this.isLoad = false;
@@ -390,10 +692,23 @@ export default {
 			await this.getProcessFn();
 		},
 		//查看合同
-		goPdfViewFn(mbid){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
-			// this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent('/iiui/111.pdf')})
-		}
+		goPdfViewFn(url){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url + this.paramData.ywbh)});
+		},
+		wqHeTong1(){
+			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+			// let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
+			// console.log("pdfUrlBazm",pdfUrlBazm)
+			// this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+			// this.dialog = true;
+			
+			let mbid = 1023;
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
+		},
+		wqHeTong2(){
+			let mbid = 1023;
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
+		},
 	}
 };
 </script>
@@ -419,4 +734,30 @@ export default {
         margin: 0;
         background-color: black;
     }   
+	.btPosition{
+		display: block;
+		position: absolute;
+		right: 0;
+		max-width: 65%;
+	}
+	.btPosition2{
+		position: absolute;
+		right: 0;
+		// z-index: 11!important;
+	}
+	.btPositionOne{
+		position: absolute;
+		right: 0;
+		z-index: 11;
+	}
+	.btPositionNoOne{
+		position: absolute;
+		right: 0;
+		z-index: 2;
+	}
+	.speed_dial{
+		margin-top: 28px;
+		margin-right: 22px;
+		// z-index: 55!important;
+	}
 </style>
