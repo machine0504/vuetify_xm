@@ -34,7 +34,7 @@
                     <v-icon color="#fff">mdi-chevron-double-left</v-icon>
                   </v-btn>
                 </v-col>
-                <v-col class="pa-3" cols="4">
+                <v-col @click="chooseFangBt('danyuan')" class="pa-3" cols="4">
                   {{danYuanHao}}
                   <!-- <transition 
                     enter-active-class="animate__animated animate__bounceOut" 
@@ -78,7 +78,7 @@
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
                         <span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
                         <span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
-                        <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark>mdi-checkbox-marked-circle</v-icon></span>
+                        <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
                       </v-card>
                     </div>
                   </v-col>
@@ -164,7 +164,7 @@ export default {
           timeStemp:null
       },
       allChoose:false,
-      hasChoose:false,
+      hasChoose:true,
     };
   },
   created() {
@@ -241,6 +241,26 @@ export default {
             }
           }
           this.allChoose = true;
+        }
+      }
+      if(type == "danyuan")
+      {
+        if(this.listData[this.danyuanIndex].chooseDanYuan){
+          for(let i = 0; this.listData[this.danyuanIndex].c.length > i; i++){
+            for(let j = 0; this.listData[this.danyuanIndex].c[i].h.length > j; j++){
+              Vue.set(this.listData[this.danyuanIndex].c[i].h[j],"chooseFang",false);
+            }
+            Vue.set(this.listData[this.danyuanIndex].c[i],"chooseLouCeng",false);
+          }
+          Vue.set(this.listData[this.danyuanIndex],"chooseDanYuan",false);
+        }else{
+          for(let i = 0; this.listData[this.danyuanIndex].c.length > i; i++){
+            for(let j = 0; this.listData[this.danyuanIndex].c[i].h.length > j; j++){
+              Vue.set(this.listData[this.danyuanIndex].c[i].h[j],"chooseFang",true);
+            }
+            Vue.set(this.listData[this.danyuanIndex].c[i],"chooseLouCeng",true);
+          }
+          Vue.set(this.listData[this.danyuanIndex],"chooseDanYuan",true);
         }
       }
       if(type == "ceng")
@@ -415,7 +435,7 @@ export default {
         for(let j = 0; this.listData[i].c.length > j; j++){
           for(let k = 0; this.listData[i].c[j].h.length > k; k++){
             if(this.listData[i].c[j].h[k].chooseFang){
-              chooseArry.push(this.listData[i].c[j].h[k].chooseFang);
+              chooseArry.push(this.listData[i].c[j].h[k].hdjdydm);
             }
           }
         }
@@ -432,7 +452,7 @@ export default {
   z-index: 99; /*大于fixed table 的z-index*/
 }
 .aaa{
-  color:#007ae1;
+  color:#3b8347;
   border: solid 1px #d1d4d6;
   text-align: center;
   background-color: #f56839;
@@ -527,7 +547,7 @@ export default {
 .spanIcon{
   position: absolute;
   left: 0%;
-  z-index: 5;
+  z-index: 5
 }
 #bbb{
   padding: 0;

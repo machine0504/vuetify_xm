@@ -110,7 +110,7 @@
         </span>
 
         <p class="mt-6 mb-6"> 债务人与抵押权人于
-            <ht-date-picker v-model="htnr.qdsj"></ht-date-picker>
+            <ht-date-picker v-model="htnr.qdsj" zh/>
             签订了《借款合同》（下称主合同），为保障抵押权人在主合同项下享有的债权得以实现，抵押人自愿以其有权处分的房地产作为抵押物为债务人履行主合同向抵押权人作抵押但保。各方经协商一致，订立本抵押合同。
         </p>
 
@@ -128,9 +128,9 @@
                               number
                               ssm />
             个月，自
-            <ht-date-picker v-model="htnr.t1d4" />
+            <ht-date-picker v-model="htnr.t1d4" zh/>
             至
-            <ht-date-picker v-model="htnr.t1d5" />
+            <ht-date-picker v-model="htnr.t1d5" zh/>
         </p>
 
         <h3>第二条 抵押物</h3>

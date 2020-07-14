@@ -798,7 +798,7 @@
 								this.operedHxhList.push(oldHu.hxh);
 							}
 						}
-						//组装一对多变更数据
+						//组装多对一更数据
 						let temp = {
 							oldh: [],
 							h: []
