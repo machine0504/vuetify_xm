@@ -127,8 +127,8 @@ export default {
           res => {
             alert(res)
             let url = JSON.parse(res)
-            alert(url.result.split('#')[1])
-            this.$router.replace(url.result.split('#')[1]);
+            alert(url.result.split('bitscan')[1])
+            this.$router.replace(url.result.split('bitscan')[1]);
           },
           error => {
             this.$message.error('扫描失败')
