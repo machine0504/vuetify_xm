@@ -125,8 +125,10 @@ export default {
             flashlightEnable: "true" //(支持手电筒, 默认false)
           },
           res => {
-            let url = JSON.parse(res)
-            this.$router.replace(url.result.split('#')[1]);
+            // alert(res)
+            // let url = JSON.parse(res)
+            // alert(url.result.split('bitscan')[1])
+            this.$router.replace(url.result.split('bitscan')[1]);
           },
           error => {
             this.$message.error('扫描失败')
@@ -136,7 +138,7 @@ export default {
         this.$message.error("此设备暂不支持扫描");
       }
     }
-  }
+  } 
 	
 };
 </script>
