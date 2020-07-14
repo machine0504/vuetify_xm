@@ -585,41 +585,52 @@
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this);
-			console.log("created",this.paramObj)
+			console.log("created", this.paramObj)
 			this.ywbh = this.paramObj.ywbh;
 			this.ywxh = this.paramObj.ywxh;
 			this.ifEdit = this.paramObj.ifEdit;
 			this.showCancelBtn = this.paramObj.showCancelBtn;
 			this.zhuxiaoYwxh = this.paramObj.zhuxiaoYwxh;
-			// 通过接口获取
-			let pData = {
-				"query": {}
-			}
-			pData.query.zxh = this.zxh
-			pData.query.issfyx = "1"
-
-			//获取业务相关的业务信息、资源信息（期幢、现幢、期户列表、现户列表）
-			this.$http.post("/businesszy/zh1/queryywdetail", {
-				"ywbh": this.ywbh
-			}).then(res => {
-				console.log("queryywdetail", res);
-				this.yewuMap = res;
-				this.zhxx = res.oldzh1 ? res.oldzh1[0] : {}; //期幢
-				this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
-				for (let oneOper of res.hs) {
-					this.oldHuList = this.oldHuList.concat(oneOper.oldh);
-					//将老的hu信息挂靠到新户上
-					oneOper.h[0]._oldObj = oneOper.oldh[0]; //默认只能一对一期转现，所以取第一个
-					oneOper.h[0].biaoti = `期户序号${oneOper.oldh[0].hxh}【现户序号${oneOper.h[0].hxh}】`
-					console.log("新户是否挂靠老户信息", oneOper.h[0])
-					this.newHuList = this.newHuList.concat(oneOper.h);
-				}
-			});
+			this.doFresh();
 		},
 		watch: {
 
 		},
 		methods: {
+			//刷新
+			doFresh() {
+				//置空
+				this.zhxx = null; //期幢
+				this.zhxx_xf = null; //现幢
+				this.oldHuList = []; //期幢下户的集合
+				this.newHuList = [];
+				// 通过接口获取
+				let pData = {
+					"query": {}
+				}
+				pData.query.zxh = this.zxh
+				pData.query.issfyx = "1"
+
+				//获取业务相关的业务信息、资源信息（期幢、现幢、期户列表、现户列表）
+				this.$http.post("/businesszy/zh1/queryywdetail", {
+					"ywbh": this.ywbh
+				}).then(res => {
+					console.log("queryywdetail", res);
+					this.yewuMap = res;
+					this.zhxx = res.oldzh1 ? res.oldzh1[0] : {}; //期幢
+					this.zhxx.jzhwzht = this.zhxx.jzhwzht + "";
+					this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
+					this.zhxx_xf.jzhwzht = this.zhxx_xf.jzhwzht + "";
+					for (let oneOper of res.hs) {
+						this.oldHuList = this.oldHuList.concat(oneOper.oldh);
+						//将老的hu信息挂靠到新户上
+						oneOper.h[0]._oldObj = oneOper.oldh[0]; //默认只能一对一期转现，所以取第一个
+						oneOper.h[0].biaoti = `期户序号${oneOper.oldh[0].hxh}【现户序号${oneOper.h[0].hxh}】`
+						console.log("新户是否挂靠老户信息", oneOper.h[0])
+						this.newHuList = this.newHuList.concat(oneOper.h);
+					}
+				});
+			},
 			/**
 			 * 保存
 			 */
@@ -693,6 +704,7 @@
 				};
 				this.$http.post("/businesszy/qzx", postData).then(res => {
 					this.is_success = true;
+					// this.doFresh();
 					this.$message.success("操作成功");
 				}).catch(err => {
 					this.$message.error(err);
