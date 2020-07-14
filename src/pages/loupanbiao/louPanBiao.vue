@@ -148,9 +148,6 @@ export default {
       ifChangeDanyuan:true,
       rippleColor:'primary',
       value:'',
-      aa: '1',
-      bb: '2',
-      items: ['1', '2', '3', '4'],
       ZXH:null,
       ywxh:null,
       startPos:{
@@ -164,7 +161,7 @@ export default {
           timeStemp:null
       },
       allChoose:false,
-      hasChoose:false,
+      hasChoose:false, 
     };
   },
   created() {
