@@ -329,7 +329,7 @@
 			 */
 			goQzx(item) {
 				this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
-					ywxh: this.fywxh,
+					ywxh: this.ywxh,
 					zxh: item.zxh,
 				}, true)
 			},

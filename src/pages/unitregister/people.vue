@@ -5,13 +5,13 @@
         <v-col>
           <v-select
             v-model="form.dwlb"
-            :items="items"
             color="pink"
             label="请选择单位类型*"
             dense
             :rules="typerules"
             prepend-icon="mdi-podium"
             @change="selectType"
+            item-text="dickey" item-value="dickey" :items="$selectList.dwlb"
           ></v-select>
         </v-col>
       </v-row>
@@ -71,7 +71,7 @@ export default {
       checkbox: false,
       terms: false,
       valid: true,
-      items: ["开发企业", "银行","住建/房管","资规局"],
+      // items: ["开发企业", "银行","住建/房管","资规局"],
       typerules: [v => !!v || "单位名称不能为空"],
       //开发企业
       company: false,
