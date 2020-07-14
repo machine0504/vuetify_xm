@@ -29,9 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-				<v-btn icon v-if="isLogin" @click="fnScan1">
+				<!-- <v-btn icon v-if="isLogin" @click="fnScan1">
 				  <v-icon>mdi-credit-card-scan-outline</v-icon>
-				</v-btn>
+				</v-btn> -->
 				<v-btn icon v-if="isLogin" @click="fnScan">
 				  <v-icon>mdi-credit-card-scan-outline</v-icon>
 				</v-btn>

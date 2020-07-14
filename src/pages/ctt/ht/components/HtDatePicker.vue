@@ -9,7 +9,7 @@
         >
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field
-                        v-model="val"
+                        v-model="formatVal"
                         :placeholder="disabled || readOnly? '' : label"
                         readonly
                         v-bind="attrs"
@@ -32,6 +32,7 @@
 </template>
 
 <script>
+    import moment from 'moment'
     import {HtComponentColor} from '@/pages/ctt/ht/components/ht-component-color'
 
     export default {
@@ -53,7 +54,11 @@
             lg: Boolean,
             xl: Boolean,
             xxl: Boolean,
-            size: [Number,String],
+            size: [Number, String],
+            //日期格式化
+            format: String,
+            //年月日特殊格式
+            zh: Boolean,
         },
         model: {
             prop: 'value',
@@ -80,6 +85,17 @@
                     }
                 }
             },
+            formatVal() {
+                if(this.val){
+                    if (this.zh) {
+                        return moment(this.val,'YYYY-MM-DD').format('YYYY[年]M[月]DD[日]')
+                    }
+                    if (this.format) {
+                        return moment(this.val,'YYYY-MM-DD').format(this.format)
+                    }
+                }
+                return this.val
+            },
             type() {
                 if (this.month) {
                     return 'month'
@@ -95,14 +111,14 @@
                     return HtComponentColor.primaryColor
                 } else if (this.readOnly) {
                     return HtComponentColor.readOnlyColor
-                // } else if (!this.val && !this.history) {
-                //     return HtComponentColor.secondaryColor
+                    // } else if (!this.val && !this.history) {
+                    //     return HtComponentColor.secondaryColor
                 } else {
                     return HtComponentColor.defaultColor
                 }
             },
             width() {
-                if(this.size){
+                if (this.size) {
                     return this.size + 'px'
                 }
                 if (this.lg) {
@@ -113,6 +129,9 @@
                 }
                 if (this.xxl) {
                     return this.xxlNum + 'px'
+                }
+                if(this.zh){
+                    return '210px'
                 }
                 return this.default + 'px'
 
