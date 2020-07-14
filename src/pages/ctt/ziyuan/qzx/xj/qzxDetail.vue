@@ -2,7 +2,9 @@
 	<v-container fluid>
 		<!-- 业务基本信息 -->
 		<template>
-			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
+			<div class="bit-title">
+				<bit-title title="业务基本信息"></bit-title>
+			</div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
 					<v-card class="pt-2">
@@ -211,25 +213,32 @@
 									 :items="$selectList.ghyt"></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" :rules="validateRules.NOEmpty" maxlength="15" :counter="15" type="number" clearable></bit-input>
+									<bit-input label="分摊系数" v-model="zhxx_xf.ftxs" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15" type="number" clearable></bit-input>
+									<bit-input label="共有土地面积" v-model="zhxx_xf.gytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15" type="number" clearable></bit-input>
+									<bit-input label="分摊土地面积" v-model="zhxx_xf.fttdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15" type="number" clearable></bit-input>
+									<bit-input label="独用土地面积" v-model="zhxx_xf.dytdmj" :rules="validateRules.NOEmpty" maxlength="15" :counter="15"
+									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" type="number" clearable></bit-input>
+									<bit-input label="幢图元序号" v-model="zhxx_xf.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+									 type="number" clearable></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable auto-grow></bit-input>
+									<bit-input label="幢图元编码" v-model="zhxx_xf.ztybm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
+									 clearable auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="说明" v-model="zhxx_xf.shm" :rules="validateRules.NOEmpty" maxlength="500" :counter="500" clearable auto-grow></bit-input>
+									<bit-input label="说明" v-model="zhxx_xf.shm" :rules="validateRules.NOEmpty" maxlength="500" :counter="500"
+									 clearable auto-grow></bit-input>
 								</v-col>
 							</v-row>
 						</v-card>
@@ -604,13 +613,20 @@
 			pData.query.issfyx = "1"
 
 			//获取业务相关的业务信息、资源信息（期幢、现幢、期户列表、现户列表）
-
+			this.$http.post("/businesszy/zh1/queryywdetail", {
+				"ywbh": this.ywbh
+			}).then(res => {
+				console.log("queryywdetail", res);
+				this.zhxx = res.oldzh1 ? res.oldzh1[0] : {}; //期幢
+				this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
+				this.oldHuList = []; //期幢下户的集合
+				this.newHuList = [];
+			});
 		},
 		watch: {
 
 		},
-		methods: {
-		}
+		methods: {}
 	}
 </script>
 <style>

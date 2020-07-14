@@ -13,6 +13,7 @@
     "babel-loader": "^8.1.0",
     "core-js": "^3.6.5",
     "echarts": "^4.8.0",
+    "moment": "^2.27.0",
     "perfect-scrollbar": "^1.5.0",
     "qs": "^6.9.4",
     "url-search-params-polyfill": "^8.1.0",
