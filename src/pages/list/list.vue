@@ -194,7 +194,8 @@ export default {
 					_code: 202006230001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					ywbh: this.keyword
+					ywbh: this.keyword,
+					type:'company'
 				};
 			} else if (this.listType == 'GR') {
 				gridData = {
@@ -206,9 +207,7 @@ export default {
 					ywbh: this.keyword
 				};
 			}
-			await this.$api
-				.getGridData(gridData)
-				.then(async res => {
+			await this.$api.getHandleBussDataList(gridData).then(async res => {
 					this.listData = res.rows;
 					this.pageSize = +res.pageSize;
 					this.currPageNo = +res.currPageNo;

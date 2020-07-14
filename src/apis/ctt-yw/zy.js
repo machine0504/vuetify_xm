@@ -27,9 +27,7 @@ export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/que
 });
 //详细界面使用ywbh-新
 export const zy_queryywdetail = (zy, data) => http.post('/businesszy/' + zy + '/queryywdetail', {
-	query: { 
-		...data
-	}
+	...data
 });
 //资源条件查询-分页
 export const zy_query_fy = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/query', {
@@ -72,6 +70,9 @@ export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
 //资源注销
 export const zyCancel = (zy,data) => http.post('/businesszy/' + zy + '/cancel',data)
+
+//资源注销
+export const zyChange = (zy,data) => http.post('/businesszy/' + zy + '/change',data)
 
 //资源合并
 export const zyMerge = (zy,data) => http.post('/businesszy/' + zy + '/merge',data)

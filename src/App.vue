@@ -29,9 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-				<v-btn icon v-if="isLogin" @click="fnScan">
-				  <v-icon>mdi-credit-card-scan-outline</v-icon>
-				</v-btn>
+        <v-btn icon v-if="isLogin" @click="fnScan">
+          <v-icon>mdi-credit-card-scan-outline</v-icon>
+        </v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
           <v-icon>mdi-account</v-icon>
         </v-btn>
@@ -58,6 +58,7 @@
 </template>
 <script>
 /*eslint-disable*/
+import Vue from "vue";
 export default {
   name: "App",
   data() {
@@ -75,6 +76,27 @@ export default {
     if (localStorage["isLogin"] !== undefined) {
       let isLogin = Boolean(localStorage["isLogin"]);
       this.$store.commit("isLogin", isLogin);
+    }
+    if (!Vue.prototype.$selectList) {
+      //数据字典
+      await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
+        // console.log("dictionary", res)
+        let tempSelectList = {};
+        for (let dicObj of res) {
+          if (tempSelectList[dicObj.dictype]) {
+            tempSelectList[dicObj.dictype].push(dicObj);
+          } else {
+            tempSelectList[dicObj.dictype] = [];
+            tempSelectList[dicObj.dictype].push(dicObj);
+          }
+        }
+        window.localStorage.setItem(
+          "tempSelectList",
+          JSON.stringify(tempSelectList)
+        );
+        this.$store.commit('dicton',JSON.parse(window.localStorage.getItem('tempSelectList')))
+        // console.log("$selectList",tempSelectList); 
+      });
     }
   },
   methods: {
@@ -125,19 +147,18 @@ export default {
             flashlightEnable: "true" //(支持手电筒, 默认false)
           },
           res => {
-            let url = JSON.parse(res)
-            this.$router.replace(url.result.split('bitscan')[1]);
+            let url = JSON.parse(res);
+            this.$router.replace(url.result.split("bitscan")[1]);
           },
           error => {
-            this.$message.error('扫描失败')
+            this.$message.error("扫描失败");
           }
         );
       } else {
         this.$message.error("此设备暂不支持扫描");
       }
     }
-  } 
-	
+  }
 };
 </script>
 <style>

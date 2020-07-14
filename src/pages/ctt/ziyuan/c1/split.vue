@@ -93,6 +93,7 @@
 								<v-expansion-panels v-model="panel">
 									<v-expansion-panel v-for="(c1Item,i) in newItems" :key="i" active-class="">
 										<v-expansion-panel-header>序号{{i+1}}
+										<v-btn right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content>
 												<v-row class="pa-0 ma-0">
@@ -159,16 +160,17 @@
 								<v-btn v-show="is_show_btn" class="nav_btn_fab_b_2" color="blue darken-3" fab fixed dark right bottom @click="addNew()">
 									添加
 								</v-btn>
-								<v-btn v-show="is_show_cf" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
+								<v-btn v-show="is_show_btn" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
 									拆分
 								</v-btn>
-								<v-btn v-show="is_show_bc" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="save()">
+								<!-- <v-btn v-show="is_show_bc" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="save()">
 									保存
-								</v-btn>
+								</v-btn> -->
 							</v-container>
 						</v-form>
 						<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
-							<v-btn v-if="showcfq"  @click="resetFresh_0()">
+							<!-- <v-btn v-if="showcfq"  @click="resetFresh_0()"> -->
+							<v-btn @click="resetFresh_0()">
 								<span>拆分前</span>
 								<v-icon>mdi-text-box</v-icon>
 							</v-btn>
@@ -191,14 +193,14 @@
 		float2Rules,
 		floorRules
 	} from '@/common/validate-rules'
-	import {zy_add,zy_query_ywbh,zySplit} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zySplit} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
 			panel:0,
 			//底部导航
 			activeBtn: 0,
 			qhbtn:0,
-			showcfq:true,
+			// showcfq:true,
 			is_success: true,
 			is_show_btn: false,
 			is_show_cf: false,
@@ -282,7 +284,7 @@
 				}else{
 					this.$message.error("业务编号为空,不能进行查询")
 				}
-				zy_query_ywbh('c1',postData).then(resp => {
+				zy_queryywdetail('c1',postData).then(resp => {
 					console.log('页面初始业务数据:',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
@@ -318,10 +320,10 @@
 					this.is_show_cf = false
 				}
 				console.log('打印下这个参数:',this.bussinfo)
-				if(!this.bussinfo || !this.bussinfo.zrzh){
-					this.showcfq = false
-					this.activeBtn = 1
-				}
+				// if(!this.bussinfo || !this.bussinfo.zrzh){
+				// 	this.showcfq = false
+				// 	this.activeBtn = 1
+				// }
 			},
 			/**
 			 * 添加
@@ -390,8 +392,10 @@
 						let pData = {
 							ywxh: this.ywdl,
 							ywbh:null,
-							"oldc1":  [this.bussinfo],
-							"c1": this.newItems,
+							"c1s":[{
+								"oldc1": [this.bussinfo],
+								"c1": [this.newItems]
+							}]
 						}
 						
 						zySplit('c1', pData).then(resp => {
@@ -409,36 +413,36 @@
 					this.$message.error("输入校验不合格!");
 				}
 			},
-			save(){
-				this.$refs.form.validate()
-				if (this.valid) {
-					if(this.checkIfhl()){
-						const postData = {
-						   ywxh: this.ywxh,
-						   ywbh: this.ywbh_yw,
-						   c1: this.newItems
-						}
-						zy_add('c1',postData).then(resp => {
-							console.log('保存返回值:',resp)
-							if(resp){
-								// this.ywbh_yw = resp.ywbh
-								if(resp.c1 && resp.c1.length>0){
-									this.newItems = resp.c1
-								}else{
-									// this.$message.error("操作成功,但是返回幢数据为空")
-								}
-							}else{
-								// this.$message.error("操作成功,但是返回数据为空")
-							}
-							this.$message.success("操作成功")
-						}).catch((err) => {
-						    this.$message.error(err)
-						})
-					}
-				} else {
-					this.$message.error("输入校验不合格!");
-				}
-			}
+			// save(){
+			// 	this.$refs.form.validate()
+			// 	if (this.valid) {
+			// 		if(this.checkIfhl()){
+			// 			const postData = {
+			// 			   ywxh: this.ywxh,
+			// 			   ywbh: this.ywbh_yw,
+			// 			   c1: this.newItems
+			// 			}
+			// 			zy_add('c1',postData).then(resp => {
+			// 				console.log('保存返回值:',resp)
+			// 				if(resp){
+			// 					// this.ywbh_yw = resp.ywbh
+			// 					if(resp.c1 && resp.c1.length>0){
+			// 						this.newItems = resp.c1
+			// 					}else{
+			// 						// this.$message.error("操作成功,但是返回幢数据为空")
+			// 					}
+			// 				}else{
+			// 					// this.$message.error("操作成功,但是返回数据为空")
+			// 				}
+			// 				this.$message.success("操作成功")
+			// 			}).catch((err) => {
+			// 			    this.$message.error(err)
+			// 			})
+			// 		}
+			// 	} else {
+			// 		this.$message.error("输入校验不合格!");
+			// 	}
+			// }
 		},
 	}
 </script>
