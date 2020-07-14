@@ -368,19 +368,22 @@ export default {
                 this.typeArray.push({
                   name: item.llywmc,
                   fn: () => {
-                    this.$router.push(
-                      // `${
-                      //   item.children.length === 1
-                      //     ? item.children[0].hddyymxh
-                      //     : "filecard?data=" + JSON.stringify(item.children)
-                      // }`
-                      {
-                        name:item.children.length === 1?item.children[0].hddyymxh:'filecard',
-                        params:{
-                          data:item.children.length === 1?'':item.children
-                        }
-                      }
-                    );
+                    // this.$router.push(
+                    //   // `${
+                    //   //   item.children.length === 1
+                    //   //     ? item.children[0].hddyymxh
+                    //   //     : "filecard?data=" + JSON.stringify(item.children)
+                    //   // }`
+                    //   {
+                    //     name:item.children.length === 1?item.children[0].hddyymxh:'filecard',
+                    //     params:{
+                    //       data:item.children.length === 1?'':item.children
+                    //     }
+                    //   }
+                    // );
+                    this.$bit.router.push(item.children.length <= 1?item.children[0].hddyymxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.zjfg[i]
@@ -394,7 +397,6 @@ export default {
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
             })
-            // .get('/qx/menus/all?xtmc=一体化')
             .then(res => {
               console.log(res);
               res.forEach((item, i) => {
@@ -404,13 +406,16 @@ export default {
                       ? item.hdmc
                       : item.hdmc.split("/")[0],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    // this.$router.push(
+                    //   `${
+                    //     item.children.length === 1
+                    //       ? "list?ywxh=" + item.children[0].ywdyxh
+                    //       : "filecard?data=" + JSON.stringify(item.children)
+                    //   }`
+                    // );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.kfqy[i]
@@ -437,13 +442,9 @@ export default {
                 this.typeArray.push({
                   name: item.hdmc,
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.yh[i]
@@ -469,13 +470,9 @@ export default {
                 this.typeArray.push({
                   name: item.hdmc.match(/(\S*)\//)[1],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.xfz[i]
@@ -493,13 +490,9 @@ export default {
                       ? item.hdmc
                       : item.hdmc.match(/\/(\S*)/)[1],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.xfz[i]
