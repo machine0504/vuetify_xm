@@ -1,6 +1,6 @@
 <template style="">
   <v-container style="padding:0px;">
-    <v-row v-if="hasChoose" style="color:#313131;padding: 5px;margin-left:3px;margin-right:3px;margin-bottom:-15px;" cols="12" align="center" justify="center">
+    <v-row style="color:#313131;padding: 5px;margin-left:3px;margin-right:3px;margin-bottom:-15px;" cols="12" align="center" justify="center">
       <v-col cols="4" align="center" justify="center">
         <v-card style="background-color: #4169E1;padding: 5px;">用益权</v-card>
       </v-col>
