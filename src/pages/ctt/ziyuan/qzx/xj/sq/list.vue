@@ -322,6 +322,7 @@
 			ywDetail(ywItem) {
 				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
 					ywbh: ywItem.ywbh,
+					ifEdit: this.activeBtn == 0 ? true : false,//申请界面，填写步骤可以编辑
 				}, true)
 			},
 			/**

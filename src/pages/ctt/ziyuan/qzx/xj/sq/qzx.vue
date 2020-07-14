@@ -558,7 +558,7 @@
 		created() {
 			//获取宗地
 			console.log("created")
-			this.paramObj = this.$bit.router.get(this)
+			this.paramObj = this.$bit.router.get(this);
 			this.ywxh = this.paramObj.ywxh;
 			this.zxh = this.paramObj.zxh;
 			// 通过接口获取
