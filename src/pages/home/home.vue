@@ -369,11 +369,17 @@ export default {
                   name: item.llywmc,
                   fn: () => {
                     this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "ctt/yw/pubyw?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                      // `${
+                      //   item.children.length === 1
+                      //     ? item.children[0].hddyymxh
+                      //     : "filecard?data=" + JSON.stringify(item.children)
+                      // }`
+                      {
+                        name:item.children.length === 1?item.children[0].hddyymxh:'filecard',
+                        params:{
+                          data:item.children.length === 1?'':item.children
+                        }
+                      }
                     );
                   },
                   show: true,

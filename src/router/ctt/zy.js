@@ -157,6 +157,11 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/qzx/zx/sq/list'),
 		meta:{ title: '期转现注销申请',cttBar: true}
 	},
+	{
+		path: 'ziyuan/qzx/zx/sh',
+		component: () => import('@/pages/ctt/ziyuan/qzx/zx/sh/list'),
+		meta:{ title: '期转现注销审核',cttBar: true}
+	},
 	//幢
 	{
 		path: 'ziyuan/zh1/xjsq',
@@ -279,6 +284,12 @@ export default [
 		name: 'ctt-ziyuan-c1-bgsh',
 		component: () => import('@/pages/ctt/ziyuan/c1/list'),
 		meta:{ title: '层变更审核',cttBar: true}
+	},
+	{
+		path: 'ziyuan/c1/change',
+		name: 'ctt-ziyuan-c1-xx',
+		component: () => import('@/pages/ctt/ziyuan/c1/change'),
+		meta:{ title: '层变更详情',cttBar: true}
 	},
 	{
 		path: 'ziyuan/c1/cfsq',

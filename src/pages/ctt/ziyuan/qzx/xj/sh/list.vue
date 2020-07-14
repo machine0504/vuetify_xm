@@ -27,7 +27,7 @@
 							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
+							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="ywDetail(item)">
 								详细
 							</v-btn>
 						</template>
@@ -310,7 +310,13 @@
 				this.$store.commit('CTTYw/base/setObj', _item)
 				this.$router.push('/ctt/ziyuan/qzx/xj/sq/zhDetail')
 			},
-			//业务详情
+			//以业务为主，查看相关资源
+			ywDetail(ywItem) {
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
+					ywbh: ywItem.ywbh,
+					ifEdit: false,//审核界面，都不可以编辑
+				}, true)
+			},
 		}
 	}
 </script>

@@ -183,7 +183,7 @@ export default {
 					}
 				});
 		},
-		//获取历史记录（单位/个人）
+		//获取历史记录（单位/个人） getHandleBussDataList
 		async getGridData() {
 			await this.$loading.show();
 			let gridData = {};
@@ -194,7 +194,8 @@ export default {
 					_code: 202006230001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					ywbh: this.keyword
+					ywbh: this.keyword,
+					type:'company'
 				};
 			} else if (this.listType == 'GR') {
 				gridData = {
@@ -206,9 +207,7 @@ export default {
 					ywbh: this.keyword
 				};
 			}
-			await this.$api
-				.getHandleBussDataList(gridData)
-				.then(async res => {
+			await this.$api.getHandleBussDataList(gridData).then(async res => {
 					this.listData = res.rows;
 					this.pageSize = +res.pageSize;
 					this.currPageNo = +res.currPageNo;

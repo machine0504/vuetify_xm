@@ -21,7 +21,7 @@
                 width="40"
                 height="40"
                 :src="imgNames[k%10]"
-                @click="()=>{$router.push(`${urinfo.dwinfo===undefined?'list?ywxh='+item.ywdyxh:urinfo.dwinfo.dwlb==='住建/房管'?'ctt/yw/pubyw?ywxh='+item.ywdyxh:'list?ywxh='+item.ywdyxh}`)}"
+                @click="()=>{$router.push(`${urinfo.dwinfo===undefined?'list?ywxh='+item.ywdyxh:urinfo.dwinfo.dwlb==='住建/房管'?item.hddyymxh:'list?ywxh='+item.ywdyxh}`)}"
               ></v-img>
               <span class="icon-text">{{ item.hdmc }}</span>
             </v-col>
@@ -35,7 +35,7 @@
 export default {
   data() {
     return {
-      initeTypeArray: JSON.parse(this.$route.query.data),
+      initeTypeArray: this.$route.params.data,
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),

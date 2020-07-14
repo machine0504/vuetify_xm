@@ -271,6 +271,13 @@
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
+					}else if(this.ywdl == 6693){//变更
+						this.$bit.router.push('/ctt/ziyuan/c1/change',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
 					}else{
 						this.$bit.router.push('/ctt/ziyuan/c1/yw/detail',{
 							type:cs,
@@ -304,10 +311,11 @@
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/c1/yw/detail',{
+				this.$bit.router.push('/ctt/ziyuan/c1/change',{
 					type:'zybg',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
-					zrzh:_item.zrzh,
+					ywdl:this.ywdl,
+					item:_item,
 				},true)
 			},
 			//拆分
