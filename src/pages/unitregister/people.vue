@@ -11,7 +11,7 @@
             :rules="typerules"
             prepend-icon="mdi-podium"
             @change="selectType"
-            item-text="dickey" item-value="dickey" :items="$store.state.dicton.dicton.show.dwlx"
+            item-text="dickey" item-value="dickey" :items="items"
           ></v-select>
         </v-col>
       </v-row>
@@ -70,6 +70,7 @@ export default {
       dwqch: "",
       checkbox: false,
       terms: false,
+      items:JSON.parse(window.localStorage.getItem('tempSelectList')).dwlx,
       valid: true,
       // items: ["开发企业", "银行","住建/房管","资规局"],
       typerules: [v => !!v || "单位名称不能为空"],
@@ -108,7 +109,7 @@ export default {
         if (this.company) {
           this.$http
             .post("/organization/register", {
-              dwlb: this.items[0],
+              dwlb: this.items[0].dicvalue,
               dwqch: this.$refs.company.name,
               zjlb: this.$refs.company.zjlb,
               zjhm: this.$refs.company.card,

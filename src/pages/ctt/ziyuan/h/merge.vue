@@ -23,7 +23,7 @@
 		<template >
 			<div class="bit-title"><bit-title title="户信息"></bit-title></div>
 		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
-			<v-expansion-panels>
+			<v-expansion-panels v-model="panel">
 				<v-expansion-panel v-for="(huItem,i) in oldItems" :key="i" active-class="">
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 					<v-expansion-panel-content>
@@ -36,7 +36,7 @@
 									<bit-select label="幢坐落" v-model="huItem.zxh" :items="zh1" disabled item-text="zl" item-value="zxh"></bit-select>
 								</v-col>
 								<v-col v-show="jzhwzht" class="py-0" cols="12" sm="6" lg="4">
-									<bit-input label="建筑物状态" v-model="jzhwzht" readonly></bit-input>
+									<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
 								</v-col>
 								<v-col v-show="huItem.hdjdydm" class="py-0" cols="12" sm="6" lg="4">
 									<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
@@ -134,8 +134,7 @@
 							<bit-input label="户序号" v-model="obj.hxh" disabled></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-select label="幢坐落" v-model="obj.zxh" :items="zh1" :disabled="is_success" item-text="zl" item-value="zxh"
-							:rules="validateRules.NOEmpty" @change="getQxf(obj.zxh)"></bit-select>
+							<bit-select label="幢坐落" v-model="obj.zxh" :items="zh1" disabled item-text="zl" item-value="zxh"></bit-select>
 						</v-col>
 						<v-col v-show="jzhwzht" class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
@@ -239,12 +238,7 @@
 						</v-col>
 					</v-row>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
-						<v-btn width="40%" color="blue darken-1" dark v-show="!ywbh" @click="mergeSave()">保存</v-btn>
-					</v-col>
-					<v-col class="py-0 d-flex justify-space-around" cols="12">
-						<v-btn v-show="ywbh && !is_success" width="40%" color="blue darken-1" dark @click="save()">
-							保存
-						</v-btn>
+						<v-btn width="40%" color="blue darken-1" dark v-show="is_btn_hb" @click="mergeSave()">保存</v-btn>
 					</v-col>
 				</v-card>
 			</v-container>
@@ -278,20 +272,21 @@
 		floorRules
 	} from '@/common/validate-rules';
 	
-	import { zy_merge,zy_querybycjr_f,zy_add } from '@/apis/ctt-yw/zy.js'
+	import { zyMerge,zy_querybycjr_f,zy_add,zy_query,zy_queryywdetail } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 
 		data: () => ({
+			panel:0,
 			is_show_btn:true,
 			jzhwzht:'',
-			zzl:'',
 			zh1: [],
 			rows: 1,
 			ywbh:null,
 			//底部导航
 			activeBtn: 0,
 			//是否正在编辑
+			is_btn_hb: false,
 			isEditing_1: true, //拆分前区域
 			isEditing_2: false, //拆分后区域
 			//是否变更成功
@@ -316,15 +311,19 @@
 		computed: {
 		},
 		created() {
-			//vuex获取待合并户信息
-			this.oldItems=this.$store.state.CTTYw.zy.origins;
-			zy_querybycjr_f("zh1").then(resp => {
+			this.paramObj = this.$bit.router.get(this)
+			console.log('列表至详细的参数',this.paramObj)
+			this.ywxh = this.paramObj.ywxh
+			this.ywdl = this.paramObj.ywdl
+			
+			//初始化幢数据
+			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
+			.then(resp => {
 				this.zh1 = resp.rows;
 				
 				for(let i in this.zh1){
 					if (this.oldItems[0].zxh == this.zh1[i].zxh){
 						this.jzhwzht = this.zh1[i].qxfmc
-						this.zzl = this.zh1[i].zl;
 						return null;
 					}
 				}
@@ -332,18 +331,77 @@
 				this.$message.error(err);
 			});
 			
-			//默认将第一个待合并户信息复制到合并后的户
-			this.obj = JSON.parse(JSON.stringify(this.oldItems[0]));
-			this.obj.ywbh = null;
-			this.obj.hxh = null;
-			this.obj.hdjdydm = null;
-			this.obj.fbm = null;
-			this.obj.zl = null;
+			
+			if(this.paramObj.type){
+				if("zyhb" == this.paramObj.type){
+					//vuex获取待合并户信息
+					this.oldItems = this.$store.state.CTTYw.zy.origins;
+					//默认将第一个待合并户信息复制到合并后的户
+					this.obj = JSON.parse(JSON.stringify(this.oldItems[0]));
+					this.obj.ywbh = null;
+					this.obj.hxh = null;
+					this.obj.hdjdydm = null;
+					this.obj.fbm = null;
+					this.obj.zl = null;
+					this.checkIfEdit()
+				}else{
+					this.getZdAndYw()
+				}
+			}else{
+				this.$message.error("列表界面至合并详情界面type参数为空,请核实")
+			}
+			
+			
 		},
 		watch: {
 
 		},
 		methods: {
+			//查询数据
+			getZdAndYw(){
+				let postData = {}
+				if(this.paramObj.ywbh){
+					postData.ywbh = this.paramObj.ywbh
+				}else{
+					this.$message.error("业务编号为空,不能进行查询")
+				}
+				zy_queryywdetail('h',postData).then(resp => {
+					console.log('页面初始业务数据:',resp)
+					//获取数据并校验数据
+					this.yw_obj = resp
+					if(this.paramObj.ywbh){
+						this.ywbh_yw = this.paramObj.ywbh
+					}
+					if(resp && resp.hs && resp.hs.length>0){
+						let hs = resp.hs[0]
+						if(hs.oldh){
+							this.oldItems=hs.oldh
+						}
+						if(hs.h){
+							this.obj=hs.h[0]
+						}
+					}
+					this.checkIfEdit()
+				})
+			},
+			//校验是否编辑
+			checkIfEdit(){
+				if(this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
+					if(this.ywxh == 8053){
+						this.is_success = false
+						this.is_btn_hb = true
+					}
+				}else if(this.paramObj.type == 'zyhb'){//新建first
+					this.is_success = false
+					this.is_btn_hb = true
+				}else{
+					this.is_success = true
+					this.is_btn_hb = false
+				}
+				if(this.oldItems.length>1){
+					this.ifExpan = false
+				}
+			},
 			getQxf(zxh){
 				for(let i in this.zh1){
 					if (zxh == this.zh1[i].zxh){
@@ -371,63 +429,26 @@
 							return false
 						}
 					}
-					zy_merge("h", this.oldItems, this.obj).then(resp => {
-						this.obj = resp.h[0]
-						// this.is_success = true;
-						this.is_show_btn = false
-						this.ywbh=resp.ywbh
+					
+					let postData = {
+						ywxh: this.ywdl,
+						ywbh:this.ywbh_yw,
+						"hs":[{
+							"oldh": this.oldItems,
+							"h": [this.obj]
+						}]
+					}
+					zyMerge("h", postData).then(resp => {
+						this.ywbh_yw=resp.ywbh
+						this.obj = resp.hs[0].h[0]
 						this.$message.success(this.$CT.OPER_SUCCESS);
+					}).catch((err) => {
+						this.$message.error(err);
 					});
 				} else {
-					this.$message.error("必填信息不能为空或为变更需变更信息");
+					this.$message.error("输入校验不合格!");
 				}
 			},
-			
-			save() {
-				//校验
-				this.$refs.form.validate()
-				if (this.valid) {
-					if(this.obj.jzmj != parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)){
-						this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
-						return false
-					}
-					
-					
-					for (let i=0;i<this.oldItems.length;i++) {
-						if(this.obj.hh == this.oldItems[i].hh || this.obj.fh == this.oldItems[i].fh){
-							this.$message.error('合并后户信息户号或室号/部位与待合并户序号' + (i+1) +'相同,需变更!')
-							return false
-						}
-					}
-				   const postData = {
-					   ywxh: "8053",
-					   ywbh: this.ywbh,
-					   h: [this.obj]
-				   }
-				   zy_add('h',postData).then(resp => {
-					    console.log('保存返回值:',resp)
-						if(resp){
-							this.ywbh = resp.ywbh
-							if(resp.h && resp.h.length>0){
-								this.obj = resp.h[0]
-								// this.is_success = true;
-								
-								
-								this.$message.success(this.$CT.OPER_SUCCESS);
-							}else{
-								// this.$message.error("操作成功,但是返回户数据为空")
-							}
-						}else{
-							// this.$message.error("操作成功,但是返回数据为空")
-						}
-				   }).catch((err) => {
-					   this.$message.error(err)
-				   })
-				} else {
-				    this.$message.error('输入校验不合格!')
-				}
-			},
-			
 		},
 	}
 </script>

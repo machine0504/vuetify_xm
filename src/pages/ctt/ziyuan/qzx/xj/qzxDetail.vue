@@ -564,6 +564,7 @@
 			zhxx_xf: null, //现幢
 			oldHuList: [], //期幢下户的集合
 			newHuList: [],
+			zhuxiao_hs: [],//用于期转现注销，反转对象
 			valid_zh: false, //form表单校验结果
 			valid_hu: false, //form2表单校验结果
 			qxfItems: [{
@@ -622,6 +623,15 @@
 					this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
 					this.zhxx_xf.jzhwzht = this.zhxx_xf.jzhwzht + "";
 					for (let oneOper of res.hs) {
+						//用于注销时反转对象
+						let temp = {
+							oldh: [],
+							h: []
+						};
+						temp.oldh.push(JSON.parse(JSON.stringify(oneOper.h[0])));
+						temp.h.push(JSON.parse(JSON.stringify(oneOper.oldh[0])));
+						this.zhuxiao_hs.push(temp);
+						//用于底部导航，期户、现户分开展示需要的两个list。
 						this.oldHuList = this.oldHuList.concat(oneOper.oldh);
 						//将老的hu信息挂靠到新户上
 						oneOper.h[0]._oldObj = oneOper.oldh[0]; //默认只能一对一期转现，所以取第一个
@@ -713,11 +723,18 @@
 			//注销
 			qzxCancel() {
 				console.log("注销");
+				//oldzh1：传现幢,zh1：传期幢；幢的jzhwzht得变为对应的字段。
+				let p_oldzh1 = JSON.parse(JSON.stringify(this.zhxx_xf));
+				let p_zh1 = JSON.parse(JSON.stringify(this.zhxx));
+				//hs里，oldh：传现房；h：传期房。在查询接口返回里，已经处理完成，封装在this.zhuxiao_hs
 				let postData = {
 					ywxh: this.zhuxiaoYwxh,
-					ywbh: this.ywbh,
+					ywbh: null,
+					oldzh1: [p_oldzh1],
+					zh1: [p_zh1],
+					hs: this.zhuxiao_hs,
 				};
-				this.$http.post("/businesszy/qzxcancel", postData).then(res => {
+				this.$http.post("/businesszy/qzxZx", postData).then(res => {
 					this.is_success = true;
 					this.$message.success("操作成功");
 				}).catch(err => {

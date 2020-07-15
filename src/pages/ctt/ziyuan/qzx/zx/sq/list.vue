@@ -235,9 +235,11 @@
 					ywxh = this.qzx_ywxh; //传期转现新建的业务序号
 					postData.zt = 1; //已完成
 				} else if (this.activeBtn == 0) { //注销-填写
+					this.czBtn = false;
 					ywxh = this.ywxh;
 					postData.zt = 0;
 				} else { //注销-反馈
+					this.czBtn = false;
 					ywxh = this.fywxh;
 				}
 				//业务查询
@@ -263,11 +265,9 @@
 			},
 			//以业务为主，查看相关资源
 			ywDetail(ywItem) {
-				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
-					ywbh: ywItem.ywbh,
-					ifEdit: false, //注销界面不能编辑
-					showCancelBtn: this.activeBtn != 0 ? true : false ,//注销的申请界面，只要底部不是反馈，都应该显示注销按钮
-					zhuxiaoYwxh: this.ywxh,
+				console.log("注销跳转详情时",this.activeBtn)
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxZxDetail', {
+					ywbh: ywItem.ywbh
 				}, true)
 			},
 		}

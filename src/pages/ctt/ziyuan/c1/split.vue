@@ -292,8 +292,6 @@
 						if(c1s.c1){
 							this.newItems=c1s.c1
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
 					}
 					this.checkIfEdit()
 				})

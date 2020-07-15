@@ -98,8 +98,6 @@
 							<bit-input label="层序号" v-model="bussinfo.zrzh" disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<!-- <bit-select label="幢坐落" v-model="bussinfo.ch" :items="zh1Items" :disabled="is_success" item-text="zl" item-value="zxh"
-							:rules="validateRules.NOEmpty"></bit-select> -->
 							<bit-select label="幢坐落" v-model="bussinfo.ch" :items="zh1Items" item-text="zl" item-value="zxh"
 							:rules="validateRules.NOEmpty" disabled></bit-select>
 						</v-col>
@@ -159,7 +157,6 @@
 			</v-container>
 		</v-form>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
-			<!-- <v-btn v-if="showhbq" @click="resetFresh_0()"> -->
 			<v-btn @click="resetFresh_0()">
 				<span>合并前</span>
 				<v-icon>mdi-text-box-multiple</v-icon>
@@ -182,7 +179,7 @@
 			float2Rules,
 			floorRules
 		} from '@/common/validate-rules';
-	import { zy_add,zy_query_ywbh,zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
+	import { zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 		data: () => ({
@@ -191,7 +188,6 @@
 			//底部导航
 			activeBtn: 0,
 			qhbtn:0,
-			showhbq:true,
 			is_success: true,
 			is_btn_hb: false,
 			bussinfo: null, //合并后
@@ -281,8 +277,6 @@
 						if(c1s.c1){
 							this.bussinfo=c1s.c1[0]
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
 					}
 					this.checkIfEdit()
 				})
@@ -339,7 +333,6 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					this.checkIfhl()
 					if(this.checkIfhl()){
 						let pData = {
 							ywxh: this.ywdl,
