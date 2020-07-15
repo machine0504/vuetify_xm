@@ -623,20 +623,21 @@
 					this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
 					this.zhxx_xf.jzhwzht = this.zhxx_xf.jzhwzht + "";
 					for (let oneOper of res.hs) {
+						//用于注销时反转对象
+						let temp = {
+							oldh: [],
+							h: []
+						};
+						temp.oldh.push(JSON.parse(JSON.stringify(oneOper.h[0])));
+						temp.h.push(JSON.parse(JSON.stringify(oneOper.oldh[0])));
+						this.zhuxiao_hs.push(temp);
+						//用于底部导航，期户、现户分开展示需要的两个list。
 						this.oldHuList = this.oldHuList.concat(oneOper.oldh);
 						//将老的hu信息挂靠到新户上
 						oneOper.h[0]._oldObj = oneOper.oldh[0]; //默认只能一对一期转现，所以取第一个
 						oneOper.h[0].biaoti = `期户序号${oneOper.oldh[0].hxh}【现户序号${oneOper.h[0].hxh}】`
 						console.log("新户是否挂靠老户信息", oneOper.h[0])
 						this.newHuList = this.newHuList.concat(oneOper.h);
-						//用于注销时反转对象
-						let temp = {
-							oldh: [],
-							h: []
-						};
-						temp.oldh.push(oneOper.h[0]);
-						temp.h.push(oneOper.oldh[0]);
-						this.zhuxiao_hs.push(temp);
 					}
 				});
 			},
