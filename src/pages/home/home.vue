@@ -115,7 +115,7 @@ export default {
           fn: () => {}
         },
         {
-          src: require("../../assets/buyInBg.png"),
+          src: require("../../assets/swiper1.jpg"),
           fn: () => {}
         },
         {

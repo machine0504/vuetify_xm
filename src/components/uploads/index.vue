@@ -139,59 +139,59 @@ export default {
         this.$message.error("上传了非图片");
       }
     },
-    uploadFile() {
-      //检测是否选择文件
-      if (this.fileInfo !== undefined) {
-        //超过10M，无法上传
-        if (Math.floor(this.fileInfo.size / 1024) > 1024 * 10) {
-          this.$message.error("图片过大，无法上传");
-        } else {
-          //超过2M，压缩上传
-          if (Math.floor(this.fileInfo.size / 1024) > 1024 * 2) {
-            this.loading.uploadIsLoading = true;
-            const that = this;
-            const reader = new FileReader(); // 创建读取文件对
-            reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
-            reader.onload = function() {
-              // 文件读取完成后
-              // 读取完成后，将结果赋值给img的src
-              that.valueUrl = this.result;
-              let img = new Image();
-              img.src = that.valueUrl;
-              img.onload = function() {
-                //图片加载完毕
-                that.compressEvent(img, dataurl => {
-                  that.uploadImg(dataurl, that.fileInfo);
-                });
-              };
-            };
-          } else {
-            this.loading.uploadIsLoading = true;
-            const that = this;
-            const reader = new FileReader(); // 创建读取文件对
-            reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
-            reader.onload = function() {
-              // 文件读取完成后
-              // 读取完成后，将结果赋值给img的src
-              that.valueUrl = this.result;
-              that.$http
-                .post("/file/upload", {
-                  zjxh: that.wjxh,
-                  ywbh: that.ywbh,
-                  zjmc: that.wjmc,
-                  imgdata: that.valueUrl.split(",")[1]
-                })
-                .then(res => {
-                  that.uoloadList.push(res);
-                  that.loading.uploadIsLoading = false;
-                });
-            };
-          }
-        }
-      } else {
-        this.$message.error("请选择文件");
-      }
-    },
+    // uploadFile() {
+    //   //检测是否选择文件
+    //   if (this.fileInfo !== undefined) {
+    //     //超过10M，无法上传
+    //     if (Math.floor(this.fileInfo.size / 1024) > 1024 * 10) {
+    //       this.$message.error("图片过大，无法上传")
+    //     } else {
+    //       //超过2M，压缩上传
+    //       if (Math.floor(this.fileInfo.size / 1024) > 1024 * 2) {
+    //         this.loading.uploadIsLoading = true;
+    //         const that = this;
+    //         const reader = new FileReader(); // 创建读取文件对
+    //         reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
+    //         reader.onload = function() {
+    //           // 文件读取完成后
+    //           // 读取完成后，将结果赋值给img的src
+    //           that.valueUrl = this.result;
+    //           let img = new Image();
+    //           img.src = that.valueUrl;
+    //           img.onload = function() {
+    //             //图片加载完毕
+    //             that.compressEvent(img, dataurl => {
+    //               that.uploadImg(dataurl, that.fileInfo);
+    //             });
+    //           };
+    //         };
+    //       } else {
+    //         this.loading.uploadIsLoading = true;
+    //         const that = this;
+    //         const reader = new FileReader(); // 创建读取文件对
+    //         reader.readAsDataURL(this.fileInfo); // 发起异步请求，读取文件
+    //         reader.onload = function() {
+    //           // 文件读取完成后
+    //           // 读取完成后，将结果赋值给img的src
+    //           that.valueUrl = this.result;
+    //           that.$http
+    //             .post("/file/upload", {
+    //               zjxh: that.wjxh,
+    //               ywbh: that.ywbh,
+    //               zjmc: that.wjmc,
+    //               imgdata: that.valueUrl.split(",")[1]
+    //             })
+    //             .then(res => {
+    //               that.uoloadList.push(res);
+    //               that.loading.uploadIsLoading = false;
+    //             });
+    //         };
+    //       }
+    //     }
+    //   } else {
+    //     this.$message.error("请选择文件");
+    //   }
+    // },
     compressEvent(img, callback) {
       let that = this;
       let canvas = document.getElementById("myCanvas");
@@ -238,14 +238,9 @@ export default {
       //阻止冒泡
       e.stopPropagation();
       this.$http.get(`/file/delete?id=${item}`).then(res => {
-        let newarr = [];
-        for (let i in this.uoloadList) {
-          if (this.uoloadList[i].wjxh !== item) {
-            newarr.push(this.uoloadList[i]);
-          }
-        }
-        // this.imgdata = newarr;
-        this.uoloadList = JSON.parse(JSON.stringify(newarr));
+        this.uoloadList=this.uoloadList.filter(v=>{
+          return v.wjxh!==item
+        })
       });
     },
     //预览图片
