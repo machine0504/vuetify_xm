@@ -206,12 +206,35 @@ export default {
         require("../../assets/xfz/撤转入存量房.jpg")
       ],
       zjfg: [
-        require("../../assets/icons/存量房抵押.jpg"),
-        require("../../assets/icons/现房抵押.jpg"),
-        require("../../assets/icons/在建工程抵押.jpg"),
-        require("../../assets/icons/存量房抵押.jpg"),
-        require("../../assets/icons/现房抵押.jpg"),
-        require("../../assets/icons/在建工程抵押.jpg")
+        require("../../assets/zjfg/预售许可新建.jpg"),
+        require("../../assets/zjfg/预售许可注销.jpg"),
+        require("../../assets/zjfg/买卖期房.jpg"),
+        require("../../assets/zjfg/买卖期房.jpg"),
+        require("../../assets/zjfg/更名.jpg"),
+        require("../../assets/zjfg/注销更名.jpg"),
+        require("../../assets/zjfg/更物.jpg"),
+        require("../../assets/zjfg/注销更物.jpg"),
+        require("../../assets/zjfg/更内容.jpg"),
+        require("../../assets/zjfg/注销更内容.jpg"),
+        require("../../assets/zjfg/在建工程抵押.jpg"),
+        require("../../assets/zjfg/在建工程抵押注销.jpg"),
+        require("../../assets/zjfg/在建工程抵押.jpg"),
+        require("../../assets/zjfg/在建工程抵押注销.jpg"),
+        require("../../assets/zjfg/期房按揭.jpg"),
+        require("../../assets/zjfg/期房按注销.jpg"),
+        require("../../assets/zjfg/更名.jpg"),
+        require("../../assets/zjfg/注销更名.jpg"),
+        require("../../assets/zjfg/更内容.jpg"),
+        require("../../assets/zjfg/注销更内容.jpg"),
+        require("../../assets/zjfg/期房租赁.jpg"),
+        require("../../assets/zjfg/期房租赁注销.jpg"),
+        require("../../assets/zjfg/买卖抵期房.jpg"),
+        require("../../assets/zjfg/买卖抵期房注销.jpg"),
+        require("../../assets/zjfg/买卖抵现房.jpg"),
+        require("../../assets/zjfg/转移抵现房.jpg"),
+        require("../../assets/zjfg/买卖抵期房注销.jpg"),
+        require("../../assets/zjfg/买卖抵现房.jpg"),
+        require("../../assets/zjfg/转移抵现房.jpg"),
       ],
       yh: [
         require("../../assets/yh/在建工程抵押.jpg"),
@@ -368,19 +391,22 @@ export default {
                 this.typeArray.push({
                   name: item.llywmc,
                   fn: () => {
-                    this.$router.push(
-                      // `${
-                      //   item.children.length === 1
-                      //     ? item.children[0].hddyymxh
-                      //     : "filecard?data=" + JSON.stringify(item.children)
-                      // }`
-                      {
-                        name:item.children.length === 1?item.children[0].hddyymxh:'filecard',
-                        params:{
-                          data:item.children.length === 1?'':item.children
-                        }
-                      }
-                    );
+                    // this.$router.push(
+                    //   // `${
+                    //   //   item.children.length === 1
+                    //   //     ? item.children[0].hddyymxh
+                    //   //     : "filecard?data=" + JSON.stringify(item.children)
+                    //   // }`
+                    //   {
+                    //     name:item.children.length === 1?item.children[0].hddyymxh:'filecard',
+                    //     params:{
+                    //       data:item.children.length === 1?'':item.children
+                    //     }
+                    //   }
+                    // );
+                    this.$bit.router.push(item.children.length <= 1?item.children[0].hddyymxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.zjfg[i]
@@ -394,7 +420,6 @@ export default {
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
             })
-            // .get('/qx/menus/all?xtmc=一体化')
             .then(res => {
               console.log(res);
               res.forEach((item, i) => {
@@ -404,13 +429,16 @@ export default {
                       ? item.hdmc
                       : item.hdmc.split("/")[0],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    // this.$router.push(
+                    //   `${
+                    //     item.children.length === 1
+                    //       ? "list?ywxh=" + item.children[0].ywdyxh
+                    //       : "filecard?data=" + JSON.stringify(item.children)
+                    //   }`
+                    // );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.kfqy[i]
@@ -437,13 +465,9 @@ export default {
                 this.typeArray.push({
                   name: item.hdmc,
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.yh[i]
@@ -469,13 +493,9 @@ export default {
                 this.typeArray.push({
                   name: item.hdmc.match(/(\S*)\//)[1],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.xfz[i]
@@ -493,13 +513,9 @@ export default {
                       ? item.hdmc
                       : item.hdmc.match(/\/(\S*)/)[1],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
                   },
                   show: true,
                   src: this.xfz[i]

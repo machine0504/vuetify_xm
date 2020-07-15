@@ -1,0 +1,140 @@
+<template>
+      <v-container>
+    <v-card elevation="12">
+      <v-toolbar color="primary" dark flat>
+        <v-icon>mdi-silverware</v-icon>
+        <v-toolbar-title>账户切换</v-toolbar-title>
+      </v-toolbar>
+      <v-list shaped rounded>
+        <v-list-item-group color="primary" v-model="item">
+          <v-list-item v-for="(item, i) in items" :key="i">
+            <v-list-item-icon>
+              <v-icon v-text="item.icon" color="info"></v-icon>
+            </v-list-item-icon>
+            <v-list-item-content  @click="item.fn">
+              <v-list-item-title v-text="item.text"></v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+        </v-list-item-group>
+      </v-list>
+    </v-card>
+  </v-container>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      item: 0,
+      items: [
+        {
+          text: "开发企业",
+          icon: "mdi-domain",
+          fn: () => {
+            this.loginFn({
+              account: "13880605025",
+              password: "123456"
+            });
+          }
+        },
+        {
+          text: "消费者",
+          icon: "mdi-account",
+          fn: () => {
+            this.loginFn({
+              account: "18384235086",
+              password: "123456"
+            });
+          }
+        },
+        {
+          text: "银行",
+          icon: "mdi-city",
+          fn: () => {
+            this.loginFn({
+              account: "15208343404",
+              password: "123456"
+            });
+          }
+        },
+        {
+          text: "住建/房管",
+          icon: "mdi-garage",
+          fn: () => {
+            this.loginFn({
+              account: "18792647289",
+              password: "123456"
+            });
+          }
+        },
+        {
+          text: "资规局",
+          icon: "mdi-office-building",
+          fn: () => {
+            this.loginFn({
+              account: "18086822012",
+              password: "123456"
+            });
+          }
+        },
+        {
+          text: "存量房主",
+          icon: "mdi-garage-variant",
+          fn: () => {
+            this.loginFn({
+              account: "17628076876",
+              password: "123456"
+            });
+          }
+        }
+      ]
+    };
+  },
+  async created() {
+    //默认进来选中角色
+    await this.$http.get("/v1/user/getSession").then(res => {
+      console.log(res);
+      for (let i in this.items) {
+        if (res.dwinfo !== undefined) {
+          if (this.items[i].text === res.dwinfo.dwlb) {
+            this.item = Number(i);
+          }
+        } else {
+          if(res.userinfo.grxh===71162){
+            this.item=5
+          }else{
+            this.item=1
+          }
+        }
+      }
+    });
+  },
+  methods: {
+    async loginFn(logData) {
+      await this.$loading.show();
+      let wstToken = this.$bit.storage.getItem("wstToken");
+      await this.$http
+        .post("/sys/login/login", logData)
+        .then(async res => {
+          this.$bit.storage.clear();
+          this.$bit.session.clear();
+          this.$bit.storage.setItem("isLogin", true);
+          this.$bit.storage.setItem("isToken", res);
+          if (wstToken) {
+            this.$bit.storage.setItem("wstToken", wstToken);
+          }
+          this.$store.commit("isLogin", true);
+          this.$store.commit("isToken", res);
+          //存到vuex
+          await this.$store.commit("userInfo/set", res);
+          await this.$loading.hide();
+          await this.$message.success("角色切换成功!");
+          this.$router.replace("/index");
+        })
+        .catch(async err => {
+          await this.$loading.hide();
+          await this.$message.error("角色切换失败,请重试!");
+        });
+    }
+  }
+};
+</script>

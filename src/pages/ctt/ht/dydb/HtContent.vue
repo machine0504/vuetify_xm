@@ -235,8 +235,8 @@
         <h3>第十五条 通知</h3>
         <p>1、 本合同自签订之日起生效。</p>
         <p>2、 本合同一式
-            <ht-auto-complete v-model="htnr.t13d2"
-                              :history.sync="history.t13d2"
+            <ht-auto-complete v-model="htnr.t15d1"
+                              :history.sync="history.t15d1"
                               number
                               ssm />
             份，立约方各执一份，提交抵押财产登记管理机关一份，各份均有同等法律效力。

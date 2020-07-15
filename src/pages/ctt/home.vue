@@ -150,6 +150,11 @@
 						path: "/ctt/ziyuan/qzx/zx/sq?ywxh=8083&fywxh=6738&qzx_ywxh=6733"
 					},
 					{
+						name: '期转现注销审核',
+						show: true,
+						path: "/ctt/ziyuan/qzx/zx/sh?ywxh=8088&fywxh=6738&qzx_ywxh=6733"
+					},
+					{
 						name: '幢新建申请',
 						show: true,
 						path: "/ctt/ziyuan/zh1/xjsq?ywdl=6658&ywxh=7923",

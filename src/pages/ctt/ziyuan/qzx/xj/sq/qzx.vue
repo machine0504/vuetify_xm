@@ -558,7 +558,7 @@
 		created() {
 			//获取宗地
 			console.log("created")
-			this.paramObj = this.$bit.router.get(this)
+			this.paramObj = this.$bit.router.get(this);
 			this.ywxh = this.paramObj.ywxh;
 			this.zxh = this.paramObj.zxh;
 			// 通过接口获取
@@ -597,7 +597,7 @@
 					//新房某些信息置空
 					newHu1.hxh = null;
 					newHu1.ywbh = null;
-					newHu1.jzhwzht = 3;
+					newHu1.zxh = null;
 					this.newHuList.push(newHu1);
 				}
 			})
