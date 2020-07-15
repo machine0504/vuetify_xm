@@ -156,7 +156,8 @@
 		zy_add,
 		zy_query,
 		zyCancel,
-		zy_query_ywbh
+		zy_query_ywbh,
+		zy_queryywdetail
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -275,50 +276,64 @@
 				if(this.paramObj.dwxh){
 					postData.dwxh = this.paramObj.dwxh
 					postData.issfyx = "1"
-				}else if(this.paramObj.ywbh){
-					postData.ywbh = this.paramObj.ywbh
-				}
-				zy_query_ywbh('dw',postData).then(resp => {
-					console.log('页面初始化数据',resp)
-					//获取数据并校验数据
-					this.yw_obj = resp
-					if(this.paramObj.ywbh){
-						this.ywbh_yw = this.paramObj.ywbh
-					}
-					if(resp && resp.rows && resp.rows.length>0){
-						let lsList = resp.rows
-						this.bussinfoItems=[]
-						//console.log('lxlist',lxlist)
-						for (let i=0;i < lsList.length;i++){
-							//console.log('1:',lsList[i])
-							let obj = lsList[i]
-							if(obj.fjdwxh){
-								this.items = [{
-									item_text: obj.fjdwqch,
-									item_value: obj.fjdwxh
-								}]
-							}
-							//let lxlist = obj.lx
-							//obj.lx=lxlist[0]
-							if(!obj.lx || obj.lx.length<1){
-								obj.lx=[{}]
-							}/* else{
-								for (let j in obj.lx){
-									obj.lx[j].s=obj.lx[j].lxs
-									obj.lx[j].sh=obj.lx[j].lxshi
-									obj.lx[j].qx=obj.lx[j].lxqx
+					zy_query_ywbh('dw',postData).then(resp => {
+						//获取数据并校验数据
+						this.yw_obj = resp
+						if(resp && resp.rows && resp.rows.length>0){
+							let lsList = resp.rows
+							this.bussinfoItems=[]
+							//console.log('lxlist',lxlist)
+							for (let i=0;i < lsList.length;i++){
+								//console.log('1:',lsList[i])
+								let obj = lsList[i]
+								if(obj.fjdwxh){
+									this.items = [{
+										item_text: obj.fjdwqch,
+										item_value: obj.fjdwxh
+									}]
 								}
-							} */
-							this.bussinfoItems.push(obj)
-							if(this.bussinfoItems.length>1){
-								this.ifExpan = false
+								if(!obj.lx || obj.lx.length<1){
+									obj.lx=[{}]
+								}
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
 							}
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回单位数据为空")
-					}
-					this.checkIfEdit()
-				})
+						this.checkIfEdit()
+					})
+				}else if(this.paramObj.ywbh){
+					postData.ywbh = this.paramObj.ywbh
+					zy_queryywdetail('dw',postData).then(resp => {
+						//获取数据并校验数据
+						this.yw_obj = resp
+						if(this.paramObj.ywbh){
+							this.ywbh_yw = this.paramObj.ywbh
+						}
+						if(resp && resp.dw && resp.dw.length>0){
+							let lsList = resp.dw
+							this.bussinfoItems=[]
+							for (let i=0;i < lsList.length;i++){
+								let obj = lsList[i]
+								if(obj.fjdwxh){
+									this.items = [{
+										item_text: obj.fjdwqch,
+										item_value: obj.fjdwxh
+									}]
+								}
+								if(!obj.lx || obj.lx.length<1){
+									obj.lx=[{}]
+								}
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
+							}
+						}
+						this.checkIfEdit()
+					})
+				}
 			},
 			//校验是否编辑
 			checkIfEdit(){
@@ -329,9 +344,6 @@
 					}
 				}else if(this.ywxh == 7653 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 					this.is_btn_zx=true
-				}else if(this.ywxh == 7663 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
-					this.is_success = false
-					this.is_show_btn = true
 				}else if(this.ywxh == 7643 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 					this.is_success = false
 					this.is_show_btn = true
@@ -355,14 +367,6 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					console.log('市',this.bussinfoItems);
-				
-					/* for(let i in this.bussinfoItems){
-						for (let j in this.bussinfoItems[i].lx){
-							this.bussinfoItems[i].lx[j].lxs=this.bussinfoItems[i].lx[j].s
-							this.bussinfoItems[i].lx[j].lxshi=this.bussinfoItems[i].lx[j].sh
-							this.bussinfoItems[i].lx[j].lxqx=this.bussinfoItems[i].lx[j].qx
-						}
-					} */
 					const postData = {
 					   ywxh: this.ywxh,
 					   ywbh: this.ywbh_yw,
@@ -373,26 +377,8 @@
 							this.ywbh_yw = resp.ywbh
 							if(resp.dw && resp.dw.length>0){
 								this.$message.success("操作成功")
-								/*this.bussinfoItems=[]
-								let lsList = resp.dw
-								for (let i=0;i < lsList.length;i++){
-									let obj = lsList[i]
-									if(obj.fjdwxh){
-										this.items = [{
-											item_text: obj.fjdwqch,
-											item_value: obj.fjdwxh
-										}]
-									}
-									this.bussinfoItems.push(obj)
-									if(this.bussinfoItems.length>1){
-										this.ifExpan = false
-									}
-								}*/
-							}else{
-								// this.$message.error("操作成功,但是返回宗地数据为空")
+								
 							}
-						}else{
-							// this.$message.error("操作成功,但是返回数据为空")
 						}
 						this.$message.success("操作成功")
 					}).catch((err) => {
@@ -421,14 +407,7 @@
 					this.$message.error(err)
 				})
 			},
-			//提交
-			tijiao() {
-				// this.$ctt_workflow_submit(this.ywxh, this.ywbh_yw).then(resp => {
-				this.$ctt_workflow_submit(7873, this.ywbh_yw).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					// this.resetFresh_0()
-				})
-			},
+			
 		}
 	}
 </script>

@@ -426,6 +426,12 @@ export default [
 		meta:{ title: '单位变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/dw/change',
+		name: 'ctt-ziyuan-dw-xx',
+		component: () => import('@/pages/ctt/ziyuan/dw/change'),
+		meta:{ title: '单位变更详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/dw/hbsq',
 		name: 'ctt-ziyuan-dw-hbsh',
 		component: () => import('@/pages/ctt/ziyuan/dw/list'),
