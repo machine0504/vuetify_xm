@@ -177,7 +177,6 @@
                     this.$set(this.params,queryName,this.cfg.pageData[queryName])
                 }
             }
-
         }
     };
 </script>

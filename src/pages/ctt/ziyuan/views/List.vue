@@ -30,6 +30,7 @@
                                         :query-by-page="queryByPage"
                                         :reset.sync="resetTable"
                                         :headers="cfg.tableHeaders"                >
+                    <!--表格内action-->
                     <template v-slot:[actionCfg.name]="{ item }"
                               v-for="(actionCfg,index) in actionTemplate">
                         <div :key="actionCfg.name+index">
@@ -45,11 +46,18 @@
                             </v-btn>
                         </div>
                     </template>
+                    <!--表格内数据内容转化-->
+                    <template v-slot:[translateCfg.name]="{ item }"
+                              v-for="(translateCfg,index) in translateTemplate">
+                            <span :key="translateCfg.name+index">
+                            {{translateTemplateValue(item[translateCfg.value],translateCfg.translate)}}
+                            </span>
+                    </template>
                 </server-page-data-table>
             </v-col>
         </v-row>
         <!-- 按钮区 -->
-        <v-btn v-if="ywxh==hddy.xjtx"
+        <v-btn v-if="getBooleanFromCfg(cfg.showXjBtn)"
                color="blue darken-3"
                class="btnzIndex"
                fab
@@ -57,7 +65,7 @@
                dark
                right
                bottom
-               @click="detail()">
+               @click="cfg.xjBtnClick(getVueThis())">
             新建
         </v-btn>
         <v-bottom-navigation fixed
@@ -65,7 +73,7 @@
                              :value="component">
             <v-btn v-for="(btn,index) in cfg.navButtons"
                    :key="'navBtn-'+index"
-                   :v-if="getBooleanFromCfg(btn.show)"
+                   v-show="getBooleanFromCfg(btn.show)"
                    :value="btn.value"
                    @click="btn.click(getVueThis())">
                 <span>{{btn.text}}</span>
@@ -123,6 +131,32 @@
                 }
                 // console.log(result)
                 return result
+            },
+            translateTemplate() {
+                let result = []
+                if (this.cfg && this.cfg.tableHeaders && this.cfg.tableHeaders instanceof Array) {
+                    for (let header of this.cfg.tableHeaders) {
+                        if (header.translate) {
+                            result.push({
+                                name: 'item.' + header.value,
+                                value: header.value,
+                                translate: header.translate
+                            })
+                        }
+                    }
+                }
+                // console.log(result)
+                return result
+            },
+            translateTemplateValue() {
+                return (value,translate) => {
+                    for (let item of this[translate]) {
+                        if (value == item.value) {
+                            return item.text
+                        }
+                    }
+                    return value
+                }
             }
         },
         methods: {
@@ -143,15 +177,40 @@
             getVueThis() {
                 return this
             },
-            getBooleanFromCfg(show,param) {
-                if (show) {
-                    if (show instanceof Function) {
-                        return show(this,param)
+            getBooleanFromCfg(cfg,param) {
+                if (cfg) {
+                    if (cfg instanceof Function) {
+                        return  cfg(this,param)
                     }
                     return true
                 }
                 return false
             },
         },
+        created() {
+            //初始化时将配置中的pageData数据获取后添加到 params中
+            for (let queryName in this.cfg.pageData) {
+                let query = this.cfg.pageData[queryName]
+                if (query instanceof Function) {
+                    query(this).then(data => {
+                        if (data instanceof Promise) {
+                            data.then(dataThen => {
+                                this.$set(this.params,queryName,dataThen)
+                            })
+                        } else {
+                            this.$set(this.params,queryName,data)
+                        }
+
+                    })
+                } else {
+                    this.$set(this.params,queryName,this.cfg.pageData[queryName])
+                }
+            }
+        }
     }
 </script>
+<style scoped>
+    .btnzIndex{
+        z-index: 5 !important
+    }
+</style>

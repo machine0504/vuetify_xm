@@ -131,7 +131,7 @@ let Create = {
                 if ($vue.valid) {
                     let postData = {
                         ywxh: hddy.xjtx,
-                        ywbh: $vue.ywbh_yw,
+                        ywbh: $vue.ywbh,
                         djq: $vue.params.bussInfoItems
                     }
                     console.log(postData)
@@ -255,22 +255,13 @@ let Cancel = {
 
 export const FormItems = formItems
 
-let component = () => import('../views/Detail')
-export default {
-    /*注册组件*/
-    component: {
-        Detail: component,
-        Change: component,
-        Cancel: component,
-        Create: component,
-    },
 
+export default {
     /*注册页面配置*/
-    data:{
-        Create,
-        Detail,
-        Change,
-        Cancel,
-    }
+    Create,
+    Detail,
+    Change,
+    Cancel,
+
 }
 
