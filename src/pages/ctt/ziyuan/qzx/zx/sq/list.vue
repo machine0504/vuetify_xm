@@ -27,7 +27,7 @@
 							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="ywDetail(item)">
+							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="ywZxDetail(item)">
 								详细
 							</v-btn>
 						</template>
@@ -263,9 +263,18 @@
 					this.resetFresh_0()
 				})
 			},
-			//以业务为主，查看相关资源
+			//以新建业务为主，查看相关资源
 			ywDetail(ywItem) {
-				console.log("注销跳转详情时",this.activeBtn)
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
+					ywbh: ywItem.ywbh,
+					ifEdit: false, //注销界面不能编辑
+					showCancelBtn: this.activeBtn != 0 ? true : false, //注销的申请界面，只要底部不是反馈，都应该显示注销按钮
+					zhuxiaoYwxh: this.ywxh,
+				}, true)
+			},
+			//以注销业务为主，查看相关资源
+			ywZxDetail(ywItem) {
+				console.log("注销跳转详情时", this.activeBtn)
 				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxZxDetail', {
 					ywbh: ywItem.ywbh
 				}, true)
