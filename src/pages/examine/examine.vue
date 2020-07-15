@@ -3,7 +3,7 @@
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			
 			<!-- 活动 -->
-			<template v-if="showData && showData.hd">
+			<template v-if="showData && showData.hd.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -24,7 +24,7 @@
 			</template>
 			
 			<!-- 已登房 -->
-			<template v-if="showData && showData.yd_f">
+			<template v-if="showData && showData.yd_f.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登房"></bit-title></div>
 					<div class="modules-content">
@@ -57,7 +57,7 @@
 			</template>
 			
 			<!-- 已登人 -->
-			<template v-if="showData && showData.yd_gr">
+			<template v-if="showData && showData.yd_gr.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登人"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
@@ -76,7 +76,7 @@
 			</template>
 			
 			<!-- 已登权利（所有权） -->
-			<template v-if="showData && showData.yd_ql.syq">
+			<template v-if="showData && showData.yd_ql.syq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -97,7 +97,7 @@
 			</template>
 			
 			<!-- 已登权利（抵押权） -->
-			<template v-if="showData && showData.yd_ql.dyq">
+			<template v-if="showData && showData.yd_ql.dyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -118,7 +118,7 @@
 			</template>
 			
 			<!-- 已登权利（限制权） -->
-			<template v-if="showData && showData.yd_ql.xzq">
+			<template v-if="showData && showData.yd_ql.xzq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -139,7 +139,7 @@
 			</template>
 			
 			<!-- 已登权利（用益权） -->
-			<template v-if="showData && showData.yd_ql.yyq">
+			<template v-if="showData && showData.yd_ql.yyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -179,7 +179,7 @@
 			</template>
 			
 			<!-- 将登房 -->
-			<template v-if="showData && showData.jd_f">
+			<template v-if="showData && showData.jd_f.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
 					<div class="modules-content">
@@ -212,7 +212,7 @@
 			</template>
 			
 			<!-- 将登人 -->
-			<template v-if="showData && showData.jd_gr">
+			<template v-if="showData && showData.jd_gr.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
@@ -231,7 +231,7 @@
 			</template>
 			
 			<!-- 将登抵押权人 -->
-			<template v-if="showData && showData.jd_gr && ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1">
+			<template v-if="showData && showData.jd_gr.show && ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登抵押权人"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
@@ -249,7 +249,7 @@
 			</template>
 			
 			<!-- 将登权利（所有权） -->
-			<template v-if="showData && showData.jd_ql.syq">
+			<template v-if="showData && showData.jd_ql.syq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -276,7 +276,7 @@
 			</template>
 
 			<!-- 将登权利（抵押权） -->
-			<template v-if="showData && showData.jd_ql.dyq && grInfo.dwinfo && grInfo.dwinfo.dwlb=='银行'">
+			<template v-if="showData && showData.jd_ql.dyq.show && grInfo.dwinfo && grInfo.dwinfo.dwlb=='银行'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -303,7 +303,7 @@
 			</template>
 			
 			<!-- 将登权利（限制权） -->
-			<template v-if="showData && showData.jd_ql.xzq">
+			<template v-if="showData && showData.jd_ql.xzq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -324,7 +324,7 @@
 			</template>
 			
 			<!-- 将登权利（用益权） -->
-			<template v-if="showData && showData.jd_ql.yyq">
+			<template v-if="showData && showData.jd_ql.yyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -418,25 +418,7 @@ export default {
 				hdjdydm: '',
 				ywxh: '',
 				ywbh: '',
-				modulesData:{
-					hd:{},
-					yd_f:{},
-					yd_gr:[],
-					yd_ql:{
-						dyq:{},
-						syq:{},
-						xzq:{},
-						yyq:{}
-					},
-					jd_f:{},
-					jd_gr:[],
-					jd_ql:{
-						dyq:{},
-						syq:{},
-						xzq:{},
-						yyq:{}
-					}	
-				},
+				modulesData:{},
 				showData:null,
 				gyqkOpts:[],
 				zjlbData:[],
@@ -470,25 +452,7 @@ export default {
 					this.ywbh = this.$route.query.ywbh;
 					this.ywxh = this.$route.query.ywxh;
 					this.hd = {};
-					this.modulesData = {
-						hd:{},
-						yd_f:{},
-						yd_gr:[],
-						yd_ql:{
-							dyq:{},
-							syq:{},
-							xzq:{},
-							yyq:{}
-						},
-						jd_f:{},
-						jd_gr:[],
-						jd_ql:{
-							dyq:{},
-							syq:{},
-							xzq:{},
-							yyq:{}
-						}	
-					};
+					this.modulesData = {};
 					this.zjlbData = {};
 					this.gyqkOpts = [];
 					this.yijian = {
@@ -506,7 +470,9 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to,from,next){
-		this.$refs.form.resetValidation();
+		if(this.$refs.form){
+			this.$refs.form.resetValidation();
+		}
 		next();
 	},
 	methods:{
@@ -521,18 +487,9 @@ export default {
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
 				this.ywxh = res1.ywxh;
 				this.ywbh = res1.ywbh;
-				if(res1.jd_ql){
-					for(let key in res1.jd_ql){
-						if(!res1.jd_ql[key]){res1.jd_ql[key]={}}
-					}
-				}
-				if(res1.yd_ql){
-					for(let key1 in res1.yd_ql){
-						if(!res1.yd_ql[key1]){res1.yd_ql[key1]={}}
-					}
-				}
-				this.modulesData = { ...this.modulesData,...res1 };
-				this.showData = this.$bit.moduleShow(this.ywdy.hddy);
+				let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
+				this.showData = moduleConfig.returnShowData;
+				this.modulesData = moduleConfig.returnModuleData;
 				//添加抵押权人
 				let isExist = false;
 				this.modulesData.jd_gr.forEach(val=>{
