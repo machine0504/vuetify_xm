@@ -8,7 +8,7 @@ let navButtons = [
         show: true,
         value: 'List',
         click: ($vue) => {
-            $vue.goTo('List', false)
+            $vue.$parent.goTo('List', false)
         },
     },
     {
@@ -16,7 +16,7 @@ let navButtons = [
         icon: 'mdi-clipboard-arrow-right',
         value: 'FillIn',
         click: ($vue) => {
-            $vue.goTo('FillIn')
+            $vue.$parent.goTo('FillIn')
         },
         show: ($vue) => {
             return $vue.ywxh == hddy.xjtx || $vue.ywxh == hddy.zxtx || $vue.ywxh == hddy.bgtx || $vue.ywxh == hddy.hbtx || $vue.ywxh == hddy.cftx
@@ -27,7 +27,7 @@ let navButtons = [
         icon: 'mdi-clipboard-arrow-right',
         value: 'Approve',
         click: ($vue) => {
-            $vue.goTo('Approve')
+            $vue.$parent.goTo('Approve')
         },
         show: ($vue) => {
             return $vue.ywxh == hddy.bgsh || $vue.ywxh == hddy.cfsh || $vue.ywxh == hddy.hbsh || $vue.ywxh == hddy.xjsh || $vue.ywxh == hddy.zxsh
@@ -38,7 +38,7 @@ let navButtons = [
         icon: 'mdi-clipboard-check',
         value: 'Feedback',
         click: ($vue) => {
-            $vue.goTo('Feedback')
+            $vue.$parent.goTo('Feedback')
         },
         show: true,
     },
@@ -46,9 +46,18 @@ let navButtons = [
 
 
 let List = {
-    title:'地籍区列表',
+    title: '地籍区列表',
     showSearch: true,
     searchLabel: '输入层地籍区序号,精确查询',
+    showHbBtn($vue) {
+        return $vue.ywxh === hddy.hbtx
+    },
+    hbBtnClick($vue) {
+        $vue.$parent.goTo('Split', true, {bussInfoItems: $vue.selectedItems})
+    },
+    tableShowSelect($vue) {
+        return $vue.ywxh === hddy.hbtx || $vue.ywxh === hddy.cftx
+    },
     tableHeaders: [
         {
             text: '地籍区名称',
@@ -100,35 +109,48 @@ let List = {
             width: 280,
             actions: [
                 {
-                    color: 'primary',
-                    click: (item) => {
-                    },
-                    icon: 'mdi-pencil',
-                    text: '编辑',
-                },
-                {
-                    color: 'primary',
-                    click: (item) => {
-                    },
-                    icon: 'mdi-delete',
-                    text: '删除',
-                },
-                {
-                    color: 'primary',
-                    click: (item) => {
-                    },
-                    icon: 'mdi-more',
                     text: '详细',
-                }
+                    show: true,
+                    click($vue, item) {
+                        $vue.$parent.goTo('Detail', true, {bussInfoItems: [item]})
+                    },
+                },
+                {
+                    text: '变更',
+                    show($vue, item) {
+                        return $vue.ywxh === hddy.bgtx
+                    },
+                    click($vue, item) {
+                        $vue.$parent.goTo('Change', true, {bussInfoItems: [item]})
+                    },
+                },
+                {
+                    text: '拆分',
+                    show($vue, item) {
+                        return $vue.ywxh === hddy.cftx
+                    },
+                    click($vue, item) {
+                        $vue.$parent.goTo('Split', true, {bussInfoItems: [item]})
+                    },
+                },
+                {
+                    text: '注销',
+                    show($vue, item) {
+                        return $vue.ywxh === hddy.zxtx
+                    },
+                    click($vue, item) {
+                        $vue.$parent.goTo('Cancel', true, {bussInfoItems: [item]})
+                    },
+                },
             ]
         },
     ],
-    tableQueryByPage: (pageNo, perPageNum, $vue) => {
+    tableQueryByPage(pageNo, perPageNum, $vue) {
         let params = {}
         if ($vue.search) {
             params.djqxh = $vue.search
         }
-        return zy_querybycjr('djq', pageNo, perPageNum, params)
+        return zy_querybycjr($vue.zy, pageNo, perPageNum, params)
     },
     navButtons,
 }
@@ -142,7 +164,6 @@ let Approve = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '幢坐落', value: 'zl', align: 'center'},
         {
             text: '操作',
             value: 'actions',
@@ -150,25 +171,37 @@ let Approve = {
             sortable: false,
             actions: [
                 {
-                    color: 'primary',
-                    click: () => {
-                    },
-                    icon: 'mdi-pencil',
                     text: '回退',
+                    show($vue, item) {
+                        return item.zt === 0 && item.hdwzh != '首活动'
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
+                            this.$message.success(this.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
                 },
                 {
-                    color: 'primary',
-                    click: () => {
-                    },
-                    icon: 'mdi-delete',
                     text: '提交',
+                    show($vue, item) {
+                        return item.zt === 0
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+                            this.$message.success(this.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
                 },
                 {
-                    color: 'primary',
-                    click: () => {
-                    },
-                    icon: 'mdi-more',
                     text: '详细',
+                    show($vue, item) {
+                        return $vue.ywxh === hddy.zxtx
+                    },
+                    click($vue, item) {
+                        $vue.$parent.goTo('Detail', true, {bussInfoItems: [item]})
+                    },
                 }
             ]
         },
@@ -178,10 +211,12 @@ let Approve = {
         let ywxh = $vue.ywxh
         let postData = {}
         postData.zt = 0
-        return zyyw_querylist(ywxh, 'djq', pageNo, perPageNum, postData)
+        return zyyw_querylist(ywxh, $vue.zy, pageNo, perPageNum, postData)
     },
 }
 
+
+let FillIn = Approve
 
 let Feedback = {
     navButtons,
@@ -192,7 +227,6 @@ let Feedback = {
         {text: '办结时间', value: "wcsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '幢坐落', value: 'zl', align: 'center'},
         {
             text: '操作',
             value: 'actions',
@@ -200,25 +234,37 @@ let Feedback = {
             sortable: false,
             actions: [
                 {
-                    color: 'primary',
-                    click: () => {
-                    },
-                    icon: 'mdi-pencil',
                     text: '回退',
+                    show($vue, item) {
+                        return item.zt === 0 && item.hdwzh != '首活动'
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
+                            this.$message.success(this.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
                 },
                 {
-                    color: 'primary',
-                    click: () => {
-                    },
-                    icon: 'mdi-delete',
                     text: '提交',
+                    show($vue, item) {
+                        return item.zt === 0
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+                            this.$message.success(this.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
                 },
                 {
-                    color: 'primary',
-                    click: () => {
-                    },
-                    icon: 'mdi-more',
                     text: '详细',
+                    show($vue, item) {
+                        return $vue.ywxh === hddy.zxtx
+                    },
+                    click($vue, item) {
+                        $vue.$parent.goTo('Detail', true, {bussInfoItems: [item]})
+                    },
                 }
             ]
         },
@@ -228,7 +274,7 @@ let Feedback = {
         let postData = {}
         let ywxh = $vue.ywdl//业务大类
 
-        return zyyw_querylist(ywxh, 'djq', pageNo, perPageNum, postData)
+        return zyyw_querylist(ywxh, $vue.zy, pageNo, perPageNum, postData)
     },
 }
 
@@ -244,10 +290,10 @@ export default {
     },
 
     /*注册页面配置*/
-    List,
-    Feedback,
-    Approve,
-    FillIn: Approve,
-    Merge: List,
-    Split: List,
+    data:{
+        List,
+        Feedback,
+        Approve,
+        FillIn,
+    }
 }

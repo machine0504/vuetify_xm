@@ -1,18 +1,17 @@
 <template>
     <component :is="zy + component"
-               :component.sync="component"
-               :cfg="cfg[component]"
+               :component="component"
+               :cfg="cfg.data[component]"
                :zy-name="cfg.name"
-               :zy-path="zy"
+               :zy="zy"
                :hddy="cfg.hddy"
-               :params.sync="params"
+               :params="params"
                :ywdl="$route.query.ywdl"
-               :ywxh="$route.query.ywxh"></component>
+               :ywxh="$route.query.ywxh" />
 </template>
 
 <script>
     import cfg from './cfg'
-    import store from '@/store'
 
     export default {
         name: "zy-index",
@@ -51,7 +50,16 @@
                     title = this.cfg.name
                 }
                 this.$store.commit('appBar/setTitle', this.cfg[this.component].title)
-            }
+            },
+            goTo(page, isRouter, param) {
+                this.params = param
+                //判断是否路由跳转
+                if (isRouter) {
+                    this.$router.push(`/ctt/zy/${this.zy}/${page}`)
+                } else {
+                    this.component = page
+                }
+            },
         }
     }
 </script>

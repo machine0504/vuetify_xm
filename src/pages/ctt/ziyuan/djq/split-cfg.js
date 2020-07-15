@@ -41,6 +41,8 @@ export default {
     },
 
     /*注册页面配置*/
-    Split,
+    data:{
+        Split
+    },
 
 }

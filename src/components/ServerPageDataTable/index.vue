@@ -70,7 +70,13 @@
             headers: {
                 type: Array,
                 required: true
-            }
+            },
+            value:{
+                type:Array,
+                default(){
+                    return []
+                }
+            },
         },
         computed: {
             itemsKey() {
@@ -85,6 +91,14 @@
                     res.push(`item.${oneHeader.value}`)
                 }
                 return res
+            },
+            selectedItems:{
+                get(){
+                    return this.value
+                },
+                set(val){
+                    this.$emit('input',val)
+                }
             }
         },
         watch: {
@@ -97,8 +111,6 @@
         },
         data() {
             return {
-                //table选中的数据
-                selectedItems: [],
                 show: true,
                 //数据总条数
                 itemsTotal: 0,

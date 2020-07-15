@@ -16,32 +16,31 @@
                        dark
                        @click="resetTable = true">查询
                 </v-btn>
-                <v-btn v-if="ywxh == hddy.hbtx"
+                <v-btn v-if="getBooleanFromCfg(cfg.showHbBtn)"
                        class="mr-4 blue darken-3"
                        dark
-                       @click="$emit('update:component','Merge')">合并
+                       @click="cfg.hbBtnClick(getVueThis())">合并
                 </v-btn>
             </v-col>
             <v-divider class="mx-3"></v-divider>
             <!--table区域-->
             <v-col cols="12 py-0">
-                <server-page-data-table :query-by-page="queryByPage"
+                <server-page-data-table v-model="selectedItems"
+                                        :show-select="getBooleanFromCfg(cfg.tableShowSelect)"
+                                        :query-by-page="queryByPage"
                                         :reset.sync="resetTable"
-                                        :headers="cfg.tableHeaders"
-                >
+                                        :headers="cfg.tableHeaders"                >
                     <template v-slot:[actionCfg.name]="{ item }"
                               v-for="(actionCfg,index) in actionTemplate">
                         <div :key="actionCfg.name+index">
                             <v-btn v-for="(action,index) in actionCfg.actions"
                                    :key="'abt-'+ index"
-                                   :color="action.color"
-                                   outlined
+                                   v-show="getBooleanFromCfg(action.show,item)"
+                                   class="ml-1"
+                                   color="blue lighten-4"
                                    small
-                                   class="mx-1"
-                                   @click="action.click(item)">
-                                <v-icon small
-                                        class="mr-1"> {{action.icon}}
-                                </v-icon>
+                                   rounded
+                                   @click="action.click(getVueThis(),item)">
                                 {{action.text}}
                             </v-btn>
                         </div>
@@ -66,7 +65,7 @@
                              :value="component">
             <v-btn v-for="(btn,index) in cfg.navButtons"
                    :key="'navBtn-'+index"
-                   :v-if="navBtnShow(btn.show)"
+                   :v-if="getBooleanFromCfg(btn.show)"
                    :value="btn.value"
                    @click="btn.click(getVueThis())">
                 <span>{{btn.text}}</span>
@@ -85,10 +84,11 @@
         props: {
             //资源中文
             zyName: String,
-            //资源路径名称 英文小写
-            zyPath:String,
+            //英文小写
+            zy:String,
             hddy: Object,
             cfg: Object,
+            //当前组件名
             component: String,
             ywxh: String,
             ywdl: String,
@@ -105,6 +105,7 @@
                 //触发重置 this.resetTable = true
                 resetTable: false,
                 search: '',
+                selectedItems: []
             }
         },
         computed: {
@@ -139,24 +140,18 @@
                     }
                 )
             },
-            navBtnShow(show) {
-                if (show && show instanceof Function) {
-                    return show(this)
-                }
-                return show
-            },
-            goTo(page, isRouter, param) {
-                this.$emit('update:param', param)
-                //如果都是list界面，更换组件，其他路由跳转
-                if (isRouter) {
-                    this.$router.push(`/ctt/zy/${this.zyPath}/${page}`)
-                } else {
-                    this.$emit('update:component', page)
-                }
-            },
             getVueThis() {
                 return this
-            }
+            },
+            getBooleanFromCfg(show,param) {
+                if (show) {
+                    if (show instanceof Function) {
+                        return show(this,param)
+                    }
+                    return true
+                }
+                return false
+            },
         },
     }
 </script>
