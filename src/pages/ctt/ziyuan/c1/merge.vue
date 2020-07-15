@@ -98,8 +98,6 @@
 							<bit-input label="层序号" v-model="bussinfo.zrzh" disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<!-- <bit-select label="幢坐落" v-model="bussinfo.ch" :items="zh1Items" :disabled="is_success" item-text="zl" item-value="zxh"
-							:rules="validateRules.NOEmpty"></bit-select> -->
 							<bit-select label="幢坐落" v-model="bussinfo.ch" :items="zh1Items" item-text="zl" item-value="zxh"
 							:rules="validateRules.NOEmpty" disabled></bit-select>
 						</v-col>
@@ -159,7 +157,6 @@
 			</v-container>
 		</v-form>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
-			<!-- <v-btn v-if="showhbq" @click="resetFresh_0()"> -->
 			<v-btn @click="resetFresh_0()">
 				<span>合并前</span>
 				<v-icon>mdi-text-box-multiple</v-icon>
@@ -281,8 +278,6 @@
 						if(c1s.c1){
 							this.bussinfo=c1s.c1[0]
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
 					}
 					this.checkIfEdit()
 				})
