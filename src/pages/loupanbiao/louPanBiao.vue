@@ -1,15 +1,18 @@
 <template style="">
   <v-container style="padding:0px;">
-    <v-row style="color:#313131;padding: 5px;margin-left:3px;margin-right:3px;margin-bottom:-15px;" cols="12" align="center" justify="center">
-      <v-col cols="4" align="center" justify="center">
-        <v-card style="background-color: #4169E1;padding: 5px;">用益权</v-card>
-      </v-col>
-      <v-col cols="4" align="center" justify="center">
-        <v-card style="background-color: #FFD700;padding: 5px;">抵押权</v-card>
-      </v-col>
-      <v-col cols="4" align="center" justify="center">
-        <v-card style="background-color: #e17f50;padding: 5px;">限制权</v-card>
-      </v-col>
+    <v-row v-if="hasChoose" style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+      <v-row align="center" justify="center" cols="4">
+          <div style="display:inline-block;padding:0;">有租赁</div>
+          <v-card style="display:inline-block;background-color: #4169E1;width:60px;height:26px;"></v-card>
+      </v-row>
+      <v-row align="center" justify="center" cols="4">
+          <div style="display:inline-block;padding:0;">有抵押</div>
+          <v-card style="display:inline-block;background-color: #FFD700;width:60px;height:26px;"></v-card>
+      </v-row>
+      <v-row align="center" justify="center" cols="4">
+          <div style="display:inline-block;padding:0;">有限制</div>
+          <v-card style="display:inline-block;background-color: #e17f50;width:60px;height:26px;"></v-card>
+      </v-row>
     </v-row>
     <v-container style="text-align: center;padding:0px;">
         <v-container>
@@ -148,9 +151,6 @@ export default {
       ifChangeDanyuan:true,
       rippleColor:'primary',
       value:'',
-      aa: '1',
-      bb: '2',
-      items: ['1', '2', '3', '4'],
       ZXH:null,
       ywxh:null,
       startPos:{
@@ -164,7 +164,7 @@ export default {
           timeStemp:null
       },
       allChoose:false,
-      hasChoose:false,
+      hasChoose:false, 
     };
   },
   created() {
