@@ -169,11 +169,9 @@ export default {
 		},
 		//根据ywxh获取业务定义
 		async getYwdyFn(callback) {
-			await this.$api
-				.getYwdy({
+			await this.$api.getYwdy({
 					ywmcxh: this.$route.query.ywxh
-				})
-				.then(async res => {
+				}).then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
@@ -231,9 +229,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			await this.$api
-				.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' })
-				.then(async res => {
+			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
 					if (res.zh1.length > 0) {
 						this.headers = [
 							{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
