@@ -161,7 +161,6 @@
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
 										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
 										<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
-										<!-- <v-btn width="40%" color="blue darken-1" v-show="is_btn_bg" dark @click="save()">变更</v-btn> -->
 									</v-col>
 								</v-row>
 								</v-container>
@@ -239,7 +238,8 @@
 		zy_query,
 		zyCancel,
 		zy_query_ywbh,
-		quickCreateHu
+		quickCreateHu,
+		zy_queryywdetail
 	} from '@/apis/ctt-yw/zy.js'
 
 
@@ -285,11 +285,9 @@
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
-			console.log(this.ywxh)
 			//初始化幢数据
 			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
 			.then(res => {
-				console.log('初始化',res)
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){
@@ -312,7 +310,7 @@
 
 		methods: {
 			getQxf(zxh){
-				for(let i in this.zh1){
+				for(let i = 0; i < this.zh1.length; i++){
 					if (zxh == this.zh1[i].zxh){
 						this.jzhwzht = this.zh1[i].qxfmc
 						break;
@@ -340,12 +338,10 @@
 						hh_end: this.plobj.hh_end,
 						fhljf: this.plobj.fhljf
 					}
-					console.log(postData)
 					quickCreateHu(postData).then(resp => {
 						this.is_quickCreate = false
 						this.dialog = false
 						this.alert = false
-						console.log(resp)
 						let lsList = resp
 						for (let i=0;i < lsList.length;i++){
 							let obj = lsList[i]
@@ -355,6 +351,7 @@
 								this.ifExpan = false
 							}
 						}
+						this.getQxf(this.bussinfoItems[0].zxh)
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
@@ -370,32 +367,46 @@
 				if(this.paramObj.hxh){
 					postData.hxh = this.paramObj.hxh
 					postData.issfyx = "1"
+					zy_query_ywbh('h',postData).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							let lsList = resp.rows
+							this.getQxf(lsList[0].zxh)
+							for (let i=0;i < lsList.length;i++){
+								let obj = lsList[i]
+								obj.zxh+=''
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
+							}
+							// this.getQxf(this.bussinfoItems[0].zxh)
+						}
+						this.checkIfEdit()
+					})
 				}else if(this.paramObj.ywbh){
 					postData.ywbh = this.paramObj.ywbh
-				}
-				zy_query_ywbh('h',postData).then(resp => {
-					this.yw_obj = resp
-					console.log('页面初始化数据',resp)
-					//获取数据并校验数据
-					if(resp && resp.rows && resp.rows.length>0){
-						let lsList = resp.rows
-						for (let i=0;i < lsList.length;i++){
-							let obj = lsList[i]
-							obj.zxh+=''
-							this.bussinfoItems.push(obj)
-							if(this.bussinfoItems.length>1){
-								this.ifExpan = false
-							}
-						}
-						
+					zy_queryywdetail('h',postData).then(resp => {
+						console.log('页面初始化数据',resp)
+						//获取数据并校验数据
+						this.yw_obj = resp
 						if(this.paramObj.ywbh){
 							this.ywbh_yw = this.paramObj.ywbh
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回户数据为空")
-					}
-					this.checkIfEdit()
-				})
+						if(resp && resp.h && resp.h.length>0){
+							
+							let lsList = resp.h
+							for (let i=0;i < lsList.length;i++){
+								let obj = lsList[i]
+								obj.zxh+=''
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
+							}
+						}
+						this.checkIfEdit()
+					})
+				}
 			},
 			//校验是否编辑
 			checkIfEdit(){
@@ -486,7 +497,6 @@
 				   ywbh: this.ywbh_yw,
 				   h: this.bussinfoItems
 				}
-				console.log(postData)
 				zyCancel('h',postData).then(resp => {
 					this.ywbh_yw = resp.ywbh
 					this.$message.success("操作成功")

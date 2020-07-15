@@ -377,6 +377,12 @@ export default [
 		meta:{ title: '户变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/h/change',
+		name: 'ctt-ziyuan-h-xx',
+		component: () => import('@/pages/ctt/ziyuan/h/change'),
+		meta:{ title: '户变更详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/h/yw/detail',
 		name: 'ctt-ziyuan-h-yw-detail',
 		component: () => import('@/pages/ctt/ziyuan/h/detail'),
