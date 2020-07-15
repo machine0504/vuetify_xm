@@ -179,7 +179,7 @@
 			float2Rules,
 			floorRules
 		} from '@/common/validate-rules';
-	import { zy_add,zy_query_ywbh,zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
+	import { zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 		data: () => ({
@@ -188,7 +188,6 @@
 			//底部导航
 			activeBtn: 0,
 			qhbtn:0,
-			showhbq:true,
 			is_success: true,
 			is_btn_hb: false,
 			bussinfo: null, //合并后
@@ -334,7 +333,6 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					this.checkIfhl()
 					if(this.checkIfhl()){
 						let pData = {
 							ywxh: this.ywdl,
