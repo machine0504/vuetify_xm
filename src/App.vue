@@ -98,7 +98,6 @@ export default {
     if (!Vue.prototype.$selectList) {
       //数据字典
       await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
-        // console.log("dictionary", res)
         let tempSelectList = {};
         for (let dicObj of res) {
           if (tempSelectList[dicObj.dictype]) {
@@ -116,7 +115,6 @@ export default {
           "dicton",
           JSON.parse(window.localStorage.getItem("tempSelectList"))
         );
-        // console.log("$selectList",tempSelectList);
       });
     }
   },
