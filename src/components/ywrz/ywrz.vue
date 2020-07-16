@@ -3,10 +3,14 @@
 		<v-card>
 			<v-timeline>
 				<v-timeline-item :color="rz.tjfx =='提交'?'blue':'red'" right small v-for="(rz,index) in ywrz" :key="index">
-					<span slot="opposite" class="font-weight-bold">{{rz.hdmc}}</span>
-					<div class="text-h6">
-						{{rz.wcsj}}<br>{{rz.cjrmc+"："+rz.yjnr}}
+					<span slot="opposite" class="">{{rz.wcsj}}</span>
+					<div class="font-weight-black">
+						{{rz.hdmc}}
 					</div>
+					<span class="">
+						{{rz.cjrmc+"："+rz.yjnr}}
+					</span>
+					
 				</v-timeline-item>
 				<v-timeline-item right small v-if="ywrz.length==0">
 					目前无日志
