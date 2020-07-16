@@ -61,7 +61,7 @@
             :key="i"
             @click="sureMember(i,item.grxh,item.isadmin)"
           >
-            <v-expansion-panel-header>{{item.grqch}}<span v-if="item.isadmin===1">(管理员)</span></v-expansion-panel-header>
+            <v-expansion-panel-header>{{item.grqch}}<span>({{item.grlb}})</span></v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
                 <v-col cols="12" sm="6">
@@ -173,7 +173,7 @@ export default {
             }
           ]);
         }
-        if (res.userinfo.shm === "单位管理员") {
+        if (res.userinfo.shm === "单位管理员"||res.userinfo.grlb==="法定代表人") {
           this.memberShow = true;
         } else {
           this.memberShow = false;
