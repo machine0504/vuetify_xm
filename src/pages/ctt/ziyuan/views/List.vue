@@ -29,7 +29,7 @@
                                         :show-select="getBooleanFromCfg(cfg.tableShowSelect)"
                                         :query-by-page="queryByPage"
                                         :reset.sync="resetTable"
-                                        :headers="cfg.tableHeaders"                >
+                                        :headers="cfg.tableHeaders">
                     <!--表格内action-->
                     <template v-slot:[actionCfg.name]="{ item }"
                               v-for="(actionCfg,index) in actionTemplate">
@@ -76,7 +76,7 @@
                    v-show="getBooleanFromCfg(btn.show)"
                    :value="btn.value"
                    @click="btn.click(getVueThis())">
-                <span>{{btn.text}}</span>
+                <span>{{getValueFromCfg(btn.text)}}</span>
                 <v-icon>{{btn.icon}}</v-icon>
             </v-btn>
         </v-bottom-navigation>
@@ -93,7 +93,7 @@
             //资源中文
             zyName: String,
             //英文小写
-            zy:String,
+            zy: String,
             hddy: Object,
             cfg: Object,
             //当前组件名
@@ -113,7 +113,7 @@
                 //触发重置 this.resetTable = true
                 resetTable: false,
                 search: '',
-                selectedItems: []
+                selectedItems: [],
             }
         },
         computed: {
@@ -148,18 +148,18 @@
                 // console.log(result)
                 return result
             },
-            translateTemplateValue() {
-                return (value,translate) => {
-                    for (let item of this[translate]) {
+        },
+        methods: {
+            translateTemplateValue(value, translate) {
+                if (this.params && this.params[translate] && this.params[translate] instanceof Array) {
+                    for (let item of this.params[translate]) {
                         if (value == item.value) {
                             return item.text
                         }
                     }
-                    return value
                 }
-            }
-        },
-        methods: {
+                return value
+            },
             queryByPage(pageNo, perPageNum) {
                 let that = this
                 return new Promise((resolve, reject) => {
@@ -177,17 +177,25 @@
             getVueThis() {
                 return this
             },
-            getBooleanFromCfg(cfg,param) {
+            getBooleanFromCfg(cfg, param) {
                 if (cfg) {
                     if (cfg instanceof Function) {
-                        return  cfg(this,param)
+                        return cfg(this, param)
                     }
                     return true
                 }
                 return false
             },
+            getValueFromCfg(cfg, param) {
+                if (cfg) {
+                    if (cfg instanceof Function) {
+                        return cfg(this, param)
+                    }
+                }
+                return cfg
+            },
         },
-        created() {
+        mounted() {
             //初始化时将配置中的pageData数据获取后添加到 params中
             for (let queryName in this.cfg.pageData) {
                 let query = this.cfg.pageData[queryName]
@@ -195,22 +203,22 @@
                     query(this).then(data => {
                         if (data instanceof Promise) {
                             data.then(dataThen => {
-                                this.$set(this.params,queryName,dataThen)
+                                this.$set(this.params, queryName, dataThen)
                             })
                         } else {
-                            this.$set(this.params,queryName,data)
+                            this.$set(this.params, queryName, data)
                         }
 
                     })
                 } else {
-                    this.$set(this.params,queryName,this.cfg.pageData[queryName])
+                    this.$set(this.params, queryName, this.cfg.pageData[queryName])
                 }
             }
         }
     }
 </script>
 <style scoped>
-    .btnzIndex{
+    .btnzIndex {
         z-index: 5 !important
     }
 </style>

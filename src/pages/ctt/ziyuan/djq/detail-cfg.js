@@ -1,7 +1,8 @@
 import validateRules from '@/common/validate-rules'
 import {queryXzqhList} from '@/apis/ctt-djq'
-import {zy_add, zyChange, zyCancel} from '@/apis/ctt-yw/zy'
+import {zy_add, zyChange, zyCancel, zy_queryywdetail} from '@/apis/ctt-yw/zy'
 import hddy from './hddy-cfg'
+import {queryXZQHItem} from '@/pages/ctt/ziyuan/djq/list-cfg'
 
 let formItems = [
     {
@@ -22,14 +23,14 @@ let formItems = [
         rules: validateRules.NOEmpty,
         counter: true,
     },
-    {
-        text: '街道办/乡镇',
-        value: 'jdb',
-        type: 'input',
-        hint: '必填',
-        rules: validateRules.NOEmpty,
-        counter: true,
-    },
+    // {
+    //     text: '街道办/乡镇',
+    //     value: 'jdb',
+    //     type: 'input',
+    //     hint: '必填',
+    //     rules: validateRules.NOEmpty,
+    //     counter: true,
+    // },
     {
         text: '面积',
         value: 'jdxzmj',
@@ -114,69 +115,67 @@ let Detail = {
     title: '地籍区详细信息',
     formItems,
     editable: false,
-    pageBtn: [],
-    pageData: {}
+    pageBtn: [{
+        text: '返回',
+        click($vue) {
+            $vue.$router.go(-1)
+        }
+    }],
+}
+
+let YwDetail = {
+    ...Detail,
+    pageData: {
+        xzqhItems:queryXZQHItem,
+        bussInfoItems($vue){
+            return new Promise((resolve,reject) =>{
+                let postData = {
+                    ywbh : $vue.params.ywbh
+                }
+                zy_queryywdetail($vue.zy,postData).then(resp => {
+                    console.log('页面初始化数据',resp)
+                   resolve(resp[$vue.zy])
+                }).catch(err =>{
+                    reject(err)
+                })
+            })
+        }
+    }
 }
 
 let Create = {
     title: '地籍区新建申请',
     formItems,
     editable: true,
-    pageBtn() {
-        //判断显示的按钮 注销/保存
-        return [{
-            text: '保存',
-            click($vue) {
-                $vue.$refs.form.validate()
-                if ($vue.valid) {
-                    let postData = {
-                        ywxh: hddy.xjtx,
-                        ywbh: $vue.ywbh,
-                        djq: $vue.params.bussInfoItems
-                    }
-                    console.log(postData)
-                    zy_add('djq', postData).then(resp => {
-                        console.log('保存返回值:', resp)
-                        if (resp) {
-                            $vue.params.ywbh = resp.ywbh
-                            $vue.bussinfoItems = resp.djq
-                        }
-                        $vue.$message.success("操作成功")
-                    }).catch((err) => {
-                        $vue.$message.error(err)
-                    })
-                } else {
-                    $vue.$message.error('输入校验不合格!')
+    pageBtn: [{
+        text: '保存',
+        click($vue) {
+            $vue.$refs.form.validate()
+            if ($vue.valid) {
+                let postData = {
+                    ywxh: hddy.xjtx,
+                    ywbh: $vue.ywbh === undefined ? null : $vue.ywbh,
+                    djq: $vue.params.bussInfoItems,
                 }
+                console.log(postData)
+                zy_add('djq', postData).then(resp => {
+                    console.log('保存返回值:', resp)
+                    if (resp) {
+                        $vue.params.ywbh = resp.ywbh
+                        $vue.bussinfoItems = resp.djq
+                    }
+                    $vue.$message.success("操作成功")
+                }).catch((err) => {
+                    $vue.$message.error(err)
+                })
+            } else {
+                $vue.$message.error('输入校验不合格!')
             }
-        }]
-    },
+        }
+    }],
     pageData: {
         bussInfoItems: [{}],
-        xzqhItems($vue) {
-            return new Promise((resolve, reject) => {
-                queryXzqhList().then(resp => {
-                    console.log(resp)
-                    let result = []
-                    for (let item of resp.rows) {
-                        let text = item.qxmc
-                        if (item.sh2mc) {
-                            text = item.sh2mc + '-' + text
-                        }
-                        if (item.sh1mc) {
-                            text = item.sh1mc + '-' + text
-                        }
-                        result.push({
-                            value: item.xzqhxh,
-                            text: text
-                        })
-                    }
-                    resolve(result)
-                }).catch(err => {
-                    reject(err)
-                })
-            })
-        },
+        xzqhItems:queryXZQHItem,
     }
 }
 
@@ -260,6 +259,7 @@ export default {
     /*注册页面配置*/
     Create,
     Detail,
+    YwDetail,
     Change,
     Cancel,
 

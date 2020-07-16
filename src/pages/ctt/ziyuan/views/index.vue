@@ -1,13 +1,20 @@
 <template>
-    <component :is="zy + component"
-               :component="component"
-               :cfg="cfg[component]"
-               :zy-name="cfg.name"
-               :zy="zy"
-               :hddy="cfg.hddy"
-               :params="params"
-               :ywdl="ywdl"
-               :ywxh="ywxh" />
+    <div>
+        <div v-for="(value,key) in allComponents"
+             :key="key">
+            <component
+                    v-if="key === zy + component"
+                    :is="zy + component"
+                    :component="component"
+                    :cfg="cfg[component]"
+                    :zy-name="cfg.name"
+                    :zy="zy"
+                    :hddy="hddy"
+                    :params="params"
+                    :ywdl="ywdl"
+                    :ywxh="ywxh" />
+        </div>
+    </div>
 </template>
 
 <script>
@@ -18,12 +25,14 @@
         components: {...cfg.component},
         data() {
             return {
+                allComponents: cfg.component,
                 store: '__temp__zy',
                 cfg: {},
                 params: {},
                 component: '',
                 zyName: '',
                 zy: '',
+                hddy: '',
                 ywdl: '',
                 ywxh: '',
             }
@@ -38,17 +47,16 @@
             component() {
                 this.updateBarTitle()
             },
-            $route(to,from){
-                if(from.path.indexOf(`/ctt/zy/${this.zy}/`) === 0 ){
-                    if(from.path.replace(`/ctt/zy/${this.zy}/`,'').slice(1).indexOf(this.component.slice(1)) === 0){
-                        console.log('forceInit')
+            $route(to, from) {
+                if (to.path.indexOf(`/ctt/zy/${this.zy}/`) === 0) {
+                    if (to.path.replace(`/ctt/zy/${this.zy}/`, '').slice(1).indexOf(this.component.slice(1)) === -1) {
                         this.initData()
                     }
                 }
             }
         },
         methods: {
-            initData(){
+            initData() {
                 if (this.$route.query.ywxh) {
                     this.ywdl = this.$route.query.ywdl
                     this.ywxh = this.$route.query.ywxh
@@ -63,6 +71,7 @@
 
                 this.zy = this.$route.params.name
                 this.cfg = cfg[this.zy]
+                this.hddy = this.cfg.hddy
                 if (this.$route.params.page) {
                     //首字母大写
                     this.component = this.$route.params.page.charAt(0).toUpperCase() + this.$route.params.page.slice(1)
@@ -83,7 +92,7 @@
                 this.$store.commit('appBar/setTitle', title)
             },
             goTo(page, isRouter, param) {
-                console.log('跳转',page,isRouter,param)
+                console.log('跳转', page, isRouter, param)
                 this.params = param
                 //判断是否路由跳转
                 if (isRouter) {

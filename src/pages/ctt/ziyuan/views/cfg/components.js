@@ -10,6 +10,7 @@ export default {
     Approve: List,
 
     Detail: Detail,
+    YwDetail: Detail,
     Change: Detail,
     Cancel: Detail,
     Create: Detail,

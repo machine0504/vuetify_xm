@@ -122,6 +122,7 @@
         name: 'zy-detail',
         props: {
             zyName: String,
+            zy:String,
             hddy: Object,
             cfg: Object,
             component: String,
