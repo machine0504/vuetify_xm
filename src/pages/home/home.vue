@@ -70,6 +70,7 @@
           </v-expansion-panel-content>
         </v-expansion-panel>
       </v-expansion-panels>
+      <back-Top></back-Top>
     </v-row>
   </v-container>
 </template>
@@ -78,7 +79,8 @@ import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
 export default {
   components: {
-    YeWu
+    YeWu,
+    backTop:()=>import('../../components/backtop/index')
   },
   data() {
     return {
