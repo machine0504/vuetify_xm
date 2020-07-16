@@ -14,6 +14,9 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
 										<bit-input disabled label="业务编号" :value="ywbh"></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
+										<bit-input disabled label="业务名称" :value="yewuMap.llywmc"></bit-input>
+									</v-col>
 								</template>
 							</v-row>
 						</v-card-text>

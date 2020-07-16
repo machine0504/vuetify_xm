@@ -159,23 +159,26 @@
 			</template>
 			
 			<!-- 合同 -->
-			<template v-if="showData">
+			<template v-if="showData && (htwh ||htyl)">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="合同">
+						<bit-title :title="isEdit=='0'?'预览合同':'修改合同'">
 							<template slot="btn">
-								
-								<v-btn depressed text color="primary" @click="goContractFn">
-									<span style="line-height: 20px;">{{isEdit=='0'?'预览买卖合同':'修改买卖合同'}}</span>
-								</v-btn>
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1 && modulesData.hd.hdmc!='申请'" depressed text color="primary" @click="goContractFn1">
-									<span style="line-height: 20px;">预览抵押合同</span>
-								</v-btn>
+								<template v-if="isEdit=='0'">
+									<v-btn v-for="(ht,index) in htwh" :key="index" class="px-0 pl-2" depressed text color="primary" @click="goContractFn1(ht)">
+										<span style="line-height: 20px;">{{ht.mc}}></span>
+									</v-btn>
+								</template>
+								<template v-if="isEdit!='0'">
+									<v-btn v-for="(ht,index) in htwh" :key="index" class="px-0 pl-2" depressed text color="primary" @click="goContractFn(ht)">
+										<span style="line-height: 20px;">{{ht.mc}}></span>
+									</v-btn>
+								</template>
 							</template>
 						</bit-title>
 					</div>
+					<div class="modules-content"></div>
 				</div>
-				<div class="modules-content"></div>
 			</template>
 			
 			<!-- 将登房 -->
@@ -362,39 +365,25 @@
 				<div class="modules-div">
 					<div class="btn-div">
 					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isCjr">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')>0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn2">分享二维码给银行</v-btn>
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')<=0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
-								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
-							</div>
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isJD">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn v-if="isEdit!='0'" class="mt-3" x-large block color="primary" @click="saveFn">保存</v-btn>
-							</div>	
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='抵押信息录入'">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<template v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1) && isCjr">
-									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
-								</template>
-								<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1 && isJD">
-									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
-								</template>	
-							</div>	
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='买方确认'">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<template v-if="isJD">
-									<v-btn class="mt-3" x-large block color="primary" @click="jdSubmitFn">确认</v-btn>
-								</template>
-							</div>	
-						</v-col>
+						<template v-if="+confirmData.yd_qlrsfty!=1||+confirmData.jd_qlrsfty!=1">
+							<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'">
+								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+								<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
+									<v-btn :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn3">分享二维码</v-btn>
+									<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
+								</div>
+							</v-col>
+						</template>
+						<template v-if="+confirmData.yd_qlrsfty==1&&+confirmData.jd_qlrsfty==1">
+							<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isCjr">
+								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+								<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
+									<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')>0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn2">分享二维码给银行</v-btn>
+									<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')<=0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
+									<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
+								</div>
+							</v-col>
+						</template>
 					</v-row>
 				</div>
 				</div>
@@ -427,6 +416,10 @@ export default {
 			zjlbData:[],
 			isJD:false,
 			isCjr:false,
+			isYD:false,
+			htwh:null,
+			htyl:null,
+			confirmData:null
 	    }
 	},
 	async activated(){
@@ -466,6 +459,7 @@ export default {
 		async init(){
 			window.scrollTo(0,0)
 			await this.getYwdyFn();
+			await this.queryhtpageFn();
 			await this.getDetailDataFn();
 		},
 		//根据ywbh获取详情
@@ -477,7 +471,10 @@ export default {
 				let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
 				this.showData = moduleConfig.returnShowData;
 				this.modulesData = moduleConfig.returnModuleData;
-				//判断将登 创建人
+				this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res2=>{
+					this.confirmData = res2;
+				})
+				//判断将登 创建人 已登
 				if(this.modulesData.jd_gr.length>0){
 					this.modulesData.jd_gr.forEach(val=>{
 						if(val.zjhm == this.grInfo.zjhm){
@@ -487,6 +484,13 @@ export default {
 				}
 				if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
 					this.isCjr = true;
+				}
+				if(this.modulesData.yd_gr.length>0){
+					this.modulesData.yd_gr.forEach(val=>{
+						if(val.zjhm == this.grInfo.zjhm){
+							this.isYD = true;
+						}
+					})
 				}
 				this.jdGrChangeFn();
 				console.log('模块展示:',this.showData)
@@ -520,30 +524,22 @@ export default {
 				}
 			})
 		},
-		//查看合同
-		goContractFn(){
-			if(this.isEdit=='0'){
-				let mbid = null;
-					if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-							mbid = 1016
-						}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-							mbid = 1001
-						}else{
-							mbid = 1005
-						}
-					this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
-			}else{
-				if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-					this.$bit.router.push(`/ctt/ht/clfzxjy?ywbh=${this.ywbh}`);
-				} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
-					this.$bit.router.push(`/ctt/ht/xf?ywbh=${this.ywbh}`);
-				} else {
-					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
-				}
-			}
+		//根据ywbh获取合同
+		async queryhtpageFn(){
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+				this.htwh = res.htwh.length>0?res.htwh:null
+				this.htyl = res.htyl.length>0?res.htyl:null
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
-		goContractFn1(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}`)});
+		//修改合同
+		goContractFn(ht){
+			this.$bit.router.push(`${ht.lj}`);
+		},
+		//查看合同
+		goContractFn1(ht){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
 		},
 		//将登人改变
 		jdGrChangeFn(){
