@@ -2,6 +2,7 @@ import {queryXZQHItem} from '@/pages/ctt/ziyuan/djq/util'
 
 let List = {
     searchLabel: '输入层地籍区序号,精确查询',
+    searchColumn:'djqxh',
     tableHeaders: [
         {
             text: '地籍区序号',
@@ -48,53 +49,6 @@ let List = {
             align: 'center',
             width: 100,
         },
-        {
-            text: '操作',
-            value: 'actions',
-            align: 'center',
-            sortable: false,
-            width: 280,
-            actions: [
-                {
-                    text: '详细',
-                    show: true,
-                    click($vue, item) {
-                        $vue.$parent.goTo('detail', true, {bussInfoItems: [item], xzqhItems: $vue.params.xzqhItems,ywbh: item.ywbh})
-                    },
-                },
-                {
-                    text: '变更',
-                    show($vue, item) {
-                        return $vue.ywxh == $vue.hddy.bgtx
-                    },
-                    click($vue, item) {
-                        $vue.$parent.goTo('change', true, {bussInfoItems: [item]})
-                    },
-                },
-                {
-                    text: '拆分',
-                    show($vue, item) {
-                        return $vue.ywxh == $vue.hddy.cftx
-                    },
-                    click($vue, item) {
-                        let bussInfo = {
-                            old: [item],
-                            new: [{...item},{...item}]
-                        }
-                        $vue.$parent.goTo('split', true, {bussInfo,xzqhItems: $vue.params.xzqhItems})
-                    },
-                },
-                {
-                    text: '注销',
-                    show($vue, item) {
-                        return $vue.ywxh == $vue.hddy.zxtx
-                    },
-                    click($vue, item) {
-                        $vue.$parent.goTo('cancel', true, {bussInfoItems: [item]})
-                    },
-                },
-            ]
-        },
     ],
     pageData: {
         xzqhItems:queryXZQHItem,
@@ -108,39 +62,6 @@ let FillIn = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {
-            text: '操作',
-            value: 'actions',
-            align: 'center',
-            sortable: false,
-            actions: [
-                {
-                    text: '提交',
-                    show($vue, item) {
-                        return item.zt === 0
-                    },
-                    click($vue, item) {
-                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
-                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
-                            $vue.resetTable = true
-                        })
-                    },
-                },
-                {
-                    text: '详细',
-                    show: true,
-                    click($vue, item) {
-                        if($vue.ywxh == $vue.hddy.cftx){
-                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh})
-                        }else if($vue.ywxh == $vue.hddy.hbtx){
-                            $vue.$parent.goTo('ywMergeEdit', true,{ywbh: item.ywbh})
-                        }else{
-                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh})
-                        }
-                    },
-                }
-            ]
-        },
     ]
 }
 
@@ -151,51 +72,6 @@ let Approve = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {
-            text: '操作',
-            value: 'actions',
-            align: 'center',
-            sortable: false,
-            actions: [
-                {
-                    text: '回退',
-                    show($vue, item) {
-                        return item.zt === 0 && item.hdwzh != '首活动'
-                    },
-                    click($vue, item) {
-                        $vue.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
-                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
-                            $vue.resetTable = true
-                        })
-                    },
-                },
-                {
-                    text: '提交',
-                    show($vue, item) {
-                        return item.zt === 0
-                    },
-                    click($vue, item) {
-                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
-                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
-                            $vue.resetTable = true
-                        })
-                    },
-                },
-                {
-                    text: '详细',
-                    show: true,
-                    click($vue, item) {
-                        if($vue.ywxh == $vue.hddy.cfsh){
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
-                        }else if($vue.ywxh == $vue.hddy.hbsh){
-                            $vue.$parent.goTo('ywMerge', true,{ywbh: item.ywbh})
-                        }else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
-                        }
-                    },
-                }
-            ]
-        },
     ]
 }
 
@@ -208,27 +84,6 @@ let Feedback = {
         {text: '办结时间', value: "wcsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {
-            text: '操作',
-            value: 'actions',
-            align: 'center',
-            sortable: false,
-            actions: [
-                {
-                    text: '详细',
-                    show:true,
-                    click($vue, item) {
-                        if($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh){
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
-                        }else if($vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.hbsh){
-                            $vue.$parent.goTo('ywMerge', true,{ywbh: item.ywbh})
-                        }else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
-                        }
-                    },
-                }
-            ]
-        },
     ],
 }
 

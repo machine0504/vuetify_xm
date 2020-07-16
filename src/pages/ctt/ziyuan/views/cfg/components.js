@@ -2,6 +2,8 @@ let List = () => import('../List')
 let Detail = () => import('../Detail')
 let Merge = () => import('../Merge')
 let Split = () => import('../Split')
+let Change = () => import('../Change')
+
 
 export default {
     List: List,
@@ -23,6 +25,8 @@ export default {
     YwSplit: Split,
     YwSplitEdit: Split,
 
-    Change: Detail,
+    Change: Change,
+    YwChange: Change,
+    YwChangeEdit: Change,
 }
 

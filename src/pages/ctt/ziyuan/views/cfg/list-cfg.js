@@ -2,13 +2,13 @@ import {zy_querybycjr, zyyw_querylist} from '@/apis/ctt-yw/zy'
 
 let navButtons = [
     {
-        text($vue){
+        text($vue) {
             return $vue.zyName + '列表'
         },
         icon: 'mdi-locker-multiple',
         show: true,
         value: 'List',
-        click($vue){
+        click($vue) {
             $vue.$parent.goTo('List', false)
         },
     },
@@ -16,10 +16,10 @@ let navButtons = [
         text: '填写',
         icon: 'mdi-clipboard-arrow-right',
         value: 'FillIn',
-       click($vue){
+        click($vue) {
             $vue.$parent.goTo('FillIn')
         },
-        show($vue){
+        show($vue) {
             return $vue.ywxh == $vue.hddy.xjtx || $vue.ywxh == $vue.hddy.zxtx || $vue.ywxh == $vue.hddy.bgtx || $vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.cftx
         },
     },
@@ -27,10 +27,10 @@ let navButtons = [
         text: '审核',
         icon: 'mdi-clipboard-arrow-right',
         value: 'Approve',
-       click($vue){
+        click($vue) {
             $vue.$parent.goTo('Approve')
         },
-        show($vue){
+        show($vue) {
             return $vue.ywxh == $vue.hddy.bgsh || $vue.ywxh == $vue.hddy.cfsh || $vue.ywxh == $vue.hddy.hbsh || $vue.ywxh == $vue.hddy.xjsh || $vue.ywxh == $vue.hddy.zxsh
         },
     },
@@ -38,7 +38,7 @@ let navButtons = [
         text: '反馈',
         icon: 'mdi-clipboard-check',
         value: 'Feedback',
-       click($vue){
+        click($vue) {
             $vue.$parent.goTo('Feedback')
         },
         show: true,
@@ -87,38 +87,95 @@ let List = {
         return $vue.ywxh == $vue.hddy.hbtx
     },
     hbBtnClick($vue) {
-        if(!$vue.selectedItems.length || $vue.selectedItems.length < 2 ){
+        if (!$vue.selectedItems.length || $vue.selectedItems.length < 2) {
             $vue.$message.error(`待合并${$vue.zyName}不能少于2个,请确认!`)
             return false
-        }else if($vue.selectedItems.length >= 5){
+        } else if ($vue.selectedItems.length >= 5) {
             $vue.$message.error(`目前待合并${$vue.zyName}最多为5个,请确认!`);
             return false
-        }else {
-            console.log('打印下合并数据',$vue.selectedItems)
+        } else {
+            console.log('打印下合并数据', $vue.selectedItems)
             // $vue.$store.commit('CTTYw/zy/clearOrigins')
             // $vue.$store.commit('CTTYw/zy/setOrigins',$vue.selectedItems)
             let bussInfo = {
-                old:$vue.selectedItems,
+                old: $vue.selectedItems,
                 new: [{...$vue.selectedItems[0]}]
             }
-            $vue.$parent.goTo('merge', true, {bussInfo,xzqhItems: $vue.params.xzqhItems})
+            $vue.$parent.goTo('merge', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
         }
     },
+    tableHeaders: [
+        {
+            text: '操作',
+            value: 'actions',
+            align: 'center',
+            sortable: false,
+            width: 280,
+            actions: [
+                {
+                    text: '详细',
+                    show: true,
+                    click($vue, item) {
+                        $vue.$parent.goTo('detail', true, {
+                            bussInfoItems: [item],
+                            xzqhItems: $vue.params.xzqhItems,
+                            ywbh: item.ywbh
+                        })
+                    },
+                },
+                {
+                    text: '变更',
+                    show($vue, item) {
+                        return $vue.ywxh == $vue.hddy.bgtx
+                    },
+                    click($vue, item) {
+                        let bussInfo = {
+                            old: [item],
+                            new: [{...item}]
+                        }
+                        $vue.$parent.goTo('change', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+                    },
+                },
+                {
+                    text: '拆分',
+                    show($vue, item) {
+                        return $vue.ywxh == $vue.hddy.cftx
+                    },
+                    click($vue, item) {
+                        let bussInfo = {
+                            old: [item],
+                            new: [{...item}, {...item}]
+                        }
+                        $vue.$parent.goTo('split', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+                    },
+                },
+                {
+                    text: '注销',
+                    show($vue, item) {
+                        return $vue.ywxh == $vue.hddy.zxtx
+                    },
+                    click($vue, item) {
+                        $vue.$parent.goTo('cancel', true, {bussInfoItems: [item]})
+                    },
+                },
+            ]
+        },
+    ],
     tableShowSelect($vue) {
         return $vue.ywxh == $vue.hddy.hbtx
     },
     tableQueryByPage(pageNo, perPageNum, $vue) {
         let params = {}
         if ($vue.search) {
-            params.djqxh = $vue.search
+            params[$vue.cfg.searchColumn] = $vue.search
         }
         return zy_querybycjr($vue.zy, pageNo, perPageNum, params)
     },
-    showXjBtn($vue){
+    showXjBtn($vue) {
         return $vue.ywxh == $vue.hddy.xjtx
     },
-    xjBtnClick($vue){
-        $vue.$parent.goTo('create',true)
+    xjBtnClick($vue) {
+        $vue.$parent.goTo('create', true)
     },
     navButtons,
 }
@@ -133,10 +190,98 @@ let Approve = {
         postData.zt = 0
         return zyyw_querylist(ywxh, $vue.zy, pageNo, perPageNum, postData)
     },
+    tableHeaders: [
+        {
+            text: '操作',
+            value: 'actions',
+            align: 'center',
+            sortable: false,
+            actions: [
+                {
+                    text: '回退',
+                    show($vue, item) {
+                        return item.zt === 0 && item.hdwzh != '首活动'
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
+                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
+                },
+                {
+                    text: '提交',
+                    show($vue, item) {
+                        return item.zt === 0
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
+                },
+                {
+                    text: '详细',
+                    show: true,
+                    click($vue, item) {
+                        if ($vue.ywxh == $vue.hddy.cfsh) {
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                        } else if ($vue.ywxh == $vue.hddy.hbsh) {
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh})
+                        } else if ($vue.ywxh == $vue.hddy.bgsh) {
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh})
+                        } else {
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                        }
+                    },
+                }
+            ]
+        },
+    ]
 }
 
 
-let FillIn = Approve
+let FillIn = {
+    ...Approve,
+    tableHeaders: [
+        {
+            text: '操作',
+            value: 'actions',
+            align: 'center',
+            sortable: false,
+            actions: [
+                {
+                    text: '提交',
+                    show($vue, item) {
+                        return item.zt === 0
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
+                },
+                {
+                    text: '详细',
+                    show: true,
+                    click($vue, item) {
+                        if ($vue.ywxh == $vue.hddy.cftx) {
+                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh})
+                        } else if ($vue.ywxh == $vue.hddy.hbtx) {
+                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh})
+                        } else if ($vue.ywxh == $vue.hddy.bgtx) {
+                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh})
+                        } else {
+                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh})
+                        }
+                    },
+                }
+            ]
+        },
+    ]
+}
 
 let Feedback = {
     title,
@@ -146,6 +291,31 @@ let Feedback = {
         let ywxh = $vue.ywdl//业务大类
         return zyyw_querylist(ywxh, $vue.zy, pageNo, perPageNum, postData)
     },
+    tableHeaders: [
+        {
+            text: '操作',
+            value: 'actions',
+            align: 'center',
+            sortable: false,
+            actions: [
+                {
+                    text: '详细',
+                    show: true,
+                    click($vue, item) {
+                        if ($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh) {
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                        } else if ($vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.hbsh) {
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh})
+                        } else if ($vue.ywxh == $vue.hddy.bgtx || $vue.ywxh == $vue.hddy.bgsh) {
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh})
+                        } else {
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                        }
+                    },
+                }
+            ]
+        },
+    ],
 }
 
 export default {

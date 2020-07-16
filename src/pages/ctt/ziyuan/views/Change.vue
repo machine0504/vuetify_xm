@@ -1,398 +1,273 @@
 <template>
-	<div class="page-detail pa-3">
-		<!-- 业务基本信息 -->
-		<template v-if="ywbh_yw">
-			<div class="bit-title">
-				<bit-title title="业务基本信息"></bit-title>
-			</div>
-			<div class="seller-content">
-				<div class="seller-div mb-3">
-					<v-card class="pt-2">
-						<v-card-text class="py-2 px-0 pb-0" elevation="5">
-							<v-row class="pa-0 ma-0">
-								<template>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-										<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
-									</v-col>
-								</template>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-		</template>
-		<template>
-			<div class="bit-title">
-				<bit-title title="层信息"></bit-title>
-			</div>
-			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
-				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
-					<v-expansion-panel v-for="(c1Item,i) in oldItems" :key="i" active-class="">
-						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
-						<v-expansion-panel-content>
-							<!-- <v-card class=""> -->
-								<v-row>
-									<!-- 层信息 -->
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层序号" v-model="c1Item.zrzh"  disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										 <bit-select label="幢坐落" v-model="c1Item.ch" item-text="zl"
-										  item-value="zxh" :items="zh1Items" disabled></bit-select>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="自然起始层" v-model="c1Item.zrqsc" disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="自然终止层" v-model="c1Item.zrzzc"  disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="名义层" v-model="c1Item.myc" disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层建筑面积" v-model="c1Item.cjzmj" 
-										maxlength="15" :counter="15" disabled  ></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层套内建筑面积" v-model="c1Item.ctnjzmj"
-										maxlength="15" :counter="15" disabled ></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层阳台面积" v-model="c1Item.cytmj"
-										maxlength="15" :counter="15" disabled ></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层共有建筑面积" v-model="c1Item.cgyjzmj"
-										maxlength="15" :counter="15" disabled ></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层分摊建筑面积" v-model="c1Item.cftjzmj"
-										maxlength="15" :counter="15" disabled ></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层半墙面积" v-model="c1Item.cbqmj"
-										maxlength="5" :counter="5"  disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="层高" v-model="c1Item.cg"
-										maxlength="20" :counter="20"  disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="水平投影面积" v-model="c1Item.sptymj"
-										maxlength="15" :counter="15"  disabled></bit-input>
-									</v-col>
-									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="说明" v-model="c1Item.sm" 
-										maxlength="500" :counter="500" auto-grow disabled></bit-input>
-									</v-col>
-								</v-row>
-							<!-- </v-card> -->
-						</v-expansion-panel-content>
-					</v-expansion-panel>
-				</v-expansion-panels>
-			</v-container>
-			<!-- 变更后 -->
-			<v-form ref="form" v-model="valid">
-				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
-					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
-						<v-expansion-panel v-for="(c1Item,i) in newItems" :key="i" active-class="">
-							<v-expansion-panel-header>序号{{i+1}}
-							</v-expansion-panel-header>
-							<v-expansion-panel-content>
-									<v-row class="pa-0 ma-0">
-										<!-- 楼栋信息 -->
-										<v-col v-if="c1Item.zrzh" class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层序号" v-model="c1Item.zrzh" disabled></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-select label="幢坐落" v-model="c1Item.ch" :items="zh1Items" item-text="zl" item-value="zxh"
-											:rules="validateRules.NOEmpty"></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="自然起始层" v-model="c1Item.zrqsc" :rules="validateRules.floorRules"
-											maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="自然终止层" v-model="c1Item.zrzzc" :rules="validateRules.floorRules"
-											maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="名义层" v-model="c1Item.myc" :rules="validateRules.floorRules"
-											maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层建筑面积" v-model="c1Item.cjzmj" :rules="validateRules.floatRules"
-											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层套内建筑面积" v-model="c1Item.ctnjzmj" :rules="validateRules.floatRules"
-											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层阳台面积" v-model="c1Item.cytmj" :rules="validateRules.floatRules"
-											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层共有建筑面积" v-model="c1Item.cgyjzmj" :rules="validateRules.floatRules"
-											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层分摊建筑面积" v-model="c1Item.cftjzmj" :rules="validateRules.floatRules"
-											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层半墙面积" v-model="c1Item.cbqmj" :rules="validateRules.floatRules"
-											maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="层高" v-model="c1Item.cg" :rules="validateRules.float2Rules"
-											maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="水平投影面积" v-model="c1Item.sptymj" :rules="validateRules.floatRules"
-											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="说明" v-model="c1Item.sm" :rules="validateRules.NOEmpty" auto-grow
-											maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
-										</v-col>
-									</v-row>
-							</v-expansion-panel-content>
-						</v-expansion-panel>
-					</v-expansion-panels>
-					<v-card v-if="is_show_btn" class="pt-2">
-						<v-card-text class="py-2 px-0 pb-0" elevation="5">
-							<v-container>
-								<v-row class="pa-0 ma-0">
-									<v-col class="py-0 d-flex justify-space-around" cols="12">
-										<v-btn width="40%" color="blue darken-1" dark @click="change()">变更</v-btn>
-									</v-col>
-								</v-row>
-							</v-container>
-						</v-card-text>
-					</v-card>
-				</v-container>
-			</v-form>
-			<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
-				<v-btn @click="resetFresh_0()">
-					<span>变更前</span>
-					<v-icon>mdi-text-box</v-icon>
-				</v-btn>
-
-				<v-btn @click="resetFresh_1()">
-					<span>变更后</span>
-					<v-icon>mdi-text-box-multiple</v-icon>
-				</v-btn>
-			</v-bottom-navigation>
-		</template>
-	</div>
+    <div class="page-detail pa-3">
+        <!-- 业务基本信息 -->
+        <template v-if="params.ywbh">
+            <div class="bit-title">
+                <bit-title title="业务基本信息"></bit-title>
+            </div>
+            <div class="seller-content">
+                <div class="seller-div mb-3">
+                    <v-card class="pt-2">
+                        <v-card-text class="py-2 px-0 pb-0"
+                                     elevation="5">
+                            <v-row class="pa-0 ma-0">
+                                <template>
+                                    <v-col class="pa-0 px-2"
+                                           cols="12"
+                                           sm="12"
+                                           md="6"
+                                           lg="6">
+                                        <bit-input disabled
+                                                   label="业务编号"
+                                                   :value="params.ywbh"></bit-input>
+                                    </v-col>
+                                </template>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </div>
+            </div>
+        </template>
+        <template>
+            <div class="bit-title">
+                <bit-title :title="zyName + '信息'"></bit-title>
+            </div>
+            <v-container v-show="activeBtn == 'b0'"
+                         class="pa-0 mb-12 pb-4">
+                <v-expansion-panels>
+                    <v-expansion-panel v-for="(bussInfo,i) in oldItems"
+                                       :key="i"
+                                       active-class="">
+                        <v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+                        <v-expansion-panel-content>
+                            <v-row>
+                                <v-col v-for="(label,index) in cfg.formItems"
+                                       :key="'form-'+ index"
+                                       class="py-0"
+                                       cols="12"
+                                       sm="6"
+                                       lg="4">
+                                    <bit-input
+                                            v-if="label.type === 'input'"
+                                            v-model="bussInfo[label.value]"
+                                            disabled
+                                            :hint="label.hint"
+                                            :label="label.text"
+                                            clearable
+                                            :type="label.number ? 'number': 'text'"
+                                            :counter="label.counter"
+                                            :maxlength="label.maxlength"
+                                            :rules="label.rules"
+                                    />
+                                    <bit-select
+                                            v-if="label.type === 'select'"
+                                            v-model="bussInfo[label.value]"
+                                            :items="params[label.items] ? params[label.items] : [] "
+                                            disabled
+                                            :hint="label.hint"
+                                            :label="label.text"
+                                            clearable
+                                            :rules="label.rules"
+                                    />
+                                    <bit-file-input
+                                            v-if="label.type === 'file'"
+                                            v-model="bussInfo[label.value]"
+                                            disabled
+                                            :hint="label.hint"
+                                            :label="label.text"
+                                            clearable
+                                            show-size
+                                            :rules="label.rules"
+                                    />
+                                </v-col>
+                            </v-row>
+                        </v-expansion-panel-content>
+                    </v-expansion-panel>
+                </v-expansion-panels>
+            </v-container>
+            <!-- 变更后 -->
+            <v-form ref="form"
+                    v-model="valid">
+                <v-container v-show="activeBtn == 'b1'" :value="false"
+                             class="pa-0 mb-12 pb-4">
+                    <v-expansion-panels>
+                        <v-expansion-panel v-for="(bussInfo,i) in newItems"
+                                           :key="i"
+                                           active-class="">
+                            <v-expansion-panel-header>序号{{i+1}}
+                            </v-expansion-panel-header>
+                            <v-expansion-panel-content>
+                                <v-row class="pa-0 ma-0">
+                                    <v-col v-for="(label,index) in cfg.formItems"
+                                           :key="'form-'+ index"
+                                           class="py-0"
+                                           cols="12"
+                                           sm="6"
+                                           lg="4">
+                                        <bit-input
+                                                v-if="label.type === 'input'"
+                                                v-model="bussInfo[label.value]"
+                                                :disabled="label.disabled || !cfg.editable"
+                                                :hint="label.hint"
+                                                :label="label.text"
+                                                clearable
+                                                :type="label.number ? 'number': 'text'"
+                                                :counter="label.counter"
+                                                :maxlength="label.maxlength"
+                                                :rules="label.rules"
+                                        />
+                                        <bit-select
+                                                v-if="label.type === 'select'"
+                                                v-model="bussInfo[label.value]"
+                                                :items="params[label.items] ? params[label.items] : [] "
+                                                :disabled="label.disabled || !cfg.editable"
+                                                :hint="label.hint"
+                                                :label="label.text"
+                                                clearable
+                                                :rules="label.rules"
+                                        />
+                                        <bit-file-input
+                                                v-if="label.type === 'file'"
+                                                v-model="bussInfo[label.value]"
+                                                :disabled="label.disabled || !cfg.editable"
+                                                :hint="label.hint"
+                                                :label="label.text"
+                                                clearable
+                                                show-size
+                                                :rules="label.rules"
+                                        />
+                                    </v-col>
+                                </v-row>
+                            </v-expansion-panel-content>
+                        </v-expansion-panel>
+                    </v-expansion-panels>
+                    <v-card class="pt-2">
+                        <v-card-text class="py-2 px-0 pb-0"
+                                     elevation="5">
+                            <v-container>
+                                <v-row class="pa-0 ma-0">
+                                    <v-col class="py-0 d-flex justify-space-around"
+                                           cols="12">
+                                        <v-btn v-for="(btn,index) in btnList"
+                                               :key="index"
+                                               width="40%"
+                                               color="blue darken-1"
+                                               dark
+                                               @click="btn.click(getVueThis())">{{btn.text}}
+                                        </v-btn>
+                                    </v-col>
+                                </v-row>
+                            </v-container>
+                        </v-card-text>
+                    </v-card>
+                </v-container>
+            </v-form>
+            <v-bottom-navigation v-model="activeBtn"
+                                 fixed
+                                 color="blue lighten-1">
+                <v-btn v-for="(btn,index) in cfg.navBtn"
+                       :key="index"
+                       v-show="getBooleanFromCfg(btn.show)"
+                       :value="'b'+index">
+                    <span>{{btn.text}}</span>
+                    <v-icon>{{btn.icon}}</v-icon>
+                </v-btn>
+            </v-bottom-navigation>
+        </template>
+    </div>
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		floatRules,
-		float2Rules,
-		floorRules
-	} from '@/common/validate-rules'
-	import {zy_queryywdetail,zyChange} from '@/apis/ctt-yw/zy.js'
-	export default {
-		data: () => ({
-			ifExpan_q:true,
-			ifExpan_h:true,
-			panel: 0,
-			//底部导航
-			activeBtn: 0,
-			qhbtn:0,
-			is_success: true,
-			is_show_btn: false,
-			
-			oldItems: [], //变更前
-			newItems: [], //变更后
-			valid: true, //form表单校验结果
-			zh1Items: [],
-			ywbh_yw:null,
-			ywxh: null,//步骤序号
-			ywdl:null,
-			paramObj: null,
-			yw_obj:{},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				floatRules,
-				float2Rules,
-				floorRules
-			},
-		}),
-		created() {
-			this.paramObj = this.$bit.router.get(this)
-			console.log('列表至详细的参数',this.paramObj)
-			this.ywxh = this.paramObj.ywxh
-			this.ywdl = this.paramObj.ywdl
-			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(res => {
-				if(res && res.rows && res.rows.length>0){
-					let itemList = res.rows
-					for (let i in itemList){
-						itemList[i].zxh+=''
-					}
-					this.zh1Items = itemList
-				}
-			})
-			
-			//资源列表过来的  或者业务列表的详细过来
-			if(this.paramObj.type){
-				if(this.paramObj.type == 'zybg'){
-					//vuex获取待变更层信息
-					if(this.paramObj.item&&this.paramObj.item.zrzh){
-						this.oldItems.push(this.paramObj.item)
-						//默认将原层信息复制到变更后的幢
-						let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
-						newObj.zrzh = null
-						this.newItems.push(newObj)
-					}else{
-						this.$message.error("列表界面至变更详情界面数据为空,请核实")
-					}
-					this.checkIfEdit()
-				}else{
-					this.getZdAndYw()
-				}
-			}else{
-				this.$message.error("列表界面至变更详情界面type参数为空,请核实")
-			}
-		},
-		methods: {
-			resetFresh_0() {
-				this.activeBtn = 0
-			},
-			resetFresh_1() {
-				this.activeBtn = 1
-			},
-			//查询数据
-			getZdAndYw(){
-				let postData = {}
-				if(this.paramObj.ywbh){
-					postData.ywbh = this.paramObj.ywbh
-				}else{
-					this.$message.error("业务编号为空,不能进行查询")
-					return false
-				}
-				zy_queryywdetail('c1',postData).then(resp => {
-					console.log('页面初始业务数据:',resp)
-					//获取数据并校验数据
-					this.yw_obj = resp
-					if(this.paramObj.ywbh){
-						this.ywbh_yw = this.paramObj.ywbh
-					}
-					if(resp && resp.c1s && resp.c1s.length>0){
-						let c1s = resp.c1s[0]
-						if(c1s.oldc1){
-							this.oldItems=c1s.oldc1
-						}
-						if(c1s.c1){
-							this.newItems=c1s.c1
-						}
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
-					}
-					this.checkIfEdit()
-					this.checkIfExpan()
-				})
-			},
-			//校验是否编辑
-			checkIfEdit(){
-				if(this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-					if(this.ywxh == 7993){
-						this.is_success = false
-						this.is_show_btn=true
-					}
-				}else if(this.paramObj.type == 'zybg'){//变更
-					this.is_success = false
-					this.is_show_btn=true
-				}else{
-					this.is_success = true
-					this.is_show_btn=false
-				}
-			},
-			//特殊字段校验
-			checkIfhl(){
-				for (let i=0;i<this.newItems.length;i++) {
-					let obj = this.newItems[i]
-					let _zrqsc = parseInt(obj.zrqsc)
-					let _zrzzc = parseInt(obj.zrzzc)
-					let current_dscs = 0
-					let current_dxcs = 0
-					for(let i in this.zh1Items){
-						let zh=this.zh1Items[i]
-						if(obj.ch==zh.zxh){
-							current_dscs=zh.dscs
-							current_dxcs=zh.dxcs
-							break
-						}
-					}
-					if(_zrqsc>_zrzzc){
-						this.$message.error('变更后序号'+(i+1)+'的层自然起始层('+_zrqsc+')不能大于自然终止层('+_zrzzc+')，请确认!')
-						return false
-					}else if(_zrzzc>current_dscs){
-						this.$message.error('变更后序号'+(i+1)+'的层自然终止层('+_zrzzc+')不能大于当前幢的地上层数('+current_dscs+')，请确认!')
-						return false
-					}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
-						this.$message.error('变更后序号'+(i+1)+'的层自然起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
-						return false
-					}else{
-						return true
-					}
-				}
-			},
-			//判断是否可以点击panel下拉展开
-			checkIfExpan(){
-				if(this.oldItems.length>1){
-					this.ifExpan_q = false
-				}
-				if(this.newItems.length>1){
-					this.ifExpan_h = false
-				}
-			},
-			/**
-			 * 变更
-			 */
-			change() {
-				//校验
-				this.$refs.form.validate()
-				if (this.valid) {
-					if(this.checkIfhl()){
-						let pData = {
-							ywxh: this.ywdl,
-							ywbh: this.ywbh_yw,
-							"c1s":[{
-								"oldc1": this.oldItems,
-								"c1": this.newItems,
-							}]
-						}
-						zyChange('c1', pData).then(resp => {
-							console.log(resp)
-							if(resp && resp.c1s && resp.c1s.length>0){
-								this.ywbh_yw = resp.ywbh
-								let c1s = resp.c1s[0]
-								if(c1s.c1){
-									this.newItems=c1s.c1
-								}
-							}else{
-								// this.$message.error("查询成功,但是返回幢数据为空")
-							}
-							this.checkIfExpan()
-							this.$message.success("操作成功");
-						}).catch((err) => {
-							this.$message.error(err);
-						});
-					}
-				} else {
-					this.$message.error("输入校验不合格!");
-				}
-			}
-		}
-	}
+    export default {
+        name: 'zy-change',
+        props: {
+            zyName: String,
+            zy: String,
+            hddy: Object,
+            cfg: Object,
+            component: String,
+            ywxh: String,
+            ywdl: String,
+            params: {
+                type: Object,
+                default() {
+                    return {}
+                }
+            },
+        },
+        data() {
+            return {
+                valid: true,
+                activeBtn: 'b0',
+            }
+        },
+        computed: {
+            btnList() {
+                if (this.cfg.pageBtn) {
+                    if (this.cfg.pageBtn instanceof Function) {
+                        return this.cfg.pageBtn(this)
+                    } else if (this.cfg.pageBtn instanceof Array) {
+                        return this.cfg.pageBtn
+                    } else if (this.cfg.pageBtn instanceof Object) {
+                        return [this.cfg.pageBtn]
+                    }
+                }
+                return []
+            },
+            oldItems() {
+                if (this.params.bussInfo && this.params.bussInfo.old && this.params.bussInfo.old instanceof Array) {
+                    return this.params.bussInfo.old
+                }
+                return []
+            },
+            newItems() {
+                if (this.params.bussInfo && this.params.bussInfo.new && this.params.bussInfo.new instanceof Array) {
+                    return this.params.bussInfo.new
+                }
+                return []
+            }
+        },
+        methods: {
+            getVueThis() {
+                return this
+            },
+            getBooleanFromCfg(cfg, param) {
+                if (cfg) {
+                    if (cfg instanceof Function) {
+                        return cfg(this, param)
+                    }
+                    return true
+                }
+                return false
+            },
+            getValueFromCfg(cfg, param) {
+                if (cfg) {
+                    if (cfg instanceof Function) {
+                        return cfg(this, param)
+                    }
+                }
+                return cfg
+            },
+        },
+        created() {
+            //初始化时将配置中的pageData数据获取后添加到 params中
+            for (let queryName in this.cfg.pageData) {
+                let query = this.cfg.pageData[queryName]
+                if (query instanceof Function) {
+                    let data = query(this)
+                    if (data instanceof Promise) {
+                        data.then(dataThen => {
+                            this.$set(this.params, queryName, dataThen)
+                        })
+                    } else {
+                        this.$set(this.params, queryName, data)
+                    }
+                } else {
+                    this.$set(this.params, queryName, this.cfg.pageData[queryName])
+                }
+            }
+        }
+    }
 </script>
 <style>
 </style>

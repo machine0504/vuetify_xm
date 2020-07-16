@@ -84,7 +84,6 @@
                 if(this.headers && this.headers instanceof Array){
                     for(let header of this.headers){
                         if(header && header.key){
-                            console.log('keyValue',header.value)
                             key = header.value
                         }
                     }
