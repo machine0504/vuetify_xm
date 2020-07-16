@@ -449,18 +449,6 @@ export default {
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
 				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
 					this.grInfo = grInfo;
-					this.ywbh = this.$route.query.ywbh;
-					this.ywxh = this.$route.query.ywxh;
-					this.hd = {};
-					this.modulesData = {};
-					this.zjlbData = {};
-					this.gyqkOpts = [];
-					this.yijian = {
-						error:false,
-						val:''
-					}
-					this.isLoad = true;
-					this.isErr = false;
 					this.init();
 				}
 			}else{
@@ -478,6 +466,18 @@ export default {
 	methods:{
 		//初始化
 		async init(){
+			this.ywbh = this.$route.query.ywbh;
+			this.ywxh = this.$route.query.ywxh;
+			this.hd = {};
+			this.modulesData = {};
+			this.zjlbData = {};
+			this.gyqkOpts = [];
+			this.yijian = {
+				error:false,
+				val:''
+			}
+			this.isLoad = true;
+			this.isErr = false;
 			await this.getYwdyFn();
 			await this.getDetailDataFn();
 		},

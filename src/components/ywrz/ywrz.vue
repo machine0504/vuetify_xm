@@ -1,9 +1,22 @@
 <template>
-
-	<v-dialog v-model="dialog" max-width="50%">
-		<v-timeline>
-			<v-timeline-item v-for="(rz,index) in ywrz" :key="index">{{rz.hdmc + rz.wcsj}}</v-timeline-item>
-		</v-timeline>
+	<v-dialog v-model="show" max-width="80%">
+		<v-card>
+			<v-timeline>
+				<v-timeline-item :color="rz.tjfx =='提交'?'blue':'red'" right small v-for="(rz,index) in ywrz" :key="index">
+					<span slot="opposite" class="">{{rz.wcsj}}</span>
+					<div class="font-weight-black">
+						{{rz.hdmc}}
+					</div>
+					<span class="">
+						{{rz.cjrmc+"："+rz.yjnr}}
+					</span>
+					
+				</v-timeline-item>
+				<v-timeline-item right small v-if="ywrz.length==0">
+					目前无日志
+				</v-timeline-item>
+			</v-timeline>
+		</v-card>
 	</v-dialog>
 </template>
 <script>
@@ -11,22 +24,12 @@
 		name: "Ywrz",
 		data() {
 			return {
-				msg: "",
-				e6: 1,
-				dialog: true,
-				ywbh: 1233,
+				show: false,
 				ywrz: []
 			};
 		},
 		created() {
-			this.$api.getProcess({
-				ywbh: 2020071400030
-			}).then(res => {
-				console.log("公共业务日志组件，获取数据", res);
-				this.ywrz = res.ywrz;
-			}).catch(err => {
-				this.$message.error(err);
-			});
+			console.log("this.ywbh", this.ywbh)
 		},
 		methods: {
 

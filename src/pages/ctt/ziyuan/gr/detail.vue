@@ -149,7 +149,8 @@ import {
 	zy_add,
 	zy_query,
 	zyCancel,
-	zy_query_ywbh
+	zy_query_ywbh,
+	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -202,11 +203,6 @@ export default {
 					lxqx: "",
 				}]
 			}],
-			//有问题
-			temp: {
-				lxs: null,
-				lxshi: null
-			}
 		}
 	},
 	created() {
@@ -227,7 +223,6 @@ export default {
 			//当前变化值去掉空格有值
 			if (val && val.trim()) {
 				for (let i in this.items) {
-					// console.log("选择了上次加载的某个数据项，则不进行加载");
 					if (this.items[i].item_text == val) {
 						return true;
 					}
@@ -240,7 +235,6 @@ export default {
 	methods: {
 		//动态补全获取父级单位信息
 		selectUnit(v) {
-			// console.log(v);
 			if (this.timer) {
 				clearTimeout(this.timer);
 			}
@@ -248,14 +242,11 @@ export default {
 				this.$http.post("/organization/query", {
 						dwqch: v
 					}).then(res => {
-						// console.log('打印请求返回值',res);
 						this.items = [];
 						for (let i=0; i<res.length; i++) {
 							//封装显示的下拉数据具体显示值
-							// res[i].item_text = res[i].dwqch + "（" + res[i].zjlb + "-" + res[i].zjhm + "）";
 							res[i].item_text = res[i].dwqch;
 							res[i].item_value = res[i].dwxh;
-							// console.log('打印里面的循环值:',res[i])
 							this.items.push(res[i]);
 						}
 						this.loading = true;
@@ -278,62 +269,67 @@ export default {
 			if(this.paramObj.grxh){
 				postData.grxh = this.paramObj.grxh
 				postData.issfyx = "1"
+				zy_query_ywbh('gr',postData).then(resp => {
+					this.fixLx(resp)
+				})
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
+				zy_queryywdetail('gr',postData).then(resp => {
+					this.fixLx(resp)
+				})
 			}
-			zy_query_ywbh('gr',postData).then(resp => {
-				console.log('页面初始化数据',resp)
-				//获取数据并校验数据
+		},
+		//处理后台返回的数据
+		fixLx(resp){
+			this.bussinfoItems=[]
+			let lsList = []
+			if(this.paramObj.ywbh){
+				this.ywbh_yw = this.paramObj.ywbh
 				this.yw_obj = resp
-				if(this.paramObj.ywbh){
-					this.ywbh_yw = this.paramObj.ywbh
+				if(resp && resp.gr && resp.gr.length>0){
+					lsList = resp.gr
 				}
-				let lsList = resp.rows
-				if(resp && lsList && lsList.length>0){
-					this.bussinfoItems=[]
-					for (let i=0;i < lsList.length;i++){
-						let obj = lsList[i]
-						if(obj.dwxh){
-							let dw = {
-								item_text: obj.dwqch,
-								item_value: obj.dwxh
-							}
-							this.items.push(dw)
-						}
-						if (obj.hj) {
-							obj.lxs = obj.hj.substr(0, 2) + "0000";
-							obj.lxshi = obj.hj;
-						}
-						if(!obj.lx || obj.lx.length<1){
-							obj.lx=[{
-								lxs: "",
-								lxshi: "",
-								lxqx: "",
-							}]
-						}
-						this.bussinfoItems.push(obj)
-					}
-					if(this.bussinfoItems.length>1){
-						this.ifExpan = false
-					}
-				}else{
-					// this.$message.error("查询成功,但是返回幢数据为空")
+			}else{
+				if(resp && resp.rows && resp.rows.length>0){
+					lsList = resp.rows
 				}
-				this.checkIfEdit()
-			})
+			}
+			for (let i=0;i < lsList.length;i++){
+				let obj = lsList[i]
+				if(obj.dwxh){
+					let dw = {
+						item_text: obj.dwqch,
+						item_value: obj.dwxh
+					}
+					this.items.push(dw)
+				}
+				if (obj.hj) {
+					obj.lxs = obj.hj.substr(0, 2) + "0000";
+					obj.lxshi = obj.hj;
+				}
+				if(!obj.lx || obj.lx.length<1){
+					obj.lx=[{
+						lxs: "",
+						lxshi: "",
+						lxqx: "",
+					}]
+				}
+				this.bussinfoItems.push(obj)
+			}
+			if(this.bussinfoItems.length>1){
+				this.ifExpan = false
+			}
+			this.checkIfEdit()
 		},
 		//校验是否编辑
 		checkIfEdit(){
 			if(this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-				if(this.ywxh == 7693 || this.ywxh == 7713){
+				if(this.ywxh == 7693){
 					this.is_success = false
 					this.is_show_btn=true
 				}
 			}else if(this.ywxh == 7703 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 				this.is_btn_zx=true
-			}else if(this.ywxh == 7713 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
-				this.is_success = false
-				this.is_show_btn = true
 			}else if(this.ywxh == 7693 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				this.is_success = false
 				this.is_show_btn = true
@@ -375,11 +371,7 @@ export default {
 							if(resp.gr.length>1){
 								this.ifExpan = false
 							}
-						}else{
-							// this.$message.error("操作成功,但是返回幢数据为空")
 						}
-					}else{
-						// this.$message.error("操作成功,但是返回数据为空")
 					}
 					this.$message.success("操作成功")
 			   }).catch((err) => {

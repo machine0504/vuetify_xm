@@ -162,22 +162,20 @@
 			<template v-if="showData && (htwh ||htyl)">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title :title="isEdit=='0'?'预览合同':'修改合同'">
-							<template slot="btn">
-								<template v-if="isEdit=='0'">
-									<v-btn v-for="(ht,index) in htwh" :key="index" class="px-0 pl-2" depressed text color="primary" @click="goContractFn1(ht)">
-										<span style="line-height: 20px;">{{ht.mc}}></span>
-									</v-btn>
-								</template>
-								<template v-if="isEdit!='0'">
-									<v-btn v-for="(ht,index) in htwh" :key="index" class="px-0 pl-2" depressed text color="primary" @click="goContractFn(ht)">
-										<span style="line-height: 20px;">{{ht.mc}}></span>
-									</v-btn>
-								</template>
-							</template>
-						</bit-title>
+						<bit-title :title="isEdit=='0'?'预览合同':'修改合同'"></bit-title>
 					</div>
-					<div class="modules-content"></div>
+					<div class="modules-content">
+						<template v-if="isEdit=='0'">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
+								<span style="line-height: 20px;">{{ht.mc}}</span>
+							</v-btn>
+						</template>
+						<template v-if="isEdit!='0'">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;">{{ht.mc}}</span>
+							</v-btn>
+						</template>
+					</div>
 				</div>
 			</template>
 			
@@ -370,7 +368,7 @@
 								<v-col cols="12" sm="8" md="4" lg="2">
 									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 									<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-										<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="mt-3" x-large color="primary" @click="shareFn">分享二维码给银行</v-btn>
+										<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="mt-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
 										<v-btn v-if="ywdy.hddy.hdczqllb!='所有权抵押权'" class="mt-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
 										<v-btn class="mt-3" x-large color="primary" @click="shareFn">保存</v-btn>
 									</div>	
@@ -411,7 +409,7 @@ import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
 export default {
-    components:{upLoad},
+  components:{upLoad},
 	data(){
 	    return{
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -445,23 +443,9 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				if((grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
+				let detail = this.$bit.session.getItem('validatecode');
+				if((detail != 'Refresh')||(grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
 					this.grInfo = grInfo;
-					this.ywbh = this.$route.query.ywbh;
-					this.ywxh = this.$route.query.ywxh;
-					this.modulesData = {};
-					this.zjlbData = {};
-					this.isJD = false;
-					this.isCjr = false;
-					this.isYD = false;
-					this.jdExist = false;
-					this.dyExist = false;
-					this.htwh = null;
-					this.htyl = null;
-					this.confirmData = null;
-					this.gyqkOpts = [];
-					this.isLoad = true;
-					this.isErr = false;
 					this.init();
 				}
 			}else{
@@ -471,14 +455,34 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to,from,next){
-		if(this.$refs.form){
-			this.$refs.form.resetValidation();
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+			this.$bit.session.setItem('detail','Refresh');
+		}else{
+			this.$bit.session.removeItem('detail');
+			if(this.$refs.form){
+				this.$refs.form.resetValidation();
+			}
 		}
 		next();
 	},
 	methods:{
 		//初始化
 		async init(){
+			this.ywbh = this.$route.query.ywbh;
+			this.ywxh = this.$route.query.ywxh;
+			this.modulesData = {};
+			this.zjlbData = {};
+			this.isJD = false;
+			this.isCjr = false;
+			this.isYD = false;
+			this.jdExist = false;
+			this.dyExist = false;
+			this.htwh = null;
+			this.htyl = null;
+			this.confirmData = null;
+			this.gyqkOpts = [];
+			this.isLoad = true;
+			this.isErr = false;
 			window.scrollTo(0,0)
 			await this.getYwdyFn();
 			await this.queryhtpageFn();
