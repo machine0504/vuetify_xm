@@ -29,6 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
+        <!-- <v-btn icon v-if="isLogin" @click="fnCamera">
+          <v-icon>mdi-camera</v-icon>
+        </v-btn> -->
         <v-btn icon v-if="isLogin" @click="fnScan">
           <v-icon>mdi-credit-card-scan-outline</v-icon>
         </v-btn>
@@ -73,6 +76,21 @@ export default {
     }
   },
   async created() {
+    // //当浏览器放大字体时，字体进行等比例缩放---
+    // var $dom = document.createElement('div');
+    // $dom.style = 'font-size:10px;';
+    // document.body.appendChild($dom);
+    // // 计算出放大后的字体
+    // var scaledFontSize = parseInt(window.getComputedStyle($dom, null).getPropertyValue('font-size'));
+    // document.body.removeChild($dom);
+    // // 计算原字体和放大后字体的比例
+    // var scaleFactor = 10 / scaledFontSize;
+    
+    // var originRootFontSize = parseInt(window.getComputedStyle(document.documentElement, null).getPropertyValue('font-size'));
+    // // document.documentElement.style.fontSize = originRootFontSize * scaleFactor * scaleFactor + 'px';
+    // document.documentElement.style.fontSize = 0.875 + "rem";
+    // //当浏览器放大字体时，进行等比例缩放---
+
     if (localStorage["isLogin"] !== undefined) {
       let isLogin = Boolean(localStorage["isLogin"]);
       this.$store.commit("isLogin", isLogin);
@@ -80,7 +98,6 @@ export default {
     if (!Vue.prototype.$selectList) {
       //数据字典
       await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
-        // console.log("dictionary", res)
         let tempSelectList = {};
         for (let dicObj of res) {
           if (tempSelectList[dicObj.dictype]) {
@@ -94,8 +111,10 @@ export default {
           "tempSelectList",
           JSON.stringify(tempSelectList)
         );
-        this.$store.commit('dicton',JSON.parse(window.localStorage.getItem('tempSelectList')))
-        // console.log("$selectList",tempSelectList); 
+        this.$store.commit(
+          "dicton",
+          JSON.parse(window.localStorage.getItem("tempSelectList"))
+        );
       });
     }
   },
@@ -156,6 +175,78 @@ export default {
         );
       } else {
         this.$message.error("此设备暂不支持扫描");
+      }
+    },
+    fnCamera() {
+      let _this = this;
+      if (~navigator.userAgent.indexOf("Html5Plus")) {
+        let plusReady = function(callback) {
+          if (window.plus) {
+            callback();
+          } else {
+            document.addEventListener("plusready", callback);
+          }
+        };
+        plusReady(function() {
+          let camera = plus.camera.getCamera(); // 调用相机
+          camera.captureImage(
+            function(filePath) {
+              plus.io.resolveLocalFileSystemURL(
+                // 通过URL参数获取目录对象或文件对象
+                filePath,
+                function(entry) {
+                  let reader = null;
+                  entry.file(function(file) {
+                    alert(JSON.stringify(file))
+                    let sizeJudge = false;
+                    sizeJudge = _this.checkSize(file.size);
+                    if (sizeJudge === false) {
+                      return;
+                    }
+                    reader = new plus.io.FileReader(); // 文件系统中的读取文件对象，用于获取文件的内容
+                    reader.onload = function(e) {};
+                    reader.readAsDataURL(file);
+                    (reader.onloadend = function(e) {
+                      let dataBase = e.target.result; // 获取Base64，FileReader()返回
+                      alert(dataBase)
+                      uploadImgBase64({
+                        //调用上传接口
+                        file: dataBase
+                      })
+                        .then(res => {
+                          if (res.data.code === 200) {
+                            _this.alertVal = "图片上传成功";
+                            _this.showPluginAuto();
+                          } else {
+                            _this.lodingShow = false;
+                            _this.alertVal = res.data.msg;
+                            _this.showPluginAuto();
+                          }
+                        })
+                        .catch(() => {
+                          _this.lodingShow = false;
+                          _this.alertVal = "图片上传失败！";
+                          _this.showPluginAuto();
+                        });
+                    }),
+                      function(e) {
+                        alert(e.message);
+                      };
+                  });
+                  reader.abort();
+                },
+                function(e) {
+                  plus.nativeUI.toast("读取拍照文件错误：" + e.message);
+                }
+              );
+            },
+            function() {
+              alert("拍照失败");
+            }
+          );
+        });
+      }else{
+        alert(456)
       }
     }
   }

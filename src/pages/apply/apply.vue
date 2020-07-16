@@ -11,6 +11,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="成交价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -52,7 +53,7 @@
 			</template>
 			
 			<!-- 将登人 -->
-			<template v-if="showData && showData.jd_gr.show">
+			<!-- <template v-if="showData && showData.jd_gr.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_gr.name">
 						<template slot="btn">
@@ -76,17 +77,17 @@
 						</v-card>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			
 			<!-- 将登权利（所有权） -->
-			<template v-if="showData && showData.jd_ql.syq.show">
+			<!-- <template v-if="showData && showData.jd_ql.syq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_ql.syq.name"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col> -->
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
@@ -95,10 +96,10 @@
 						</v-card>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="showData && showData.jd_ql.dyq.show && ywdy.hddy.hdczqllb=='抵押权'">
+			<!-- <template v-if="showData && showData.jd_ql.dyq.show && ywdy.hddy.hdczqllb=='抵押权'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_ql.dyq.name"></bit-title></div>
 					<div class="modules-content">
@@ -112,10 +113,10 @@
 						</v-card>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			
 			<!-- 将登权利（限制权） -->
-			<template v-if="showData && showData.jd_ql.xzq.show">
+			<!-- <template v-if="showData && showData.jd_ql.xzq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_ql.xzq.name"></bit-title></div>
 					<div class="modules-content">
@@ -129,10 +130,10 @@
 						</v-card>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			
 			<!-- 将登权利（用益权） -->
-			<template v-if="showData && showData.jd_ql.yyq.show">
+			<!-- <template v-if="showData && showData.jd_ql.yyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_ql.yyq.name"></bit-title></div>
 					<div class="modules-content">
@@ -146,7 +147,7 @@
 						</v-card>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			
 			<!-- 已登房 -->
 			<template v-if="showData && showData.yd_f.show">
@@ -269,13 +270,13 @@
 			</template>
 
 			<!-- 下一步 填写合同-->
-			<template v-if="+applyCanNext != 1 || this.ywbh == ''">
+			<template v-if="this.ywbh == ''">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
 								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goContractFn">下一步</v-btn>
+								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
 							</v-col>
 						</v-row>
 					</div>
@@ -283,13 +284,13 @@
 			</template>
 
 			<!-- 从填写合同后返回 -->
-			<template v-if="+applyCanNext == 1 && this.ywbh != ''">
+			<template v-if="this.ywbh != ''">
 				<!-- 维护合同 -->
-				<div class="modules-div">
+				<div class="modules-div" v-if="htwh">
 					<div class="bit-title">
 						<bit-title title="合同">
 							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goContractFn"><span style="line-height: 20px;">修改合同></span></v-btn>
+								<v-btn depressed text color="primary" @click="goNextFn"><span style="line-height: 20px;">{{htwh.mc}}></span></v-btn>
 							</template>
 						</bit-title>
 						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
@@ -323,10 +324,6 @@
 								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 								<v-btn class="mt-3" x-large block color="primary" @click="shareFn">已确认,分享二维码给购房人</v-btn>
 							</v-col>
-							<!-- <v-col cols="12" sm="8" md="4" lg="2" v-if="modulesData.yd_gr.length>1">
-								<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="sureFn">已确认,提交给共有人确认</v-btn>
-							</v-col> -->
 						</v-row>
 					</div>
 				</div>
@@ -346,7 +343,6 @@ export default {
 			isLoad: true,
 			isErr: false,
 			showData:null,
-			applyCanNext: null,
 			ywdy: null,
 			hdjdydm: '',
 			ywxh: '',
@@ -360,36 +356,31 @@ export default {
 				dhh:'',
 				qhh:'',
 				yxdshh:''
-			}
+			},
+			htwh:null
 		};
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-		let applyCanNext = await this.$bit.session.getItem('applyCanNext');
-		this.applyCanNext = applyCanNext;
 		if ((grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.isLoad = true;
 			this.isErr = false;
 			this.grInfo = grInfo;
 			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
+			this.htwh = null;
+			this.ywbh = '';
 			this.modulesData = {}
 			await this.init();
-		} else {
-			if (this.applyCanNext && +this.applyCanNext == 1) {
-				await this.getZjlbFn();
-			}
+		}else if(this.ywbh){
+			this.getZjlbFn();
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		if (to.path.indexOf('/ctt/ht')!=-1) {
-			await this.$bit.session.setItem('applyCanNext', '1');
-		} else {
-			this.ywbh = '';
+		if (to.path.indexOf('/ctt/ht')!=-1) {} else {
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}
-			await this.$bit.session.removeItem('applyCanNext');
 		}
 		next();
 	},
@@ -417,7 +408,6 @@ export default {
 					this.modulesData = moduleConfig.returnModuleData;
 					this.isLoad = false;
 					this.isErr = false;
-					this.$forceUpdate();
 					console.log('模块展示:',this.showData)
 					console.log('数据:', this.modulesData);
 					await this.$loading.hide();
@@ -498,8 +488,7 @@ export default {
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
 						callback();
-					})
-					.catch(async err => {
+					}).catch(async err => {
 						await this.$loading.hide();
 					});
 			} else {
@@ -507,25 +496,31 @@ export default {
 			}
 		},
 		//填写合同
-		async goContractFn() {
+		async goNextFn() {
 			//保存数据后再跳转
 			await this.saveFn(async () => {
-				await this.$loading.show();
-				if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-					this.$bit.router.push(`/ctt/ht/clfzxjy?ywbh=${this.ywbh}`);
-				} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
-					this.$bit.router.push(`/ctt/ht/xf?ywbh=${this.ywbh}`);
-				} else {
-					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
-				}
+				await this.queryhtpageFn(async ()=>{
+					if(this.htwh){
+						this.$bit.router.push(`${this.htwh.lj}`);
+					}else{
+						this.getZjlbFn();
+					}
+				});
 			});
+		},
+		//根据ywbh获取合同
+		async queryhtpageFn(callback){
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+				this.htwh = res.htwh[0]?res.htwh[0]:null
+				callback();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
 		//获取资料上传列表
 		async getZjlbFn() {
 			await this.$loading.show();
-			await this.$api
-				.getZjList({ ywbh: this.ywbh })
-				.then(async res => {
+			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();

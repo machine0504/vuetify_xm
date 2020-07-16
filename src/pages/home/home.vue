@@ -487,11 +487,19 @@ export default {
             res.forEach((item, i) => {
               //消费者
               if (
-                item.hdmc === "转出抵存量房/转入抵存量房" &&
-                e.userinfo.grxh === 71162
+                item.hdmc === "转出抵存量房/转入抵存量房"
               ) {
                 this.typeArray.push({
-                  name: item.hdmc.match(/(\S*)\//)[1],
+                  name: item.hdmc.split('/')[1],
+                  fn: () => {
+                    this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
+                      data:item.children.length <= 1?'':item.children
+                    },true)
+                  },
+                  show: true,
+                  src: this.xfz[i]
+                },{
+                  name: item.hdmc.split('/')[0],
                   fn: () => {
                     this.$bit.router.push(item.children.length <= 1?"list?ywxh=" + item.children[0].ywdyxh:'filecard',{
                       data:item.children.length <= 1?'':item.children

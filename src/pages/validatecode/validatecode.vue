@@ -83,8 +83,8 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -264,12 +264,12 @@
 			</template>
 
 			<!-- 合同 -->
-			<template v-if="showData">
+			<template v-if="showData && htyl">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="合同">
+						<bit-title title="合同预览">
 							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goContractFn"><span style="line-height: 20px;">预览合同></span></v-btn>
+								<v-btn v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}></span></v-btn>
 							</template>
 						</bit-title>
 					</div>
@@ -325,7 +325,8 @@ export default {
 			modulesData: {},
 			showData: null,
 			gyqkOpts: [],
-			zjlbData: []
+			zjlbData: [],
+			htyl:null
 		};
 	},
 	async activated() {
@@ -363,54 +364,83 @@ export default {
 		//初始化
 		async init() {
 			this.getYwdyFn();
+			this.queryhtpageFn();
 			await this.getDetailDataFn();
 		},
 		//根据ywbh获取详情
 		async getDetailDataFn() {
 			await this.$loading.show();
-			await this.$api
-				.queryDetailData({ ywbh: this.ywbh })
-				.then(async res1 => {
+			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res1 => {
 					this.ywxh = res1.ywxh;
 					this.ywbh = res1.ywbh;
 					let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
 					this.showData = moduleConfig.returnShowData;
 					this.modulesData = moduleConfig.returnModuleData;
+					this.modulesData.jd_ql.syq.cjjg = this.modulesData.hd.cjjg;
 					console.log('模块展示:', this.showData);
 					console.log('数据:', this.modulesData);
+					//添加将登
+					this.setGrToJdFn();
 					//共有情况 设置
 					this.setGyqkOptsFn();
-					//当前登录人是否为将登
-					let isJD = false;
-					if(this.modulesData.jd_gr.length>0){
-						this.modulesData.jd_gr.forEach(val=>{
-							if(val.zjhm == this.grInfo.zjhm){
-								isJD = true;
-							}
-						})
-					}
-					if(!isJD){
-						console.log(123)
-						await this.$loading.hide();
-						await this.$bit.router.replace('/index');
-					}
+					
 					//获取资料
-					await this.$api
-						.getZjList({ ywbh: this.ywbh })
-						.then(async res => {
+					await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
 							this.zjlbData = res.total;
 							this.isLoad = false;
 							this.isErr = false;
 							console.log('数据:', this.modulesData);
 							await this.$loading.hide();
-						})
-						.catch(async err => {});
-				})
-				.catch(async err => {
+						}).catch(async err => {});
+				}).catch(async err => {
 					this.isLoad = false;
 					this.isErr = true;
 					await this.$loading.hide();
 				});
+		},
+		//将当前人添加到将登人
+		setGrToJdFn(){
+			if(this.modulesData.jd_gr.length>0){
+				let isExist = false;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.zjhm == this.grInfo.zjhm){
+						isExist = true;
+					}
+				});
+				if(!isExist){
+					this.modulesData.jd_gr.push({
+						grqch:this.grInfo.grqch,
+						zjlb:'身份证',
+						zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.lxdh,
+						wxno:this.grInfo.wxno
+					});
+				}
+			}else{
+				this.modulesData.jd_gr.push({
+					grqch:this.grInfo.grqch,
+					zjlb:'身份证',
+					zjhm:this.grInfo.zjhm,
+					lxdh:this.grInfo.lxdh,
+					wxno:this.grInfo.wxno
+				});
+			}
+		},
+		//当前登录人是否为将登
+		async isJDFn(){
+			let isJD = false;
+			if(this.modulesData.jd_gr.length>0){
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.zjhm == this.grInfo.zjhm){
+						isJD = true;
+					}
+				})
+			}
+			if(!isJD){
+				console.log(123)
+				await this.$loading.hide();
+				await this.$bit.router.replace('/index');
+			}
 		},
 		//共有情况 设置
 		setGyqkOptsFn() {
@@ -437,17 +467,17 @@ export default {
 				}
 			});
 		},
-		//查看合同
-		goContractFn() {
-			let mbid = null;
-			if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-				mbid = 1016;
-			} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
-				mbid = 1001;
-			} else {
-				mbid = 1005;
-			}
-			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`) });
+		//根据ywbh获取合同
+		async queryhtpageFn(){
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+				this.htyl = res.htyl.length>0?res.htyl:null
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//预览合同
+		goContractFn(ht){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
 		},
 		//保存业务
 		async saveFn() {
@@ -457,16 +487,12 @@ export default {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
-				this.modulesData.hd = this.hd;
-				await this.$api
-					.saveData(this.modulesData)
-					.then(async res => {
+				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
 						await this.$loading.hide();
 						this.$message.success('保存成功');
 						this.$bit.router.replace('/index');
-					})
-					.catch(async err => {});
+					}).catch(async err => {});
 			} else {
 				await this.$bit.scrollToErr();
 			}
