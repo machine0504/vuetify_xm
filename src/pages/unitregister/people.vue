@@ -103,6 +103,9 @@ export default {
     // guoshui,
     // resouce
   },
+  created(){
+    console.log(JSON.parse(window.localStorage.getItem('tempSelectList')))
+  },
   methods: {
     goPage() {
       if (this.$refs.form.validate()) {
