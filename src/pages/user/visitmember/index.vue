@@ -24,7 +24,7 @@ export default {
   async created() {
     await this.$http.get("/v1/user/getSession").then(res=>{
         console.log(res)
-        this.shm=res.userinfo.shm
+        this.shm=res.userinfo.shm||res.userinfo.grlb
         this.grqch=res.userinfo.grqch
         this.dwid=res.dwid
         this.userid=res.userid

@@ -235,25 +235,36 @@ export default {
         })
         .then(res => {
           this.$message.success("注册成功!");
-          if (baseconf.sysid == "yth") {
-            this.$router.push({
-              name:'index',
-              params:{
-                account: this.lxdh,
-                password: this.dlmm,
-                firstlogin: 1
+          loginApi({ account: this.lxdh, password: this.dlmm })
+            .then(res => {
+              localStorage["isLogin"] = true;
+              localStorage["isToken"] = res;
+              let isLogin = Boolean(localStorage["isLogin"]);
+              this.$store.commit("isLogin", isLogin);
+              this.$store.commit("isToken", res);
+              if (baseconf.sysid == "yth") {
+                this.$router.push({
+                  name:'index',
+                  params:{
+                    account: this.lxdh,
+                    password: this.dlmm,
+                    firstlogin: 1
+                  }
+                })
+              } else {
+                this.$router.push({
+                  name:'ctt',
+                  params:{
+                    account: this.lxdh,
+                    password: this.dlmm,
+                    firstlogin: 1
+                  }
+                })
               }
             })
-          } else {
-            this.$router.push({
-              name:'ctt',
-              params:{
-                account: this.lxdh,
-                password: this.dlmm,
-                firstlogin: 1
-              }
-            })
-          }
+            .catch(err => {
+              this.$message.error(err);
+            });
         })
         .catch(err => {
           this.$message.error(err);
