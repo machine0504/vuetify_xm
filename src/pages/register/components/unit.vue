@@ -104,6 +104,7 @@
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
+import { loginApi } from "../../../apis/login-login";
 import { baseconf } from "../../../common/baseurl";
 export default {
   data() {

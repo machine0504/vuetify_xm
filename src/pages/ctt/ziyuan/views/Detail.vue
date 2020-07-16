@@ -34,8 +34,9 @@
             </div>
             <div class="seller-content">
                 <div class="seller-div mb-3">
-                    <v-form ref="form"
-                            v-model="valid">
+                    <v-form v-if="params.bussInfoItems && params.bussInfoItems instanceof Array"
+                            v-model="valid"
+                            ref="form">
                         <v-expansion-panels :disabled="!params.bussInfoItems || params.bussInfoItems.length < 1"
                                             :value="0">
                             <v-expansion-panel v-for="(bussInfo,index) in params.bussInfoItems"
@@ -68,7 +69,7 @@
                                             <bit-select
                                                     v-if="label.type === 'select'"
                                                     v-model="bussInfo[label.value]"
-                                                    :items="getTableSelectItems(label.items)"
+                                                    :items="params[label.items] ? params[label.items] : [] "
                                                     :disabled="label.disabled || !cfg.editable"
                                                     :hint="label.hint"
                                                     :label="label.text"
@@ -91,14 +92,14 @@
                             </v-expansion-panel>
                         </v-expansion-panels>
                         <v-card class="pt-2"
-                                v-if="btns.length > 0">
+                                v-if="btnList.length > 0">
                             <v-card-text class="py-2 px-0 pb-0"
                                          elevation="5">
                                 <v-container>
                                     <v-row class="pa-0 ma-0">
                                         <v-col class="py-0 d-flex justify-space-around"
                                                cols="12">
-                                            <v-btn v-for="(btn,index) in btns"
+                                            <v-btn v-for="(btn,index) in btnList"
                                                    :key="index"
                                                    width="40%"
                                                    color="blue darken-1"
@@ -121,6 +122,7 @@
         name: 'zy-detail',
         props: {
             zyName: String,
+            zy:String,
             hddy: Object,
             cfg: Object,
             component: String,
@@ -135,18 +137,18 @@
         },
         data() {
             return {
-                valid:true,
+                valid: true,
             }
         },
         computed: {
-            btns() {
-                if (this.cfg.pageBtns) {
-                    if (this.cfg.pageBtns instanceof Function) {
-                        return this.cfg.pageBtns(this)
-                    } else if (this.cfg.pageBtns instanceof Array) {
-                        return this.cfg.pageBtns
-                    } else if (this.cfg.pageBtns instanceof Object) {
-                        return [this.cfg.pageBtns]
+            btnList() {
+                if (this.cfg.pageBtn) {
+                    if (this.cfg.pageBtn instanceof Function) {
+                        return this.cfg.pageBtn(this)
+                    } else if (this.cfg.pageBtn instanceof Array) {
+                        return this.cfg.pageBtn
+                    } else if (this.cfg.pageBtn instanceof Object) {
+                        return [this.cfg.pageBtn]
                     }
                 }
                 return []
@@ -155,16 +157,24 @@
         methods: {
             getVueThis() {
                 return this
-            },
-            getTableSelectItems(items){
-                if(items){
-                    if(items instanceof Function){
-                        return items(this)
-                    }else if(items instanceof Object){
-                        return [items]
+            }
+        },
+        created() {
+            //初始化时将配置中的pageData数据获取后添加到 params中
+            for (let queryName in this.cfg.pageData) {
+                let query = this.cfg.pageData[queryName]
+                if (query instanceof Function) {
+                    let data = query(this)
+                    if (data instanceof Promise) {
+                        data.then(dataThen => {
+                            this.$set(this.params, queryName, dataThen)
+                        })
+                    } else {
+                        this.$set(this.params, queryName, data)
                     }
+                } else {
+                    this.$set(this.params, queryName, this.cfg.pageData[queryName])
                 }
-                return []
             }
         }
     };

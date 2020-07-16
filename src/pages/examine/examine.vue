@@ -160,22 +160,15 @@
 			</template>
 			
 			<!-- 合同 -->
-			<template v-if="showData">
+			<template v-if="showData && htyl">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="合同">
-							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goContractFn">
-									<span style="line-height: 20px;">预览买卖合同</span>
-								</v-btn>
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1 && modulesData.hd.hdmc!='申请'" depressed text color="primary" @click="goContractFn1">
-									<span style="line-height: 20px;">预览抵押合同</span>
-								</v-btn>
-							</template>
-						</bit-title>
+						<bit-title title="合同预览"></bit-title>
 					</div>
 				</div>
-				<div class="modules-content"></div>
+				<div class="modules-content">
+					<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+				</div>
 			</template>
 			
 			<!-- 将登房 -->
@@ -422,6 +415,7 @@ export default {
 				showData:null,
 				gyqkOpts:[],
 				zjlbData:[],
+				htyl:null,
 				jd_ql:{
 					dyq:{
 						qlqsrq:'',
@@ -439,6 +433,7 @@ export default {
 		if(grInfo.dwinfo.dwlb=='银行'||grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='资规局'){
 			
 		}else{
+			await this.$message.warning('暂无权限!');
 			this.$bit.router.replace('/index');
 		}
 		//必须得登录
@@ -447,7 +442,8 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				if(grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
+				let examine = this.$bit.session.getItem('examine');
+				if(examine != 'Refresh'||grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
 					this.grInfo = grInfo;
 					this.init();
 				}
@@ -458,8 +454,13 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to,from,next){
-		if(this.$refs.form){
-			this.$refs.form.resetValidation();
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+			this.$bit.session.setItem('examine','Refresh');
+		}else{
+			this.$bit.session.removeItem('examine');
+			if(this.$refs.form){
+				this.$refs.form.resetValidation();
+			}
 		}
 		next();
 	},
@@ -480,6 +481,7 @@ export default {
 			this.isErr = false;
 			await this.getYwdyFn();
 			await this.getDetailDataFn();
+			this.queryhtpageFn();
 		},
 		//根据ywbh获取详情
 		async getDetailDataFn(){
@@ -529,20 +531,17 @@ export default {
 				}
 			})
 		},
-		//查看合同
-		goContractFn(){
-			let mbid = null;
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-					mbid = 1016
-				}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-					mbid = 1001
-				}else{
-					mbid = 1005
-				}
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
+		//根据ywbh获取合同
+		async queryhtpageFn(){
+			await this.$api.queryhtpage({ ywbh: `${this.$route.query.ywxh}` }).then(async res=>{
+				this.htyl = res.htyl.length>0?res.htyl:null
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
-		goContractFn1(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}&cjjg=${this.jd_ql.dyq.cjjg}&qlqsrq=${this.jd_ql.dyq.qlqsrq}&qljsrq=${this.jd_ql.dyq.qljsrq}`)});
+		//预览合同
+		goContractFn(ht){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
 		},
 		//快捷输入意见
 		setYJFn(yj,type){
