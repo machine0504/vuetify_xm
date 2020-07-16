@@ -3,7 +3,7 @@
     <v-data-table
             class="elevation-2"
             v-model="selectedItems"
-            :headers="headers"
+            :headers="showHeaders"
             :items="tableItems"
             :server-items-length="itemsTotal"
             :item-key="itemsKey"
@@ -80,10 +80,30 @@
         },
         computed: {
             itemsKey() {
-                if (this.headers.length > 0 && this.headers[0] && this.headers[0].value) {
-                    return this.headers[0].value
+                let key = undefined
+                if(this.headers && this.headers instanceof Array){
+                    for(let header of this.headers){
+                        if(header && header.key){
+                            console.log('keyValue',header.value)
+                            key = header.value
+                        }
+                    }
+                    if(!key && this.headers[0] && this.headers[0].value){
+                        key =  this.headers[0].value
+                    }
                 }
-                return undefined
+                return key
+            },
+            showHeaders(){
+                let res = []
+                if(this.headers && this.headers instanceof Array){
+                    for(let header of this.headers){
+                        if(header && !header.hide){
+                            res.push(header)
+                        }
+                    }
+                }
+                return res
             },
             itemNames() {
                 let res = []

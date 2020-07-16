@@ -7,7 +7,7 @@
                     :is="zy + component"
                     :component="component"
                     :cfg="cfg[component]"
-                    :zy-name="cfg.name"
+                    :zy-name="zyName"
                     :zy="zy"
                     :hddy="hddy"
                     :params="params"
@@ -61,7 +61,6 @@
                     this.ywdl = this.$route.query.ywdl
                     this.ywxh = this.$route.query.ywxh
                 } else {
-                    console.log(window[this.store])
                     if (window[this.store]) {
                         this.ywdl = window[this.store].ywdl
                         this.ywxh = window[this.store].ywxh
@@ -72,18 +71,19 @@
                 this.zy = this.$route.params.name
                 this.cfg = cfg[this.zy]
                 this.hddy = this.cfg.hddy
+                this.zyName = this.cfg.name
                 if (this.$route.params.page) {
                     //首字母大写
                     this.component = this.$route.params.page.charAt(0).toUpperCase() + this.$route.params.page.slice(1)
                 } else {
                     this.component = 'List'
-                    this.updateBarTitle()
                 }
+                this.updateBarTitle()
             },
             updateBarTitle() {
                 let title = this.cfg[this.component].title
                 if (!title) {
-                    title = this.cfg.name
+                    title = this.zyName
                 } else {
                     if (title instanceof Function) {
                         title = title(this)
@@ -93,7 +93,6 @@
             },
             goTo(page, isRouter, param) {
                 console.log('跳转', page, isRouter, param)
-                this.params = param
                 //判断是否路由跳转
                 if (isRouter) {
                     window[this.store] = {
@@ -101,8 +100,10 @@
                         ywxh: this.ywxh,
                         params: param,
                     }
+                    console.log(window[this.store])
                     this.$router.push(`/ctt/zy/${this.zy}/${page}`)
                 } else {
+                    this.params = param
                     this.component = page
                 }
             }

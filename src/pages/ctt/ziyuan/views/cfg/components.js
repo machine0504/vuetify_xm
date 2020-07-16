@@ -12,11 +12,16 @@ export default {
     Detail: Detail,
     YwDetail: Detail,
     YwDetailEdit: Detail,
-    Change: Detail,
     Cancel: Detail,
     Create: Detail,
-
     Merge: Merge,
+
+    YwMerge: Merge,
+    YwMergeEdit: Merge,
     Split: Split,
+    YwSplit: Split,
+    YwSplitEdit: Split,
+
+    Change: Detail,
 }
 

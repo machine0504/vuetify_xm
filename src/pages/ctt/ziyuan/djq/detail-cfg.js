@@ -1,8 +1,6 @@
 import validateRules from '@/common/validate-rules'
-import {queryXzqhList} from '@/apis/ctt-djq'
 import {zy_add, zyChange, zyCancel, zy_queryywdetail} from '@/apis/ctt-yw/zy'
-import hddy from './hddy-cfg'
-import {queryXZQHItem} from '@/pages/ctt/ziyuan/djq/list-cfg'
+import {queryXZQHItem} from './util'
 
 let formItems = [
     {
@@ -62,11 +60,11 @@ let formItems = [
         text: '登记单元代码',
         value: 'djqdjdydm',
         type: 'input',
-        rules: validateRules.nullableAndMinLength(7),
+        rules: validateRules.minLength(7),
         maxlength: 9,
         counter: 9,
-        nullable: true
-
+        nullable: true,
+        hint: '必填',
     },
     {
         text: '代码',
@@ -113,6 +111,7 @@ let formItems = [
 
 let Create = {
     title($vue) {
+        console.log($vue.zyName)
         return $vue.zyName + '新建'
     },
     formItems,
@@ -123,17 +122,18 @@ let Create = {
             $vue.$refs.form.validate()
             if ($vue.valid) {
                 let postData = {
-                    ywxh: hddy.xjtx,
+                    ywxh: $vue.hddy.xjtx,
                     ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
                 }
                 postData[$vue.zy] = $vue.params.bussInfoItems,
                     console.log(postData)
                 zy_add($vue.zy, postData).then(resp => {
                     console.log('保存返回值:', resp)
-                    if (resp) {
-                        $vue.params.ywbh = resp.ywbh
-                        $vue.bussinfoItems = resp.djq
-                    }
+                    // if (resp) {
+                    //     $vue.params.ywbh = resp.ywbh
+                    //     $vue.bussinfoItems = resp.djq
+                    // }
+                    $vue.$router.go(-1)
                     $vue.$message.success("操作成功")
                 }).catch((err) => {
                     $vue.$message.error(err)
@@ -188,45 +188,45 @@ let YwDetailEdit = {
 }
 
 
-let Change = {
-    title($vue) {
-        return $vue.zyName + '变更'
-    },
-    formItems,
-    editable: true,
-    pageBtn() {
-        //判断显示的按钮 注销/保存
-        return [{
-            text: '保存',
-            click($vue) {
-                $vue.$refs.form.validate()
-                if ($vue.valid) {
-                    let postData = {
-                        ywxh: hddy.xjtx,
-                        ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
-                    }
-                    postData[$vue.zy] = $vue.params.bussInfoItems
-                    zyChange($vue.zy, postData).then(resp => {
-                        console.log('保存返回值:', resp)
-                        if (resp) {
-                            $vue.params.ywbh = resp.ywbh
-                            $vue.bussinfoItems = resp.djq
-                        }
-                        $vue.$message.success("操作成功")
-                        $vue.$router.go(-1)
-                    }).catch((err) => {
-                        $vue.$message.error(err)
-                    })
-                } else {
-                    $vue.$message.error('输入校验不合格!')
-                }
-            }
-        }]
-    },
-    pageData: {
-        xzqhItems: Create.pageData.xzqhItems
-    }
-}
+// let Change = {
+//     title($vue) {
+//         return $vue.zyName + '变更'
+//     },
+//     formItems,
+//     editable: true,
+//     pageBtn() {
+//         //判断显示的按钮 注销/保存
+//         return [{
+//             text: '保存',
+//             click($vue) {
+//                 $vue.$refs.form.validate()
+//                 if ($vue.valid) {
+//                     let postData = {
+//                         ywxh: $vue.hddy.xjtx,
+//                         ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
+//                     }
+//                     postData[$vue.zy] = $vue.params.bussInfoItems
+//                     zyChange($vue.zy, postData).then(resp => {
+//                         console.log('保存返回值:', resp)
+//                         if (resp) {
+//                             $vue.params.ywbh = resp.ywbh
+//                             $vue.bussinfoItems = resp.djq
+//                         }
+//                         $vue.$message.success("操作成功")
+//                         $vue.$router.go(-1)
+//                     }).catch((err) => {
+//                         $vue.$message.error(err)
+//                     })
+//                 } else {
+//                     $vue.$message.error('输入校验不合格!')
+//                 }
+//             }
+//         }]
+//     },
+//     pageData: {
+//         xzqhItems: Create.pageData.xzqhItems
+//     }
+// }
 
 let Cancel = {
     title($vue) {
@@ -234,32 +234,29 @@ let Cancel = {
     },
     formItems,
     editable: false,
-    pageBtn() {
-        //判断显示的按钮 注销/保存
-        return [{
-            text: '注销',
-            click($vue) {
-                $vue.$refs.form.validate()
-                if ($vue.valid) {
-                    let postData = {
-                        ywxh: $vue.hddy.zxtx,
-                        ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
-                        djq: $vue.params.bussInfoItems
-                    }
-                    console.log(postData)
-                    zyCancel($vue.zy, postData).then(resp => {
-                        console.log('保存返回值:', resp)
-                        $vue.$router.go(-1)
-                        $vue.$message.success("操作成功")
-                    }).catch((err) => {
-                        $vue.$message.error(err)
-                    })
-                } else {
-                    $vue.$message.error('输入校验不合格!')
+    pageBtn: [{
+        text: '注销',
+        click($vue) {
+            $vue.$refs.form.validate()
+            if ($vue.valid) {
+                let postData = {
+                    ywxh: $vue.hddy.zxtx,
+                    ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
+                    djq: $vue.params.bussInfoItems
                 }
+                console.log(postData)
+                zyCancel($vue.zy, postData).then(resp => {
+                    console.log('保存返回值:', resp)
+                    $vue.$router.go(-1)
+                    $vue.$message.success("操作成功")
+                }).catch((err) => {
+                    $vue.$message.error(err)
+                })
+            } else {
+                $vue.$message.error('输入校验不合格!')
             }
-        }]
-    },
+        }
+    }],
     pageData: {
         xzqhItems: Create.pageData.xzqhItems
     }
@@ -274,7 +271,7 @@ export default {
     Detail,
     YwDetail,
     YwDetailEdit,
-    Change,
+    // Change,
     Cancel,
 }
 

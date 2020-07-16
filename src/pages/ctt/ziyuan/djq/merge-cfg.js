@@ -1,7 +1,7 @@
 import {FormItems} from './detail-cfg'
 
 let Merge = {
-    FormItems,
+    formItems:FormItems,
     pageBtns() {
         //判断显示的按钮 注销/保存
         return [{

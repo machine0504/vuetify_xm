@@ -1,34 +1,16 @@
-import {queryXzqhList} from '@/apis/ctt-djq'
-
-
-let xzqhItems = ($vue) => {
-    return new Promise((resolve, reject) => {
-        queryXzqhList().then(resp => {
-            console.log('查询行政区区划', resp)
-            let result = []
-            for (let item of resp.rows) {
-                let text = item.qxmc
-                if (item.sh2mc) {
-                    text = item.sh2mc + '-' + text
-                }
-                if (item.sh1mc) {
-                    text = item.sh1mc + '-' + text
-                }
-                result.push({
-                    value: item.xzqhxh,
-                    text: text
-                })
-            }
-            resolve(result)
-        }).catch(err => {
-            reject(err)
-        })
-    })
-}
+import {queryXZQHItem} from '@/pages/ctt/ziyuan/djq/util'
 
 let List = {
     searchLabel: '输入层地籍区序号,精确查询',
     tableHeaders: [
+        {
+            text: '地籍区序号',
+            value: 'djqxh',
+            align: 'center',
+            hide:true,
+            key:true,
+            width: 150,
+        },
         {
             text: '地籍区名称',
             value: 'djqmc',
@@ -83,7 +65,7 @@ let List = {
                     text: '详细',
                     show: true,
                     click($vue, item) {
-                        $vue.$parent.goTo('Detail', true, {bussInfoItems: [item], xzqhItems: $vue.params.xzqhItems,ywbh: item.ywbh})
+                        $vue.$parent.goTo('detail', true, {bussInfoItems: [item], xzqhItems: $vue.params.xzqhItems,ywbh: item.ywbh})
                     },
                 },
                 {
@@ -92,7 +74,7 @@ let List = {
                         return $vue.ywxh == $vue.hddy.bgtx
                     },
                     click($vue, item) {
-                        $vue.$parent.goTo('Change', true, {bussInfoItems: [item]})
+                        $vue.$parent.goTo('change', true, {bussInfoItems: [item]})
                     },
                 },
                 {
@@ -101,7 +83,11 @@ let List = {
                         return $vue.ywxh == $vue.hddy.cftx
                     },
                     click($vue, item) {
-                        $vue.$parent.goTo('Split', true, {bussInfoItems: [item]})
+                        let bussInfo = {
+                            old: [item],
+                            new: [{...item},{...item}]
+                        }
+                        $vue.$parent.goTo('split', true, {bussInfo,xzqhItems: $vue.params.xzqhItems})
                     },
                 },
                 {
@@ -110,14 +96,14 @@ let List = {
                         return $vue.ywxh == $vue.hddy.zxtx
                     },
                     click($vue, item) {
-                        $vue.$parent.goTo('Cancel', true, {bussInfoItems: [item]})
+                        $vue.$parent.goTo('cancel', true, {bussInfoItems: [item]})
                     },
                 },
             ]
         },
     ],
     pageData: {
-        xzqhItems,
+        xzqhItems:queryXZQHItem,
     },
 }
 
@@ -150,7 +136,13 @@ let FillIn = {
                     text: '详细',
                     show: true,
                     click($vue, item) {
-                        $vue.$parent.goTo('YwDetailEdit', true, {ywbh: item.ywbh})
+                        if($vue.ywxh == $vue.hddy.cftx){
+                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh})
+                        }else if($vue.ywxh == $vue.hddy.hbtx){
+                            $vue.$parent.goTo('ywMergeEdit', true,{ywbh: item.ywbh})
+                        }else{
+                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh})
+                        }
                     },
                 }
             ]
@@ -199,7 +191,13 @@ let Approve = {
                     text: '详细',
                     show: true,
                     click($vue, item) {
-                        $vue.$parent.goTo('YwDetail', true, {ywbh: item.ywbh})
+                        if($vue.ywxh == $vue.hddy.cftx){
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                        }else if($vue.ywxh == $vue.hddy.hbtx){
+                            $vue.$parent.goTo('ywMerge', true,{ywbh: item.ywbh})
+                        }else {
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                        }
                     },
                 }
             ]
@@ -226,7 +224,13 @@ let Feedback = {
                     text: '详细',
                     show:true,
                     click($vue, item) {
-                        $vue.$parent.goTo('YwDetail', true, {ywbh: item.ywbh})
+                        if($vue.ywxh == $vue.hddy.cftx){
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                        }else if($vue.ywxh == $vue.hddy.hbtx){
+                            $vue.$parent.goTo('ywMerge', true,{ywbh: item.ywbh})
+                        }else {
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                        }
                     },
                 }
             ]
@@ -234,7 +238,7 @@ let Feedback = {
     ],
 }
 
-export const queryXZQHItem = xzqhItems
+
 
 export default {
     /*注册页面配置*/

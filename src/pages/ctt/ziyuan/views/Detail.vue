@@ -164,18 +164,16 @@
             for (let queryName in this.cfg.pageData) {
                 let query = this.cfg.pageData[queryName]
                 if (query instanceof Function) {
-                    query(this).then(data => {
-                        if (data instanceof Promise) {
-                            data.then(dataThen => {
-                                this.$set(this.params,queryName,dataThen)
-                            })
-                        } else {
-                            this.$set(this.params,queryName,data)
-                        }
-
-                    })
+                    let data = query(this)
+                    if (data instanceof Promise) {
+                        data.then(dataThen => {
+                            this.$set(this.params, queryName, dataThen)
+                        })
+                    } else {
+                        this.$set(this.params, queryName, data)
+                    }
                 } else {
-                    this.$set(this.params,queryName,this.cfg.pageData[queryName])
+                    this.$set(this.params, queryName, this.cfg.pageData[queryName])
                 }
             }
         }

@@ -90,7 +90,7 @@ let List = {
         $vue.$parent.goTo('Split', true, {bussInfoItems: $vue.selectedItems})
     },
     tableShowSelect($vue) {
-        return $vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.cftx
+        return $vue.ywxh == $vue.hddy.hbtx
     },
     tableQueryByPage(pageNo, perPageNum, $vue) {
         let params = {}
@@ -103,7 +103,7 @@ let List = {
         return $vue.ywxh == $vue.hddy.xjtx
     },
     xjBtnClick($vue){
-        $vue.$parent.goTo('Create',true)
+        $vue.$parent.goTo('create',true)
     },
     navButtons,
 }
