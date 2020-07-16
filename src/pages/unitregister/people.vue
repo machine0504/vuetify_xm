@@ -11,7 +11,7 @@
             :rules="typerules"
             prepend-icon="mdi-podium"
             @change="selectType"
-            item-text="dickey" item-value="dickey" :items="items"
+            item-text="dickey" item-value="dickey" :items="items" hide-selected
           ></v-select>
         </v-col>
       </v-row>
@@ -61,7 +61,7 @@ import resouce from './components/resouce'
 export default {
   data() {
     const defaultForm = Object.freeze({
-      dwlb: "",
+      dwlb: "消费者",
       zjlb: ""
     });
     return {
@@ -71,6 +71,7 @@ export default {
       checkbox: false,
       terms: false,
       items:JSON.parse(window.localStorage.getItem('tempSelectList')).dwlx,
+      dwlb:'',
       valid: true,
       // items: ["开发企业", "银行","住建/房管","资规局"],
       typerules: [v => !!v || "单位名称不能为空"],
@@ -104,15 +105,16 @@ export default {
     // resouce
   },
   created(){
-    console.log(JSON.parse(window.localStorage.getItem('tempSelectList')))
+    console.log(JSON.parse(window.localStorage.getItem('tempSelectList')).dwlx)
   },
   methods: {
     goPage() {
       if (this.$refs.form.validate()) {
+        //开发企业
         if (this.company) {
           this.$http
             .post("/organization/register", {
-              dwlb: this.items[0].dicvalue,
+              dwlb: this.dwlb,
               dwqch: this.$refs.company.name,
               zjlb: this.$refs.company.zjlb,
               zjhm: this.$refs.company.card,
@@ -136,10 +138,11 @@ export default {
               console.log(err);
             });
         } 
+        //银行
         else if (this.money) {
           this.$http
             .post("/organization/register", {
-              dwlb: this.items[1],
+              dwlb: this.dwlb,
               dwqch: this.$refs.money.name,
               zjlb: this.$refs.money.zjlb,
               zjhm: this.$refs.money.card
@@ -150,10 +153,11 @@ export default {
             .catch(err => {
               console.log(err);
             });
+            //住建/房管
         } else if (this.government) {
           this.$http
             .post("/organization/register", {
-              dwlb: this.items[2],
+              dwlb: this.dwlb,
               dwqch: this.$refs.government.name,
               zjlb: this.$refs.government.zjlb,
               zjhm: this.$refs.government.card
@@ -164,10 +168,11 @@ export default {
             .catch(err => {
               console.log(err);
             });
+            //规划局
         }else if(this.resouce){
                     this.$http
             .post("/organization/register", {
-              dwlb: this.items[3],
+              dwlb: this.dwlb,
               dwqch: this.$refs.resouce.name,
               zjlb: this.$refs.resouce.zjlb,
               zjhm: this.$refs.resouce.card
@@ -216,6 +221,7 @@ export default {
     },
     selectType(e) {
       console.log(e)
+      this.dwlb=e
       switch (e) {
         case "开发企业":
           this.company = true;
