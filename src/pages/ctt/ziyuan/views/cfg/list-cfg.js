@@ -87,7 +87,22 @@ let List = {
         return $vue.ywxh == $vue.hddy.hbtx
     },
     hbBtnClick($vue) {
-        $vue.$parent.goTo('Split', true, {bussInfoItems: $vue.selectedItems})
+        if(!$vue.selectedItems.length || $vue.selectedItems.length < 2 ){
+            $vue.$message.error(`待合并${$vue.zyName}不能少于2个,请确认!`)
+            return false
+        }else if($vue.selectedItems.length >= 5){
+            $vue.$message.error(`目前待合并${$vue.zyName}最多为5个,请确认!`);
+            return false
+        }else {
+            console.log('打印下合并数据',$vue.selectedItems)
+            // $vue.$store.commit('CTTYw/zy/clearOrigins')
+            // $vue.$store.commit('CTTYw/zy/setOrigins',$vue.selectedItems)
+            let bussInfo = {
+                old:$vue.selectedItems,
+                new: [{...$vue.selectedItems[0]}]
+            }
+            $vue.$parent.goTo('merge', true, {bussInfo,xzqhItems: $vue.params.xzqhItems})
+        }
     },
     tableShowSelect($vue) {
         return $vue.ywxh == $vue.hddy.hbtx

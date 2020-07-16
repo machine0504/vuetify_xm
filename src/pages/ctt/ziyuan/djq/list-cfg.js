@@ -48,12 +48,6 @@ let List = {
             align: 'center',
             width: 100,
         },
-        // {
-        //     text: '子区信息',
-        //     value: 'djzqcount',
-        //     align: 'center',
-        //     width: 80,
-        // },
         {
             text: '操作',
             value: 'actions',
@@ -191,9 +185,9 @@ let Approve = {
                     text: '详细',
                     show: true,
                     click($vue, item) {
-                        if($vue.ywxh == $vue.hddy.cftx){
+                        if($vue.ywxh == $vue.hddy.cfsh){
                             $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
-                        }else if($vue.ywxh == $vue.hddy.hbtx){
+                        }else if($vue.ywxh == $vue.hddy.hbsh){
                             $vue.$parent.goTo('ywMerge', true,{ywbh: item.ywbh})
                         }else {
                             $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
@@ -224,9 +218,9 @@ let Feedback = {
                     text: '详细',
                     show:true,
                     click($vue, item) {
-                        if($vue.ywxh == $vue.hddy.cftx){
+                        if($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh){
                             $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
-                        }else if($vue.ywxh == $vue.hddy.hbtx){
+                        }else if($vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.hbsh){
                             $vue.$parent.goTo('ywMerge', true,{ywbh: item.ywbh})
                         }else {
                             $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})

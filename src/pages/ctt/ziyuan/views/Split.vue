@@ -51,7 +51,7 @@
                                     <bit-input
                                             v-if="label.type === 'input'"
                                             v-model="bussInfo[label.value]"
-                                            :disabled="label.disabled || !cfg.editable"
+                                            disabled
                                             :hint="label.hint"
                                             :label="label.text"
                                             clearable
@@ -64,7 +64,7 @@
                                             v-if="label.type === 'select'"
                                             v-model="bussInfo[label.value]"
                                             :items="params[label.items] ? params[label.items] : [] "
-                                            :disabled="label.disabled || !cfg.editable"
+                                            disabled
                                             :hint="label.hint"
                                             :label="label.text"
                                             clearable
@@ -73,7 +73,7 @@
                                     <bit-file-input
                                             v-if="label.type === 'file'"
                                             v-model="bussInfo[label.value]"
-                                            :disabled="label.disabled || !cfg.editable"
+                                            disabled
                                             :hint="label.hint"
                                             :label="label.text"
                                             clearable
@@ -150,7 +150,7 @@
                                     </v-expansion-panel-content>
                                 </v-expansion-panel>
                             </v-expansion-panels>
-                            <v-btn v-for="(btn,index) in cfg.pageBtn"
+                            <v-btn v-for="(btn,index) in btnList"
                                    :key="index"
                                    :class="'nav_btn_fab_b_'+ (cfg.pageBtn.length - index)"
                                    color="blue darken-3"
@@ -206,6 +206,18 @@
             }
         },
         computed:{
+            btnList() {
+                if (this.cfg.pageBtn) {
+                    if (this.cfg.pageBtn instanceof Function) {
+                        return this.cfg.pageBtn(this)
+                    } else if (this.cfg.pageBtn instanceof Array) {
+                        return this.cfg.pageBtn
+                    } else if (this.cfg.pageBtn instanceof Object) {
+                        return [this.cfg.pageBtn]
+                    }
+                }
+                return []
+            },
             oldItems(){
                 if(this.params.bussInfo && this.params.bussInfo.old && this.params.bussInfo.old instanceof Array){
                     return this.params.bussInfo.old

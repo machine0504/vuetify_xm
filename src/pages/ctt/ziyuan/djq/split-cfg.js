@@ -1,5 +1,6 @@
 import {FormItems} from './detail-cfg'
 import {zy_queryywdetail, zySplit} from '@/apis/ctt-yw/zy'
+import {queryXZQHItem} from '@/pages/ctt/ziyuan/djq/util'
 
 let Split = {
     title($vue) {
@@ -58,14 +59,12 @@ let Split = {
     navBtn: [
         {
             text: '拆分前',
-            value: 'hbq',
             icon: 'mdi-text-box',
             show: true,
         },
         {
             text: '拆分后',
             icon: 'mdi-text-box-multiple',
-            value: 'hbh',
             show: true,
         }
     ],
@@ -85,6 +84,7 @@ let YwSplit = {
     ],
     navBtn: Split.navBtn,
     pageData: {
+        xzqhItems: queryXZQHItem,
         bussInfo($vue) {
             return new Promise((resolve, reject) => {
                 let postData = {
@@ -109,7 +109,7 @@ let YwSplit = {
     }
 }
 
-let YwSplitEdit = { ...YwSplit,editable: true}
+let YwSplitEdit = { ...YwSplit,editable: true,pageBtn:Split.pageBtn}
 
 export default {
     /*注册页面配置*/
