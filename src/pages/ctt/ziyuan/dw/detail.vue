@@ -24,9 +24,7 @@
 			<div class="bit-title"><bit-title title="单位信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
-					<!-- <v-card class="pt-2"> -->
 						<v-form ref="form" v-model="valid">
-							<!-- <v-card-text class="py-2 px-0 pb-0" elevation="5"> -->
 								<v-expansion-panels :disabled="ifExpan" v-model="panel">
 								<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 								<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -74,7 +72,8 @@
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
 									</v-col>
-					
+									
+									<v-card-text class="py-4 px-0 pb-0" elevation="6">
 									<!-- 联系信息 -->
 									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
 										<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -114,6 +113,7 @@
 											<bit-input v-model="lxObj.yzbm" :disabled="is_success" maxlength="6" :counter="6" label="邮政编码" :clearable="!is_success" :rules="validateRules.intRules" outlined dense></bit-input>
 										</v-col>
 									</v-row>
+									</v-card-text>
 								</v-row>
 								</v-expansion-panel-content>
 								</v-expansion-panel>
@@ -125,14 +125,12 @@
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
 										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
 										<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
-										<!-- <v-btn width="40%" color="blue darken-1" v-show="is_btn_bg" dark @click="save()">变更</v-btn> -->
 									</v-col>
 								</v-row>
 								</v-container>
 							    </v-card-text>
 								</v-card>
 						</v-form>
-					<!-- </v-card> -->
 				</div>
 			</div>
 		</template>
@@ -205,18 +203,7 @@
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
-			//初始化单位数据
-			/* this.$http.post("/businesszy/dw/query", {"query":{"issfyx":"1"}})
-			.then(res => {
-				console.log('初始化',res)
-				if(res && res.rows && res.rows.length>0){
-					let itemList = res.rows
-					for (let i in itemList){
-						itemList[i].zdxh+=''
-					}
-					this.zdxhItems = itemList
-				}
-			}) */
+
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw()
@@ -282,9 +269,7 @@
 						if(resp && resp.rows && resp.rows.length>0){
 							let lsList = resp.rows
 							this.bussinfoItems=[]
-							//console.log('lxlist',lxlist)
 							for (let i=0;i < lsList.length;i++){
-								//console.log('1:',lsList[i])
 								let obj = lsList[i]
 								if(obj.fjdwxh){
 									this.items = [{
