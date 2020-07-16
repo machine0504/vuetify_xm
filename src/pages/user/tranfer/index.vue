@@ -22,7 +22,7 @@
                   :disabled="index!==i"
                 ></v-text-field>
               </v-col>
-              <v-col cols="12" sm="4" lg="3">
+              <!-- <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
                   prepend-icon="mdi-account-circle"
@@ -42,7 +42,7 @@
                   clearable
                   :disabled="index!==i"
                 ></v-text-field>
-              </v-col>
+              </v-col>-->
             </v-row>
             <v-chip
               class="ma-2"
@@ -66,7 +66,7 @@
                   :disabled="index!==i"
                 ></v-text-field>
               </v-col>
-              <v-col cols="12" sm="4" lg="3">
+              <!-- <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
                   prepend-icon="mdi-home-analytics"
@@ -85,7 +85,7 @@
                   label="单元"
                   clearable
                 ></v-text-field>
-              </v-col>
+              </v-col>-->
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -96,7 +96,7 @@
                   clearable
                 ></v-text-field>
               </v-col>
-              <v-col cols="12" sm="4" lg="3">
+              <!-- <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
                   prepend-icon="mdi-home-analytics"
@@ -133,14 +133,14 @@
                   label="套内建筑面积"
                   clearable
                 ></v-text-field>
-              </v-col>
+              </v-col>-->
             </v-row>
-            <v-chip class="ma-2" color="primary" text-color="white">
+            <!-- <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-shield-key</v-icon>
               </v-avatar>已登权利
-            </v-chip>
-            <v-row dense>
+            </v-chip>-->
+            <!-- <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -169,7 +169,7 @@
                   clearable
                 ></v-text-field>
               </v-col>
-            </v-row>
+            </v-row>-->
             <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-clipboard-flow</v-icon>
@@ -189,6 +189,18 @@
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
+                  prepend-icon="mdi-rename-box"
+                  color="#9575cd"
+                  label="自来水公司名称"
+                  v-model="zlsmc"
+                  clearable
+                ></v-text-field>
+              </v-col>
+            </v-row>
+            <v-row dense>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field
+                  dense
                   prepend-icon="mdi-resistor"
                   color="#9575cd"
                   label="国家电网户号"
@@ -196,6 +208,8 @@
                   clearable
                 ></v-text-field>
               </v-col>
+            </v-row>
+            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -206,6 +220,18 @@
                   clearable
                 ></v-text-field>
               </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-rename-box"
+                  color="#9575cd"
+                  label="天然气公司名称"
+                  v-model="trq"
+                  clearable
+                ></v-text-field>
+              </v-col>
+            </v-row>
+            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -224,10 +250,12 @@
           </v-card-actions>
         </v-card>
       </v-col>
+      <back-top></back-top>
     </v-row>
   </v-container>
 </template>
 <script>
+import backTop from '../../../components/backtop/index'
 export default {
   data: () => {
     return {
@@ -239,11 +267,15 @@ export default {
       djdydm: "", //登记单元代码
       qlxz: "", //权利性质
       zls: "", //自来水
+      zlsmc: "",
       gjdw: "", //国家电网
       trq: "", //天然气
       yxds: "", //有线电视
       iserr: false
     };
+  },
+  components:{
+    backTop
   },
   created() {
     this.$http
@@ -270,10 +302,10 @@ export default {
             }
           ]);
         } else {
-          res.fwxx.forEach(item=>{
-            this.houseInfo.push(item)
+          res.fwxx.forEach(item => {
+            this.houseInfo.push(item);
             this.iserr = true;
-          })
+          });
         }
       });
   },
