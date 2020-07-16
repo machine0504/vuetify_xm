@@ -1,46 +1,26 @@
-import {FormItems} from './detail-cfg'
+import {queryXZQHItem, formItems} from '@/pages/ctt/ziyuan/djq/util'
 
 let Split = {
-    FormItems,
-    pageBtns(){
-        //判断显示的按钮 注销/保存
-        return [{
-            text: '保存',
-            click: ($vue) => {
-            }
-        }]
-    },
-    navBtns:[
-        {
-            text:'合并前',
-            icon:'mdi-text-box-multiple',
-            show(){
-
-            },
-            click($vue){
-
-            }
-        },
-        {
-            text:'合并后',
-            icon:'mdi-text-box',
-            show: true,
-            click($vue){
-
-            }
-        }
-    ]
+    formItems,
 }
 
-let component = () => import('../views/Split')
+let YwSplit = {
+    formItems,
+    pageData: {
+        xzqhItems: queryXZQHItem,
+    }
+}
+
+let YwSplitEdit = {
+    formItems,
+    pageData: {
+        xzqhItems: queryXZQHItem,
+    }
+}
 
 export default {
-    /*注册组件*/
-    component: {
-        Split: component,
-    },
-
     /*注册页面配置*/
     Split,
-
+    YwSplit,
+    YwSplitEdit,
 }
