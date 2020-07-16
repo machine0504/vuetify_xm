@@ -46,6 +46,14 @@ const submitData =  async (data) => http.post('/workflow/submit',data,{bitload:f
 //业务定义
 const getYwdy = async (data) => http.get('/ywdy/getYwdy',{params:data,bitload:false});
 
+//根据ywbh获取将登 已登 是否同意
+const getRightHolderConfirmData =  async (data) => http.post('/v2/business/getRightHolderConfirmData',data,{bitload:false});
+
+//根据ywbh获取是否维护/预览合同
+const queryhtpage = async (data) => http.post('/v1/business/queryhtpage',data,{bitload:false});
+
+
+
 export default {
 	getGrInfo,
 	getLpbZh1,
@@ -61,5 +69,7 @@ export default {
 	ywCancel,
 	getProcess,
 	submitData,
-	getYwdy
+	getYwdy,
+	getRightHolderConfirmData,
+	queryhtpage
 }

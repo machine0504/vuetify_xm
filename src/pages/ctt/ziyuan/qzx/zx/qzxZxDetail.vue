@@ -14,6 +14,9 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
 										<bit-input disabled label="业务编号" :value="ywbh"></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
+										<bit-input disabled label="业务名称" :value="yewuMap.llywmc"></bit-input>
+									</v-col>
 								</template>
 							</v-row>
 						</v-card-text>
@@ -21,12 +24,12 @@
 				</div>
 			</div>
 		</template>
-		<!-- 期幢 -->
+		<!-- 现幢 -->
 		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12">
 					<div class="bit-title">
-						<bit-title title="期幢"></bit-title>
+						<bit-title title="现幢"></bit-title>
 					</div>
 					<v-card v-if="zhxx" class="pa-3">
 						<v-row>
@@ -123,12 +126,12 @@
 				</v-col>
 			</v-row>
 		</v-container>
-		<!-- 现幢 -->
+		<!-- 期幢 -->
 		<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12">
 					<div class="bit-title">
-						<bit-title title="现幢"></bit-title>
+						<bit-title title="期幢"></bit-title>
 					</div>
 					<v-form ref="form" v-model="valid_zh">
 						<v-card v-if="zhxx_xf" class="pa-3">
@@ -246,18 +249,18 @@
 				</v-col>
 			</v-row>
 		</v-container>
-		<!-- 期幢-户列表 -->
+		<!-- 户列表 -->
 
 		<v-container v-show="activeBtn == 2" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12" sm="12">
 					<div class="bit-title">
-						<bit-title title="期户"></bit-title>
+						<bit-title title="现户"></bit-title>
 					</div>
 					<v-expansion-panels>
 						<v-expansion-panel v-for="(huItem,i) in oldHuList" :key="i" active-class="">
 							<v-expansion-panel-header>
-								{{'期户序号'+huItem.hxh}}
+								{{'户序号'+huItem.hxh}}
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 								<v-card class="pa-4">
@@ -372,12 +375,12 @@
 			</v-row>
 		</v-container>
 
-		<!-- 现幢-户列表 -->
+		<!-- 户列表 -->
 		<v-container v-show="activeBtn == 3" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12" sm="12">
 					<div class="bit-title">
-						<bit-title title="现户"></bit-title>
+						<bit-title title="期户"></bit-title>
 					</div>
 					<v-form ref="form2" v-model="valid_hu">
 						<v-expansion-panels>
@@ -508,19 +511,19 @@
 		</v-btn>
 		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
 			<v-btn>
-				<span>期幢</span>
-				<v-icon>mdi-text-box</v-icon>
-			</v-btn>
-			<v-btn>
 				<span>现幢</span>
 				<v-icon>mdi-text-box</v-icon>
 			</v-btn>
 			<v-btn>
-				<span>期户</span>
-				<v-icon>mdi-text-box-multiple</v-icon>
+				<span>期幢</span>
+				<v-icon>mdi-text-box</v-icon>
 			</v-btn>
 			<v-btn>
 				<span>现户</span>
+				<v-icon>mdi-text-box-multiple</v-icon>
+			</v-btn>
+			<v-btn>
+				<span>期户</span>
 				<v-icon>mdi-text-box-multiple</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
@@ -635,7 +638,7 @@
 						this.oldHuList = this.oldHuList.concat(oneOper.oldh);
 						//将老的hu信息挂靠到新户上
 						oneOper.h[0]._oldObj = oneOper.oldh[0]; //默认只能一对一期转现，所以取第一个
-						oneOper.h[0].biaoti = `期户序号${oneOper.oldh[0].hxh}【现户序号${oneOper.h[0].hxh}】`
+						oneOper.h[0].biaoti = `户序号${oneOper.h[0].hxh}`
 						console.log("新户是否挂靠老户信息", oneOper.h[0])
 						this.newHuList = this.newHuList.concat(oneOper.h);
 					}

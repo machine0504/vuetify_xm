@@ -29,19 +29,19 @@
 				<div class="seller-div mb-3">
 					<v-card class="pt-2" v-show="activeBtn == 0">
 						<!-- 拆分前 -->
-						<v-container class="pa-0 mb-12 pb-4">
+						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
 								<!-- 宗地信息 -->
-								<v-col class="py-0" cols="12" sm="6">
+								<v-col class="py-0" cols="12" sm="6" lg="4">
 									<bit-input label="宗地序号" v-model="bussinfo.zdxh" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6">
+								<v-col class="py-0" cols="12" sm="6" lg="4">
 									 <bit-select label="地籍子区名称" v-model="bussinfo.djzqxh" :items="djzqxhItems" disabled item-text="djzqmc" item-value="djzqxh"></bit-select>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6">
+								<v-col class="py-0" cols="12" sm="6" lg="4">
 									<bit-input label="宗地登记单元代码" v-model="bussinfo.zddjdydm" auto-grow disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6">
+								<v-col class="py-0" cols="12" sm="6" lg="4">
 									<bit-input label="宗地代码" v-model="bussinfo.zddm" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -115,7 +115,7 @@
 					</v-card>
 						<!-- 拆分后 -->
 						<v-form ref="form" v-model="valid">
-							<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+							<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 								<v-expansion-panels v-model="panel">
 									<v-expansion-panel v-for="(zdItem,i) in newItems" :key="i" active-class="">
 										<v-expansion-panel-header>序号{{i+1}}

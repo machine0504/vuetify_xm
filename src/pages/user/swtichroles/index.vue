@@ -31,7 +31,7 @@ export default {
   async created() {
     //默认进来选中角色
     await this.$http.get("/v1/user/getSession").then(res => {
-      console.log(res);
+        console.log(res)
       this.items = res.ssdwlb;
       let dqdwlb = res.dqdwlb[0].dwlb;
       this.items.map((v, i) => {
@@ -44,7 +44,6 @@ export default {
   },
   methods: {
     async loginFn(logData) {
-      console.log(logData);
       await this.$loading.show();
       let wstToken = this.$bit.storage.getItem("wstToken");
       await this.$http

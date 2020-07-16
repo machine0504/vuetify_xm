@@ -25,7 +25,7 @@
 			<div class="bit-title">
 				<bit-title title="宗地信息"></bit-title>
 			</div>
-			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+			<v-container fluid v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(zdItem,i) in oldItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -140,7 +140,7 @@
 			</v-container>
 			<!-- 变更后 -->
 			<v-form ref="form" v-model="valid">
-				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+				<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(zdItem,i) in newItems" :key="i" active-class="">
 							<v-expansion-panel-header>序号{{i+1}}
