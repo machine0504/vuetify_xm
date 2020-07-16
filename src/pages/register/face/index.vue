@@ -152,8 +152,8 @@ export default {
           this.$message.success("注册成功!");
           console.log("this.registerData")
           console.log(this.registerData)
-          await loginApi({ account: this.registerData.dlzh, password: this.registerData.dlmm })
-            .then(async res => {
+          loginApi({ account: this.registerData.dlzh, password: this.registerData.dlmm })
+            .then(res => {
               localStorage["isLogin"] = true;
               localStorage["isToken"] = res;
               let isLogin = Boolean(localStorage["isLogin"]);
