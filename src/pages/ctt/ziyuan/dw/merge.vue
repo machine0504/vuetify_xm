@@ -1,5 +1,5 @@
 <template>
-	<v-container>
+	<v-container fluid>
 		<!-- 业务基本信息 -->
 		<template v-if="ywbh_yw">
 			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
@@ -22,7 +22,7 @@
 		<template >
 			<div class="bit-title"><bit-title title="单位信息"></bit-title></div>
 		<!-- 合并前 -->
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-expansion-panels :disabled="ifExpan" v-model="panel">
 				<v-expansion-panel v-for="(dwItem,i) in oldItems" :key="i" active-class="">
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -116,7 +116,7 @@
 		</v-container>
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 				<v-card v-if="dw" class="pa-3">
 					<v-row>
 						<!-- 单位信息 -->
@@ -340,13 +340,17 @@
 					if(resp && resp.dws && resp.dws.length>0){
 						let dws = resp.dws[0]
 						if(dws.olddw){
-							if(!dws.olddw.lx || dws.olddw.lx.length<1){
-								dws.olddw[0].lx=[{}]
+							for (let item of dws.olddw) {
+								if (!item.lx[0]) {//不存在联系
+									item.lx[0] = {};
+								} else {
+									// console.log("存在联系");
+								}
 							}
 							this.oldItems=dws.olddw
 						}
 						if(dws.dw){
-							if(!dws.dw.lx || dws.dw.lx.length<1){
+							if(!dws.dw[0].lx || dws.dw[0].lx.length<1){
 								dws.dw[0].lx=[{}]
 							}
 							this.dw=dws.dw[0]
@@ -392,7 +396,7 @@
 					zyMerge('dw', pData).then(resp => {
 						console.log(resp)
 						this.ywbh_yw=resp.ywbh
-						this.bussinfo = resp.dws[0].dw[0]
+						this.dw = resp.dws[0].dw[0]
 						this.$message.success("合并成功");
 					}).catch((err) => {
 						this.$message.error(err);

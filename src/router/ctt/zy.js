@@ -523,6 +523,12 @@ export default [
 		meta:{ title: '个人变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/gr/change',
+		name: 'ctt-ziyuan-gr-xx',
+		component: () => import('@/pages/ctt/ziyuan/gr/change'),
+		meta:{ title: '个人变更详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/gr/detail',
 		name: 'ctt-ziyuan-gr-detail',
 		component: () => import('@/pages/ctt/ziyuan/gr/detail'),

@@ -267,14 +267,12 @@
 			<template v-if="showData && htyl">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="合同预览">
-							<template slot="btn">
-								<v-btn v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}></span></v-btn>
-							</template>
-						</bit-title>
+						<bit-title title="合同预览"></bit-title>
 					</div>
 				</div>
-				<div class="modules-content"></div>
+				<div class="modules-content">
+					<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+				</div>
 			</template>
 
 			<!-- 上传资料 -->
@@ -333,36 +331,42 @@ export default {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		//必须得登录
 		if (!this.$bit.storage.getItem('isToken')) {
-			this.$confirm('你还没有登陆,请先登录!', [{ text: '知道了' }]);
+			this.$confirm('你还没有登陆,请先登录!', [{ text: '知道了',onPress:()=>{this.$bit.router.replace('/index')}}]);
 			return false;
 		} else {
 			if (this.$route.query.ywbh && this.$route.query.ywxh) {
-				if (grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+				let validatecode = this.$bit.session.getItem('validatecode');
+				if (validatecode != 'Refresh'||grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
 					this.grInfo = grInfo;
-					this.ywbh = this.$route.query.ywbh;
-					this.ywxh = this.$route.query.ywxh;
-					this.hd = {};
-					this.modulesData = {};
-					this.zjlbData = {};
-					this.gyqkOpts = [];
-					this.isLoad = true;
-					this.isErr = false;
 					this.init();
 				}
 			} else {
-				this.$confirm('参数错误!', [{ text: '知道了' }]);
+				this.$confirm('参数错误!', [{ text: '知道了',onPress:()=>{this.$bit.router.replace('/index')}}]);
 			}
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		if(this.$refs.form){
-			this.$refs.form.resetValidation();
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+			this.$bit.session.setItem('validatecode','Refresh');
+		}else{
+			this.$bit.session.removeItem('validatecode');
+			if(this.$refs.form){
+				this.$refs.form.resetValidation();
+			}
 		}
 		next();
 	},
 	methods: {
 		//初始化
 		async init() {
+			this.ywbh = this.$route.query.ywbh;
+			this.ywxh = this.$route.query.ywxh;
+			this.hd = {};
+			this.modulesData = {};
+			this.zjlbData = {};
+			this.gyqkOpts = [];
+			this.isLoad = true;
+			this.isErr = false;
 			this.getYwdyFn();
 			this.queryhtpageFn();
 			await this.getDetailDataFn();
@@ -376,6 +380,7 @@ export default {
 					let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
 					this.showData = moduleConfig.returnShowData;
 					this.modulesData = moduleConfig.returnModuleData;
+					this.modulesData.jd_ql.syq.cjjg = this.modulesData.hd.cjjg;
 					console.log('模块展示:', this.showData);
 					console.log('数据:', this.modulesData);
 					//添加将登
@@ -488,12 +493,9 @@ export default {
 				this.modulesData.ywbh = this.ywbh;
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
-						//业务确认
-						await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res1=>{
-							await this.$loading.hide();
-							this.$message.success('保存成功');
-							this.$bit.router.replace('/index');
-						}).catch(async err => {});
+						await this.$loading.hide();
+						this.$message.success('保存成功');
+						this.$bit.router.replace('/index');
 					}).catch(async err => {});
 			} else {
 				await this.$bit.scrollToErr();
