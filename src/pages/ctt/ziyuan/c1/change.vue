@@ -25,12 +25,11 @@
 			<div class="bit-title">
 				<bit-title title="层信息"></bit-title>
 			</div>
-			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+			<v-container fluid v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(c1Item,i) in oldItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 						<v-expansion-panel-content>
-							<!-- <v-card class=""> -->
 								<v-row>
 									<!-- 层信息 -->
 									<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -86,14 +85,13 @@
 										maxlength="500" :counter="500" auto-grow disabled></bit-input>
 									</v-col>
 								</v-row>
-							<!-- </v-card> -->
 						</v-expansion-panel-content>
 					</v-expansion-panel>
 				</v-expansion-panels>
 			</v-container>
 			<!-- 变更后 -->
 			<v-form ref="form" v-model="valid">
-				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+				<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(c1Item,i) in newItems" :key="i" active-class="">
 							<v-expansion-panel-header>序号{{i+1}}
@@ -106,7 +104,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="幢坐落" v-model="c1Item.ch" :items="zh1Items" item-text="zl" item-value="zxh"
-											:rules="validateRules.NOEmpty"></bit-select>
+											:rules="validateRules.NOEmpty" :disabled="is_success" :clearable="!is_success"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="自然起始层" v-model="c1Item.zrqsc" :rules="validateRules.floorRules"
@@ -293,8 +291,6 @@
 						if(c1s.c1){
 							this.newItems=c1s.c1
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
 					}
 					this.checkIfEdit()
 					this.checkIfExpan()
@@ -378,8 +374,6 @@
 								if(c1s.c1){
 									this.newItems=c1s.c1
 								}
-							}else{
-								// this.$message.error("查询成功,但是返回幢数据为空")
 							}
 							this.checkIfExpan()
 							this.$message.success("操作成功");

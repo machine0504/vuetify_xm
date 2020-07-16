@@ -504,6 +504,7 @@ export default {
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 					this.zjlbData = res.total;
+					console.log(123,this.zjlbData)
 					this.isLoad = false;
 					this.isErr = false;
 					await this.$loading.hide();

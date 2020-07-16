@@ -29,7 +29,7 @@
 				<div class="seller-div mb-3">
 					<v-card class="pt-2" v-show="activeBtn == 0">
 						<!-- 拆分前 -->
-						<v-container class="pa-0 mb-12 pb-4">
+						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
 								<!-- 楼栋信息 -->
 								<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -89,7 +89,7 @@
 					</v-card>
 						<!-- 拆分后 -->
 						<v-form ref="form" v-model="valid">
-							<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+							<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 								<v-expansion-panels v-model="panel">
 									<v-expansion-panel v-for="(c1Item,i) in newItems" :key="i" active-class="">
 										<v-expansion-panel-header>序号{{i+1}}
@@ -292,8 +292,6 @@
 						if(c1s.c1){
 							this.newItems=c1s.c1
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
 					}
 					this.checkIfEdit()
 				})
