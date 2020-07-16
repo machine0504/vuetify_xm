@@ -4,7 +4,6 @@
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
           <div class="subheading">欢迎您！{{grqch}}</div>
-          <div class="body-1">账号:{{lxdh}}</div>
         </v-col>
       </v-row>
     </v-img>
@@ -35,7 +34,6 @@ export default {
     items: [],
     //单位信息修改参数
     grqch: "",
-    lxdh: ""
   }),
   async created() {
     //配置菜单
@@ -65,7 +63,7 @@ export default {
           to: "/user/tranfer"
         },
         { text: "退出登录", icon: "mdi-handball", to: "" },
-        { text: "切换账户", icon: "mdi-meditation", to: "/user/swtichroles" }
+        { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" }
       ];
     } else {
       this.$message.error("配置文件出错!");
@@ -79,7 +77,6 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then(res => {
         this.grqch = res.userinfo.grqch;
-        this.lxdh = res.userinfo.lxdh;
         //超级管理员
         if (res.userinfo.grxh === 1) {
           this.items.push({
@@ -95,7 +92,7 @@ export default {
         .then(res => {
           if (res.length > 0) {
             this.items.push({
-              text: "切换角色",
+              text: "切换账户",
               icon: "mdi-account-search",
               to: "/user/swtichuser"
             });

@@ -29,7 +29,7 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin" @click="fnScan">
+        <v-btn icon v-if="isLogin&&isScan" @click="fnScan">
           <v-icon>mdi-credit-card-scan-outline</v-icon>
         </v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
@@ -62,7 +62,9 @@ import Vue from "vue";
 export default {
   name: "App",
   data() {
-    return {};
+    return {
+      isScan:false
+    };
   },
   computed: {
     appBar() {
@@ -73,14 +75,34 @@ export default {
     }
   },
   async created() {
+    // //当浏览器放大字体时，字体进行等比例缩放---
+    // var $dom = document.createElement('div');
+    // $dom.style = 'font-size:10px;';
+    // document.body.appendChild($dom);
+    // // 计算出放大后的字体
+    // var scaledFontSize = parseInt(window.getComputedStyle($dom, null).getPropertyValue('font-size'));
+    // document.body.removeChild($dom);
+    // // 计算原字体和放大后字体的比例
+    // var scaleFactor = 10 / scaledFontSize;
+
+    // var originRootFontSize = parseInt(window.getComputedStyle(document.documentElement, null).getPropertyValue('font-size'));
+    // // document.documentElement.style.fontSize = originRootFontSize * scaleFactor * scaleFactor + 'px';
+    // document.documentElement.style.fontSize = 0.875 + "rem";
+    // //当浏览器放大字体时，进行等比例缩放---
+
     if (localStorage["isLogin"] !== undefined) {
       let isLogin = Boolean(localStorage["isLogin"]);
       this.$store.commit("isLogin", isLogin);
+      let ua = navigator.userAgent;
+      if(ua.indexOf("Android")>0 || ua.indexOf("iPhone")>0 || ua.indexOf("iPad")>0){//移动端
+        this.isScan=true
+      }else{//pc端
+        this.isScan=false
+      }
     }
     if (!Vue.prototype.$selectList) {
       //数据字典
       await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
-        // console.log("dictionary", res)
         let tempSelectList = {};
         for (let dicObj of res) {
           if (tempSelectList[dicObj.dictype]) {
@@ -94,8 +116,10 @@ export default {
           "tempSelectList",
           JSON.stringify(tempSelectList)
         );
-        this.$store.commit('dicton',JSON.parse(window.localStorage.getItem('tempSelectList')))
-        // console.log("$selectList",tempSelectList); 
+        this.$store.commit(
+          "dicton",
+          JSON.parse(window.localStorage.getItem("tempSelectList"))
+        );
       });
     }
   },
@@ -122,6 +146,7 @@ export default {
       // }else{
       //   this.$message.error('此设备暂不支持扫描')
       // }
+      let cordova=window.cordova
       if (cordova) {
         cordova.plugins.gizscanqrcode.scan(
           {
@@ -155,9 +180,9 @@ export default {
           }
         );
       } else {
-        this.$message.error("此设备暂不支持扫描");
+        this.$message.error("请在app中进行扫描");
       }
-    }
+    },
   }
 };
 </script>

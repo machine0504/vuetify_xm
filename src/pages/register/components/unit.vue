@@ -6,7 +6,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-account-outline"
-            placeholder="请输入姓名"
+            label="姓名"
             color="#9575cd"
             :rules="Namerules"
             v-model="grqch"
@@ -16,7 +16,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
-            placeholder="请输入身份证号"
+            label="身份证号"
             maxlength="18"
             :counter="18"
             clearable
@@ -30,7 +30,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-tablet-android"
-            placeholder="请输入手机号"
+            label="手机号"
             color="#9575cd"
             maxlength="11"
             :counter="11"
@@ -42,7 +42,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-whatsapp"
-            placeholder="请输入验证码"
+            label="验证码"
             color="#9575cd"
             style="width:60%"
             v-model="code"
@@ -63,7 +63,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-lock"
-            placeholder="请输入登录密码"
+            label="登录密码"
             :maxlength="18"
             color="#9575cd"
             :rules="Pasrules"
@@ -104,6 +104,7 @@
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
+import { loginApi } from "../../../apis/login-login";
 import { baseconf } from "../../../common/baseurl";
 export default {
   data() {
@@ -235,25 +236,36 @@ export default {
         })
         .then(res => {
           this.$message.success("注册成功!");
-          if (baseconf.sysid == "yth") {
-            this.$router.push({
-              name:'index',
-              params:{
-                account: this.lxdh,
-                password: this.dlmm,
-                firstlogin: 1
+          loginApi({ account: this.lxdh, password: this.dlmm })
+            .then(res => {
+              localStorage["isLogin"] = true;
+              localStorage["isToken"] = res;
+              let isLogin = Boolean(localStorage["isLogin"]);
+              this.$store.commit("isLogin", isLogin);
+              this.$store.commit("isToken", res);
+              if (baseconf.sysid == "yth") {
+                this.$router.push({
+                  name:'index',
+                  params:{
+                    account: this.lxdh,
+                    password: this.dlmm,
+                    firstlogin: 1
+                  }
+                })
+              } else {
+                this.$router.push({
+                  name:'ctt',
+                  params:{
+                    account: this.lxdh,
+                    password: this.dlmm,
+                    firstlogin: 1
+                  }
+                })
               }
             })
-          } else {
-            this.$router.push({
-              name:'ctt',
-              params:{
-                account: this.lxdh,
-                password: this.dlmm,
-                firstlogin: 1
-              }
-            })
-          }
+            .catch(err => {
+              this.$message.error(err);
+            });
         })
         .catch(err => {
           this.$message.error(err);

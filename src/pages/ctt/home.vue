@@ -84,55 +84,56 @@
                         show: false,
                         path: "/ctt/djq/list"
                     },
+					//宗地
 					{
 						name: '宗地新建申请',
 						show: true,
-						path: "/ctt/ziyuan/zdxj/sq?ywxh=7873",
+						path: "/ctt/ziyuan/zd/xjsq?ywdl=6633&ywxh=7873",
 					},
 					{
 						name: '宗地新建审核',
 						show: true,
-						path: "/ctt/ziyuan/zdxj/sh?ywxh=7878",
+						path: "/ctt/ziyuan/zd/xjsh?ywdl=6633&ywxh=7878",
 					},
 					{
 						name: '宗地注销申请',
 						show: true,
-						path: "/ctt/ziyuan/zd/zx/list/sq?ywxh=7883"
+						path: "/ctt/ziyuan/zd/zxsq?ywdl=6638&ywxh=7883",
 					},
 					{
 						name: '宗地注销审核',
 						show: true,
-						path: "/ctt/ziyuan/zd/zx/list/sh?ywxh=7888"
+						path: "/ctt/ziyuan/zd/zxsh?ywdl=6638&ywxh=7888",
 					},
 					{
 						name: '宗地变更申请',
 						show: true,
-						path: "/ctt/ziyuan/zd/change/list/sq?ywxh=7893",
+						path: "/ctt/ziyuan/zd/bgsq?ywdl=6643&ywxh=7893",
 					},
 					{
 						name: '宗地变更审核',
 						show: true,
-						path: "/ctt/ziyuan/zd/change/list/sh?ywxh=7898",
+						path: "/ctt/ziyuan/zd/bgsh?ywdl=6643&ywxh=7898",
 					},
 					{
 						name: '宗地合并申请',
 						show: true,
-						path: "/ctt/ziyuan/zdhb/sq?ywxh=7903",
+						path: "/ctt/ziyuan/zd/hbsq?ywdl=6648&ywxh=7903",
 					},
 					{
 						name: '宗地合并审核',
 						show: true,
-						path: "/ctt/ziyuan/zdhb/sh?ywxh=7908",
+						path: "/ctt/ziyuan/zd/hbsh?ywdl=6648&ywxh=7908",
 					},
 					{
 						name: '宗地拆分申请',
 						show: true,
-						path: "/ctt/ziyuan/zd/split/list/sq?ywxh=7913",
+						path: "/ctt/ziyuan/zd/cfsq?ywdl=6653&ywxh=7913",
 					},
 					{
 						name: '宗地拆分审核',
 						show: true,
-						path: "/ctt/ziyuan/zd/split/list/sh?ywxh=7918",
+						path: "/ctt/ziyuan/zd/cfsh?ywdl=6653&ywxh=7918",
 					},
 					{
 						name: '期转现新建申请',

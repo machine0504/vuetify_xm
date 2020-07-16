@@ -10,11 +10,11 @@
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<template v-if="!czBtn">
-							<v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small
+							<v-btn v-if="activeBtn == -1 && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small
 							 rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="activeBtn == -1 && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="ywDetail(item)">
@@ -52,7 +52,7 @@
 		data: () => ({
 			//底部导航
 			activeBtn: -1,
-			qhbtn: 0,//初始化底部点亮图标
+			qhbtn: -1,//初始化底部点亮图标
 			//查询区域
 			xmmc: null,
 			//data-table控制区
@@ -73,7 +73,7 @@
 			fywxh: null,
 			ywxh: null,
 			//操作按钮显示
-			czBtn: true, //发起业务，操作按钮的控制显示
+			czBtn: false, //发起业务，操作按钮的控制显示
 
 		}),
 		created() {
@@ -97,27 +97,21 @@
 			},
 			// 进行中重置且刷新
 			resetFresh_0() {
-				this.activeBtn = 0
+				this.activeBtn = -1
 				this.pageNo = 1
 				this.itemsPerPage = 10
 				this.queryByPage()
 			},
 			// 已完成重置且刷新
 			resetFresh_1() {
-				this.activeBtn = 1
-				this.pageNo = 1
-				this.itemsPerPage = 10
-				this.queryByPage()
-			},
-			//查询条件
-			resetTable() {
+				this.activeBtn = 0
 				this.pageNo = 1
 				this.itemsPerPage = 10
 				this.queryByPage()
 			},
 			//切换headers
 			changeHeader() {
-				if (this.activeBtn == 0) {
+				if (this.activeBtn == -1) {
 					this.headers = [{
 							text: '业务编号',
 							value: 'ywbh',
@@ -155,7 +149,7 @@
 							sortable: false
 						}
 					]
-				} else if (this.activeBtn == -1 || this.activeBtn == 1) {
+				} else if (this.activeBtn == 0) {
 					this.headers = [{
 							text: '业务编号',
 							value: 'ywbh',
@@ -209,7 +203,7 @@
 				this.tableItems = []
 				let ywxh = null;
 				let postData = {}
-				if (this.activeBtn == 0) { //注销-审核
+				if (this.activeBtn == -1) { //注销-审核
 					ywxh = this.ywxh;
 					postData.zt = 0;
 				} else { //注销-反馈
@@ -238,7 +232,7 @@
 			},
 			//以业务为主，查看相关资源
 			ywDetail(ywItem) {
-				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxZxDetail', {
 					ywbh: ywItem.ywbh,
 				}, true)
 			},

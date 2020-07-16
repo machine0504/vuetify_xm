@@ -1,17 +1,17 @@
 <template style="">
   <v-container style="padding:0px;">
-    <v-row v-if="hasChoose" style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
-          <div style="display:inline-block;padding:0;">有租赁</div>
-          <v-card style="display:inline-block;background-color: #4169E1;width:60px;height:26px;"></v-card>
+          <div class="pa-1" style="display:inline-block;padding:0;">有租赁</div>
+          <v-card style="display:inline-block;background-color: #4169E1;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
-          <div style="display:inline-block;padding:0;">有抵押</div>
-          <v-card style="display:inline-block;background-color: #FFD700;width:60px;height:26px;"></v-card>
+          <div class="pa-1" style="display:inline-block;padding:0;">有抵押</div>
+          <v-card style="display:inline-block;background-color: #FFD700;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">
-          <div style="display:inline-block;padding:0;">有限制</div>
-          <v-card style="display:inline-block;background-color: #e17f50;width:60px;height:26px;"></v-card>
+          <div class="pa-1" style="display:inline-block;padding:0;">有限制</div>
+          <v-card style="display:inline-block;background-color: #e17f50;width:54px;height:26px;"></v-card>
       </v-row>
     </v-row>
     <v-container style="text-align: center;padding:0px;">
@@ -22,7 +22,7 @@
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #fff;">楼层</v-col>
+              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">楼层</v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
                   <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">

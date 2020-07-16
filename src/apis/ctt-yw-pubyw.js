@@ -32,7 +32,7 @@ export const getZjList = (data) => http.get('/file/getYwZjLb/upload', {
 });
 
 export const yw_headers = {
-	"1": [{
+	"first": [{
 			text: '业务名称',
 			value: 'llywmc',
 			align: 'center',
@@ -50,13 +50,38 @@ export const yw_headers = {
 			align: 'center',
 			filterable: false
 		},
-		{
-			text: '合同号',
-			value: 'htbh',
-			align: 'center',
-			filterable: false
-		},
-		{
+	],
+	"bjsj": [{
+		text: '办结时间',
+		value: "bjsj",
+		align: 'center',
+		filterable: false
+	}],
+	"预售许可新建": [{
+		text: '权利人',
+		value: 'grqch',
+		align: 'center',
+		filterable: false
+	}],
+	"预售许可注销": [{
+		text: '权利人',
+		value: 'yd_grqch',
+		align: 'center',
+		filterable: false
+	}],
+	"现售许可新建": [{
+		text: '权利人',
+		value: 'grqch',
+		align: 'center',
+		filterable: false
+	}],
+	"现售许可注销": [{
+		text: '权利人',
+		value: 'yd_grqch',
+		align: 'center',
+		filterable: false
+	}],
+	"88": [{
 			text: '已登人',
 			value: 'yd_grqch',
 			align: 'center',
@@ -67,15 +92,19 @@ export const yw_headers = {
 			value: 'grqch',
 			align: 'center',
 			filterable: false
-		},
-		{
-			text: '坐落',
-			value: 'zl',
+		}, {
+			text: '合同号',
+			value: 'htbh',
 			align: 'center',
 			filterable: false
-		}, 
+		}
 	],
-	"2": [{
+	"99": [{
+		text: '坐落',
+		value: 'zl',
+		align: 'center',
+		filterable: false
+	}, {
 		text: '操作',
 		value: 'actions',
 		align: 'center',
