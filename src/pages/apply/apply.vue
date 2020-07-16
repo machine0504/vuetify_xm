@@ -219,7 +219,7 @@
 			</template>
 			
 			<!-- 已登权利（抵押权） -->
-			<template v-if="showData && showData.yd_ql.dyq.show">
+			<template v-if="showData && showData.yd_ql.dyq.show &&ywdy.hddy.hdczqllb!='所有权抵押权'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.yd_ql.dyq.name"></bit-title></div>
 					<div class="modules-content">
@@ -288,12 +288,13 @@
 				<!-- 维护合同 -->
 				<div class="modules-div" v-if="htwh">
 					<div class="bit-title">
-						<bit-title title="合同">
+						<bit-title title="修改合同">
 							<template slot="btn">
 								<v-btn depressed text color="primary" @click="goNextFn"><span style="line-height: 20px;">{{htwh.mc}}></span></v-btn>
 							</template>
 						</bit-title>
 						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
+						<div class="modules-content"></div>
 					</div>
 				</div>
 				<!-- 上传资料 拉取-->
@@ -363,14 +364,7 @@ export default {
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		if ((grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
-			this.isLoad = true;
-			this.isErr = false;
 			this.grInfo = grInfo;
-			this.hdjdydm = this.$route.query.hdjdydm;
-			this.ywxh = this.$route.query.ywxh;
-			this.htwh = null;
-			this.ywbh = '';
-			this.modulesData = {}
 			await this.init();
 		}else if(this.ywbh){
 			this.getZjlbFn();
@@ -387,6 +381,13 @@ export default {
 	methods: {
 		//初始化
 		async init() {
+			this.isLoad = true;
+			this.isErr = false;
+			this.hdjdydm = this.$route.query.hdjdydm;
+			this.ywxh = this.$route.query.ywxh;
+			this.htwh = null;
+			this.ywbh = '';
+			this.modulesData = {}
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 					this.ywdy = res;
