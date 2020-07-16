@@ -234,6 +234,7 @@
 					this.czBtn = true;
 					ywxh = this.qzx_ywxh; //传期转现新建的业务序号
 					postData.zt = 1; //已完成
+					postData.sfzx = -1;//是否注销为否，即获取没做过注销业务的新建业务
 				} else if (this.activeBtn == 0) { //注销-填写
 					this.czBtn = false;
 					ywxh = this.ywxh;
