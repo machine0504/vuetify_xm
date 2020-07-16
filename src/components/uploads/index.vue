@@ -28,7 +28,7 @@
         <v-col cols="4" lg="2" xl="1" v-if="display">
           <div class="upload">
             <img src="../../assets/add.png" alt />
-            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"  capture="camera"/>
+            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/>
           </div>
         </v-col>
       </v-row>
