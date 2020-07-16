@@ -245,7 +245,7 @@
 			return [
 				v => {
 					v = v + ''
-					return v === 'null' || v === 'undefined' || (v && v.length && v.length >= len) || `长度最小为${len}位`
+					return  v=== '' || v === 'null' || v === 'undefined' || (v && v.length && v.length >= len) || `长度最小为${len}位`
 				},
 			]
 		}

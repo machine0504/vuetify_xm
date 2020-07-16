@@ -467,15 +467,13 @@
 								</v-expansion-panel-content>
 							</v-expansion-panel>
 						</v-expansion-panels>
-						<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="qzx()">
-							保存
-						</v-btn>
 					</v-form>
-
 				</v-col>
 			</v-row>
 		</v-container>
-
+		<v-btn v-show="!is_success" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="qzx()">
+			保存
+		</v-btn>
 		<v-bottom-navigation v-model="activeBtn" fixed color="blue lighten-1">
 			<v-btn>
 				<span>期幢</span>
@@ -612,6 +610,11 @@
 			 */
 			qzx() {
 				console.log("期转现保存")
+				//校验户有没有
+				if (!this.oldHuList || this.oldHuList.length == 0) {
+					this.$message.error("期幢下没有户信息，不能做期转现新建业务！");
+					return false;
+				}
 				//校验幢信息
 				this.$refs.form.validate();
 				if (!this.valid_zh) {
