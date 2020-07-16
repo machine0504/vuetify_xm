@@ -376,6 +376,7 @@ export default {
 					let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
 					this.showData = moduleConfig.returnShowData;
 					this.modulesData = moduleConfig.returnModuleData;
+					this.modulesData.jd_ql.syq.cjjg = this.modulesData.hd.cjjg;
 					console.log('模块展示:', this.showData);
 					console.log('数据:', this.modulesData);
 					//添加将登
@@ -488,12 +489,9 @@ export default {
 				this.modulesData.ywbh = this.ywbh;
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
-						//业务确认
-						await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res1=>{
-							await this.$loading.hide();
-							this.$message.success('保存成功');
-							this.$bit.router.replace('/index');
-						}).catch(async err => {});
+						await this.$loading.hide();
+						this.$message.success('保存成功');
+						this.$bit.router.replace('/index');
 					}).catch(async err => {});
 			} else {
 				await this.$bit.scrollToErr();

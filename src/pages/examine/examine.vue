@@ -572,26 +572,26 @@ export default {
 			if(this.$refs.form.validate()){
 				await this.$loading.show();
 				this.yijian.error = false;
+				this.modulesData.ywxh = this.ywxh;
+				this.modulesData.ywbh = this.ywbh;
 				this.modulesData.jd_ql.dyq = this.jd_ql.dyq
 				if(this.grInfo.dwinfo.dwlb=='银行'){
 					// console.log(this.modulesData)
 					await this.$api.saveData(this.modulesData).then(async res=>{
-						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:(this.yijian.val!='')?this.yijian.val:'同意'}).then(async res => {
-							let shareConfig = {
-								config1: '坐落:',
-								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-								config11: '业务编号:',
-								config22: this.ywbh,
-								config3: '请向购房人展示或分享此二维码'
-							};
-							let sessionId = 'shareConfig_' + this.$bit.uuid();
-							await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-							await this.$loading.hide();
-							this.$bit.router.replace('/share', {
-								share: encodeURIComponent(`bitscan/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
-								shareType: sessionId
-							});
-						}).catch(err=>{this.$loading.hide();});
+						let shareConfig = {
+							config1: '坐落:',
+							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+							config11: '业务编号:',
+							config22: this.ywbh,
+							config3: '请向购房人展示或分享此二维码'
+						};
+						let sessionId = 'shareConfig_' + this.$bit.uuid();
+						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+						await this.$loading.hide();
+						this.$bit.router.replace('/share', {
+							share: encodeURIComponent(`bitscan/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
+							shareType: sessionId
+						});
 					}).catch(err=>{this.$loading.hide();});
 				}
 				
