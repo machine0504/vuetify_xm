@@ -111,40 +111,10 @@ let formItems = [
     },
 ]
 
-let Detail = {
-    title: '地籍区详细信息',
-    formItems,
-    editable: false,
-    pageBtn: [{
-        text: '返回',
-        click($vue) {
-            $vue.$router.go(-1)
-        }
-    }],
-}
-
-let YwDetail = {
-    ...Detail,
-    pageData: {
-        xzqhItems:queryXZQHItem,
-        bussInfoItems($vue){
-            return new Promise((resolve,reject) =>{
-                let postData = {
-                    ywbh : $vue.params.ywbh
-                }
-                zy_queryywdetail($vue.zy,postData).then(resp => {
-                    console.log('页面初始化数据',resp)
-                   resolve(resp[$vue.zy])
-                }).catch(err =>{
-                    reject(err)
-                })
-            })
-        }
-    }
-}
-
 let Create = {
-    title: '地籍区新建申请',
+    title($vue) {
+        return $vue.zyName + '新建'
+    },
     formItems,
     editable: true,
     pageBtn: [{
@@ -154,11 +124,11 @@ let Create = {
             if ($vue.valid) {
                 let postData = {
                     ywxh: hddy.xjtx,
-                    ywbh: $vue.ywbh === undefined ? null : $vue.ywbh,
-                    djq: $vue.params.bussInfoItems,
+                    ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
                 }
-                console.log(postData)
-                zy_add('djq', postData).then(resp => {
+                postData[$vue.zy] = $vue.params.bussInfoItems,
+                    console.log(postData)
+                zy_add($vue.zy, postData).then(resp => {
                     console.log('保存返回值:', resp)
                     if (resp) {
                         $vue.params.ywbh = resp.ywbh
@@ -175,12 +145,53 @@ let Create = {
     }],
     pageData: {
         bussInfoItems: [{}],
-        xzqhItems:queryXZQHItem,
+        xzqhItems: queryXZQHItem,
     }
 }
 
+let Detail = {
+    title: '地籍区详细信息',
+    formItems,
+    editable: false,
+    pageBtn: [{
+        text: '返回',
+        click($vue) {
+            $vue.$router.go(-1)
+        }
+    }],
+}
+
+let YwDetail = {
+    ...Detail,
+    pageData: {
+        xzqhItems: queryXZQHItem,
+        bussInfoItems($vue) {
+            return new Promise((resolve, reject) => {
+                let postData = {
+                    ywbh: $vue.params.ywbh
+                }
+                zy_queryywdetail($vue.zy, postData).then(resp => {
+                    console.log('页面初始化数据', resp)
+                    resolve(resp[$vue.zy])
+                }).catch(err => {
+                    reject(err)
+                })
+            })
+        }
+    }
+}
+
+let YwDetailEdit = {
+    ...YwDetail,
+    editable: true,
+    pageBtn: [...Create.pageBtn],
+}
+
+
 let Change = {
-    title: '地籍区变更',
+    title($vue) {
+        return $vue.zyName + '变更'
+    },
     formItems,
     editable: true,
     pageBtn() {
@@ -192,17 +203,17 @@ let Change = {
                 if ($vue.valid) {
                     let postData = {
                         ywxh: hddy.xjtx,
-                        ywbh: $vue.ywbh_yw,
-                        djq: $vue.params.bussInfoItems
+                        ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
                     }
-                    console.log(postData)
-                    zyChange('djq', postData).then(resp => {
+                    postData[$vue.zy] = $vue.params.bussInfoItems
+                    zyChange($vue.zy, postData).then(resp => {
                         console.log('保存返回值:', resp)
                         if (resp) {
                             $vue.params.ywbh = resp.ywbh
                             $vue.bussinfoItems = resp.djq
                         }
                         $vue.$message.success("操作成功")
+                        $vue.$router.go(-1)
                     }).catch((err) => {
                         $vue.$message.error(err)
                     })
@@ -218,25 +229,27 @@ let Change = {
 }
 
 let Cancel = {
-    title: '地籍区注销',
+    title($vue) {
+        return $vue.zyName + '注销'
+    },
     formItems,
     editable: false,
     pageBtn() {
         //判断显示的按钮 注销/保存
         return [{
-            text: '保存',
+            text: '注销',
             click($vue) {
                 $vue.$refs.form.validate()
                 if ($vue.valid) {
                     let postData = {
-                        ywxh: hddy.xjtx,
-                        ywbh: $vue.ywbh_yw,
+                        ywxh: $vue.hddy.zxtx,
+                        ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
                         djq: $vue.params.bussInfoItems
                     }
                     console.log(postData)
-                    zyCancel('djq', postData).then(resp => {
+                    zyCancel($vue.zy, postData).then(resp => {
                         console.log('保存返回值:', resp)
-                        $vue.$router.push(-1)
+                        $vue.$router.go(-1)
                         $vue.$message.success("操作成功")
                     }).catch((err) => {
                         $vue.$message.error(err)
@@ -260,8 +273,8 @@ export default {
     Create,
     Detail,
     YwDetail,
+    YwDetailEdit,
     Change,
     Cancel,
-
 }
 

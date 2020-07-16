@@ -11,6 +11,7 @@ export default {
 
     Detail: Detail,
     YwDetail: Detail,
+    YwDetailEdit: Detail,
     Change: Detail,
     Cancel: Detail,
     Create: Detail,

@@ -4,7 +4,7 @@ export default {
     xjtx: 7773,
     xjsh: 7778,
     //注销
-    zxsq: 6593,
+    zxsq: 6588,
     zxtx: 7783,
     zxsh: 7788,
     //变更

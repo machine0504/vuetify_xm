@@ -121,6 +121,42 @@ let List = {
     },
 }
 
+let FillIn = {
+    tableHeaders: [
+        {text: '业务编号', value: 'ywbh', align: 'center'},
+        {text: '创建者', value: "cjrmc", align: 'center'},
+        {text: '申请时间', value: "cjsj", align: 'center'},
+        {text: '业务状态', value: "ztmc", align: 'center'},
+        {text: '步骤名称', value: 'bzmc', align: 'center'},
+        {
+            text: '操作',
+            value: 'actions',
+            align: 'center',
+            sortable: false,
+            actions: [
+                {
+                    text: '提交',
+                    show($vue, item) {
+                        return item.zt === 0
+                    },
+                    click($vue, item) {
+                        $vue.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+                            $vue.$message.success($vue.$CT.OPER_SUCCESS)
+                            $vue.resetTable = true
+                        })
+                    },
+                },
+                {
+                    text: '详细',
+                    show: true,
+                    click($vue, item) {
+                        $vue.$parent.goTo('YwDetailEdit', true, {ywbh: item.ywbh})
+                    },
+                }
+            ]
+        },
+    ]
+}
 
 let Approve = {
     tableHeaders: [
@@ -171,8 +207,6 @@ let Approve = {
     ]
 }
 
-
-let FillIn = Approve
 
 let Feedback = {
     tableHeaders: [
