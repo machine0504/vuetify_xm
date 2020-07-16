@@ -25,7 +25,7 @@
 			<div class="bit-title">
 				<bit-title title="单位信息"></bit-title>
 			</div>
-			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(dwItem,i) in oldItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -34,7 +34,7 @@
 								<v-row>
 									<!-- 单位信息 -->
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="父级单位名称" v-model="dwItem.fjdwqch" maxlength="50" :counter="50" disabled auto-grow></bit-input>
+										<bit-input label="父级单位名称" v-model="dwItem.fjdwqch" maxlength="50" :counter="50" disabled></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<bit-select label="单位类别" v-model="dwItem.dwlb" disabled item-text="dickey" item-value="dickey"
@@ -118,7 +118,7 @@
 			</v-container>
 			<!-- 变更后 -->
 			<v-form ref="form" v-model="valid">
-				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(dwItem,i) in newItems" :key="i" active-class="">
 							<v-expansion-panel-header>序号{{i+1}}
@@ -126,32 +126,32 @@
 							<v-expansion-panel-content>
 									<v-row class="pa-0 ma-0">
 										<!-- 单位信息 -->
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="父级单位名称" v-model="dwItem.fjdwqch" maxlength="50" :counter="50"  disabled outlined dense auto-grow></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select label="单位类别" v-model="dwItem.dwlb"  item-text="dickey" item-value="dickey"
 											 :rules="validateRules.NOEmpty" :items="$ctt_computed_dwlb(ywxh)" :disabled="is_success" :clearable="!is_success"
 											 outlined dense></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="单位全称" v-model="dwItem.dwqch"  :rules="validateRules.NOEmpty"
 											 maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success" outlined dense auto-grow></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select label="证件类别" v-model="dwItem.zjlb"  item-text="dickey" item-value="dickey"
 											 :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" :disabled="is_success" :clearable="!is_success"
 											 outlined dense></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="证件号码" v-model="dwItem.zjhm" :rules="validateRules.NOEmpty"
 											 :counter="50" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select v-model="dwItem.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
 											 :disabled="is_success" :clearable="!is_success" outlined dense :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="发证机关" v-model="dwItem.fzjg" maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success" outlined dense auto-grow :rules="validateRules.NOEmpty"></bit-input>
 										</v-col>
 										
@@ -169,39 +169,39 @@
 										</v-col>
 										
 										<!-- 联系信息 -->
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :rules="validateRules.fixedPhoneRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :rules="validateRules.mobileRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].qqh" maxlength="20" :counter="20" label="QQ号" :rules="validateRules.intRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].wxh" maxlength="50" :counter="50" label="微信号" :rules="validateRules.NOEmpty" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].yx" maxlength="50" :counter="50" label="邮箱" :rules="validateRules.emailRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select v-model="dwItem.lx[0].lxs" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(dwItem.lx[0])" label="省" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select v-model="dwItem.lx[0].lxshi" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(dwItem.lx[0])" label="市"
 											 :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-select v-model="dwItem.lx[0].lxqx" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(dwItem.lx[0])" label="区县"
 											 :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].lxjdb" maxlength="50" :counter="50" label="街道办" :rules="validateRules.NOEmpty"  :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].lxxxdz" maxlength="100" :counter="100" label="详细地址" :rules="validateRules.NOEmpty"  :disabled="is_success" :clearable="!is_success" outlined dense auto-grow></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6">
+										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].yzbm" maxlength="6" :counter="6" label="邮政编码" :rules="validateRules.intRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
 									</v-row>
@@ -292,7 +292,7 @@
 				if(this.paramObj.type == 'zybg'){
 					//vuex获取待变更信息
 					if(this.paramObj.item&&this.paramObj.item.dwxh){
-					
+					    console.log('待变更详细item',this.paramObj.item)
 						let postData = {}
 						postData.dwxh = this.paramObj.item.dwxh
 						postData.issfyx = "1"
@@ -303,7 +303,7 @@
 								for (let i=0;i < lsList.length;i++){
 									let obj = lsList[i]
 									if(!obj.lx || obj.lx.length<1){
-										obj.lx=[{lxs:"",lxshi:"",lxqx:""}]
+										obj.lx=[{}]
 									}
 									this.oldItems.push(obj)
 									let newObj  = JSON.parse(JSON.stringify(obj))
@@ -312,14 +312,6 @@
 								}
 							}
 						})
-						/* if(!this.paramObj.item.lx || this.paramObj.item.lx.length<1){
-							this.paramObj.item.lx=[{}]
-						} */
-						//this.oldItems.push(this.paramObj.item)
-						//默认将原信息复制到变更后
-						/* let newObj  = JSON.parse(JSON.stringify(obj))
-						newObj.dwxh = null
-						this.newItems.push(newObj) */
 					}else{
 						this.$message.error("列表界面至变更详情界面数据为空,请核实")
 					}
@@ -357,13 +349,13 @@
 					if(resp && resp.dws && resp.dws.length>0){
 						let dws = resp.dws[0]
 						if(dws.olddw){
-							if(!dws.olddw.lx || dws.olddw.lx.length<1){
+							if(!dws.olddw[0].lx || dws.olddw[0].lx.length<1){
 								dws.olddw[0].lx=[{}]
 							}
 							this.oldItems=dws.olddw
 						}
 						if(dws.dw){
-							if(!dws.dw.lx || dws.dw.lx.length<1){
+							if(!dws.dw[0].lx || dws.dw[0].lx.length<1){
 								dws.dw[0].lx=[{}]
 							}
 							this.newItems=dws.dw

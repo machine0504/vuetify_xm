@@ -339,6 +339,13 @@
 				 	this.$message.error("目前待合并单位最多为5个,请确认!");
 				 	return false
 				 }else {
+					console.log('打印下合并数据',this.selectedItems)
+					for (let i = 0; i < this.selectedItems.length - 1; i++) {
+					 	if (this.selectedItems[i].fjdwxh != this.selectedItems[i + 1].fjdwxh) {
+					 		this.$message.error('待合并单位必须处于同一单位下,请确认!')
+					 		return false
+					 	}
+					}
 				 	this.$store.commit('CTTYw/base/clearArray')
 				 	this.$store.commit('CTTYw/base/setArray',this.selectedItems)
 				 	//this.$router.push('/ctt/ziyuan/dw/merge'+ "?ywxh=" + this.ywdl)
