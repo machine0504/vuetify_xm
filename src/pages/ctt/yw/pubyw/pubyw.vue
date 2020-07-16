@@ -14,9 +14,9 @@
 						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 							详细
 						</v-btn>
-						<!-- <v-btn class="ml-1" color="blue lighten-4" small rounded @click="goProcessFn(item)">
+						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="goYwrz(item)">
 							日志
-						</v-btn> -->
+						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
 						{{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
@@ -189,9 +189,9 @@
 			},
 			
 			//业务日志
-			goProcessFn(item) {
+			goYwrz(item) {
 				console.log("准备打开业务日志")
-				this.$ywrz("准备打开业务日志");
+				this.$ywrz(item.ywbh);
 			},
 			
 			//打开审批对话框，数据预处理
