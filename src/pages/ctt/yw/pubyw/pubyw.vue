@@ -61,15 +61,13 @@
 		yw_querylist,
 		yw_goDetail,
 		yw_headers
-	} from '../../../../apis/ctt-yw-pubyw.js'
+	} from '@/apis/ctt-yw-pubyw.js'
 
 	export default {
 		data: () => ({
 			//底部导航
 			activeBtn: 0,
 			dialog: false,
-			//data-table控制区
-			expanded: [],
 			//数据总条数
 			itemsTotal: 0,
 			//每页数据量
@@ -87,7 +85,7 @@
 		}),
 		created() {
 			this.ywxh = this.$route.query.ywxh;
-			this.headers = yw_headers[1].concat(yw_headers[2]);
+			this.llywmc = this.$route.query.llywmc?this.$route.query.llywmc:"";
 			this.queryByPage();
 		},
 		computed: {
@@ -130,9 +128,34 @@
 				this.itemsPerPage = 10;
 				this.queryByPage()
 			},
+			//标题处理
+			changeHeader(_llywmc){
+				// console.log("理论业务名称",_llywmc)
+				//公共头部
+				this.headers = yw_headers["first"];
+				if(this.activeBtn == 1){//动态加入办结时间
+					this.headers = this.headers.concat(yw_headers["bjsj"]);
+				}
+				//依据不同业务组装不同显示标题及对应字段
+				if(_llywmc.indexOf("预售许可新建") > -1){
+					this.headers = this.headers.concat(yw_headers["预售许可新建"]);
+				}else if(_llywmc.indexOf("预售许可注销") > -1){
+					this.headers = this.headers.concat(yw_headers["预售许可注销"]);
+				}else if(_llywmc.indexOf("现售许可注销") > -1){
+					this.headers = this.headers.concat(yw_headers["现售许可注销"]);
+				}else if(_llywmc.indexOf("现售许可注销") > -1){
+					this.headers = this.headers.concat(yw_headers["现售许可注销"]);
+				}else{
+					this.headers = this.headers.concat(yw_headers["88"]);
+				}
+				//公共结尾
+				this.headers = this.headers.concat(yw_headers[99]);
+			},
 			// 分页查询
 			queryByPage() {
 				console.log("分页时activeBtn具体值", this.activeBtn)
+				
+				this.changeHeader(this.llywmc)
 				let postData = {
 					zt: this.activeBtn
 				};
