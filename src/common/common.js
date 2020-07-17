@@ -431,6 +431,7 @@
 							//需要确认
 							returnShowData.needSure = false;
 							//将登人
+							returnShowData.jd_gr.applyShow = true;
 							returnShowData.jd_gr.show = true;
 							if(hdczqllb=='所有权'){
 									//已登权利
@@ -461,6 +462,7 @@
 							//需要确认
 							returnShowData.needSure = false;
 							//将登房
+							returnShowData.jd_f.applyShow = true;
 							returnShowData.jd_f.show = true;
 							if(hdczqllb=='所有权'){
 									//已登权利
