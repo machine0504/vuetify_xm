@@ -1,53 +1,130 @@
 <template>
   <v-container>
-      <v-row no-gutters>
-          <v-col cols="12" align="center" justify="center">
-            <v-btn depressed fab dark color="#3198df">
-                <v-icon large dark>mdi-cash-usd-outline</v-icon>
+    <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
+        <v-alert text color="info" v-if="allList.shui.length > 0">
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费</h4>
+            <v-checkbox color="info" @change="checkboxBt(allList.shui,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
+            <template v-if="chenShouData.length > 0">
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
+                    <v-col cols="4" class="text-left">
+                    {{ item.sfzjlb }}：
+                    </v-col>
+                    <v-col cols="8" class="text-right">
+                    {{ item.xzhbqfs }}元(买方)
+                    </v-col>
+                </v-row>
+            </template>
+
+
+            <v-divider v-if="(zhuanRangData.length > 0) && (chenShouData.length > 0)" class="my-4 info" style="opacity: 0.22"></v-divider>
+
+            <template v-if="zhuanRangData.length > 0">
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
+                    <v-col cols="4" class="text-left">
+                    {{ item.sfzjlb }}：
+                    </v-col>
+                    <v-col cols="8" class="text-right">
+                    {{ item.xzhbqfs }}元(卖方)
+                    </v-col>
+                </v-row>
+            </template>
+        </v-alert>
+
+        <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
+            <v-checkbox @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
+                <v-col cols="4" class="text-left">
+                {{ item.sfzjlb }}
+                </v-col>
+                <v-col cols="8" class="text-right">
+                {{ item.xzhbqfs }}元
+                </v-col>
+            </v-row>
+        </v-alert>
+
+        <v-alert text color="green" v-if="allList.fei.length > 0">
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
+            <v-checkbox @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
+                <v-col cols="4" class="text-left">
+                {{ item.sfzjlb }}
+                </v-col>
+                <v-col cols="8" class="text-right">
+                {{ item.xzhbqfs }}元
+                </v-col>
+            </v-row>
+        </v-alert>
+
+        <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
+            <v-checkbox @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fksfk" :key="index">
+                <v-col cols="4" class="text-left">
+                {{ item.sfzjlb }}
+                </v-col>
+                <v-col cols="8" class="text-right">
+                {{ item.xzhbqfs }}元
+                </v-col>
+            </v-row>
+        </v-alert>
+
+
+        <v-alert text color="orange" v-if="allList.wxzj.length > 0">
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
+            <v-checkbox @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.wxzj" :key="index">
+                <v-col cols="4" class="text-left">
+                {{ item.sfzjlb }}
+                </v-col>
+                <v-col cols="8" class="text-right">
+                {{ item.xzhbqfs }}元
+                </v-col>
+            </v-row>
+        </v-alert>
+
+        <!-- <v-col cols="12" style="margin-top:25px;" align="center" justify="center">
+            <v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
+                <v-icon dark left>mdi-keyboard-return</v-icon>
+                返回
             </v-btn>
-          </v-col>
-          <v-col style="font-size:22px;" class="pa-3" cols="12" align="center" justify="center">
-              一体化平台
-          </v-col>
-      </v-row>
+        </v-col> -->
 
-      <v-card>
-
-        <v-row cols="12" style="margin:10px;" align="center" justify="center">
+        <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;" cols="6">收款银行</v-col>
             <v-col cols="6" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
         </v-row>
 
-        <v-row cols="12" style="margin:10px;">
-            <v-col style="color:#c0c0c0;" cols="6">应付金额</v-col>
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
             <v-col cols="6" align="end">{{zje}}元</v-col>
         </v-row>
 
-        <v-row cols="12" style="margin:10px;" align="center" justify="center">
-            <v-col style="color:#c0c0c0;" cols="6">本次付款金额</v-col>
-            <v-col cols="6" align="end">
-                <v-text-field v-model="realMoney">
-                    <v-icon small slot="append">元</v-icon>
-                </v-text-field>
-            </v-col>
-        </v-row>
-
-
-
-
-        <!-- <v-col style="font-size:34px;font-weight: bolder;" class="pa-3" cols="12" align="start" justify="start">
-            元{{zje}}
-        </v-col> -->
-        <v-row cols="12" style="margin:10px;">
+        <v-row cols="12">
             <v-col style="color:#c0c0c0;" cols="6">订单信息</v-col>
             <v-col cols="6" align="end">一体化平台-消费</v-col>
         </v-row>
         <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
-            <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
+            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
                 立即支付
-            </v-btn>
+            </v-btn> -->
+            <v-btn @click="submit" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
-      </v-card>
+    </v-card>
+
+    <!-- 未获取到或匹配到数据 start -->
+    <template v-else>
+        <bit-empty tip="未获取到数据">
+            <template v-slot:btn>
+                <v-btn depressed small @click="getPayList" color="primary">
+                    <v-icon size="18">mdi-refresh</v-icon>
+                    <span style="line-height: 20px;">刷新</span>
+                </v-btn>
+            </template>
+        </bit-empty>
+    </template>
+    <!-- 未获取到或匹配到数据 end -->
+
   </v-container>
 
 </template>
@@ -60,10 +137,23 @@ export default {
   },
   data() {
     return {
+        checkbox1:false,
+        checkbox2:false,
+        checkbox3:false,
+        checkbox4:false,
+        checkbox5:false,
+        shuiData: [],
+        allList:[],
+        zhuanRangZongJi: 0,
+        zhuanRangData: [],
+        chenShouZongJi: 0,
+        chenShouData: [],
+        ifNeedConfirm: false,
         selectModel:'建设银行',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
         realMoney:null,
         zje:0,
+        zhiFuJinEr:0,
         ywxh:"",
         ywbh:"",
         ids:[],
@@ -81,17 +171,47 @@ export default {
 
   },
   methods: {
+    checkboxBt(item,checkbox){
+        console.log('checkboxBt');
+        console.log(item);
+        console.log(checkbox);
+        let money = 0;
+        for(let i = 0;item.length > i; i++){
+            money = money + item[i].xzhbqfs
+        }
+        if(checkbox == false){
+            this.zhiFuJinEr = this.zhiFuJinEr - money;
+        }else{
+            this.zhiFuJinEr = this.zhiFuJinEr + money;
+        }
+
+    },
     getPayList() {
         this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
             console.log('获取税费列表');
             console.log(res);
+            this.allList = res;
             this.shuiData = res.shui;
             this.zhuanRangZongJi = 0;
             this.zhuanRangData = [];
             this.chenShouZongJi = 0;
             this.chenShouData = [];
             this.ifNeedConfirm = false;
-
+            for (let i = 0; this.shuiData.length > i; i++) {
+                if (this.shuiData[i].sfzzt == '-1') {
+                    this.ifNeedConfirm = true;
+                }
+                if (this.shuiData[i].sfzjs == '转让方') {
+                    this.zhuanRangData.push(this.shuiData[i]);
+                    this.zhuanRangZongJi = this.zhuanRangZongJi + this.shuiData[i].xzhbqfs;
+                }
+                if (this.shuiData[i].sfzjs == '承受方') {
+                    this.chenShouData.push(this.shuiData[i]);
+                    this.chenShouZongJi = this.chenShouZongJi + this.shuiData[i].xzhbqfs;
+                }
+            }
+            this.zhuanRangZongJi = this.zhuanRangZongJi.toFixed(2);
+            this.chenShouZongJi = this.chenShouZongJi.toFixed(2);
             for (let i = 0; this.shuiData.length > i; i++) {
                 this.ids.push(this.shuiData[i].sfzjxh);
             }
@@ -118,8 +238,8 @@ export default {
         // data2.orderInfo = {};
         // data2.orderInfo.payOrderNo = this.payOrderNo;
         // data2.orderInfo.orderNo = this.orderNo;
-        if(!this.realMoney){
-            this.$message.error("请填入本次付款金额!");
+        if((this.checkbox1 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+            this.$message.error("请勾选需要支付的费用!");
             return;
         }
         this.$http.post('/workflow/submit', data).then(res => {

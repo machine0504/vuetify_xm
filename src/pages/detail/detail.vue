@@ -588,7 +588,7 @@ export default {
 		},
 		//添加将登人
 		addJdFn(){
-			let jdObj = {grqch:'',zjlb:'身份证',lxdh:'',zjhm:'',gyqk:'',qlfe:'',wxno:'',sfyx:'1'};
+			let jdObj = {grqch:'',zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,lxdh:'',zjhm:'',gyqk:'',qlfe:'',wxno:'',sfyx:'1'};
 			if(this.modulesData.jd_gr.length>0){
 				let canAdd = true;
 				this.modulesData.jd_gr.forEach(val=>{
