@@ -178,6 +178,9 @@ export default {
         );
       } else {
         this.$message.error("请在app中进行扫描");
+        // console.log(window.location.href)
+        // `${window.location.href.replace(window.location.hash,'')}#/user`
+        
       }
     },
   }
