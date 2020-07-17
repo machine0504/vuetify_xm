@@ -32,55 +32,55 @@
 						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
 								<!-- 楼栋信息 -->
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层序号" v-model="bussinfo.zrzh"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									 <bit-select label="幢坐落" v-model="bussinfo.ch" item-text="zl"
 									  item-value="zxh" :items="zh1Items" disabled></bit-select>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="自然起始层" v-model="bussinfo.zrqsc" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="自然终止层" v-model="bussinfo.zrzzc"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="名义层" v-model="bussinfo.myc" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层建筑面积" v-model="bussinfo.cjzmj" 
 									maxlength="15" :counter="15" disabled  ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层套内建筑面积" v-model="bussinfo.ctnjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层阳台面积" v-model="bussinfo.cytmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层共有建筑面积" v-model="bussinfo.cgyjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层分摊建筑面积" v-model="bussinfo.cftjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层半墙面积" v-model="bussinfo.cbqmj"
 									maxlength="5" :counter="5"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层高" v-model="bussinfo.cg"
 									maxlength="20" :counter="20"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="水平投影面积" v-model="bussinfo.sptymj"
 									maxlength="15" :counter="15"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="说明" v-model="bussinfo.sm" 
 									maxlength="500" :counter="500" auto-grow disabled></bit-input>
 								</v-col>
@@ -318,17 +318,10 @@
 				if (this.newItems.length >= 5) {
 					this.$message.error("目前最多拆分为5个!", 2000);
 				} else {
-					if(this.paramObj.type == 'zycf'){
-						let newc1 = JSON.parse(JSON.stringify(this.bussinfo));
-						newc1.ywbh = null;
-						newc1.zrzh = null;
-						this.newItems.push(newc1);
-					}else{
-						let newc2 = JSON.parse(JSON.stringify(this.newItems[0]));
-						newc2.ywbh = null;
-						newc2.zrzh = null;
-						this.newItems.push(newc2);
-					}
+					let newc1 = JSON.parse(JSON.stringify(this.bussinfo));
+					newc1.ywbh = null;
+					newc1.zrzh = null;
+					this.newItems.push(newc1);
 				}
 			},
 			/**删除
