@@ -29,7 +29,7 @@
 								<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 								<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 								<v-expansion-panel-content>
-								<v-row class="pa-0 ma-0">
+								<v-row>
 									<v-col v-if="bussinfo.zxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="幢序号" v-model="bussinfo.zxh" disabled></bit-input>
 									</v-col>
@@ -54,7 +54,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<v-autocomplete label="开发单位:" :disabled="is_success" v-model="bussinfo.kfdwmc" :items="kfitems" :loading="isLoading" 
 										:search-input.sync="kfsearch" no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_text" 
-										:clearable="!is_success" auto-grow flat cache-items :rules="validateRules.NOEmpty"></v-autocomplete>
+										:clearable="!is_success" auto-grow flat cache-items :rules="validateRules.NOEmpty" :rows="rows"></v-autocomplete>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<v-autocomplete label="测绘单位:" :disabled="is_success" v-model="bussinfo.chdwmc" :items="chitems" :loading="isLoading" 
@@ -196,6 +196,7 @@ export default {
 			isLoading: false,
 			ifExpan:true,
 			panel: 0,
+			rows:0,
 			//form表单校验结果
 			valid: true,
 			is_success: true,//默认不可编辑,不保存
