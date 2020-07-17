@@ -81,10 +81,10 @@
                       </v-card> -->
                       <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseWu()">
                       </div>
-                      <div class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
+                      <div class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
                         {{items2.fh}}
                       </div>
-                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
@@ -201,7 +201,7 @@ export default {
   },
   methods: {
     chooseWu(){
-      this.$message.error("无效房或无权房！");
+      this.$message.error("无效房或无权利房！");
     },
     getYwdy(){
       this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
@@ -477,7 +477,7 @@ export default {
   }
 };
 </script>
-<style>
+<style scoped>
 .ps__rail-x {
   display: block;
   z-index: 99; /*大于fixed table 的z-index*/
