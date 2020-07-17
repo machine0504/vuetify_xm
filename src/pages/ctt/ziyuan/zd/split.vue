@@ -32,16 +32,16 @@
 						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
 								<!-- 宗地信息 -->
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="宗地序号" v-model="bussinfo.zdxh" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									 <bit-select label="地籍子区名称" v-model="bussinfo.djzqxh" :items="djzqxhItems" disabled item-text="djzqmc" item-value="djzqxh"></bit-select>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="宗地登记单元代码" v-model="bussinfo.zddjdydm" auto-grow disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="宗地代码" v-model="bussinfo.zddm" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -54,19 +54,19 @@
 									<bit-input label="路街巷" v-model="bussinfo.ljx" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="小区/院号" v-model="bussinfo.xqyh" disabled></bit-input>
+									<bit-input label="小区/院号" v-model="bussinfo.xqyh" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="东至" v-model="bussinfo.dz" disabled></bit-input>
+									<bit-input label="东至" v-model="bussinfo.dz" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="西至" v-model="bussinfo.xz" disabled></bit-input>
+									<bit-input label="西至" v-model="bussinfo.xz" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="南至" v-model="bussinfo.nz" disabled></bit-input>
+									<bit-input label="南至" v-model="bussinfo.nz" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="北至" v-model="bussinfo.bz" disabled></bit-input>
+									<bit-input label="北至" v-model="bussinfo.bz" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="坐落" v-model="bussinfo.zl" disabled auto-grow></bit-input>
@@ -150,27 +150,27 @@
 														maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="小区/院号" v-model="zdItem.xqyh" :rules="validateRules.NOEmpty" 
+														<bit-input label="小区/院号" v-model="zdItem.xqyh" :rules="validateRules.NOEmpty" auto-grow
 														maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="东至" v-model="zdItem.dz" :rules="validateRules.NOEmpty" 
+														<bit-input label="东至" v-model="zdItem.dz" :rules="validateRules.NOEmpty" auto-grow
 														maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="西至" v-model="zdItem.xz" :rules="validateRules.NOEmpty" 
+														<bit-input label="西至" v-model="zdItem.xz" :rules="validateRules.NOEmpty" auto-grow
 														maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="南至" v-model="zdItem.nz" :rules="validateRules.NOEmpty" 
+														<bit-input label="南至" v-model="zdItem.nz" :rules="validateRules.NOEmpty" auto-grow
 														maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="北至" v-model="zdItem.bz" :rules="validateRules.NOEmpty" 
+														<bit-input label="北至" v-model="zdItem.bz" :rules="validateRules.NOEmpty" auto-grow
 														maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="坐落" v-model="zdItem.zl" :rules="validateRules.NOEmpty" 
+														<bit-input label="坐落" v-model="zdItem.zl" :rules="validateRules.NOEmpty"
 														maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -407,21 +407,12 @@
 				if (this.newItems.length >= 5) {
 					this.$message.error("目前最多拆分为5个!", 2000);
 				} else {
-					if(this.paramObj.type == 'zycf'){
-						let newzd1 = JSON.parse(JSON.stringify(this.bussinfo));
-						newzd1.ywbh = null;
-						newzd1.zdxh = null;
-						newzd1.zddjdydm = null;
-						newzd1.zddm = null;
-						this.newItems.push(newzd1);
-					}else{
-						let newzd2 = JSON.parse(JSON.stringify(this.newItems[0]));
-						newzd2.ywbh = null;
-						newzd2.zdxh = null;
-						newzd2.zddjdydm = null;
-						newzd2.zddm = null;
-						this.newItems.push(newzd2);
-					}
+					let newzd1 = JSON.parse(JSON.stringify(this.bussinfo));
+					newzd1.ywbh = null;
+					newzd1.zdxh = null;
+					newzd1.zddjdydm = null;
+					newzd1.zddm = null;
+					this.newItems.push(newzd1);
 				}
 			},
 			/**删除
