@@ -134,6 +134,7 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="出租价格" v-model="modulesData.jd_ql.yyq.cjjg" suffix="元"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq"></bit-date></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.yyq.qljsrq"></bit-date></v-col>
 								</v-row>
@@ -335,8 +336,8 @@ export default {
 			return false;
 		} else {
 			if (this.$route.query.ywbh && this.$route.query.ywxh) {
-				let validatecode = this.$bit.session.getItem('validatecode');
-				if (validatecode != 'Refresh'||grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+				let validatecode = await this.$bit.session.getItem('validatecode');
+				if (validatecode != 'NoRefresh'||grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
 					this.grInfo = grInfo;
 					this.init();
 				}
@@ -347,9 +348,9 @@ export default {
 	},
 	async beforeRouteLeave(to, from, next) {
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
-			this.$bit.session.setItem('validatecode','Refresh');
+			await this.$bit.session.setItem('validatecode','NoRefresh');
 		}else{
-			this.$bit.session.removeItem('validatecode');
+			await this.$bit.session.removeItem('validatecode');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}

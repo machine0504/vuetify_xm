@@ -390,8 +390,8 @@ export default {
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-		let apply = this.$bit.session.getItem('apply');
-		if ((apply != 'Refresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
+		let apply = await this.$bit.session.getItem('apply');
+		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.grInfo = grInfo;
 			await this.init();
 		}else if(this.ywbh){
@@ -400,9 +400,9 @@ export default {
 	},
 	async beforeRouteLeave(to, from, next) {
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
-			this.$bit.session.setItem('apply','Refresh');
+			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
-			this.$bit.session.removeItem('apply');
+			await this.$bit.session.removeItem('apply');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}
@@ -439,7 +439,7 @@ export default {
 					this.showData = moduleConfig.returnShowData;
 					this.modulesData = moduleConfig.returnModuleData;
 					//默认添加将登人
-					if(this.showData.jd_gr.show && this.modulesData.jd_gr.length==0){
+					if(this.showData.jd_gr.applyShow && this.modulesData.jd_gr.length==0){
 						this.modulesData.jd_gr.push({
 							grqch:'',
 							zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,

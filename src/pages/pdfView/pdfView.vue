@@ -13,9 +13,8 @@ export default {
     };
   },
   created() {
-	  console.log(this.$route.query)
 	if(this.$route.query.pdfUrl){
-		let viewerUrl = window.location.href.split('#/')[0].replace('index.html','') + 'pdfjs/web/viewer.html?file='+this.$route.query.pdfUrl;
+		let viewerUrl = decodeURIComponent(this.$route.query.pdfUrl) ;
 		console.log(viewerUrl)
 		this.allurl=viewerUrl;
 	}else{
