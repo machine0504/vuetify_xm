@@ -473,6 +473,8 @@ export default {
       }
       console.log("chooseArry")
       console.log(chooseArry)
+      this.$message.success("提交成功!");
+      this.$bit.router.push('/index');
     },
   }
 };
