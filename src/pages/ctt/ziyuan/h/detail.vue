@@ -476,8 +476,6 @@
 						}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
 							this.$message.error('序号'+(i+1)+'的户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 							return false
-						}else{
-							return true
 						}
 					}
 				   const postData = {
