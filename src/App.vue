@@ -29,6 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
+        <v-btn icon v-if="isLogin" @click="fnCamera">
+          <v-icon>mdi-camera</v-icon>
+        </v-btn>
         <v-btn icon v-if="isLogin" @click="fnScan">
           <v-icon>mdi-credit-card-scan-outline</v-icon>
         </v-btn>
@@ -62,9 +65,7 @@ import Vue from "vue";
 export default {
   name: "App",
   data() {
-    return {
-
-    };
+    return {};
   },
   computed: {
     appBar() {
@@ -116,8 +117,8 @@ export default {
           JSON.parse(window.localStorage.getItem("tempSelectList"))
         );
       });
-    }else{
-      console.log(587)
+    } else {
+      console.log(587);
     }
   },
   methods: {
@@ -143,7 +144,7 @@ export default {
       // }else{
       //   this.$message.error('此设备暂不支持扫描')
       // }
-      let cordova=window.cordova
+      let cordova = window.cordova;
       if (cordova) {
         cordova.plugins.gizscanqrcode.scan(
           {
@@ -173,16 +174,39 @@ export default {
             this.$router.replace(url.result.split("bitscan")[1]);
           },
           error => {
-            this.$message.error("扫描失败");
+            let url = JSON.parse(error);
+            if(url.result==='cancel'){
+              return
+            }else{
+              this.$message.error("扫描失败");
+            }
           }
         );
       } else {
         this.$message.error("请在app中进行扫描");
         // console.log(window.location.href)
         // `${window.location.href.replace(window.location.hash,'')}#/user`
-        
       }
     },
+    fnCamera() {
+      let cordova = window.cordova;
+      if (cordova) {
+        navigator.camera.getPicture(takeSuccess, onFail, {
+          quality: 50, //像素质量[0,100]
+          destinationType: Camera.DestinationType.DATA_URL
+        });
+        //成功回调
+        function takeSuccess(imageData) {
+          alert(imageData)
+        }
+        //失败回调
+        function onFail(message) {
+          alert("Failed because: " + message);
+        }
+      } else {
+        this.$message.error("请在app中进行操作");
+      }
+    }
   }
 };
 </script>
