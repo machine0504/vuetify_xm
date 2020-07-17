@@ -24,7 +24,8 @@
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
                 楼层
-                <!-- <v-checkbox color="info" style="position: inherit;" v-model="checkboxLouCeng" label=""></v-checkbox> -->
+                <v-icon v-if="allChoose && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                <v-icon v-if="!allChoose && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
               </v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
@@ -49,6 +50,8 @@
                     <span v-if="visible">{{danYuanHao}}</span>
                   </transition> -->
                   单元
+                  <v-icon v-if="listData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
                 </v-col>
                 <v-col>
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
@@ -169,41 +172,59 @@ export default {
       },
       allChoose:false,
       hasChoose:false, 
+      queryData:{},
     };
   },
   created() {
-    console.log("dwInfo=====");
-    console.log(dwInfo);
-    let data = this.$route.query;
-    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-    if(dwInfo){
-      data.dwxh = dwInfo.dwxh;
-    }else{
-      data.dwxh = "000";
-    }
+    Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
     this.lhName = decodeURIComponent(this.$route.query.lh);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
+    this.queryData = this.$route.query;
+    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    if(dwInfo){
+      this.queryData.dwxh = dwInfo.dwxh;
+    }else{
+      this.queryData.dwxh = "000";
+    }
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    this.$http.post("/businesslpb/getlpb", data).then(res => {
-      console.log("getlpb=====");
-      console.log(res);
-      this.listData = res.dy;
-      console.log("listData=====");
-      console.log(this.listData);
-      // for(let i = 0;this.listData.length > i; i++){
-      //       this.listData[i].c = this.listData[i].c.reverse();//倒序
-      // }
-      this.danYuanHao = this.listData[this.danyuanIndex].dy;
-    });
+    this.getYwdy();
   },
   async mounted() { 
 
   },
   methods: {
+    getYwdy(){
+      this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
+        console.log("getYwdy=====");
+        console.log(res);
+        if(res.ywdy.llywmc){
+          console.log(res.ywdy.llywmc.indexOf("预售许可"));
+          if((res.ywdy.llywmc.indexOf("预售许可") == 0) || (res.ywdy.llywmc.indexOf("现售许可") == 0)){
+            this.hasChoose = true;
+            console.log("true");
+          }
+        }
+        this.getlpb();
+      });
+    },
+    getlpb(){
+      this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
+        console.log("getlpb=====");
+        console.log(res);
+        this.listData = res.dy;
+        console.log("listData=====");
+        console.log(this.listData);
+        // for(let i = 0;this.listData.length > i; i++){
+        //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+        // }
+        this.danYuanHao = this.listData[this.danyuanIndex].dy;
+        Vue.prototype.$loading.hide();
+      });
+    },
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
@@ -557,6 +578,15 @@ export default {
   padding: 0;
   margin-top: 15.5px;
   margin-left: 10px;
+}
+.v-input__control{
+  display: inline;
+}
+.v-input__slot{
+  display: inline;
+}
+.checkBox{
+  display: inline;
 }
 </style>
  
