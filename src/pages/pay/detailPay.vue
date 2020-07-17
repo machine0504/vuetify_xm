@@ -32,7 +32,7 @@
 						{{ item.sfzjlb }}
 						</v-col>
 						<v-col cols="9" class="text-right">
-						111111元(买方)
+						{{ item.xzhbqfs }}元
 						</v-col>
 					</v-row>
 				</v-alert>
@@ -44,7 +44,7 @@
 						{{ item.sfzjlb }}
 						</v-col>
 						<v-col cols="9" class="text-right">
-						111111元(买方)
+						{{ item.xzhbqfs }}元
 						</v-col>
 					</v-row>
 				</v-alert>
