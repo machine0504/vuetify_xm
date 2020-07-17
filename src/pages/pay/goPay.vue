@@ -1,9 +1,9 @@
 <template>
   <v-container>
-    <v-card class="pa-3">
-        <v-alert text color="info" v-if="allList.shui">
+    <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
+        <v-alert text color="info" v-if="allList.shui.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费</h4>
-            <v-checkbox @change="checkboxBt(allList.shui,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
+            <v-checkbox color="info" @change="checkboxBt(allList.shui,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
             <template v-if="chenShouData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
                     <v-col cols="4" class="text-left">
@@ -30,9 +30,9 @@
             </template>
         </v-alert>
 
-        <v-alert text color="deep-orange" v-if="allList.ldgh">
+        <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
-            <v-checkbox style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
+            <v-checkbox @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
                 <v-col cols="4" class="text-left">
                 {{ item.sfzjlb }}
@@ -43,9 +43,9 @@
             </v-row>
         </v-alert>
 
-        <v-alert text color="green" v-if="allList.fei">
+        <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
-            <v-checkbox style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
+            <v-checkbox @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
                 <v-col cols="4" class="text-left">
                 {{ item.sfzjlb }}
@@ -56,9 +56,9 @@
             </v-row>
         </v-alert>
 
-        <v-alert text color="blue-grey" v-if="allList.fksfk">
+        <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
-            <v-checkbox style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
+            <v-checkbox @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fksfk" :key="index">
                 <v-col cols="4" class="text-left">
                 {{ item.sfzjlb }}
@@ -70,9 +70,9 @@
         </v-alert>
 
 
-        <v-alert text color="orange" v-if="allList.wxzj">
+        <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
-            <v-checkbox style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
+            <v-checkbox @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.wxzj" :key="index">
                 <v-col cols="4" class="text-left">
                 {{ item.sfzjlb }}
@@ -111,6 +111,19 @@
             <v-btn @click="submit" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
+
+    <!-- 未获取到或匹配到数据 start -->
+    <template v-else>
+        <bit-empty tip="未获取到数据">
+            <template v-slot:btn>
+                <v-btn depressed small @click="getPayList" color="primary">
+                    <v-icon size="18">mdi-refresh</v-icon>
+                    <span style="line-height: 20px;">刷新</span>
+                </v-btn>
+            </template>
+        </bit-empty>
+    </template>
+    <!-- 未获取到或匹配到数据 end -->
 
   </v-container>
 
@@ -162,6 +175,16 @@ export default {
         console.log('checkboxBt');
         console.log(item);
         console.log(checkbox);
+        let money = 0;
+        for(let i = 0;item.length > i; i++){
+            money = money + item[i].xzhbqfs
+        }
+        if(checkbox == false){
+            this.zhiFuJinEr = this.zhiFuJinEr - money;
+        }else{
+            this.zhiFuJinEr = this.zhiFuJinEr + money;
+        }
+
     },
     getPayList() {
         this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
@@ -215,8 +238,8 @@ export default {
         // data2.orderInfo = {};
         // data2.orderInfo.payOrderNo = this.payOrderNo;
         // data2.orderInfo.orderNo = this.orderNo;
-        if(!this.realMoney){
-            this.$message.error("请填入本次付款金额!");
+        if((this.checkbox1 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+            this.$message.error("请勾选需要支付的费用!");
             return;
         }
         this.$http.post('/workflow/submit', data).then(res => {
