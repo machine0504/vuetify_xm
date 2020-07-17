@@ -69,7 +69,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="名称" v-model="jd.grqch" :rules="formRules.nameRules"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow :label="jd.zjlb" v-model="jd.zjhm" :rules="formRules.IDRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="jd.lxdh" :rules="formRules.mobileRules"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="jd.lxdh" :rules="formRules.NOEmpty"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="jd.wxno"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.jd_ql.syq.gyqk=='按份共有'"><bit-input label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
 								</v-row>
@@ -425,6 +425,17 @@ export default {
 					let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res)
 					this.showData = moduleConfig.returnShowData;
 					this.modulesData = moduleConfig.returnModuleData;
+					//默认添加将登人
+					if(this.showData.jd_gr.show && this.modulesData.jd_gr.length==0){
+						this.modulesData.jd_gr.push({
+							grqch:'',
+							zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
+							zjhm:'',
+							gyqk:'',
+							qlfe:'',
+							sfyx:'1',
+						})
+					}
 					this.isLoad = false;
 					this.isErr = false;
 					console.log('模块展示:',this.showData)
@@ -453,7 +464,7 @@ export default {
 		},
 		//添加将登人
 		addJdFn(){
-			let jdObj = {grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'};
+			let jdObj = {grqch:'',zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,zjhm:'',gyqk:'',qlfe:'',sfyx:'1'};
 			if(this.modulesData.jd_gr.length>0){
 				let canAdd = true;
 				this.modulesData.jd_gr.forEach(val=>{

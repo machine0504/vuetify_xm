@@ -414,7 +414,7 @@ export default {
 				if(!isExist){
 					this.modulesData.jd_gr.push({
 						grqch:this.grInfo.grqch,
-						zjlb:'身份证',
+						zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
 						zjhm:this.grInfo.zjhm,
 						lxdh:this.grInfo.lxdh,
 						wxno:this.grInfo.wxno
@@ -423,7 +423,7 @@ export default {
 			}else{
 				this.modulesData.jd_gr.push({
 					grqch:this.grInfo.grqch,
-					zjlb:'身份证',
+					zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
 					lxdh:this.grInfo.lxdh,
 					wxno:this.grInfo.wxno
