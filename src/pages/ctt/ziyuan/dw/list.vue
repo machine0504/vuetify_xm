@@ -181,7 +181,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '单位名称',value: 'dwqch',align: 'center'},
+						/* {text: '单位名称',value: 'dwqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -192,7 +192,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '单位名称',value: 'dwqch',align: 'center'},
+						/* {text: '单位名称',value: 'dwqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -335,7 +335,7 @@
 				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				     this.$message.error('待合并单位不能少于2个,请确认!')
 				 	return false
-				 }else if(this.selectedItems.length >= 5){
+				 }else if(this.selectedItems.length > 5){
 				 	this.$message.error("目前待合并单位最多为5个,请确认!");
 				 	return false
 				 }else {
