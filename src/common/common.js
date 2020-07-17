@@ -348,16 +348,16 @@
 					returnShowData.jd_f = {show:false,name:'将登房'};
 					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 					//将登人
-					returnShowData.jd_gr = {show:true,name:'将登人'};
+					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
 					//将登权利
 					returnShowData.jd_ql = {};
 					returnModuleData.jd_ql={};
 					//所有权
-					returnShowData.jd_ql.syq = {show:true,name:'将登权利(所有权)'};
+					returnShowData.jd_ql.syq = {show:false,name:'将登权利(所有权)'};
 					returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
 					//抵押权
-					returnShowData.jd_ql.dyq = {show:true,name:'将登权利(抵押权)'};
+					returnShowData.jd_ql.dyq = {show:false,name:'将登权利(抵押权)'};
 					returnModuleData.jd_ql.dyq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.dyq)?moduleData.jd_ql.dyq:{};
 					//用益权
 					returnShowData.jd_ql.yyq = {show:false,name:'将登权利(用益权)'};
@@ -492,13 +492,13 @@
 					returnShowData.jd_f = {show:false,name:'将登房'};
 					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 					//将登人
-					returnShowData.jd_gr = {show:true,name:'将登人'};
+					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
 					//将登权利
 					returnShowData.jd_ql = {};
 					returnModuleData.jd_ql={};
 					//所有权
-					returnShowData.jd_ql.syq = {show:true,name:'将登权利(所有权)'};
+					returnShowData.jd_ql.syq = {show:false,name:'将登权利(所有权)'};
 					returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
 					//抵押权
 					returnShowData.jd_ql.dyq = {show:false,name:'将登权利(抵押权)'};
@@ -586,7 +586,7 @@
 					
 					//将登房
 					returnShowData.jd_f = {show:true,name:'将登房'};
-					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
+					returnModuleData.jd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
 					//将登人
 					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
@@ -732,13 +732,13 @@
 					returnShowData.jd_f = {show:false,name:'将登房'};
 					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 					//将登人
-					returnShowData.jd_gr = {show:true,name:'将登人'};
+					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
 					//将登权利
 					returnShowData.jd_ql = {};
 					returnModuleData.jd_ql={};
 					//所有权
-					returnShowData.jd_ql.syq = {show:true,name:'将登权利(所有权)'};
+					returnShowData.jd_ql.syq = {show:false,name:'将登权利(所有权)'};
 					returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
 					//抵押权
 					returnShowData.jd_ql.dyq = {show:false,name:'将登权利(抵押权)'};
@@ -826,7 +826,7 @@
 					
 					//将登房
 					returnShowData.jd_f = {show:true,name:'将登房'};
-					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
+					returnModuleData.jd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
 					//将登人
 					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
@@ -972,13 +972,13 @@
 					returnShowData.jd_f = {show:false,name:'将登房'};
 					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 					//将登人
-					returnShowData.jd_gr = {show:true,name:'将登人'};
+					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
 					//将登权利
 					returnShowData.jd_ql = {};
 					returnModuleData.jd_ql={};
 					//所有权
-					returnShowData.jd_ql.syq = {show:true,name:'将登权利(所有权)'};
+					returnShowData.jd_ql.syq = {show:false,name:'将登权利(所有权)'};
 					returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
 					//抵押权
 					returnShowData.jd_ql.dyq = {show:false,name:'将登权利(抵押权)'};
@@ -1066,7 +1066,7 @@
 					
 					//将登房
 					returnShowData.jd_f = {show:true,name:'将登房'};
-					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
+					returnModuleData.jd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
 					//将登人
 					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
@@ -1212,13 +1212,13 @@
 					returnShowData.jd_f = {show:false,name:'将登房'};
 					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 					//将登人
-					returnShowData.jd_gr = {show:true,name:'将登人'};
+					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
 					//将登权利
 					returnShowData.jd_ql = {};
 					returnModuleData.jd_ql={};
 					//所有权
-					returnShowData.jd_ql.syq = {show:true,name:'将登权利(所有权)'};
+					returnShowData.jd_ql.syq = {show:false,name:'将登权利(所有权)'};
 					returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
 					//抵押权
 					returnShowData.jd_ql.dyq = {show:false,name:'将登权利(抵押权)'};
@@ -1306,7 +1306,7 @@
 					
 					//将登房
 					returnShowData.jd_f = {show:true,name:'将登房'};
-					returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
+					returnModuleData.jd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
 					//将登人
 					returnShowData.jd_gr = {show:false,name:'将登人'};
 					returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];

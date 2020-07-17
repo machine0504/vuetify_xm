@@ -3,14 +3,11 @@
     <v-card elevation="12">
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>
-        <v-toolbar-title>账户切换</v-toolbar-title>
+        <v-toolbar-title>角色切换</v-toolbar-title>
       </v-toolbar>
       <v-list shaped rounded>
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
-            <!-- <v-list-item-icon>
-              <v-icon v-text="item.icon" color="info"></v-icon>
-            </v-list-item-icon>-->
             <v-list-item-content @click="loginFn(item.grxh)">
               <v-list-item-title v-text="item.dwlb"></v-list-item-title>
             </v-list-item-content>
@@ -31,7 +28,7 @@ export default {
   async created() {
     //默认进来选中角色
     await this.$http.get("/v1/user/getSession").then(res => {
-        console.log(res)
+      console.log(res)
       this.items = res.ssdwlb;
       let dqdwlb = res.dqdwlb[0].dwlb;
       this.items.map((v, i) => {

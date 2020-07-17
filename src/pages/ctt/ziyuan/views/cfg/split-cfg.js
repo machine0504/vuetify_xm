@@ -24,10 +24,21 @@ let Split = {
             click: ($vue) => {
                 //校验
                 $vue.$refs.form.validate()
-                if ($vue.valid) {
+                if ($vue.valid ) {
                     if ($vue.params.bussInfo.new.length < 2) {
-                        $vue.$message.error("拆分后的层不应少于2个，请确认")
+                        $vue.$message.error(`拆分后的${$vue.zyName}不应少于2个，请确认`)
                         return false
+                    }
+                    //自定义校验
+                    let validator = $vue.cfg.saveValidator
+                    if(validator !== undefined && validator !== null){
+                        let res = validator
+                        if(validator instanceof Function){
+                            res = validator($vue,$vue.params.bussInfo.old,$vue.params.bussInfo.new)
+                        }
+                        if(!res){
+                            return
+                        }
                     }
 
                     let pData = {

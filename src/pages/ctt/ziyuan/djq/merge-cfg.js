@@ -1,7 +1,10 @@
-import {formItems,queryXZQHItem} from '@/pages/ctt/ziyuan/djq/util'
+import {formItems,queryXZQHItem} from './util'
 
 let Merge = {
     formItems,
+    saveValidator($vue,oldItems,newItems){
+        return true
+    },
 }
 
 let YwMerge = {
@@ -13,6 +16,9 @@ let YwMerge = {
 
 let YwMergeEdit = {
     formItems,
+    saveValidator($vue,oldItems,newItems){
+        return true
+    },
     pageData: {
         xzqhItems: queryXZQHItem,
     }
