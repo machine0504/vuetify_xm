@@ -40,7 +40,7 @@
 								<bit-input label="宗地登记单元代码" v-model="zdItem.zddjdydm" auto-grow  disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
-								<bit-input label="宗地代码" v-model="zdItem.zddm"  disabled></bit-input>
+								<bit-input label="宗地代码" v-model="zdItem.zddm" auto-grow disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-select label="宗地特征码1" v-model="zdItem.zdtzm1" item-text="dickey"
@@ -56,23 +56,23 @@
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-input label="小区/院号" v-model="zdItem.xqyh" 
-								maxlength="20" :counter="20" disabled  ></bit-input>
+								maxlength="20" :counter="20" disabled  auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-input label="东至" v-model="zdItem.dz"
-								maxlength="100" :counter="100" disabled ></bit-input>
+								maxlength="100" :counter="100" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-input label="西至" v-model="zdItem.xz"
-								maxlength="100" :counter="100" disabled ></bit-input>
+								maxlength="100" :counter="100" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-input label="南至" v-model="zdItem.nz"
-								maxlength="100" :counter="100" disabled ></bit-input>
+								maxlength="100" :counter="100" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-input label="北至" v-model="zdItem.bz"
-								maxlength="100" :counter="100" disabled ></bit-input>
+								maxlength="100" :counter="100" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
 								<bit-input label="坐落" v-model="zdItem.zl"  hint="必填" persistent-hint
@@ -152,7 +152,7 @@
 							<bit-input label="宗地登记单元代码" v-model="bussinfo.zddjdydm" auto-grow  disabled></bit-input>
 						</v-col>
 						<v-col v-if="bussinfo.zddm" class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="宗地代码" v-model="bussinfo.zddm" disabled></bit-input>
+							<bit-input label="宗地代码" v-model="bussinfo.zddm" disabled auto-grow></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
 							<bit-select label="宗地特征码1" :disabled="is_success" :clearable="!is_success" v-model="bussinfo.zdtzm1" item-text="dickey"
@@ -167,23 +167,23 @@
 							:disabled="is_success" :clearable="!is_success" auto-grow ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="小区/院号" v-model="bussinfo.xqyh" maxlength="20" :counter="20"
+							<bit-input label="小区/院号" v-model="bussinfo.xqyh" maxlength="20" :counter="20" auto-grow
 							:disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="东至" v-model="bussinfo.dz" :rules="validateRules.NOEmpty" 
+							<bit-input label="东至" v-model="bussinfo.dz" :rules="validateRules.NOEmpty" auto-grow
 							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="西至" v-model="bussinfo.xz" :rules="validateRules.NOEmpty" 
+							<bit-input label="西至" v-model="bussinfo.xz" :rules="validateRules.NOEmpty" auto-grow
 							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="南至" v-model="bussinfo.nz" :rules="validateRules.NOEmpty" 
+							<bit-input label="南至" v-model="bussinfo.nz" :rules="validateRules.NOEmpty" auto-grow
 							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="北至" v-model="bussinfo.bz" :rules="validateRules.NOEmpty" 
+							<bit-input label="北至" v-model="bussinfo.bz" :rules="validateRules.NOEmpty" auto-grow
 							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
