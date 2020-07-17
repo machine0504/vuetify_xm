@@ -21,7 +21,12 @@ let YwDetail = {
     }
 }
 
-let YwDetailEdit = {}
+let YwDetailEdit = {
+    formItems,
+    pageData: {
+        djqItems: queryDjqItem,
+    }
+}
 
 let Cancel = {
     formItems,
