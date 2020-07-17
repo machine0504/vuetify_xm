@@ -3,7 +3,7 @@
     <v-card elevation="12">
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>
-        <v-toolbar-title>角色切换</v-toolbar-title>
+        <v-toolbar-title>账户切换</v-toolbar-title>
       </v-toolbar>
       <v-list shaped rounded>
         <v-list-item-group color="primary" v-model="item">
@@ -127,12 +127,12 @@ export default {
           //存到vuex
           await this.$store.commit("userInfo/set", res);
           await this.$loading.hide();
-          await this.$message.success("角色切换成功!");
+          await this.$message.success("账户切换成功!");
           this.$router.replace("/index");
         })
         .catch(async err => {
           await this.$loading.hide();
-          await this.$message.error("角色切换失败,请重试!");
+          await this.$message.error("账户切换失败,请重试!");
         });
     }
   }

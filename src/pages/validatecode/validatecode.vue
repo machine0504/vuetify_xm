@@ -93,7 +93,7 @@
 			</template>
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="showData && showData.jd_ql.dyq.show && ywdy.hddy.hdczqllb=='抵押权'">
+			<template v-if="showData && showData.jd_ql.dyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -414,7 +414,7 @@ export default {
 				if(!isExist){
 					this.modulesData.jd_gr.push({
 						grqch:this.grInfo.grqch,
-						zjlb:'身份证',
+						zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
 						zjhm:this.grInfo.zjhm,
 						lxdh:this.grInfo.lxdh,
 						wxno:this.grInfo.wxno
@@ -423,7 +423,7 @@ export default {
 			}else{
 				this.modulesData.jd_gr.push({
 					grqch:this.grInfo.grqch,
-					zjlb:'身份证',
+					zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
 					zjhm:this.grInfo.zjhm,
 					lxdh:this.grInfo.lxdh,
 					wxno:this.grInfo.wxno

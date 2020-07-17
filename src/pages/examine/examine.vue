@@ -492,6 +492,8 @@ export default {
 				let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
 				this.showData = moduleConfig.returnShowData;
 				this.modulesData = moduleConfig.returnModuleData;
+				console.log('模块展示:', this.showData);
+				console.log('数据:', this.modulesData);
 				//添加抵押权人
 				let isExist = false;
 				this.modulesData.jd_gr.forEach(val=>{
