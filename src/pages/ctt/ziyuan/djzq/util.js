@@ -1,32 +1,27 @@
-import {queryXzqhList} from '@/apis/ctt-djq'
 import validateRules from '@/common/validate-rules'
-//todo
+
 export const queryDjqItem = ($vue) => {
     return new Promise((resolve, reject) => {
-        queryXzqhList().then(resp => {
-            console.log('查询行政区区划', resp)
-            let result = []
-            for (let item of resp.rows) {
-                let text = item.qxmc
-                if (item.sh2mc) {
-                    text = item.sh2mc + '-' + text
+        this.$http.post("/businesszy/djq/querybycjr", {"query": {"issfyx": "1"}})
+            .then(res => {
+                let result = []
+                if (res && res.rows && res.rows.length > 0) {
+                    let itemList = res.rows
+                    for (let item of itemList) {
+                        result.push({
+                            value: item.djqxh,
+                            text: item.djqmc
+                        })
+                    }
                 }
-                if (item.sh1mc) {
-                    text = item.sh1mc + '-' + text
-                }
-                result.push({
-                    value: item.xzqhxh,
-                    text: text
-                })
-            }
-            resolve(result)
-        }).catch(err => {
+                resolve(result)
+            }).catch(err => {
             reject(err)
         })
     })
 }
 
-export const  formItems = [
+export const formItems = [
     {
         text: '地籍区',
         value: 'djqxh',
