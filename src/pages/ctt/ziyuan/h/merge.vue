@@ -443,12 +443,7 @@
 					}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
 						this.$message.error('户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 						return false
-					}else{
-						return true
 					}
-					
-					
-					
 					
 					for (let i=0;i<this.oldItems.length;i++) {
 						if(this.obj.fh == this.oldItems[i].fh){
