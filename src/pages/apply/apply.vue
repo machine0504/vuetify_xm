@@ -363,7 +363,8 @@ export default {
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-		if ((grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
+		let apply = this.$bit.session.getItem('apply');
+		if ((apply != 'Refresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.grInfo = grInfo;
 			await this.init();
 		}else if(this.ywbh){
@@ -371,7 +372,10 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
-		if (to.path.indexOf('/ctt/ht')!=-1) {} else {
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+			this.$bit.session.setItem('apply','Refresh');
+		}else{
+			this.$bit.session.removeItem('apply');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}

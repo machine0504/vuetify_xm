@@ -1,7 +1,62 @@
 <template>
 	<v-container>
 		<v-container>
-			<v-card light dense v-if="zhuanRangData.length > 0">
+			<v-card class="pa-3">
+				<v-alert text color="info">
+					<h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费</h4>
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
+						<v-col cols="3" class="text-left">
+						{{ item.sfzjlb }}：
+						</v-col>
+						<v-col cols="9" class="text-right">
+						{{ item.xzhbqfs }}元(买方)
+						</v-col>
+					</v-row>
+
+					<v-divider class="my-4 info" style="opacity: 0.22"></v-divider>
+
+					<v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
+						<v-col cols="3" class="text-left">
+						{{ item.sfzjlb }}：
+						</v-col>
+						<v-col cols="9" class="text-right">
+						{{ item.xzhbqfs }}元(卖方)
+						</v-col>
+					</v-row>
+				</v-alert>
+
+				<v-alert text color="deep-orange">
+					<h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
+					<v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
+						<v-col cols="3" class="text-left">
+						{{ item.sfzjlb }}
+						</v-col>
+						<v-col cols="9" class="text-right">
+						111111元(买方)
+						</v-col>
+					</v-row>
+				</v-alert>
+
+				<v-alert text color="green">
+					<h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
+					<v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
+						<v-col cols="3" class="text-left">
+						{{ item.sfzjlb }}
+						</v-col>
+						<v-col cols="9" class="text-right">
+						111111元(买方)
+						</v-col>
+					</v-row>
+				</v-alert>
+
+				<v-col cols="12" style="margin-top:25px;" align="center" justify="center">
+					<v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
+						<v-icon dark left>mdi-keyboard-return</v-icon>
+						返回
+					</v-btn>
+				</v-col>
+			</v-card>
+			<!-- <v-card light dense v-if="zhuanRangData.length > 0">
 				<v-card-title class="headline">
 					<v-icon>mdi-skype</v-icon>
 					卖方
@@ -12,12 +67,12 @@
 				<v-col style="margin-left:25px;" cols="12">
 					<span>总金额：{{ zhuanRangZongJi }}元</span>
 				</v-col>
-				<!-- <v-col v-if="!ifNeedConfirm" cols="12" align="center" justify="center">
+				<v-col v-if="!ifNeedConfirm" cols="12" align="center" justify="center">
 					<v-btn @click="zhuanRangZhifu" width="250" outlined light color="#fff">支付{{ zhuanRangZongJi }}元</v-btn>
-				</v-col> -->
-			</v-card>
+				</v-col>
+			</v-card> -->
 
-			<v-card style="margin-top:20px;" light dense v-if="chenShouData.length > 0">
+			<!-- <v-card style="margin-top:20px;" light dense v-if="chenShouData.length > 0">
 				<v-card-title class="headline">
 					<v-icon>mdi-skype</v-icon>
 					买方
@@ -28,17 +83,12 @@
 				<v-col style="margin-left:25px;" cols="12">
 					<span>总金额：{{ chenShouZongJi }}元</span>
 				</v-col>
-				<!-- <v-col v-if="!ifNeedConfirm" cols="12" align="center" justify="center">
+				<v-col v-if="!ifNeedConfirm" cols="12" align="center" justify="center">
 					<v-btn @click="chenShouZhifu" width="250" outlined light color="#fff">支付{{ chenShouZongJi }}元</v-btn>
-				</v-col> -->
-			</v-card>
+				</v-col>
+			</v-card> -->
 
-			<v-col cols="12" style="margin-top:25px;" align="center" justify="center">
-				<v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
-					<v-icon dark left>mdi-keyboard-return</v-icon>
-					返回
-				</v-btn>
-			</v-col>
+
 		</v-container>
 	</v-container>
 </template>
@@ -49,6 +99,7 @@ export default {
 	data() {
 		return {
 			shuiData: [],
+			allList:[],
 			zhuanRangZongJi: 0,
 			zhuanRangData: [],
 			chenShouZongJi: 0,
@@ -111,6 +162,7 @@ export default {
 			this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
 				console.log('获取税费列表');
 				console.log(res);
+				this.allList = res;
 				this.shuiData = res.shui;
 				this.zhuanRangZongJi = 0;
 				this.zhuanRangData = [];

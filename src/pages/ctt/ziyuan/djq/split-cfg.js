@@ -1,4 +1,4 @@
-import {queryXZQHItem, formItems} from '@/pages/ctt/ziyuan/djq/util'
+import {queryXZQHItem, formItems} from './util'
 
 let Split = {
     formItems,
@@ -6,6 +6,9 @@ let Split = {
 
 let YwSplit = {
     formItems,
+    saveValidator($vue,oldItems,newItems){
+      return true
+    },
     pageData: {
         xzqhItems: queryXZQHItem,
     }
@@ -13,6 +16,9 @@ let YwSplit = {
 
 let YwSplitEdit = {
     formItems,
+    saveValidator($vue,oldItems,newItems){
+        return true
+    },
     pageData: {
         xzqhItems: queryXZQHItem,
     }
