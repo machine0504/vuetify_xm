@@ -14,19 +14,22 @@
 								<bit-select label="建筑物状态" v-model="zhxx.jzhwzht" item-text="text" item-value="value" :items="qxfItems" disabled></bit-select>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
-								<bit-input label="幢登记单元代码" v-model="zhxx.zhdjdydm" disabled></bit-input>
+								<bit-input label="幢登记单元代码" v-model="zhxx.zhdjdydm" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
-								<bit-input label="幢编码" v-model="zhxx.zhbm" disabled></bit-input>
+								<bit-input label="幢编码" v-model="zhxx.zhbm" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
-								<bit-input label="宗地坐落" v-model="zhxx.zdzl" auto-grow disabled></bit-input>
+								<bit-input label="宗地坐落" v-model="zhxx.zdzl" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
-								<bit-input label="项目名称" v-model="zhxx.xmmc" maxlength="50" :counter="50" disabled></bit-input>
+								<bit-input label="项目名称" v-model="zhxx.xmmc" maxlength="50" :counter="50" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
-								<bit-input label="开发单位" v-model="zhxx.kfdwmc" disabled></bit-input>
+								<bit-input label="开发单位" v-model="zhxx.kfdwmc" disabled auto-grow></bit-input>
+							</v-col>
+							<v-col class="pa-0" cols="12" sm="6">
+								<bit-input label="测绘单位" v-model="zhxx.chdwmc" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
 								<bit-input label="路街巷" v-model="zhxx.ljx" maxlength="100" :counter="100" disabled auto-grow></bit-input>
@@ -115,20 +118,23 @@
 									 disabled></bit-select>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢登记单元代码" v-model="zhxx_xf.zhdjdydm" disabled></bit-input>
+									<bit-input label="幢登记单元代码" v-model="zhxx_xf.zhdjdydm" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="幢编码" v-model="zhxx_xf.zhbm" disabled></bit-input>
+									<bit-input label="幢编码" v-model="zhxx_xf.zhbm" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="宗地坐落" v-model="zhxx_xf.zdzl" auto-grow disabled></bit-input>
+									<bit-input label="宗地坐落" v-model="zhxx_xf.zdzl" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
 									<bit-input label="项目名称" v-model="zhxx_xf.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
-									 clearable></bit-input>
+									 clearable auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
-									<bit-input label="开发单位" v-model="zhxx_xf.kfdwmc" disabled></bit-input>
+									<bit-input label="开发单位" v-model="zhxx_xf.kfdwmc" disabled auto-grow></bit-input>
+								</v-col>
+								<v-col class="pa-0" cols="12" sm="6">
+									<bit-input label="测绘单位" v-model="zhxx_xf.chdwmc" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">
 									<bit-input label="路街巷" v-model="zhxx_xf.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
@@ -267,7 +273,7 @@
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="室号/部位" v-model="huItem.fh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
-											 disabled></bit-input>
+											 disabled auto-grow></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
@@ -333,7 +339,7 @@
 											 disabled></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input label="说明" v-model="huItem.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="500" :counter="500"
+											<bit-input label="说明" v-model="huItem.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="100" :counter="100"
 											 disabled></bit-input>
 										</v-col>
 									</v-row>
@@ -393,7 +399,7 @@
 											</v-col>
 											<v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-input label="室号/部位" v-model="huItem.fh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
-												 clearable></bit-input>
+												 clearable auto-grow></bit-input>
 											</v-col>
 											<v-col class="py-0" cols="12" sm="6" lg="4">
 												<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
@@ -459,8 +465,8 @@
 												 clearable></bit-input>
 											</v-col>
 											<v-col class="py-0" cols="12" sm="6" lg="4">
-												<bit-input label="说明" v-model="huItem.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="500"
-												 :counter="500" clearable></bit-input>
+												<bit-input label="说明" v-model="huItem.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="100"
+												 :counter="100" clearable></bit-input>
 											</v-col>
 										</v-row>
 									</v-card>
