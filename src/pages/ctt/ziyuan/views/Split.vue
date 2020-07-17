@@ -1,5 +1,5 @@
 <template>
-    <div class="page-detail pa-3">
+    <v-container>
         <!-- 业务基本信息 -->
         <template v-if="params.ywbh">
             <div class="bit-title">
@@ -89,19 +89,18 @@
                             v-model="valid">
                         <v-container v-show="activeBtn ==='b1' "
                                      class="pa-0 mb-12 pb-4">
-                            <v-expansion-panels>
+                            <v-expansion-panels  v-model="panel">
                                 <v-expansion-panel v-for="(bussInfo,i) in newItems"
-                                                   :key="i"
-                                                   active-class>
+                                                   :key="i">
                                     <v-expansion-panel-header>
                                         序号{{i+1}}
-                                        <v-btn v-show="cfg.showDeleteBth"
+                                        <v-btn v-show="cfg.editable && params.bussInfo.new && params.bussInfo.new.length > 2"
                                                absolute
                                                right
                                                class="mr-12 red lighten-1"
                                                rounded
                                                dark
-                                               @click.stop="params.newItems.splice(i, 1)">删除
+                                               @click.stop="params.bussInfo.new.splice(i, 1)">删除
                                         </v-btn>
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
@@ -177,7 +176,7 @@
                 </div>
             </div>
         </template>
-    </div>
+    </v-container>
 </template>
 
 <script>
@@ -203,6 +202,7 @@
             return {
                 valid: true,
                 activeBtn: 'b0',
+                panel: 0,
             }
         },
         computed:{
