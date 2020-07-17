@@ -1,7 +1,7 @@
 <template>
-	<v-container>
+	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
-		<template v-if="ywbh !=null ">
+		<template v-if="ywbh_yw">
 			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
@@ -10,7 +10,7 @@
 							<v-row class="pa-0 ma-0">
 								<template>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-										<bit-input disabled label="业务编号" :value="ywbh"></bit-input>
+										<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
 									</v-col>
 								</template>
 							</v-row>
@@ -22,7 +22,7 @@
 		<!-- 合并前 -->
 		<template >
 			<div class="bit-title"><bit-title title="户信息"></bit-title></div>
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-expansion-panels v-model="panel">
 				<v-expansion-panel v-for="(huItem,i) in oldItems" :key="i" active-class="">
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -32,7 +32,7 @@
 								<v-col v-show="huItem.hxh" class="py-0" cols="12" sm="6" lg="4">
 									<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6">
+								<v-col class="py-0" cols="12" sm="6" lg="4">
 									<bit-select label="幢坐落" v-model="huItem.zxh" :items="zh1" disabled item-text="zl" item-value="zxh"></bit-select>
 								</v-col>
 								<v-col v-show="jzhwzht" class="py-0" cols="12" sm="6" lg="4">
@@ -127,7 +127,7 @@
 		</v-container>
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 				<v-card v-if="obj" class="pa-3">
 					<v-row>
 						<v-col v-show="obj.hxh" class="py-0" cols="12" sm="6" lg="4">
@@ -255,7 +255,7 @@
 			</v-btn>
 		</v-bottom-navigation>
 		</template>
-	</v-container>
+	</div>
 </template>
 
 <script>
@@ -282,7 +282,7 @@
 			jzhwzht:'',
 			zh1: [],
 			rows: 1,
-			ywbh:null,
+			ywbh_yw:null,
 			//底部导航
 			activeBtn: 0,
 			//是否正在编辑
@@ -422,10 +422,37 @@
 						return false
 					}
 					
+					let _zrqsc = parseInt(this.obj.qsc)
+					let _zrzzc = parseInt(this.obj.zhzhc)
+					let current_dscs = 0
+					let current_dxcs = 0
+					for(let i in this.zh1){
+						let zh=this.zh1[i]
+						if(this.obj.zxh==zh.zxh){
+							current_dscs=zh.dscs
+							current_dxcs=zh.dxcs
+							break
+						}
+					}
+					if(_zrqsc>_zrzzc){
+						this.$message.error('户起始层('+_zrqsc+')不能大于终止层('+_zrzzc+')，请确认!')
+						return false
+					}else if(_zrzzc>current_dscs){
+						this.$message.error('户终止层('+_zrzzc+')不能大于当前幢的地上层数('+current_dscs+')，请确认!')
+						return false
+					}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
+						this.$message.error('户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
+						return false
+					}else{
+						return true
+					}
+					
+					
+					
 					
 					for (let i=0;i<this.oldItems.length;i++) {
-						if(this.obj.hh == this.oldItems[i].hh || this.obj.fh == this.oldItems[i].fh){
-							this.$message.error('合并后户信息户号或室号/部位与待合并户序号' + (i+1) +'相同,需变更!')
+						if(this.obj.fh == this.oldItems[i].fh){
+							this.$message.error('合并后户信息室号/部位与待合并户序号' + (i+1) +'相同,需变更!')
 							return false
 						}
 					}
