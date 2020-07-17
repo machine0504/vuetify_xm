@@ -15,6 +15,18 @@ let Merge = {
                     ywxh: $vue.ywdl,
                     ywbh:$vue.params.ywbh,
                 }
+                //自定义校验
+                let validator = $vue.cfg.saveValidator
+                if(validator !== undefined && validator !== null){
+                    let res = validator
+                    if(validator instanceof Function){
+                        res = validator($vue,$vue.params.bussInfo.old,$vue.params.bussInfo.new)
+                    }
+                    if(!res){
+                        return
+                    }
+                }
+
                 let p = {}
                 p['old'+$vue.zy] = $vue.params.bussInfo.old
                 p[$vue.zy] = $vue.params.bussInfo.new

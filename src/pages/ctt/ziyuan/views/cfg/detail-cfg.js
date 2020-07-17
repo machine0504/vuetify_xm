@@ -10,6 +10,17 @@ let Create = {
         click($vue) {
             $vue.$refs.form.validate()
             if ($vue.valid) {
+                //自定义校验
+                let validator = $vue.cfg.saveValidator
+                if(validator !== undefined && validator !== null){
+                    let res = validator
+                    if(validator instanceof Function){
+                        res = validator($vue,$vue.params.bussInfo.old,$vue.params.bussInfo.new)
+                    }
+                    if(!res){
+                        return
+                    }
+                }
                 let postData = {
                     ywxh: $vue.hddy.xjtx,
                     ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
