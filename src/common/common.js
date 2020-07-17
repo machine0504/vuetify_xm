@@ -464,6 +464,11 @@
 							//将登房
 							returnShowData.jd_f.applyShow = true;
 							returnShowData.jd_f.show = true;
+							var jd_f = {};
+							if(moduleData&&moduleData.yd_f){
+								jd_f = JSON.parse(JSON.stringify(moduleData.yd_f));
+							}
+							returnModuleData.jd_f = jd_f;
 							if(hdczqllb=='所有权'){
 									//已登权利
 									//所有权

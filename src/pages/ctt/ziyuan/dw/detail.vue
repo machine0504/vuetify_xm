@@ -48,7 +48,7 @@
 										 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" :clearable="!is_success" outlined dense></bit-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm"   :rules="validateRules.NOEmpty"
+										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
 										 :counter="50" :clearable="!is_success" outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
