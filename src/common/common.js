@@ -324,7 +324,7 @@
 				returnModuleData.yd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
 				//已登人 默认都显示
 				returnShowData.yd_gr = {applyShow:true,show:true,name:'已登人'};
-				returnModuleData.yd_gr = (moduleData&&moduleData.yd_gr)?moduleData.yd_gr:{};
+				returnModuleData.yd_gr = (moduleData&&moduleData.yd_gr)?moduleData.yd_gr:[];
 				//已登权利
 				returnShowData.yd_ql = {};
 				returnModuleData.yd_ql ={};
@@ -345,7 +345,7 @@
 				returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 				//将登人 默认都不显示
 				returnShowData.jd_gr = {applyShow:false,show:false,name:'将登人'};
-				returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:{};
+				returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
 				//将登权利 默认都不显示
 				returnShowData.jd_ql = {};
 				returnModuleData.jd_ql ={};

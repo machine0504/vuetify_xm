@@ -253,7 +253,7 @@
 										<bit-input disabled label="共有情况" v-model="modulesData.jd_ql.syq.gyqk"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled label="成交价格" v-model="modulesData.jd_ql.syq.cjjg"></bit-input>
+										<bit-input disabled label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date disabled label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date>
@@ -442,8 +442,8 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				let examine = this.$bit.session.getItem('examine');
-				if(examine != 'Refresh'||grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
+				let examine = await this.$bit.session.getItem('examine');
+				if(examine != 'NoRefresh'||grInfo.zjhm!=this.grInfo.zjhm||this.ywbh+''!=this.$route.query.ywbh+''||this.ywxh+''!=this.$route.query.ywxh+'' ){
 					this.grInfo = grInfo;
 					this.init();
 				}
@@ -455,9 +455,9 @@ export default {
 	},
 	async beforeRouteLeave(to,from,next){
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
-			this.$bit.session.setItem('examine','Refresh');
+			await this.$bit.session.setItem('examine','NoRefresh');
 		}else{
-			this.$bit.session.removeItem('examine');
+			await this.$bit.session.removeItem('examine');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}
@@ -576,6 +576,13 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				this.modulesData.jd_ql.dyq = this.jd_ql.dyq
+				let str = '';
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+					str = '购房人';
+				}
+				if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					str = '抵押人';
+				}
 				if(this.grInfo.dwinfo.dwlb=='银行'){
 					// console.log(this.modulesData)
 					await this.$api.saveData(this.modulesData).then(async res=>{
@@ -584,7 +591,7 @@ export default {
 							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 							config11: '业务编号:',
 							config22: this.ywbh,
-							config3: '请向购房人展示或分享此二维码'
+							config3: `请向${str}展示或分享此二维码`
 						};
 						let sessionId = 'shareConfig_' + this.$bit.uuid();
 						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
