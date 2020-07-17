@@ -93,7 +93,7 @@
 			</template>
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="showData && showData.jd_ql.dyq.show && ywdy.hddy.hdczqllb=='抵押权'">
+			<template v-if="showData && showData.jd_ql.dyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">

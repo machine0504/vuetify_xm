@@ -342,25 +342,25 @@
 				returnModuleData.yd_ql.yyq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.yyq)?moduleData.yd_ql.yyq:{};
 				//将登房 默认都不显示
 				returnShowData.jd_f = {applyShow:false,show:false,name:'将登房'};
-				returnModuleData.jd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
+				returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
 				//将登人 默认都不显示
 				returnShowData.jd_gr = {applyShow:false,show:false,name:'将登人'};
-				returnModuleData.jd_gr = (moduleData&&moduleData.yd_gr)?moduleData.yd_gr:{};
+				returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:{};
 				//将登权利 默认都不显示
 				returnShowData.jd_ql = {};
 				returnModuleData.jd_ql ={};
 				//所有权 默认都不显示
 				returnShowData.jd_ql.syq = {applyShow:false,show:false,name:'将登权利--所有权'};
-				returnModuleData.jd_ql.syq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.syq)?moduleData.yd_ql.syq:{};
+				returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
 				//抵押权 默认都不显示
 				returnShowData.jd_ql.dyq = {applyShow:false,show:false,name:'将登权利--抵押权'};
-				returnModuleData.jd_ql.dyq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.dyq)?moduleData.yd_ql.dyq:{};
+				returnModuleData.jd_ql.dyq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.dyq)?moduleData.jd_ql.dyq:{};
 				//限制权 默认都不显示
 				returnShowData.jd_ql.xzq = {applyShow:false,show:false,name:'将登权利--限制权'};
-				returnModuleData.jd_ql.xzq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.xzq)?moduleData.yd_ql.xzq:{};
+				returnModuleData.jd_ql.xzq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.xzq)?moduleData.jd_ql.xzq:{};
 				//用益权 默认都不显示
 				returnShowData.jd_ql.yyq = {applyShow:false,show:false,name:'将登权利--用益权'};
-				returnModuleData.jd_ql.yyq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.yyq)?moduleData.yd_ql.yyq:{};
+				returnModuleData.jd_ql.yyq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.yyq)?moduleData.jd_ql.yyq:{};
 				
 				switch (hdbgdnr){
 					case '转移':
