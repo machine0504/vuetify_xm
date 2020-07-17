@@ -82,15 +82,13 @@
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (jysp.length>0)">房管意见: <span >{{jysp}}</span></div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (swsp.length>0)">税务意见: <span>{{swsp}}</span></div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (djsp.length>0)">登记意见: <span>{{djsp}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">审批意见: <span >{{lc.yjnr}}</span></div>
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span><span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
@@ -342,6 +340,15 @@ export default {
 			this.dialog = true;
 		},
 		//去支付
+		goPayPay(){
+			// this.$router.push({
+			// 	path: "/goPay",
+			// 	query: {
+			// 		ywbh:this.paramData.ywbh,
+			// 		ywxh:this.paramData.ywxh
+			// 	}
+			// });
+		},
 		goToPay(){
 			//人脸识别----
 			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
