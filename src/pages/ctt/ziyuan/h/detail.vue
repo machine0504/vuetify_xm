@@ -36,111 +36,111 @@
 							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 							<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 							<v-expansion-panel-content>
-									<v-row class="pa-0 ma-0">
-										<v-col v-show="bussinfo.hxh" class="py-0" cols="12" sm="6" lg="4">
+									<v-row>
+										<v-col v-show="bussinfo.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户序号" v-model="bussinfo.hxh" disabled></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="幢坐落" v-model="bussinfo.zxh" :items="zh1" :disabled="is_success" item-text="zl" item-value="zxh"
 											:rules="validateRules.NOEmpty" @change="getQxf(bussinfo.zxh)"></bit-select>
 										</v-col>
-										<v-col v-show="jzhwzht" class="py-0" cols="12" sm="6" lg="4">
+										<v-col v-show="jzhwzht" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
 										</v-col>
-										<v-col v-show="bussinfo.hdjdydm" class="py-0" cols="12" sm="6" lg="4">
+										<v-col v-show="bussinfo.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户登记单元代码" v-model="bussinfo.hdjdydm" auto-grow disabled></bit-input>
 										</v-col>
-										<v-col v-show="bussinfo.fbm" class="py-0" cols="12" sm="6" lg="4">
+										<v-col v-show="bussinfo.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户编码" v-model="bussinfo.fbm" auto-grow disabled></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户号" v-model="bussinfo.hh" :rules="validateRules.intRules" 
 											maxlength="6" :counter="6" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="起始层" v-model="bussinfo.qsc" :rules="validateRules.floorRules" 
 											maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="终止层" v-model="bussinfo.zhzhc" :rules="validateRules.floorRules"
 											maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="名义层" v-model="bussinfo.mylc" :rules="validateRules.floorRules"
 											maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="单元" v-model="bussinfo.dy" :rules="validateRules.NOEmpty"
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="室号/部位" v-model="bussinfo.fh" :rules="validateRules.NOEmpty"
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col v-show="bussinfo.zl" class="py-0" cols="12" sm="6" lg="4">
+										<v-col v-show="bussinfo.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="坐落" v-model="bussinfo.zl" auto-grow disabled></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="建筑结构" v-model="bussinfo.jzjg" :items="$selectList.jzjg" :disabled="is_success" 
 											item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="规划用途" v-model="bussinfo.ghyt" :items="$selectList.ghyt" :disabled="is_success"
 											item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="房屋类型" v-model="bussinfo.fwlx" :items="$selectList.fwlx" :disabled="is_success"
 											item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="户型" v-model="bussinfo.hx" :items="$selectList.hx" :disabled="is_success"
 											item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="户型结构" v-model="bussinfo.hxjg" :items="$selectList.hxjg" :disabled="is_success"
 											item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="面积单位" v-model="bussinfo.mjdw" :items="$selectList.mjdw" :disabled="is_success"
 											item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="建筑面积" v-model="bussinfo.jzmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="套内建筑面积" v-model="bussinfo.tnjzmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="分摊建筑面积" v-model="bussinfo.ftjzmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="地下部分建筑面积" v-model="bussinfo.dxbfjzmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="其他建筑面积" v-model="bussinfo.qtjzmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="分摊系数" v-model="bussinfo.ftxs" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="共有土地面积" v-model="bussinfo.gytdmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="分摊土地面积" v-model="bussinfo.fttdmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="独用土地面积" v-model="bussinfo.dytdmj" :rules="validateRules.mjRules"
 											maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="说明" v-model="bussinfo.shm" :rules="validateRules.NOEmpty" auto-grow
 											maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>

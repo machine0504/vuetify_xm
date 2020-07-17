@@ -193,7 +193,8 @@ export default {
       if (cordova) {
         navigator.camera.getPicture(takeSuccess, onFail, {
           quality: 50, //像素质量[0,100]
-          destinationType: Camera.DestinationType.DATA_URL
+          destinationType: Camera.DestinationType.DATA_URL,
+          sourceType:Camera.PictureSourceType.PHOTOLIBRARY
         });
         //成功回调
         function takeSuccess(imageData) {
