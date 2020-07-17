@@ -29,7 +29,7 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin&&isScan" @click="fnScan">
+        <v-btn icon v-if="isLogin" @click="fnScan">
           <v-icon>mdi-credit-card-scan-outline</v-icon>
         </v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
@@ -63,7 +63,7 @@ export default {
   name: "App",
   data() {
     return {
-      isScan:false
+
     };
   },
   computed: {
@@ -94,11 +94,6 @@ export default {
       let isLogin = Boolean(localStorage["isLogin"]);
       this.$store.commit("isLogin", isLogin);
       let ua = navigator.userAgent;
-      if(ua.indexOf("Android")>0 || ua.indexOf("iPhone")>0 || ua.indexOf("iPad")>0){//移动端
-        this.isScan=true
-      }else{//pc端
-        this.isScan=false
-      }
     }
     if (!Vue.prototype.$selectList) {
       //数据字典
@@ -121,6 +116,8 @@ export default {
           JSON.parse(window.localStorage.getItem("tempSelectList"))
         );
       });
+    }else{
+      console.log(587)
     }
   },
   methods: {
@@ -181,6 +178,9 @@ export default {
         );
       } else {
         this.$message.error("请在app中进行扫描");
+        // console.log(window.location.href)
+        // `${window.location.href.replace(window.location.hash,'')}#/user`
+        
       }
     },
   }

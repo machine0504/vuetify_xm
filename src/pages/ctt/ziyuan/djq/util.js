@@ -32,7 +32,7 @@ export const  formItems = [
         value: 'xzqhxh',
         type: 'select',
         items: 'xzqhItems',
-        noDataText: '未匹配到信息,请切换关键字',
+        noDataText: '没有数据可供选择',
         rules: validateRules.NOEmpty,
         disabled: false,
         hint: '必填',

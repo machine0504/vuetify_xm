@@ -50,7 +50,7 @@
                     <template v-slot:[translateCfg.name]="{ item }"
                               v-for="(translateCfg,index) in translateTemplate">
                             <span :key="translateCfg.name+index">
-                            {{translateTemplateValue(item[translateCfg.value],translateCfg.translate)}}
+                            {{translateTemplateValue(item[translateCfg.value],translateCfg.translate,item)}}
                             </span>
                     </template>
                 </server-page-data-table>
@@ -150,8 +150,14 @@
             },
         },
         methods: {
-            translateTemplateValue(value, translate) {
-                if (this.params && this.params[translate] && this.params[translate] instanceof Array) {
+            translateTemplateValue(value, translate,item) {
+                if (translate instanceof Function) {
+                    return translate(value,item)
+                } else if (translate instanceof Object) {
+                    if(translate[value]){
+                        return translate[value]
+                    }
+                } else if (this.params && this.params[translate] && this.params[translate] instanceof Array) {
                     for (let item of this.params[translate]) {
                         if (value == item.value) {
                             return item.text

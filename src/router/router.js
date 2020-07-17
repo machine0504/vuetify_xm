@@ -48,7 +48,7 @@ router.beforeEach(async (to, from, next) => {
 		if(to.path=='/index'){
 			store.commit('appBar/set', {
 				logoType: 1,
-				title:'一体化平台'
+				title:'I I 平台'
 			});
 			store.commit('barShow', true);
 			next();
@@ -56,7 +56,7 @@ router.beforeEach(async (to, from, next) => {
 			if(localStorage['wstToken']&&localStorage['isLogin']){
 				store.commit('appBar/set', {
 					logoType: 2,
-					title: to.meta.title ? to.meta.title : '一体化平台'
+					title: to.meta.title ? to.meta.title : 'I I 平台'
 				})
 				if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
 					store.commit('barShow', false);
@@ -73,7 +73,7 @@ router.beforeEach(async (to, from, next) => {
 			if(to.path=='/index'){
 				store.commit('appBar/set', {
 					logoType: 1,
-					title:'一体化平台'
+					title:'I I 平台'
 				});
 				store.commit('barShow', true);
 			}else{
@@ -84,7 +84,7 @@ router.beforeEach(async (to, from, next) => {
 			if(localStorage['isLogin']){
 				store.commit('appBar/set', {
 					logoType: 2,
-					title: to.meta.title ? to.meta.title : '一体化平台'
+					title: to.meta.title ? to.meta.title : 'I I 平台'
 				})
 				next();
 			}else{

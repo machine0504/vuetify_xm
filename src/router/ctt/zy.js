@@ -169,6 +169,12 @@ export default [
 		meta:{ title: '幢变更审核',cttBar: true}
 	},
 	{
+		path: 'ziyuan/zh1/change',
+		name: 'ctt-ziyuan-zh1-xx',
+		component: () => import('@/pages/ctt/ziyuan/zh1/change'),
+		meta:{ title: '幢变更详情',cttBar: true}
+	},
+	{
 		path: 'ziyuan/zh1/cfsq',
 		name: 'ctt-ziyuan-zh1-cfsq',
 		component: () => import('@/pages/ctt/ziyuan/zh1/list'),

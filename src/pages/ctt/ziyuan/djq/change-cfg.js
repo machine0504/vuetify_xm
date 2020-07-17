@@ -1,7 +1,10 @@
-import {formItems, queryXZQHItem} from '@/pages/ctt/ziyuan/djq/util'
+import {formItems, queryXZQHItem} from './util'
 
 let Change = {
     formItems,
+    saveValidator($vue,oldItems,newItems){
+        return true
+    },
 }
 
 let YwChange = {
@@ -13,6 +16,9 @@ let YwChange = {
 
 let YwChangeEdit = {
     formItems,
+    saveValidator($vue,oldItems,newItems){
+        return true
+    },
     pageData: {
         xzqhItems: queryXZQHItem,
     }

@@ -1,9 +1,10 @@
 import {queryXZQHItem,formItems} from './util'
 
-
-
 let Create = {
     formItems,
+    saveValidator($vue,items){
+        return true
+    },
     pageData: {
         xzqhItems: queryXZQHItem,
     }
@@ -20,7 +21,12 @@ let YwDetail = {
     }
 }
 
-let YwDetailEdit = {}
+let YwDetailEdit = {
+    formItems,
+    pageData: {
+        xzqhItems: queryXZQHItem,
+    }
+}
 
 let Cancel = {
     formItems,

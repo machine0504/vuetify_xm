@@ -33,7 +33,7 @@
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="cantCz && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -210,7 +210,7 @@
 					if(this.dwqch){
 						postData.dwqch = this.dwqch
 					}
-					zy_querybycjr('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_query_fy('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -348,7 +348,6 @@
 					}
 				 	this.$store.commit('CTTYw/base/clearArray')
 				 	this.$store.commit('CTTYw/base/setArray',this.selectedItems)
-				 	//this.$router.push('/ctt/ziyuan/dw/merge'+ "?ywxh=" + this.ywdl)
 					this.$bit.router.push('/ctt/ziyuan/dw/merge',{
 											type:'zyhb',
 											ywdl:this.ywdl,
