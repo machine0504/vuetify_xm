@@ -2,7 +2,7 @@ import validateRules from '@/common/validate-rules'
 
 export const queryDjqItem = ($vue) => {
     return new Promise((resolve, reject) => {
-        this.$http.post("/businesszy/djq/querybycjr", {"query": {"issfyx": "1"}})
+        $vue.$http.post("/businesszy/djq/querybycjr", {"query": {"issfyx": "1"}})
             .then(res => {
                 let result = []
                 if (res && res.rows && res.rows.length > 0) {
@@ -14,6 +14,7 @@ export const queryDjqItem = ($vue) => {
                         })
                     }
                 }
+                console.log('地籍区Items',result)
                 resolve(result)
             }).catch(err => {
             reject(err)
@@ -27,7 +28,6 @@ export const formItems = [
         value: 'djqxh',
         type: 'select',
         items: 'djqItems',
-        noDataText: '没有数据可供选择',
         rules: validateRules.NOEmpty,
         disabled: false,
         hint: '必填',

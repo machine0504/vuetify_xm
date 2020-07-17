@@ -15,7 +15,7 @@ let Create = {
                 if(validator !== undefined && validator !== null){
                     let res = validator
                     if(validator instanceof Function){
-                        res = validator($vue,$vue.params.bussInfo.old,$vue.params.bussInfo.new)
+                        res = validator($vue,$vue.params.bussInfoItems)
                     }
                     if(!res){
                         return

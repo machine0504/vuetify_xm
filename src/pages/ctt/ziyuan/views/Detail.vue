@@ -37,11 +37,9 @@
                     <v-form v-if="params.bussInfoItems && params.bussInfoItems instanceof Array"
                             v-model="valid"
                             ref="form">
-                        <v-expansion-panels :disabled="!params.bussInfoItems || params.bussInfoItems.length < 1"
-                                            :value="0">
+                        <v-expansion-panels v-model="panel" :disabled="panelDisabled">
                             <v-expansion-panel v-for="(bussInfo,index) in params.bussInfoItems"
-                                               :key="'bussInfo-'+index"
-                                               active-class="">
+                                               :key="'bussInfo-'+index">
                                 <v-expansion-panel-header>
                                     序号{{index+1}}
                                 </v-expansion-panel-header>
@@ -138,6 +136,8 @@
         data() {
             return {
                 valid: true,
+                panel:0,
+                panelDisabled: true,
             }
         },
         computed: {
