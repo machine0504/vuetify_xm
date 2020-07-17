@@ -57,23 +57,23 @@
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="小区/院号" v-model="bussinfo.xqyh" :rules="validateRules.NOEmpty" 
-									maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
+									maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="东至" v-model="bussinfo.dz" :rules="validateRules.NOEmpty" 
+									<bit-input label="东至" v-model="bussinfo.dz" :rules="validateRules.NOEmpty" auto-grow
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="西至" v-model="bussinfo.xz" :rules="validateRules.NOEmpty" 
+									<bit-input label="西至" v-model="bussinfo.xz" :rules="validateRules.NOEmpty" auto-grow
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="南至" v-model="bussinfo.nz" :rules="validateRules.NOEmpty" 
-									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
+									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="北至" v-model="bussinfo.bz" :rules="validateRules.NOEmpty" 
-									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
+									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="坐落" v-model="bussinfo.zl" :rules="validateRules.NOEmpty" 

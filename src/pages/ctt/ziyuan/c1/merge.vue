@@ -28,57 +28,57 @@
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 					<v-expansion-panel-content>
 						<!-- <v-card class=""> -->
-							<v-row>
+							<v-row  class="pa-0 ma-0">
 								<!-- 层信息 -->
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层序号" v-model="c1Item.zrzh"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									 <bit-select label="幢坐落" v-model="c1Item.ch" item-text="zl"
 									  item-value="zxh" :items="zh1Items" disabled></bit-select>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="自然起始层" v-model="c1Item.zrqsc" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="自然终止层" v-model="c1Item.zrzzc"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="名义层" v-model="c1Item.myc" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层建筑面积" v-model="c1Item.cjzmj" 
 									maxlength="15" :counter="15" disabled  ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层套内建筑面积" v-model="c1Item.ctnjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层阳台面积" v-model="c1Item.cytmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层共有建筑面积" v-model="c1Item.cgyjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层分摊建筑面积" v-model="c1Item.cftjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层半墙面积" v-model="c1Item.cbqmj"
 									maxlength="5" :counter="5"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层高" v-model="c1Item.cg"
 									maxlength="20" :counter="20"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="水平投影面积" v-model="c1Item.sptymj"
 									maxlength="15" :counter="15"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="说明" v-model="c1Item.sm" 
 									maxlength="500" :counter="500" auto-grow disabled></bit-input>
 								</v-col>
@@ -92,7 +92,7 @@
 		<v-form ref="form" v-model="valid">
 			<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 				<v-card v-if="bussinfo" class=" pa-3">
-					<v-row>
+					<v-row class="pa-0 ma-0">
 						<!-- 层信息 -->
 						<v-col v-if="bussinfo.zrzh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="层序号" v-model="bussinfo.zrzh" disabled></bit-input>
@@ -150,7 +150,7 @@
 							maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 					</v-row>
-					<v-col class="py-0 d-flex justify-space-around" cols="12">
+					<v-col class="pa-0 px-2 d-flex justify-space-around" cols="12">
 						<v-btn width="40%" color="blue darken-1" v-show="is_btn_hb" dark @click="mergeSave()">合并</v-btn>
 					</v-col>
 				</v-card>
