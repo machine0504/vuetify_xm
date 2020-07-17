@@ -22,7 +22,10 @@
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">楼层</v-col>
+              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
+                楼层
+                <!-- <v-checkbox color="info" style="position: inherit;" v-model="checkboxLouCeng" label=""></v-checkbox> -->
+              </v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
                   <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
@@ -121,6 +124,7 @@ export default {
   },
   data() {
     return {
+      checkboxLouCeng:false,
       colors: [
         'primary',
         'secondary',
