@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<update>
+    <version>10200</version>
+    <name>1.2.0</name>
+    <remark>1.加入自动升级功能\n2.修复了一些bug\n3.不用扫描下载了</remark>
+    <url>http://52.81.153.6:8060/download/apk/ii.apk/url>
+</update>
