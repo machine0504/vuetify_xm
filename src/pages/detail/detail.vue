@@ -166,7 +166,7 @@
 					</div>
 					<div class="modules-content">
 						<template v-if="isEdit=='0'">
-							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
 								<span style="line-height: 20px;">{{ht.mc}}</span>
 							</v-btn>
 						</template>
@@ -369,6 +369,7 @@
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 											<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="px-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+											<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&dyExist" class="px-3" x-large color="primary" @click="shareFn">分享二维码给购房人</v-btn>
 											<v-btn v-if="ywdy.hddy.hdczqllb!='所有权抵押权'" class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
 											<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
 										</div>
@@ -442,8 +443,8 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				let detail = this.$bit.session.getItem('validatecode');
-				if((detail != 'Refresh')||(grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
+				let detail = await this.$bit.session.getItem('detail');
+				if((detail != 'NoRefresh')||(grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
 					this.grInfo = grInfo;
 					this.init();
 				}
@@ -455,9 +456,9 @@ export default {
 	},
 	async beforeRouteLeave(to,from,next){
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
-			this.$bit.session.setItem('detail','Refresh');
+			await this.$bit.session.setItem('detail','NoRefresh');
 		}else{
-			this.$bit.session.removeItem('detail');
+			await this.$bit.session.removeItem('detail');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}

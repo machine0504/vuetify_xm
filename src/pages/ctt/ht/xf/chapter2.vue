@@ -258,6 +258,7 @@
             按照
             <ht-auto-complete v-model="htnr.t6p6_1"
                               ssm
+                              number
                               :history.sync="history.t6p6_1" />
             %（不低于中国人民银行公布的同期贷款基准利率）计算给付利息。给买受人造成损失的，
             由出卖人支付

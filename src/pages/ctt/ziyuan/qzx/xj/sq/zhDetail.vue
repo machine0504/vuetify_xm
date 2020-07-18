@@ -29,6 +29,9 @@
 							<bit-input label="开发单位" v-model="zhxx.kfdwmc" disabled auto-grow></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+							<bit-input label="测绘单位" v-model="zhxx.chdwmc" disabled auto-grow></bit-input>
+						</v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="路街巷" v-model="zhxx.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100"
 							 :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 						</v-col>

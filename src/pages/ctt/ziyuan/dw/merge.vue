@@ -136,7 +136,7 @@
 							 :items="$selectList.orgzjlb" :disabled="is_success" :clearable="!is_success" outlined dense></bit-select>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="证件号码" v-model="dw.zjhm"  :rules="validateRules.NOEmpty" :counter="50"
+							<bit-input label="证件号码" v-model="dw.zjhm"  :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
 							 :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">

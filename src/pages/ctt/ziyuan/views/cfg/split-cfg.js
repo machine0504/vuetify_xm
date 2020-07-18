@@ -5,16 +5,15 @@ let Split = {
         return $vue.zyName + '拆分详情'
     },
     editable: true,
-    showDeleteBth: true,
     pageBtn: [
         {
             text: '添加',
             show: true,
             click: ($vue) => {
-                if ($vue.params.newItems.length >= 5) {
+                if ($vue.params.bussInfo.new.length >= 5) {
                     $vue.$message.error("目前最多拆分为5个!", 2000);
                 } else {
-                    $vue.params.newItems.push({...$vue.params.bussInfoItems[0]})
+                    $vue.params.bussInfo.new.push({...$vue.params.bussInfo.old[0]})
                 }
             }
         },
@@ -86,7 +85,6 @@ let YwSplit = {
         return $vue.zyName + '拆分详情'
     },
     editable: false,
-    showDeleteBth: false,
     pageBtn: [
     ],
     navBtn: Split.navBtn,
