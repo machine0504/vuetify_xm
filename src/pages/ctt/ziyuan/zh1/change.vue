@@ -53,13 +53,14 @@
 										<bit-input label="项目名称" maxlength="50" :counter="50" v-model="zhItem.xmmc" disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-1" cols="12" sm="6" lg="4">
-										<v-autocomplete label="开发单位" disabled v-model="zhItem.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch"
-										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
-										<!-- <bit-input label="开发单位" v-model="bussinfo.kfdwmc" disabled auto-grow></bit-input> -->
+										<!-- <v-autocomplete label="开发单位" disabled v-model="zhItem.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch"
+										no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete> -->
+										<bit-input label="开发单位" v-model="zhItem.kfdwmc" disabled auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-1" cols="12" sm="6" lg="4">
-										<v-autocomplete label="测绘单位" disabled v-model="zhItem.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch"
-										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
+										<!-- <v-autocomplete label="测绘单位" disabled v-model="zhItem.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch"
+										no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete> -->
+										<bit-input label="测绘单位" v-model="zhItem.chdwmc" disabled auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="路街巷" v-model="zhItem.ljx" maxlength="100" :counter="100" auto-grow disabled></bit-input>

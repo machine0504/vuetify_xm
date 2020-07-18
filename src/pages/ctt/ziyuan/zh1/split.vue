@@ -51,12 +51,14 @@
 									<bit-input label="项目名称" v-model="bussinfo.xmmc" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<v-autocomplete label="开发单位" disabled v-model="bussinfo.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch"
-									 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
+									<!-- <v-autocomplete label="开发单位" disabled v-model="bussinfo.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch"
+									no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete> -->
+									<bit-input label="开发单位" v-model="bussinfo.kfdwmc" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<v-autocomplete label="测绘单位" disabled v-model="bussinfo.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch"
-									 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
+									<!-- <v-autocomplete label="测绘单位" disabled v-model="bussinfo.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch"
+									no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete> -->
+									<bit-input label="测绘单位" v-model="bussinfo.chdwmc" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="路街巷" v-model="bussinfo.ljx" disabled auto-grow></bit-input>
@@ -146,7 +148,7 @@
 														<bit-input label="幢序号" v-model="zhItem.zxh" disabled></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-select label="建筑物状态" :readonly="!isEditing_2" :disabled="is_success" v-model="zhItem.jzhwzht" 
+														<bit-select label="建筑物状态" :disabled="is_success" v-model="zhItem.jzhwzht" 
 														item-text="text" item-value="value" :rules="validateRules.NOEmpty" :items="qxfItems"></bit-select>
 													</v-col>
 													<v-col v-if="zhItem.zhdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -164,13 +166,14 @@
 														maxlength="50" :counter="50" :rules="validateRules.NOEmpty"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<v-autocomplete label="开发单位" disabled v-model="zhItem.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch" :rules="validateRules.NOEmpty"
-														 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" auto-grow :rows="rows" flat cache-items></v-autocomplete>
-														<!-- <bit-input label="开发单位" v-model="bussinfo.kfdwmc" disabled auto-grow></bit-input> -->
+														<!-- <v-autocomplete label="开发单位" disabled v-model="zhItem.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch" :rules="validateRules.NOEmpty"
+														no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_text" auto-grow flat cache-items></v-autocomplete> -->
+														<bit-input label="开发单位" v-model="zhItem.kfdwmc" disabled auto-grow></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<v-autocomplete label="测绘单位" disabled v-model="zhItem.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch" :rules="validateRules.NOEmpty"
-														 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" auto-grow flat cache-items></v-autocomplete>
+														<!-- <v-autocomplete label="测绘单位" disabled v-model="zhItem.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch" :rules="validateRules.NOEmpty"
+														no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_text" auto-grow flat cache-items></v-autocomplete> -->
+														<bit-input label="测绘单位" v-model="zhItem.chdwmc" disabled auto-grow></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 														<bit-input label="路街巷" v-model="zhItem.ljx" :rules="validateRules.NOEmpty" :disabled="is_success" 
@@ -200,7 +203,7 @@
 														:disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-date label="建成年代" v-model="bussinfo.jcnd" :disabled="is_success" :rules="validateRules.NOEmpty"></bit-date>
+														<bit-date label="建成年代" v-model="zhItem.jcnd" :disabled="is_success" :rules="validateRules.NOEmpty"></bit-date>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 														<bit-select label="面积单位" :disabled="is_success" v-model="zhItem.mjdw" item-text="dickey" item-value="dickey" 
@@ -304,12 +307,8 @@
 			activeBtn: 0,
 			paramObj:{},
 			ywbh_yw:null,
-			ywobj:null,
 			isLoading: false,
 			is_show_btn:true,
-			//是否正在编辑
-			isEditing_1: false, //拆分前区域
-			isEditing_2: true, //拆分后区域
 			//是否变更成功
 			is_success: false,
 			//校验规则
@@ -326,7 +325,6 @@
 			bussinfo: {}, //拆分前幢
 			newItems: [], //拆分后幢集合
 			valid: true, //form表单校验结果
-			rows: 1, //textarea默认一行
 			menu1: false, //日期组件
 			kfitems: [],
 			chitems: [],
@@ -364,7 +362,7 @@
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.type){
 				if(this.paramObj.type == 'zycf'){
-					//vuex获取待变更层信息
+					//获取待变更信息
 					if(this.paramObj.item&&this.paramObj.item.zxh){
 						this.bussinfo=this.paramObj.item
 						this.bussinfo.zdxh += ''
@@ -581,11 +579,19 @@
 						this.$message.error("拆分后的幢不应少于2个，请确认")
 						return false
 					}
+					for (let i = 0; i < this.newItems.length-1; i++) {
+						if(this.newItems[i].lh==this.newItems[i+1].lh){
+							this.$message.error('拆分后序号'+(i+1)+'的楼号与序号'+(i+2)+'的楼号相同,需变更!')
+							return false
+						}
+					}
+					
 					for (let i = 0; i < this.newItems.length; i++) {
 						if(this.bussinfo.lh == this.newItems[i].lh){
 							this.$message.error('拆分后序号'+(i+1)+'的楼号与拆分前的幢相同,需变更!')
 							return false
 						}
+						
 						let dsmj = parseFloat(this.newItems[i].dsmj)
 						let jzmj = parseFloat(this.newItems[i].jzmj)
 						let dxmj = parseFloat(this.newItems[i].dxmj)

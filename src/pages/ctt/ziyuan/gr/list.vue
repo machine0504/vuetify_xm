@@ -29,7 +29,7 @@
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -169,7 +169,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '姓名',value: 'grqch',align: 'center'},
+						/* {text: '姓名',value: 'grqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -180,7 +180,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '姓名',value: 'grqch',align: 'center'},
+						/* {text: '姓名',value: 'grqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
