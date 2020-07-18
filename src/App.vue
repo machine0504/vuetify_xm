@@ -157,12 +157,12 @@ export default {
         .replace(/"/g, "&quot;");
     },
     read(a) {
+      console.log(a)
       var html = "";
       if (a.indexOf("http://") === 0 || a.indexOf("https://") === 0) {
         html += a;
       }
       html = this.htmlEntities(a);
-      console.log(html)
       //识别结果
       this.$router.push(html.split("bitscan")[1]);
     },
