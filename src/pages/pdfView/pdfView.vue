@@ -1,10 +1,12 @@
 <template>
   <div style="width: 100%;height: 100%;padding: 0px; overflow: hidden;" v-if="allurl">
-    <iframe :src="allurl" frameborder="0" width="100%" height="100%" scrolling="no"></iframe>	
+    <iframe :src="allurl" frameborder="0" width="100%" height="100%" scrolling="no"></iframe>
   </div>
 </template>
 <script>
 
+
+import baseUrl from '@/common/baseurl'
 
 export default {
   data() {
@@ -14,9 +16,10 @@ export default {
   },
   created() {
 	if(this.$route.query.pdfUrl){
-		let viewerUrl = decodeURIComponent(this.$route.query.pdfUrl) ;
-		console.log(viewerUrl)
-		this.allurl=viewerUrl;
+        let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+		let pdfUrl = decodeURIComponent(this.$route.query.pdfUrl) ;
+		console.log(pdfUrl)
+		this.allurl=viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
 	}else{
 		this.$message.error('paf路径不存在');
 		let timer = setTimeout(()=>{
