@@ -188,6 +188,17 @@ export default {
       }
     },
     //扫描二维码
+		fnScan1(){
+			alert(8888)
+			window.AppUpdate.checkAppUpdate((res)=>{
+				alert(JSON.stringify(res))
+			}, (err)=>{
+				alert(JSON.stringify(err))
+			}, 'http://52.81.153.6:8060/download/apk/update.xml',{
+    'skipPromptDialog' : true,
+    'skipProgressDialog' : true
+			});
+		},
     fnScan() {
       // if(this.$bit.plugins.bitScan){
       //   this.$bit.plugins.bitScan().then(result=>{
