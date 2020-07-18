@@ -14,7 +14,7 @@
                 :label="items[n -1]"
                 :value="n + ''"
         ></v-radio>
-        <v-radio :value="(items.length + 1) + ''" >
+        <v-radio :value="(items.length + 1) + ''">
             <template v-slot:label>
                 <v-text-field
                         v-model="input"
@@ -50,7 +50,7 @@
                 }
             },
             disabled: Boolean,
-            readOnly:Boolean,
+            readOnly: Boolean,
             items: {
                 type: Array,
                 default: () => {
@@ -60,9 +60,9 @@
             //输入框后追加得描述信息
             iAppend: String,
             //输入框大小
-            iSize: [Number,String],
-            history:Object,
-            clearOnDisabled:{
+            iSize: [Number, String],
+            history: Object,
+            clearOnDisabled: {
                 type: Boolean,
                 default: true,
             }
@@ -74,35 +74,35 @@
                 input: '',
             }
         },
-        watch:{
+        watch: {
 
-          disabled(val){
-             if(this.clearOnDisabled){
-                 if(val){
-                     this.$emit('input', {
-                         index: null,
-                         qt: null
-                     })
-                 }else {
-                     if (!this.index && this.history && !this.readOnly) {
-                         this.$emit('input', this.history)
-                     }
-                     if(this.index === (this.items.length + 1 + '')){
-                         if(this.qt){
-                             this.input = this.qt
-                         }
-                     }
-                 }
-             }
-          }
+            disabled(val) {
+                if (this.clearOnDisabled) {
+                    if (val) {
+                        this.$emit('input', {
+                            index: null,
+                            qt: null
+                        })
+                    } else {
+                        if (!this.index && this.history && !this.readOnly) {
+                            this.$emit('input', this.history)
+                        }
+                        if (this.index === (this.items.length + 1 + '')) {
+                            if (this.qt) {
+                                this.input = this.qt
+                            }
+                        }
+                    }
+                }
+            }
         },
         computed: {
             index: {
                 get() {
                     let res = null
                     if (this.value instanceof Object) {
-                        if(this.value.index){
-                            res =  this.value.index + ''
+                        if (this.value.index) {
+                            res = this.value.index + ''
                         }
                     } else {
                         let isQt = true
@@ -114,7 +114,7 @@
                                 break
                             }
                         }
-                        if (isQt && res ) {
+                        if (isQt && res) {
                             res = this.items.length + 1 + ''
                         }
                     }
@@ -125,7 +125,7 @@
                     let qt = ''
                     if (val === (this.items.length + 1)) {
                         qt = this.qt
-                    }else{
+                    } else {
                         this.input = ''
                     }
                     this.$emit('input', {
@@ -167,7 +167,7 @@
 
             },
             isInputSelected() {
-                return this.index === (this.items.length + 1 + '')
+                return (this.index + '') === (this.items.length + 1 + '')
             },
             backgroundColor() {
                 if (this.disabled) {
@@ -188,17 +188,23 @@
                 return HtComponentColor.defaultColor
             },
         },
-        methods: {
-        },
+        methods: {},
         created() {
+            let useHistory = false
             if (!this.index && this.history && !this.readOnly && !this.disabled && !this.$parent.htnr.hasSaved) {
                 this.$emit('input', this.history)
+                useHistory = true
             }
-           if(this.index === (this.items.length + 1 + '')){
-               if(this.qt){
-                   this.input = this.qt
-               }
-           }
+
+            if (useHistory) {
+                if (this.history.index == (this.items.length + 1)) {
+                    this.input = this.history.qt
+                }
+            } else if (this.index == (this.items.length + 1)) {
+                if (this.qt) {
+                    this.input = this.qt
+                }
+            }
         }
     }
 </script>

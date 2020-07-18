@@ -1,5 +1,5 @@
 <template>
-    <div class="page-detail pa-3">
+    <v-container>
         <!-- 业务基本信息 -->
         <template v-if="params.ywbh">
             <div class="bit-title">
@@ -34,10 +34,10 @@
             </div>
             <v-container v-show="activeBtn == 'b0'"
                          class="pa-0 mb-12 pb-4">
-                <v-expansion-panels>
+                <v-expansion-panels v-model="panel"
+                                    :disabled="panelDisabled">
                     <v-expansion-panel v-for="(bussInfo,i) in oldItems"
-                                       :key="i"
-                                       active-class="">
+                                       :key="i">
                         <v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
                         <v-expansion-panel-content>
                             <v-row>
@@ -88,16 +88,17 @@
             <!-- 变更后 -->
             <v-form ref="form"
                     v-model="valid">
-                <v-container v-show="activeBtn == 'b1'" :value="false"
+                <v-container v-show="activeBtn == 'b1'"
+                             :value="false"
                              class="pa-0 mb-12 pb-4">
-                    <v-expansion-panels>
+                    <v-expansion-panels v-model="panel"
+                                        :disabled="panelDisabled">
                         <v-expansion-panel v-for="(bussInfo,i) in newItems"
-                                           :key="i"
-                                           active-class="">
+                                           :key="i">
                             <v-expansion-panel-header>序号{{i+1}}
                             </v-expansion-panel-header>
                             <v-expansion-panel-content>
-                                <v-row class="pa-0 ma-0">
+                                <v-row>
                                     <v-col v-for="(label,index) in cfg.formItems"
                                            :key="'form-'+ index"
                                            class="py-0"
@@ -141,7 +142,8 @@
                             </v-expansion-panel-content>
                         </v-expansion-panel>
                     </v-expansion-panels>
-                    <v-card class="pt-2">
+                    <v-card class="pt-2"
+                            v-show="btnList && btnList.length > 0">
                         <v-card-text class="py-2 px-0 pb-0"
                                      elevation="5">
                             <v-container>
@@ -174,7 +176,7 @@
                 </v-btn>
             </v-bottom-navigation>
         </template>
-    </div>
+    </v-container>
 </template>
 
 <script>
@@ -199,6 +201,8 @@
             return {
                 valid: true,
                 activeBtn: 'b0',
+                panel: 0,
+                panelDisabled: true,
             }
         },
         computed: {
