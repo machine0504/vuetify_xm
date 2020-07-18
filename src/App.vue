@@ -29,7 +29,19 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin" @click="fnScan">
+        <v-btn icon v-if="isLogin" @click="fnCamera">
+          <v-icon>mdi-camera</v-icon>
+        </v-btn>
+        <v-btn icon v-if="isLogin&&!cordovash" class="wrapFile" style="position:relative">
+          <input
+            type="file"
+            class="fileBtn"
+            @change="handleFiles($event)"
+            style="opacity:0;width:24px;height:24px;z-index:1"
+          />
+          <v-icon style="position:absolute;left:12px;top:0">mdi-credit-card-scan-outline</v-icon>
+        </v-btn>
+        <v-btn icon v-if="isLogin&&cordovash" @click="fnScan">
           <v-icon>mdi-credit-card-scan-outline</v-icon>
         </v-btn>
         <v-btn icon color="pink" v-if="isLogin" to="/user">
@@ -63,7 +75,10 @@ export default {
   name: "App",
   data() {
     return {
-
+      c: 0,
+      stype: 0,
+      v: null,
+      cordovash: true
     };
   },
   computed: {
@@ -75,21 +90,13 @@ export default {
     }
   },
   async created() {
-    // //当浏览器放大字体时，字体进行等比例缩放---
-    // var $dom = document.createElement('div');
-    // $dom.style = 'font-size:10px;';
-    // document.body.appendChild($dom);
-    // // 计算出放大后的字体
-    // var scaledFontSize = parseInt(window.getComputedStyle($dom, null).getPropertyValue('font-size'));
-    // document.body.removeChild($dom);
-    // // 计算原字体和放大后字体的比例
-    // var scaleFactor = 10 / scaledFontSize;
-
-    // var originRootFontSize = parseInt(window.getComputedStyle(document.documentElement, null).getPropertyValue('font-size'));
-    // // document.documentElement.style.fontSize = originRootFontSize * scaleFactor * scaleFactor + 'px';
-    // document.documentElement.style.fontSize = 0.875 + "rem";
-    // //当浏览器放大字体时，进行等比例缩放---
-
+    let cordova = window.cordova;
+    if (cordova) {
+      this.cordovash = true;
+    } else {
+      this.cordovash = false;
+      this.load();
+    }
     if (localStorage["isLogin"] !== undefined) {
       let isLogin = Boolean(localStorage["isLogin"]);
       this.$store.commit("isLogin", isLogin);
@@ -116,11 +123,48 @@ export default {
           JSON.parse(window.localStorage.getItem("tempSelectList"))
         );
       });
-    }else{
-      console.log(587)
+    } else {
+      console.log(587);
     }
   },
   methods: {
+    handleFiles(f) {
+      for (var i = 0; i < f.target.files.length; i++) {
+        var reader = new FileReader();
+        reader.onload = (function(theFile) {
+          return function(e) {
+            qrcode.decode(e.target.result);
+          };
+        })(f[i]);
+        reader.readAsDataURL(f.target.files[i]);
+      }
+    },
+    htmlEntities(str) {
+      return String(str)
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    },
+    read(a) {
+      var html = "";
+      if (a.indexOf("http://") === 0 || a.indexOf("https://") === 0) {
+        html += a;
+      }
+      html = this.htmlEntities(a);
+      //识别结果
+      this.$router.push(html.split("bitscan")[1]);
+    },
+    isCanvasSupported() {
+      var elem = document.createElement("canvas");
+      return !!(elem.getContext && elem.getContext("2d"));
+    },
+    load() {
+      if (this.isCanvasSupported() && window.File && window.FileReader) {
+        qrcode.callback = this.read;
+      } else {
+        alert("浏览器不支持");
+      }
+    },
     backFn() {
       document.activeElement.blur();
       if (this.$route.Path !== "/index") {
@@ -143,7 +187,7 @@ export default {
       // }else{
       //   this.$message.error('此设备暂不支持扫描')
       // }
-      let cordova=window.cordova
+      let cordova = window.cordova;
       if (cordova) {
         cordova.plugins.gizscanqrcode.scan(
           {
@@ -173,13 +217,40 @@ export default {
             this.$router.replace(url.result.split("bitscan")[1]);
           },
           error => {
-            this.$message.error("扫描失败");
+            let url = JSON.parse(error);
+            if (url.result === "cancel") {
+              return;
+            } else {
+              this.$message.error("扫描失败");
+            }
           }
         );
       } else {
         this.$message.error("请在app中进行扫描");
+        // console.log(window.location.href)
+        // `${window.location.href.replace(window.location.hash,'')}#/user`
       }
     },
+    fnCamera() {
+      let cordova = window.cordova;
+      if (cordova) {
+        navigator.camera.getPicture(takeSuccess, onFail, {
+          quality: 50, //像素质量[0,100]
+          destinationType: Camera.DestinationType.DATA_URL,
+          sourceType: Camera.PictureSourceType.PHOTOLIBRARY
+        });
+        //成功回调
+        function takeSuccess(imageData) {
+          alert(imageData);
+        }
+        //失败回调
+        function onFail(message) {
+          alert("Failed because: " + message);
+        }
+      } else {
+        this.$message.error("请在app中进行操作");
+      }
+    }
   }
 };
 </script>

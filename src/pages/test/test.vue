@@ -31,3 +31,11 @@
 
   </div>
 </template>
+<style>
+.aa{
+  position: inherit;
+  display: inline;
+  text-align: center;
+  color: #77b5df;
+}
+</style>

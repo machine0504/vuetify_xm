@@ -166,7 +166,7 @@
 					</div>
 					<div class="modules-content">
 						<template v-if="isEdit=='0'">
-							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
 								<span style="line-height: 20px;">{{ht.mc}}</span>
 							</v-btn>
 						</template>
@@ -442,8 +442,8 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				let detail = this.$bit.session.getItem('validatecode');
-				if((detail != 'Refresh')||(grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
+				let detail = await this.$bit.session.getItem('detail');
+				if((detail != 'NoRefresh')||(grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
 					this.grInfo = grInfo;
 					this.init();
 				}
@@ -455,9 +455,9 @@ export default {
 	},
 	async beforeRouteLeave(to,from,next){
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
-			this.$bit.session.setItem('detail','Refresh');
+			await this.$bit.session.setItem('detail','NoRefresh');
 		}else{
-			this.$bit.session.removeItem('detail');
+			await this.$bit.session.removeItem('detail');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
 			}
@@ -588,7 +588,7 @@ export default {
 		},
 		//添加将登人
 		addJdFn(){
-			let jdObj = {grqch:'',zjlb:'身份证',lxdh:'',zjhm:'',gyqk:'',qlfe:'',wxno:'',sfyx:'1'};
+			let jdObj = {grqch:'',zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,lxdh:'',zjhm:'',gyqk:'',qlfe:'',wxno:'',sfyx:'1'};
 			if(this.modulesData.jd_gr.length>0){
 				let canAdd = true;
 				this.modulesData.jd_gr.forEach(val=>{

@@ -22,7 +22,11 @@
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
-              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">楼层</v-col>
+              <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
+                楼层
+                <v-icon v-if="allChoose && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                <v-icon v-if="!allChoose && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+              </v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
                   <v-btn fab @click="reduce" x-small color="#77b5e9" v-if="listData.length > 1">
@@ -46,6 +50,8 @@
                     <span v-if="visible">{{danYuanHao}}</span>
                   </transition> -->
                   单元
+                  <v-icon v-if="listData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
                 </v-col>
                 <v-col>
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
@@ -73,9 +79,12 @@
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <!-- <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card> -->
-                      <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)">
+                      <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseWu()">
                       </div>
-                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
+                      <div class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
+                        {{items2.fh}}
+                      </div>
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
@@ -121,6 +130,7 @@ export default {
   },
   data() {
     return {
+      checkboxLouCeng:false,
       colors: [
         'primary',
         'secondary',
@@ -165,41 +175,62 @@ export default {
       },
       allChoose:false,
       hasChoose:false, 
+      queryData:{},
     };
   },
   created() {
-    console.log("dwInfo=====");
-    console.log(dwInfo);
-    let data = this.$route.query;
-    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-    if(dwInfo){
-      data.dwxh = dwInfo.dwxh;
-    }else{
-      data.dwxh = "000";
-    }
+    Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
     this.lhName = decodeURIComponent(this.$route.query.lh);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
+    this.queryData = this.$route.query;
+    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    if(dwInfo){
+      this.queryData.dwxh = dwInfo.dwxh;
+    }else{
+      this.queryData.dwxh = "000";
+    }
     // this.ZXH = 78166;
     // this.ywxh = 2211;
-    this.$http.post("/businesslpb/getlpb", data).then(res => {
-      console.log("getlpb=====");
-      console.log(res);
-      this.listData = res.dy;
-      console.log("listData=====");
-      console.log(this.listData);
-      // for(let i = 0;this.listData.length > i; i++){
-      //       this.listData[i].c = this.listData[i].c.reverse();//倒序
-      // }
-      this.danYuanHao = this.listData[this.danyuanIndex].dy;
-    });
+    this.getYwdy();
   },
   async mounted() { 
 
   },
   methods: {
+    chooseWu(){
+      this.$message.error("无效房或无权利房！");
+    },
+    getYwdy(){
+      this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
+        console.log("getYwdy=====");
+        console.log(res);
+        if(res.ywdy.llywmc){
+          console.log(res.ywdy.llywmc.indexOf("预售许可"));
+          if((res.ywdy.llywmc.indexOf("预售许可") == 0) || (res.ywdy.llywmc.indexOf("现售许可") == 0)){
+            this.hasChoose = true;
+            console.log("true");
+          }
+        }
+        this.getlpb();
+      });
+    },
+    getlpb(){
+      this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
+        console.log("getlpb=====");
+        console.log(res);
+        this.listData = res.dy;
+        console.log("listData=====");
+        console.log(this.listData);
+        // for(let i = 0;this.listData.length > i; i++){
+        //       this.listData[i].c = this.listData[i].c.reverse();//倒序
+        // }
+        this.danYuanHao = this.listData[this.danyuanIndex].dy;
+        Vue.prototype.$loading.hide();
+      });
+    },
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
@@ -442,11 +473,13 @@ export default {
       }
       console.log("chooseArry")
       console.log(chooseArry)
+      this.$message.success("提交成功!");
+      this.$bit.router.push('/index');
     },
   }
 };
 </script>
-<style>
+<style scoped>
 .ps__rail-x {
   display: block;
   z-index: 99; /*大于fixed table 的z-index*/
@@ -553,6 +586,15 @@ export default {
   padding: 0;
   margin-top: 15.5px;
   margin-left: 10px;
+}
+.v-input__control{
+  display: inline;
+}
+.v-input__slot{
+  display: inline;
+}
+.checkBox{
+  display: inline;
 }
 </style>
  

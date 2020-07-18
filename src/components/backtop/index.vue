@@ -65,7 +65,7 @@ export default {
   opacity: 0;
 }
 .page-component-up {
-  background-color: #e91e63;
+  background-color: #1976d2;
   position: fixed;
   right: 3rem;
   bottom: 8rem;
