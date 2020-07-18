@@ -35,7 +35,7 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a href="http://52.81.153.6:8060/download/apk/ii.apk" download style="text-decoration: none">app下载</a>
+        <a href="http://52.81.153.6:8060/download/apk/ii.apk" download style="text-decoration: none">安卓app下载</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row justify="center">
