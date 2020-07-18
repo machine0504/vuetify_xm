@@ -38,6 +38,9 @@
             class="fileBtn"
             @change="handleFiles($event)"
             style="opacity:0;width:24px;height:24px;z-index:1"
+            :capture="platform?ios:android"
+            mutiple="mutiple"
+            accept="image/*"
           />
           <v-icon style="position:absolute;left:12px;top:0">mdi-credit-card-scan-outline</v-icon>
         </v-btn>
@@ -78,7 +81,10 @@ export default {
       c: 0,
       stype: 0,
       v: null,
-      cordovash: true
+      cordovash: true,
+      platform: true, //终端判断
+      android: "camera",
+      ios: false
     };
   },
   computed: {
@@ -95,6 +101,11 @@ export default {
       this.cordovash = true;
     } else {
       this.cordovash = false;
+      if (/iphone/i.test(navigator.userAgent)) {
+        this.platform = true;
+      } else if (/Android/i.test(navigator.userAgent)) {
+        this.platform = false;
+      }
       this.load();
     }
     if (localStorage["isLogin"] !== undefined) {
