@@ -114,7 +114,6 @@ export default {
       let ua = navigator.userAgent;
     }
     if (!Vue.prototype.$selectList) {
-      console.log(963)
       //数据字典
       await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
         let tempSelectList = {};
@@ -163,6 +162,7 @@ export default {
         html += a;
       }
       html = this.htmlEntities(a);
+      console.log(html)
       //识别结果
       this.$router.push(html.split("bitscan")[1]);
     },
