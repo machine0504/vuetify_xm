@@ -17,6 +17,9 @@ Vue.prototype.$http=http
 //终端判断挂载
 import isSystem from './common/system'
 Vue.prototype.$system=isSystem
+//是否app
+import isapp from './common/isapp'
+Vue.prototype.$app=isapp
 //引入confirm组件
 import confirm from './components/confirm/index'
 Vue.use(confirm)

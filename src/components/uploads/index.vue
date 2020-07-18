@@ -28,7 +28,8 @@
         <v-col cols="4" lg="2" xl="1" v-if="display">
           <div class="upload">
             <img src="../../assets/add.png" alt />
-            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/>
+            <!-- <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/> -->
+            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" mutiple="mutiple" :capture="platform?ios:android"/>
           </div>
         </v-col>
       </v-row>
@@ -50,7 +51,10 @@ export default {
       show: false,
       imgshow: false,
       imgload: require("../../assets/loading.gif"),
-      uoloadList: this.imgdata
+      uoloadList: this.imgdata,
+      platform: true, //终端判断
+      android: "camera",
+      ios: false
     };
   },
   props: {
@@ -78,6 +82,13 @@ export default {
       type: String,
       required: true
     }
+  },
+  created(){
+      if (/iphone/i.test(navigator.userAgent)) {
+        this.platform = true;
+      } else if (/Android/i.test(navigator.userAgent)) {
+        this.platform = false;
+      }
   },
   methods: {
     uploadFile1(e) {

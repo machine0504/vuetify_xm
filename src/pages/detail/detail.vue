@@ -369,6 +369,7 @@
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 											<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="px-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+											<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&dyExist" class="px-3" x-large color="primary" @click="shareFn">分享二维码给购房人</v-btn>
 											<v-btn v-if="ywdy.hddy.hdczqllb!='所有权抵押权'" class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
 											<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
 										</div>
@@ -407,6 +408,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
+import {getZjList} from './getZjList'
 export default {
   components:{upLoad},
 	data(){
@@ -533,6 +535,7 @@ export default {
 				}
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+					await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')))
 					this.zjlbData = res.total;
 					console.log(123,this.zjlbData)
 					this.isLoad = false;
@@ -580,10 +583,22 @@ export default {
 				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
 				this.modulesData.jd_ql.syq.gyqk='单独所有';
 			}else if(this.modulesData.jd_gr.length>1){
-				this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
-				if(this.modulesData.jd_ql.syq.gyqk=='单独所有'){
-					this.modulesData.jd_ql.syq.gyqk = '共同共有';
+				let jd_gr_length = 0;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.qllb=='所有权'){
+						jd_gr_length ++;
+					}
+				})
+				if(jd_gr_length>1){
+					this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
+					if(this.modulesData.jd_ql.syq.gyqk=='单独所有'){
+						this.modulesData.jd_ql.syq.gyqk = '共同共有';
+					}
+				}else{
+					this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+					this.modulesData.jd_ql.syq.gyqk='单独所有';
 				}
+				
 			}
 		},
 		//添加将登人

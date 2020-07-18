@@ -37,10 +37,10 @@
 									 item-value="value" :items="qxfItems" disabled></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="幢登记单元代码" v-model="zhItem.zhdjdydm" auto-grow outlined :rows="rows" dense disabled></bit-input>
+									<bit-input label="幢登记单元代码" v-model="zhItem.zhdjdydm" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="幢编码" v-model="zhItem.zhbm" disabled></bit-input>
+									<bit-input label="幢编码" v-model="zhItem.zhbm" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-select label="宗地坐落" v-model="zhItem.zdxh"  item-text="zl"
@@ -50,40 +50,35 @@
 									<bit-input label="项目名称" maxlength="50" :counter="50" v-model="zhItem.xmmc" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<v-autocomplete label="开发单位" disabled v-model="zhItem.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch"
-									 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
-									<!-- <bit-input label="开发单位" v-model="bussinfo.kfdwmc" disabled auto-grow></bit-input> -->
+									<!-- <v-autocomplete label="开发单位" disabled v-model="zhItem.kfdwmc" :items="kfitems" :loading="isLoading" :search-input.sync="kfsearch"
+									no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete> -->
+									<bit-input label="开发单位" v-model="zhItem.kfdwmc" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<v-autocomplete label="测绘单位" disabled v-model="zhItem.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch"
-									 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
+									<!-- <v-autocomplete label="测绘单位" disabled v-model="zhItem.chdwmc" :items="chitems" :loading="isLoading" :search-input.sync="chsearch"
+									no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete> -->
+									<bit-input label="测绘单位" v-model="zhItem.chdwmc" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="路街巷" v-model="zhItem.ljx" maxlength="100" :counter="100"
-									disabled  :rows="rows" ></bit-input>
+									<bit-input label="路街巷" v-model="zhItem.ljx" maxlength="100" :counter="100" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="小区/院号" v-model="zhItem.xqyh" 
-									maxlength="20" :counter="20" disabled></bit-input>
+									<bit-input label="小区/院号" v-model="zhItem.xqyh" maxlength="20" :counter="20" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="楼号" v-model="zhItem.lh"
-									maxlength="100" :counter="100" disabled></bit-input>
+									<bit-input label="楼号" v-model="zhItem.lh" maxlength="100" :counter="100" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="坐落" v-model="zhItem.zl" auto-grow  :rows="rows" disabled></bit-input>
+									<bit-input label="坐落" v-model="zhItem.zl" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="总层数" v-model="zhItem.zcs"
-									maxlength="6" :counter="6" disabled></bit-input>
+									<bit-input label="总层数" v-model="zhItem.zcs" maxlength="6" :counter="6" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="地上层数" v-model="zhItem.dscs" 
-									maxlength="4" :counter="4" disabled></bit-input>
+									<bit-input label="地上层数" v-model="zhItem.dscs" maxlength="4" :counter="4" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="地下层数" v-model="zhItem.dxcs"
-									maxlength="4" :counter="4" disabled></bit-input>
+									<bit-input label="地下层数" v-model="zhItem.dxcs" maxlength="4" :counter="4" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-date label="建成年代" v-model="zhItem.jcnd" disabled/>
@@ -137,7 +132,7 @@
 									maxlength="100" :counter="100" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="说明" v-model="zhItem.shm" :rows="rows"  
+									<bit-input label="说明" v-model="zhItem.shm"
 									maxlength="500" :counter="500" auto-grow disabled></bit-input>
 								</v-col>
 							</v-row>
@@ -261,7 +256,7 @@
 							maxlength="100" :counter="100" :rules="validateRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<bit-input label="说明" v-model="zhxx.shm" :rows="rows" :disabled="is_success" :clearable="!is_success"
+							<bit-input label="说明" v-model="zhxx.shm" :disabled="is_success" :clearable="!is_success"
 							maxlength="500" :counter="500" auto-grow :rules="validateRules.NOEmpty"></bit-input>
 						</v-col>
 					</v-row>
@@ -295,10 +290,7 @@
 		//components: {DatePicker},
 		data: () => ({
 			rows: 1,
-			//底部导航
 			activeBtn: 0,
-			//是否正在编辑
-			isEditing_2: true, //合并后区域
 			//是否变更成功
 			is_success: false,
 			isLoading: false,
@@ -353,21 +345,21 @@
 					this.oldItems = this.$store.state.CTTYw.zy.origins;
 					for(let i in this.oldItems){
 						this.oldItems[i].zdxh += ''
-						if(this.oldItems[i].kfdwmc){
-							this.kfitems = [{
-								item_text: this.oldItems[i].kfdwmc,
-								item_value: this.oldItems[i].kfdwxh
-							}]
-						}
-						if(this.oldItems[i].chdwmc){
-							this.chitems = [{
-								item_text: this.oldItems[i].chdwmc,
-								item_value: this.oldItems[i].chdwxh
-							}]
-						}
 					}
 					//默认将第一个待合并户信息复制到合并后的户
 					this.zhxx = JSON.parse(JSON.stringify(this.oldItems[0]));
+					if(this.zhxx.kfdwmc){
+						this.kfitems = [{
+							item_text: this.zhxx.kfdwmc,
+							item_value: this.zhxx.kfdwxh
+						}]
+					}
+					if(this.zhxx.chdwmc){
+						this.chitems = [{
+							item_text: this.zhxx.chdwmc,
+							item_value: this.zhxx.chdwxh
+						}]
+					}
 					this.zhxx.ywbh = null;
 					this.zhxx.zxh = null;
 					this.zhxx.zhdjdydm = null;
@@ -486,21 +478,19 @@
 						}
 						if(zh1s.zh1){
 							this.zhxx=zh1s.zh1[0]
-							// for(let i in this.newItems){
-								this.zhxx.zdxh += ''
-								if(this.zhxx.kfdwmc){
-									this.kfitems = [{
-										item_text: this.zhxx.kfdwmc,
-										item_value: this.zhxx.kfdwxh
-									}]
-								}
-								if(this.zhxx.chdwmc){
-									this.chitems = [{
-										item_text: this.zhxx.chdwmc,
-										item_value: this.zhxx.chdwxh
-									}]
-								}
-							// }
+							this.zhxx.zdxh += ''
+							if(this.zhxx.kfdwmc){
+								this.kfitems = [{
+									item_text: this.zhxx.kfdwmc,
+									item_value: this.zhxx.kfdwxh
+								}]
+							}
+							if(this.zhxx.chdwmc){
+								this.chitems = [{
+									item_text: this.zhxx.chdwmc,
+									item_value: this.zhxx.chdwxh
+								}]
+							}
 						}
 					}
 					this.checkIfEdit()
