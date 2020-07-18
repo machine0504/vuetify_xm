@@ -29,9 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin" @click="fnCamera">
+        <!-- <v-btn icon v-if="isLogin" @click="fnCamera">
           <v-icon>mdi-camera</v-icon>
-        </v-btn>
+        </v-btn> -->
         <v-btn icon v-if="isLogin&&!cordovash" class="wrapFile" style="position:relative">
           <input
             type="file"
@@ -114,6 +114,7 @@ export default {
       let ua = navigator.userAgent;
     }
     if (!Vue.prototype.$selectList) {
+      console.log(963)
       //数据字典
       await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
         let tempSelectList = {};

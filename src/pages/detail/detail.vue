@@ -408,6 +408,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
+import {getZjList} from './getZjList'
 export default {
   components:{upLoad},
 	data(){
@@ -534,6 +535,7 @@ export default {
 				}
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
+					await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')))
 					this.zjlbData = res.total;
 					console.log(123,this.zjlbData)
 					this.isLoad = false;
