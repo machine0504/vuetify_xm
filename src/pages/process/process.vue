@@ -88,7 +88,8 @@
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span><span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial

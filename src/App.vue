@@ -29,9 +29,9 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin" @click="fnCamera">
+        <!-- <v-btn icon v-if="isLogin" @click="fnCamera">
           <v-icon>mdi-camera</v-icon>
-        </v-btn>
+        </v-btn> -->
         <v-btn icon v-if="isLogin&&!cordovash" class="wrapFile" style="position:relative">
           <input
             type="file"
@@ -162,6 +162,7 @@ export default {
         html += a;
       }
       html = this.htmlEntities(a);
+      console.log(html)
       //识别结果
       this.$router.push(html.split("bitscan")[1]);
     },
@@ -187,6 +188,17 @@ export default {
       }
     },
     //扫描二维码
+		fnScan1(){
+			alert(8888)
+			window.AppUpdate.checkAppUpdate((res)=>{
+				alert(JSON.stringify(res))
+			}, (err)=>{
+				alert(JSON.stringify(err))
+			}, 'http://52.81.153.6:8060/download/apk/update.xml',{
+    'skipPromptDialog' : true,
+    'skipProgressDialog' : true
+			});
+		},
     fnScan() {
       // if(this.$bit.plugins.bitScan){
       //   this.$bit.plugins.bitScan().then(result=>{

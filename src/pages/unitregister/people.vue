@@ -88,6 +88,7 @@ export default {
     other,
   },
   created(){
+    console.log(JSON.parse(window.localStorage.getItem('tempSelectList')))
     console.log(JSON.parse(window.localStorage.getItem('tempSelectList')).dwlx)
   },
   methods: {

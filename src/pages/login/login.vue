@@ -35,7 +35,11 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a href="http://52.81.153.6:8060/download/apk/ii.apk" download style="text-decoration: none">app下载</a>
+        <a
+          href="http://52.81.153.6:8060/download/apk/ii.apk"
+          download
+          style="text-decoration: none" v-if="!cordovash"
+        >安卓app下载</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row justify="center">
@@ -92,35 +96,37 @@ export default {
       password: "",
       passwordRules: [v => !!v || "密码不能为空"],
       //接口返回参数
-      userid: 0
+      userid: 0,
+      cordovash: true
     };
   },
-  mounted(){
-  },
+  mounted() {},
   created() {
     this.ifLogined();
+    this.cordovash=this.$app()
   },
   methods: {
-    async ifLogined(){
-      let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-      if(grInfo){
-        await this.$http.get("/v1/user/getSession").then(res => {
-          console.log("res");
-          console.log(res);
-          if(res){
-            if (baseconf.sysid == "yth") {
-              this.$router.replace("/index");
-            } else {
-              this.$router.replace("/ctt");
+    async ifLogined() {
+      let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
+      if (grInfo) {
+        await this.$http
+          .get("/v1/user/getSession")
+          .then(res => {
+            console.log("res");
+            console.log(res);
+            if (res) {
+              if (baseconf.sysid == "yth") {
+                this.$router.replace("/index");
+              } else {
+                this.$router.replace("/ctt");
+              }
             }
-          }
-
-        }).catch(err=>{
-          console.log("err");
-          console.log(err);
-        });
+          })
+          .catch(err => {
+            console.log("err");
+            console.log(err);
+          });
       }
-
     },
     yanzhen() {
       this.$router.push("checking");
@@ -152,8 +158,7 @@ export default {
                   this.$router.replace(
                     `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
                   );
-                } 
-                else {
+                } else {
                   this.$router.replace("/index");
                 }
               });
