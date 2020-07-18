@@ -583,10 +583,22 @@ export default {
 				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
 				this.modulesData.jd_ql.syq.gyqk='单独所有';
 			}else if(this.modulesData.jd_gr.length>1){
-				this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
-				if(this.modulesData.jd_ql.syq.gyqk=='单独所有'){
-					this.modulesData.jd_ql.syq.gyqk = '共同共有';
+				let jd_gr_length = 0;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.qllb=='所有权'){
+						jd_gr_length ++;
+					}
+				})
+				if(jd_gr_length>1){
+					this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
+					if(this.modulesData.jd_ql.syq.gyqk=='单独所有'){
+						this.modulesData.jd_ql.syq.gyqk = '共同共有';
+					}
+				}else{
+					this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+					this.modulesData.jd_ql.syq.gyqk='单独所有';
 				}
+				
 			}
 		},
 		//添加将登人
