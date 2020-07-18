@@ -221,12 +221,6 @@ export default [
 				meta:{ title: '行政区划拆分',cttBar: true}
 			},
             {
-                path: 'public/lpb',
-                name: 'ctt-lpb',
-                component: () => import('../pages/ctt/public/lpb'),
-                meta:{ title: '楼盘表',cttBar: true}
-            },
-            {
                 path: 'yw/pubyw',
                 name: 'ctt-pubyw',
                 component: () => import('../pages/ctt/yw/pubyw/pubyw'),

@@ -1,14 +1,8 @@
 export default [
     {
-        path: 'djq',
-        name: 'ctt-djq-list',
-        component: () => import('@/pages/ctt/ziyuan/djq'),
-        meta:{ title: '地籍区列表',cttBar: true}
-    },
-    {
-        path: 'djq/zq-list',
-        name: 'ctt-djzq-list',
-        component: () => import('@/pages/ctt/djq/djzq'),
-        meta:{ title: '地籍子区列表',cttBar: true}
+        path: 'zy/:name/:page?',
+        name: 'ctt-ziyuan-djq',
+        component: () => import('@/pages/ctt/ziyuan/views'),
+        meta:{ title: '资源',cttBar: true}
     }
 ]

@@ -33,7 +33,7 @@
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="cantCz && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -181,7 +181,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '单位名称',value: 'dwqch',align: 'center'},
+						/* {text: '单位名称',value: 'dwqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -192,7 +192,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '单位名称',value: 'dwqch',align: 'center'},
+						/* {text: '单位名称',value: 'dwqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -251,26 +251,39 @@
 			},
 			// 详情
 			detail(_item) {
+				console.log('打印待详细数据:',_item)
 				let cs = 'fk'//反馈
 				if(this.activeBtn == 0){
 					cs = 'tx'//填写
 				}
 				if(_item){
-					if(this.ywxh == 7683){
-						let ywxh = this.ywxh
-						if(this.activeBtn == 1){
-							ywxh = 6538
-						}
-						this.$bit.router.push('/ctt/ziyuan/dw/split',{
+					if(this.ywdl == 6533){//单位合并
+						this.$bit.router.push('/ctt/ziyuan/dw/merge',{
+							type:cs,
 							ywbh:_item.ywbh,
-							ywxh:ywxh
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6538){//单位拆分
+						this.$bit.router.push('/ctt/ziyuan/dw/split',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6528){//变更
+						this.$bit.router.push('/ctt/ziyuan/dw/change',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
 						},true)
 					}else{
 						this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
-						type:cs,
-						ywbh:_item.ywbh,
-						ywxh:this.ywxh,
-					},true)
+							type:cs,
+							ywbh:_item.ywbh,
+							ywxh:this.ywxh,
+						},true)
 					}
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
@@ -280,6 +293,7 @@
 				}
 			},
 			zyDetail(_item){
+				console.log('打印资源详细数据:',_item)
 				this.$bit.router.push('/ctt/ziyuan/dw/detail',{
 					type:'zyxx',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
@@ -288,7 +302,6 @@
 			},
 			//注销
 			goCancel(_item){
-				// this.$message.success('开发中')
 				console.log('打印待注销数据:',_item)
 				this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
 					type:'zyzx',//区分资源列表中详细和注销与变更的
@@ -298,19 +311,21 @@
 			},
 			//变更
 			goChange(_item){
-				// this.$message.success('开发中')
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
+				this.$bit.router.push('/ctt/ziyuan/dw/change',{
 					type:'zybg',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
-					dwxh:_item.dwxh,
+					ywdl:this.ywdl,
+					item:_item,
 				},true)
 			},
 			//拆分
 			goSplit(_item){
 				this.$bit.router.push("/ctt/ziyuan/dw/split", {
-					item:_item,
+					type:'zycf',
 					ywxh:this.ywxh,
+					ywdl:this.ywdl,
+					item:_item,
 				}, true);
 			},
 			/**
@@ -320,13 +335,24 @@
 				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				     this.$message.error('待合并单位不能少于2个,请确认!')
 				 	return false
-				 }else if(this.selectedItems.length >= 5){
+				 }else if(this.selectedItems.length > 5){
 				 	this.$message.error("目前待合并单位最多为5个,请确认!");
 				 	return false
 				 }else {
+					console.log('打印下合并数据',this.selectedItems)
+					for (let i = 0; i < this.selectedItems.length - 1; i++) {
+					 	if (this.selectedItems[i].fjdwxh != this.selectedItems[i + 1].fjdwxh) {
+					 		this.$message.error('待合并单位必须处于同一单位下,请确认!')
+					 		return false
+					 	}
+					}
 				 	this.$store.commit('CTTYw/base/clearArray')
 				 	this.$store.commit('CTTYw/base/setArray',this.selectedItems)
-				 	this.$router.push('/ctt/ziyuan/dw/merge'+ "?ywxh=" + this.ywdl)
+					this.$bit.router.push('/ctt/ziyuan/dw/merge',{
+											type:'zyhb',
+											ywdl:this.ywdl,
+											ywxh:this.ywxh
+										},true)
 				 }
 			}
 		}

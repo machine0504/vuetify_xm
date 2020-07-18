@@ -42,12 +42,6 @@ export default [
         meta:{ title: '租赁合同',cttBar: true}
     },
     {
-        path: 'ht/zl',
-        name: 'ctt-ht-zl',
-        component: () => import('@/pages/ctt/ht/zl'),
-        meta:{ title: '租赁合同',cttBar: true}
-    },
-    {
         path: 'ht/dyjk',
         name: 'ctt-ht-dyjk',
         component: () => import('@/pages/ctt/ht/dyjk'),

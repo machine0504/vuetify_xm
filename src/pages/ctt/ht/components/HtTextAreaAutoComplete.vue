@@ -202,6 +202,7 @@
                 if (this.clearOnDisabled) {
                     if (val) {
                         this.val = ''
+                        this.search = ''
                     } else {
                         this.search = this.val
                         if (!this.val && this.itemsContent.length > 0 && !this.readOnly) {

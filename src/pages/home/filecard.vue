@@ -35,7 +35,8 @@
 export default {
   data() {
     return {
-      initeTypeArray: JSON.parse(this.$route.query.data),
+      // initeTypeArray: this.$route.params.data,
+      initeTypeArray:this.$bit.router.get(this).data,
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),

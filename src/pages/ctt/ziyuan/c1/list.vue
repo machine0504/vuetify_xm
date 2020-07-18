@@ -33,7 +33,7 @@
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="cantCz && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -181,7 +181,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '幢坐落',value: 'zl',align: 'center'},
+						// {text: '幢坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -192,7 +192,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '幢坐落',value: 'zl',align: 'center'},
+						// {text: '幢坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -211,7 +211,7 @@
 						postData.zrzh = this.zrzh
 					}
 					//先改为按创建者查询，后面调整
-					zy_querybycjr('c1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_query_fy('c1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -271,6 +271,13 @@
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
+					}else if(this.ywdl == 6693){//变更
+						this.$bit.router.push('/ctt/ziyuan/c1/change',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
 					}else{
 						this.$bit.router.push('/ctt/ziyuan/c1/yw/detail',{
 							type:cs,
@@ -304,10 +311,11 @@
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/c1/yw/detail',{
+				this.$bit.router.push('/ctt/ziyuan/c1/change',{
 					type:'zybg',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
-					zrzh:_item.zrzh,
+					ywdl:this.ywdl,
+					item:_item,
 				},true)
 			},
 			//拆分
@@ -326,7 +334,7 @@
 				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				     this.$message.error('待合并层不能少于2个,请确认!')
 				 	return false
-				 }else if(this.selectedItems.length >= 5){
+				 }else if(this.selectedItems.length > 5){
 				 	this.$message.error("目前待合并层最多为5个,请确认!");
 				 	return false
 				 }else {

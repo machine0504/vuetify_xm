@@ -33,7 +33,7 @@
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="cantCz && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -181,7 +181,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '坐落',value: 'zl',align: 'center'},
+						// {text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -192,7 +192,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '坐落',value: 'zl',align: 'center'},
+						// {text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -257,21 +257,33 @@
 					cs = 'tx'//填写
 				}
 				if(_item){
-					if(this.ywxh == 7963){
-						let ywxh = this.ywxh
-						if(this.activeBtn == 1){
-							ywxh = 6678
-						}
-						this.$bit.router.push('/ctt/ziyuan/zh1/split',{
+					if(this.ywdl == 6673){//合并
+						this.$bit.router.push('/ctt/ziyuan/zh1/merge',{
+							type:cs,
 							ywbh:_item.ywbh,
-							ywxh:ywxh
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6678){//拆分
+						this.$bit.router.push('/ctt/ziyuan/zh1/split',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6668){//变更
+						this.$bit.router.push('/ctt/ziyuan/zh1/change',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
 						},true)
 					}else{
 						this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
-						type:cs,
-						ywbh:_item.ywbh,
-						ywxh:this.ywxh,
-					},true)
+							type:cs,
+							ywbh:_item.ywbh,
+							ywxh:this.ywxh,
+						},true)
 					}
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
@@ -289,7 +301,6 @@
 			},
 			//注销
 			goCancel(_item){
-				// this.$message.success('开发中')
 				console.log('打印待注销数据:',_item)
 				this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
 					type:'zyzx',//区分资源列表中详细和注销与变更的
@@ -299,20 +310,21 @@
 			},
 			//变更
 			goChange(_item){
-				// this.$message.success('开发中')
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
+				this.$bit.router.push('/ctt/ziyuan/zh1/change',{
 					type:'zybg',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
-					zxh:_item.zxh,
+					ywdl:this.ywdl,
+					item:_item,
 				},true)
 			},
 			//拆分
 			goSplit(_item){
 				this.$bit.router.push("/ctt/ziyuan/zh1/split", {
-					// zxh:_item.zxh,
-					item:_item,
+					type:'zycf',
 					ywxh:this.ywxh,
+					ywdl:this.ywdl,
+					item:_item,
 				}, true);
 			},
 			/**
@@ -322,19 +334,28 @@
 				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				     this.$message.error('待合并幢不能少于2个,请确认!')
 				 	return false
-				 }else if(this.selectedItems.length >= 5){
+				 }else if(this.selectedItems.length > 5){
 				 	this.$message.error("目前待合并幢最多为5个,请确认!");
 				 	return false
 				 }else {
 				 	for (let i=0;i<this.selectedItems.length-1;i++) {
-				 		if(this.selectedItems[i].zdxh!=this.selectedItems[i+1].zdxh){
-				 			this.$message.error('待合并幢必须在同一宗地下,请确认!')
-				 			return false
-				 		}
+						if(this.selectedItems[i].zdxh && this.selectedItems[i+1].zdxh){
+							if(this.selectedItems[i].zdxh!=this.selectedItems[i+1].zdxh){
+								this.$message.error('待合并幢必须在同一宗地下,请确认!')
+								return false
+							}
+						}else{
+							this.$message.error('待合并幢没有隶属宗地信息,不能合并,请确认!')
+							return false
+							}
 				 	}
-				 	this.$store.commit('CTTYw/zh/clearZhList')
-					this.$store.commit('CTTYw/zh/setZhList',this.selectedItems)
-					this.$router.push('/ctt/ziyuan/zh1/merge')
+				 	this.$store.commit('CTTYw/zy/clearOrigins')
+					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
+					this.$bit.router.push('/ctt/ziyuan/zh1/merge',{
+						type:'zyhb',
+						ywdl:this.ywdl,
+						ywxh:this.ywxh
+					},true)
 				 }
 			}
 		}

@@ -28,6 +28,10 @@ Vue.use(Message)
 import Loading from './components/Loading'
 Vue.use(Loading)
 
+//业务日志组件
+import ywrz from '@/components/ywrz'
+Vue.use(ywrz)
+
 //公共方法的JS
 import Bit from '@/common/common.js'
 Vue.prototype.$bit = Bit;
@@ -71,6 +75,7 @@ import "perfect-scrollbar/css/perfect-scrollbar.css";
 Vue.directive('fixed-scroll', ScrollBar)
 //xtmc
 Vue.prototype.$xtmc=''
+
 
 
 new Vue({

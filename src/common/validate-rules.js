@@ -147,7 +147,7 @@
 
 		//面积数字
 		export const mjRules = [
-			v => !!v || '不能为空',
+			v => !!(v + '') || '不能为空',
 			v => /^[0-9](\d{0,14}|\d{0,12}(\.\d{0,2})?|\d{0,13}(\.\d{0,1})?)$/.test(v) || '数字长度应在15位内包含两位小数',
 		]
 
@@ -245,7 +245,7 @@
 			return [
 				v => {
 					v = v + ''
-					return v === 'null' || v === 'undefined' || (v && v.length && v.length >= len) || `长度最小为${len}位`
+					return  v=== '' || v === 'null' || v === 'undefined' || (v && v.length && v.length >= len) || `长度最小为${len}位`
 				},
 			]
 		}

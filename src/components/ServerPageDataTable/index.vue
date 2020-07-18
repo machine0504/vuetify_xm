@@ -3,7 +3,7 @@
     <v-data-table
             class="elevation-2"
             v-model="selectedItems"
-            :headers="headers"
+            :headers="showHeaders"
             :items="tableItems"
             :server-items-length="itemsTotal"
             :item-key="itemsKey"
@@ -70,14 +70,39 @@
             headers: {
                 type: Array,
                 required: true
-            }
+            },
+            value:{
+                type:Array,
+                default(){
+                    return []
+                }
+            },
         },
         computed: {
             itemsKey() {
-                if (this.headers.length > 0 && this.headers[0] && this.headers[0].value) {
-                    return this.headers[0].value
+                let key = undefined
+                if(this.headers && this.headers instanceof Array){
+                    for(let header of this.headers){
+                        if(header && header.key){
+                            key = header.value
+                        }
+                    }
+                    if(!key && this.headers[0] && this.headers[0].value){
+                        key =  this.headers[0].value
+                    }
                 }
-                return undefined
+                return key
+            },
+            showHeaders(){
+                let res = []
+                if(this.headers && this.headers instanceof Array){
+                    for(let header of this.headers){
+                        if(header && !header.hide){
+                            res.push(header)
+                        }
+                    }
+                }
+                return res
             },
             itemNames() {
                 let res = []
@@ -85,6 +110,14 @@
                     res.push(`item.${oneHeader.value}`)
                 }
                 return res
+            },
+            selectedItems:{
+                get(){
+                    return this.value
+                },
+                set(val){
+                    this.$emit('input',val)
+                }
             }
         },
         watch: {
@@ -97,8 +130,6 @@
         },
         data() {
             return {
-                //table选中的数据
-                selectedItems: [],
                 show: true,
                 //数据总条数
                 itemsTotal: 0,

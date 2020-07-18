@@ -112,7 +112,8 @@ import {
 	zy_add,
 	zy_query,
 	zyCancel,
-	zy_query_ywbh
+	zy_query_ywbh,
+	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -179,45 +180,43 @@ export default {
 			if(this.paramObj.zrzh){
 				postData.zrzh = this.paramObj.zrzh
 				postData.issfyx = "1"
+				zy_query_ywbh('c1',postData).then(resp => {
+					if(resp && resp.rows && resp.rows.length>0){
+						this.bussinfoItems = resp.rows
+						if(this.bussinfoItems.length>1){
+							this.ifExpan = false
+						}
+					}
+					this.checkIfEdit()
+				})
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
-			}
-			zy_query_ywbh('c1',postData).then(resp => {
-				console.log('页面初始化数据',resp)
-				//获取数据并校验数据
-				this.yw_obj = resp
-				if(this.paramObj.ywbh){
-					this.ywbh_yw = this.paramObj.ywbh
-				}
-				if(resp && resp.rows && resp.rows.length>0){
-					// let lsList = resp.rows
-					// for (let i=0;i < lsList.length;i++){
-					// 	let obj = lsList[i]
-					// 	obj.zxh+=''
-					// 	this.bussinfoItems.push(obj)
-					// }
-					this.bussinfoItems = resp.rows
-					if(this.bussinfoItems.length>1){
-						this.ifExpan = false
+				zy_queryywdetail('c1',postData).then(resp => {
+					console.log('页面初始化数据',resp)
+					//获取数据并校验数据
+					this.yw_obj = resp
+					if(this.paramObj.ywbh){
+						this.ywbh_yw = this.paramObj.ywbh
 					}
-				}else{
-					// this.$message.error("查询成功,但是返回幢数据为空")
-				}
-				this.checkIfEdit()
-			})
+					if(resp && resp.c1 && resp.c1.length>0){
+						this.bussinfoItems = resp.c1
+						if(this.bussinfoItems.length>1){
+							this.ifExpan = false
+						}
+					}
+					this.checkIfEdit()
+				})
+			}
 		},
 		//校验是否编辑
 		checkIfEdit(){
 			if(this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-				if(this.ywxh == 7973 || this.ywxh == 7993 || this.ywxh == 8003 || this.ywxh == 8013){
+				if(this.ywxh == 7973){
 					this.is_success = false
 					this.is_show_btn=true
 				}
 			}else if(this.ywxh == 7983 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 				this.is_btn_zx=true
-			}else if(this.ywxh == 7993 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
-				this.is_success = false
-				this.is_show_btn = true
 			}else if(this.ywxh == 7973 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				let obj = {}
 				this.bussinfoItems.push(obj)
@@ -251,7 +250,6 @@ export default {
 							current_dxcs=zh.dxcs
 							break
 						}
-						
 					}
 					if(_zrqsc>_zrzzc){
 						this.$message.error('序号'+(i+1)+'的层自然起始层('+_zrqsc+')不能大于自然终止层('+_zrzzc+')，请确认!')
@@ -263,33 +261,6 @@ export default {
 						this.$message.error('序号'+(i+1)+'的层自然起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 						return false
 					}
-					
-					// let dsmj = parseFloat(this.bussinfoItems[i].dsmj)
-					// let jzmj = parseFloat(this.bussinfoItems[i].jzmj)
-					// let dxmj = parseFloat(this.bussinfoItems[i].dxmj)
-					// let dscs = parseInt(this.bussinfoItems[i].dscs)
-					// let zcs = parseInt(this.bussinfoItems[i].zcs)
-					// let dxcs = parseInt(this.bussinfoItems[i].dxcs)
-					// if(dscs > zcs){
-					// 	this.$message.error('序号'+(i+1)+'的层的地上层数大于总层数，不合理，请确认!')
-					// 	return false
-					// }else if(dxcs > zcs){
-					// 	this.$message.error('序号'+(i+1)+'的层的地下层数大于总层数，不合理，请确认!')
-					// 	return false
-					// }else if(zcs != (dscs+dxcs)){
-					// 	this.$message.error('序号'+(i+1)+'的层的总层数不等于地上层数加地下层数，不合理，请确认!')
-					// 	return false
-					// }
-					// if(dsmj > jzmj){
-					// 	this.$message.error('序号'+(i+1)+'的层的地上面积大于建筑面积，不合理，请确认!')
-					// 	return false
-					// }else if(dxmj > jzmj){
-					// 	this.$message.error('序号'+(i+1)+'的层的地下面积大于建筑面积，不合理，请确认!')
-					// 	return false
-					// }else if(jzmj != (dsmj+dxmj)){
-					// 	this.$message.error('序号'+(i+1)+'的层的建筑面积不等于地上面积加地下面积，不合理，请确认!')
-					// 	return false
-					// }
 				}
 			   const postData = {
 				   ywxh: this.ywxh,
@@ -302,21 +273,11 @@ export default {
 						this.ywbh_yw = resp.ywbh
 						if(resp.c1 && resp.c1.length>0){
 							this.bussinfoItems=[]
-							// let lsList = resp.c1
-							// for (let i=0;i < lsList.length;i++){
-							// 	let obj = lsList[i]
-							// 	obj.zxh+=''
-							// 	this.bussinfoItems.push(obj)
-							// }
 							this.bussinfoItems = resp.c1
 							if(this.bussinfoItems.length>1){
 								this.ifExpan = false
 							}
-						}else{
-							// this.$message.error("操作成功,但是返回幢数据为空")
 						}
-					}else{
-						// this.$message.error("操作成功,但是返回数据为空")
 					}
 					this.$message.success("操作成功")
 			   }).catch((err) => {

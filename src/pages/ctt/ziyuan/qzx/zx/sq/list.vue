@@ -15,19 +15,19 @@
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<template v-if="czBtn">
-							<v-btn class="ml-1" color="red lighten-4" small rounded @click="qzx_zhuxiao(item)">
+							<v-btn class="ml-1" color="red lighten-4" small rounded @click="ywDetail(item)">
 								期转现注销
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
-							<v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded
-							 @click="huitui(item)">
+							<v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small
+							 rounded @click="huitui(item)">
 								回退
 							</v-btn>
 							<v-btn v-if="activeBtn == 0 && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
-							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
+							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="ywZxDetail(item)">
 								详细
 							</v-btn>
 						</template>
@@ -87,17 +87,16 @@
 			fywxh: null,
 			ywxh: null,
 			//操作按钮显示
-			czBtn: true,//发起业务，操作按钮的控制显示
+			czBtn: true, //发起业务，操作按钮的控制显示
 
 		}),
 		created() {
-			this.qzx_ywxh = this.$route.query.qzx_ywxh;//期转现新建的业务序号
-			this.fywxh = this.$route.query.fywxh;//注销业务的，父级业务序号
-			this.ywxh = this.$route.query.ywxh//注销业务时，填写步骤的业务序号
+			this.qzx_ywxh = this.$route.query.qzx_ywxh; //期转现新建的业务序号
+			this.fywxh = this.$route.query.fywxh; //注销业务的，父级业务序号
+			this.ywxh = this.$route.query.ywxh //注销业务时，填写步骤的业务序号
 			this.queryByPage();
 		},
-		computed: {
-		},
+		computed: {},
 		methods: {
 			//改变每页多少条
 			changeItemPerPage(val) {
@@ -231,14 +230,17 @@
 				this.tableItems = []
 				let ywxh = null;
 				let postData = {}
-				if (this.activeBtn == -1) {//期转现的业务
+				if (this.activeBtn == -1) { //期转现的业务
 					this.czBtn = true;
-					ywxh = this.qzx_ywxh;//传期转现新建的业务序号
-					postData.zt = 1;//已完成
-				}else if (this.activeBtn == 0) {//注销-填写
+					ywxh = this.qzx_ywxh; //传期转现新建的业务序号
+					postData.zt = 1; //已完成
+					postData.sfzx = -1;//是否注销为否，即获取没做过注销业务的新建业务
+				} else if (this.activeBtn == 0) { //注销-填写
+					this.czBtn = false;
 					ywxh = this.ywxh;
 					postData.zt = 0;
-				} else {//注销-反馈
+				} else { //注销-反馈
+					this.czBtn = false;
 					ywxh = this.fywxh;
 				}
 				//业务查询
@@ -262,9 +264,21 @@
 					this.resetFresh_0()
 				})
 			},
-			//资源列表详情
-			qzx_zhuxiao(_item) {
-				this.$message.success("待开发")
+			//以新建业务为主，查看相关资源
+			ywDetail(ywItem) {
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
+					ywbh: ywItem.ywbh,
+					ifEdit: false, //注销界面不能编辑
+					showCancelBtn: this.activeBtn != 0 ? true : false, //注销的申请界面，只要底部不是反馈，都应该显示注销按钮
+					zhuxiaoYwxh: this.ywxh,
+				}, true)
+			},
+			//以注销业务为主，查看相关资源
+			ywZxDetail(ywItem) {
+				console.log("注销跳转详情时", this.activeBtn)
+				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxZxDetail', {
+					ywbh: ywItem.ywbh
+				}, true)
 			},
 		}
 	}

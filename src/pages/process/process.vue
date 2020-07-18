@@ -82,15 +82,13 @@
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (jysp.length>0)">房管意见: <span >{{jysp}}</span></div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (swsp.length>0)">税务意见: <span>{{swsp}}</span></div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && (djsp.length>0)">登记意见: <span>{{djsp}}</span></div>
+											<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">审批意见: <span >{{lc.yjnr}}</span></div>
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
-											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span><span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span>
 											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
@@ -342,6 +340,15 @@ export default {
 			this.dialog = true;
 		},
 		//去支付
+		goPayPay(){
+			// this.$router.push({
+			// 	path: "/goPay",
+			// 	query: {
+			// 		ywbh:this.paramData.ywbh,
+			// 		ywxh:this.paramData.ywxh
+			// 	}
+			// });
+		},
 		goToPay(){
 			//人脸识别----
 			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -408,253 +415,19 @@ export default {
 					if(res.ywlc[i].hdmc == "申请"){
 						this.processData[0] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
-
 					if(res.ywlc[i].hdmc == "交款"){
 						this.processData[2] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
 					if(res.ywlc[i].hdmc == "出证"){
 						this.processData[4] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
-					if(res.ywlc[i].hdmc == "交易受理"){//交易受理
+					if(res.ywlc[i].hdmc == "受理"){//交易受理
 						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
-					if(res.ywlc[i].hdmc == "登记受理"){//登记受理
-						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-					}
-					if(res.ywlc[i].hdmc == "税务受理"){//税务受理
-						this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-					}
-
-					if(res.ywlc[i].hdmc == "登记审批"){//登记审批
+					if(res.ywlc[i].hdmc == "审批"){//登记审批
 						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
-					if(res.ywlc[i].hdmc == "税务审批"){//税务审批
-						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-					}
-					if(res.ywlc[i].hdmc == "交易审批"){//交易审批
-						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-					}
-
-
 				}
-
-				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
-						let aaa = res.ywlc[i].hdmc.split(',');
-						for(let k = 0; aaa.length > k; k++){
-							if(aaa[k] == "交易受理"){//税务受理,交易受理,登记受理
-								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-							}
-						}
-					}
-				}
-				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
-						let aaa = res.ywlc[i].hdmc.split(',');
-						for(let k = 0; aaa.length > k; k++){
-							if(aaa[k] == "交易受理"){//税务受理,交易受理,登记受理
-								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-								break;
-							}
-							if(aaa[k] == "登记受理"){//税务受理,交易受理,登记受理
-								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-								break;
-							}
-							if(aaa[k] == "税务受理"){//税务受理,交易受理,登记受理
-								this.processData[1] = JSON.parse(JSON.stringify(res.ywlc[i]));
-								break;
-							}
-						}
-					}
-				}
-				this.processData[1].hdmc = "受理"
-
-				
-				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc.length == 14){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
-						let aaa = res.ywlc[i].hdmc.split(',');
-						for(let k = 0; aaa.length > k; k++){
-							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
-								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-							}
-						}
-					}
-				}
-				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
-						let aaa = res.ywlc[i].hdmc.split(',');
-						for(let k = 0; aaa.length > k; k++){
-							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
-								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-								break;
-							}
-							if(aaa[k] == "税务审批"){//登记审批,税务审批,交易审批
-								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-								break;
-							}
-							if(aaa[k] == "交易审批"){//登记审批,税务审批,交易审批
-								this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
-								break;
-							}
-						}
-					}
-				}
-				this.processData[3].hdmc = "审批"
-
-				for(let i = 0; res.ywlc.length > i; i++){
-					//修改申请状态的状态------------
-					if(res.ywlc[i].hdmc == "申请"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[0].zt = 0;
-							break;
-						}
-					}
-					if(res.ywlc[i].hdmc == "抵押信息录入"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[0].zt = 0;
-							break;
-						}
-					}
-					if(res.ywlc[i].hdmc == "买方确认"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[0].zt = 0;
-							break;
-						}
-					}
-					//修改申请状态的状态------------
-				}
-				this.processData[0].hdmc = "申请"
-
-				//修改受理的状态------------
-				for(let i = 0; res.ywlc.length > i; i++){
-					
-					if(res.ywlc[i].hdmc == "税务受理"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[1].zt = 0;
-							break;
-						}
-					}
-					if(res.ywlc[i].hdmc == "交易受理"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[1].zt = 0;
-							break;
-						}
-					}
-					if(res.ywlc[i].hdmc == "登记受理"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[1].zt = 0;
-							break;
-						}
-					}
-
-					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
-						let aaa = res.ywlc[i].hdmc.split(',');
-						for(let k = 0; aaa.length > k; k++){
-							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
-								this.processData[1].zt = 0;
-								break;
-							}
-							if(aaa[k] == "税务审批"){//登记审批,税务审批,交易审批
-								this.processData[1].zt = 0;
-								break;
-							}
-							if(aaa[k] == "交易审批"){//登记审批,税务审批,交易审批
-								this.processData[1].zt = 0;
-								break;
-							}
-						}
-					}
-
-				}
-				//修改受理的状态------------
-
-				//修改审批的状态------------
-				for(let i = 0; res.ywlc.length > i; i++){
-					if(res.ywlc[i].hdmc == "登记审批"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[3].zt = 0;
-							break;
-						}
-					}
-					if(res.ywlc[i].hdmc == "税务审批"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[3].zt = 0;
-							break;
-						}
-					}
-					if(res.ywlc[i].hdmc == "交易审批"){
-						if(res.ywlc[i].zt == 0){
-							this.processData[3].zt = 0;
-							break;
-						}
-					}
-
-					if(res.ywlc[i].hdmc.length == 9){// "税务受理,交易受理,登记受理"或 登记审批,税务审批,交易审批
-						let aaa = res.ywlc[i].hdmc.split(',');
-						for(let k = 0; aaa.length > k; k++){
-							if(aaa[k] == "登记审批"){//登记审批,税务审批,交易审批
-								this.processData[3].zt = 0;
-								break;
-							}
-							if(aaa[k] == "税务审批"){//登记审批,税务审批,交易审批
-								this.processData[3].zt = 0;
-								break;
-							}
-							if(aaa[k] == "交易审批"){//登记审批,税务审批,交易审批
-								this.processData[3].zt = 0;
-								break;
-							}
-						}
-					}
-				}
-				//修改审批的状态------------
-
-				//审批意见---------
-				let index = 0;
-				this.processData[3].yjnr = "";
-				for(let i = 0; res.ywlc.length > i; i++){
-					if((res.ywlc[i].hdmc == "登记审批") && res.ywlc[i].yjnr){
-						// if(index == 0){
-						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
-						// }else{
-						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
-						// }
-						// index ++;
-						this.djsp = res.ywlc[i].yjnr;
-					}
-					if((res.ywlc[i].hdmc == "税务审批" && res.ywlc[i].yjnr)){
-						// if(index == 0){
-						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
-						// }else{
-						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
-						// }
-						// index ++;
-						this.swsp = res.ywlc[i].yjnr;
-					}
-					if((res.ywlc[i].hdmc == "交易审批" && res.ywlc[i].yjnr)){
-						// if(index == 0){
-						// 	this.processData[3].yjnr =res.ywlc[i].yjnr;
-						// }else{
-						// 	this.processData[3].yjnr = this.processData[3].yjnr + "/" + res.ywlc[i].yjnr;
-						// }
-						// index ++;
-						this.jysp = res.ywlc[i].yjnr;
-					}
-				}
-				//审批意见---------
-				console.log("djsp",this.djsp);
-				console.log("swsp",this.swsp);
-				console.log("jysp",this.jysp);
-
-
-				if(this.processData[4].zt == 0){
-					this.processData[4].zt = 1;
-					let aaa = this.processData[4].cjsj;
-					aaa = aaa.substr(0, aaa.length - 1);
-					aaa = aaa + "" + "9"
-					this.processData[4].wcsj = aaa;
-				}
-				
 				this.zongYongShi = 0;
 				for(let i = 0; this.processData.length > i; i++){
 					if(this.processData[i].wcsj){
@@ -675,8 +448,6 @@ export default {
 				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
 				// let aaa = timeTypeChange("2020-07-10 06:27:05");
 				// console.log("aaa");
-				
-
 				console.log("processData");
 				console.log(this.processData);
 

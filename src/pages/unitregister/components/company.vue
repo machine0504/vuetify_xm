@@ -1,7 +1,17 @@
 <template>
   <v-row>
-    <v-col cols="12" sm="6">
-      <!-- <v-autocomplete
+    <v-col cols="12" sm="6" v-if="!iswanshitong">
+      <v-text-field
+        dense
+        prepend-icon="mdi-domain"
+        label="单位名称"
+        color="#9575cd"
+        v-model="name"
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6" v-else>
+      <v-autocomplete
         v-model="name"
         :items="items"
         :loading="isLoading"
@@ -11,7 +21,7 @@
         hide-selected
         item-text="Description"
         item-value="API"
-        placeholder="请输入单位名称"
+        label="单位名称"
         prepend-icon="mdi-domain"
         dense
         flat
@@ -21,15 +31,13 @@
         item-color
         @change="sureData"
         :rules="rules"
-      ></v-autocomplete> -->
-      <v-text-field dense prepend-icon="mdi-domain" placeholder="请输入单位名称" color="#9575cd" v-model="name" :rules="rules">
-      </v-text-field>
+      ></v-autocomplete>
     </v-col>
     <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-account"
-        placeholder="请输入法定代表人名称"
+        label="法定代表人名称"
         color="#9575cd"
         v-model="person"
         :rules="rules"
@@ -39,7 +47,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-book-open-outline"
-        placeholder="请输入法人代表证件名称"
+        label="法人代表证件名称"
         color="#9575cd"
         v-model="frdbzjmc"
         :rules="rules"
@@ -49,7 +57,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-numeric"
-        placeholder="请输入法人代表证件号码"
+        label="法人代表证件号码"
         color="#9575cd"
         v-model="frdbzjhm"
         :rules="Idrules"
@@ -59,7 +67,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-phone"
-        placeholder="请输入法人代表联系电话"
+        label="法人代表联系电话"
         color="#9575cd"
         v-model="frdblxdh"
         :rules="Mobilerules"
@@ -69,7 +77,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
-        placeholder="请输入统一社会信用代码"
+        label="统一社会信用代码"
         color="#9575cd"
         v-model="card"
         :rules="rules"
@@ -79,7 +87,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-book-open-page-variant"
-        placeholder="请输入所属行业"
+        label="所属行业"
         color="#9575cd"
         v-model="sshy"
         :rules="rules"
@@ -89,7 +97,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-book-variant"
-        placeholder="请输入发证机关"
+        label="发证机关"
         color="#9575cd"
         v-model="fzjg"
         :rules="rules"
@@ -99,7 +107,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-map-marker"
-        placeholder="请输入通讯地址"
+        label="通讯地址"
         color="#9575cd"
         v-model="txdz"
         :rules="rules"
@@ -109,7 +117,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-format-list-numbered"
-        placeholder="请输入邮政编码"
+        label="邮政编码"
         color="#9575cd"
         v-model="yzbm"
         :rules="rules"
@@ -119,7 +127,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-clipboard-text-outline"
-        placeholder="请输入营业执照注册号"
+        label="营业执照注册号"
         color="#9575cd"
         v-model="yyzzzch"
         :rules="rules"
@@ -129,7 +137,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-clipboard-list-outline"
-        placeholder="请输入企业资质证书号"
+        label="企业资质证书号"
         color="#9575cd"
         v-model="qyzzzsh"
         :rules="rules"
@@ -139,7 +147,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-card-account-phone-outline"
-        placeholder="请输入委托代理人"
+        label="委托代理人"
         color="#9575cd"
         v-model="wtdlrqc"
         :rules="rules"
@@ -149,7 +157,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-cellphone-iphone"
-        placeholder="请输入委托代理人联系电话"
+        label="委托代理人联系电话"
         color="#9575cd"
         v-model="wtdlrlxdh"
         :rules="Mobilerules"
@@ -159,6 +167,7 @@
 </template>
 <script>
 /*eslint-disable*/
+import baseconf from "@/common/baseurl.js";
 export default {
   data() {
     return {
@@ -196,7 +205,8 @@ export default {
       yyzzzch: "",
       qyzzzsh: "",
       wtdlrqc: "",
-      wtdlrlxdh: ""
+      wtdlrlxdh: "",
+      iswanshitong: true
     };
   },
   components: {
@@ -207,23 +217,30 @@ export default {
       val && val !== this.name && this.selectUnit(val);
     }
   },
+  created() {
+    if (baseconf.baseconf.login == "wanshitong") {
+      this.iswanshitong = true;
+    } else {
+      this.iswanshitong = false;
+    }
+  },
   methods: {
     selectUnit(v) {
-      // this.$http
-      //   .post("/commonQuery/company/query/ah_tls", {
-      //     qc: v
-      //   })
-      //   .then(res => {
-      //     this.items = [];
-      //     for (let i in res.resultData) {
-      //       if (i > 9) {
-      //         break;
-      //       } else {
-      //         this.items.push(`${res.resultData[i].QYQCH}`);
-      //       }
-      //     }
-      //     this.isLoading = false;
-      //   })
+      this.$http
+        .post("/commonQuery/company/query/ah_tls", {
+          qc: v
+        })
+        .then(res => {
+          this.items = [];
+          for (let i in res.resultData) {
+            if (i > 9) {
+              break;
+            } else {
+              this.items.push(`${res.resultData[i].QYQCH}`);
+            }
+          }
+          this.isLoading = false;
+        });
     },
     sureData() {
       this.$http

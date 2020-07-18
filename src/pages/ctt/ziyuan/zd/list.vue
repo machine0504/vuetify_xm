@@ -5,13 +5,13 @@
 				<v-text-field v-model="zdxh" label="输入宗地序号,精确查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-				<v-btn v-if="ywxh==6648" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+				<v-btn v-if="showSelect && ywxh==7903" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zdxh"
-				 no-data-text="未查询到任何数据" :show-select="showSelect" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7903" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
@@ -19,21 +19,21 @@
 							<v-btn class="ml-1" color="green lighten-4" small rounded @click="zyDetail(item)">
 								详细
 							</v-btn>
-							<v-btn v-if="ywxh==6638" class="ml-1" color="blue lighten-4" small rounded @click="goCancel(item)">
+							<v-btn v-if="ywxh==7883" class="ml-1" color="blue lighten-4" small rounded @click="goCancel(item)">
 								注销
 							</v-btn>
-							<v-btn v-if="ywxh==6643" class="ml-1" color="blue lighten-4" small rounded @click="goChange(item)">
+							<v-btn v-if="ywxh==7893" class="ml-1" color="blue lighten-4" small rounded @click="goChange(item)">
 								变更
 							</v-btn>
-							<v-btn v-if="ywxh==6653" class="ml-1" color="blue lighten-4" small rounded @click="goSplit(item)">
+							<v-btn v-if="ywxh==7913" class="ml-1" color="blue lighten-4" small rounded @click="goSplit(item)">
 								拆分
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
-							<v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
-							<v-btn v-if="item.zt == 0" class="" color="blue lighten-4" small rounded @click="tijiao(item)">
+							<v-btn v-if="cantCz && item.zt == 0" class="ml-1" color="blue lighten-4" small rounded @click="tijiao(item)">
 								提交
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -48,7 +48,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn v-if="ywxh==6633" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7873" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
@@ -57,13 +57,17 @@
 				<v-icon>mdi-locker-multiple</v-icon>
 			</v-btn>
 			
-			<v-btn @click="resetFresh_0()">
-				<span>进行中</span>
+			<v-btn v-if="ywxh==7873 || ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913" @click="resetFresh_0()">
+				<span>填写</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
 			</v-btn>
-
+			<v-btn v-if="ywxh==7878 || ywxh==7888 || ywxh==7898 || ywxh==7908 || ywxh==7918" @click="resetFresh_0()">
+				<span>审核</span>
+				<v-icon>mdi-clipboard-arrow-right</v-icon>
+			</v-btn>
+			
 			<v-btn @click="resetFresh_1()">
-				<span>已完成</span>
+				<span>反馈</span>
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
 		</v-bottom-navigation>
@@ -98,15 +102,17 @@
 			showSelect: false,
 			selectedItems: [],
 			headers:null,
-			//业务序号 ywxh
-			ywxh:null,
+			ywdl:null,
+			ywxh:null,//业务序号
 			//操作按钮显示
 			czBtn:true,
+			cantCz:false
 
 		}),
 		created() {
+			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
-			if(this.ywxh ==6648){
+			if(this.ywxh == 7903){
 				this.showSelect = true
 			}
 			this.queryByPage()
@@ -132,6 +138,7 @@
 				this.pageNo = 1
 				this.itemsPerPage = 10
 				this.queryByPage()
+				this.showSelect = true
 			},
 			// 进行中重置且刷新
 			resetFresh_0() {
@@ -139,6 +146,7 @@
 				this.pageNo = 1
 				this.itemsPerPage = 10
 				this.queryByPage()
+				this.showSelect = false
 			},
 			// 已完成重置且刷新
 			resetFresh_1() {
@@ -146,6 +154,7 @@
 				this.pageNo = 1
 				this.itemsPerPage = 10
 				this.queryByPage()
+				this.showSelect = false
 			},
 			//查询条件
 			resetTable() {
@@ -158,13 +167,23 @@
 				if(this.activeBtn == -1){
 					this.headers =[
 					    {text: '宗地序号', value: 'zdxh',align: 'center'},
-						{text: '地籍子区序号', value: 'djzqxh',align: 'center'},
+						// {text: '地籍子区序号', value: 'djzqxh',align: 'center'},
 						{text: '地籍子区名称', value: 'djzqmc',align: 'center'},
 					    {text: '坐落', value: 'zl',align: 'center'},
 						{text: '宗地面积', value: 'zdmj',align: 'center'},
 						{text: '操作', value: 'actions',align: 'center', sortable: false}
 					]
-				}else{
+				}else if(this.activeBtn == 0){
+					this.headers =[
+						{text: '业务编号', value: 'ywbh', align: 'center'},
+						{text: '创建者', value: "cjrmc", align: 'center'},
+						{text: '申请时间',value: "cjsj",align: 'center'},
+						{text: '业务状态',value: "ztmc",align: 'center'},
+						{text: '步骤名称',value: 'bzmc',align: 'center'},
+						// {text: '坐落',value: 'zl',align: 'center'},
+						{text: '操作',value: 'actions',align: 'center',sortable: false}
+					]
+				}else if(this.activeBtn == 1){
 					this.headers =[
 						{text: '业务编号', value: 'ywbh', align: 'center'},
 						{text: '创建者', value: "cjrmc", align: 'center'},
@@ -172,9 +191,11 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '坐落',value: 'zl',align: 'center'},
+						// {text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
+				}else{
+					this.$message.error("activeBtn"+this.activeBtn)
 				}
 			},
 			// 分页查询
@@ -197,10 +218,16 @@
 					 * 业务查询列表
 					 */
 					this.czBtn = false
-					let postData = {
-						zt: this.activeBtn
+					let ywxh = this.ywxh
+					let postData = {}
+					if(this.activeBtn == 0){
+						postData.zt = this.activeBtn
+						this.cantCz = true
+					}else{
+						ywxh = this.ywdl//业务大类
+						this.cantCz = false
 					}
-					zyyw_querylist(this.ywxh, 'zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylist(ywxh, 'zd', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -223,26 +250,43 @@
 			},
 			// 详情
 			detail(_item) {
-				// yw_goDetail(this, this.ywxh, item)
-				// this.$router.push("/ctt/pubyw/detail?ywxh=" + this.ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh+ "&htbh=" +item.htbh)
-				// this.$router.push("/ctt/yw/hxj/detail?ywxh=" + this.ywxh + "&ywbh=" + 2020070100014)
-				
+				let cs = 'fk'//反馈
+				if(this.activeBtn == 0){
+					cs = 'tx'//填写
+				}
 				if(_item){
-					if(this.ywxh == 6653){
-						this.$bit.router.push('/ctt/ziyuan/zd/split',{
+					if(this.ywdl == 6648){//合并
+						this.$bit.router.push('/ctt/ziyuan/zd/merge',{
+							type:cs,
 							ywbh:_item.ywbh,
-							ywxh:null
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6653){//拆分
+						this.$bit.router.push('/ctt/ziyuan/zd/split',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else if(this.ywdl == 6643){//变更
+						this.$bit.router.push('/ctt/ziyuan/zd/change',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
 						},true)
 					}else{
-						this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+						this.$bit.router.push('/ctt/ziyuan/zd/yw/detail',{
+							type:cs,
 							ywbh:_item.ywbh,
-							ywxh:this.ywxh
+							ywxh:this.ywxh,
 						},true)
 					}
 				}else{
-					this.$bit.router.push('/ctt/ziyuan/zd/detail',{
-						type:'zdxj',//区分资源列表中详细和注销与变更的
-						ywxh:this.ywxh
+					this.$bit.router.push('/ctt/ziyuan/zd/yw/detail',{
+						type:'zyxj',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
 					},true)
 				}
 			},
@@ -255,9 +299,8 @@
 			},
 			//注销
 			goCancel(_item){
-				// this.$message.success('开发中')
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+				this.$bit.router.push('/ctt/ziyuan/zd/yw/detail',{
 					type:'zyzx',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
 					zdxh:_item.zdxh
@@ -265,20 +308,21 @@
 			},
 			//变更
 			goChange(_item){
-				// this.$message.success('开发中')
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/zd/detail',{
+				this.$bit.router.push('/ctt/ziyuan/zd/change',{
 					type:'zybg',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
-					zdxh:_item.zdxh
+					ywdl:this.ywdl,
+					item:_item,
 				},true)
 			},
 			//拆分
 			goSplit(_item){
 				this.$bit.router.push("/ctt/ziyuan/zd/split", {
-					// zdxh:_item.zdxh,
+					type:'zycf',
+					ywxh:this.ywxh,
+					ywdl:this.ywdl,
 					item:_item,
-					ywxh:this.ywxh
 				}, true);
 			},
 			/**
@@ -288,19 +332,29 @@
 				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				    this.$message.error('待合并宗地不能少于2个,请确认!')
 					return false
-				}else if(this.selectedItems.length >= 5){
+				}else if(this.selectedItems.length > 5){
 					this.$message.error("目前待合并宗地最多为5个,请确认!");
 					return false
 				}else {
 					for (let i=0;i<this.selectedItems.length-1;i++) {
-						if(this.selectedItems[i].djzqxh!=this.selectedItems[i+1].djzqxh){
-							this.$message.error('待合并宗地必须在同一地籍子区下,请确认!')
+						if(this.selectedItems[i].djzqxh && this.selectedItems[i+1].djzqxh){
+							if(this.selectedItems[i].djzqxh!=this.selectedItems[i+1].djzqxh){
+								this.$message.error('待合并宗地必须在同一地籍子区下,请确认!')
+								return false
+							}
+						}else{
+							this.$message.error('待合并层没有隶属地籍子区信息,不能合并,请确认!')
 							return false
 						}
+						
 					}
-							this.$store.commit('CTTYw/zd/clearZdList')
-							this.$store.commit('CTTYw/zd/setZdList',this.selectedItems)
-							this.$router.push('/ctt/ziyuan/zd/merge')
+					this.$store.commit('CTTYw/zy/clearOrigins')
+					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
+					this.$bit.router.push('/ctt/ziyuan/zd/merge',{
+						type:'zyhb',
+						ywdl:this.ywdl,
+						ywxh:this.ywxh
+					},true)
 				}
 			}
 		}

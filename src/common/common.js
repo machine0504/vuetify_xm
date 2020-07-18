@@ -307,205 +307,249 @@
 			}, 0);
 		}
 
-		//模块显示
-		const moduleShow = (hddy) => {
-			let showData = {
-				hd: false,
-				yd_f: false,
-				yd_gr: false,
-				yd_ql: {
-					dyq: false,
-					syq: false,
-					xzq: false,
-					yyq: false
-				},
-				jd_f: false,
-				jd_gr: false,
-				jd_ql: {
-					dyq: false,
-					syq: false,
-					xzq: false,
-					yyq: false
+
+		//7 大块
+		const moduleConfig = (hddy,moduleData)=>{
+			let returnModuleData = {};
+			let returnShowData = {};
+			if(hddy){
+				let hdczqllb = hddy.hdczqllb;
+				let index = hddy.hdbgdnr.lastIndexOf("-");
+				let hdbgdnr = hddy.hdbgdnr.substring(index + 1);
+				//活动 默认都显示
+				returnShowData.hd = {applyShow:true,show:true,name:'活动'};
+				returnModuleData.hd = (moduleData&&moduleData.hd)?moduleData.hd:{};
+				//已登房 默认都显示
+				returnShowData.yd_f = {applyShow:true,show:true,name:'已登房'};
+				returnModuleData.yd_f = (moduleData&&moduleData.yd_f)?moduleData.yd_f:{};
+				//已登人 默认都显示
+				returnShowData.yd_gr = {applyShow:true,show:true,name:'已登人'};
+				returnModuleData.yd_gr = (moduleData&&moduleData.yd_gr)?moduleData.yd_gr:[];
+				//已登权利
+				returnShowData.yd_ql = {};
+				returnModuleData.yd_ql ={};
+				//所有权 默认都不显示
+				returnShowData.yd_ql.syq = {applyShow:false,show:false,name:'已登权利--所有权'};
+				returnModuleData.yd_ql.syq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.syq)?moduleData.yd_ql.syq:{};
+				//抵押权 默认都不显示
+				returnShowData.yd_ql.dyq = {applyShow:false,show:false,name:'已登权利--抵押权'};
+				returnModuleData.yd_ql.dyq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.dyq)?moduleData.yd_ql.dyq:{};
+				//限制权 默认都不显示
+				returnShowData.yd_ql.xzq = {applyShow:false,show:false,name:'已登权利--限制权'};
+				returnModuleData.yd_ql.xzq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.xzq)?moduleData.yd_ql.xzq:{};
+				//用益权 默认都不显示
+				returnShowData.yd_ql.yyq = {applyShow:false,show:false,name:'已登权利--用益权'};
+				returnModuleData.yd_ql.yyq = (moduleData&&moduleData.yd_ql&&moduleData.yd_ql.yyq)?moduleData.yd_ql.yyq:{};
+				//将登房 默认都不显示
+				returnShowData.jd_f = {applyShow:false,show:false,name:'将登房'};
+				returnModuleData.jd_f = (moduleData&&moduleData.jd_f)?moduleData.jd_f:{};
+				//将登人 默认都不显示
+				returnShowData.jd_gr = {applyShow:false,show:false,name:'将登人'};
+				returnModuleData.jd_gr = (moduleData&&moduleData.jd_gr)?moduleData.jd_gr:[];
+				//将登权利 默认都不显示
+				returnShowData.jd_ql = {};
+				returnModuleData.jd_ql ={};
+				//所有权 默认都不显示
+				returnShowData.jd_ql.syq = {applyShow:false,show:false,name:'将登权利--所有权'};
+				returnModuleData.jd_ql.syq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.syq)?moduleData.jd_ql.syq:{};
+				//抵押权 默认都不显示
+				returnShowData.jd_ql.dyq = {applyShow:false,show:false,name:'将登权利--抵押权'};
+				returnModuleData.jd_ql.dyq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.dyq)?moduleData.jd_ql.dyq:{};
+				//限制权 默认都不显示
+				returnShowData.jd_ql.xzq = {applyShow:false,show:false,name:'将登权利--限制权'};
+				returnModuleData.jd_ql.xzq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.xzq)?moduleData.jd_ql.xzq:{};
+				//用益权 默认都不显示
+				returnShowData.jd_ql.yyq = {applyShow:false,show:false,name:'将登权利--用益权'};
+				returnModuleData.jd_ql.yyq = (moduleData&&moduleData.jd_ql&&moduleData.jd_ql.yyq)?moduleData.jd_ql.yyq:{};
+				
+				switch (hdbgdnr){
+					case '转移':
+							//需要确认
+							returnShowData.needSure = true;
+							if(hdczqllb=='所有权抵押权'){
+									//已登权利
+									//所有权
+									returnShowData.yd_ql.syq.applyShow = true;
+									returnShowData.yd_ql.syq.show = true;
+									//抵押权
+									returnShowData.yd_ql.dyq.applyShow = true;
+									returnShowData.yd_ql.dyq.show = true;
+									//将登人
+									returnShowData.jd_gr.show = true;
+									//将登权利
+									//所有权
+									returnShowData.jd_ql.syq.show = true;
+									//抵押权
+									returnShowData.jd_ql.dyq.show = true;	
+							}
+							if(hdczqllb=='所有权'){
+									//已登权利
+									//所有权
+									returnShowData.yd_ql.syq.applyShow = true;
+									returnShowData.yd_ql.syq.show = true;
+									//将登人
+									returnShowData.jd_gr.show = true;
+									//将登权利
+									//所有权
+									returnShowData.jd_ql.syq.show = true;
+							}		
+							if(hdczqllb=='抵押权'){
+								//已登权利
+								//抵押权
+								returnShowData.yd_ql.dyq.applyShow = true;
+								returnShowData.yd_ql.dyq.show = true;
+								//将登人
+								returnShowData.jd_gr.show = true;
+								//将登权利
+								//抵押权
+								returnShowData.jd_ql.dyq.show = true;	
+							}	
+							if(hdczqllb=='限制权'){
+								//已登权利
+								//限制权
+								returnShowData.yd_ql.xzq.applyShow = true;
+								returnShowData.yd_ql.xzq.show = true;
+								//将登人
+								returnShowData.jd_gr.show = true;
+								//将登权利
+								//限制权
+								returnShowData.jd_ql.xzq.show = true;	
+							}
+							if(hdczqllb=='用益权'){
+								//已登权利
+								//用益权
+								returnShowData.yd_ql.yyq.applyShow = true;
+								returnShowData.yd_ql.yyq.show = true;
+								//将登人
+								returnShowData.jd_gr.show = true;
+								//将登权利
+								//用益权
+								returnShowData.jd_ql.yyq.show = true;	
+							}
+							break;
+					case '更名':
+							//需要确认
+							returnShowData.needSure = false;
+							//将登人
+							returnShowData.jd_gr.applyShow = true;
+							returnShowData.jd_gr.show = true;
+							if(hdczqllb=='所有权'){
+									//已登权利
+									//所有权
+									returnShowData.yd_ql.syq.applyShow = true;
+									returnShowData.yd_ql.syq.show = true;	
+							}
+							if(hdczqllb=='抵押权'){
+									//已登权利
+									//抵押权
+									returnShowData.yd_ql.dyq.applyShow = true;
+									returnShowData.yd_ql.dyq.show = true;	
+							}
+							if(hdczqllb=='限制权'){
+									//已登权利
+									//限制权
+									returnShowData.yd_ql.xzq.applyShow = true;
+									returnShowData.yd_ql.xzq.show = true;	
+							}
+							if(hdczqllb=='用益权'){
+									//已登权利
+									//用益权
+									returnShowData.yd_ql.yyq.applyShow = true;
+									returnShowData.yd_ql.yyq.show = true;	
+							}
+							break;
+					case '更物':
+							//需要确认
+							returnShowData.needSure = false;
+							//将登房
+							returnShowData.jd_f.applyShow = true;
+							returnShowData.jd_f.show = true;
+							var jd_f = {};
+							if(moduleData&&moduleData.yd_f){
+								jd_f = JSON.parse(JSON.stringify(moduleData.yd_f));
+							}
+							returnModuleData.jd_f = jd_f;
+							if(hdczqllb=='所有权'){
+									//已登权利
+									//所有权
+									returnShowData.yd_ql.syq.applyShow = true;
+									returnShowData.yd_ql.syq.show = true;	
+							}
+							if(hdczqllb=='抵押权'){
+									//已登权利
+									//抵押权
+									returnShowData.yd_ql.dyq.applyShow = true;
+									returnShowData.yd_ql.dyq.show = true;	
+							}
+							if(hdczqllb=='限制权'){
+									//已登权利
+									//限制权
+									returnShowData.yd_ql.xzq.applyShow = true;
+									returnShowData.yd_ql.xzq.show = true;	
+							}
+							if(hdczqllb=='用益权'){
+									//已登权利
+									//用益权
+									returnShowData.yd_ql.yyq.applyShow = true;
+									returnShowData.yd_ql.yyq.show = true;	
+							}
+							break;
+					case '更内容':
+							//需要确认
+							returnShowData.needSure = false;
+							if(hdczqllb=='所有权'){
+									//已登权利
+									//所有权
+									returnShowData.yd_ql.syq.applyShow = true;
+									returnShowData.yd_ql.syq.show = true;
+									//将登权利
+									//所有权
+									returnShowData.jd_ql.syq.applyShow = true;
+									returnShowData.jd_ql.syq.show = true;
+							}
+							if(hdczqllb=='抵押权'){
+									//已登权利
+									//抵押权
+									returnShowData.yd_ql.dyq.applyShow = true;
+									returnShowData.yd_ql.dyq.show = true;	
+									//将登权利
+									//抵押权
+									returnShowData.jd_ql.dyq.applyShow = true;
+									returnShowData.jd_ql.dyq.show = true;
+							}
+							if(hdczqllb=='限制权'){
+									//已登权利
+									//限制权
+									returnShowData.yd_ql.xzq.applyShow = true;
+									returnShowData.yd_ql.xzq.show = true;	
+									//将登权利
+									//限制权
+									returnShowData.jd_ql.xzq.applyShow = true;
+									returnShowData.jd_ql.xzq.show = true;
+							}
+							if(hdczqllb=='用益权'){
+									//已登权利
+									//用益权
+									returnShowData.yd_ql.yyq.applyShow = true;
+									returnShowData.yd_ql.yyq.show = true;	
+									//将登权利
+									//用益权
+									returnShowData.jd_ql.yyq.applyShow = true;
+									returnShowData.jd_ql.yyq.show = true;
+							}
+							break;
+					default:
+						break;
 				}
+				
+				
+				return {returnShowData,returnModuleData};
+			}else{
+				return {returnShowData,returnModuleData};
 			}
-			let hdczqllb = hddy.hdczqllb;
-			let index = hddy.hdbgdnr.lastIndexOf("-");
-			let hdbgdnr = hddy.hdbgdnr.substring(index + 1);
-			switch (hdczqllb) {
-				case '所有':
-					if(hdbgdnr=='初始'){
-						showData.showData.hd = true;
-						showData.showData.jd_gr = true;
-						showData.showData.jd_f = true;
-						showData.showData.jd_ql.dyq = true;
-						showData.showData.jd_ql.syq = true;
-						showData.showData.jd_ql.xzq = true;
-						showData.showData.jd_ql.yyq = true;
-					}
-					if(hdbgdnr=='注销'){
-						showData.showData.hd = true;
-						showData.showData.yd_gr = true;
-						showData.showData.yd_f = true;
-						showData.showData.yd_ql.dyq = true;
-						showData.showData.yd_ql.syq = true;
-						showData.showData.yd_ql.xzq = true;
-						showData.showData.yd_ql.yyq = true;
-					}
-					break;
-				case '所有权':
-					if(hdbgdnr=='转移'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.jd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.syq = true;
-						showData.jd_ql.syq = true;
-					}
-					if(hdbgdnr=='更名'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.jd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.syq = true;
-					}
-					if(hdbgdnr=='更物'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.jd_f = true;
-						showData.yd_ql.syq = true;
-					}
-					if(hdbgdnr=='更内容'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.syq = true;
-						showData.jd_ql.syq = true;
-					}
-					if(hdbgdnr=='注销'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-					}
-					break;
-				case '抵押权':
-					if(hdbgdnr=='转移'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.dyq = true;
-						showData.jd_ql.dyq = true;
-					}
-					if(hdbgdnr=='更名'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.dyq = true;
-					}
-					if(hdbgdnr=='更物'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.jd_f = true;
-						showData.yd_ql.syq = true;
-					}
-					if(hdbgdnr=='更内容'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.dyq = true;
-					}
-					if(hdbgdnr=='注销'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.dyq = true;
-					}
-					break;
-				case '用益权':
-					if(hdbgdnr=='转移'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.yyq = true;
-						showData.jd_ql.yyq = true;
-					}
-					if(hdbgdnr=='更名'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.yyq = true;
-					}
-					if(hdbgdnr=='更物'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.jd_f = true;
-						showData.yd_ql.yyq = true;
-					}
-					if(hdbgdnr=='更内容'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.yyq = true;
-					}
-					if(hdbgdnr=='注销'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.yyq = true;
-					}
-					break;
-				case '限制权':
-					if(hdbgdnr=='转移'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.xzq = true;
-						showData.jd_ql.xzq = true;
-					}
-					if(hdbgdnr=='更名'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.xzq = true;
-					}
-					if(hdbgdnr=='更物'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.jd_f = true;
-						showData.yd_ql.xzq = true;
-					}
-					if(hdbgdnr=='更内容'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.xzq = true;
-					}
-					if(hdbgdnr=='注销'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.xzq = true;
-					}
-					break;
-				case '所有权抵押权':
-					if(hdbgdnr=='转移'){
-						showData.hd = true;
-						showData.yd_gr = true;
-						showData.jd_gr = true;
-						showData.yd_f = true;
-						showData.yd_ql.syq = true;
-						showData.jd_ql.syq = true;
-						showData.jd_ql.dyq = true;
-					}
-					break;
-				default:
-					break;
-			}
-			return showData
+			
 		}
+		
 
 		//调用原生方法
 		const plugins = {
@@ -641,6 +685,6 @@
 			subStr,
 			listStatus,
 			scrollToErr,
-			moduleShow,
+			moduleConfig,
 			plugins
 		}

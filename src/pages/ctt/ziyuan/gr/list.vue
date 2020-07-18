@@ -169,7 +169,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '姓名',value: 'grqch',align: 'center'},
+						/* {text: '姓名',value: 'grqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -180,7 +180,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '姓名',value: 'grqch',align: 'center'},
+						/* {text: '姓名',value: 'grqch',align: 'center'}, */
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -244,11 +244,20 @@
 					cs = 'tx'//填写
 				}
 				if(_item){
-					this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
-						type:cs,
-						ywbh:_item.ywbh,
-						ywxh:this.ywxh,
-					},true)
+					if(this.ywdl == 6553){//变更
+						this.$bit.router.push('/ctt/ziyuan/gr/change',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywdl:this.ywdl,
+							ywxh:this.ywxh,
+						},true)
+					}else{
+						this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
+							type:cs,
+							ywbh:_item.ywbh,
+							ywxh:this.ywxh,
+						},true)
+					}
 				}else{
 					this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
 						type:'zyxj',//区分资源列表中详细和注销与变更的
@@ -275,10 +284,11 @@
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
-					type:'zybg',//区分资源列表中详细和注销与变更的
+				this.$bit.router.push('/ctt/ziyuan/gr/change',{
+					type:'zybg',
 					ywxh:this.ywxh,
-					grxh:_item.grxh,
+					ywdl:this.ywdl,
+					item:_item,
 				},true)
 			}
 		}

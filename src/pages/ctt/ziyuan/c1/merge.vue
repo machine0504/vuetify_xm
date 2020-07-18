@@ -1,6 +1,6 @@
 <template>
 	<!-- 业务基本信息 -->
-	<v-container>
+	<v-container fluid>
 		<template v-if="ywbh_yw">
 			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
 			<div class="seller-content">
@@ -22,63 +22,63 @@
 		<template >
 			<div class="bit-title"><bit-title title="层信息"></bit-title></div>
 		<!-- 合并前 -->
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
-			<v-expansion-panels>
+		<v-container fluid v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+			<v-expansion-panels  :disabled="ifExpan" v-model="panel">
 				<v-expansion-panel v-for="(c1Item,i) in oldItems" :key="i" active-class="">
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 					<v-expansion-panel-content>
 						<!-- <v-card class=""> -->
-							<v-row>
+							<v-row  class="pa-0 ma-0">
 								<!-- 层信息 -->
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层序号" v-model="c1Item.zrzh"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									 <bit-select label="幢坐落" v-model="c1Item.ch" item-text="zl"
 									  item-value="zxh" :items="zh1Items" disabled></bit-select>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="自然起始层" v-model="c1Item.zrqsc" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="自然终止层" v-model="c1Item.zrzzc"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="名义层" v-model="c1Item.myc" disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层建筑面积" v-model="c1Item.cjzmj" 
 									maxlength="15" :counter="15" disabled  ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层套内建筑面积" v-model="c1Item.ctnjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层阳台面积" v-model="c1Item.cytmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层共有建筑面积" v-model="c1Item.cgyjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层分摊建筑面积" v-model="c1Item.cftjzmj"
 									maxlength="15" :counter="15" disabled ></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层半墙面积" v-model="c1Item.cbqmj"
 									maxlength="5" :counter="5"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层高" v-model="c1Item.cg"
 									maxlength="20" :counter="20"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="水平投影面积" v-model="c1Item.sptymj"
 									maxlength="15" :counter="15"  disabled></bit-input>
 								</v-col>
-								<v-col class="py-0" cols="12" sm="6" lg="4">
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="说明" v-model="c1Item.sm" 
 									maxlength="500" :counter="500" auto-grow disabled></bit-input>
 								</v-col>
@@ -90,16 +90,14 @@
 		</v-container>
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+			<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 				<v-card v-if="bussinfo" class=" pa-3">
-					<v-row>
+					<v-row class="pa-0 ma-0">
 						<!-- 层信息 -->
 						<v-col v-if="bussinfo.zrzh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="层序号" v-model="bussinfo.zrzh" disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<!-- <bit-select label="幢坐落" v-model="bussinfo.ch" :items="zh1Items" :disabled="is_success" item-text="zl" item-value="zxh"
-							:rules="validateRules.NOEmpty"></bit-select> -->
 							<bit-select label="幢坐落" v-model="bussinfo.ch" :items="zh1Items" item-text="zl" item-value="zxh"
 							:rules="validateRules.NOEmpty" disabled></bit-select>
 						</v-col>
@@ -152,15 +150,14 @@
 							maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
 					</v-row>
-					<v-col class="py-0 d-flex justify-space-around" cols="12">
+					<v-col class="pa-0 px-2 d-flex justify-space-around" cols="12">
 						<v-btn width="40%" color="blue darken-1" v-show="is_btn_hb" dark @click="mergeSave()">合并</v-btn>
-						<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
 					</v-col>
 				</v-card>
 			</v-container>
 		</v-form>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
-			<v-btn v-if="showhbq" @click="resetFresh_0()">
+			<v-btn @click="resetFresh_0()">
 				<span>合并前</span>
 				<v-icon>mdi-text-box-multiple</v-icon>
 			</v-btn>
@@ -182,16 +179,16 @@
 			float2Rules,
 			floorRules
 		} from '@/common/validate-rules';
-	import { zy_add,zy_query_ywbh,zyMerge } from '@/apis/ctt-yw/zy.js'
+	import { zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 		data: () => ({
+			ifExpan:true,
+			panel: 0,
 			//底部导航
 			activeBtn: 0,
 			qhbtn:0,
-			showhbq:true,
 			is_success: true,
-			is_show_btn: false,
 			is_btn_hb: false,
 			bussinfo: null, //合并后
 			oldItems: [], //合并前
@@ -265,17 +262,21 @@
 				}else{
 					this.$message.error("业务编号为空,不能进行查询")
 				}
-				zy_query_ywbh('c1',postData).then(resp => {
+				zy_queryywdetail('c1',postData).then(resp => {
 					console.log('页面初始业务数据:',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
 					if(this.paramObj.ywbh){
 						this.ywbh_yw = this.paramObj.ywbh
 					}
-					if(resp && resp.rows && resp.rows.length>0){
-						this.bussinfo = resp.rows[0]
-					}else{
-						// this.$message.error("查询成功,但是返回幢数据为空")
+					if(resp && resp.c1s && resp.c1s.length>0){
+						let c1s = resp.c1s[0]
+						if(c1s.oldc1){
+							this.oldItems=c1s.oldc1
+						}
+						if(c1s.c1){
+							this.bussinfo=c1s.c1[0]
+						}
 					}
 					this.checkIfEdit()
 				})
@@ -285,21 +286,17 @@
 				if(this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
 					if(this.ywxh == 8003){
 						this.is_success = false
-						this.is_show_btn=true
-						this.is_btn_hb = false
+						this.is_btn_hb = true
 					}
 				}else if(this.paramObj.type == 'zyhb'){//新建first
 					this.is_success = false
 					this.is_btn_hb = true
-					this.is_show_btn = false
 				}else{
 					this.is_success = true
-					this.is_show_btn = false
 					this.is_btn_hb = false
 				}
-				if(this.oldItems && this.oldItems<1){
-					this.showhbq = false
-					this.activeBtn = 1
+				if(this.oldItems.length>1){
+					this.ifExpan = false
 				}
 			},
 			checkIfhl(){
@@ -315,7 +312,6 @@
 						current_dxcs=zh.dxcs
 						break
 					}
-					
 				}
 				if(_zrqsc>_zrzzc){
 					this.$message.error('合并层后的自然起始层('+_zrqsc+')不能大于自然终止层('+_zrzzc+')，请确认!')
@@ -330,39 +326,6 @@
 					return true
 				}
 			},
-			//保存
-			save() {
-				//校验
-				this.$refs.form.validate()
-				if (this.valid) {
-					if(this.checkIfhl()){
-					   const postData = {
-						   ywxh: this.ywxh,
-						   ywbh: this.ywbh_yw,
-						   c1: [this.bussinfo]
-					   }
-					   zy_add('c1',postData).then(resp => {
-							console.log('保存返回值:',resp)
-							if(resp){
-								// this.ywbh_yw = resp.ywbh
-								if(resp.c1 && resp.c1.length>0){
-									this.bussinfo = resp.c1[0]
-								}else{
-									// this.$message.error("操作成功,但是返回幢数据为空")
-								}
-							}else{
-								// this.$message.error("操作成功,但是返回数据为空")
-							}
-							this.$message.success("操作成功")
-					   }).catch((err) => {
-						   this.$message.error(err)
-					   })
-					}
-				} else {
-				    this.$message.error('输入校验不合格!')
-				}
-			},
-			
 			/**
 			 * 合并
 			 */
@@ -370,22 +333,20 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					this.checkIfhl()
 					if(this.checkIfhl()){
 						let pData = {
 							ywxh: this.ywdl,
-							ywbh:null,
-							"oldc1": this.oldItems,
-							"c1": [this.bussinfo]
+							ywbh:this.ywbh_yw,
+							"c1s":[{
+								"oldc1": this.oldItems,
+								"c1": [this.bussinfo]
+							}]
 						}
 						
 						zyMerge('c1', pData).then(resp => {
 							console.log(resp)
 							this.ywbh_yw=resp.ywbh
-							this.bussinfo = resp.c1[0]
-							// this.is_success = true
-							this.is_show_btn = true
-							this.is_btn_hb = false
+							this.bussinfo = resp.c1s[0].c1[0]
 							this.$message.success("合并成功");
 						}).catch((err) => {
 							this.$message.error(err);

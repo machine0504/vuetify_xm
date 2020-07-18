@@ -2,28 +2,11 @@
   <v-container fluid style="padding:0">
     <v-row no-gutters>
       <v-col cols="12">
-        <v-carousel
-          cycle
-          :height="height"
-          hide-delimiter-background
-          show-arrows-on-hover
-          interval="5000"
-        >
-          <v-carousel-item v-for="(item, i) in slides" :key="i">
-            <v-row class="fill-height" align="center" justify="center">
-              <!-- <div class="display-3">{{ slide }} Slide</div> -->
-              <v-img :src="item.src" width="100%" height="100%"></v-img>
-            </v-row>
-          </v-carousel-item>
-        </v-carousel>
         <v-form>
+          <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
           <!-- <v-row cols="12" class="pa-6 headerImg">
-            <v-col>
-              <h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3>
-            </v-col>
-          </v-row>-->
+          </v-row> -->
           <v-row>
-            <!-- 兼容更小的手机 -->
             <v-col
               :cols="cols"
               align="center"
@@ -33,7 +16,6 @@
               md="2"
               @click="item.fn"
             >
-              <!-- <v-img width="40" height="40" :src="imgNames[k%10]" @click="item.fn"></v-img> -->
               <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
@@ -62,15 +44,6 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-            <!-- <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow">
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/public.png"
-                @click="()=>{this.$router.push('ctt')}"
-              ></v-img>
-              <span class="icon-text" style="color:red">公共</span>
-            </v-col>-->
           </v-row>
           <YeWu class="mt-5" />
         </v-form>
@@ -97,6 +70,7 @@
           </v-expansion-panel-content>
         </v-expansion-panel>
       </v-expansion-panels>
+      <back-Top></back-Top>
     </v-row>
   </v-container>
 </template>
@@ -105,24 +79,11 @@ import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
 export default {
   components: {
-    YeWu
+    YeWu,
+    backTop:()=>import('../../components/backtop/index')
   },
   data() {
     return {
-      slides: [
-        {
-          src: require("../../assets/pic.jpg"),
-          fn: () => {}
-        },
-        {
-          src: require("../../assets/buyInBg.png"),
-          fn: () => {}
-        },
-        {
-          src: require("../../assets/home_header_bg.jpg"),
-          fn: () => {}
-        }
-      ],
       height: 150,
       listshow: true,
       tooltip: false,
@@ -206,12 +167,35 @@ export default {
         require("../../assets/xfz/撤转入存量房.jpg")
       ],
       zjfg: [
-        require("../../assets/icons/存量房抵押.jpg"),
-        require("../../assets/icons/现房抵押.jpg"),
-        require("../../assets/icons/在建工程抵押.jpg"),
-        require("../../assets/icons/存量房抵押.jpg"),
-        require("../../assets/icons/现房抵押.jpg"),
-        require("../../assets/icons/在建工程抵押.jpg")
+        require("../../assets/zjfg/预售许可新建.jpg"),
+        require("../../assets/zjfg/预售许可注销.jpg"),
+        require("../../assets/zjfg/买卖期房.jpg"),
+        require("../../assets/zjfg/买卖期房.jpg"),
+        require("../../assets/zjfg/更名.jpg"),
+        require("../../assets/zjfg/注销更名.jpg"),
+        require("../../assets/zjfg/更物.jpg"),
+        require("../../assets/zjfg/注销更物.jpg"),
+        require("../../assets/zjfg/更内容.jpg"),
+        require("../../assets/zjfg/注销更内容.jpg"),
+        require("../../assets/zjfg/在建工程抵押.jpg"),
+        require("../../assets/zjfg/在建工程抵押注销.jpg"),
+        require("../../assets/zjfg/在建工程抵押.jpg"),
+        require("../../assets/zjfg/在建工程抵押注销.jpg"),
+        require("../../assets/zjfg/期房按揭.jpg"),
+        require("../../assets/zjfg/期房按注销.jpg"),
+        require("../../assets/zjfg/更名.jpg"),
+        require("../../assets/zjfg/注销更名.jpg"),
+        require("../../assets/zjfg/更内容.jpg"),
+        require("../../assets/zjfg/注销更内容.jpg"),
+        require("../../assets/zjfg/期房租赁.jpg"),
+        require("../../assets/zjfg/期房租赁注销.jpg"),
+        require("../../assets/zjfg/买卖抵期房.jpg"),
+        require("../../assets/zjfg/买卖抵期房注销.jpg"),
+        require("../../assets/zjfg/买卖抵现房.jpg"),
+        require("../../assets/zjfg/转移抵现房.jpg"),
+        require("../../assets/zjfg/买卖抵期房注销.jpg"),
+        require("../../assets/zjfg/买卖抵现房.jpg"),
+        require("../../assets/zjfg/转移抵现房.jpg")
       ],
       yh: [
         require("../../assets/yh/在建工程抵押.jpg"),
@@ -253,7 +237,7 @@ export default {
       this.cols = 3;
     }
     if (document.body.clientWidth > 600) {
-      this.height = 200;
+      this.height = 300;
     } else {
       this.height = 150;
     }
@@ -368,12 +352,14 @@ export default {
                 this.typeArray.push({
                   name: item.llywmc,
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? item.children[0].hddyymxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                    this.$bit.router.push(
+                      item.children.length <= 1
+                        ? item.children[0].hddyymxh
+                        : "filecard",
+                      {
+                        data: item.children.length <= 1 ? "" : item.children
+                      },
+                      true
                     );
                   },
                   show: true,
@@ -388,7 +374,6 @@ export default {
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc
             })
-            // .get('/qx/menus/all?xtmc=一体化')
             .then(res => {
               console.log(res);
               res.forEach((item, i) => {
@@ -398,12 +383,14 @@ export default {
                       ? item.hdmc
                       : item.hdmc.split("/")[0],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                    this.$bit.router.push(
+                      item.children.length <= 1
+                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        : "filecard",
+                      {
+                        data: item.children.length <= 1 ? "" : item.children
+                      },
+                      true
                     );
                   },
                   show: true,
@@ -431,12 +418,14 @@ export default {
                 this.typeArray.push({
                   name: item.hdmc,
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                    this.$bit.router.push(
+                      item.children.length <= 1
+                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        : "filecard",
+                      {
+                        data: item.children.length <= 1 ? "" : item.children
+                      },
+                      true
                     );
                   },
                   show: true,
@@ -451,29 +440,45 @@ export default {
           .post("/qx/tree/getGrantMenus", {
             xtmc: this.$xtmc
           })
-          // .get('/qx/menus/all?xtmc=一体化')
           .then(res => {
             console.log(res);
             res.forEach((item, i) => {
               //消费者
-              if (
-                item.hdmc === "转出抵存量房/转入抵存量房" &&
-                e.userinfo.grxh === 71162
-              ) {
-                this.typeArray.push({
-                  name: item.hdmc.match(/(\S*)\//)[1],
-                  fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
+              if (item.hdmc === "转出抵存量房/转入抵存量房") {
+                this.typeArray.push(
+                  {
+                    name: item.hdmc.split("/")[1],
+                    fn: () => {
+                      this.$bit.router.push(
+                        item.children.length <= 1
                           ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
-                    );
+                          : "filecard",
+                        {
+                          data: item.children.length <= 1 ? "" : item.children
+                        },
+                        true
+                      );
+                    },
+                    show: true,
+                    src: this.xfz[i]
                   },
-                  show: true,
-                  src: this.xfz[i]
-                });
+                  {
+                    name: item.hdmc.split("/")[0],
+                    fn: () => {
+                      this.$bit.router.push(
+                        item.children.length <= 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard",
+                        {
+                          data: item.children.length <= 1 ? "" : item.children
+                        },
+                        true
+                      );
+                    },
+                    show: true,
+                    src: this.xfz[i]
+                  }
+                );
                 this.typeArray.forEach((item, i) => {
                   if (item.name === "转出抵存量房") {
                     this.newarr = this.typeArray.splice(i, 1);
@@ -487,12 +492,14 @@ export default {
                       ? item.hdmc
                       : item.hdmc.match(/\/(\S*)/)[1],
                   fn: () => {
-                    this.$router.push(
-                      `${
-                        item.children.length === 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard?data=" + JSON.stringify(item.children)
-                      }`
+                    this.$bit.router.push(
+                      item.children.length <= 1
+                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        : "filecard",
+                      {
+                        data: item.children.length <= 1 ? "" : item.children
+                      },
+                      true
                     );
                   },
                   show: true,
@@ -569,12 +576,14 @@ export default {
 };
 </script>
 <style lang="scss">
-.headerImg {
-  background-image: url(../../assets/home_header_bg.jpg);
-  background-repeat: no-repeat; /*   背景略平铺1_1 */
-  background-size: 100% 100%; /*   背景略平铺1_2 */
-  -moz-background-size: 100% 100%; /*   背景略平铺1_3 */
-}
+// .headerImg {
+//   background-image: url(../../assets/banner.svg);
+//   background-repeat: no-repeat; /*   背景略平铺1_1 */
+//   background-size: 100%; /*   背景略平铺1_2 */
+//   -moz-background-size: 100%; /*   背景略平铺1_3 */
+//   background-position: center;
+//   height: 150px;
+// }
 // .icon-text {
 //   overflow: hidden; /*自动隐藏文字*/
 //   text-overflow: ellipsis; /*文字隐藏后添加省略号*/

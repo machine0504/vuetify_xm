@@ -24,9 +24,7 @@
 			<div class="bit-title"><bit-title title="单位信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
-					<!-- <v-card class="pt-2"> -->
 						<v-form ref="form" v-model="valid">
-							<!-- <v-card-text class="py-2 px-0 pb-0" elevation="5"> -->
 								<v-expansion-panels :disabled="ifExpan" v-model="panel">
 								<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 								<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -50,7 +48,7 @@
 										 item-value="dicvalue" :rules="validateRules.NOEmpty" :items="$selectList.orgzjlb" :clearable="!is_success" outlined dense></bit-select>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm"   :rules="validateRules.NOEmpty"
+										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
 										 :counter="50" :clearable="!is_success" outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -74,7 +72,8 @@
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
 									</v-col>
-					
+									
+									<v-card-text class="py-4 px-0 pb-0" elevation="6">
 									<!-- 联系信息 -->
 									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
 										<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -114,6 +113,7 @@
 											<bit-input v-model="lxObj.yzbm" :disabled="is_success" maxlength="6" :counter="6" label="邮政编码" :clearable="!is_success" :rules="validateRules.intRules" outlined dense></bit-input>
 										</v-col>
 									</v-row>
+									</v-card-text>
 								</v-row>
 								</v-expansion-panel-content>
 								</v-expansion-panel>
@@ -125,14 +125,12 @@
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
 										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
 										<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
-										<!-- <v-btn width="40%" color="blue darken-1" v-show="is_btn_bg" dark @click="save()">变更</v-btn> -->
 									</v-col>
 								</v-row>
 								</v-container>
 							    </v-card-text>
 								</v-card>
 						</v-form>
-					<!-- </v-card> -->
 				</div>
 			</div>
 		</template>
@@ -156,7 +154,8 @@
 		zy_add,
 		zy_query,
 		zyCancel,
-		zy_query_ywbh
+		zy_query_ywbh,
+		zy_queryywdetail
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -204,18 +203,7 @@
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
-			//初始化单位数据
-			/* this.$http.post("/businesszy/dw/query", {"query":{"issfyx":"1"}})
-			.then(res => {
-				console.log('初始化',res)
-				if(res && res.rows && res.rows.length>0){
-					let itemList = res.rows
-					for (let i in itemList){
-						itemList[i].zdxh+=''
-					}
-					this.zdxhItems = itemList
-				}
-			}) */
+
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.dwxh || this.paramObj.ywbh){
 				this.getZdAndYw()
@@ -275,50 +263,62 @@
 				if(this.paramObj.dwxh){
 					postData.dwxh = this.paramObj.dwxh
 					postData.issfyx = "1"
-				}else if(this.paramObj.ywbh){
-					postData.ywbh = this.paramObj.ywbh
-				}
-				zy_query_ywbh('dw',postData).then(resp => {
-					console.log('页面初始化数据',resp)
-					//获取数据并校验数据
-					this.yw_obj = resp
-					if(this.paramObj.ywbh){
-						this.ywbh_yw = this.paramObj.ywbh
-					}
-					if(resp && resp.rows && resp.rows.length>0){
-						let lsList = resp.rows
-						this.bussinfoItems=[]
-						//console.log('lxlist',lxlist)
-						for (let i=0;i < lsList.length;i++){
-							//console.log('1:',lsList[i])
-							let obj = lsList[i]
-							if(obj.fjdwxh){
-								this.items = [{
-									item_text: obj.fjdwqch,
-									item_value: obj.fjdwxh
-								}]
-							}
-							//let lxlist = obj.lx
-							//obj.lx=lxlist[0]
-							if(!obj.lx || obj.lx.length<1){
-								obj.lx=[{}]
-							}/* else{
-								for (let j in obj.lx){
-									obj.lx[j].s=obj.lx[j].lxs
-									obj.lx[j].sh=obj.lx[j].lxshi
-									obj.lx[j].qx=obj.lx[j].lxqx
+					zy_query_ywbh('dw',postData).then(resp => {
+						//获取数据并校验数据
+						this.yw_obj = resp
+						if(resp && resp.rows && resp.rows.length>0){
+							let lsList = resp.rows
+							this.bussinfoItems=[]
+							for (let i=0;i < lsList.length;i++){
+								let obj = lsList[i]
+								if(obj.fjdwxh){
+									this.items = [{
+										item_text: obj.fjdwqch,
+										item_value: obj.fjdwxh
+									}]
 								}
-							} */
-							this.bussinfoItems.push(obj)
-							if(this.bussinfoItems.length>1){
-								this.ifExpan = false
+								if(!obj.lx || obj.lx.length<1){
+									obj.lx=[{}]
+								}
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
 							}
 						}
-					}else{
-						// this.$message.error("查询成功,但是返回单位数据为空")
-					}
-					this.checkIfEdit()
-				})
+						this.checkIfEdit()
+					})
+				}else if(this.paramObj.ywbh){
+					postData.ywbh = this.paramObj.ywbh
+					zy_queryywdetail('dw',postData).then(resp => {
+						//获取数据并校验数据
+						this.yw_obj = resp
+						if(this.paramObj.ywbh){
+							this.ywbh_yw = this.paramObj.ywbh
+						}
+						if(resp && resp.dw && resp.dw.length>0){
+							let lsList = resp.dw
+							this.bussinfoItems=[]
+							for (let i=0;i < lsList.length;i++){
+								let obj = lsList[i]
+								if(obj.fjdwxh){
+									this.items = [{
+										item_text: obj.fjdwqch,
+										item_value: obj.fjdwxh
+									}]
+								}
+								if(!obj.lx || obj.lx.length<1){
+									obj.lx=[{}]
+								}
+								this.bussinfoItems.push(obj)
+								if(this.bussinfoItems.length>1){
+									this.ifExpan = false
+								}
+							}
+						}
+						this.checkIfEdit()
+					})
+				}
 			},
 			//校验是否编辑
 			checkIfEdit(){
@@ -329,9 +329,6 @@
 					}
 				}else if(this.ywxh == 7653 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 					this.is_btn_zx=true
-				}else if(this.ywxh == 7663 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
-					this.is_success = false
-					this.is_show_btn = true
 				}else if(this.ywxh == 7643 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 					this.is_success = false
 					this.is_show_btn = true
@@ -355,14 +352,6 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					console.log('市',this.bussinfoItems);
-				
-					/* for(let i in this.bussinfoItems){
-						for (let j in this.bussinfoItems[i].lx){
-							this.bussinfoItems[i].lx[j].lxs=this.bussinfoItems[i].lx[j].s
-							this.bussinfoItems[i].lx[j].lxshi=this.bussinfoItems[i].lx[j].sh
-							this.bussinfoItems[i].lx[j].lxqx=this.bussinfoItems[i].lx[j].qx
-						}
-					} */
 					const postData = {
 					   ywxh: this.ywxh,
 					   ywbh: this.ywbh_yw,
@@ -373,26 +362,8 @@
 							this.ywbh_yw = resp.ywbh
 							if(resp.dw && resp.dw.length>0){
 								this.$message.success("操作成功")
-								/*this.bussinfoItems=[]
-								let lsList = resp.dw
-								for (let i=0;i < lsList.length;i++){
-									let obj = lsList[i]
-									if(obj.fjdwxh){
-										this.items = [{
-											item_text: obj.fjdwqch,
-											item_value: obj.fjdwxh
-										}]
-									}
-									this.bussinfoItems.push(obj)
-									if(this.bussinfoItems.length>1){
-										this.ifExpan = false
-									}
-								}*/
-							}else{
-								// this.$message.error("操作成功,但是返回宗地数据为空")
+								
 							}
-						}else{
-							// this.$message.error("操作成功,但是返回数据为空")
 						}
 						this.$message.success("操作成功")
 					}).catch((err) => {
@@ -421,14 +392,7 @@
 					this.$message.error(err)
 				})
 			},
-			//提交
-			tijiao() {
-				// this.$ctt_workflow_submit(this.ywxh, this.ywbh_yw).then(resp => {
-				this.$ctt_workflow_submit(7873, this.ywbh_yw).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					// this.resetFresh_0()
-				})
-			},
+			
 		}
 	}
 </script>

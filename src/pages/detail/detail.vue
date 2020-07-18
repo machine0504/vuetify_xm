@@ -2,7 +2,7 @@
     <div class="page-detail pa-4" v-if="!isLoad">
 		<v-form ref="form" lazy-validation v-if="!isErr">
 			<!-- 活动 -->
-			<template v-if="showData && showData.hd">
+			<template v-if="showData && showData.hd.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="活动"></bit-title></div>
 					<div class="modules-content">
@@ -23,7 +23,7 @@
 			</template>
 			
 			<!-- 已登房 -->
-			<template v-if="showData && showData.yd_f">
+			<template v-if="showData && showData.yd_f.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登房"></bit-title></div>
 					<div class="modules-content">
@@ -56,7 +56,7 @@
 			</template>
 			
 			<!-- 已登人 -->
-			<template v-if="showData && showData.yd_gr">
+			<template v-if="showData && showData.yd_gr.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登人"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
@@ -75,7 +75,7 @@
 			</template>
 			
 			<!-- 已登权利（所有权） -->
-			<template v-if="showData && showData.yd_ql.syq">
+			<template v-if="showData && showData.yd_ql.syq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -96,7 +96,7 @@
 			</template>
 			
 			<!-- 已登权利（抵押权） -->
-			<template v-if="showData && showData.yd_ql.dyq">
+			<template v-if="showData && showData.yd_ql.dyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -117,7 +117,7 @@
 			</template>
 			
 			<!-- 已登权利（限制权） -->
-			<template v-if="showData && showData.yd_ql.xzq">
+			<template v-if="showData && showData.yd_ql.xzq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -138,7 +138,7 @@
 			</template>
 			
 			<!-- 已登权利（用益权） -->
-			<template v-if="showData && showData.yd_ql.yyq">
+			<template v-if="showData && showData.yd_ql.yyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="已登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -159,27 +159,28 @@
 			</template>
 			
 			<!-- 合同 -->
-			<template v-if="showData">
+			<template v-if="showData && (htwh ||htyl)">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="合同">
-							<template slot="btn">
-								
-								<v-btn depressed text color="primary" @click="goContractFn">
-									<span style="line-height: 20px;">{{isEdit=='0'?'预览买卖合同':'修改买卖合同'}}</span>
-								</v-btn>
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1 && modulesData.hd.hdmc!='申请'" depressed text color="primary" @click="goContractFn1">
-									<span style="line-height: 20px;">预览抵押合同</span>
-								</v-btn>
-							</template>
-						</bit-title>
+						<bit-title :title="isEdit=='0'?'预览合同':'修改合同'"></bit-title>
+					</div>
+					<div class="modules-content">
+						<template v-if="isEdit=='0'">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index" depressed text color="primary" @click="goContractFn1(ht)">
+								<span style="line-height: 20px;">{{ht.mc}}</span>
+							</v-btn>
+						</template>
+						<template v-if="isEdit!='0'">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+								<span style="line-height: 20px;">{{ht.mc}}</span>
+							</v-btn>
+						</template>
 					</div>
 				</div>
-				<div class="modules-content"></div>
 			</template>
 			
 			<!-- 将登房 -->
-			<template v-if="showData && showData.jd_f">
+			<template v-if="showData && showData.jd_f.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
 					<div class="modules-content">
@@ -212,24 +213,24 @@
 			</template>
 			
 			<!-- 将登人 -->
-			<template v-if="showData && showData.jd_gr">
+			<template v-if="showData && showData.jd_gr.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登人">
-						<template slot="btn">
+						<!-- <template slot="btn">
 							<v-btn v-if="!((isEdit=='0')|| !isCjr)" class="add-btn" depressed text color="primary" @click="addJdFn">
 								<v-icon size="36">mdi-plus-circle</v-icon>
 							</v-btn>
-						</template>
+						</template> -->
 					</bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
-						<v-card outlined v-if="(ywdy.hddy.hdczqllb!='所有权抵押权')||(ywdy.hddy.hdczqllb=='所有权抵押权'&&jd.qllb=='所有权')">
-							<v-btn v-if="!((isEdit=='0')|| !isCjr)" class="del-btn" depressed text color="error" @click="delJdFn(jd)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+						<v-card outlined v-if="(ywdy.hddy.hdczqllb!='所有权抵押权')||(ywdy.hddy.hdczqllb=='所有权抵押权'&&jd.qllb!='抵押权')">
+							<!-- <v-btn v-if="!((isEdit=='0')|| !isCjr)" class="del-btn" depressed text color="error" @click="delJdFn(jd)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="名称" v-model="jd.grqch" :rules="formRules.nameRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" auto-grow :label="jd.zjlb" v-model="jd.zjhm" :rules="formRules.IDRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="联系电话" v-model="jd.lxdh" :rules="formRules.mobileRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="微信号" v-model="jd.wxno" :rules="formRules.NOEmpty"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" v-model="jd.grqch" ></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jd.zjlb" v-model="jd.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jd.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="微信号" v-model="jd.wxno"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="modulesData.jd_ql.syq.gyqk=='按份共有'"><bit-input :disabled="(isEdit=='0')|| !isJD" label="所占份额" v-model="jd.qlfe" :rules="formRules.qlfeRules"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
@@ -239,7 +240,7 @@
 			</template>
 			
 			<!-- 将登抵押权人 -->
-			<template v-if="showData && showData.jd_gr && ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1 && modulesData.hd.hdmc!='申请'">
+			<template v-if="showData && showData.jd_gr.show && ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1 && dyExist">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登抵押权人"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
@@ -257,7 +258,7 @@
 			</template>
 			
 			<!-- 将登权利（所有权） -->
-			<template v-if="showData && showData.jd_ql.syq && modulesData.jd_gr.length>0">
+			<template v-if="showData && showData.jd_ql.syq.show && modulesData.jd_gr.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（所有权）"></bit-title></div>
 					<div class="modules-content">
@@ -266,8 +267,8 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :disabled="(isEdit=='0')|| !isJD" label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -276,7 +277,7 @@
 			</template>
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="showData && showData.jd_ql.dyq && modulesData.hd.hdmc!='申请'">
+			<template v-if="showData && showData.jd_ql.dyq.show && dyExist">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（抵押权）"></bit-title></div>
 					<div class="modules-content">
@@ -303,7 +304,7 @@
 			</template>
 			
 			<!-- 将登权利（限制权） -->
-			<template v-if="showData && showData.jd_ql.xzq">
+			<template v-if="showData && showData.jd_ql.xzq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（限制权）"></bit-title></div>
 					<div class="modules-content">
@@ -324,7 +325,7 @@
 			</template>
 			
 			<!-- 将登权利（用益权） -->
-			<template v-if="showData && showData.jd_ql.yyq">
+			<template v-if="showData && showData.jd_ql.yyq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利（用益权）"></bit-title></div>
 					<div class="modules-content">
@@ -358,45 +359,43 @@
 			</template>
 			
 			<!-- 按钮 -->
-			<template v-if="showData">
+			<template v-if="showData && modulesData.hd.hdmc=='申请'">
 				<div class="modules-div">
 					<div class="btn-div">
-					<v-row justify="center">
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isCjr">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')>0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="shareToBankFn2">分享二维码给银行</v-btn>
-								<v-btn v-if="ywdy.hddy.hdczqllb.indexOf('抵押权')<=0" :block="isEdit=='0'"  class="mt-3" x-large color="primary" @click="submitFn">提交给管理部门审核</v-btn>
-								<v-btn v-if="isEdit!='0'" class="mt-3" x-large  color="primary" @click="saveFn">保存</v-btn>
-							</div>
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='申请'&& isJD">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<v-btn v-if="isEdit!='0'" class="mt-3" x-large block color="primary" @click="saveFn">保存</v-btn>
-							</div>	
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='抵押信息录入'">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<template v-if="(ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1) && isCjr">
-									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+						<v-row justify="center">
+							<template v-if="isCjr">
+								<template v-if="modulesData.jd_gr.length>0">
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+											<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="px-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+											<v-btn v-if="ywdy.hddy.hdczqllb!='所有权抵押权'" class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+										</div>
+									</v-col>
 								</template>
-								<template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1 && isJD">
-									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
-								</template>	
-							</div>	
-						</v-col>
-						<v-col cols="12" sm="8" md="4" lg="2"  v-if="modulesData.hd&&modulesData.hd.hdmc=='买方确认'">
-							<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-							<div style="width: 100%;display: flex;justify-content: space-between;align-items: center;">
-								<template v-if="isJD">
-									<v-btn class="mt-3" x-large block color="primary" @click="jdSubmitFn">确认</v-btn>
+								<template v-else>
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+											<v-btn class="px-3" x-large color="primary" @click="shareFn">分享二维码给购房人</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+										</div>
+									</v-col>
 								</template>
-							</div>	
-						</v-col>
-					</v-row>
-				</div>
+							</template>
+							<template v-if="isJD">
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+										<v-btn v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="px-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
+										<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&dyExist" class="px-3" x-large color="primary" @click="submitFn">确认并提交</v-btn>
+										<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+									</div>
+								</v-col>
+							</template>
+						</v-row>
+					</div>
 				</div>
 			</template>
 
@@ -409,7 +408,7 @@ import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
 export default {
-    components:{upLoad},
+  components:{upLoad},
 	data(){
 	    return{
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -421,30 +420,18 @@ export default {
 			hdjdydm: '',
 			ywxh: '',
 			ywbh: '',
-			modulesData:{
-				hd:{},
-				yd_f:{},
-				yd_gr:[],
-				yd_ql:{
-					dyq:{},
-					syq:{},
-					xzq:{},
-					yyq:{}
-				},
-				jd_f:{},
-				jd_gr:[],
-				jd_ql:{
-					dyq:{},
-					syq:{},
-					xzq:{},
-					yyq:{}
-				}	
-			},
+			modulesData:{},
 			showData:null,
 			gyqkOpts:[],
 			zjlbData:[],
 			isJD:false,
 			isCjr:false,
+			isYD:false,
+			jdExist:false,
+			dyExist:false,
+			htwh:null,
+			htyl:null,
+			confirmData:null
 	    }
 	},
 	async activated(){
@@ -455,34 +442,9 @@ export default {
 			return false;
 		}else{
 			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				if((grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
+				let detail = await this.$bit.session.getItem('detail');
+				if((detail != 'NoRefresh')||(grInfo.zjhm!=this.grInfo.zjhm)||(this.ywbh+''!=this.$route.query.ywbh+'')||(this.ywxh+''!=this.$route.query.ywxh+'') ){
 					this.grInfo = grInfo;
-					this.ywbh = this.$route.query.ywbh;
-					this.ywxh = this.$route.query.ywxh;
-					this.modulesData = {
-						hd:{},
-						yd_f:{},
-						yd_gr:[],
-						yd_ql:{
-							dyq:{},
-							syq:{},
-							xzq:{},
-							yyq:{}
-						},
-						jd_f:{},
-						jd_gr:[{grqch:'',zjlb:'身份证',zjhm:'',gyqk:'',qlfe:'',sfyx:'1'}],
-						jd_ql:{
-							dyq:{},
-							syq:{},
-							xzq:{},
-							yyq:{}
-						}	
-					};
-					this.zjlbData = {};
-					this.isJD = false;
-					this.gyqkOpts = [];
-					this.isLoad = true;
-					this.isErr = false;
 					this.init();
 				}
 			}else{
@@ -492,14 +454,37 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to,from,next){
-		this.$refs.form.resetValidation();
+		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
+			await this.$bit.session.setItem('detail','NoRefresh');
+		}else{
+			await this.$bit.session.removeItem('detail');
+			if(this.$refs.form){
+				this.$refs.form.resetValidation();
+			}
+		}
 		next();
 	},
 	methods:{
 		//初始化
 		async init(){
+			this.ywbh = this.$route.query.ywbh;
+			this.ywxh = this.$route.query.ywxh;
+			this.modulesData = {};
+			this.zjlbData = {};
+			this.isJD = false;
+			this.isCjr = false;
+			this.isYD = false;
+			this.jdExist = false;
+			this.dyExist = false;
+			this.htwh = null;
+			this.htyl = null;
+			this.confirmData = null;
+			this.gyqkOpts = [];
+			this.isLoad = true;
+			this.isErr = false;
 			window.scrollTo(0,0)
 			await this.getYwdyFn();
+			await this.queryhtpageFn();
 			await this.getDetailDataFn();
 		},
 		//根据ywbh获取详情
@@ -508,34 +493,40 @@ export default {
 			await this.$api.queryDetailData({ywbh:this.ywbh}).then(async res1=>{
 				this.ywxh = res1.ywxh;
 				this.ywbh = res1.ywbh;
-				if(res1.jd_ql){
-					for(let key in res1.jd_ql){
-						if(!res1.jd_ql[key]){res1.jd_ql[key]={}}
-					}
-				}
-				if(res1.yd_ql){
-					for(let key1 in res1.yd_ql){
-						if(!res1.yd_ql[key1]){res1.yd_ql[key1]={}}
-					}
-				}
-				this.modulesData = { ...this.modulesData,...res1 };
-				this.showData = this.$bit.moduleShow(this.ywdy.hddy);
-				//判断将登 创建人
+				let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res1)
+				this.showData = moduleConfig.returnShowData;
+				this.modulesData = moduleConfig.returnModuleData;
+				this.modulesData.jd_ql.syq.cjjg = this.modulesData.hd.cjjg;
+				this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res2=>{
+					this.confirmData = res2;
+				})
+				//判断将登 创建人 已登
 				if(this.modulesData.jd_gr.length>0){
+					this.jdExist = true;
 					this.modulesData.jd_gr.forEach(val=>{
 						if(val.zjhm == this.grInfo.zjhm){
 							this.isJD = true;
+						}
+						if(val.qllb &&val.qllb=='抵押权'){
+							this.dyExist = true;
 						}
 					})
 				}
 				if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
 					this.isCjr = true;
 				}
+				if(this.modulesData.yd_gr.length>0){
+					this.modulesData.yd_gr.forEach(val=>{
+						if(val.zjhm == this.grInfo.zjhm){
+							this.isYD = true;
+						}
+					})
+				}
 				this.jdGrChangeFn();
 				console.log('模块展示:',this.showData)
 				console.log('数据:',this.modulesData)
 				//是否可修改
-				if(this.ywdy.hddy.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdwzh=='首活动' && !this.dyExist){
 					this.isEdit = '1';
 				}else{
 					this.isEdit = '0';
@@ -543,6 +534,7 @@ export default {
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 					this.zjlbData = res.total;
+					console.log(123,this.zjlbData)
 					this.isLoad = false;
 					this.isErr = false;
 					await this.$loading.hide();
@@ -562,30 +554,22 @@ export default {
 				}
 			})
 		},
-		//查看合同
-		goContractFn(){
-			if(this.isEdit=='0'){
-				let mbid = null;
-					if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-							mbid = 1016
-						}else if(this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-							mbid = 1001
-						}else{
-							mbid = 1005
-						}
-					this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&ywbh=${this.ywbh}`)});
-			}else{
-				if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-					this.$bit.router.push(`/ctt/ht/clfzxjy?ywbh=${this.ywbh}`);
-				} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
-					this.$bit.router.push(`/ctt/ht/xf?ywbh=${this.ywbh}`);
-				} else {
-					this.$bit.router.push(`/ctt/ht/qf?ywbh=${this.ywbh}`);
-				}
-			}
+		//根据ywbh获取合同
+		async queryhtpageFn(){
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+				this.htwh = res.htwh.length>0?res.htwh:null
+				this.htyl = res.htyl.length>0?res.htyl:null
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
-		goContractFn1(){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=1006&ywbh=${this.ywbh}`)});
+		//修改合同
+		goContractFn(ht){
+			this.$bit.router.push(`${ht.lj}`);
+		},
+		//查看合同
+		goContractFn1(ht){
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
 		},
 		//将登人改变
 		jdGrChangeFn(){
@@ -604,7 +588,7 @@ export default {
 		},
 		//添加将登人
 		addJdFn(){
-			let jdObj = {grqch:'',zjlb:'身份证',lxdh:'',zjhm:'',gyqk:'',qlfe:'',wxno:'',sfyx:'1'};
+			let jdObj = {grqch:'',zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,lxdh:'',zjhm:'',gyqk:'',qlfe:'',wxno:'',sfyx:'1'};
 			if(this.modulesData.jd_gr.length>0){
 				let canAdd = true;
 				this.modulesData.jd_gr.forEach(val=>{
@@ -652,17 +636,11 @@ export default {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
-				if(this.modulesData.jd_gr.length<1){
-					await this.$loading.hide();
-					await this.$message.error('缺少将登人!')
-					return false;
-				}
 				console.log(999888,this.modulesData)
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
 						callback();
-					})
-					.catch(async err => {
+					}).catch(async err => {
 						await this.$loading.hide();
 					});
 			} else {
