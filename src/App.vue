@@ -42,7 +42,7 @@
             mutiple="mutiple"
             accept="image/*"
           />
-          <v-icon style="position:absolute;left:12px;top:0">mdi-credit-card-scan-outline</v-icon>
+          <v-icon style="position:absolute;left:12px;top:0px">mdi-credit-card-scan-outline</v-icon>
         </v-btn>
         <v-btn icon v-if="isLogin&&cordovash" @click="fnScan">
           <v-icon>mdi-credit-card-scan-outline</v-icon>
@@ -140,6 +140,8 @@ export default {
   },
   methods: {
     handleFiles(f) {
+      f.stopPropagation()
+      f.preventDefault()
       for (var i = 0; i < f.target.files.length; i++) {
         var reader = new FileReader();
         reader.onload = (function(theFile) {

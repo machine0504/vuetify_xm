@@ -174,10 +174,10 @@ export default {
       }
     },
     goPage() {
-      this.$router.replace("register");
+      this.$router.replace("/register");
     },
     forgetPassworld() {
-      this.$router.replace("forgetPassworld");
+      this.$router.replace("/forgetPassworld");
     }
   }
 };
