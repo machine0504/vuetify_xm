@@ -447,7 +447,7 @@ export default {
 						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 						config11: '业务编号:',
 						config22: this.ywbh,
-						config3: `请向${str}展示或分享此二维码`
+						config3: `请${str}使用APP应用扫描此二维码`
 					};
 					let sessionId = 'shareConfig_' + this.$bit.uuid();
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
@@ -475,7 +475,7 @@ export default {
 						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 						config11: '业务编号:',
 						config22: this.ywbh,
-						config3: '请向银行展示或分享此二维码'
+						config3: '请银行使用APP应用扫描此二维码'
 					};
 					let sessionId = 'shareConfig_' + this.$bit.uuid();
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
