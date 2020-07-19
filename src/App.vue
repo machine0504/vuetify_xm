@@ -102,6 +102,7 @@
 <script>
 /*eslint-disable*/
 import Vue from "vue";
+import baseconf from '@/common/baseurl.js';
 export default {
   name: "App",
   data() {
@@ -142,7 +143,7 @@ export default {
 			  //当前版本
 				let _version = +((version+'').split('.')).join('');
 				console.log('获取当前版本成功：',_version);
-				this.$http.get('http://52.81.153.6:8060/download/apk/version.json').then(async res=>{
+				this.$http.get(baseconf.versionUrl).then(async res=>{
 					console.log('获取配置文件成功：',JSON.stringify(res));
 					this.updateData.name = res.name;
 					this.updateData.version = +((res.version+'').split('.')).join('');

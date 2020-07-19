@@ -16,19 +16,24 @@
 			 </div>
 		 </template>
 	 </v-row>
-     <v-row class="ma-0" justify="center" style="padding-top:5px">
+     <v-row class="ma-0" justify="center">
        <v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img>
      </v-row>
      <v-row class="ma-0" justify="center">
        <v-card-actions>
-         <v-btn color="indigo" class="ma-2 white--text" outlined>
+         <!-- <v-btn color="indigo" class="ma-2 white--text" outlined>
            <v-icon right dark>mdi-share-variant</v-icon>分享
-         </v-btn>
-         <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
+         </v-btn> -->
+         <!-- <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
            <v-icon right dark>mdi-refresh</v-icon>刷新
-         </v-btn>
+         </v-btn> -->
        </v-card-actions>
      </v-row>
+		 <v-row class="ma-0" justify="center">
+		   <v-card-actions>
+		     <bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip>
+		   </v-card-actions>
+		 </v-row>
    </v-card>
   </v-container>
 </template>
@@ -39,7 +44,7 @@ export default {
     return {
 		isLoad:true,
 		shareConfig:null,
-      shareContent:'',
+    shareContent:'',
 	  codeUrl:''
     };
   },
@@ -53,6 +58,12 @@ export default {
 		this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 	}
   },
+	async beforeRouteLeave(to, from, next) {
+		if(this.$route.query.shareType){
+			await this.$bit.session.removeItem(this.$route.query.shareType);
+		}
+		next();
+	},
   methods: {
 	//获取code图片
 	async getCodeUrlFn(){
@@ -85,7 +96,7 @@ export default {
 		}
 		.r{
 			word-break: break-all;
-			margin-bottom: 15px;
+			margin-bottom: 8px;
 			letter-spacing: .5px;
 		}
 	}
