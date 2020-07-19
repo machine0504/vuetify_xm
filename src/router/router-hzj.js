@@ -40,4 +40,13 @@ export default [
 		name: 'detailPay',
 		component: () => import('@/pages/pay/detailPay')
 	},
+	{
+		path: '/applyYuShou',
+		name: 'applyYuShou',
+		component: () => import('@/pages/apply/applyYuShou'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	}
 ] 
