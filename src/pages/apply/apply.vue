@@ -10,7 +10,7 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col>
 									<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="成交价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
 									<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="出租价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
 								</v-row>
@@ -292,13 +292,10 @@
 				<!-- 维护合同 -->
 				<div class="modules-div" v-if="htwh">
 					<div class="bit-title">
-						<bit-title title="修改合同">
-							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goNextFn"><span style="line-height: 20px;">{{htwh.mc}}></span></v-btn>
-							</template>
-						</bit-title>
-						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
-						<div class="modules-content"></div>
+						<bit-title title="填写合同"></bit-title>
+						<div class="modules-content">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+						</div>
 					</div>
 				</div>
 				<!-- 上传资料 拉取-->
@@ -547,7 +544,7 @@ export default {
 			await this.saveFn(async () => {
 				await this.queryhtpageFn(async ()=>{
 					if(this.htwh){
-						this.$bit.router.push(`${this.htwh.lj}`);
+						this.$bit.router.push(`${this.htwh[0].lj}`);
 					}else{
 						console.log(123)
 						this.getZjlbFn();
@@ -559,12 +556,16 @@ export default {
 		async queryhtpageFn(callback){
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
 				if(res.htwh){
-					this.htwh = res.htwh[0]?res.htwh[0]:null;
+					this.htwh = res.htwh?res.htwh:null;
 				}
 				callback();
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
+		},
+		//预览合同
+		goContractFn(ht){
+			this.$bit.router.push(`${ht.lj}`);
 		},
 		//获取资料上传列表
 		async getZjlbFn() {
@@ -588,7 +589,7 @@ export default {
 						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 						config11: '业务编号:',
 						config22: this.ywbh,
-						config3: `请向${str}展示或分享此二维码`
+						config3: `请${str}使用APP应用扫描此二维码`
 					};
 					let sessionId = 'shareConfig_' + this.$bit.uuid();
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
@@ -616,7 +617,7 @@ export default {
 						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 						config11: '业务编号:',
 						config22: this.ywbh,
-						config3: '请向银行展示或分享此二维码'
+						config3: '请银行使用APP应用扫描此二维码'
 					};
 					let sessionId = 'shareConfig_' + this.$bit.uuid();
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
