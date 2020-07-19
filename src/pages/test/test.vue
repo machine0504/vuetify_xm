@@ -37,5 +37,6 @@
   display: inline;
   text-align: center;
   color: #77b5df;
+  display: none
 }
 </style>

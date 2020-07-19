@@ -92,7 +92,7 @@ export default {
         .then(res => {
           if (res.length > 0) {
             this.items.push({
-              text: "切换账户",
+              text: "切换账号",
               icon: "mdi-account-search",
               to: "/user/swtichuser"
             });
