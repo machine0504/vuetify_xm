@@ -182,7 +182,7 @@
 			<!-- 将登房 -->
 			<template v-if="showData && showData.jd_f.show">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="howData.jd_f.name"></bit-title></div>
+					<div class="bit-title"><bit-title :title="showData.jd_f.name"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
@@ -215,7 +215,7 @@
 			<!-- 将登人 -->
 			<template v-if="showData && showData.jd_gr.show">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="howData.jd_gr.name">
+					<div class="bit-title"><bit-title :title="showData.jd_gr.name">
 						<!-- <template slot="btn">
 							<v-btn v-if="!((isEdit=='0')|| !isCjr)" class="add-btn" depressed text color="primary" @click="addJdFn">
 								<v-icon size="36">mdi-plus-circle</v-icon>
@@ -258,7 +258,7 @@
 			</template>
 			
 			<!-- 将登权利（所有权） -->
-			<template v-if="showData && showData.jd_ql.syq.show && modulesData.jd_gr.length>0">
+			<template v-if="showData && showData.jd_ql.syq.show">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_ql.syq.name"></bit-title></div>
 					<div class="modules-content">
@@ -390,7 +390,7 @@
 									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 										<v-btn v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&ywdy.hddy.hdczqllb=='所有权抵押权'&&!dyExist" class="px-3" x-large color="primary" @click="shareToBankFn">分享二维码给银行</v-btn>
-										<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&dyExist" class="px-3" x-large color="primary" @click="submitFn">确认并提交</v-btn>
+										<v-btn v-if="ywdy.hddy.hdczqllb=='所有权抵押权'&&dyExist" class="px-3" x-large color="primary" @click="submitFn">确认并提交管理部门</v-btn>
 										<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
 									</div>
 								</v-col>
