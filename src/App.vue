@@ -143,14 +143,27 @@ export default {
 			  //当前版本
 				let _version = +((version+'').split('.')).join('');
 				console.log('获取当前版本成功：',_version);
-				this.$http.get(baseconf.versionUrl).then(async res=>{
+				this.$http.get(baseconf.versionUrl,{headers:{'Cache-Control':'no-cache'}}).then(async response=>{
+					let res;
+					if(typeof response =='string' ){
+						res = JSON.parse(response)
+					}else{
+						res = response
+					}
+					console.log('获取配置文件成功：',res);
 					console.log('获取配置文件成功：',JSON.stringify(res));
 					this.updateData.name = res.name;
 					this.updateData.version = +((res.version+'').split('.')).join('');
 					this.updateData.date = res.date;
 					this.updateData.fileName = res.fileName;
 					this.updateData.downUrl = res.downUrl;
-					this.updateData.desc = res.desc;
+					console.log('获取配置文件成功：',res.desc);
+					if(res.desc!=''){
+						this.updateData.desc = res.desc.split('@&@');
+					}else{
+						this.updateData.desc = ['修复已知BUG']
+					}
+					
 					console.log('版本对比：',_version,this.updateData.version);
 					await this.$loading.hide();
 					if(_version<this.updateData.version){
@@ -436,6 +449,9 @@ export default {
 					}
 				},function(err){
 					console.log('打开APK失败：',JSON.stringify(err));
+					if(navigator.app.exitApp){
+						navigator.app.exitApp();
+					}
 				})
 			}
 		}
