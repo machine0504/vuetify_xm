@@ -1,6 +1,6 @@
 <template>
-	<div class="page-apply pa-4" v-if="!isLoad">
-		<v-form ref="form" lazy-validation v-if="!isErr">
+	<div class="page-apply pa-4">
+		<v-form ref="form" lazy-validation>
 			<!-- 活动 -->
 			<template v-if="ywdy">
 				<div class="modules-div">
@@ -63,6 +63,8 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="公有情况" :items="jdqlData.gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="qlxzValue" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="qllxValue" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="jdqlData.qlqsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" :rules="formRules.NOEmpty" v-model="jdqlData.qljsrq" ></bit-date></v-col>
 								</v-row>
@@ -124,31 +126,7 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<template v-if="showData.needSure && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
-								<v-col cols="12" sm="8" md="4" lg="2">
-									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人')">已确认,分享二维码给购房人</v-btn>
-								</v-col>
-							</template>
-							<template v-if="showData.needSure && ywdy.hddy.hdczqllb=='抵押权'">
-								<v-col cols="12" sm="8" md="4" lg="2">
-									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="shareToBankFn">已确认,分享二维码给银行</v-btn>
-								</v-col>
-							</template>
-							<template v-if="showData.needSure && ywdy.hddy.hdczqllb=='限制权'">
-								<v-col cols="12" sm="8" md="4" lg="2">
-									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('法院')">已确认,分享二维码给法院</v-btn>
-								</v-col>
-							</template>
-							<template v-if="showData.needSure && ywdy.hddy.hdczqllb=='用益权'">
-								<v-col cols="12" sm="8" md="4" lg="2">
-									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('承租人')">已确认,分享二维码给承租人</v-btn>
-								</v-col>
-							</template>
-							<template v-if="!showData.needSure">
+							<template v-if="zjlbLoadSt == 'success'">
 								<v-col cols="12" sm="8" md="4" lg="2">
 									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 									<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交管理部门</v-btn>
@@ -169,6 +147,10 @@ export default {
 	data() {
 		return {
 			selectYwxl:null,
+			qllxData: JSON.parse(window.localStorage.getItem('tempSelectList')).qllx,
+			qlxzData: JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz,
+			qllxValue:"",
+			qlxzValue:"",
 			jdqlData:{
 				"gyqkArr":["单独所有"],
 				"gyqk":"单独所有",
@@ -202,14 +184,14 @@ export default {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		console.log(grInfo);
 
-		let apply = await this.$bit.session.getItem('apply');
-		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
-			this.grInfo = grInfo;
-			await this.init();
-		}else if(this.ywbh){
-			this.getZjlbFn();
-		}
-
+		// let apply = await this.$bit.session.getItem('apply');
+		// if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
+		// 	this.grInfo = grInfo;
+		// 	await this.init();
+		// }else if(this.ywbh){
+		// 	this.getZjlbFn();
+		// }
+		await this.init();
 		//获取将登人
 		await this.$http.get("/v1/user/getSession").then(res => {
 			console.log("res");
@@ -248,10 +230,8 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
-					await this.getHouseDetail();
+					// await this.getHouseDetail();
 				}).catch(async err => {
-					this.isLoad = false;
-					this.isErr = true;
 					await this.$loading.hide();
 				});
 		},
@@ -353,27 +333,29 @@ export default {
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 					//将登人
-				data.jd_gr = {};
+				data.jd_gr = [];
+				let aaa = {};
 				// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
-				data.jd_gr.qllb = "所有权";//"所有权"
+				aaa.qllb = "所有权";//"所有权"
 				if(this.grInfo.dwinfo){
-					data.jd_gr.grlb = this.grInfo.dwinfo.dwlb;//单位类别
-					data.jd_gr.grqch = this.grInfo.dwinfo.dwqch;//单位全称
-					data.jd_gr.zjlb = this.grInfo.dwinfo.zjlb;//证件类别
-					data.jd_gr.zjhm = this.grInfo.dwinfo.zjhm;//证件号码
-					data.jd_gr.lxdh = this.grInfo.dwinfo.lxdh;//联系电话
+					aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
+					aaa.grqch = this.grInfo.dwinfo.dwqch;//单位全称
+					aaa.zjlb = this.grInfo.dwinfo.zjlb;//证件类别
+					aaa.zjhm = this.grInfo.dwinfo.zjhm;//证件号码
+					aaa.lxdh = this.grInfo.dwinfo.lxdh;//联系电话
 				}else{
-					data.jd_gr.grlb = "个人";//个人
-					data.jd_gr.grqch = this.grInfo.grqch;//单位全称
-					data.jd_gr.zjlb = this.grInfo.zjlb;//证件类别
-					data.jd_gr.zjhm = this.grInfo.zjhm;//证件号码
-					data.jd_gr.lxdh = this.grInfo.lxdh;//联系电话
+					aaa.grlb = "个人";//个人
+					aaa.grqch = this.grInfo.grqch;//单位全称
+					aaa.zjlb = this.grInfo.zjlb;//证件类别
+					aaa.zjhm = this.grInfo.zjhm;//证件号码
+					aaa.lxdh = this.grInfo.lxdh;//联系电话
 				}
+				data.jd_gr.push(aaa);
 					//将登权利
 				data.jd_ql = {};
 				data.jd_ql.syq = {};
-				// data.jd_ql.syq.qllx = ;
-				// data.jd_ql.syq.qlxz = ;
+				data.jd_ql.syq.qllx = this.qllxValue;
+				data.jd_ql.syq.qlxz = this.qlxzValue;
 				data.jd_ql.syq.qllb = "所有权";
 				data.jd_ql.syq.qljsrq = this.jdqlData.qljsrq;
 				data.jd_ql.syq.qlqsrq = this.jdqlData.qlqsrq;
@@ -381,16 +363,17 @@ export default {
 
 					//将登房
 				data.jd_f = {};
-				data.jd_f.zhlist = [];
-				return;
+				data.jd_f.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
+				console.log("data----")
+				console.log(data)
 
-				this.modulesData.ywxh = this.ywxh;
-				this.modulesData.ywbh = this.ywbh;
-				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-					this.modulesData.ldgh = this.ldgh;
-				}
-				console.log(999888,this.modulesData)
-				await this.$api.saveData(this.modulesData).then(async res => {
+				// this.modulesData.ywxh = this.ywxh;
+				// this.modulesData.ywbh = this.ywbh;
+				// if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+				// 	this.modulesData.ldgh = this.ldgh;
+				// }
+				// console.log(999888,this.modulesData)
+				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						callback();
 					}).catch(async err => {
@@ -447,7 +430,7 @@ export default {
 						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 						config11: '业务编号:',
 						config22: this.ywbh,
-						config3: `请向${str}展示或分享此二维码`
+						config3: `请${str}使用APP应用扫描此二维码`
 					};
 					let sessionId = 'shareConfig_' + this.$bit.uuid();
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
@@ -475,7 +458,7 @@ export default {
 						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 						config11: '业务编号:',
 						config22: this.ywbh,
-						config3: '请向银行展示或分享此二维码'
+						config3: '请银行使用APP应用扫描此二维码'
 					};
 					let sessionId = 'shareConfig_' + this.$bit.uuid();
 					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));

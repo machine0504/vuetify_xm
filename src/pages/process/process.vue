@@ -82,7 +82,11 @@
 										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">审批意见: <span >{{lc.yjnr}}</span></div>
+											<div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
+												<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
+													<span >{{itemSp}}</span>
+												</div>
+											</div>
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">
@@ -236,6 +240,7 @@ export default {
 			paramData:null,
 			ywbh:'',
 			ywmc:'',
+			spyjData:[],
 			processData:[
 				{
 					"cjrmc": null,//名称
@@ -449,6 +454,20 @@ export default {
 				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
 				// let aaa = timeTypeChange("2020-07-10 06:27:05");
 				// console.log("aaa");
+				this.spyjData = [];
+				if(this.processData[3].zt){
+					if((this.processData[3].zt == 1) && this.processData[3].yjnr){
+						let spyjStr = this.processData[3].yjnr.slice();
+						spyjStr = spyjStr.split("/");
+						console.log("spyjStr");
+						console.log(spyjStr);
+						for(let i = 0; spyjStr.length > i; i++){
+							if(spyjStr[i]){
+								this.spyjData.push(spyjStr[i]);
+							}
+						}
+					}
+				}
 				console.log("processData");
 				console.log(this.processData);
 

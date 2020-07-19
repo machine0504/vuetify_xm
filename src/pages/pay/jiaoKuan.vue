@@ -45,10 +45,10 @@
 									交款
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
-								<v-btn class="ml-1 l0" color="primary" @click="goDetailPay(item)">
+								<!-- <v-btn class="ml-1 l0" color="primary" @click="goDetailPay(item)">
 									明细
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-								</v-btn>
+								</v-btn> -->
 							</template>
 						</template>
 
