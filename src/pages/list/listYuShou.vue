@@ -372,9 +372,17 @@ export default {
 					this.choosedArr.splice(i,1);
 				}
 			}
+			if(this.choosedArr.length == 0){
+				this.$message.error('不能提交空数据!');
+				return;
+			}
 			console.log("choosedArr")
 			console.log(this.choosedArr)
-			return;
+			this.$store.commit("userInfo/set", this.choosedArr);
+			this.$router.push({
+				path: "/applyYuShou",
+				query:{ ywxh:this.ywxh}
+			});
 			// console.log("choosedArr[this.choosedArrIndex].hlist")
 			// console.log(this.choosedArr[this.choosedArrIndex].hlist)
 			// console.log(typeof(this.choosedArr[this.choosedArrIndex].hlist));

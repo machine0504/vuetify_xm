@@ -38,7 +38,7 @@ const mutations = {
 			storage.setItem('_userinfo', JSON.stringify(data.userinfo))
 		}
 		if(data[0]){
-			if(data[0].hdjdydm){
+			if(data[0].hlist){
 				storage.setItem('_choosedArr', JSON.stringify(data))
 			}
 		}
