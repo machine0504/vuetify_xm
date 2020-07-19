@@ -7,12 +7,14 @@ const state = {
 	zjhm: '',
 	lxdh: '',
 	grxh:'',
-	dwinfo:null
+	dwinfo:null,
+	choosedArr:null,
 	
 }
 
 const getters = {
 	get(state) {
+		state.choosedArr = JSON.parse(storage.getItem('_choosedArr'));
 		state.dwinfo = JSON.parse(storage.getItem('_dwinfo'));
 		state.token = storage.getItem('isToken');
 		state.grqch = JSON.parse(storage.getItem('_userinfo')).grqch;
@@ -34,6 +36,11 @@ const mutations = {
 				data.userinfo.dwinfo = data.dwinfo;
 			}
 			storage.setItem('_userinfo', JSON.stringify(data.userinfo))
+		}
+		if(data[0]){
+			if(data[0].hdjdydm){
+				storage.setItem('_choosedArr', JSON.stringify(data))
+			}
 		}
 	}
 }
