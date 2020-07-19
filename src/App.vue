@@ -220,6 +220,8 @@ export default {
   },
   methods: {
     handleFiles(f) {
+      f.stopPropagation()
+      f.preventDefault()
       for (var i = 0; i < f.target.files.length; i++) {
         var reader = new FileReader();
         reader.onload = (function(theFile) {
@@ -437,10 +439,6 @@ export default {
 				})
 			}
 		}
-		
-		
-		
-		
   }
 };
 </script>

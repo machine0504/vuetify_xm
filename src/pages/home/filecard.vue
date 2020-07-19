@@ -20,7 +20,7 @@
               <v-img
                 width="40"
                 height="40"
-                :src="imgNames[k%10]"
+                :src="imgNames[k%6]"
                 @click="()=>{$router.push(`${urinfo.dwinfo===undefined?'list?ywxh='+item.ywdyxh:urinfo.dwinfo.dwlb==='住建/房管'?item.hddyymxh:'list?ywxh='+item.ywdyxh}`)}"
               ></v-img>
               <span class="icon-text">{{ item.hdmc }}</span>
@@ -44,10 +44,6 @@ export default {
         require("../../assets/buysell1.svg"),
         require("../../assets/buy1.svg"),
         require("../../assets/sell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/sell1.svg")
       ],
       cols: 3,
       urinfo:''
