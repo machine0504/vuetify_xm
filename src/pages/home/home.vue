@@ -5,7 +5,7 @@
         <v-form>
           <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
           <!-- <v-row cols="12" class="pa-6 headerImg">
-          </v-row> -->
+          </v-row>-->
           <v-row>
             <v-col
               :cols="cols"
@@ -80,7 +80,7 @@ import baseconf from "@/common/baseurl.js";
 export default {
   components: {
     YeWu,
-    backTop:()=>import('../../components/backtop/index')
+    backTop: () => import("../../components/backtop/index")
   },
   data() {
     return {
@@ -403,6 +403,20 @@ export default {
                 }
               });
               this.typeArray.unshift(this.newarr[0]);
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
               this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
@@ -432,6 +446,20 @@ export default {
                   src: this.yh[i]
                 });
               });
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
               this.inite();
             });
         }
@@ -486,27 +514,78 @@ export default {
                 });
                 this.typeArray.unshift(this.newarr[0]);
               } else {
-                this.typeArray.push({
-                  name:
-                    item.hdmc.indexOf("/") === -1
-                      ? item.hdmc
-                      : item.hdmc.match(/\/(\S*)/)[1],
-                  fn: () => {
-                    this.$bit.router.push(
-                      item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
-                        : "filecard",
-                      {
-                        data: item.children.length <= 1 ? "" : item.children
+                if (item.hdmc === "转出存量房/转入存量房") {
+                  this.typeArray.push(
+                    {
+                      name: item.hdmc.split("/")[1],
+                      fn: () => {
+                        this.$bit.router.push(
+                          item.children.length <= 1
+                            ? "list?ywxh=" + item.children[0].ywdyxh
+                            : "filecard",
+                          {
+                            data: item.children.length <= 1 ? "" : item.children
+                          },
+                          true
+                        );
                       },
-                      true
-                    );
-                  },
-                  show: true,
-                  src: this.xfz[i]
-                });
+                      show: true,
+                      src: this.xfz[i]
+                    },
+                    {
+                      name: item.hdmc.split("/")[0],
+                      fn: () => {
+                        this.$bit.router.push(
+                          item.children.length <= 1
+                            ? "list?ywxh=" + item.children[0].ywdyxh
+                            : "filecard",
+                          {
+                            data: item.children.length <= 1 ? "" : item.children
+                          },
+                          true
+                        );
+                      },
+                      show: true,
+                      src: this.xfz[i]
+                    }
+                  );
+                } else {
+                  this.typeArray.push({
+                    name:
+                      item.hdmc.indexOf("/") === -1
+                        ? item.hdmc
+                        : item.hdmc.match(/\/(\S*)/)[1],
+                    fn: () => {
+                      this.$bit.router.push(
+                        item.children.length <= 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard",
+                        {
+                          data: item.children.length <= 1 ? "" : item.children
+                        },
+                        true
+                      );
+                    },
+                    show: true,
+                    src: this.xfz[i]
+                  });
+                }
               }
             });
+            //去除重复名称
+            let newarr = [];
+            this.typeArray.forEach(v => {
+              var flag = true;
+              newarr.forEach(l => {
+                if (v.name === l.name) {
+                  flag = false;
+                }
+              });
+              if (flag) {
+                newarr.push(v);
+              }
+            });
+            this.typeArray = newarr;
             this.inite();
           });
       }

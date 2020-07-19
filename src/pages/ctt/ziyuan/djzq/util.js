@@ -80,10 +80,10 @@ export const formItems = [
         text: '登记单元代码',
         value: 'djzqdjdydm',
         type: 'input',
-        rules: validateRules.nullableAndMinLength(10),
+        rules: validateRules.minLength(10),
         maxlength: 12,
         counter: 12,
-
+        hint: '必填',
     },
     {
         text: '代码',

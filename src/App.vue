@@ -29,15 +29,18 @@
       <v-spacer></v-spacer>
       <v-toolbar-items v-if="+appBar.logoType==1">
         <v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-        <v-btn icon v-if="isLogin" @click="fnCamera">
+        <!-- <v-btn icon v-if="isLogin" @click="fnCamera">
           <v-icon>mdi-camera</v-icon>
-        </v-btn>
+        </v-btn> -->
         <v-btn icon v-if="isLogin&&!cordovash" class="wrapFile" style="position:relative">
           <input
             type="file"
             class="fileBtn"
             @change="handleFiles($event)"
             style="opacity:0;width:24px;height:24px;z-index:1"
+            :capture="platform?ios:android"
+            mutiple="mutiple"
+            accept="image/*"
           />
           <v-icon style="position:absolute;left:12px;top:0">mdi-credit-card-scan-outline</v-icon>
         </v-btn>
@@ -78,7 +81,10 @@ export default {
       c: 0,
       stype: 0,
       v: null,
-      cordovash: true
+      cordovash: true,
+      platform: true, //终端判断
+      android: "camera",
+      ios: false
     };
   },
   computed: {
@@ -95,6 +101,11 @@ export default {
       this.cordovash = true;
     } else {
       this.cordovash = false;
+      if (/iphone/i.test(navigator.userAgent)) {
+        this.platform = true;
+      } else if (/Android/i.test(navigator.userAgent)) {
+        this.platform = false;
+      }
       this.load();
     }
     if (localStorage["isLogin"] !== undefined) {
@@ -146,6 +157,7 @@ export default {
         .replace(/"/g, "&quot;");
     },
     read(a) {
+      console.log(a)
       var html = "";
       if (a.indexOf("http://") === 0 || a.indexOf("https://") === 0) {
         html += a;

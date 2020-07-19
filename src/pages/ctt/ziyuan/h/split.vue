@@ -452,6 +452,12 @@
 						this.$message.error("拆分后的户不应少于2个，请确认")
 						return false
 					}
+					for (let i = 0; i < this.newItems.length-1; i++) {
+						if(this.newItems[i].fh==this.newItems[i+1].fh){
+							this.$message.error('拆分后序号'+(i+1)+'的户室号/部位与序号'+(i+2)+'的户室号/部位相同,需变更!')
+							return false
+						}
+					}
 					
 					for (let i=0;i<this.newItems.length;i++) {
 						let obj = this.newItems[i]

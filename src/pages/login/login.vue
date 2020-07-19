@@ -35,6 +35,11 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
+        <a
+          href="http://52.81.153.6:8060/download/apk/ii.apk"
+          download
+          style="text-decoration: none" v-if="!cordovash"
+        >安卓app下载</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row justify="center">
@@ -91,54 +96,37 @@ export default {
       password: "",
       passwordRules: [v => !!v || "密码不能为空"],
       //接口返回参数
-      userid: 0
+      userid: 0,
+      cordovash: true
     };
   },
-  mounted(){
-    // //当浏览器放大字体时，字体进行等比例缩放---
-    // var $dom = document.createElement('div');
-    // $dom.style = 'font-size:10px;';
-    // document.body.appendChild($dom);
-    // // 计算出放大后的字体
-    // var scaledFontSize = parseInt(window.getComputedStyle($dom, null).getPropertyValue('font-size'));
-    // document.body.removeChild($dom);
-    // // 计算原字体和放大后字体的比例
-    // var scaleFactor = 10 / scaledFontSize;
-    
-    // var originRootFontSize = parseInt(window.getComputedStyle(document.documentElement, null).getPropertyValue('font-size'));
-    // // document.documentElement.style.fontSize = originRootFontSize * scaleFactor * scaleFactor + 'px';
-    // console.log("bbb---");
-    // console.log(document.getElementsByTagName("label")[0]);
-    // let labelArry = document.getElementsByTagName("label");
-    // for(let i = 0; labelArry.length > i; i++){
-    //   labelArry[i].style.fontSize = 0.875 + "rem";
-    // }
-    // //当浏览器放大字体时，进行等比例缩放---
-  },
+  mounted() {},
   created() {
     this.ifLogined();
+    this.cordovash=this.$app()
   },
   methods: {
-    async ifLogined(){
-      let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-      if(grInfo){
-        await this.$http.get("/v1/user/getSession").then(res => {
-          console.log("res");
-          console.log(res);
-          if(res){
-            if (baseconf.sysid == "yth") {
-              this.$router.replace("/index");
-            } else {
-              this.$router.replace("/ctt");
+    async ifLogined() {
+      let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
+      if (grInfo) {
+        await this.$http
+          .get("/v1/user/getSession")
+          .then(res => {
+            console.log("res");
+            console.log(res);
+            if (res) {
+              if (baseconf.sysid == "yth") {
+                this.$router.replace("/index");
+              } else {
+                this.$router.replace("/ctt");
+              }
             }
-          }
-
-        }).catch(err=>{
-          console.log("err");
-          console.log(err);
-        });
+          })
+          .catch(err => {
+            console.log("err");
+            console.log(err);
+          });
       }
-
     },
     yanzhen() {
       this.$router.push("checking");
@@ -170,8 +158,7 @@ export default {
                   this.$router.replace(
                     `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
                   );
-                } 
-                else {
+                } else {
                   this.$router.replace("/index");
                 }
               });

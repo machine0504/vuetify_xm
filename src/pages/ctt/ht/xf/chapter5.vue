@@ -78,14 +78,16 @@
         <p>（3）
             <ht-auto-complete xxl
                               v-model="htnr.t14p15_1"
-                              :history.sync="history.t14p15_1" />
+                              :history.sync="history.t14p15_1"
+                              :disabled="!htnr.t14p12_2"/>
             ；
         </p>
         <!--   t14p16     -->
         <p>（4）
             <ht-auto-complete xxl
                               v-model="htnr.t14p16_1"
-                              :history.sync="history.t14p16_1" />
+                              :history.sync="history.t14p16_1"
+                              :disabled="!htnr.t14p12_3"/>
             。
         </p>
         <!--   t14p17     -->

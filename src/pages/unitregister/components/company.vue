@@ -50,6 +50,7 @@
         label="法人代表证件名称"
         color="#9575cd"
         v-model="frdbzjmc"
+        disabled
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -195,7 +196,7 @@ export default {
       items: [],
       isLoading: false,
       search: null,
-      frdbzjmc: "",
+      frdbzjmc: "身份证",
       frdbzjhm: "",
       frdblxdh: "",
       sshy: "",

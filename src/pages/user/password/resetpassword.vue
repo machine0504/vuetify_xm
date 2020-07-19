@@ -7,7 +7,7 @@
             <v-text-field
               dense
               prepend-icon="mdi-lock"
-              placeholder="请输入旧密码"
+              label="旧密码"
               color="#9575cd"
               :rules="oldpasrules"
               v-model="oldpas"
@@ -17,7 +17,7 @@
             <v-text-field
               dense
               prepend-icon="mdi-lock-check"
-              placeholder="请输入新密码"
+              label="新密码"
               color="#9575cd"
               :rules="newpasrules"
               v-model="newpas"
@@ -64,6 +64,7 @@ export default {
           "passwordold":this.oldpas,
           "passwordnew":this.newpas
         }).then(res=>{
+          console.log(res)
           this.$router.push('/login')
         })
       }

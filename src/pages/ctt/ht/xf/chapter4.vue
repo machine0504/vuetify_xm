@@ -18,12 +18,14 @@
         <p>3.
             <ht-auto-complete v-model="htnr.t10p4_1"
                               xxl
+                              :disabled="!htnr.t10p1_1"
                               :history.sync="history.t10p4_1" />
         </p>
         <!--   t10p5     -->
         <p>4.
             <ht-auto-complete v-model="htnr.t10p5_1"
                               xxl
+                              :disabled="!htnr.t10p1_2"
                               :history.sync="history.t10p5_1" />
         </p>
         <!--   t10p6     -->
