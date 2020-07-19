@@ -403,6 +403,20 @@ export default {
                 }
               });
               this.typeArray.unshift(this.newarr[0]);
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
               this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
@@ -432,6 +446,20 @@ export default {
                   src: this.yh[i]
                 });
               });
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
               this.inite();
             });
         }
@@ -544,6 +572,20 @@ export default {
                 }
               }
             });
+            //去除重复名称
+            let newarr = [];
+            this.typeArray.forEach(v => {
+              var flag = true;
+              newarr.forEach(l => {
+                if (v.name === l.name) {
+                  flag = false;
+                }
+              });
+              if (flag) {
+                newarr.push(v);
+              }
+            });
+            this.typeArray = newarr;
             this.inite();
           });
       }

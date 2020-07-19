@@ -7,7 +7,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-tablet-android"
-            placeholder="请输入原手机号"
+            label="原手机号"
             color="#9575cd"
             :rules="Mobilerules"
             v-model="olxdh"
@@ -17,7 +17,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-tablet-android"
-            placeholder="请输入新手机号"
+            label="新手机号"
             color="#9575cd"
             :rules="Mobilerules"
             v-model="nlxdh"
@@ -27,7 +27,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-whatsapp"
-            placeholder="请输入验证码"
+            label="验证码"
             color="#9575cd"
             style="width:60%"
             v-model="code"

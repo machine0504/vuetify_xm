@@ -59,7 +59,7 @@
 			<!-- 已登人 -->
 			<template v-if="showData && showData.yd_gr.show">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="showData.yd_f.name"></bit-title></div>
+					<div class="bit-title"><bit-title :title="showData.yd_gr.name"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
@@ -209,7 +209,7 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_gr.name"></bit-title></div>
 					<div class="modules-content" v-for="(jd, index) in modulesData.jd_gr" :key="'index2_' + index">
-						<v-card outlined v-if="(ywdy.hddy.hdczqllb!='所有权抵押权')||(ywdy.hddy.hdczqllb=='所有权抵押权'&&jd.qllb=='所有权')">
+						<v-card outlined v-if="(ywdy.hddy.hdczqllb!='所有权抵押权'&&ywdy.hddy.hdczqllb!='抵押权')||(ywdy.hddy.hdczqllb=='所有权抵押权'&&jd.qllb=='所有权')">
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="名称" v-model="jd.grqch"></bit-input></v-col>

@@ -93,7 +93,7 @@
 			</template>
 			
 			<!-- 将登权利（抵押权） -->
-			<template v-if="showData && showData.jd_ql.dyq.show  && ywdy.hddy.hdczqllb!='所有权抵押权'">
+			<template v-if="showData && showData.jd_ql.dyq.show && ywdy.hddy.hdczqllb!='所有权抵押权'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="showData.jd_ql.dyq.name"></bit-title></div>
 					<div class="modules-content">
@@ -218,7 +218,7 @@
 			<!-- 已登权利（抵押权） -->
 			<template v-if="showData && showData.yd_ql.dyq.show">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="showData.yd_ql.syq.name"></bit-title></div>
+					<div class="bit-title"><bit-title :title="showData.yd_ql.dyq.name"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">

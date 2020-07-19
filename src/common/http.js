@@ -32,34 +32,37 @@ service.interceptors.request.use(async config => {
 //响应之后
 service.interceptors.response.use(async response => {
 	//console.log('返回数据:',response)
-	let res = response.data
-	if(res.type==='success'){
-		if(response.config['bitload']){
-			await Vue.prototype.$loading.hide();
-		}
-		if(res.data){
-		    return Promise.resolve(res.data);
-        }else{
-             return Promise.resolve(res);
-        }
-	}else if(res.type==='nologin'||res.type==='expire'){
-		//console.log(2)
-		await Vue.prototype.$loading.hide();
-		await Vue.prototype.$message.error('未登录或登录已过期!code_001');
-		return Promise.reject(res.msg)
+	if(response.config.url.endsWith('.json')){
+		 return Promise.resolve(response.data);
 	}else{
-		await Vue.prototype.$loading.hide();
-		if(res['content']){
-			await Vue.prototype.$message.error(res.content);
-			return Promise.reject(res.content)
-		}else if(res['msg']){
-			await Vue.prototype.$message.error(res.msg);
+		let res = response.data
+		if(res.type==='success'){
+			if(response.config['bitload']){
+				await Vue.prototype.$loading.hide();
+			}
+			if(res.data){
+			    return Promise.resolve(res.data);
+		      }else{
+		           return Promise.resolve(res);
+		      }
+		}else if(res.type==='nologin'||res.type==='expire'){
+			//console.log(2)
+			await Vue.prototype.$loading.hide();
+			await Vue.prototype.$message.error('未登录或登录已过期!code_001');
 			return Promise.reject(res.msg)
 		}else{
-			await Vue.prototype.$message.error('返回格式不正确!');
-			return Promise.reject('返回格式不正确!')
-		}
-
+			await Vue.prototype.$loading.hide();
+			if(res['content']){
+				await Vue.prototype.$message.error(res.content);
+				return Promise.reject(res.content)
+			}else if(res['msg']){
+				await Vue.prototype.$message.error(res.msg);
+				return Promise.reject(res.msg)
+			}else{
+				await Vue.prototype.$message.error('返回格式不正确!');
+				return Promise.reject('返回格式不正确!')
+			}
+	}
 	}
 },async error => {
 	await Vue.prototype.$loading.hide();
