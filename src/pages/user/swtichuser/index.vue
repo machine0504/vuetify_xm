@@ -85,6 +85,16 @@ export default {
               password: "123456"
             });
           }
+        },
+                {
+          text: "法院",
+          icon: "mdi-garage-variant",
+          fn: () => {
+            this.loginFn({
+              account: "13808205237",
+              password: "123456"
+            });
+          }
         }
       ]
     };

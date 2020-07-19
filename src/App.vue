@@ -438,10 +438,6 @@ export default {
 				})
 			}
 		}
-		
-		
-		
-		
   }
 };
 </script>
