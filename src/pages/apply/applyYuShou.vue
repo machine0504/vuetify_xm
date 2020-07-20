@@ -328,6 +328,7 @@ export default {
 				}
 				//组装数据
 				let data = {};
+				data.ywbh = this.ywbh;
 				data.ywxh = this.ywxh;
 					//活动
 				data.hd = {};
