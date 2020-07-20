@@ -105,6 +105,7 @@ export default {
     console.log(baseconf.versionUrl)
     this.$http.get(baseconf.versionUrl).then(res=>{
       this.downUrl=res.downUrl
+      this.$loading.hide()
     })
     this.ifLogined();
     this.cordovash=this.$app()
