@@ -278,8 +278,8 @@
 			ifExpan:true,
 			panel: 0,
 			//底部导航
-			activeBtn: 1,
-			qhbtn:1,
+			activeBtn: 0,
+			qhbtn:0,
 			is_success: true,
 			is_btn_hb: false,
 			bussinfo: null, //合并后
