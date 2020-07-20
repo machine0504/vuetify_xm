@@ -11,10 +11,12 @@
 <script>
 /*eslint-disable*/
 import Unit from "./components/unit";
+import baseconf from "@/common/baseurl.js";
 export default {
   data() {
     return {
-      cordovash: true
+      cordovash: true,
+      downUrl:''
     };
   },
   components: {
@@ -22,7 +24,10 @@ export default {
   },
   created() {
     if (!this.$app()) {
-      this.cordovash=false
+      this.cordovash = false;
+      this.$http.get(baseconf.versionUrl).then(res => {
+        this.downUrl = res.downUrl;
+      });
       this.$confirm("注册需要下载app", [
         {
           text: "暂不需要",
@@ -33,11 +38,11 @@ export default {
         {
           text: "立即下载",
           onPress: () => {
-            let link=document.createElement('a')
-            link.href='http://52.81.153.6:8060/download/apk/ii.apk'
-            link.download='下载内容'
-            link.click()
-            this.$router.push("login")
+            let link = document.createElement("a");
+            link.href = this.downUrl;
+            link.download = "下载内容";
+            link.click();
+            this.$router.push("login");
           }
         }
       ]);

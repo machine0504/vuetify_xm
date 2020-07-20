@@ -6,7 +6,7 @@
     </v-row>
     <v-row justify="center">
       <v-card-actions>
-        <v-btn color="indigo" class="ma-2 white--text" outlined>
+        <v-btn color="indigo" class="ma-2 white--text" outlined @click="share">
           <v-icon right dark>mdi-share-variant</v-icon>分享
         </v-btn>
         <v-btn color="primary" class="ma-2 white--text" outlined @click="close">
@@ -17,6 +17,7 @@
   </v-card>
 </template>
 <script>
+import baseconf from "@/common/baseurl.js";
 export default {
   data() {
     return {};
@@ -33,6 +34,9 @@ export default {
     },
     grqch:{
       type:String
+    },
+    content:{
+      type:String
     }
   },
   methods: {
@@ -42,6 +46,14 @@ export default {
     },
     imgErr(url){
       url=require('../../assets/imgerr.jpg')
+    },
+    share(){
+      let cordova = window.cordova;
+      if(cordova){
+        cordova.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
+      }else{
+        this.$message.error('请在app中分享')
+      }
     }
   }
 };
