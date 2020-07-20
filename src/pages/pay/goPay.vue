@@ -90,27 +90,21 @@
             </v-btn>
         </v-col> -->
 
-        <v-row cols="12" align="center" justify="center">
-            <v-col style="color:#c0c0c0;" cols="6">收款银行</v-col>
-            <v-col cols="6" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
-        </v-row>
 
         <v-row cols="12">
             <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
             <v-col cols="6" align="end">{{zje}}元</v-col>
         </v-row>
 
-        <v-row cols="12">
-            <v-col style="color:#c0c0c0;" cols="6">订单信息</v-col>
-            <v-col cols="6" align="end">一体化平台-消费</v-col>
-        </v-row>
+
         <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
             <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
                 立即支付
             </v-btn> -->
-            <v-btn @click="submit" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
+            <v-btn @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
+
 
     <!-- 未获取到或匹配到数据 start -->
     <template v-else>
@@ -125,6 +119,42 @@
     </template>
     <!-- 未获取到或匹配到数据 end -->
 
+
+  <div class="text-center">
+    <v-bottom-sheet v-model="sheet">
+      <v-sheet class="text-center pa-4" height="330px">
+        <!-- <v-btn
+          class="mt-0"
+          style="position:relative;left:10px;top:10px;"
+          text
+          color="red"
+          @click="sheet = !sheet"
+        >close</v-btn> -->
+        <v-row cols="12" align="center" justify="center">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
+            <v-col cols="6" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
+        </v-row>
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
+            <v-col cols="6" align="end">一体化平台-消费</v-col>
+        </v-row>
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
+            <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
+        </v-row>
+
+        <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
+            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
+                立即支付
+            </v-btn> -->
+            <v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn>
+        </v-col>
+      </v-sheet>
+    </v-bottom-sheet>
+  </div>
+
   </v-container>
 
 </template>
@@ -137,6 +167,7 @@ export default {
   },
   data() {
     return {
+        sheet: false,
         checkbox1:false,
         checkbox2:false,
         checkbox3:false,
@@ -164,7 +195,6 @@ export default {
   created() {
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
-    this.zje = this.$route.query.zje;
     this.getPayList();
   },
   async mounted() { 
@@ -215,7 +245,33 @@ export default {
             for (let i = 0; this.shuiData.length > i; i++) {
                 this.ids.push(this.shuiData[i].sfzjxh);
             }
+
+            //总金额-------
+            for(let i = 0; this.allList.fei.length > i; i++){
+                this.zje = this.zje + this.allList.fei[i].xzhbqfs;
+            }
+            for(let i = 0; this.allList.fksfk.length > i; i++){
+                this.zje = this.zje + this.allList.fksfk[i].xzhbqfs;
+            }
+            for(let i = 0; this.allList.ldgh.length > i; i++){
+                this.zje = this.zje + this.allList.ldgh[i].xzhbqfs;
+            }
+            for(let i = 0; this.allList.shui.length > i; i++){
+                this.zje = this.zje + this.allList.shui[i].xzhbqfs;
+            }
+            for(let i = 0; this.allList.wxzj.length > i; i++){
+                this.zje = this.zje + this.allList.wxzj[i].xzhbqfs;
+            }
+            this.zje = this.zje.toFixed(2);
         });
+    },
+    async submit1(){
+
+        if((this.checkbox1 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+            this.$message.error("请勾选需要支付的费用!");
+            return;
+        }
+        this.sheet = !this.sheet;
     },
     async submit(){
         // this.payOrderNo = "";
@@ -246,7 +302,7 @@ export default {
             console.log('立即支付');
             console.log(res);
             this.$message.success("支付成功!");
-            this.$bit.router.push('/jiaoKuan');
+            this.$bit.router.back();
         });
         // if(baseUrl.version == "test"){
         //     //  this.$http2.post('/sfzj/paying', data2).then(res => {

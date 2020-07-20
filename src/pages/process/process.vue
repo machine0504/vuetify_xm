@@ -41,7 +41,6 @@
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
@@ -94,7 +93,7 @@
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
+											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
@@ -151,7 +150,6 @@
 												</template>
 
 											</div> -->
-											<!-- <v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="margin-right:60px;" small outlined color="primary" @click="goToPay()">去支付</v-btn> -->
 											<div :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
@@ -381,23 +379,30 @@ export default {
 			// this.$message.error(res);
 			
 			// })
-			if(baseUrl.version == "test"){
-                this.$router.push({
-                path: "/goPay",
-                query: {
-					ywbh:this.paramData.ywbh,
-					ywxh:this.paramData.ywxh
-                }
-                });
-			}else{
-                this.$router.push({
-                path: "/pay",
-                query: {
-					ywbh:this.paramData.ywbh,
-					ywxh:this.paramData.ywxh
-                }
-                });
+			// if(baseUrl.version == "test"){
+            //     this.$router.push({
+            //     path: "/goPay",
+            //     query: {
+			// 		ywbh:this.paramData.ywbh,
+			// 		ywxh:this.paramData.ywxh
+            //     }
+            //     });
+			// }else{
+            //     this.$router.push({
+            //     path: "/pay",
+            //     query: {
+			// 		ywbh:this.paramData.ywbh,
+			// 		ywxh:this.paramData.ywxh
+            //     }
+            //     });
+			// }
+			this.$router.push({
+			path: "/goPay",
+			query: {
+				ywbh:this.paramData.ywbh,
+				ywxh:this.paramData.ywxh
 			}
+			});
 			
 		},
 		//获取流程合同信息

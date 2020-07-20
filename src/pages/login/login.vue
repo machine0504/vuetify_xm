@@ -36,7 +36,7 @@
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
         <a
-          href="http://52.81.153.6:8060/download/apk/ii.apk"
+          :href="downUrl"
           download
           style="text-decoration: none" v-if="!cordovash"
         >安卓app下载</a>
@@ -84,7 +84,7 @@
 <script>
 // import {http} from '@/common/http'
 import { loginApi } from "../../apis/login-login";
-import { baseconf } from "../../common/baseurl";
+import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
@@ -97,11 +97,15 @@ export default {
       passwordRules: [v => !!v || "密码不能为空"],
       //接口返回参数
       userid: 0,
-      cordovash: true
+      cordovash: true,
+      downUrl:''
     };
   },
-  mounted() {},
   created() {
+    console.log(baseconf.versionUrl)
+    this.$http.get(baseconf.versionUrl).then(res=>{
+      this.downUrl=res.downUrl
+    })
     this.ifLogined();
     this.cordovash=this.$app()
   },
@@ -112,10 +116,8 @@ export default {
         await this.$http
           .get("/v1/user/getSession")
           .then(res => {
-            console.log("res");
-            console.log(res);
             if (res) {
-              if (baseconf.sysid == "yth") {
+              if (baseconf.baseconf.sysid == "yth") {
                 this.$router.replace("/index");
               } else {
                 this.$router.replace("/ctt");
@@ -123,7 +125,6 @@ export default {
             }
           })
           .catch(err => {
-            console.log("err");
             console.log(err);
           });
       }
@@ -144,7 +145,7 @@ export default {
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
             //依据本地配置参数，跳转不同首页
-            if (baseconf.sysid == "yth") {
+            if (baseconf.baseconf.sysid == "yth") {
               //登陆之后 有目标路由就跳往目标路由
               //获取用户信息
               await this.$api.getGrInfo().then(async res => {
@@ -162,7 +163,7 @@ export default {
                   this.$router.replace("/index");
                 }
               });
-            } else if (baseconf.sysid == "ctt") {
+            } else if (baseconf.baseconf.sysid == "ctt") {
               this.$router.replace("/ctt");
             } else {
               this.$router.replace("/index");

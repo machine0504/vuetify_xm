@@ -23,7 +23,7 @@
 		</template>
 		<template>
 			<div class="bit-title">
-				<bit-title title="层信息"></bit-title>
+				<bit-title title="幢信息"></bit-title>
 			</div>
 			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
