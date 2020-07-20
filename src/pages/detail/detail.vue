@@ -566,8 +566,9 @@ export default {
 				dqwqlb = this.ywdy.hddy.hdczqllb;
 			}
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
-				this.htwh = res.htwh.length>0?res.htwh:null
-				this.htyl = res.htyl.length>0?res.htyl:null
+				this.htwh = (res.htwh&&res.htwh.length>0)?res.htwh:[];
+				this.htyl = (res.htyl&&res.htyl.length>0)?res.htyl:[];
+				console.log(11111,this.htwh,this.htyl)
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
