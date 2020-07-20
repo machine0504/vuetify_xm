@@ -27,6 +27,7 @@ export default {
       this.cordovash = false;
       this.$http.get(baseconf.versionUrl).then(res => {
         this.downUrl = res.downUrl;
+        this.$loading.hide()
       });
       this.$confirm("注册需要下载app", [
         {
