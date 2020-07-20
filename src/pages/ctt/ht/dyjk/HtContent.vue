@@ -135,19 +135,19 @@
             </p>
         </span>
         <p> 做为贷款抵押物抵押给贷款人，抵押物评估现值为共计人民币
-            <ht-auto-complete v-model="htnr.t1d2"
+            <ht-auto-complete v-model="ywInfo.pgjg"
                               sm
-                              number />
+                              number read-only/>
             元(大写
-            <ht-money-uppercase :value="htnr.t1d2" />
+            <ht-money-uppercase :value="ywInfo.pgjg" />
             ) 。
         </p>
 
         <p>第二条 贷款人同意贷给借款人个人住房贷款，金额为人民币
-            <ht-auto-complete v-model="htnr.t2d1"
-                              number />
+            <ht-auto-complete v-model="ywInfo.cjjg"
+                              number read-only/>
             (大写
-            <ht-money-uppercase :value="htnr.t2d1" />
+            <ht-money-uppercase :value="ywInfo.cjjg" />
             )，本项贷款用于
             <ht-auto-complete v-model="htnr.t2d2"
                               :history.sync="htnr.t2d2" />

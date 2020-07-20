@@ -116,21 +116,17 @@
 
         <h3>第一条 主合同</h3>
         <p> 借款合同号为
-            <ht-auto-complete v-model="htnr.t1d1" />
+            <ht-auto-complete v-model="ywInfo.dyhtbh" read-only />
             ，贷款金额为
-            <ht-auto-complete v-model="htnr.t1d2"
+            <ht-auto-complete v-model="ywInfo.cjjg"
                               number
-                              sm />
+                              sm read-only/>
             元（大写：
-            <ht-money-uppercase :value="htnr.t1d2" />
-            ），贷款期限为
-            <ht-auto-complete v-model="htnr.t1d3"
-                              number
-                              ssm />
-            个月，自
-            <ht-date-picker v-model="htnr.t1d4" zh/>
+            <ht-money-uppercase :value="ywInfo.cjjg" />
+            ），贷款期限由
+            <ht-date-picker v-model="ywInfo.qlqsrq" zh read-only/>
             至
-            <ht-date-picker v-model="htnr.t1d5" zh/>
+            <ht-date-picker v-model="ywInfo.qljsrq" zh read-only/>
         </p>
 
         <h3>第二条 抵押物</h3>
