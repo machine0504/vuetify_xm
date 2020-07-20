@@ -20,6 +20,7 @@ export default {
 		let pdfUrl = decodeURIComponent(this.$route.query.pdfUrl) ;
 		console.log(pdfUrl)
 		this.allurl=viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+		//alert(this.allurl)
 	}else{
 		this.$message.error('paf路径不存在');
 		let timer = setTimeout(()=>{

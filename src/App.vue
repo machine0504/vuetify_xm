@@ -84,15 +84,13 @@
 					<v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 						<div class="py-1"><span style="font-size: 14px;">正在更新... {{updateData.progress}}%</span></div>
 						<v-progress-linear
-							height=16
-							:value="updateData.progress"
-							indeterminate
-							color="#2196f3"
-							background-color="#dbdbdb"
-							rounded
+							class="bit-app-update-progress-linear"
+							color="light-blue"
+							height="16"
 							striped
-							style="background-color:#2196f3"
-						></v-progress-linear>
+							rounded
+							value="50"
+						 ></v-progress-linear>
 					</v-card-actions>
 				</v-card>
 			</v-dialog>
@@ -139,35 +137,51 @@ export default {
 	async mounted() {
 		if(this.cordova && !this.appShow){
 			//////APP自动升级
-			cordova.getAppVersion.getVersionNumber().then((version)=>{
-			  //当前版本
-				let _version = +((version+'').split('.')).join('');
-				console.log('获取当前版本成功：',_version);
-				this.$http.get(baseconf.versionUrl).then(async res=>{
-					console.log('获取配置文件成功：',JSON.stringify(res));
-					this.updateData.name = res.name;
-					this.updateData.version = +((res.version+'').split('.')).join('');
-					this.updateData.date = res.date;
-					this.updateData.fileName = res.fileName;
-					this.updateData.downUrl = res.downUrl;
-					this.updateData.desc = res.desc;
-					console.log('版本对比：',_version,this.updateData.version);
-					await this.$loading.hide();
-					if(_version<this.updateData.version){
-						await this.delFile(this.updateData.fileName);
-						this.updateData.await = false;
-					}else{
-						this.appShow = true;
-					}
-					
-				}).catch(async err=>{
-					console.log('获取配置文件失败：',JSON.stringify(err));
-					alert('获取配置文件失败')
+			try{
+				cordova.getAppVersion.getVersionNumber().then((version)=>{
+				  //当前版本
+					let _version = +((version+'').split('.')).join('');
+					console.log('获取当前版本成功：',_version);
+					this.$http.get(baseconf.versionUrl,{headers:{'Cache-Control':'no-cache'}}).then(async response=>{
+						let res;
+						if(typeof response =='string' ){
+							res = JSON.parse(response)
+						}else{
+							res = response
+						}
+						console.log('获取配置文件成功：',JSON.stringify(res));
+						this.updateData.name = res.name;
+						this.updateData.version = +((res.version+'').split('.')).join('');
+						this.updateData.date = res.date;
+						this.updateData.fileName = res.fileName;
+						this.updateData.downUrl = res.downUrl;
+						if(res.desc!=''){
+							this.updateData.desc = res.desc.split('@&@');
+						}else{
+							this.updateData.desc = ['修复已知BUG']
+						}
+						
+						console.log('版本对比：',_version,this.updateData.version);
+						await this.$loading.hide();
+						if(_version<this.updateData.version){
+							await this.delFile(this.updateData.fileName);
+							this.updateData.await = false;
+						}else{
+							this.appShow = true;
+						}
+						
+					}).catch(async err=>{
+						console.log('获取配置文件失败：',JSON.stringify(err));
+						alert('获取配置文件失败');
+					})
+				}).catch(err=>{
+					console.log('获取版本失败：',JSON.stringify(err));
+					alert('获取版本失败');
 				})
-			}).catch(err=>{
-				console.log('获取版本失败：',JSON.stringify(err));
-				alert('获取版本失败')
-			})
+			}catch(err){
+					console.log('获取版本失败：',JSON.stringify(err));
+					alert('获取版本失败');
+			}
 		}else{
 			this.cordova = null;
 			this.appShow = true;
@@ -436,6 +450,9 @@ export default {
 					}
 				},function(err){
 					console.log('打开APK失败：',JSON.stringify(err));
+					if(navigator.app.exitApp){
+						navigator.app.exitApp();
+					}
 				})
 			}
 		}

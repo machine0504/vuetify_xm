@@ -358,3 +358,21 @@
 	height: 100px;
 	margin: 5px;
 }
+
+/* APP升级 */
+.bit-app-update-progress-linear .v-progress-linear__determinate{
+	position: relative;
+	overflow: hidden;
+}
+.bit-app-update-progress-linear .v-progress-linear__determinate::after{
+	animation: loading 1.5s infinite;
+	content: "";
+	height: 100%;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+	transform: translateX(-100%);
+	z-index: 1;
+	background: linear-gradient(90deg,hsla(0,0%,100%,0),hsla(0,0%,100%,.8),hsla(0,0%,100%,0));
+}
