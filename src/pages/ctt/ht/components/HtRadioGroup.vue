@@ -13,6 +13,8 @@
                 :key="n"
                 :label="items[n -1]"
                 :value="n +''"
+                @click="click(n+'')"
+
         ></v-radio>
     </v-radio-group>
 </template>
@@ -93,6 +95,15 @@
                     }
                 }
             }
+        },
+        methods:{
+            click(item){
+               if(item === this.val){
+                   this.val = ''
+               }else{
+                   this.val = item
+               }
+            },
         },
         created() {
             if((this.val === undefined || this.val === null && !this.readOnly)
