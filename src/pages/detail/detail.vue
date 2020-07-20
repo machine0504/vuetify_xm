@@ -279,7 +279,7 @@
 			<!-- 将登权利（抵押权） -->
 			<template v-if="showData && showData.jd_ql.dyq.show && dyExist">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="showData.jd_ql.syq.name"></bit-title></div>
+					<div class="bit-title"><bit-title :title="showData.jd_ql.dyq.name"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
