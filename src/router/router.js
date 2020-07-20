@@ -45,12 +45,13 @@ router.beforeEach(async (to, from, next) => {
 	await Vue.prototype.$loading.hide();
 	if(baseconf.baseconf.login=='wanshitong'){
 		//皖事通登录
-		if(to.path=='/index'){
+		if(to.path=='/index'||to.path == '/login'){
 			store.commit('appBar/set', {
 				logoType: 1,
 				title:'I I 平台'
 			});
 			store.commit('barShow', true);
+			if(to.path == '/login'){store.commit('barShow', false);}
 			next();
 		}else{
 			if(localStorage['wstToken']&&localStorage['isLogin']){

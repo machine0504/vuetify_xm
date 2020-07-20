@@ -10,7 +10,7 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select disabled label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -36,7 +36,7 @@
 										<bit-input disabled auto-grow label="规划用途" v-model="modulesData.jd_f.zhlist[0].hlist[0].zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
+										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzjg"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled label="建筑面积" suffix="㎡" v-model="modulesData.jd_f.zhlist[0].hlist[0].jzmj"></bit-input>
@@ -164,7 +164,7 @@
 										<bit-input disabled auto-grow label="规划用途" v-model="modulesData.yd_f.zhlist[0].hlist[0].ghyt"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.yd_f.zhlist[0].hlist[0].jzjg1"></bit-input>
+										<bit-input disabled auto-grow label="建筑结构" v-model="modulesData.yd_f.zhlist[0].hlist[0].jzjg"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled label="建筑面积" suffix="㎡" v-model="modulesData.yd_f.zhlist[0].hlist[0].jzmj"></bit-input>
@@ -476,7 +476,13 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(){
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+			let dqwqlb = '';
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				dqwqlb = '所有权';
+			}else{
+				dqwqlb = this.ywdy.hddy.hdczqllb;
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb}).then(async res=>{
 				this.htyl = res.htyl.length>0?res.htyl:null
 			}).catch(async err=>{
 				await this.$loading.hide();

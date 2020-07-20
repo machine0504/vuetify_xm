@@ -139,7 +139,7 @@
 		<v-form ref="form" v-model="valid">
 			<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
 				<v-card v-if="bussinfo" class=" pa-3">
-					<v-row>
+					<v-row class="pa-0 ma-0">
 						<!-- 宗地信息 -->
 						<v-col v-if="bussinfo.zdxh" class="py-0" cols="12" sm="6" lg="4">
 							<bit-input label="宗地序号" v-model="bussinfo.zdxh"  disabled></bit-input>

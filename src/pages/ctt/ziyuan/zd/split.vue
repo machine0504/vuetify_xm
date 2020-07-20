@@ -27,7 +27,7 @@
 			</div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
-					<v-card class="pt-2" v-show="activeBtn == 0">
+					<v-card class="pa-3" v-show="activeBtn == 0">
 						<!-- 拆分前 -->
 						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
@@ -122,7 +122,7 @@
 										<v-btn  v-show="is_show_btn" absolute right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content>
-												<v-row class="pa-0 ma-0">
+												<v-row>
 													<!-- 宗地信息 -->
 													<v-col v-if="zdItem.zdxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 														<bit-input label="宗地序号" v-model="zdItem.zdxh" disabled></bit-input>
