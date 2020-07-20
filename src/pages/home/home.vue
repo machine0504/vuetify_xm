@@ -363,8 +363,8 @@ export default {
                     );
                   },
                   show: true,
-                  src:item.hdtb.indexOf("/") == -1? require(`../../assets/fy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
-                      : require(`../../assets/fy1/${item.hdtb.split("/")[0]}${e.dwinfo.dwlb}.svg`)
+                  src:item.hdtb.indexOf("/") == -1? require(`../../assets/fy1/${item.hdtb}.svg`)
+                      : require(`../../assets/fy1/${item.hdtb.split("/")[0]}.svg`)
                 });
               });
               //去除重复名称
