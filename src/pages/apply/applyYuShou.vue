@@ -213,6 +213,9 @@ export default {
 		};
 	},
 	async activated() {
+			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
+			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
+			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		await this.init();
 		//获取将登人
