@@ -238,7 +238,8 @@ export default {
       this.$store.commit("isLogin", isLogin);
       let ua = navigator.userAgent;
     }
-    if (!Vue.prototype.$selectList) {
+	Vue.prototype.$selectList = {}
+    if (!Vue.prototype.tempSelectList) {
       //数据字典
       await this.$http.get("/dictionary/all", { bitload: false }).then(res => {
         let tempSelectList = {};
@@ -258,6 +259,8 @@ export default {
           "dicton",
           JSON.parse(window.localStorage.getItem("tempSelectList"))
         );
+		//将数据字典挂载到vue上
+		Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
       });
     } else {
       console.log(587);

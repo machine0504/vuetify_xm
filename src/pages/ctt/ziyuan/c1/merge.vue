@@ -22,7 +22,7 @@
 		<template >
 			<div class="bit-title"><bit-title title="层信息"></bit-title></div>
 		<!-- 合并前 -->
-		<v-container fluid v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+		<v-container fluid v-if="activeBtn == 0" class="pa-0 mb-12 pb-4">
 			<v-expansion-panels  :disabled="ifExpan" v-model="panel">
 				<v-expansion-panel v-for="(c1Item,i) in oldItems" :key="i" active-class="">
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -90,7 +90,7 @@
 		</v-container>
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+			<v-container fluid v-if="activeBtn == 1" class="pa-0 mb-12 pb-4">
 				<v-card v-if="bussinfo" class=" pa-3">
 					<v-row class="pa-0 ma-0">
 						<!-- 层信息 -->
