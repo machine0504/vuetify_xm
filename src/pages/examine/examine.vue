@@ -535,7 +535,13 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(){
-			await this.$api.queryhtpage({ ywbh: `${this.$route.query.ywxh}` }).then(async res=>{
+			let dqwqlb = '';
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				dqwqlb = '抵押权';
+			}else{
+				dqwqlb = this.ywdy.hddy.hdczqllb;
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.$route.query.ywxh}`,dqwqlb }).then(async res=>{
 				this.htyl = res.htyl.length>0?res.htyl:null
 			}).catch(async err=>{
 				await this.$loading.hide();
