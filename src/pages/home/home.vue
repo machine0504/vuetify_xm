@@ -147,21 +147,18 @@ export default {
           });
       } else {
         //本地存在wstToken时 表示已登录
-        if (
-          this.$bit.storage.getItem("wstToken") &&
-          this.$bit.storage.getItem("isToken")
-        ) {
+        if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
           this.$store.commit("isLogin", true);
           await this.useInitFn();
         } else {
-          this.$bit.storage.clear();
-          this.$bit.session.clear();
-          this.$confirm("未获取到token!", [
-            {
-              text: "知道了",
-              onPress: () => {}
-            }
-          ]);
+          // this.$bit.storage.clear();
+          // this.$bit.session.clear();
+          // this.$confirm("未获取到token!", [
+          //   {
+          //     text: "知道了",
+          //     onPress: () => {}
+          //   }
+          // ]);
         }
       }
     } else if (baseconf.baseconf.login == "amazon") {
