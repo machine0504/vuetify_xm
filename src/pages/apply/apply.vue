@@ -554,7 +554,13 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+			let dqwqlb = '';
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				dqwqlb = '所有权';
+			}else{
+				dqwqlb = this.ywdy.hddy.hdczqllb;
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
 				}
