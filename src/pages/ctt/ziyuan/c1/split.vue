@@ -27,7 +27,7 @@
 			</div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
-					<v-card class="pt-2" v-show="activeBtn == 0">
+					<v-card class="pa-3" v-if="activeBtn == 0">
 						<!-- 拆分前 -->
 						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
@@ -89,14 +89,14 @@
 					</v-card>
 						<!-- 拆分后 -->
 						<v-form ref="form" v-model="valid">
-							<v-container fluid v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+							<v-container fluid v-if="activeBtn == 1" class="pa-0 mb-12 pb-4">
 								<v-expansion-panels v-model="panel">
 									<v-expansion-panel v-for="(c1Item,i) in newItems" :key="i" active-class="">
 										<v-expansion-panel-header>序号{{i+1}}
 										<v-btn  v-show="is_show_btn" absolute right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
 										</v-expansion-panel-header>
 										<v-expansion-panel-content>
-												<v-row class="pa-0 ma-0">
+												<v-row>
 													<!-- 楼栋信息 -->
 													<v-col v-if="c1Item.zrzh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 														<bit-input label="层序号" v-model="c1Item.zrzh" disabled></bit-input>

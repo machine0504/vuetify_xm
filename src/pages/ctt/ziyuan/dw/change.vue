@@ -25,7 +25,7 @@
 			<div class="bit-title">
 				<bit-title title="单位信息"></bit-title>
 			</div>
-			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
+			<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(dwItem,i) in oldItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -61,10 +61,10 @@
 									</v-col>
 									
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" disabled></bit-input>
+										<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" auto-grow disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input v-model="dwItem.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" disabled></bit-input>
+										<bit-input v-model="dwItem.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" auto-grow disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<date-picker label="资质生效日期" placeholder="未获取到值" v-model="dwItem.zzsx1rq" disabled />
@@ -102,7 +102,7 @@
 										 label="区县" ></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input v-model="dwItem.lx[0].lxjdb" maxlength="50" disabled :counter="50" label="街道办" ></bit-input>
+										<bit-input v-model="dwItem.lx[0].lxjdb" maxlength="50" disabled :counter="50" label="街道办" auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input v-model="dwItem.lx[0].lxxxdz" maxlength="100" disabled :counter="100" label="详细地址" auto-grow></bit-input>
@@ -118,7 +118,7 @@
 			</v-container>
 			<!-- 变更后 -->
 			<v-form ref="form" v-model="valid">
-				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+				<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(dwItem,i) in newItems" :key="i" active-class="">
 							<v-expansion-panel-header>序号{{i+1}}
@@ -145,7 +145,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="证件号码" v-model="dwItem.zjhm" :rules="validateRules.NOEmpty" maxlength="50"
-											 :counter="50" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
+											 :counter="50" :disabled="is_success" :clearable="!is_success" outlined dense auto-grow></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select v-model="dwItem.sshy" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
@@ -156,10 +156,10 @@
 										</v-col>
 										
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称"  outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
+											<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" auto-grow  outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input v-model="dwItem.zzzjhm" maxlength="50" :counter="50" label="资质证件号码"  outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
+											<bit-input v-model="dwItem.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" auto-grow  outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<date-picker label="资质生效日期" placeholder="未获取到值" v-model="dwItem.zzsx1rq" :rules="validateRules.NOEmpty" :disabled="is_success" />
@@ -196,7 +196,7 @@
 											 :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input v-model="dwItem.lx[0].lxjdb" maxlength="50" :counter="50" label="街道办" :rules="validateRules.NOEmpty"  :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
+											<bit-input v-model="dwItem.lx[0].lxjdb" maxlength="50" :counter="50" label="街道办" :rules="validateRules.NOEmpty"  :disabled="is_success" :clearable="!is_success" outlined dense auto-grow></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].lxxxdz" maxlength="100" :counter="100" label="详细地址" :rules="validateRules.NOEmpty"  :disabled="is_success" :clearable="!is_success" outlined dense auto-grow></bit-input>

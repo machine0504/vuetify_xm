@@ -54,6 +54,37 @@
 				</div>
 			</template>	
 
+			<!-- 将登房 -->
+			<template v-if="zhlist && zhlist.length > 0">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
+					<div class="modules-content">
+						<v-row class="pa-0 ma-0">
+							<v-expansion-panels>
+								<v-expansion-panel v-for="(item,i) in zhlist" :key="i">
+								<v-expansion-panel-header>
+									<v-row>
+										<v-col class="pa-1 px-2" cols="12">
+											{{item.xmmc}}({{item.lh}})
+										</v-col>
+									</v-row>
+								</v-expansion-panel-header>
+								<v-expansion-panel-content class="panel-content">
+									<!-- <div v-for="(item2,j) in item.hlist" :key="j">{{item2.fh}}</div> -->
+									<v-row align="start" justify="center">
+										<v-chip class="ma-2" dark color="#f0ad4e" v-for="(item2,j) in item.hlist" :key="j">
+										<v-icon left>mdi-home</v-icon>
+										{{item2.fh}}
+										</v-chip>
+									</v-row>
+								</v-expansion-panel-content>
+								</v-expansion-panel>
+							</v-expansion-panels>
+						</v-row>
+					</div>
+				</div>
+			</template>	
+
 			<!-- 将登权利 -->
 			<template>
 				<div class="modules-div">
@@ -149,6 +180,7 @@ export default {
 			selectYwxl:null,
 			qllxData: JSON.parse(window.localStorage.getItem('tempSelectList')).qllx,
 			qlxzData: JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz,
+			zhlist: JSON.parse(this.$bit.storage.getItem('_choosedArr')),
 			qllxValue:"",
 			qlxzValue:"",
 			jdqlData:{
@@ -181,16 +213,10 @@ export default {
 		};
 	},
 	async activated() {
+			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
+			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
+			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-		console.log(grInfo);
-
-		// let apply = await this.$bit.session.getItem('apply');
-		// if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
-		// 	this.grInfo = grInfo;
-		// 	await this.init();
-		// }else if(this.ywbh){
-		// 	this.getZjlbFn();
-		// }
 		await this.init();
 		//获取将登人
 		await this.$http.get("/v1/user/getSession").then(res => {
@@ -230,93 +256,9 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
-					// await this.getHouseDetail();
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
-		},
-		//根据hdjdydm获取房屋信息（1）
-		async getHouseDetail() {
-			await this.$api.getHouseDetail({ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' }).then(async res => {
-					console.log("getHouseDetail");
-					console.log(res);
-					let moduleConfig =  this.$bit.moduleConfig(this.ywdy.hddy,res)
-					this.showData = moduleConfig.returnShowData;
-					this.modulesData = moduleConfig.returnModuleData;
-					//默认添加将登人
-					if(this.showData.jd_gr.applyShow && this.modulesData.jd_gr.length==0){
-						this.modulesData.jd_gr.push({
-							grqch:'',
-							zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
-							zjhm:'',
-							gyqk:'',
-							qlfe:'',
-							sfyx:'1',
-						})
-					}
-					this.isLoad = false;
-					this.isErr = false;
-					console.log('模块展示:',this.showData)
-					console.log('数据:', this.modulesData);
-					await this.$loading.hide();
-				}).catch(async err => {
-					this.isLoad = false;
-					this.isErr = true;
-					await this.$loading.hide();
-				});
-		},
-		//将登人改变
-		jdGrChangeFn(){
-			if(this.modulesData.jd_gr.length==0){
-				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
-				this.modulesData.jd_ql.syq.gyqk='';
-			}else if(this.modulesData.jd_gr.length==1){
-				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
-				this.modulesData.jd_ql.syq.gyqk='单独所有';
-			}else if(this.modulesData.jd_gr.length>1){
-				this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
-				if(this.modulesData.jd_ql.syq.gyqk=='单独所有'){
-					this.modulesData.jd_ql.syq.gyqk = '共同共有';
-				}
-			}
-		},
-		//添加将登人
-		addJdFn(){
-			let jdObj = {grqch:'',zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,zjhm:'',gyqk:'',qlfe:'',sfyx:'1'};
-			if(this.modulesData.jd_gr.length>0){
-				let canAdd = true;
-				this.modulesData.jd_gr.forEach(val=>{
-					if(val.grqch==''||val.zjhm==''||val.lxdh==''){
-						canAdd = false;
-					}
-				});
-				if(canAdd){
-					this.modulesData.jd_gr.push(jdObj)
-				}else{
-					this.$message.warning('请先完善已添加信息!')
-				}
-			}else{
-				this.modulesData.jd_gr.push(jdObj)
-			}
-			let timer = setTimeout(()=>{
-				clearTimeout(timer)
-				this.jdGrChangeFn();
-			})
-		},
-		//删除将登人
-		delJdFn(jd){
-			jd.sfyx = '0';
-			let lsArr = [];
-			this.modulesData.jd_gr.forEach(val=>{
-				if(val.sfyx=='1'){
-					lsArr.push(val)
-				}
-			});
-			this.modulesData.jd_gr = [...lsArr];
-			let timer = setTimeout(()=>{
-				clearTimeout(timer)
-				this.jdGrChangeFn();
-			})
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -328,6 +270,7 @@ export default {
 				}
 				//组装数据
 				let data = {};
+				data.ywbh = this.ywbh;
 				data.ywxh = this.ywxh;
 					//活动
 				data.hd = {};
@@ -363,7 +306,7 @@ export default {
 
 					//将登房
 				data.jd_f = {};
-				data.jd_f.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
+				data.jd_f.zhlist = this.zhlist;
 				console.log("data----")
 				console.log(data)
 
@@ -417,62 +360,6 @@ export default {
 					await this.$loading.hide();
 				})
 				.catch(async err => {});
-		},
-		//分享二维码给购房人
-		async shareFn(str) {
-			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
-				await this.$loading.show();
-				//保存
-				await this.saveFn(async () => {
-					let shareConfig = {
-						config1: '坐落:',
-						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-						config11: '业务编号:',
-						config22: this.ywbh,
-						config3: `请${str}使用APP应用扫描此二维码`
-					};
-					let sessionId = 'shareConfig_' + this.$bit.uuid();
-					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-					await this.$loading.hide();
-					this.$bit.router.replace('/share', {
-						share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
-						shareType: sessionId
-					});
-				}).catch(async err=>{
-					await this.$loading.hide();
-				});
-			} else {
-				await this.$bit.scrollToErr();
-			}
-		},
-		//分享二维码给银行
-		async shareToBankFn() {
-			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
-				await this.$loading.show();
-				//保存
-				await this.saveFn(async () => {
-					let shareConfig = {
-						config1: '坐落:',
-						config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-						config11: '业务编号:',
-						config22: this.ywbh,
-						config3: '请银行使用APP应用扫描此二维码'
-					};
-					let sessionId = 'shareConfig_' + this.$bit.uuid();
-					await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-					await this.$loading.hide();
-					this.$bit.router.replace('/share', {
-						share: encodeURIComponent(`bitscan/examine?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
-						shareType: sessionId
-					});
-				}).catch(async err=>{
-					await this.$loading.hide();
-				});
-			} else {
-				await this.$bit.scrollToErr();
-			}
 		},
 		//提交
 		async submitFn(){

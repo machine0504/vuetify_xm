@@ -1,39 +1,36 @@
 <template>
     <div>
-        <span v-for="(srf,index) in ywInfo.srf"
-              :key="'srf'+index">
+        <span v-for="(dwInfo,index) in ywInfo.dkr"
+              :key="'dwInfo'+index">
             <p class="mt-10">贷款人：
-                <ht-auto-complete v-model="srf.srfqch"
+                <ht-auto-complete v-model="dwInfo.dwqch"
                                   read-only />
             </p>
              <p>证件类别：
-                 <ht-auto-complete v-model="srf.srfzjlb"
+                 <ht-auto-complete v-model="dwInfo.zjlb"
                                    read-only />
              </p>
                 <p>证件号码：
-                 <ht-auto-complete v-model="srf.srfzjhm"
+                 <ht-auto-complete v-model="dwInfo.zjhm"
                                    read-only />
              </p>
             <p>联系地址：
-                <ht-auto-complete v-model="srf.srflxdz"
+                <ht-auto-complete v-model="dwInfo.lxdz"
                                   lg
-                                  read-only />
+                                  :history.sync="history.dkr_lxdz" />
             </p>
             <p>联系电话：
-                <ht-auto-complete v-model="srf.srflxdh"
-                                  read-only />
+                <ht-auto-complete v-model="dwInfo.lxdh"
+                                  :history.sync="history.dkr_lxdh"/>
             </p>
-            <span v-for="(dlr,index) in srf.srfdlr"
-                  :key="'srfdlr'+index">
                  <p>法人代表：
-                    <ht-auto-complete v-model="dlr.dlrqch"
-                                      read-only />
+                    <ht-auto-complete v-model="dwInfo.dlrqch"
+                                      :history.sync="history.dkr_dlrqch" />
                 </p>
                  <p>联系电话：
-                     <ht-auto-complete v-model="dlr.dlrlxdh"
-                                       read-only />
+                     <ht-auto-complete v-model="dwInfo.dlrlxdh"
+                                       :history.sync="history.dkr_dlrlxdh"/>
                  </p>
-            </span>
 
         </span>
 
@@ -135,19 +132,19 @@
             </p>
         </span>
         <p> 做为贷款抵押物抵押给贷款人，抵押物评估现值为共计人民币
-            <ht-auto-complete v-model="htnr.t1d2"
+            <ht-auto-complete v-model="ywInfo.pgjg"
                               sm
-                              number />
+                              number read-only/>
             元(大写
-            <ht-money-uppercase :value="htnr.t1d2" />
+            <ht-money-uppercase :value="ywInfo.pgjg" />
             ) 。
         </p>
 
         <p>第二条 贷款人同意贷给借款人个人住房贷款，金额为人民币
-            <ht-auto-complete v-model="htnr.t2d1"
-                              number />
+            <ht-auto-complete v-model="ywInfo.cjjg"
+                              number read-only/>
             (大写
-            <ht-money-uppercase :value="htnr.t2d1" />
+            <ht-money-uppercase :value="ywInfo.cjjg" />
             )，本项贷款用于
             <ht-auto-complete v-model="htnr.t2d2"
                               :history.sync="htnr.t2d2" />

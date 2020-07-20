@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <Code :url="url" :dwqch="dwqch" :shm="shm" :grqch="grqch"></Code>
+    <Code :url="url" :dwqch="dwqch" :shm="shm" :grqch="grqch" :content="content"></Code>
   </v-container>
 </template>
 <script>
@@ -16,6 +16,7 @@ export default {
       dwqch:'',
       shm:"",
       grqch:"",
+      content:""
     };
   },
   components: {
@@ -32,6 +33,7 @@ export default {
     })
     // let content = `${window.location.href.replace(window.location.hash,'')}#/user/joinunit?dwid=${this.dwid}&dwqch=${this.dwqch}`;
     let content = `bitscan/user/joinunit?dwid=${this.dwid}&dwqch=${this.dwqch}`;
+    this.content=content
     let formdata = new FormData();
     formdata.append("content", content);
     formdata.append("type", "base64");

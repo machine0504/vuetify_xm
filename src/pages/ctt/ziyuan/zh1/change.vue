@@ -23,9 +23,9 @@
 		</template>
 		<template>
 			<div class="bit-title">
-				<bit-title title="层信息"></bit-title>
+				<bit-title title="幢信息"></bit-title>
 			</div>
-			<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
+			<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(zhItem,i) in oldItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -150,7 +150,7 @@
 			</v-container>
 			<!-- 变更后 -->
 			<v-form ref="form" v-model="valid">
-				<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+				<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(zhItem,i) in newItems" :key="i" active-class="">
 							<v-expansion-panel-header>序号{{i+1}}
