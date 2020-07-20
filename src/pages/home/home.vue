@@ -5,7 +5,7 @@
         <v-form>
           <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
           <!-- <v-row cols="12" class="pa-6 headerImg">
-          </v-row> -->
+          </v-row>-->
           <v-row>
             <v-col
               :cols="cols"
@@ -80,7 +80,7 @@ import baseconf from "@/common/baseurl.js";
 export default {
   components: {
     YeWu,
-    backTop:()=>import('../../components/backtop/index')
+    backTop: () => import("../../components/backtop/index")
   },
   data() {
     return {
@@ -94,78 +94,6 @@ export default {
       expanArray: [],
       typeArray: [],
       newarr: [],
-      imgNames: [
-        require("../../assets/buysell.svg"),
-        require("../../assets/buy.svg"),
-        require("../../assets/sell.svg"),
-        require("../../assets/buysell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/sell1.svg"),
-        require("../../assets/sell1.svg")
-      ],
-      kfqy: [
-        require("../../assets/kfqy/预售许可新建.jpg"),
-        require("../../assets/kfqy/预售许可注销.jpg"),
-        require("../../assets/kfqy/卖期房.jpg"),
-        require("../../assets/kfqy/撤期房.jpg"),
-        require("../../assets/kfqy/更名.jpg"),
-        require("../../assets/kfqy/注销更名.jpg"),
-        require("../../assets/kfqy/更物.jpg"),
-        require("../../assets/kfqy/注销更物.jpg"),
-        require("../../assets/kfqy/更内容.jpg"),
-        require("../../assets/kfqy/注销更内容.jpg"),
-        require("../../assets/kfqy/在建工程抵押.jpg"),
-        require("../../assets/kfqy/在建工程抵押注销.jpg"),
-        require("../../assets/kfqy/期房出租.jpg"),
-        require("../../assets/kfqy/期房撤租.jpg"),
-        require("../../assets/kfqy/卖抵期房.jpg"),
-        require("../../assets/kfqy/撤卖抵期房.jpg"),
-        require("../../assets/kfqy/现售许可新建.jpg"),
-        require("../../assets/kfqy/现售许可注销.jpg"),
-        require("../../assets/kfqy/首次登记.jpg"),
-        require("../../assets/kfqy/注销登记.jpg"),
-        require("../../assets/kfqy/卖现房.jpg"),
-        require("../../assets/kfqy/撤现房.jpg"),
-        require("../../assets/kfqy/更名.jpg"),
-        require("../../assets/kfqy/注销更名.jpg"),
-        require("../../assets/kfqy/更物.jpg"),
-        require("../../assets/kfqy/注销更物.jpg"),
-        require("../../assets/kfqy/更内容.jpg"),
-        require("../../assets/kfqy/注销更内容.jpg"),
-        require("../../assets/kfqy/现房抵押.jpg"),
-        require("../../assets/kfqy/现房抵押注销.jpg"),
-        require("../../assets/kfqy/现房出租.jpg"),
-        require("../../assets/kfqy/现房撤租.jpg"),
-        require("../../assets/kfqy/卖抵现房.jpg"),
-        require("../../assets/kfqy/撤卖抵现房.jpg")
-      ],
-      xfz: [
-        require("../../assets/xfz/买抵现房.jpg"),
-        require("../../assets/xfz/买抵现房.jpg"),
-        require("../../assets/xfz/退期房.jpg"),
-        require("../../assets/xfz/期房按揭.jpg"),
-        require("../../assets/xfz/期房按揭注销.jpg"),
-        require("../../assets/xfz/期房承租.jpg"),
-        require("../../assets/xfz/期房退租.jpg"),
-        require("../../assets/xfz/买抵期房.jpg"),
-        require("../../assets/xfz/买现房.jpg"),
-        require("../../assets/xfz/退现房.jpg"),
-        require("../../assets/xfz/转入存量房.jpg"),
-        require("../../assets/xfz/现房抵押.jpg"),
-        require("../../assets/xfz/现房抵押注销.jpg"),
-        require("../../assets/xfz/存量房抵押.jpg"),
-        require("../../assets/xfz/存量房抵押注销.jpg"),
-        require("../../assets/xfz/现房退租.jpg"),
-        require("../../assets/xfz/现房承租.jpg"),
-        require("../../assets/xfz/存量房承租.jpg"),
-        require("../../assets/xfz/存量房退租.jpg"),
-        require("../../assets/xfz/买抵现房.jpg"),
-        require("../../assets/xfz/退买抵现房.jpg"),
-        require("../../assets/xfz/撤转入存量房.jpg")
-      ],
       zjfg: [
         require("../../assets/zjfg/预售许可新建.jpg"),
         require("../../assets/zjfg/预售许可注销.jpg"),
@@ -196,32 +124,6 @@ export default {
         require("../../assets/zjfg/买卖抵期房注销.jpg"),
         require("../../assets/zjfg/买卖抵现房.jpg"),
         require("../../assets/zjfg/转移抵现房.jpg")
-      ],
-      yh: [
-        require("../../assets/yh/在建工程抵押.jpg"),
-        require("../../assets/yh/在建工程抵押注销.jpg"),
-        require("../../assets/yh/在建工程抵押.jpg"),
-        require("../../assets/yh/在建工程抵押注销.jpg"),
-        require("../../assets/yh/期房按揭.jpg"),
-        require("../../assets/yh/期房按揭注销.jpg"),
-        require("../../assets/yh/更名.jpg"),
-        require("../../assets/yh/注销更名.jpg"),
-        require("../../assets/yh/更内容.png"),
-        require("../../assets/yh/注销更内容.jpg"),
-        require("../../assets/yh/现房抵押.jpg"),
-        require("../../assets/yh/现房抵押注销.jpg"),
-        require("../../assets/yh/更名.jpg"),
-        require("../../assets/yh/注销更名.jpg"),
-        require("../../assets/yh/更内容.png"),
-        require("../../assets/yh/注销更内容.jpg"),
-        require("../../assets/yh/存量房抵押.jpg"),
-        require("../../assets/yh/存量房抵押注销.jpg"),
-        require("../../assets/yh/存量房抵押.jpg"),
-        require("../../assets/yh/存量房抵押注销.jpg"),
-        require("../../assets/yh/更名.jpg"),
-        require("../../assets/yh/注销更名.jpg"),
-        require("../../assets/yh/更内容.png"),
-        require("../../assets/yh/注销更内容.jpg")
       ],
       initeTypeArray: []
     };
@@ -349,6 +251,7 @@ export default {
               console.log(res);
               res.forEach((item, i) => {
                 //住建
+                console.log(item.llywmc.replace(new RegExp(/(：)/g),"").replace('|',"").replace('+',"").replace('/',""))
                 this.typeArray.push({
                   name: item.llywmc,
                   fn: () => {
@@ -363,7 +266,7 @@ export default {
                     );
                   },
                   show: true,
-                  src: this.zjfg[i]
+                  src: this.zjfg[i % 29]
                 });
               });
               this.inite();
@@ -394,7 +297,12 @@ export default {
                     );
                   },
                   show: true,
-                  src: this.kfqy[i]
+                  src:
+                    item.hdtb.indexOf("/") == -1
+                      ? require(`../../assets/kfqy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
+                      : require(`../../assets/kfqy1/${item.hdtb.split("/")[0]}${
+                          e.dwinfo.dwlb
+                        }.svg`)
                 });
               });
               this.typeArray.forEach((item, i) => {
@@ -403,6 +311,20 @@ export default {
                 }
               });
               this.typeArray.unshift(this.newarr[0]);
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
               this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
@@ -429,9 +351,68 @@ export default {
                     );
                   },
                   show: true,
-                  src: this.yh[i]
+                  src:item.hdtb.indexOf("/") == -1? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
+                      : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${e.dwinfo.dwlb}.svg`)
                 });
               });
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
+              this.inite();
+            });
+        }
+        else if (e.dwinfo.dwlb === "法院") {
+          //法院
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc
+            })
+            .then(res => {
+              console.log(res);
+              res.forEach((item, i) => {
+                this.typeArray.push({
+                  name: item.hdmc,
+                  fn: () => {
+                    this.$bit.router.push(
+                      item.children.length <= 1
+                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        : "filecard",
+                      {
+                        data: item.children.length <= 1 ? "" : item.children
+                      },
+                      true
+                    );
+                  },
+                  show: true,
+                  src:item.hdtb.indexOf("/") == -1? require(`../../assets/fy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
+                      : require(`../../assets/fy1/${item.hdtb.split("/")[0]}${e.dwinfo.dwlb}.svg`)
+                });
+              });
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach(v => {
+                var flag = true;
+                newarr.forEach(l => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
               this.inite();
             });
         }
@@ -460,7 +441,8 @@ export default {
                       );
                     },
                     show: true,
-                    src: this.xfz[i]
+                    src:item.hdtb.indexOf("/") == -1? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                        : require(`../../assets/xfz1/${item.hdtb.split("/")[1]}${e.userinfo.grlb}.svg`)
                   },
                   {
                     name: item.hdmc.split("/")[0],
@@ -476,7 +458,9 @@ export default {
                       );
                     },
                     show: true,
-                    src: this.xfz[i]
+                    src:
+                      item.hdtb.indexOf("/") == -1? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                        : require(`../../assets/xfz1/${item.hdtb.split("/")[0]}${e.userinfo.grlb}.svg`)
                   }
                 );
                 this.typeArray.forEach((item, i) => {
@@ -486,27 +470,89 @@ export default {
                 });
                 this.typeArray.unshift(this.newarr[0]);
               } else {
-                this.typeArray.push({
-                  name:
-                    item.hdmc.indexOf("/") === -1
-                      ? item.hdmc
-                      : item.hdmc.match(/\/(\S*)/)[1],
-                  fn: () => {
-                    this.$bit.router.push(
-                      item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
-                        : "filecard",
-                      {
-                        data: item.children.length <= 1 ? "" : item.children
+                if (item.hdmc === "转出存量房/转入存量房") {
+                  this.typeArray.push(
+                    {
+                      name: item.hdmc.split("/")[1],
+                      fn: () => {
+                        this.$bit.router.push(
+                          item.children.length <= 1
+                            ? "list?ywxh=" + item.children[0].ywdyxh
+                            : "filecard",
+                          {
+                            data: item.children.length <= 1 ? "" : item.children
+                          },
+                          true
+                        );
                       },
-                      true
-                    );
-                  },
-                  show: true,
-                  src: this.xfz[i]
-                });
+                      show: true,
+                      src:
+                        item.hdtb.indexOf("/") == -1
+                          ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                          : require(`../../assets/xfz1/${item.hdtb.split("/")[1]}${e.userinfo.grlb}.svg`)
+                    },
+                    {
+                      name: item.hdmc.split("/")[0],
+                      fn: () => {
+                        this.$bit.router.push(
+                          item.children.length <= 1
+                            ? "list?ywxh=" + item.children[0].ywdyxh
+                            : "filecard",
+                          {
+                            data: item.children.length <= 1 ? "" : item.children
+                          },
+                          true
+                        );
+                      },
+                      show: true,
+                      src:
+                        item.hdtb.indexOf("/") == -1
+                          ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                          : require(`../../assets/xfz1/${item.hdtb.split("/")[0]}${e.userinfo.grlb}.svg`)
+                    }
+                  );
+                } else {
+                  this.typeArray.push({
+                    name:
+                      item.hdmc.indexOf("/") === -1
+                        ? item.hdmc
+                        : item.hdmc.split("/")[1],
+                    fn: () => {
+                      this.$bit.router.push(
+                        item.children.length <= 1
+                          ? "list?ywxh=" + item.children[0].ywdyxh
+                          : "filecard",
+                        {
+                          data: item.children.length <= 1 ? "" : item.children
+                        },
+                        true
+                      );
+                    },
+                    show: true,
+                    src:
+                      item.hdtb.indexOf("/") == -1
+                        ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                        : require(`../../assets/xfz1/${
+                            item.hdtb.split("/")[1]
+                          }${e.userinfo.grlb}.svg`)
+                  });
+                }
               }
             });
+            //去除重复名称
+            let newarr = [];
+            this.typeArray.forEach(v => {
+              var flag = true;
+              newarr.forEach(l => {
+                if (v.name === l.name) {
+                  flag = false;
+                }
+              });
+              if (flag) {
+                newarr.push(v);
+              }
+            });
+            this.typeArray = newarr;
             this.inite();
           });
       }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="397px" height="328px" viewBox="0 0 397 328" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 55 (78076) - https://sketchapp.com -->
+    <title>更内容备份</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#7BBEFF" offset="0%"></stop>
+            <stop stop-color="#0081FF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#7BBEFF" offset="0%"></stop>
+            <stop stop-color="#0081FF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-3">
+            <stop stop-color="#7BBEFF" offset="0%"></stop>
+            <stop stop-color="#0081FF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="开发企业" transform="translate(-5486.000000, -3441.000000)">
+            <g id="更内容备份" transform="translate(5486.000000, 3441.000000)">
+                <path d="M325.712376,155.024504 C325.379414,155.021368 325.046078,155.019796 324.712376,155.019796 C267.274762,155.019796 220.712376,201.582182 220.712376,259.019796 C220.712376,284.068007 229.567524,307.047987 244.318086,325 L0.71237571,325 L0.71237571,2.84217094e-14 L136.129042,2.84217094e-14 L190.295709,54.1666668 L325.712376,54.1666668 L325.712376,155.024504 Z" id="形状结合" fill="url(#linearGradient-1)" fill-rule="nonzero"></path>
+                <text id="内容" transform="translate(123.212376, 166.019796) rotate(8.000000) translate(-123.212376, -166.019796) " font-family="PingFangSC-Semibold, PingFang SC" font-size="90" font-weight="500" letter-spacing="3.4799999" fill="#FFFFFF">
+                    <tspan x="29.7123757" y="198.019796">内容</tspan>
+                </text>
+                <path d="M260.761424,177 C236.385084,196.033325 220.712376,225.696282 220.712376,259.019796 C220.712376,284.068007 229.567524,307.047987 244.318086,325 L0.71237571,325 L0.71237571,177 L260.761424,177 Z" id="形状结合" fill="url(#linearGradient-2)" fill-rule="nonzero" opacity="0.7"></path>
+                <path d="M309.932978,177 L331.491773,177 L331.491773,230.896988 L309.932978,230.896988 L309.932978,177 Z M342.271171,202.978348 L342.271171,180.233819 C378.174689,190.93818 400.786516,226.364966 395.377672,263.437737 C389.968828,300.510507 358.177639,328 320.712376,328 C283.247113,328 251.455924,300.510507 246.047079,263.437737 C240.638235,226.364966 263.250063,190.93818 299.15358,180.233819 L299.15358,202.978348 C275.76196,213.187288 262.737812,238.403439 267.952274,263.387428 C273.166736,288.371418 295.190026,306.272742 320.712376,306.272742 C346.234726,306.272742 368.258015,288.371418 373.472478,263.387428 C378.68694,238.403439 365.662791,213.187288 342.271171,202.978348 Z" id="形状结合" fill="url(#linearGradient-3)" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

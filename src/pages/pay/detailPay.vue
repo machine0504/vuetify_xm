@@ -25,7 +25,7 @@
 					</v-row>
 				</v-alert>
 
-				<v-alert text color="deep-orange">
+				<v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
 					<h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
 					<v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
 						<v-col cols="3" class="text-left">
@@ -37,7 +37,7 @@
 					</v-row>
 				</v-alert>
 
-				<v-alert text color="green">
+				<v-alert text color="green" v-if="allList.fei.length > 0">
 					<h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
 					<v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
 						<v-col cols="3" class="text-left">

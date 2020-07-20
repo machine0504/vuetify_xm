@@ -1,11 +1,11 @@
 <template>
-  <v-container id="wrap" fluid>
-      <v-container id="head">
-        <v-row class="applogo1" justify="center">
-          <v-img src="@/assets/applogo1.gif"></v-img>
-        </v-row>
-      </v-container>
-      <my-unit></my-unit>
+  <v-container id="wrap" fluid v-if="cordovash">
+    <v-container id="head">
+      <v-row class="applogo1" justify="center">
+        <v-img src="@/assets/applogo1.gif"></v-img>
+      </v-row>
+    </v-container>
+    <my-unit></my-unit>
   </v-container>
 </template>
 <script>
@@ -14,11 +14,34 @@ import Unit from "./components/unit";
 export default {
   data() {
     return {
-
+      cordovash: true
     };
   },
   components: {
-    "my-unit": Unit,
+    "my-unit": Unit
+  },
+  created() {
+    if (!this.$app()) {
+      this.cordovash=false
+      this.$confirm("注册需要下载app", [
+        {
+          text: "暂不需要",
+          onPress: () => {
+            this.$router.push("login");
+          }
+        },
+        {
+          text: "立即下载",
+          onPress: () => {
+            let link=document.createElement('a')
+            link.href='http://52.81.153.6:8060/download/apk/ii.apk'
+            link.download='下载内容'
+            link.click()
+            this.$router.push("login")
+          }
+        }
+      ]);
+    }
   },
   methods: {
     returnPage() {

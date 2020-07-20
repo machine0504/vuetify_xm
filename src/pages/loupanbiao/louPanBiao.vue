@@ -14,6 +14,20 @@
           <v-card style="display:inline-block;background-color: #e17f50;width:54px;height:26px;"></v-card>
       </v-row>
     </v-row>
+    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+      <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">有权利</div>
+          <v-card style="display:inline-block;background-color: #66CDAA;width:54px;height:26px;"></v-card>
+      </v-row>
+      <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;">无权利</div>
+          <v-card style="display:inline-block;border: dashed 1px #66CDAA;width:54px;height:26px;"></v-card>
+      </v-row>
+      <v-row align="center" justify="center" cols="4">
+          <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
+          <div style="display:inline-block;width:60px;height:26px;"></div>
+      </v-row>
+    </v-row>
     <v-container style="text-align: center;padding:0px;">
         <v-container>
           <v-card>
@@ -79,11 +93,11 @@
                     <div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
                       <!-- <v-card justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm)" :class="items2.hdjdydm == chooseHdjdydm?'choosedFang':''" v-ripple="{ center: true,class: `${rippleColor}--text` }">{{items2.fh}}
                       </v-card> -->
-                      <div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseWu()">
-                      </div>
-                      <div class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
-                        {{items2.fh}}
-                      </div>
+                      <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
+                      </v-card>
+                      <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
+                        <span class="spanZi">{{items2.fh}}</span>
+                      </v-card>
                       <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
@@ -410,7 +424,7 @@ export default {
     reduce2(){
         console.log("reduce2")
     },
-     async add(){
+    add(){
       if(this.listData.length < 2){//单元数量少于2时，不切换
         return;
       }
@@ -526,6 +540,10 @@ export default {
   width: 100px;
   height: 26px;
   border: dashed 1px #66CDAA;
+}
+.classCardWu2{
+  width: 100px;
+  height: 26px;
 }
 .spanZi{
   position: absolute;

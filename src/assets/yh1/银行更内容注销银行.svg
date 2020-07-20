@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="396px" height="328px" viewBox="0 0 396 328" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 55 (78076) - https://sketchapp.com -->
+    <title>注销更内容</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="98.6460093%" id="linearGradient-1">
+            <stop stop-color="#FFD156" offset="0%"></stop>
+            <stop stop-color="#D0911A" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="98.6460093%" id="linearGradient-2">
+            <stop stop-color="#FFD156" stop-opacity="0.7" offset="0%"></stop>
+            <stop stop-color="#D0911A" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="住建/房管备份" transform="translate(-4502.000000, -3466.000000)">
+            <g id="注销更内容" transform="translate(4502.555556, 3466.000000)">
+                <path d="M325,155.024504 C324.667038,155.021368 324.333703,155.019796 324,155.019796 C266.562386,155.019796 220,201.582182 220,259.019796 C220,284.068007 228.855149,307.047987 243.60571,325 L3.12638804e-13,325 L3.12638804e-13,2.84217094e-14 L135.416667,2.84217094e-14 L189.583333,54.1666668 L325,54.1666668 L325,155.024504 Z" id="形状结合" fill="url(#linearGradient-1)" fill-rule="nonzero"></path>
+                <text id="内容" transform="translate(122.500000, 166.019796) rotate(8.000000) translate(-122.500000, -166.019796) " font-family="PingFangSC-Semibold, PingFang SC" font-size="90" font-weight="500" letter-spacing="3.4799999" fill="#FFFFFF">
+                    <tspan x="29" y="198.019796">内容</tspan>
+                </text>
+                <path d="M260.049048,177 C235.672708,196.033325 220,225.696282 220,259.019796 C220,284.068007 228.855149,307.047987 243.60571,325 L1.87583282e-12,325 L1.87583282e-12,177 L260.049048,177 Z" id="形状结合" fill="url(#linearGradient-2)" fill-rule="nonzero"></path>
+                <path d="M309.220602,177 L330.779398,177 L330.779398,230.896988 L309.220602,230.896988 L309.220602,177 Z M341.558795,202.978348 L341.558795,180.233819 C377.462313,190.93818 400.074141,226.364966 394.665296,263.437737 C389.256452,300.510507 357.465263,328 320,328 C282.534737,328 250.743548,300.510507 245.334704,263.437737 C239.925859,226.364966 262.537687,190.93818 298.441205,180.233819 L298.441205,202.978348 C275.049585,213.187288 262.025436,238.403439 267.239898,263.387428 C272.45436,288.371418 294.47765,306.272742 320,306.272742 C345.52235,306.272742 367.54564,288.371418 372.760102,263.387428 C377.974564,238.403439 364.950415,213.187288 341.558795,202.978348 Z" id="形状结合" fill="#D59821" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

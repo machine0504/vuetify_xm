@@ -1,0 +1,546 @@
+<template>
+	<div>
+		<template>
+			<v-stepper :value="stepNow" vertical light style="box-shadow: none">
+				<template v-for="(item,n) in zhuangList">
+					<v-stepper-step
+							style="padding-left:5px;"
+							:key="`${n+1}-step`"
+							:step="n+1"
+							@click="stepClick(item,n+1)">
+						{{item.lh}}
+					</v-stepper-step>
+
+
+					<v-stepper-content :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:30px;">
+						<v-container style="margin-bottom:30px;text-align: center;padding:0px;max-height:400px;overflow-y: hidden;" v-if="n+1 === stepNow">
+							<v-container>
+							<v-card>
+							<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
+								<v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
+										楼层
+										<v-icon v-if="allChoose && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+										<v-icon v-if="!allChoose && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+								</v-col>
+									<v-col>
+										<v-icon v-if="listLpbData.length > 1" @click="reduce" color="#77b5e9">mdi-chevron-double-left</v-icon>
+										<v-icon @click="moveLeft" color="#77b5e9">mdi-chevron-left</v-icon>
+									</v-col>
+									<v-col @click="chooseFangBt('danyuan')" class="pa-3" cols="4">
+										{{danYuanHao}}
+										单元
+										<v-icon v-if="listLpbData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+										<v-icon v-if="!listLpbData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+									</v-col>
+									<v-col>
+										<v-icon @click="moveRight" color="#77b5e9">mdi-chevron-right</v-icon>
+										<v-icon v-if="listLpbData.length > 1" @click="add" color="#77b5e9">mdi-chevron-double-right</v-icon>
+									</v-col>
+							</v-row>
+							</v-card>
+							</v-container>
+
+							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
+								<v-container no-gutters style="max-height:400px;overflow-y: hidden;">
+						
+								<v-row id="waibu_row" cols="12" style="max-height:400px;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+									<v-col cols="3" style="border: solid 1px #d1d4d6;">
+									<v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
+									</v-col>
+									<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" cols="9" style="">
+									<v-col id="bbb" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
+										<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
+										<div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseWu()">
+										</div>
+										<div class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
+											{{items2.fh}}
+										</div>
+										<v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
+											<span class="spanZi">{{items2.fh}}</span>
+											<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+										</v-card>
+										</div>
+									</v-col>
+									</v-col>
+								</v-row>
+								</v-container>
+							</v-carousel-item>
+							</v-carousel>
+						</v-container>
+					</v-stepper-content>
+				</template>
+			</v-stepper>
+		</template>
+
+		<template v-if="this.zhuangList.length > 0">
+			<v-speed-dial
+				bottom
+				right
+				fixed
+				direction="left"
+				:open-on-hover="$vuetify.breakpoint.mdAndUp"
+				transition="slide-x-reverse-transition"
+			>
+				<template v-slot:activator>
+					<v-btn @click="submit" color="blue darken-2" dark fab>
+						<span>提交</span>
+					</v-btn>
+				</template>
+			</v-speed-dial>
+		</template>
+	</div>
+</template>
+
+<script>
+import Vue from 'vue'
+export default {
+	name: 'my-houses',
+	components: {},
+	data() {
+		return {
+			steps:[
+				{
+					title: '第一章 合同当事人',
+					name:'chapter1',
+				},
+				{
+					title: '第二章 商品房基本情况',
+					name:'chapter2',
+				},
+			],
+			stepNow: 0,
+			//楼盘表用的--
+			carouselModel: 0,
+			danyuanIndex:0,
+			danYuanHao:0,
+			listLpbData:[
+				{
+				c:[
+					{
+						"qsc": 0,
+						"h":[
+						],
+					},
+				],
+				dy: "0"
+				}
+			],
+			allChoose:false,
+			hasChoose:true, 
+			queryData:{},
+			choosedArr:[],
+			choosedArrIndex:null,
+			//楼盘表用的--
+
+			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			zhuangList:[],
+		};
+	},
+	watch: {
+	},
+	filters:{
+
+	},
+	async mounted() {
+		// let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+		// console.log("dwInfo");
+		// console.log(dwInfo);
+		if (this.$route.query.ywxh) {
+			this.ywxh = this.$route.query.ywxh;
+			this.getZhDataFn();
+		}
+	},
+	methods: {
+		stepClick(item,val) {
+			console.log("val");
+			console.log(val);
+			console.log("item");
+			console.log(item);
+			Vue.prototype.$loading.show();
+			if (val === this.stepNow) {
+				this.stepNow = 0
+				Vue.prototype.$loading.hide();
+			} else {
+
+				for(let i = 0; this.choosedArr.length > i; i++)
+				{
+					if(this.choosedArr[i].zxh == item.zxh){
+						this.choosedArrIndex = i;
+						break;
+					}
+					if(i == this.choosedArr.length -1){//循环完了还没有
+						item.hlist = [];
+						this.choosedArr.push(item);
+						this.choosedArrIndex = this.choosedArr.length;
+					}
+				}
+				if(this.choosedArr.length == 0){
+					item.hlist = [];
+					this.choosedArr.push(item);
+					this.choosedArrIndex = 0;
+				}
+				this.$http.post("/businesslpb/getlpb", {"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
+					console.log("getlpb=====");
+					console.log(res);
+					this.listLpbData = res.dy;
+					this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
+					for(let i = 0; this.listLpbData.length > i; i++){
+						for(let j = 0; this.listLpbData[i].c.length > j; j++){
+							for(let k = 0; this.listLpbData[i].c[j].h.length > k; k++){
+								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[i].c[j].h[k].hdjdydm){
+										Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",true);
+										console.log("fh=====");
+										console.log(this.listLpbData[i].c[j].h[k].fh);
+										break;
+									}
+								}
+							}
+						}
+					}
+					Vue.prototype.$loading.hide();
+					this.stepNow = val
+				});
+			}
+		},
+		chooseWu(){
+			this.$message.error("无效房或无权利房！");
+		},
+		chooseFangHao2(Hdjdydm,index1,index2){//單選
+			if(this.hasChoose){
+			this.chooseFangBt("fang",index1,index2);
+			}else{
+			this.$router.push({
+				path: "/apply",
+				query:{ hdjdydm:Hdjdydm, ...this.$route.query}
+			});
+			}
+
+		},
+		chooseFangBt(type,louCengIndex,fangIndex){
+			if(type == "all")
+			{
+				if(this.allChoose){
+					for(let i = 0; this.listLpbData.length > i; i++){
+						for(let j = 0; this.listLpbData[i].c.length > j; j++){
+							for(let k = 0; this.listLpbData[i].c[j].h.length > k; k++){
+								if(this.listLpbData[i].c[j].h[k].chooseFang){
+									for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+										if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[i].c[j].h[k].hdjdydm){
+											this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+											break;
+										}
+									}
+								}
+								Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",false);
+							}
+						Vue.set(this.listLpbData[i].c[j],"chooseLouCeng",false);
+						}
+					}
+					this.allChoose = false;
+				}else{
+					for(let i = 0; this.listLpbData.length > i; i++){
+						for(let j = 0; this.listLpbData[i].c.length > j; j++){
+							for(let k = 0; this.listLpbData[i].c[j].h.length > k; k++){
+								if(!this.listLpbData[i].c[j].h[k].chooseFang){
+									this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[i].c[j].h[k]);
+								}
+								Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",true);
+							}
+							Vue.set(this.listLpbData[i].c[j],"chooseLouCeng",true);
+						}
+					}
+					this.allChoose = true;
+				}
+			}
+			if(type == "danyuan")
+			{
+				if(this.listLpbData[this.danyuanIndex].chooseDanYuan){
+					for(let i = 0; this.listLpbData[this.danyuanIndex].c.length > i; i++){
+						for(let j = 0; this.listLpbData[this.danyuanIndex].c[i].h.length > j; j++){
+							if(this.listLpbData[this.danyuanIndex].c[i].h[j].chooseFang){
+								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[i].h[j].hdjdydm){
+										this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+										break;
+									}
+								}
+							}
+							Vue.set(this.listLpbData[this.danyuanIndex].c[i].h[j],"chooseFang",false);
+						}
+						Vue.set(this.listLpbData[this.danyuanIndex].c[i],"chooseLouCeng",false);
+					}
+					Vue.set(this.listLpbData[this.danyuanIndex],"chooseDanYuan",false);
+				}else{
+					for(let i = 0; this.listLpbData[this.danyuanIndex].c.length > i; i++){
+						for(let j = 0; this.listLpbData[this.danyuanIndex].c[i].h.length > j; j++){
+							if(!this.listLpbData[this.danyuanIndex].c[i].h[j].chooseFang){
+								this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[i].h[j]);
+							}
+							Vue.set(this.listLpbData[this.danyuanIndex].c[i].h[j],"chooseFang",true);
+						}
+						Vue.set(this.listLpbData[this.danyuanIndex].c[i],"chooseLouCeng",true);
+					}
+					Vue.set(this.listLpbData[this.danyuanIndex],"chooseDanYuan",true);
+				}
+			}
+			if(type == "ceng")
+			{
+				if(this.listLpbData[this.danyuanIndex].c[louCengIndex].chooseLouCeng){
+					for(let i = 0; this.listLpbData[this.danyuanIndex].c[louCengIndex].h.length > i; i++){
+						if(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].chooseFang){
+							for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+								if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].hdjdydm){
+									this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+									break;
+								}
+							}
+						}
+						Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",false);
+					}
+					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex],"chooseLouCeng",false);
+				}else{
+					for(let i = 0; this.listLpbData[this.danyuanIndex].c[louCengIndex].h.length > i; i++){
+						if(!this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].chooseFang){
+							this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i]);
+						}
+						Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",true);
+					}
+					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex],"chooseLouCeng",true);
+				}
+			}
+			if(type == "fang"){
+				if(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].chooseFang){
+					for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+						if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].hdjdydm){
+							this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+							break;
+						}
+					}
+					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",false);
+				}else{
+					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",true);
+					this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex]);
+				}
+			}
+		},
+		moveLeft(){
+			this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
+		},
+		moveRight(){
+			this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft + 88;
+		},
+		add(){
+			if(this.listLpbData.length < 2){//单元数量少于2时，不切换
+				return;
+			}
+			this.carouselModel++;
+
+			if( (this.danyuanIndex + 1) == this.listLpbData.length){
+				this.danyuanIndex = 0;
+			}else{
+				this.danyuanIndex++;
+			}
+			this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
+		
+		},
+		reduce(){
+			if(this.listLpbData.length < 2){//单元数量少于2时，不切换
+				return;
+			}
+			
+			if(this.carouselModel == 0){
+				this.carouselModel = this.listLpbData.length - 1;
+			}else{
+				this.carouselModel --;
+			}
+			if( this.danyuanIndex == 0){
+				this.danyuanIndex = this.listLpbData.length - 1;
+			}else{
+				this.danyuanIndex--;
+			}
+			this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
+		},
+		submit(){
+			// if(this.choosedArr[this.choosedArrIndex].hlist.length == 0){
+			// 	this.$message.error('不能提交空数据!');
+			// 	return;
+			// }
+			for(let i = 0; this.choosedArr.length > i; i++){
+				if(this.choosedArr[i].hlist.length == 0){
+					this.choosedArr.splice(i,1);
+				}
+			}
+			if(this.choosedArr.length == 0){
+				this.$message.error('不能提交空数据!');
+				return;
+			}
+			console.log("choosedArr")
+			console.log(this.choosedArr)
+			this.$store.commit("userInfo/set", this.choosedArr);
+			this.$router.push({
+				path: "/applyYuShou",
+				query:{ ywxh:this.ywxh}
+			});
+			// console.log("choosedArr[this.choosedArrIndex].hlist")
+			// console.log(this.choosedArr[this.choosedArrIndex].hlist)
+			// console.log(typeof(this.choosedArr[this.choosedArrIndex].hlist));
+			// this.$store.commit("userInfo/set", this.choosedArr[this.choosedArrIndex].hlist);
+			// this.$message.success("提交成功!");
+			// let choosedArr[this.choosedArrIndex].hlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
+			// console.log("choosedArr[this.choosedArrIndex].hlist");
+			// console.log(choosedArr[this.choosedArrIndex].hlist);
+		},
+		//楼盘表部分-------
+
+
+		//获取幢列表
+		async getZhDataFn() {
+			await this.$loading.show();
+			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
+					console.log("getZhDataFn");
+					console.log(res);
+					if (res.zh1.length > 0) {
+						this.zhuangList = res.zh1;
+						this.isLoad = false;
+						await this.$loading.hide();
+					} else {
+						if (this.listType == 'XFZ') {
+							await this.$loading.hide();
+							this.isLoad = false;
+						} else {
+							await this.$loading.hide();
+							this.isLoad = false;
+							await this.$message.error('未查询到房屋信息!');
+						}
+					}
+				})
+				.catch(err => {
+					this.isLoad = false;
+				});
+		},
+	}
+};
+</script>
+
+<style lang="scss" scoped>
+//楼盘表的-----
+
+
+.ps__rail-x {
+  display: block;
+  z-index: 99; /*大于fixed table 的z-index*/
+}
+.aaa{
+  color:#3b8347;
+  border: solid 1px #d1d4d6;
+  text-align: center;
+  background-color: #f56839;
+  overflow-x: hidden;
+}
+.chaoChu{
+  white-space: nowrap;
+  overflow-x: scroll;
+}
+.chaoChu_col{
+  display:inline-block;
+  width: 100px;
+  margin-right: 10px;
+}
+.topClass{
+  margin-top:-15px;
+}
+.choosedFang{
+  background-color: #f1f2f3;
+}
+.neibu_col{
+  position: relative;
+  top: 0;
+  height:100%;
+  overflow-x: scroll;
+  white-space: nowrap;
+  padding: 0;
+}
+.classCard{
+  /* background-color: #007ae1!important;
+  color: #000; */
+  width: 100px;
+  height: 26px;
+}
+.classCardWu{
+  width: 100px;
+  height: 26px;
+  border: dashed 1px #66CDAA;
+}
+.spanZi{
+  position: absolute;
+  top:0;
+  bottom: 0%;
+  left: 0;
+  right: 0%;
+  z-index: 4;
+  font-weight: bold;
+  color: #313131;
+}
+.spanZuoShang{
+  position: absolute;
+  top:0;
+  bottom: 50%;
+  left: 0;
+  right: 50%;
+  background-color: #66CDAA!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanZuoXia{
+  position: absolute;
+  top:50%;
+  bottom: 0;
+  left: 0;
+  right: 50%;
+  background-color: #e17f50!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanYouShang{
+  position: absolute;
+  top:0;
+  bottom: 50%;
+  left: 50%;
+  right: 0;
+  background-color: #FFD700!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanYouXia{
+  position: absolute;
+  top:50%;
+  bottom: 0%;
+  left: 50%;
+  right: 0;
+  background-color: #4169E1!important;
+  z-index: 1;
+  /* opacity:0.8; */
+}
+.spanIcon{
+  position: absolute;
+  left: 0%;
+  z-index: 5
+}
+#bbb{
+  padding: 0;
+  margin-top: 15.5px;
+  margin-left: 10px;
+}
+.v-input__control{
+  display: inline;
+}
+.v-input__slot{
+  display: inline;
+}
+.checkBox{
+  display: inline;
+}
+//楼盘表的-----
+</style>

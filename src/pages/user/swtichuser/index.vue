@@ -85,6 +85,16 @@ export default {
               password: "123456"
             });
           }
+        },
+                {
+          text: "法院",
+          icon: "mdi-home-flood",
+          fn: () => {
+            this.loginFn({
+              account: "13808205237",
+              password: "123456"
+            });
+          }
         }
       ]
     };
@@ -127,12 +137,12 @@ export default {
           //存到vuex
           await this.$store.commit("userInfo/set", res);
           await this.$loading.hide();
-          await this.$message.success("账户切换成功!");
+          await this.$message.success("账号切换成功!");
           this.$router.replace("/index");
         })
         .catch(async err => {
           await this.$loading.hide();
-          await this.$message.error("账户切换失败,请重试!");
+          await this.$message.error("账号切换失败,请重试!");
         });
     }
   }
