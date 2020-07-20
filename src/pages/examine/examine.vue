@@ -14,7 +14,7 @@
 										<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
+										<bit-select disabled label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -160,14 +160,15 @@
 			</template>
 			
 			<!-- 合同 -->
-			<template v-if="showData && htyl">
+			<template v-if="showData && (htyl||htwh)">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同预览"></bit-title>
 					</div>
 				</div>
 				<div class="modules-content">
-					<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+					<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="'index1_'+index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+					<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="'index2_'+index"  depressed text color="primary" @click="goContractFn1(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
 				</div>
 			</template>
 			
@@ -416,6 +417,7 @@ export default {
 				gyqkOpts:[],
 				zjlbData:[],
 				htyl:null,
+				htwh:null,
 				jd_ql:{
 					dyq:{
 						qlqsrq:'',
@@ -535,8 +537,15 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(){
-			await this.$api.queryhtpage({ ywbh: `${this.$route.query.ywxh}` }).then(async res=>{
-				this.htyl = res.htyl.length>0?res.htyl:null
+			let dqwqlb = '';
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				dqwqlb = '抵押权';
+			}else{
+				dqwqlb = this.ywdy.hddy.hdczqllb;
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.$route.query.ywbh}`,dqwqlb }).then(async res=>{
+				this.htyl = res.htyl.length>0?res.htyl:null;
+				this.htwh = res.htwh.length>0?res.htwh:null;
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
@@ -544,6 +553,10 @@ export default {
 		//预览合同
 		goContractFn(ht){
 			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
+		},
+		//维护合同
+		goContractFn1(ht){
+			this.$bit.router.push(`${ht.lj}`);
 		},
 		//快捷输入意见
 		setYJFn(yj,type){

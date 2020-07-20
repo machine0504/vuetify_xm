@@ -8,12 +8,12 @@
 							:key="`${n+1}-step`"
 							:step="n+1"
 							@click="stepClick(item,n+1)">
-						{{item.lh}}
+						{{item.xmmc}}({{item.lh}})
 					</v-stepper-step>
 
 
-					<v-stepper-content :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:30px;">
-						<v-container style="margin-bottom:30px;text-align: center;padding:0px;max-height:400px;overflow-y: hidden;" v-if="n+1 === stepNow">
+					<v-stepper-content  class="stepperA" :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:30px;">
+						<v-container style="margin-bottom:30px;text-align: center;padding:0px;" v-if="n+1 === stepNow">
 							<v-container>
 							<v-card>
 							<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -40,11 +40,11 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
-							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
-								<v-container no-gutters style="max-height:400px;overflow-y: hidden;">
+							<v-carousel style="height:auto!important;min-height:80px;max-height:400px" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel-item style="height:auto!important;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
+								<v-container no-gutters style="height:100%;overflow-y: hidden;">
 						
-								<v-row id="waibu_row" cols="12" style="max-height:400px;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+								<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
 									<v-col cols="3" style="border: solid 1px #d1d4d6;">
 									<v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
 									</v-col>
@@ -99,16 +99,6 @@ export default {
 	components: {},
 	data() {
 		return {
-			steps:[
-				{
-					title: '第一章 合同当事人',
-					name:'chapter1',
-				},
-				{
-					title: '第二章 商品房基本情况',
-					name:'chapter2',
-				},
-			],
 			stepNow: 0,
 			//楼盘表用的--
 			carouselModel: 0,
@@ -183,6 +173,10 @@ export default {
 				this.$http.post("/businesslpb/getlpb", {"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
 					console.log("getlpb=====");
 					console.log(res);
+					if(res.dy.length == 0){
+						this.$message.error("该楼无房间,请重新选择");
+						return;
+					}
 					this.listLpbData = res.dy;
 					this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
 					for(let i = 0; this.listLpbData.length > i; i++){
@@ -424,9 +418,16 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
 //楼盘表的-----
 
+.stepperA{
+	.v-carousel__item{
+		height: auto !important;
+		min-height:80px;
+		max-height:400px
+	}
+}
 
 .ps__rail-x {
   display: block;
@@ -448,12 +449,7 @@ export default {
   width: 100px;
   margin-right: 10px;
 }
-.topClass{
-  margin-top:-15px;
-}
-.choosedFang{
-  background-color: #f1f2f3;
-}
+
 .neibu_col{
   position: relative;
   top: 0;
@@ -483,46 +479,8 @@ export default {
   font-weight: bold;
   color: #313131;
 }
-.spanZuoShang{
-  position: absolute;
-  top:0;
-  bottom: 50%;
-  left: 0;
-  right: 50%;
-  background-color: #66CDAA!important;
-  z-index: 1;
-  /* opacity:0.8; */
-}
-.spanZuoXia{
-  position: absolute;
-  top:50%;
-  bottom: 0;
-  left: 0;
-  right: 50%;
-  background-color: #e17f50!important;
-  z-index: 1;
-  /* opacity:0.8; */
-}
-.spanYouShang{
-  position: absolute;
-  top:0;
-  bottom: 50%;
-  left: 50%;
-  right: 0;
-  background-color: #FFD700!important;
-  z-index: 1;
-  /* opacity:0.8; */
-}
-.spanYouXia{
-  position: absolute;
-  top:50%;
-  bottom: 0%;
-  left: 50%;
-  right: 0;
-  background-color: #4169E1!important;
-  z-index: 1;
-  /* opacity:0.8; */
-}
+
+
 .spanIcon{
   position: absolute;
   left: 0%;
@@ -532,12 +490,6 @@ export default {
   padding: 0;
   margin-top: 15.5px;
   margin-left: 10px;
-}
-.v-input__control{
-  display: inline;
-}
-.v-input__slot{
-  display: inline;
 }
 .checkBox{
   display: inline;

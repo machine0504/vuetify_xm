@@ -6,7 +6,7 @@
 					class="bit-input-com bit-date-com"
 					persistent-hint
 					hide-details="auto"
-					:rules="rules"
+					:rules="disabled?[]:rules"
 					:dark="dark"
 					:dense="dense"
 					readonly
