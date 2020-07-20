@@ -49,7 +49,7 @@
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<bit-input label="证件号码" :disabled="is_success" v-model="bussinfo.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
-										 :counter="50" :clearable="!is_success" outlined dense></bit-input>
+										 :counter="50" :clearable="!is_success" auto-grow outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<bit-select v-model="bussinfo.sshy" :disabled="is_success" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
@@ -61,10 +61,10 @@
 									</v-col>
 									
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-input>
+										<bit-input v-model="bussinfo.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" auto-grow outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<bit-input v-model="bussinfo.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-input>
+										<bit-input v-model="bussinfo.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" auto-grow outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<date-picker label="资质生效日期" placeholder="未获取到值" v-model="bussinfo.zzsx1rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
@@ -104,7 +104,7 @@
 											 :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="街道办" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense></bit-input>
+											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="街道办" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense auto-grow></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.lxxxdz" :disabled="is_success" maxlength="100" :counter="100" label="详细地址" :clearable="!is_success" :rules="validateRules.NOEmpty" outlined dense auto-grow></bit-input>

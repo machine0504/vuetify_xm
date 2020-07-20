@@ -13,7 +13,7 @@
 										<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
+										<bit-select label="业务细类" disabled :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -279,7 +279,7 @@
 			<!-- 将登权利（抵押权） -->
 			<template v-if="showData && showData.jd_ql.dyq.show && dyExist">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="showData.jd_ql.syq.name"></bit-title></div>
+					<div class="bit-title"><bit-title :title="showData.jd_ql.dyq.name"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
@@ -566,8 +566,9 @@ export default {
 				dqwqlb = this.ywdy.hddy.hdczqllb;
 			}
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
-				this.htwh = res.htwh.length>0?res.htwh:null
-				this.htyl = res.htyl.length>0?res.htyl:null
+				this.htwh = (res.htwh&&res.htwh.length>0)?res.htwh:[];
+				this.htyl = (res.htyl&&res.htyl.length>0)?res.htyl:[];
+				console.log(11111,this.htwh,this.htyl)
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
