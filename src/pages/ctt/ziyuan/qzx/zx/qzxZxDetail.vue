@@ -25,7 +25,7 @@
 			</div>
 		</template>
 		<!-- 现幢 -->
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12">
 					<div class="bit-title">
@@ -130,7 +130,7 @@
 			</v-row>
 		</v-container>
 		<!-- 期幢 -->
-		<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12">
 					<div class="bit-title">
@@ -257,7 +257,7 @@
 		</v-container>
 		<!-- 户列表 -->
 
-		<v-container v-show="activeBtn == 2" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-if="activeBtn == 2" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12" sm="12">
 					<div class="bit-title">
@@ -382,7 +382,7 @@
 		</v-container>
 
 		<!-- 户列表 -->
-		<v-container v-show="activeBtn == 3" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-if="activeBtn == 3" class="pa-0 mb-12 pb-4" fluid>
 			<v-row>
 				<v-col class="py-0 mt-2" cols="12" sm="12">
 					<div class="bit-title">

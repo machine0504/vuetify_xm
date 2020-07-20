@@ -32,7 +32,7 @@
             <div class="bit-title">
                 <bit-title :title="zyName + '信息'"></bit-title>
             </div>
-            <v-container v-show="activeBtn == 'b0'"
+            <v-container v-if="activeBtn == 'b0'"
                          class="pa-0 mb-12 pb-4">
                 <v-expansion-panels v-model="panel"
                                     :disabled="panelDisabled">
@@ -88,7 +88,7 @@
             <!-- 变更后 -->
             <v-form ref="form"
                     v-model="valid">
-                <v-container v-show="activeBtn == 'b1'"
+                <v-container v-if="activeBtn == 'b1'"
                              :value="false"
                              class="pa-0 mb-12 pb-4">
                     <v-expansion-panels v-model="panel"

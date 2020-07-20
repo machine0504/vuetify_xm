@@ -13,8 +13,10 @@
                 :key="n"
                 :label="items[n -1]"
                 :value="n + ''"
+                @click="click(n+ '')"
         ></v-radio>
-        <v-radio :value="(items.length + 1) + ''">
+        <v-radio :value="(items.length + 1) + ''"
+                 @click="click((items.length + 1)+ '')">
             <template v-slot:label>
                 <v-text-field
                         v-model="input"
@@ -188,7 +190,16 @@
                 return HtComponentColor.defaultColor
             },
         },
-        methods: {},
+        methods: {
+            click(item) {
+                console.log(item)
+                if (item === this.index) {
+                    this.index = ''
+                } else {
+                    this.index = item
+                }
+            },
+        },
         created() {
             let useHistory = false
             if (!this.index && this.history && !this.readOnly && !this.disabled && !this.$parent.htnr.hasSaved) {

@@ -22,7 +22,7 @@
 		<template >
 			<div class="bit-title"><bit-title title="单位信息"></bit-title></div>
 		<!-- 合并前 -->
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
+		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-expansion-panels :disabled="ifExpan" v-model="panel">
 				<v-expansion-panel v-for="(dwItem,i) in oldItems" :key="i" active-class="">
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
@@ -116,7 +116,7 @@
 		</v-container>
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 				<v-card v-if="dw" class="pa-3">
 					<v-row class="pa-0 ma-0">
 						<!-- 单位信息 -->
