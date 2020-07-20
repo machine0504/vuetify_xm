@@ -75,7 +75,7 @@
 										maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<!-- 联系信息 -->
-									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
+									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 px-2">
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" 
 											:rules="validateRules.fixedPhoneRules" :clearable="!is_success"></bit-input>
@@ -113,7 +113,7 @@
 											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="联系地址-街道办" 
+											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
 											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-input>
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
