@@ -111,22 +111,25 @@ export default {
   },
   methods: {
     async ifLogined() {
+      let Cordova = window.cordova;
       let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
-      if (grInfo) {
-        await this.$http
-          .get("/v1/user/getSession")
-          .then(res => {
-            if (res) {
-              if (baseconf.baseconf.sysid == "yth") {
-                this.$router.replace("/index");
-              } else {
-                this.$router.replace("/ctt");
+      if(Cordova){//只在自己的APP上进行记住密码
+        if (grInfo) {
+          await this.$http
+            .get("/v1/user/getSession")
+            .then(res => {
+              if (res) {
+                if (baseconf.sysid == "yth") {
+                  this.$router.replace("/index");
+                } else {
+                  this.$router.replace("/ctt");
+                }
               }
-            }
-          })
-          .catch(err => {
-            console.log(err);
-          });
+            })
+            .catch(err => {
+              console.log(err);
+            });
+        }
       }
     },
     yanzhen() {
