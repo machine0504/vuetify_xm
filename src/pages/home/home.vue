@@ -94,37 +94,6 @@ export default {
       expanArray: [],
       typeArray: [],
       newarr: [],
-      zjfg: [
-        require("../../assets/zjfg/预售许可新建.jpg"),
-        require("../../assets/zjfg/预售许可注销.jpg"),
-        require("../../assets/zjfg/买卖期房.jpg"),
-        require("../../assets/zjfg/买卖期房.jpg"),
-        require("../../assets/zjfg/更名.jpg"),
-        require("../../assets/zjfg/注销更名.jpg"),
-        require("../../assets/zjfg/更物.jpg"),
-        require("../../assets/zjfg/注销更物.jpg"),
-        require("../../assets/zjfg/更内容.jpg"),
-        require("../../assets/zjfg/注销更内容.jpg"),
-        require("../../assets/zjfg/在建工程抵押.jpg"),
-        require("../../assets/zjfg/在建工程抵押注销.jpg"),
-        require("../../assets/zjfg/在建工程抵押.jpg"),
-        require("../../assets/zjfg/在建工程抵押注销.jpg"),
-        require("../../assets/zjfg/期房按揭.jpg"),
-        require("../../assets/zjfg/期房按注销.jpg"),
-        require("../../assets/zjfg/更名.jpg"),
-        require("../../assets/zjfg/注销更名.jpg"),
-        require("../../assets/zjfg/更内容.jpg"),
-        require("../../assets/zjfg/注销更内容.jpg"),
-        require("../../assets/zjfg/期房租赁.jpg"),
-        require("../../assets/zjfg/期房租赁注销.jpg"),
-        require("../../assets/zjfg/买卖抵期房.jpg"),
-        require("../../assets/zjfg/买卖抵期房注销.jpg"),
-        require("../../assets/zjfg/买卖抵现房.jpg"),
-        require("../../assets/zjfg/转移抵现房.jpg"),
-        require("../../assets/zjfg/买卖抵期房注销.jpg"),
-        require("../../assets/zjfg/买卖抵现房.jpg"),
-        require("../../assets/zjfg/转移抵现房.jpg")
-      ],
       initeTypeArray: []
     };
   },
@@ -251,7 +220,6 @@ export default {
               console.log(res);
               res.forEach((item, i) => {
                 //住建
-                console.log(item.llywmc.replace(new RegExp(/(：)/g),"").replace('|',"").replace('+',"").replace('/',""))
                 this.typeArray.push({
                   name: item.llywmc,
                   fn: () => {
@@ -266,7 +234,7 @@ export default {
                     );
                   },
                   show: true,
-                  src: this.zjfg[i % 29]
+                  src: require(`../../assets/zjfg1/${item.llywmc.replace(new RegExp(/(：)/g),"").replace('|',"").replace('+',"").replace('/',"")}.svg`)
                 });
               });
               this.inite();
