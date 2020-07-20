@@ -28,7 +28,7 @@
 					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 					<v-expansion-panel-content>
 						<!-- <v-card class=""> -->
-							<v-row  class="pa-0 ma-0">
+							<v-row>
 								<!-- 层信息 -->
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="层序号" v-model="c1Item.zrzh"  disabled></bit-input>
