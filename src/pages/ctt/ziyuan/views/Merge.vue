@@ -33,7 +33,7 @@
                 <bit-title :title="zyName + '信息'"></bit-title>
             </div>
             <!-- 合并前 -->
-            <v-container v-show="activeBtn === 'b0'"
+            <v-container v-if="activeBtn === 'b0'"
                          class="pa-0 mb-12 pb-4">
                 <v-expansion-panels>
                     <v-expansion-panel v-for="(bussInfo,i) in oldItems"
@@ -89,7 +89,7 @@
             <!-- 合并后 -->
             <v-form ref="form"
                     v-model="valid">
-                <v-container v-show="activeBtn == 'b1'"
+                <v-container v-if="activeBtn == 'b1'"
                              class="pa-0 mb-12 pb-4">
                     <v-card v-for="(bussInfo,index) in newItems"
                             :key="index"

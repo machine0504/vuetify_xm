@@ -35,7 +35,7 @@
             <div class="seller-content">
                 <div class="seller-div mb-3">
                     <v-card class="pt-2"
-                            v-show="activeBtn === 'b0'">
+                            v-if="activeBtn === 'b0'">
                         <!-- 拆分前 -->
                         <v-container class="pa-0 mb-12 pb-4">
                             <v-row class="pa-0 ma-0"
@@ -87,7 +87,7 @@
                     <!-- 拆分后 -->
                     <v-form ref="form"
                             v-model="valid">
-                        <v-container v-show="activeBtn ==='b1' "
+                        <v-container v-if="activeBtn ==='b1' "
                                      class="pa-0 mb-12 pb-4">
                             <v-expansion-panels  v-model="panel">
                                 <v-expansion-panel v-for="(bussInfo,i) in newItems"
