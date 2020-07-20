@@ -16,10 +16,10 @@ export default {
   },
   created() {
 	if(this.$route.query.pdfUrl){
-        let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
+    let viewerUrl = window.location.href.split('#/')[0].replace('index.html','') + 'pdfjs/web/viewer.html'
 		let pdfUrl = decodeURIComponent(this.$route.query.pdfUrl) ;
-		console.log(pdfUrl)
 		this.allurl=viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
+		console.log(this.allurl)
 	}else{
 		this.$message.error('paf路径不存在');
 		let timer = setTimeout(()=>{
