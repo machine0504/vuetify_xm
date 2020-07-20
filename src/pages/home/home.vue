@@ -251,6 +251,7 @@ export default {
               console.log(res);
               res.forEach((item, i) => {
                 //住建
+                console.log(item.llywmc.replace(new RegExp(/(：)/g),"").replace('|',"").replace('+',"").replace('/',""))
                 this.typeArray.push({
                   name: item.llywmc,
                   fn: () => {
