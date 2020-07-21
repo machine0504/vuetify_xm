@@ -2,36 +2,6 @@
 	<div class="page-list pa-4" v-if="!isLoad">
 		<template>
 			<!-- 查询 -->
-			<!-- <template>
-				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
-					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
-						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
-							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" :placeholder="placeholder"></v-text-field>
-							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn" v-if="listType != 'KFQY'">
-								<v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>
-								搜索
-							</v-btn>
-						</v-col>
-					</v-row>
-				</div>
-			</template> -->
-			<!-- <template>
-				<div class="search-div">
-					<div class="l">
-						<v-text-field class="list-search search-ywbh" label="业务编号" hide-details solo clearable></v-text-field>
-						<v-text-field class="list-search search-zl" label="坐落" hide-details solo clearable></v-text-field>
-					</div>
-					<div class="r">
-						<v-btn class="ml-3 px-3" color="primary" @click="searchFn">
-							<v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>
-							搜索
-						</v-btn>
-						<v-btn class="ml-3 px-0" color="primary" text min-width=40 @click="searchFn">
-							<v-icon size="36" style="margin-top: 2px;">mdi-crop-free</v-icon>
-						</v-btn>
-					</div>
-				</div>
-			</template> -->
 			<template>
 				<div class="search-div px-4 pt-1 pb-3 mt-sm-1 mt-md-1 mt-lg-2">
 					<v-data-table
@@ -62,7 +32,9 @@
 					</v-data-table>
 				</div>
 			</template>
-			<!-- 结果 search="listType == 'KFQY' ? keyword : ''"-->
+			<template>
+				
+			</template>
 			<template>
 				<div class="result-div mt-4 mt-md-8 mt-lg-10">
 					<v-data-table
