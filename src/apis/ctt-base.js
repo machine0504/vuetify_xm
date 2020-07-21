@@ -15,7 +15,7 @@ Vue.prototype.$CT = $APPCONSTANT;
 export const getPDFSrc = (mbid, ywbh) => {
 	console.log("getPDFSrc", mbid, ywbh);
 	let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-	let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=`+mbid+`&ywbh=`+ywbh
+	let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=` + mbid + `&ywbh=` + ywbh
 	let pdfSrc = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
 	return pdfSrc;
 };
@@ -71,7 +71,7 @@ export const ctt_computed_sh = (_lx) => {
 			}
 		}
 		let old_s = (_lx.sh + "").substr(0, 2);
-		if(s != old_s){//省改变了，判断子孙是否与新省在同一个省份
+		if (s != old_s) { //省改变了，判断子孙是否与新省在同一个省份
 			_lx.sh = null;
 			_lx.qx = null;
 		}
@@ -97,7 +97,7 @@ export const ctt_computed_qx = (_lx) => {
 			}
 		}
 		let old_sh = (_lx.qx + "").substr(0, 4);
-		if(sh != old_sh){//判断子孙是否与新市在同一个市区
+		if (sh != old_sh) { //判断子孙是否与新市在同一个市区
 			_lx.qx = null;
 		}
 	} else { //市改变为null,区县变null
@@ -112,17 +112,52 @@ export const ctt_computed_dwlb = (ywxh) => {
 	let newItems = [];
 	for (let item of Vue.prototype.$selectList.dwlb) {
 		if (ywxh && ywxh == "1110") {
-			if(!(item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0)){
+			if (!(item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0)) {
 				newItems.push(item)
 			}
 		} else if (ywxh && ywxh == "1130") {
-			if(item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0){
+			if (item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0) {
 				newItems.push(item);
 			}
-		} else{
+		} else {
 			newItems = Vue.prototype.$selectList.dwlb;
 		}
 	}
 	return newItems;
 };
 Vue.prototype.$ctt_computed_dwlb = ctt_computed_dwlb;
+
+/**
+ * 底部导航栏点亮图标、状态标记位还原处理
+ * _this：当前this对象
+ * qhbtn_name：只用于标记点亮底部导航具体哪个图标的顺序值，在this对象中的属性名
+ * activeBtn_name：界面查询时，实际的状态标记位，在this对象中的属性名
+ */
+export const ctt_dbdhl_init = (_this, qhbtn_name, activeBtn_name) => { //"qhbtn","activeBtn"
+	if (Vue.prototype.bottom_navigation_light && Vue.prototype.bottom_navigation_light[_this.$route.path]) {
+		console.log("ctt_dbdhl_init",Vue.prototype.bottom_navigation_light[_this.$route.path],Vue.prototype.bottom_navigation_state[_this.$route.path]);
+		_this[qhbtn_name] = Vue.prototype.bottom_navigation_light[_this.$route.path];
+		_this[activeBtn_name] = Vue.prototype.bottom_navigation_state[_this.$route.path];
+		//还原上一次的标记状态后，删除上一次的标记，刚好抵消
+		Vue.prototype.bottom_navigation_light[_this.$route.path] = null;
+		Vue.prototype.bottom_navigation_state[_this.$route.path] = null;
+	} else {
+		console.log("没有保存过底部两个状态值")
+	}
+};
+Vue.prototype.$ctt_dbdhl_init = ctt_dbdhl_init;
+
+/**
+ * 跳转详情前，保存底部导航栏相关的两个状态值，为详情返回主界面还原点击状态做准备
+ * _this：当前this对象
+ * qhbtn_name：只用于标记点亮底部导航具体哪个图标的顺序值，在this对象中的属性名
+ * activeBtn_name：界面查询时，实际的状态标记位，在this对象中的属性名
+ */
+export const ctt_dbdhl_forBack = (_this, qhbtn_name, activeBtn_name) => {
+	console.log("ctt_dbdhl_forBack", _this[qhbtn_name],_this[activeBtn_name]);
+	Vue.prototype.bottom_navigation_light = {};
+	Vue.prototype.bottom_navigation_state = {};
+	Vue.prototype.bottom_navigation_light[_this.$route.path] = _this[qhbtn_name];
+	Vue.prototype.bottom_navigation_state[_this.$route.path] = _this[activeBtn_name];
+};
+Vue.prototype.$ctt_dbdhl_forBack = ctt_dbdhl_forBack;
