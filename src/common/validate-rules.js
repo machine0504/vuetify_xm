@@ -196,7 +196,9 @@
 		export const intRules = [
 			v => !!(v + '') || '不能为空',
 			v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
+            v => v <= 2147483647 || '必须小于 2 147 483 647'
 		]
+
 
 		//银行卡号
 		export const bankRules = [
@@ -279,7 +281,7 @@
 		]
 
 
-		export const formRules = {
+            export const formRules = {
 			NOEmpty,
 			IDRules,
 			nameRules,
@@ -321,5 +323,5 @@
 			maxLength,
 			length,
 			checkIdNumberValid,
-			qlfeRules
+			qlfeRules,
 		}

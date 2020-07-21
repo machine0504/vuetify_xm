@@ -312,6 +312,7 @@ let Feedback = {
             actions: [
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh) {
