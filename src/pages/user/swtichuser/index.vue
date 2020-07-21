@@ -112,6 +112,7 @@ export default {
     async loginFn(logData) {
       await this.$loading.show();
       let wstToken = this.$bit.storage.getItem("wstToken");
+      let tempSelectList=this.$bit.storage.getItem("tempSelectList")
       await this.$http
         .post("/sys/login/login", logData)
         .then(async res => {
@@ -121,6 +122,9 @@ export default {
           this.$bit.storage.setItem("isToken", res);
           if (wstToken) {
             this.$bit.storage.setItem("wstToken", wstToken);
+          }
+          if(tempSelectList){
+            this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
           this.$store.commit("isLogin", true);
           this.$store.commit("isToken", res);
