@@ -59,13 +59,13 @@
 										maxlength="50" :counter="50" disabled ></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="户籍-省" v-model="grItem.lxs" :items="$ctt_computed_lxs(grItem)" disabled item-text="dickey" item-value="dicvalue"
+										<bit-select label="户籍" v-model="grItem.lxs" :items="$ctt_computed_lxs(grItem)" disabled item-text="dickey" item-value="dicvalue"
 										></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-select label="户籍-市" v-model="grItem.lxshi" :items="$ctt_computed_lxshi(grItem)" disabled item-text="dickey" item-value="dicvalue"
 										></bit-select>
-									</v-col>
+									</v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-select label="民族" v-model="grItem.mz" :items="$selectList.mz" disabled item-text="dickey" item-value="dickey"
 										></bit-select>
@@ -164,13 +164,13 @@
 											maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-select label="户籍-省" v-model="bussinfo.lxs" :items="$ctt_computed_lxs(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
+											<bit-select label="户籍" v-model="bussinfo.lxs" :items="$ctt_computed_lxs(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 											:rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="户籍-市" v-model="bussinfo.lxshi" :items="$ctt_computed_lxshi(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
 											:rules="validateRules.NOEmpty"></bit-select>
-										</v-col>
+										</v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-select label="民族" v-model="bussinfo.mz" :items="$selectList.mz" :disabled="is_success" item-text="dickey" item-value="dickey"
 											:rules="validateRules.NOEmpty"></bit-select>
@@ -440,7 +440,7 @@
 					}
 					if (obj.hj) {
 						obj.lxs = obj.hj.substr(0, 2) + "0000";
-						obj.lxshi = obj.hj;
+						//obj.lxshi = obj.hj;
 					}
 					if(!obj.lx || obj.lx.length<1){
 						obj.lx=[{
@@ -488,7 +488,8 @@
 							this.$message.error("居民身份证号码不规范");
 							return false;
 						}
-						this.newItems[i].hj=this.newItems[i].lxshi
+						//this.newItems[i].hj=this.newItems[i].lxshi
+						this.newItems[i].hj=this.newItems[i].lxs
 						console.log('打印此对象',this.newItems[i])
 						this.newItems[i].zjhm = this.newItems[i].zjhm.toUpperCase()
 					}

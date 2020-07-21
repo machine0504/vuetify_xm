@@ -27,10 +27,12 @@
 				></v-text-field>
 			</template>
 			<v-date-picker
-			class="bit-date-picker"
+				class="bit-date-picker"
 				v-model="inputVal"
 				:first-day-of-week="0"
 				locale="zh-cn"
+				:min="min"
+				:max="max"
 				:day-format="val => {return val.split('-')[2]}"
 				@change="menu = false"
 			></v-date-picker>
@@ -93,6 +95,14 @@ export default {
 		today:{
 			type: Boolean,
 			default: false
+		},
+		min:{
+			type:String,
+			default:''
+		},
+		max:{
+			type:String,
+			default:''
 		}
 	},
 	data() {
@@ -109,6 +119,14 @@ export default {
 			this.inputVal = nVal;
 			this.$emit('input', this.inputVal);
 		},
+		min(nVal, oVal) {
+			this.min = nVal;
+			console.log('min:',this.min)
+		},
+		max(nVal, oVal) {
+			this.max = nVal;
+			console.log('max:',this.max)
+		}
 	},
 	async created() {
 		//默认返回今天
