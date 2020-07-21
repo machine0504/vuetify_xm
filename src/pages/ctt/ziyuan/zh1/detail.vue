@@ -131,7 +131,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="独用土地面积" v-model="bussinfo.dytdmj" :rules="validateRules.floatRules"
-										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
+										maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="幢图元序号" v-model="bussinfo.ztyxh" :rules="validateRules.intRules"
@@ -431,9 +431,9 @@ export default {
 			this.$refs.form.validate()
 			if (this.valid) {
 				for (let i=0;i<this.bussinfoItems.length;i++) {
-					let dsmj = parseFloat(this.bussinfoItems[i].dsmj)
-					let jzmj = parseFloat(this.bussinfoItems[i].jzmj)
-					let dxmj = parseFloat(this.bussinfoItems[i].dxmj)
+					let dsmj = parseInt(this.bussinfoItems[i].dsmj * 1000)
+					let jzmj = parseInt(this.bussinfoItems[i].jzmj * 1000)
+					let dxmj = parseInt(this.bussinfoItems[i].dxmj * 1000)
 					let dscs = parseInt(this.bussinfoItems[i].dscs)
 					let zcs = parseInt(this.bussinfoItems[i].zcs)
 					let dxcs = parseInt(this.bussinfoItems[i].dxcs)
