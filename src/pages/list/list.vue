@@ -321,10 +321,6 @@ export default {
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			if(this.search_zl&&this.search_zl!=''&&this.search_zl.length<2){
-				this.$message.warning('坐落长度应大于3!');
-				return false;
-			}
 			if(this.search_ywbh&&this.search_ywbh!=''&&this.search_ywbh.length<5){
 				this.$message.warning('业务编号长度应大于5!');
 				return false;
