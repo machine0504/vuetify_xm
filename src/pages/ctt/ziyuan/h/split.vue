@@ -23,7 +23,7 @@
 		<div class="bit-title"><bit-title title="户信息"></bit-title></div>
 		<div class="seller-content">
 			<div class="seller-div mb-3">
-				<v-card class="pa-3" v-show="activeBtn == 0">
+				<v-card class="pa-3" v-if="activeBtn == 0">
 		<!-- 拆分前 -->
 		<v-container class="pa-0 mb-12 pb-4">
 				<v-row class="pa-0 ma-0">
@@ -122,7 +122,7 @@
 		</v-card>
 		<!-- 拆分后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
+			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels v-model="panel">
 					<v-expansion-panel v-for="(huItem,i) in newItems" :key="i" active-class="">
 						<v-expansion-panel-header>序号{{i+1}}

@@ -1,7 +1,9 @@
 <template>
     <v-container >
         <v-row  class="ht-step">
-            <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="history" v-if="showContent"/>
+            <v-col cols="12">
+                <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="history" v-if="showContent"/>
+            </v-col>
         </v-row>
         <v-btn
                 @click="saveHt"

@@ -16,7 +16,7 @@
     </v-row>
     <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
-          <div class="pa-1" style="display:inline-block;padding:0;">有权利</div>
+          <div class="pa-1" style="display:inline-block;padding:0;">所有权</div>
           <v-card style="display:inline-block;background-color: #66CDAA;width:54px;height:26px;"></v-card>
       </v-row>
       <v-row align="center" justify="center" cols="4">

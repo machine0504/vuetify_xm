@@ -21,7 +21,7 @@
                 width="40"
                 height="40"
                 :src="imgNames[k%6]"
-                @click="()=>{$router.push(`${urinfo.dwinfo===undefined?'list?ywxh='+item.ywdyxh:urinfo.dwinfo.dwlb==='住建/房管'?item.hddyymxh:'list?ywxh='+item.ywdyxh}`)}"
+                @click="()=>{$router.push(`${urinfo.dwinfo===undefined?'list?ywxh='+item.ywdyxh:urinfo.dwinfo.dwlb==='住建/房管'?item.hddyymxh:item.hddyymxh.split('~')[0]+item.ywdyxh}`)}"
               ></v-img>
               <span class="icon-text">{{ item.hdmc }}</span>
             </v-col>

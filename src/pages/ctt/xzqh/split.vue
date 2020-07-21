@@ -1,7 +1,7 @@
 <template>
 	<v-container>
 		<!-- 拆分前 -->
-		<v-container v-show="activeBtn == 0" class="pa-0 mb-12 pb-4">
+		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4">
 			<v-card v-if="obj" class="light-blue lighten-3 pa-3">
 				<v-row>
 					<v-col class="py-0" cols="12" sm="6">
@@ -99,7 +99,7 @@
 		</v-container>
 		<!-- 拆分后 -->
 		<v-form ref="form" v-model="valid">
-			<v-container v-show="activeBtn == 1" class="pa-0 mb-12 pb-4">
+			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4">
 				<v-expansion-panels>
 					<v-expansion-panel v-for="(item,i) in newItems" :key="i" active-class="light-blue lighten-3">
 						<v-expansion-panel-header>序号{{i+1}}

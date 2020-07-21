@@ -1,39 +1,36 @@
 <template>
     <div>
-        <span v-for="(srf,index) in ywInfo.srf"
-              :key="'srf'+index">
+        <span v-for="(dwInfo,index) in ywInfo.dyqr"
+              :key="'dwInfo'+index">
             <p class="mt-10">抵押权人：
-                <ht-auto-complete v-model="srf.srfqch"
+                <ht-auto-complete v-model="dwInfo.dwqch"
                                   read-only />
             </p>
              <p>证件类别：
-                 <ht-auto-complete v-model="srf.srfzjlb"
+                 <ht-auto-complete v-model="dwInfo.zjlb"
                                    read-only />
              </p>
                 <p>证件号码：
-                 <ht-auto-complete v-model="srf.srfzjhm"
+                 <ht-auto-complete v-model="dwInfo.zjhm"
                                    read-only />
              </p>
             <p>联系地址：
-                <ht-auto-complete v-model="srf.srflxdz"
+                <ht-auto-complete v-model="dwInfo.lxdz"
                                   lg
-                                  read-only />
+                                  :history.sync="history.dyqr_lxdz"/>
             </p>
             <p>联系电话：
-                <ht-auto-complete v-model="srf.srflxdh"
-                                  read-only />
+                <ht-auto-complete v-model="dwInfo.lxdh"
+                                  :history.sync="history.dyqr_lxdh" />
             </p>
-            <span v-for="(dlr,index) in srf.srfdlr"
-                  :key="'srfdlr'+index">
                  <p>法人代表：
-                    <ht-auto-complete v-model="dlr.dlrqch"
-                                      read-only />
+                    <ht-auto-complete v-model="dwInfo.dlrqch"
+                                    :history.sync="history.dyqr_dlrqch" />
                 </p>
                  <p>联系电话：
-                     <ht-auto-complete v-model="dlr.dlrlxdh"
-                                       read-only />
+                     <ht-auto-complete v-model="dwInfo.dlrlxdh"
+                                       :history.sync="history.dyqr_dlrlxdh"/>
                  </p>
-            </span>
 
         </span>
         <span v-for="(zrf,index) in ywInfo.zrf"
@@ -116,21 +113,17 @@
 
         <h3>第一条 主合同</h3>
         <p> 借款合同号为
-            <ht-auto-complete v-model="htnr.t1d1" />
+            <ht-auto-complete v-model="ywInfo.dyhtbh" read-only />
             ，贷款金额为
-            <ht-auto-complete v-model="htnr.t1d2"
+            <ht-auto-complete v-model="ywInfo.cjjg"
                               number
-                              sm />
+                              sm read-only/>
             元（大写：
-            <ht-money-uppercase :value="htnr.t1d2" />
-            ），贷款期限为
-            <ht-auto-complete v-model="htnr.t1d3"
-                              number
-                              ssm />
-            个月，自
-            <ht-date-picker v-model="htnr.t1d4" zh/>
+            <ht-money-uppercase :value="ywInfo.cjjg" />
+            ），贷款期限由
+            <ht-date-picker v-model="ywInfo.qlqsrq" zh read-only/>
             至
-            <ht-date-picker v-model="htnr.t1d5" zh/>
+            <ht-date-picker v-model="ywInfo.qljsrq" zh read-only/>
         </p>
 
         <h3>第二条 抵押物</h3>
