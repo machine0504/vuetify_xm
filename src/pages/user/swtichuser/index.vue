@@ -67,16 +67,6 @@ export default {
           }
         },
         {
-          text: "资规局",
-          icon: "mdi-office-building",
-          fn: () => {
-            this.loginFn({
-              account: "18086822012",
-              password: "123456"
-            });
-          }
-        },
-        {
           text: "存量房主",
           icon: "mdi-garage-variant",
           fn: () => {
