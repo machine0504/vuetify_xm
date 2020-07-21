@@ -1,6 +1,5 @@
 <template>
 	<v-container fluid>
-		<SearchFilters class="mr-4 blue darken-3"></SearchFilters>
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
 				<v-text-field v-model="zxh" label="输入幢序号,精确查询" class="mx-4" clearable="" outlined dense>
@@ -81,10 +80,8 @@
 		zy_querybycjr,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
-	import SearchFilters from '@/components/SearchFilters/SearchFilters.vue'
-	
+
 	export default {
-		components: {SearchFilters},
 		data: () => ({
 			//底部导航
 			activeBtn: -1,
