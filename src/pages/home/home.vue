@@ -14,7 +14,7 @@
               md="2"
               @click="item.fn"
             >
-              <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
+              <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif" :onerror="defaultimg"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
@@ -61,7 +61,13 @@
                 :key="k"
                 md="2"
               >
-                <v-img width="40" height="40" :src="item.src" @click="item.fn"></v-img>
+                <v-img
+                  width="40"
+                  height="40"
+                  :src="item.src"
+                  @click="item.fn"
+                  lazy-src="../../assets/loading.gif"
+                ></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
             </v-row>
@@ -85,6 +91,7 @@ export default {
       height: 150,
       listshow: true,
       tooltip: false,
+      defaultimg: require('../../assets/icon.png'),
       //用户ID
       dlzh: "",
       cols: 3,
@@ -232,7 +239,7 @@ export default {
                     );
                   },
                   show: true,
-                  src: require(`../../assets/zjfg1/${item.llywmc
+                  src: item.xtmc==='公共'?require('../../assets/icon.png'):require(`../../assets/zjfg1/${item.llywmc
                     .replace(new RegExp(/(：)/g), "")
                     .replace("|", "")
                     .replace("+", "")
@@ -258,7 +265,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? item.hddyymxh.split('~')[0]+item.children[0].ywdyxh
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
@@ -312,7 +319,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? item.hddyymxh.split('~')[0]+item.children[0].ywdyxh
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
@@ -359,7 +366,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? item.hddyymxh.split('~')[0]+item.children[0].ywdyxh
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
