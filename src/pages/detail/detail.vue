@@ -83,10 +83,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.syq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.syq.qlqsrq" :max="modulesData.yd_ql.syq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.syq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.syq.qljsrq" :min="modulesData.yd_ql.syq.qlqsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -104,10 +104,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.dyq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.dyq.qlqsrq" :max="modulesData.yd_ql.dyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.dyq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.dyq.qljsrq" :min="modulesData.yd_ql.dyq.qlqsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -125,10 +125,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.xzq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.xzq.qlqsrq" :max="modulesData.yd_ql.xzq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.xzq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.xzq.qljsrq" :min="modulesData.yd_ql.xzq.qlqsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -146,10 +146,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.yyq.qlqsrq"></bit-date>
+										<bit-date disabled label="起始日期" v-model="modulesData.yd_ql.yyq.qlqsrq" :max="modulesData.yd_ql.yyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.yyq.qljsrq"></bit-date>
+										<bit-date disabled label="结束日期" v-model="modulesData.yd_ql.yyq.qljsrq" :min="modulesData.yd_ql.yyq.qlqsrq"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -267,8 +267,8 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :disabled="(isEdit=='0')|| !isJD" label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="(isEdit=='0')|| !isCjr" label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="modulesData.jd_ql.syq.qlqsrq" :max="modulesData.jd_ql.syq.qljsrq"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" v-model="modulesData.jd_ql.syq.qljsrq" :min="modulesData.jd_ql.syq.qlqsrq"></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -291,10 +291,10 @@
 										<bit-input :disabled="isEdit=='0'" label="债权数额" v-model="modulesData.jd_ql.dyq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.dyq.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.dyq.qlqsrq" :max="modulesData.jd_ql.dyq.qljsrq" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.dyq.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.dyq.qljsrq" :min="modulesData.jd_ql.dyq.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -312,10 +312,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.xzq.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.xzq.qlqsrq" :max="modulesData.jd_ql.xzq.qljsrq" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.xzq.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.xzq.qljsrq" :min="modulesData.jd_ql.xzq.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -333,10 +333,10 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date :disabled="isEdit=='0'" label="起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq" :max="modulesData.jd_ql.yyq.qljsrq" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.yyq.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+										<bit-date :disabled="isEdit=='0'" label="结束日期" v-model="modulesData.jd_ql.yyq.qljsrq" :min="modulesData.jd_ql.yyq.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
 									</v-col>
 								</v-row>
 							</v-card-text>

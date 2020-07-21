@@ -212,8 +212,8 @@ export default {
     }
   },
   async created() {
-		console.log(`当前版本：${baseconf.baseUrl}`)
-		console.log(`当前版本：${baseconf.versionUrl}`)
+		console.log(`当前版本：${baseconf.baseUrl}`);
+		console.log(`当前版本：${baseconf.versionUrl}`);
     this.cordova = window.cordova ? window.cordova : null;
     if (this.cordova) {
       this.appShow = false;
