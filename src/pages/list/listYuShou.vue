@@ -1,10 +1,12 @@
 <template>
 	<div>
 		<template>
-			<v-stepper :value="stepNow" vertical light style="box-shadow: none">
+			<v-stepper class="stepper1" :value="stepNow" vertical light style="box-shadow: none">
 				<template v-for="(item,n) in zhuangList">
 					<v-stepper-step
 							style="padding-left:5px;"
+							:rules="[() => false]"
+							error-icon="mdi-home-circle-outline"
 							:key="`${n+1}-step`"
 							:step="n+1"
 							@click="stepClick(item,n+1)">
@@ -420,7 +422,11 @@ export default {
 
 <style lang="scss">
 //楼盘表的-----
-
+.stepper1{
+	.error--text{
+		color: rgb(192, 138, 20)!important;
+	}
+}
 .stepperA{
 	.v-carousel__item{
 		height: auto !important;
