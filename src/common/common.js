@@ -664,7 +664,32 @@ const plugins = {
 				}
 			})
 		}
+	},
+	//分享
+	bitShare: async (shareObj)=>{
+		if (baseconf.baseconf.login == 'amazon') {
+			//还在测试
+		} else if (baseconf.baseconf.login == 'wanshitong') {
+			return new Promise((resolve, reject) => {
+				let Croods = window.croods;
+				if (Croods) {
+					Croods.customPlugin({
+						action: 'AppSharePlugin.singlePictureShare',
+						params: {imageUrl:shareObj.imageUrl,platformType:'1'},
+						success: function (res) {
+							resolve(res)
+						},
+						fail: function (msg) {
+							reject(msg)
+						}
+					});
+				} else {
+					reject('croods 不存在')
+				}
+			})
+		}
 	}
+	
 }
 
 

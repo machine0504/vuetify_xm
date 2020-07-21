@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
+          <v-img src="../../assets/banner.svg" width="100%" :height="height" ></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -91,7 +91,6 @@ export default {
       height: 150,
       listshow: true,
       tooltip: false,
-      defaultimg: require('../../assets/icon.png'),
       //用户ID
       dlzh: "",
       cols: 3,
