@@ -106,6 +106,7 @@
 			cantCz:false
 		}),
 		created() {
+			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.queryByPage()
@@ -244,6 +245,7 @@
 					cs = 'tx'//填写
 				}
 				if(_item){
+					this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 					if(this.ywdl == 6553){//变更
 						this.$bit.router.push('/ctt/ziyuan/gr/change',{
 							type:cs,

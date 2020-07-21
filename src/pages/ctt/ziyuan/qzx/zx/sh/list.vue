@@ -77,6 +77,7 @@
 
 		}),
 		created() {
+			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
 			this.qzx_ywxh = this.$route.query.qzx_ywxh; //期转现新建的业务序号
 			this.fywxh = this.$route.query.fywxh; //注销业务的，父级业务序号
 			this.ywxh = this.$route.query.ywxh //注销业务时，填写步骤的业务序号
@@ -232,6 +233,7 @@
 			},
 			//以业务为主，查看相关资源
 			ywDetail(ywItem) {
+				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxZxDetail', {
 					ywbh: ywItem.ywbh,
 				}, true)

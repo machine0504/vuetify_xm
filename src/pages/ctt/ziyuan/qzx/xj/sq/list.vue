@@ -95,6 +95,7 @@
 
 		}),
 		created() {
+			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
 			this.fywxh = this.$route.query.fywxh;
 			this.ywxh = this.$route.query.ywxh;
 			this.queryByPage()
@@ -320,6 +321,7 @@
 			},
 			//以业务为主，查看相关资源
 			ywDetail(ywItem) {
+				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
 					ywbh: ywItem.ywbh,
 					ifEdit: this.activeBtn == 0 ? true : false,//申请界面，填写步骤可以编辑
