@@ -11,7 +11,7 @@
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="dwxh"
-				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7673" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7673 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
@@ -111,6 +111,7 @@
 			cantCz:false
 		}),
 		created() {
+			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			if(this.ywxh == 7673){
@@ -257,6 +258,7 @@
 					cs = 'tx'//填写
 				}
 				if(_item){
+					this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 					if(this.ywdl == 6533){//单位合并
 						this.$bit.router.push('/ctt/ziyuan/dw/merge',{
 							type:cs,
