@@ -50,7 +50,7 @@ export default {
     share(){
       let cordova = window.cordova;
       if(cordova){
-        cordova.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
+        window.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
       }else{
         this.$message.error('请在app中分享')
       }
