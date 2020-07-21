@@ -1,10 +1,49 @@
 <template>
 	<v-container fluid>
+		<v-navigation-drawer v-model="drawer" absolute temporary right>
+			<template>
+				<v-form ref="form">
+					<!-- <div class="bit-title"><bit-title title="期现房"></bit-title></div> -->
+					<div class="seller-content">
+						<div class="seller-div mb-3">
+							<v-col cols="12" sm="6" class="py-2">
+								<p>期现房</p>
+							
+								<v-btn-toggle v-model="search.qxf" tile color="deep-purple accent-3" group dense>
+									<v-btn value="2" bottom color="normal">期房</v-btn>
+									<v-btn value="3" bottom color="normal">现房</v-btn>
+								</v-btn-toggle>
+							</v-col>
+							<v-col cols="12" sm="6" class="py-2">
+								<bit-input label="坐落" v-model="search.zl" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" sm="6" class="py-2">
+								<bit-input label="项目名称" v-model="search.xmmc" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" sm="6" class="py-2">
+								<bit-input label="幢序号" v-model="search.zxh" clearable></bit-input>
+							</v-col>
+						</div>
+					</div>
+					<v-col class="py-0 d-flex justify-space-around" cols="12">
+						<v-btn width="40%" color="mr-4 blue darken-3" @click="clear">重置</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" @click="submit">确定</v-btn>
+					</v-col>
+					
+				</v-form>
+			</template>
+		
+		</v-navigation-drawer>
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="zxh" label="输入幢序号,精确查询" class="mx-4" clearable="" outlined dense>
-				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
+				<v-btn
+				  color="mr-4 blue darken-3"
+				  dark
+				  @click.stop="drawer = !drawer"
+				>
+				 <span>筛选</span>
+				 <v-icon>mdi-filter-outline</v-icon>
+				</v-btn>
 				<v-btn v-if="showSelect && ywxh==7953" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
@@ -80,9 +119,18 @@
 		zy_querybycjr,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
-
+	
 	export default {
 		data: () => ({
+			search:{},
+			qxf: null,
+			zl:"",
+			xmmc:"",
+			drawer: null,
+			items:[
+				{ title: 'Home', icon: 'dashboard' },
+				{ title: 'About', icon: 'question_answer' },
+			],
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
@@ -359,7 +407,26 @@
 						ywxh:this.ywxh
 					},true)
 				 }
-			}
+			},
+			submit () {
+				let postData = {
+					qxf:this.search.qxf,
+					zl:this.search.zl,
+					xmmc:this.search.xmmc,
+					zxh:this.search.zxh
+				}
+				zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					this.tableItems = resp.rows
+					this.itemsTotal = resp.total ? resp.total : 0
+				})
+				this.drawer = ! this.drawer
+			},
+			clear () {
+				this.qxf = null;
+				this.zl = "";
+				this.xmmc = "";
+				this.zxh = null;
+			},
 		}
 	}
 </script>

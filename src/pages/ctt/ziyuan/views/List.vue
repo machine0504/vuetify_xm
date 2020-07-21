@@ -38,7 +38,7 @@
                                    :key="'abt-'+ index"
                                    v-show="getBooleanFromCfg(action.show,item)"
                                    class="ml-1"
-                                   color="blue lighten-4"
+                                   :color="action.color"
                                    small
                                    rounded
                                    @click="action.click(getVueThis(),item)">

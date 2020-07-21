@@ -1,7 +1,7 @@
 <template>
     <div class="page-detail pa-3">
         <!-- 业务基本信息 -->
-        <template v-if="params.ywbh">
+        <template v-if="params.ywbh && cfg.showYwInfo">
             <div class="bit-title">
                 <bit-title title="业务基本信息"></bit-title>
             </div>
@@ -37,7 +37,8 @@
                     <v-form v-if="params.bussInfoItems && params.bussInfoItems instanceof Array"
                             v-model="valid"
                             ref="form">
-                        <v-expansion-panels v-model="panel" :disabled="panelDisabled">
+                        <v-expansion-panels v-model="panel"
+                                            :disabled="panelDisabled">
                             <v-expansion-panel v-for="(bussInfo,index) in params.bussInfoItems"
                                                :key="'bussInfo-'+index">
                                 <v-expansion-panel-header>
@@ -45,46 +46,48 @@
                                 </v-expansion-panel-header>
                                 <v-expansion-panel-content>
                                     <v-row class="pa-0 ma-0">
-                                        <v-col v-for="(label,index) in cfg.formItems"
-                                               :key="'form-'+ index"
-                                               class="pa-0 px-2"
-                                               cols="12"
-                                               sm="6"
-                                               lg="4">
+                                        <template v-for="(label,index) in cfg.formItems">
+                                            <v-col v-if="isShow(label,cfg)"
+                                                   :key="'form-'+ index"
+                                                   class="pa-0 px-2"
+                                                   cols="12"
+                                                   sm="6"
+                                                   lg="4">
 
-                                            <bit-input
-                                                    v-if="label.type === 'input'"
-                                                    v-model="bussInfo[label.value]"
-                                                    :disabled="label.disabled || !cfg.editable"
-                                                    :hint="label.hint"
-                                                    :label="label.text"
-                                                    clearable
-                                                    :type="label.number ? 'number': 'text'"
-                                                    :counter="label.counter"
-                                                    :maxlength="label.maxlength"
-                                                    :rules="label.rules"
-                                            />
-                                            <bit-select
-                                                    v-if="label.type === 'select'"
-                                                    v-model="bussInfo[label.value]"
-                                                    :items="params[label.items] ? params[label.items] : [] "
-                                                    :disabled="label.disabled || !cfg.editable"
-                                                    :hint="label.hint"
-                                                    :label="label.text"
-                                                    clearable
-                                                    :rules="label.rules"
-                                            />
-                                            <bit-file-input
-                                                    v-if="label.type === 'file'"
-                                                    v-model="bussInfo[label.value]"
-                                                    :disabled="label.disabled || !cfg.editable"
-                                                    :hint="label.hint"
-                                                    :label="label.text"
-                                                    clearable
-                                                    show-size
-                                                    :rules="label.rules"
-                                            />
-                                        </v-col>
+                                                <bit-input
+                                                        v-if="label.type === 'input'"
+                                                        v-model="bussInfo[label.value]"
+                                                        :disabled="label.disabled || !cfg.editable"
+                                                        :hint="label.hint"
+                                                        :label="label.text"
+                                                        clearable
+                                                        :type="label.number ? 'number': 'text'"
+                                                        :counter="label.counter"
+                                                        :maxlength="label.maxlength"
+                                                        :rules="label.rules"
+                                                />
+                                                <bit-select
+                                                        v-if="label.type === 'select' "
+                                                        v-model="bussInfo[label.value]"
+                                                        :items="params[label.items] ? params[label.items] : [] "
+                                                        :disabled="label.disabled || !cfg.editable"
+                                                        :hint="label.hint"
+                                                        :label="label.text"
+                                                        clearable
+                                                        :rules="label.rules"
+                                                />
+                                                <bit-file-input
+                                                        v-if="label.type === 'file'"
+                                                        v-model="bussInfo[label.value]"
+                                                        :disabled="label.disabled || !cfg.editable"
+                                                        :hint="label.hint"
+                                                        :label="label.text"
+                                                        clearable
+                                                        show-size
+                                                        :rules="label.rules"
+                                                />
+                                            </v-col>
+                                        </template>
                                     </v-row>
                                 </v-expansion-panel-content>
                             </v-expansion-panel>
@@ -120,15 +123,15 @@
         name: 'zy-detail',
         props: {
             zyName: String,
-            zy:String,
+            zy: String,
             hddy: Object,
             cfg: Object,
             component: String,
             ywxh: String,
             ywdl: String,
-            params:{
-                type:Object,
-                default(){
+            params: {
+                type: Object,
+                default() {
                     return {}
                 }
             },
@@ -136,7 +139,7 @@
         data() {
             return {
                 valid: true,
-                panel:0,
+                panel: 0,
                 panelDisabled: true,
             }
         },
@@ -157,6 +160,12 @@
         methods: {
             getVueThis() {
                 return this
+            },
+            isShow(label, cfg) {
+                if (!label.disabled && cfg.editable && label.hideOnEdit) {
+                    return false
+                }
+                return true
             }
         },
         created() {

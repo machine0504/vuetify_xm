@@ -243,7 +243,7 @@
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 														<bit-input label="独用土地面积" v-model="zhItem.dytdmj" :rules="validateRules.floatRules"
-														maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
+														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 														<bit-input label="幢图元序号" v-model="zhItem.ztyxh" :rules="validateRules.intRules"
@@ -591,10 +591,9 @@
 							this.$message.error('拆分后序号'+(i+1)+'的楼号与拆分前的幢相同,需变更!')
 							return false
 						}
-						
-						let dsmj = parseFloat(this.newItems[i].dsmj)
-						let jzmj = parseFloat(this.newItems[i].jzmj)
-						let dxmj = parseFloat(this.newItems[i].dxmj)
+						let dsmj = parseInt(this.newItems[i].dsmj * 1000)
+						let jzmj = parseInt(this.newItems[i].jzmj * 1000)
+						let dxmj = parseInt(this.newItems[i].dxmj * 1000)
 						let dscs = parseInt(this.newItems[i].dscs)
 						let zcs = parseInt(this.newItems[i].zcs)
 						let dxcs = parseInt(this.newItems[i].dxcs)
