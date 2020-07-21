@@ -10,7 +10,7 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select v-model="selectYwxl" label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select v-model="selectYwxl" label="业务细类" disabled :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -93,9 +93,9 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="公有情况" :items="gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="jdqlData.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="jdqlData.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" disabled :items="gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" disabled :items="qlxzData" v-model="jdqlData.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" disabled :items="qllxData" v-model="jdqlData.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="jdqlData.qlqsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" :rules="formRules.NOEmpty" v-model="jdqlData.qljsrq" ></bit-date></v-col>
 								</v-row>

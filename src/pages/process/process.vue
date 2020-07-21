@@ -439,11 +439,21 @@ export default {
 						this.processData[3] = JSON.parse(JSON.stringify(res.ywlc[i]));
 					}
 				}
-				this.zongYongShi = 0;
+				this.zongYongShi = 0; 
 				for(let i = 0; this.processData.length > i; i++){
 					if(this.processData[i].wcsj){
-						this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
-
+						let dateA = this.processData[i].cjsj.slice();
+						dateA = dateA.replace(/-/g,'/');
+						let dateB = this.processData[i].wcsj.slice();
+						dateB = dateB.replace(/-/g,'/');
+						dateA = new Date(dateA);
+						dateB = new Date(dateB);
+						// this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
+						console.log("dateA");
+						console.log(dateA);
+						console.log("dateB");
+						console.log(dateB);
+						this.processData[i].yongShi = (dateB - dateA)/1000;
 						this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
 
 						this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
@@ -457,15 +467,11 @@ export default {
 					}
 				}
 				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
-				// let aaa = timeTypeChange("2020-07-10 06:27:05");
-				// console.log("aaa");
 				this.spyjData = [];
 				if(this.processData[3].zt){
 					if((this.processData[3].zt == 1) && this.processData[3].yjnr){
 						let spyjStr = this.processData[3].yjnr.slice();
 						spyjStr = spyjStr.split("/");
-						console.log("spyjStr");
-						console.log(spyjStr);
 						for(let i = 0; spyjStr.length > i; i++){
 							if(spyjStr[i]){
 								this.spyjData.push(spyjStr[i]);
