@@ -54,7 +54,7 @@
 								<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
-							<span class="ml-2" style="display: inline-block;cursor: pointer;">
+							<span v-if="ywdy&&ywdy.hddy.hdbgdnr.indexOf('注销')!=-1" class="ml-2" style="display: inline-block;cursor: pointer;">
 								<v-icon size="40" color="warning">mdi-crop-free</v-icon>
 							</span>
 							
@@ -314,23 +314,18 @@ export default {
 							await this.$message.error('未查询到房屋信息!');
 						}
 					}
-				})
-				.catch(err => {
+				}).catch(err => {
 					this.isLoad = false;
 				});
 		},
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			this.currPageNo = 1;
-			if(this.search_zl&&this.search_zl!=''&&this.search_zl.length<5){
-				this.$message.warning('坐落长度应大于5!');
-				return false;
-			}
 			if(this.search_ywbh&&this.search_ywbh!=''&&this.search_ywbh.length<5){
 				this.$message.warning('业务编号长度应大于5!');
 				return false;
 			}
+			this.currPageNo = 1;
 			this.init();
 		},
 		//楼盘表
