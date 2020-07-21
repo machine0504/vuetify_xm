@@ -61,7 +61,7 @@
             :key="i"
             @click="sureMember(i,item.grxh,item.isadmin)"
           >
-            <v-expansion-panel-header>{{item.grqch}}<span>({{item.grlb}})</span></v-expansion-panel-header>
+            <v-expansion-panel-header>{{item.grqch}}<span>({{item.isadmin===1?'单位管理员':item.grlb}})</span></v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
                 <v-col cols="12" sm="6">
@@ -91,15 +91,6 @@
                     label="联系电话"
                   ></v-text-field>
                 </v-col>
-                <!-- <v-col cols="12" sm="6">
-                  <v-text-field
-                    dense
-                    disabled
-                    v-model="item.zjhm"
-                    prepend-icon="mdi-account-outline"
-                    label="身份证"
-                  ></v-text-field>
-                </v-col> -->
               </v-row>
             </v-expansion-panel-content>
           </v-expansion-panel>
