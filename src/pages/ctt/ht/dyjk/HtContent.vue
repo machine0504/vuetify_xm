@@ -1,39 +1,36 @@
 <template>
     <div>
-        <span v-for="(srf,index) in ywInfo.srf"
-              :key="'srf'+index">
+        <span v-for="(dwInfo,index) in ywInfo.dkr"
+              :key="'dwInfo'+index">
             <p class="mt-10">贷款人：
-                <ht-auto-complete v-model="srf.srfqch"
+                <ht-auto-complete v-model="dwInfo.dwqch"
                                   read-only />
             </p>
              <p>证件类别：
-                 <ht-auto-complete v-model="srf.srfzjlb"
+                 <ht-auto-complete v-model="dwInfo.zjlb"
                                    read-only />
              </p>
                 <p>证件号码：
-                 <ht-auto-complete v-model="srf.srfzjhm"
+                 <ht-auto-complete v-model="dwInfo.zjhm"
                                    read-only />
              </p>
             <p>联系地址：
-                <ht-auto-complete v-model="srf.srflxdz"
+                <ht-auto-complete v-model="dwInfo.lxdz"
                                   lg
-                                  read-only />
+                                  :history.sync="history.dkr_lxdz" />
             </p>
             <p>联系电话：
-                <ht-auto-complete v-model="srf.srflxdh"
-                                  read-only />
+                <ht-auto-complete v-model="dwInfo.lxdh"
+                                  :history.sync="history.dkr_lxdh"/>
             </p>
-            <span v-for="(dlr,index) in srf.srfdlr"
-                  :key="'srfdlr'+index">
                  <p>法人代表：
-                    <ht-auto-complete v-model="dlr.dlrqch"
-                                      read-only />
+                    <ht-auto-complete v-model="dwInfo.dlrqch"
+                                      :history.sync="history.dkr_dlrqch" />
                 </p>
                  <p>联系电话：
-                     <ht-auto-complete v-model="dlr.dlrlxdh"
-                                       read-only />
+                     <ht-auto-complete v-model="dwInfo.dlrlxdh"
+                                       :history.sync="history.dkr_dlrlxdh"/>
                  </p>
-            </span>
 
         </span>
 
