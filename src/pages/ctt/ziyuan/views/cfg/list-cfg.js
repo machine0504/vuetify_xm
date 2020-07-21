@@ -115,6 +115,7 @@ let List = {
                 {
                     text: '详细',
                     show: true,
+                    color: 'green lighten-4',
                     click($vue, item) {
                         $vue.$parent.goTo('detail', true, {
                             bussInfoItems: [item],
@@ -125,6 +126,7 @@ let List = {
                 },
                 {
                     text: '变更',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return $vue.ywxh == $vue.hddy.bgtx
                     },
@@ -138,6 +140,7 @@ let List = {
                 },
                 {
                     text: '拆分',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return $vue.ywxh == $vue.hddy.cftx
                     },
@@ -151,6 +154,7 @@ let List = {
                 },
                 {
                     text: '注销',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return $vue.ywxh == $vue.hddy.zxtx
                     },
@@ -199,6 +203,7 @@ let Approve = {
             actions: [
                 {
                     text: '回退',
+                    color: 'red lighten-4',
                     show($vue, item) {
                         return item.zt === 0 && item.hdwzh != '首活动'
                     },
@@ -211,6 +216,7 @@ let Approve = {
                 },
                 {
                     text: '提交',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return item.zt === 0
                     },
@@ -223,6 +229,7 @@ let Approve = {
                 },
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cfsh) {
@@ -253,6 +260,7 @@ let FillIn = {
             actions: [
                 {
                     text: '提交',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return item.zt === 0
                     },
@@ -265,6 +273,7 @@ let FillIn = {
                 },
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx) {
@@ -273,8 +282,11 @@ let FillIn = {
                             $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh})
                         } else if ($vue.ywxh == $vue.hddy.bgtx) {
                             $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh})
-                        } else {
+                        } else if ($vue.ywxh == $vue.hddy.zxtx) {
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                        }else{
                             $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh})
+
                         }
                     },
                 }
@@ -300,6 +312,7 @@ let Feedback = {
             actions: [
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh) {

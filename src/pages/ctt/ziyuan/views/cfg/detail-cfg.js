@@ -12,12 +12,12 @@ let Create = {
             if ($vue.valid) {
                 //自定义校验
                 let validator = $vue.cfg.saveValidator
-                if(validator !== undefined && validator !== null){
+                if (validator !== undefined && validator !== null) {
                     let res = validator
-                    if(validator instanceof Function){
-                        res = validator($vue,$vue.params.bussInfoItems)
+                    if (validator instanceof Function) {
+                        res = validator($vue, $vue.params.bussInfoItems)
                     }
-                    if(!res){
+                    if (!res) {
                         return
                     }
                 }
@@ -61,6 +61,7 @@ let Detail = {
 
 let YwDetail = {
     ...Detail,
+    showYwInfo: true,
     pageData: {
         bussInfoItems($vue) {
             return new Promise((resolve, reject) => {
@@ -92,24 +93,19 @@ let Cancel = {
     pageBtn: [{
         text: '注销',
         click($vue) {
-            $vue.$refs.form.validate()
-            if ($vue.valid) {
-                let postData = {
-                    ywxh: $vue.hddy.zxtx,
-                    ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
-                    djq: $vue.params.bussInfoItems
-                }
-                console.log(postData)
-                zyCancel($vue.zy, postData).then(resp => {
-                    console.log('保存返回值:', resp)
-                    $vue.$router.go(-1)
-                    $vue.$message.success("操作成功")
-                }).catch((err) => {
-                    $vue.$message.error(err)
-                })
-            } else {
-                $vue.$message.error('输入校验不合格!')
+            let postData = {
+                ywxh: $vue.hddy.zxtx,
+                ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
             }
+            postData[$vue.zy] =  $vue.params.bussInfoItems
+            console.log(postData)
+            zyCancel($vue.zy, postData).then(resp => {
+                console.log('保存返回值:', resp)
+                $vue.$router.go(-1)
+                $vue.$message.success("操作成功")
+            }).catch((err) => {
+                $vue.$message.error(err)
+            })
         }
     }],
     pageData: {

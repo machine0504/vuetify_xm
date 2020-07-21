@@ -14,7 +14,7 @@ export const queryDjqItem = ($vue) => {
                         })
                     }
                 }
-                console.log('地籍区Items',result)
+                console.log('地籍区Items', result)
                 resolve(result)
             }).catch(err => {
             reject(err)
@@ -29,41 +29,30 @@ export const formItems = [
         type: 'select',
         items: 'djqItems',
         rules: validateRules.NOEmpty,
-        disabled: false,
-        hint: '必填',
     },
 
     {
         text: '名称',
         value: 'djzqmc',
         type: 'input',
-        hint: '必填',
-        rules: validateRules.NOEmpty,
+        rules: validateRules.maxLength(100),
         counter: true,
-    },
-    {
-        text: '社区（街坊）/村',
-        value: 'sq',
-        type: 'input',
-        hint: '必填',
-        rules: validateRules.NOEmpty,
-        counter: true,
+        maxlength: 100,
     },
     {
         text: '面积',
         value: 'jfcmj',
         type: 'input',
-        hint: '必填',
-        rules: validateRules.NOEmpty,
-        counter: true,
+        rules: validateRules.mjRules,
         number: true,
+        counter: true,
     },
     {
         text: '图元序号',
         value: 'jfctyxh',
         type: 'input',
-        rules: validateRules.NOEmpty,
-        hint: '必填',
+        rules: validateRules.maxLength(12),
+        maxlength: 12,
         counter: true,
         number: true,
     },
@@ -71,25 +60,27 @@ export const formItems = [
         text: '图元编码',
         value: 'jfctybm',
         type: 'input',
-        rules: validateRules.NOEmpty,
-        hint: '必填',
+        rules: validateRules.maxLength(12),
+        maxlength: 12,
         counter: true,
-        number: true,
     },
     {
         text: '登记单元代码',
         value: 'djzqdjdydm',
         type: 'input',
-        rules: validateRules.minLength(10),
         maxlength: 12,
-        counter: 12,
-        hint: '必填',
+        counter: true,
+        hideOnEdit: true,
     },
     {
         text: '代码',
         value: 'jfcdm',
         type: 'input',
         counter: true,
+        maxlength: 3,
+        rules: validateRules.maxLength(3),
+        number: true,
+        hideOnEdit: true,
     },
     // {
     //     text: '矢量图',
@@ -110,20 +101,34 @@ export const formItems = [
         text: '界限(要素)代码',
         value: 'jfcjxdm',
         type: 'input',
+        counter: true,
+        maxlength: 10,
+        rules: validateRules.maxLength(10),
     },
-    {
-        text: '界限类型',
-        value: 'jfcjxlx',
-        type: 'input'
-    },
-    {
-        text: '界限性质',
-        value: 'jfcjxxz',
-        type: 'input'
-    },
+    // {
+    //     text: '界限类型',
+    //     value: 'jfcjxlx',
+    //     type: 'input',
+    //     number: true,
+    //     counter: true,
+    //     maxlength: 1,
+    //     rules: validateRules.maxLength(1),
+    // },
+    // {
+    //     text: '界限性质',
+    //     value: 'jfcjxxz',
+    //     type: 'input',
+    //     number: true,
+    //     counter: true,
+    //     maxlength: 1,
+    //     rules: validateRules.maxLength(1),
+    // },
     {
         text: '文件名称',
         value: 'jfcwjmc',
-        type: 'input'
+        type: 'input',
+        counter: true,
+        maxlength: 100,
+        rules: validateRules.maxLength(100),
     },
 ]

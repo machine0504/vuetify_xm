@@ -37,20 +37,20 @@
 							<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 							<v-expansion-panel-content>
 									<v-row>
-										<v-col v-show="bussinfo.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="bussinfo.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户序号" v-model="bussinfo.hxh" disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-select label="幢坐落" v-model="bussinfo.zxh" :items="zh1" :disabled="is_success" item-text="zl" item-value="zxh"
+											<bit-select label="幢坐落" v-model="bussinfo.zxh" :items="zh1" :disabled="ywbh_yw!=null" item-text="zl" item-value="zxh"
 											:rules="validateRules.NOEmpty" @change="getQxf(bussinfo.zxh)"></bit-select>
 										</v-col>
-										<v-col v-show="jzhwzht" class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
+										<v-col v-if="bussinfo.qxfmc" class="pa-0 px-2" cols="12" sm="6" lg="4">
+											<bit-input label="建筑物状态" v-model="bussinfo.qxfmc" disabled></bit-input>
 										</v-col>
-										<v-col v-show="bussinfo.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="bussinfo.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户登记单元代码" v-model="bussinfo.hdjdydm" auto-grow disabled></bit-input>
 										</v-col>
-										<v-col v-show="bussinfo.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="bussinfo.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户编码" v-model="bussinfo.fbm" auto-grow disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -77,7 +77,7 @@
 											<bit-input label="室号/部位" v-model="bussinfo.fh" :rules="validateRules.NOEmpty"
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col v-show="bussinfo.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="bussinfo.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="坐落" v-model="bussinfo.zl" auto-grow disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -145,8 +145,8 @@
 											maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
 										<!-- <v-col class="py-0 d-flex justify-space-around" cols="12">
-											<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
-											<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
+											<v-btn width="40%" color="blue darken-1" v-if="is_show_btn" dark @click="save()">保存</v-btn>
+											<v-btn width="40%" color="blue darken-1" v-if="is_btn_zx" dark @click="cancel()">注销</v-btn>
 										</v-col>
 										<v-col class="py-0 d-flex justify-space-around" cols="12">
 										</v-col> -->
@@ -159,8 +159,8 @@
 								<v-container>
 								<v-row class="pa-0 ma-0">
 									<v-col class="py-0 d-flex justify-space-around" cols="12">
-										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
-										<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
+										<v-btn width="40%" color="blue darken-1" v-if="is_show_btn" dark @click="save()">保存</v-btn>
+										<v-btn width="40%" color="blue darken-1" v-if="is_btn_zx" dark @click="cancel()">注销</v-btn>
 									</v-col>
 								</v-row>
 								</v-container>
@@ -168,7 +168,7 @@
 								</v-card>
 						</v-form>
 						<template>
-						  <v-row justify="center" v-show="ywbh_yw && is_quickCreate && this.bussinfoItems.length == 1">
+						  <v-row justify="center" v-if="ywbh_yw && is_quickCreate && this.bussinfoItems.length == 1">
 						    <v-dialog v-model="dialog" max-width="600px">
 						      <template v-slot:activator="{ on, attrs }">
 						        <v-btn color="blue darken-3" dark v-bind="attrs" v-on="on" class="nav_btn_fab_b_1" fab fixed right bottom>批量</v-btn>
@@ -279,7 +279,17 @@
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//相当于原来的业务大类
 			paramObj: null,
-			yw_obj:{}
+			yw_obj:{},
+			qxfItems: [
+				{
+					dickey:'期房',
+					dicvalue:2,
+				},
+				{
+					dickey:'现房',
+					dicvalue:3,
+				}
+			],
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
@@ -312,7 +322,7 @@
 			getQxf(zxh){
 				for(let i = 0; i < this.zh1.length; i++){
 					if (zxh == this.zh1[i].zxh){
-						this.jzhwzht = this.zh1[i].qxfmc
+						this.bussinfoItems[0].qxfmc = this.zh1[i].qxfmc
 						break;
 					}
 				}
@@ -451,8 +461,8 @@
 					
 					for (let i=0;i<this.bussinfoItems.length;i++) {
 						let obj = this.bussinfoItems[i]
-						if(obj.jzmj != parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)){
-							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
+						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
+							this.$message.error('序号'+(i+1)+'的户建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)

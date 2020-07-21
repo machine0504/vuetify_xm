@@ -49,13 +49,6 @@ let List = {
             align: 'center',
             width: 150,
         },
-        {
-            text: '操作',
-            value: 'actions',
-            align: 'center',
-            sortable: false,
-            width: 280,
-        },
     ],
     pageData: {
         djqItems:queryDjqItem,

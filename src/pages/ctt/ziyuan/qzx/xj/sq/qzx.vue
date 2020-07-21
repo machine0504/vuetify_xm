@@ -28,7 +28,7 @@
 							<v-col class="py-0" cols="12" sm="6">
 								<bit-input label="开发单位" v-model="zhxx.kfdwmc" disabled auto-grow></bit-input>
 							</v-col>
-							<v-col class="pa-0" cols="12" sm="6">
+							<v-col class="py-0" cols="12" sm="6">
 								<bit-input label="测绘单位" v-model="zhxx.chdwmc" disabled auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6">
@@ -133,7 +133,7 @@
 								<v-col class="py-0" cols="12" sm="6">
 									<bit-input label="开发单位" v-model="zhxx_xf.kfdwmc" disabled auto-grow></bit-input>
 								</v-col>
-								<v-col class="pa-0" cols="12" sm="6">
+								<v-col class="py-0" cols="12" sm="6">
 									<bit-input label="测绘单位" v-model="zhxx_xf.chdwmc" disabled auto-grow></bit-input>
 								</v-col>
 								<v-col class="py-0" cols="12" sm="6">

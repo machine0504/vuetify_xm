@@ -533,9 +533,9 @@
 							return false
 						}
 					}
-					let dsmj = parseFloat(this.zhxx.dsmj)
-					let jzmj = parseFloat(this.zhxx.jzmj)
-					let dxmj = parseFloat(this.zhxx.dxmj)
+					let dsmj = parseInt(this.zhxx.dsmj * 1000)
+					let jzmj = parseInt(this.zhxx.jzmj * 1000)
+					let dxmj = parseInt(this.zhxx.dxmj * 1000)
 					let dscs = parseInt(this.zhxx.dscs)
 					let zcs = parseInt(this.zhxx.zcs)
 					let dxcs = parseInt(this.zhxx.dxcs)

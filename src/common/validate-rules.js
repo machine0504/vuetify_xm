@@ -196,7 +196,9 @@
 		export const intRules = [
 			v => !!(v + '') || '不能为空',
 			v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
+            v => v <= 2147483647 || '必须小于 2 147 483 647'
 		]
+
 
 		//银行卡号
 		export const bankRules = [
@@ -213,6 +215,7 @@
 		//最大长度
 		export const maxLength = (len) => {
 			return [
+                v => !!v || '不能为空',
 				v => {
 					v = v + ''
 					return (v && v.length && v.length <= len) || `长度最大为${len}位`
@@ -223,6 +226,7 @@
 		//最小长度
 		export const minLength = (len) => {
 			return [
+                v => !!v || '不能为空',
 				v => {
 					v = v + ''
 					return (v && v.length && v.length >= len) || `长度最小为${len}位`
@@ -255,7 +259,7 @@
 			return [
 				v => {
 					v = v + ''
-					return v === 'null' || v === 'undefined' || (v && v.length && v.length <= len) || `长度最小为${len}位`
+					return v === 'null' || v === 'undefined' || (v && v.length && v.length <= len) || `长度最大为${len}位`
 				},
 			]
 		}
@@ -277,7 +281,7 @@
 		]
 
 
-		export const formRules = {
+            export const formRules = {
 			NOEmpty,
 			IDRules,
 			nameRules,
@@ -319,5 +323,5 @@
 			maxLength,
 			length,
 			checkIdNumberValid,
-			qlfeRules
+			qlfeRules,
 		}

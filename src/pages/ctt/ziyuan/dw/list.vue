@@ -2,7 +2,7 @@
 	<v-container fluid>
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
+				<v-text-field v-model="dwqch" label="输入单位名称,模糊查询" class="mx-4" clearable="" outlined dense>
 				</v-text-field>
 				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
 				<v-btn v-if="showSelect && ywxh==7673" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>

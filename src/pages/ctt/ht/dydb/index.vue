@@ -99,14 +99,6 @@
 						console.log("未保存过当前业务的合同数据");
 						this.htnr.t2p1_1 = this.ywInfo.t6p3_4;
 					}
-					//抵押权人使用localstorage数据
-                    let userInfo = window.localStorage.getItem('_userinfo')
-                    if(userInfo ){
-                        let userInfoObj = JSON.parse(userInfo)
-                        if(userInfoObj.dwinfo){
-                            this.ywInfo.dyqr = [userInfoObj.dwinfo]
-                        }
-                    }
                 })
             }else{
                 this.$message.error('未获取到 ywbh的值')
