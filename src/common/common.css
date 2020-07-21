@@ -359,6 +359,34 @@
 	margin: 5px;
 }
 
+/*bit-list-search-table*/
+.bit-list-search-table{
+	position: relative;
+	margin-top: 10px;
+}
+.bit-list-search-table .v-data-table-header{
+	height: 1px !important;
+	overflow: hidden;
+	position: relative;
+}
+.bit-list-search-table .v-data-table-header th{
+	padding: 0;
+	margin: 0;
+	height: 0;
+	border-bottom: none !important;
+}
+.bit-list-search-table tbody>tr:hover{
+	background: transparent !important;
+}
+.bit-list-search-table tbody>tr>td{
+	padding: 0 4px;
+}
+.bit-list-search-table .v-data-table__mobile-row__header{
+	display: none !important;
+}
+.bit-list-search-table .v-data-table__mobile-row__cell{
+	width: 100%;
+}
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;
