@@ -61,6 +61,7 @@ let Detail = {
 
 let YwDetail = {
     ...Detail,
+    showYwInfo: true,
     pageData: {
         bussInfoItems($vue) {
             return new Promise((resolve, reject) => {

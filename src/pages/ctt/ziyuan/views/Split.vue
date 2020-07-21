@@ -1,5 +1,5 @@
 <template>
-    <v-container>
+    <v-container fluid>
         <!-- 业务基本信息 -->
         <template v-if="params.ywbh">
             <div class="bit-title">
@@ -88,7 +88,7 @@
                     <v-form ref="form"
                             v-model="valid">
                         <v-container v-if="activeBtn ==='b1' "
-                                     class="pa-0 mb-12 pb-4">
+                                     class="pa-0 mb-12 pb-4" fluid>
                             <v-expansion-panels  v-model="panel">
                                 <v-expansion-panel v-for="(bussInfo,i) in newItems"
                                                    :key="i">
@@ -104,7 +104,7 @@
                                         </v-btn>
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
-                                        <v-row class="pa-0 ma-0">
+                                        <v-row >
                                             <v-col v-for="(label,index) in cfg.formItems"
                                                    :key="'form-'+ index"
                                                    class="pa-0 px-2"

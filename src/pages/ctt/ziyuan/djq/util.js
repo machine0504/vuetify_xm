@@ -26,7 +26,7 @@ export const queryXZQHItem = ($vue) => {
     })
 }
 
-export const  formItems = [
+export const formItems = [
     {
         text: '行政区划',
         value: 'xzqhxh',
@@ -42,8 +42,8 @@ export const  formItems = [
         value: 'djqmc',
         type: 'input',
         hint: '必填',
-        rules: validateRules.NOEmpty,
-        counter: true,
+        rules: validateRules.maxLength(100),
+        counter: 100,
     },
     // {
     //     text: '街道办/乡镇',
@@ -58,8 +58,7 @@ export const  formItems = [
         value: 'jdxzmj',
         type: 'input',
         hint: '必填',
-        rules: validateRules.NOEmpty,
-        counter: true,
+        rules: validateRules.floatRules,
         number: true,
     },
     {
@@ -77,24 +76,15 @@ export const  formItems = [
         type: 'input',
         rules: validateRules.NOEmpty,
         hint: '必填',
-        counter: true,
-        number: true,
-    },
-    {
-        text: '登记单元代码',
-        value: 'djqdjdydm',
-        type: 'input',
-        rules: validateRules.minLength(7),
-        maxlength: 9,
-        counter: 9,
-        nullable: true,
-        hint: '必填',
+        counter: 20,
     },
     {
         text: '代码',
         value: 'jdxzdm',
         type: 'input',
-        counter: true,
+        rules: validateRules.nullableAndMaxLength(20),
+        number: true,
+        counter: 20,
     },
     // {
     //     text: '矢量图',
@@ -115,20 +105,30 @@ export const  formItems = [
         text: '界限(要素)代码',
         value: 'jdxzjxdm',
         type: 'input',
+        counter: 15,
+        rules: validateRules.nullableAndMaxLength(15),
     },
     {
         text: '界限类型',
         value: 'jdxzjxlx',
-        type: 'input'
+        type: 'input',
+        number: true,
+        counter: 15,
+        rules: validateRules.nullableAndMaxLength(15),
     },
     {
         text: '界限性质',
         value: 'jdxzjxxz',
-        type: 'input'
+        type: 'input',
+        number: true,
+        counter: 15,
+        rules: validateRules.nullableAndMaxLength(15),
     },
     {
         text: '文件名称',
         value: 'jdxzwjmc',
-        type: 'input'
+        type: 'input',
+        counter: 100,
+        rules: validateRules.nullableAndMaxLength(100),
     },
 ]

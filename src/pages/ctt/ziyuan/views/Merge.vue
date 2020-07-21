@@ -1,6 +1,6 @@
 <template>
     <!-- 业务基本信息 -->
-    <v-container>
+    <v-container fluid>
         <template v-if="params && params.ywbh">
             <div class="bit-title">
                 <bit-title title="业务基本信息"></bit-title>
@@ -34,6 +34,7 @@
             </div>
             <!-- 合并前 -->
             <v-container v-if="activeBtn === 'b0'"
+                         fluid
                          class="pa-0 mb-12 pb-4">
                 <v-expansion-panels>
                     <v-expansion-panel v-for="(bussInfo,i) in oldItems"

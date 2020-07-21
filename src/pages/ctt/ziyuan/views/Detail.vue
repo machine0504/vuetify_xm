@@ -1,7 +1,7 @@
 <template>
     <div class="page-detail pa-3">
         <!-- 业务基本信息 -->
-        <template v-if="params.ywbh">
+        <template v-if="params.ywbh && cfg.showYwInfo">
             <div class="bit-title">
                 <bit-title title="业务基本信息"></bit-title>
             </div>
@@ -61,7 +61,6 @@
                                                     clearable
                                                     :type="label.number ? 'number': 'text'"
                                                     :counter="label.counter"
-                                                    :maxlength="label.maxlength"
                                                     :rules="label.rules"
                                             />
                                             <bit-select
