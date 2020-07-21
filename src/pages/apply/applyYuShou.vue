@@ -192,14 +192,10 @@ export default {
 			jdrData:{},
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
-			isLoad: true,
-			isErr: false,
 			showData:null,
 			ywdy: null,
-			hdjdydm: '',
 			ywxh: '',
 			ywbh: '',
-			modulesData: {},
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
@@ -216,7 +212,15 @@ export default {
 			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
 			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
 			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
+
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			// console.log("qllxData");
+			// console.log(this.qlxzData);
+			// console.log("zhlist");
+			// console.log(this.zhlist);
+			// console.log("grInfo");
+			// console.log(grInfo);
+
 		await this.init();
 		//获取将登人
 		await this.$http.get("/v1/user/getSession").then(res => {
@@ -243,13 +247,9 @@ export default {
 	methods: {
 		//初始化
 		async init() {
-			this.isLoad = true;
-			this.isErr = false;
-			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
 			this.htwh = null;
 			this.ywbh = '';
-			this.modulesData = {}
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 					this.ywdy = res;
@@ -309,13 +309,6 @@ export default {
 				data.jd_f.zhlist = this.zhlist;
 				console.log("data----")
 				console.log(data)
-
-				// this.modulesData.ywxh = this.ywxh;
-				// this.modulesData.ywbh = this.ywbh;
-				// if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-				// 	this.modulesData.ldgh = this.ldgh;
-				// }
-				// console.log(999888,this.modulesData)
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						callback();
