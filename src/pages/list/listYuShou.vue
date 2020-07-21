@@ -424,7 +424,7 @@ export default {
 //楼盘表的-----
 .stepper1{
 	.error--text{
-		color: rgb(9, 97, 185)!important;
+		color: rgb(85, 85, 85)!important;
 	}
 }
 .stepperA{
