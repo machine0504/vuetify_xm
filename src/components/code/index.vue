@@ -49,9 +49,10 @@ export default {
     },
     share(){
       let cordova = window.cordova;
+      console.log(`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
       if(cordova){
-        //window.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
-         window.plugins.socialsharing.share(null, null, 'http://www.baidu.com/img/bdlogo.gif', null)
+        window.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
+        //  window.plugins.socialsharing.share(null, null, 'http://www.baidu.com/img/bdlogo.gif', null)
         // try{
         //   window.plugins.socialsharing.share('Message only')
         // }catch(e){
