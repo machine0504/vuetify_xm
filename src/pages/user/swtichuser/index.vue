@@ -67,16 +67,6 @@ export default {
           }
         },
         {
-          text: "资规局",
-          icon: "mdi-office-building",
-          fn: () => {
-            this.loginFn({
-              account: "18086822012",
-              password: "123456"
-            });
-          }
-        },
-        {
           text: "存量房主",
           icon: "mdi-garage-variant",
           fn: () => {
@@ -122,6 +112,7 @@ export default {
     async loginFn(logData) {
       await this.$loading.show();
       let wstToken = this.$bit.storage.getItem("wstToken");
+      let tempSelectList=this.$bit.storage.getItem("tempSelectList")
       await this.$http
         .post("/sys/login/login", logData)
         .then(async res => {
@@ -131,6 +122,9 @@ export default {
           this.$bit.storage.setItem("isToken", res);
           if (wstToken) {
             this.$bit.storage.setItem("wstToken", wstToken);
+          }
+          if(tempSelectList){
+            this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
           this.$store.commit("isLogin", true);
           this.$store.commit("isToken", res);

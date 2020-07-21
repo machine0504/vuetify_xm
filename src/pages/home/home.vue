@@ -3,9 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
-          <!-- <v-row cols="12" class="pa-6 headerImg">
-          </v-row>-->
+          <v-img src="../../assets/banner.svg" width="100%" :height="height" ></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -63,7 +61,13 @@
                 :key="k"
                 md="2"
               >
-                <v-img width="40" height="40" :src="item.src" @click="item.fn"></v-img>
+                <v-img
+                  width="40"
+                  height="40"
+                  :src="item.src"
+                  @click="item.fn"
+                  lazy-src="../../assets/loading.gif"
+                ></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
             </v-row>
@@ -147,7 +151,10 @@ export default {
           });
       } else {
         //本地存在wstToken时 表示已登录
-        if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
+        if (
+          this.$bit.storage.getItem("wstToken") &&
+          this.$bit.storage.getItem("isToken")
+        ) {
           this.$store.commit("isLogin", true);
           await this.useInitFn();
         } else {
@@ -231,7 +238,11 @@ export default {
                     );
                   },
                   show: true,
-                  src: require(`../../assets/zjfg1/${item.llywmc.replace(new RegExp(/(：)/g),"").replace('|',"").replace('+',"").replace('/',"")}.svg`)
+                  src: item.xtmc==='公共'?require('../../assets/icon.png'):require(`../../assets/zjfg1/${item.llywmc
+                    .replace(new RegExp(/(：)/g), "")
+                    .replace("|", "")
+                    .replace("+", "")
+                    .replace("/", "")}.svg`)
                 });
               });
               this.inite();
@@ -253,7 +264,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
@@ -307,7 +318,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
@@ -316,8 +327,12 @@ export default {
                     );
                   },
                   show: true,
-                  src:item.hdtb.indexOf("/") == -1? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
-                      : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${e.dwinfo.dwlb}.svg`)
+                  src:
+                    item.hdtb.indexOf("/") == -1
+                      ? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
+                      : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${
+                          e.dwinfo.dwlb
+                        }.svg`)
                 });
               });
               //去除重复名称
@@ -336,8 +351,7 @@ export default {
               this.typeArray = newarr;
               this.inite();
             });
-        }
-        else if (e.dwinfo.dwlb === "法院") {
+        } else if (e.dwinfo.dwlb === "法院") {
           //法院
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -351,7 +365,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
@@ -360,8 +374,12 @@ export default {
                     );
                   },
                   show: true,
-                  src:item.hdtb.indexOf("/") == -1? require(`../../assets/fy1/${item.hdtb}.svg`)
-                      : require(`../../assets/fy1/${item.hdtb.split("/")[0]}.svg`)
+                  src:
+                    item.hdtb.indexOf("/") == -1
+                      ? require(`../../assets/fy1/${item.hdtb}.svg`)
+                      : require(`../../assets/fy1/${
+                          item.hdtb.split("/")[0]
+                        }.svg`)
                 });
               });
               //去除重复名称
@@ -406,8 +424,12 @@ export default {
                       );
                     },
                     show: true,
-                    src:item.hdtb.indexOf("/") == -1? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                        : require(`../../assets/xfz1/${item.hdtb.split("/")[1]}${e.userinfo.grlb}.svg`)
+                    src:
+                      item.hdtb.indexOf("/") == -1
+                        ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                        : require(`../../assets/xfz1/${
+                            item.hdtb.split("/")[1]
+                          }${e.userinfo.grlb}.svg`)
                   },
                   {
                     name: item.hdmc.split("/")[0],
@@ -424,8 +446,11 @@ export default {
                     },
                     show: true,
                     src:
-                      item.hdtb.indexOf("/") == -1? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                        : require(`../../assets/xfz1/${item.hdtb.split("/")[0]}${e.userinfo.grlb}.svg`)
+                      item.hdtb.indexOf("/") == -1
+                        ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
+                        : require(`../../assets/xfz1/${
+                            item.hdtb.split("/")[0]
+                          }${e.userinfo.grlb}.svg`)
                   }
                 );
                 this.typeArray.forEach((item, i) => {
@@ -454,7 +479,9 @@ export default {
                       src:
                         item.hdtb.indexOf("/") == -1
                           ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                          : require(`../../assets/xfz1/${item.hdtb.split("/")[1]}${e.userinfo.grlb}.svg`)
+                          : require(`../../assets/xfz1/${
+                              item.hdtb.split("/")[1]
+                            }${e.userinfo.grlb}.svg`)
                     },
                     {
                       name: item.hdmc.split("/")[0],
@@ -473,7 +500,9 @@ export default {
                       src:
                         item.hdtb.indexOf("/") == -1
                           ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                          : require(`../../assets/xfz1/${item.hdtb.split("/")[0]}${e.userinfo.grlb}.svg`)
+                          : require(`../../assets/xfz1/${
+                              item.hdtb.split("/")[0]
+                            }${e.userinfo.grlb}.svg`)
                     }
                   );
                 } else {

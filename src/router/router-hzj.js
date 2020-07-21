@@ -48,5 +48,14 @@ export default [
 			keepAlive: true,
 			auth:true
 		}
-	}
+	},
+	{
+		path: '/detailYuShou',
+		name: 'detailYuShou',
+		component: () => import('@/pages/detail/detailYuShou'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	},
 ] 

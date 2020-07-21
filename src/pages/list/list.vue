@@ -3,19 +3,38 @@
 		<template>
 			<!-- 查询 -->
 			<template>
-				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
-					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
-						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
-							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" :placeholder="placeholder"></v-text-field>
-							<v-btn class="ml-3 px-3" large color="primary" @click="searchFn" v-if="listType != 'KFQY'">
-								<v-icon size="18" style="width: 10px;margin-top: 2px;">mdi-magnify</v-icon>
+				<div class="search-div px-4 pt-1 pb-3 mt-sm-1 mt-md-1 mt-lg-2">
+					<v-data-table
+						class="bit-list-search-table"
+						:headers="searchHeaders"
+						:items="searchItems"
+						hide-default-footer
+						disable-pagination
+						disable-sort
+						mobile-breakpoint="900"
+					>
+						<template v-slot:item.btn3>
+							<v-text-field class="pt-2 pb-2" label="搜索业务编号..." v-model="search_ywbh" hide-details clearable></v-text-field>
+						</template>
+						<template v-slot:item.btn2>
+							<v-text-field class="pt-2 pb-2" label="搜索坐落..." v-model="search_zl" hide-details clearable></v-text-field>
+						</template>
+						<template v-slot:item.btn1>
+							<v-btn class="mt-2 px-4 mb-2" large color="primary" @click="searchFn">
+								<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
-						</v-col>
-					</v-row>
+							<span v-if="ywdy&&ywdy.hddy.hdbgdnr.indexOf('注销')!=-1" class="ml-2" style="display: inline-block;cursor: pointer;">
+								<v-icon size="40" color="warning">mdi-crop-free</v-icon>
+							</span>
+							
+						</template>
+					</v-data-table>
 				</div>
 			</template>
-			<!-- 结果 search="listType == 'KFQY' ? keyword : ''"-->
+			<template>
+				
+			</template>
 			<template>
 				<div class="result-div mt-4 mt-md-8 mt-lg-10">
 					<v-data-table
@@ -26,7 +45,7 @@
 						:page="+currPageNo"
 						:search="keyword"
 						:items-per-page="+pageSize"
-						mobile-breakpoint="960"
+						mobile-breakpoint="900"
 						hide-default-footer
 						fixed-header
 					>
@@ -106,7 +125,11 @@ export default {
 			pageTotal: 0, //总页数
 			total: 0, //总数
 			headers: [],
-			listData: []
+			listData: [],
+			searchHeaders:[],
+			searchItems:[{}],
+			search_ywbh:'',
+			search_zl:''
 		};
 	},
 	watch: {
@@ -156,12 +179,25 @@ export default {
 			console.log('列表类型:', this.listType);
 			//根据类别配置headers
 			if (this.listType == 'DW' || this.listType == 'GR') {
+				this.searchHeaders = [
+					{ text: '', align: 'center', sortable: false, width: '320px', value: 'btn3' },
+					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
+					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
+				]
 				await this.getGridData();
 			} else if (this.listType == 'KFQY') {
+				this.searchHeaders = [
+					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
+					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
+				]
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
 				});
 			} else if (this.listType == 'XFZ') {
+				this.searchHeaders = [
+					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
+					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
+				]
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
 				});
@@ -187,22 +223,22 @@ export default {
 			let gridData = {};
 			if (this.listType == 'DW') {
 				gridData = {
-					zjhm: this.grInfo.dwinfo.zjhm,
-					qc: this.grInfo.dwinfo.dwqch,
-					_code: 202006230001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					ywbh: this.keyword,
-					type:'company'
+					type:'company',
+					query:{
+						zl:this.search_zl,
+						ywbh:this.search_ywbh
+					}
 				};
 			} else if (this.listType == 'GR') {
 				gridData = {
-					zjhm: this.grInfo.zjhm,
-					qc: this.grInfo.grqch,
-					_code: 202006230001,
 					rows: this.pageSize,
 					page: this.currPageNo,
-					ywbh: this.keyword
+					query:{
+						zl:this.search_zl,
+						ywbh:this.search_ywbh
+					}
 				};
 			}
 			await this.$api.getHandleBussDataList(gridData).then(async res => {
@@ -229,7 +265,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000'}).then(async res => {
+			await this.$api.getLpbZh1({ zl:this.search_zl,ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000'}).then(async res => {
 					if (res.zh1.length > 0) {
 						this.headers = [
 							{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
@@ -250,18 +286,19 @@ export default {
 							await this.$message.error('未查询到房屋信息!');
 						}
 					}
-				})
-				.catch(err => {
+				}).catch(err => {
 					this.isLoad = false;
 				});
 		},
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			// if (this.keyword != '') {
-			// 	await this.$loading.show();
-			// 	await this.init();
-			// }
+			if(this.search_ywbh&&this.search_ywbh!=''&&this.search_ywbh.length<5){
+				this.$message.warning('业务编号长度应大于5!');
+				return false;
+			}
+			this.currPageNo = 1;
+			this.init();
 		},
 		//楼盘表
 		goLPBFn(item) {
@@ -295,7 +332,11 @@ export default {
 		},
 		//详情
 		async goDetailFn(item) {
-			this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			if(item.llywmc.indexOf('许可')!=-1){
+				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}else{
+				this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}
 		}
 	}
 };
@@ -312,4 +353,9 @@ export default {
 .l0 {
 	letter-spacing: 0 !important;
 }
+
+// .search-div{
+// 	box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+// }
+
 </style>

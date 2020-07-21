@@ -119,13 +119,7 @@ export default {
           await this.$http
             .get("/v1/user/getSession")
             .then(res => {
-              if (res) {
-                if (baseconf.sysid == "yth") {
-                  this.$router.replace("/index");
-                } else {
-                  this.$router.replace("/ctt");
-                }
-              }
+                this.$router.replace("/index");
             })
             .catch(err => {
               console.log(err);
@@ -149,7 +143,6 @@ export default {
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
             //依据本地配置参数，跳转不同首页
-            if (baseconf.baseconf.sysid == "yth") {
               //登陆之后 有目标路由就跳往目标路由
               //获取用户信息
               await this.$api.getGrInfo().then(async res => {
@@ -167,11 +160,6 @@ export default {
                   this.$router.replace("/index");
                 }
               });
-            } else if (baseconf.baseconf.sysid == "ctt") {
-              this.$router.replace("/ctt");
-            } else {
-              this.$router.replace("/index");
-            }
           })
           .catch(err => {
             this.$message.error(err);

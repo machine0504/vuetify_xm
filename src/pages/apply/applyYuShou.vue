@@ -93,11 +93,11 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="公有情况" :items="jdqlData.gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :items="jdqlData.gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="qlxzValue" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="qllxValue" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="jdqlData.qlqsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" :rules="formRules.NOEmpty" v-model="jdqlData.qljsrq" ></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="jdqlData.qlqsrq" :max="jdqlData.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" :min="jdqlData.qlqsrq" :rules="formRules.NOEmpty" v-model="jdqlData.qljsrq" ></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -192,14 +192,10 @@ export default {
 			jdrData:{},
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
-			isLoad: true,
-			isErr: false,
 			showData:null,
 			ywdy: null,
-			hdjdydm: '',
 			ywxh: '',
 			ywbh: '',
-			modulesData: {},
 			zjlbLoadSt: '',
 			zjlbData: [],
 			gyqkOpts:[{text:'单独所有',value:'单独所有'}],
@@ -216,7 +212,15 @@ export default {
 			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
 			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
 			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
+
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			// console.log("qllxData");
+			// console.log(this.qlxzData);
+			// console.log("zhlist");
+			// console.log(this.zhlist);
+			// console.log("grInfo");
+			// console.log(grInfo);
+
 		await this.init();
 		//获取将登人
 		await this.$http.get("/v1/user/getSession").then(res => {
@@ -243,13 +247,9 @@ export default {
 	methods: {
 		//初始化
 		async init() {
-			this.isLoad = true;
-			this.isErr = false;
-			this.hdjdydm = this.$route.query.hdjdydm;
 			this.ywxh = this.$route.query.ywxh;
 			this.htwh = null;
 			this.ywbh = '';
-			this.modulesData = {}
 			await this.$loading.show();
 			await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async res => {
 					this.ywdy = res;
@@ -309,13 +309,6 @@ export default {
 				data.jd_f.zhlist = this.zhlist;
 				console.log("data----")
 				console.log(data)
-
-				// this.modulesData.ywxh = this.ywxh;
-				// this.modulesData.ywbh = this.ywbh;
-				// if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-				// 	this.modulesData.ldgh = this.ldgh;
-				// }
-				// console.log(999888,this.modulesData)
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						callback();
