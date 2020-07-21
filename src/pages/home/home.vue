@@ -14,7 +14,7 @@
               md="2"
               @click="item.fn"
             >
-              <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif" :onerror="defaultimg"></v-img>
+              <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">

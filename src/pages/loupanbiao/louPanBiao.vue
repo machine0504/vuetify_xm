@@ -1,6 +1,6 @@
 <template style="">
   <v-container style="padding:0px;">
-    <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
+    <!-- <v-row style="white-space: nowrap;color:#313131;margin-left:3px;margin-right:3px;margin-top:10px;" cols="12" align="center" justify="center">
       <v-row align="center" justify="center" cols="4">
           <div class="pa-1" style="display:inline-block;padding:0;">有租赁</div>
           <v-card style="display:inline-block;background-color: #4169E1;width:54px;height:26px;"></v-card>
@@ -27,7 +27,7 @@
           <div class="pa-1" style="display:inline-block;padding:0;width:50px;"></div>
           <div style="display:inline-block;width:60px;height:26px;"></div>
       </v-row>
-    </v-row>
+    </v-row> -->
     <v-container style="text-align: center;padding:0px;">
         <v-container>
           <v-card>
