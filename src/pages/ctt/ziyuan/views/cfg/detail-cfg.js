@@ -96,8 +96,8 @@ let Cancel = {
             let postData = {
                 ywxh: $vue.hddy.zxtx,
                 ywbh: $vue.params.ywbh === undefined ? null : $vue.params.ywbh,
-                djq: $vue.params.bussInfoItems
             }
+            postData[$vue.zy] =  $vue.params.bussInfoItems
             console.log(postData)
             zyCancel($vue.zy, postData).then(resp => {
                 console.log('保存返回值:', resp)
