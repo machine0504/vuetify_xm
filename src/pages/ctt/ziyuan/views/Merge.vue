@@ -91,6 +91,7 @@
             <v-form ref="form"
                     v-model="valid">
                 <v-container v-if="activeBtn == 'b1'"
+                             fluid
                              class="pa-0 mb-12 pb-4">
                     <v-card v-for="(bussInfo,index) in newItems"
                             :key="index"

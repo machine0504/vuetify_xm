@@ -213,6 +213,7 @@
 		//最大长度
 		export const maxLength = (len) => {
 			return [
+                v => !!v || '不能为空',
 				v => {
 					v = v + ''
 					return (v && v.length && v.length <= len) || `长度最大为${len}位`
@@ -223,6 +224,7 @@
 		//最小长度
 		export const minLength = (len) => {
 			return [
+                v => !!v || '不能为空',
 				v => {
 					v = v + ''
 					return (v && v.length && v.length >= len) || `长度最小为${len}位`

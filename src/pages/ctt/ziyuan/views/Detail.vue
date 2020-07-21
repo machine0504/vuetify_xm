@@ -47,6 +47,7 @@
                                     <v-row class="pa-0 ma-0">
                                         <v-col v-for="(label,index) in cfg.formItems"
                                                :key="'form-'+ index"
+                                               v-show="isShow(label,cfg)"
                                                class="pa-0 px-2"
                                                cols="12"
                                                sm="6"
@@ -61,10 +62,11 @@
                                                     clearable
                                                     :type="label.number ? 'number': 'text'"
                                                     :counter="label.counter"
+                                                    :maxlength="label.maxlength"
                                                     :rules="label.rules"
                                             />
                                             <bit-select
-                                                    v-if="label.type === 'select'"
+                                                    v-if="label.type === 'select' "
                                                     v-model="bussInfo[label.value]"
                                                     :items="params[label.items] ? params[label.items] : [] "
                                                     :disabled="label.disabled || !cfg.editable"
@@ -156,6 +158,12 @@
         methods: {
             getVueThis() {
                 return this
+            },
+            isShow(label,cfg){
+                if(!label.disabled && cfg.editable && label.hideOnEdit){
+                    return false
+                }
+                return true
             }
         },
         created() {
