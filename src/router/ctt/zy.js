@@ -399,6 +399,12 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/h/merge'),
 		meta:{ title: '户合并详情',cttBar: true}
 	},
+	{
+		path: 'ziyuan/h/detail',
+		name: 'ctt-ziyuan-h-detail',
+		component: () => import('@/pages/ctt/ziyuan/h/detail'),
+		meta:{ title: '户详情',cttBar: true}
+	},
 	//单位
 	{
 		path: 'ziyuan/dw/xjsq',
