@@ -4,8 +4,6 @@
       <v-col cols="12">
         <v-form>
           <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
-          <!-- <v-row cols="12" class="pa-6 headerImg">
-          </v-row>-->
           <v-row>
             <v-col
               :cols="cols"
@@ -258,15 +256,6 @@ export default {
                       ? item.hdmc
                       : item.hdmc.split("/")[0],
                   fn: () => {
-                    // this.$bit.router.push(
-                    //   item.children.length <= 1
-                    //     ? "list?ywxh=" + item.children[0].ywdyxh
-                    //     : "filecard",
-                    //   {
-                    //     data: item.children.length <= 1 ? "" : item.children
-                    //   },
-                    //   true
-                    // );
                     this.$bit.router.push(
                       item.children.length <= 1
                         ? item.hddyymxh.split('~')[0]+item.children[0].ywdyxh
@@ -323,7 +312,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        ? item.hddyymxh.split('~')[0]+item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
@@ -370,7 +359,7 @@ export default {
                   fn: () => {
                     this.$bit.router.push(
                       item.children.length <= 1
-                        ? "list?ywxh=" + item.children[0].ywdyxh
+                        ? item.hddyymxh.split('~')[0]+item.children[0].ywdyxh
                         : "filecard",
                       {
                         data: item.children.length <= 1 ? "" : item.children
