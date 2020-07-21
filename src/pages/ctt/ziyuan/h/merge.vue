@@ -33,10 +33,10 @@
 									<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-select label="幢坐落" v-model="huItem.zxh" :items="zh1" disabled item-text="zl" item-value="zxh"></bit-select>
+									<bit-input label="幢坐落" v-model="huItem.zhzl" disabled></bit-input>
 								</v-col>
-								<v-col v-show="jzhwzht" class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
+								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<bit-input label="建筑物状态" v-model="huItem.qxfmc" disabled></bit-input>
 								</v-col>
 								<v-col v-show="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
@@ -134,10 +134,10 @@
 							<bit-input label="户序号" v-model="obj.hxh" disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<bit-select label="幢坐落" v-model="obj.zxh" :items="zh1" disabled item-text="zl" item-value="zxh"></bit-select>
+							<bit-input label="幢坐落" v-model="obj.zhzl" disabled></bit-input>
 						</v-col>
-						<v-col v-show="jzhwzht" class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
+						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+							<bit-input label="建筑物状态" v-model="obj.qxfmc" disabled></bit-input>
 						</v-col>
 						<v-col v-show="obj.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="户登记单元代码" v-model="obj.hdjdydm" auto-grow disabled></bit-input>
@@ -340,13 +340,6 @@
 			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
 			.then(resp => {
 				this.zh1 = resp.rows;
-				
-				for(let i in this.zh1){
-					if (this.oldItems[0].zxh == this.zh1[i].zxh){
-						this.jzhwzht = this.zh1[i].qxfmc
-						return null;
-					}
-				}
 			}).catch((err) => {
 				this.$message.error(err);
 			});
@@ -399,14 +392,6 @@
 				}
 				if(this.oldItems.length>1){
 					this.ifExpan = false
-				}
-			},
-			getQxf(zxh){
-				for(let i in this.zh1){
-					if (zxh == this.zh1[i].zxh){
-						this.jzhwzht = this.zh1[i].qxfmc
-						break;
-					}
 				}
 			},
 			/**
