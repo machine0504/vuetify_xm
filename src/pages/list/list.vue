@@ -5,7 +5,7 @@
 			<template>
 				<div class="search-div">
 					<div class="l">
-						<v-text-field class="input-no-border" :placeholder="placeholder" v-model="keyword" solo single-line hide-details clearable></v-text-field>
+						<v-text-field type="search" class="input-no-border" :placeholder="placeholder" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
 					</div>
 					<div class="r">
 						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
@@ -83,13 +83,14 @@
 				</div>
 			</template>
 		</template>
+		<back-Top></back-Top>
 	</div>
 </template>
 
 <script>
 export default {
 	name: 'my-houses',
-	components: {},
+	components: {backTop: () => import("@/components/backtop/index")},
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -272,6 +273,12 @@ export default {
 				}).catch(err => {
 					this.isLoad = false;
 				});
+		},
+		//键盘
+		keydownFn(e){
+			if(e.keyCode==13){
+				this.searchFn();
+			}
 		},
 		//搜索
 		async searchFn() {
