@@ -120,11 +120,7 @@ export default {
             .get("/v1/user/getSession")
             .then(res => {
               if (res) {
-                if (baseconf.sysid == "yth") {
-                  this.$router.replace("/index");
-                } else {
-                  this.$router.replace("/ctt");
-                }
+                this.$router.replace("/index");
               }
             })
             .catch(err => {

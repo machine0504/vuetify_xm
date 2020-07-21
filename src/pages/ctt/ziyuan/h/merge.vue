@@ -316,21 +316,6 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			
-			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(resp => {
-				this.zh1 = resp.rows;
-				
-				for(let i in this.zh1){
-					if (this.oldItems[0].zxh == this.zh1[i].zxh){
-						this.jzhwzht = this.zh1[i].qxfmc
-						return null;
-					}
-				}
-			}).catch((err) => {
-				this.$message.error(err);
-			});
-			
 			
 			if(this.paramObj.type){
 				if("zyhb" == this.paramObj.type){
@@ -351,6 +336,20 @@
 				this.$message.error("列表界面至合并详情界面type参数为空,请核实")
 			}
 			
+			//初始化幢数据
+			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
+			.then(resp => {
+				this.zh1 = resp.rows;
+				
+				for(let i in this.zh1){
+					if (this.oldItems[0].zxh == this.zh1[i].zxh){
+						this.jzhwzht = this.zh1[i].qxfmc
+						return null;
+					}
+				}
+			}).catch((err) => {
+				this.$message.error(err);
+			});
 			
 		},
 		watch: {
