@@ -9,25 +9,25 @@
 							<v-col cols="12" class="py-2">
 								<p>期现房</p>
 							
-								<v-btn-toggle v-model="search.qxf" rounded group dense>
-									<v-btn value="2" color="blue">期房</v-btn>
-									<v-btn value="3" color="blue">现房</v-btn>
+								<v-btn-toggle v-model="jzhwzht" rounded group dense>
+									<v-btn value="2" outlined color="blue">期房</v-btn>
+									<v-btn value="3" outlined color="blue">现房</v-btn>
 								</v-btn-toggle>
 							</v-col>
-							<v-col cols="12" class="py-2">
-								<bit-input label="坐落" v-model="search.zl" clearable></bit-input>
+							<v-col cols="12" class="py-2" dense>
+								<bit-input label="坐落" v-model="zl" placeholder="支持模糊查找" clearable></bit-input>
 							</v-col>
 							<v-col cols="12" class="py-2">
-								<bit-input label="项目名称" v-model="search.xmmc" clearable></bit-input>
+								<bit-input label="项目名称" v-model="xmmc" placeholder="请输入项目全称" clearable></bit-input>
 							</v-col>
 							<v-col cols="12" class="py-2">
-								<bit-input label="幢序号" v-model="search.zxh" clearable></bit-input>
+								<bit-input label="幢序号" v-model="zxh" clearable></bit-input>
 							</v-col>
 						</div>
 					</div>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
-						<v-btn width="40%" color="mr-4 blue darken-3" @click="clear">重置</v-btn>
-						<v-btn width="40%" color="mr-4 blue darken-3" @click="submit">确定</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="clear">重置</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="submit">确定</v-btn>
 					</v-col>
 					
 				</v-form>
@@ -35,16 +35,12 @@
 		
 		</v-navigation-drawer>
 		<v-row class="mb-12">
-			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-btn
-				  color="mr-4 blue darken-3"
-				  dark
-				  @click.stop="drawer = !drawer"
-				>
+			<v-col v-if="czBtn" cols="12 pb-0" class="py-0 d-flex">
+				<v-btn color="mr-4 blue darken-3" width="50px" dark @click.stop="drawer = !drawer">
 				 <span>筛选</span>
 				 <v-icon>mdi-filter-outline</v-icon>
 				</v-btn>
-				<v-btn v-if="showSelect && ywxh==7953" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+				<v-btn v-if="showSelect && ywxh==7953" width="50px" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -122,10 +118,11 @@
 	
 	export default {
 		data: () => ({
-			search:{},
-			qxf: null,
-			zl:"",
-			xmmc:"",
+			//筛选区域
+			zxh: null,
+			jzhwzht:null,
+			zl:null,
+			xmmc:null,
 			drawer: null,
 			items:[
 				{ title: 'Home', icon: 'dashboard' },
@@ -134,8 +131,6 @@
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
-			//查询区域
-			zxh: null,
 			//data-table控制区
 			expanded: [],
 			//数据总条数
@@ -410,10 +405,10 @@
 			},
 			submit () {
 				let postData = {
-					qxf:this.search.qxf,
-					zl:this.search.zl,
-					xmmc:this.search.xmmc,
-					zxh:this.search.zxh
+					jzhwzht:this.jzhwzht,
+					zl:this.zl,
+					xmmc:this.xmmc,
+					zxh:this.zxh
 				}
 				zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows
@@ -422,9 +417,9 @@
 				this.drawer = ! this.drawer
 			},
 			clear () {
-				this.qxf = null;
-				this.zl = "";
-				this.xmmc = "";
+				this.jzhwzht = null;
+				this.zl = null;
+				this.xmmc = null;
 				this.zxh = null;
 			},
 		}
