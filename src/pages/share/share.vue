@@ -21,9 +21,9 @@
      </v-row>
      <v-row class="ma-0" justify="center">
        <v-card-actions>
-         <!-- <v-btn color="indigo" class="ma-2 white--text" outlined>
-           <v-icon right dark>mdi-share-variant</v-icon>分享
-         </v-btn> -->
+         <v-btn color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+           <v-icon right dark>mdi-share-variant</v-icon>分享给微信好友
+         </v-btn>
          <!-- <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
            <v-icon right dark>mdi-refresh</v-icon>刷新
          </v-btn> -->
@@ -38,6 +38,7 @@
   </v-container>
 </template>
 <script>
+import baseUrl from '@/common/baseurl.js';
 /*eslint-disable*/
 export default {
   data() {
@@ -80,6 +81,18 @@ export default {
 			  await this.$loading.hide();
 			});
 		},300)
+	},
+	shareFn(){
+		let shareUrl = baseUrl.baseUrl + `/common/QRCode?ywbh=${this.$route.query.ywbh}&content=${this.shareContent}`;
+		this.$bit.plugins.bitShare({imageUrl:shareUrl}).then(res=>{
+			if(res){
+				this.$message.success('分享成功!')
+			}else{
+				this.$message.error('分享失败,请重试!')
+			}
+		}).catch(err=>{
+			this.$message.error('分享失败,请重试!')
+		})
 	}
   }
 };
