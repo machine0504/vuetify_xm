@@ -48,13 +48,8 @@ export default {
       url=require('../../assets/imgerr.jpg')
     },
     share(){
-      // let cordova = window.cordova;
-      // if(cordova){
-      //   window.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
-      // }else{
-      //   this.$message.error('请在app中分享')
-      // }
-      this.$bit.plugins.bitShare(`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
+      let info='II平台'
+      this.$bit.plugins.bitShare(info,`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
     }
   }
 };
