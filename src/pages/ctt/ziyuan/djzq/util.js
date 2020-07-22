@@ -80,7 +80,6 @@ export const formItems = [
         maxlength: 3,
         rules: validateRules.maxLength(3),
         number: true,
-        hideOnEdit: true,
     },
     // {
     //     text: '矢量图',
