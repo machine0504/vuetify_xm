@@ -116,7 +116,7 @@
 
         <h3>第一条 主合同</h3>
         <p> 借款合同号为
-            <ht-auto-complete v-model="ywInfo.dyhtbh" read-only />
+            <ht-auto-complete v-model="ywInfo.dyhth" read-only />
             ，贷款金额为
             <ht-auto-complete v-model="ywInfo.cjjg"
                               number
@@ -219,7 +219,8 @@
         <p>（1）诉讼。由抵押权人所在地人民法院管辖。</p>
         <p>（2）仲裁。提交
             <ht-auto-complete v-model="htnr.t13d2"
-                              :history.sync="history.t13d2" />
+                              :history.sync="history.t13d2"
+                              :disabled="htnr.t13d1 !== '2'" />
             按其仲裁规则进行仲裁。
         </p>
         <p>在诉讼或者仲裁期间，本合同不涉及争议的条款仍须履行。</p>
