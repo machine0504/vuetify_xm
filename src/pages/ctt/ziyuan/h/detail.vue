@@ -461,8 +461,8 @@
 					
 					for (let i=0;i<this.bussinfoItems.length;i++) {
 						let obj = this.bussinfoItems[i]
-						if(obj.jzmj != parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)){
-							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
+						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
+							this.$message.error('序号'+(i+1)+'的户建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)

@@ -53,7 +53,6 @@
       <v-row justify="center">
         <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
           确定
-          <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
         </v-btn>
       </v-row>
     </v-container>

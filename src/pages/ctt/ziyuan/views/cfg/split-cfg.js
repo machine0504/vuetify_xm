@@ -42,7 +42,7 @@ let Split = {
 
                     let pData = {
                         ywxh: $vue.ywdl,
-                        ywbh: $vue.ywbh,
+                        ywbh: $vue.params.ywbh,
                     }
                     let p = {}
                     p['old' + $vue.zy] = $vue.params.bussInfo.old

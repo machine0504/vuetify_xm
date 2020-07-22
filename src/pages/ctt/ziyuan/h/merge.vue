@@ -29,7 +29,7 @@
 					<v-expansion-panel-content>
 						<!-- <v-card class="light-blue lighten-3"> -->
 							<v-row>
-								<v-col v-show="huItem.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
+								<v-col v-if="huItem.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -38,10 +38,10 @@
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="建筑物状态" v-model="huItem.qxfmc" disabled></bit-input>
 								</v-col>
-								<v-col v-show="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+								<v-col v-if="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 								</v-col>
-								<v-col v-show="huItem.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+								<v-col v-if="huItem.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="户编码" v-model="huItem.fbm" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -62,7 +62,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="室号/部位" v-model="huItem.fh" disabled></bit-input>
 								</v-col>
-								<v-col v-show="huItem.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
+								<v-col v-if="huItem.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -130,7 +130,7 @@
 			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 				<v-card v-if="obj" class="pa-3">
 					<v-row class="pa-0 ma-0">
-						<v-col v-show="obj.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
+						<v-col v-if="obj.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="户序号" v-model="obj.hxh" disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -139,10 +139,10 @@
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="建筑物状态" v-model="obj.qxfmc" disabled></bit-input>
 						</v-col>
-						<v-col v-show="obj.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+						<v-col v-if="obj.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="户登记单元代码" v-model="obj.hdjdydm" auto-grow disabled></bit-input>
 						</v-col>
-						<v-col v-show="obj.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+						<v-col v-if="obj.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="户编码" v-model="obj.fbm" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -169,7 +169,7 @@
 							<bit-input label="室号/部位" v-model="obj.fh" :rules="validateRules.NOEmpty"
 							maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 						</v-col>
-						<v-col v-show="obj.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
+						<v-col v-if="obj.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input label="坐落" v-model="obj.zl" auto-grow disabled></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -238,7 +238,7 @@
 						</v-col>
 					</v-row>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
-						<v-btn width="40%" color="blue darken-1" dark v-show="is_btn_hb" @click="mergeSave()">保存</v-btn>
+						<v-btn width="40%" color="blue darken-1" dark v-if="is_btn_hb" @click="mergeSave()">保存</v-btn>
 					</v-col>
 				</v-card>
 			</v-container>
@@ -401,7 +401,7 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					if(this.obj.jzmj != parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)){
+					if(parseFloat(this.obj.jzmj*1000)/1000 != Math.floor((parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj))*1000)/1000){
 						this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 						return false
 					}

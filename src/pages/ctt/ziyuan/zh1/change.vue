@@ -597,9 +597,9 @@
 							this.$message.error('变更后幢信息楼号与变更前幢相同,需变更!')
 							return false
 						}
-						let dsmj = parseFloat(this.newItems[i].dsmj)
-						let jzmj = parseFloat(this.newItems[i].jzmj)
-						let dxmj = parseFloat(this.newItems[i].dxmj)
+						let dsmj = parseInt(this.newItems[i].dsmj * 1000)
+						let jzmj = parseInt(this.newItems[i].jzmj * 1000)
+						let dxmj = parseInt(this.newItems[i].dxmj * 1000)
 						let dscs = parseInt(this.newItems[i].dscs)
 						let zcs = parseInt(this.newItems[i].zcs)
 						let dxcs = parseInt(this.newItems[i].dxcs)
