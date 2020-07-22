@@ -34,7 +34,7 @@
             icon
             v-if="isLogin&&!cordovash&&!wanshiscan"
             class="wrapFile"
-            style="position:relative"
+            style="position:relative;margin-right:24px"
           >
             <input
               type="file"
@@ -495,4 +495,7 @@ export default {
 <style>
 @import url("./common/common.css");
 @import url("./common/ctt_dwgr.css");
+#file-upload-button{
+  width: 24px !important;
+}
 </style>
