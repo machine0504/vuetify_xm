@@ -48,19 +48,8 @@ export default {
       url=require('../../assets/imgerr.jpg')
     },
     share(){
-      let cordova = window.cordova;
-      console.log(`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
-      if(cordova){
-        window.plugins.socialsharing.share(null, null, `${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`, null)
-        //  window.plugins.socialsharing.share(null, null, 'http://www.baidu.com/img/bdlogo.gif', null)
-        // try{
-        //   window.plugins.socialsharing.share('Message only')
-        // }catch(e){
-        //   cordova.plugins.socialsharing.share('Message only')
-        // }
-      }else{
-        this.$message.error('请在app中分享')
-      }
+      let info='II平台'
+      this.$bit.plugins.bitShare(info,`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
     }
   }
 };

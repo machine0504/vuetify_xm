@@ -45,7 +45,6 @@
       <v-row justify="center">
         <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
           登录
-          <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
         </v-btn>
       </v-row>
       <v-row justify="center">

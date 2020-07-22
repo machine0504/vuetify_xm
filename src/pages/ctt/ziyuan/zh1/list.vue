@@ -1,26 +1,26 @@
 <template>
 	<v-container fluid>
-		<v-navigation-drawer v-model="drawer" absolute temporary right>
+		<v-navigation-drawer v-model="drawer" width="80%" absolute temporary right>
 			<template>
 				<v-form ref="form">
 					<!-- <div class="bit-title"><bit-title title="期现房"></bit-title></div> -->
 					<div class="seller-content">
 						<div class="seller-div mb-3">
-							<v-col cols="12" sm="6" class="py-2">
+							<v-col cols="12" class="py-2">
 								<p>期现房</p>
 							
-								<v-btn-toggle v-model="search.qxf" tile color="deep-purple accent-3" group dense>
-									<v-btn value="2" bottom color="normal">期房</v-btn>
-									<v-btn value="3" bottom color="normal">现房</v-btn>
+								<v-btn-toggle v-model="search.qxf" rounded group dense>
+									<v-btn value="2" color="blue">期房</v-btn>
+									<v-btn value="3" color="blue">现房</v-btn>
 								</v-btn-toggle>
 							</v-col>
-							<v-col cols="12" sm="6" class="py-2">
+							<v-col cols="12" class="py-2">
 								<bit-input label="坐落" v-model="search.zl" clearable></bit-input>
 							</v-col>
-							<v-col cols="12" sm="6" class="py-2">
+							<v-col cols="12" class="py-2">
 								<bit-input label="项目名称" v-model="search.xmmc" clearable></bit-input>
 							</v-col>
-							<v-col cols="12" sm="6" class="py-2">
+							<v-col cols="12" class="py-2">
 								<bit-input label="幢序号" v-model="search.zxh" clearable></bit-input>
 							</v-col>
 						</div>
