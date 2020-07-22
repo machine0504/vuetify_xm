@@ -82,7 +82,7 @@
                             this.$emit('input', val)
                             this.updateHistory(val)
                         }
-                    } else if (!this.val) {
+                    } else {
                         this.$emit('input', val)
                     }
                 }
@@ -137,7 +137,13 @@
                     res = []
                     //将数组内数据全部转化为字符传，防止传值错误导致不匹配
                     for(let item of this.history){
-                       res.push(item + '')
+                        if(this.number){
+                            if(this.numberPattern.test(item)){
+                                res.push(item + '')
+                            }
+                        }else{
+                            res.push(item + '')
+                        }
                     }
                 } else {
                     res = []
@@ -189,9 +195,8 @@
         methods: {
             inputComplete() {
                 // console.log('blur',this.search)
-                if (this.search) {
-                    this.val = this.search
-                }
+                this.val = this.search
+
             },
             updateHistory(val) {
                 if (val) {
@@ -253,6 +258,11 @@
             if (!this.val && this.itemsContent.length > 0 && !this.readonly&& !this.disabled && !this.$parent.htnr.hasSaved) {
                 //默认用历史数据
                 if(this.number && this.itemsContent[0] instanceof String){
+                    let value = this.strTrim(this.itemsContent[0])
+                    if(!this.numberPattern.test(value)){
+                        this.val = value
+                    }
+                }else{
                     this.val = this.itemsContent[0]
                 }
             }
