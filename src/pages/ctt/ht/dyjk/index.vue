@@ -92,12 +92,12 @@
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
                     this.htnr = this.ywInfo.htnr
-                    this.ywInfoIsOk = true
 					//未保存过当前业务的合同数据，【总价】，取业务返回的数据
 					if(!this.htnr || !this.htnr.hasSaved){
 						console.log("未保存过当前业务的合同数据");
 						this.htnr.t2p1_1 = this.ywInfo.t6p3_4;
 					}
+                    this.ywInfoIsOk = true
                 })
             }else{
                 this.$message.error('未获取到 ywbh的值')
