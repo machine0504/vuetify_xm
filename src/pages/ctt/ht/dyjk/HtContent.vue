@@ -145,15 +145,15 @@
 
         <p>第二条 贷款人同意贷给借款人个人住房贷款，金额为人民币
             <ht-auto-complete v-model="ywInfo.cjjg"
-                              number read-only/>
+                               number read-only/>
             (大写
             <ht-money-uppercase :value="ywInfo.cjjg" />
             )，本项贷款用于
             <ht-auto-complete v-model="htnr.t2d2"
-                              :history.sync="htnr.t2d2" />
+                              :history.sync="history.t2d2" />
             ，贷款利率为月利率
             <ht-auto-complete v-model="htnr.t2d3"
-                              :history.sync="htnr.t2d3"
+                              :history.sync="history.t2d3"
                               number />
             ‰(如遇国家利率调整或借款人未按时向贷款人付息时，按中国人民银行有关规定办理)，借款期限由
             <ht-date-picker v-model="htnr.t2d4"

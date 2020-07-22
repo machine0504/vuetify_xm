@@ -62,7 +62,11 @@
             val: {
                 get() {
                     if(this.value){
+                        if(this.number){
+                            return this.strTrim(this.value + '')
+                        }
                         return this.value + ''
+
                     }
                     return this.value
                 },
@@ -120,6 +124,9 @@
             itemsContent() {
                 if (this.readOnly) {
                     if (this.value) {
+                        if(this.number){
+                            return [this.strTrim(this.value + '')]
+                        }
                         return [this.value + '']
                     } else {
                         return []
@@ -221,6 +228,9 @@
                         history.unshift(val + '')
                     }
                 }
+            },
+            strTrim(str){
+                return str.replace(/(^\s*)|(\s*$)/g, '');
             }
         },
         watch: {
@@ -242,7 +252,9 @@
             //初始化时赋值
             if (!this.val && this.itemsContent.length > 0 && !this.readonly&& !this.disabled && !this.$parent.htnr.hasSaved) {
                 //默认用历史数据
-                this.val = this.itemsContent[0]
+                if(this.number && this.itemsContent[0] instanceof String){
+                    this.val = this.itemsContent[0]
+                }
             }
         }
     }
