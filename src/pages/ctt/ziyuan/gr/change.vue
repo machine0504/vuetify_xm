@@ -310,15 +310,6 @@
 			isLoading: false,
 			search: null,
 			timer: "",
-			// bussinfoItems: [{
-			// 	lxs: "",
-			// 	lxshi: "",
-			// 	lx:[{
-			// 		lxs: "",
-			// 		lxshi: "",
-			// 		lxqx: "",
-			// 	}]
-			// }],
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
