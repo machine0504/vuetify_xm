@@ -101,7 +101,15 @@ let List = {
                 old: $vue.selectedItems,
                 new: [{...$vue.selectedItems[0]}]
             }
-            $vue.$parent.goTo('merge', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+            let params = {}
+            for (let key in $vue.cfg.pageData) {
+                if ($vue.params[key]) {
+                    params[key] = $vue.params[key]
+                }
+            }
+            params.ywbh = null
+            params.bussInfo = bussInfo
+            $vue.$parent.goTo('merge', true, params)
         }
     },
     tableHeaders: [
