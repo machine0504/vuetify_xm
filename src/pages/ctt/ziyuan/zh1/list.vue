@@ -112,7 +112,7 @@
 <script>
 	import {
 		zy_query_fy,
-		zy_querybycjr,
+		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
 	
@@ -225,7 +225,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						// {text: '坐落',value: 'zl',align: 'center'},
+						{text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -236,7 +236,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						// {text: '坐落',value: 'zl',align: 'center'},
+						{text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -255,7 +255,7 @@
 						postData.zxh = this.zxh
 					}
 					//先改为按创建者查询，后面调整
-					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -410,7 +410,7 @@
 					xmmc:this.xmmc,
 					zxh:this.zxh
 				}
-				zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+				zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows
 					this.itemsTotal = resp.total ? resp.total : 0
 				})

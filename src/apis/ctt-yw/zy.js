@@ -27,7 +27,7 @@ export const zy_querybycjr = (zy, pageno, pagesize, data) => http.post('/busines
 	}
 });
 // 资源的创建者单位查询接口
-export const querybycjrdwmc = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
+export const zy_querybycjrdwmc = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
 	pageno: pageno,
 	pagesize: pagesize ? pagesize : Vue.prototype.$CT.ITEMSPERPAGE,
 	query: { ...data,
