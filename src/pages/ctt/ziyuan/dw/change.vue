@@ -248,7 +248,7 @@
 		emailRules
 	} from '@/common/validate-rules'
 	import  DatePicker from '@/components/date/DatePicker.vue'
-	import {zy_queryywdetail,zyChange,zy_query_ywbh} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zyChange,zy_query} from '@/apis/ctt-yw/zy.js'
 	export default {
 		components: {DatePicker},
 		data: () => ({
@@ -296,7 +296,7 @@
 						let postData = {}
 						postData.dwxh = this.paramObj.item.dwxh
 						postData.issfyx = "1"
-						zy_query_ywbh('dw',postData).then(resp => {
+						zy_query('dw',postData).then(resp => {
 							console.log('待变更详细请求后台返回的参数',resp)
 							if(resp && resp.rows && resp.rows.length>0){
 								let lsList = resp.rows

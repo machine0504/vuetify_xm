@@ -303,21 +303,25 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					grxh:_item.grxh,
-				},true)
+				this.$zy_querySfql("gr",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						grxh:_item.grxh,
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/gr/change',{
-					type:'zybg',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("gr",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/gr/change',{
+						type:'zybg',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			submit () {
 				let postData = {
