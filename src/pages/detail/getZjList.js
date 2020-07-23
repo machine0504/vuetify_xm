@@ -24,7 +24,7 @@ async function getZjList(userinfo) {
                             grqch:userinfo.grqch,
                             zjhm:userinfo.zjhm
                         }).then(res=>{
-                            console.log(res)
+                            alert('wst'+res)
                         })
                     },
                     fail: msg=> {
