@@ -196,7 +196,10 @@ export default {
     };
   },
   created() {
-    if(baseUrl.ifAmazon == true){
+      let aaa = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh
+      console.log('zfyh');
+      console.log(aaa);
+    if(baseUrl.environment == "amazon"){
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;
