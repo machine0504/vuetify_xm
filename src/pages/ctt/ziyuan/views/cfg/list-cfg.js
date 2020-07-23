@@ -124,7 +124,7 @@ let List = {
                             }
                         }
                         // console.log('params', params)
-                        params.ywbh = item.ywbh
+                        params.ywbh = null
                         params.bussInfoItems = [item]
                         $vue.$parent.goTo('detail', true, params)
                     },
@@ -146,7 +146,7 @@ let List = {
                                 params[key] = $vue.params[key]
                             }
                         }
-                        params.ywbh = item.ywbh
+                        params.ywbh = null
                         params.bussInfo = bussInfo
                         $vue.$parent.goTo('change', true, params)
                     },
@@ -168,7 +168,7 @@ let List = {
                                 params[key] = $vue.params[key]
                             }
                         }
-                        params.ywbh = item.ywbh
+                        params.ywbh = null
                         params.bussInfo = bussInfo
                         $vue.$parent.goTo('split', true, params)
                     },
@@ -186,7 +186,7 @@ let List = {
                                 params[key] = $vue.params[key]
                             }
                         }
-                        params.ywbh = item.ywbh
+                        params.ywbh = null
                         params.bussInfoItems = [item]
                         $vue.$parent.goTo('cancel', true, params)
                     },
