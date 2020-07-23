@@ -67,7 +67,7 @@ service.interceptors.response.use(async response => {
 				await Vue.prototype.$message.error('网络开小差了,稍后再试!');
 				return Promise.reject('网络开小差了,稍后再试!')
 			}
-			
+
 	}
 	}
 },async error => {
@@ -80,7 +80,10 @@ service.interceptors.response.use(async response => {
 			storage.clear();
 		},1000)
 	}else if(error.response){
-		if(baseconf.versionType=='develop'){
+        if(baseconf.versionType=='test'){
+            await Vue.prototype.$message.error('网络开小差了,稍后再试!');
+            return Promise.reject('网络开小差了,稍后再试!')
+        }else{
 			//console.log(5)
 			if(error.response.data.msg){
 				await Vue.prototype.$message.error(error.response.data.msg);
@@ -89,9 +92,6 @@ service.interceptors.response.use(async response => {
 				await Vue.prototype.$message.error(error.response.data);
 				return Promise.reject(error.response.data)
 			}
-		}else if(baseconf.versionType=='test'){
-			await Vue.prototype.$message.error('网络开小差了,稍后再试!');
-			return Promise.reject('网络开小差了,稍后再试!')
 		}
 	}else{
 		//console.log(6)
