@@ -666,11 +666,11 @@ const plugins = {
 		}
 	},
 	//分享
-	bitShare: async (shareObj) => {
+	bitShare: async (shareObj,imgurl) => {
 		if (baseconf.baseconf.login == 'amazon') {
 			let cordova = window.cordova;
 			if (cordova) {
-				window.plugins.socialsharing.share(null, null, shareObj, null)
+				window.plugins.socialsharing.share(shareObj, null, imgurl, null)
 			} else {
 				Vue.prototype.$message.error('请在app中分享')
 			}
@@ -682,10 +682,10 @@ const plugins = {
 						action: 'AppSharePlugin.singlePictureShare',
 						params: { imageUrl: shareObj.imageUrl, platformType: '1' },
 						success: function (res) {
-							resolve(res)
+							resolve(res);
 						},
-						fail: function (msg) {
-							reject(msg)
+						fail: function (err) {
+							reject(err);
 						}
 					});
 				} else {

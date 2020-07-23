@@ -84,11 +84,10 @@ export const formItems = [
         text: '代码',
         value: 'jdxzdm',
         type: 'input',
-        rules: validateRules.maxLength(20),
-        maxlength: 20,
+        rules: validateRules.maxLength(3),
+        maxlength: 3,
         number: true,
         counter: true,
-        hideOnEdit: true,
     },
 
     // {

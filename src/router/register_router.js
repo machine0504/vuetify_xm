@@ -1,9 +1,10 @@
+import isapp from '../common/isapp'
 export default [{
     path:'/register',
     name:'register',
     component:()=>import('../pages/register/index'),
     meta: {
-        keepAlive: true
+        keepAlive: isapp()
     }
 },{
     path:'/unitregister',

@@ -41,7 +41,7 @@
 											<bit-input label="户序号" v-model="bussinfo.hxh" disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-select label="幢坐落" v-model="bussinfo.zxh" :items="zh1" :disabled="ywbh_yw!=null" item-text="zl" item-value="zxh"
+											<bit-select label="幢坐落" v-model="bussinfo.zxh" :items="zh1" :disabled="ywbh_yw!=null || is_success" item-text="zl" item-value="zxh"
 											:rules="validateRules.NOEmpty" @change="getQxf(bussinfo.zxh)"></bit-select>
 										</v-col>
 										<v-col v-if="bussinfo.qxfmc" class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -361,7 +361,7 @@
 								this.ifExpan = false
 							}
 						}
-						this.getQxf(this.bussinfoItems[0].zxh)
+						// this.getQxf(this.bussinfoItems[0].zxh)
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
@@ -380,7 +380,7 @@
 					zy_query_ywbh('h',postData).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
 							let lsList = resp.rows
-							this.getQxf(lsList[0].zxh)
+							// this.getQxf(lsList[0].zxh)
 							for (let i=0;i < lsList.length;i++){
 								let obj = lsList[i]
 								obj.zxh+=''
