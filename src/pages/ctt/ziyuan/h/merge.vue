@@ -272,7 +272,7 @@
 		floorRules
 	} from '@/common/validate-rules';
 	
-	import { zyMerge,zy_querybycjr_f,zy_add,zy_query,zy_queryywdetail } from '@/apis/ctt-yw/zy.js'
+	import { zyMerge,zy_add,zy_query,zy_queryywdetail } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 
