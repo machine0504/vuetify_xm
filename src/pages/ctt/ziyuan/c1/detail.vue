@@ -111,7 +111,7 @@
 import {
 	zy_add,
 	zyCancel,
-	zy_query_ywbh,
+	zy_query,
 	zy_queryywdetail,
 	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
@@ -177,9 +177,9 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zrzh){
-				postData.zrzh = this.paramObj.zrzh
-				postData.issfyx = "1"
-				zy_query_ywbh('c1',postData).then(resp => {
+				zy_query("c1", {
+					zrzh: this.paramObj.zrzh
+				}).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						this.bussinfoItems = resp.rows
 						if(this.bussinfoItems.length>1){
