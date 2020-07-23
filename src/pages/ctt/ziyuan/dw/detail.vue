@@ -153,7 +153,7 @@
 	import {
 		zy_add,
 		zyCancel,
-		zy_query_ywbh,
+		zy_query,
 		zy_queryywdetail
 	} from '@/apis/ctt-yw/zy.js'
 
@@ -262,7 +262,7 @@
 				if(this.paramObj.dwxh){
 					postData.dwxh = this.paramObj.dwxh
 					postData.issfyx = "1"
-					zy_query_ywbh('dw',postData).then(resp => {
+					zy_query('dw',postData).then(resp => {
 						//获取数据并校验数据
 						this.yw_obj = resp
 						if(resp && resp.rows && resp.rows.length>0){

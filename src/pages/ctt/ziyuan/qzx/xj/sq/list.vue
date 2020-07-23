@@ -63,8 +63,7 @@
 <script>
 	import {
 		zyyw_querylist,
-		zy_querybycjrdwmc,
-		zy_query_ywbh
+		zy_querybycjrdwmc
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
 		data: () => ({
@@ -330,10 +329,12 @@
 			 * 对某幢进行期转现操作
 			 */
 			goQzx(item) {
-				this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
-					ywxh: this.ywxh,
-					zxh: item.zxh,
-				}, true)
+				this.$zy_querySfql("zh1",item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
+						ywxh: this.ywxh,
+						zxh: item.zxh,
+					}, true)
+				});
 			},
 		}
 	}
