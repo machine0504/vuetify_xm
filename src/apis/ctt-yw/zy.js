@@ -78,11 +78,6 @@ export const zyyw_querylist = (ywxh, zy, pageNo, pageSize, data = {}) => http.po
 	}
 })
 
-export const yw_goDetail = (_this, ywxh, item) => {
-	_this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh + "&ywzt=" + item.zt + "&ywbz=" + item.hdwzh +
-		"&htbh=" + item.htbh);
-}
-
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
