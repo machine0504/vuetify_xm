@@ -22,10 +22,10 @@
 		</v-navigation-drawer>
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-3" class="py-0 d-flex">
-				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">
-				 <span>筛选</span>
+				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">筛选</v-btn>
+				 <!-- <span>筛选</span>
 				 <v-icon>mdi-filter-outline</v-icon>
-				</v-btn>
+				</v-btn> -->
 				<v-btn v-if="showSelect && ywxh==8053" width="10%" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>

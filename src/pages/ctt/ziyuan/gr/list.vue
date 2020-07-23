@@ -1,10 +1,31 @@
 <template>
 	<v-container fluid>
+		<v-navigation-drawer v-model="drawer" width="80%" absolute temporary right>
+			<template>
+				<v-form ref="form">
+					<div class="seller-content">
+						<div class="seller-div mb-3">
+							<v-col cols="12" class="py-2">
+								<bit-input label="姓名" v-model="grqch" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="证件号码" v-model="zjhm" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="个人序号" v-model="grxh" clearable></bit-input>
+							</v-col>
+						</div>
+					</div>
+					<v-col class="py-0 d-flex justify-space-around" cols="12">
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="clear">重置</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="submit">确定</v-btn>
+					</v-col>
+				</v-form>
+			</template>
+		</v-navigation-drawer>
 		<v-row class="mb-12">
-			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="grqch" label="输入姓名,模糊查询" class="mx-4" clearable="" outlined dense>
-				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
+			<v-col v-if="czBtn" cols="12 pb-3" class="py-0 d-flex">
+				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">筛选</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -79,8 +100,14 @@
 
 	export default {
 		data: () => ({
+			drawer: null,
+			items:[
+				{ title: 'Home', icon: 'dashboard' },
+				{ title: 'About', icon: 'question_answer' },
+			],
+			zjhm: null,
 			//查询区域
-			grqch: "",
+			grqch: null,
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
@@ -292,6 +319,23 @@
 					ywdl:this.ywdl,
 					item:_item,
 				},true)
+			},
+			submit () {
+				let postData = {
+					grqch:this.grqch,
+					zjhm:this.zjhm,
+					grxh:this.grxh
+				}
+				zy_query_fy('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					this.tableItems = resp.rows
+					this.itemsTotal = resp.total ? resp.total : 0
+				})
+				this.drawer = ! this.drawer
+			},
+			clear () {
+				this.grqch = null;
+				this.zjhm = null;
+				this.grxh = null;
 			}
 		}
 	}
