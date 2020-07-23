@@ -3,14 +3,36 @@ import Vue from 'vue'
 import http from '../../common/http'
 import cttbase from '../ctt-base.js'
 
+// 查询资源是否无权利接口
+export const zy_querySfql = (zy, data) => {
+	console.log("zy传参",zy)
+	http.post('/businesszy/' + zy + '/querySfql', {
+		dw: [{...data}]
+	}).then(res => {
+		console.log("查询资源是否无权利接口", res);
+		// if(){
+			
+		// }
+	}).catch(err => {
+		Vue.prototype.$message.error(err);
+	});
+};
+
 // 资源列表查询-创建者
 export const zy_querybycjr = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/querybycjr', {
-		pageno: pageno,
-		pagesize: pagesize ? pagesize : Vue.prototype.$CT.ITEMSPERPAGE,
-		query: { ...data,
-			issfyx: "1"
-		}
-	});
+	pageno: pageno,
+	pagesize: pagesize ? pagesize : Vue.prototype.$CT.ITEMSPERPAGE,
+	query: { ...data,
+		issfyx: "1"
+	}
+});
+// 资源的创建者单位查询接口
+export const zy_querybycjrdwmc = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
+	pageno: pageno,
+	pagesize: pagesize ? pagesize : Vue.prototype.$CT.ITEMSPERPAGE,
+	query: { ...data,
+	}
+});
 //资源条件查询-有效-但不分页
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	query: { ...data,
@@ -19,7 +41,7 @@ export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', 
 });
 //详细界面使用ywbh-旧(后续替代)
 export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
-	query: { 
+	query: {
 		...data
 	}
 });
@@ -39,7 +61,7 @@ export const zy_query_fy = (zy, pageno, pagesize, data) => http.post('/businessz
 export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
 //资源业务列表查询-按业务序号
-export const zyyw_querylist = (ywxh, zy, pageNo , pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
+export const zyyw_querylist = (ywxh, zy, pageNo, pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
 	currPageNo: pageNo ? pageNo : '1',
 	pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
 	zylx: zy,
@@ -50,23 +72,24 @@ export const zyyw_querylist = (ywxh, zy, pageNo , pageSize, data = {}) => http.p
 })
 
 export const yw_goDetail = (_this, ywxh, item) => {
-	_this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh+ "&htbh=" +item.htbh);
+	_this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh + "&ywzt=" + item.zt + "&ywbz=" + item.hdwzh +
+		"&htbh=" + item.htbh);
 }
 
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
 //资源注销
-export const zyCancel = (zy,data) => http.post('/businesszy/' + zy + '/cancel',data)
+export const zyCancel = (zy, data) => http.post('/businesszy/' + zy + '/cancel', data)
 
 //资源变更
-export const zyChange = (zy,data) => http.post('/businesszy/' + zy + '/change',data)
+export const zyChange = (zy, data) => http.post('/businesszy/' + zy + '/change', data)
 
 //资源合并
-export const zyMerge = (zy,data) => http.post('/businesszy/' + zy + '/merge',data)
+export const zyMerge = (zy, data) => http.post('/businesszy/' + zy + '/merge', data)
 
 //资源拆分
-export const zySplit = (zy,data) => http.post('/businesszy/' + zy + '/split',data)
+export const zySplit = (zy, data) => http.post('/businesszy/' + zy + '/split', data)
 
 //批量新建户
 export const quickCreateHu = (data) => http.post('/businesszy/quickCreateHu', data);
@@ -97,7 +120,7 @@ export const ctt_computed_lxshi = (_lx) => {
 			}
 		}
 		let old_lxs = (_lx.lxshi + "").substr(0, 2);
-		if(lxs != old_lxs){//省改变了，判断子孙是否与新省在同一个省份
+		if (lxs != old_lxs) { //省改变了，判断子孙是否与新省在同一个省份
 			_lx.lxshi = null;
 			_lx.lxqx = null;
 		}
@@ -123,7 +146,7 @@ export const ctt_computed_lxqx = (_lx) => {
 			}
 		}
 		let old_lxshi = (_lx.lxqx + "").substr(0, 4);
-		if(lxshi != old_lxshi){//判断子孙是否与新市在同一个市区
+		if (lxshi != old_lxshi) { //判断子孙是否与新市在同一个市区
 			_lx.lxqx = null;
 		}
 	} else { //市改变为null,区县变null
