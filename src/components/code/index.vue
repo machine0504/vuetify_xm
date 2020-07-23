@@ -48,8 +48,7 @@ export default {
       url=require('../../assets/imgerr.jpg')
     },
     share(){
-      let info='II平台'
-      this.$bit.plugins.bitShare(info,`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
+      this.$bit.plugins.bitShare(`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
     }
   }
 };
