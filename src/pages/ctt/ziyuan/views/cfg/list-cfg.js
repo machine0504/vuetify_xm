@@ -233,13 +233,13 @@ let Approve = {
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cfsh) {
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh},'approve')
                         } else if ($vue.ywxh == $vue.hddy.hbsh) {
-                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh,},'approve')
                         } else if ($vue.ywxh == $vue.hddy.bgsh) {
-                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh,},'approve')
                         } else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh},'approve')
                         }
                     },
                 }
@@ -277,15 +277,15 @@ let FillIn = {
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx) {
-                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh},'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.hbtx) {
-                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh},'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.bgtx) {
-                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh},'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.zxtx) {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh},'fillIn')
                         }else{
-                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh},'fillIn')
 
                         }
                     },
@@ -316,13 +316,13 @@ let Feedback = {
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh) {
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh},'feedback')
                         } else if ($vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.hbsh) {
-                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh},'feedback')
                         } else if ($vue.ywxh == $vue.hddy.bgtx || $vue.ywxh == $vue.hddy.bgsh) {
-                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh},'feedback')
                         } else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh},'feedback')
                         }
                     },
                 }
