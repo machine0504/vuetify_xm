@@ -3,20 +3,17 @@ import Vue from 'vue'
 import http from '../../common/http'
 import cttbase from '../ctt-base.js'
 
-// 查询资源是否无权利接口
-export const zy_querySfql = (zy, data) => {
-	console.log("zy传参",zy)
-	http.post('/businesszy/' + zy + '/querySfql', {
-		dw: [{...data}]
-	}).then(res => {
-		console.log("查询资源是否无权利接口", res);
-		// if(){
-			
-		// }
-	}).catch(err => {
-		Vue.prototype.$message.error(err);
-	});
+/**
+ * 查询资源是否无权利接口：1.成功则无权利。2.失败则有权利，会有提示【该资源存在权利，无法进行相关操作！】。
+ * zy：资源名小写
+ * item: 资源对象
+ */ 
+const zy_querySfql = (zy, item) => {
+	let temp = {};
+	temp[zy] = [item];
+	return http.post('/businesszy/' + zy + '/querySfql', temp);
 };
+Vue.prototype.$zy_querySfql = zy_querySfql;
 
 // 资源列表查询-创建者
 export const zy_querybycjr = (zy, pageno, pagesize, data) => http.post('/businesszy/' + zy + '/querybycjr', {
@@ -31,6 +28,12 @@ export const zy_querybycjrdwmc = (zy, pageno, pagesize, data) => http.post('/bus
 	pageno: pageno,
 	pagesize: pagesize ? pagesize : Vue.prototype.$CT.ITEMSPERPAGE,
 	query: { ...data,
+	}
+});
+// 资源的创建者单位查询接口-有效全部
+export const zy_querybycjrdwmc_all = (zy) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
+	query: { 
+		issfyx: "1"
 	}
 });
 //资源条件查询-有效-但不分页
