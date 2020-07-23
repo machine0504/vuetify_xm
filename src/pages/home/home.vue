@@ -127,9 +127,7 @@ export default {
         this.$bit.storage.clear();
         this.$bit.session.clear();
         this.$store.commit("isLogin", false);
-        await this.$http
-          .get(`/signIn/tls/signIn/${this.$route.query.token}`)
-          .then(async res => {
+        await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res => {
             this.$bit.storage.setItem("isLogin", true);
             this.$bit.storage.setItem("isToken", res.token);
             this.$bit.storage.setItem("wstToken", this.$route.query.token);
@@ -150,10 +148,7 @@ export default {
           });
       } else {
         //本地存在wstToken时 表示已登录
-        if (
-          this.$bit.storage.getItem("wstToken") &&
-          this.$bit.storage.getItem("isToken")
-        ) {
+        if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
           this.$store.commit("isLogin", true);
           await this.useInitFn();
 					await this.topathFn();
