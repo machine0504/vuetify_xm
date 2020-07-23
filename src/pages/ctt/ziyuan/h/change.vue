@@ -289,7 +289,7 @@
 		intRules,
 		floorRules
 	} from '@/common/validate-rules'
-	import {zy_queryywdetail,zyChange} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zyChange,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
 			ifExpan_q:true,
@@ -330,8 +330,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(res => {
+			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){
@@ -438,10 +437,6 @@
 						let obj = this.newItems[i]
 						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
 							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
-							return false
-						}
-						if(obj.fh == this.oldItems[i].fh){
-							this.$message.error('变更后户信息室号/部位与变更前户相同,需变更!')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)

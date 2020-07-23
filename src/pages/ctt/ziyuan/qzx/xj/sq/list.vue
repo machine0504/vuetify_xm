@@ -62,9 +62,8 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
 		zyyw_querylist,
+		zy_querybycjrdwmc,
 		zy_query_ywbh
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
@@ -274,7 +273,7 @@
 						xmmc: this.xmmc
 					}
 					//幢列表查询，期幢、现幢都进行查询
-					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})

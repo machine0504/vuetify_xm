@@ -265,7 +265,7 @@
 									添加
 								</v-btn>
 								<v-btn v-show="is_show_btn" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
-									保存
+									拆分
 								</v-btn>
 							</v-container>
 						</v-form>
@@ -296,7 +296,7 @@
 	} from '@/common/validate-rules'
 	import DatePicker from '@/components/date/DatePicker.vue'
 	import {
-		zy_queryywdetail,zySplit
+		zy_queryywdetail,zySplit,zy_querybycjrdwmc_all
 	} from '@/apis/ctt-yw/zy.js'
 	export default {
 		components: {
@@ -345,9 +345,8 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
-			//初始化幢数据
-			this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
-			.then(res => {
+			//初始化宗地数据
+			zy_querybycjrdwmc_all('zd').then(res => {
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){
@@ -587,10 +586,6 @@
 					}
 					
 					for (let i = 0; i < this.newItems.length; i++) {
-						if(this.bussinfo.lh == this.newItems[i].lh){
-							this.$message.error('拆分后序号'+(i+1)+'的楼号与拆分前的幢相同,需变更!')
-							return false
-						}
 						let dsmj = parseInt(this.newItems[i].dsmj * 1000)
 						let jzmj = parseInt(this.newItems[i].jzmj * 1000)
 						let dxmj = parseInt(this.newItems[i].dxmj * 1000)

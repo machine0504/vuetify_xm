@@ -199,7 +199,7 @@ export default {
       let aaa = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh
       console.log('zfyh');
       console.log(aaa);
-    if(baseUrl.environment == "amazon"){
+    if(baseUrl.baseconf.login != "amazon"){
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;

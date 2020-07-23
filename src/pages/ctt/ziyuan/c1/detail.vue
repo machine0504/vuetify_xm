@@ -110,10 +110,10 @@
 <script>
 import {
 	zy_add,
-	zy_query,
 	zyCancel,
-	zy_query_ywbh,
-	zy_queryywdetail
+	zy_query,
+	zy_queryywdetail,
+	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -156,8 +156,7 @@ export default {
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
 		//初始化幢数据
-		this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-		.then(res => {
+		zy_querybycjrdwmc_all('zh1').then(res => {
 			if(res && res.rows && res.rows.length>0){
 				let itemList = res.rows
 				for (let i in itemList){
@@ -178,9 +177,9 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zrzh){
-				postData.zrzh = this.paramObj.zrzh
-				postData.issfyx = "1"
-				zy_query_ywbh('c1',postData).then(resp => {
+				zy_query("c1", {
+					zrzh: this.paramObj.zrzh
+				}).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						this.bussinfoItems = resp.rows
 						if(this.bussinfoItems.length>1){

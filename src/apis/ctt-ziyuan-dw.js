@@ -52,11 +52,6 @@ export const sqdw_cancel = (ywxh, data) => http.post('/businesszy/dw/cancel', {
 	}]
 });
 
-export const yw_goDetail = (_this, ywxh, item) => {
-	_this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh+ "&htbh=" +item.htbh);
-}
-
-
 //单位详细查询
 export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	"query": { ...data

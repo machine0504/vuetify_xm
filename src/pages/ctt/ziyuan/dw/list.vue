@@ -97,8 +97,7 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
+		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
 
@@ -238,7 +237,7 @@
 					if(this.dwqch){
 						postData.dwqch = this.dwqch
 					}
-					zy_query_fy('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -390,7 +389,7 @@
 					zjhm:this.zjhm,
 					dwxh:this.dwxh
 				}
-				zy_query_fy('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
+				zy_querybycjrdwmc('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows
 					this.itemsTotal = resp.total ? resp.total : 0
 				})

@@ -58,8 +58,6 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js';
 	export default {

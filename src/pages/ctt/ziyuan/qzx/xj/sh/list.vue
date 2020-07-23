@@ -58,8 +58,7 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
+		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
@@ -266,7 +265,7 @@
 					let postData = {//不区分期幢还是现幢
 						xmmc: this.xmmc
 					}
-					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})

@@ -99,7 +99,7 @@
 		zh1Split
 	} from '@/apis/ctt-zh'
 	import {
-		zy_query,
+		zy_query
 	} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
