@@ -333,11 +333,13 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/h/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					hxh:_item.hxh
-				},true)
+				this.$zy_querySfql("h",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/h/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						hxh:_item.hxh
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
@@ -365,7 +367,14 @@
 			/**
 			 * 合并
 			 */
-			goMerge(){
+			async goMerge(){
+				let haveRight = false;//资源是否有权利
+				await this.$zy_querySfql("h",this.selectedItems).catch(err => {
+					haveRight = true;
+				});
+				if(haveRight){
+					return false;
+				}
 				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 					this.$message.error('待合并户不能少于2个,请确认!')
 					return false
@@ -383,11 +392,6 @@
 				 			this.$message.error('待合并户没有隶属幢信息,不能合并,请确认!')
 				 			return false
 				 		}
-						this.$zy_querySfql("h",this.selectedItems[i]).then(resp => {
-							
-						}).catch(err => {
-							return false;
-						});
 					}
 					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
