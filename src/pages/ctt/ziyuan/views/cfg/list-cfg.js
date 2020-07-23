@@ -1,4 +1,4 @@
-import {zy_querybycjr, zyyw_querylist} from '@/apis/ctt-yw/zy'
+import {zy_querybycjrdwmc, zyyw_querylist} from '@/apis/ctt-yw/zy'
 
 let navButtons = [
     {
@@ -202,7 +202,7 @@ let List = {
         if ($vue.search) {
             params[$vue.cfg.searchColumn] = $vue.search
         }
-        return zy_querybycjr($vue.zy, pageNo, perPageNum, params)
+        return zy_querybycjrdwmc($vue.zy, pageNo, perPageNum, params)
     },
     showXjBtn($vue) {
         return $vue.ywxh == $vue.hddy.xjtx
