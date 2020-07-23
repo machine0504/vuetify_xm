@@ -11,5 +11,9 @@ export default [{
     path: '/filecard',
     name: 'filecard',
     component: () => import('../pages/home/filecard'), 
+},{
+    path: '/search',
+    name: 'search',
+    component: () => import('../pages/home/search'), 
 }
 ]
