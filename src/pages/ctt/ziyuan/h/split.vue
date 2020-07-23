@@ -279,7 +279,7 @@
 		intRules,
 		floorRules
 	} from '@/common/validate-rules';
-	import {zy_queryywdetail,zySplit} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zySplit,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 
@@ -327,8 +327,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(resp => {
+			zy_querybycjrdwmc_all('zh1').then(resp => {
 				this.zh1 = resp.rows;
 				console.log(this.zh1)
 			})

@@ -237,9 +237,9 @@
 		zy_add,
 		zy_query,
 		zyCancel,
-		zy_query_ywbh,
 		quickCreateHu,
-		zy_queryywdetail
+		zy_queryywdetail,
+		zy_querybycjrdwmc_all
 	} from '@/apis/ctt-yw/zy.js'
 
 
@@ -296,8 +296,7 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(res => {
+			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){
@@ -361,7 +360,6 @@
 								this.ifExpan = false
 							}
 						}
-						// this.getQxf(this.bussinfoItems[0].zxh)
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						this.$message.error(err);
@@ -375,12 +373,9 @@
 			getHAndYw(){
 				let postData = {}
 				if(this.paramObj.hxh){
-					postData.hxh = this.paramObj.hxh
-					postData.issfyx = "1"
-					zy_query_ywbh('h',postData).then(resp => {
+					zy_query("h", {hxh: this.paramObj.hxh}).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
 							let lsList = resp.rows
-							// this.getQxf(lsList[0].zxh)
 							for (let i=0;i < lsList.length;i++){
 								let obj = lsList[i]
 								obj.zxh+=''
@@ -389,7 +384,6 @@
 									this.ifExpan = false
 								}
 							}
-							// this.getQxf(this.bussinfoItems[0].zxh)
 						}
 						this.checkIfEdit()
 					})

@@ -73,6 +73,10 @@
 										<bit-input label="楼号" v-model="bussinfo.lh" :rules="validateRules.NOEmpty" 
 										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<bit-input label="楼序号" v-model="bussinfo.lxh" :rules="validateRules.NOEmpty" maxlength="4" :counter="4" type="number"
+										  :disabled="is_success" :clearable="!is_success"></bit-input>
+									</v-col>
 									<v-col v-if="bussinfo.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="坐落" v-model="bussinfo.zl" disabled auto-grow></bit-input>
 									</v-col>
@@ -171,7 +175,7 @@
 import {
 	zy_add,
 	zyCancel,
-	zy_query_ywbh,
+	zy_query,
 	zy_queryywdetail,
 	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
@@ -330,9 +334,7 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zxh){
-				postData.zxh = this.paramObj.zxh
-				postData.issfyx = "1"
-				zy_query_ywbh('zh1',postData).then(resp => {
+				zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						let lsList = resp.rows
 						for (let i=0;i < lsList.length;i++){

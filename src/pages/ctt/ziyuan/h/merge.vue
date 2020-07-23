@@ -272,7 +272,7 @@
 		floorRules
 	} from '@/common/validate-rules';
 	
-	import { zyMerge,zy_add,zy_query,zy_queryywdetail } from '@/apis/ctt-yw/zy.js'
+	import { zyMerge,zy_queryywdetail,zy_querybycjrdwmc_all } from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 
@@ -337,8 +337,7 @@
 			}
 			
 			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(resp => {
+			zy_querybycjrdwmc_all('zh1').then(resp => {
 				this.zh1 = resp.rows;
 			}).catch((err) => {
 				this.$message.error(err);

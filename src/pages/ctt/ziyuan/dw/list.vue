@@ -331,35 +331,48 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					dwxh:_item.dwxh,
-				},true)
+				this.$zy_querySfql("dw",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						dwxh:_item.dwxh,
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/dw/change',{
-					type:'zybg',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("dw",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/dw/change',{
+						type:'zybg',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/dw/split", {
-					type:'zycf',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				}, true);
+				this.$zy_querySfql("dw",_item).then(resp => {
+					this.$bit.router.push("/ctt/ziyuan/dw/split", {
+						type:'zycf',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					}, true);
+				});
 			},
 			/**
 			 * 合并
 			 */
-			goMerge(){
+			async goMerge(){
+				let haveRight = false;//资源是否有权利
+				await this.$zy_querySfql("dw",this.selectedItems).catch(err => {
+					haveRight = true;
+				});
+				if(haveRight){
+					return false;
+				}
 				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				     this.$message.error('待合并单位不能少于2个,请确认!')
 				 	return false

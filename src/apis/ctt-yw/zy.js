@@ -7,7 +7,7 @@ import cttbase from '../ctt-base.js'
  * 查询资源是否无权利接口：1.成功则无权利。2.失败则有权利，会有提示【该资源存在权利，无法进行相关操作！】。
  * zy：资源名小写
  * obj: 资源对象或数组
- */ 
+ */
 const zy_querySfql = (zy, obj) => {
 	let temp = {};
 	if(Array.isArray(obj)){
@@ -36,7 +36,7 @@ export const zy_querybycjrdwmc = (zy, pageno, pagesize, data) => http.post('/bus
 });
 // 资源的创建者单位查询接口-有效全部
 export const zy_querybycjrdwmc_all = (zy) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
-	query: { 
+	query: {
 		issfyx: "1"
 	}
 });
@@ -78,8 +78,22 @@ export const zyyw_querylist = (ywxh, zy, pageNo, pageSize, data = {}) => http.po
 	}
 })
 
+//资源业务列表查询-按业务序号和单位名称
+export const zyyw_querylistBydwmc = (ywxh, zy, pageNo, pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
+    currPageNo: pageNo ? pageNo : '1',
+    pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
+    zylx: zy,
+    query: {
+        ywxh: ywxh,
+        ...data
+    }
+})
+
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
+
+//资源删除
+export const zyBusinessDelete = (zy, ywbh) => http.post('/businesszy/' + zy + '/delBusinesszy', {ywbh})
 
 //资源注销
 export const zyCancel = (zy, data) => http.post('/businesszy/' + zy + '/cancel', data)
