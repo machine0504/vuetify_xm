@@ -616,14 +616,6 @@ export default {
 };
 </script>
 <style lang="scss">
-// .headerImg {
-//   background-image: url(../../assets/banner.svg);
-//   background-repeat: no-repeat; /*   背景略平铺1_1 */
-//   background-size: 100%; /*   背景略平铺1_2 */
-//   -moz-background-size: 100%; /*   背景略平铺1_3 */
-//   background-position: center;
-//   height: 150px;
-// }
 // .icon-text {
 //   overflow: hidden; /*自动隐藏文字*/
 //   text-overflow: ellipsis; /*文字隐藏后添加省略号*/

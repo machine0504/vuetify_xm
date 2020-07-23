@@ -48,7 +48,10 @@ export default {
       url=require('../../assets/imgerr.jpg')
     },
     share(){
-      this.$bit.plugins.bitShare(`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`)
+      let shareObj={
+        imageUrl:`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`
+      }
+      this.$bit.plugins.bitShare(shareObj)
     }
   }
 };
