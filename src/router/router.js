@@ -45,7 +45,7 @@ router.beforeEach(async (to, from, next) => {
 	await Vue.prototype.$loading.hide();
 	if(baseconf.baseconf.login=='wanshitong'){
 		//皖事通登录
-		if(to.path=='/index'||to.path == '/login'){
+		if(to.path=='/index'){
 			store.commit('appBar/set', {
 				logoType: 1,
 				title:'I I 平台'
@@ -93,6 +93,7 @@ router.beforeEach(async (to, from, next) => {
 				if(to.path==='/user/joinunit'){
 					next()
 				}else{
+					console.log(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
 					next(`/login?_topath=${encodeURIComponent(to.fullPath)}`);
 				}
 			}

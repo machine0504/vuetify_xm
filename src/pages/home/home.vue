@@ -137,10 +137,9 @@ export default {
             this.$store.commit("isLogin", true);
             //存到vuex
             await this.$store.commit("userInfo/set", res);
-            this.$router.replace("/index");
+						await this.topathFn();
             await this.useInitFn();
-          })
-          .catch(async err => {
+          }).catch(async err => {
             await this.$loading.hide();
             this.$confirm("数据获取失败,请退出重试!", [
               {
@@ -157,24 +156,27 @@ export default {
         ) {
           this.$store.commit("isLogin", true);
           await this.useInitFn();
+					await this.topathFn();
         } else {
-          // this.$bit.storage.clear();
-          // this.$bit.session.clear();
-          // this.$confirm("未获取到token!", [
-          //   {
-          //     text: "知道了",
-          //     onPress: () => {}
-          //   }
-          // ]);
+          this.$bit.storage.clear();
+          this.$bit.session.clear();
+          this.$confirm("未获取到token!", [
+            {
+              text: "知道了",
+              onPress: () => {}
+            }
+          ]);
         }
       }
     } else if (baseconf.baseconf.login == "amazon") {
       if (this.$bit.storage.getItem("isToken")) {
         this.$store.commit("isLogin", true);
         await this.useInitFn();
+				await this.topathFn();
       } else {
         this.$bit.storage.clear();
         this.$bit.session.clear();
+				//跳到登录
         this.$bit.router.push("/login");
       }
     } else {
@@ -211,7 +213,7 @@ export default {
     //   }
     // });
   },
-  methods: {
+	methods: {
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
@@ -611,11 +613,28 @@ export default {
     },
     mylist() {
       this.$router.push("list");
-    }
+    },
+		//有目标页跳转目标页
+		async topathFn(){
+			let _topath;
+			if(this.$route.query._topath){
+				_topath = this.$route.fullPath.replace('/index?_topath=','') ;
+				await this.$bit.storage.setItem('_topath',_topath);
+				console.log('存储跳转目标:',_topath);
+				await this.$bit.router.replace('/index');
+			}
+			let __topath = await this.$bit.storage.getItem('_topath');
+			await this.$bit.storage.removeItem('_topath');
+			console.log('获取跳转目标:',decodeURIComponent(__topath));
+			if(__topath){
+				await this.$bit.router.push(decodeURIComponent(__topath));
+			}	
+		}
+		
   }
 };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 // .headerImg {
 //   background-image: url(../../assets/banner.svg);
 //   background-repeat: no-repeat; /*   背景略平铺1_1 */
