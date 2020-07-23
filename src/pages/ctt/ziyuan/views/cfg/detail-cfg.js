@@ -44,7 +44,9 @@ let Create = {
         }
     }],
     pageData: {
-        bussInfoItems: [{}],
+        bussInfoItems(){
+            return [{}]
+        } ,
     }
 }
 
