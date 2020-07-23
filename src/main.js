@@ -71,6 +71,14 @@ Vue.use(BitTitle)
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
 
+//资源-幢组件：bit-res-zh1
+import BitResZh1 from '@/components/res/bit-res-zh1/index.js'
+Vue.use(BitResZh1)
+
+//资源-户组件：bit-res-h
+import BitResH from '@/components/res/bit-res-h/index.js'
+Vue.use(BitResH)
+
 //自定义滚动条
 import ScrollBar from '@/common/scrollbar'
 //对应的css

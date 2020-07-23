@@ -651,11 +651,11 @@ const plugins = {
 					Croods.scanQRCode({
 						success: function (res) {
 							res.text = res.result;
-							alert('wan'+res)
+							alert('wan' + res)
 							resolve(res);
 						},
 						fail: function (msg) {
-							alert('wan'+msg)
+							alert('wan' + msg)
 							reject(msg)
 						}
 					});
@@ -666,21 +666,26 @@ const plugins = {
 		}
 	},
 	//分享
-	bitShare: async (shareObj)=>{
+	bitShare: async (shareObj) => {
 		if (baseconf.baseconf.login == 'amazon') {
-			//还在测试
+			let cordova = window.cordova;
+			if (cordova) {
+				window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
+			} else {
+				Vue.prototype.$message.error('请在app中分享')
+			}
 		} else if (baseconf.baseconf.login == 'wanshitong') {
 			return new Promise((resolve, reject) => {
 				let Croods = window.croods;
 				if (Croods) {
 					Croods.customPlugin({
 						action: 'AppSharePlugin.singlePictureShare',
-						params: {imageUrl:shareObj.imageUrl,platformType:'1'},
+						params: { imageUrl: shareObj.imageUrl, platformType: '1' },
 						success: function (res) {
-							resolve(res)
+							resolve(res);
 						},
-						fail: function (msg) {
-							reject(msg)
+						fail: function (err) {
+							reject(err);
 						}
 					});
 				} else {
@@ -689,7 +694,7 @@ const plugins = {
 			})
 		}
 	}
-	
+
 }
 
 

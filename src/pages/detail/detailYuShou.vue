@@ -1,6 +1,6 @@
 <template>
 	<div class="page-apply pa-4">
-		<v-form ref="form" lazy-validation>
+		<v-form v-if="ifShow" ref="form" lazy-validation>
 			<!-- 活动 -->
 			<template v-if="ywdy">
 				<div class="modules-div">
@@ -173,6 +173,19 @@
 				</div>
 			</template>
 		</v-form>
+
+		<!-- 未获取到或匹配到数据 start -->
+		<template v-else>
+			<bit-empty tip="未获取到数据">
+				<template v-slot:btn>
+					<v-btn depressed small @click="init" color="primary">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-empty>
+		</template>
+		<!-- 未获取到或匹配到数据 end -->
 	</div>
 </template>
 <script>
@@ -182,6 +195,7 @@ export default {
 	components: { upLoad },
 	data() {
 		return {
+			ifShow:false,
 			selectYwxl:null,
 			qllxData: JSON.parse(window.localStorage.getItem('tempSelectList')).qllx,
 			qlxzData: JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz,
@@ -215,17 +229,8 @@ export default {
 		};
 	},
 	async activated() {
-		//必须得登录
-		if(!this.$bit.storage.getItem('isToken')){
-			this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
-			return false;
-		}else{
-			if(this.$route.query.ywbh&&this.$route.query.ywxh){
-				await this.init();
-			}else{
-				this.$confirm('参数错误!',[{text:'知道了'}])
-			}
-		}
+		await this.init();
+
 
 	},
 	async beforeRouteLeave(to, from, next) {
@@ -242,6 +247,19 @@ export default {
 	methods: {
 		//初始化
 		async init() {
+			//必须得登录
+			if(!this.$bit.storage.getItem('isToken')){
+				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+				return false;
+			}else{
+				if(this.$route.query.ywbh&&this.$route.query.ywxh){
+					//下一步
+				}else{
+					this.$confirm('参数错误!',[{text:'知道了'}])
+					return false;
+				}
+			}
+
 			this.zhlist = [];
 			this.jdrData = {};//获取将登人
 			this.ywxh = this.$route.query.ywxh;
@@ -274,6 +292,7 @@ export default {
 					// console.log("jdrData");
 					// console.log(this.jdrData);
 					this.$loading.hide();
+					this.ifShow = true;
 				}).catch(async err => {
 					console.log("err");
 					console.log(err);

@@ -12,7 +12,7 @@
         <!--   t7p2     -->
         <p> 1．按照套内建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems"
-                       :history.sync="history.t7p2_1"
+                       :history="'人民币'"
                        :disabled="htnr.t7p1_1 !== '1'"
                        v-model="htnr.t7p2_1" />
             （币种）
@@ -25,7 +25,7 @@
             元，
             总价款为
             <ht-select :items="bzItems"
-                       :history.sync="history.t7p2_3"
+                       :history="'人民币'"
                        :disabled="htnr.t7p1_1 !== '1'"
                        v-model="htnr.t7p2_3" />
             （币种）
@@ -42,7 +42,7 @@
         <!--   t7p3     -->
         <p> 2．按照建筑面积计算，该商品房单价为每平方米
             <ht-select :items="bzItems"
-                       :history.sync="history.t7p3_1"
+                       :history="'人民币'"
                        :disabled="htnr.t7p1_1 !== '2'"
                        v-model="htnr.t7p3_1" />
             （币种）
@@ -55,7 +55,7 @@
             元，
             总价款为
             <ht-select :items="bzItems"
-                       :history.sync="history.t7p3_3"
+                       :history="'人民币'"
                        :disabled="htnr.t7p1_1 !== '2'"
                        v-model="htnr.t7p3_3" />
             （币种）
@@ -72,7 +72,7 @@
         <!--   t7p4     -->
         <p> 3．按照套计算，该商品房总价款为
             <ht-select :items="bzItems"
-                       :history.sync="history.t7p4_1"
+                       :history="'人民币'"
                        :disabled="htnr.t7p1_1 !== '3'"
                        v-model="htnr.t7p4_1" />
             （币种）
@@ -94,7 +94,7 @@
                               :history.sync="history.t7p5_1" />
             计算，该商品房总价款为
             <ht-select :items="bzItems"
-                       :history.sync="history.t7p5_2"
+                       :history="'人民币'"
                        :disabled="htnr.t7p1_1 !== '4'"
                        v-model="htnr.t7p5_2" />
             （币种）
@@ -113,7 +113,7 @@
         <!--   t8p1     -->
         <p>（一）签订本合同前，买受人已向出卖人支付定金
             <ht-select :items="bzItems"
-                       :history.sync="history.t8p1_1"
+                       :history="'人民币'"
                        v-model="htnr.t8p1_1" />
             （币种）
             <ht-auto-complete v-model="htnr.t8p1_2"
@@ -162,7 +162,7 @@
             期支付该商品房全部价款，首期房价款
             <ht-select :items="bzItems"
                        :disabled="htnr.t8p2_1 !== '2'"
-                       :history.sync="history.t8p4_3"
+                       :history="'人民币'"
                        v-model="htnr.t8p4_3" />
             （币种）
             <ht-auto-complete v-model="htnr.t8p4_4"
@@ -197,7 +197,7 @@
             前支付首期房价款
             <ht-select :items="bzItems"
                        :disabled="htnr.t8p2_1 !== '3'"
-                       :history.sync="history.t8p6_3"
+                       :history="'人民币'"
                        v-model="htnr.t8p6_3" />
             （币种）
             <ht-auto-complete v-model="htnr.t8p6_4"
@@ -219,7 +219,7 @@
         <p>余款
             <ht-select :items="bzItems"
                        :disabled="htnr.t8p2_1 !== '3'"
-                       :history.sync="history.t8p7_1"
+                       :history="'人民币'"
                        v-model="htnr.t8p7_1" />
             （币种）
             <ht-auto-complete v-model="htnr.t8p7_2"

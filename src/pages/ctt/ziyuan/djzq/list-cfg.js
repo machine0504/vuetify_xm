@@ -49,13 +49,6 @@ let List = {
             align: 'center',
             width: 150,
         },
-        {
-            text: '操作',
-            value: 'actions',
-            align: 'center',
-            sortable: false,
-            width: 280,
-        },
     ],
     pageData: {
         djqItems:queryDjqItem,
@@ -69,7 +62,7 @@ let FillIn = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '地籍子区名称', value: 'djzqmc', align: 'center'},
+        // {text: '地籍子区名称', value: 'djzqmc', align: 'center'},
     ]
 }
 
@@ -80,7 +73,7 @@ let Approve = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '地籍子区名称', value: 'djzqmc', align: 'center'},
+        // {text: '地籍子区名称', value: 'djzqmc', align: 'center'},
     ]
 }
 
@@ -93,7 +86,7 @@ let Feedback = {
         {text: '办结时间', value: "wcsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '地籍子区名称', value: 'djzqmc', align: 'center'},
+        // {text: '地籍子区名称', value: 'djzqmc', align: 'center'},
     ],
 }
 

@@ -1,11 +1,46 @@
 <template>
 	<v-container fluid>
+		<v-navigation-drawer v-model="drawer" width="80%" absolute temporary right>
+			<template>
+				<v-form ref="form">
+					<!-- <div class="bit-title"><bit-title title="期现房"></bit-title></div> -->
+					<div class="seller-content">
+						<div class="seller-div mb-3">
+							<v-col cols="12" class="py-2">
+								<p>期现房</p>
+							
+								<v-btn-toggle v-model="jzhwzht" rounded group dense>
+									<v-btn value="2" outlined color="blue">期房</v-btn>
+									<v-btn value="3" outlined color="blue">现房</v-btn>
+								</v-btn-toggle>
+							</v-col>
+							<v-col cols="12" class="py-2" dense>
+								<bit-input label="坐落" v-model="zl" placeholder="支持模糊查找" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="项目名称" v-model="xmmc" placeholder="请输入项目全称" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="幢序号" v-model="zxh" clearable></bit-input>
+							</v-col>
+						</div>
+					</div>
+					<v-col class="py-0 d-flex justify-space-around" cols="12">
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="clear">重置</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="submit">确定</v-btn>
+					</v-col>
+					
+				</v-form>
+			</template>
+		
+		</v-navigation-drawer>
 		<v-row class="mb-12">
-			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="zxh" label="输入幢序号,精确查询" class="mx-4" clearable="" outlined dense>
-				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-				<v-btn v-if="showSelect && ywxh==7953" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+			<v-col v-if="czBtn" cols="12 pb-0" class="py-0 d-flex">
+				<v-btn color="mr-4 blue darken-3" width="50px" dark @click.stop="drawer = !drawer">
+				 <span>筛选</span>
+				 <v-icon>mdi-filter-outline</v-icon>
+				</v-btn>
+				<v-btn v-if="showSelect && ywxh==7953" width="50px" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -77,17 +112,25 @@
 <script>
 	import {
 		zy_query_fy,
-		zy_querybycjr,
+		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
-
+	
 	export default {
 		data: () => ({
+			//筛选区域
+			zxh: null,
+			jzhwzht:null,
+			zl:null,
+			xmmc:null,
+			drawer: null,
+			items:[
+				{ title: 'Home', icon: 'dashboard' },
+				{ title: 'About', icon: 'question_answer' },
+			],
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
-			//查询区域
-			zxh: null,
 			//data-table控制区
 			expanded: [],
 			//数据总条数
@@ -212,7 +255,7 @@
 						postData.zxh = this.zxh
 					}
 					//先改为按创建者查询，后面调整
-					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -359,7 +402,26 @@
 						ywxh:this.ywxh
 					},true)
 				 }
-			}
+			},
+			submit () {
+				let postData = {
+					jzhwzht:this.jzhwzht,
+					zl:this.zl,
+					xmmc:this.xmmc,
+					zxh:this.zxh
+				}
+				zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					this.tableItems = resp.rows
+					this.itemsTotal = resp.total ? resp.total : 0
+				})
+				this.drawer = ! this.drawer
+			},
+			clear () {
+				this.jzhwzht = null;
+				this.zl = null;
+				this.xmmc = null;
+				this.zxh = null;
+			},
 		}
 	}
 </script>

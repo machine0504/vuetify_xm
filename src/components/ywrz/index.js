@@ -10,7 +10,9 @@ export default {
 					ywbh: ywbh
 				}).then(res => {
 					console.log("公共业务日志组件，获取数据", res);
-					res.ywrz.shift();//删除正在进行中的日志
+					if (res.ywrz && !res.ywrz[0].wcsj) { //删除最新的正在进行中的日志
+						res.ywrz.shift(); //删除正在进行中的日志
+					}
 					YwrzInit.ywrz = res.ywrz;
 					YwrzInit.show = true;
 					document.body.appendChild(YwrzInit.$el)

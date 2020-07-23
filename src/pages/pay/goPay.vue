@@ -1,30 +1,31 @@
 <template>
   <v-container>
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
-        <v-alert text color="info" v-if="allList.shui.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费</h4>
-            <v-checkbox color="info" @change="checkboxBt(allList.shui,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
+        <v-alert text color="info" v-if="chenShouData.length > 0">
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(买方)</h4>
+            <v-checkbox  v-if="!(ifNeedConfirm && ifAmazon)" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
             <template v-if="chenShouData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
-                    <v-col cols="4" class="text-left">
+                    <v-col cols="6" class="text-left">
                     {{ item.sfzjlb }}：
                     </v-col>
-                    <v-col cols="8" class="text-right">
-                    {{ item.xzhbqfs }}元(买方)
+                    <v-col cols="6" class="text-right">
+                    {{ item.xzhbqfs }}元
                     </v-col>
                 </v-row>
             </template>
+        </v-alert>
 
-
-            <v-divider v-if="(zhuanRangData.length > 0) && (chenShouData.length > 0)" class="my-4 info" style="opacity: 0.22"></v-divider>
-
+        <v-alert text color="info" v-if="zhuanRangData.length > 0">
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(卖方)</h4>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label=""></v-checkbox>
             <template v-if="zhuanRangData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
-                    <v-col cols="4" class="text-left">
+                    <v-col cols="6" class="text-left">
                     {{ item.sfzjlb }}：
                     </v-col>
-                    <v-col cols="8" class="text-right">
-                    {{ item.xzhbqfs }}元(卖方)
+                    <v-col cols="6" class="text-right">
+                    {{ item.xzhbqfs }}元
                     </v-col>
                 </v-row>
             </template>
@@ -32,12 +33,12 @@
 
         <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
-            <v-checkbox @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
-                <v-col cols="4" class="text-left">
+                <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
                 </v-col>
-                <v-col cols="8" class="text-right">
+                <v-col cols="6" class="text-right">
                 {{ item.xzhbqfs }}元
                 </v-col>
             </v-row>
@@ -45,12 +46,12 @@
 
         <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
-            <v-checkbox @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
-                <v-col cols="4" class="text-left">
+                <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
                 </v-col>
-                <v-col cols="8" class="text-right">
+                <v-col cols="6" class="text-right">
                 {{ item.xzhbqfs }}元
                 </v-col>
             </v-row>
@@ -58,12 +59,12 @@
 
         <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
-            <v-checkbox @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fksfk" :key="index">
-                <v-col cols="4" class="text-left">
+                <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
                 </v-col>
-                <v-col cols="8" class="text-right">
+                <v-col cols="6" class="text-right">
                 {{ item.xzhbqfs }}元
                 </v-col>
             </v-row>
@@ -72,12 +73,12 @@
 
         <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
-            <v-checkbox @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.wxzj" :key="index">
-                <v-col cols="4" class="text-left">
+                <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
                 </v-col>
-                <v-col cols="8" class="text-right">
+                <v-col cols="6" class="text-right">
                 {{ item.xzhbqfs }}元
                 </v-col>
             </v-row>
@@ -98,10 +99,8 @@
 
 
         <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
-            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
-                立即支付
-            </v-btn> -->
-            <v-btn @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
+            <v-btn v-if="ifNeedConfirm && ifAmazon" @click="goTaxDeclaration" width="250" outlined color="#3198df">税务申报</v-btn>
+            <v-btn v-else @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
 
@@ -169,6 +168,7 @@ export default {
     return {
         sheet: false,
         checkbox1:false,
+        checkbox1_2:false,
         checkbox2:false,
         checkbox3:false,
         checkbox4:false,
@@ -190,9 +190,17 @@ export default {
         ids:[],
         payOrderNo:"",
         orderNo:"",
+        ifNeedTaxDeclaration:false,
+        ifAmazon:false,
+        payItemsId:[],
     };
   },
   created() {
+    if(baseUrl.ifAmazon == true){
+        this.ifAmazon = true;
+    }else{
+        this.ifAmazon = false;
+    }
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
     this.getPayList();
@@ -209,14 +217,28 @@ export default {
         for(let i = 0;item.length > i; i++){
             money = money + item[i].xzhbqfs
         }
+        console.log('money');
+        console.log(money);
         if(checkbox == false){
             this.zhiFuJinEr = this.zhiFuJinEr - money;
+            console.log('1111');
         }else{
             this.zhiFuJinEr = this.zhiFuJinEr + money;
+            console.log('2222');
         }
+        console.log('zhiFuJinEr');
+        console.log(this.zhiFuJinEr);
+        // this.zhiFuJinEr = this.zhiFuJinEr.toFixed(2);
 
     },
-    getPayList() {
+    goTaxDeclaration(){
+        this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shuiData[0].ywbh }).then(res => {
+            console.log('Confirm');
+            console.log(res);
+            this.getPayList();
+        });
+    },
+    async getPayList() {
         this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
             console.log('获取税费列表');
             console.log(res);
@@ -245,33 +267,99 @@ export default {
             for (let i = 0; this.shuiData.length > i; i++) {
                 this.ids.push(this.shuiData[i].sfzjxh);
             }
-
+            this.ifNeedTaxDeclaration = false;
             //总金额-------
             for(let i = 0; this.allList.fei.length > i; i++){
                 this.zje = this.zje + this.allList.fei[i].xzhbqfs;
+                if(this.allList.fei[i].sfzzt == -1){
+                    this.ifNeedTaxDeclaration = true;
+                }
             }
             for(let i = 0; this.allList.fksfk.length > i; i++){
                 this.zje = this.zje + this.allList.fksfk[i].xzhbqfs;
+                if(this.allList.fksfk[i].sfzzt == -1){
+                    this.ifNeedTaxDeclaration = true;
+                }
             }
             for(let i = 0; this.allList.ldgh.length > i; i++){
                 this.zje = this.zje + this.allList.ldgh[i].xzhbqfs;
+                if(this.allList.ldgh[i].sfzzt == -1){
+                    this.ifNeedTaxDeclaration = true;
+                }
             }
             for(let i = 0; this.allList.shui.length > i; i++){
                 this.zje = this.zje + this.allList.shui[i].xzhbqfs;
+                if(this.allList.shui[i].sfzzt == -1){
+                    this.ifNeedTaxDeclaration = true;
+                }
             }
             for(let i = 0; this.allList.wxzj.length > i; i++){
                 this.zje = this.zje + this.allList.wxzj[i].xzhbqfs;
+                if(this.allList.wxzj[i].sfzzt == -1){
+                    this.ifNeedTaxDeclaration = true;
+                }
             }
             this.zje = this.zje.toFixed(2);
         });
     },
     async submit1(){
-
-        if((this.checkbox1 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+        if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
             this.$message.error("请勾选需要支付的费用!");
             return;
         }
-        this.sheet = !this.sheet;
+
+        if(this.ifAmazon == true){
+            this.pay1();
+        }else{
+            this.sheet = !this.sheet;
+        }
+
+        
+    },
+    async pay1(){
+        let data = {};
+        data.ywbh = this.ywbh;
+        data.amount = this.zhiFuJinEr;
+        data.payItems = [];
+        if(this.checkbox1 == true){
+            for(let i = 0; this.chenShouData.length > i; i++){
+                data.payItems.push(this.chenShouData[i].sfzjxh);
+            }
+        }
+        if(this.checkbox1_2 == true){
+            for(let i = 0; this.zhuanRangData.length > i; i++){
+                data.payItems.push(this.zhuanRangData[i].sfzjxh);
+            }
+        }
+        if(this.checkbox2 == true){
+            for(let i = 0; this.allList.ldgh.length > i; i++){
+                data.payItems.push(this.allList.ldgh[i].sfzjxh);
+            }
+        }
+        if(this.checkbox3 == true){
+            for(let i = 0; this.allList.fei.length > i; i++){
+                data.payItems.push(this.allList.fei[i].sfzjxh);
+            }
+        }
+        if(this.checkbox4 == true){
+            for(let i = 0; this.allList.fksfk.length > i; i++){
+                data.payItems.push(this.allList.fksfk[i].sfzjxh);
+            }
+        }
+        if(this.checkbox5 == true){
+            for(let i = 0; this.allList.wxzj.length > i; i++){
+                data.payItems.push(this.allList.wxzj[i].sfzjxh);
+            }
+        }
+        console.log("data");
+        console.log(data);
+        return;
+        await this.$http.post('/pay/createOrder', data).then(res => {
+            console.log('发起下单');
+            console.log(res);
+            window.open(res.payUrl, '_blank');
+            this.$bit.router.back();
+        });
     },
     async submit(){
         // this.payOrderNo = "";
@@ -294,7 +382,7 @@ export default {
         // data2.orderInfo = {};
         // data2.orderInfo.payOrderNo = this.payOrderNo;
         // data2.orderInfo.orderNo = this.orderNo;
-        if((this.checkbox1 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+        if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
             this.$message.error("请勾选需要支付的费用!");
             return;
         }

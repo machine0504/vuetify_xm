@@ -1,11 +1,32 @@
 <template>
 	<v-container fluid>
+		<v-navigation-drawer v-model="drawer" width="80%" absolute temporary right>
+			<template>
+				<v-form ref="form">
+					<div class="seller-content">
+						<div class="seller-div mb-3">
+							<v-col cols="12" class="py-2">
+								<bit-input label="单位名称" v-model="dwqch" placeholder="支持模糊查询" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="证件号码" v-model="zjhm" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="单位序号" v-model="dwxh" clearable></bit-input>
+							</v-col>
+						</div>
+					</div>
+					<v-col class="py-0 d-flex justify-space-around" cols="12">
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="clear">重置</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="submit">确定</v-btn>
+					</v-col>
+				</v-form>
+			</template>
+		</v-navigation-drawer>
 		<v-row class="mb-12">
-			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="dwqch" label="输入单位名称,精确查询" class="mx-4" clearable="" outlined dense>
-				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-				<v-btn v-if="showSelect && ywxh==7673" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+			<v-col v-if="czBtn" cols="12 pb-3" class="py-0 d-flex">
+				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">筛选</v-btn>
+				<v-btn v-if="showSelect && ywxh==7673" width="10%" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -83,8 +104,14 @@
 
 	export default {
 		data: () => ({
+			drawer: null,
+			items:[
+				{ title: 'Home', icon: 'dashboard' },
+				{ title: 'About', icon: 'question_answer' },
+			],
 			//查询区域
-			dwqch: "",
+			dwqch: null,
+			zjhm: null,
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
@@ -356,6 +383,23 @@
 											ywxh:this.ywxh
 										},true)
 				 }
+			},
+			submit () {
+				let postData = {
+					dwqch:this.dwqch,
+					zjhm:this.zjhm,
+					dwxh:this.dwxh
+				}
+				zy_query_fy('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					this.tableItems = resp.rows
+					this.itemsTotal = resp.total ? resp.total : 0
+				})
+				this.drawer = ! this.drawer
+			},
+			clear () {
+				this.dwqch = null;
+				this.zjhm = null;
+				this.dwxh = null;
 			}
 		}
 	}

@@ -1,6 +1,6 @@
 <template>
 	<div class="page-apply pa-4">
-		<v-form ref="form" lazy-validation>
+		<v-form v-if="ifShow" ref="form" lazy-validation>
 			<!-- 活动 -->
 			<template v-if="ywdy">
 				<div class="modules-div">
@@ -168,6 +168,19 @@
 				</div>
 			</template>
 		</v-form>
+
+		<!-- 未获取到或匹配到数据 start -->
+		<template v-else>
+			<bit-empty tip="未获取到数据">
+				<template v-slot:btn>
+					<v-btn depressed small @click="init1" color="primary">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-empty>
+		</template>
+		<!-- 未获取到或匹配到数据 end -->
 	</div>
 </template>
 <script>
@@ -177,6 +190,7 @@ export default {
 	components: { upLoad },
 	data() {
 		return {
+			ifShow:false,
 			selectYwxl:null,
 			qllxData: JSON.parse(window.localStorage.getItem('tempSelectList')).qllx,
 			qlxzData: JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz,
@@ -209,28 +223,8 @@ export default {
 		};
 	},
 	async activated() {
-			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
-			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
-			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
 
-		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// console.log("qllxData");
-			// console.log(this.qlxzData);
-			// console.log("zhlist");
-			// console.log(this.zhlist);
-			// console.log("grInfo");
-			// console.log(grInfo);
-
-		await this.init();
-		//获取将登人
-		await this.$http.get("/v1/user/getSession").then(res => {
-			console.log("res");
-			console.log(res);
-			this.jdrData = res;
-	
-		}).catch(err=>{
-			console.log(err);
-		});
+		await this.init1();
 
 	},
 	async beforeRouteLeave(to, from, next) {
@@ -246,6 +240,28 @@ export default {
 	},
 	methods: {
 		//初始化
+		async init1() {
+			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
+			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
+			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
+
+			//必须得登录
+			if(!this.$bit.storage.getItem('isToken')){
+				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+				return false;
+			}
+
+			//获取将登人
+			await this.$http.get("/v1/user/getSession").then(res => {
+				console.log("res");
+				console.log(res);
+				this.jdrData = res;
+				this.init();
+			}).catch(err=>{
+				console.log(err);
+			});
+		},
+		//初始化
 		async init() {
 			this.ywxh = this.$route.query.ywxh;
 			this.htwh = null;
@@ -255,6 +271,8 @@ export default {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
+						this.ifShow = true;
+						await this.$loading.hide();
 					}
 				}).catch(async err => {
 					await this.$loading.hide();

@@ -1,36 +1,39 @@
 <template>
     <div>
-        <span v-for="(dwInfo,index) in ywInfo.dkr"
-              :key="'dwInfo'+index">
+        <span v-for="(srf,index) in ywInfo.srf"
+              :key="'srf'+index">
             <p class="mt-10">贷款人：
-                <ht-auto-complete v-model="dwInfo.dwqch"
+                <ht-auto-complete v-model="srf.srfqch"
                                   read-only />
             </p>
              <p>证件类别：
-                 <ht-auto-complete v-model="dwInfo.zjlb"
+                 <ht-auto-complete v-model="srf.srfzjlb"
                                    read-only />
              </p>
                 <p>证件号码：
-                 <ht-auto-complete v-model="dwInfo.zjhm"
+                 <ht-auto-complete v-model="srf.srfzjhm"
                                    read-only />
              </p>
             <p>联系地址：
-                <ht-auto-complete v-model="dwInfo.lxdz"
+                <ht-auto-complete v-model="srf.srflxdz"
                                   lg
-                                  :history.sync="history.dkr_lxdz" />
+                                  read-only />
             </p>
             <p>联系电话：
-                <ht-auto-complete v-model="dwInfo.lxdh"
-                                  :history.sync="history.dkr_lxdh"/>
+                <ht-auto-complete v-model="srf.srflxdh"
+                                  read-only />
             </p>
+            <span v-for="(dlr,index) in srf.srfdlr"
+                  :key="'srfdlr'+index">
                  <p>法人代表：
-                    <ht-auto-complete v-model="dwInfo.dlrqch"
-                                      :history.sync="history.dkr_dlrqch" />
+                    <ht-auto-complete v-model="dlr.dlrqch"
+                                      read-only />
                 </p>
                  <p>联系电话：
-                     <ht-auto-complete v-model="dwInfo.dlrlxdh"
-                                       :history.sync="history.dkr_dlrlxdh"/>
+                     <ht-auto-complete v-model="dlr.dlrlxdh"
+                                       read-only />
                  </p>
+            </span>
 
         </span>
 
@@ -142,22 +145,23 @@
 
         <p>第二条 贷款人同意贷给借款人个人住房贷款，金额为人民币
             <ht-auto-complete v-model="ywInfo.cjjg"
-                              number read-only/>
+                               number read-only/>
             (大写
             <ht-money-uppercase :value="ywInfo.cjjg" />
             )，本项贷款用于
             <ht-auto-complete v-model="htnr.t2d2"
-                              :history.sync="htnr.t2d2" />
+                              :history.sync="history.t2d2" />
             ，贷款利率为月利率
             <ht-auto-complete v-model="htnr.t2d3"
-                              :history.sync="htnr.t2d3"
+                              :history.sync="history.t2d3"
+                              ssm
                               number />
             ‰(如遇国家利率调整或借款人未按时向贷款人付息时，按中国人民银行有关规定办理)，借款期限由
-            <ht-date-picker v-model="htnr.t2d4"
-                            zh />
+            <ht-date-picker v-model="ywInfo.qlqsrq"
+                            zh read-only/>
             起至
-            <ht-date-picker v-model="htnr.t2d5"
-                            zh />
+            <ht-date-picker v-model="ywInfo.qljsrq"
+                            zh read-only/>
             止。
         </p>
 
@@ -175,10 +179,12 @@
                             zh />
             ，首期还款金额为
             <ht-auto-complete v-model="htnr.t3d4"
+                              sm
                               number />
             元，剩余款项分
             <ht-auto-complete v-model="htnr.t3d5"
                               :history.sync="history.t3d5"
+                              ssm
                               number />
             月偿还(具体还款日期及金额详见还款计划表)
         </p>
@@ -190,16 +196,19 @@
         <p>第七条 借款人应按本合同订立的还款计划按期足额归还贷款本息。如需延期还款，借款人必须在还款日前 5天提出延期申请，经贷款人同意后，办理延期还款手续，贷款人按本合同第二条订立的贷款利率收取利息。贷款人不同意延期还款或借款人不提出延期申请的，贷款逾期后，贷款人按规定计收逾期利息。借款人申请延期的次数不超过
             <ht-auto-complete v-model="htnr.t7d1"
                               :history.sync="history.t7d1"
+                              ssm
                               number />
             次，且每次延期的期限不超过
             <ht-auto-complete v-model="htnr.t7d2"
                               :history.sync="history.t7d2"
+                              ssm
                               number />
             个月。
         </p>
         <p>借款人可以提前归还全部贷款，但必须提前
             <ht-auto-complete v-model="htnr.t7d3"
                               :history.sync="history.t7d3"
+                              ssm
                               number />
             天书面通知贷款人，已计收的`贷款利息不再调整。
         </p>

@@ -1,4 +1,4 @@
-import {zy_querybycjr, zyyw_querylist} from '@/apis/ctt-yw/zy'
+import {zy_querybycjrdwmc, zyyw_querylist} from '@/apis/ctt-yw/zy'
 
 let navButtons = [
     {
@@ -115,16 +115,23 @@ let List = {
                 {
                     text: '详细',
                     show: true,
+                    color: 'green lighten-4',
                     click($vue, item) {
-                        $vue.$parent.goTo('detail', true, {
-                            bussInfoItems: [item],
-                            xzqhItems: $vue.params.xzqhItems,
-                            ywbh: item.ywbh
-                        })
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        // console.log('params', params)
+                        params.ywbh = item.ywbh
+                        params.bussInfoItems = [item]
+                        $vue.$parent.goTo('detail', true, params)
                     },
                 },
                 {
                     text: '变更',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return $vue.ywxh == $vue.hddy.bgtx
                     },
@@ -133,11 +140,20 @@ let List = {
                             old: [item],
                             new: [{...item}]
                         }
-                        $vue.$parent.goTo('change', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        params.ywbh = item.ywbh
+                        params.bussInfo = bussInfo
+                        $vue.$parent.goTo('change', true, params)
                     },
                 },
                 {
                     text: '拆分',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return $vue.ywxh == $vue.hddy.cftx
                     },
@@ -146,16 +162,33 @@ let List = {
                             old: [item],
                             new: [{...item}, {...item}]
                         }
-                        $vue.$parent.goTo('split', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        params.ywbh = item.ywbh
+                        params.bussInfo = bussInfo
+                        $vue.$parent.goTo('split', true, params)
                     },
                 },
                 {
                     text: '注销',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return $vue.ywxh == $vue.hddy.zxtx
                     },
                     click($vue, item) {
-                        $vue.$parent.goTo('cancel', true, {bussInfoItems: [item]})
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        params.ywbh = item.ywbh
+                        params.bussInfoItems = [item]
+                        $vue.$parent.goTo('cancel', true, params)
                     },
                 },
             ]
@@ -169,7 +202,7 @@ let List = {
         if ($vue.search) {
             params[$vue.cfg.searchColumn] = $vue.search
         }
-        return zy_querybycjr($vue.zy, pageNo, perPageNum, params)
+        return zy_querybycjrdwmc($vue.zy, pageNo, perPageNum, params)
     },
     showXjBtn($vue) {
         return $vue.ywxh == $vue.hddy.xjtx
@@ -199,6 +232,7 @@ let Approve = {
             actions: [
                 {
                     text: '回退',
+                    color: 'red lighten-4',
                     show($vue, item) {
                         return item.zt === 0 && item.hdwzh != '首活动'
                     },
@@ -211,6 +245,7 @@ let Approve = {
                 },
                 {
                     text: '提交',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return item.zt === 0
                     },
@@ -223,16 +258,17 @@ let Approve = {
                 },
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cfsh) {
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh}, 'approve')
                         } else if ($vue.ywxh == $vue.hddy.hbsh) {
-                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh,}, 'approve')
                         } else if ($vue.ywxh == $vue.hddy.bgsh) {
-                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh,}, 'approve')
                         } else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh}, 'approve')
                         }
                     },
                 }
@@ -253,6 +289,7 @@ let FillIn = {
             actions: [
                 {
                     text: '提交',
+                    color: 'blue lighten-4',
                     show($vue, item) {
                         return item.zt === 0
                     },
@@ -265,16 +302,20 @@ let FillIn = {
                 },
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx) {
-                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh}, 'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.hbtx) {
-                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh}, 'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.bgtx) {
-                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh}, 'fillIn')
+                        } else if ($vue.ywxh == $vue.hddy.zxtx) {
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh}, 'fillIn')
                         } else {
-                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh}, 'fillIn')
+
                         }
                     },
                 }
@@ -300,16 +341,17 @@ let Feedback = {
             actions: [
                 {
                     text: '详细',
+                    color: 'blue lighten-4',
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh) {
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh}, 'feedback')
                         } else if ($vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.hbsh) {
-                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh}, 'feedback')
                         } else if ($vue.ywxh == $vue.hddy.bgtx || $vue.ywxh == $vue.hddy.bgsh) {
-                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh}, 'feedback')
                         } else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh})
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh}, 'feedback')
                         }
                     },
                 }
