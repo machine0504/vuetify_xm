@@ -81,7 +81,6 @@
                 this.cfg = cfg[this.zy]
                 this.hddy = this.cfg.hddy
                 this.zyName = this.cfg.name
-                console.log('back', this.back, this.cfg.pageBack, this.cfg)
 
                 let page
                 if (this.$route.params.page) {

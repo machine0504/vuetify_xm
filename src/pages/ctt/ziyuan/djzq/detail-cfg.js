@@ -30,9 +30,6 @@ let YwDetailEdit = {
 
 let Cancel = {
     formItems,
-    pageData: {
-        djqItems: queryDjqItem
-    }
 }
 
 export default {

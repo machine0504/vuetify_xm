@@ -140,7 +140,15 @@ let List = {
                             old: [item],
                             new: [{...item}]
                         }
-                        $vue.$parent.goTo('change', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        params.ywbh = item.ywbh
+                        params.bussInfo = bussInfo
+                        $vue.$parent.goTo('change', true, params)
                     },
                 },
                 {
@@ -154,7 +162,15 @@ let List = {
                             old: [item],
                             new: [{...item}, {...item}]
                         }
-                        $vue.$parent.goTo('split', true, {bussInfo, xzqhItems: $vue.params.xzqhItems})
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        params.ywbh = item.ywbh
+                        params.bussInfo = bussInfo
+                        $vue.$parent.goTo('split', true, params)
                     },
                 },
                 {
@@ -164,7 +180,15 @@ let List = {
                         return $vue.ywxh == $vue.hddy.zxtx
                     },
                     click($vue, item) {
-                        $vue.$parent.goTo('cancel', true, {bussInfoItems: [item]})
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        params.ywbh = item.ywbh
+                        params.bussInfoItems = [item]
+                        $vue.$parent.goTo('cancel', true, params)
                     },
                 },
             ]
