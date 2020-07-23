@@ -61,7 +61,7 @@
             :key="i"
             @click="sureMember(i,item.grxh,item.isadmin)"
           >
-            <v-expansion-panel-header>{{item.grqch}}<span>({{item.isadmin===1?'单位管理员':item.grlb}})</span></v-expansion-panel-header>
+            <v-expansion-panel-header>{{item.grqch}}<span>({{item.grlb}})</span></v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
                 <v-col cols="12" sm="6">
@@ -121,6 +121,7 @@ export default {
       sshy: "",
       dwxh: "",
       fzjg: "",
+      shm:"",
       //邀请成员
       memberData: [],
       //个人序号

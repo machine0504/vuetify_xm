@@ -23,17 +23,7 @@ export default [{
   path: '/user/resetmobile/mobile',
   name: 'resetmobilemobile',
   component: () => import('../pages/user/mobile/mobile')
-},
-{
-  path: '/user/logout',
-  name: 'logout',
-  component: () => import('../pages/user/logout/logout')
-},
-{
-  path: '/user/userinfo',
-  name: 'userinfo',
-  component: () => import('../pages/user/userinfo/index')
-}, {
+},{
   path: '/user/visitmember',
   name: 'visitmember',
   component: () => import('../pages/user/visitmember/index')

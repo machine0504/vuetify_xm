@@ -1,11 +1,36 @@
 <template>
 	<v-container fluid>
+		<v-navigation-drawer v-model="drawer" width="80%" absolute temporary right>
+			<template>
+				<v-form ref="form">
+					<div class="seller-content">
+						<div class="seller-div mb-3">
+							<v-col cols="12" class="py-2">
+								<bit-input label="坐落" placeholder="支持模糊查询" v-model="zl" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<bit-input label="户序号" v-model="hxh" clearable></bit-input>
+							</v-col>
+							<!-- <v-col cols="12" class="py-2">
+								<v-text>期现房：</v-text>
+								<v-btn-toggle v-model="jzhwzht" rounded group dense>
+									<v-btn value="2" outlined color="blue">期房</v-btn>
+									<v-btn value="3" outlined color="blue">现房</v-btn>
+								</v-btn-toggle>
+							</v-col> -->
+						</div>
+					</div>
+					<v-col class="py-0 d-flex justify-space-around" cols="12">
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="clear">重置</v-btn>
+						<v-btn width="40%" color="mr-4 blue darken-3" dark @click="submit">确定</v-btn>
+					</v-col>
+				</v-form>
+			</template>
+		</v-navigation-drawer>
 		<v-row class="mb-12">
-			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-text-field v-model="hxh" label="输入户序号,精确查询" class="mx-4" clearable="" outlined dense>
-				</v-text-field>
-				<v-btn class="mr-4 blue darken-3" dark @click="resetTable()">查询</v-btn>
-				<v-btn v-if="showSelect && ywxh==8053" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
+			<v-col v-if="czBtn" cols="12 pb-3" class="py-0 d-flex">
+				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">筛选</v-btn>
+				<v-btn v-if="showSelect && ywxh==8053" width="10%" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
@@ -76,13 +101,21 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
+		zy_querySfql,
+		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
 		data: () => ({
+			search:{},
+			zl:null,
+			jzhwzht:null,
+			drawer: null,
+			items:[
+				{ title: 'Home', icon: 'dashboard' },
+				{ title: 'About', icon: 'question_answer' },
+			],
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
@@ -208,7 +241,7 @@
 					if(this.hxh){
 						postData.hxh = this.hxh
 					}
-					zy_querybycjr('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -300,35 +333,48 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/h/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					hxh:_item.hxh
-				},true)
+				this.$zy_querySfql("h",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/h/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						hxh:_item.hxh
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/h/change',{
-					type:'zybg',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("h",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/h/change',{
+						type:'zybg',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/h/split", {
-					type:'zycf',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				}, true);
+				this.$zy_querySfql("h",_item).then(resp => {
+					this.$bit.router.push("/ctt/ziyuan/h/split", {
+						type:'zycf',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					}, true);
+				});
 			},
 			/**
 			 * 合并
 			 */
-			goMerge(){
+			async goMerge(){
+				let haveRight = false;//资源是否有权利
+				await this.$zy_querySfql("h",this.selectedItems).catch(err => {
+					haveRight = true;
+				});
+				if(haveRight){
+					return false;
+				}
 				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 					this.$message.error('待合并户不能少于2个,请确认!')
 					return false
@@ -356,6 +402,22 @@
 						ywxh:this.ywxh
 					},true)
 				}
+			},
+			submit () {
+				let postData = {
+					zl:this.zl,
+					hxh:this.hxh,
+					jzhwzht:this.jzhwzht
+				}
+				zy_querybycjrdwmc('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					this.tableItems = resp.rows
+					this.itemsTotal = resp.total ? resp.total : 0
+				})
+				this.drawer = ! this.drawer
+			},
+			clear () {
+				this.zl = null;
+				this.hxh = null;
 			}
 		}
 	}

@@ -44,7 +44,9 @@ let Create = {
         }
     }],
     pageData: {
-        bussInfoItems: [{}],
+        bussInfoItems(){
+            return [{}]
+        } ,
     }
 }
 
@@ -108,9 +110,7 @@ let Cancel = {
             })
         }
     }],
-    pageData: {
-        xzqhItems: Create.pageData.xzqhItems
-    }
+    pageData: {}
 }
 
 
