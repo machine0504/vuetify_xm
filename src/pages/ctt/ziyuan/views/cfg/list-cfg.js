@@ -117,11 +117,16 @@ let List = {
                     show: true,
                     color: 'green lighten-4',
                     click($vue, item) {
-                        $vue.$parent.goTo('detail', true, {
-                            bussInfoItems: [item],
-                            xzqhItems: $vue.params.xzqhItems,
-                            ywbh: item.ywbh
-                        })
+                        let params = {}
+                        for (let key in $vue.cfg.pageData) {
+                            if ($vue.params[key]) {
+                                params[key] = $vue.params[key]
+                            }
+                        }
+                        // console.log('params', params)
+                        params.ywbh = item.ywbh
+                        params.bussInfoItems = [item]
+                        $vue.$parent.goTo('detail', true, params)
                     },
                 },
                 {
@@ -233,13 +238,13 @@ let Approve = {
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cfsh) {
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh},'approve')
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh}, 'approve')
                         } else if ($vue.ywxh == $vue.hddy.hbsh) {
-                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh,},'approve')
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh,}, 'approve')
                         } else if ($vue.ywxh == $vue.hddy.bgsh) {
-                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh,},'approve')
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh,}, 'approve')
                         } else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh},'approve')
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh}, 'approve')
                         }
                     },
                 }
@@ -277,15 +282,15 @@ let FillIn = {
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx) {
-                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh},'fillIn')
+                            $vue.$parent.goTo('ywSplitEdit', true, {ywbh: item.ywbh}, 'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.hbtx) {
-                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh},'fillIn')
+                            $vue.$parent.goTo('ywMergeEdit', true, {ywbh: item.ywbh}, 'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.bgtx) {
-                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh},'fillIn')
+                            $vue.$parent.goTo('ywChangeEdit', true, {ywbh: item.ywbh}, 'fillIn')
                         } else if ($vue.ywxh == $vue.hddy.zxtx) {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh},'fillIn')
-                        }else{
-                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh},'fillIn')
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh}, 'fillIn')
+                        } else {
+                            $vue.$parent.goTo('ywDetailEdit', true, {ywbh: item.ywbh}, 'fillIn')
 
                         }
                     },
@@ -316,13 +321,13 @@ let Feedback = {
                     show: true,
                     click($vue, item) {
                         if ($vue.ywxh == $vue.hddy.cftx || $vue.ywxh == $vue.hddy.cfsh) {
-                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh},'feedback')
+                            $vue.$parent.goTo('ywSplit', true, {ywbh: item.ywbh}, 'feedback')
                         } else if ($vue.ywxh == $vue.hddy.hbtx || $vue.ywxh == $vue.hddy.hbsh) {
-                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh},'feedback')
+                            $vue.$parent.goTo('ywMerge', true, {ywbh: item.ywbh}, 'feedback')
                         } else if ($vue.ywxh == $vue.hddy.bgtx || $vue.ywxh == $vue.hddy.bgsh) {
-                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh},'feedback')
+                            $vue.$parent.goTo('ywChange', true, {ywbh: item.ywbh}, 'feedback')
                         } else {
-                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh},'feedback')
+                            $vue.$parent.goTo('ywDetail', true, {ywbh: item.ywbh}, 'feedback')
                         }
                     },
                 }
