@@ -73,6 +73,10 @@
 										<bit-input label="楼号" v-model="bussinfo.lh" :rules="validateRules.NOEmpty" 
 										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<bit-input label="楼序号" v-model="bussinfo.lxh" :rules="validateRules.NOEmpty" maxlength="4" :counter="4" type="number"
+										  :disabled="is_success" :clearable="!is_success"></bit-input>
+									</v-col>
 									<v-col v-if="bussinfo.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="坐落" v-model="bussinfo.zl" disabled auto-grow></bit-input>
 									</v-col>
