@@ -62,12 +62,12 @@ let FillIn = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {
-            text: '地籍区名称', value: 'djqmc', align: 'center',
-            translate(value,item) {
-                return value
-            }
-        },
+        // {
+        //     text: '地籍区名称', value: 'djqmc', align: 'center',
+        //     translate(value,item) {
+        //         return value
+        //     }
+        // },
     ]
 }
 
@@ -78,7 +78,7 @@ let Approve = {
         {text: '申请时间', value: "cjsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '地籍区名称', value: 'djqmc', align: 'center'},
+        // {text: '地籍区名称', value: 'djqmc', align: 'center'},
     ]
 }
 
@@ -91,7 +91,7 @@ let Feedback = {
         {text: '办结时间', value: "wcsj", align: 'center'},
         {text: '业务状态', value: "ztmc", align: 'center'},
         {text: '步骤名称', value: 'bzmc', align: 'center'},
-        {text: '地籍区名称', value: 'djqmc', align: 'center'},
+        // {text: '地籍区名称', value: 'djqmc', align: 'center'},
     ],
 }
 

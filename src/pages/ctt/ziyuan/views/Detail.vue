@@ -170,19 +170,21 @@
         },
         created() {
             //初始化时将配置中的pageData数据获取后添加到 params中
-            for (let queryName in this.cfg.pageData) {
-                let query = this.cfg.pageData[queryName]
-                if (query instanceof Function) {
-                    let data = query(this)
-                    if (data instanceof Promise) {
-                        data.then(dataThen => {
-                            this.$set(this.params, queryName, dataThen)
-                        })
+            if(this.cfg.pageData){
+                for (let queryName in this.cfg.pageData) {
+                    let query = this.cfg.pageData[queryName]
+                    if (query instanceof Function) {
+                        let data = query(this)
+                        if (data instanceof Promise) {
+                            data.then(dataThen => {
+                                this.$set(this.params, queryName, dataThen)
+                            })
+                        } else {
+                            this.$set(this.params, queryName, data)
+                        }
                     } else {
-                        this.$set(this.params, queryName, data)
+                        this.$set(this.params, queryName, this.cfg.pageData[queryName])
                     }
-                } else {
-                    this.$set(this.params, queryName, this.cfg.pageData[queryName])
                 }
             }
         }

@@ -108,9 +108,7 @@ let Cancel = {
             })
         }
     }],
-    pageData: {
-        xzqhItems: Create.pageData.xzqhItems
-    }
+    pageData: {}
 }
 
 

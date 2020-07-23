@@ -6,7 +6,7 @@
 					<div class="seller-content">
 						<div class="seller-div mb-3">
 							<v-col cols="12" class="py-2">
-								<bit-input label="坐落" v-model="zl" clearable></bit-input>
+								<bit-input label="坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
 							</v-col>
 							<v-col cols="12" class="py-2">
 								<bit-input label="户序号" v-model="hxh" clearable></bit-input>
@@ -22,10 +22,10 @@
 		</v-navigation-drawer>
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-3" class="py-0 d-flex">
-				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">
-				 <span>筛选</span>
+				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">筛选</v-btn>
+				 <!-- <span>筛选</span>
 				 <v-icon>mdi-filter-outline</v-icon>
-				</v-btn>
+				</v-btn> -->
 				<v-btn v-if="showSelect && ywxh==8053" width="10%" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
