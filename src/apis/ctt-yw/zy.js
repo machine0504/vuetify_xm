@@ -79,7 +79,7 @@ export const zyyw_querylist = (ywxh, zy, pageNo, pageSize, data = {}) => http.po
 })
 
 //资源业务列表查询-按业务序号和单位名称
-export const zyyw_querylistBydwmc = (ywxh, zy, pageNo, pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
+export const zyyw_querylistBydwmc = (ywxh, zy, pageNo, pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxhDwmc/page', {
     currPageNo: pageNo ? pageNo : '1',
     pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
     zylx: zy,
