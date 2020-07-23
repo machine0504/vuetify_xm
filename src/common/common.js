@@ -682,10 +682,10 @@ const plugins = {
 						action: 'AppSharePlugin.singlePictureShare',
 						params: { imageUrl: shareObj.imageUrl, platformType: '1' },
 						success: function (res) {
-							resolve(res)
+							resolve(res);
 						},
-						fail: function (msg) {
-							reject(msg)
+						fail: function (err) {
+							reject(err);
 						}
 					});
 				} else {

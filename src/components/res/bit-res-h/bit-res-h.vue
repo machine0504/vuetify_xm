@@ -1,0 +1,150 @@
+<template>
+	<v-row>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="户序号" v-model="h.hxh" disabled></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="户登记单元代码" v-model="h.hdjdydm" auto-grow disabled></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="户编码" v-model="h.fbm" auto-grow disabled></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="户号" v-model="h.hh" :rules="validateRules.intRules" maxlength="6" :counter="6" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="起始层" v-model="h.qsc" :rules="validateRules.floorRules" maxlength="3" :counter="3" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="终止层" v-model="h.zhzhc" :rules="validateRules.floorRules" maxlength="3" :counter="3" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="名义层" v-model="h.mylc" :rules="validateRules.floorRules" maxlength="3" :counter="3" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="单元" v-model="h.dy" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="室号/部位" v-model="h.fh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="坐落" v-model="h.zl" auto-grow disabled></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="建筑结构" v-model="h.jzjg" :items="$selectList.jzjg" item-text="dickey" item-value="dickey"
+			 :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-select>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="规划用途" v-model="h.ghyt" :items="$selectList.ghyt" item-text="dickey" item-value="dickey"
+			 :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-select>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="房屋类型" v-model="h.fwlx" :items="$selectList.fwlx" item-text="dickey" item-value="dickey"
+			 :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-select>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="户型" v-model="h.hx" :items="$selectList.hx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+			 :disabled="!ifEdit"></bit-select>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="户型结构" v-model="h.hxjg" :items="$selectList.hxjg" item-text="dickey" item-value="dickey"
+			 :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-select>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="面积单位" v-model="h.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey"
+			 :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-select>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="建筑面积" v-model="h.jzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="套内建筑面积" v-model="h.tnjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="分摊建筑面积" v-model="h.ftjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="地下部分建筑面积" v-model="h.dxbfjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="其他建筑面积" v-model="h.qtjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="分摊系数" v-model="h.ftxs" :rules="validateRules.mjRules" maxlength="15" :counter="15" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="共有土地面积" v-model="h.gytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="分摊土地面积" v-model="h.fttdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="独用土地面积" v-model="h.dytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="说明" v-model="h.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="500" :counter="500"
+			 clearable :disabled="!ifEdit"></bit-input>
+		</v-col>
+	</v-row>
+</template>
+<script>
+	import {
+		NOEmpty,
+		IDRules,
+		nameRules,
+		mobileRules,
+		pasRules,
+		validateCodeRules,
+		mjRules,
+		intRules,
+		floorRules
+	} from '@/common/validate-rules'
+	export default {
+		props: {
+			h: {
+				type: Object,
+				default: () => ({})
+			},
+			ifEdit: {
+				type: Boolean,
+				default: false
+			},
+		},
+		data() {
+			return {
+				//校验规则
+				validateRules: {
+					NOEmpty,
+					IDRules,
+					nameRules,
+					mobileRules,
+					pasRules,
+					validateCodeRules,
+					mjRules,
+					intRules,
+					floorRules
+				},
+			}
+		},
+		created() {
+			console.log("公共户组件", this.h)
+		}
+	}
+</script>
+<style lang="scss" scoped>
+</style>
