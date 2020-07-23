@@ -670,7 +670,7 @@ const plugins = {
 		if (baseconf.baseconf.login == 'amazon') {
 			let cordova = window.cordova;
 			if (cordova) {
-				window.plugins.socialsharing.share(null, null, shareObj, null)
+				window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
 			} else {
 				Vue.prototype.$message.error('请在app中分享')
 			}

@@ -33,7 +33,7 @@ export default {
     src: require("../../assets/buyInBg.png"),
     items: [],
     //单位信息修改参数
-    grqch: "",
+    grqch: ""
   }),
   async created() {
     //配置菜单
@@ -44,27 +44,19 @@ export default {
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
-				{ text: "退出登录", icon: "mdi-handball", to: "" },//暂时放开
+        { text: "退出登录", icon: "mdi-handball", to: "" } //暂时放开
       ];
     } else if (baseconf.login == "amazon") {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-        {
-          text: "修改手机",
-          icon: "mdi-tablet-android",
-          to: "/user/resetmobile"
-        },
+        { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        {
-          text: "我的房屋",
-          icon: "mdi-folder-home-outline",
-          to: "/user/tranfer"
-        },
-        { text: "退出登录", icon: "mdi-handball", to: "" },
-        { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" }
+        { text: "我的房屋", icon: "mdi-folder-home-outline", to: "/user/tranfer" },
+        { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
+        { text: "退出登录", icon: "mdi-handball", to: "" }
       ];
     } else {
       this.$message.error("配置文件出错!");
@@ -106,11 +98,24 @@ export default {
   methods: {
     //退出登录
     async logout() {
-      //清除后台token
-      // await this.$http.get("/sys/login/logout").then(res => {});
-      localStorage.clear();
-      sessionStorage.clear();
-      this.$router.push("/login");
+      this.$confirm("退出将清空缓存数据!", [
+        {
+          text: "取消",
+          onPress: () => {
+            
+          }
+        },
+        {
+          text: "确认",
+          onPress: () => {
+            //清除后台token
+            // await this.$http.get("/sys/login/logout").then(res => {});
+            localStorage.clear();
+            sessionStorage.clear();
+            this.$router.push("/login");
+          }
+        }
+      ]);
     }
   }
 };

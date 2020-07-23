@@ -6,7 +6,7 @@
 					<div class="seller-content">
 						<div class="seller-div mb-3">
 							<v-col cols="12" class="py-2">
-								<bit-input label="姓名" v-model="grqch" clearable></bit-input>
+								<bit-input label="姓名" v-model="grqch" placeholder="支持模糊查询" clearable></bit-input>
 							</v-col>
 							<v-col cols="12" class="py-2">
 								<bit-input label="证件号码" v-model="zjhm" clearable></bit-input>
