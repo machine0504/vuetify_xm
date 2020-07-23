@@ -51,7 +51,6 @@ router.beforeEach(async (to, from, next) => {
 				title:'I I 平台'
 			});
 			store.commit('barShow', true);
-			if(to.path == '/login'){store.commit('barShow', false);}
 			next();
 		}else{
 			if(localStorage['wstToken']&&localStorage['isLogin']){
@@ -64,7 +63,11 @@ router.beforeEach(async (to, from, next) => {
 				}else{
 					store.commit('barShow', true);
 				}
-				next();
+				if(to.path=='/login'||to.path=='/register'){
+					next('/index');
+				}else{
+					next();
+				}
 			}else{
 				next('/index');
 			}

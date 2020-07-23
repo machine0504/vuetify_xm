@@ -101,72 +101,73 @@ export default {
 		}
 	},
 	async mounted() {
-		console.log(this.$route)
 		if (this.cordova && !this.appShow) {
-			//////APP自动升级
-			try {
-				cordova.getAppVersion.getVersionNumber().then(async version => {
-						//当前版本
-						let _version = +(version + '').split('.').join('');
-						console.log('获取当前版本成功：', _version);
-						await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
-								let res;
-								if (typeof response == 'string') {
-									res = JSON.parse(response);
-								} else {
-									res = response;
-								}
-								console.log('获取配置文件成功：', JSON.stringify(res));
-								this.updateData.name = res.name;
-								this.updateData.version = +(res.version + '').split('.').join('');
-								this.updateData.date = res.date;
-								this.updateData.fileName = res.fileName;
-								this.updateData.downUrl = res.downUrl;
-								if (res.desc != '') {
-									this.updateData.desc = res.desc.split('@&@');
-								} else {
-									this.updateData.desc = ['修复已知BUG'];
-								}
-
-								console.log('版本对比：', _version, this.updateData.version);
-								await this.$loading.hide();
-								if (_version < this.updateData.version) {
-									await this.delFile(this.updateData.fileName);
-									this.updateData.await = false;
-								} else {
-									let _this = this;
-									let timer = setTimeout(async ()=>{
-										clearTimeout(timer);
-										window.plugins.launchmyapp.getLastIntent(function(success){
-											console.log('获取APP URL成功:',JSON.stringify(success));
-											if(success && success !=undefined && success !='undefined'){
-												let toURL = decodeURIComponent(success).split('bityth://')[1];
-												if(toURL.indexOf('bitscan')!=-1){
-													if(_this.$route.path=='/login'){
-														console.log('跳转1=====',`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-														_this.$bit.router.replace(`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-													}else{
-														console.log('跳转2=====',`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-														_this.$bit.router.replace(`/index?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
+			document.addEventListener('deviceready',()=>{
+				//////APP自动升级
+				try {
+					cordova.getAppVersion.getVersionNumber().then(async version => {
+							//当前版本
+							let _version = +(version + '').split('.').join('');
+							console.log('获取当前版本成功：', _version);
+							await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
+									let res;
+									if (typeof response == 'string') {
+										res = JSON.parse(response);
+									} else {
+										res = response;
+									}
+									console.log('获取配置文件成功：', JSON.stringify(res));
+									this.updateData.name = res.name;
+									this.updateData.version = +(res.version + '').split('.').join('');
+									this.updateData.date = res.date;
+									this.updateData.fileName = res.fileName;
+									this.updateData.downUrl = res.downUrl;
+									if (res.desc != '') {
+										this.updateData.desc = res.desc.split('@&@');
+									} else {
+										this.updateData.desc = ['修复已知BUG'];
+									}
+				
+									console.log('版本对比：', _version, this.updateData.version);
+									await this.$loading.hide();
+									if (_version < this.updateData.version) {
+										await this.delFile(this.updateData.fileName);
+										this.updateData.await = false;
+									} else {
+										let _this = this;
+										let timer = setTimeout(async ()=>{
+											clearTimeout(timer);
+											window.plugins.launchmyapp.getLastIntent(function(success){
+												console.log('获取APP URL成功:',JSON.stringify(success));
+												if(success && success !=undefined && success !='undefined'){
+													let toURL = decodeURIComponent(success).split('bityth://')[1];
+													if(toURL.indexOf('bitscan')!=-1){
+														if(_this.$route.path=='/login'){
+															console.log('跳转1=====',`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
+															_this.$bit.router.replace(`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
+														}else{
+															console.log('跳转2=====',`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
+															_this.$bit.router.replace(`/index?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
+														}
 													}
 												}
-											}
-											_this.appShow = true;
-										},function(err){_this.appShow = true;})
-									},0)
-								} 
-							}).catch(async err => {
-								console.log('获取配置文件失败：', JSON.stringify(err));
-								alert('获取配置文件失败');
-							});
-					}).catch(err => {
-						console.log('获取版本失败1：', JSON.stringify(err));
-						alert('获取版本失败,请重新打开APP!');
-					});
-			} catch (err) {
-				console.log('获取版本失败2：', JSON.stringify(err));
-				alert('获取版本失败,请重新打开APP!');
-			}
+												_this.appShow = true;
+											},function(err){_this.appShow = true;})
+										},0)
+									} 
+								}).catch(async err => {
+									console.log('获取配置文件失败：', JSON.stringify(err));
+									alert('获取配置文件失败');
+								});
+						}).catch(err => {
+							console.log('获取版本失败1：', JSON.stringify(err));
+							alert('获取版本失败,请重新打开APP!');
+						});
+				} catch (err) {
+					console.log('获取版本失败2：', JSON.stringify(err));
+					alert('获取版本失败,请重新打开APP!');
+				}
+			},false)
 		} else {
 			this.cordova = null;
 			this.appShow = true;
