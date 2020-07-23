@@ -238,7 +238,7 @@
 						</v-col>
 					</v-row>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
-						<v-btn width="40%" color="blue darken-1" dark v-if="is_btn_hb" @click="mergeSave()">保存</v-btn>
+						<v-btn width="40%" color="blue darken-1" dark v-if="is_btn_hb" @click="mergeSave()">合并</v-btn>
 					</v-col>
 				</v-card>
 			</v-container>
@@ -427,13 +427,6 @@
 					}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
 						this.$message.error('户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 						return false
-					}
-					
-					for (let i=0;i<this.oldItems.length;i++) {
-						if(this.obj.fh == this.oldItems[i].fh){
-							this.$message.error('合并后户信息室号/部位与待合并户序号' + (i+1) +'相同,需变更!')
-							return false
-						}
 					}
 					
 					let postData = {

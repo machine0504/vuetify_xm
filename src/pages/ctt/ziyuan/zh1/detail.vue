@@ -170,10 +170,10 @@
 <script>
 import {
 	zy_add,
-	zy_query,
 	zyCancel,
 	zy_query_ywbh,
-	zy_queryywdetail
+	zy_queryywdetail,
+	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -238,8 +238,7 @@ export default {
 		// this.ywdl = this.paramObj.ywdl
 		this.ywxh = this.paramObj.ywxh
 		//初始化宗地数据
-		this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
-		.then(res => {
+		zy_querybycjrdwmc_all('zd').then(res => {
 			console.log('初始化',res)
 			if(res && res.rows && res.rows.length>0){
 				let itemList = res.rows

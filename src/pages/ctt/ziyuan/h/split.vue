@@ -244,7 +244,7 @@
 					添加
 				</v-btn>
 				<v-btn v-if="is_show_btn" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
-					保存
+					拆分
 				</v-btn>
 			</v-container>
 		</v-form>
@@ -450,10 +450,6 @@
 						let obj = this.newItems[i]
 						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
 							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
-							return false
-						}
-						if(this.obj.fh == obj.fh){
-							this.$message.error('拆分后序号'+(i+1)+'的户室号/部位与拆分前的户相同,需变更!')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)

@@ -261,7 +261,7 @@
 						</v-col>
 					</v-row>
 					<v-col class="pa-0 px-2 d-flex justify-space-around" cols="12">
-						<v-btn width="40%" color="blue darken-1" dark v-show="is_btn_hb" @click="mergeSave()">保存</v-btn>
+						<v-btn width="40%" color="blue darken-1" dark v-show="is_btn_hb" @click="mergeSave()">合并</v-btn>
 					</v-col>
 				</v-card>
 			</v-container>
@@ -283,7 +283,7 @@
 
 <script>
 	import {NOEmpty, floatRules, float3Rules, float6Rules, intRules} from '@/common/validate-rules'
-	import {zyMerge,zy_queryywdetail} from '@/apis/ctt-yw/zy.js'
+	import {zyMerge,zy_queryywdetail,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	/* import DatePicker from '@/components/date/DatePicker.vue' */
 	
 	export default {
@@ -326,9 +326,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//获取宗地
-			console.log("created")
-			this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
-			.then(res => {
+			zy_querybycjrdwmc_all('zd').then(res => {
 				console.log('初始化',res)
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
@@ -527,12 +525,6 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					
-					for (let i=0;i<this.oldItems.length;i++) {
-						if(this.zhxx.lh == this.oldItems[i].lh){
-							this.$message.error('合并后幢信息楼号与合并前序号' + (i+1) +'幢相同,需变更!')
-							return false
-						}
-					}
 					let dsmj = parseInt(this.zhxx.dsmj * 1000)
 					let jzmj = parseInt(this.zhxx.jzmj * 1000)
 					let dxmj = parseInt(this.zhxx.dxmj * 1000)

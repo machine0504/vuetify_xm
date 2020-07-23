@@ -311,7 +311,7 @@
 		intRules,
 		float6Rules
 	} from '@/common/validate-rules'
-	import {zy_queryywdetail,zyChange} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zyChange,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	import  DatePicker from '@/components/date/DatePicker.vue'
 	export default {
 		components: {DatePicker},
@@ -363,9 +363,8 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
-			//初始化幢数据
-			this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
-			.then(res => {
+			//初始化宗地数据
+			zy_querybycjrdwmc_all('zd').then(res => {
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){
@@ -593,10 +592,6 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					for (let i=0;i<this.newItems.length;i++) {
-						if(this.newItems[i].lh == this.oldItems[i].lh){
-							this.$message.error('变更后幢信息楼号与变更前幢相同,需变更!')
-							return false
-						}
 						let dsmj = parseInt(this.newItems[i].dsmj * 1000)
 						let jzmj = parseInt(this.newItems[i].jzmj * 1000)
 						let dxmj = parseInt(this.newItems[i].dxmj * 1000)
