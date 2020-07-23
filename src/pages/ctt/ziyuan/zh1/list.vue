@@ -36,10 +36,7 @@
 		</v-navigation-drawer>
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-0" class="py-0 d-flex">
-				<v-btn color="mr-4 blue darken-3" width="50px" dark @click.stop="drawer = !drawer">
-				 <span>筛选</span>
-				 <v-icon>mdi-filter-outline</v-icon>
-				</v-btn>
+				<v-btn color="mr-4 blue darken-3" width="50px" dark @click.stop="drawer = !drawer">筛选</v-btn>
 				<v-btn v-if="showSelect && ywxh==7953" width="50px" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
@@ -111,7 +108,6 @@
 
 <script>
 	import {
-		zy_query_fy,
 		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
@@ -124,10 +120,6 @@
 			zl:null,
 			xmmc:null,
 			drawer: null,
-			items:[
-				{ title: 'Home', icon: 'dashboard' },
-				{ title: 'About', icon: 'question_answer' },
-			],
 			//底部导航
 			activeBtn: -1,
 			qhbtn:-1,
@@ -254,7 +246,6 @@
 					if(this.zxh){
 						postData.zxh = this.zxh
 					}
-					//先改为按创建者查询，后面调整
 					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
@@ -347,42 +338,55 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					zxh:_item.zxh,
-				},true)
+				this.$zy_querySfql("zh1",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/zh1/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						zxh:_item.zxh,
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/zh1/change',{
-					type:'zybg',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("zh1",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/zh1/change',{
+						type:'zybg',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/zh1/split", {
-					type:'zycf',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				}, true);
+				this.$zy_querySfql("zh1",_item).then(resp => {
+					this.$bit.router.push("/ctt/ziyuan/zh1/split", {
+						type:'zycf',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					}, true);
+				});
 			},
 			/**
 			 * 合并
 			 */
-			goMerge(){
-				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				     this.$message.error('待合并幢不能少于2个,请确认!')
+			async goMerge(){
+				let haveRight = false;//资源是否有权利
+				await this.$zy_querySfql("zh1",this.selectedItems).catch(err => {
+					haveRight = true;
+				});
+				if(haveRight){
+					return false;
+				}
+				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
+				    this.$message.error('待合并幢不能少于2个,请确认!')
 				 	return false
-				 }else if(this.selectedItems.length > 5){
+				}else if(this.selectedItems.length > 5){
 				 	this.$message.error("目前待合并幢最多为5个,请确认!");
 				 	return false
-				 }else {
+				}else {
 				 	for (let i=0;i<this.selectedItems.length-1;i++) {
 						if(this.selectedItems[i].zdxh && this.selectedItems[i+1].zdxh){
 							if(this.selectedItems[i].zdxh!=this.selectedItems[i+1].zdxh){
@@ -410,6 +414,8 @@
 					xmmc:this.xmmc,
 					zxh:this.zxh
 				}
+				this.pageNo = 1
+				this.itemsPerPage = 10
 				zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows
 					this.itemsTotal = resp.total ? resp.total : 0

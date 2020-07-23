@@ -272,7 +272,7 @@
 			float2Rules,
 			intRules
 		} from '@/common/validate-rules';
-	import { zy_queryywdetail,zyMerge } from '@/apis/ctt-yw/zy.js'
+	import { zy_queryywdetail,zyMerge,zy_querybycjrdwmc_all } from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
 			ifExpan:true,
@@ -307,8 +307,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//初始化地籍子区数据
-			this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
-			.then(res => {
+			zy_querybycjrdwmc_all('djzq').then(res => {
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){

@@ -152,7 +152,6 @@
 	import baseUrl from '@/common/baseurl.js';
 	import {
 		zy_add,
-		zy_query,
 		zyCancel,
 		zy_query_ywbh,
 		zy_queryywdetail

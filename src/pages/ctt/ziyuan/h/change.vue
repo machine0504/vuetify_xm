@@ -440,10 +440,6 @@
 							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 							return false
 						}
-						if(obj.fh == this.oldItems[i].fh){
-							this.$message.error('变更后户信息室号/部位与变更前户相同,需变更!')
-							return false
-						}
 						let _zrqsc = parseInt(obj.qsc)
 						let _zrzzc = parseInt(obj.zhzhc)
 						let current_dscs = 0
