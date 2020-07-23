@@ -233,8 +233,7 @@
 	} from '@/common/validate-rules';
 	import  DatePicker from '@/components/date/DatePicker.vue'
 	import {
-		zy_add,
-		zy_query,
+		zy_query_ywbh,
 		zy_queryywdetail,
 		zySplit
 	} from '@/apis/ctt-yw/zy.js'
@@ -290,7 +289,7 @@
 						let postData = {
 							dwxh: this.paramObj.item.dwxh
 						}
-						zy_query('dw', postData).then(resp => {
+						zy_query_ywbh('dw', postData).then(resp => {
 							//获取数据并校验数据
 							if(resp && resp.rows && resp.rows.length>0){
 								console.log(resp)

@@ -156,10 +156,10 @@
 <script>
 import {
 	zy_add,
-	zy_query,
 	zyCancel,
-	zy_query_ywbh,
-	zy_queryywdetail
+	zy_query,
+	zy_queryywdetail,
+	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -199,8 +199,7 @@ export default {
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
 		//初始化地籍子区数据
-		this.$http.post("/businesszy/djzq/query", {"query":{"issfyx":"1"}})
-		.then(res => {
+		zy_querybycjrdwmc_all('djzq').then(res => {
 			console.log('初始化',res)
 			if(res && res.rows && res.rows.length>0){
 				let itemList = res.rows
@@ -222,9 +221,7 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zdxh){
-				postData.zdxh = this.paramObj.zdxh
-				postData.issfyx = "1"
-				zy_query_ywbh('zd',postData).then(resp => {
+				zy_query("zd", {zdxh: this.paramObj.zdxh}).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						this.fixZdtzm(resp.rows)
 					}

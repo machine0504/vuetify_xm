@@ -147,7 +147,6 @@
 <script>
 import {
 	zy_add,
-	zy_query,
 	zyCancel,
 	zy_query_ywbh,
 	zy_queryywdetail
@@ -254,15 +253,7 @@ export default {
 				clearTimeout(this.timer);
 			}, 2000);
 		},
-		/**
-		 * 证件号码自动转大写
-		 */
-		//放到保存里
-		// toUper() {
-		// 	if (this.gr.zjhm) {
-		// 		this.gr.zjhm = this.gr.zjhm.toUpperCase();
-		// 	}
-		// },
+
 		//查询数据
 		getZdAndYw(){
 			let postData = {}

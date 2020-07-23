@@ -244,7 +244,7 @@
 					添加
 				</v-btn>
 				<v-btn v-if="is_show_btn" class="nav_btn_fab_b_1" color="blue darken-3" fab fixed dark right bottom @click="splitSave()">
-					保存
+					拆分
 				</v-btn>
 			</v-container>
 		</v-form>
@@ -279,7 +279,7 @@
 		intRules,
 		floorRules
 	} from '@/common/validate-rules';
-	import {zy_queryywdetail,zySplit} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zySplit,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	
 	export default {
 
@@ -327,8 +327,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(resp => {
+			zy_querybycjrdwmc_all('zh1').then(resp => {
 				this.zh1 = resp.rows;
 				console.log(this.zh1)
 			})
@@ -450,10 +449,6 @@
 						let obj = this.newItems[i]
 						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
 							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
-							return false
-						}
-						if(this.obj.fh == obj.fh){
-							this.$message.error('拆分后序号'+(i+1)+'的户室号/部位与拆分前的户相同,需变更!')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)

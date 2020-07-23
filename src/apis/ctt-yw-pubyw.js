@@ -14,11 +14,17 @@ export const yw_querylist = (ywxh, pageNo = '1', pageSize = '10', data = {}) => 
 });
 
 export const yw_goDetail = (_this, ywxh, item) => {
-	// _this.$router.push("/ctt/pubyw/detail?ywxh=" + ywxh + "&ywbh=" + item.ywbh+ "&ywzt=" +item.zt+ "&ywbz=" +item.hdwzh+ "&htbh=" +item.htbh);
-	_this.$bit.router.push('/detail', {
-		ywxh: ywxh,
-		ywbh: item.ywbh
-	})
+	if (_this.llywmc.indexOf("许可") > -1) {
+		_this.$bit.router.push('/detailYuShou', {
+			ywxh: ywxh,
+			ywbh: item.ywbh
+		})
+	} else {
+		_this.$bit.router.push('/detail', {
+			ywxh: ywxh,
+			ywbh: item.ywbh
+		})
+	}
 }
 
 //详细界面

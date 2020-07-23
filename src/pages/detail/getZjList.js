@@ -11,7 +11,6 @@ async function getZjList(userinfo) {
             let token=res.token
             //证件验证
             let Croods = window.croods;
-            console.log(Croods)
             if (Croods) {
                 Croods.customPlugin({
                     action: 'CameraPlugin.zzAuthScan',
@@ -24,7 +23,7 @@ async function getZjList(userinfo) {
                             grqch:userinfo.grqch,
                             zjhm:userinfo.zjhm
                         }).then(res=>{
-                            console.log(res)
+                            alert('wst'+res)
                         })
                     },
                     fail: msg=> {

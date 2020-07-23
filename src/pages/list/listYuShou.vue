@@ -14,7 +14,7 @@
 					</v-stepper-step>
 
 
-					<v-stepper-content  class="stepperA" :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:30px;">
+					<v-stepper-content  class="stepperA" :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:40px;">
 						<v-container style="margin-bottom:30px;text-align: center;padding:0px;" v-if="n+1 === stepNow">
 							<v-container>
 							<v-card>
@@ -494,7 +494,7 @@ export default {
 }
 #bbb{
   padding: 0;
-  margin-top: 15.5px;
+  margin-top: 15.9px;
   margin-left: 10px;
 }
 .checkBox{
