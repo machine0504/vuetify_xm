@@ -22,27 +22,6 @@
                   :disabled="index!==i"
                 ></v-text-field>
               </v-col>
-              <!-- <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-account-circle"
-                  color="#9575cd"
-                  :value="item1.zjhm"
-                  label="身份证号码"
-                  clearable
-                  :disabled="index!==i"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-account-circle"
-                  :value="item1.gyfe"
-                  label="共有份额"
-                  clearable
-                  :disabled="index!==i"
-                ></v-text-field>
-              </v-col>-->
             </v-row>
             <v-chip
               class="ma-2"
@@ -66,26 +45,6 @@
                   :disabled="index!==i"
                 ></v-text-field>
               </v-col>
-              <!-- <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-home-analytics"
-                  color="#9575cd"
-                  :value="item2.hh"
-                  label="户号"
-                  clearable
-                  :disabled="index!==i"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-home-analytics"
-                  v-model="dy"
-                  label="单元"
-                  clearable
-                ></v-text-field>
-              </v-col>-->
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -96,80 +55,7 @@
                   clearable
                 ></v-text-field>
               </v-col>
-              <!-- <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-home-analytics"
-                  v-model="jzjg"
-                  label="建筑结构"
-                  clearable
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-home-analytics"
-                  :value="item2.ghyt"
-                  label="规划结构"
-                  :disabled="index!==i"
-                  clearable
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-home-analytics"
-                  :value="item2.jzmj+'㎡'"
-                  label="建筑面积"
-                  :disabled="index!==i"
-                  clearable
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-home-analytics"
-                  v-model="tnjzmj"
-                  label="套内建筑面积"
-                  clearable
-                ></v-text-field>
-              </v-col>-->
             </v-row>
-            <!-- <v-chip class="ma-2" color="primary" text-color="white">
-              <v-avatar left>
-                <v-icon>mdi-shield-key</v-icon>
-              </v-avatar>已登权利
-            </v-chip>-->
-            <!-- <v-row dense>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-shield-key"
-                  v-model="djdydm"
-                  label="登记单元代码"
-                  clearable
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-shield-key"
-                  v-model="qlxz"
-                  label="权利性质"
-                  clearable
-                ></v-text-field>
-              </v-col>
-              <v-col cols="12" sm="4" lg="3">
-                <v-text-field
-                  dense
-                  prepend-icon="mdi-shield-key"
-                  :value="item.yd_ql.syq.gyqk"
-                  label="共有情况"
-                  :disabled="index!==i"
-                  clearable
-                ></v-text-field>
-              </v-col>
-            </v-row>-->
             <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-clipboard-flow</v-icon>
@@ -255,7 +141,6 @@
   </v-container>
 </template>
 <script>
-import backTop from '../../../components/backtop/index'
 export default {
   data: () => {
     return {
@@ -275,14 +160,12 @@ export default {
     };
   },
   components:{
-    backTop
+    backTop: () => import("../../../components/backtop/index")
   },
   created() {
     this.$http
       .post("/v1/business/searchHouse", {
-        // code: "A11B928E87E1913E7F346B3F63D740C5",
-        // grqch: "邹花叶",
-        // zjhm: "342823197001041948"
+
       })
       .then(res => {
         console.log(res);

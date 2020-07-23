@@ -6,11 +6,18 @@
 					<div class="seller-content">
 						<div class="seller-div mb-3">
 							<v-col cols="12" class="py-2">
-								<bit-input label="坐落" v-model="zl" clearable></bit-input>
+								<bit-input label="坐落" placeholder="支持模糊查询" v-model="zl" clearable></bit-input>
 							</v-col>
 							<v-col cols="12" class="py-2">
 								<bit-input label="户序号" v-model="hxh" clearable></bit-input>
 							</v-col>
+							<!-- <v-col cols="12" class="py-2">
+								<v-text>期现房：</v-text>
+								<v-btn-toggle v-model="jzhwzht" rounded group dense>
+									<v-btn value="2" outlined color="blue">期房</v-btn>
+									<v-btn value="3" outlined color="blue">现房</v-btn>
+								</v-btn-toggle>
+							</v-col> -->
 						</div>
 					</div>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
@@ -23,9 +30,6 @@
 		<v-row class="mb-12">
 			<v-col v-if="czBtn" cols="12 pb-3" class="py-0 d-flex">
 				<v-btn color="mr-4 blue darken-3" width="10%" dark @click.stop="drawer = !drawer">筛选</v-btn>
-				 <!-- <span>筛选</span>
-				 <v-icon>mdi-filter-outline</v-icon>
-				</v-btn> -->
 				<v-btn v-if="showSelect && ywxh==8053" width="10%" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
 			</v-col>
 			<v-divider class="mx-3"></v-divider>
@@ -97,8 +101,8 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
+		zy_querySfql,
+		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
 
@@ -106,6 +110,7 @@
 		data: () => ({
 			search:{},
 			zl:null,
+			jzhwzht:null,
 			drawer: null,
 			items:[
 				{ title: 'Home', icon: 'dashboard' },
@@ -236,7 +241,7 @@
 					if(this.hxh){
 						postData.hxh = this.hxh
 					}
-					zy_querybycjr('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -337,21 +342,25 @@
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/h/change',{
-					type:'zybg',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("h",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/h/change',{
+						type:'zybg',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/h/split", {
-					type:'zycf',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				}, true);
+				this.$zy_querySfql("h",_item).then(resp => {
+					this.$bit.router.push("/ctt/ziyuan/h/split", {
+						type:'zycf',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					}, true);
+				});
 			},
 			/**
 			 * 合并
@@ -374,6 +383,11 @@
 				 			this.$message.error('待合并户没有隶属幢信息,不能合并,请确认!')
 				 			return false
 				 		}
+						this.$zy_querySfql("h",this.selectedItems[i]).then(resp => {
+							
+						}).catch(err => {
+							return false;
+						});
 					}
 					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
@@ -388,9 +402,10 @@
 			submit () {
 				let postData = {
 					zl:this.zl,
-					hxh:this.hxh
+					hxh:this.hxh,
+					jzhwzht:this.jzhwzht
 				}
-				zy_querybycjr('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
+				zy_querybycjrdwmc('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows
 					this.itemsTotal = resp.total ? resp.total : 0
 				})
