@@ -97,7 +97,7 @@
 
 <script>
 	import {
-		zyyw_querylist,zy_querybycjrdwmc,zyBusinessDelete
+		zyyw_querylistBydwmc,zy_querybycjrdwmc,zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -250,19 +250,35 @@
 						ywxh = this.ywdl//业务大类
 						this.cantCz = false
 					}
-					zyyw_querylist(ywxh, 'c1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'c1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
 				}
 				
 			},
-			//删除
+			//业务删除
 			shanchu(item){
-				zyBusinessDelete('c1',item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.resetFresh_0()
-				})
+				this.$confirm("确认删除?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log("调用业务删除接口",item)
+							//调用删除接口
+							zyBusinessDelete('c1',item.ywbh).then(resp => {
+								this.$message.success(this.$CT.OPER_SUCCESS)
+								this.resetFresh_0()
+							}).catch((error) => {
+								this.$message.error(error)
+							});
+						}
+					}
+				]);
 			},
 			//提交
 			tijiao(item) {
