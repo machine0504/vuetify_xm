@@ -58,7 +58,7 @@ router.beforeEach(async (to, from, next) => {
 					logoType: 2,
 					title: to.meta.title ? to.meta.title : 'I I 平台'
 				})
-				if(to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/unitregister' || to.path === '/registerFace' || to.path === '/checking'){
+				if(to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/registerFace' || to.path == '/checking'){
 					store.commit('barShow', false);
 				}else{
 					store.commit('barShow', true);
@@ -73,7 +73,7 @@ router.beforeEach(async (to, from, next) => {
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
-		if(to.path=='/index'||to.path === '/login' || to.path === '/register' || to.path === '/forgetPassworld' || to.path === '/user' || to.path === '/registerFace' || to.path === '/checking'||to.path==='/agreement'||to.path==='/unitregister'){
+		if(to.path=='/index'||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/registerFace' || to.path == '/checking'||to.path=='/agreement'||to.path=='/unitregister'){
 			if(to.path=='/index'){
 				store.commit('appBar/set', {
 					logoType: 1,
@@ -93,7 +93,7 @@ router.beforeEach(async (to, from, next) => {
 				next();
 			}else{
 				//邀请成员未登录传参
-				if(to.path==='/user/joinunit'){
+				if(to.path=='/user/joinunit'){
 					next()
 				}else{
 					console.log(`/login?_topath=${encodeURIComponent(to.fullPath)}`)

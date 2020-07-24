@@ -83,7 +83,11 @@ export default {
 		},300)
 	},
 	shareFn(){
-		let shareUrl = baseUrl.baseUrl + `/common/QRCode?ywbh=${this.$route.query.ywbh}&content=${this.shareContent}`;
+		//承载页
+		let sharePageURL= 'http://52.81.153.6:8060/download/html/index.html';
+		let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
+		console.log(codeContent)
+		let shareUrl = baseUrl.baseUrl + `/common/QRCode?content=${codeContent}`;
 		this.$bit.plugins.bitShare({imageUrl:shareUrl}).then(res=>{
 			if(res){
 				this.$message.success('分享成功!')
