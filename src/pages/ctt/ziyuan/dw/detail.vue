@@ -34,7 +34,7 @@
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 <!--										<v-autocomplete label="父级单位名称" :disabled="is_success" v-model="bussinfo.fjdwxh" :items="items" :loading="isLoading" :search-input.sync="search"-->
 <!--										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>-->
-                                        <bit-autocomplete label="父级单位名称" :disabled="is_success" v-model="bussinfo.fjdwxh" select :items="select"
+                                        <bit-autocomplete label="父级单位名称" :disabled="is_success" v-model="bussinfo.fjdwxh" select :items="autocompleteQuery" :text="bussinfo.fjdwqch"
                                                          item-text="dwqch" item-value="dwxh" :clearable="!is_success" :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -214,56 +214,14 @@
 		},
 		computed: {},
 		watch: {
-			//自动补全检测值
-			search(val) {
-				console.log("search触发", val, this.items);
-				//当前变化值去掉空格有值
-				if (val && val.trim()) {
-					for (let i in this.items) {
-						// console.log("选择了上次加载的某个数据项，则不进行加载");
-						if (this.items[i].item_text == val) {
-							return true;
-						}
-					}
-					//触发动态加载数据
-					this.selectUnit(val);
-				}
-			},
 		},
 
 		methods: {
-		    select(v){
+		    autocompleteQuery(v){
                 return this.$http.post("/organization/query", {
                         dwqch: v
                     })
             },
-
-
-			//动态补全获取父级单位信息
-			selectUnit(v) {
-				// console.log(v);
-				if (this.timer) {
-					clearTimeout(this.timer);
-				}
-				this.timer = setTimeout(() => {
-					this.$http
-                        .post("/organization/query", {
-                            dwqch: v
-                        })
-                        .then(res => {
-                            // console.log(res);
-                            this.items = [];
-                            for (let i=0;i<res.length; i++) {
-                                //封装显示的下拉数据具体显示值
-                                res[i].item_text = res[i].dwqch;
-                                res[i].item_value = res[i].dwxh;
-                                this.items.push(res[i]);
-                            }
-                            this.loading = true;
-                        });
-					clearTimeout(this.timer);
-				}, 2000);
-			},
 
 			//查询数据
 			getZdAndYw(){
