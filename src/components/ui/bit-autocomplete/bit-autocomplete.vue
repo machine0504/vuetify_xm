@@ -224,7 +224,7 @@
                 if (!this.menu) {
                     for (let rule of this.rules) {
                         let res = rule(this.searchVal)
-                        console.log('validateMsg', res, this.validateMsg)
+                        // console.log('validateMsg', res, this.validateMsg)
                         if (res !== true) {
                             this.validateMsg = res
                             return
