@@ -49,7 +49,7 @@
 export default {
   data() {
     return {
-      dwlb: ["开发企业", "银行", "住建/房管", "资规局", "消费者","法院"],
+      dwlb: [],
       xtmc: ["全部", "一体化", "交易", "公共"],
       val1: "",
       val2: "开发企业",
@@ -62,6 +62,9 @@ export default {
     };
   },
   async created() {
+    JSON.parse(window.localStorage.getItem("tempSelectList")).dwlx.forEach(v=>{
+      this.dwlb.push(v.dicvalue)
+    })
     await this.selectSystem();
     await this.selectMenu();
   },
