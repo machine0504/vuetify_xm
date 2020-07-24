@@ -11,7 +11,7 @@
             <v-list-item-icon>
               <v-icon v-text="item.icon" color="info"></v-icon>
             </v-list-item-icon>
-            <v-list-item-content  @click="item.fn">
+            <v-list-item-content @click="item.fn">
               <v-list-item-title v-text="item.text"></v-list-item-title>
             </v-list-item-content>
           </v-list-item>
@@ -32,29 +32,41 @@ export default {
           fn: () => {
             this.loginFn({
               account: "13880605025",
-              password: "123456"
+              password: "123456",
             });
-          }
+          },
         },
+        //孟秀明
         {
           text: "消费者",
           icon: "mdi-account",
           fn: () => {
             this.loginFn({
-              account: "18384235086",
-              password: "123456"
+              account: "18225621182",
+              password: "123456",
             });
-          }
+          },
         },
+        //张凯
+        // {
+        //   text: "消费者",
+        //   icon: "mdi-account",
+        //   fn: () => {
+        //     this.loginFn({
+        //       account: "18384235086",
+        //       password: "123456"
+        //     });
+        //   }
+        // },
         {
           text: "银行",
           icon: "mdi-city",
           fn: () => {
             this.loginFn({
               account: "15208343404",
-              password: "123456"
+              password: "123456",
             });
-          }
+          },
         },
         {
           text: "住建/房管",
@@ -62,9 +74,9 @@ export default {
           fn: () => {
             this.loginFn({
               account: "18792647289",
-              password: "123456"
+              password: "123456",
             });
-          }
+          },
         },
         {
           text: "存量房主",
@@ -72,26 +84,26 @@ export default {
           fn: () => {
             this.loginFn({
               account: "17628076876",
-              password: "123456"
+              password: "123456",
             });
-          }
+          },
         },
-                {
+        {
           text: "法院",
           icon: "mdi-home-flood",
           fn: () => {
             this.loginFn({
               account: "13808205237",
-              password: "123456"
+              password: "123456",
             });
-          }
-        }
-      ]
+          },
+        },
+      ],
     };
   },
   async created() {
     //默认进来选中角色
-    await this.$http.get("/v1/user/getSession").then(res => {
+    await this.$http.get("/v1/user/getSession").then((res) => {
       console.log(res);
       for (let i in this.items) {
         if (res.dwinfo !== undefined) {
@@ -99,10 +111,10 @@ export default {
             this.item = Number(i);
           }
         } else {
-          if(res.userinfo.grxh===71162){
-            this.item=5
-          }else{
-            this.item=1
+          if (res.userinfo.grxh === 71162) {
+            this.item = 5;
+          } else {
+            this.item = 1;
           }
         }
       }
@@ -112,10 +124,10 @@ export default {
     async loginFn(logData) {
       await this.$loading.show();
       let wstToken = this.$bit.storage.getItem("wstToken");
-      let tempSelectList=this.$bit.storage.getItem("tempSelectList")
+      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
         .post("/sys/login/login", logData)
-        .then(async res => {
+        .then(async (res) => {
           this.$bit.storage.clear();
           this.$bit.session.clear();
           this.$bit.storage.setItem("isLogin", true);
@@ -123,7 +135,7 @@ export default {
           if (wstToken) {
             this.$bit.storage.setItem("wstToken", wstToken);
           }
-          if(tempSelectList){
+          if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
           this.$store.commit("isLogin", true);
@@ -134,11 +146,11 @@ export default {
           await this.$message.success("账号切换成功!");
           this.$router.replace("/index");
         })
-        .catch(async err => {
+        .catch(async (err) => {
           await this.$loading.hide();
           await this.$message.error("账号切换失败,请重试!");
         });
-    }
-  }
+    },
+  },
 };
 </script>
