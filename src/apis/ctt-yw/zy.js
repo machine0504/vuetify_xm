@@ -10,9 +10,9 @@ import cttbase from '../ctt-base.js'
  */
 const zy_querySfql = (zy, obj) => {
 	let temp = {};
-	if(Array.isArray(obj)){
+	if (Array.isArray(obj)) {
 		temp[zy] = [...obj];
-	}else{
+	} else {
 		temp[zy] = [obj];
 	}
 	return http.post('/businesszy/' + zy + '/querySfql', temp);
@@ -79,21 +79,24 @@ export const zyyw_querylist = (ywxh, zy, pageNo, pageSize, data = {}) => http.po
 })
 
 //资源业务列表查询-按业务序号和单位名称
-export const zyyw_querylistBydwmc = (ywxh, zy, pageNo, pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxhDwmc/page', {
-    currPageNo: pageNo ? pageNo : '1',
-    pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
-    zylx: zy,
-    query: {
-        ywxh: ywxh,
-        ...data
-    }
-})
+export const zyyw_querylistBydwmc = (ywxh, zy, pageNo, pageSize, data = {}) => http.post(
+	'/v1/business/getAllYwByYwxhDwmc/page', {
+		currPageNo: pageNo ? pageNo : '1',
+		pageSize: pageSize ? pageSize : Vue.prototype.$CT.ITEMSPERPAGE,
+		zylx: zy,
+		query: {
+			ywxh: ywxh,
+			...data
+		}
+	})
 
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
 //资源删除
-export const zyBusinessDelete = (zy, ywbh) => http.post('/businesszy/' + zy + '/delBusinesszy', {ywbh})
+export const zyBusinessDelete = (zy, ywbh) => http.post('/businesszy/' + zy + '/delBusinesszy', {
+	ywbh
+})
 
 //资源注销
 export const zyCancel = (zy, data) => http.post('/businesszy/' + zy + '/cancel', data)
@@ -111,7 +114,7 @@ export const zySplit = (zy, data) => http.post('/businesszy/' + zy + '/split', d
 export const quickCreateHu = (data) => http.post('/businesszy/quickCreateHu', data);
 
 //删除
-export const ctt_deleteYw = (zy,ywbh) => {
+export const ctt_deleteYw = (zy, ywbh, callback) => {
 	Vue.prototype.$confirm("确认删除?", [{
 			text: "取消",
 			onPress: () => {
@@ -122,16 +125,18 @@ export const ctt_deleteYw = (zy,ywbh) => {
 			text: "确认",
 			onPress: () => {
 				//调用删除接口
-				zyBusinessDelete(zy,ywbh).then(resp => {
-					Vue.prototype.$message.success(Vue.prototype.$CT.OPER_SUCCESS)
-					return true;					
+				zyBusinessDelete(zy, ywbh).then(resp => {
+					Vue.prototype.$message.success(Vue.prototype.$CT.OPER_SUCCESS);
+					if (callback !== undefined && typeof callback == 'function') {
+						callback();
+					}
 				}).catch((error) => {
 					Vue.prototype.$message.error(error)
 				});
 			}
 		}
 	]);
-	
+
 };
 Vue.prototype.$ctt_deleteYw = ctt_deleteYw;
 
