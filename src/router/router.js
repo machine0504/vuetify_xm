@@ -36,12 +36,17 @@ router.beforeEach(async (to, from, next) => {
 	await Vue.prototype.$loading.hide();
 	if(baseconf.baseconf.login=='wanshitong'){
 		//皖事通登录
-		if(to.path=='/index'){
-			store.commit('appBar/set', {
-				logoType: 1,
-				title:'I I 平台'
-			});
-			store.commit('barShow', true);
+		if(to.path=='/index'||to.path=='/tlsPcLogin'){
+			if(to.path=='/index'){
+				store.commit('appBar/set', {
+					logoType: 1,
+					title:'I I 平台'
+				});
+				store.commit('barShow', true);
+			}else{
+				store.commit('barShow', false);
+			}
+			
 			next();
 		}else{
 			if(localStorage['wstToken']&&localStorage['isLogin']){
@@ -60,7 +65,7 @@ router.beforeEach(async (to, from, next) => {
 					next();
 				}
 			}else{
-				next('/index');
+				next('/tlsPcLogin');
 			}
 		}
 	}else if(baseconf.baseconf.login=='amazon'){
