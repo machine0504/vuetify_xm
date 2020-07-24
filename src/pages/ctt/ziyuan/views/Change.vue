@@ -1,5 +1,5 @@
 <template>
-    <v-container>
+    <v-container fluid>
         <!-- 业务基本信息 -->
         <template v-if="params.ywbh">
             <div class="bit-title">
@@ -33,7 +33,8 @@
                 <bit-title :title="zyName + '信息'"></bit-title>
             </div>
             <v-container v-if="activeBtn == 'b0'"
-                         class="pa-0 mb-12 pb-4">
+                         class="pa-0 mb-12 pb-4"
+                         fluid>
                 <v-expansion-panels v-model="panel"
                                     :disabled="panelDisabled">
                     <v-expansion-panel v-for="(bussInfo,i) in oldItems"
@@ -90,7 +91,8 @@
                     v-model="valid">
                 <v-container v-if="activeBtn == 'b1'"
                              :value="false"
-                             class="pa-0 mb-12 pb-4">
+                             class="pa-0 mb-12 pb-4"
+                             fluid>
                     <v-expansion-panels v-model="panel"
                                         :disabled="panelDisabled">
                         <v-expansion-panel v-for="(bussInfo,i) in newItems"

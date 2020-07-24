@@ -118,7 +118,7 @@
 										</v-col>
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.lxxxdz" :disabled="is_success" maxlength="100" :counter="100" label="联系地址-详细地址" 
-											:rules="validateRules.NOEmpty" :clearable="!is_success" hint="请输入小区+楼号+房号" auto-grow></bit-input>
+											:rules="validateRules.NOEmpty" :clearable="!is_success" placeholder="请输入小区+楼号+房号" auto-grow></bit-input>
 										</v-col>
 										
 									</v-row>
@@ -147,9 +147,8 @@
 <script>
 import {
 	zy_add,
-	zy_query,
 	zyCancel,
-	zy_query_ywbh,
+	zy_query,
 	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
@@ -254,22 +253,14 @@ export default {
 				clearTimeout(this.timer);
 			}, 2000);
 		},
-		/**
-		 * 证件号码自动转大写
-		 */
-		//放到保存里
-		// toUper() {
-		// 	if (this.gr.zjhm) {
-		// 		this.gr.zjhm = this.gr.zjhm.toUpperCase();
-		// 	}
-		// },
+
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.grxh){
 				postData.grxh = this.paramObj.grxh
 				postData.issfyx = "1"
-				zy_query_ywbh('gr',postData).then(resp => {
+				zy_query('gr',postData).then(resp => {
 					this.fixLx(resp)
 				})
 			}else if(this.paramObj.ywbh){

@@ -19,6 +19,7 @@
 
 <script>
     import cfg from './cfg/index'
+    import {pageStore} from '@/pages/ctt/ziyuan/views/cfg/store'
 
     export default {
         name: "zy-index",
@@ -26,7 +27,7 @@
         data() {
             return {
                 allComponents: cfg.component,
-                store: '__temp__zy',
+                back: null,
                 cfg: {},
                 params: {},
                 component: '',
@@ -56,15 +57,23 @@
             }
         },
         methods: {
+            upperFirstChar(str) {
+                if (str && str.length) {
+                    return str.charAt(0).toUpperCase() + str.slice(1)
+                }
+                return str
+            },
             initData() {
                 if (this.$route.query.ywxh) {
                     this.ywdl = this.$route.query.ywdl
                     this.ywxh = this.$route.query.ywxh
                 } else {
-                    if (window[this.store]) {
-                        this.ywdl = window[this.store].ywdl
-                        this.ywxh = window[this.store].ywxh
-                        this.params = window[this.store].params
+                    let storeValue = pageStore.get()
+                    if (storeValue) {
+                        this.ywdl = storeValue.ywdl
+                        this.ywxh = storeValue.ywxh
+                        this.params = storeValue.params
+                        this.back = storeValue.back
                     }
                 }
 
@@ -72,12 +81,22 @@
                 this.cfg = cfg[this.zy]
                 this.hddy = this.cfg.hddy
                 this.zyName = this.cfg.name
+
+                let page
                 if (this.$route.params.page) {
                     //首字母大写
-                    this.component = this.$route.params.page.charAt(0).toUpperCase() + this.$route.params.page.slice(1)
+                    page = this.upperFirstChar(this.$route.params.page)
                 } else {
-                    this.component = 'List'
+                    page = 'List'
                 }
+                //如果是详情返回，怎跳转相关页面
+                if ( page === 'List' && this.back) {
+                    page = this.upperFirstChar(this.back)
+                    this.back = null
+                }
+                this.component = page
+
+
                 this.updateBarTitle()
             },
             updateBarTitle() {
@@ -91,16 +110,17 @@
                 }
                 this.$store.commit('appBar/setTitle', title)
             },
-            goTo(page, isRouter, param) {
+            goTo(page, isRouter, param, back) {
                 console.log('跳转', page, isRouter, param)
                 //判断是否路由跳转
                 if (isRouter) {
-                    window[this.store] = {
+                    pageStore.set({
                         ywdl: this.ywdl,
                         ywxh: this.ywxh,
                         params: param,
-                    }
-                    console.log(window[this.store])
+                        back: back,
+                    })
+
                     this.$router.push(`/ctt/zy/${this.zy}/${page}`)
                 } else {
                     this.params = param

@@ -58,9 +58,8 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
-		zyyw_querylist
+		zy_querybycjrdwmc,
+		zyyw_querylistBydwmc
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
 		data: () => ({
@@ -266,7 +265,7 @@
 					let postData = {//不区分期幢还是现幢
 						xmmc: this.xmmc
 					}
-					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -285,7 +284,7 @@
 						ywxh = this.fywxh;
 					}
 					//反馈，查询所有，但是不能操作
-					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})

@@ -233,8 +233,6 @@
 	} from '@/common/validate-rules';
 	import  DatePicker from '@/components/date/DatePicker.vue'
 	import {
-		zy_add,
-		dwSplit,
 		zy_query,
 		zy_queryywdetail,
 		zySplit

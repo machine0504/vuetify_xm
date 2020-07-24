@@ -67,7 +67,7 @@ export default {
 .page-component-up {
   background-color: #1976d2;
   position: fixed;
-  right: 3rem;
+  right: 2rem;
   bottom: 8rem;
   width: 50px;
   height: 50px;

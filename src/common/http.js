@@ -8,7 +8,7 @@ import baseconf from '@/common/baseurl.js';
 
 const service = axios.create({
 	baseURL: baseconf.baseUrl,
-	timeout: 30000,//超时15s
+	timeout: 60000,//超时15s
 });
 //请求之前
 service.interceptors.request.use(async config => {
@@ -52,16 +52,22 @@ service.interceptors.response.use(async response => {
 			return Promise.reject(res.msg)
 		}else{
 			await Vue.prototype.$loading.hide();
-			if(res['content']){
-				await Vue.prototype.$message.error(res.content);
-				return Promise.reject(res.content)
-			}else if(res['msg']){
-				await Vue.prototype.$message.error(res.msg);
-				return Promise.reject(res.msg)
-			}else{
-				await Vue.prototype.$message.error('返回格式不正确!');
-				return Promise.reject('返回格式不正确!')
+			if(baseconf.versionType=='develop'){
+				if(res['content']){
+					await Vue.prototype.$message.error(res.content);
+					return Promise.reject(res.content)
+				}else if(res['msg']){
+					await Vue.prototype.$message.error(res.msg);
+					return Promise.reject(res.msg)
+				}else{
+					await Vue.prototype.$message.error('返回格式不正确!');
+					return Promise.reject('返回格式不正确!')
+				}
+			}else if(baseconf.versionType=='test'){
+				await Vue.prototype.$message.error('网络开小差了,稍后再试!');
+				return Promise.reject('网络开小差了,稍后再试!')
 			}
+
 	}
 	}
 },async error => {
@@ -74,13 +80,18 @@ service.interceptors.response.use(async response => {
 			storage.clear();
 		},1000)
 	}else if(error.response){
-		//console.log(5)
-		if(error.response.data.msg){
-			await Vue.prototype.$message.error(error.response.data.msg);
-			return Promise.reject(error.response.data.msg)
-		}else{
-			await Vue.prototype.$message.error(error.response.data);
-			return Promise.reject(error.response.data)
+        if(baseconf.versionType=='test'){
+            await Vue.prototype.$message.error('网络开小差了,稍后再试!');
+            return Promise.reject('网络开小差了,稍后再试!')
+        }else{
+			//console.log(5)
+			if(error.response.data.msg){
+				await Vue.prototype.$message.error(error.response.data.msg);
+				return Promise.reject(error.response.data.msg)
+			}else{
+				await Vue.prototype.$message.error(error.response.data);
+				return Promise.reject(error.response.data)
+			}
 		}
 	}else{
 		//console.log(6)

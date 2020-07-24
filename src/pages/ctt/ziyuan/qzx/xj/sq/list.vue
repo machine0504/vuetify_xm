@@ -62,10 +62,8 @@
 
 <script>
 	import {
-		zy_query_fy,
-		zy_querybycjr,
-		zyyw_querylist,
-		zy_query_ywbh
+		zyyw_querylistBydwmc,
+		zy_querybycjrdwmc
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
 		data: () => ({
@@ -274,7 +272,7 @@
 						xmmc: this.xmmc
 					}
 					//幢列表查询，期幢、现幢都进行查询
-					zy_querybycjr('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -293,7 +291,7 @@
 						ywxh = this.fywxh;
 					}
 					//反馈，查询所有，但是不能操作
-					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -331,10 +329,12 @@
 			 * 对某幢进行期转现操作
 			 */
 			goQzx(item) {
-				this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
-					ywxh: this.ywxh,
-					zxh: item.zxh,
-				}, true)
+				this.$zy_querySfql("zh1",item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
+						ywxh: this.ywxh,
+						zxh: item.zxh,
+					}, true)
+				});
 			},
 		}
 	}

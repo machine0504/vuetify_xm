@@ -8,23 +8,25 @@ async function getZjList(userinfo) {
             grqch: userinfo.grqch,
             zjhm: userinfo.zjhm
         }).then(async res => {
+            console.log(res)
             let token=res.token
             //证件验证
             let Croods = window.croods;
-            console.log(Croods)
             if (Croods) {
+                alert(999)
                 Croods.customPlugin({
                     action: 'CameraPlugin.zzAuthScan',
                     params: { name: userinfo.grqch, code: userinfo.zjhm,zzkToken:token },
                     success: async res=> {
-                        Vue.prototype.$message.success(res)
+                        alert(111)
+                        Vue.prototype.$message.success('认证成功')
                         await http.post('/electronicPhotoLib/ahtl/getPhoto',{
                             type:"身份证",
                             token:token,
                             grqch:userinfo.grqch,
                             zjhm:userinfo.zjhm
                         }).then(res=>{
-                            console.log(res)
+                            alert('wst'+res)
                         })
                     },
                     fail: msg=> {
@@ -34,7 +36,7 @@ async function getZjList(userinfo) {
             }
         })
     } else if (baseconf.baseconf.login == "amazon") {
-        console.log('qwe')
+        alert('qwe')
         return false
         //获取token
     } else {

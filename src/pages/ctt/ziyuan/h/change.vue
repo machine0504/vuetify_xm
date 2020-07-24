@@ -28,24 +28,29 @@
 			<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(huItem,i) in oldItems" :key="i" active-class="">
-						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+						<v-expansion-panel-header v-if="oldItems.length > 1">
+							<v-row dense>
+								<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+								<span>{{huItem.zl}}</span>
+							</v-row>
+						</v-expansion-panel-header>
 						<v-expansion-panel-content>
 							<!-- <v-card class=""> -->
 								<v-row>
 									<!-- 户信息 -->
-									<v-col v-show="huItem.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<v-col v-if="huItem.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="幢坐落" v-model="huItem.zxh" :items="zh1Items" disabled item-text="zl" item-value="zxh"></bit-select>
+										<bit-input label="幢坐落" v-model="huItem.zhzl" disabled></bit-input>
 									</v-col>
-									<v-col v-show="jzhwzht" class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<bit-input label="建筑物状态" v-model="huItem.qxfmc" disabled></bit-input>
 									</v-col>
-									<v-col v-show="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<v-col v-if="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 									</v-col>
-									<v-col v-show="huItem.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<v-col v-if="huItem.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="户编码" v-model="huItem.fbm" auto-grow disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -66,7 +71,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="室号/部位" v-model="huItem.fh" disabled></bit-input>
 									</v-col>
-									<v-col v-show="huItem.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<v-col v-if="huItem.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -134,23 +139,27 @@
 				<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(huItem,i) in newItems" :key="i" active-class="">
-							<v-expansion-panel-header>序号{{i+1}}
+							<v-expansion-panel-header v-if="newItems.length > 1">
+								<v-row dense>
+									<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+									<span>{{huItem.zl}}</span>
+								</v-row>
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 									<v-row>
-										<v-col v-show="huItem.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="huItem.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户序号" v-model="huItem.hxh" disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-select label="幢坐落" v-model="huItem.zxh" :items="zh1Items" disabled item-text="zl" item-value="zxh"></bit-select>
+											<bit-input label="幢坐落" v-model="huItem.zhzl" disabled></bit-input>
 										</v-col>
-										<v-col v-show="jzhwzht" class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="建筑物状态" v-model="jzhwzht" disabled></bit-input>
+										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+											<bit-input label="建筑物状态" v-model="huItem.qxfmc" disabled></bit-input>
 										</v-col>
-										<v-col v-show="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="huItem.hdjdydm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户登记单元代码" v-model="huItem.hdjdydm" auto-grow disabled></bit-input>
 										</v-col>
-										<v-col v-show="huItem.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="huItem.fbm" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="户编码" v-model="huItem.fbm" auto-grow disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -177,7 +186,7 @@
 											<bit-input label="室号/部位" v-model="huItem.fh" :rules="validateRules.NOEmpty"
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
-										<v-col v-show="huItem.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<v-col v-if="huItem.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="坐落" v-model="huItem.zl" auto-grow disabled></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -289,7 +298,7 @@
 		intRules,
 		floorRules
 	} from '@/common/validate-rules'
-	import {zy_queryywdetail,zyChange} from '@/apis/ctt-yw/zy.js'
+	import {zy_queryywdetail,zyChange,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
 			ifExpan_q:true,
@@ -330,8 +339,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//初始化幢数据
-			this.$http.post("/businesszy/zh1/querybycjr", {"query":{"issfyx":"1"}})
-			.then(res => {
+			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
 					let itemList = res.rows
 					for (let i in itemList){
@@ -352,7 +360,6 @@
 						let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
 						newObj.hxh = null
 						this.newItems.push(newObj)
-						this.getQxf(this.oldItems[0].zxh)
 					}else{
 						this.$message.error("列表界面至变更详情界面数据为空,请核实")
 					}
@@ -370,14 +377,6 @@
 			},
 			resetFresh_1() {
 				this.activeBtn = 1
-			},
-			getQxf(zxh){
-				for(let i = 0; i < this.zh1Items.length; i++){
-					if (zxh == this.zh1Items[i].zxh){
-						this.jzhwzht = this.zh1Items[i].qxfmc
-						break;
-					}
-				}
 			},
 			//查询数据
 			getZdAndYw(){
@@ -405,7 +404,6 @@
 							this.newItems=hs.h
 							this.newItems[0].zxh+=''
 						}
-						this.getQxf(this.oldItems[0].zxh)
 					}else{
 						// this.$message.error("查询成功,但是返回幢数据为空")
 					}
@@ -446,12 +444,8 @@
 				if (this.valid) {
 					for (let i=0;i<this.newItems.length;i++) {
 						let obj = this.newItems[i]
-						if(obj.jzmj != parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)){
+						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
 							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
-							return false
-						}
-						if(obj.fh == this.oldItems[i].fh){
-							this.$message.error('变更后户信息室号/部位与变更前户相同,需变更!')
 							return false
 						}
 						let _zrqsc = parseInt(obj.qsc)

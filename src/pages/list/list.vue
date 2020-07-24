@@ -3,37 +3,17 @@
 		<template>
 			<!-- 查询 -->
 			<template>
-				<div class="search-div px-4 pt-1 pb-3 mt-sm-1 mt-md-1 mt-lg-2">
-					<v-data-table
-						class="bit-list-search-table"
-						:headers="searchHeaders"
-						:items="searchItems"
-						hide-default-footer
-						disable-pagination
-						disable-sort
-						mobile-breakpoint="900"
-					>
-						<template v-slot:item.btn3>
-							<v-text-field class="pt-2 pb-2" label="搜索业务编号..." v-model="search_ywbh" hide-details clearable></v-text-field>
-						</template>
-						<template v-slot:item.btn2>
-							<v-text-field class="pt-2 pb-2" label="搜索坐落..." v-model="search_zl" hide-details clearable></v-text-field>
-						</template>
-						<template v-slot:item.btn1>
-							<v-btn class="mt-2 px-4 mb-2" large color="primary" @click="searchFn">
-								<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
-								搜索
-							</v-btn>
-							<span v-if="ywdy&&ywdy.hddy.hdbgdnr.indexOf('注销')!=-1" class="ml-2" style="display: inline-block;cursor: pointer;">
-								<v-icon size="40" color="warning">mdi-crop-free</v-icon>
-							</span>
-							
-						</template>
-					</v-data-table>
+				<div class="search-div">
+					<div class="l">
+						<v-text-field type="search" class="input-no-border" :placeholder="placeholder" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					</div>
+					<div class="r">
+						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
+							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</div>
 				</div>
-			</template>
-			<template>
-				
 			</template>
 			<template>
 				<div class="result-div mt-4 mt-md-8 mt-lg-10">
@@ -43,7 +23,6 @@
 						:items="listData"
 						item-key="listitem"
 						:page="+currPageNo"
-						:search="keyword"
 						:items-per-page="+pageSize"
 						mobile-breakpoint="900"
 						hide-default-footer
@@ -104,13 +83,14 @@
 				</div>
 			</template>
 		</template>
+		<back-Top></back-Top>
 	</div>
 </template>
 
 <script>
 export default {
 	name: 'my-houses',
-	components: {},
+	components: {backTop: () => import("@/components/backtop/index")},
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -176,6 +156,7 @@ export default {
 	methods: {
 		//初始化 业务类:KFQY开发企业;YH银行;ZJFG住建/房管;ZGJ资规局;XFZ消费者  历史记录:GR个人;DW单位
 		async init() {
+			window.scrollTo(0,0);
 			console.log('列表类型:', this.listType);
 			//根据类别配置headers
 			if (this.listType == 'DW' || this.listType == 'GR') {
@@ -184,12 +165,14 @@ export default {
 					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
 					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
 				]
+				this.placeholder = '搜索业务编号 , 坐落......';
 				await this.getGridData();
 			} else if (this.listType == 'KFQY') {
 				this.searchHeaders = [
 					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
 					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
 				]
+				this.placeholder = '搜索坐落......';
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
 				});
@@ -198,6 +181,7 @@ export default {
 					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
 					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
 				]
+				this.placeholder = '搜索坐落......';
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
 				});
@@ -290,12 +274,49 @@ export default {
 					this.isLoad = false;
 				});
 		},
+		//键盘
+		keydownFn(e){
+			if(e.keyCode==13){
+				this.searchFn();
+			}
+		},
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			if(this.search_ywbh&&this.search_ywbh!=''&&this.search_ywbh.length<5){
-				this.$message.warning('业务编号长度应大于5!');
-				return false;
+			if(this.keyword&&this.keyword!=''){
+				this.search_ywbh = '';
+				this.search_zl = '';
+				if(this.listType == 'DW' || this.listType == 'GR'){
+					if(this.keyword.indexOf(',')>0){
+						if(/^\d+$/.test(this.keyword.split(',')[0])||/^\d+$/.test(this.keyword.split('，')[0])){
+							this.search_ywbh = this.keyword.split(',')[0]||this.keyword.split('，')[0];
+							this.search_zl = this.keyword.split(',')[1]||this.keyword.split('，')[1];
+						}else{
+							this.search_zl = this.keyword;
+						}
+					}else if(this.keyword.indexOf('，')>0) {
+						if(/^\d+$/.test(this.keyword.split('，')[0])){
+							this.search_ywbh = this.keyword.split('，')[0];
+							this.search_zl = this.keyword.split('，')[1];
+						}else{
+							this.search_zl = this.keyword;
+						}
+					}else{
+						console.log(/^\d+$/.test(this.keyword))
+						if(/^\d+$/.test(this.keyword)){
+							this.search_ywbh = this.keyword;
+						}else{
+							this.search_zl = this.keyword;
+						}
+						
+					}
+				}else{
+					//幢
+					this.search_zl = this.keyword;
+				}
+			}else{
+				this.search_ywbh = '';
+				this.search_zl = '';
 			}
 			this.currPageNo = 1;
 			this.init();
@@ -354,8 +375,26 @@ export default {
 	letter-spacing: 0 !important;
 }
 
-// .search-div{
-// 	box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
-// }
+.search-div{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: nowrap;
+	padding: 0 15px;
+	max-width: 960px;
+	margin: 0 auto;
+	.l{
+		flex: 1;
+		border: 2px solid #1867c0;
+		border-radius: 5px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: nowrap;
+	}
+	.r{
+		margin-left: 10px;
+	}
+}
 
 </style>

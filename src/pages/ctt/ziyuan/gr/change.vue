@@ -227,7 +227,7 @@
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 												<bit-input v-model="lxObj.lxxxdz" :disabled="is_success" maxlength="100" :counter="100" label="联系地址-详细地址" 
-												:rules="validateRules.NOEmpty" :clearable="!is_success" hint="请输入小区+楼号+房号" auto-grow></bit-input>
+												:rules="validateRules.NOEmpty" :clearable="!is_success" placeholder="请输入小区+楼号+房号" auto-grow></bit-input>
 											</v-col>
 										</v-row>
 									</v-row>
@@ -310,15 +310,6 @@
 			isLoading: false,
 			search: null,
 			timer: "",
-			// bussinfoItems: [{
-			// 	lxs: "",
-			// 	lxshi: "",
-			// 	lx:[{
-			// 		lxs: "",
-			// 		lxshi: "",
-			// 		lxqx: "",
-			// 	}]
-			// }],
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)

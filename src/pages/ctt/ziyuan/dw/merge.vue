@@ -242,7 +242,7 @@
 		emailRules
 	} from '@/common/validate-rules';
 	import {
-		sqdw_merge,zy_query_ywbh,zy_queryywdetail,zyMerge
+		zy_queryywdetail,zyMerge
 	} from '@/apis/ctt-yw/zy.js'
 	import  DatePicker from '@/components/date/DatePicker.vue'
 	export default {

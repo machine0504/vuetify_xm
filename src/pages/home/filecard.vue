@@ -3,11 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-row cols="12" class="pa-6 headerImg">
-            <v-col>
-              <h3 class="text-center" style="color:#ffffff">安全、高效、便捷，只为给您最优质的服务</h3>
-            </v-col>
-          </v-row>
+          <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -36,17 +32,18 @@ export default {
   data() {
     return {
       // initeTypeArray: this.$route.params.data,
-      initeTypeArray:this.$bit.router.get(this).data,
+      initeTypeArray: this.$bit.router.get(this).data,
       imgNames: [
         require("../../assets/buysell.svg"),
         require("../../assets/buy.svg"),
         require("../../assets/sell.svg"),
         require("../../assets/buysell1.svg"),
         require("../../assets/buy1.svg"),
-        require("../../assets/sell1.svg"),
+        require("../../assets/sell1.svg")
       ],
       cols: 3,
-      urinfo:''
+      urinfo: "",
+      height: 150
     };
   },
   created() {
@@ -55,17 +52,17 @@ export default {
     } else {
       this.cols = 3;
     }
-    this.$http.get('/v1/user/getSession').then(res=>{
-      this.urinfo=res
-    })
+    if (document.body.clientWidth > 600) {
+      this.height = 300;
+    } else {
+      this.height = 150;
+    }
+    this.$http.get("/v1/user/getSession").then(res => {
+      this.urinfo = res;
+    });
   }
 };
 </script>
 <style scoped>
-.headerImg {
-  background-image: url(../../assets/home_header_bg.jpg);
-  background-repeat: no-repeat; /*   背景略平铺1_1 */
-  background-size: 100% 100%; /*   背景略平铺1_2 */
-  -moz-background-size: 100% 100%; /*   背景略平铺1_3 */
-}
+
 </style>

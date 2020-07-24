@@ -50,7 +50,6 @@
         elevation="12"
       >
         修改
-        <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
       </v-btn>
     </v-row>
     </v-container>

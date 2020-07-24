@@ -73,6 +73,10 @@
 										<bit-input label="楼号" v-model="bussinfo.lh" :rules="validateRules.NOEmpty" 
 										maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<bit-input label="楼序号" v-model="bussinfo.lxh" :rules="validateRules.NOEmpty" maxlength="4" :counter="4" type="number"
+										  :disabled="is_success" :clearable="!is_success"></bit-input>
+									</v-col>
 									<v-col v-if="bussinfo.zl" class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="坐落" v-model="bussinfo.zl" disabled auto-grow></bit-input>
 									</v-col>
@@ -131,7 +135,7 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="独用土地面积" v-model="bussinfo.dytdmj" :rules="validateRules.floatRules"
-										maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
+										maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="幢图元序号" v-model="bussinfo.ztyxh" :rules="validateRules.intRules"
@@ -170,10 +174,10 @@
 <script>
 import {
 	zy_add,
-	zy_query,
 	zyCancel,
-	zy_query_ywbh,
-	zy_queryywdetail
+	zy_query,
+	zy_queryywdetail,
+	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
 import {
@@ -238,8 +242,7 @@ export default {
 		// this.ywdl = this.paramObj.ywdl
 		this.ywxh = this.paramObj.ywxh
 		//初始化宗地数据
-		this.$http.post("/businesszy/zd/query", {"query":{"issfyx":"1"}})
-		.then(res => {
+		zy_querybycjrdwmc_all('zd').then(res => {
 			console.log('初始化',res)
 			if(res && res.rows && res.rows.length>0){
 				let itemList = res.rows
@@ -331,9 +334,7 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zxh){
-				postData.zxh = this.paramObj.zxh
-				postData.issfyx = "1"
-				zy_query_ywbh('zh1',postData).then(resp => {
+				zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						let lsList = resp.rows
 						for (let i=0;i < lsList.length;i++){
@@ -431,9 +432,9 @@ export default {
 			this.$refs.form.validate()
 			if (this.valid) {
 				for (let i=0;i<this.bussinfoItems.length;i++) {
-					let dsmj = parseFloat(this.bussinfoItems[i].dsmj)
-					let jzmj = parseFloat(this.bussinfoItems[i].jzmj)
-					let dxmj = parseFloat(this.bussinfoItems[i].dxmj)
+					let dsmj = parseInt(this.bussinfoItems[i].dsmj * 1000)
+					let jzmj = parseInt(this.bussinfoItems[i].jzmj * 1000)
+					let dxmj = parseInt(this.bussinfoItems[i].dxmj * 1000)
 					let dscs = parseInt(this.bussinfoItems[i].dscs)
 					let zcs = parseInt(this.bussinfoItems[i].zcs)
 					let dxcs = parseInt(this.bussinfoItems[i].dxcs)

@@ -387,6 +387,12 @@
 .bit-list-search-table .v-data-table__mobile-row__cell{
 	width: 100%;
 }
+
+/*input-no-border*/
+.input-no-border.v-text-field.v-text-field--solo:not(.v-text-field--solo-flat) > .v-input__control > .v-input__slot{
+	box-shadow: none;
+}
+
 /* APP升级 */
 .bit-app-update-progress-linear .v-progress-linear__determinate{
 	position: relative;

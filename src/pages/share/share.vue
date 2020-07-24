@@ -21,9 +21,9 @@
      </v-row>
      <v-row class="ma-0" justify="center">
        <v-card-actions>
-         <!-- <v-btn color="indigo" class="ma-2 white--text" outlined>
-           <v-icon right dark>mdi-share-variant</v-icon>分享
-         </v-btn> -->
+         <v-btn color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+           <v-icon right dark>mdi-share-variant</v-icon>分享给微信好友
+         </v-btn>
          <!-- <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
            <v-icon right dark>mdi-refresh</v-icon>刷新
          </v-btn> -->
@@ -38,6 +38,7 @@
   </v-container>
 </template>
 <script>
+import baseUrl from '@/common/baseurl.js';
 /*eslint-disable*/
 export default {
   data() {
@@ -80,6 +81,23 @@ export default {
 			  await this.$loading.hide();
 			});
 		},300)
+	},
+	shareFn(){
+		//承载页 
+		//http://52.81.9.94:30987/download/html/index.html 开发  http://52.81.9.94:30988/download/html/index.html 测试
+		let sharePageURL=baseUrl.versionUrl.replace('/apk/version.json','/html/index.html');
+		let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
+		let shareUrl = baseUrl.baseUrl + `/common/QRCode?content=${codeContent}`;
+		console.log(shareUrl)
+		this.$bit.plugins.bitShare({imageUrl:shareUrl}).then(res=>{
+			if(res){
+				this.$message.success('分享成功!')
+			}else{
+				this.$message.error('分享失败,请重试!')
+			}
+		}).catch(err=>{
+			this.$message.error('分享失败,请重试!')
+		})
 	}
   }
 };
