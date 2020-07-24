@@ -53,10 +53,9 @@ export default [
                 meta:{ title: '业务列表',cttBar: true ,keepAlive: false}
             },
 			{
-			    path: 'pubyw/detail',
-			    name: 'ctt-pubyw-detail',
-			    component: () => import('../pages/ctt/yw/pubyw/detail'),
-			    meta:{ title: '详细',cttBar: true}
+			    path: 'yw/pubyw/process',
+			    component: () => import('../pages/ctt/yw/pubyw/processCtt'),
+			    meta:{ title: '业务进度',cttBar: true}
 			},
         ]
     }

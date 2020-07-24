@@ -27,6 +27,13 @@ export const yw_goDetail = (_this, ywxh, item) => {
 	}
 }
 
+export const yw_goProcess = (_this, ywxh, item) => {
+	_this.$bit.router.push('/ctt/yw/pubyw/process', {
+		ywxh: ywxh,
+		ywbh: item.ywbh
+	})
+}
+
 //详细界面
 export const getDetail = (data) => http.post('/v1/business/query/step2', data)
 
