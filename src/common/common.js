@@ -677,6 +677,17 @@ const plugins = {
 			})
 		}
 	},
+	//推出
+	bitExit:async ()=>{
+		if(baseconf.baseconf.login == 'amazon'){
+
+		}else if(baseconf.baseconf.login == 'wanshitong'){
+			let Croods = window.croods;
+			if (Croods) {
+				Croods.exit();
+			}
+		}
+	},
 	//分享
 	bitShare: async (shareObj) => {
 		if (baseconf.baseconf.login == 'amazon') {
