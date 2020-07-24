@@ -294,12 +294,10 @@
 							console.log("调用业务删除接口",item)
 							//调用删除接口
 							zyBusinessDelete('dw',item.ywbh).then(resp => {
-								alert(1)
 								//alert(JSON.stringify(resp));
 								this.$message.success(this.$CT.OPER_SUCCESS)
 								this.resetFresh_0()
 							}).catch((error) => {
-								alert(2)
 								this.$message.error(error)
 							});
 						}
