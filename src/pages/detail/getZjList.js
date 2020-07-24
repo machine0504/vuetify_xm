@@ -33,7 +33,7 @@ async function getZjList(userinfo) {
             }
         })
     } else if (baseconf.baseconf.login == "amazon") {
-        console.log('qwe')
+        alert('qwe')
         return false
         //获取token
     } else {
