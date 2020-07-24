@@ -1,4 +1,4 @@
-import {zy_querybycjrdwmc, zyyw_querylist} from '@/apis/ctt-yw/zy'
+import {zy_querybycjrdwmc, zyyw_querylistBydwmc,zyBusinessDelete} from '@/apis/ctt-yw/zy'
 
 let navButtons = [
     {
@@ -229,7 +229,7 @@ let Approve = {
         let ywxh = $vue.ywxh
         let postData = {}
         postData.zt = 0
-        return zyyw_querylist(ywxh, $vue.zy, pageNo, perPageNum, postData)
+        return zyyw_querylistBydwmc(ywxh, $vue.zy, pageNo, perPageNum, postData)
     },
     tableHeaders: [
         {
@@ -296,6 +296,19 @@ let FillIn = {
             sortable: false,
             actions: [
                 {
+                    text: '删除',
+                    color: 'red lighten-4',
+                    show($vue, item) {
+                        return true
+                    },
+                    click($vue, item) {
+                        zyBusinessDelete($vue.zy,$vue.params.ywbh).then( resp => {
+                            $vue.$message.success('删除成功!')
+                            $vue.resetTable = true
+                        })
+                    },
+                },
+                {
                     text: '提交',
                     color: 'blue lighten-4',
                     show($vue, item) {
@@ -338,7 +351,7 @@ let Feedback = {
     tableQueryByPage: (pageNo, perPageNum, $vue) => {
         let postData = {}
         let ywxh = $vue.ywdl//业务大类
-        return zyyw_querylist(ywxh, $vue.zy, pageNo, perPageNum, postData)
+        return zyyw_querylistBydwmc(ywxh, $vue.zy, pageNo, perPageNum, postData)
     },
     tableHeaders: [
         {

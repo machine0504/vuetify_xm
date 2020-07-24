@@ -116,67 +116,81 @@ export default {
     } else {
       this.height = 150;
     }
-    if (baseconf.baseconf.login == "wanshitong") {
-      // alert(window.location.href)
-      // alert(JSON.stringify(this.$route.query))
-      //皖事通 单点登录
-      if (this.$route.query && this.$route.query.token) {
-        //每次进入都要重新登录 切勿频繁进入
-        await this.$loading.show();
-        //清除 缓存
-        this.$bit.storage.clear();
-        this.$bit.session.clear();
-        this.$store.commit("isLogin", false);
-        await this.$http.get(`/signIn/tls/signIn/${this.$route.query.token}`).then(async res => {
-            this.$bit.storage.setItem("isLogin", true);
-            this.$bit.storage.setItem("isToken", res.token);
-            this.$bit.storage.setItem("wstToken", this.$route.query.token);
-            this.$store.commit("isLogin", true);
-            this.$store.commit("isLogin", true);
-            //存到vuex
-            await this.$store.commit("userInfo/set", res);
-						await this.topathFn();
-            await this.useInitFn();
-          }).catch(async err => {
-            await this.$loading.hide();
-            this.$confirm("数据获取失败,请退出重试!", [
-              {
-                text: "知道了",
-                onPress: () => {}
-              }
-            ]);
-          });
-      } else {
-        //本地存在wstToken时 表示已登录
-        if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
-          this.$store.commit("isLogin", true);
-          await this.useInitFn();
+		
+		if (baseconf.baseconf.login == "wanshitong") {
+			let _token;
+			if(this.$route.query.token){
+				_token = this.$route.query.token;
+				await this.$bit.storage.setItem('_token',_token);
+				delete this.$route.query.token;
+				let replaceUrl = '/index' + this.$bit.transformObjToUrl(this.$route.query);
+				await this.$bit.router.replace(replaceUrl);
+			}else{
+				//本地存在wstToken时 表示已登录
+				if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
+				  this.$store.commit("isLogin", true);
 					await this.topathFn();
-        } else {
-          this.$bit.storage.clear();
-          this.$bit.session.clear();
-          this.$confirm("未获取到token!", [
-            {
-              text: "知道了",
-              onPress: () => {}
-            }
-          ]);
-        }
-      }
-    } else if (baseconf.baseconf.login == "amazon") {
-      if (this.$bit.storage.getItem("isToken")) {
-        this.$store.commit("isLogin", true);
-        await this.useInitFn();
-				await this.topathFn();
-      } else {
-        this.$bit.storage.clear();
-        this.$bit.session.clear();
+				  await this.useInitFn();
+				} else {
+				  this.$bit.storage.clear();
+				  this.$bit.session.clear();
+				  this.$confirm("未获取到token!", [
+				    {
+				      text: "知道了",
+				      onPress: () => {}
+				    }
+				  ]);
+				}
+			}
+			
+			let __token = await this.$bit.storage.getItem('_token');
+			await this.$bit.storage.removeItem('_token');
+			//单点登录 皖事通
+			if(__token){
+				//清除 缓存
+				this.$bit.storage.clear();
+				this.$bit.session.clear();
+				this.$store.commit("isLogin", false);
+				await this.$http.get(`/signIn/tls/signIn/${__token}`).then(async res=>{
+					this.$bit.storage.setItem("isLogin", true);
+					this.$bit.storage.setItem("isToken", res.token);
+					this.$bit.storage.setItem("wstToken", this.$route.query.token);
+					this.$store.commit("isLogin", true);
+					this.$store.commit("isLogin", true);
+					//存到vuex
+					await this.$store.commit("userInfo/set", res);
+					await this.topathFn();
+					await this.useInitFn();
+				}).catch(async err=>{
+					await this.$loading.hide();
+					this.$confirm("数据获取失败,请退出重试!", [
+						{
+							text: "知道了",
+							onPress: () => {}
+						}
+					])
+				})
+			}
+		}else if(baseconf.baseconf.login == "amazon"){
+			if (this.$bit.storage.getItem("isToken")) {
+			  this.$store.commit("isLogin", true);
+			  await this.topathFn();
+				await this.useInitFn();
+			} else {
+			  this.$bit.storage.clear();
+			  this.$bit.session.clear();
 				//跳到登录
-        this.$bit.router.push("/login");
-      }
-    } else {
-      this.$message.error("配置文件出错!");
-    }
+			  this.$bit.router.push("/login");
+			}
+		}else{
+			await this.$loading.hide();
+			this.$confirm("配置文件出错!", [
+				{
+					text: "知道了",
+					onPress: () => {}
+				}
+			])
+		}
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -555,9 +569,7 @@ export default {
       }
     },
     async useInitFn() {
-      await this.$api
-        .getGrInfo()
-        .then(async res => {
+      await this.$api.getGrInfo().then(async res => {
           console.log(res);
           //存到vuex
           this.$store.commit("userInfo/set", res);
@@ -615,11 +627,12 @@ export default {
     mylist() {
       this.$router.push("list");
     },
+	
 		//有目标页跳转目标页
 		async topathFn(){
 			let _topath;
 			if(this.$route.query._topath){
-				_topath = this.$route.fullPath.replace('/index?_topath=','') ;
+				_topath = this.$route.fullPath.replace('/index?_topath=','');
 				await this.$bit.storage.setItem('_topath',_topath);
 				console.log('存储跳转目标:',_topath);
 				await this.$bit.router.replace('/index');

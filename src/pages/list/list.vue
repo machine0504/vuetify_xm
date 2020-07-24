@@ -382,6 +382,7 @@ export default {
 	flex-wrap: nowrap;
 	padding: 0 15px;
 	max-width: 960px;
+	margin: 0 auto;
 	.l{
 		flex: 1;
 		border: 2px solid #1867c0;

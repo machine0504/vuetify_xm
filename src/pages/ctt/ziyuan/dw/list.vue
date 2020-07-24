@@ -60,6 +60,9 @@
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 								详细
 							</v-btn>
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 						</template>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -97,6 +100,7 @@
 
 <script>
 	import {
+		zyBusinessDelete,
 		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
@@ -276,6 +280,30 @@
 					this.resetFresh_0()
 				})
 			},
+			//业务删除
+			shanchu(item){
+				this.$confirm("确认删除?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log("调用业务删除接口",item)
+							//调用删除接口
+							zyBusinessDelete('dw',item.ywbh).then(resp => {
+								//alert(JSON.stringify(resp));
+								this.$message.success(this.$CT.OPER_SUCCESS)
+								this.resetFresh_0()
+							}).catch((error) => {
+								this.$message.error(error)
+							});
+						}
+					}
+				]);
+			},
 			// 详情
 			detail(_item) {
 				console.log('打印待详细数据:',_item)
@@ -331,35 +359,48 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					dwxh:_item.dwxh,
-				},true)
+				this.$zy_querySfql("dw",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/dw/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						dwxh:_item.dwxh,
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/dw/change',{
-					type:'zybg',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("dw",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/dw/change',{
+						type:'zybg',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			//拆分
 			goSplit(_item){
-				this.$bit.router.push("/ctt/ziyuan/dw/split", {
-					type:'zycf',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				}, true);
+				this.$zy_querySfql("dw",_item).then(resp => {
+					this.$bit.router.push("/ctt/ziyuan/dw/split", {
+						type:'zycf',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					}, true);
+				});
 			},
 			/**
 			 * 合并
 			 */
-			goMerge(){
+			async goMerge(){
+				let haveRight = false;//资源是否有权利
+				await this.$zy_querySfql("dw",this.selectedItems).catch(err => {
+					haveRight = true;
+				});
+				if(haveRight){
+					return false;
+				}
 				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
 				     this.$message.error('待合并单位不能少于2个,请确认!')
 				 	return false
