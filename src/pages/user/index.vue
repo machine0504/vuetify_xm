@@ -33,7 +33,7 @@ export default {
     src: require("../../assets/buyInBg.png"),
     items: [],
     //单位信息修改参数
-    grqch: ""
+    grqch: "",
   }),
   async created() {
     //配置菜单
@@ -43,19 +43,29 @@ export default {
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" }
+        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
+        { text: "切换账号", icon: "mdi-account-search", to: "/user/swtichuser"},
+        { text: "测试页面", icon: "mdi-account-search", to: "/user/image"}
       ];
     } else if (baseconf.login == "amazon") {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
-        { text: "修改手机", icon: "mdi-tablet-android", to: "/user/resetmobile" },
+        {
+          text: "修改手机",
+          icon: "mdi-tablet-android",
+          to: "/user/resetmobile",
+        },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        { text: "我的房屋", icon: "mdi-folder-home-outline", to: "/user/tranfer" },
+        {
+          text: "我的房屋",
+          icon: "mdi-folder-home-outline",
+          to: "/user/tranfer",
+        },
         { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
-        { text: "退出登录", icon: "mdi-handball", to: "" }
+        { text: "退出登录", icon: "mdi-handball", to: "" },
       ];
     } else {
       this.$message.error("配置文件出错!");
@@ -67,56 +77,56 @@ export default {
       this.src = require("../../assets/userbg.jpg");
     }
     if (localStorage["isToken"] !== undefined) {
-      await this.$http.get("/v1/user/getSession").then(res => {
+      await this.$http.get("/v1/user/getSession").then((res) => {
         this.grqch = res.userinfo.grqch;
         //超级管理员
         if (res.userinfo.grxh === 1) {
           this.items.push({
             text: "管理设置",
             icon: "mdi-youtube-studio",
-            to: "/user/setting"
+            to: "/user/setting",
           });
         }
       });
-      //特殊用户切换角色
-      await this.$http
-        .get("/restGridController/getAllGridData?_code=202007050001")
-        .then(res => {
-          if (res.length > 0) {
-            this.items.push({
-              text: "切换账号",
-              icon: "mdi-account-search",
-              to: "/user/swtichuser"
-            });
-          }
-        });
+      //特殊用户切换角色 --amazon
+      if (baseconf.login == "amazon") {
+        await this.$http
+          .get("/restGridController/getAllGridData?_code=202007050001")
+          .then((res) => {
+            if (res.length > 0) {
+              this.items.push({
+                text: "切换账号",
+                icon: "mdi-account-search",
+                to: "/user/swtichuser",
+              });
+            }
+          });
+      }
     } else {
       this.$router.push("/");
     }
   },
   methods: {
     //退出登录
-    async logout() {
+    logout() {
       this.$confirm("退出将清空缓存数据!", [
         {
           text: "取消",
-          onPress: () => {
-            
-          }
+          onPress: () => {},
         },
         {
           text: "确认",
           onPress: () => {
             //清除后台token
-            // await this.$http.get("/sys/login/logout").then(res => {});
+            this.$http.get("/sys/login/logout").then(res => {});
             localStorage.clear();
             sessionStorage.clear();
             this.$router.push("/login");
-          }
-        }
+          },
+        },
       ]);
-    }
-  }
+    },
+  },
 };
 </script>
 

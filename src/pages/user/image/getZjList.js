@@ -16,14 +16,14 @@ async function getZjList(userinfo) {
                     action: 'CameraPlugin.zzAuthScan',
                     params: { name: userinfo.grqch, code: userinfo.zjhm,zzkToken:token },
                     success: async res=> {
-                        Vue.prototype.$message.success(res)
+                        Vue.prototype.$message.success('认证成功')
                         await http.post('/electronicPhotoLib/ahtl/getPhoto',{
                             type:"身份证",
                             token:token,
                             grqch:userinfo.grqch,
-                            zjhm:userinfo.zjhm
+                            lxdh:userinfo.lxdh
                         }).then(res=>{
-                            alert('wst'+res)
+                            alert('wst:'+res)
                         })
                     },
                     fail: msg=> {
@@ -33,11 +33,9 @@ async function getZjList(userinfo) {
             }
         })
     } else if (baseconf.baseconf.login == "amazon") {
-        alert('qwe')
         return false
         //获取token
     } else {
-        console.log('asd')
         return false
     }
 }

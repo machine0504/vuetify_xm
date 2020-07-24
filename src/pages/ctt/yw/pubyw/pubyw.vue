@@ -14,8 +14,11 @@
 						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 							详细
 						</v-btn>
-						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="goYwrz(item)">
+						<!-- <v-btn class="ml-1" color="blue lighten-4" small rounded @click="goYwrz(item)">
 							日志
+						</v-btn> -->
+						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="goYwjd(item)">
+							进度
 						</v-btn>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -60,6 +63,7 @@
 	import {
 		yw_querylist,
 		yw_goDetail,
+		yw_goProcess,
 		yw_headers
 	} from '@/apis/ctt-yw-pubyw.js'
 
@@ -192,6 +196,11 @@
 			goYwrz(item) {
 				console.log("准备打开业务日志")
 				this.$ywrz(item.ywbh);
+			},
+			
+			//业务进度
+			goYwjd(item) {
+				yw_goProcess(this, this.ywxh, item);
 			},
 			
 			//打开审批对话框，数据预处理

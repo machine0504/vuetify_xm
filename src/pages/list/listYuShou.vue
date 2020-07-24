@@ -454,6 +454,7 @@ export default {
   display:inline-block;
   width: 100px;
   margin-right: 10px;
+  margin-top: 12px;
 }
 
 .neibu_col{
@@ -494,8 +495,10 @@ export default {
 }
 #bbb{
   padding: 0;
-  margin-top: 15.9px;
+//   margin-top: 15.9px;
   margin-left: 10px;
+  /*  */
+  height: 50px;
 }
 .checkBox{
   display: inline;

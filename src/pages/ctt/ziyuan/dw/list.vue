@@ -51,6 +51,9 @@
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
@@ -59,9 +62,6 @@
 							</v-btn>
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 								详细
-							</v-btn>
-							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
-								删除
 							</v-btn>
 						</template>
 					</template>
@@ -102,7 +102,7 @@
 	import {
 		zyBusinessDelete,
 		zy_querybycjrdwmc,
-		zyyw_querylist
+		zyyw_querylistBydwmc
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -259,7 +259,7 @@
 						ywxh = this.ywdl//业务大类
 						this.cantCz = false
 					}
-					zyyw_querylist(ywxh, 'dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -282,6 +282,11 @@
 			},
 			//业务删除
 			shanchu(item){
+				/* alert(this.$ctt_deleteYw("dw",item.ywbh))
+				if(this.$ctt_deleteYw("dw",item.ywbh)){
+					this.resetFresh_0()
+				} */
+				
 				this.$confirm("确认删除?", [{
 						text: "取消",
 						onPress: () => {

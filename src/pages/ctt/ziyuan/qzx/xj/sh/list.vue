@@ -59,7 +59,7 @@
 <script>
 	import {
 		zy_querybycjrdwmc,
-		zyyw_querylist
+		zyyw_querylistBydwmc
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
 		data: () => ({
@@ -284,7 +284,7 @@
 						ywxh = this.fywxh;
 					}
 					//反馈，查询所有，但是不能操作
-					zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})

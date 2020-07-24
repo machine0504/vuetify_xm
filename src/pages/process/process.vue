@@ -2,7 +2,16 @@
 	<div class="page-process  px-3 py-4" v-if="!isLoad">
 		<!-- 业务基本信息 -->
 		<template>
-			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
+			<div class="bit-title">
+				<bit-title title="业务基本信息">
+					<template slot="btn">
+						<v-btn depressed text color="primary" @click="refreshFn">
+							<v-icon size="18">mdi-refresh</v-icon>
+							<span style="line-height: 20px;">刷新</span>
+						</v-btn>
+					</template>
+				</bit-title>
+			</div>
 			<div class="process-content">
 				<div class="process-div mb-3">
 					<v-card>
@@ -22,12 +31,7 @@
 		<template>
 			<div class="bit-title">
 				<bit-title :title="'业务流程进度'+'(共用时:'+zongYongShi+')'">
-					<template slot="btn">
-						<v-btn depressed text color="primary" @click="refreshFn">
-							<v-icon size="18">mdi-refresh</v-icon>
-							<span style="line-height: 20px;">刷新</span>
-						</v-btn>
-					</template>
+
 				</bit-title>
 			</div>
 			<div class="process-content">
