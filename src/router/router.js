@@ -14,14 +14,6 @@ import wfq from './chart_wfq.js';
 import baseconf from '@/common/baseurl.js';
 
 Vue.use(Router)
-// const routerList=[];
-// function importAll(r){
-//   r.keys().forEach(
-//     (key)=>routerList.push(r(key).default)
-//   )
-// }
-// importAll(require.context('../router',true,/\_router\.js/))
-// console.log('....',...routerList)
 let router = new Router({
 	routes: [{
 			path: '/',

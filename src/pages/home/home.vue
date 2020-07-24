@@ -84,7 +84,7 @@ import baseconf from "@/common/baseurl.js";
 export default {
   components: {
     YeWu,
-    backTop: () => import("../../components/backtop/index")
+    backTop: () => import("../../components/backtop/index"),
   },
   data() {
     return {
@@ -116,81 +116,90 @@ export default {
     } else {
       this.height = 150;
     }
-		
-		if (baseconf.baseconf.login == "wanshitong") {
-			let _token;
-			if(this.$route.query.token){
-				_token = this.$route.query.token;
-				await this.$bit.storage.setItem('_token',_token);
-				delete this.$route.query.token;
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(this.$route.query);
-				await this.$bit.router.replace(replaceUrl);
-			}else{
-				//本地存在wstToken时 表示已登录
-				if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
-				  this.$store.commit("isLogin", true);
-					await this.topathFn();
-				  await this.useInitFn();
-				} else {
-				  this.$bit.storage.clear();
-				  this.$bit.session.clear();
-				  this.$confirm("未获取到token!", [
-				    {
-				      text: "知道了",
-				      onPress: () => {this.$bit.plugins.bitExit()}
-				    }
-				  ]);
-				}
-			}
-			
-			let __token = await this.$bit.storage.getItem('_token');
-			await this.$bit.storage.removeItem('_token');
-			//单点登录 皖事通
-			if(__token){
-				//清除 缓存
-				this.$bit.storage.clear();
-				this.$bit.session.clear();
-				this.$store.commit("isLogin", false);
-				await this.$http.get(`/signIn/tls/signIn/${__token}`).then(async res=>{
-					this.$bit.storage.setItem("isLogin", true);
-					this.$bit.storage.setItem("isToken", res.token);
-					this.$bit.storage.setItem("wstToken", this.$route.query.token);
-					this.$store.commit("isLogin", true);
-					this.$store.commit("isLogin", true);
-					//存到vuex
-					await this.$store.commit("userInfo/set", res);
-					await this.topathFn();
-					await this.useInitFn();
-				}).catch(async err=>{
-					await this.$loading.hide();
-					this.$confirm("数据获取失败,请退出重试!", [
-						{
-							text: "知道了",
-							onPress: () => {}
-						}
-					])
-				})
-			}
-		}else if(baseconf.baseconf.login == "amazon"){
-			if (this.$bit.storage.getItem("isToken")) {
-			  this.$store.commit("isLogin", true);
-			  await this.topathFn();
-				await this.useInitFn();
-			} else {
-			  this.$bit.storage.clear();
-			  this.$bit.session.clear();
-				//跳到登录
-			  this.$bit.router.push("/login");
-			}
-		}else{
-			await this.$loading.hide();
-			this.$confirm("配置文件出错!", [
-				{
-					text: "知道了",
-					onPress: () => {}
-				}
-			])
-		}
+
+    if (baseconf.baseconf.login == "wanshitong") {
+      let _token;
+      if (this.$route.query.token) {
+        _token = this.$route.query.token;
+        await this.$bit.storage.setItem("_token", _token);
+        delete this.$route.query.token;
+        let replaceUrl =
+          "/index" + this.$bit.transformObjToUrl(this.$route.query);
+        await this.$bit.router.replace(replaceUrl);
+      } else {
+        //本地存在wstToken时 表示已登录
+        if (
+          this.$bit.storage.getItem("wstToken") &&
+          this.$bit.storage.getItem("isToken")
+        ) {
+          this.$store.commit("isLogin", true);
+          await this.topathFn();
+          await this.useInitFn();
+        } else {
+          this.$bit.storage.clear();
+          this.$bit.session.clear();
+          this.$confirm("未获取到token!", [
+            {
+              text: "知道了",
+              onPress: () => {
+                this.$bit.plugins.bitExit();
+              },
+            },
+          ]);
+        }
+      }
+
+      let __token = await this.$bit.storage.getItem("_token");
+      await this.$bit.storage.removeItem("_token");
+      //单点登录 皖事通
+      if (__token) {
+        //清除 缓存
+        this.$bit.storage.clear();
+        this.$bit.session.clear();
+        this.$store.commit("isLogin", false);
+        await this.$http
+          .get(`/signIn/tls/signIn/${__token}`)
+          .then(async (res) => {
+            this.$bit.storage.setItem("isLogin", true);
+            this.$bit.storage.setItem("isToken", res.token);
+            this.$bit.storage.setItem("wstToken", this.$route.query.token);
+            this.$store.commit("isLogin", true);
+            this.$store.commit("isLogin", true);
+            //存到vuex
+            await this.$store.commit("userInfo/set", res);
+            await this.topathFn();
+            await this.useInitFn();
+          })
+          .catch(async (err) => {
+            await this.$loading.hide();
+            this.$confirm("数据获取失败,请退出重试!", [
+              {
+                text: "知道了",
+                onPress: () => {},
+              },
+            ]);
+          });
+      }
+    } else if (baseconf.baseconf.login == "amazon") {
+      if (this.$bit.storage.getItem("isToken")) {
+        this.$store.commit("isLogin", true);
+        await this.topathFn();
+        await this.useInitFn();
+      } else {
+        this.$bit.storage.clear();
+        this.$bit.session.clear();
+        //跳到登录
+        this.$bit.router.push("/login");
+      }
+    } else {
+      await this.$loading.hide();
+      this.$confirm("配置文件出错!", [
+        {
+          text: "知道了",
+          onPress: () => {},
+        },
+      ]);
+    }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -205,8 +214,8 @@ export default {
           text: "好的,去注册",
           onPress: () => {
             this.$router.push("unitregister");
-          }
-        }
+          },
+        },
       ]);
     }
     //每次登录弹出提示，是否需要切换角色
@@ -222,16 +231,16 @@ export default {
     //   }
     // });
   },
-	methods: {
+  methods: {
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
         if (e.dwinfo.dwlb === "住建/房管" || e.dwinfo.dwlb === "资规局") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
               res.forEach((item, i) => {
                 //住建
@@ -243,17 +252,20 @@ export default {
                         ? item.children[0].hddyymxh
                         : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
                   },
                   show: true,
-                  src: item.xtmc==='公共'?require('../../assets/icon.png'):require(`../../assets/zjfg1/${item.llywmc
-                    .replace(new RegExp(/(：)/g), "")
-                    .replace("|", "")
-                    .replace("+", "")
-                    .replace("/", "")}.svg`)
+                  src:
+                    item.xtmc === "公共"
+                      ? require("../../assets/icon.png")
+                      : require(`../../assets/zjfg1/${item.llywmc
+                          .replace(new RegExp(/(：)/g), "")
+                          .replace("|", "")
+                          .replace("+", "")
+                          .replace("/", "")}.svg`),
                 });
               });
               this.inite();
@@ -262,11 +274,11 @@ export default {
           //开发企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
-              let url=''
+              let url = "";
               res.forEach((item, i) => {
                 this.typeArray.push({
                   name:
@@ -275,16 +287,24 @@ export default {
                       : item.hdmc.split("/")[0],
                   fn: () => {
                     this.$bit.router.push(
-                        // ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
-                        // : "filecard",
-                      item.children.length <= 1?item.hddyymxh.indexOf('[')!==-1?JSON.parse(item.hddyymxh).some(v=>{
-                           if(v.role.indexOf(e.dwinfo.dwlb)!==-1){
-                             url=v.url.split("~")[0] + item.children[0].ywdyxh
-                             return url
-                           }
-                        })?url:'':item.hddyymxh.split("~")[0] + item.children[0].ywdyxh:'filecard',
+                      // ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
+                      // : "filecard",
+                      item.children.length <= 1
+                        ? item.hddyymxh.indexOf("[") !== -1
+                          ? JSON.parse(item.hddyymxh).some((v) => {
+                              if (v.role.indexOf(e.dwinfo.dwlb) !== -1) {
+                                url =
+                                  v.url.split("~")[0] + item.children[0].ywdyxh;
+                                return url;
+                              }
+                            })
+                            ? url
+                            : ""
+                          : item.hddyymxh.split("~")[0] +
+                            item.children[0].ywdyxh
+                        : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
@@ -295,7 +315,7 @@ export default {
                       ? require(`../../assets/kfqy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
                       : require(`../../assets/kfqy1/${item.hdtb.split("/")[0]}${
                           e.dwinfo.dwlb
-                        }.svg`)
+                        }.svg`),
                 });
               });
               this.typeArray.forEach((item, i) => {
@@ -306,9 +326,9 @@ export default {
               this.typeArray.unshift(this.newarr[0]);
               //去除重复名称
               let newarr = [];
-              this.typeArray.forEach(v => {
+              this.typeArray.forEach((v) => {
                 var flag = true;
-                newarr.forEach(l => {
+                newarr.forEach((l) => {
                   if (v.name === l.name) {
                     flag = false;
                   }
@@ -324,9 +344,9 @@ export default {
           //银行
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
               res.forEach((item, i) => {
                 //银行
@@ -338,7 +358,7 @@ export default {
                         ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
@@ -349,14 +369,14 @@ export default {
                       ? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
                       : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${
                           e.dwinfo.dwlb
-                        }.svg`)
+                        }.svg`),
                 });
               });
               //去除重复名称
               let newarr = [];
-              this.typeArray.forEach(v => {
+              this.typeArray.forEach((v) => {
                 var flag = true;
-                newarr.forEach(l => {
+                newarr.forEach((l) => {
                   if (v.name === l.name) {
                     flag = false;
                   }
@@ -372,9 +392,9 @@ export default {
           //法院
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
               res.forEach((item, i) => {
                 this.typeArray.push({
@@ -385,7 +405,7 @@ export default {
                         ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
@@ -396,14 +416,61 @@ export default {
                       ? require(`../../assets/fy1/${item.hdtb}.svg`)
                       : require(`../../assets/fy1/${
                           item.hdtb.split("/")[0]
-                        }.svg`)
+                        }.svg`),
                 });
               });
               //去除重复名称
               let newarr = [];
-              this.typeArray.forEach(v => {
+              this.typeArray.forEach((v) => {
                 var flag = true;
-                newarr.forEach(l => {
+                newarr.forEach((l) => {
+                  if (v.name === l.name) {
+                    flag = false;
+                  }
+                });
+                if (flag) {
+                  newarr.push(v);
+                }
+              });
+              this.typeArray = newarr;
+              this.inite();
+            });
+        } else if (e.dwinfo.dwlb === "经纪企业") {
+          //法院
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              console.log(res);
+              res.forEach((item, i) => {
+                this.typeArray.push({
+                  name: item.hdmc,
+                  fn: () => {
+                    this.$bit.router.push(
+                      item.children.length <= 1
+                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
+                        : "filecard",
+                      {
+                        data: item.children.length <= 1 ? "" : item.children,
+                      },
+                      true
+                    );
+                  },
+                  show: true,
+                  src:
+                    item.hdtb.indexOf("/") == -1
+                      ? require(`../../assets/fy1/${item.hdtb}.svg`)
+                      : require(`../../assets/fy1/${
+                          item.hdtb.split("/")[0]
+                        }.svg`),
+                });
+              });
+              //去除重复名称
+              let newarr = [];
+              this.typeArray.forEach((v) => {
+                var flag = true;
+                newarr.forEach((l) => {
                   if (v.name === l.name) {
                     flag = false;
                   }
@@ -419,9 +486,9 @@ export default {
       } else {
         await this.$http
           .post("/qx/tree/getGrantMenus", {
-            xtmc: this.$xtmc
+            xtmc: this.$xtmc,
           })
-          .then(res => {
+          .then((res) => {
             console.log(res);
             res.forEach((item, i) => {
               //消费者
@@ -435,7 +502,7 @@ export default {
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
                         {
-                          data: item.children.length <= 1 ? "" : item.children
+                          data: item.children.length <= 1 ? "" : item.children,
                         },
                         true
                       );
@@ -446,7 +513,7 @@ export default {
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[1]
-                          }${e.userinfo.grlb}.svg`)
+                          }${e.userinfo.grlb}.svg`),
                   },
                   {
                     name: item.hdmc.split("/")[0],
@@ -456,7 +523,7 @@ export default {
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
                         {
-                          data: item.children.length <= 1 ? "" : item.children
+                          data: item.children.length <= 1 ? "" : item.children,
                         },
                         true
                       );
@@ -467,7 +534,7 @@ export default {
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[0]
-                          }${e.userinfo.grlb}.svg`)
+                          }${e.userinfo.grlb}.svg`),
                   }
                 );
                 this.typeArray.forEach((item, i) => {
@@ -487,7 +554,8 @@ export default {
                             ? "list?ywxh=" + item.children[0].ywdyxh
                             : "filecard",
                           {
-                            data: item.children.length <= 1 ? "" : item.children
+                            data:
+                              item.children.length <= 1 ? "" : item.children,
                           },
                           true
                         );
@@ -498,7 +566,7 @@ export default {
                           ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                           : require(`../../assets/xfz1/${
                               item.hdtb.split("/")[1]
-                            }${e.userinfo.grlb}.svg`)
+                            }${e.userinfo.grlb}.svg`),
                     },
                     {
                       name: item.hdmc.split("/")[0],
@@ -508,7 +576,8 @@ export default {
                             ? "list?ywxh=" + item.children[0].ywdyxh
                             : "filecard",
                           {
-                            data: item.children.length <= 1 ? "" : item.children
+                            data:
+                              item.children.length <= 1 ? "" : item.children,
                           },
                           true
                         );
@@ -519,7 +588,7 @@ export default {
                           ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                           : require(`../../assets/xfz1/${
                               item.hdtb.split("/")[0]
-                            }${e.userinfo.grlb}.svg`)
+                            }${e.userinfo.grlb}.svg`),
                     }
                   );
                 } else {
@@ -534,7 +603,7 @@ export default {
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
                         {
-                          data: item.children.length <= 1 ? "" : item.children
+                          data: item.children.length <= 1 ? "" : item.children,
                         },
                         true
                       );
@@ -545,16 +614,16 @@ export default {
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[1]
-                          }${e.userinfo.grlb}.svg`)
+                          }${e.userinfo.grlb}.svg`),
                   });
                 }
               }
             });
             //去除重复名称
             let newarr = [];
-            this.typeArray.forEach(v => {
+            this.typeArray.forEach((v) => {
               var flag = true;
-              newarr.forEach(l => {
+              newarr.forEach((l) => {
                 if (v.name === l.name) {
                   flag = false;
                 }
@@ -569,7 +638,9 @@ export default {
       }
     },
     async useInitFn() {
-      await this.$api.getGrInfo().then(async res => {
+      await this.$api
+        .getGrInfo()
+        .then(async (res) => {
           console.log(res);
           //存到vuex
           this.$store.commit("userInfo/set", res);
@@ -581,7 +652,7 @@ export default {
           }
           await this.$loading.hide();
         })
-        .catch(async err => {
+        .catch(async (err) => {
           await this.$loading.hide();
         });
     },
@@ -627,25 +698,24 @@ export default {
     mylist() {
       this.$router.push("list");
     },
-	
-		//有目标页跳转目标页
-		async topathFn(){
-			let _topath;
-			if(this.$route.query._topath){
-				_topath = this.$route.fullPath.replace('/index?_topath=','');
-				await this.$bit.storage.setItem('_topath',_topath);
-				console.log('存储跳转目标:',_topath);
-				await this.$bit.router.replace('/index');
-			}
-			let __topath = await this.$bit.storage.getItem('_topath');
-			await this.$bit.storage.removeItem('_topath');
-			console.log('获取跳转目标:',decodeURIComponent(__topath));
-			if(__topath){
-				await this.$bit.router.push(decodeURIComponent(__topath));
-			}	
-		}
-		
-  }
+
+    //有目标页跳转目标页
+    async topathFn() {
+      let _topath;
+      if (this.$route.query._topath) {
+        _topath = this.$route.fullPath.replace("/index?_topath=", "");
+        await this.$bit.storage.setItem("_topath", _topath);
+        console.log("存储跳转目标:", _topath);
+        await this.$bit.router.replace("/index");
+      }
+      let __topath = await this.$bit.storage.getItem("_topath");
+      await this.$bit.storage.removeItem("_topath");
+      console.log("获取跳转目标:", decodeURIComponent(__topath));
+      if (__topath) {
+        await this.$bit.router.push(decodeURIComponent(__topath));
+      }
+    },
+  },
 };
 </script>
 <style lang="scss" scoped>
