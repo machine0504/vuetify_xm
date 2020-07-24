@@ -677,7 +677,7 @@ const plugins = {
 			})
 		}
 	},
-	//推出
+	//退出
 	bitExit:async ()=>{
 		if(baseconf.baseconf.login == 'amazon'){
 

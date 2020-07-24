@@ -42,8 +42,8 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel style="height:auto!important;min-height:80px;max-height:400px" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
-							<v-carousel-item style="height:auto!important;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
+							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
 								<v-container no-gutters style="height:100%;overflow-y: hidden;">
 						
 								<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
@@ -429,9 +429,10 @@ export default {
 }
 .stepperA{
 	.v-carousel__item{
-		height: auto !important;
+		height: auto!important;
 		min-height:80px;
-		max-height:400px
+		max-height:calc(100% - 100px);
+		// max-height: 400px;
 	}
 }
 
