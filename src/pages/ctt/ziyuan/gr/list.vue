@@ -56,6 +56,9 @@
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 								详细
 							</v-btn>
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 						</template>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -93,6 +96,7 @@
 
 <script>
 	import {
+		zyBusinessDelete,
 		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
@@ -263,6 +267,29 @@
 					this.$message.success(this.$CT.OPER_SUCCESS)
 					this.resetFresh_0()
 				})
+			},
+			//业务删除
+			shanchu(item){
+				this.$confirm("确认删除?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log("调用业务删除接口",item)
+							//调用删除接口
+							zyBusinessDelete('gr',item.ywbh).then(resp => {
+								this.$message.success(this.$CT.OPER_SUCCESS)
+								this.resetFresh_0()
+							}).catch((error) => {
+								this.$message.error(error)
+							});
+						}
+					}
+				]);
 			},
 			// 详情
 			detail(_item) {
