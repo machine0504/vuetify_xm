@@ -5,9 +5,9 @@
 				<v-form ref="form">
 					<div class="seller-content">
 						<div class="seller-div mb-3">
-							<!-- <v-col cols="12" class="py-2">
+							<v-col cols="12" class="py-2">
 								<bit-input label="坐落" v-model="zl" placeholder="支持模糊查找" clearable></bit-input>
-							</v-col> -->
+							</v-col>
 							<v-col cols="12" class="py-2">
 								<bit-input label="层序号" v-model="zrzh" clearable></bit-input>
 							</v-col>
@@ -48,6 +48,9 @@
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
@@ -94,7 +97,7 @@
 
 <script>
 	import {
-		zyyw_querylist,zy_querybycjrdwmc
+		zyyw_querylistBydwmc,zy_querybycjrdwmc,zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -247,12 +250,35 @@
 						ywxh = this.ywdl//业务大类
 						this.cantCz = false
 					}
-					zyyw_querylist(ywxh, 'c1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'c1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
 				}
 				
+			},
+			//业务删除
+			shanchu(item){
+				this.$confirm("确认删除?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log("调用业务删除接口",item)
+							//调用删除接口
+							zyBusinessDelete('c1',item.ywbh).then(resp => {
+								this.$message.success(this.$CT.OPER_SUCCESS)
+								this.resetFresh_0()
+							}).catch((error) => {
+								this.$message.error(error)
+							});
+						}
+					}
+				]);
 			},
 			//提交
 			tijiao(item) {

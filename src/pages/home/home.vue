@@ -98,7 +98,7 @@ export default {
       expanArray: [],
       typeArray: [],
       newarr: [],
-      initeTypeArray: []
+      initeTypeArray: [],
     };
   },
   async created() {
@@ -266,6 +266,7 @@ export default {
             })
             .then(res => {
               console.log(res);
+              let url=''
               res.forEach((item, i) => {
                 this.typeArray.push({
                   name:
@@ -274,9 +275,14 @@ export default {
                       : item.hdmc.split("/")[0],
                   fn: () => {
                     this.$bit.router.push(
-                      item.children.length <= 1
-                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
-                        : "filecard",
+                        // ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
+                        // : "filecard",
+                      item.children.length <= 1?item.hddyymxh.indexOf('[')!==-1?JSON.parse(item.hddyymxh).some(v=>{
+                           if(v.role.indexOf(e.dwinfo.dwlb)!==-1){
+                             url=v.url.split("~")[0] + item.children[0].ywdyxh
+                             return url
+                           }
+                        })?url:'':item.hddyymxh.split("~")[0] + item.children[0].ywdyxh:'filecard',
                       {
                         data: item.children.length <= 1 ? "" : item.children
                       },

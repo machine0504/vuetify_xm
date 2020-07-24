@@ -47,6 +47,9 @@
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
@@ -93,8 +96,9 @@
 
 <script>
 	import {
+		zyBusinessDelete,
 		zy_querybycjrdwmc,
-		zyyw_querylist
+		zyyw_querylistBydwmc
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -243,7 +247,7 @@
 						ywxh = this.ywdl//业务大类
 						this.cantCz = false
 					}
-					zyyw_querylist(ywxh, 'gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
+					zyyw_querylistBydwmc(ywxh, 'gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
 						this.itemsTotal = resp.total ? resp.total : 0
 					})
@@ -263,6 +267,29 @@
 					this.$message.success(this.$CT.OPER_SUCCESS)
 					this.resetFresh_0()
 				})
+			},
+			//业务删除
+			shanchu(item){
+				this.$confirm("确认删除?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log("调用业务删除接口",item)
+							//调用删除接口
+							zyBusinessDelete('gr',item.ywbh).then(resp => {
+								this.$message.success(this.$CT.OPER_SUCCESS)
+								this.resetFresh_0()
+							}).catch((error) => {
+								this.$message.error(error)
+							});
+						}
+					}
+				]);
 			},
 			// 详情
 			detail(_item) {

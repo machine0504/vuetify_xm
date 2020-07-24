@@ -44,7 +44,7 @@
 
 <script>
 	import {
-		zyyw_querylist
+		zyyw_querylistBydwmc
 	} from '@/apis/ctt-yw/zy.js';
 	export default {
 		data: () => ({
@@ -209,7 +209,7 @@
 					ywxh = this.fywxh;
 				}
 				//业务查询
-				zyyw_querylist(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+				zyyw_querylistBydwmc(ywxh, 'zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 					this.tableItems = resp.rows
 					this.itemsTotal = resp.total ? resp.total : 0
 				})

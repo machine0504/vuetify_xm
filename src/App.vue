@@ -14,12 +14,12 @@
 				<v-spacer></v-spacer>
 				<v-toolbar-items v-if="+appBar.logoType == 1">
 					<v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-					<v-btn icon v-if="isLogin && !cordovash && !wanshiscan" class="wrapFile" style="position:relative">
+					<v-btn icon v-if="isLogin && !cordovash && !wanshiscan" class="wrapFile" style="position:relative;margin-right:24px">
 						<input
 							type="file"
 							class="fileBtn"
 							@change="handleFiles($event)"
-							style="opacity:0;width:24px;height:24px;z-index:1"
+							style="opacity:0;width:24px;height:24px;z-index:1;"
 							:capture="platform ? ios : android"
 							mutiple="mutiple"
 							accept="image/*"
@@ -27,7 +27,7 @@
 						<v-icon style="position:absolute;left:12px;top:0">mdi-credit-card-scan-outline</v-icon>
 					</v-btn>
 					<v-btn icon v-if="isLogin && cordovash && !wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
-					<v-btn icon v-if="isLogin && !cordovash && wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
+					<v-btn icon v-if="isLogin && cordovash && wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 					<v-btn icon color="pink" v-if="isLogin" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
 				</v-toolbar-items>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;" v-if="+appBar.logoType > 1">
@@ -285,7 +285,7 @@ export default {
 						this.$router.replace(url.result.split('bitscan')[1]);
 					})
 					.catch(err => {
-						this.$message(err);
+						this.$message.error(err);
 					});
 			} else {
 				this.$message.error('此设备暂不支持扫描');
