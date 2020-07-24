@@ -1,13 +1,16 @@
 <template>
     <div class="input-container">
         <v-menu
-                v-model="menuState"
+                ref="menu"
+                v-model="menu"
+                :open-on-click="false"
                 :close-on-click="false"
                 offset-y
                 bottom
         >
             <template v-slot:activator="{ on, attrs }">
                 <v-textarea
+                        ref="input"
                         class="bit-input-com"
                         v-model="search"
                         :rows="rows"
@@ -17,6 +20,7 @@
                         :clearable="clearable"
                         :readonly="readonly"
                         :disabled="disabled"
+                        :hide-details="hideDetails"
                         :error="error"
                         :hint="hint"
                         :error-messages="errorMessages || validateMsg"
@@ -26,9 +30,14 @@
                         v-on="{...on,keydown:stopDefaultHandler(on.keydown),click:stopDefaultHandler(on.click)}"
                         @blur="textAreaBlur"
                         @input="isInputValue = true"
+                        @focusin="inputFocusin"
                 ></v-textarea>
             </template>
             <v-list>
+                <v-list-item
+                        v-if="!filterItems || !(filterItems instanceof Array) || filterItems.length < 1 ">
+                    <v-list-item-title>{{tipText}}</v-list-item-title>
+                </v-list-item>
                 <v-list-item
                         v-for="(item, index) in filterItems"
                         :key="index"
@@ -44,6 +53,8 @@
     export default {
         name: 'bit-autocomplete',
         props: {
+            text: String,
+            select: Boolean,
             loading: {
                 type: Boolean,
                 default: false,
@@ -81,7 +92,7 @@
             },
             placeholder: {
                 type: String,
-                default: '请输入'
+                default: '请关键字自动补全'
             },
             readonly: {
                 type: Boolean,
@@ -110,7 +121,11 @@
             itemValue: {
                 type: String,
                 default: 'value'
-            }
+            },
+            noDataText: {
+                type: String,
+                default: '暂无匹配数据'
+            },
         },
         data() {
             return {
@@ -121,7 +136,8 @@
                 //数据是选择的还是输入的
                 isInputValue: true,
                 //menu关闭timer
-                timer: null,
+                menuCloseTimer: null,
+                menuOpenTimer: null,
                 //查询数据timer
                 queryTimer: null,
                 queryTimeout: 2000,
@@ -130,23 +146,32 @@
                 isFist: true,
                 //内部控制loading
                 showLoading: false,
+                hideDetails: false,
+                //缓存
+                cacheSearch: null,
             };
         },
         computed: {
-            menuState: {
-                get() {
-                    // console.log('menuState', this.menu && this.filterItems.length > 0)
-                    return this.menu && this.filterItems.length > 0
-                },
-                set(val) {
-                    this.menu = val
+            tipText() {
+                if (this.loading || this.showLoading) {
+                    return '加载中,请稍后...'
                 }
-            },
+                if (!this.search) {
+                    return '请输入关键字...'
+                }
+                return this.noDataText
+            }
         },
         watch: {
+            menu(val) {
+                if (!val) {
+                    this.hideDetails = false
+                    //校验数据
+                    this.validate()
+                }
+            },
             search(nVal, oVal) {
                 // console.log('watchSearch', nVal, oVal)
-                this.menu = true
                 //获取items
                 if (this.items instanceof Function) {
                     if (this.queryTimer) {
@@ -157,6 +182,7 @@
                         let resp = this.items(nVal)
                         if (resp instanceof Promise) {
                             resp.then(data => {
+                                console.log('queryResult', data)
                                 this.showLoading = false
                                 this.filterItems = this.itemsTranslate(data)
                             })
@@ -187,8 +213,7 @@
             searchVal(nVal, oVal) {
                 // console.log('watchSearchVal', nVal, oVal)
                 this.$emit('input', nVal)
-                //校验数据
-                this.validate()
+
             },
             items(val) {
                 this.filterItems = val
@@ -196,12 +221,14 @@
         },
         methods: {
             validate() {
-                for (let rule of this.rules) {
-                    let res = rule(this.searchVal)
-                    console.log('validateMsg', res, this.validateMsg)
-                    if (res !== true) {
-                        this.validateMsg = res
-                        return
+                if (!this.menu) {
+                    for (let rule of this.rules) {
+                        let res = rule(this.searchVal)
+                        console.log('validateMsg', res, this.validateMsg)
+                        if (res !== true) {
+                            this.validateMsg = res
+                            return
+                        }
                     }
                 }
                 this.validateMsg = ''
@@ -211,10 +238,11 @@
                     () => {
                         if (this.isFist) {
                             this.isFist = false
-                        } else {
+                        } else if (!this.menu) {
                             this.validate()
+                            return !this.validateMsg || this.validateMsg
                         }
-                        return !this.validateMsg || this.validateMsg
+                        return true
                     }
                 ]
             },
@@ -245,28 +273,26 @@
                 }
                 return []
             },
-            inputComplete() {
-                // console.log('blur',this.search)
-                if (this.search) {
-                    this.val = this.search
-                }
-            },
             textAreaBlur() {
                 // console.log('textAreaBlur')
                 if (this.menu) {
                     this.closeMenuTimer()
                 }
                 if (this.isInputValue) {
-                    this.searchVal = this.search
+                    if(this.select){
+                        this.search = this.cacheSearch
+                    }else{
+                        this.searchVal = this.search
+                        this.cacheSearch = this.search
+                    }
                 }
-                //校验
-                this.validate()
             },
             menuListClick(item) {
                 // console.log('menuListClick', item)
                 this.closeMenuTimer()
                 this.isInputValue = false
                 this.search = item[this.itemText]
+                this.cacheSearch = this.search
                 this.searchVal = item[this.itemValue]
             },
             //组织menu在没有历史数据情况下的默认行为
@@ -281,24 +307,38 @@
             },
             closeMenuTimer() {
                 // console.log('closeMenu', !this.timer)
-                if (!this.timer) {
-                    let that = this
-                    this.timer = setTimeout(() => {
+                if (!this.menuCloseTimer) {
+                    this.menuCloseTimer = setTimeout(() => {
                         // console.log('timer')
-                        that.timer = undefined
-                        that.menu = false
+                        this.menuCloseTimer = null
+                        this.menu = false
                     }, 250)
                 }
 
             },
+            inputFocusin() {
+                this.hideDetails = true
+                if (!this.menuOpenTimer) {
+                    this.menuOpenTimer = setTimeout(() => {
+                        this.menuOpenTimer = null
+                        this.menu = true
+                    }, 500)
+                }
+            }
         },
         created() {
             if (this.value) {
                 if (this.value instanceof Object) {
                     this.search[this.itemText] = this.value
+                    this.cacheSearch = this.search
                     this.searchVal[this.itemValue] = this.value
                 } else {
-                    this.search = this.value
+                    if(this.text) {
+                        this.search = this.text
+                    }else{
+                        this.search = this.value
+                    }
+                    this.cacheSearch = this.search
                     this.searchVal = this.value
                 }
             }
