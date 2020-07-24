@@ -63,6 +63,10 @@ Vue.use(BitFileInput)
 import BitSelect from '@/components/ui/bit-select/index.js'
 Vue.use(BitSelect)
 
+//bit-select组件
+import BitAutocomplete from '@/components/ui/bit-autocomplete/index.js'
+Vue.use(BitAutocomplete)
+
 //bit-title组件
 import BitTitle from '@/components/ui/bit-title/index.js'
 Vue.use(BitTitle)
