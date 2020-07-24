@@ -84,7 +84,7 @@
           <v-carousel-item v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">
             <v-container no-gutters style="height:100%;overflow-y: hidden;">
     
-              <v-row id="waibu_row" cols="12" style="max-height:calc(100% - 24px);overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+              <v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
                 <v-col cols="3" style="border: solid 1px #d1d4d6;">
                   <v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
                 </v-col>
