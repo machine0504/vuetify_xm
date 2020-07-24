@@ -230,7 +230,8 @@ export default {
 	},
 	async activated() {
 		await this.init();
-
+		console.log("this.qllxData");
+		console.log(this.qllxData);
 
 	},
 	async beforeRouteLeave(to, from, next) {
