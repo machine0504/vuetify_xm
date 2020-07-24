@@ -1,4 +1,4 @@
-import {zy_querybycjrdwmc, zyyw_querylistBydwmc,zyBusinessDelete} from '@/apis/ctt-yw/zy'
+import {zy_querybycjrdwmc, zyyw_querylistBydwmc, zyBusinessDelete} from '@/apis/ctt-yw/zy'
 
 let navButtons = [
     {
@@ -302,10 +302,26 @@ let FillIn = {
                         return true
                     },
                     click($vue, item) {
-                        zyBusinessDelete($vue.zy,$vue.params.ywbh).then( resp => {
-                            $vue.$message.success('删除成功!')
-                            $vue.resetTable = true
-                        })
+                        $vue.$confirm("确认删除?", [
+                            {
+                                text: "取消",
+                                onPress: () => {
+                                    console.log("取消");
+                                }
+                            },
+                            {
+                                text: "确认",
+                                onPress: () => {
+                                    //调用删除接口
+                                    zyBusinessDelete($vue.zy, item.ywbh).then(resp => {
+                                        $vue.$message.success($vue.$CT.OPER_SUCCESS)
+                                        $vue.resetTable = true
+                                    }).catch((error) => {
+                                        $vue.$message.error(error)
+                                    });
+                                }
+                            }
+                        ]);
                     },
                 },
                 {
