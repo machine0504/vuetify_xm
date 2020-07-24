@@ -79,6 +79,7 @@
   </v-container>
 </template>
 <script>
+	/* eslint-disable */
 import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
 export default {
@@ -116,14 +117,22 @@ export default {
     } else {
       this.height = 150;
     }
-		
+
 		if (baseconf.baseconf.login == "wanshitong") {
+			let herfStr = window.location.href;
+			if(herfStr.indexOf('token=')!=-1 && herfStr.endsWith('#/index')){
+				herfStr = herfStr.replace('#/index','');
+				herfStr = herfStr.replace('?','#/index?');
+				window.location.replace(herfStr);
+			}
 			let _token;
 			if(this.$route.query.token){
 				_token = this.$route.query.token;
 				await this.$bit.storage.setItem('_token',_token);
-				delete this.$route.query.token;
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(this.$route.query);
+				let queryObj = JSON.parse(JSON.stringify(this.$route.query));
+				delete queryObj.token;
+				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queryObj);
+				console.log(9992222,replaceUrl)
 				await this.$bit.router.replace(replaceUrl);
 			}else{
 				//本地存在wstToken时 表示已登录
@@ -134,12 +143,7 @@ export default {
 				} else {
 				  this.$bit.storage.clear();
 				  this.$bit.session.clear();
-				  this.$confirm("未获取到token!", [
-				    {
-				      text: "知道了",
-				      onPress: () => {this.$bit.plugins.bitExit()}
-				    }
-				  ]);
+					this.$bit.router.replace('/tlsPcLogin')
 				}
 			}
 			
@@ -154,7 +158,7 @@ export default {
 				await this.$http.get(`/signIn/tls/signIn/${__token}`).then(async res=>{
 					this.$bit.storage.setItem("isLogin", true);
 					this.$bit.storage.setItem("isToken", res.token);
-					this.$bit.storage.setItem("wstToken", this.$route.query.token);
+					this.$bit.storage.setItem("wstToken", __token);
 					this.$store.commit("isLogin", true);
 					this.$store.commit("isLogin", true);
 					//存到vuex
