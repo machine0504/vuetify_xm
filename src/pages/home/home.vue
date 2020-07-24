@@ -143,7 +143,7 @@ export default {
 				} else {
 				  this.$bit.storage.clear();
 				  this.$bit.session.clear();
-					this.$bit.router.replace('/tlsPcLogin')
+					this.$bit.router.replace('/third-login')
 				}
 			}
 			
@@ -176,7 +176,7 @@ export default {
 				})
 			}
 		}else if(baseconf.baseconf.login == "amazon"){
-			if (this.$bit.storage.getItem("isToken")) {
+			if (this.$bit.storage.getItem("isToken") && this.$bit.storage.getItem("isLogin")) {
 			  this.$store.commit("isLogin", true);
 			  await this.topathFn();
 				await this.useInitFn();
