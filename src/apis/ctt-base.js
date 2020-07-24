@@ -135,9 +135,11 @@ Vue.prototype.$ctt_computed_dwlb = ctt_computed_dwlb;
  */
 export const ctt_dbdhl_init = (_this, qhbtn_name, activeBtn_name) => { //"qhbtn","activeBtn"
 	if (Vue.prototype.bottom_navigation_light && Vue.prototype.bottom_navigation_light[_this.$route.path]) {
-		console.log("ctt_dbdhl_init",Vue.prototype.bottom_navigation_light[_this.$route.path],Vue.prototype.bottom_navigation_state[_this.$route.path]);
-		_this[qhbtn_name] = Vue.prototype.bottom_navigation_light[_this.$route.path];
-		_this[activeBtn_name] = Vue.prototype.bottom_navigation_state[_this.$route.path];
+		console.log("ctt_dbdhl_init",
+			Vue.prototype.bottom_navigation_light[_this.$route.path] - 100,
+			Vue.prototype.bottom_navigation_state[_this.$route.path] - 100);
+		_this[qhbtn_name] = Vue.prototype.bottom_navigation_light[_this.$route.path] - 100;
+		_this[activeBtn_name] = Vue.prototype.bottom_navigation_state[_this.$route.path] - 100;
 		//还原上一次的标记状态后，删除上一次的标记，刚好抵消
 		Vue.prototype.bottom_navigation_light[_this.$route.path] = null;
 		Vue.prototype.bottom_navigation_state[_this.$route.path] = null;
@@ -154,10 +156,10 @@ Vue.prototype.$ctt_dbdhl_init = ctt_dbdhl_init;
  * activeBtn_name：界面查询时，实际的状态标记位，在this对象中的属性名
  */
 export const ctt_dbdhl_forBack = (_this, qhbtn_name, activeBtn_name) => {
-	console.log("ctt_dbdhl_forBack", _this[qhbtn_name],_this[activeBtn_name]);
+	console.log("ctt_dbdhl_forBack", _this[qhbtn_name], _this[activeBtn_name]);
 	Vue.prototype.bottom_navigation_light = {};
 	Vue.prototype.bottom_navigation_state = {};
-	Vue.prototype.bottom_navigation_light[_this.$route.path] = _this[qhbtn_name];
-	Vue.prototype.bottom_navigation_state[_this.$route.path] = _this[activeBtn_name];
+	Vue.prototype.bottom_navigation_light[_this.$route.path] = _this[qhbtn_name] + 100;
+	Vue.prototype.bottom_navigation_state[_this.$route.path] = _this[activeBtn_name] + 100;
 };
 Vue.prototype.$ctt_dbdhl_forBack = ctt_dbdhl_forBack;

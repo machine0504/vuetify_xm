@@ -32,8 +32,10 @@
 								<v-row class="pa-0 ma-0">
 									<!-- 单位信息 -->
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<v-autocomplete label="父级单位名称" :disabled="is_success" v-model="bussinfo.fjdwxh" :items="items" :loading="isLoading" :search-input.sync="search"
-										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>
+<!--										<v-autocomplete label="父级单位名称" :disabled="is_success" v-model="bussinfo.fjdwxh" :items="items" :loading="isLoading" :search-input.sync="search"-->
+<!--										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :clearable="!is_success" auto-grow flat cache-items></v-autocomplete>-->
+                                        <bit-autocomplete label="父级单位名称" :disabled="is_success" v-model="bussinfo.fjdwxh" select :items="select"
+                                                         item-text="dwqch" item-value="dwxh" :clearable="!is_success" :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<bit-select label="单位类别" :disabled="is_success" v-model="bussinfo.dwlb"   item-text="dickey"
@@ -59,7 +61,7 @@
 										<bit-input label="发证机关" :disabled="is_success" v-model="bussinfo.fzjg" maxlength="50" :counter="50" :clearable="!is_success" :rules="validateRules.NOEmpty"
 										 outlined dense auto-grow></bit-input>
 									</v-col>
-									
+
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<bit-input v-model="bussinfo.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" auto-grow outlined dense></bit-input>
 									</v-col>
@@ -72,7 +74,7 @@
 									<v-col class="py-0" cols="12" sm="6" lg="4">
 										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
 									</v-col>
-									
+
 									<v-card-text class="py-4 px-0 pb-0" elevation="6">
 									<!-- 联系信息 -->
 									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 ma-0">
@@ -230,6 +232,13 @@
 		},
 
 		methods: {
+		    select(v){
+                return this.$http.post("/organization/query", {
+                        dwqch: v
+                    })
+            },
+
+
 			//动态补全获取父级单位信息
 			selectUnit(v) {
 				// console.log(v);
@@ -238,24 +247,24 @@
 				}
 				this.timer = setTimeout(() => {
 					this.$http
-						.post("/organization/query", {
-							dwqch: v
-						})
-						.then(res => {
-							// console.log(res);
-							this.items = [];
-							for (let i=0;i<res.length; i++) {
-								//封装显示的下拉数据具体显示值
-								res[i].item_text = res[i].dwqch;
-								res[i].item_value = res[i].dwxh;
-								this.items.push(res[i]);
-							}
-							this.loading = true;
-						});
+                        .post("/organization/query", {
+                            dwqch: v
+                        })
+                        .then(res => {
+                            // console.log(res);
+                            this.items = [];
+                            for (let i=0;i<res.length; i++) {
+                                //封装显示的下拉数据具体显示值
+                                res[i].item_text = res[i].dwqch;
+                                res[i].item_value = res[i].dwxh;
+                                this.items.push(res[i]);
+                            }
+                            this.loading = true;
+                        });
 					clearTimeout(this.timer);
 				}, 2000);
 			},
-			
+
 			//查询数据
 			getZdAndYw(){
 				let postData = {}
@@ -341,7 +350,7 @@
 					this.showBtn=true
 				}
 			},
-			
+
 			/**
 			 * 保存
 			 */
@@ -361,7 +370,7 @@
 							this.ywbh_yw = resp.ywbh
 							if(resp.dw && resp.dw.length>0){
 								this.$message.success("操作成功")
-								
+
 							}
 						}
 						this.$message.success("操作成功")
@@ -391,7 +400,7 @@
 					this.$message.error(err)
 				})
 			},
-			
+
 		}
 	}
 </script>
