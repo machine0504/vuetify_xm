@@ -265,12 +265,14 @@
 			},
 			//以新建业务为主，查看相关资源
 			ywDetail(ywItem) {
-				this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
-					ywbh: ywItem.ywbh,
-					ifEdit: false, //注销界面不能编辑
-					showCancelBtn: this.activeBtn != 0 ? true : false, //注销的申请界面，只要底部不是反馈，都应该显示注销按钮
-					zhuxiaoYwxh: this.ywxh,
-				}, true)
+				this.$zy_querySfql("zh1",ywItem).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
+						ywbh: ywItem.ywbh,
+						ifEdit: false, //注销界面不能编辑
+						showCancelBtn: this.activeBtn != 0 ? true : false, //注销的申请界面，只要底部不是反馈，都应该显示注销按钮
+						zhuxiaoYwxh: this.ywxh,
+					}, true)
+				});
 			},
 			//以注销业务为主，查看相关资源
 			ywZxDetail(ywItem) {

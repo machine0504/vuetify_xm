@@ -148,7 +148,7 @@
 import {
 	zy_add,
 	zyCancel,
-	zy_query_ywbh,
+	zy_query,
 	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
@@ -260,7 +260,7 @@ export default {
 			if(this.paramObj.grxh){
 				postData.grxh = this.paramObj.grxh
 				postData.issfyx = "1"
-				zy_query_ywbh('gr',postData).then(resp => {
+				zy_query('gr',postData).then(resp => {
 					this.fixLx(resp)
 				})
 			}else if(this.paramObj.ywbh){

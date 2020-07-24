@@ -48,6 +48,9 @@
 							</v-btn>
 						</template>
 						<template v-if="!czBtn">
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
@@ -95,7 +98,8 @@
 <script>
 	import {
 		zy_querybycjrdwmc,
-		zyyw_querylist
+		zyyw_querylist,
+		zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -257,6 +261,12 @@
 					})
 				}
 				
+			},
+			shanchu(item){
+				zyBusinessDelete('zd',item.ywbh).then(resp => {
+					this.$message.success(this.$CT.OPER_SUCCESS)
+					this.resetFresh_0()
+				})
 			},
 			//提交
 			tijiao(item) {

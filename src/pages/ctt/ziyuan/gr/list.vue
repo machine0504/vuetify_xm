@@ -56,6 +56,9 @@
 							<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
 								详细
 							</v-btn>
+							<v-btn v-if="cantCz && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+								删除
+							</v-btn>
 						</template>
 					</template>
 					<template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
@@ -93,6 +96,7 @@
 
 <script>
 	import {
+		zyBusinessDelete,
 		zy_querybycjrdwmc,
 		zyyw_querylist
 	} from '@/apis/ctt-yw/zy.js'
@@ -264,6 +268,29 @@
 					this.resetFresh_0()
 				})
 			},
+			//业务删除
+			shanchu(item){
+				this.$confirm("确认删除?", [{
+						text: "取消",
+						onPress: () => {
+							console.log("取消");
+						}
+					},
+					{
+						text: "确认",
+						onPress: () => {
+							console.log("调用业务删除接口",item)
+							//调用删除接口
+							zyBusinessDelete('gr',item.ywbh).then(resp => {
+								this.$message.success(this.$CT.OPER_SUCCESS)
+								this.resetFresh_0()
+							}).catch((error) => {
+								this.$message.error(error)
+							});
+						}
+					}
+				]);
+			},
 			// 详情
 			detail(_item) {
 				let cs = 'fk'//反馈
@@ -303,21 +330,25 @@
 			//注销
 			goCancel(_item){
 				console.log('打印待注销数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
-					type:'zyzx',//区分资源列表中详细和注销与变更的
-					ywxh:this.ywxh,
-					grxh:_item.grxh,
-				},true)
+				this.$zy_querySfql("gr",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/gr/yw/detail',{
+						type:'zyzx',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh,
+						grxh:_item.grxh,
+					},true)
+				});
 			},
 			//变更
 			goChange(_item){
 				console.log('打印待变更数据:',_item)
-				this.$bit.router.push('/ctt/ziyuan/gr/change',{
-					type:'zybg',
-					ywxh:this.ywxh,
-					ywdl:this.ywdl,
-					item:_item,
-				},true)
+				this.$zy_querySfql("gr",_item).then(resp => {
+					this.$bit.router.push('/ctt/ziyuan/gr/change',{
+						type:'zybg',
+						ywxh:this.ywxh,
+						ywdl:this.ywdl,
+						item:_item,
+					},true)
+				});
 			},
 			submit () {
 				let postData = {

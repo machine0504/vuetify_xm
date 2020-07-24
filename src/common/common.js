@@ -307,6 +307,18 @@ const scrollToErr = (selector) => {
 	}, 0);
 }
 
+//object 返回url拼接
+const transformObjToUrl = (parmObj)=>{
+	let obj = JSON.parse(JSON.stringify(parmObj));
+	let returnUrlStr = '';
+	let objKeys =  Object.keys(obj);
+	if(objKeys.length>0){
+		objKeys.forEach((val,index)=>{
+			returnUrlStr += (index==0?'?':'&')+val+'='+obj[val];
+		})
+	}
+	return returnUrlStr;
+}
 
 //7 大块
 const moduleConfig = (hddy, moduleData) => {
@@ -708,6 +720,7 @@ export default {
 	subStr,
 	listStatus,
 	scrollToErr,
+	transformObjToUrl,
 	moduleConfig,
 	plugins
 }
