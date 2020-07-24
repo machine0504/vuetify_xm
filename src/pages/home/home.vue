@@ -137,7 +137,7 @@ export default {
 				  this.$confirm("未获取到token!", [
 				    {
 				      text: "知道了",
-				      onPress: () => {}
+				      onPress: () => {this.$bit.plugins.bitExit()}
 				    }
 				  ]);
 				}
