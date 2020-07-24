@@ -110,6 +110,31 @@ export const zySplit = (zy, data) => http.post('/businesszy/' + zy + '/split', d
 //批量新建户
 export const quickCreateHu = (data) => http.post('/businesszy/quickCreateHu', data);
 
+//删除
+export const ctt_deleteYw = (zy,ywbh) => {
+	Vue.prototype.$confirm("确认删除?", [{
+			text: "取消",
+			onPress: () => {
+				console.log("取消");
+			}
+		},
+		{
+			text: "确认",
+			onPress: () => {
+				//调用删除接口
+				zyBusinessDelete(zy,ywbh).then(resp => {
+					Vue.prototype.$message.success(Vue.prototype.$CT.OPER_SUCCESS)
+					return true;					
+				}).catch((error) => {
+					Vue.prototype.$message.error(error)
+				});
+			}
+		}
+	]);
+	
+};
+Vue.prototype.$ctt_deleteYw = ctt_deleteYw;
+
 //省处理
 export const ctt_computed_lxs = (_lx) => {
 	// console.log("全局ctt_computed_s", _lx);

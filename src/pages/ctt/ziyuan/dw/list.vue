@@ -282,6 +282,11 @@
 			},
 			//业务删除
 			shanchu(item){
+				/* alert(this.$ctt_deleteYw("dw",item.ywbh))
+				if(this.$ctt_deleteYw("dw",item.ywbh)){
+					this.resetFresh_0()
+				} */
+				
 				this.$confirm("确认删除?", [{
 						text: "取消",
 						onPress: () => {

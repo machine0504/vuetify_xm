@@ -34,7 +34,12 @@
 						<v-form ref="form" v-model="valid">
 							<v-expansion-panels :disabled="ifExpan" v-model="panel">
 							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
-							<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+							<v-expansion-panel-header v-if="bussinfoItems.length > 1">
+								<v-row dense>
+									<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+									<span>{{bussinfo.zl}}</span>
+								</v-row>
+							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 									<v-row>
 										<v-col v-if="bussinfo.hxh" class="pa-0 px-2" cols="12" sm="6" lg="4">
