@@ -25,7 +25,12 @@
 		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-expansion-panels v-model="panel">
 				<v-expansion-panel v-for="(huItem,i) in oldItems" :key="i" active-class="">
-					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+					<v-expansion-panel-header v-if="oldItems.length > 1">
+						<v-row dense>
+							<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+							<span>{{huItem.zl}}</span>
+						</v-row>
+					</v-expansion-panel-header>
 					<v-expansion-panel-content>
 						<!-- <v-card class="light-blue lighten-3"> -->
 							<v-row>
