@@ -197,8 +197,8 @@ export default {
 		return {
 			ifShow:false,
 			selectYwxl:null,
-			qllxData: JSON.parse(window.localStorage.getItem('tempSelectList')).qllx,
-			qlxzData: JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz,
+			qllxData: [],
+			qlxzData: [],
 			zhlist: [],
 			qllxValue:"",
 			jdqlData:{
@@ -230,8 +230,10 @@ export default {
 	},
 	async activated() {
 		await this.init();
-		console.log("this.qllxData");
-		console.log(this.qllxData);
+		if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
+			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
+		}
 
 	},
 	async beforeRouteLeave(to, from, next) {
