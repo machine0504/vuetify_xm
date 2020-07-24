@@ -362,6 +362,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
+import {getZjList} from './getZjList'
 export default {
 	components: { upLoad },
 	data() {
@@ -577,6 +578,8 @@ export default {
 		async getZjlbFn() {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
+				console.log(159,res)
+				//await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')))
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
