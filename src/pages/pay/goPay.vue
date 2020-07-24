@@ -131,7 +131,10 @@
         >close</v-btn> -->
         <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
-            <v-col cols="6" align="end"><v-select :items="items" v-model="selectModel"></v-select></v-col>
+            <v-col cols="6" align="end">
+                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
+                <v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select>
+            </v-col>
         </v-row>
 
         <v-row cols="12">
@@ -180,8 +183,9 @@ export default {
         chenShouZongJi: 0,
         chenShouData: [],
         ifNeedConfirm: false,
-        selectModel:'建设银行',
+        selectModel:'',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
+        zfyhData:[],
         realMoney:null,
         zje:0,
         zhiFuJinEr:0,
@@ -196,9 +200,12 @@ export default {
     };
   },
   created() {
-      let aaa = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh
-      console.log('zfyh');
-      console.log(aaa);
+      if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+          this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
+      }
+      if(this.zfyhData.length > 0){
+          this.selectModel = this.zfyhData[0].dicvalue;
+      }
     if(baseUrl.baseconf.login != "amazon"){
         this.ifAmazon = true;
     }else{
