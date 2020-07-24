@@ -194,8 +194,8 @@ export default {
 		return {
 			ifShow:false,
 			selectYwxl:null,
-			qllxData: JSON.parse(window.localStorage.getItem('tempSelectList')).qllx,
-			qlxzData: JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz,
+			qllxData: [],
+			qlxzData: [],
 			zhlist: JSON.parse(this.$bit.storage.getItem('_choosedArr')),
 			qllxValue:"",
 			qlxzValue:"",
@@ -243,8 +243,11 @@ export default {
 	methods: {
 		//初始化
 		async init1() {
-			this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
-			this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
+			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+				this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
+				this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
+			}
+
 			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
 
 			//必须得登录

@@ -3,14 +3,13 @@
 		<v-card>
 			<v-timeline>
 				<v-timeline-item :color="rz.tjfx =='提交'?'blue':'red'" right small v-for="(rz,index) in ywrz" :key="index">
-					<span slot="opposite" class="">{{rz.wcsj}}</span>
+					<span slot="opposite" class="text-center" style="text-align: center;">{{'开始时间：'+rz.cjsj}}<br>{{'完成时间：'+rz.wcsj}}</span>
 					<div class="font-weight-black">
 						{{rz.hdmc}}
 					</div>
 					<span class="">
 						{{rz.cjrmc+"："+rz.yjnr}}
 					</span>
-					
 				</v-timeline-item>
 				<v-timeline-item right small v-if="ywrz.length==0">
 					目前无日志
@@ -28,12 +27,8 @@
 				ywrz: []
 			};
 		},
-		created() {
-			console.log("this.ywbh", this.ywbh)
-		},
-		methods: {
-
-		}
+		created() {},
+		methods: {}
 	};
 </script>
 <style scoped>
