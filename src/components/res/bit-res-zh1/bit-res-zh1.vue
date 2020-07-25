@@ -40,7 +40,7 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.NOEmpty" maxlength="4" :counter="4" type="number"
+			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -117,14 +117,7 @@
 	</v-row>
 </template>
 <script>
-	import {
-		NOEmpty,
-		floatRules,
-		float3Rules,
-		float6Rules,
-		intRules,
-		mjRules
-	} from '@/common/validate-rules'
+	import validateRules from '@/common/validate-rules'
 	export default {
 		props: {
 			zh1: {
@@ -159,12 +152,7 @@
 			return {
 				//校验规则
 				validateRules: {
-					NOEmpty,
-					floatRules,
-					float3Rules,
-					float6Rules,
-					intRules,
-					mjRules
+					...validateRules
 				},
 				qxfItems: [{
 						text: '期房',
