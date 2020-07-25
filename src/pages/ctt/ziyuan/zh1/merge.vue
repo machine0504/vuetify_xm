@@ -34,7 +34,7 @@
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
 			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
-				<v-card v-if="zhxx" class=" pa-3">
+				<v-card v-if="zhxx" class=" pa-6">
 					<bit-res-zh1 :zh1="zhxx" class_in="pa-0 px-2" :ifEdit="!is_success" :zdxhItems="zdxhItems"></bit-res-zh1>
 					<v-col class="pa-0 px-2 d-flex justify-space-around" cols="12">
 						<v-btn width="40%" color="blue darken-1" dark v-show="is_btn_hb" @click="mergeSave()">合并</v-btn>

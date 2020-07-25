@@ -120,9 +120,6 @@
 						let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
 						newObj.zxh = null
 						newObj.ywbh = null;
-						newObj.zhdjdydm = null;
-						newObj.zhbm = null;
-						newObj.zl = null;
 						this.newItems.push(newObj)
 					}else{
 						this.$message.error("列表界面至变更详情界面数据为空,请核实")
