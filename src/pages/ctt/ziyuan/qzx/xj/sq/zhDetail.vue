@@ -14,7 +14,9 @@
 	import DatePicker from '@/components/date/DatePicker.vue'
 	export default {
 		data() {
-			return {}
+			return {
+				valid:false
+			}
 		},
 		computed: {
 			zhxx() {

@@ -3,6 +3,14 @@
 		<v-col class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="户序号" v-model="h.hxh" disabled></bit-input>
 		</v-col>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-select v-show="zxhItems.length > 0" label="幢坐落"  :disabled="!ifEdit" v-model="h.zxh" :items="zxhItems"  
+			item-text="zl" item-value="zxh"  :rules="validateRules.NOEmpty" @change="getQxf(h.zxh)"></bit-select>
+			<bit-input v-show="zxhItems.length == 0" label="幢坐落" v-model="h.zhzl" auto-grow disabled></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="建筑物状态" v-model="h.qxfmc" disabled></bit-input>
+		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="户登记单元代码" v-model="h.hdjdydm" auto-grow disabled></bit-input>
 		</v-col>
@@ -72,7 +80,7 @@
 			<bit-input label="分摊建筑面积" v-model="h.ftjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col class="py-0" cols="12" sm="6" lg="4">
+		<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="地下部分建筑面积" v-model="h.dxbfjzmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
@@ -83,7 +91,7 @@
 		<v-col class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="分摊系数" v-model="h.ftxs" :rules="validateRules.mjRules" maxlength="15" :counter="15" clearable
 			 :disabled="!ifEdit"></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="共有土地面积" v-model="h.gytdmj" :rules="validateRules.mjRules" maxlength="15" :counter="15"
 			 clearable :disabled="!ifEdit"></bit-input>
@@ -105,15 +113,10 @@
 <script>
 	import {
 		NOEmpty,
-		IDRules,
-		nameRules,
-		mobileRules,
-		pasRules,
-		validateCodeRules,
 		mjRules,
 		intRules,
 		floorRules
-	} from '@/common/validate-rules'
+	} from '@/common/validate-rules.js'
 	export default {
 		props: {
 			h: {
@@ -124,17 +127,22 @@
 				type: Boolean,
 				default: false
 			},
+			class_in: {
+				type: String,
+				default: "py-0"
+			},
+			zxhItems:{
+				type: Array,
+				default: function() {
+				  return []
+				}
+			}
 		},
 		data() {
 			return {
 				//校验规则
 				validateRules: {
 					NOEmpty,
-					IDRules,
-					nameRules,
-					mobileRules,
-					pasRules,
-					validateCodeRules,
 					mjRules,
 					intRules,
 					floorRules
@@ -143,6 +151,16 @@
 		},
 		created() {
 			console.log("公共户组件", this.h)
+		},
+		methods: {
+			getQxf(zxh){
+				for(let i = 0; i < this.zxhItems.length; i++){
+					if (zxh == this.zxhItems[i].zxh){
+						this.h.qxfmc = this.zxhItems[i].qxfmc
+						break;
+					}
+				}
+			},
 		}
 	}
 </script>

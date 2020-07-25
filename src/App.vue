@@ -101,10 +101,13 @@ export default {
 		}
 	},
 	async mounted() {
+	console.log('进入mounted');
 		if (this.cordova && !this.appShow) {
+		console.log('进入cordova');
 			document.addEventListener('deviceready',()=>{
 				//////APP自动升级
-				try {
+				try {    
+				       console.log('版本:'+cordova.getAppVersion.getVersionNumber());
 					cordova.getAppVersion.getVersionNumber().then(async version => {
 							//当前版本
 							let _version = +(version + '').split('.').join('');
