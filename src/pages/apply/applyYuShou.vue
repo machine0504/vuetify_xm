@@ -106,7 +106,7 @@
 			</template>	
 
 			<!-- 下一步 填写合同-->
-			<template v-if="this.ywbh == ''">
+			<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -134,17 +134,9 @@
 					</div>
 				</div>
 				<!-- 上传资料 拉取-->
-				<div class="modules-div">
+				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
 					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-					<template v-if="zjlbLoadSt != 'success'">
-						<!-- 骨架加载 -->
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-					</template>
-					<!-- <span style="padding-left:10px;color:#F0AD4E" @click="getList" v-if="isgetList">拉取电子证件照</span> -->
-					<template v-if="zjlbLoadSt == 'success'">
+					<template>
 						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
 							<div class="zj-title">
 								<span>{{ up.wjmc }}:</span>
@@ -155,10 +147,10 @@
 				</div>
 
 				<!-- 按钮 -->
-				<div class="modules-div">
+				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
 					<div class="btn-div">
 						<v-row justify="center">
-							<template v-if="zjlbLoadSt == 'success'">
+							<template>
 								<v-col cols="12" sm="8" md="4" lg="2">
 									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
 									<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交管理部门</v-btn>
@@ -187,7 +179,6 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
-import {getZjList} from './getZjList'
 export default {
 	components: { upLoad },
 	data() {
@@ -226,8 +217,15 @@ export default {
 		};
 	},
 	async activated() {
-
-		await this.init1();
+		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+		let apply = await this.$bit.session.getItem('apply');
+		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.ywxh + '' != this.$route.query.ywxh + '')) {
+			this.grInfo = grInfo;
+			await this.init1();
+		}else if(this.ywbh){
+			this.getZjlbFn();
+		}
+		
 
 	},
 	async beforeRouteLeave(to, from, next) {
@@ -244,6 +242,18 @@ export default {
 	methods: {
 		//初始化
 		async init1() {
+			this.ywxh = this.$route.query.ywxh;
+			this.htwh = null;
+			this.ywbh = '';
+			this.jdrData = {};
+			this.zjlbData = [];
+			this.jdqlData = {
+				"gyqkArr":["单独所有"],
+				"gyqk":"单独所有",
+				"qlqsrq":null,
+				"qljsrq":null,
+			};
+
 			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
 				this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
 				this.qlxzData = JSON.parse(window.localStorage.getItem('tempSelectList')).qlxz;
@@ -374,14 +384,11 @@ export default {
 			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
 				console.log(78999,res)
 					this.zjlbData = res.total;
+					console.log("44444");
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
 				})
 				.catch(async err => {});
-		},
-		//拉取电子证件照
-		async getList(){
-			this.zjlbData=await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')),this.zjlbData,this.ywbh)
 		},
 		//提交
 		async submitFn(){

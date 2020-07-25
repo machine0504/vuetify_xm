@@ -40,7 +40,7 @@ async function getZjList(userinfo, zjlbData,ywbh) {
                         return listData
                     },
                     fail: msg => {
-                        Vue.prototype.$message.error(msg)
+                        Vue.prototype.$message.error('请上传资料')
                     }
                 });
             }

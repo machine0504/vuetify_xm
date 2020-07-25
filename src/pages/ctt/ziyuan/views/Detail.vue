@@ -76,6 +76,16 @@
                                                         clearable
                                                         :rules="label.rules"
                                                 />
+                                                <bit-autocomplete
+                                                        v-if="label.type === 'autocomplete' "
+                                                        v-model="bussInfo[label.value]"
+                                                        :items="params[label.items] ? params[label.items] : [] "
+                                                        :disabled="label.disabled || !cfg.editable"
+                                                        :hint="label.hint"
+                                                        :label="label.text"
+                                                        clearable
+                                                        :rules="label.rules"
+                                                />
                                                 <bit-file-input
                                                         v-if="label.type === 'file'"
                                                         v-model="bussInfo[label.value]"

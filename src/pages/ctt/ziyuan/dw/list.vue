@@ -282,32 +282,7 @@
 			},
 			//业务删除
 			shanchu(item){
-				/* alert(this.$ctt_deleteYw("dw",item.ywbh))
-				if(this.$ctt_deleteYw("dw",item.ywbh)){
-					this.resetFresh_0()
-				} */
-				
-				this.$confirm("确认删除?", [{
-						text: "取消",
-						onPress: () => {
-							console.log("取消");
-						}
-					},
-					{
-						text: "确认",
-						onPress: () => {
-							console.log("调用业务删除接口",item)
-							//调用删除接口
-							zyBusinessDelete('dw',item.ywbh).then(resp => {
-								//alert(JSON.stringify(resp));
-								this.$message.success(this.$CT.OPER_SUCCESS)
-								this.resetFresh_0()
-							}).catch((error) => {
-								this.$message.error(error)
-							});
-						}
-					}
-				]);
+				this.$ctt_deleteYw("dw", item.ywbh, ()=>{this.resetFresh_0()});
 			},
 			// 详情
 			detail(_item) {
