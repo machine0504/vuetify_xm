@@ -4,7 +4,8 @@
 			<bit-input label="户序号" v-model="h.hxh" disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select v-show="isFristSave && zxhItems.length > 0" label="幢坐落"  :disabled="h.hxh > 0" v-model="h.zxh" :items="zxhItems"  
+			<!-- 户从无到有，首次保存前的状态，前端可以编辑幢坐落，一旦保存，幢坐落不能编辑 -->
+			<bit-select v-show="isFristSave" label="幢坐落" v-model="h.zxh" :items="zxhItems"  
 			item-text="zl" item-value="zxh"  :rules="validateRules.NOEmpty" @change="getQxf(h.zxh)"></bit-select>
 			<bit-input v-show="!isFristSave" label="幢坐落" v-model="h.zhzl" auto-grow disabled></bit-input>
 		</v-col>
@@ -123,7 +124,7 @@
 				type: Object,
 				default: () => ({})
 			},
-			//是否首次保存
+			//户从无到有，首次保存前的状态可以，一旦保存，幢坐落不能改变
 			isFristSave: {
 				type: Boolean,
 				default: false
