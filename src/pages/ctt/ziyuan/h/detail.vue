@@ -351,7 +351,7 @@
 								if(this.bussinfoItems.length>1){
 									this.ifExpan = false
 								}
-								this.isFristSave = false;
+								this.isFristSave = false
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}
