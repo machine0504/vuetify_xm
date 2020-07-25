@@ -41,7 +41,7 @@
 								</v-row>
 							</v-expansion-panel-header>
 								<v-expansion-panel-content>
-									<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success" :isFristSave="!isFristSave" :zxhItems="zh1"></bit-res-h>
+									<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
 								</v-expansion-panel-content>
 								</v-expansion-panel>
 								</v-expansion-panels>
@@ -268,28 +268,23 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
+				console.log("校验是否编辑")
 				if(this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
 					if(this.ywxh == 8023 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 						this.is_success = false
 						this.is_show_btn=true
 						this.alert = false
-						this.isFristSave = true
 					}
 					if(this.ywxh == 8023){
 						this.is_quickCreate = true
 					}
-					if(this.ywxh == 8033){
-						this.isFristSave = true
-					}
 				}else if(this.ywxh == 8033 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 					this.is_btn_zx=true
 					this.is_quickCreate = false
-					this.isFristSave = true
 				}else if(this.ywxh == 8043 && this.paramObj.type && this.paramObj.type == 'zybg'){//变更first
 					this.is_success = false
 					this.is_show_btn = true
 					this.is_quickCreate = false
-					this.isFristSave = true
 				}else if(this.ywxh == 8023 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 					let obj = {}
 					this.bussinfoItems.push(obj)
@@ -297,11 +292,11 @@
 					this.is_show_btn = true
 					this.alert = true
 					this.is_quickCreate = true
+					this.isFristSave = true
 				}else{
 					this.is_success = true
 					this.is_show_btn = false
 					this.is_btn_zx = false
-					this.isFristSave = true
 				}
 				if(this.is_show_btn || this.is_btn_zx){
 					this.showBtn=true
@@ -356,7 +351,7 @@
 								if(this.bussinfoItems.length>1){
 									this.ifExpan = false
 								}
-								this.isFristSave = true
+								this.isFristSave = false;
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}
