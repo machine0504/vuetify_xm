@@ -225,9 +225,10 @@
 				this.tableItems = []
 				if(this.activeBtn == -1){
 					this.czBtn = true
-					let postData = {}
-					if(this.grqch){
-						postData.grqch = this.grqch
+					let postData = {
+						grqch:this.grqch,
+						zjhm:this.zjhm,
+						grxh:this.grxh
 					}
 					zy_querybycjrdwmc('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
@@ -351,16 +352,8 @@
 				});
 			},
 			submit () {
-				let postData = {
-					grqch:this.grqch,
-					zjhm:this.zjhm,
-					grxh:this.grxh
-				}
-				zy_querybycjrdwmc('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					this.tableItems = resp.rows
-					this.itemsTotal = resp.total ? resp.total : 0
-				})
-				this.drawer = ! this.drawer
+				this.drawer = ! this.drawer;
+				this.queryByPage();
 			},
 			clear () {
 				this.grqch = null;
