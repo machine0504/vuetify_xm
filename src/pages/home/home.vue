@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
+          <v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -231,7 +231,7 @@ export default {
                   },
                   show: true,
                   src:
-                    item.hdtb.indexOf("/") == -1
+                    item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
                       ? require(`../../assets/kfqy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
                       : require(`../../assets/kfqy1/${item.hdtb.split("/")[0]}${
                           e.dwinfo.dwlb
@@ -285,7 +285,7 @@ export default {
                   },
                   show: true,
                   src:
-                    item.hdtb.indexOf("/") == -1
+                     item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
                       ? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
                       : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${
                           e.dwinfo.dwlb
@@ -332,7 +332,7 @@ export default {
                   },
                   show: true,
                   src:
-                    item.hdtb.indexOf("/") == -1
+                     item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
                       ? require(`../../assets/fy1/${item.hdtb}.svg`)
                       : require(`../../assets/fy1/${
                           item.hdtb.split("/")[0]
@@ -382,7 +382,7 @@ export default {
                     },
                     show: true,
                     src:
-                      item.hdtb.indexOf("/") == -1
+                       item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[1]
