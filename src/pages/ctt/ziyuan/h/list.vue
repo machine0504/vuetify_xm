@@ -11,6 +11,7 @@
 							<v-col cols="12" class="py-2">
 								<bit-input label="户序号" v-model="hxh" clearable></bit-input>
 							</v-col>
+							<!-- 目前户不支持期现房状态查询，所以隐藏下面的 -->
 							<!-- <v-col cols="12" class="py-2">
 								<v-text>期现房：</v-text>
 								<v-btn-toggle v-model="jzhwzht" rounded group dense>
@@ -36,7 +37,7 @@
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="hxh"
-				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==8053 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==8053 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,100]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
@@ -241,9 +242,9 @@
 				this.tableItems = []
 				if(this.activeBtn == -1){
 					this.czBtn = true
-					let postData = {}
-					if(this.hxh){
-						postData.hxh = this.hxh
+					let postData = {
+						zl : this.zl,
+						hxh : this.hxh,
 					}
 					zy_querybycjrdwmc('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
@@ -431,16 +432,8 @@
 				}
 			},
 			submit () {
-				let postData = {
-					zl:this.zl,
-					hxh:this.hxh,
-					jzhwzht:this.jzhwzht
-				}
-				zy_querybycjrdwmc('h', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					this.tableItems = resp.rows
-					this.itemsTotal = resp.total ? resp.total : 0
-				})
 				this.drawer = ! this.drawer
+				this.queryByPage()
 			},
 			clear () {
 				this.zl = null;

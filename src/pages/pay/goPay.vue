@@ -206,7 +206,7 @@ export default {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(baseUrl.baseconf.client != "amazon"){
+    if(baseUrl.baseconf.login != "amazon"){
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;
