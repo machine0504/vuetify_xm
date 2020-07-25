@@ -30,10 +30,17 @@ export const formItems = [
         items: 'djqItems',
         rules: validateRules.NOEmpty,
     },
-
     {
         text: '名称',
         value: 'djzqmc',
+        type: 'input',
+        rules: validateRules.maxLength(100),
+        counter: true,
+        maxlength: 100,
+    },
+    {
+        text: '社区（街坊）/村组',
+        value: 'sq',
         type: 'input',
         rules: validateRules.maxLength(100),
         counter: true,
