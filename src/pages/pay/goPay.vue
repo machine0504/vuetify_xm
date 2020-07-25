@@ -313,6 +313,8 @@ export default {
         });
     },
     async submit1(){
+
+
         if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
             this.$message.error("请勾选需要支付的费用!");
             return;
@@ -381,6 +383,8 @@ export default {
         //     this.orderNo = this.orderNo + "" + Math.floor(Math.random() * 10 + 0);
         // }
 
+
+        
         let data = {};
         data.hdxh = this.ywxh;
         data.ywbh = this.ywbh;
