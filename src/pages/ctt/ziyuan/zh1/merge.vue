@@ -24,7 +24,12 @@
 		<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 			<v-expansion-panels v-model="panel">
 				<v-expansion-panel v-for="(zhItem,i) in oldItems" :key="i" active-class="">
-					<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+					<v-expansion-panel-header v-if="oldItems.length > 1">
+						<v-row dense>
+							<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+							<span>{{zhItem.zl}}</span>
+						</v-row>
+					</v-expansion-panel-header>
 					<v-expansion-panel-content>
 							<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2"></bit-res-zh1>
 					</v-expansion-panel-content>
@@ -34,7 +39,7 @@
 		<!-- 合并后 -->
 		<v-form ref="form" v-model="valid">
 			<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
-				<v-card v-if="zhxx" class=" pa-3">
+				<v-card v-if="zhxx" class=" pa-6">
 					<bit-res-zh1 :zh1="zhxx" class_in="pa-0 px-2" :ifEdit="!is_success" :zdxhItems="zdxhItems"></bit-res-zh1>
 					<v-col class="pa-0 px-2 d-flex justify-space-around" cols="12">
 						<v-btn width="40%" color="blue darken-1" dark v-show="is_btn_hb" @click="mergeSave()">合并</v-btn>
