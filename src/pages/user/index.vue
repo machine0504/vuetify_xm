@@ -37,7 +37,7 @@ export default {
   }),
   async created() {
     //配置菜单
-    if (baseconf.login == "wanshitong") {
+    if (baseconf.client == "tls") {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
@@ -47,7 +47,7 @@ export default {
         { text: "切换账号", icon: "mdi-account-search", to: "/user/swtichuser"},
         { text: "测试页面", icon: "mdi-account-search", to: "/user/image"}
       ];
-    } else if (baseconf.login == "amazon") {
+    } else if (baseconf.client == "amazon") {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
@@ -89,7 +89,7 @@ export default {
         }
       });
       //特殊用户切换角色 --amazon
-      if (baseconf.login == "amazon") {
+      if (baseconf.client == "amazon") {
         await this.$http
           .get("/restGridController/getAllGridData?_code=202007050001")
           .then((res) => {
@@ -109,19 +109,20 @@ export default {
   methods: {
     //退出登录
     logout() {
-      this.$confirm("退出将清空缓存数据!", [
+      this.$confirm("确定要退出登录?", [
         {
           text: "取消",
           onPress: () => {},
         },
         {
-          text: "确认",
+          text: "确定",
           onPress: () => {
             //清除后台token
-            this.$http.get("/sys/login/logout").then(res => {});
-            localStorage.clear();
-            sessionStorage.clear();
-            this.$router.push("/login");
+            this.$http.get("/sys/login/logout").then(res => {
+							localStorage.clear();
+							sessionStorage.clear();
+							this.$router.push("/login");
+						}); 
           },
         },
       ]);

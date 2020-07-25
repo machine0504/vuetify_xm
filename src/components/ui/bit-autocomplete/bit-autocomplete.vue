@@ -177,7 +177,7 @@
                 }
                 //获取items
                 if (this.items instanceof Function) {
-                    if(!nVal){
+                    if(!nVal || !((nVal + '').trim())){
                         return
                     }
                     if (this.queryTimer) {
@@ -292,8 +292,10 @@
                     if(this.select){
                         this.search = this.searchCache
                     }else{
-                        this.searchVal = this.search
-                        this.searchCache = this.search
+                        let res = this.search.trim()
+                        this.search = res
+                        this.searchVal = res
+                        this.searchCache = res
                     }
                 }
             },
