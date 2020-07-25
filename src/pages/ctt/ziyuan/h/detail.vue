@@ -59,7 +59,7 @@
 								</v-card>
 						</v-form>
 						<template>
-						  <v-row justify="center" v-if="ywbh_yw && is_quickCreate && this.bussinfoItems.length == 1">
+						  <v-row justify="center" v-if="ywbh_yw && is_quickCreate">
 						    <v-dialog v-model="dialog" max-width="600px">
 						      <template v-slot:activator="{ on, attrs }">
 						        <v-btn color="blue darken-3" dark v-bind="attrs" v-on="on" class="nav_btn_fab_b_1" fab fixed right bottom>批量</v-btn>
@@ -217,7 +217,6 @@
 							this.bussinfoItems.push(obj)
 						}
 						
-						this.is_quickCreate = false
 						this.dialog = false
 						this.alert = false
 						if(this.bussinfoItems.length>1){
