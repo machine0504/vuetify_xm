@@ -696,23 +696,17 @@ const plugins = {
 				Vue.prototype.$message.error('请在app中分享')
 			}
 		} else if (baseconf.baseconf.client == 'tls') {
-			return new Promise((resolve, reject) => {
-				let Croods = window.croods;
-				if (Croods) {
-					Croods.customPlugin({
-						action: 'AppSharePlugin.singlePictureShare',
-						params: { imageUrl: shareObj.imageUrl, platformType: '1' },
-						success: function (res) {
-							resolve(res);
-						},
-						fail: function (err) {
-							reject(err);
-						}
-					});
-				} else {
-					reject('croods 不存在')
-				}
-			})
+			let Croods = window.croods;
+			if (Croods) {
+				Croods.customPlugin({
+					action: 'AppSharePlugin.singlePictureShare',
+					params: { imageUrl: shareObj.imageUrl, platformType: '1' },
+					success: function (res) {},
+					fail: function (err) {}
+				});
+			} else {
+				Vue.prototype.$message.error('分享失败!')
+			}
 		}
 	}
 

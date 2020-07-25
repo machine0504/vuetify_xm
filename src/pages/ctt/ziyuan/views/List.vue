@@ -59,7 +59,7 @@
         <!-- 按钮区 -->
         <v-btn v-if="getBooleanFromCfg(cfg.showXjBtn)"
                color="blue darken-3"
-               class="btnzIndex"
+               class="btnzIndex nav_btn_fab_b_1"
                fab
                fixed
                dark
