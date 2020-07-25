@@ -26,6 +26,18 @@ let List = {
             width: 150,
         },
         {
+            text: '社区（街坊）/村组',
+            value: 'sq',
+            align: 'center',
+            width: 150,
+        },
+        {
+            text: '地籍子区面积',
+            value: 'jfcmj',
+            align: 'center',
+            width: 150,
+        },
+        {
             text: '地籍子区登记单元代码',
             value: 'djzqdjdydm',
             align: 'center',
@@ -37,18 +49,12 @@ let List = {
             align: 'center',
             width: 150,
         },
-        {
-            text: '地籍子区面积',
-            value: 'jfcmj',
-            align: 'center',
-            width: 150,
-        },
-        {
-            text: '地籍子区文件名称',
-            value: 'jfcwjmc',
-            align: 'center',
-            width: 150,
-        },
+        // {
+        //     text: '地籍子区文件名称',
+        //     value: 'jfcwjmc',
+        //     align: 'center',
+        //     width: 150,
+        // },
     ],
     pageData: {
         djqItems:queryDjqItem,
