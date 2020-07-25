@@ -77,7 +77,7 @@
 		}, async error => {
 			await Vue.prototype.$loading.hide();
 			if (error.response && +error.response.status == 401) {
-				await Vue.prototype.$confirm('未登录或登录已过期!code_001',[{text:'知道了'}]);
+				await Vue.prototype.$confirm('未登录或登录已过期!code_002',[{text:'知道了'}]);
 				let timer = setTimeout(() => {
 					clearTimeout(timer)
 					session.clear();
