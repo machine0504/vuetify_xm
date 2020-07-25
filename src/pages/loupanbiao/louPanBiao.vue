@@ -248,16 +248,28 @@ export default {
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
-    chooseFangHao2(Hdjdydm,index1,index2){//單選
-        if(this.hasChoose){
-          this.chooseFangBt("fang",index1,index2);
-        }else{
-          this.$router.push({
-            path: "/apply",
-            query:{ hdjdydm:Hdjdydm, ...this.$route.query}
-          });
-        }
+    // chooseFangHao2(Hdjdydm,index1,index2){//單選
+    //     if(this.hasChoose){
+    //       this.chooseFangBt("fang",index1,index2);
+    //     }else{
+    //       this.$router.push({
+    //         path: "/apply",
+    //         query:{ hdjdydm:Hdjdydm, ...this.$route.query}
+    //       });
+    //     }
 
+    // },
+    chooseFangHao2(Hdjdydm,index1,index2){//單選
+        let data = {};
+        data.ywxh = this.ywxh;
+        data.bdcdyh = [];
+        data.bdcdyh.push(Hdjdydm);
+        this.$http.post("/v2/business/validateCanDone", data).then(res => {
+            this.$router.push({
+              path: "/apply",
+              query:{ hdjdydm:Hdjdydm, ...this.$route.query}
+            });
+        });
     },
     chooseFangBt(type,louCengIndex,fangIndex){
       if(!this.hasChoose){

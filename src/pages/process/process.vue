@@ -499,7 +499,7 @@ export default {
 		},
 		//查看合同
 		goPdfViewFn(url){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url + this.paramData.ywbh)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url)});
 		},
 		wqHeTong1(){
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
