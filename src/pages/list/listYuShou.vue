@@ -460,8 +460,8 @@ export default {
 	.v-carousel__item{
 		height: auto!important;
 		min-height:80px;
-		max-height:calc(100% - 100px); 
-		// max-height: 90vh;
+		// max-height:calc(100% - 100px); 
+		max-height: calc(100vh - 200px); 
 		// max-height: 400x;
 	}
 }
