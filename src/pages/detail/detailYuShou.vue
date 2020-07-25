@@ -250,6 +250,16 @@ export default {
 	methods: {
 		//初始化
 		async init() {
+			this.htwh = null;
+			this.ywbh = '';
+			this.jdrData = {};
+			this.zjlbData = [];
+			this.jdqlData = {
+				"gyqkArr":["单独所有"],
+				"gyqk":"单独所有",
+				"qlqsrq":null,
+				"qljsrq":null,
+			};
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
 				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
