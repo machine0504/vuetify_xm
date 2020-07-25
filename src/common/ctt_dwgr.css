@@ -30,6 +30,7 @@
 /*分页底部样式居中*/
 .ctt .v-data-footer {
     justify-content: center;
+	margin-bottom: calc(56px + 16px);
 }
 
 .ctt.v-data-table td, .ctt.v-data-table th{

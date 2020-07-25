@@ -3,7 +3,7 @@ import http from '@/common/http';
 import Vue from 'vue';
 async function getZjList(userinfo, zjlbData,ywbh) {
     let listData=zjlbData
-    if (baseconf.baseconf.login == "wanshitong") {
+    if (baseconf.baseconf.client == 'tls') {
         //获取token
         await http.post('/electronicPhotoLib/ahtl/getToken', {
             grqch: userinfo.grqch,

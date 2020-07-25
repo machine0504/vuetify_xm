@@ -41,7 +41,7 @@
 								</v-row>
 							</v-expansion-panel-header>
 								<v-expansion-panel-content>
-									<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success" :zxhItems="zh1"></bit-res-h>
+									<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
 								</v-expansion-panel-content>
 								</v-expansion-panel>
 								</v-expansion-panels>
@@ -133,6 +133,8 @@
 	export default {
 
 		data: () => ({
+			//首次保存
+			isFristSave:false,
 			plobj: {},
 			dialog: false,
 			alert:false,
@@ -271,7 +273,6 @@
 						this.is_success = false
 						this.is_show_btn=true
 						this.alert = false
-						
 					}
 					if(this.ywxh == 8023){
 						this.is_quickCreate = true
@@ -290,6 +291,7 @@
 					this.is_show_btn = true
 					this.alert = true
 					this.is_quickCreate = true
+					this.isFristSave = true
 				}else{
 					this.is_success = true
 					this.is_show_btn = false
@@ -348,6 +350,7 @@
 								if(this.bussinfoItems.length>1){
 									this.ifExpan = false
 								}
+								this.isFristSave = false
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}
