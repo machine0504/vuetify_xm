@@ -143,12 +143,12 @@
 						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
 						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
 					</template>
+					<!-- <span style="padding-left:10px;color:#F0AD4E" @click="getList" v-if="isgetList">拉取电子证件照</span> -->
 					<template v-if="zjlbLoadSt == 'success'">
 						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
 							<div class="zj-title">
 								<span>{{ up.wjmc }}:</span>
 							</div>
-							<!-- <span>是否拉取电子证件照</span> -->
 							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 						</div>
 					</template>
@@ -221,7 +221,8 @@ export default {
 				qhh:'',
 				yxdshh:''
 			},
-			htwh:null
+			htwh:null,
+			isgetList:true
 		};
 	},
 	async activated() {
@@ -375,9 +376,12 @@ export default {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
-					//await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')))
 				})
 				.catch(async err => {});
+		},
+		//拉取电子证件照
+		async getList(){
+			this.zjlbData=await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')),this.zjlbData,this.ywbh)
 		},
 		//提交
 		async submitFn(){

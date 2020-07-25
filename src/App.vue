@@ -295,7 +295,7 @@ export default {
 		goUser(e) {
 			e.stopPropagation();
 			e.preventDefault();
-			this.$router.push('user');
+			this.$router.replace('/user');
 		},
 		fnCamera() {
 			let cordova = window.cordova;

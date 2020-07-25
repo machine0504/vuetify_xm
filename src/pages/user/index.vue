@@ -45,6 +45,7 @@ export default {
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
         { text: "切换账号", icon: "mdi-account-search", to: "/user/swtichuser"},
+        { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
         { text: "测试页面", icon: "mdi-account-search", to: "/user/image"}
       ];
     } else if (baseconf.login == "amazon") {
@@ -118,10 +119,11 @@ export default {
           text: "确认",
           onPress: () => {
             //清除后台token
-            this.$http.get("/sys/login/logout").then(res => {});
-            localStorage.clear();
-            sessionStorage.clear();
-            this.$router.push("/login");
+            this.$http.get("/sys/login/logout").then(res => {
+            });
+              localStorage.clear();
+              sessionStorage.clear();
+              this.$router.push("/login");
           },
         },
       ]);
