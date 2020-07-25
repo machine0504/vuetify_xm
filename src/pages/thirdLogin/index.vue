@@ -25,7 +25,7 @@ export default {
 			if(this.$bit.storage.getItem("isToken") && this.$bit.storage.getItem("isLogin")){
 				let _topath = '';
 				if(herfStr.indexOf('_topath=')!=-1){
-					_topath = (herfStr.split('_topath=')[1]).split('%2Findex')[0]
+					_topath = (herfStr.split('_topath=')[1]).split('%2Findex')[0];
 				}
 				let replaceUrl = (_topath&&_topath!='')?('/index'+_topath):'/index';
 				await this.$bit.router.replace(replaceUrl);

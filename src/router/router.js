@@ -18,7 +18,7 @@ Vue.use(Router)
 let router = new Router({
 	routes: [{
 			path: '/',
-			redirect: '/index'
+			redirect: baseconf.baseconf.client=='amazon'?'/index':'/third-login'
 		},
 		...RouterCtt,
 		...RouterWxt,
