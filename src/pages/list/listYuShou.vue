@@ -86,7 +86,7 @@
 			>
 				<template v-slot:activator>
 					<v-btn @click="submit" color="blue darken-2" dark fab>
-						<span>提交</span>
+						<span>下一步</span>
 					</v-btn>
 				</template>
 			</v-speed-dial>

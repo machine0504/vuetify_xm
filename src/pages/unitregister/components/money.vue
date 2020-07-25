@@ -1,6 +1,6 @@
 <template>
   <v-row>
-    <v-col cols="12" sm="6" v-if="!iswanshitong">
+    <v-col cols="12" sm="6" v-if="!istls">
       <v-text-field
         dense
         prepend-icon="mdi-domain"
@@ -194,7 +194,7 @@ export default {
       yyzzzch: "",
       wtdlrqc: "",
       wtdlrlxdh: "",
-      iswanshitong: true
+      istls: true
     };
   },
   components: {
@@ -206,10 +206,10 @@ export default {
     }
   },
   created() {
-    if (baseconf.baseconf.login == "wanshitong") {
-      this.iswanshitong = true;
+    if (baseconf.baseconf.client == "tls") {
+      this.istls = true;
     } else {
-      this.iswanshitong = false;
+      this.istls = false;
     }
   },
   methods: {
