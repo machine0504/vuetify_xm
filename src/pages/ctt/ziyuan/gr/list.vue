@@ -31,7 +31,7 @@
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="grxh"
-				 no-data-text="未查询到任何数据"  :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据"  :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,100]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
@@ -68,7 +68,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
@@ -225,9 +225,10 @@
 				this.tableItems = []
 				if(this.activeBtn == -1){
 					this.czBtn = true
-					let postData = {}
-					if(this.grqch){
-						postData.grqch = this.grqch
+					let postData = {
+						grqch:this.grqch,
+						zjhm:this.zjhm,
+						grxh:this.grxh
 					}
 					zy_querybycjrdwmc('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
@@ -351,16 +352,8 @@
 				});
 			},
 			submit () {
-				let postData = {
-					grqch:this.grqch,
-					zjhm:this.zjhm,
-					grxh:this.grxh
-				}
-				zy_querybycjrdwmc('gr', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					this.tableItems = resp.rows
-					this.itemsTotal = resp.total ? resp.total : 0
-				})
-				this.drawer = ! this.drawer
+				this.drawer = ! this.drawer;
+				this.queryByPage();
 			},
 			clear () {
 				this.grqch = null;

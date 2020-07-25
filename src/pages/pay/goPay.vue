@@ -3,7 +3,7 @@
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(买方)</h4>
-            <v-checkbox  v-if="!(ifNeedConfirm && ifAmazon)" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
+            <v-checkbox  v-if="!(ifNeedConfirm && ifAmazon) && (chenShouData[0].sfzzt!='2')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label=""></v-checkbox>
             <template v-if="chenShouData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in chenShouData" :key="index">
                     <v-col cols="6" class="text-left">
@@ -18,7 +18,7 @@
 
         <v-alert text color="info" v-if="zhuanRangData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(卖方)</h4>
-            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon) && (zhuanRangData[0].sfzzt!='2')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label=""></v-checkbox>
             <template v-if="zhuanRangData.length > 0">
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in zhuanRangData" :key="index">
                     <v-col cols="6" class="text-left">
@@ -33,7 +33,7 @@
 
         <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
-            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon) && (allList.ldgh[0].sfzzt!='2')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
                 <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
@@ -46,7 +46,7 @@
 
         <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
-            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon) && (allList.fei[0].sfzzt!='2')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
                 <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
@@ -59,7 +59,7 @@
 
         <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
-            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon) && (allList.fksfk[0].sfzzt!='2')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fksfk" :key="index">
                 <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
@@ -73,7 +73,7 @@
 
         <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
-            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon)" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
+            <v-checkbox v-if="!(ifNeedConfirm && ifAmazon) && (allList.wxzj[0].sfzzt!='2')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label=""></v-checkbox>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.wxzj" :key="index">
                 <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
@@ -206,7 +206,7 @@ export default {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(baseUrl.baseconf.client != "amazon"){
+    if(baseUrl.baseconf.login != "amazon"){
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;
@@ -231,10 +231,8 @@ export default {
         console.log(money);
         if(checkbox == false){
             this.zhiFuJinEr = this.zhiFuJinEr - money;
-            console.log('1111');
         }else{
             this.zhiFuJinEr = this.zhiFuJinEr + money;
-            console.log('2222');
         }
         console.log('zhiFuJinEr');
         console.log(this.zhiFuJinEr);
@@ -361,9 +359,6 @@ export default {
                 data.payItems.push(this.allList.wxzj[i].sfzjxh);
             }
         }
-        console.log("data");
-        console.log(data);
-        return;
         await this.$http.post('/pay/createOrder', data).then(res => {
             console.log('发起下单');
             console.log(res);
