@@ -156,11 +156,11 @@
 			valid_hu: false, //form2表单校验结果
 			qxfItems: [{
 					text: '期房',
-					value: "2",
+					value: 2,
 				},
 				{
 					text: '现房',
-					value: "3",
+					value: 3,
 				}
 			],
 
@@ -206,9 +206,7 @@
 					console.log("queryywdetail", res);
 					this.yewuMap = res;
 					this.zhxx = res.oldzh1 ? res.oldzh1[0] : {}; //期幢
-					this.zhxx.jzhwzht = this.zhxx.jzhwzht + "";
 					this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
-					this.zhxx_xf.jzhwzht = this.zhxx_xf.jzhwzht + "";
 					for (let oneOper of res.hs) {
 						//用于注销时反转对象
 						let temp = {
