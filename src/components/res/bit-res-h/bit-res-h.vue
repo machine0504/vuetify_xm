@@ -4,7 +4,7 @@
 			<bit-input label="户序号" v-model="h.hxh" disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select v-show="isFristSave && zxhItems.length > 0" label="幢坐落"  :disabled="h.hxh > 0 && isFristSave" v-model="h.zxh" :items="zxhItems"  
+			<bit-select v-show="isFristSave && zxhItems.length > 0" label="幢坐落"  :disabled="h.hxh > 0" v-model="h.zxh" :items="zxhItems"  
 			item-text="zl" item-value="zxh"  :rules="validateRules.NOEmpty" @change="getQxf(h.zxh)"></bit-select>
 			<bit-input v-show="!isFristSave" label="幢坐落" v-model="h.zhzl" auto-grow disabled></bit-input>
 		</v-col>
