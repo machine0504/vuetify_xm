@@ -30,7 +30,7 @@
 					<v-expansion-panel v-for="(huItem,i) in oldItems" :key="i" active-class="">
 						<v-expansion-panel-header v-if="oldItems.length > 1">
 							<v-row dense>
-								<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+								<v-col cols="12">{{'序号' + (i+1)}}</v-col>
 								<span>{{huItem.zl}}</span>
 							</v-row>
 						</v-expansion-panel-header>
@@ -47,7 +47,7 @@
 						<v-expansion-panel v-for="(huItem,i) in newItems" :key="i" active-class="">
 							<v-expansion-panel-header v-if="newItems.length > 1">
 								<v-row dense>
-									<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
 									<span>{{huItem.zl}}</span>
 								</v-row>
 							</v-expansion-panel-header>

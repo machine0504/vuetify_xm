@@ -28,7 +28,12 @@
 			<v-container v-if="activeBtn == 0" class="pa-0 mb-12 pb-4" fluid>
 				<v-expansion-panels :disabled="ifExpan_q" v-model="panel">
 					<v-expansion-panel v-for="(zhItem,i) in oldItems" :key="i" active-class="">
-						<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+						<v-expansion-panel-header v-if="oldItems.length > 1">
+							<v-row dense>
+								<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+								<span>{{zhItem.zl}}</span>
+							</v-row>
+						</v-expansion-panel-header>
 						<v-expansion-panel-content>
 							<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2"></bit-res-zh1>
 						</v-expansion-panel-content>
@@ -40,7 +45,11 @@
 				<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 					<v-expansion-panels :disabled="ifExpan_h" v-model="panel">
 						<v-expansion-panel v-for="(zhItem,i) in newItems" :key="i" active-class="">
-							<v-expansion-panel-header>序号{{i+1}}
+							<v-expansion-panel-header v-if="newItems.length > 1">
+								<v-row dense>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+									<span>{{zhItem.zl}}</span>
+								</v-row>
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 								<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success" :zdxhItems="zdxhItems"></bit-res-zh1>

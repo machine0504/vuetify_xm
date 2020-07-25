@@ -27,7 +27,12 @@
 						<v-form ref="form" v-model="valid">
 								<v-expansion-panels :disabled="ifExpan" v-model="panel">
 								<v-expansion-panel v-for="(zhItem,i) in bussinfoItems" :key="i" active-class="">
-								<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
+								<v-expansion-panel-header v-if="bussinfoItems.length > 1">
+									<v-row dense>
+										<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+										<span>{{zhItem.zl}}</span>
+									</v-row>
+								</v-expansion-panel-header>
 								<v-expansion-panel-content>
 									<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-zh1>
 								</v-expansion-panel-content>
@@ -141,9 +146,12 @@ export default {
 				if(this.ywxh == 7923){
 					this.is_success = false
 					this.is_show_btn = true
+				}else if(this.ywxh == 7933){
+					this.isAdd = false
 				}
 			}else if(this.ywxh == 7933 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 				this.is_btn_zx=true
+				this.isAdd = false
 			}else if(this.ywxh == 7923 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				let obj = {}
 				// if(this.$bit.storage && this.$bit.storage.getItem("_dwinfo") && JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch){
