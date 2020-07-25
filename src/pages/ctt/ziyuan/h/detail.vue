@@ -36,7 +36,7 @@
 							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 							<v-expansion-panel-header v-if="bussinfoItems.length > 1">
 								<v-row dense>
-									<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
 									<span>{{bussinfo.zl}}</span>
 								</v-row>
 							</v-expansion-panel-header>
@@ -190,7 +190,7 @@
 		methods: {
 			quickCreate(){
 				this.$refs.form_piliang.validate()
-				if (this.valid) {
+				if (this.valid_piliang) {
 					if(this.plobj.qsc_begin>this.plobj.qsc_end){
 						this.$message.error('起始层-开始不能大于起始层-结束,请确认!')
 						return false
