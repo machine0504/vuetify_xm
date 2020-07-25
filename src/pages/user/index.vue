@@ -59,7 +59,7 @@ export default {
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         {
-          text: "我的房屋",
+          text: "联动过户",
           icon: "mdi-folder-home-outline",
           to: "/user/tranfer",
         },

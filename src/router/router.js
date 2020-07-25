@@ -78,6 +78,8 @@ router.beforeEach(async (to, from, next)=>{
 			if(baseconf.baseconf.client=='amazon'){
 				if(to.path=='/login'){
 					next()
+				}else{
+					next('/login')
 				}
 			}else{
 				if(to.path.indexOf('/third-login')!=-1){
