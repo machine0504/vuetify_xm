@@ -567,7 +567,7 @@ const moduleConfig = (hddy, moduleData) => {
 const plugins = {
 	//人脸识别 
 	bitKyc: async (kycObj) => {
-		if (baseconf.baseconf.login == 'amazon') {
+		if (baseconf.baseconf.client == 'amazon') {
 			let kycobj = {
 				url: baseconf.baseUrl,
 				...kycObj
@@ -584,7 +584,7 @@ const plugins = {
 					reject('cordova 不存在 bitkyc')
 				}
 			})
-		} else if (baseconf.baseconf.login == 'wanshitong') {
+		} else if (baseconf.baseconf.client == 'tls') {
 			return new Promise((resolve, reject) => {
 				let Croods = window.croods;
 				if (Croods) {
@@ -612,7 +612,7 @@ const plugins = {
 	},
 	//扫描
 	bitScan: async () => {
-		if (baseconf.baseconf.login == 'amazon') {
+		if (baseconf.baseconf.client == 'amazon') {
 			return new Promise((resolve, reject) => {
 				let cordova = window.cordova;
 				if (cordova) {
@@ -656,7 +656,7 @@ const plugins = {
 					reject('此设备暂不支持')
 				}
 			})
-		} else if (baseconf.baseconf.login == 'wanshitong') {
+		} else if (baseconf.baseconf.client == 'tls') {
 			return new Promise((resolve, reject) => {
 				let Croods = window.croods;
 				if (Croods) {
@@ -679,9 +679,9 @@ const plugins = {
 	},
 	//退出
 	bitExit:async ()=>{
-		if(baseconf.baseconf.login == 'amazon'){
+		if(baseconf.baseconf.client == 'amazon'){
 
-		}else if(baseconf.baseconf.login == 'wanshitong'){
+		}else if(baseconf.baseconf.client == 'tls'){
 			let Croods = window.croods;
 			if (Croods) {
 				Croods.exit();
@@ -690,14 +690,14 @@ const plugins = {
 	},
 	//分享
 	bitShare: async (shareObj) => {
-		if (baseconf.baseconf.login == 'amazon') {
+		if (baseconf.baseconf.client == 'amazon') {
 			let cordova = window.cordova;
 			if (cordova) {
 				window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
 			} else {
 				Vue.prototype.$message.error('请在app中分享')
 			}
-		} else if (baseconf.baseconf.login == 'wanshitong') {
+		} else if (baseconf.baseconf.client == 'tls') {
 			return new Promise((resolve, reject) => {
 				let Croods = window.croods;
 				if (Croods) {
