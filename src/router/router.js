@@ -18,7 +18,7 @@ Vue.use(Router)
 let router = new Router({
 	routes: [{
 			path: '/',
-			redirect: baseconf.baseconf.client=='amazon'?'/index':'/third-login'
+			redirect: '/index'
 		},
 		...RouterCtt,
 		...RouterWxt,
@@ -37,7 +37,7 @@ const storage = window.localStorage || localStorage;
 //路由拦截
 router.beforeEach(async (to, from, next)=>{
 	//index 一级页面 其他二级
-	if(to.path=='/index'){
+	if(to.path.indexOf('/index') ==0){
 		await store.commit('appBar/set', {
 			logoType: 1,
 			title:'I I 平台'
@@ -51,7 +51,7 @@ router.beforeEach(async (to, from, next)=>{
 		await store.commit('barShow', true);
 	}
 	//这些路由 不显示 appBar  其他显示
-	if(to.path == '/third-login' ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/registerFace' || to.path == '/checking'){
+	if(to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/registerFace' || to.path == '/checking'){
 		await store.commit('barShow', false);
 	}else{
 		await store.commit('barShow', true);
@@ -79,21 +79,14 @@ router.beforeEach(async (to, from, next)=>{
 				if(to.path=='/login'){
 					next()
 				}else{
-					let tofullPath = '/login';
-					if(to.fullPath!='/index'){
-						tofullPath = `/login?_topath=${encodeURIComponent(to.fullPath)}`;
-					}
-					next(tofullPath);
+					next('/login')
 				}
 			}else{
-				if(to.path=='/third-login'){
+				if(to.path.indexOf('/third-login')!=-1){
 					next()
 				}else{
-					let tofullPath = '/third-login';
-					if(to.fullPath!='/index'){
-						tofullPath = `/third-login?_topath=${encodeURIComponent(to.fullPath)}`;
-					}
-					next(tofullPath);
+					await Vue.prototype.$confirm('未登录或登录已过期!code_005',[{text:'知道了'}]);
+					next(false)
 				}
 			}
 		}

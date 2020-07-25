@@ -117,84 +117,20 @@ export default {
     } else {
       this.height = 150;
     }
-
-		if (baseconf.baseconf.client == "tls") {
-			let herfStr = window.location.href;
-			if(herfStr.indexOf('token=')!=-1 && herfStr.endsWith('#/index')){
-				herfStr = herfStr.replace('#/index','');
-				herfStr = herfStr.replace('?','#/index?');
-				window.location.replace(herfStr);
-			}
-			let _token;
-			if(this.$route.query.token){
-				_token = this.$route.query.token;
-				await this.$bit.storage.setItem('_token',_token);
-				let queryObj = JSON.parse(JSON.stringify(this.$route.query));
-				delete queryObj.token;
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queryObj);
-				console.log(9992222,replaceUrl)
-				await this.$bit.router.replace(replaceUrl);
-			}else{
-				//本地存在wstToken时 表示已登录
-				if (this.$bit.storage.getItem("wstToken") &&this.$bit.storage.getItem("isToken")) {
-				  this.$store.commit("isLogin", true);
-					await this.topathFn();
-				  await this.useInitFn();
-				} else {
-				  this.$bit.storage.clear();
-				  this.$bit.session.clear();
-					this.$bit.router.replace('/third-login')
-				}
-			}
-			
-			let __token = await this.$bit.storage.getItem('_token');
-			await this.$bit.storage.removeItem('_token');
-			//单点登录 皖事通
-			if(__token){
-				//清除 缓存
-				this.$bit.storage.clear();
-				this.$bit.session.clear();
-				this.$store.commit("isLogin", false);
-				await this.$http.get(`/signIn/tls/signIn/${__token}`).then(async res=>{
-					this.$bit.storage.setItem("isLogin", true);
-					this.$bit.storage.setItem("isToken", res.token);
-					this.$bit.storage.setItem("wstToken", __token);
-					this.$store.commit("isLogin", true);
-					this.$store.commit("isLogin", true);
-					//存到vuex
-					await this.$store.commit("userInfo/set", res);
-					await this.topathFn();
-					await this.useInitFn();
-				}).catch(async err=>{
-					await this.$loading.hide();
-					this.$confirm("数据获取失败,请退出重试!", [
-						{
-							text: "知道了",
-							onPress: () => {}
-						}
-					])
-				})
-			}
-		}else if(baseconf.baseconf.client == "amazon"){
-			if (this.$bit.storage.getItem("isToken") && this.$bit.storage.getItem("isLogin")) {
-			  this.$store.commit("isLogin", true);
-			  await this.topathFn();
-				await this.useInitFn();
-			} else {
-			  this.$bit.storage.clear();
-			  this.$bit.session.clear();
-				//跳到登录
-			  this.$bit.router.push("/login");
-			}
+		
+		//判断是否登录没有登录跳往登录页
+		if(this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')){
+			await this.topathFn();
+			await this.useInitFn();
 		}else{
-			await this.$loading.hide();
-			this.$confirm("配置文件出错!", [
-				{
-					text: "知道了",
-					onPress: () => {}
-				}
-			])
+			if(baseconf.baseconf.client=='amazon'){
+				this.$message.error('未登录或登录已过期!code_003');
+				this.$bit.router.replace('/login')
+			}else{
+				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了'}]);
+			}
 		}
+		
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

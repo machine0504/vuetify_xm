@@ -351,6 +351,7 @@
 					<div class="bit-title">
 						<bit-title title="已上传附件资料"></bit-title>
 					</div>
+					<span style="padding-left:10px;color:#F0AD4E" @click="getList" v-if="isgetList">拉取电子证件照</span>
 					<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
 						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
 						<up-load :display="isEdit!='0'" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
@@ -408,6 +409,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
+import {getZjList} from './getZjList'
 export default {
   components:{upLoad},
 	data(){
@@ -432,7 +434,8 @@ export default {
 			dyExist:false,
 			htwh:null,
 			htyl:null,
-			confirmData:null
+			confirmData:null,
+			isgetList:true
 	    }
 	},
 	async activated(){
@@ -545,6 +548,10 @@ export default {
 					this.isErr = true;
 					await this.$loading.hide();
 				});
+		},
+		//拉取电子证件照
+		async getList(){
+			this.zjlbData=await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')),this.zjlbData,this.ywbh)
 		},
 		//根据ywxh 获取定义
 		async getYwdyFn(){

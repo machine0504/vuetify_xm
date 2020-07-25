@@ -46,8 +46,11 @@
 					<v-form ref="form2" v-model="valid_hu">
 						<v-expansion-panels>
 							<v-expansion-panel v-for="(huItem,i) in newHuList" :key="i" active-class="">
-								<v-expansion-panel-header>
-									{{huItem.biaoti}}
+								<v-expansion-panel-header v-if="newHuList.length > 1">
+									<v-row dense>
+										<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+										<span>{{huItem.zl}}</span>
+									</v-row>
 								</v-expansion-panel-header>
 								<v-expansion-panel-content>
 									<v-card class="pa-1">
@@ -79,8 +82,11 @@
 					</div>
 					<v-expansion-panels>
 						<v-expansion-panel v-for="(huItem,i) in oldHuList" :key="i" active-class="">
-							<v-expansion-panel-header>
-								{{'户序号'+huItem.hxh}}
+							<v-expansion-panel-header v-if="oldHuList.length > 1">
+								<v-row dense>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+									<span>{{huItem.zl}}</span>
+								</v-row>
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 								<v-card class="pa-1">

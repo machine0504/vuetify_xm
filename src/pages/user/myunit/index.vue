@@ -48,7 +48,6 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <!-- <v-btn color="green" disabled v-if="memberShow">信息修改</v-btn> -->
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title>
@@ -59,9 +58,12 @@
           <v-expansion-panel
             v-for="(item,i) in memberData"
             :key="i"
-            @click="sureMember(i,item.grxh,item.isadmin)"
+            @click="sureMember(i,item.grxh,item.isadmin,item.grlb)"
           >
-            <v-expansion-panel-header>{{item.grqch}}<span>({{item.grlb}})</span></v-expansion-panel-header>
+            <v-expansion-panel-header>
+              {{item.grqch}}
+              <span>({{item.isadmin===1?item.grlb==='法定代表人'?item.grlb:'单位管理员':item.grlb}})</span>
+            </v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
                 <v-col cols="12" sm="6">
@@ -98,7 +100,13 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="primary" :disabled="disabled" :dark="!disabled" v-if="memberShow" @click="authorRity">权限管理</v-btn>
+        <v-btn
+          color="primary"
+          :disabled="disabled"
+          :dark="!disabled"
+          v-if="memberShow"
+          @click="authorRity"
+        >权限管理</v-btn>
         <v-btn
           color="red"
           :disabled="disabled"
@@ -106,6 +114,20 @@
           :dark="!disabled"
           v-if="memberShow"
         >移除成员</v-btn>
+        <v-btn
+          color="primary"
+          :disabled="disabled"
+          :dark="!disabled"
+          v-if="memberShow&&adminshow"
+          @click="setadmin"
+        >授予单位管理员</v-btn>
+        <v-btn
+          color="red"
+          :disabled="disabled"
+          :dark="!disabled"
+          v-if="memberShow&&adminshow"
+          @click="retadmin"
+        >取消单位管理员</v-btn>
         <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow">解除绑定</v-btn>
       </v-card-actions>
     </v-card>
@@ -121,20 +143,23 @@ export default {
       sshy: "",
       dwxh: "",
       fzjg: "",
-      shm:"",
+      shm: "",
       //邀请成员
       memberData: [],
       //个人序号
       grxh: "",
       disabled: true,
       index: "",
+      grlb: "",
+      isadmin: 0,
       //判断是不是单位管理员
-      memberShow: true
+      memberShow: true,
+      adminshow: true,
     };
   },
   async created() {
     if (localStorage["isLogin"] !== undefined) {
-      await this.$http.get("/v1/user/getSession").then(res => {
+      await this.$http.get("/v1/user/getSession").then((res) => {
         console.log(res);
         if (res.dwinfo !== undefined) {
           this.dwqch = res.dwinfo.dwqch;
@@ -143,10 +168,12 @@ export default {
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.fzjg = res.dwinfo.fzjg;
+          this.grlb = res.userinfo.grlb;
+          this.isadmin = res.dqdwlb[0].isadmin;
           this.$http
             .post("/organization/management/getAllPerson", {})
-            .then(res => {
-              console.log(res)
+            .then((res) => {
+              console.log(res);
               this.memberData = res.rows;
             });
         } else {
@@ -155,18 +182,23 @@ export default {
               text: "前往注册",
               onPress: () => {
                 this.$router.replace("/unitregister");
-              }
+              },
             },
             {
               text: "暂不需要",
               onPress: () => {
                 this.$router.replace("/user");
-              }
-            }
+              },
+            },
           ]);
         }
-        if (res.userinfo.shm === "单位管理员"||res.userinfo.grlb==="法定代表人") {
+        if (this.isadmin === 1) {
           this.memberShow = true;
+          if (res.userinfo.grlb === "法定代表人") {
+            this.adminshow = true;
+          } else {
+            this.adminshow = false;
+          }
         } else {
           this.memberShow = false;
         }
@@ -187,28 +219,60 @@ export default {
         {
           text: "确认",
           onPress: () => {
-            this.$http.get("/v1/user/account/unbindOrg").then(res => {
+            this.$http.get("/v1/user/account/unbindOrg").then((res) => {
               this.$router.replace("/user");
             });
-          }
-        }
+          },
+        },
       ]);
     },
     //选中成员
-    sureMember(i, grxh,isadmin) {
-      console.log(isadmin)
-      if (this.index !== i&&isadmin!==1) {
-        this.disabled = false;
-        this.index = i;
-        this.grxh = grxh;
-      } else {
-        this.disabled = true;
-        this.index = "";
+    sureMember(i, grxh, isadmin, grlb) {
+      if (this.grlb === "法定代表人") {
+        if (this.index !== i && grlb === "用户") {
+          this.disabled = false;
+          this.index = i;
+          this.grxh = grxh;
+        } else {
+          this.disabled = true;
+          this.index = "";
+        }
+      } else if (this.grlb === "用户" && this.isadmin === 1) {
+        if (this.index !== i && isadmin !== 1) {
+          this.disabled = false;
+          this.index = i;
+          this.grxh = grxh;
+        } else {
+          this.disabled = true;
+          this.index = "";
+        }
       }
     },
     //权限管理
-    authorRity(){
-      this.$router.replace(`/user/myunit/treeview?grxh=${this.grxh}`)
+    authorRity() {
+      this.$router.replace(`/user/myunit/treeview?grxh=${this.grxh}`);
+    },
+    //设为单位管理员
+    setadmin() {
+      this.$http
+        .post("/organization/management/grantOrgAdmin", {
+          userids: [this.grxh],
+        })
+        .then((res) => {
+          this.$message.success(res)
+          window.location.reload();
+        });
+    },
+    //取消单位管理员
+    retadmin() {
+      this.$http
+        .post("/organization/management/unAuthAdmin", {
+          userids: [this.grxh],
+        })
+        .then((res) => {
+          this.$message.success(res)
+          window.location.reload();
+        });
     },
     //移除成员
     async detach() {
@@ -220,22 +284,22 @@ export default {
           onPress: () => {
             this.$http
               .post("/organization/management/removeUser", {
-                grxh: this.grxh
+                grxh: this.grxh,
               })
-              .then(res => {
+              .then((res) => {
                 this.disabled = true;
                 let newarr = [];
                 newarr.push(this.memberData[this.index]);
-                this.memberData = this.memberData.filter(item => {
-                  let list = newarr.map(v => v.grxh);
+                this.memberData = this.memberData.filter((item) => {
+                  let list = newarr.map((v) => v.grxh);
                   return !list.includes(item.grxh);
                 });
                 // this.index=""
               });
-          }
-        }
+          },
+        },
       ]);
-    }
-  }
+    },
+  },
 };
 </script>
