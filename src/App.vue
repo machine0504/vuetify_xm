@@ -101,12 +101,13 @@ export default {
 		}
 	},
 	async mounted() {
-	     console.log('进入mouted');
+	console.log('进入mounted');
 		if (this.cordova && !this.appShow) {
-		         console.log('有cordova');
+		console.log('进入cordova');
 			document.addEventListener('deviceready',()=>{
 				//////APP自动升级
-				try {   console.log('当前版本'+cordova.getAppVersion.getVersionNumber());
+				try {    
+				       console.log('版本:'+cordova.getAppVersion.getVersionNumber());
 					cordova.getAppVersion.getVersionNumber().then(async version => {
 							//当前版本
 							let _version = +(version + '').split('.').join('');
@@ -118,7 +119,7 @@ export default {
 									} else {
 										res = response;
 									}
-									DD'获取配置文件成功：', JSON.stringify(res));
+									console.log('获取配置文件成功：', JSON.stringify(res));
 									this.updateData.name = res.name;
 									this.updateData.version = +(res.version + '').split('.').join('');
 									this.updateData.date = res.date;
