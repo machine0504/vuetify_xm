@@ -8,7 +8,7 @@
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
-						<v-btn class="ml-1" color="blue lighten-2" small rounded @click.stop="shenpi(item)">
+						<v-btn v-if="activeBtn == 0" class="ml-1" color="blue lighten-2" small rounded @click.stop="shenpi(item)">
 							{{item.bzmc}}
 						</v-btn>
 						<v-btn class="ml-1" color="blue lighten-4" small rounded @click="detail(item)">
@@ -45,7 +45,7 @@
 				</v-dialog>
 			</v-col>
 		</v-row>
-		<v-bottom-navigation :value="0" fixed color="blue lighten-1">
+		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
 			<v-btn @click="resetFresh_0()">
 				<span>待处理</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -70,6 +70,7 @@
 	export default {
 		data: () => ({
 			//底部导航
+			qhbtn: 0,
 			activeBtn: 0,
 			dialog: false,
 			//数据总条数
@@ -88,6 +89,7 @@
 			yjnr:"",//意见内容
 		}),
 		created() {
+			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc?this.$route.query.llywmc:"";
 			this.queryByPage();
@@ -189,17 +191,20 @@
 			},
 			// 详情
 			detail(item) {
+				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 				yw_goDetail(this, this.ywxh, item);
 			},
 			
 			//业务日志
 			goYwrz(item) {
 				console.log("准备打开业务日志")
+				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 				this.$ywrz(item.ywbh);
 			},
 			
 			//业务进度
 			goYwjd(item) {
+				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
 				yw_goProcess(this, this.ywxh, item);
 			},
 			

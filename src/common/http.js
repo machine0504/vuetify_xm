@@ -16,9 +16,7 @@
 				bitload: true
 			}, config);
 			config.headers = { ...config.headers,
-				...{
-					'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''
-				}
+				...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
 			}
 			//console.log(998,config)
 			//是否使用loading
