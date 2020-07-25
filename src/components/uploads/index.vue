@@ -126,6 +126,7 @@ export default {
                   imgdata: that.valueUrl.split(",")[1]
                 })
                 .then(res => {
+                  console.log(158,res)
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
                 });

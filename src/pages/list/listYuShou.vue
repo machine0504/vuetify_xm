@@ -42,8 +42,8 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel style="height:auto!important;min-height:80px;max-height:400px" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
-							<v-carousel-item style="height:auto!important;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
+							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
 								<v-container no-gutters style="height:100%;overflow-y: hidden;">
 						
 								<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
@@ -53,15 +53,15 @@
 									<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" cols="9" style="">
 									<v-col id="bbb" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
 										<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-										<div class="classCardWu" v-if="!items2.choose" justify="center"  align="center" @click="chooseWu()">
-										</div>
-										<div class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
-											{{items2.fh}}
-										</div>
-										<v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
-											<span class="spanZi">{{items2.fh}}</span>
-											<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
-										</v-card>
+											<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
+											</v-card>
+											<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
+												<span class="spanZi">{{items2.fh}}</span>
+											</v-card>
+											<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
+												<span class="spanZi">{{items2.fh}}</span>
+												<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+											</v-card>
 										</div>
 									</v-col>
 									</v-col>
@@ -86,7 +86,7 @@
 			>
 				<template v-slot:activator>
 					<v-btn @click="submit" color="blue darken-2" dark fab>
-						<span>提交</span>
+						<span>下一步</span>
 					</v-btn>
 				</template>
 			</v-speed-dial>
@@ -201,7 +201,7 @@ export default {
 			}
 		},
 		chooseWu(){
-			this.$message.error("无效房或无权利房！");
+			this.$message.error("该房屋不能选择！");
 		},
 		chooseFangHao2(Hdjdydm,index1,index2){//單選
 			if(this.hasChoose){
@@ -221,15 +221,18 @@ export default {
 					for(let i = 0; this.listLpbData.length > i; i++){
 						for(let j = 0; this.listLpbData[i].c.length > j; j++){
 							for(let k = 0; this.listLpbData[i].c[j].h.length > k; k++){
-								if(this.listLpbData[i].c[j].h[k].chooseFang){
-									for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
-										if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[i].c[j].h[k].hdjdydm){
-											this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
-											break;
+								if( this.listLpbData[i].c[j].h[k].syq == 'false' ){//未做过预售许可的才能被点击
+									if(this.listLpbData[i].c[j].h[k].chooseFang){//是要取消，所以要从打勾的数组中去掉
+										for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+											if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[i].c[j].h[k].hdjdydm){
+												this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+												break;
+											}
 										}
 									}
+									Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",false);
 								}
-								Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",false);
+
 							}
 						Vue.set(this.listLpbData[i].c[j],"chooseLouCeng",false);
 						}
@@ -239,10 +242,12 @@ export default {
 					for(let i = 0; this.listLpbData.length > i; i++){
 						for(let j = 0; this.listLpbData[i].c.length > j; j++){
 							for(let k = 0; this.listLpbData[i].c[j].h.length > k; k++){
-								if(!this.listLpbData[i].c[j].h[k].chooseFang){
-									this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[i].c[j].h[k]);
+								if( this.listLpbData[i].c[j].h[k].syq == 'false' ){//未做过预售许可的才能被点击
+									if(!this.listLpbData[i].c[j].h[k].chooseFang){
+										this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[i].c[j].h[k]);
+									}
+									Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",true);
 								}
-								Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",true);
 							}
 							Vue.set(this.listLpbData[i].c[j],"chooseLouCeng",true);
 						}
@@ -255,15 +260,17 @@ export default {
 				if(this.listLpbData[this.danyuanIndex].chooseDanYuan){
 					for(let i = 0; this.listLpbData[this.danyuanIndex].c.length > i; i++){
 						for(let j = 0; this.listLpbData[this.danyuanIndex].c[i].h.length > j; j++){
-							if(this.listLpbData[this.danyuanIndex].c[i].h[j].chooseFang){
-								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
-									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[i].h[j].hdjdydm){
-										this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
-										break;
+							if( this.listLpbData[this.danyuanIndex].c[i].h[j].syq == 'false' ){//未做过预售许可的才能被点击
+								if(this.listLpbData[this.danyuanIndex].c[i].h[j].chooseFang){
+									for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+										if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[i].h[j].hdjdydm){
+											this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+											break;
+										}
 									}
 								}
+								Vue.set(this.listLpbData[this.danyuanIndex].c[i].h[j],"chooseFang",false);
 							}
-							Vue.set(this.listLpbData[this.danyuanIndex].c[i].h[j],"chooseFang",false);
 						}
 						Vue.set(this.listLpbData[this.danyuanIndex].c[i],"chooseLouCeng",false);
 					}
@@ -271,10 +278,12 @@ export default {
 				}else{
 					for(let i = 0; this.listLpbData[this.danyuanIndex].c.length > i; i++){
 						for(let j = 0; this.listLpbData[this.danyuanIndex].c[i].h.length > j; j++){
-							if(!this.listLpbData[this.danyuanIndex].c[i].h[j].chooseFang){
-								this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[i].h[j]);
+							if( this.listLpbData[this.danyuanIndex].c[i].h[j].syq == 'false' ){//未做过预售许可的才能被点击
+								if(!this.listLpbData[this.danyuanIndex].c[i].h[j].chooseFang){
+									this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[i].h[j]);
+								}
+								Vue.set(this.listLpbData[this.danyuanIndex].c[i].h[j],"chooseFang",true);
 							}
-							Vue.set(this.listLpbData[this.danyuanIndex].c[i].h[j],"chooseFang",true);
 						}
 						Vue.set(this.listLpbData[this.danyuanIndex].c[i],"chooseLouCeng",true);
 					}
@@ -285,40 +294,47 @@ export default {
 			{
 				if(this.listLpbData[this.danyuanIndex].c[louCengIndex].chooseLouCeng){
 					for(let i = 0; this.listLpbData[this.danyuanIndex].c[louCengIndex].h.length > i; i++){
-						if(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].chooseFang){
-							for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
-								if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].hdjdydm){
-									this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
-									break;
+						if( this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].syq == 'false' ){//未做过预售许可的才能被点击
+							if(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].chooseFang){
+								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].hdjdydm){
+										this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+										break;
+									}
 								}
 							}
+							Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",false);
 						}
-						Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",false);
 					}
 					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex],"chooseLouCeng",false);
 				}else{
 					for(let i = 0; this.listLpbData[this.danyuanIndex].c[louCengIndex].h.length > i; i++){
-						if(!this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].chooseFang){
-							this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i]);
+						if( this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].syq == 'false' ){//未做过预售许可的才能被点击
+							if(!this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i].chooseFang){
+								this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i]);
+							}
+							Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",true);
 						}
-						Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[i],"chooseFang",true);
 					}
 					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex],"chooseLouCeng",true);
 				}
 			}
 			if(type == "fang"){
-				if(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].chooseFang){
-					for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
-						if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].hdjdydm){
-							this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
-							break;
+				if( this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].syq == 'false' ){//未做过预售许可的才能被点击
+					if(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].chooseFang){
+						for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+							if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex].hdjdydm){
+								this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+								break;
+							}
 						}
+						Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",false);
+					}else{
+						Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",true);
+						this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex]);
 					}
-					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",false);
-				}else{
-					Vue.set(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex],"chooseFang",true);
-					this.choosedArr[this.choosedArrIndex].hlist.push(this.listLpbData[this.danyuanIndex].c[louCengIndex].h[fangIndex]);
 				}
+
 			}
 		},
 		moveLeft(){
@@ -374,11 +390,24 @@ export default {
 			}
 			console.log("choosedArr")
 			console.log(this.choosedArr)
-			this.$store.commit("userInfo/set", this.choosedArr);
-			this.$router.push({
-				path: "/applyYuShou",
-				query:{ ywxh:this.ywxh}
+			let data = {};
+			data.ywxh = this.ywxh;
+			data.bdcdyh = [];
+			for(let i = 0; this.choosedArr.length > i; i++){
+				for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
+					data.bdcdyh.push(this.choosedArr[i].hlist[j].hdjdydm);
+				}
+			}	
+			console.log("data")
+			console.log(data)
+			this.$http.post("/v2/business/validateCanDone", data).then(res => {
+				this.$store.commit("userInfo/set", this.choosedArr);
+				this.$router.push({
+					path: "/applyYuShou",
+					query:{ ywxh:this.ywxh}
+				});
 			});
+
 			// console.log("choosedArr[this.choosedArrIndex].hlist")
 			// console.log(this.choosedArr[this.choosedArrIndex].hlist)
 			// console.log(typeof(this.choosedArr[this.choosedArrIndex].hlist));
@@ -429,9 +458,11 @@ export default {
 }
 .stepperA{
 	.v-carousel__item{
-		height: auto !important;
+		height: auto!important;
 		min-height:80px;
-		max-height:400px
+		// max-height:calc(100% - 100px); 
+		max-height: calc(100vh - 200px); 
+		// max-height: 400x;
 	}
 }
 
@@ -475,6 +506,10 @@ export default {
   width: 100px;
   height: 26px;
   border: dashed 1px #66CDAA;
+}
+.classCardWu2{
+  width: 100px;
+  height: 26px;
 }
 .spanZi{
   position: absolute;

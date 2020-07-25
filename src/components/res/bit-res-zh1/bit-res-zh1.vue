@@ -4,7 +4,7 @@
 			<bit-input label="幢序号" v-model="zh1.zxh" disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="text" item-value="value" :items="qxfItems" disabled></bit-select>
+			<bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="text" item-value="value" :items="qxfItems" :disabled="!isAdd"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input>
@@ -13,7 +13,7 @@
 			<bit-input label="幢编码" v-model="zh1.zhbm" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select v-show="zdxhItems.length > 0" label="宗地坐落" :disabled="!ifEdit" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
+			<bit-select v-show="zdxhItems.length > 0" label="宗地坐落" :disabled="!isAdd" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
 			 :items="zdxhItems"></bit-select>
 			<bit-input v-show="zdxhItems.length == 0" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col>
@@ -22,10 +22,10 @@
 			 :disabled="!ifEdit" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="开发单位" v-model="zh1.kfdwmc" disabled auto-grow></bit-input>
+			<bit-input label="开发单位" v-model="zh1.kfdwmc" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="测绘单位" v-model="zh1.chdwmc" disabled auto-grow></bit-input>
+			<bit-input label="测绘单位" v-model="zh1.chdwmc" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
@@ -40,7 +40,7 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.NOEmpty" maxlength="4" :counter="4" type="number"
+			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -86,10 +86,10 @@
 			<bit-select label="规划用途" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="分摊系数" v-model="zh1.ftxs" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
@@ -102,14 +102,14 @@
 			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢图元序号" v-model="zh1.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢图元编码" v-model="zh1.ztybm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="zh1.shm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
@@ -117,19 +117,17 @@
 	</v-row>
 </template>
 <script>
-	import {
-		NOEmpty,
-		floatRules,
-		float3Rules,
-		float6Rules,
-		intRules,
-		mjRules
-	} from '@/common/validate-rules'
+	import validateRules from '@/common/validate-rules'
 	export default {
 		props: {
 			zh1: {
 				type: Object,
 				default: () => ({})
+			},
+			//幢新建填写开发单位、测绘单位和建筑物状态
+			isAdd: {
+				type: Boolean,
+				default: false
 			},
 			ifEdit: {
 				type: Boolean,
@@ -154,12 +152,7 @@
 			return {
 				//校验规则
 				validateRules: {
-					NOEmpty,
-					floatRules,
-					float3Rules,
-					float6Rules,
-					intRules,
-					mjRules
+					...validateRules
 				},
 				qxfItems: [{
 						text: '期房',

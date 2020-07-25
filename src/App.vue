@@ -101,10 +101,13 @@ export default {
 		}
 	},
 	async mounted() {
+	console.log('进入mounted');
 		if (this.cordova && !this.appShow) {
+		console.log('进入cordova');
 			document.addEventListener('deviceready',()=>{
 				//////APP自动升级
-				try {
+				try {    
+				       console.log('版本:'+cordova.getAppVersion.getVersionNumber());
 					cordova.getAppVersion.getVersionNumber().then(async version => {
 							//当前版本
 							let _version = +(version + '').split('.').join('');
@@ -181,7 +184,7 @@ export default {
 		if (this.cordova) {
 			this.appShow = false;
 		}
-		if (baseconf.baseconf.login == 'amazon') {
+		if (baseconf.baseconf.client == 'amazon') {
 			this.wanshiscan = false;
 			let cordova = window.cordova;
 			if (cordova) {
@@ -195,7 +198,7 @@ export default {
 				}
 				this.load();
 			}
-		} else if (baseconf.baseconf.login == 'wanshitong') {
+		} else if (baseconf.baseconf.client == 'tls') {
 			this.wanshiscan = true;
 		}
 		if (localStorage['isLogin'] !== undefined) {
@@ -295,7 +298,7 @@ export default {
 		goUser(e) {
 			e.stopPropagation();
 			e.preventDefault();
-			this.$router.push('user');
+			this.$router.replace('/user');
 		},
 		fnCamera() {
 			let cordova = window.cordova;

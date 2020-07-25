@@ -19,8 +19,11 @@
 					</div>
 					<v-expansion-panels>
 						<v-expansion-panel v-for="(huItem,i) in oldHuList" :key="i" active-class="">
-							<v-expansion-panel-header>
-								{{'期户序号'+huItem.hxh}}
+							<v-expansion-panel-header v-if="oldHuList.length > 1">
+								<v-row dense>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+									<span>{{huItem.zl}}</span>
+								</v-row>
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 								<v-card class="pa-1">
@@ -54,8 +57,11 @@
 					<v-form ref="form2" v-model="valid_hu">
 						<v-expansion-panels>
 							<v-expansion-panel v-for="(huItem,i) in newHuList" :key="i" active-class="">
-								<v-expansion-panel-header>
-									{{huItem.biaoti}}
+								<v-expansion-panel-header v-if="newHuList.length > 1">
+									<v-row dense>
+										<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+										<span>{{huItem.zl}}</span>
+									</v-row>
 								</v-expansion-panel-header>
 								<v-expansion-panel-content>
 									<v-card class="pa-1">
@@ -127,11 +133,11 @@
 			menu1: false, //日期组件
 			qxfItems: [{
 					text: '期房',
-					value: "2",
+					value: 2,
 				},
 				{
 					text: '现房',
-					value: "3",
+					value: 3,
 				}
 			],
 			//新户是否操作完毕老户
@@ -163,11 +169,10 @@
 				console.log(pData)
 				this.zhxx = resp.rows[0];
 				console.log(this.zhxx)
-				this.zhxx.jzhwzht = this.zhxx.jzhwzht + "";
 				//默认将原幢信息复制两份到拆分后的幢
 				this.zhxx_xf = JSON.parse(JSON.stringify(this.zhxx));
 				//现房的信息修改
-				this.zhxx_xf.jzhwzht = "3";
+				this.zhxx_xf.jzhwzht = 3;
 				this.zhxx_xf.qxfmc = "现房";
 				this.zhxx_xf.zxh = null;
 				this.zhxx_xf.ywbh = null;

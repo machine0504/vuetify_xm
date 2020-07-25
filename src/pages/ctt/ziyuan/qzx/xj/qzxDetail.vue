@@ -43,8 +43,11 @@
 					</div>
 					<v-expansion-panels>
 						<v-expansion-panel v-for="(huItem,i) in oldHuList" :key="i" active-class="">
-							<v-expansion-panel-header>
-								{{'期户序号'+huItem.hxh}}
+							<v-expansion-panel-header v-if="oldHuList.length > 1">
+								<v-row dense>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+									<span>{{huItem.zl}}</span>
+								</v-row>
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
 								<v-card class="pa-1">
@@ -78,8 +81,11 @@
 					<v-form ref="form2" v-model="valid_hu">
 						<v-expansion-panels>
 							<v-expansion-panel v-for="(huItem,i) in newHuList" :key="i" active-class="">
-								<v-expansion-panel-header>
-									{{huItem.biaoti}}
+								<v-expansion-panel-header v-if="newHuList.length > 1">
+									<v-row dense>
+										<v-col cols="12">{{'序号' + (i+1)}}</v-col>
+										<span>{{huItem.zl}}</span>
+									</v-row>
 								</v-expansion-panel-header>
 								<v-expansion-panel-content>
 									<v-card class="pa-1">
@@ -156,11 +162,11 @@
 			valid_hu: false, //form2表单校验结果
 			qxfItems: [{
 					text: '期房',
-					value: "2",
+					value: 2,
 				},
 				{
 					text: '现房',
-					value: "3",
+					value: 3,
 				}
 			],
 
@@ -206,9 +212,7 @@
 					console.log("queryywdetail", res);
 					this.yewuMap = res;
 					this.zhxx = res.oldzh1 ? res.oldzh1[0] : {}; //期幢
-					this.zhxx.jzhwzht = this.zhxx.jzhwzht + "";
 					this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
-					this.zhxx_xf.jzhwzht = this.zhxx_xf.jzhwzht + "";
 					for (let oneOper of res.hs) {
 						//用于注销时反转对象
 						let temp = {

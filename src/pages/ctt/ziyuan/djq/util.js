@@ -45,8 +45,16 @@ export const formItems = [
         maxlength: 100,
     },
     {
+        text: '街道办/乡镇',
+        value: 'jdb',
+        type: 'input',
+        rules: validateRules.maxLength(100),
+        counter: true,
+        maxlength: 100,
+    },
+    {
         text: '面积',
-        value: 'jdxzmj',
+        value: 'djqmj',
         type: 'input',
         rules: validateRules.mjRules,
         number: true,
@@ -54,7 +62,7 @@ export const formItems = [
     },
     {
         text: '图元序号',
-        value: 'jdxztyxh',
+        value: 'djqtyxh',
         type: 'input',
         rules: validateRules.maxLength(20),
         counter: true,
@@ -64,7 +72,7 @@ export const formItems = [
     },
     {
         text: '图元编码',
-        value: 'jdxztybm',
+        value: 'djqtybm',
         type: 'input',
         rules: validateRules.maxLength(20),
         counter: true,
@@ -82,7 +90,7 @@ export const formItems = [
     },
     {
         text: '代码',
-        value: 'jdxzdm',
+        value: 'djqdm',
         type: 'input',
         rules: validateRules.maxLength(3),
         maxlength: 3,
@@ -92,14 +100,14 @@ export const formItems = [
 
     // {
     //     text: '矢量图',
-    //     value: 'jdxzslt',
+    //     value: 'djqslt',
     //     type: 'file',
     //     rules: validateRules.NOEmpty,
     //     counter:true,
     // },
     // {
     //     text: '影像图',
-    //     value: 'jdxzyxt',
+    //     value: 'djqyxt',
     //     type: 'file',
     //     rules: validateRules.NOEmpty,
     //     counter:true,
@@ -107,7 +115,7 @@ export const formItems = [
 
     {
         text: '界限(要素)代码',
-        value: 'jdxzjxdm',
+        value: 'djqjxdm',
         type: 'input',
         counter: true,
         maxlength: 15,
@@ -115,7 +123,7 @@ export const formItems = [
     },
     // {
     //     text: '界限类型',
-    //     value: 'jdxzjxlx',
+    //     value: 'djqjxlx',
     //     type: 'input',
     //     number: true,
     //     counter: true,
@@ -124,7 +132,7 @@ export const formItems = [
     // },
     // {
     //     text: '界限性质',
-    //     value: 'jdxzjxxz',
+    //     value: 'djqjxxz',
     //     type: 'input',
     //     number: true,
     //     counter: true,
@@ -133,7 +141,7 @@ export const formItems = [
     // },
     {
         text: '文件名称',
-        value: 'jdxzwjmc',
+        value: 'djqwjmc',
         type: 'input',
         counter: true,
         maxlength: 100,

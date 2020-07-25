@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.svg" width="100%" :height="height"></v-img>
+          <v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
               :cols="cols"

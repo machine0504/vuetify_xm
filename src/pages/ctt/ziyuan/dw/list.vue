@@ -32,7 +32,7 @@
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="dwxh"
-				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7673 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7673 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,100]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
@@ -72,7 +72,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
@@ -237,9 +237,10 @@
 				this.tableItems = []
 				if(this.activeBtn == -1){
 					this.czBtn = true
-					let postData = {}
-					if(this.dwqch){
-						postData.dwqch = this.dwqch
+					let postData = {
+						dwqch:this.dwqch,
+						zjhm:this.zjhm,
+						dwxh:this.dwxh
 					}
 					zy_querybycjrdwmc('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
@@ -282,32 +283,7 @@
 			},
 			//业务删除
 			shanchu(item){
-				/* alert(this.$ctt_deleteYw("dw",item.ywbh))
-				if(this.$ctt_deleteYw("dw",item.ywbh)){
-					this.resetFresh_0()
-				} */
-				
-				this.$confirm("确认删除?", [{
-						text: "取消",
-						onPress: () => {
-							console.log("取消");
-						}
-					},
-					{
-						text: "确认",
-						onPress: () => {
-							console.log("调用业务删除接口",item)
-							//调用删除接口
-							zyBusinessDelete('dw',item.ywbh).then(resp => {
-								//alert(JSON.stringify(resp));
-								this.$message.success(this.$CT.OPER_SUCCESS)
-								this.resetFresh_0()
-							}).catch((error) => {
-								this.$message.error(error)
-							});
-						}
-					}
-				]);
+				this.$ctt_deleteYw("dw", item.ywbh, ()=>{this.resetFresh_0()});
 			},
 			// 详情
 			detail(_item) {
@@ -430,16 +406,8 @@
 				 }
 			},
 			submit () {
-				let postData = {
-					dwqch:this.dwqch,
-					zjhm:this.zjhm,
-					dwxh:this.dwxh
-				}
-				zy_querybycjrdwmc('dw', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					this.tableItems = resp.rows
-					this.itemsTotal = resp.total ? resp.total : 0
-				})
-				this.drawer = ! this.drawer
+				this.drawer = ! this.drawer;
+				this.queryByPage();
 			},
 			clear () {
 				this.dwqch = null;

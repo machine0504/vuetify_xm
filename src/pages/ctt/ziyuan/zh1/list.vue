@@ -6,14 +6,6 @@
 					<!-- <div class="bit-title"><bit-title title="期现房"></bit-title></div> -->
 					<div class="seller-content">
 						<div class="seller-div mb-3">
-							<v-col cols="12" class="py-2">
-								<p>期现房</p>
-							
-								<v-btn-toggle v-model="jzhwzht" rounded group dense>
-									<v-btn value="2" outlined color="blue">期房</v-btn>
-									<v-btn value="3" outlined color="blue">现房</v-btn>
-								</v-btn-toggle>
-							</v-col>
 							<v-col cols="12" class="py-2" dense>
 								<bit-input label="坐落" v-model="zl" placeholder="支持模糊查找" clearable></bit-input>
 							</v-col>
@@ -22,6 +14,13 @@
 							</v-col>
 							<v-col cols="12" class="py-2">
 								<bit-input label="幢序号" v-model="zxh" clearable></bit-input>
+							</v-col>
+							<v-col cols="12" class="py-2">
+								<v-text>期现房：</v-text>
+								<v-btn-toggle v-model="jzhwzht" rounded group dense>
+									<v-btn value="2" outlined color="blue">期房</v-btn>
+									<v-btn value="3" outlined color="blue">现房</v-btn>
+								</v-btn-toggle>
 							</v-col>
 						</div>
 					</div>
@@ -43,7 +42,7 @@
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zxh"
-				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7953 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,-1]}"
+				 no-data-text="未查询到任何数据" :show-select="showSelect && ywxh==7953 && activeBtn == -1" :server-items-length="itemsTotal" :footer-props="{itemsPerPageText:'每页数量',itemsPerPageOptions:[10,30,50,100]}"
 				 @update:items-per-page="changeItemPerPage" @update:page="changePageNum" :page.sync="pageNo" :items-per-page.sync="itemsPerPage"
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
@@ -83,7 +82,7 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn v-if="ywxh==7923" color="blue darken-3" class="btnzIndex" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7923" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
@@ -246,9 +245,11 @@
 				this.tableItems = []
 				if(this.activeBtn == -1){
 					this.czBtn = true
-					let postData = {}
-					if(this.zxh){
-						postData.zxh = this.zxh
+					let postData = {
+						jzhwzht:this.jzhwzht,
+						zl:this.zl,
+						xmmc:this.xmmc,
+						zxh:this.zxh,
 					}
 					zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
 						this.tableItems = resp.rows
@@ -435,19 +436,8 @@
 				 }
 			},
 			submit () {
-				let postData = {
-					jzhwzht:this.jzhwzht,
-					zl:this.zl,
-					xmmc:this.xmmc,
-					zxh:this.zxh
-				}
-				this.pageNo = 1
-				this.itemsPerPage = 10
-				zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
-					this.tableItems = resp.rows
-					this.itemsTotal = resp.total ? resp.total : 0
-				})
-				this.drawer = ! this.drawer
+				this.drawer = ! this.drawer;
+				this.queryByPage();
 			},
 			clear () {
 				this.jzhwzht = null;

@@ -39,7 +39,7 @@ export default {
   width: 100%;
   height: 100%;
   position: fixed;
-  z-index: 99;
+  z-index: 900;
   left: 0px;
   top: 0px;
   background: rgba(0, 0, 0, 0.2);
@@ -65,6 +65,7 @@ export default {
   margin: 30px 15px 0;
   font-weight: bold;
   color: #ffffff;
+  word-break:break-all;
 }
 .confirm-wrap .handle {
   width: 100%;

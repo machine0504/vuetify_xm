@@ -37,17 +37,16 @@ export default {
   }),
   async created() {
     //配置菜单
-    if (baseconf.login == "wanshitong") {
+    if (baseconf.client == "tls") {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
-        { text: "切换账号", icon: "mdi-account-search", to: "/user/swtichuser"},
-        { text: "测试页面", icon: "mdi-account-search", to: "/user/image"}
+        { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
       ];
-    } else if (baseconf.login == "amazon") {
+    } else if (baseconf.client == "amazon") {
       this.items = [
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "修改密码", icon: "mdi-lock", to: "/user/resetpassword" },
@@ -60,7 +59,7 @@ export default {
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         {
-          text: "我的房屋",
+          text: "联动过户",
           icon: "mdi-folder-home-outline",
           to: "/user/tranfer",
         },
@@ -89,7 +88,6 @@ export default {
         }
       });
       //特殊用户切换角色 --amazon
-      if (baseconf.login == "amazon") {
         await this.$http
           .get("/restGridController/getAllGridData?_code=202007050001")
           .then((res) => {
@@ -98,10 +96,9 @@ export default {
                 text: "切换账号",
                 icon: "mdi-account-search",
                 to: "/user/swtichuser",
-              });
+              },{ text: "测试页面", icon: "mdi-account-search", to: "/user/image"});
             }
-          });
-      }
+          });  
     } else {
       this.$router.push("/");
     }
@@ -109,19 +106,20 @@ export default {
   methods: {
     //退出登录
     logout() {
-      this.$confirm("退出将清空缓存数据!", [
+      this.$confirm("确定要退出登录?", [
         {
           text: "取消",
           onPress: () => {},
         },
         {
-          text: "确认",
+          text: "确定",
           onPress: () => {
             //清除后台token
-            this.$http.get("/sys/login/logout").then(res => {});
-            localStorage.clear();
-            sessionStorage.clear();
-            this.$router.push("/login");
+            this.$http.get("/sys/login/logout").then(res => {
+							localStorage.clear();
+							sessionStorage.clear();
+							this.$router.push("/login");
+						}); 
           },
         },
       ]);

@@ -2,7 +2,7 @@ import baseconf from "@/common/baseurl.js";
 import http from '@/common/http';
 import Vue from 'vue';
 async function getZjList(userinfo) {
-    if (baseconf.baseconf.login == "wanshitong") {
+    if (baseconf.baseconf.client == "tls") {
         //获取token
         await http.post('/electronicPhotoLib/ahtl/getToken', {
             grqch: userinfo.grqch,
@@ -23,7 +23,9 @@ async function getZjList(userinfo) {
                             grqch:userinfo.grqch,
                             lxdh:userinfo.lxdh
                         }).then(res=>{
-                            alert('wst:'+res)
+                            if(res.length>0){
+                                alert(res[0].dataStr)
+                            }
                         })
                     },
                     fail: msg=> {
@@ -32,7 +34,7 @@ async function getZjList(userinfo) {
                 });
             }
         })
-    } else if (baseconf.baseconf.login == "amazon") {
+    } else if (baseconf.baseconf.client == "amazon") {
         return false
         //获取token
     } else {

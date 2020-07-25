@@ -58,6 +58,12 @@ export const yw_headers = {
 			filterable: false
 		},
 		{
+			text: '当前步骤',
+			value: 'bzmc',
+			align: 'center',
+			filterable: false
+		},
+		{
 			text: '申请时间',
 			value: "cjsj",
 			align: 'center',
@@ -65,8 +71,8 @@ export const yw_headers = {
 		},
 	],
 	"bjsj": [{
-		text: '办结时间',
-		value: "bjsj",
+		text: '完成时间',
+		value: "wcsj",
 		align: 'center',
 		filterable: false
 	}],

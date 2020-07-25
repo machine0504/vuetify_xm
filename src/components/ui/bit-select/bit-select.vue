@@ -5,11 +5,12 @@
 			persistent-hint
 			hide-details="auto"
 			:rules="rules"
+            :clearable="clearable"
 			:no-data-text="noDataText"
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
-			:hint="hint" 
+			:hint="hint"
 			:error-messages="errorMessages"
 			:prefix="label+' '"
 			v-model="selectVal"
@@ -32,6 +33,10 @@ export default {
 				return [];
 			}
 		},
+        clearable:{
+		    type: Boolean,
+            default: false,
+        },
 		label:{
 			type: String,
 			default: ''
@@ -96,7 +101,7 @@ export default {
 		}else{
 			this.selectVal = '';
 		}
-		
+
 		this.$emit('input',this.selectVal);
 	},
 	watch:{

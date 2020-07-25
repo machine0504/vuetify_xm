@@ -11,13 +11,14 @@ import userRouter from './user_router'
 import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
+import thirdLogin from './third-login.js';
 import baseconf from '@/common/baseurl.js';
 
 Vue.use(Router)
 let router = new Router({
 	routes: [{
 			path: '/',
-			redirect: '/login'
+			redirect: '/index'
 		},
 		...RouterCtt,
 		...RouterWxt,
@@ -26,81 +27,71 @@ let router = new Router({
 		...regisRouter,
 		...userRouter,
 		...RouterHzj,
-		...wfq
+		...wfq,
+		...thirdLogin
 	]
 });
 
 const storage = window.localStorage || localStorage;
+
 //路由拦截
-router.beforeEach(async (to, from, next) => {
-	await Vue.prototype.$loading.hide();
-	if(baseconf.baseconf.login=='wanshitong'){
-		//皖事通登录
-		if(to.path=='/index'||to.path=='/tlsPcLogin'){
-			if(to.path=='/index'){
-				store.commit('appBar/set', {
-					logoType: 1,
-					title:'I I 平台'
-				});
-				store.commit('barShow', true);
-			}else{
-				store.commit('barShow', false);
-			}
-			
+router.beforeEach(async (to, from, next)=>{
+	//index 一级页面 其他二级
+	if(to.path.indexOf('/index') ==0){
+		await store.commit('appBar/set', {
+			logoType: 1,
+			title:'I I 平台'
+		});
+		await store.commit('barShow', true);
+	}else{
+		await store.commit('appBar/set', {
+			logoType: 2,
+			title: to.meta.title ? to.meta.title : 'I I 平台'
+		});
+		await store.commit('barShow', true);
+	}
+	//这些路由 不显示 appBar  其他显示
+	if(to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/registerFace' || to.path == '/checking'){
+		await store.commit('barShow', false);
+	}else{
+		await store.commit('barShow', true);
+	}
+	//已登录 放行  未登录 跳往登录
+	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
+		console.log('已登录')
+		if(baseconf.baseconf.client=='amazon'){
 			next();
 		}else{
-			if(localStorage['wstToken']&&localStorage['isLogin']){
-				store.commit('appBar/set', {
-					logoType: 2,
-					title: to.meta.title ? to.meta.title : 'I I 平台'
-				})
-				if(to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/registerFace' || to.path == '/checking'){
-					store.commit('barShow', false);
-				}else{
-					store.commit('barShow', true);
-				}
-				if(to.path=='/login'||to.path=='/register'){
-					next('/index');
-				}else{
-					next();
-				}
+			//第三方登录 禁用路由
+			if(to.path == '/login'|| to.path == '/register'){
+				next(false);
 			}else{
-				next('/tlsPcLogin');
-			}
-		}
-	}else if(baseconf.baseconf.login=='amazon'){
-		if(to.path=='/index'||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/registerFace' || to.path == '/checking'||to.path=='/agreement'||to.path=='/unitregister'){
-			if(to.path=='/index'){
-				store.commit('appBar/set', {
-					logoType: 1,
-					title:'I I 平台'
-				});
-				store.commit('barShow', true);
-			}else{
-				store.commit('barShow', false);
-			}
-			next();
-		}else{
-			if(localStorage['isLogin']){
-				store.commit('appBar/set', {
-					logoType: 2,
-					title: to.meta.title ? to.meta.title : 'I I 平台'
-				})
 				next();
-			}else{
-				//邀请成员未登录传参
-				if(to.path=='/user/joinunit'){
-					next()
-				}else{
-					console.log(`/login?_topath=${encodeURIComponent(to.fullPath)}`)
-					next(`/login?_topath=${encodeURIComponent(to.fullPath)}`);
-				}
 			}
-			store.commit('barShow', true);
 		}
 	}else{
-		alert('配置文件出错!');
-	}
+		console.log('未登录')
+		if(to.path=='/user/joinunit'){
+			next()
+		}else{
+			await store.commit('barShow', false);
+			if(baseconf.baseconf.client=='amazon'){
+				if(to.path=='/login'){
+					next()
+				}else{
+					next('/login')
+				}
+			}else{
+				if(to.path.indexOf('/third-login')!=-1){
+					next()
+				}else{
+					await Vue.prototype.$confirm('未登录或登录已过期!code_005',[{text:'知道了'}]);
+					next(false)
+				}
+			}
+		}
+	} 
 	
 })
+
 export default router;

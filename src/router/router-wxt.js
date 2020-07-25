@@ -79,9 +79,5 @@ export default [
 			keepAlive: true,
 			auth: true
 		}
-	}, {
-		path: '/tlsPcLogin',
-		name: 'tlsPcLogin',
-		component: () => import('@/pages/thirdLogin/tlsPcLogin')
 	}
 ]
