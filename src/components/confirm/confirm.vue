@@ -65,6 +65,7 @@ export default {
   margin: 30px 15px 0;
   font-weight: bold;
   color: #ffffff;
+  word-break:break-all;
 }
 .confirm-wrap .handle {
   width: 100%;

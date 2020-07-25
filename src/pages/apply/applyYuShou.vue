@@ -141,7 +141,6 @@
 							<div class="zj-title">
 								<span>{{ up.wjmc }}:</span>
 							</div>
-							<!-- <span>是否拉取电子证件照</span> -->
 							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
 						</div>
 					</template>
@@ -180,7 +179,6 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
-import {getZjList} from './getZjList'
 export default {
 	components: { upLoad },
 	data() {
@@ -214,7 +212,8 @@ export default {
 				qhh:'',
 				yxdshh:''
 			},
-			htwh:null
+			htwh:null,
+			isgetList:true
 		};
 	},
 	async activated() {
@@ -388,7 +387,6 @@ export default {
 					console.log("44444");
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
-					//await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')))
 				})
 				.catch(async err => {});
 		},
