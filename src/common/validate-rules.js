@@ -198,7 +198,18 @@
 			v => /^[+]{0,1}(\d+)$/.test(v) || '只能输入正整数',
             v => v <= 2147483647 || '必须小于 2 147 483 647'
 		]
-
+		
+		//只能输入正整数，最长多少位
+		export const intMaxLength = (len) => {
+			return [
+                v => !!(v + '') || '不能为空',
+				v => /^[1-9]\d*$/.test(v) || '只能输入正整数',
+				v => {
+					v = v + ''
+					return (v && v.length && v.length <= len) || `长度最大为${len}位`
+				},
+			]
+		}
 
 		//银行卡号
 		export const bankRules = [
@@ -314,6 +325,7 @@
 			floatRules,
 			float6Rules,
 			intRules,
+			intMaxLength,
 			bankRules,
 			moneyRules,
 			nullableAndMinLength,

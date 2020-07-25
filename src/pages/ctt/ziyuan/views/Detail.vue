@@ -61,7 +61,6 @@
                                                         :hint="label.hint"
                                                         :label="label.text"
                                                         clearable
-                                                        auto-grow
                                                         :type="label.number ? 'number': 'text'"
                                                         :counter="label.counter"
                                                         :maxlength="label.maxlength"
@@ -81,7 +80,6 @@
                                                         v-if="label.type === 'autocomplete' "
                                                         v-model="bussInfo[label.value]"
                                                         :items="params[label.items] ? params[label.items] : [] "
-                                                       
                                                         :disabled="label.disabled || !cfg.editable"
                                                         :hint="label.hint"
                                                         :label="label.text"
