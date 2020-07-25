@@ -23,7 +23,9 @@ async function getZjList(userinfo) {
                             grqch:userinfo.grqch,
                             lxdh:userinfo.lxdh
                         }).then(res=>{
-                            alert('wst:'+res)
+                            if(res.length>0){
+                                alert(res[0].dataStr)
+                            }
                         })
                     },
                     fail: msg=> {

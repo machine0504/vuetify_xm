@@ -13,7 +13,7 @@
 			<bit-input label="幢编码" v-model="zh1.zhbm" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select v-show="zdxhItems.length > 0" label="宗地坐落" :disabled="!ifEdit" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
+			<bit-select v-show="zdxhItems.length > 0" label="宗地坐落" :disabled="!isAdd" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
 			 :items="zdxhItems"></bit-select>
 			<bit-input v-show="zdxhItems.length == 0" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col>

@@ -44,8 +44,7 @@ export default {
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
-        { text: "切换账号", icon: "mdi-account-search", to: "/user/swtichuser"},
-        { text: "测试页面", icon: "mdi-account-search", to: "/user/image"}
+        { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
       ];
     } else if (baseconf.client == "amazon") {
       this.items = [
@@ -60,7 +59,7 @@ export default {
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         {
-          text: "我的房屋",
+          text: "联动过户",
           icon: "mdi-folder-home-outline",
           to: "/user/tranfer",
         },
@@ -89,7 +88,6 @@ export default {
         }
       });
       //特殊用户切换角色 --amazon
-      if (baseconf.client == "amazon") {
         await this.$http
           .get("/restGridController/getAllGridData?_code=202007050001")
           .then((res) => {
@@ -98,10 +96,9 @@ export default {
                 text: "切换账号",
                 icon: "mdi-account-search",
                 to: "/user/swtichuser",
-              });
+              },{ text: "测试页面", icon: "mdi-account-search", to: "/user/image"});
             }
-          });
-      }
+          });  
     } else {
       this.$router.push("/");
     }

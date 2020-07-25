@@ -36,7 +36,7 @@
 							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 							<v-expansion-panel-header v-if="bussinfoItems.length > 1">
 								<v-row dense>
-									<v-col cols="12">{{'序号' + (i+1) + '：'}}</v-col>
+									<v-col cols="12">{{'序号' + (i+1)}}</v-col>
 									<span>{{bussinfo.zl}}</span>
 								</v-row>
 							</v-expansion-panel-header>
@@ -59,7 +59,7 @@
 								</v-card>
 						</v-form>
 						<template>
-						  <v-row justify="center" v-if="ywbh_yw && is_quickCreate && this.bussinfoItems.length == 1">
+						  <v-row justify="center" v-if="ywbh_yw && is_quickCreate">
 						    <v-dialog v-model="dialog" max-width="600px">
 						      <template v-slot:activator="{ on, attrs }">
 						        <v-btn color="blue darken-3" dark v-bind="attrs" v-on="on" class="nav_btn_fab_b_1" fab fixed right bottom>批量</v-btn>
@@ -190,7 +190,7 @@
 		methods: {
 			quickCreate(){
 				this.$refs.form_piliang.validate()
-				if (this.valid) {
+				if (this.valid_piliang) {
 					if(this.plobj.qsc_begin>this.plobj.qsc_end){
 						this.$message.error('起始层-开始不能大于起始层-结束,请确认!')
 						return false
@@ -217,7 +217,6 @@
 							this.bussinfoItems.push(obj)
 						}
 						
-						this.is_quickCreate = false
 						this.dialog = false
 						this.alert = false
 						if(this.bussinfoItems.length>1){

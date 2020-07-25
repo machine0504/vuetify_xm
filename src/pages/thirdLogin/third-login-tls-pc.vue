@@ -44,6 +44,7 @@ export default {
 						this.$bit.storage.setItem('isLogin', true);
 						this.$bit.storage.setItem('isToken', res.token);
 						this.$bit.storage.setItem('wstToken', _wstToken);
+						this.$store.commit('isLogin', true);
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);
 						let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);

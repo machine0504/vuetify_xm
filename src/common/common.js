@@ -663,11 +663,9 @@ const plugins = {
 					Croods.scanQRCode({
 						success: function (res) {
 							res.text = res.result;
-							alert('wan' + res)
 							resolve(res);
 						},
 						fail: function (msg) {
-							alert('wan' + msg)
 							reject(msg)
 						}
 					});
