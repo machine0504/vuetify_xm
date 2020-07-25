@@ -181,7 +181,7 @@ export default {
 		if (this.cordova) {
 			this.appShow = false;
 		}
-		if (baseconf.baseconf.login == 'amazon') {
+		if (baseconf.baseconf.client == 'amazon') {
 			this.wanshiscan = false;
 			let cordova = window.cordova;
 			if (cordova) {
@@ -195,7 +195,7 @@ export default {
 				}
 				this.load();
 			}
-		} else if (baseconf.baseconf.login == 'wanshitong') {
+		} else if (baseconf.baseconf.client == 'tls') {
 			this.wanshiscan = true;
 		}
 		if (localStorage['isLogin'] !== undefined) {

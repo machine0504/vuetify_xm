@@ -247,6 +247,7 @@ export default {
 			this.htwh = null;
 			this.ywbh = '';
 			this.jdrData = {};
+			this.zjlbData = [];
 			this.jdqlData = {
 				"gyqkArr":["单独所有"],
 				"gyqk":"单独所有",

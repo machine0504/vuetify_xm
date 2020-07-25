@@ -118,7 +118,7 @@ export default {
       this.height = 150;
     }
 
-		if (baseconf.baseconf.login == "wanshitong") {
+		if (baseconf.baseconf.client == "tls") {
 			let herfStr = window.location.href;
 			if(herfStr.indexOf('token=')!=-1 && herfStr.endsWith('#/index')){
 				herfStr = herfStr.replace('#/index','');
@@ -175,7 +175,7 @@ export default {
 					])
 				})
 			}
-		}else if(baseconf.baseconf.login == "amazon"){
+		}else if(baseconf.baseconf.client == "amazon"){
 			if (this.$bit.storage.getItem("isToken") && this.$bit.storage.getItem("isLogin")) {
 			  this.$store.commit("isLogin", true);
 			  await this.topathFn();

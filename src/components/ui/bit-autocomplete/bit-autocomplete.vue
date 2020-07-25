@@ -148,7 +148,7 @@
                 showLoading: false,
                 hideDetails: false,
                 //缓存
-                cacheSearch: null,
+                searchCache: null,
             };
         },
         computed: {
@@ -172,8 +172,14 @@
             },
             search(nVal, oVal) {
                 // console.log('watchSearch', nVal, oVal)
+                if(nVal === this.searchCache){
+                    return
+                }
                 //获取items
                 if (this.items instanceof Function) {
+                    if(!nVal || !((nVal + '').trim())){
+                        return
+                    }
                     if (this.queryTimer) {
                         clearTimeout(this.queryTimer)
                     }
@@ -217,7 +223,11 @@
             },
             items(val) {
                 this.filterItems = val
-            }
+            },
+            text(val){
+                this.search = val
+                this.searchCache = val
+            },
         },
         methods: {
             validate() {
@@ -280,10 +290,12 @@
                 }
                 if (this.isInputValue) {
                     if(this.select){
-                        this.search = this.cacheSearch
+                        this.search = this.searchCache
                     }else{
-                        this.searchVal = this.search
-                        this.cacheSearch = this.search
+                        let res = this.search.trim()
+                        this.search = res
+                        this.searchVal = res
+                        this.searchCache = res
                     }
                 }
             },
@@ -292,7 +304,7 @@
                 this.closeMenuTimer()
                 this.isInputValue = false
                 this.search = item[this.itemText]
-                this.cacheSearch = this.search
+                this.searchCache = this.search
                 this.searchVal = item[this.itemValue]
             },
             //组织menu在没有历史数据情况下的默认行为
@@ -312,6 +324,10 @@
                         // console.log('timer')
                         this.menuCloseTimer = null
                         this.menu = false
+                        //去除出查询的timer
+                        if(this.queryTimer){
+                            clearTimeout(this.queryTimer)
+                        }
                     }, 250)
                 }
 
@@ -330,16 +346,28 @@
             if (this.value) {
                 if (this.value instanceof Object) {
                     this.search[this.itemText] = this.value
-                    this.cacheSearch = this.search
+                    this.searchCache = this.search
                     this.searchVal[this.itemValue] = this.value
                 } else {
-                    if(this.text) {
-                        this.search = this.text
+                    if(this.items instanceof Function){
+                        if(this.text) {
+                            this.search = this.text
+                        }else{
+                            this.search = this.value
+                        }
+                        this.searchCache = this.search
+                        this.searchVal = this.value
                     }else{
-                        this.search = this.value
+                        let itemsList = this.itemsTranslate(this.items)
+                        for(let item of itemsList){
+                            if(item[this.itemText] === this.value || item[this.itemValue] === this.value){
+                                this.search = item[this.itemText]
+                                this.searchCache = this.search
+                                this.searchVal = this.value
+                            }
+                        }
                     }
-                    this.cacheSearch = this.search
-                    this.searchVal = this.value
+
                 }
             }
             this.filterItems = this.items
