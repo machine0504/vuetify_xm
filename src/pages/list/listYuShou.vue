@@ -135,9 +135,6 @@ export default {
 
 	},
 	async mounted() {
-		// let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-		// console.log("dwInfo");
-		// console.log(dwInfo);
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.getZhDataFn();
@@ -148,10 +145,6 @@ export default {
 		// console.log(`scroll bar update`);
 		},
 		stepClick(item,val) {
-			console.log("val");
-			console.log(val);
-			console.log("item");
-			console.log(item);
 			Vue.prototype.$loading.show();
 			if (val === this.stepNow) {
 				this.stepNow = 0
@@ -176,8 +169,6 @@ export default {
 					this.choosedArrIndex = 0;
 				}
 				this.$http.post("/businesslpb/getlpb", {"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
-					console.log("getlpb=====");
-					console.log(res);
 					if(res.dy.length == 0){
 						this.$message.error("该楼无房间,请重新选择");
 						return;
@@ -190,8 +181,6 @@ export default {
 								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
 									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[i].c[j].h[k].hdjdydm){
 										Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",true);
-										console.log("fh=====");
-										console.log(this.listLpbData[i].c[j].h[k].fh);
 										break;
 									}
 								}
@@ -378,47 +367,39 @@ export default {
 			this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
 		},
 		submit(){
-			// if(this.choosedArr[this.choosedArrIndex].hlist.length == 0){
-			// 	this.$message.error('不能提交空数据!');
-			// 	return;
-			// }
+			let choosedArr2 = [];
 			for(let i = 0; this.choosedArr.length > i; i++){
-				if(this.choosedArr[i].hlist.length == 0){
-					this.choosedArr.splice(i,1);
+				if(this.choosedArr[i].hlist.length > 0){
+					choosedArr2.push(this.choosedArr[i]);
+					// this.choosedArr.splice(i,1);
 				}
 			}
-			if(this.choosedArr.length == 0){
+			if(choosedArr2.length == 0){
 				this.$message.error('请勾选房屋!');
 				return;
 			}
-			console.log("choosedArr")
+			console.log("choosedArr2")
+			console.log(choosedArr2)
+			console.log("this.choosedArr")
 			console.log(this.choosedArr)
+
 			let data = {};
 			data.ywxh = this.ywxh;
 			data.bdcdyh = [];
-			for(let i = 0; this.choosedArr.length > i; i++){
-				for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
-					data.bdcdyh.push(this.choosedArr[i].hlist[j].hdjdydm);
+			for(let i = 0; choosedArr2.length > i; i++){
+				for(let j = 0; choosedArr2[i].hlist.length > j; j++){
+					data.bdcdyh.push(choosedArr2[i].hlist[j].hdjdydm);
 				}
 			}	
 			console.log("data")
 			console.log(data)
 			this.$http.post("/v2/business/validateCanDone", data).then(res => {
-				this.$store.commit("userInfo/set", this.choosedArr);
+				this.$store.commit("userInfo/set", choosedArr2);
 				this.$router.push({
 					path: "/applyYuShou",
 					query:{ ywxh:this.ywxh}
 				});
 			});
-
-			// console.log("choosedArr[this.choosedArrIndex].hlist")
-			// console.log(this.choosedArr[this.choosedArrIndex].hlist)
-			// console.log(typeof(this.choosedArr[this.choosedArrIndex].hlist));
-			// this.$store.commit("userInfo/set", this.choosedArr[this.choosedArrIndex].hlist);
-			// this.$message.success("提交成功!");
-			// let choosedArr[this.choosedArrIndex].hlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
-			// console.log("choosedArr[this.choosedArrIndex].hlist");
-			// console.log(choosedArr[this.choosedArrIndex].hlist);
 		},
 		//楼盘表部分-------
 
@@ -427,8 +408,6 @@ export default {
 		async getZhDataFn() {
 			await this.$loading.show();
 			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
-					console.log("getZhDataFn");
-					console.log(res);
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
 						if(res.zh1.length == 1){
