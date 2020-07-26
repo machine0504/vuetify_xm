@@ -15,7 +15,7 @@
 
 
 					<v-stepper-content  class="stepperA" :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:40px;">
-						<v-container style="margin-bottom:30px;text-align: center;padding:0px;" v-if="n+1 === stepNow">
+						<v-container style="text-align: center;padding:0px;" v-if="n+1 === stepNow">
 							<v-container>
 							<v-card>
 							<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -42,11 +42,11 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel style="height:auto!important;min-height:80px;max-height: calc(100vh - 200px);" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
 							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
-								<v-container no-gutters style="height:100%;overflow-y: hidden;">
+								<v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 						
-								<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+								<v-row id="waibu_row" class="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
 									<v-col cols="3" style="border: solid 1px #d1d4d6;">
 									<v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
 									</v-col>
@@ -144,6 +144,9 @@ export default {
 		}
 	},
 	methods: {
+		test() {
+		// console.log(`scroll bar update`);
+		},
 		stepClick(item,val) {
 			console.log("val");
 			console.log(val);
@@ -385,7 +388,7 @@ export default {
 				}
 			}
 			if(this.choosedArr.length == 0){
-				this.$message.error('不能提交空数据!');
+				this.$message.error('请勾选房屋!');
 				return;
 			}
 			console.log("choosedArr")
