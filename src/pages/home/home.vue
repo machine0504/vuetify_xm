@@ -117,7 +117,7 @@ export default {
     } else {
       this.height = 150;
     }
-		
+		console.log('首页获取的path:',this.$route.fullPath)
 		//判断是否登录没有登录跳往登录页
 		if(this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')){
 			await this.topathFn();
