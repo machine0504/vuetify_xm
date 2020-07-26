@@ -340,14 +340,25 @@ export default {
 			this.$refs.form.validate()
 			if (this.valid) {
 				for(let i=0; i<this.bussinfoItems.length; i++){
+					//检验身份证
 					if (this.bussinfoItems[i].zjlb == "居民身份证" && !checkIdNumberValid(this.bussinfoItems[i].zjhm)) {
-						this.$message.error("居民身份证号码不规范");
+						this.$message.error("居民身份证号码不规范，请确认!");
 						return false;
 					}
 					//this.bussinfoItems[i].hj=this.bussinfoItems[i].lxshi
 					this.bussinfoItems[i].hj=this.bussinfoItems[i].lxs
 					console.log('打印此对象',this.bussinfoItems[i])
 					this.bussinfoItems[i].zjhm = this.bussinfoItems[i].zjhm.toUpperCase()
+					
+					//检验邮政编码长度
+					console.log('联系lxlist',this.bussinfoItems[i].lx);
+					for(let j=0;j<this.bussinfoItems[i].lx.length;j++){
+						let lxlist=this.bussinfoItems[i].lx
+						if(lxlist[j].yzbm.length<6){
+							this.$message.error('序号'+(i+1)+'的邮政编码必须为6位，请确认!')
+							return false
+						}
+					}
 				}
 				
 			   const postData = {

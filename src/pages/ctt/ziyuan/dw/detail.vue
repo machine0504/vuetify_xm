@@ -315,9 +315,21 @@
 			save() {
 				console.log(this.$route.query);
 				//校验
+				
 				this.$refs.form.validate()
 				if (this.valid) {
-					console.log('市',this.bussinfoItems);
+					//检验邮政编码长度
+					for (let i=0;i<this.bussinfoItems.length;i++) {
+						let obj = this.bussinfoItems[i]
+						let lxlist = obj.lx
+						console.log('联系lxlist',lxlist);
+						for(let j=0;j<lxlist.length;j++){
+							if(lxlist[j].yzbm.length<6){
+								this.$message.error('序号'+(i+1)+'的邮政编码必须为6位，请确认!')
+								return false
+							}
+						}
+					}
 					const postData = {
 					   ywxh: this.ywxh,
 					   ywbh: this.ywbh_yw,

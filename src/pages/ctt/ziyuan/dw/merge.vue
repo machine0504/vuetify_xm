@@ -384,6 +384,16 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
+					//检验邮政编码长度
+					let lxlist = this.dw.lx
+					console.log('联系lxlist',lxlist);
+					for(let j=0;j<lxlist.length;j++){
+						if(lxlist[j].yzbm.length<6){
+							this.$message.error('邮政编码必须为6位，请确认!')
+							return false
+						}
+					}
+					
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh:this.ywbh_yw,
