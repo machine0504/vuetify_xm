@@ -124,13 +124,10 @@
 				<!-- 维护合同 -->
 				<div class="modules-div" v-if="htwh">
 					<div class="bit-title">
-						<bit-title title="修改合同">
-							<template slot="btn">
-								<v-btn depressed text color="primary" @click="goNextFn"><span style="line-height: 20px;">{{htwh.mc}}></span></v-btn>
-							</template>
-						</bit-title>
-						<bit-tip tip="温馨提示:若要修改合同内容,请点击修改合同"></bit-tip>
-						<div class="modules-content"></div>
+						<bit-title title="填写合同"></bit-title>
+						<div class="modules-content">
+							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+						</div>
 					</div>
 				</div>
 				<!-- 上传资料 拉取-->
@@ -353,13 +350,16 @@ export default {
 				await this.$bit.scrollToErr();
 			}
 		},
-		//填写合同
+		//预览合同
+		goContractFn(ht){
+			this.$bit.router.push(`${ht.lj}`);
+		},
 		async goNextFn() {
 			//保存数据后再跳转
 			await this.saveFn(async () => {
 				await this.queryhtpageFn(async ()=>{
 					if(this.htwh){
-						this.$bit.router.push(`${this.htwh.lj}`);
+						this.$bit.router.push(`${this.htwh[0].lj}`);
 					}else{
 						console.log(123)
 						this.getZjlbFn();
@@ -369,9 +369,15 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}` }).then(async res=>{
+			let dqwqlb = '';
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				dqwqlb = '所有权';
+			}else{
+				dqwqlb = this.ywdy.hddy.hdczqllb;
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
 				if(res.htwh){
-					this.htwh = res.htwh[0]?res.htwh[0]:null;
+					this.htwh = res.htwh?res.htwh:null;
 				}
 				callback();
 			}).catch(async err=>{
@@ -384,7 +390,6 @@ export default {
 			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
 				console.log(78999,res)
 					this.zjlbData = res.total;
-					console.log("44444");
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
 				})
