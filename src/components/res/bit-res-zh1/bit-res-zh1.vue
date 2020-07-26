@@ -22,10 +22,10 @@
 			 :disabled="!ifEdit" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="开发单位" v-model="zh1.kfdwmc" :disabled="!isAdd" auto-grow></bit-input>
+			<bit-input label="开发单位" v-model="zh1.kfdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="测绘单位" v-model="zh1.chdwmc" :disabled="!isAdd" auto-grow></bit-input>
+			<bit-input label="测绘单位" v-model="zh1.chdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
