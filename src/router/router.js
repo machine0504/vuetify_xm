@@ -60,7 +60,14 @@ router.beforeEach(async (to, from, next)=>{
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
 		console.log('已登录',to.fullPath)
 		if(baseconf.baseconf.client=='amazon'){
-			next();
+			if(to.fullPath.indexOf('%2F')==1){
+				let fullPath = to.fullPath;
+				fullPath = fullPath.replace('/','');
+				next(`${decodeURIComponent(fullPath)}`)
+			}else{
+				next();
+			}
+			
 		}else{
 			//第三方登录 禁用路由
 			if(to.path == '/login'|| to.path == '/register'){

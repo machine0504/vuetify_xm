@@ -16,18 +16,18 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                 Croods.customPlugin({
                     action: 'CameraPlugin.zzAuthScan',
                     params: { name: userinfo.grqch, code: userinfo.zjhm, zzkToken: token },
-                    success: res => {
+                    success: async res => {
                         Vue.prototype.$message.success('认证成功')
-                        zjlbData.forEach((v, next) => {
+                        await zjlbData.forEach((v, next) => {
                             http.post('/electronicPhotoLib/ahtl/getPhoto', {
                                 type: v.wjmc,
                                 token: token,
                                 grqch: userinfo.grqch,
                                 lxdh: userinfo.lxdh
-                            }).then(res => {
+                            },{errorHandle:false}).then( res => {
                                 if (res.length > 0) {
                                     res.forEach(i => {
-                                        http.post("/file/upload", {
+                                            http.post("/file/upload", {
                                             zjxh: v.wjxh,
                                             ywbh: ywbh,
                                             zjmc: v.wjmc,
