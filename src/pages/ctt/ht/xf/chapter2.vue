@@ -122,7 +122,7 @@
 
                 4、该商品房的房产测绘机构为
                 <ht-auto-complete v-model="h.chjg"
-                                  read-only />
+                                  :history.sync="history['chjg'+ index]" />
                 ，其实测建筑面积共
                 <ht-auto-complete v-model="h.jzmj"
                                   ssm
