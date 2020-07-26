@@ -1,16 +1,16 @@
 <!-- 上传资料 -->
 <template>
-  <div class="modules-div">
+  <div>
     <div class="bit-title">
       <bit-title title="已上传附件资料"></bit-title>
     </div>
-    <span style="padding-left:10px;color:#F0AD4E" @click="getList" v-if="isgetList">拉取电子证件照</span>
+    <span style="padding-left:10px;color:#1976d2" @click="getList" v-if="isgetList">拉取电子证件照</span>
     <div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
       <div class="zj-title">
         <span>{{up.wjmc}}:</span>
       </div>
       <up-load
-        :display="isEdit!='0'"
+        :display="display"
         :ywbh="ywbh"
         :wjxh="up.wjxh"
         :wjmc="up.wjmc"
@@ -20,44 +20,47 @@
   </div>
 </template>
 <script>
-import baseUrl from '@/common/baseurl.js';
-import {getZjList} from '@/common/getZjList';
+import baseUrl from "@/common/baseurl.js";
+import { getZjList } from "@/common/getZjList";
 export default {
   data() {
     return {
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
-      formRules,
-      isLoad: true,
-      isErr: false,
-      isEdit: "0",
-      ywdy: null,
-      hdjdydm: "",
-      ywxh: "",
-      ywbh: "",
-      modulesData: {},
-      showData: null,
-      gyqkOpts: [],
-      zjlbData: [],
-      isJD: false,
-      isCjr: false,
-      isYD: false,
-      jdExist: false,
-      dyExist: false,
-      htwh: null,
-      htyl: null,
-      confirmData: null,
       isgetList: true,
     };
   },
-  components:{
-      upload:()=>import('./index')
+  props:{
+      zjlbData:{
+          type:Array
+      },
+      ywbh:{
+          type:String||Number
+      },
+      display:{
+          type:Boolean||String
+      }
   },
-  created(){
-      
+  components: {
+    upload: () => import("./index"),
   },
-  methods:{
-      
-  }
+  created() {
+    //是否拉取电子证件照
+    if (baseUrl.baseconf.client == "tls") {
+      this.isgetList = true;
+    } else {
+      this.isgetList = false;
+    }
+  },
+  methods: {
+    //拉取电子证件照
+    async getList() {
+      this.zjlbData = await getZjList(
+        this.grInfo,
+        this.zjlbData,
+        this.ywbh
+      );
+    },
+  },
 };
 </script>
 <style scoped>
