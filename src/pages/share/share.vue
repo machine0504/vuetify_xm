@@ -88,13 +88,19 @@ export default {
 				});
 			}, 300);
 		},
-		shareFn() {
-			//承载页
-			let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
-			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
-			let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
-			console.log(shareUrl);
-			this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+		shareFn() {	
+			if(baseconf.baseconf.client=='tls'){
+				//皖事通分享
+				let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+				this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+			}else{
+				//承载页
+				let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
+				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
+				let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
+				console.log(shareUrl);
+				this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+			}	
 		}
 	}
 };
