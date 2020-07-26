@@ -228,6 +228,13 @@
                 this.search = val
                 this.searchCache = val
             },
+            value(val,old){
+                // console.log('watchValue',val,old,this.searchVal)
+                if(val !== this.searchVal){
+                    this.searchVal = val
+                    this.validate()
+                }
+            },
         },
         methods: {
             validate() {
