@@ -599,7 +599,7 @@ export default {
 				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
 				this.modulesData.jd_ql.syq.gyqk='';
 			}else if(this.modulesData.jd_gr.length==1){
-				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+				this.gyqkOpts = [{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
 				this.modulesData.jd_ql.syq.gyqk='单独所有';
 			}else if(this.modulesData.jd_gr.length>1){
 				let jd_gr_length = 0;
@@ -614,7 +614,7 @@ export default {
 						this.modulesData.jd_ql.syq.gyqk = '共同共有';
 					}
 				}else{
-					this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+					this.gyqkOpts = [{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
 					this.modulesData.jd_ql.syq.gyqk='单独所有';
 				}
 				
