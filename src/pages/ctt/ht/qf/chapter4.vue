@@ -24,15 +24,17 @@
         <p>3．
             <ht-auto-complete xxl
                               v-model="htnr.t9p4_1"
-							  label="第三项交付条件,具体描述说明"
-                              :history.sync="history.t9p4_1" :disabled="htnr.t9p1_1 !== true" />
+                              label="第三项交付条件,具体描述说明"
+                              :history.sync="history.t9p4_1"
+                              :disabled="htnr.t9p1_1 !== true" />
         </p>
         <!--   t9p5     -->
         <p>4．
             <ht-auto-complete xxl
                               v-model="htnr.t9p5_1"
-							  label="第四项交付条件,具体描述说明"
-                              :history.sync="history.t9p5_1" :disabled="htnr.t9p1_2 !== true" />
+                              label="第四项交付条件,具体描述说明"
+                              :history.sync="history.t9p5_1"
+                              :disabled="htnr.t9p1_2 !== true" />
         </p>
         <!--   t9p6     -->
         <p>该商品房为住宅的，出卖人还需提供《住宅使用说明书》和《住宅质量保证书》。</p>
@@ -52,7 +54,7 @@
         <!--   t10p3     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p3_1"
-			:label=WYZR
+                                        :label=WYZR
                                         :history.sync="history.t10p3_1" />
         </p>
         <!--   t10p4     -->
@@ -64,7 +66,7 @@
         <!--   t10p5     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p5_1"
-			:label=WYZR
+                                        :label=WYZR
                                         :history.sync="history.t10p5_1" />
         </p>
         <!--   t10p6     -->
@@ -76,7 +78,7 @@
         <!--   t10p7     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p7_1"
-			:label=WYZR
+                                        :label=WYZR
                                         :history.sync="history.t10p7_1" />
         </p>
         <!--   t10p8     -->
@@ -88,7 +90,7 @@
         <!--   t10p9     -->
         <p>
             <ht-text-area-auto-complete v-model="htnr.t10p9_1"
-			:label=WYZR
+                                        :label=WYZR
                                         :history.sync="history.t10p9_1" />
         </p>
         <!--   t10p10     -->
@@ -127,28 +129,28 @@
             <ht-auto-complete v-model="htnr.t10p16_1"
                               sm
                               number
-							  label="数字"
+                              label="数字"
                               :disabled="htnr.t10p14_1 !== '1'"
                               :history.sync="history.t10p16_1" />
             元的违约金；第6项未按时达到交付使用条件的，出卖人按日向买受人支付
             <ht-auto-complete v-model="htnr.t10p16_2"
                               sm
                               number
-							  label="数字"
+                              label="数字"
                               :disabled="htnr.t10p14_1 !== '1'"
                               :history.sync="history.t10p16_2" />
             元的违约金；第7项未按时达到交付使用条件的，出卖人按日向买受人支付
             <ht-auto-complete v-model="htnr.t10p16_3"
                               sm
                               number
-							  label="数字"
+                              label="数字"
                               :disabled="htnr.t10p14_1 !== '1'"
                               :history.sync="history.t10p16_3" />
             元的违约金。出卖人采取措施保证相关设施于约定交付日后
             <ht-auto-complete v-model="htnr.t10p16_4"
                               ssm
                               number
-							  label="数字"
+                              label="数字"
                               :disabled="htnr.t10p14_1 !== '1'"
                               :history.sync="history.t10p16_4" />
             日之内达到交付使用条件。
@@ -157,7 +159,7 @@
         <p>（2）
             <ht-text-area-auto-complete v-model="htnr.t10p17_1"
                                         :disabled="htnr.t10p14_1 !== '2'"
-										:label=SFYD
+                                        :label=SFYD
                                         :history.sync="history.t10p17_1" />
         </p>
         <!--   t10p18     -->
@@ -167,7 +169,7 @@
             <ht-date-picker v-model="htnr.t10p19_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p19_2"
-			label="百分之多少"
+                              label="百分之多少"
                               :history.sync="history.t10p19_2" />
             ；
         </p>
@@ -176,7 +178,7 @@
             <ht-date-picker v-model="htnr.t10p20_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p20_2"
-			label="多少平方米"
+                              label="多少平方米"
                               :history.sync="history.t10p20_2" />
             ；
         </p>
@@ -185,7 +187,7 @@
             <ht-date-picker v-model="htnr.t10p21_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p21_2"
-			label="多少个"
+                              label="多少个"
                               :history.sync="history.t10p21_2" />
             ；
         </p>
@@ -194,7 +196,7 @@
             <ht-date-picker v-model="htnr.t10p22_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p22_2"
-			label="多少间"
+                              label="多少间"
                               :history.sync="history.t10p22_2" />
             ；
         </p>
@@ -203,7 +205,7 @@
             <ht-date-picker v-model="htnr.t10p23_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p23_2"
-			label="多少个"
+                              label="多少个"
                               :history.sync="history.t10p23_2" />
             ；
         </p>
@@ -212,7 +214,7 @@
             <ht-date-picker v-model="htnr.t10p24_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p24_2"
-			label="多少个"
+                              label="多少个"
                               :history.sync="history.t10p24_2" />
             ；
         </p>
@@ -221,58 +223,65 @@
             <ht-date-picker v-model="htnr.t10p25_1" />
             日达到
             <ht-auto-complete v-model="htnr.t10p25_2"
-			label="多少个"
+                              label="多少个"
                               :history.sync="history.t10p25_2" />
             ；
         </p>
         <!--   t10p26     -->
         <p>8．
             <ht-text-area-auto-complete
-                              v-model="htnr.t10p26_1"
-							  label="其他配套设施约定内容描述说明"
-                              :history.sync="history.t10p26_1" />
+                    v-model="htnr.t10p26_1"
+                    xxxl
+                    label="其他配套设施约定内容描述说明"
+                    :history.sync="history.t10p26_1" />
         </p>
         <!--   t10p27     -->
         <p>9．
             <ht-text-area-auto-complete
-                              v-model="htnr.t10p27_1"
-							  label="其他配套设施约定内容描述说明"
-                              :history.sync="history.t10p27_1" />
+                    v-model="htnr.t10p27_1"
+                    xxxl
+                    label="其他配套设施约定内容描述说明"
+                    :history.sync="history.t10p27_1" />
         </p>
         <!--   t10p28     -->
         <p>以上设施未达到上述条件的，双方同意按照以下方式处理：</p>
         <!--   t10p29     -->
         <p>1．小区内绿地率未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p29_1"
-			:label=SFYD
+                              :label=SFYDe
+                              xxxl
                               :history.sync="history.t10p29_1" />
             。
         </p>
         <!--   t10p30     -->
         <p>2．小区内非市政道路未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p30_1"
-			:label=SFYD
+                              :label=SFYD
+                              xxxl
                               :history.sync="history.t10p30_1" />
             。
         </p>
         <!--   t10p31     -->
         <p>3．规划的车位、车库未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p31_1"
-			:label=SFYD
+                              :label=SFYD
+                              xxxl
                               :history.sync="history.t10p31_1" />
             。
         </p>
         <!--   t10p32     -->
         <p>4．物业服务用房未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p32_1"
-			:label=SFYD
+                              :label=SFYD
+                              xxxl
                               :history.sync="history.t10p32_1" />
             。
         </p>
         <!--   t10p33     -->
         <p>5．其他设施未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p33_1"
-			:label=SFYD
+                              :label=SFYD
+                              xxxl
                               :history.sync="history.t10p33_1" />
             。
         </p>
@@ -292,7 +301,7 @@
             <ht-auto-complete accent
                               ssm
                               v-model="htnr.t11p2_1"
-							  label="数字"
+                              label="数字"
                               number
                               :history.sync="history.t11p2_1" />
             日（不少于10日）将查验房屋的时间、办理交付手续的时间地点以及应当携带的证件材料的通知书面送达买受人。买受人未收到交付通知书的，以本合同约定的交付日期届满之日为办理交付手续的时间，以该商品房所在地为办理交付手续的地点。
@@ -313,7 +322,7 @@
             <ht-auto-complete ssm
                               v-model="htnr.t11p7_1"
                               number
-							  label="数字"
+                              label="数字"
                               :history.sync="history.t11p7_1" />
             日内负责修复，并承担修复费用，修复后再行交付。
         </p>
@@ -328,32 +337,32 @@
         <!--   t11p12     -->
         <p>（5）
             <ht-text-area-auto-complete v-model="htnr.t11p12_1"
-                              xxxl
-							  label="其他质量问题描述说明"
-                              :history.sync="history.t11p12_1" />
+                                        xxxl
+                                        label="其他质量问题描述说明"
+                                        :history.sync="history.t11p12_1" />
         </p>
         <!--   t11p13     -->
         <p>（6）
             <ht-text-area-auto-complete v-model="htnr.t11p13_1"
-                              xxxl
-							  label="其他质量问题描述说明"
-                              :history.sync="history.t11p13_1" />
+                                        xxxl
+                                        label="其他质量问题描述说明"
+                                        :history.sync="history.t11p13_1" />
         </p>
         <!--   t11p14     -->
         <p>3．查验该商品房后，双方应当签署商品房交接单。由于买受人原因导致该商品房未能按期交付的，双方同意按照以下方式处理：</p>
         <!--   t11p15     -->
         <p>（1）
             <ht-text-area-auto-complete v-model="htnr.t11p15_1"
-                              xxxl
-							  :label=SFYD
-                              :history.sync="history.t11p15_1" />
+                                        xxxl
+                                        :label=SFYD
+                                        :history.sync="history.t11p15_1" />
         </p>
         <!--   t11p16     -->
         <p>（2）
             <ht-text-area-auto-complete v-model="htnr.t11p16_1"
-                              xxxl
-							  :label=SFYD
-                              :history.sync="history.t11p16_1" />
+                                        xxxl
+                                        :label=SFYD
+                                        :history.sync="history.t11p16_1" />
         </p>
 
         <h3>第十二条 逾期交付责任</h3>
@@ -417,10 +426,10 @@
         <!--   t12p6     -->
         <p>2．
             <ht-text-area-auto-complete xxxl
-                              v-model="htnr.t12p6_1"
-							  :label=SFYD
-                              :disabled="htnr.t12p1_1 !== '2'"
-                              :history.sync="history.t12p6_1" />
+                                        v-model="htnr.t12p6_1"
+                                        :label=SFYD
+                                        :disabled="htnr.t12p1_1 !== '2'"
+                                        :history.sync="history.t12p6_1" />
             。
         </p>
     </div>
@@ -445,9 +454,9 @@
         },
         data() {
             return {
-				WYZR: "填写双方协商不解决问题时，诉讼解决追究违约责任（违约责任是指合同当事人一方不履行合同义务或履行合同义务不符合合同约定所应承担的民事责任）",
-				SFYD: "请按照双方约定填写",
-			}
+                WYZR: "填写双方协商不解决问题时，诉讼解决追究违约责任（违约责任是指合同当事人一方不履行合同义务或履行合同义务不符合合同约定所应承担的民事责任）",
+                SFYD: "请按照双方约定填写",
+            }
         },
         computed: {
             htnr: {

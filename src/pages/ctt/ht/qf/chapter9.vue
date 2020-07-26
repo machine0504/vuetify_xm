@@ -4,6 +4,7 @@
         <!--   t21p1     -->
         <p>（一）出卖人依法选聘的前期物业服务企业为
             <ht-auto-complete v-model="htnr.t21p1_1"
+                              xxxl
                               :history.sync="history.t21p1_1" />
             。
         </p>
