@@ -57,6 +57,10 @@
 						session.clear();
 						if(baseconf.baseconf.client=='amazon'){
 							Router.replace('/login')
+						}else{
+							if(storage.getItem('_fromLogin')){
+								Router.replace(`${storage.getItem('_fromLogin')}`)
+							}
 						}
 					}}]);
 					return Promise.reject(res.msg)
@@ -88,6 +92,10 @@
 						session.clear();
 						if(baseconf.baseconf.client=='amazon'){
 							Router.replace('/login')
+						}else{
+							if(storage.getItem('_fromLogin')){
+								Router.replace(`${storage.getItem('_fromLogin')}`)
+							}
 						}
 					}}]);
 			} else if (error.response) {
