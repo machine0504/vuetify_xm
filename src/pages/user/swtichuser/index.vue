@@ -125,16 +125,11 @@ export default {
       await this.$loading.show();
       let wstToken = this.$bit.storage.getItem("wstToken");
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
-      await this.$http
-        .post("/sys/login/login", logData)
-        .then(async (res) => {
+      await this.$http.post("/sys/login/login", logData).then(async (res) => {
           this.$bit.storage.clear();
           this.$bit.session.clear();
           this.$bit.storage.setItem("isLogin", true);
           this.$bit.storage.setItem("isToken", res);
-          if (wstToken) {
-            this.$bit.storage.setItem("wstToken", wstToken);
-          }
           if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
@@ -145,8 +140,10 @@ export default {
           await this.$loading.hide();
           await this.$message.success("账号切换成功!");
           this.$router.replace("/index");
-        })
-        .catch(async (err) => {
+        }).catch(async (err) => {
+					if (wstToken) {
+					  this.$bit.storage.setItem("wstToken", wstToken);
+					}
           await this.$loading.hide();
           await this.$message.error("账号切换失败,请重试!");
         });
