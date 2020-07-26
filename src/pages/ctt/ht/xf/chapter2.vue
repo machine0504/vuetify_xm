@@ -246,13 +246,13 @@
         <p> 3．该商品房没有司法查封或其他限制转让的情况； </p>
         <!--   t6p4      -->
         <p> 4．
-            <ht-auto-complete v-model="htnr.t6p4_1"
+            <ht-text-area-auto-complete v-model="htnr.t6p4_1"
                               xxl
                               :history.sync="history.t6p4_1" />
         </p>
         <!--   t6p5      -->
         <p> 5．
-            <ht-auto-complete v-model="htnr.t6p5_1"
+            <ht-text-area-auto-complete v-model="htnr.t6p5_1"
                               xxl
                               :history.sync="history.t6p5_1" />
         </p>
