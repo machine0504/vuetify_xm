@@ -44,14 +44,13 @@ export default {
 						this.$bit.storage.setItem('isLogin', true);
 						this.$bit.storage.setItem('isToken', res.token);
 						this.$bit.storage.setItem('wstToken', _wstToken);
+						this.$bit.storage.setItem('_fromLogin', 'third-login-tls-pc');
 						this.$store.commit('isLogin', true);
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);
 						let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 						await this.$bit.router.replace(replaceUrl);
-					}).catch(async err=>{
-						
-					})
+					}).catch(async err=>{})
 				} else {
 					//没有token
 					let wstLoginUrl = 'https://sso.ahzwfw.gov.cn/uccp-user/resources/appSystem/login/login-select.html?callback=' + encodeURIComponent(herfStr);

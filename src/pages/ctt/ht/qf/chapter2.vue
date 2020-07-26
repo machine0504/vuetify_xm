@@ -63,18 +63,15 @@
         <!--   t2p1      -->
         <p>
             该商品房已由
-            <ht-auto-complete v-model="ywInfo.ysxx.fzjg"
-			read-only
-                             />
+            <ht-auto-complete v-model="ywInfo.ysxx.fzjg" />
             批准预售，预售许可证号为
-            <ht-auto-complete v-model="ywInfo.ysxx.ysxkzh"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.ysxx.ysxkzh"/>
             。
         </p>
 
 
         <h3>第三条 商品房基本情况</h3>
-        <span v-for="(h,index) in ywInfo.h"
+        <span v-for="(h,index) in htnr.hInfo"
               :key="'t3'+index">
             <!--   t3p1      -->
             <p>
@@ -120,7 +117,7 @@
 
                 4、该商品房的房产测绘机构为
                 <ht-auto-complete v-model="h.chjg"
-                                  read-only />
+                                  :history.sync="history['chjg'+ index]"/>
                 ，其预测建筑面积共
                 <ht-auto-complete v-model="h.jzmj"
                                   ssm
@@ -140,20 +137,24 @@
 
                 该商品房层高为
                 <ht-auto-complete v-model="h.cg"
-                                  read-only
+                                  :history.sync="history['cg'+ index]"
+                                  number
                                   ssm />
                 米，有
                 <ht-auto-complete v-model="h.ytsl"
-                                  ssm
-                                  read-only />
+                                  :history.sync="history['ytsl'+ index]"
+                                  number
+                                  ssm />
                 个阳台，其中
                 <ht-auto-complete v-model="h.fbytsl"
-                                  ssm
-                                  read-only />
+                                  :history.sync="history['fbytsl'+ index]"
+                                  number
+                                  ssm />
                 个阳台为封闭式，
                 <ht-auto-complete v-model="h.kfytsl"
-                                  ssm
-                                  read-only />
+                                  :history.sync="history['kfytsl'+ index]"
+                                  number
+                                  ssm />
                 个阳台为非封闭式。阳台是否封闭以规划设计文件为准。
             </p>
         </span>
@@ -263,14 +264,14 @@
         <p> 3．该商品房没有司法查封或其他限制转让的情况； </p>
         <!--   t5p4      -->
         <p> 4．
-            <ht-auto-complete v-model="htnr.t5p4_1"
+            <ht-text-area-auto-complete v-model="htnr.t5p4_1"
 			label="对房屋的权利状况进行承诺说明"
                               :history.sync="history.t5p4_1"
                               xxl />
         </p>
         <!--   t5p5      -->
         <p> 5．
-            <ht-auto-complete v-model="htnr.t5p5_1"
+            <ht-text-area-auto-complete v-model="htnr.t5p5_1"
 			label="对房屋的权利状况进行承诺说明"
                               xxl
                               :history.sync="history.t5p5_1" />
@@ -299,10 +300,11 @@
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtDatePicker from '../components/HtDatePicker'
     import HtAutoComplete from '../components/HtAutoComplete'
+    import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
 
     export default {
         name: "chapter2",
-        components: {HtRadioGroupInput, HtRadioGroup, HtDatePicker, HtAutoComplete},
+        components: {HtTextAreaAutoComplete, HtRadioGroupInput, HtRadioGroup, HtDatePicker, HtAutoComplete},
         props: {
             value: Object,
             ywInfo: Object,

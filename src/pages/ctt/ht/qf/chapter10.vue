@@ -11,7 +11,7 @@
         <p>2．该商品房所在建筑区划内的道路（属于城镇公共道路的除外）、绿地（属于城镇公共绿地或者明示属于个人的除外）、占用业主共有的道路或者其他场地用于停放汽车的车位、物业服务用房；</p>
         <!--   t22p5     -->
         <p>3．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t22p5_1"
 							  label="其他归业主共有的部位，描述说明"
                               :history.sync="history.t22p5_1" />
@@ -66,14 +66,14 @@
         <p>5．买受人使用该商品房期间，不得擅自改变该商品房的用途、建筑主体结构和承重结构。</p>
         <!--   t24p6     -->
         <p>6．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t24p6_1"
 							  label="其他销售和使用承诺说明，请按照双方约定填写"
                               :history.sync="history.t24p6_1" />
         </p>
         <!--   t24p7     -->
         <p>7．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t24p7_1"
 							  label="其他销售和使用承诺说明，请按照双方约定填写"
                               :history.sync="history.t24p7_1" />

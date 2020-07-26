@@ -49,10 +49,20 @@
 					} else {
 						return Promise.resolve(res);
 					}
-				} else if (res.type === 'nologin' || res.type === 'expire') {
+				} else if (res.type == 'nologin' || res.type == 'expire') {
 					//console.log(2)
 					await Vue.prototype.$loading.hide();
-					await Vue.prototype.$confirm('未登录或登录已过期!code_001',[{text:'知道了'}]);
+					await Vue.prototype.$confirm('未登录或登录已过期!code_001',[{text:'知道了',onPress:()=>{
+						storage.clear();
+						session.clear();
+						if(baseconf.baseconf.client=='amazon'){
+							Router.replace('/login')
+						}else{
+							if(storage.getItem('_fromLogin')){
+								Router.replace(`${storage.getItem('_fromLogin')}`)
+							}
+						}
+					}}]);
 					return Promise.reject(res.msg)
 				} else {
 					await Vue.prototype.$loading.hide();
@@ -77,12 +87,17 @@
 		}, async error => {
 			await Vue.prototype.$loading.hide();
 			if (error.response && +error.response.status == 401) {
-				await Vue.prototype.$confirm('未登录或登录已过期!code_002',[{text:'知道了'}]);
-				let timer = setTimeout(() => {
-					clearTimeout(timer)
-					session.clear();
-					storage.clear();
-				}, 1000)
+				await Vue.prototype.$confirm('未登录或登录已过期!code_002',[{text:'知道了',onPress:()=>{
+						storage.clear();
+						session.clear();
+						if(baseconf.baseconf.client=='amazon'){
+							Router.replace('/login')
+						}else{
+							if(storage.getItem('_fromLogin')){
+								Router.replace(`${storage.getItem('_fromLogin')}`)
+							}
+						}
+					}}]);
 			} else if (error.response) {
 				if (baseconf.versionType == 'test') {
 					await Vue.prototype.$confirm('网络开小差了,稍后再试!',[{text:'知道了'}]);

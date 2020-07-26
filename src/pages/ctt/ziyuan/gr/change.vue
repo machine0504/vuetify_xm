@@ -475,14 +475,25 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					for(let i=0; i<this.newItems.length; i++){
+						//检验身份证
 						if (this.newItems[i].zjlb == "居民身份证" && !checkIdNumberValid(this.newItems[i].zjhm)) {
-							this.$message.error("居民身份证号码不规范");
+							this.$message.error('变更后序号'+(i+1)+'的居民身份证号码不规范，请确认!');
 							return false;
 						}
 						//this.newItems[i].hj=this.newItems[i].lxshi
 						this.newItems[i].hj=this.newItems[i].lxs
 						console.log('打印此对象',this.newItems[i])
 						this.newItems[i].zjhm = this.newItems[i].zjhm.toUpperCase()
+						
+						//检验邮政编码长度
+						console.log('联系lxlist',this.newItems[i].lx);
+						for(let j=0;j<this.newItems[i].lx.length;j++){
+							let lxlist=this.newItems[i].lx
+							if(lxlist[j].yzbm.length<6){
+								this.$message.error('变更后序号'+(i+1)+'的邮政编码必须为6位，请确认!')
+								return false
+							}
+						}
 					}
 					let pData = {
 						ywxh: this.ywdl,

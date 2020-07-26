@@ -217,7 +217,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						// {text: '坐落',value: 'zl',align: 'center'},
+					    {text: '坐落',value: 'zl',align: 'center', width:"40%"},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -228,7 +228,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						// {text: '坐落',value: 'zl',align: 'center'},
+						{text: '坐落',value: 'zl',align: 'center', width:"40%"},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -257,6 +257,7 @@
 					this.czBtn = false
 					let ywxh = this.ywxh
 					let postData = {}
+					postData.zylx="h"
 					if(this.activeBtn == 0){
 						postData.zt = this.activeBtn
 						this.cantCz = true
@@ -396,34 +397,16 @@
 			 * 合并
 			 */
 			async goMerge(){
-				let haveRight = false;//资源是否有权利
-				await this.$zy_querySfql("h",this.selectedItems).catch(err => {
-					haveRight = true;
-				});
-				if(haveRight){
-					return false;
-				}
-				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-					this.$message.error('待合并户不能少于2个,请确认!')
-					return false
-				}else if(this.selectedItems.length > 5){
-					this.$message.error("目前待合并户最多为5个,请确认!");
-					return false
-				}else {
-					for (let i=0;i<this.selectedItems.length-1;i++) {
-						if(this.selectedItems[i].zxh && this.selectedItems[i+1].zxh){
-							if(this.selectedItems[i].zxh!=this.selectedItems[i+1].zxh){
-								this.$message.error('待合并户必须处于同一幢下,请确认!')
-								return false
-							}
-						}else{
-				 			this.$message.error('待合并户没有隶属幢信息,不能合并,请确认!')
-				 			return false
-				 		}
+				if(this.$ctt_checkMerge(this.selectedItems, "h", "zxh")){
+					let haveRight = false;//资源是否有权利
+					await this.$zy_querySfql("h",this.selectedItems).catch(err => {
+						haveRight = true;
+					});
+					if(haveRight){
+						return false;
 					}
 					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
-					// this.$router.push('/ctt/ziyuan/h/merge')
 					this.$bit.router.push('/ctt/ziyuan/h/merge',{
 						type:'zyhb',
 						ywdl:this.ywdl,

@@ -74,23 +74,23 @@
 						            <v-row>
 						              <v-col cols="6">
 						                <v-text-field label="起始层-开始" hint="必填" persistent-hint type="number"
-										:rules="validateRules.floorRules" v-model="plobj.qsc_begin"></v-text-field>
+										:rules="validateRules.floorRules" v-model="plobj.qsc_begin" clearable></v-text-field>
 						              </v-col>
 						              <v-col cols="6">
 						                <v-text-field label="起始层-结束" hint="必填" persistent-hint type="number"
-										:rules="validateRules.floorRules" v-model="plobj.qsc_end"></v-text-field>
+										:rules="validateRules.floorRules" v-model="plobj.qsc_end" clearable></v-text-field>
 						              </v-col>
 						              <v-col cols="6">
 						                <v-text-field label="户号-开始" hint="必填" persistent-hint type="number"
-										:rules="validateRules.int3Rules" v-model="plobj.hh_begin"></v-text-field>
+										:rules="validateRules.int3Rules" v-model="plobj.hh_begin" clearable></v-text-field>
 						              </v-col>
 						              <v-col cols="6">
 						                <v-text-field label="户号-结束" hint="必填" persistent-hint type="number"
-										:rules="validateRules.int3Rules" v-model="plobj.hh_end"></v-text-field>
+										:rules="validateRules.int3Rules" v-model="plobj.hh_end" clearable></v-text-field>
 						              </v-col>
 						              <v-col cols="6">
 						                <v-select :items="['0', '-']" label="房号连接符" hint="必填" persistent-hint 
-										:rules="validateRules.NOEmpty" v-model="plobj.fhljf"></v-select>
+										:rules="validateRules.NOEmpty" v-model="plobj.fhljf" clearable></v-select>
 						              </v-col>
 						            </v-row>
 						          </v-container>
@@ -193,11 +193,11 @@
 			quickCreate(){
 				this.$refs.form_piliang.validate()
 				if (this.valid_piliang) {
-					if(this.plobj.qsc_begin>this.plobj.qsc_end){
+					if(parseInt(this.plobj.qsc_begin) > parseInt(this.plobj.qsc_end)){
 						this.$message.error('起始层-开始不能大于起始层-结束,请确认!')
 						return false
 					}
-					if(this.plobj.hh_begin>this.plobj.hh_end){
+					if(parseInt(this.plobj.hh_begin) > parseInt(this.plobj.hh_end)){
 						this.$message.error('户号-开始不能大于户号-结束,请确认!')
 						return false
 					}

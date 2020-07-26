@@ -228,6 +228,13 @@
                 this.search = val
                 this.searchCache = val
             },
+            value(val,old){
+                // console.log('watchValue',val,old,this.searchVal)
+                if(val !== this.searchVal){
+                    this.searchVal = val
+                    this.validate()
+                }
+            },
         },
         methods: {
             validate() {
@@ -370,7 +377,11 @@
 
                 }
             }
-            this.filterItems = this.items
+            if(!(this.items instanceof  Function)){
+                this.filterItems = this.itemsTranslate(this.items)
+            }else{
+                this.filterItems = []
+            }
         }
     };
 </script>
