@@ -81,9 +81,9 @@
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" :clearable="!is_success"  :rules="validateRules.fixedPhoneRules" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.yddhhm" :disabled="is_success" maxlength="11" :counter="11" label="移动电话" :clearable="!is_success" :rules="validateRules.mobileRules"  outlined dense></bit-input>
-										</v-col>
+										</v-col> -->
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.qqh" :disabled="is_success" maxlength="20" :counter="20" label="QQ号" :clearable="!is_success" :rules="validateRules.intRules"  outlined dense></bit-input>
 										</v-col>
@@ -315,9 +315,21 @@
 			save() {
 				console.log(this.$route.query);
 				//校验
+				
 				this.$refs.form.validate()
 				if (this.valid) {
-					console.log('市',this.bussinfoItems);
+					//检验邮政编码长度
+					for (let i=0;i<this.bussinfoItems.length;i++) {
+						let obj = this.bussinfoItems[i]
+						let lxlist = obj.lx
+						console.log('联系lxlist',lxlist);
+						for(let j=0;j<lxlist.length;j++){
+							if(lxlist[j].yzbm.length<6){
+								this.$message.error('序号'+(i+1)+'的邮政编码必须为6位，请确认!')
+								return false
+							}
+						}
+					}
 					const postData = {
 					   ywxh: this.ywxh,
 					   ywbh: this.ywbh_yw,

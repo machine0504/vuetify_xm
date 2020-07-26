@@ -3,7 +3,6 @@ import Router from '@/router/router.js';
 import Vue from 'vue'
 import baseconf from '@/common/baseurl.js';
 const session = window.sessionStorage || sessionStorage;
-
 const storage = window.localStorage || localStorage;
 
 //返回证件图片url

@@ -34,7 +34,7 @@
 								<v-row class="pa-0 ma-0">
 									<!-- 单位信息 -->
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="父级单位名称" v-model="dwItem.fjdwqch" maxlength="50" :counter="50" disabled></bit-input>
+										<bit-input label="父级单位名称" v-model="dwItem.fjdwqch" maxlength="50" :counter="50" disabled auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-select label="单位类别" v-model="dwItem.dwlb" disabled item-text="dickey" item-value="dickey"
@@ -77,9 +77,9 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" disabled :counter="15" label="固定电话" ></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input v-model="dwItem.lx[0].yddhhm" maxlength="11" disabled :counter="11" label="移动电话" ></bit-input>
-									</v-col>
+									</v-col> -->
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input v-model="dwItem.lx[0].qqh" maxlength="20" disabled :counter="20" label="QQ号" ></bit-input>
 									</v-col>
@@ -172,9 +172,9 @@
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :rules="validateRules.fixedPhoneRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+										<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :rules="validateRules.mobileRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
-										</v-col>
+										</v-col> -->
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].qqh" maxlength="20" :counter="20" label="QQ号" :rules="validateRules.intRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 										</v-col>
@@ -397,6 +397,18 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
+					//检验邮政编码长度
+					for (let i=0;i<this.newItems.length;i++) {
+						let obj = this.newItems[i]
+						let lxlist = obj.lx
+						console.log('联系lxlist',lxlist);
+						for(let j=0;j<lxlist.length;j++){
+							if(lxlist[j].yzbm.length<6){
+								this.$message.error('变更后序号'+(i+1)+'的邮政编码必须为6位，请确认!')
+								return false
+							}
+						}
+					}
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh: this.ywbh_yw,
