@@ -2,7 +2,7 @@
 <template>
   <div>
     <div class="bit-title">
-      <bit-title title="已上传附件资料"></bit-title>
+      <bit-title title="附件资料"></bit-title>
     </div>
     <span style="padding-left:10px;color:#1976d2" @click="getList" v-if="isgetList">拉取电子证件照</span>
     <div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
@@ -34,14 +34,15 @@ export default {
           type:Array
       },
       ywbh:{
-          type:String||Number
+          type:[String,Number]
       },
       display:{
-          type:Boolean||String
+          type:[Boolean,String],
+					default:true
       }
   },
   components: {
-    upload: () => import("./index"),
+    upLoad: () => import("./index"),
   },
   created() {
     //是否拉取电子证件照
