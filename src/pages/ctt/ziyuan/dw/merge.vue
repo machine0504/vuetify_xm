@@ -56,7 +56,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="发证机关" v-model="dwItem.fzjg" disabled maxlength="50" :counter="50" auto-grow></bit-input>
 								</v-col>
-								
+
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" auto-grow disabled></bit-input>
 								</v-col>
@@ -69,7 +69,7 @@
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<date-picker label="资质失效日期" placeholder="未获取到值" v-model="dwItem.zzsx2rq" disabled />
 								</v-col>
-								
+
 								<!-- 联系信息 -->
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" disabled :counter="15" label="固定电话" ></bit-input>
@@ -147,7 +147,7 @@
 							<bit-input label="发证机关" v-model="dw.fzjg" maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"
 							 outlined dense  :rules="validateRules.NOEmpty" auto-grow></bit-input>
 						</v-col>
-						
+
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input v-model="dw.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" auto-grow outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 						</v-col>
@@ -155,21 +155,21 @@
 							<bit-input v-model="dw.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" auto-grow outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<date-picker label="资质生效日期" placeholder="未获取到值" v-model="dw.zzsx1rq" :rules="validateRules.NOEmpty" :disabled="is_success" />
-						
+							<date-picker label="资质生效日期" placeholder="未获取到值" v-model="dw.zzsx1rq" :rules="validateRules.dateIsBefore(dw.zzsx2rq)" :disabled="is_success" />
+
 						</v-col>
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<date-picker label="资质失效日期" placeholder="未获取到值" v-model="dw.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success" />
-						
+							<date-picker label="资质失效日期" placeholder="未获取到值" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="is_success" />
+
 						</v-col>
-						
+
 						<!-- 联系信息 -->
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 							<bit-input v-model="dw.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :disabled="is_success" :clearable="!is_success"
 							 :rules="validateRules.fixedPhoneRules" outlined dense></bit-input>
 						</v-col>
 						<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-							<bit-input v-model="dw.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :disabled="is_success" :clearable="!is_success" 
+							<bit-input v-model="dw.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :disabled="is_success" :clearable="!is_success"
 							 :rules="validateRules.mobileRules"  outlined dense></bit-input>
 						</v-col> -->
 						<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -239,7 +239,9 @@
 		validateCodeRules,
 		fixedPhoneRules,
 		intRules,
-		emailRules
+		emailRules,
+        dateIsBefore,
+        dateIsAfter,
 	} from '@/common/validate-rules';
 	import {
 		zy_queryywdetail,zyMerge
@@ -275,7 +277,9 @@
 				validateCodeRules,
 				fixedPhoneRules,
 				intRules,
-				emailRules
+				emailRules,
+                dateIsBefore,
+                dateIsAfter,
 			}
 		}),
 		created() {
@@ -283,8 +287,8 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
-			
-			
+
+
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.type){
 				if(this.paramObj.type == 'zyhb'){
@@ -311,7 +315,7 @@
 			}else{
 				this.$message.error("列表界面至合并详情界面type参数为空,请核实")
 			}
-			
+
 		},
 		computed: {},
 		watch: {},
@@ -393,7 +397,7 @@
 							return false
 						}
 					}
-					
+
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh:this.ywbh_yw,
@@ -402,7 +406,7 @@
 							"dw": [this.dw]
 						}]
 					}
-					
+
 					zyMerge('dw', pData).then(resp => {
 						console.log(resp)
 						this.ywbh_yw=resp.ywbh
