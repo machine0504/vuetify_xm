@@ -386,7 +386,7 @@ export default {
 		},
 		//查看合同
 		goPdfViewFn(url){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url + this.paramData.ywbh)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url)});
 		},
 	}
 };

@@ -298,7 +298,13 @@ export default {
 				this.$bit.plugins
 					.bitScan()
 					.then(url => {
-						this.$router.replace(url.result.split('bitscan')[1]);
+						try{
+							this.$router.replace(url.result.split('bitscan')[1]);
+						}
+						catch(e){
+							this.$message.error(e)
+							this.$router.replace('/index')
+						}
 					})
 					.catch(err => {
 						this.$message.error(err);
