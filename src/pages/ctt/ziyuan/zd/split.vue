@@ -470,6 +470,13 @@
 						this.newItems = this.fixZdtzm(resp.zds[0].zd)
 						this.$message.success("操作成功");
 					}).catch((err) => {
+						for(let i=0;i<objList.length;i++){
+							let tzm = objList[i].zdtzm
+							if(tzm && tzm.length>1){
+								this.newItems[i].zdtzm = tzm.substring(tzm.length - 1)
+								console.log('宗地特征码2:',this.newItems[i].zdtzm)
+							}
+						}
 						this.$message.error(err);
 					});
 				} else {
