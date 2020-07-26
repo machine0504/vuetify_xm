@@ -512,7 +512,8 @@ export default {
 						zjhm:this.grInfo.dwinfo.zjhm,
 					})
 				}
-				
+				//抵押权评估价格价格默认是成交价格
+				this.jd_ql.dyq.pgjg = this.modulesData.jd_ql.syq.cjjg;
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 					this.zjlbData = res.buyer;
@@ -556,7 +557,7 @@ export default {
 		},
 		//维护合同
 		goContractFn1(ht){
-			this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)}`);
+			this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.jd_ql.dyq)}`);
 		},
 		//快捷输入意见
 		setYJFn(yj,type){

@@ -66,20 +66,15 @@
 					return Promise.reject(res.msg)
 				} else {
 					await Vue.prototype.$loading.hide();
-					if (baseconf.versionType == 'develop') {
-						if (res['content']) {
-							await Vue.prototype.$confirm(res.content,[{text:'知道了'}]);
-							return Promise.reject(res.content)
-						} else if (res['msg']) {
-							await Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
-							return Promise.reject(res.msg)
-						} else {
-							await Vue.prototype.$confirm('返回格式不正确!',[{text:'知道了'}]);
-							return Promise.reject('返回格式不正确!')
-						}
-					} else if (baseconf.versionType == 'test') {
-						await Vue.prototype.$confirm('网络开小差了,稍后再试!',[{text:'知道了'}]);
-						return Promise.reject('网络开小差了,稍后再试!')
+					if (res['content']) {
+						await Vue.prototype.$confirm(res.content,[{text:'知道了'}]);
+						return Promise.reject(res.content)
+					} else if (res['msg']) {
+						await Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
+						return Promise.reject(res.msg)
+					} else {
+						await Vue.prototype.$confirm('返回格式不正确!',[{text:'知道了'}]);
+						return Promise.reject('返回格式不正确!')
 					}
 
 				}
@@ -99,18 +94,13 @@
 						}
 					}}]);
 			} else if (error.response) {
-				if (baseconf.versionType == 'test') {
-					await Vue.prototype.$confirm('网络开小差了,稍后再试!',[{text:'知道了'}]);
-					return Promise.reject('网络开小差了,稍后再试!')
+				//console.log(5)
+				if (error.response.data.msg) {
+					await Vue.prototype.$confirm(error.response.data.msg,[{text:'知道了'}]);
+					return Promise.reject(error.response.data.msg)
 				} else {
-					//console.log(5)
-					if (error.response.data.msg) {
-						await Vue.prototype.$confirm(error.response.data.msg,[{text:'知道了'}]);
-						return Promise.reject(error.response.data.msg)
-					} else {
-						await Vue.prototype.$confirm(error.response.data,[{text:'知道了'}]);
-						return Promise.reject(error.response.data)
-					}
+					await Vue.prototype.$confirm(error.response.data,[{text:'知道了'}]);
+					return Promise.reject(error.response.data)
 				}
 			} else {
 				//console.log(6)

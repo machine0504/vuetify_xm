@@ -43,10 +43,10 @@
         </p>
         <!--   t16p8     -->
         <p>买受人不解除合同，
-            <ht-auto-complete v-model="htnr.t16p8_1"
+            <ht-text-area-auto-complete v-model="htnr.t16p8_1"
                               :history.sync="history.t16p8_1"
                               label="请填写出卖方具体的赔偿方案" />
-            。
+
         </p>
         <!--   t16p9     -->
         <p>（三）装饰装修及设备标准</p>
