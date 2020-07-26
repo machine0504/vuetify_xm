@@ -30,11 +30,15 @@
 					<v-card>
 						<v-card-title class="headline">{{click_item.bzmc}}</v-card-title>
 						<v-card-text>
-							<v-textarea v-model="yjnr" placeholder="请输入意见内容" maxlength="50" :counter="50" rows="3" clearable outlined></v-textarea>
+							<v-form ref="form" v-model="valid">
+								<v-textarea v-model="yjnr" placeholder="请输入意见内容" :rules="validateRules.NOEmpty" maxlength="50" :counter="50"
+								 rows="3" clearable outlined></v-textarea>
+							</v-form>
 						</v-card-text>
 						<v-card-actions>
 							<v-spacer></v-spacer>
-							<v-btn v-if="click_item.zt == 0 && click_item.hdwzh && click_item.hdwzh != '首活动'" color="red lighten-4" rounded @click="huitui(click_item)">
+							<v-btn v-if="click_item.zt == 0 && click_item.hdwzh && click_item.hdwzh != '首活动'" color="red lighten-4" rounded
+							 @click="huitui(click_item)">
 								回退
 							</v-btn>
 							<v-btn v-if="click_item.zt == 0 && activeBtn == 0" color="blue lighten-4" rounded @click="tijiao(click_item)">
@@ -60,6 +64,7 @@
 </template>
 
 <script>
+	import validateRules from '@/common/validate-rules'
 	import {
 		yw_querylist,
 		yw_goDetail,
@@ -85,13 +90,17 @@
 			showSelect: false,
 			selectedItems: [],
 			headers: null,
-			click_item: {},//选中某行进行处理
-			yjnr:"",//意见内容
+			click_item: {}, //选中某行进行处理
+			yjnr: "", //意见内容
+			valid: false,
+			validateRules: {
+				...validateRules
+			}
 		}),
 		created() {
-			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
+			this.$ctt_dbdhl_init(this, "qhbtn", "activeBtn");
 			this.ywxh = this.$route.query.ywxh;
-			this.llywmc = this.$route.query.llywmc?this.$route.query.llywmc:"";
+			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
 			this.queryByPage();
 		},
 		computed: {
@@ -135,23 +144,23 @@
 				this.queryByPage()
 			},
 			//标题处理
-			changeHeader(_llywmc){
+			changeHeader(_llywmc) {
 				// console.log("理论业务名称",_llywmc)
 				//公共头部
 				this.headers = yw_headers["first"];
-				if(this.activeBtn == 1){//动态加入办结时间
+				if (this.activeBtn == 1) { //动态加入办结时间
 					this.headers = this.headers.concat(yw_headers["bjsj"]);
 				}
 				//依据不同业务组装不同显示标题及对应字段
-				if(_llywmc.indexOf("预售许可新建") > -1){
+				if (_llywmc.indexOf("预售许可新建") > -1) {
 					this.headers = this.headers.concat(yw_headers["预售许可新建"]);
-				}else if(_llywmc.indexOf("预售许可注销") > -1){
+				} else if (_llywmc.indexOf("预售许可注销") > -1) {
 					this.headers = this.headers.concat(yw_headers["预售许可注销"]);
-				}else if(_llywmc.indexOf("现售许可注销") > -1){
+				} else if (_llywmc.indexOf("现售许可注销") > -1) {
 					this.headers = this.headers.concat(yw_headers["现售许可注销"]);
-				}else if(_llywmc.indexOf("现售许可注销") > -1){
+				} else if (_llywmc.indexOf("现售许可注销") > -1) {
 					this.headers = this.headers.concat(yw_headers["现售许可注销"]);
-				}else{
+				} else {
 					this.headers = this.headers.concat(yw_headers["88"]);
 				}
 				//公共结尾
@@ -160,7 +169,7 @@
 			// 分页查询
 			queryByPage() {
 				console.log("分页时activeBtn具体值", this.activeBtn)
-				
+
 				this.changeHeader(this.llywmc)
 				let postData = {
 					zt: this.activeBtn
@@ -175,39 +184,49 @@
 			},
 			//提交
 			tijiao(item) {
-				this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS);
-					this.dialog = false;
-					this.resetFresh_0();
-				});
+				this.$refs.form.validate();
+				if(this.valid){
+					this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+						this.$message.success(this.$CT.OPER_SUCCESS);
+						this.dialog = false;
+						this.resetFresh_0();
+					});
+				}else{
+					this.$message.error(this.$CT.ERR_NULL_SPYJ);
+				}
 			},
 			//回退
 			huitui(item) {
-				this.$ctt_workflow_back(item.ywxh, item.ywbh, this.yjnr).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS);
-					this.dialog = false;
-					this.resetFresh_0();
-				});
+				this.$refs.form.validate();
+				if(this.valid){
+					this.$ctt_workflow_back(item.ywxh, item.ywbh, this.yjnr).then(resp => {
+						this.$message.success(this.$CT.OPER_SUCCESS);
+						this.dialog = false;
+						this.resetFresh_0();
+					});
+				}else{
+					this.$message.error(this.$CT.ERR_NULL_SPYJ);
+				}
 			},
 			// 详情
 			detail(item) {
-				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
+				this.$ctt_dbdhl_forBack(this, "qhbtn", "activeBtn");
 				yw_goDetail(this, this.ywxh, item);
 			},
-			
+
 			//业务日志
 			goYwrz(item) {
 				console.log("准备打开业务日志")
-				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
+				this.$ctt_dbdhl_forBack(this, "qhbtn", "activeBtn");
 				this.$ywrz(item.ywbh);
 			},
-			
+
 			//业务进度
 			goYwjd(item) {
-				this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
+				this.$ctt_dbdhl_forBack(this, "qhbtn", "activeBtn");
 				yw_goProcess(this, this.ywxh, item);
 			},
-			
+
 			//打开审批对话框，数据预处理
 			shenpi(item) {
 				this.click_item = item;

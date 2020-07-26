@@ -264,14 +264,14 @@
         <p> 3．该商品房没有司法查封或其他限制转让的情况； </p>
         <!--   t5p4      -->
         <p> 4．
-            <ht-auto-complete v-model="htnr.t5p4_1"
+            <ht-text-area-auto-complete v-model="htnr.t5p4_1"
 			label="对房屋的权利状况进行承诺说明"
                               :history.sync="history.t5p4_1"
                               xxl />
         </p>
         <!--   t5p5      -->
         <p> 5．
-            <ht-auto-complete v-model="htnr.t5p5_1"
+            <ht-text-area-auto-complete v-model="htnr.t5p5_1"
 			label="对房屋的权利状况进行承诺说明"
                               xxl
                               :history.sync="history.t5p5_1" />
@@ -300,10 +300,11 @@
     import HtRadioGroup from '../components/HtRadioGroup'
     import HtDatePicker from '../components/HtDatePicker'
     import HtAutoComplete from '../components/HtAutoComplete'
+    import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
 
     export default {
         name: "chapter2",
-        components: {HtRadioGroupInput, HtRadioGroup, HtDatePicker, HtAutoComplete},
+        components: {HtTextAreaAutoComplete, HtRadioGroupInput, HtRadioGroup, HtDatePicker, HtAutoComplete},
         props: {
             value: Object,
             ywInfo: Object,

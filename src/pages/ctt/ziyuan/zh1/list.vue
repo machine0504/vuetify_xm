@@ -15,13 +15,14 @@
 							<v-col cols="12" class="py-2">
 								<bit-input label="幢序号" v-model="zxh" clearable></bit-input>
 							</v-col>
-							<v-col cols="12" class="py-2">
-								<v-text>期现房：</v-text>
-								<v-btn-toggle v-model="jzhwzht" rounded group dense>
-									<v-btn value="2" outlined color="blue">期房</v-btn>
-									<v-btn value="3" outlined color="blue">现房</v-btn>
+							<v-col cols="12" class="py-2 px-4">
+								<div class="d-inline">期现房：</div>
+								<v-btn-toggle  v-model="jzhwzht" active-class="blue darken-3" dark="">
+									<v-btn value="2">期房</v-btn>
+									<v-btn value="3">现房</v-btn>
 								</v-btn-toggle>
 							</v-col>
+							<v-divider class="mx-3 grey"></v-divider>
 						</div>
 					</div>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
@@ -402,39 +403,22 @@
 			 * 合并
 			 */
 			async goMerge(){
-				let haveRight = false;//资源是否有权利
-				await this.$zy_querySfql("zh1",this.selectedItems).catch(err => {
-					haveRight = true;
-				});
-				if(haveRight){
-					return false;
-				}
-				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				    this.$message.error('待合并幢不能少于2个,请确认!')
-				 	return false
-				}else if(this.selectedItems.length > 5){
-				 	this.$message.error("目前待合并幢最多为5个,请确认!");
-				 	return false
-				}else {
-				 	for (let i=0;i<this.selectedItems.length-1;i++) {
-						if(this.selectedItems[i].zdxh && this.selectedItems[i+1].zdxh){
-							if(this.selectedItems[i].zdxh!=this.selectedItems[i+1].zdxh){
-								this.$message.error('待合并幢必须在同一宗地下,请确认!')
-								return false
-							}
-						}else{
-							this.$message.error('待合并幢没有隶属宗地信息,不能合并,请确认!')
-							return false
-							}
-				 	}
-				 	this.$store.commit('CTTYw/zy/clearOrigins')
+				if(this.$ctt_checkMerge(this.selectedItems, "zh1", "zdxh")){
+					let haveRight = false;//资源是否有权利
+					await this.$zy_querySfql("zh1",this.selectedItems).catch(err => {
+						haveRight = true;
+					});
+					if(haveRight){
+						return false;
+					}
+					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
 					this.$bit.router.push('/ctt/ziyuan/zh1/merge',{
 						type:'zyhb',
 						ywdl:this.ywdl,
 						ywxh:this.ywxh
 					},true)
-				 }
+				}
 			},
 			submit () {
 				this.drawer = ! this.drawer;
@@ -454,4 +438,9 @@
 	.btnzIndex{
 		z-index: 5 !important
 	}
+	
+	/* .v-btn--active{
+		background-color: #1565C0 !important;
+		color: white !important;
+	} */
 </style>

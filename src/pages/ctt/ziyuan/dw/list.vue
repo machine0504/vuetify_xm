@@ -375,34 +375,21 @@
 			 * 合并
 			 */
 			async goMerge(){
-				let haveRight = false;//资源是否有权利
-				await this.$zy_querySfql("dw",this.selectedItems).catch(err => {
-					haveRight = true;
-				});
-				if(haveRight){
-					return false;
-				}
-				 if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				     this.$message.error('待合并单位不能少于2个,请确认!')
-				 	return false
-				 }else if(this.selectedItems.length > 5){
-				 	this.$message.error("目前待合并单位最多为5个,请确认!");
-				 	return false
-				 }else {
-					console.log('打印下合并数据',this.selectedItems)
-					for (let i = 0; i < this.selectedItems.length - 1; i++) {
-					 	if (this.selectedItems[i].fjdwxh != this.selectedItems[i + 1].fjdwxh) {
-					 		this.$message.error('待合并单位必须处于同一单位下,请确认!')
-					 		return false
-					 	}
+				if(this.$ctt_checkMerge(this.selectedItems, "dw", "fjdwxh")){
+					let haveRight = false;//资源是否有权利
+					await this.$zy_querySfql("dw",this.selectedItems).catch(err => {
+						haveRight = true;
+					});
+					if(haveRight){
+						return false;
 					}
 				 	this.$store.commit('CTTYw/base/clearArray')
 				 	this.$store.commit('CTTYw/base/setArray',this.selectedItems)
 					this.$bit.router.push('/ctt/ziyuan/dw/merge',{
-											type:'zyhb',
-											ywdl:this.ywdl,
-											ywxh:this.ywxh
-										},true)
+						type:'zyhb',
+						ywdl:this.ywdl,
+						ywxh:this.ywxh
+					},true)
 				 }
 			},
 			submit () {

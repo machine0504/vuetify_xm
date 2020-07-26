@@ -227,19 +227,17 @@
         </p>
         <!--   t10p26     -->
         <p>8．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete
                               v-model="htnr.t10p26_1"
 							  label="其他配套设施约定内容描述说明"
                               :history.sync="history.t10p26_1" />
-            ；
         </p>
         <!--   t10p27     -->
         <p>9．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete
                               v-model="htnr.t10p27_1"
 							  label="其他配套设施约定内容描述说明"
                               :history.sync="history.t10p27_1" />
-            。
         </p>
         <!--   t10p28     -->
         <p>以上设施未达到上述条件的，双方同意按照以下方式处理：</p>
@@ -329,14 +327,14 @@
         <p>（4）灯具、电器等电气设备不能正常使用；</p>
         <!--   t11p12     -->
         <p>（5）
-            <ht-auto-complete v-model="htnr.t11p12_1"
+            <ht-text-area-auto-complete v-model="htnr.t11p12_1"
                               xxxl
 							  label="其他质量问题描述说明"
                               :history.sync="history.t11p12_1" />
         </p>
         <!--   t11p13     -->
         <p>（6）
-            <ht-auto-complete v-model="htnr.t11p13_1"
+            <ht-text-area-auto-complete v-model="htnr.t11p13_1"
                               xxxl
 							  label="其他质量问题描述说明"
                               :history.sync="history.t11p13_1" />
@@ -345,14 +343,14 @@
         <p>3．查验该商品房后，双方应当签署商品房交接单。由于买受人原因导致该商品房未能按期交付的，双方同意按照以下方式处理：</p>
         <!--   t11p15     -->
         <p>（1）
-            <ht-auto-complete v-model="htnr.t11p15_1"
+            <ht-text-area-auto-complete v-model="htnr.t11p15_1"
                               xxxl
 							  :label=SFYD
                               :history.sync="history.t11p15_1" />
         </p>
         <!--   t11p16     -->
         <p>（2）
-            <ht-auto-complete v-model="htnr.t11p16_1"
+            <ht-text-area-auto-complete v-model="htnr.t11p16_1"
                               xxxl
 							  :label=SFYD
                               :history.sync="history.t11p16_1" />
@@ -418,7 +416,7 @@
         </p>
         <!--   t12p6     -->
         <p>2．
-            <ht-auto-complete xxxl
+            <ht-text-area-auto-complete xxxl
                               v-model="htnr.t12p6_1"
 							  :label=SFYD
                               :disabled="htnr.t12p1_1 !== '2'"

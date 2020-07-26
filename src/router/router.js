@@ -60,7 +60,6 @@ router.beforeEach(async (to, from, next)=>{
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
 		console.log('已登录',to.fullPath)
 		if(baseconf.baseconf.client=='amazon'){
-			console.log('已登录1',to.fullPath)
 			next();
 		}else{
 			//第三方登录 禁用路由
@@ -73,7 +72,7 @@ router.beforeEach(async (to, from, next)=>{
 	}else{
 		console.log('未登录',to.fullPath)
 		if(to.path=='/user/joinunit'){
-			next()
+			next();
 		}else{
 			await store.commit('barShow', false);
 			if(baseconf.baseconf.client=='amazon'){

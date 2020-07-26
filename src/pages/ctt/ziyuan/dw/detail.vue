@@ -69,10 +69,10 @@
 										<bit-input v-model="bussinfo.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty" auto-grow outlined dense></bit-input>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<date-picker label="资质生效日期" placeholder="未获取到值" v-model="bussinfo.zzsx1rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
+										<date-picker label="资质生效日期" placeholder="未获取到值" v-model="bussinfo.zzsx1rq" :rules="validateRules.dateIsBefore(bussinfo.zzsx2rq)" :disabled="is_success"/>
 									</v-col>
 									<v-col class="py-0" cols="12" sm="6" lg="4">
-										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success"/>
+										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="bussinfo.zzsx2rq" :rules="validateRules.dateIsAfter(bussinfo.zzsx1rq)" :disabled="is_success"/>
 									</v-col>
 
 									<v-card-text class="py-4 px-0 pb-0" elevation="6">
@@ -148,7 +148,9 @@
 		validateCodeRules,
 		fixedPhoneRules,
 		intRules,
-		emailRules
+		emailRules,
+        dateIsBefore,
+        dateIsAfter,
 	} from '@/common/validate-rules';
 	import  DatePicker from '@/components/date/DatePicker.vue'
 	import baseUrl from '@/common/baseurl.js';
@@ -179,7 +181,9 @@
 				validateCodeRules,
 				fixedPhoneRules,
 				intRules,
-				emailRules
+				emailRules,
+                dateIsAfter,
+                dateIsBefore,
 			},
 			//自动补全
 			items: [],
@@ -315,7 +319,7 @@
 			save() {
 				console.log(this.$route.query);
 				//校验
-				
+
 				this.$refs.form.validate()
 				if (this.valid) {
 					//检验邮政编码长度

@@ -40,7 +40,7 @@
 							<v-container v-if="activeBtn == 1" class="pa-0 mb-12 pb-4" fluid>
 								<v-expansion-panels v-model="panel">
 									<v-expansion-panel v-for="(zhItem,i) in newItems" :key="i" active-class="">
-										<v-expansion-panel-header v-if="newItems.length > 1">
+										<v-expansion-panel-header>
 											<v-btn v-if="is_show_btn" top absolute small right class="mr-12 red lighten-1" rounded dark @click.stop="delItem(i)">删除</v-btn>
 											<v-row dense>
 												<v-col cols="12">{{'序号' + (i+1)}}</v-col>
