@@ -44,7 +44,7 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage" dark>密码登录</v-btn>
-        <v-btn text dark @click="dialog=true">其它登录</v-btn>
+        <!-- <v-btn text dark @click="dialog=true">其它登录</v-btn> -->
       </v-row>
       <v-row justify="center">
         <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
