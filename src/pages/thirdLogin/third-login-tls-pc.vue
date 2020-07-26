@@ -44,6 +44,7 @@ export default {
 						this.$bit.storage.setItem('isLogin', true);
 						this.$bit.storage.setItem('isToken', res.token);
 						this.$bit.storage.setItem('wstToken', _wstToken);
+						this.$bit.storage.setItem('_fromLogin', 'third-login-tls-pc');
 						this.$store.commit('isLogin', true);
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);

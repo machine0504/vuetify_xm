@@ -7,13 +7,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span
-						@click="
-							() => {
-								$router.replace('/index');
-							}
-						"
-					>
+					<span @click="() =>{$router.replace('/index');}">
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
@@ -112,7 +106,6 @@ export default {
 		if (this.cordova && !this.appShow) {
 			console.log('进入cordova');
 			document.addEventListener('deviceready',() => {
-				navigator.splashscreen.hide();
 					//////APP自动升级
 					try {
 						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
