@@ -168,6 +168,16 @@
 						this.htnr.t6p3_3 = this.ywInfo.t6p2_3;
 						this.htnr.t6p3_4 = this.ywInfo.t6p3_4;
 					}
+					//户中层高，阳台数等数据分配其他变量保存
+                    if(!this.htnr.hInfo){
+                        this.htnr.hInfo = []
+                    }
+                    for(let index = 0; index < this.ywInfo.h.length; index++){
+                        if(!this.htnr.hInfo[index]){
+                            this.htnr.hInfo[index] = {}
+                        }
+                        this.htnr.hInfo[index] = {...this.ywInfo.h[index],...this.htnr.hInfo[index]}
+                    }
                 })
             } else {
                 this.$message.error('未获取到 ywbh的值')

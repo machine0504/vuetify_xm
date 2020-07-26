@@ -76,7 +76,7 @@
 
 
         <h3>第三条 商品房基本情况</h3>
-        <span v-for="(h,index) in ywInfo.h"
+        <span v-for="(h,index) in htnr.hInfo"
               :key="'t3'+index">
             <!--   t3p1      -->
             <p>
@@ -122,7 +122,7 @@
 
                 4、该商品房的房产测绘机构为
                 <ht-auto-complete v-model="h.chjg"
-                                  read-only />
+                                  :history.sync="history['chjg'+ index]" />
                 ，其实测建筑面积共
                 <ht-auto-complete v-model="h.jzmj"
                                   ssm
@@ -142,20 +142,24 @@
 
                 该商品房层高为
                 <ht-auto-complete v-model="h.cg"
-                                  read-only
+                                  :history.sync="history['cg'+ index]"
+                                  number
                                   ssm />
                 米，有
                 <ht-auto-complete v-model="h.ytsl"
                                   ssm
-                                  read-only />
+                                  number
+                                  :history.sync="history['ytsl'+ index]" />
                 个阳台，其中
                 <ht-auto-complete v-model="h.fbytsl"
                                   ssm
-                                  read-only />
+                                  number
+                                  :history.sync="history['fbytsl'+ index]" />
                 个阳台为封闭式，
                 <ht-auto-complete v-model="h.kfytsl"
                                   ssm
-                                  read-only />
+                                  number
+                                  :history.sync="history['kfytsl'+ index]" />
                 个阳台为非封闭式。阳台是否封闭以规划设计文件为准。
             </p>
         </span>
