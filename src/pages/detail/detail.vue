@@ -409,7 +409,7 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/index';
 import baseUrl from '@/common/baseurl.js';
-import {getZjList} from './getZjList'
+import {getZjList} from '../../common/getZjList';
 export default {
   components:{upLoad},
 	data(){

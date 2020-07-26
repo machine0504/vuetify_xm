@@ -16,7 +16,7 @@
 								<bit-input label="幢序号" v-model="zxh" clearable></bit-input>
 							</v-col>
 							<v-col cols="12" class="py-2 px-4">
-								<div class="d-inline">期现房：</div>
+								<div class="d-inline">建筑物状态：</div>
 								<v-btn-toggle  v-model="jzhwzht" active-class="blue darken-3" dark="">
 									<v-btn value="2">期房</v-btn>
 									<v-btn value="3">现房</v-btn>
