@@ -276,12 +276,10 @@
 					zyChange('h', pData).then(resp => {
 						if(resp && resp.hs && resp.hs.length>0){
 							this.ywbh_yw = resp.ywbh
-							// let hs = resp.hs[0]
-							// if(hs.h){
-							// 	this.newItems=hs.h
-							// }
-						}else{
-							// this.$message.error("查询成功,但是返回幢数据为空")
+							let hs = resp.hs[0]
+							if(hs.h){
+								this.newItems=hs.h
+							}
 						}
 						this.checkIfExpan()
 						this.$message.success("操作成功");
