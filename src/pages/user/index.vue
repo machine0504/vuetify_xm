@@ -88,17 +88,24 @@ export default {
         }
       });
       //特殊用户切换角色 --amazon
-        await this.$http
-          .get("/restGridController/getAllGridData?_code=202007050001")
-          .then((res) => {
-            if (res.length > 0) {
-              this.items.push({
+      await this.$http
+        .get("/restGridController/getAllGridData?_code=202007050001")
+        .then((res) => {
+          if (res.length > 0) {
+            this.items.push(
+              {
                 text: "切换账号",
                 icon: "mdi-account-search",
                 to: "/user/swtichuser",
-              },{ text: "测试页面", icon: "mdi-account-search", to: "/user/image"});
-            }
-          });  
+              },
+              {
+                text: "测试页面",
+                icon: "mdi-account-search",
+                to: "/user/image",
+              }
+            );
+          }
+        });
     } else {
       this.$router.push("/");
     }
@@ -115,11 +122,15 @@ export default {
           text: "确定",
           onPress: () => {
             //清除后台token
-            this.$http.get("/sys/login/logout").then(res => {
-							localStorage.clear();
-							sessionStorage.clear();
-							this.$router.push("/login");
-						}); 
+            let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+            this.$http.get("/sys/login/logout").then((res) => {
+              localStorage.clear();
+              sessionStorage.clear();
+              if (tempSelectList) {
+                this.$bit.storage.setItem("tempSelectList", tempSelectList);
+              }
+              this.$router.push("/login");
+            });
           },
         },
       ]);

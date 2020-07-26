@@ -37,27 +37,27 @@ export default {
           },
         },
         //孟秀明
-        {
-          text: "消费者",
-          icon: "mdi-account",
-          fn: () => {
-            this.loginFn({
-              account: "18225621182",
-              password: "123456",
-            });
-          },
-        },
-        //张凯
         // {
         //   text: "消费者",
         //   icon: "mdi-account",
         //   fn: () => {
         //     this.loginFn({
-        //       account: "18384235086",
-        //       password: "123456"
+        //       account: "18225621182",
+        //       password: "123456",
         //     });
-        //   }
+        //   },
         // },
+        // 张凯
+        {
+          text: "消费者",
+          icon: "mdi-account",
+          fn: () => {
+            this.loginFn({
+              account: "18384235086",
+              password: "123456"
+            });
+          }
+        },
         {
           text: "银行",
           icon: "mdi-city",
