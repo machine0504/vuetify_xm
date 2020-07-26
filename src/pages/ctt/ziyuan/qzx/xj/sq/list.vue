@@ -330,8 +330,10 @@
 			 */
 			goQzx(item) {
 				this.$zy_querySfql("zh1",item).then(resp => {
-					this.$bit.router.push('/ctt/ziyuan/qzx/xj/sq/qzx', {
+					this.$ctt_dbdhl_forBack(this,"qhbtn","activeBtn");
+					this.$bit.router.push('/ctt/ziyuan/qzx/xj/qzxDetail', {
 						ywxh: this.ywxh,
+						ifEdit: true ,//首次期转现，可以编辑
 						zxh: item.zxh,
 					}, true)
 				});
