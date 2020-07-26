@@ -26,35 +26,36 @@ export default {
 		async tlsPcLogin() {
 			let herfStr = window.location.href;
 			let queObj = JSON.parse(JSON.stringify(this.$route.query));
-			//已登录
-			if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
-				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-				await this.$bit.router.replace(replaceUrl);
+			//有token
+			if (queObj.token) {
+				let _wstToken = queObj.token;
+				delete queObj.token;
+				//单点登录
+				this.$bit.storage.clear();
+				this.$bit.session.clear();
+				this.$store.commit('isLogin', false);
+				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
+					this.$bit.storage.setItem('isLogin', true);
+					this.$bit.storage.setItem('isToken', res.token);
+					this.$bit.storage.setItem('wstToken', _wstToken);
+					this.$bit.storage.setItem('_fromLogin', 'third-login-tls-pc');
+					this.$store.commit('isLogin', true);
+					//存到vuex
+					await this.$store.commit('userInfo/set', res);
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+					await this.$bit.router.replace(replaceUrl);
+				}).catch(async err=>{})
 			} else {
-				//未登录
-				//有token
-				if (queObj.token) {
-					let _wstToken = queObj.token;
-					delete queObj.token;
-					//单点登录
-					this.$bit.storage.clear();
-					this.$bit.session.clear();
-					this.$store.commit('isLogin', false);
-					await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
-						this.$bit.storage.setItem('isLogin', true);
-						this.$bit.storage.setItem('isToken', res.token);
-						this.$bit.storage.setItem('wstToken', _wstToken);
-						this.$bit.storage.setItem('_fromLogin', 'third-login-tls-pc');
-						this.$store.commit('isLogin', true);
-						//存到vuex
-						await this.$store.commit('userInfo/set', res);
-						let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-						await this.$bit.router.replace(replaceUrl);
-					}).catch(async err=>{})
+				//没有token
+				//已登录
+				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
+					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+					await this.$bit.router.replace(replaceUrl);
 				} else {
-					//没有token
-					let wstLoginUrl = 'https://sso.ahzwfw.gov.cn/uccp-user/resources/appSystem/login/login-select.html?callback=' + encodeURIComponent(herfStr);
-					window.location.replace(wstLoginUrl);
+					//未登录
+					await this.$confirm('未获取到token,请重试!',[{text:'知道了',onPress:()=>{
+						this.$bit.plugins.bitExit();
+					}}])
 				}
 			}
 		}
