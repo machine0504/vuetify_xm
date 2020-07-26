@@ -377,7 +377,11 @@
 
                 }
             }
-            this.filterItems = this.items
+            if(!(this.items instanceof  Function)){
+                this.filterItems = this.itemsTranslate(this.items)
+            }else{
+                this.filterItems = []
+            }
         }
     };
 </script>
