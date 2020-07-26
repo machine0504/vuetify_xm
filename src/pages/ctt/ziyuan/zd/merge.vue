@@ -440,6 +440,10 @@
 						}
 						this.$message.success("合并成功");
 					}).catch((err) => {
+						let tzm = this.bussinfo.zdtzm
+						if(tzm && tzm.length>1){
+							this.bussinfo.zdtzm = tzm.substring(tzm.length - 1)
+						}
 						this.$message.error(err);
 					});
 				} else {
