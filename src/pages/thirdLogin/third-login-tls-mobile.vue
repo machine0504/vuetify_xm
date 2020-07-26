@@ -49,11 +49,9 @@ export default {
 						await this.$store.commit('userInfo/set', res);
 						let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 						await this.$bit.router.replace(replaceUrl);
-					}).catch(async err=>{
-						
-					})
+					}).catch(async err=>{})
 				} else {
-					await this.$confirm('未获取的token,请重试!',[{text:'知道了'}])
+					await this.$confirm('未获取到token,请重试!',[{text:'知道了'}])
 				}
 			}
 		}
