@@ -57,7 +57,7 @@ export const formItems = [
         value: 'djqmj',
         type: 'input',
         rules: validateRules.mjRules,
-        number: true,
+        maxlength: 15,
         counter: true,
     },
     {

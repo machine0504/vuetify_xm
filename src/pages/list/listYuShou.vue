@@ -15,7 +15,7 @@
 
 
 					<v-stepper-content  class="stepperA" :key="`${n+1}-content`" :step="n+1" style="margin-left:10px;padding-left:0;padding-right:40px;">
-						<v-container style="margin-bottom:30px;text-align: center;padding:0px;" v-if="n+1 === stepNow">
+						<v-container style="text-align: center;padding:0px;" v-if="n+1 === stepNow">
 							<v-container>
 							<v-card>
 							<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -42,11 +42,11 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel style="height:auto!important;min-height:80px;max-height: calc(100vh - 200px);" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
 							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
-								<v-container no-gutters style="height:100%;overflow-y: hidden;">
+								<v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 						
-								<v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+								<v-row id="waibu_row" class="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
 									<v-col cols="3" style="border: solid 1px #d1d4d6;">
 									<v-col @click="chooseFangBt('ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">{{items1.qsc}}层</v-col><!-- 层号 -->
 									</v-col>
@@ -135,20 +135,17 @@ export default {
 
 	},
 	async mounted() {
-		// let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-		// console.log("dwInfo");
-		// console.log(dwInfo);
+		this.choosedArr = [];
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.getZhDataFn();
 		}
 	},
 	methods: {
+		test() {
+		// console.log(`scroll bar update`);
+		},
 		stepClick(item,val) {
-			console.log("val");
-			console.log(val);
-			console.log("item");
-			console.log(item);
 			Vue.prototype.$loading.show();
 			if (val === this.stepNow) {
 				this.stepNow = 0
@@ -173,8 +170,6 @@ export default {
 					this.choosedArrIndex = 0;
 				}
 				this.$http.post("/businesslpb/getlpb", {"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
-					console.log("getlpb=====");
-					console.log(res);
 					if(res.dy.length == 0){
 						this.$message.error("该楼无房间,请重新选择");
 						return;
@@ -187,8 +182,6 @@ export default {
 								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
 									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.listLpbData[i].c[j].h[k].hdjdydm){
 										Vue.set(this.listLpbData[i].c[j].h[k],"chooseFang",true);
-										console.log("fh=====");
-										console.log(this.listLpbData[i].c[j].h[k].fh);
 										break;
 									}
 								}
@@ -375,47 +368,39 @@ export default {
 			this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
 		},
 		submit(){
-			// if(this.choosedArr[this.choosedArrIndex].hlist.length == 0){
-			// 	this.$message.error('不能提交空数据!');
-			// 	return;
-			// }
+			let choosedArr2 = [];
 			for(let i = 0; this.choosedArr.length > i; i++){
-				if(this.choosedArr[i].hlist.length == 0){
-					this.choosedArr.splice(i,1);
+				if(this.choosedArr[i].hlist.length > 0){
+					choosedArr2.push(this.choosedArr[i]);
+					// this.choosedArr.splice(i,1);
 				}
 			}
-			if(this.choosedArr.length == 0){
-				this.$message.error('不能提交空数据!');
+			if(choosedArr2.length == 0){
+				this.$message.error('请勾选房屋!');
 				return;
 			}
-			console.log("choosedArr")
+			console.log("choosedArr2")
+			console.log(choosedArr2)
+			console.log("this.choosedArr")
 			console.log(this.choosedArr)
+
 			let data = {};
 			data.ywxh = this.ywxh;
 			data.bdcdyh = [];
-			for(let i = 0; this.choosedArr.length > i; i++){
-				for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
-					data.bdcdyh.push(this.choosedArr[i].hlist[j].hdjdydm);
+			for(let i = 0; choosedArr2.length > i; i++){
+				for(let j = 0; choosedArr2[i].hlist.length > j; j++){
+					data.bdcdyh.push(choosedArr2[i].hlist[j].hdjdydm);
 				}
 			}	
 			console.log("data")
 			console.log(data)
 			this.$http.post("/v2/business/validateCanDone", data).then(res => {
-				this.$store.commit("userInfo/set", this.choosedArr);
+				this.$store.commit("userInfo/set", choosedArr2);
 				this.$router.push({
 					path: "/applyYuShou",
 					query:{ ywxh:this.ywxh}
 				});
 			});
-
-			// console.log("choosedArr[this.choosedArrIndex].hlist")
-			// console.log(this.choosedArr[this.choosedArrIndex].hlist)
-			// console.log(typeof(this.choosedArr[this.choosedArrIndex].hlist));
-			// this.$store.commit("userInfo/set", this.choosedArr[this.choosedArrIndex].hlist);
-			// this.$message.success("提交成功!");
-			// let choosedArr[this.choosedArrIndex].hlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
-			// console.log("choosedArr[this.choosedArrIndex].hlist");
-			// console.log(choosedArr[this.choosedArrIndex].hlist);
 		},
 		//楼盘表部分-------
 
@@ -424,25 +409,20 @@ export default {
 		async getZhDataFn() {
 			await this.$loading.show();
 			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
-					console.log("getZhDataFn");
-					console.log(res);
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
-						this.isLoad = false;
-						await this.$loading.hide();
-					} else {
-						if (this.listType == 'XFZ') {
+						if(res.zh1.length == 1){
+							await this.stepClick(this.zhuangList[0],1);
+						}else{
 							await this.$loading.hide();
-							this.isLoad = false;
-						} else {
-							await this.$loading.hide();
-							this.isLoad = false;
-							await this.$message.error('未查询到房屋信息!');
 						}
+					} else {
+						await this.$message.error('未查询到幢列表!');
+						await this.$loading.hide();
 					}
 				})
 				.catch(err => {
-					this.isLoad = false;
+					this.$loading.hide();
 				});
 		},
 	}

@@ -148,14 +148,8 @@ export default {
 														if (success && success != undefined && success != 'undefined') {
 															let toURL = decodeURIComponent(success).split('bityth://')[1];
 															if (toURL.indexOf('bitscan') != -1) {
-																console.log('获取跳转时的path:',_this.$route.fullPath)
-																if (_this.$route.path == '/login') {
-																	console.log('跳转1=====', `/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-																	_this.$bit.router.replace(`/login?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-																} else {
-																	console.log('跳转2=====', `/index?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-																	_this.$bit.router.replace(`/index?_topath=${encodeURIComponent(toURL.split('bitscan')[1])}`);
-																}
+																console.log('APP跳转的地址:',toURL.split('bitscan')[1])
+																_this.$bit.storage.setItem('_topath',toURL.split('bitscan')[1]);
 															}
 														}
 														_this.appShow = true;

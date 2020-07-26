@@ -58,7 +58,7 @@
 										disabled  auto-grow ></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="小区/院号" v-model="zdItem.xqyh" 
+										<bit-input label="小区/院号" v-model="zdItem.xqyh"
 										maxlength="20" :counter="20" disabled auto-grow ></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -122,7 +122,7 @@
 										maxlength="100" :counter="100"  disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh" 
+										<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh"
 										maxlength="20" :counter="20"  disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -130,7 +130,7 @@
 										maxlength="100" :counter="100" disabled></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="说明" v-model="zdItem.shm" 
+										<bit-input label="说明" v-model="zdItem.shm"
 										maxlength="500" :counter="500" auto-grow disabled></bit-input>
 									</v-col>
 								</v-row>
@@ -170,7 +170,7 @@
 											:rules="validateRules.NOEmpty"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="路街巷" v-model="zdItem.ljx" :rules="validateRules.NOEmpty" 
+											<bit-input label="路街巷" v-model="zdItem.ljx" :rules="validateRules.NOEmpty"
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -194,7 +194,7 @@
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="坐落" v-model="zdItem.zl" :rules="validateRules.NOEmpty" 
+											<bit-input label="坐落" v-model="zdItem.zl" :rules="validateRules.NOEmpty"
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -238,7 +238,7 @@
 											maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh" :rules="validateRules.intRules"
+											<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh" :rules="validateRules.intMaxLength(20)"
 											maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -286,7 +286,8 @@
 		NOEmpty,
 		floatRules,
 		float2Rules,
-		intRules
+		intRules,
+        intMaxLength
 	} from '@/common/validate-rules'
 	import {zy_queryywdetail,zyChange,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	export default {
@@ -299,7 +300,7 @@
 			qhbtn:0,
 			is_success: true,
 			is_show_btn: false,
-			
+
 			oldItems: [], //变更前
 			newItems: [], //变更后
 			valid: true, //form表单校验结果
@@ -314,7 +315,8 @@
 				NOEmpty,
 				floatRules,
 				float2Rules,
-				intRules
+				intRules,
+                intMaxLength
 			},
 		}),
 		created() {
@@ -333,7 +335,7 @@
 					this.djzqxhItems = itemList
 				}
 			})
-			
+
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.type){
 				if(this.paramObj.type == 'zybg'){

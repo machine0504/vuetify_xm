@@ -117,7 +117,6 @@ export default {
     } else {
       this.height = 150;
     }
-		console.log('首页获取的path:',this.$route.fullPath)
 		//判断是否登录没有登录跳往登录页
 		if(this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')){
 			await this.topathFn();
@@ -143,6 +142,7 @@ export default {
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   async mounted() {
+		console.log(123)
     //弹出绑定单位 勾选菜单或推荐买卖
     if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
       delete this.$route.params.firstlogin;
@@ -577,18 +577,11 @@ export default {
 	
 		//有目标页跳转目标页
 		async topathFn(){
-			let _topath;
-			if(this.$route.query._topath){
-				_topath = this.$route.fullPath.replace('/index?_topath=','');
-				await this.$bit.storage.setItem('_topath',_topath);
-				console.log('存储跳转目标:',_topath);
-				await this.$bit.router.replace('/index');
-			}
-			let __topath = await this.$bit.storage.getItem('_topath');
+			let _topath_ = await this.$bit.storage.getItem('_topath');
 			await this.$bit.storage.removeItem('_topath');
-			console.log('获取跳转目标:',decodeURIComponent(__topath));
-			if(__topath){
-				await this.$bit.router.push(decodeURIComponent(__topath));
+			console.log('获取跳转目标:',decodeURIComponent(_topath_));
+			if(_topath_&&_topath_!=null&&_topath_!='null'){
+				await this.$bit.router.push(decodeURIComponent(_topath_));
 			}	
 		}
 		

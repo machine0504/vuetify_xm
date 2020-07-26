@@ -106,21 +106,12 @@ export default {
       this.downUrl=res.downUrl
       this.$loading.hide()
     })
-		console.log('登录页跳转目标:',this.$route.fullPath);
-		let topathStr = '/index';
-		if(this.$route.query._topath){
-			let _topath = this.$route.fullPath;
-			topathStr = this.$route.fullPath.replace('/login','/index')
-			this.ifLogined(topathStr);
-		}else{
-			this.ifLogined(topathStr);
-		}
-		
+		this.ifLogined();
     this.cordovash=this.$app()
   },
 	
   methods: {
-    async ifLogined(topathStr) {
+    async ifLogined() {
       let Cordova = window.cordova;
       let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
       if(Cordova){//只在自己的APP上进行记住密码
@@ -128,7 +119,7 @@ export default {
           await this.$http
             .get("/v1/user/getSession")
             .then(res => {
-                this.$router.replace(topathStr);
+                this.$router.replace('/index');
             })
             .catch(err => {
               console.log(err);
@@ -157,12 +148,7 @@ export default {
               await this.$api.getGrInfo().then(async res => {
                 //存到vuex
                 await this.$store.commit("userInfo/set", res);
-                if (this.$route.query._topath) {
-									let _topath = this.$route.fullPath;
-									let topathStr = this.$route.fullPath.replace('/login','/index')
-									console.log('登录后跳转:',topathStr)
-                  this.$router.replace(`${topathStr}`);
-                } else if (this.$route.query._id) {
+								if (this.$route.query._id) {
                   this.userid = res.userid;
                   this.$router.replace(
                     `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`

@@ -117,7 +117,7 @@
         </p>
         <!--   t11p17     -->
         <p>（2）
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t11p17_1"
                               :disabled="htnr.t11p14_1 !== '2'"
                               :history.sync="history.t11p17_1" />
@@ -282,13 +282,13 @@
         <p>（4）灯具、电器等电气设备不能正常使用；</p>
         <!--   t12p12     -->
         <p>（5）
-            <ht-auto-complete v-model="htnr.t12p12_1"
+            <ht-text-area-auto-complete v-model="htnr.t12p12_1"
                               xxl
                               :history.sync="history.t12p12_1" />
         </p>
         <!--   t12p13     -->
         <p>（6）
-            <ht-auto-complete v-model="htnr.t12p13_1"
+            <ht-text-area-auto-complete v-model="htnr.t12p13_1"
                               xxl
                               :history.sync="history.t12p13_1" />
         </p>
@@ -296,13 +296,13 @@
         <p>3．查验该商品房后，双方应当签署商品房交接单。由于买受人原因导致该商品房未能按期交付的，双方同意按照以下方式处理：</p>
         <!--   t12p15     -->
         <p>（1）
-            <ht-auto-complete v-model="htnr.t12p15_1"
+            <ht-text-area-auto-complete v-model="htnr.t12p15_1"
                               xxl
                               :history.sync="history.t12p15_1" />
         </p>
         <!--   t12p16     -->
         <p>（2）
-            <ht-auto-complete v-model="htnr.t12p16_1"
+            <ht-text-area-auto-complete v-model="htnr.t12p16_1"
                               xxl
                               :history.sync="history.t12p16_1" />
         </p>
@@ -367,7 +367,7 @@
         </p>
         <!--   t13p6     -->
         <p>2．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t13p6_1"
                               :disabled="htnr.t13p1_1 !== '2'"
                               :history.sync="history.t13p6_1" />

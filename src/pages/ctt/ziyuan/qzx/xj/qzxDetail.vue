@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<!-- 业务基本信息 -->
-		<template>
+		<template v-if="ywbh">
 			<div class="bit-title">
 				<bit-title title="业务信息"></bit-title>
 			</div>
@@ -185,7 +185,49 @@
 			this.ifEdit = this.paramObj.ifEdit;
 			this.showCancelBtn = this.paramObj.showCancelBtn;
 			this.zhuxiaoYwxh = this.paramObj.zhuxiaoYwxh;
-			this.doFresh();
+			//首次期转现，需要传入zxh，并且没有业务编号
+			this.zxh = this.paramObj.zxh;
+			if (this.ywbh) { //期转现业务已经生成
+				this.doFresh();
+			} else { //首次期转现
+				// 通过接口获取
+				let pData = {
+					"query": {}
+				}
+				pData.query.zxh = this.zxh
+
+				//获取幢详细信息
+				getZh1ByTj(pData).then(resp => {
+					//获取数据并校验数据
+					this.zhxx = resp.rows[0];
+					//默认将期幢信息复制给现幢
+					this.zhxx_xf = JSON.parse(JSON.stringify(this.zhxx));
+					//现幢的信息修改
+					this.zhxx_xf.jzhwzht = 3;
+					this.zhxx_xf.qxfmc = "现房";
+					this.zhxx_xf.zxh = null;
+					this.zhxx_xf.ywbh = null;
+				});
+
+				//获取期幢下的户信息
+				zy_query("h", {
+					zxh: this.zxh
+				}).then(resp => {
+					this.oldHuList = resp.rows;
+					//拷贝老户数据到新户newHuList
+					for (let huItem of this.oldHuList) {
+						let newHu1 = JSON.parse(JSON.stringify(huItem));
+						newHu1.biaoti = "原户序号" + newHu1.hxh;
+						newHu1._oldObj = huItem;
+						//新房某些信息置空
+						newHu1.hxh = null;
+						newHu1.ywbh = null;
+						newHu1.zxh = null;
+						this.newHuList.push(newHu1);
+					}
+				})
+			}
+
 		},
 		watch: {
 
@@ -198,12 +240,6 @@
 				this.zhxx_xf = null; //现幢
 				this.oldHuList = []; //期幢下户的集合
 				this.newHuList = [];
-				// 通过接口获取
-				let pData = {
-					"query": {}
-				}
-				pData.query.zxh = this.zxh
-				pData.query.issfyx = "1"
 
 				//获取业务相关的业务信息、资源信息（期幢、现幢、期户列表、现户列表）
 				this.$http.post("/businesszy/zh1/queryywdetail", {
@@ -237,6 +273,11 @@
 			 */
 			qzx() {
 				console.log("期转现保存")
+				//校验户有没有
+				if (!this.oldHuList || this.oldHuList.length == 0) {
+					this.$message.error("期幢下没有户信息，不能做期转现新建业务！");
+					return false;
+				}
 				//校验幢信息
 				this.$refs.form.validate();
 				if (!this.valid_zh) {
@@ -296,23 +337,27 @@
 				console.log("初步校验通过", this.newHuList);
 				console.log("新=户数据hs", hs);
 				let postData = {
-					ywxh: this.yewuMap.ywxh,
+					ywxh: this.ywbh ? this.yewuMap.ywxh : this.ywxh, //有业务时，传yewuMap里ywxh，没有则是首次期转现，传入参ywxh
 					ywbh: this.ywbh,
 					oldzh1: [this.zhxx],
 					zh1: [this.zhxx_xf],
 					hs: hs
 				};
 				this.$http.post("/businesszy/qzx", postData).then(res => {
-					this.is_success = true;
-					// this.doFresh();
+					if (!this.ywbh) {
+						this.ywbh = res.ywbh;
+					}
+					//回显最新信息
+					this.doFresh();
 					this.$message.success("操作成功");
 				}).catch(err => {
 					this.$message.error(err);
 				});
 			},
-			//注销
+
+			//注销：期转现注销首次新建业务
 			qzxCancel() {
-				console.log("注销");
+				console.log("期转现注销首次新建业务");
 				//oldzh1：传现幢,zh1：传期幢；幢的jzhwzht得变为对应的字段。
 				let p_oldzh1 = JSON.parse(JSON.stringify(this.zhxx_xf));
 				let p_zh1 = JSON.parse(JSON.stringify(this.zhxx));

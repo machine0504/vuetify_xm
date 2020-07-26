@@ -99,7 +99,7 @@
 
 
         <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
-            <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="250" outlined color="#3198df">税务申报</v-btn>
+            <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="250" outlined color="#3198df">税款申报</v-btn>
             <v-btn v-else @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
@@ -225,14 +225,14 @@ export default {
         console.log(checkbox);
         let money = 0;
         for(let i = 0;item.length > i; i++){
-            money = money + item[i].xzhbqfs
+            money = (money*100 + item[i].xzhbqfs*100)/100;
         }
         console.log('money');
         console.log(money);
         if(checkbox == false){
-            this.zhiFuJinEr = this.zhiFuJinEr - money;
+            this.zhiFuJinEr = (this.zhiFuJinEr*100 - money*100)/100;
         }else{
-            this.zhiFuJinEr = this.zhiFuJinEr + money;
+            this.zhiFuJinEr = (this.zhiFuJinEr*100 + money*100)/100;
         }
         console.log('zhiFuJinEr');
         console.log(this.zhiFuJinEr);
@@ -263,11 +263,11 @@ export default {
                 }
                 if (this.shuiData[i].sfzjs == '转让方') {
                     this.zhuanRangData.push(this.shuiData[i]);
-                    this.zhuanRangZongJi = this.zhuanRangZongJi + this.shuiData[i].xzhbqfs;
+                    this.zhuanRangZongJi = (this.zhuanRangZongJi*100 + this.shuiData[i].xzhbqfs*100)/100;
                 }
                 if (this.shuiData[i].sfzjs == '承受方') {
                     this.chenShouData.push(this.shuiData[i]);
-                    this.chenShouZongJi = this.chenShouZongJi + this.shuiData[i].xzhbqfs;
+                    this.chenShouZongJi = (this.chenShouZongJi*100 + this.shuiData[i].xzhbqfs*100)/100;
                 }
             }
             this.zhuanRangZongJi = this.zhuanRangZongJi.toFixed(2);
@@ -278,39 +278,42 @@ export default {
             this.ifNeedTaxDeclaration = false;
             //总金额-------
             for(let i = 0; this.allList.fei.length > i; i++){
-                this.zje = this.zje + this.allList.fei[i].xzhbqfs;
+                this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
                 if(this.allList.fei[i].sfzzt == -1){
                     this.ifNeedTaxDeclaration = true;
                 }
             }
             for(let i = 0; this.allList.fksfk.length > i; i++){
-                this.zje = this.zje + this.allList.fksfk[i].xzhbqfs;
+                this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
                 if(this.allList.fksfk[i].sfzzt == -1){
                     this.ifNeedTaxDeclaration = true;
                 }
             }
             for(let i = 0; this.allList.ldgh.length > i; i++){
-                this.zje = this.zje + this.allList.ldgh[i].xzhbqfs;
+                this.zje = (this.zje*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
                 if(this.allList.ldgh[i].sfzzt == -1){
                     this.ifNeedTaxDeclaration = true;
                 }
             }
             for(let i = 0; this.allList.shui.length > i; i++){
-                this.zje = this.zje + this.allList.shui[i].xzhbqfs;
+                this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;
                 if(this.allList.shui[i].sfzzt == -1){
                     this.ifNeedTaxDeclaration = true;
                 }
             }
             for(let i = 0; this.allList.wxzj.length > i; i++){
-                this.zje = this.zje + this.allList.wxzj[i].xzhbqfs;
+                this.zje = (this.zje*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
                 if(this.allList.wxzj[i].sfzzt == -1){
                     this.ifNeedTaxDeclaration = true;
                 }
             }
-            this.zje = this.zje.toFixed(2);
         });
     },
     async submit1(){
+        if(!this.allList.fei&&!this.allList.fksfk&&!this.allList.ldgh&&!this.allList.shui&&!this.allList.wxzj){
+            this.sheet = !this.sheet;
+        }
+
         if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
             this.$message.error("请勾选需要支付的费用!");
             return;
@@ -387,10 +390,11 @@ export default {
         // data2.orderInfo = {};
         // data2.orderInfo.payOrderNo = this.payOrderNo;
         // data2.orderInfo.orderNo = this.orderNo;
-        if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
-            this.$message.error("请勾选需要支付的费用!");
-            return;
-        }
+
+        // if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+        //     this.$message.error("请勾选需要支付的费用!");
+        //     return;
+        // }
         this.$http.post('/workflow/submit', data).then(res => {
             console.log('立即支付');
             console.log(res);
