@@ -106,7 +106,6 @@ export default {
 		if (this.cordova && !this.appShow) {
 			console.log('进入cordova');
 			document.addEventListener('deviceready',() => {
-				navigator.splashscreen.hide();
 					//////APP自动升级
 					try {
 						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
