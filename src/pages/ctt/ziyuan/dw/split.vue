@@ -69,9 +69,9 @@
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input v-model="dw.lx[0].gddhhm" label="固定电话" disabled></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input v-model="dw.lx[0].yddhhm" label="移动电话" disabled></bit-input>
-								</v-col>
+								</v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input v-model="dw.lx[0].qqh" label="QQ号" disabled></bit-input>
 								</v-col>
@@ -159,9 +159,9 @@
 												<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 													<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :rules="validateRules.fixedPhoneRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 													<bit-input v-model="dwItem.lx[0].yddhhm" maxlength="11" :counter="11" label="移动电话" :rules="validateRules.mobileRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
-												</v-col>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 													<bit-input v-model="dwItem.lx[0].qqh" maxlength="20" :counter="20" label="QQ号" :rules="validateRules.intRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
 												</v-col>

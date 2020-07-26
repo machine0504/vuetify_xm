@@ -99,6 +99,7 @@
                         <v-row>
                             <v-col v-for="(label,index) in cfg.formItems"
                                    :key="'form-'+ index"
+                                   v-show="(cfg.editable && !label.hideOnEdit) || !cfg.editable"
                                    class="py-0"
                                    cols="12"
                                    sm="6"
