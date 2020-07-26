@@ -18,13 +18,12 @@ const updateScrollBar = (el) => {
     // console.log(railX.clientHeight);//15
     // console.log("_top");
     // console.log(_top);
-    // console.log("waibu_row.offsetHeight");
-    // console.log(waibu_row.offsetHeight);//476
+    // console.log("waibu_row.getBoundingClientRect().top");
+    // console.log(waibu_row.getBoundingClientRect().top);//476
     // console.log("_top");
     // console.log(_top);
-    // console.log("_tbody.getBoundingClientRect()");
-    // console.log(_tbody.getBoundingClientRect());
-    let aaa = waibu_row.offsetHeight - _tbody.getBoundingClientRect().top + 130;
+    // console.log("railX.offsetHeight");
+    let aaa =waibu_row.getBoundingClientRect().top - _tbody.getBoundingClientRect().top + waibu_row.offsetHeight - 16;
     // railX.style.top = `${_top-5}px`;
     railX.style.top = `${aaa}px`;
     // railX.style.top = `${waibu_row.offsetHeight-5}px`;

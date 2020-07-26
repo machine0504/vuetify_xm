@@ -87,7 +87,6 @@ export default {
 		},
 		shareFn() {
 			//承载页
-			//http://52.81.9.94:30987/download/html/index.html 开发  http://52.81.9.94:30988/download/html/index.html 测试
 			let sharePageURL = baseUrl.versionUrl.replace('/apk/version.json', '/html/index.html');
 			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
 			let shareUrl = baseUrl.baseUrl + `/common/QRCode?content=${codeContent}`;
