@@ -9,7 +9,7 @@
               :cols="cols"
               align="center"
               justify="center"
-              v-for="(item, k) in initeTypeArray"
+              v-for="(item, k) in typeArray"
               :key="k"
               md="2"
               @click="item.fn"
@@ -265,7 +265,17 @@ export default {
                 }
               });
               this.typeArray = newarr;
-              this.inite();
+              //临时显示图标
+              let liarr=[]
+              this.typeArray.forEach(v=>{
+                if(v.name==='卖抵期房'||v.name==='预售许可新建'||v.name==='卖期房'||v.name==='卖抵现房'||v.name==='卖现房'||v.name==='现售许可新建'||v.name==='首次登记'||v.name==='在建工程抵押'){
+                  liarr.push(v)
+                }else{
+                  this.expanArray.push(v)
+                }
+              })
+              this.typeArray=liarr
+              //this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
           //银行
@@ -313,7 +323,17 @@ export default {
                 }
               });
               this.typeArray = newarr;
-              this.inite();
+              //临时显示图标
+              let liarr=[]
+              this.typeArray.forEach(v=>{
+                if(v.name==='现房抵押'||v.name==='存量房抵押'||v.name==='存量房最高额抵押'||v.name==='在建工程抵押'){
+                  liarr.push(v)
+                }else{
+                  this.expanArray.push(v)
+                }
+              })
+              this.typeArray=liarr
+              //this.inite();
             });
         } else if (e.dwinfo.dwlb === "法院") {
           //法院
@@ -511,7 +531,17 @@ export default {
               }
             });
             this.typeArray = newarr;
-            this.inite();
+            //临时添加
+            let liarr=[]
+              this.typeArray.forEach(v=>{
+                if(v.name==='转出抵存量房'||v.name==='转出存量房'||v.name==='存量房抵押'||v.name==='现房抵押'){
+                  liarr.push(v)
+                }else{
+                  this.expanArray.push(v)
+                }
+              })
+            this.typeArray=liarr
+            //this.inite();
           });
       }
     },
