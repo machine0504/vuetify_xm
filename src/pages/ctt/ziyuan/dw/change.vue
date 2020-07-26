@@ -397,6 +397,18 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
+					//检验邮政编码长度
+					for (let i=0;i<this.newItems.length;i++) {
+						let obj = this.newItems[i]
+						let lxlist = obj.lx
+						console.log('联系lxlist',lxlist);
+						for(let j=0;j<lxlist.length;j++){
+							if(lxlist[j].yzbm.length<6){
+								this.$message.error('变更后序号'+(i+1)+'的邮政编码必须为6位，请确认!')
+								return false
+							}
+						}
+					}
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh: this.ywbh_yw,
