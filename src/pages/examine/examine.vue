@@ -512,7 +512,8 @@ export default {
 						zjhm:this.grInfo.dwinfo.zjhm,
 					})
 				}
-				
+				//抵押权评估价格价格默认是成交价格
+				this.jd_ql.dyq.pgjg = this.modulesData.jd_ql.syq.cjjg;
 				//获取资料
 				await this.$api.getZjList({ywbh:this.ywbh}).then(async res => {
 					this.zjlbData = res.buyer;
