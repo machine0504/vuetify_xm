@@ -439,6 +439,13 @@ export default {
 	    }
 	},
 	async activated(){
+		//是否拉取电子证件照
+		if (baseUrl.baseconf.client == 'tls') {
+			this.isgetList=true
+		}
+		else{
+			this.isgetList=false
+		}
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
