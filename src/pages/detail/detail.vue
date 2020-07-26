@@ -439,6 +439,13 @@ export default {
 	    }
 	},
 	async activated(){
+		//是否拉取电子证件照
+		if (baseUrl.baseconf.client == 'tls') {
+			this.isgetList=true
+		}
+		else{
+			this.isgetList=false
+		}
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		//必须得登录
 		if(!this.$bit.storage.getItem('isToken')){
@@ -592,7 +599,7 @@ export default {
 				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
 				this.modulesData.jd_ql.syq.gyqk='';
 			}else if(this.modulesData.jd_gr.length==1){
-				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+				this.gyqkOpts = [{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
 				this.modulesData.jd_ql.syq.gyqk='单独所有';
 			}else if(this.modulesData.jd_gr.length>1){
 				let jd_gr_length = 0;
@@ -607,7 +614,7 @@ export default {
 						this.modulesData.jd_ql.syq.gyqk = '共同共有';
 					}
 				}else{
-					this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+					this.gyqkOpts = [{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
 					this.modulesData.jd_ql.syq.gyqk='单独所有';
 				}
 				

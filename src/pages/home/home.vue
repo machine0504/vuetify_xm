@@ -127,7 +127,7 @@ export default {
 				this.$confirm('未登录或登录已过期!code_003',[{text:'知道了',onPress:()=>{
 					this.$bit.storage.clear();
 					this.$bit.session.clear();
-					this.$bit.router.replace('/login')
+					this.$bit.router.replace('/login');
 				}}])
 			}else{
 				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了',onPress:()=>{
