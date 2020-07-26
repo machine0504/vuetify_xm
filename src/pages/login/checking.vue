@@ -43,7 +43,7 @@
         </v-row>
       </v-form>
       <v-row justify="space-between">
-        <v-btn text @click="goPage" dark>密码登录</v-btn>
+        <v-btn text @click="goPage">密码登录</v-btn>
         <!-- <v-btn text dark @click="dialog=true">其它登录</v-btn> -->
       </v-row>
       <v-row justify="center">
@@ -127,9 +127,6 @@ export default {
               this.$router.replace("/index");
             }
           })
-          .catch(err => {
-            this.$message.error(err);
-          });
       }
     },
     goPage() {

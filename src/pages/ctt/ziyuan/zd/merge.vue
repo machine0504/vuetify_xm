@@ -55,7 +55,7 @@
 								disabled  auto-grow ></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
-								<bit-input label="小区/院号" v-model="zdItem.xqyh" 
+								<bit-input label="小区/院号" v-model="zdItem.xqyh"
 								maxlength="20" :counter="20" disabled  auto-grow></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -119,7 +119,7 @@
 								maxlength="100" :counter="100"  disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
-								<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh" 
+								<bit-input label="宗地图元序号" v-model="zdItem.zdtyxh"
 								maxlength="20" :counter="20"  disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -127,7 +127,7 @@
 								maxlength="100" :counter="100" disabled></bit-input>
 							</v-col>
 							<v-col class="py-0" cols="12" sm="6" lg="4">
-								<bit-input label="说明" v-model="zdItem.shm" 
+								<bit-input label="说明" v-model="zdItem.shm"
 								maxlength="500" :counter="500" auto-grow disabled></bit-input>
 							</v-col>
 						</v-row>
@@ -231,7 +231,7 @@
 							maxlength="100" :counter="100" ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
-							<bit-input label="宗地图元序号" v-model="bussinfo.zdtyxh" :disabled="is_success" :clearable="!is_success" :rules="validateRules.intRules"
+							<bit-input label="宗地图元序号" v-model="bussinfo.zdtyxh" :disabled="is_success" :clearable="!is_success" :rules="validateRules.intMaxLength(20)"
 							maxlength="20" :counter="20" ></bit-input>
 						</v-col>
 						<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -254,7 +254,7 @@
 				<span>合并前</span>
 				<v-icon>mdi-text-box-multiple</v-icon>
 			</v-btn>
-		
+
 			<v-btn @click="resetFresh_1()">
 				<span>合并后</span>
 				<v-icon>mdi-text-box</v-icon>
@@ -262,7 +262,7 @@
 		</v-bottom-navigation>
 		</template>
 	</v-container>
-	
+
 </template>
 
 <script>
@@ -270,7 +270,8 @@
 			NOEmpty,
 			floatRules,
 			float2Rules,
-			intRules
+			intRules,
+            intMaxLength
 		} from '@/common/validate-rules';
 	import { zy_queryywdetail,zyMerge,zy_querybycjrdwmc_all } from '@/apis/ctt-yw/zy.js'
 	export default {
@@ -296,7 +297,8 @@
 			    NOEmpty,
 				floatRules,
 				float2Rules,
-				intRules
+				intRules,
+                intMaxLength
 			}
 		}),
 		computed: {
