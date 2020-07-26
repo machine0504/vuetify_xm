@@ -431,21 +431,18 @@ export default {
 					console.log(res);
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
-						this.isLoad = false;
-						await this.$loading.hide();
-					} else {
-						if (this.listType == 'XFZ') {
+						if(res.zh1.length == 1){
+							await this.stepClick(this.zhuangList[0],1);
+						}else{
 							await this.$loading.hide();
-							this.isLoad = false;
-						} else {
-							await this.$loading.hide();
-							this.isLoad = false;
-							await this.$message.error('未查询到房屋信息!');
 						}
+					} else {
+						await this.$message.error('未查询到幢列表!');
+						await this.$loading.hide();
 					}
 				})
 				.catch(err => {
-					this.isLoad = false;
+					this.$loading.hide();
 				});
 		},
 	}
