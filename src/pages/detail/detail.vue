@@ -348,14 +348,7 @@
 			<!-- 上传资料 -->
 			<template v-if="showData && zjlbData.length>0">
 				<div class="modules-div">
-					<div class="bit-title">
-						<bit-title title="已上传附件资料"></bit-title>
-					</div>
-					<span style="padding-left:10px;color:#F0AD4E" @click="getList" v-if="isgetList">拉取电子证件照</span>
-					<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-						<up-load :display="isEdit!='0'" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-					</div>
+					<up-load :display="isEdit!='0'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</div>
 			</template>
 			
@@ -407,7 +400,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/zjdata';
 import baseUrl from '@/common/baseurl.js';
 import {getZjList} from '../../common/getZjList';
 export default {

@@ -341,13 +341,7 @@
 			<!-- 上传资料 -->
 			<template v-if="zjlbData.length>0">
 				<div class="modules-div">
-					<div class="bit-title">
-						<bit-title title="已上传附件资料"></bit-title>
-					</div>
-					<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-						<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-						<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-					</div>
+					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</div>
 			</template>
 			

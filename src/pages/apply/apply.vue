@@ -300,8 +300,8 @@
 				</div>
 				<!-- 上传资料 拉取-->
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
 					<template v-if="zjlbLoadSt != 'success'">
+						<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
 						<!-- 骨架加载 -->
 						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
 						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
@@ -309,12 +309,7 @@
 						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
 					</template>
 					<template v-if="zjlbLoadSt == 'success'">
-						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title">
-								<span>{{ up.wjmc }}:</span>
-							</div>
-							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-						</div>
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
 				</div>
 

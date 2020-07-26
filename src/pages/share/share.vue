@@ -22,16 +22,13 @@
 					<div class="b" v-if="shareConfig.config3"><bit-tip :tip="shareConfig.config3" center></bit-tip></div>
 				</template>
 			</v-row>
-			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img></v-row>
+			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="shareUrl" max-width="300" max-height="300"></v-img></v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
 					<v-btn v-if="deviceType=='Mobile'" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
 						<v-icon right dark>mdi-share-variant</v-icon>
 						分享给微信好友
 					</v-btn>
-					<!-- <v-btn color="primary" class="ma-2 white--text" outlined @click="getCodeUrlFn">
-           <v-icon right dark>mdi-refresh</v-icon>刷新
-         </v-btn> -->
 				</v-card-actions>
 			</v-row>
 			<!-- <v-row class="ma-0" justify="center">
@@ -50,7 +47,7 @@ export default {
 			isLoad: true,
 			shareConfig: null,
 			shareContent: '',
-			codeUrl: ''
+			shareUrl: ''
 		};
 	},
 	async created() {
@@ -75,31 +72,22 @@ export default {
 		//获取code图片
 		async getCodeUrlFn() {
 			await this.$loading.show();
-			let formdata = new FormData();
-			formdata.append('content', this.shareContent);
-			formdata.append('ywbh', this.$route.query.ywbh ? this.$route.query.ywbh : '');
-			formdata.append('type', 'base64');
-			let timer = setTimeout(async () => {
-				clearTimeout(timer);
-				await this.$api.qRCode(formdata).then(async res => {
-					this.codeUrl = 'data:image/jpeg;base64,' + res;
-					this.isLoad = false;
-					await this.$loading.hide();
-				});
-			}, 300);
+			//承载页
+			let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
+			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
+			this.shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
+			console.log('shareUrl',this.shareUrl)
+			this.isLoad = false;
+			await this.$loading.hide();
 		},
 		shareFn() {	
 			if(baseconf.baseconf.client=='tls'){
 				//皖事通分享
-				let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-				this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+				let wstshareUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+				this.$bit.plugins.bitShare({ imageUrl: wstshareUrl });
 			}else{
 				//承载页
-				let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
-				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
-				let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
-				console.log(shareUrl);
-				this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+				this.$bit.plugins.bitShare({ imageUrl: this.shareUrl });
 			}	
 		}
 	}

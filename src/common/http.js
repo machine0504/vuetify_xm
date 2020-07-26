@@ -66,53 +66,59 @@
 					return Promise.reject(res.msg)
 				} else {
 					await Vue.prototype.$loading.hide();
-					if (res['content']) {
-						await Vue.prototype.$confirm(res.content,[{text:'知道了'}]);
-						return Promise.reject(res.content)
-					} else if (res['msg']) {
-						await Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
-						return Promise.reject(res.msg)
-					} else {
-						await Vue.prototype.$confirm('返回格式不正确!',[{text:'知道了'}]);
-						return Promise.reject('返回格式不正确!')
+					if(response.config['errorHandle']&&response.config['errorHandle']==false){
+						return Promise.reject(res);
+					}else{
+						if (res['content']) {
+							await Vue.prototype.$confirm(res.content,[{text:'知道了'}]);
+							return Promise.reject(res.content)
+						} else if (res['msg']) {
+							await Vue.prototype.$confirm(res.msg,[{text:'知道了'}]);
+							return Promise.reject(res.msg)
+						} else {
+							await Vue.prototype.$confirm('返回格式不正确!',[{text:'知道了'}]);
+							return Promise.reject('返回格式不正确!')
+						}
 					}
-
 				}
 			}
 		}, async error => {
 			await Vue.prototype.$loading.hide();
-			if (error.response && +error.response.status == 401) {
-				await Vue.prototype.$confirm('未登录或登录已过期!code_002',[{text:'知道了',onPress:()=>{
-						storage.clear();
-						session.clear();
-						if(baseconf.baseconf.client=='amazon'){
-							Router.replace('/login')
-						}else{
-							if(storage.getItem('_fromLogin')){
-								Router.replace(`${storage.getItem('_fromLogin')}`)
+			if(response.config['errorHandle']&&response.config['errorHandle']==false){
+				return Promise.reject(error)
+			}else{
+				if (error.response && +error.response.status == 401) {
+					await Vue.prototype.$confirm('未登录或登录已过期!code_002',[{text:'知道了',onPress:()=>{
+							storage.clear();
+							session.clear();
+							if(baseconf.baseconf.client=='amazon'){
+								Router.replace('/login')
+							}else{
+								if(storage.getItem('_fromLogin')){
+									Router.replace(`${storage.getItem('_fromLogin')}`)
+								}
 							}
-						}
-					}}]);
-			} else if (error.response) {
-				//console.log(5)
-				if (error.response.data.msg) {
-					await Vue.prototype.$confirm(error.response.data.msg,[{text:'知道了'}]);
-					return Promise.reject(error.response.data.msg)
+						}}]);
+				} else if (error.response) {
+					//console.log(5)
+					if (error.response.data.msg) {
+						await Vue.prototype.$confirm(error.response.data.msg,[{text:'知道了'}]);
+						return Promise.reject(error.response.data.msg)
+					} else {
+						await Vue.prototype.$confirm(error.response.data,[{text:'知道了'}]);
+						return Promise.reject(error.response.data)
+					}
 				} else {
-					await Vue.prototype.$confirm(error.response.data,[{text:'知道了'}]);
-					return Promise.reject(error.response.data)
-				}
-			} else {
-				//console.log(6)
-				if (error.toString().indexOf('timeout') !== -1) {
-					await Vue.prototype.$confirm('请求超时!',[{text:'知道了'}]);
-					return Promise.reject('请求超时!')
-				} else {
-					await Vue.prototype.$confirm('请求失败!',[{text:'知道了'}]);
-					return Promise.reject('请求失败!')
+					//console.log(6)
+					if (error.toString().indexOf('timeout') !== -1) {
+						await Vue.prototype.$confirm('请求超时!',[{text:'知道了'}]);
+						return Promise.reject('请求超时!')
+					} else {
+						await Vue.prototype.$confirm('请求失败!',[{text:'知道了'}]);
+						return Promise.reject('请求失败!')
+					}
 				}
 			}
-
 		})
 
 		export default service
