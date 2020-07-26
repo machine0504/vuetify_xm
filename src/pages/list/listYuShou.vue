@@ -135,6 +135,7 @@ export default {
 
 	},
 	async mounted() {
+		this.choosedArr = [];
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.getZhDataFn();
