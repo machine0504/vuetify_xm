@@ -49,7 +49,7 @@
 										</v-expansion-panel-header>
 										<v-expansion-panel-content>
 											<v-row>
-												<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success" :zdxhItems="zdxhItems"></bit-res-zh1>
+												<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success"></bit-res-zh1>
 											</v-row>
 										</v-expansion-panel-content>
 									</v-expansion-panel>

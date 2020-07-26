@@ -52,14 +52,7 @@
 
 						<!-- 未获取到或匹配到数据 start -->
 						<template v-slot:no-data>
-							<bit-empty tip="未获取到数据">
-								<template v-slot:btn>
-									<v-btn depressed small color="primary" @click="init">
-										<v-icon size="18">mdi-refresh</v-icon>
-										<span style="line-height: 20px;">刷新</span>
-									</v-btn>
-								</template>
-							</bit-empty>
+							<bit-empty tip="未获取到数据"></bit-empty>
 						</template>
 						<template v-slot:no-results>
 							<bit-empty tip="未匹配到数据"></bit-empty>
