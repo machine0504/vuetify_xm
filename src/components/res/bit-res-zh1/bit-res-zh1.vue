@@ -13,19 +13,19 @@
 			<bit-input label="幢编码" v-model="zh1.zhbm" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select v-show="zdxhItems.length > 0" label="宗地坐落" :disabled="!isAdd" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
+			<bit-select v-show="isAdd" label="宗地坐落" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
 			 :items="zdxhItems"></bit-select>
-			<bit-input v-show="zdxhItems.length == 0" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
+			<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="项目名称" v-model="zh1.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
 			 :disabled="!ifEdit" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="开发单位" v-model="zh1.kfdwmc" :disabled="!isAdd" auto-grow></bit-input>
+			<bit-input label="开发单位" v-model="zh1.kfdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="测绘单位" v-model="zh1.chdwmc" :disabled="!isAdd" auto-grow></bit-input>
+			<bit-input label="测绘单位" v-model="zh1.chdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable

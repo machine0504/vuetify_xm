@@ -25,7 +25,7 @@
 			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img></v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
-					<v-btn color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+					<v-btn v-if="baseUrl.baseconf.deviceType=='Mobile'" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
 						<v-icon right dark>mdi-share-variant</v-icon>
 						分享给微信好友
 					</v-btn>
@@ -34,9 +34,9 @@
          </v-btn> -->
 				</v-card-actions>
 			</v-row>
-			<v-row class="ma-0" justify="center">
+			<!-- <v-row class="ma-0" justify="center">
 				<v-card-actions><bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip></v-card-actions>
-			</v-row>
+			</v-row> -->
 		</v-card>
 	</v-container>
 </template>

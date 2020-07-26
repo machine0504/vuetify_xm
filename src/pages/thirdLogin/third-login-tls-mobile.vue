@@ -44,16 +44,17 @@ export default {
 						this.$bit.storage.setItem('isLogin', true);
 						this.$bit.storage.setItem('isToken', res.token);
 						this.$bit.storage.setItem('wstToken', _wstToken);
+						this.$bit.storage.setItem('_fromLogin', 'third-login-tls-mobile');
 						this.$store.commit('isLogin', true);
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);
 						let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 						await this.$bit.router.replace(replaceUrl);
-					}).catch(async err=>{
-						
-					})
+					}).catch(async err=>{})
 				} else {
-					await this.$confirm('未获取的token,请重试!',[{text:'知道了'}])
+					await this.$confirm('未获取到token,请重试!',[{text:'知道了',onPress:()=>{
+						this.$bit.plugins.bitExit();
+					}}])
 				}
 			}
 		}
