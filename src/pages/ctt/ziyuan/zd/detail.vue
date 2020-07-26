@@ -52,11 +52,11 @@
 									:rules="validateRules.NOEmpty"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="路街巷" v-model="bussinfo.ljx" :rules="validateRules.NOEmpty" 
+									<bit-input label="路街巷" v-model="bussinfo.ljx" :rules="validateRules.NOEmpty"
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="小区/院号" v-model="bussinfo.xqyh" :rules="validateRules.NOEmpty" 
+									<bit-input label="小区/院号" v-model="bussinfo.xqyh" :rules="validateRules.NOEmpty"
 									maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -68,15 +68,15 @@
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="南至" v-model="bussinfo.nz" :rules="validateRules.NOEmpty" 
+									<bit-input label="南至" v-model="bussinfo.nz" :rules="validateRules.NOEmpty"
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="北至" v-model="bussinfo.bz" :rules="validateRules.NOEmpty" 
+									<bit-input label="北至" v-model="bussinfo.bz" :rules="validateRules.NOEmpty"
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="坐落" v-model="bussinfo.zl" :rules="validateRules.NOEmpty" 
+									<bit-input label="坐落" v-model="bussinfo.zl" :rules="validateRules.NOEmpty"
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success" auto-grow></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -120,8 +120,8 @@
 									maxlength="100" :counter="100" :disabled="is_success" :clearable="!is_success"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="宗地图元序号" v-model="bussinfo.zdtyxh" :rules="validateRules.intRules"
-									maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
+									<bit-input label="宗地图元序号" v-model="bussinfo.zdtyxh" :rules="validateRules.intMaxLength(20)"
+									maxlength="20" :counter="20"  :disabled="is_success" :clearable="!is_success"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 									<bit-input label="宗地图元编码" v-model="bussinfo.zdtybm" :rules="validateRules.NOEmpty"
@@ -166,7 +166,8 @@ import {
 		NOEmpty,
 		floatRules,
 		float2Rules,
-		intRules
+		intRules,
+         intMaxLength,
 	} from '@/common/validate-rules';
 export default {
 	data() {
@@ -185,7 +186,8 @@ export default {
 				NOEmpty,
 				floatRules,
 				float2Rules,
-				intRules
+				intRules,
+                intMaxLength
 			},
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//相当于原来的业务大类
@@ -357,5 +359,5 @@ export default {
 };
 </script>
 <style>
-    
+
 </style>

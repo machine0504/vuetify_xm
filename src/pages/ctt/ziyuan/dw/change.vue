@@ -41,7 +41,7 @@
 										  :items="$selectList.dwlb" ></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="单位全称" v-model="dwItem.dwqch" disabled 
+										<bit-input label="单位全称" v-model="dwItem.dwqch" disabled
 										 maxlength="50" :counter="50" auto-grow></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -49,7 +49,7 @@
 										  :items="$selectList.orgzjlb" ></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="证件号码" v-model="dwItem.zjhm" disabled 
+										<bit-input label="证件号码" v-model="dwItem.zjhm" disabled
 										 :counter="50" ></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -59,7 +59,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input label="发证机关" v-model="dwItem.fzjg" disabled maxlength="50" :counter="50" auto-grow></bit-input>
 									</v-col>
-									
+
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" auto-grow disabled></bit-input>
 									</v-col>
@@ -72,7 +72,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<date-picker label="资质失效日期" placeholder="未获取到值" v-model="dwItem.zzsx2rq" disabled />
 									</v-col>
-									
+
 									<!-- 联系信息 -->
 									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 										<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" disabled :counter="15" label="固定电话" ></bit-input>
@@ -154,7 +154,7 @@
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input label="发证机关" v-model="dwItem.fzjg" maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success" outlined dense auto-grow :rules="validateRules.NOEmpty"></bit-input>
 										</v-col>
-										
+
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.zzzjqc" maxlength="50" :counter="50" label="资质证件全称" auto-grow  outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 										</v-col>
@@ -162,12 +162,12 @@
 											<bit-input v-model="dwItem.zzzjhm" maxlength="50" :counter="50" label="资质证件号码" auto-grow  outlined dense :disabled="is_success" :clearable="!is_success" :rules="validateRules.NOEmpty"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<date-picker label="资质生效日期" placeholder="未获取到值" v-model="dwItem.zzsx1rq" :rules="validateRules.NOEmpty" :disabled="is_success" />
+											<date-picker label="资质生效日期" placeholder="未获取到值" v-model="dwItem.zzsx1rq" :rules="validateRules.dateIsBefore(dwItem.zzsx2rq)" :disabled="is_success" />
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-											<date-picker label="资质失效日期" placeholder="未获取到值" v-model="dwItem.zzsx2rq" :rules="validateRules.NOEmpty" :disabled="is_success" />
+											<date-picker label="资质失效日期" placeholder="未获取到值" v-model="dwItem.zzsx2rq" :rules="validateRules.dateIsAfter(dwItem.zzsx1rq)" :disabled="is_success" />
 										</v-col>
-										
+
 										<!-- 联系信息 -->
 										<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 											<bit-input v-model="dwItem.lx[0].gddhhm" maxlength="15" :counter="15" label="固定电话" :rules="validateRules.fixedPhoneRules" :disabled="is_success" :clearable="!is_success" outlined dense></bit-input>
@@ -245,7 +245,9 @@
 		validateCodeRules,
 		fixedPhoneRules,
 		intRules,
-		emailRules
+		emailRules,
+        dateIsBefore,
+        dateIsAfter,
 	} from '@/common/validate-rules'
 	import  DatePicker from '@/components/date/DatePicker.vue'
 	import {zy_queryywdetail,zyChange,zy_query} from '@/apis/ctt-yw/zy.js'
@@ -260,7 +262,7 @@
 			qhbtn:0,
 			is_success: true,
 			is_show_btn: false,
-			
+
 			oldItems: [],//变更前
 			newItems: [], //变更后
 			valid: true, //form表单校验结果
@@ -278,7 +280,9 @@
 				validateCodeRules,
 				fixedPhoneRules,
 				intRules,
-				emailRules
+				emailRules,
+                dateIsBefore,
+                dateIsAfter,
 			},
 		}),
 		created() {
@@ -286,7 +290,7 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
-			
+
 			//资源列表过来的  或者业务列表的详细过来
 			if(this.paramObj.type){
 				if(this.paramObj.type == 'zybg'){
@@ -380,7 +384,7 @@
 					this.is_show_btn=false
 				}
 			},
-			
+
 			//判断是否可以点击panel下拉展开
 			checkIfExpan(){
 				if(this.oldItems.length>1){
@@ -433,7 +437,7 @@
 					}).catch((err) => {
 						this.$message.error(err);
 					});
-					
+
 				} else {
 					this.$message.error("输入校验不合格!");
 				}

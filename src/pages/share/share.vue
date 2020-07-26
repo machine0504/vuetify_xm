@@ -25,7 +25,7 @@
 			<v-row class="ma-0" justify="center"><v-img class="white--text align-end" :src="codeUrl" max-width="300" max-height="300"></v-img></v-row>
 			<v-row class="ma-0" justify="center">
 				<v-card-actions>
-					<v-btn v-if="baseUrl.baseconf.deviceType=='Mobile'" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
+					<v-btn v-if="deviceType=='Mobile'" color="indigo" class="ma-2 white--text" outlined @click="shareFn">
 						<v-icon right dark>mdi-share-variant</v-icon>
 						分享给微信好友
 					</v-btn>
@@ -41,11 +41,12 @@
 	</v-container>
 </template>
 <script>
-import baseUrl from '@/common/baseurl.js';
+import baseconf from '@/common/baseurl.js';
 /*eslint-disable*/
 export default {
 	data() {
 		return {
+			deviceType:'',
 			isLoad: true,
 			shareConfig: null,
 			shareContent: '',
@@ -53,6 +54,8 @@ export default {
 		};
 	},
 	async created() {
+		console.log(baseconf)
+		this.deviceType = baseconf.baseconf.deviceType;
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
@@ -85,13 +88,19 @@ export default {
 				});
 			}, 300);
 		},
-		shareFn() {
-			//承载页
-			let sharePageURL = baseUrl.versionUrl.replace('/apk/version.json', '/html/index.html');
-			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
-			let shareUrl = baseUrl.baseUrl + `/common/QRCode?content=${codeContent}`;
-			console.log(shareUrl);
-			this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+		shareFn() {	
+			if(baseconf.baseconf.client=='tls'){
+				//皖事通分享
+				let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+				this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+			}else{
+				//承载页
+				let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
+				let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
+				let shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
+				console.log(shareUrl);
+				this.$bit.plugins.bitShare({ imageUrl: shareUrl });
+			}	
 		}
 	}
 };
