@@ -124,10 +124,17 @@ export default {
 			await this.useInitFn();
 		}else{
 			if(baseconf.baseconf.client=='amazon'){
-				this.$message.error('未登录或登录已过期!code_003');
-				this.$bit.router.replace('/login')
+				this.$confirm('未登录或登录已过期!code_003',[{text:'知道了',onPress:()=>{
+					this.$bit.storage.clear();
+					this.$bit.session.clear();
+					this.$bit.router.replace('/login')
+				}}])
 			}else{
-				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了'}]);
+				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了',onPress:()=>{
+					if(this.$bit.storage.getItem('_fromLogin')){
+						this.$bit.router.replace(`${this.$bit.storage.getItem('_fromLogin')}`)
+					}
+				}}]);
 			}
 		}
 		

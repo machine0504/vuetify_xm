@@ -44,7 +44,7 @@
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
+												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1')"
 												:top="false"
 												:bottom="true"
 												:right="true"
@@ -91,13 +91,11 @@
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
-											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
 											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
 												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
+												v-if="(lc.hdmc==ht.jd) && (lc.hdmc=='受理')"
 												:top="false"
 												:bottom="true"
 												:right="true"
@@ -140,15 +138,6 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
-											<!-- <div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-												</template>
-
-											</div> -->
 											<div :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
 												<v-speed-dial
 												class="speed_dial"
