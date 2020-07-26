@@ -107,6 +107,7 @@
                                         <v-row >
                                             <v-col v-for="(label,index) in cfg.formItems"
                                                    :key="'form-'+ index"
+                                                   v-show="(cfg.editable && !label.hideOnEdit) || !cfg.editable"
                                                    class="pa-0 px-2"
                                                    cols="12"
                                                    sm="6"

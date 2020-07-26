@@ -58,8 +58,9 @@ router.beforeEach(async (to, from, next)=>{
 	}
 	//已登录 放行  未登录 跳往登录
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-		console.log('已登录')
+		console.log('已登录',to.fullPath)
 		if(baseconf.baseconf.client=='amazon'){
+			console.log('已登录1',to.fullPath)
 			next();
 		}else{
 			//第三方登录 禁用路由
@@ -70,13 +71,13 @@ router.beforeEach(async (to, from, next)=>{
 			}
 		}
 	}else{
-		console.log('未登录')
+		console.log('未登录',to.fullPath)
 		if(to.path=='/user/joinunit'){
 			next()
 		}else{
 			await store.commit('barShow', false);
 			if(baseconf.baseconf.client=='amazon'){
-				if(to.path=='/login'){
+				if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
 					next()
 				}else{
 					next('/login')
@@ -85,8 +86,13 @@ router.beforeEach(async (to, from, next)=>{
 				if(to.path.indexOf('/third-login')!=-1){
 					next()
 				}else{
-					await Vue.prototype.$confirm('未登录或登录已过期!code_005',[{text:'知道了'}]);
-					next(false)
+					await Vue.prototype.$confirm('未登录或登录已过期!code_005',[{text:'知道了',onPress:()=>{
+						if(storage.getItem('_fromLogin')){
+							next(`${storage.getItem('_fromLogin')}`)
+						}else{
+							next(false)
+						}
+					}}]);
 				}
 			}
 		}

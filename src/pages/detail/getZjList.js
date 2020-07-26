@@ -45,11 +45,11 @@ async function getZjList(userinfo, zjlbData,ywbh) {
                 });
             }
         })
-    } else if (baseconf.baseconf.login == "amazon") {
-        return false
+    } else if (baseconf.baseconf.client == "amazon") {
+        return zjlbData
         //获取token
     } else {
-        return false
+        return zjlbData
     }
 }
 export {

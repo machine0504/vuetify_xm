@@ -117,17 +117,24 @@ export default {
     } else {
       this.height = 150;
     }
-		
+		console.log('首页获取的path:',this.$route.fullPath)
 		//判断是否登录没有登录跳往登录页
 		if(this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')){
 			await this.topathFn();
 			await this.useInitFn();
 		}else{
 			if(baseconf.baseconf.client=='amazon'){
-				this.$message.error('未登录或登录已过期!code_003');
-				this.$bit.router.replace('/login')
+				this.$confirm('未登录或登录已过期!code_003',[{text:'知道了',onPress:()=>{
+					this.$bit.storage.clear();
+					this.$bit.session.clear();
+					this.$bit.router.replace('/login');
+				}}])
 			}else{
-				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了'}]);
+				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了',onPress:()=>{
+					if(this.$bit.storage.getItem('_fromLogin')){
+						this.$bit.router.replace(`${this.$bit.storage.getItem('_fromLogin')}`)
+					}
+				}}]);
 			}
 		}
 		

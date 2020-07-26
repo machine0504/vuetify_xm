@@ -58,7 +58,7 @@ export const formItems = [
         text: '图元序号',
         value: 'jfctyxh',
         type: 'input',
-        rules: validateRules.maxLength(12),
+        rules: validateRules.intMaxLength(12),
         maxlength: 12,
         counter: true,
         number: true,
@@ -85,7 +85,7 @@ export const formItems = [
         type: 'input',
         counter: true,
         maxlength: 3,
-        rules: validateRules.maxLength(3),
+        rules: validateRules.intMaxLength(3),
         number: true,
     },
     // {
