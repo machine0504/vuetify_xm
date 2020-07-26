@@ -15,13 +15,14 @@
 							<v-col cols="12" class="py-2">
 								<bit-input label="幢序号" v-model="zxh" clearable></bit-input>
 							</v-col>
-							<v-col cols="12" class="py-2">
-								<v-text>期现房：</v-text>
-								<v-btn-toggle v-model="jzhwzht" rounded group dense>
-									<v-btn value="2" outlined color="blue">期房</v-btn>
-									<v-btn value="3" outlined color="blue">现房</v-btn>
+							<v-col cols="12" class="py-2 px-4">
+								<div class="d-inline">期现房：</div>
+								<v-btn-toggle  v-model="jzhwzht" active-class="blue darken-3" dark="">
+									<v-btn value="2">期房</v-btn>
+									<v-btn value="3">现房</v-btn>
 								</v-btn-toggle>
 							</v-col>
+							<v-divider class="mx-3 grey"></v-divider>
 						</div>
 					</div>
 					<v-col class="py-0 d-flex justify-space-around" cols="12">
@@ -437,4 +438,9 @@
 	.btnzIndex{
 		z-index: 5 !important
 	}
+	
+	/* .v-btn--active{
+		background-color: #1565C0 !important;
+		color: white !important;
+	} */
 </style>
