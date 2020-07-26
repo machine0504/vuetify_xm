@@ -81,9 +81,9 @@
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" :clearable="!is_success"  :rules="validateRules.fixedPhoneRules" outlined dense></bit-input>
 										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
+										<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.yddhhm" :disabled="is_success" maxlength="11" :counter="11" label="移动电话" :clearable="!is_success" :rules="validateRules.mobileRules"  outlined dense></bit-input>
-										</v-col>
+										</v-col> -->
 										<v-col class="py-0" cols="12" sm="6" lg="4">
 											<bit-input v-model="lxObj.qqh" :disabled="is_success" maxlength="20" :counter="20" label="QQ号" :clearable="!is_success" :rules="validateRules.intRules"  outlined dense></bit-input>
 										</v-col>
