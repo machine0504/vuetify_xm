@@ -217,7 +217,7 @@
 						{text: '申请时间',value: "cjsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						// {text: '坐落',value: 'zl',align: 'center'},
+					    {text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
@@ -228,7 +228,7 @@
 						{text: '办结时间',value: "wcsj",align: 'center'},
 						{text: '业务状态',value: "ztmc",align: 'center'},
 						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						// {text: '坐落',value: 'zl',align: 'center'},
+						{text: '坐落',value: 'zl',align: 'center'},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{
@@ -257,6 +257,7 @@
 					this.czBtn = false
 					let ywxh = this.ywxh
 					let postData = {}
+					postData.zylx="h"
 					if(this.activeBtn == 0){
 						postData.zt = this.activeBtn
 						this.cantCz = true
