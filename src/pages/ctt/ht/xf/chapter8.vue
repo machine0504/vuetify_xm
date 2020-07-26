@@ -11,7 +11,7 @@
         <p>2．该商品房所在建筑区划内的道路（属于城镇公共道路的除外）、绿地（属于城镇公共绿地或者明示属于个人的除外）、占用业主共有的道路或者其他场地用于停放汽车的车位、物业服务用房；</p>
         <!--   t19p5     -->
         <p>3．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t19p5_1"
                               :history.sync="history.t19p5_1" />
         </p>
@@ -19,19 +19,17 @@
         <p>（三）双方对其他配套设施约定如下：</p>
         <!--   t19p7     -->
         <p>1．规划的车位、车库：
-            <ht-auto-complete v-model="htnr.t19p7_1"
+            <ht-text-area-auto-complete v-model="htnr.t19p7_1"
                               :history.sync="history.t19p7_1" />
-            ；
         </p>
         <!--   t19p8     -->
         <p>2．会所：
-            <ht-auto-complete v-model="htnr.t19p8_1"
+            <ht-text-area-auto-complete v-model="htnr.t19p8_1"
                               :history.sync="history.t19p8_1" />
-            ；
         </p>
         <!--   t19p9     -->
         <p>3．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t19p9_1"
                               :history.sync="history.t19p9_1" />
         </p>
@@ -53,13 +51,13 @@
         <p>5．买受人使用该商品房期间，不得擅自改变该商品房的用途、建筑主体结构和承重结构。</p>
         <!--   t21p6     -->
         <p>6．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t21p6_1"
                               :history.sync="history.t21p6_1" />
         </p>
         <!--   t21p7     -->
         <p>7．
-            <ht-auto-complete xxl
+            <ht-text-area-auto-complete xxl
                               v-model="htnr.t21p7_1"
                               :history.sync="history.t21p7_1" />
         </p>

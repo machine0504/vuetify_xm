@@ -387,31 +387,13 @@
 			 * 合并
 			 */
 			async goMerge(){
-				let haveRight = false;//资源是否有权利
-				await this.$zy_querySfql("zd",this.selectedItems).catch(err => {
-					haveRight = true;
-				});
-				if(haveRight){
-					return false;
-				}
-				if(!this.selectedItems.length || this.selectedItems.length < 2 ){
-				    this.$message.error('待合并宗地不能少于2个,请确认!')
-					return false
-				}else if(this.selectedItems.length > 5){
-					this.$message.error("目前待合并宗地最多为5个,请确认!");
-					return false
-				}else {
-					for (let i=0;i<this.selectedItems.length-1;i++) {
-						if(this.selectedItems[i].djzqxh && this.selectedItems[i+1].djzqxh){
-							if(this.selectedItems[i].djzqxh!=this.selectedItems[i+1].djzqxh){
-								this.$message.error('待合并宗地必须在同一地籍子区下,请确认!')
-								return false
-							}
-						}else{
-							this.$message.error('待合并层没有隶属地籍子区信息,不能合并,请确认!')
-							return false
-						}
-						
+				if(this.$ctt_checkMerge(this.selectedItems, "zd", "djzqxh")){
+					let haveRight = false;//资源是否有权利
+					await this.$zy_querySfql("zd",this.selectedItems).catch(err => {
+						haveRight = true;
+					});
+					if(haveRight){
+						return false;
 					}
 					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)

@@ -51,8 +51,8 @@ export const formItems = [
         value: 'jfcmj',
         type: 'input',
         rules: validateRules.mjRules,
-        number: true,
         counter: true,
+        maxlength: 15,
     },
     {
         text: '图元序号',
