@@ -6,6 +6,7 @@ const $APPCONSTANT = {
 	OPER_SUCCESS: "操作成功",
 	OPER_ERROR: "操作失败",
 	ERR_NOT_NULL: "必填信息不能为空",
+	ERR_NULL_SPYJ: "意见内容不能为空",
 	ITEMSPERPAGE: 10
 }
 console.log("cttbase加载初始");
