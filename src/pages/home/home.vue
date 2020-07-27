@@ -275,6 +275,8 @@ export default {
                 }
               })
               this.typeArray=liarr
+              //中文拼音排序
+              this.typeArray=this.typeArray.sort((a,b)=>{return a.name.localeCompare(b.name,'zh-CN')})
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
@@ -333,6 +335,8 @@ export default {
                 }
               })
               this.typeArray=liarr
+              //中文拼音排序
+              this.typeArray=this.typeArray.sort((a,b)=>{return a.name.localeCompare(b.name,'zh-CN')})
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "法院") {
@@ -541,6 +545,8 @@ export default {
                 }
               })
             this.typeArray=liarr
+            //中文拼音排序
+            this.typeArray=this.typeArray.sort((a,b)=>{return a.name.localeCompare(b.name,'zh-CN')})
             //this.inite();
           });
       }
