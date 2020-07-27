@@ -97,6 +97,22 @@
 						console.log("未保存过当前业务的合同数据");
 						this.htnr.t2p1_1 = this.ywInfo.t6p3_4;
 					}
+                    //使用页面传递的数据
+                    if(!this.htnr.hasSaved){
+                        let dysj = this.$bit.router.get(this)
+                        if(!this.ywInfo.pgjg && dysj.pgjg){
+                            this.ywInfo.pgjg = dysj.pgjg
+                        }
+                        if(!this.ywInfo.cjjg && dysj.cjjg){
+                            this.ywInfo.cjjg = dysj.cjjg
+                        }
+                        if(!this.ywInfo.qlqsrq && dysj.qlqsrq){
+                            this.ywInfo.qlqsrq = dysj.qlqsrq
+                        }
+                        if(!this.ywInfo.qljsrq && dysj.qljsrq){
+                            this.ywInfo.qljsrq = dysj.qljsrq
+                        }
+                    }
                     this.ywInfoIsOk = true
                 })
             }else{

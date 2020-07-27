@@ -35,11 +35,11 @@ export default {
 				this.$bit.session.clear();
 				this.$store.commit('isLogin', false);
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
-					this.$bit.storage.setItem('isLogin', true);
-					this.$bit.storage.setItem('isToken', res.token);
-					this.$bit.storage.setItem('wstToken', _wstToken);
-					this.$bit.storage.setItem('_fromLogin', 'third-login-tls-mobile');
-					this.$store.commit('isLogin', true);
+					await this.$bit.storage.setItem('isLogin', true);
+					await this.$bit.storage.setItem('isToken', res.token);
+					await this.$bit.storage.setItem('wstToken', _wstToken);
+					await this.$bit.storage.setItem('_fromLogin', 'third-login-tls-mobile');
+					await this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
