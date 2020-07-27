@@ -5,7 +5,7 @@
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(买方)</h4>
             <v-checkbox  v-if="(chenShouData[0].sfzzt=='-1') || ifAmazon || (chenShouData[0].sfzzt=='0')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label="">
             </v-checkbox>
-            <div style="position:absolute;top:20px;right:10px;">
+            <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{chenShouData[0].sfzzt | getSfzztName}}</v-chip>
             </div>
             <template v-if="chenShouData.length > 0">
@@ -24,7 +24,7 @@
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(卖方)</h4>
             <v-checkbox v-if="(zhuanRangData[0].sfzzt=='-1') || ifAmazon || (zhuanRangData[0].sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
             </v-checkbox>
-            <div style="position:absolute;top:20px;right:10px;">
+            <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{zhuanRangData[0].sfzzt | getSfzztName}}</v-chip>
             </div>
             <template v-if="zhuanRangData.length > 0">
@@ -43,7 +43,7 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
             <v-checkbox v-if="(allList.ldgh[0].sfzzt=='-1') || ifAmazon || (allList.ldgh[0].sfzzt=='0')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label="">
             </v-checkbox>
-            <div style="position:absolute;top:20px;right:10px;">
+            <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="deep-orange">{{allList.ldgh[0].sfzzt | getSfzztName}}</v-chip>
             </div>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
@@ -60,7 +60,7 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
             <v-checkbox v-if="(allList.fei[0].sfzzt=='-1') || ifAmazon || (allList.fei[0].sfzzt=='0')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label="">
             </v-checkbox>
-            <div style="position:absolute;top:20px;right:10px;">
+            <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="green">{{allList.fei[0].sfzzt | getSfzztName}}</v-chip>
             </div>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
@@ -77,7 +77,7 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
             <v-checkbox v-if="(allList.fksfk[0].sfzzt=='-1') || ifAmazon || (allList.fksfk[0].sfzzt=='0')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label="">
             </v-checkbox>
-            <div style="position:absolute;top:20px;right:10px;">
+            <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="blue-grey">{{allList.fksfk[0].sfzzt | getSfzztName}}</v-chip>
             </div>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fksfk" :key="index">
@@ -89,13 +89,13 @@
                 </v-col>
             </v-row>
         </v-alert>
-
+ 
 
         <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
             <v-checkbox v-if="(allList.fksfk[0].wxzj=='-1') || ifAmazon || (allList.wxzj[0].sfzzt=='0')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label="">
             </v-checkbox>
-            <div style="position:absolute;top:20px;right:10px;">
+            <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="orange">{{allList.wxzj[0].sfzzt | getSfzztName}}</v-chip>
             </div>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.wxzj" :key="index">

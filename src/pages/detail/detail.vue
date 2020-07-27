@@ -402,7 +402,6 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import baseUrl from '@/common/baseurl.js';
-import {getZjList} from '../../common/getZjList';
 export default {
   components:{upLoad},
 	data(){
@@ -548,10 +547,6 @@ export default {
 					this.isErr = true;
 					await this.$loading.hide();
 				});
-		},
-		//拉取电子证件照
-		async getList(){
-			this.zjlbData=await getZjList(JSON.parse(window.localStorage.getItem('_userinfo')),this.zjlbData,this.ywbh)
 		},
 		//根据ywxh 获取定义
 		async getYwdyFn(){
