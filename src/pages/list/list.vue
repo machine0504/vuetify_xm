@@ -35,6 +35,10 @@
 									楼盘表
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 								</v-btn>
+								<v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
+									地图
+									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+								</v-btn>
 							</template>
 							<!-- 历史记录 单位/个人 -->
 							<template v-if="listType == 'DW' || listType == 'GR'">
@@ -318,6 +322,11 @@ export default {
 		//楼盘表
 		goLPBFn(item) {
 			this.$bit.router.push('/louPanBiao', { lh: encodeURIComponent(item.lh), zxh: item.zxh, ywxh: this.ywxh });
+		},
+		//地图
+		goMapFn(item){
+			console.log(item)
+			this.$bit.router.push('/mymap',{searchkey:item.zhdjdydm?item.zhdjdydm:''})
 		},
 		//撤销
 		async cancelFn(item) {
