@@ -551,7 +551,7 @@ export default {
 		},
 		//维护合同
 		goContractFn1(ht){
-			this.$bit.router.push(`${ht.lj}${this.$bit.transformObjToUrl(this.jd_ql.dyq)}`);
+			this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.jd_ql.dyq)).replace('?','&')}`);
 		},
 		//快捷输入意见
 		setYJFn(yj,type){

@@ -29,100 +29,7 @@
 								<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 								<v-expansion-panel-header>序号{{i+1}}</v-expansion-panel-header>
 								<v-expansion-panel-content>
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<v-autocomplete label="所属单位名称" v-model="bussinfo.dwxh" :items="items" :loading="isLoading" :search-input.sync="search"
-										 no-data-text="未匹配到信息,请切换关键字" item-text="item_text" item-value="item_value" :disabled="is_success" :clearable="!is_success" flat cache-items
-										></v-autocomplete>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="个人类别" v-model="bussinfo.grlb" :items="$selectList.grlb" :disabled="is_success" item-text="dickey" item-value="dickey"
-										:rules="validateRules.NOEmpty"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="个人全称" v-model="bussinfo.grqch" :rules="validateRules.nameRules"
-										maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="证件类别" v-model="bussinfo.zjlb" :items="$selectList.personzjlb" :disabled="is_success" item-text="dickey" item-value="dickey"
-										:rules="validateRules.NOEmpty"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<!-- <bit-input v-if="bussinfo.zjlb === '居民身份证'" label="证件号码" v-model="bussinfo.zjhm" 
-										:rules="validateRules.IDRules"  :validate-on-blur="toUper()"
-										maxlength="18" :counter="18" :disabled="is_success" :clearable="!is_success"></bit-input> -->
-										<bit-input label="证件号码" v-model="bussinfo.zjhm" :rules="validateRules.NOEmpty"
-										maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="户籍" v-model="bussinfo.lxs" :items="$ctt_computed_lxs(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
-										:rules="validateRules.NOEmpty"></bit-select>
-									</v-col>
-									<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="户籍-市" v-model="bussinfo.lxshi" :items="$ctt_computed_lxshi(bussinfo)" :disabled="is_success" item-text="dickey" item-value="dicvalue"
-										:rules="validateRules.NOEmpty"></bit-select>
-									</v-col> -->
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="民族" v-model="bussinfo.mz" :items="$selectList.mz" :disabled="is_success" item-text="dickey" item-value="dickey"
-										:rules="validateRules.NOEmpty"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-select label="所属行业" v-model="bussinfo.sshy" :items="$selectList.sshy" :disabled="is_success" item-text="dickey" item-value="dickey"
-										:rules="validateRules.NOEmpty"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-										<bit-input label="发证机关" v-model="bussinfo.fzjg" :rules="validateRules.NOEmpty"
-										maxlength="50" :counter="50" :disabled="is_success" :clearable="!is_success"></bit-input>
-									</v-col>
-									<!-- 联系信息 -->
-									<v-row v-for="(lxObj,j) in bussinfo.lx" :key="j" class="pa-0 px-2">
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.gddhhm" :disabled="is_success" maxlength="15" :counter="15" label="固定电话" 
-											:rules="validateRules.fixedPhoneRules" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.yddhhm" :disabled="is_success" maxlength="11" :counter="11" label="移动电话" 
-											:rules="validateRules.mobileRules" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.qqh" :disabled="is_success" maxlength="20" :counter="20" label="QQ号" 
-											:rules="validateRules.intRules" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.wxh" :disabled="is_success" maxlength="50" :counter="50" label="微信号" 
-											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.yx" :disabled="is_success" maxlength="50" :counter="50" label="邮箱" 
-											:rules="validateRules.emailRules" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.yzbm" :disabled="is_success" maxlength="6" :counter="6" label="邮政编码" 
-											:rules="validateRules.intRules" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.lxs" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="联系地址-省"
-											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.lxshi" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="联系地址-市"
-											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-select v-model="lxObj.lxqx" :disabled="is_success" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
-											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-select>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.lxjdb" :disabled="is_success" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
-											:rules="validateRules.NOEmpty" :clearable="!is_success"></bit-input>
-										</v-col>
-										<v-col class="py-0" cols="12" sm="6" lg="4">
-											<bit-input v-model="lxObj.lxxxdz" :disabled="is_success" maxlength="100" :counter="100" label="联系地址-详细地址" 
-											:rules="validateRules.NOEmpty" :clearable="!is_success" placeholder="请输入小区+楼号+房号" auto-grow></bit-input>
-										</v-col>
-										
-									</v-row>
-								</v-row>
+									<bit-res-gr :gr="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-gr>
 								</v-expansion-panel-content>
 								</v-expansion-panel>
 								</v-expansion-panels>
@@ -166,6 +73,7 @@ import {
 export default {
 	data() {
 		return {
+			isAdd:true,//是否新建
 			ifExpan:true,
 			panel: 0,
 			//form表单校验结果
@@ -215,45 +123,7 @@ export default {
 			this.checkIfEdit()
 		}
 	},
-	watch: {
-		//自动补全检测值
-		search(val) {
-			console.log("search触发", val, this.items);
-			//当前变化值去掉空格有值
-			if (val && val.trim()) {
-				for (let i in this.items) {
-					if (this.items[i].item_text == val) {
-						return true;
-					}
-				}
-				//触发动态加载数据
-				this.selectUnit(val);
-			}
-		},
-	},
 	methods: {
-		//动态补全获取父级单位信息
-		selectUnit(v) {
-			if (this.timer) {
-				clearTimeout(this.timer);
-			}
-			this.timer = setTimeout(() => {
-				this.$http.post("/organization/query", {
-						dwqch: v
-					}).then(res => {
-						this.items = [];
-						for (let i=0; i<res.length; i++) {
-							//封装显示的下拉数据具体显示值
-							res[i].item_text = res[i].dwqch;
-							res[i].item_value = res[i].dwxh;
-							this.items.push(res[i]);
-						}
-						this.loading = true;
-					});
-				clearTimeout(this.timer);
-			}, 2000);
-		},
-
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
@@ -318,13 +188,17 @@ export default {
 				if(this.ywxh == 7693){
 					this.is_success = false
 					this.is_show_btn=true
+				}else if(this.ywxh == 7703){
+					this.isAdd = false
 				}
 			}else if(this.ywxh == 7703 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 				this.is_btn_zx=true
+				this.isAdd = false
 			}else if(this.ywxh == 7693 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				this.is_success = false
 				this.is_show_btn = true
 			}else{
+				this.isAdd = false
 				this.is_success = true
 				this.is_show_btn = false
 				this.is_btn_zx = false

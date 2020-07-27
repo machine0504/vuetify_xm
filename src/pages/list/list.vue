@@ -250,6 +250,7 @@ export default {
 							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
 							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 						];
+						console.log(res.zh1)
 						this.listData = res.zh1;
 						this.isLoad = false;
 						await this.$loading.hide();
