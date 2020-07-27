@@ -1,5 +1,5 @@
 <template>
-	<span></span>
+	<span>{{token}}</span>
 </template>
 <script>
 import baseconf from '@/common/baseurl.js';
@@ -7,6 +7,7 @@ export default {
 	components: {},
 	data() {
 		return {
+			token:'',
 			deviceType: '',
 			client: ''
 		};
@@ -29,8 +30,10 @@ export default {
 			//有token
 			if (queObj.token) {
 				let _wstToken = queObj.token;
+				this.token = _wstToken;
 				delete queObj.token;
 				//单点登录
+				console.log('单点登录');
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
 				this.$store.commit('isLogin', false);
@@ -48,7 +51,9 @@ export default {
 			} else {
 				//没有token
 				//已登录
+				console.log(12313);
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
+					console.log('已登录---');
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					await this.$bit.router.replace(replaceUrl);
 				} else {
