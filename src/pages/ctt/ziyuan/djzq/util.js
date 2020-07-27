@@ -80,7 +80,7 @@ export const formItems = [
         hideOnEdit: true,
     },
     {
-        text: '代码',
+        text: '地籍子区代码',
         value: 'jfcdm',
         type: 'input',
         counter: true,

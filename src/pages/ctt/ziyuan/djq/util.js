@@ -89,7 +89,7 @@ export const formItems = [
         hideOnEdit: true,
     },
     {
-        text: '代码',
+        text: '地籍区代码',
         value: 'djqdm',
         type: 'input',
         rules: validateRules.intMaxLength(3),
