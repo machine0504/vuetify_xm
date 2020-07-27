@@ -7,5 +7,9 @@ export default [{
     path: '/filecard',
     name: 'filecard',
     component: () => import('../pages/home/filecard'), 
+},{
+    path: '/seodata',
+    name: 'seodata',
+    component: () => import('../pages/search/index'), 
 }
 ]
