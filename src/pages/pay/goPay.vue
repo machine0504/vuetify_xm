@@ -89,7 +89,7 @@
                 </v-col>
             </v-row>
         </v-alert>
-
+ 
 
         <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
