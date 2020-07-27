@@ -52,7 +52,7 @@ export const formItems = [
         type: 'input',
         rules: validateRules.mjRules,
         counter: true,
-        maxlength: 15,
+        maxlength: 10,
     },
     {
         text: '图元序号',

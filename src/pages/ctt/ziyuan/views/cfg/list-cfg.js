@@ -282,7 +282,10 @@ let Approve = {
                 }
             ]
         },
-    ]
+    ],
+    showXjBtn($vue) {
+        return $vue.ywxh == $vue.hddy.xjtx
+    },
 }
 
 
@@ -358,7 +361,7 @@ let FillIn = {
                 }
             ]
         },
-    ]
+    ],
 }
 
 let Feedback = {
@@ -395,6 +398,9 @@ let Feedback = {
             ]
         },
     ],
+    showXjBtn($vue) {
+        return $vue.ywxh == $vue.hddy.xjtx
+    },
 }
 
 export default {
