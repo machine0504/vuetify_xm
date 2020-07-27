@@ -75,20 +75,19 @@ export default {
 			//承载页
 			let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
 			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
-			this.shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
+			//字符串
+			let codeUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+			if(baseconf.baseconf.client=='tls'){
+				this.shareUrl = codeUrl;
+			}else{
+				this.shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
+			}
 			console.log('shareUrl',this.shareUrl)
 			this.isLoad = false;
 			await this.$loading.hide();
 		},
 		shareFn() {	
-			if(baseconf.baseconf.client=='tls'){
-				//皖事通分享
-				let wstshareUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-				this.$bit.plugins.bitShare({ imageUrl: wstshareUrl });
-			}else{
-				//承载页
-				this.$bit.plugins.bitShare({ imageUrl: this.shareUrl });
-			}	
+			this.$bit.plugins.bitShare({ imageUrl: this.shareUrl });
 		}
 	}
 };
