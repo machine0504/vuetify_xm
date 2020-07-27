@@ -26,6 +26,15 @@
               ></v-img>
               <span class="icon-text">查询</span>
             </v-col>
+            <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist" v-if="!listshow">
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/worklist.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">地图</span>
+            </v-col>
             <v-col
               :cols="cols"
               align="center"
@@ -41,6 +50,21 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">交款</span>
+            </v-col>
+	     <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              @click="()=>{$router.push('/mymap')}"
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">地图测试</span>
             </v-col>
           </v-row>
           <YeWu class="mt-5" />
