@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <olmap  searchkey="411727007001GB00005"  searthType='1'/>
+    <olmap  :searchkey="searchkey"  :searthType='searthType'/>
   </div>
 </template>
 
@@ -11,7 +11,21 @@ export default {
   name: 'app',
   components: {
     olmap
-  }
+  },
+	data() {
+		return{
+			searchkey:'',
+			searthType:'1'
+		}
+	},
+	created() {
+		if(this.$route.query.searchkey){
+			this.searchkey = this.$route.query.searchkey;
+		}
+		if(this.$route.query.searthType){
+				this.searthType = this.$route.query.searthType;
+			}		
+	}
 }
 </script>
 
