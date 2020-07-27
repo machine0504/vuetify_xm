@@ -66,7 +66,7 @@
 					return Promise.reject(res.msg)
 				} else {
 					await Vue.prototype.$loading.hide();
-					if(response.config['errorHandle']&&response.config['errorHandle']==false){
+					if(response.config['errorHandle']==false){
 						return Promise.reject(res);
 					}else{
 						if (res['content']) {
@@ -84,7 +84,7 @@
 			}
 		}, async error => {
 			await Vue.prototype.$loading.hide();
-			if(response.config['errorHandle']&&response.config['errorHandle']==false){
+			if(response.config['errorHandle']==false){
 				return Promise.reject(error)
 			}else{
 				if (error.response && +error.response.status == 401) {

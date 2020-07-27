@@ -1,5 +1,5 @@
 <template>
-	<span>{{token}}</span>
+	<span></span>
 </template>
 <script>
 import baseconf from '@/common/baseurl.js';
@@ -26,7 +26,8 @@ export default {
 		//铜陵市 mobile登录
 		async tlsMobileLogin() {
 			let herfStr = window.location.href;
-			let queObj = JSON.parse(JSON.stringify(this.$route.query));
+			let queObj;
+			queObj = JSON.parse(JSON.stringify(this.$route.query));
 			//有token
 			if (queObj.token) {
 				let _wstToken = queObj.token;
@@ -47,7 +48,8 @@ export default {
 					await this.$store.commit('userInfo/set', res);
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					await this.$bit.router.replace(replaceUrl);
-				}).catch(async err=>{})
+				}).catch(async err=>{});
+				this.token = '';
 			} else {
 				//没有token
 				//已登录

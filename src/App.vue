@@ -102,15 +102,16 @@ export default {
 		}
 	},
 	async mounted() {
-		console.log('进入mounted');
+		let _this = this;
 		if (this.cordova && !this.appShow) {
 			console.log('进入cordova');
 			document.addEventListener('deviceready',() => {
+				console.log('APP初始化完成!');
+				console.log(window.plugins.launchmyapp.clearIntent)
 					//////APP自动升级
 					try {
 						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
-						cordova.getAppVersion
-							.getVersionNumber()
+						cordova.getAppVersion.getVersionNumber()
 							.then(async version => {
 								//当前版本
 								let _version = +(version + '').split('.').join('');
@@ -143,22 +144,31 @@ export default {
 											await this.delFile(this.updateData.fileName);
 											this.updateData.await = false;
 										} else {
-											let _this = this;
 											let timer = setTimeout(async () => {
 												clearTimeout(timer);
 												window.plugins.launchmyapp.getLastIntent(
 													function(success) {
 														console.log('获取APP URL成功:', JSON.stringify(success));
 														if (success && success != undefined && success != 'undefined') {
-															let toURL = decodeURIComponent(success).split('bityth://')[1];
+															let toURL = '';
+															if(success.indexOf('bityth://')==0){
+																toURL = (decodeURIComponent(success)).split('bityth://')[1];
+																console.log('测试版本：',toURL)
+															}else if (success.indexOf('bityth-dev://')==0){
+																toURL = (decodeURIComponent(success)).split('bityth-dev://')[1];
+																console.log('开发版本：',toURL)
+															}
 															if (toURL.indexOf('bitscan') != -1) {
 																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
 																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+															}else{
+																console.log('APP不跳转');
 															}
 														}
 														_this.appShow = true;
 													},
 													function(err) {
+														console.log('获取APP URL失败:', JSON.stringify(err));
 														_this.appShow = true;
 													}
 												);
@@ -179,6 +189,32 @@ export default {
 				},
 				false
 			);
+			// document.addEventListener('resume',()=>{
+			// 	console.log('APP唤醒到前台!');
+			// 	window.plugins.launchmyapp.getLastIntent(function(success){
+			// 		console.log('获取APP URL成功111:', JSON.stringify(success));
+			// 		if (success && success != undefined && success != 'undefined') {
+			// 			let toURL = '';
+			// 			if(success.indexOf('bityth://')==0){
+			// 				toURL = (decodeURIComponent(success)).split('bityth://')[1];
+			// 				console.log('测试版本111：',toURL)
+			// 			}else if (success.indexOf('bityth-dev://')==0){
+			// 				toURL = (decodeURIComponent(success)).split('bityth-dev://')[1];
+			// 				console.log('开发版本111：',toURL)
+			// 			}
+			// 			if (toURL.indexOf('bitscan') != -1) {
+			// 				console.log('APP跳转的地址111:', toURL.split('bitscan')[1]);
+			// 				_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+			// 			}else{
+			// 				console.log('APP不跳转111');
+			// 			}
+			// 		}
+			// 		_this.appShow = true;
+			// 	},function(error){
+			// 		console.log('获取APP URL失败111:', JSON.stringify(error));
+			// 		_this.appShow = true;
+			// 	})
+			// },false)
 		} else {
 			this.cordova = null;
 			this.appShow = true;
@@ -230,6 +266,8 @@ export default {
 				this.$store.commit('dicton', JSON.parse(window.localStorage.getItem('tempSelectList')));
 				//将数据字典挂载到vue上
 				Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
+			}).catch(err=>{
+				console.log('数据字典错误!')
 			});
 		} else {
 			console.log(587);
