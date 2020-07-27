@@ -16,14 +16,14 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                 Croods.customPlugin({
                     action: 'CameraPlugin.zzAuthScan',
                     params: { name: userinfo.grqch, code: userinfo.zjhm, zzkToken: token },
-                    success: async res => {
+                    success: res => {
                         Vue.prototype.$message.success('认证成功')
-                        await zjlbData.forEach((v, next) => {
-                            http.post('/electronicPhotoLib/ahtl/getPhoto', {
+                         zjlbData.forEach((v, next) => {
+                                http.post('/electronicPhotoLib/ahtl/getPhoto', {
                                 type: v.wjmc,
                                 token: token,
                                 grqch: userinfo.grqch,
-                                lxdh: userinfo.lxdh
+                                lxdh:  userinfo.lxdh
                             },{errorHandle:false}).then( res => {
                                 if (res.length > 0) {
                                     res.forEach(i => {
@@ -45,15 +45,16 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                     },
                     fail: msg => {
                         Vue.prototype.$message.error('请上传资料')
+                        return listData
                     }
                 });
             }
         })
     } else if (baseconf.baseconf.client == "amazon") {
-        return zjlbData
+        return listData
         //获取token
     } else {
-        return zjlbData
+        return listData
     }
 }
 export {

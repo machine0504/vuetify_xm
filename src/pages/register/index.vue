@@ -22,33 +22,33 @@ export default {
   components: {
     "my-unit": Unit
   },
-  created() {
-    if (!this.$app()) {
-      this.cordovash = false;
-      this.$http.get(baseconf.versionUrl).then(res => {
-        this.downUrl = res.downUrl;
-        this.$loading.hide()
-      });
-      this.$confirm("注册需要下载app", [
-        {
-          text: "暂不需要",
-          onPress: () => {
-            this.$router.push("login");
-          }
-        },
-        {
-          text: "立即下载",
-          onPress: () => {
-            let link = document.createElement("a");
-            link.href = this.downUrl;
-            link.download = "下载内容";
-            link.click();
-            this.$router.push("login");
-          }
-        }
-      ]);
-    }
-  },
+  // created() {
+  //   if (!this.$app()) {
+  //     this.cordovash = false;
+  //     this.$http.get(baseconf.versionUrl).then(res => {
+  //       this.downUrl = res.downUrl;
+  //       this.$loading.hide()
+  //     });
+  //     this.$confirm("注册需要下载app", [
+  //       {
+  //         text: "暂不需要",
+  //         onPress: () => {
+  //           this.$router.push("login");
+  //         }
+  //       },
+  //       {
+  //         text: "立即下载",
+  //         onPress: () => {
+  //           let link = document.createElement("a");
+  //           link.href = this.downUrl;
+  //           link.download = "下载内容";
+  //           link.click();
+  //           this.$router.push("login");
+  //         }
+  //       }
+  //     ]);
+  //   }
+  // },
   methods: {
     returnPage() {
       this.$router.go(-1);

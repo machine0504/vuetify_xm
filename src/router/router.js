@@ -60,7 +60,7 @@ router.beforeEach(async (to, from, next)=>{
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
 		console.log('已登录',to.fullPath)
 		if(baseconf.baseconf.client=='amazon'){
-			if(to.fullPath.indexOf('%2F')==1){
+			if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
 				let fullPath = to.fullPath;
 				fullPath = fullPath.replace('/','');
 				next(`${decodeURIComponent(fullPath)}`)

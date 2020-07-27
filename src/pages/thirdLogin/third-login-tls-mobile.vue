@@ -7,6 +7,7 @@ export default {
 	components: {},
 	data() {
 		return {
+			token:'',
 			deviceType: '',
 			client: ''
 		};
@@ -25,12 +26,15 @@ export default {
 		//铜陵市 mobile登录
 		async tlsMobileLogin() {
 			let herfStr = window.location.href;
-			let queObj = JSON.parse(JSON.stringify(this.$route.query));
+			let queObj;
+			queObj = JSON.parse(JSON.stringify(this.$route.query));
 			//有token
 			if (queObj.token) {
 				let _wstToken = queObj.token;
+				this.token = _wstToken;
 				delete queObj.token;
 				//单点登录
+				console.log('单点登录');
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
 				this.$store.commit('isLogin', false);
@@ -44,11 +48,14 @@ export default {
 					await this.$store.commit('userInfo/set', res);
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					await this.$bit.router.replace(replaceUrl);
-				}).catch(async err=>{})
+				}).catch(async err=>{});
+				this.token = '';
 			} else {
 				//没有token
 				//已登录
+				console.log(12313);
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
+					console.log('已登录---');
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					await this.$bit.router.replace(replaceUrl);
 				} else {
