@@ -3,7 +3,7 @@
 		<template>
 			<div v-if="is_btn_add">
 				<v-alert color="blue" border="left" elevation="2" colored-border dense icon="mdi-message-text">
-					<strong>提示：保存第一个房屋后，可批量生成房屋。修改或删除房屋，需要点击保存，将改动信息保存到系统。</strong>
+					<strong>提示：保存第一个房屋后，可批量生成房屋。修改或删除房屋信息，需要点击保存，将改动信息保存到系统。</strong>
 				</v-alert>
 			</div>
 		</template>
@@ -91,7 +91,8 @@
 														 v-model="plobj.fhljf" clearable></v-select>
 													</v-col>
 													<v-col cols="6">
-														<v-text-field label="单元" disabled v-model="plobj.click_item.dy"></v-text-field>
+														<v-text-field label="单元" hint="必填" persistent-hint type="text" :rules="validateRules.NOEmpty"
+														 v-model="plobj.dy" clearable></v-text-field>
 													</v-col>
 
 												</v-row>
@@ -202,8 +203,6 @@
 			openQuick(item) {
 				this.plobj.click_item = item;
 				//将点击的户相关信息带入批量填入信息内
-				this.plobj.qsc_begin = item.qsc;
-				this.plobj.hh_begin = item.hh;
 				this.dialog = !this.dialog;
 			},
 			/**删除
@@ -253,7 +252,8 @@
 						qsc_end: this.plobj.qsc_end,
 						hh_begin: this.plobj.hh_begin,
 						hh_end: this.plobj.hh_end,
-						fhljf: this.plobj.fhljf
+						fhljf: this.plobj.fhljf,
+						dy: this.plobj.dy
 					}
 					quickCreateHu(postData).then(resp => {
 						let lsList = resp
