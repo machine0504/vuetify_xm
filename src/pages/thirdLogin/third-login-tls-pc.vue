@@ -53,9 +53,11 @@ export default {
 					await this.$bit.router.replace(replaceUrl);
 				} else {
 					//未登录
-					await this.$confirm('未获取到token,请重试!',[{text:'知道了',onPress:()=>{
-						this.$bit.plugins.bitExit();
-					}}])
+					let wstLoginUrl = 'https://sso.ahzwfw.gov.cn/uccp-user/resources/appSystem/login/login-select.html?callback=' + encodeURIComponent(herfStr);
+					window.location.replace(wstLoginUrl);
+					// await this.$confirm('未获取到token,请重试!',[{text:'知道了',onPress:()=>{
+					// 	this.$bit.plugins.bitExit();
+					// }}])
 				}
 			}
 		}

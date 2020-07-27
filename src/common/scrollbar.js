@@ -54,7 +54,7 @@ const directive = {
     inserted(el) {
         el = el.querySelector(".neibu_col");
         if (!el) {
-            return console.warn("未发现className为el-table__body-wrapper的dom1111");
+            return console.warn("未发现className为neibu_col的dom1111");
         }
         const rules = ["fixed", "absolute", "relative"];
         if (!rules.includes(window.getComputedStyle(el, null).position)) {
@@ -87,7 +87,7 @@ const directive = {
 
         el = el.querySelector(".neibu_col");
         if (!el) {
-            return console.warn("未发现className为el-table__body-wrapper的dom");
+            return console.warn("未发现className为neibu_col的dom");
         }
 
         const handler = () => vnode.context[expression].apply();

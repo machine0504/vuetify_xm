@@ -279,15 +279,12 @@ export default {
             type: "idcard",
             data: this.Idcard
           },
-          { bitload: false }
+          { errorHandle: false }
         )
         .then(res => {
           console.log(res);
           this.errMsg = res;
         })
-        .catch(err => {
-          console.log(err);
-        });
     },
     //发生验证码
     sendCode() {
