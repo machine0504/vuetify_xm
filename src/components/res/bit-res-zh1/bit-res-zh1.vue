@@ -67,15 +67,15 @@
 			 :items="$selectList.mjdw" disabled></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="建筑面积" v-model="zh1.jzmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" clearable
+			<bit-input label="建筑面积" v-model="zh1.jzmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="地上面积" v-model="zh1.dsmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" clearable
+			<bit-input label="地上面积" v-model="zh1.dsmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="地下面积" v-model="zh1.dxmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" clearable
+			<bit-input label="地下面积" v-model="zh1.dxmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -91,15 +91,15 @@
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
+			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
+			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
+			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" type="number"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
