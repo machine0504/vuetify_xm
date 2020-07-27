@@ -269,12 +269,6 @@
 </script>
 
 <style scoped>
-	.input {
-		/* position: absolute;
-		top: 0.5625rem;
-		left: 0rem;
-		right: 0rem; */
-	}
 
 	.map {
 		width: 100%;
