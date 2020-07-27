@@ -303,7 +303,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/zjdata';
 import baseUrl from '@/common/baseurl.js';
 export default {
 	components: { upLoad },
@@ -447,10 +447,10 @@ export default {
 		setGyqkOptsFn() {
 			//共有情况 gyqkOpts
 			if(this.modulesData.jd_gr.length==0){
-				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+				this.gyqkOpts = [{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
 				this.modulesData.jd_ql.syq.gyqk='';
 			}else if(this.modulesData.jd_gr.length==1){
-				this.gyqkOpts = [{text:'单独所有',value:'单独所有'}];
+				this.gyqkOpts = [{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
 				this.modulesData.jd_ql.syq.gyqk='单独所有';
 			}else if(this.modulesData.jd_gr.length>1){
 				this.gyqkOpts =  [{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}];
