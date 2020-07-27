@@ -1,5 +1,5 @@
 <template>
-	<span></span>
+	<span>{{token}}</span>
 </template>
 <script>
 import baseconf from '@/common/baseurl.js';
@@ -7,6 +7,7 @@ export default {
 	components: {},
 	data() {
 		return {
+			token:'',
 			deviceType: '',
 			client: ''
 		};
@@ -29,17 +30,19 @@ export default {
 			//有token
 			if (queObj.token) {
 				let _wstToken = queObj.token;
+				this.token = _wstToken;
 				delete queObj.token;
 				//单点登录
+				console.log('单点登录');
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
 				this.$store.commit('isLogin', false);
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
-					this.$bit.storage.setItem('isLogin', true);
-					this.$bit.storage.setItem('isToken', res.token);
-					this.$bit.storage.setItem('wstToken', _wstToken);
-					this.$bit.storage.setItem('_fromLogin', 'third-login-tls-mobile');
-					this.$store.commit('isLogin', true);
+					await this.$bit.storage.setItem('isLogin', true);
+					await this.$bit.storage.setItem('isToken', res.token);
+					await this.$bit.storage.setItem('wstToken', _wstToken);
+					await this.$bit.storage.setItem('_fromLogin', 'third-login-tls-mobile');
+					await this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
@@ -48,7 +51,9 @@ export default {
 			} else {
 				//没有token
 				//已登录
+				console.log(12313);
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
+					console.log('已登录---');
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					await this.$bit.router.replace(replaceUrl);
 				} else {
