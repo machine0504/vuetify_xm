@@ -83,6 +83,10 @@ Vue.use(BitResZh1)
 import BitResH from '@/components/res/bit-res-h/index.js'
 Vue.use(BitResH)
 
+//资源-个人组件：bit-res-gr
+import BitResGr from '@/components/res/bit-res-gr/index.js'
+Vue.use(BitResGr)
+
 //自定义滚动条
 import ScrollBar from '@/common/scrollbar'
 //对应的css

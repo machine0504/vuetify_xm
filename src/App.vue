@@ -7,7 +7,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span @click="() =>{$router.replace('/index');}">
+					<span @click=" () => { $router.replace('/index'); } " >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
@@ -80,7 +80,7 @@ export default {
 			platform: true, //终端判断
 			android: 'camera',
 			ios: false,
-			_version:'',
+			_version: '',
 			updateData: {
 				name: '',
 				version: '',
@@ -109,12 +109,16 @@ export default {
 					//////APP自动升级
 					try {
 						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
-						cordova.getAppVersion.getVersionNumber().then(async version => {
+						cordova.getAppVersion
+							.getVersionNumber()
+							.then(async version => {
 								//当前版本
 								let _version = +(version + '').split('.').join('');
 								this._version = _version;
 								console.log('获取当前版本成功：', _version);
-								await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
+								await this.$http
+									.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } })
+									.then(async response => {
 										let res;
 										if (typeof response == 'string') {
 											res = JSON.parse(response);
@@ -148,8 +152,8 @@ export default {
 														if (success && success != undefined && success != 'undefined') {
 															let toURL = decodeURIComponent(success).split('bityth://')[1];
 															if (toURL.indexOf('bitscan') != -1) {
-																console.log('APP跳转的地址:',toURL.split('bitscan')[1])
-																_this.$bit.storage.setItem('_topath',toURL.split('bitscan')[1]);
+																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
+																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
 															}
 														}
 														_this.appShow = true;
@@ -172,7 +176,9 @@ export default {
 						console.log('获取版本失败2：', JSON.stringify(err));
 						alert('获取版本失败,请重新打开APP!');
 					}
-				},false);
+				},
+				false
+			);
 		} else {
 			this.cordova = null;
 			this.appShow = true;
@@ -286,12 +292,11 @@ export default {
 				this.$bit.plugins
 					.bitScan()
 					.then(url => {
-						try{
+						try {
 							this.$router.replace(url.result.split('bitscan')[1]);
-						}
-						catch(e){
-							this.$message.error(e)
-							this.$router.replace('/index')
+						} catch (e) {
+							this.$message.error(e);
+							this.$router.replace('/index');
 						}
 					})
 					.catch(err => {
