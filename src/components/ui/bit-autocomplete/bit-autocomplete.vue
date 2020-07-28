@@ -135,7 +135,7 @@ export default {
             search: '',
             searchVal: '',
             menu: false,
-            filterCacheItems: [],
+            filterItems: [],
             //数据是选择的还是输入的
             isInputValue: true,
             //menu关闭timer
@@ -154,9 +154,6 @@ export default {
             searchCache: null,
             //标记是否是clear触发
             isClear: false,
-            //items显示的最大长度
-            // showItemsLength: 10,
-            // isShowAllItems: false,
         };
     },
     computed: {
