@@ -1,0 +1,217 @@
+<template>
+		<!-- 权利 -->
+    <div class="modules-div">
+    	<div class="bit-title"><bit-title :title="title"></bit-title></div>
+    	<!-- 所有权 -->
+			<div class="modules-content">
+    		<v-card outlined>
+    			<v-card-text class="pa-2 pb-3">
+    				<v-row class="pa-0 ma-0">
+    					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+    						<bit-input disabled auto-grow label="权利类别" value="所有权"></bit-input>
+    					</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="房屋代码"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="个人序号"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有情况"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有份额"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同生效日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同终止日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利起始日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利结束日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="评估价格"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="成交价格"></bit-input>
+							</v-col>
+    				</v-row>
+    			</v-card-text>
+    		</v-card>
+    	</div>
+			<!-- 抵押权 -->
+			<div class="modules-content">
+				<v-card outlined>
+					<v-card-text class="pa-2 pb-3">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利类别" value="抵押权"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="房屋代码"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="个人序号"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有情况"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有份额"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同生效日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同终止日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利起始日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利结束日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="评估价格"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="成交价格"></bit-input>
+							</v-col>
+						</v-row>
+					</v-card-text>
+				</v-card>
+			</div>
+			<!-- 用益权 -->
+			<div class="modules-content">
+				<v-card outlined>
+					<v-card-text class="pa-2 pb-3">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利类别" value="用益权"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="房屋代码"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="个人序号"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有情况"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有份额"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同生效日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同终止日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利起始日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利结束日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="评估价格"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="成交价格"></bit-input>
+							</v-col>
+						</v-row>
+					</v-card-text>
+				</v-card>
+			</div>
+			<!-- 限制权 -->
+			<div class="modules-content">
+				<v-card outlined>
+					<v-card-text class="pa-2 pb-3">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利类别" value="限制权"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="房屋代码"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="个人序号"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有情况"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="共有份额"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同生效日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="合同终止日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利起始日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="权利结束日期"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="评估价格"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="成交价格"></bit-input>
+							</v-col>
+						</v-row>
+					</v-card-text>
+				</v-card>
+			</div>
+		</div>
+</template>
+<script>
+export default {
+  props:{
+		data:{
+			type:Object,
+			default:()=>{
+				return {}
+			}
+		},
+		title:{
+			type:String,
+			default:''
+		},
+		ywdy:{
+			type:Object,
+				default:()=>{
+					return {}
+				}
+		}
+	}
+}
+</script>
+<style lang="scss" scoped>
+    .modules-content {
+    	margin: 8px auto;
+    }
+    .zj-title {
+    	padding: 0 10px;
+    	color: #999;
+    }
+    .add-btn{
+    	min-width: initial !important;
+    	padding: 0 !important;
+    }
+    .del-btn{
+    	position: absolute;
+    	right: 5px;
+    	top: 2px;
+    	z-index: 1;
+    	min-width: initial !important;
+    	padding: 0 !important;
+    }
+</style>
