@@ -91,6 +91,10 @@ Vue.use(BitResC1)
 import BitResH from '@/components/res/bit-res-h/index.js'
 Vue.use(BitResH)
 
+//资源-单位组件：bit-res-dw
+import BitResDw from '@/components/res/bit-res-dw/index.js'
+Vue.use(BitResDw)
+
 //资源-个人组件：bit-res-gr
 import BitResGr from '@/components/res/bit-res-gr/index.js'
 Vue.use(BitResGr)
