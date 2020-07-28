@@ -43,7 +43,7 @@
 							<v-expansion-panel-header>序号{{i+1}}
 							</v-expansion-panel-header>
 							<v-expansion-panel-content>
-								<bit-res-gr :gr="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success"></bit-res-gr>
+								<bit-res-gr :gr="bussinfo" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd"></bit-res-gr>
 							</v-expansion-panel-content>
 						</v-expansion-panel>
 					</v-expansion-panels>
@@ -89,6 +89,7 @@
 	import {zy_queryywdetail,zyChange} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
+			isAdd:true,
 			ifExpan_q:true,
 			ifExpan_h:true,
 			panel: 0,
@@ -223,13 +224,16 @@
 			checkIfEdit(){
 				if(this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
 					if(this.ywxh == 7713){
+						this.isAdd = true
 						this.is_success = false
 						this.is_show_btn=true
 					}
 				}else if(this.paramObj.type == 'zybg'){//变更
+				    this.isAdd = true
 					this.is_success = false
 					this.is_show_btn=true
 				}else{
+					this.isAdd = false
 					this.is_success = true
 					this.is_show_btn=false
 				}
