@@ -36,7 +36,7 @@
 			<div class="">
 				<div class=" mb-12">
 					<v-form ref="form" v-model="valid">
-						<v-expansion-panels :value="bussinfoItems.length == 1?0:null">
+						<v-expansion-panels :value="bussinfoItems.length == 1?0:null" focusable>
 							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
 								<v-expansion-panel-header>
 									<v-row dense float class="float-right">
@@ -64,42 +64,36 @@
 							<v-dialog v-model="dialog" max-width="600px">
 								<v-card>
 									<v-form ref="form_piliang" v-model="valid_piliang">
-										<v-card-title>
-											<span class="headline">批量生成户</span>
+										<v-card-title class="pb-0">
+											<span class="headline">批量生成户（以当前点击的房屋为模板）</span>
 										</v-card-title>
-										<v-card-text>
-											<v-container>
-												<v-row>
-													<v-col cols="6">
-														<v-text-field label="起始层-开始" hint="必填" persistent-hint type="number" :rules="validateRules.floorRules"
-														 v-model="plobj.qsc_begin" clearable></v-text-field>
-													</v-col>
-													<v-col cols="6">
-														<v-text-field label="起始层-结束" hint="必填" persistent-hint type="number" :rules="validateRules.floorRules"
-														 v-model="plobj.qsc_end" clearable></v-text-field>
-													</v-col>
-													<v-col cols="6">
-														<v-text-field label="户号-开始" hint="必填" persistent-hint type="number" :rules="validateRules.int3Rules"
-														 v-model="plobj.hh_begin" clearable></v-text-field>
-													</v-col>
-													<v-col cols="6">
-														<v-text-field label="户号-结束" hint="必填" persistent-hint type="number" :rules="validateRules.int3Rules"
-														 v-model="plobj.hh_end" clearable></v-text-field>
-													</v-col>
-													<v-col cols="6">
-														<v-select :items="['0', '-']" label="房号连接符" hint="必填" persistent-hint :rules="validateRules.NOEmpty"
-														 v-model="plobj.fhljf" clearable></v-select>
-													</v-col>
-													<v-col cols="6">
-														<v-text-field label="单元" hint="必填" persistent-hint type="text" :rules="validateRules.NOEmpty"
-														 v-model="plobj.dy" clearable></v-text-field>
-													</v-col>
-
-												</v-row>
-											</v-container>
+										<v-card-text class="pb-0">
+											<v-row>
+												<v-col cols="12" sm="6" class="py-0">
+													<bit-select label="房号连接符" v-model="plobj.fhljf" hint="必填" :items="['0', '-']" :rules="validateRules.NOEmpty"></bit-select>
+												</v-col>
+												<v-col cols="12" sm="6" class="py-0">
+													<bit-input label="单元" v-model="plobj.dy" hint="必填" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+													 clearable></bit-input>
+												</v-col>
+												<v-col cols="12" sm="6" class="py-0">
+													<bit-input label="起始层-开始" v-model="plobj.qsc_begin" hint="必填" type="number" :rules="validateRules.floorRules"
+													 clearable></bit-input>
+												</v-col>
+												<v-col cols="12" sm="6" class="py-0">
+													<bit-input label="起始层-结束" v-model="plobj.qsc_end" hint="必填" type="number" :rules="validateRules.floorRules"
+													 clearable></bit-input>
+												</v-col>
+												<v-col cols="12" sm="6" class="py-0">
+													<bit-input label="户号-开始" v-model="plobj.hh_begin" hint="必填" type="number" :rules="validateRules.int3Rules" clearable></bit-input>
+												</v-col>
+												<v-col cols="12" sm="6" class="py-0">
+													<bit-input label="户号-结束" v-model="plobj.hh_end" hint="必填" type="number" :rules="validateRules.int3Rules" clearable></bit-input>
+												</v-col>
+											</v-row>
 										</v-card-text>
 										<v-card-actions>
-											<v-col class="py-0 d-flex justify-space-around" cols="12">
+											<v-col class="pt-0 d-flex justify-space-around" cols="12">
 												<v-btn width="40%" color="blue darken-1" dark @click="quickCreate()">批量生成</v-btn>
 											</v-col>
 										</v-card-actions>
@@ -143,15 +137,15 @@
 	export default {
 
 		data: () => ({
-			
+
 			plobj: {
 				click_item: {}
 			},
 			dialog: false,
 			showBtn: false,
-			isFristSave: false,//首次户新建，还未保存并且没有业务编号
-			is_btn_add: false,//是否处于户新建填写阶段（未生成业务编号、已生成业务编号）
-			is_btn_zx: false,//是否处于户注销填写阶段
+			isFristSave: false, //首次户新建，还未保存并且没有业务编号
+			is_btn_add: false, //是否处于户新建填写阶段（未生成业务编号、已生成业务编号）
+			is_btn_zx: false, //是否处于户注销填写阶段
 			//form表单校验结果
 			valid: true,
 			valid_piliang: true,

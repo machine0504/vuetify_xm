@@ -334,6 +334,8 @@ export const formRules = {
     qlfeRules,
     dateIsAfter,
     dateIsBefore,
+	float2Rules,
+	floorRules,
 }
 
 export default {
@@ -361,4 +363,6 @@ export default {
     qlfeRules,
     dateIsAfter,
     dateIsBefore,
+	float2Rules,
+	floorRules,
 }

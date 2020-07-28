@@ -31,59 +31,7 @@
 						<!-- 拆分前 -->
 						<v-container fluid class="pa-0 mb-12 pb-4">
 							<v-row class="pa-0 ma-0">
-								<!-- 楼栋信息 -->
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层序号" v-model="bussinfo.zrzh"  disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									 <bit-select label="幢坐落" v-model="bussinfo.ch" item-text="zl"
-									  item-value="zxh" :items="zh1Items" disabled></bit-select>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="自然起始层" v-model="bussinfo.zrqsc" disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="自然终止层" v-model="bussinfo.zrzzc"  disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="名义层" v-model="bussinfo.myc" disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层建筑面积" v-model="bussinfo.cjzmj" 
-									maxlength="15" :counter="15" disabled  ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层套内建筑面积" v-model="bussinfo.ctnjzmj"
-									maxlength="15" :counter="15" disabled ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层阳台面积" v-model="bussinfo.cytmj"
-									maxlength="15" :counter="15" disabled ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层共有建筑面积" v-model="bussinfo.cgyjzmj"
-									maxlength="15" :counter="15" disabled ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层分摊建筑面积" v-model="bussinfo.cftjzmj"
-									maxlength="15" :counter="15" disabled ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层半墙面积" v-model="bussinfo.cbqmj"
-									maxlength="5" :counter="5"  disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="层高" v-model="bussinfo.cg"
-									maxlength="20" :counter="20"  disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="水平投影面积" v-model="bussinfo.sptymj"
-									maxlength="15" :counter="15"  disabled></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-									<bit-input label="说明" v-model="bussinfo.sm" 
-									maxlength="500" :counter="500" auto-grow disabled></bit-input>
-								</v-col>
+								<bit-res-c1 :c1="bussinfo" class_in="pa-0 px-2" :zxhItems="zh1Items"></bit-res-c1>
 							</v-row>
 						</v-container>
 					</v-card>
@@ -97,62 +45,7 @@
 										</v-expansion-panel-header>
 										<v-expansion-panel-content>
 												<v-row>
-													<!-- 楼栋信息 -->
-													<v-col v-if="c1Item.zrzh" class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层序号" v-model="c1Item.zrzh" disabled></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-select label="幢坐落" v-model="c1Item.ch" :items="zh1Items" item-text="zl" item-value="zxh"
-														:rules="validateRules.NOEmpty" disabled></bit-select>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="自然起始层" v-model="c1Item.zrqsc" :rules="validateRules.floorRules"
-														maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="自然终止层" v-model="c1Item.zrzzc" :rules="validateRules.floorRules"
-														maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="名义层" v-model="c1Item.myc" :rules="validateRules.floorRules"
-														maxlength="3" :counter="3" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层建筑面积" v-model="c1Item.cjzmj" :rules="validateRules.floatRules"
-														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层套内建筑面积" v-model="c1Item.ctnjzmj" :rules="validateRules.floatRules"
-														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层阳台面积" v-model="c1Item.cytmj" :rules="validateRules.floatRules"
-														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层共有建筑面积" v-model="c1Item.cgyjzmj" :rules="validateRules.floatRules"
-														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层分摊建筑面积" v-model="c1Item.cftjzmj" :rules="validateRules.floatRules"
-														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层半墙面积" v-model="c1Item.cbqmj" :rules="validateRules.floatRules"
-														maxlength="5" :counter="5" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="层高" v-model="c1Item.cg" :rules="validateRules.float2Rules"
-														maxlength="20" :counter="20" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="水平投影面积" v-model="c1Item.sptymj" :rules="validateRules.floatRules"
-														maxlength="15" :counter="15" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-														<bit-input label="说明" v-model="c1Item.sm" :rules="validateRules.NOEmpty" auto-grow
-														maxlength="500" :counter="500" :disabled="is_success" :clearable="!is_success"></bit-input>
-													</v-col>
+													<bit-res-c1 :c1="c1Item" class_in="pa-0 px-2" :ifEdit="!is_success" :zxhItems="zh1Items"></bit-res-c1>
 												</v-row>
 										</v-expansion-panel-content>
 									</v-expansion-panel>
@@ -183,12 +76,6 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		floatRules,
-		float2Rules,
-		floorRules
-	} from '@/common/validate-rules'
 	import {zy_queryywdetail,zySplit,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -208,13 +95,6 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				floatRules,
-				float2Rules,
-				floorRules
-			},
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
@@ -386,7 +266,7 @@
 							this.newItems = resp.c1s[0].c1
 							this.$message.success("操作成功");
 						}).catch((err) => {
-							this.$message.error(err);
+							// this.$message.error(err);
 						});
 					}
 				} else {
