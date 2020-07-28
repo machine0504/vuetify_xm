@@ -18,14 +18,18 @@
 			<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-autocomplete v-show="isAdd" label="开发企业" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
+			item-text="dwqch" item-value="dwqch" clearable  auto-grow></bit-autocomplete>
+			<bit-input v-show="!isAdd" label="开发企业" v-model="zh1.kfdwmc" auto-grow disabled></bit-input>
+		</v-col>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-autocomplete v-show="isAdd" label="测绘机构" v-model="zh1.chdwmc" select :items="chdwQuery" :text="zh1.chdwmc"
+			item-text="dwqch" item-value="dwqch" clearable  auto-grow></bit-autocomplete>
+			<bit-input v-show="!isAdd" label="测绘机构" v-model="zh1.chdwmc" auto-grow disabled></bit-input>
+		</v-col>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="项目名称" v-model="zh1.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
 			 :disabled="!ifEdit" auto-grow></bit-input>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="开发单位" v-model="zh1.kfdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="测绘单位" v-model="zh1.chdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
@@ -167,6 +171,20 @@
 		},
 		created() {
 			console.log("公共幢组件", this.zh1)
+		},
+		methods: {
+			kfdwQuery(v){
+			    return this.$http.post("businesszy/queryByDwlb", {
+						dwlb: '开发企业',
+			            dwqch: v
+			        })
+			},
+			chdwQuery(v){
+			    return this.$http.post("businesszy/queryByDwlb", {
+						dwlb: '测绘机构',
+			            dwqch: v
+			        })
+			},
 		}
 	}
 </script>
