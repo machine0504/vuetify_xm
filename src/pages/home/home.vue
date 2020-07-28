@@ -429,6 +429,8 @@ export default {
                         item.children.length <= 1
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
+                        //  ? "seodata?ywxh=" + item.children[0].ywdyxh
+                        //   : "filecard",
                         {
                           data: item.children.length <= 1 ? "" : item.children
                         },

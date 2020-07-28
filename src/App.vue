@@ -117,9 +117,7 @@ export default {
 								let _version = +(version + '').split('.').join('');
 								this._version = _version;
 								console.log('获取当前版本成功：', _version);
-								await this.$http
-									.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } })
-									.then(async response => {
+								await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
 										let res;
 										if (typeof response == 'string') {
 											res = JSON.parse(response);
@@ -141,7 +139,11 @@ export default {
 										console.log('版本对比：', _version, this.updateData.version);
 										await this.$loading.hide();
 										if (_version < this.updateData.version) {
-											await this.delFile(this.updateData.fileName);
+											if(navigator.platform == "iPhone"){
+												this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
+											}else{
+												await this.delFile(this.updateData.fileName);
+											}
 											this.updateData.await = false;
 										} else {
 											let timer = setTimeout(async () => {
