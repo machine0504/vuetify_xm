@@ -90,7 +90,7 @@ let List = {
         if (!$vue.selectedItems.length || $vue.selectedItems.length < 2) {
             $vue.$message.error(`待合并${$vue.zyName}不能少于2个,请确认!`)
             return false
-        } else if ($vue.selectedItems.length >= 5) {
+        } else if ($vue.selectedItems.length > 5) {
             $vue.$message.error(`目前待合并${$vue.zyName}最多为5个,请确认!`);
             return false
         } else {
