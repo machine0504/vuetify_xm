@@ -44,7 +44,7 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4" type="number"
+			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
