@@ -36,9 +36,7 @@ let Merge = {
                     console.log(resp)
                     $vue.$message.success("合并成功");
                     $vue.$router.go(-1)
-                }).catch((err) => {
-                    $vue.$message.error(err);
-                });
+                })
             } else {
                 $vue.$message.error('输入校验不合格!')
             }

@@ -35,8 +35,6 @@ let Create = {
                     // }
                     $vue.$router.go(-1)
                     $vue.$message.success("操作成功")
-                }).catch((err) => {
-                    $vue.$message.error(err)
                 })
             } else {
                 $vue.$message.error('输入校验不合格!')
@@ -105,8 +103,6 @@ let Cancel = {
                 console.log('保存返回值:', resp)
                 $vue.$router.go(-1)
                 $vue.$message.success("操作成功")
-            }).catch((err) => {
-                $vue.$message.error(err)
             })
         }
     }],
