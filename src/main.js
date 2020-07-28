@@ -75,9 +75,17 @@ Vue.use(BitTitle)
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
 
+//资源-宗地组件：bit-res-zd
+import BitResZd from '@/components/res/bit-res-zd/index.js'
+Vue.use(BitResZd)
+
 //资源-幢组件：bit-res-zh1
 import BitResZh1 from '@/components/res/bit-res-zh1/index.js'
 Vue.use(BitResZh1)
+
+//资源-层组件：bit-res-c1
+import BitResC1 from '@/components/res/bit-res-c1/index.js'
+Vue.use(BitResC1)
 
 //资源-户组件：bit-res-h
 import BitResH from '@/components/res/bit-res-h/index.js'
