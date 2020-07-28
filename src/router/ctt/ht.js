@@ -52,5 +52,17 @@ export default [
         name: 'ctt-ht-dydb',
         component: () => import('@/pages/ctt/ht/dydb'),
         meta:{ title: '抵押担保合同',cttBar: true}
+    },
+    {
+        path: 'ht/mmjj',
+        name: 'ctt-ht-mmjj',
+        component: () => import('@/pages/ctt/ht/mmjj'),
+        meta:{ title: '买卖居间合同',cttBar: true}
+    },
+    {
+        path: 'ht/template',
+        name: 'ctt-ht-template',
+        component: () => import('@/pages/ctt/ht/custom-template'),
+        meta:{ title: '合同模版编辑',cttBar: true}
     }
 ]
