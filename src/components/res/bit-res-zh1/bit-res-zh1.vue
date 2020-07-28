@@ -22,10 +22,12 @@
 			 :disabled="!ifEdit" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="开发单位" v-model="zh1.kfdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
+			<bit-autocomplete label="开发企业" :disabled="!ifEdit" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
+			item-text="dwqch" item-value="dwqch" clearable  auto-grow></bit-autocomplete>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="测绘单位" v-model="zh1.chdwmc" :rules="validateRules.NOEmpty" :disabled="!isAdd" auto-grow></bit-input>
+			<bit-autocomplete label="测绘机构" :disabled="!ifEdit" v-model="zh1.chdwmc" select :items="chdwQuery" :text="zh1.chdwmc"
+			item-text="dwqch" item-value="dwqch" clearable  auto-grow></bit-autocomplete>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
@@ -167,6 +169,20 @@
 		},
 		created() {
 			console.log("公共幢组件", this.zh1)
+		},
+		methods: {
+			kfdwQuery(v){
+			    return this.$http.post("businesszy/queryByDwlb", {
+						dwlb: '开发企业',
+			            dwqch: v
+			        })
+			},
+			chdwQuery(v){
+			    return this.$http.post("businesszy/queryByDwlb", {
+						dwlb: '测绘机构',
+			            dwqch: v
+			        })
+			},
 		}
 	}
 </script>
