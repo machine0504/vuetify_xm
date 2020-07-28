@@ -2,60 +2,65 @@
 		<!-- 房屋 -->
     <div class="modules-div">
     	<div class="bit-title"><bit-title :title="title"></bit-title></div>
-    	<div class="modules-content">
-				<!-- 地 -->
+    	<!-- 地 -->
+			<div class="modules-content">
 				<v-card outlined>
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="宗地坐落" ></bit-input>
+								<bit-input disabled auto-grow label="宗地坐落" v-model="data.zl"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="宗地面积" ></bit-input>
+								<bit-input disabled auto-grow label="宗地面积" v-model="data.zdmj" suffix="㎡"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="宗地用途" ></bit-input>
+								<bit-input disabled auto-grow label="宗地用途" v-model="data.tdyt"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="宗地等级" ></bit-input>
+								<bit-input disabled auto-grow label="宗地等级" v-model="data.tddj"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
 				</v-card>
 			</div>
-			<div class="modules-content">
-				<!-- 房 -->
-    		<v-card outlined>
-    			<v-card-text class="pa-2 pb-3">
-    				<v-row class="pa-0 ma-0">
-    					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="单元代码" ></bit-input>
-    					</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="房屋坐落" ></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="建筑结构" ></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="规划用途" ></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="房屋类型" ></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="户型结构" ></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="建筑面积" ></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input disabled auto-grow label="套内建筑面积" ></bit-input>
-							</v-col>
-    				</v-row>
-    			</v-card-text>
-    		</v-card>
-    	</div>
+			<!-- 幢 -->
+			<template v-for="(zh,index) in data.zhlist">
+				<div :key="'index_zh'+index">
+					<!-- 房 -->
+					<div class="modules-content" v-for="(f,index) in zh.hlist" :key="'index_f'+index">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="单元代码" v-model="f.hdjdydm"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="房屋坐落" v-model="f.zl"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="户型结构" v-model="f.fwjg"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="建筑面积" v-model="f.jzmj" suffix="㎡"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input disabled auto-grow label="套内建筑面积" v-model="f.tnjzmj" suffix="㎡"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
     </div>
 </template>
 <script>

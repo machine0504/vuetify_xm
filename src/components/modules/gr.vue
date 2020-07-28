@@ -10,12 +10,12 @@
 					</template>
 				</bit-title>
 			</div>
-			<template v-if="data.length==0">
+			<template v-if="grData.length==0">
 				<div class="modules-content"></div>
 			</template>
-			<template v-if="data.length>0">
-				<div class="modules-content" v-for="(gr, index) in data" :key="'index2_' + index">
-					<v-card class="pt-3" outlined v-if="(ywdy.hddy.hdczqllb!='所有权抵押权')||(ywdy.hddy.hdczqllb=='所有权抵押权'&&gr.qllb!='抵押权')">
+			<template v-if="grData.length>0">
+				<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
+					<v-card class="pt-3" outlined>
 						<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
@@ -31,23 +31,14 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 								</v-col>
-								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="固定电话号码"></bit-input>
-								</v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 								</v-col>
-								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="QQ号" ></bit-input>
-								</v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="户籍" v-model="gr.hj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="微信号"  v-model="gr.wxno"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="邮箱" v-model="gr.yb"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="地址" v-model="gr.dz"></bit-input>
@@ -94,17 +85,52 @@ export default {
 	},
 	data(){
 		return{
-			formRules
+			formRules,
+			grData:{}
+		}
+	},
+	created() {
+		this.grData = this.data;
+	},
+	watch:{
+		data(nVal,oVal){
+			this.grData = nVal;
 		}
 	},
 	methods:{
-		//添加将登
-		addGrFn(){
-			
+		//添加人
+		async addGrFn(){
+			await this.$loading.show();
+			let rObj = {
+				grlb:'',
+				grqch:'',
+				zjlb:'',
+				zjhm:'',
+				lxdh:'',
+				hj:'',
+				wxno:'',
+				dz:'',
+				mz:'',
+				gj:'',
+				sshy:'',
+				fzjg:'',
+				sfyx:'1'
+			}
+			this.grData.push(rObj);
+			await this.$loading.hide();
 		},
-		//删除将登
-		delGrFn(gr){
-			
+		//删除人
+		async delGrFn(gr){
+			await this.$loading.show();
+			gr.sfyx = '0';
+			let lsArr = [];
+			this.grData.forEach(val=>{
+				if(!(val.sfyx&&val.sfyx==='0')){
+					lsArr.push(val);
+				}
+			})
+			this.grData = [...lsArr];
+			await this.$loading.hide();
 		}
 	}
 }
