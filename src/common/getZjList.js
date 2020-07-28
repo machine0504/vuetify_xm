@@ -8,7 +8,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
         await http.post('/electronicPhotoLib/ahtl/getToken', {
             grqch: userinfo.grqch,
             zjhm: userinfo.zjhm
-        }).then(async res => {
+        }).then(res => {
             let token = res.token
             //证件验证
             let Croods = window.croods;
@@ -20,7 +20,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                         Vue.prototype.$message.success('认证成功')
                          zjlbData.forEach((v, next) => {
                                 http.post('/electronicPhotoLib/ahtl/getPhoto', {
-                                type: v.wjmc,
+                                type:  v.wjmc,
                                 token: token,
                                 grqch: userinfo.grqch,
                                 lxdh:  userinfo.lxdh
