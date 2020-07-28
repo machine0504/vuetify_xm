@@ -1,0 +1,132 @@
+<template>
+		<!-- 人 -->
+    <div class="modules-div">
+    	<div class="bit-title">
+				<bit-title :title="title">
+					<template slot="btn">
+						<v-btn class="add-btn" depressed text color="primary" @click="addGrFn">
+							<v-icon size="36">mdi-plus-circle</v-icon>
+						</v-btn>
+					</template>
+				</bit-title>
+			</div>
+			<template v-if="data.length==0">
+				<div class="modules-content"></div>
+			</template>
+			<template v-if="data.length>0">
+				<div class="modules-content" v-for="(gr, index) in data" :key="'index2_' + index">
+					<v-card class="pt-3" outlined v-if="(ywdy.hddy.hdczqllb!='所有权抵押权')||(ywdy.hddy.hdczqllb=='所有权抵押权'&&gr.qllb!='抵押权')">
+						<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+						<v-card-text class="pa-2 pb-3">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="角色" v-model="gr.grlb" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="全称" v-model="gr.grqch" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="固定电话号码" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="移动电话号码" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="QQ号" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="户籍" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="微信号" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="邮箱" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="地址" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="民族" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="国籍" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="所属行业" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="发证机关" ></bit-input>
+								</v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</template>
+    </div>
+</template>
+<script>
+import { formRules } from '@/common/validate-rules.js';
+export default {
+  props:{
+		data:{
+			type:Array,
+			default:()=>{
+				return []
+			}
+		},
+		title:{
+			type:String,
+			default:''
+		},
+		ywdy:{
+			type:Object,
+			default:()=>{
+				return {}
+			}
+		}
+	},
+	data(){
+		return{
+			formRules
+		}
+	},
+	methods:{
+		//添加将登
+		addGrFn(){
+			
+		},
+		//删除将登
+		delGrFn(gr){
+			
+		}
+	}
+}
+</script>
+<style lang="scss" scoped>
+    .modules-content {
+    	margin: 8px auto;
+    }
+    .zj-title {
+    	padding: 0 10px;
+    	color: #999;
+    }
+    .add-btn{
+    	min-width: initial !important;
+    	padding: 0 !important;
+    }
+    .del-btn{
+    	position: absolute;
+    	right: 5px;
+    	top: 2px;
+    	z-index: 1;
+    	min-width: initial !important;
+    	padding: 0 !important;
+    }
+</style>
