@@ -97,11 +97,6 @@ export default {
                 text: "切换账号",
                 icon: "mdi-account-search",
                 to: "/user/swtichuser",
-              },
-              {
-                text: "测试页面",
-                icon: "mdi-account-search",
-                to: "/user/image",
               }
             );
           }

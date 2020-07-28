@@ -10,7 +10,7 @@
             <bit-input auto-grow label="网签合同号"></bit-input>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="6" md="4" lg="3">
-            <v-btn class="mt-2 px-2 mb-2" large color="primary">
+            <v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchData">
               <v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索
             </v-btn>
           </v-col>
@@ -111,17 +111,12 @@ export default {
           lxh: 1,
         },
       ],
-      jyywzmzsh: "123456",
-      ywxh: "16181",
+      jyywzmzsh: "",
+      ywxh: this.$route.query.ywxh,
     };
   },
   created() {
-    //   this.$http.post('/v2/business/contract/search',{
-    //       jyywzmzsh:this.jyywzmzsh,
-    //       ywxh:this.ywxh
-    //   }).then(res=>{
-    //       console.log(res)
-    //   })
+
   },
   methods: {
     goLPBFn(item) {
@@ -131,6 +126,15 @@ export default {
         ywxh: this.ywxh,
       });
     },
+    //搜索幢
+    searchData(){
+      this.$http.post('/v2/business/contract/search',{
+          jyywzmzsh:this.jyywzmzsh,
+          ywxh:this.ywxh
+      }).then(res=>{
+          console.log(res)
+      })
+    }
   },
 };
 </script>

@@ -11,5 +11,9 @@ export default [{
     path: '/seodata',
     name: 'seodata',
     component: () => import('../pages/search/index'), 
+},{
+    path: '/seodata/apply',
+    name: 'apply',
+    component: () => import('../pages/search/apply'), 
 }
 ]
