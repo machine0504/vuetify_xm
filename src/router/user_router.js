@@ -63,9 +63,5 @@ export default [{
   path: '/user/swtichroles',
   name: 'swtichroles',
   component: () => import('../pages/user/swtichroles/index')
-},{
-  path: '/user/image',
-  name: 'image',
-  component: () => import('../pages/user/image/index')
 }
 ]

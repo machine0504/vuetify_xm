@@ -26,7 +26,14 @@
               ></v-img>
               <span class="icon-text">查询</span>
             </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2" @click="()=>{$router.replace('/mymap')}" v-if="!listshow">
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              @click="()=>{$router.replace('/mymap')}"
+              v-if="!listshow"
+            >
               <v-img
                 width="40"
                 height="40"
@@ -51,7 +58,7 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-	     <v-col
+            <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -103,13 +110,13 @@
   </v-container>
 </template>
 <script>
-	/* eslint-disable */
+/* eslint-disable */
 import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
 export default {
   components: {
     YeWu,
-    backTop: () => import("../../components/backtop/index")
+    backTop: () => import("../../components/backtop/index"),
   },
   data() {
     return {
@@ -141,32 +148,47 @@ export default {
     } else {
       this.height = 150;
     }
-		//判断是否登录没有登录跳往登录页
-		if(this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')){
-			await this.topathFn();
-			await this.useInitFn();
-		}else{
-			if(baseconf.baseconf.client=='amazon'){
-				this.$confirm('未登录或登录已过期!code_003',[{text:'知道了',onPress:()=>{
-					this.$bit.storage.clear();
-					this.$bit.session.clear();
-					this.$bit.router.replace('/login');
-				}}])
-			}else{
-				this.$confirm('未登录或登录已过期!code_004',[{text:'知道了',onPress:()=>{
-					if(this.$bit.storage.getItem('_fromLogin')){
-						this.$bit.router.replace(`${this.$bit.storage.getItem('_fromLogin')}`)
-					}
-				}}]);
-			}
-		}
-		
+    //判断是否登录没有登录跳往登录页
+    if (
+      this.$bit.storage.getItem("isToken") &&
+      this.$bit.storage.getItem("isLogin")
+    ) {
+      await this.topathFn();
+      await this.useInitFn();
+    } else {
+      if (baseconf.baseconf.client == "amazon") {
+        this.$confirm("未登录或登录已过期!code_003", [
+          {
+            text: "知道了",
+            onPress: () => {
+              this.$bit.storage.clear();
+              this.$bit.session.clear();
+              this.$bit.router.replace("/login");
+            },
+          },
+        ]);
+      } else {
+        this.$confirm("未登录或登录已过期!code_004", [
+          {
+            text: "知道了",
+            onPress: () => {
+              if (this.$bit.storage.getItem("_fromLogin")) {
+                this.$bit.router.replace(
+                  `${this.$bit.storage.getItem("_fromLogin")}`
+                );
+              }
+            },
+          },
+        ]);
+      }
+    }
+
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   },
   async mounted() {
-		console.log(123)
+    console.log(123);
     //弹出绑定单位 勾选菜单或推荐买卖
     if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
       delete this.$route.params.firstlogin;
@@ -176,8 +198,8 @@ export default {
           text: "好的,去注册",
           onPress: () => {
             this.$router.push("unitregister");
-          }
-        }
+          },
+        },
       ]);
     }
     //每次登录弹出提示，是否需要切换角色
@@ -193,16 +215,16 @@ export default {
     //   }
     // });
   },
-	methods: {
+  methods: {
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
         if (e.dwinfo.dwlb === "住建/房管" || e.dwinfo.dwlb === "资规局") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
               res.forEach((item, i) => {
                 //住建
@@ -214,17 +236,20 @@ export default {
                         ? item.children[0].hddyymxh
                         : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
                   },
                   show: true,
-                  src: item.xtmc==='公共'?require('../../assets/icon.png'):require(`../../assets/zjfg1/${item.llywmc
-                    .replace(new RegExp(/(：)/g), "")
-                    .replace("|", "")
-                    .replace("+", "")
-                    .replace("/", "")}.svg`)
+                  src:
+                    item.xtmc === "公共"
+                      ? require("../../assets/icon.png")
+                      : require(`../../assets/zjfg1/${item.llywmc
+                          .replace(new RegExp(/(：)/g), "")
+                          .replace("|", "")
+                          .replace("+", "")
+                          .replace("/", "")}.svg`),
                 });
               });
               this.inite();
@@ -233,11 +258,11 @@ export default {
           //开发企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
-              let url=''
+              let url = "";
               res.forEach((item, i) => {
                 this.typeArray.push({
                   name:
@@ -246,27 +271,37 @@ export default {
                       : item.hdmc.split("/")[0],
                   fn: () => {
                     this.$bit.router.push(
-                        // ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
-                        // : "filecard",
-                      item.children.length <= 1?item.hddyymxh.indexOf('[')!==-1?JSON.parse(item.hddyymxh).some(v=>{
-                           if(v.role.indexOf(e.dwinfo.dwlb)!==-1){
-                             url=v.url.split("~")[0] + item.children[0].ywdyxh
-                             return url
-                           }
-                        })?url:'':item.hddyymxh.split("~")[0] + item.children[0].ywdyxh:'filecard',
+                      // ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
+                      // : "filecard",
+                      item.children.length <= 1
+                        ? item.hddyymxh.indexOf("[") !== -1
+                          ? JSON.parse(item.hddyymxh).some((v) => {
+                              if (v.role.indexOf(e.dwinfo.dwlb) !== -1) {
+                                url =
+                                  v.url.split("~")[0] + item.children[0].ywdyxh;
+                                return url;
+                              }
+                            })
+                            ? url
+                            : ""
+                          : item.hddyymxh.split("~")[0] +
+                            item.children[0].ywdyxh
+                        : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
                   },
                   show: true,
                   src:
-                    item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
+                    item.xtmc === "公共"
+                      ? require("../../assets/icon.png")
+                      : item.hdtb.indexOf("/") == -1
                       ? require(`../../assets/kfqy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
                       : require(`../../assets/kfqy1/${item.hdtb.split("/")[0]}${
                           e.dwinfo.dwlb
-                        }.svg`)
+                        }.svg`),
                 });
               });
               this.typeArray.forEach((item, i) => {
@@ -277,9 +312,9 @@ export default {
               this.typeArray.unshift(this.newarr[0]);
               //去除重复名称
               let newarr = [];
-              this.typeArray.forEach(v => {
+              this.typeArray.forEach((v) => {
                 var flag = true;
-                newarr.forEach(l => {
+                newarr.forEach((l) => {
                   if (v.name === l.name) {
                     flag = false;
                   }
@@ -290,26 +325,37 @@ export default {
               });
               this.typeArray = newarr;
               //临时显示图标
-              let liarr=[]
-              this.typeArray.forEach(v=>{
-                if(v.name==='卖抵期房'||v.name==='预售许可新建'||v.name==='卖期房'||v.name==='卖抵现房'||v.name==='卖现房'||v.name==='现售许可新建'||v.name==='首次登记'||v.name==='在建工程抵押'){
-                  liarr.push(v)
-                }else{
-                  this.expanArray.push(v)
+              let liarr = [];
+              this.typeArray.forEach((v) => {
+                if (
+                  v.name === "卖抵期房" ||
+                  v.name === "预售许可新建" ||
+                  v.name === "卖期房" ||
+                  v.name === "卖抵现房" ||
+                  v.name === "卖现房" ||
+                  v.name === "现售许可新建" ||
+                  v.name === "首次登记" ||
+                  v.name === "在建工程抵押"
+                ) {
+                  liarr.push(v);
+                } else {
+                  this.expanArray.push(v);
                 }
-              })
-              this.typeArray=liarr
+              });
+              this.typeArray = liarr;
               //中文拼音排序
-              this.typeArray=this.typeArray.sort((a,b)=>{return a.name.localeCompare(b.name,'zh-CN')})
+              this.typeArray = this.typeArray.sort((a, b) => {
+                return a.name.localeCompare(b.name, "zh-CN");
+              });
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
           //银行
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
               res.forEach((item, i) => {
                 //银行
@@ -321,25 +367,27 @@ export default {
                         ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
                   },
                   show: true,
                   src:
-                     item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
+                    item.xtmc === "公共"
+                      ? require("../../assets/icon.png")
+                      : item.hdtb.indexOf("/") == -1
                       ? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
                       : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${
                           e.dwinfo.dwlb
-                        }.svg`)
+                        }.svg`),
                 });
               });
               //去除重复名称
               let newarr = [];
-              this.typeArray.forEach(v => {
+              this.typeArray.forEach((v) => {
                 var flag = true;
-                newarr.forEach(l => {
+                newarr.forEach((l) => {
                   if (v.name === l.name) {
                     flag = false;
                   }
@@ -350,26 +398,33 @@ export default {
               });
               this.typeArray = newarr;
               //临时显示图标
-              let liarr=[]
-              this.typeArray.forEach(v=>{
-                if(v.name==='现房抵押'||v.name==='存量房抵押'||v.name==='存量房最高额抵押'||v.name==='在建工程抵押'){
-                  liarr.push(v)
-                }else{
-                  this.expanArray.push(v)
+              let liarr = [];
+              this.typeArray.forEach((v) => {
+                if (
+                  v.name === "现房抵押" ||
+                  v.name === "存量房抵押" ||
+                  v.name === "存量房最高额抵押" ||
+                  v.name === "在建工程抵押"
+                ) {
+                  liarr.push(v);
+                } else {
+                  this.expanArray.push(v);
                 }
-              })
-              this.typeArray=liarr
+              });
+              this.typeArray = liarr;
               //中文拼音排序
-              this.typeArray=this.typeArray.sort((a,b)=>{return a.name.localeCompare(b.name,'zh-CN')})
+              this.typeArray = this.typeArray.sort((a, b) => {
+                return a.name.localeCompare(b.name, "zh-CN");
+              });
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "法院") {
           //法院
           await this.$http
             .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc
+              xtmc: this.$xtmc,
             })
-            .then(res => {
+            .then((res) => {
               console.log(res);
               res.forEach((item, i) => {
                 this.typeArray.push({
@@ -380,25 +435,27 @@ export default {
                         ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
                         : "filecard",
                       {
-                        data: item.children.length <= 1 ? "" : item.children
+                        data: item.children.length <= 1 ? "" : item.children,
                       },
                       true
                     );
                   },
                   show: true,
                   src:
-                     item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
+                    item.xtmc === "公共"
+                      ? require("../../assets/icon.png")
+                      : item.hdtb.indexOf("/") == -1
                       ? require(`../../assets/fy1/${item.hdtb}.svg`)
                       : require(`../../assets/fy1/${
                           item.hdtb.split("/")[0]
-                        }.svg`)
+                        }.svg`),
                 });
               });
               //去除重复名称
               let newarr = [];
-              this.typeArray.forEach(v => {
+              this.typeArray.forEach((v) => {
                 var flag = true;
-                newarr.forEach(l => {
+                newarr.forEach((l) => {
                   if (v.name === l.name) {
                     flag = false;
                   }
@@ -414,9 +471,9 @@ export default {
       } else {
         await this.$http
           .post("/qx/tree/getGrantMenus", {
-            xtmc: this.$xtmc
+            xtmc: this.$xtmc,
           })
-          .then(res => {
+          .then((res) => {
             console.log(res);
             res.forEach((item, i) => {
               //消费者
@@ -429,19 +486,23 @@ export default {
                         item.children.length <= 1
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
+                        //  ? "seodata?ywxh=" + item.children[0].ywdyxh
+                        //   : "filecard",
                         {
-                          data: item.children.length <= 1 ? "" : item.children
+                          data: item.children.length <= 1 ? "" : item.children,
                         },
                         true
                       );
                     },
                     show: true,
                     src:
-                       item.xtmc==='公共'?require('../../assets/icon.png'):item.hdtb.indexOf("/") == -1
+                      item.xtmc === "公共"
+                        ? require("../../assets/icon.png")
+                        : item.hdtb.indexOf("/") == -1
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[1]
-                          }${e.userinfo.grlb}.svg`)
+                          }${e.userinfo.grlb}.svg`),
                   },
                   {
                     name: item.hdmc.split("/")[0],
@@ -451,7 +512,7 @@ export default {
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
                         {
-                          data: item.children.length <= 1 ? "" : item.children
+                          data: item.children.length <= 1 ? "" : item.children,
                         },
                         true
                       );
@@ -462,7 +523,7 @@ export default {
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[0]
-                          }${e.userinfo.grlb}.svg`)
+                          }${e.userinfo.grlb}.svg`),
                   }
                 );
                 this.typeArray.forEach((item, i) => {
@@ -482,7 +543,8 @@ export default {
                             ? "list?ywxh=" + item.children[0].ywdyxh
                             : "filecard",
                           {
-                            data: item.children.length <= 1 ? "" : item.children
+                            data:
+                              item.children.length <= 1 ? "" : item.children,
                           },
                           true
                         );
@@ -493,7 +555,7 @@ export default {
                           ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                           : require(`../../assets/xfz1/${
                               item.hdtb.split("/")[1]
-                            }${e.userinfo.grlb}.svg`)
+                            }${e.userinfo.grlb}.svg`),
                     },
                     {
                       name: item.hdmc.split("/")[0],
@@ -503,7 +565,8 @@ export default {
                             ? "list?ywxh=" + item.children[0].ywdyxh
                             : "filecard",
                           {
-                            data: item.children.length <= 1 ? "" : item.children
+                            data:
+                              item.children.length <= 1 ? "" : item.children,
                           },
                           true
                         );
@@ -514,7 +577,7 @@ export default {
                           ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                           : require(`../../assets/xfz1/${
                               item.hdtb.split("/")[0]
-                            }${e.userinfo.grlb}.svg`)
+                            }${e.userinfo.grlb}.svg`),
                     }
                   );
                 } else {
@@ -529,7 +592,7 @@ export default {
                           ? "list?ywxh=" + item.children[0].ywdyxh
                           : "filecard",
                         {
-                          data: item.children.length <= 1 ? "" : item.children
+                          data: item.children.length <= 1 ? "" : item.children,
                         },
                         true
                       );
@@ -540,16 +603,16 @@ export default {
                         ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
                         : require(`../../assets/xfz1/${
                             item.hdtb.split("/")[1]
-                          }${e.userinfo.grlb}.svg`)
+                          }${e.userinfo.grlb}.svg`),
                   });
                 }
               }
             });
             //去除重复名称
             let newarr = [];
-            this.typeArray.forEach(v => {
+            this.typeArray.forEach((v) => {
               var flag = true;
-              newarr.forEach(l => {
+              newarr.forEach((l) => {
                 if (v.name === l.name) {
                   flag = false;
                 }
@@ -560,23 +623,32 @@ export default {
             });
             this.typeArray = newarr;
             //临时添加
-            let liarr=[]
-              this.typeArray.forEach(v=>{
-                if(v.name==='转出抵存量房'||v.name==='转出存量房'||v.name==='存量房抵押'||v.name==='现房抵押'){
-                  liarr.push(v)
-                }else{
-                  this.expanArray.push(v)
-                }
-              })
-            this.typeArray=liarr
+            let liarr = [];
+            this.typeArray.forEach((v) => {
+              if (
+                v.name === "转出抵存量房" ||
+                v.name === "转出存量房" ||
+                v.name === "存量房抵押" ||
+                v.name === "现房抵押"
+              ) {
+                liarr.push(v);
+              } else {
+                this.expanArray.push(v);
+              }
+            });
+            this.typeArray = liarr;
             //中文拼音排序
-            this.typeArray=this.typeArray.sort((a,b)=>{return a.name.localeCompare(b.name,'zh-CN')})
+            this.typeArray = this.typeArray.sort((a, b) => {
+              return a.name.localeCompare(b.name, "zh-CN");
+            });
             //this.inite();
           });
       }
     },
     async useInitFn() {
-      await this.$api.getGrInfo().then(async res => {
+      await this.$api
+        .getGrInfo()
+        .then(async (res) => {
           console.log(res);
           //存到vuex
           this.$store.commit("userInfo/set", res);
@@ -588,7 +660,7 @@ export default {
           }
           await this.$loading.hide();
         })
-        .catch(async err => {
+        .catch(async (err) => {
           await this.$loading.hide();
         });
     },
@@ -634,18 +706,17 @@ export default {
     mylist() {
       this.$router.push("list");
     },
-	
-		//有目标页跳转目标页
-		async topathFn(){
-			let _topath_ = await this.$bit.storage.getItem('_topath');
-			await this.$bit.storage.removeItem('_topath');
-			console.log('获取跳转目标:',decodeURIComponent(_topath_));
-			if(_topath_&&_topath_!=null&&_topath_!='null'){
-				await this.$bit.router.push(decodeURIComponent(_topath_));
-			}	
-		}
-		
-  }
+
+    //有目标页跳转目标页
+    async topathFn() {
+      let _topath_ = await this.$bit.storage.getItem("_topath");
+      await this.$bit.storage.removeItem("_topath");
+      console.log("获取跳转目标:", decodeURIComponent(_topath_));
+      if (_topath_ && _topath_ != null && _topath_ != "null") {
+        await this.$bit.router.push(decodeURIComponent(_topath_));
+      }
+    },
+  },
 };
 </script>
 <style lang="scss" scoped>
