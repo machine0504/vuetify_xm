@@ -7,7 +7,7 @@
             :close-on-click="false"
             offset-y
             allow-overflow
-            :max-height="500"
+            :max-height="304"
             bottom
         >
             <template v-slot:activator="{ on, attrs }">
