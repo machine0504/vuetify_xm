@@ -74,9 +74,9 @@ export const formItems = [
         text: '图元编码',
         value: 'djqtybm',
         type: 'input',
-        rules: validateRules.maxLength(20),
+        rules: validateRules.maxLength(18),
         counter: true,
-        maxlength: 20,
+        maxlength: 18,
 
     },
     {
