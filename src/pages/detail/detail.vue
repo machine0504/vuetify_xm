@@ -20,10 +20,10 @@
 			
 			
 			<!-- 将登权 -->
-			<ql title="将登权" :data="modulesData.jd_ql" :ywdy="ywdy"></ql>
+			<ql title="将登权" :data="modulesData.jd_ql" :showData="showData.jd_ql" :grData="modulesData.jd_gr"></ql>
 				
 			<!-- 已登权 -->
-			<ql title="已登权" :data="modulesData.yd_ql" :ywdy="ywdy"></ql>
+			<ql title="已登权" :data="modulesData.yd_ql" :showData="showData.yd_ql" :grData="modulesData.yd_gr"></ql>
 			
 			
 		</v-form>
