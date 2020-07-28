@@ -278,8 +278,7 @@ export default {
           {
             type: "idcard",
             data: this.Idcard
-          },
-          { errorHandle: false }
+          }
         )
         .then(res => {
           console.log(res);
