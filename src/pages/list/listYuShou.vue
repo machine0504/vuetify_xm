@@ -91,6 +91,19 @@
 				</template>
 			</v-speed-dial>
 		</template>
+
+		<!-- 未获取到或匹配到数据 start -->
+		<template v-if="!this.zhuangList || this.zhuangList.length==0">
+			<bit-empty tip="未获取到数据">
+				<template v-slot:btn>
+					<v-btn depressed small @click="getZhDataFn" color="primary">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-empty>
+		</template>
+		<!-- 未获取到或匹配到数据 end -->
 	</div>
 </template>
 
@@ -407,6 +420,7 @@ export default {
 
 		//获取幢列表
 		async getZhDataFn() {
+			this.ywxh = this.$route.query.ywxh;
 			await this.$loading.show();
 			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
 					if (res.zh1.length > 0) {
