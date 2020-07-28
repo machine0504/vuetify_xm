@@ -1,9 +1,9 @@
 <template>
 	<div style="height: 100%; width: 100%;">
 		<div id='building' ref="building" class="building">
-			<a href="#" ref="closer" onclick=" building.style.display = 'none'" id="popup-closer" class="ol-popup-closer"></a>
+			<a href="javascript:void(0)" ref="closer" onclick=" building.style.display = 'none'" id="popup-closer" class="ol-popup-closer"></a>
 			<div id="context" ref="context" class="context">
-				<v-card class="mx-auto" max-width="344" outlined>
+				<v-card class="mx-auto" outlined>
 					<v-row class="pa-0 ma-0">
 						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 							<bit-input disabled auto-grow label="登记代码" v-model='bdcdyh'></bit-input>
