@@ -31,38 +31,38 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 								</v-col>
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="固定电话号码"></bit-input>
+								</v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="固定电话号码" ></bit-input>
+									<bit-input disabled auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="移动电话号码" ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="QQ号" ></bit-input>
+								</v-col> -->
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="户籍" v-model="gr.hj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="户籍" ></bit-input>
+									<bit-input disabled auto-grow label="微信号"  v-model="gr.wxno"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="微信号" ></bit-input>
+									<bit-input disabled auto-grow label="邮箱" v-model="gr.yb"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="邮箱" ></bit-input>
+									<bit-input disabled auto-grow label="地址" v-model="gr.dz"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="地址" ></bit-input>
+									<bit-input disabled auto-grow label="民族" v-model="gr.mz"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="民族" ></bit-input>
+									<bit-input disabled auto-grow label="国籍" v-model="gr.gj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="国籍" ></bit-input>
+									<bit-input disabled auto-grow label="所属行业" v-model="gr.sshy"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="所属行业" ></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="发证机关" ></bit-input>
+									<bit-input disabled auto-grow label="发证机关" v-model="gr.fzjg"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
