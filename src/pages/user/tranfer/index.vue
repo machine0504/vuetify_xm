@@ -163,7 +163,7 @@
                   dense
                   prepend-icon="mdi-invert-colors"
                   color="#9575cd"
-                  label="自来水户号"
+                  label="水户号"
                   v-model="zls"
                   clearable
                 ></v-text-field>
@@ -173,7 +173,7 @@
                   dense
                   prepend-icon="mdi-resistor"
                   color="#9575cd"
-                  label="国家电网户号"
+                  label="电户号"
                   v-model="gjdw"
                   clearable
                 ></v-text-field>
