@@ -63,7 +63,32 @@
 						
 				</div>
 			</template>
-
+			<!-- 水电气有线电视 -->
+			<template>
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="水、电、气、有线电视联动过户"></bit-title></div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="水用户" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="电用户" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="气用户" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="有线电视用户" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
 
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">
