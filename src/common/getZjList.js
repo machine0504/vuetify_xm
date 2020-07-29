@@ -6,8 +6,8 @@ async function getZjList(userinfo, zjlbData, ywbh) {
     if (baseconf.baseconf.client == 'tls') {
         //获取token
         await http.post('/electronicPhotoLib/ahtl/getToken', {
-            grqch: userinfo.grqch,
-            zjhm: userinfo.zjhm
+              grqch: userinfo.grqch,
+              zjhm: userinfo.zjhm
         }).then(res => {
             let token = res.token
             //证件验证
@@ -17,7 +17,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                     action: 'CameraPlugin.zzAuthScan',
                     params: { name: userinfo.grqch, code: userinfo.zjhm, zzkToken: token },
                     success: res => {
-                        Vue.prototype.$message.success('认证成功')
+                         Vue.prototype.$message.success('认证成功')
                          zjlbData.forEach((v, next) => {
                                 http.post('/electronicPhotoLib/ahtl/getPhoto', {
                                 type:  v.wjmc,

@@ -74,18 +74,7 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		IDRules,
-		mobileRules,
-		pasRules,
-		validateCodeRules,
-		fixedPhoneRules,
-		intRules,
-		emailRules,
-        dateIsBefore,
-        dateIsAfter,
-	} from '@/common/validate-rules';
+
 	import {
 		zy_query,
 		zy_queryywdetail,
@@ -99,7 +88,6 @@
 			qhbtn:0,
 			is_success: true,
 			is_show_btn: false,
-
 			dw: {
 				lx:[{
 					lxs: "",
@@ -109,26 +97,11 @@
 			}, //拆分前
 			newItems: [], //拆分后
 			valid: true, //form表单校验结果
-
 			ywbh_yw:null,
 			ywxh: null,//步骤序号
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
-
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules,
-				fixedPhoneRules,
-				intRules,
-				emailRules,
-                dateIsBefore,
-                dateIsAfter,
-			}
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this);
@@ -261,45 +234,36 @@
 			splitSave() {
 				console.log("发送数据", this.newItems);
 				//校验
-				this.$refs.form.validate()
-				if (this.valid) {
-					//检验邮政编码长度
-					for (let i=0;i<this.newItems.length;i++) {
-						let obj = this.newItems[i]
-						let lxlist = obj.lx
-						console.log('联系lxlist',lxlist);
-						for(let j=0;j<lxlist.length;j++){
-							if(lxlist[j].yzbm.length<6){
-								this.$message.error('拆分后序号'+(i+1)+'的邮政编码必须为6位，请确认!')
-								return false
-							}
+				this.$refs.form.resetValidation()
+				setTimeout(() => {
+					this.$refs.form.validate()
+					if (this.valid) {
+						if(this.newItems.length < 2){
+							this.$message.error("拆分后的单位不应少于2个，请确认")
+							return false
 						}
-					}
-					if(this.newItems.length < 2){
-						this.$message.error("拆分后的单位不应少于2个，请确认")
-						return false
-					}
-					let pData = {
-						ywxh: this.ywdl,
-						ywbh:this.ywbh_yw,
-						"dws":[{
-							"olddw": [this.dw],
-							"dw": this.newItems
-						}]
-					}
+						let pData = {
+							ywxh: this.ywdl,
+							ywbh:this.ywbh_yw,
+							"dws":[{
+								"olddw": [this.dw],
+								"dw": this.newItems
+							}]
+						}
 
-					zySplit('dw', pData).then(resp => {
-						console.log(resp)
-						this.ywbh_yw=resp.ywbh
-						this.newItems = resp.dws[0].dw
-						this.$message.success("操作成功");
-					}).catch((err) => {
-						//this.$message.error(err);
-					});
+						zySplit('dw', pData).then(resp => {
+							console.log(resp)
+							this.ywbh_yw=resp.ywbh
+							this.newItems = resp.dws[0].dw
+							this.$message.success("操作成功");
+						}).catch((err) => {
+							//this.$message.error(err);
+						});
 
-				} else {
-					this.$message.error("输入校验不合格!");
-				}
+					} else {
+						this.$message.error("输入校验不合格!");
+					}
+				},200)		
 			}
 		},
 	}

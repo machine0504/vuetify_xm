@@ -53,18 +53,6 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		IDRules,
-		mobileRules,
-		pasRules,
-		validateCodeRules,
-		fixedPhoneRules,
-		intRules,
-		emailRules,
-        dateIsBefore,
-        dateIsAfter,
-	} from '@/common/validate-rules';
 	import baseUrl from '@/common/baseurl.js';
 	import {
 		zy_add,
@@ -84,19 +72,6 @@
 			showBtn: false,
 			is_show_btn: false,
 			is_btn_zx: false,
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules,
-				fixedPhoneRules,
-				intRules,
-				emailRules,
-                dateIsAfter,
-                dateIsBefore,
-			},
 			//自动补全
 			items: [],
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
@@ -231,40 +206,31 @@
 				console.log(this.$route.query);
 				//校验
 
-				this.$refs.form.validate()
-				if (this.valid) {
-					//检验邮政编码长度
-					for (let i=0;i<this.bussinfoItems.length;i++) {
-						let obj = this.bussinfoItems[i]
-						let lxlist = obj.lx
-						console.log('联系lxlist',lxlist);
-						for(let j=0;j<lxlist.length;j++){
-							if(lxlist[j].yzbm.length<6){
-								this.$message.error('序号'+(i+1)+'的邮政编码必须为6位，请确认!')
-								return false
-							}
-						}
-					}
-					const postData = {
-					   ywxh: this.ywxh,
-					   ywbh: this.ywbh_yw,
-					   dw: this.bussinfoItems
-					}
-					zy_add('dw', postData).then(resp => {
-						if(resp){
-							this.ywbh_yw = resp.ywbh
-							if(resp.dw && resp.dw.length>0){
-								this.$message.success("操作成功")
+                this.$refs.form.resetValidation()
+                setTimeout(() => {
+                    this.$refs.form.validate()
+                    if (this.valid) {
+                        const postData = {
+                            ywxh: this.ywxh,
+                            ywbh: this.ywbh_yw,
+                            dw: this.bussinfoItems
+                        }
+                        zy_add('dw', postData).then(resp => {
+                            if(resp){
+                                this.ywbh_yw = resp.ywbh
+                                if(resp.dw && resp.dw.length>0){
+                                    this.$message.success("操作成功")
 
-							}
-						}
-						this.$message.success("操作成功")
-					}).catch((err) => {
-						//this.$message.error(err);
-					});
-				} else {
-					this.$message.error("输入校验不合格!");
-				}
+                                }
+                            }
+                            this.$message.success("操作成功")
+                        }).catch((err) => {
+                            //this.$message.error(err);
+                        });
+                    } else {
+                        this.$message.error("输入校验不合格!");
+                    }
+                },200)
 			},
 			//注销
 			cancel(){
