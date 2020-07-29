@@ -263,7 +263,7 @@
 						this.newItems = resp.hs[0].h
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 				} else {
 					this.$message.error("输入校验不合格!");
