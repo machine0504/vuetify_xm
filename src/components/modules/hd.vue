@@ -16,7 +16,6 @@
     						<bit-input disabled auto-grow label="实际业务名称" v-model="data.sjywmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<!-- <bit-select label="活动名称" disabled :items="ywdy.ywxl" item-text="hdmc" item-value="hdmc"></bit-select> -->
     						<bit-input disabled auto-grow label="活动名称" v-model="data.hdmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

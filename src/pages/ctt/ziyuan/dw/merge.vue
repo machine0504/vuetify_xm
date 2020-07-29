@@ -243,7 +243,7 @@
 						this.dw = resp.dws[0].dw[0]
 						this.$message.success("合并成功");
 					}).catch((err) => {
-						this.$message.error(err);
+						//this.$message.error(err);
 					});
 				} else {
 					this.$message.error("输入校验不合格!");
