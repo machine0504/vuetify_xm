@@ -28,11 +28,11 @@
 			<bit-input v-show="!isAdd" label="测绘机构" v-model="zh1.chdwmc" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="项目名称" v-model="zh1.xmmc" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
+			<bit-input label="项目名称" v-model="zh1.xmmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 :disabled="!ifEdit" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -40,7 +40,7 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="楼号" v-model="zh1.lh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			<bit-input label="楼号" v-model="zh1.lh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -95,15 +95,15 @@
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" type="number"
+			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" type="number"
+			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" type="number"
+			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -115,7 +115,7 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="说明" v-model="zh1.shm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			<bit-input label="说明" v-model="zh1.shm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 	</v-row>
