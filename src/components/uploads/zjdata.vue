@@ -61,6 +61,7 @@ export default {
         this.zjlistData,
         this.ywbh
       );
+      alert(this.zjlistData)
     },
   },
 };
