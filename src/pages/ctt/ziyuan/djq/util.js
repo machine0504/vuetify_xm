@@ -64,19 +64,19 @@ export const formItems = [
         text: '图元序号',
         value: 'djqtyxh',
         type: 'input',
-        rules: validateRules.intMaxLength(20),
+        rules: validateRules.intMaxLength(18),
         counter: true,
         number: true,
-        maxlength: 20,
+        maxlength: 18,
 
     },
     {
         text: '图元编码',
         value: 'djqtybm',
         type: 'input',
-        rules: validateRules.maxLength(20),
+        rules: validateRules.maxLength(12),
         counter: true,
-        maxlength: 20,
+        maxlength: 12,
 
     },
     {

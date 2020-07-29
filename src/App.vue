@@ -174,6 +174,7 @@ export default {
 														_this.appShow = true;
 													}
 												);
+												_this.appShow = true;
 											}, 0);
 										}
 									}).catch(async err => {
