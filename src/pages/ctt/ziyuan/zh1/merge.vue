@@ -212,9 +212,7 @@
 						this.ywbh=resp.ywbh
 						this.zhxx = resp.zh1s[0].zh1[0]
 						this.$message.success(this.$CT.OPER_SUCCESS);
-					}).catch((err) => {
-						this.$message.error(err);
-					});
+					})
 				} else {
 					this.$message.error("输入校验不合格!");
 				}
