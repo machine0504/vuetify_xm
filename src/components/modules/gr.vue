@@ -15,12 +15,12 @@
 			</template>
 			<template v-if="grData.length>0">
 				<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-					<v-card class="pt-3" outlined>
+					<v-card class="pt-6" outlined>
 						<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn(gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="全称" v-model="gr.grqch" ></bit-input>
@@ -101,8 +101,7 @@ export default {
 		return{
 			formRules,
 			grData:{},
-			grlbOpts:[],
-			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"]
+			grlbOpts:[]
 		}
 	},
 	async created() {
@@ -120,14 +119,6 @@ export default {
 			await this.$api.getGrlbDic(data).then(res=>{
 				this.grlbOpts = res;
 			})
-		},
-		//grlb改变
-		grlbChangeFn(gr){
-			if(this.grlbArr.includes(gr.grlb)){
-				gr.type = '权利人';
-			}else{
-				gr.type = '代理人';
-			}
 		},
 		//添加人
 		async addGrFn(){
