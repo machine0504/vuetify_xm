@@ -102,17 +102,15 @@ export default {
               zjlb: this.$refs.company.zjlb,
               zjhm: this.$refs.company.card,
               sshy: this.$refs.company.sshy,
-              fzjg: this.$refs.company.fzjg,
               fddbrqc: this.$refs.company.person,
               fddbrzjlb: this.$refs.company.frdbzjmc,
               fddbrzjhm: this.$refs.company.frdbzjhm,
-              fddbrlxdh: this.$refs.company.frdblxdh,
               txdz: this.$refs.company.txdz,
               yzbm: this.$refs.company.yzbm,
-              yyzzzch: this.$refs.company.yyzzzch,
               qyzzzsh: this.$refs.company.qyzzzsh,
-              wtdlrqc: this.$refs.company.wtdlrqc,
-              wtdlrlxdh: this.$refs.company.wtdlrlxdh
+              frzqch: this.$refs.company.wtdlrqc,
+              fzrzjhm:this.$refs.company.wtdlrzjhm,
+              fzrlxdh: this.$refs.company.wtdlrlxdh
             })
             .then(res => {
               this.$router.replace("/index");
@@ -130,16 +128,14 @@ export default {
               zjlb: this.$refs.money.zjlb,
               zjhm: this.$refs.money.card,
               sshy: this.$refs.money.sshy,
-              fzjg: this.$refs.money.fzjg,
               fddbrqc: this.$refs.money.person,
               fddbrzjlb: this.$refs.money.frdbzjmc,
               fddbrzjhm: this.$refs.money.frdbzjhm,
-              fddbrlxdh: this.$refs.money.frdblxdh,
               txdz: this.$refs.money.txdz,
               yzbm: this.$refs.money.yzbm,
-              yyzzzch: this.$refs.money.yyzzzch,
-              wtdlrqc: this.$refs.money.wtdlrqc,
-              wtdlrlxdh: this.$refs.money.wtdlrlxdh
+              frzqch: this.$refs.money.wtdlrqc,
+              fzrzjhm:this.$refs.money.wtdlrzjhm,
+              fzrlxdh: this.$refs.money.wtdlrlxdh
             })
             .then(res => {
               this.$router.replace("/index");
@@ -156,16 +152,14 @@ export default {
               zjlb: this.$refs.government.zjlb,
               zjhm: this.$refs.government.card,
               sshy: this.$refs.government.sshy,
-              fzjg: this.$refs.government.fzjg,
               fddbrqc: this.$refs.government.person,
               fddbrzjlb: this.$refs.government.frdbzjmc,
               fddbrzjhm: this.$refs.government.frdbzjhm,
-              fddbrlxdh: this.$refs.government.frdblxdh,
               txdz: this.$refs.government.txdz,
               yzbm: this.$refs.government.yzbm,
-              yyzzzch: this.$refs.government.yyzzzch,
-              wtdlrqc: this.$refs.government.wtdlrqc,
-              wtdlrlxdh: this.$refs.government.wtdlrlxdh
+              frzqch: this.$refs.government.wtdlrqc,
+              fzrzjhm:this.$refs.government.wtdlrzjhm,
+              fzrlxdh: this.$refs.government.wtdlrlxdh
             })
             .then(res => {
               this.$router.replace("/index");
@@ -182,17 +176,15 @@ export default {
               zjlb: this.$refs.resouce.zjlb,
               zjhm: this.$refs.resouce.card,
               sshy: this.$refs.resouce.sshy,
-              fzjg: this.$refs.resouce.fzjg,
               fddbrqc: this.$refs.resouce.person,
               fddbrzjlb: this.$refs.resouce.frdbzjmc,
               fddbrzjhm: this.$refs.resouce.frdbzjhm,
-              fddbrlxdh: this.$refs.resouce.frdblxdh,
               txdz: this.$refs.resouce.txdz,
               yzbm: this.$refs.resouce.yzbm,
-              yyzzzch: this.$refs.resouce.yyzzzch,
               qyzzzsh: this.$refs.resouce.jjjgbazm,
-              wtdlrqc: this.$refs.resouce.wtdlrqc,
-              wtdlrlxdh: this.$refs.resouce.wtdlrlxdh
+              frzqch: this.$refs.resouce.wtdlrqc,
+              fzrzjhm:this.$refs.resouce.wtdlrzjhm,
+              fzrlxdh: this.$refs.resouce.wtdlrlxdh
             })
             .then(res => {
               this.$router.replace("/index");
@@ -210,16 +202,14 @@ export default {
               zjlb: this.$refs.other.zjlb,
               zjhm: this.$refs.other.card,
               sshy: this.$refs.other.sshy,
-              fzjg: this.$refs.other.fzjg,
               fddbrqc: this.$refs.other.person,
               fddbrzjlb: this.$refs.other.frdbzjmc,
               fddbrzjhm: this.$refs.other.frdbzjhm,
-              fddbrlxdh: this.$refs.other.frdblxdh,
               txdz: this.$refs.other.txdz,
               yzbm: this.$refs.other.yzbm,
-              yyzzzch: this.$refs.other.yyzzzch,
-              wtdlrqc: this.$refs.other.wtdlrqc,
-              wtdlrlxdh: this.$refs.other.wtdlrlxdh
+              frzqch: this.$refs.other.wtdlrqc,
+              fzrzjhm:this.$refs.other.wtdlrzjhm,
+              fzrlxdh: this.$refs.other.wtdlrlxdh
             })
             .then(res => {
               this.$router.replace("/index");
