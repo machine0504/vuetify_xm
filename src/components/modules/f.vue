@@ -65,6 +65,7 @@
 </template>
 <script>
 export default {
+	name:'f',
   props:{
 		data:{
 			type:Object,
@@ -81,6 +82,10 @@ export default {
 				default:()=>{
 					return {}
 				}
+		},
+		edit:{
+			type:Boolean,
+			default:false
 		}
 	}
 }

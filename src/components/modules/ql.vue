@@ -5,7 +5,7 @@
     	<template v-if="grData.length>0">
 				<div v-for="(gr,index) in grData" :key="index">
 					<!-- 所有权 -->
-					<div class="modules-content" v-if="gr.qllb=='所有权'">
+					<div class="modules-content" v-if="gr.qllb=='所有权'||(!gr.qllb&&ywdy.hddy.hdczqllb.indexOf('所有权')!=-1)">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -47,7 +47,7 @@
 						</v-card>
 					</div>
 					<!-- 抵押权 -->
-					<div class="modules-content" v-if="gr.qllb=='抵押权'">
+					<div class="modules-content" v-if="gr.qllb=='抵押权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='抵押权')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -89,7 +89,7 @@
 						</v-card>
 					</div>
 					<!-- 用益权 -->
-					<div class="modules-content" v-if="gr.qllb=='用益权'">
+					<div class="modules-content" v-if="gr.qllb=='用益权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='用益权')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -131,7 +131,7 @@
 						</v-card>
 					</div>
 					<!-- 限制权 -->
-					<div class="modules-content" v-if="gr.qllb=='限制权'">
+					<div class="modules-content" v-if="gr.qllb=='限制权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='限制权')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -178,6 +178,7 @@
 </template>
 <script>
 export default {
+	name:'ql',
   props:{
 		data:{
 			type:Object,
@@ -210,12 +211,23 @@ export default {
 			default:()=>{
 				return []
 			}
+		},
+		ywdy:{
+			type:Object,
+			default:()=>{
+				return {
+					hddy:{}
+				}
+			}
+		},
+		edit:{
+			type:Boolean,
+			default:false
 		}
 	},
 	created() {
-		console.log('初始化数据data:',this.data)
-		console.log('初始化数据showData:',this.showData)
-		console.log('初始化数据grData:',this.grData)
+		console.log('初始化数据ywdy:',this.ywdy)
+
 	}
 }
 </script>

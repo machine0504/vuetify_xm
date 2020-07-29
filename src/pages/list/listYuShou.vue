@@ -75,7 +75,7 @@
 			</v-stepper>
 		</template>
 
-		<template v-if="this.zhuangList.length > 0">
+		<template v-if="zhuangList.length > 0">
 			<v-speed-dial
 				bottom
 				right
@@ -93,7 +93,7 @@
 		</template>
 
 		<!-- 未获取到或匹配到数据 start -->
-		<template v-if="!this.zhuangList || this.zhuangList.length==0">
+		<template v-if="!zhuangList || zhuangList.length==0">
 			<bit-empty tip="未获取到数据">
 				<template v-slot:btn>
 					<v-btn depressed small @click="getZhDataFn" color="primary">
