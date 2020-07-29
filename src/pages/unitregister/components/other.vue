@@ -97,7 +97,7 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-numeric"
+        prepend-icon="mdi-smart-card-outline"
         label="法人代表证件号码"
         color="#9575cd"
         v-model="frdbzjhm"

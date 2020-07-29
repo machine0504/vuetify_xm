@@ -19,7 +19,7 @@
 			<bit-input label="户编码" v-model="h.fbm" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="户号" v-model="h.hh" :rules="validateRules.intRules" maxlength="6" :counter="6" clearable
+			<bit-input label="户号" v-model="h.hh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -35,11 +35,11 @@
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="单元" v-model="h.dy" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			<bit-input label="单元" v-model="h.dy" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="室号/部位" v-model="h.fh" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" clearable
+			<bit-input label="室号/部位" v-model="h.fh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -106,18 +106,13 @@
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="说明" v-model="h.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="500" :counter="500"
+			<bit-input label="说明" v-model="h.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="50" :counter="50"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 	</v-row>
 </template>
 <script>
-	import {
-		NOEmpty,
-		mjRules,
-		intRules,
-		floorRules
-	} from '@/common/validate-rules.js'
+	import validateRules from '@/common/validate-rules.js'
 	export default {
 		props: {
 			h: {
@@ -148,10 +143,7 @@
 			return {
 				//校验规则
 				validateRules: {
-					NOEmpty,
-					mjRules,
-					intRules,
-					floorRules
+					...validateRules
 				},
 			}
 		},
