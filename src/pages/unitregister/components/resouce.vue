@@ -33,47 +33,7 @@
         :rules="rules"
       ></v-autocomplete>
     </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-account"
-        label="法定代表人名称"
-        color="#9575cd"
-        v-model="person"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-book-open-outline"
-        label="法人代表证件名称"
-        color="#9575cd"
-        v-model="frdbzjmc"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-numeric"
-        label="法人代表证件号码"
-        color="#9575cd"
-        v-model="frdbzjhm"
-        :rules="Idrules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-phone"
-        label="法人代表联系电话"
-        color="#9575cd"
-        v-model="frdblxdh"
-        :rules="Mobilerules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
+        <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
@@ -90,16 +50,6 @@
         label="所属行业"
         color="#9575cd"
         v-model="sshy"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-book-variant"
-        label="发证机关"
-        color="#9575cd"
-        v-model="fzjg"
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -126,16 +76,6 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-clipboard-text-outline"
-        label="营业执照注册号"
-        color="#9575cd"
-        v-model="yyzzzch"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
         prepend-icon="mdi-clipboard-list-outline"
         label="经济机构备案证明号"
         color="#9575cd"
@@ -146,8 +86,39 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-card-account-phone-outline"
-        label="委托代理人"
+        prepend-icon="mdi-account"
+        label="法定代表人名称"
+        color="#9575cd"
+        v-model="person"
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-book-open-outline"
+        label="法人代表证件名称"
+        color="#9575cd"
+        v-model="frdbzjmc"
+        disabled
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-numeric"
+        label="法人代表证件号码"
+        color="#9575cd"
+        v-model="frdbzjhm"
+        :rules="Idrules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
+        prepend-icon="mdi-account-check"
+        label="单位负责人姓名"
         color="#9575cd"
         v-model="wtdlrqc"
         :rules="rules"
@@ -156,8 +127,18 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
+        prepend-icon="mdi-card-account-details-star-outline"
+        label="单位负责人身份证号码"
+        color="#9575cd"
+        v-model="wtdlrzjhm"
+        :rules="rules"
+      ></v-text-field>
+    </v-col>
+    <v-col cols="12" sm="6">
+      <v-text-field
+        dense
         prepend-icon="mdi-cellphone-iphone"
-        label="委托代理人联系电话"
+        label="单位负责人联系电话"
         color="#9575cd"
         v-model="wtdlrlxdh"
         :rules="Mobilerules"
@@ -195,16 +176,14 @@ export default {
       items: [],
       isLoading: false,
       search: null,
-      frdbzjmc: "",
+      frdbzjmc: "身份证",
       frdbzjhm: "",
-      frdblxdh: "",
       sshy: "",
-      fzjg: "",
       txdz: "",
       yzbm: "",
-      yyzzzch: "",
       jjjgbazm: "",
       wtdlrqc: "",
+      wtdlrzjhm:"",
       wtdlrlxdh: "",
       istls: true
     };
@@ -232,13 +211,11 @@ export default {
         })
         .then(res => {
           this.items = [];
-          for (let i in res.resultData) {
-            if (i > 9) {
-              break;
-            } else {
-              this.items.push(`${res.resultData[i].QYQCH}`);
+          res.resultData.forEach((v,i)=>{
+            if(i<=9){
+              this.items.push(v.QYQCH)
             }
-          }
+          })
           this.isLoading = false;
         });
     },
@@ -252,9 +229,7 @@ export default {
           this.card = res.resultData[0].ZJHM;
           this.frdbzjmc = res.resultData[0].FRDBZJMC;
           this.frdbzjhm = res.resultData[0].FRDBZJHM;
-          this.frdblxdh = res.resultData[0].FRDBLXDH;
           this.sshy = res.resultData[0].SSHY;
-          this.fzjg = res.resultData[0].FZJG;
         });
     }
   }
