@@ -3,8 +3,8 @@
     <v-img :aspect-ratio="16/9" :src="src" height="150">
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
-          <div class="subheading">欢迎您！{{grqch}}</div>
-          <div class="subheading">当前角色:{{dqjs}}</div>
+          <div class="subheading" style="font-size:22px">欢迎您！{{grqch}}</div>
+          <div style="font-size:16px">当前角色:{{dqjs}}</div>
         </v-col>
       </v-row>
     </v-img>

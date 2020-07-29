@@ -52,10 +52,22 @@
                 ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="权利类型" clearable v-model="qllx"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-account-circle"
+                  label="权利类型"
+                  clearable
+                  v-model="qllx"
+                ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="权利性质" clearable v-model="qlxz"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-account-circle"
+                  label="权利性质"
+                  clearable
+                  v-model="qlxz"
+                ></v-text-field>
               </v-col>
             </v-row>
             <v-chip class="ma-2" color="primary" text-color="white">
@@ -85,19 +97,49 @@
                 ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="规划用途" clearable v-model="ghyt"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-home-analytics"
+                  label="规划用途"
+                  clearable
+                  v-model="ghyt"
+                ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="建筑面积" clearable v-model="jzmj"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-home-analytics"
+                  label="建筑面积"
+                  clearable
+                  v-model="jzmj"
+                ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="套内建筑面积" clearable v-model="tnjzmj"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-home-analytics"
+                  label="套内建筑面积"
+                  clearable
+                  v-model="tnjzmj"
+                ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="建成时间" clearable v-model="jcsj"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-home-analytics"
+                  label="建成时间"
+                  clearable
+                  v-model="jcsj"
+                ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
-                <v-text-field dense prepend-icon="mdi-home-analytics" label="产权来源" clearable v-model="cqly"></v-text-field>
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-home-analytics"
+                  label="产权来源"
+                  clearable
+                  v-model="cqly"
+                ></v-text-field>
               </v-col>
             </v-row>
             <v-chip class="ma-2" color="primary" text-color="white">
@@ -109,20 +151,20 @@
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
-                  prepend-icon="mdi-invert-colors"
+                  prepend-icon="mdi-rename-box"
                   color="#9575cd"
-                  label="自来水户号"
-                  v-model="zls"
+                  label="自来水公司名称"
+                  v-model="zlsmc"
                   clearable
                 ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
-                  prepend-icon="mdi-rename-box"
+                  prepend-icon="mdi-invert-colors"
                   color="#9575cd"
-                  label="自来水公司名称"
-                  v-model="zlsmc"
+                  label="自来水户号"
+                  v-model="zls"
                   clearable
                 ></v-text-field>
               </v-col>
@@ -139,9 +181,9 @@
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
-                  prepend-icon="mdi-diving-scuba-tank"
+                  prepend-icon="mdi-rename-box"
                   color="#9575cd"
-                  label="天然气户号"
+                  label="天然气公司名称"
                   v-model="trq"
                   clearable
                 ></v-text-field>
@@ -149,9 +191,9 @@
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
-                  prepend-icon="mdi-rename-box"
+                  prepend-icon="mdi-diving-scuba-tank"
                   color="#9575cd"
-                  label="天然气公司名称"
+                  label="天然气户号"
                   v-model="trq"
                   clearable
                 ></v-text-field>
@@ -184,37 +226,35 @@ export default {
   data: () => {
     return {
       houseInfo: [],
-      qzh:"",
-      qlr:"",
-      zjhm:"",
-      gyqk:"",
-      qllx:"",
-      qlxz:"",
-      zl:"",
-      bdcdyh:"",
-      ghyt:"",
-      jzmj:"",
+      qzh: "",
+      qlr: "",
+      zjhm: "",
+      gyqk: "",
+      qllx: "",
+      qlxz: "",
+      zl: "",
+      bdcdyh: "",
+      ghyt: "",
+      jzmj: "",
       tnjzmj: "", //套内建筑面积
-      jcsj:"",
-      cqly:"",
+      jcsj: "",
+      cqly: "",
       zls: "", //自来水
       zlsmc: "",
       gjdw: "", //国家电网
       trq: "", //天然气
       yxds: "", //有线电视
-      index:1
+      index: 1,
     };
   },
   components: {
     backTop: () => import("../../../components/backtop/index"),
   },
-  created() {
-
-  },
+  created() {},
   methods: {
-    addHome(){
-      this.index=this.index+1
-    }
+    addHome() {
+      this.index = this.index + 1;
+    },
   },
 };
 </script>
