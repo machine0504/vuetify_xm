@@ -56,12 +56,10 @@ export default {
   methods: {
     //拉取电子证件照
     async getList() {
-      this.zjlistData = await getZjList(
-        this.grInfo,
-        this.zjlistData,
-        this.ywbh
-      );
-      alert(this.zjlistData)
+      await getZjList(this.grInfo,this.zjlistData,this.ywbh);
+      await this.$http.get(`/file/getYwZjLb/upload?ywbh=${this.ywbh}`).then(res => {
+        this.zjlistData=res.total
+      })
     },
   },
 };
