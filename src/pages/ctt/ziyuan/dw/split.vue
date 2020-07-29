@@ -294,7 +294,7 @@
 						this.newItems = resp.dws[0].dw
 						this.$message.success("操作成功");
 					}).catch((err) => {
-						this.$message.error(err);
+						//this.$message.error(err);
 					});
 
 				} else {
