@@ -59,16 +59,7 @@ import {
 	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
 import baseUrl from '@/common/baseurl.js';
-import {
-		NOEmpty,
-		nameRules,
-		IDRules,
-		fixedPhoneRules,
-		intRules,
-		mobileRules,
-		emailRules,
-		checkIdNumberValid
-	} from '@/common/validate-rules';
+import { checkIdNumberValid } from '@/common/validate-rules';
 	
 export default {
 	data() {
@@ -84,13 +75,7 @@ export default {
 			is_btn_zx: false,
 			//校验规则
 			validateRules: {
-				NOEmpty,
-				nameRules,
-				IDRules,
-				fixedPhoneRules,
-				intRules,
-				mobileRules,
-				emailRules
+				checkIdNumberValid
 			},
 			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//步骤序号
@@ -223,16 +208,6 @@ export default {
 					this.bussinfoItems[i].hj=this.bussinfoItems[i].lxs
 					console.log('打印此对象',this.bussinfoItems[i])
 					this.bussinfoItems[i].zjhm = this.bussinfoItems[i].zjhm.toUpperCase()
-					
-					//检验邮政编码长度
-					console.log('联系lxlist',this.bussinfoItems[i].lx);
-					for(let j=0;j<this.bussinfoItems[i].lx.length;j++){
-						let lxlist=this.bussinfoItems[i].lx
-						if(lxlist[j].yzbm.length<6){
-							this.$message.error('序号'+(i+1)+'的邮政编码必须为6位，请确认!')
-							return false
-						}
-					}
 				}
 				
 			   const postData = {

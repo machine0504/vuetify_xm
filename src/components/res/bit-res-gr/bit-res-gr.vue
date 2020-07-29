@@ -61,7 +61,7 @@
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" 
-				:rules="validateRules.intRules" clearable></bit-input>
+				:rules="validateRules.postcodeRules" clearable></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-select v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="联系地址-省"
@@ -94,6 +94,7 @@
 			fixedPhoneRules,
 			intRules,
 			mobileRules,
+			postcodeRules,
 			emailRules,
 			checkIdNumberValid
 		} from '@/common/validate-rules';
@@ -127,6 +128,7 @@
 					fixedPhoneRules,
 					intRules,
 					mobileRules,
+					postcodeRules,
 					emailRules,
 					checkIdNumberValid
 				},
