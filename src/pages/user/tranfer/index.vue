@@ -1,65 +1,109 @@
 <template>
   <v-container>
-    <v-row dense v-if="iserr">
-      <v-col cols="12" v-for="(item,index) in houseInfo" :key="index">
+    <v-row dense>
+      <v-col cols="12" v-for="item in index" :key="item">
         <v-card elevation="12">
-          <v-card-title class="headline">我的房屋信息{{index+1}}</v-card-title>
+          <v-card-title class="headline">我的房屋信息</v-card-title>
           <v-container>
             <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-account-circle</v-icon>
-              </v-avatar>已登个人
+              </v-avatar>个人
             </v-chip>
-            <v-row dense v-for="(item1,k) in item.yd_gr" :key="k">
+            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
                   prepend-icon="mdi-account-circle"
                   color="#9575cd"
-                  :value="item1.grqch"
-                  label="权利人"
+                  label="权证号"
                   clearable
-                  :disabled="index!==i"
+                  v-model="qzh"
                 ></v-text-field>
               </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-account-circle"
+                  color="#9575cd"
+                  label="权利人"
+                  clearable
+                  v-model="qlr"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-account-circle"
+                  color="#9575cd"
+                  label="身份证号码"
+                  clearable
+                  v-model="zjhm"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field
+                  dense
+                  prepend-icon="mdi-account-circle"
+                  color="#9575cd"
+                  label="共有情况"
+                  clearable
+                  v-model="gyqk"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="权利类型" clearable v-model="qllx"></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="权利性质" clearable v-model="qlxz"></v-text-field>
+              </v-col>
             </v-row>
-            <v-chip
-              class="ma-2"
-              color="primary"
-              text-color="white"
-              @click="test(item.yd_f.zhlist[0].hlist)"
-            >
+            <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-home-analytics</v-icon>
-              </v-avatar>已登房屋
+              </v-avatar>房屋
             </v-chip>
-            <v-row dense v-for="(item2,m) in item.yd_f.zhlist[0].hlist" :key="'info'+m">
+            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
                   prepend-icon="mdi-home-analytics"
                   color="#9575cd"
-                  :value="item2.hdjdydm"
-                  label="户登记单元代码"
+                  label="坐落"
                   clearable
-                  :disabled="index!==i"
+                  v-model="zl"
                 ></v-text-field>
               </v-col>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
                   prepend-icon="mdi-home-analytics"
-                  :value="item2.zl"
-                  label="坐落"
-                  :disabled="index!==i"
+                  color="#9575cd"
+                  label="不动产单元号"
                   clearable
+                  v-model="bdcdyh"
                 ></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="规划用途" clearable v-model="ghyt"></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="建筑面积" clearable v-model="jzmj"></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="套内建筑面积" clearable v-model="tnjzmj"></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="建成时间" clearable v-model="jcsj"></v-text-field>
+              </v-col>
+              <v-col cols="12" sm="4" lg="3">
+                <v-text-field dense prepend-icon="mdi-home-analytics" label="产权来源" clearable v-model="cqly"></v-text-field>
               </v-col>
             </v-row>
             <v-chip class="ma-2" color="primary" text-color="white">
               <v-avatar left>
                 <v-icon>mdi-clipboard-flow</v-icon>
-              </v-avatar>联动过户
+              </v-avatar>过户
             </v-chip>
             <v-row dense>
               <v-col cols="12" sm="4" lg="3">
@@ -82,8 +126,6 @@
                   clearable
                 ></v-text-field>
               </v-col>
-            </v-row>
-            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -94,8 +136,6 @@
                   clearable
                 ></v-text-field>
               </v-col>
-            </v-row>
-            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -116,8 +156,6 @@
                   clearable
                 ></v-text-field>
               </v-col>
-            </v-row>
-            <v-row dense>
               <v-col cols="12" sm="4" lg="3">
                 <v-text-field
                   dense
@@ -132,7 +170,8 @@
           </v-container>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="success" @click="save(index)" dark>保存</v-btn>
+            <v-btn color="info" dark @click="addHome">增加</v-btn>
+            <v-btn color="success" dark>保存</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
@@ -145,59 +184,37 @@ export default {
   data: () => {
     return {
       houseInfo: [],
-      i: -1,
-      dy: "", //单元
-      jzjg: "", //建筑结构
+      qzh:"",
+      qlr:"",
+      zjhm:"",
+      gyqk:"",
+      qllx:"",
+      qlxz:"",
+      zl:"",
+      bdcdyh:"",
+      ghyt:"",
+      jzmj:"",
       tnjzmj: "", //套内建筑面积
-      djdydm: "", //登记单元代码
-      qlxz: "", //权利性质
+      jcsj:"",
+      cqly:"",
       zls: "", //自来水
       zlsmc: "",
       gjdw: "", //国家电网
       trq: "", //天然气
       yxds: "", //有线电视
-      iserr: false
+      index:1
     };
   },
-  components:{
-    backTop: () => import("../../../components/backtop/index")
+  components: {
+    backTop: () => import("../../../components/backtop/index"),
   },
   created() {
-    this.$http
-      .post("/v1/business/searchHouse", {
 
-      })
-      .then(res => {
-        console.log(res);
-        if (res.fwxx.length === 0) {
-          this.$confirm("暂未查询到房屋数据?", [
-            {
-              text: "暂不需要",
-              onPress: () => {
-                this.$router.replace("/user");
-              }
-            },
-            {
-              text: "前往录入",
-              onPress: () => {
-                this.$router.replace("/entry");
-              }
-            }
-          ]);
-        } else {
-          res.fwxx.forEach(item => {
-            this.houseInfo.push(item);
-            this.iserr = true;
-          });
-        }
-      });
   },
   methods: {
-    //保存
-    save(index) {},
-    test(e) {
-      console.log(e);
+    addHome(){
+      this.index=this.index+1
     }
-  }
+  },
 };
 </script>
