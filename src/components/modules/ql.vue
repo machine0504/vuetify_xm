@@ -6,7 +6,7 @@
     	<template v-if="grData.length>0">
 				<div v-for="(gr,index) in grData" :key="index">
 					<!-- 抵押权 -->
-					<div class="modules-content" v-if="gr.qllb=='抵押权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='抵押权')">
+					<div class="modules-content" v-if="gr.qllb=='抵押权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -51,7 +51,7 @@
 						</v-card>
 					</div>
 					<!-- 所有权 -->
-					<div class="modules-content" v-if="gr.qllb=='所有权'&&gr.type=='权利人'">
+					<div class="modules-content" v-if="gr.qllb=='所有权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -96,7 +96,7 @@
 						</v-card>
 					</div>
 					<!-- 用益权 -->
-					<div class="modules-content" v-if="gr.qllb=='用益权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='用益权')">
+					<div class="modules-content" v-if="gr.qllb=='用益权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -141,7 +141,7 @@
 						</v-card>
 					</div>
 					<!-- 限制权 -->
-					<div class="modules-content" v-if="gr.qllb=='限制权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='限制权')">
+					<div class="modules-content" v-if="gr.qllb=='限制权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -246,7 +246,8 @@ export default {
 				yyq:{},
 				xzq:{}
 			},
-			gyqkOpts:[{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}]
+			gyqkOpts:[{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}],
+			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"]
 		}
 	},
 	created() {

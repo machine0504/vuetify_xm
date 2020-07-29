@@ -286,13 +286,26 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					this.modulesData.ldgh = this.ldgh;
 				}
-				console.log(999888,this.modulesData)
-				await this.$api.saveData(this.modulesData).then(async res => {
-						this.ywbh = res;
-						callback();
-					}).catch(async err => {
-						await this.$loading.hide();
-					});
+				//验证提交数据的时候至少有一个出让方
+				let canSave = false;
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.grlb=='出让方'){
+						canSave = true;
+					}
+				})
+				if(canSave){
+					console.log(999888,this.modulesData)
+					await this.$api.saveData(this.modulesData).then(async res => {
+							this.ywbh = res;
+							callback();
+						}).catch(async err => {
+							await this.$loading.hide();
+						});
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('至少有一个出让方',[{text:'知道了'}]);
+				}
+				
 			} else {
 				await this.$bit.scrollToErr();
 			}
@@ -341,8 +354,7 @@ export default {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
-				})
-				.catch(async err => {});
+				}).catch(async err => {});
 		},
 		//分享二维码给购房人
 		async shareFn(str) {

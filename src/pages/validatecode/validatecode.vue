@@ -196,7 +196,6 @@ export default {
 				if(!isExist){
 					this.modulesData.jd_gr.push({
 						grlb:'受让方',
-						type:'权利人',
 						qllb:this.ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':this.ywdy.hddy.hdczqllb,
 						grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
 						zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
@@ -215,7 +214,6 @@ export default {
 			}else{
 				this.modulesData.jd_gr.push({
 					grlb:'受让方',
-					type:'权利人',
 					qllb:this.ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':this.ywdy.hddy.hdczqllb,
 					grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
 					zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
@@ -258,12 +256,25 @@ export default {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
-				await this.$api.saveData(this.modulesData).then(async res => {
-						this.ywbh = res;
-						await this.$loading.hide();
-						this.$message.success('保存成功');
-						this.$bit.router.replace('/index');
-					}).catch(async err => {});
+				//验证提交数据的时候至少有一个受让方
+				let canSave = false;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.grlb=='受让方'){
+						canSave = true;
+					}
+				})
+				if(canSave){
+					await this.$api.saveData(this.modulesData).then(async res => {
+							this.ywbh = res;
+							await this.$loading.hide();
+							this.$message.success('保存成功');
+							this.$bit.router.replace('/index',{_topath:'/list'});
+						}).catch(async err => {});
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('至少有一个受让方',[{text:'知道了'}]);
+				}
+				
 			} else {
 				await this.$bit.scrollToErr();
 			}

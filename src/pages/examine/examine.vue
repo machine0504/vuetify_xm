@@ -152,7 +152,7 @@ export default {
 		if(grInfo.dwinfo.dwlb=='银行'||grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='资规局'){
 			
 		}else{
-			await this.$confirm('非银行工作人员角色!',[{text:'知道了',onPress:()=>{this.$bit.router.replace('/index')}}]);
+			await this.$confirm('非工作人员角色!',[{text:'知道了',onPress:()=>{this.$bit.router.replace('/index')}}]);
 			return false
 		}
 		//必须得登录
@@ -227,8 +227,7 @@ export default {
 					console.log('添加抵押权人,',isExist)
 					if(!isExist){
 						this.modulesData.jd_gr.push({
-							grlb:'抵押权人',
-							type:'权利人',
+							grlb:'受让方',
 							qllb:this.ywdy.hddy.hdczqllb=='所有权抵押权'?'抵押权':this.ywdy.hddy.hdczqllb,
 							grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
 							zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
@@ -324,22 +323,35 @@ export default {
 				}
 				if(this.grInfo.dwinfo.dwlb=='银行'){
 					// console.log(this.modulesData)
-					await this.$api.saveData(this.modulesData).then(async res=>{
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: `请${str}使用APP应用扫描此二维码`
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+					//验证提交数据的时候至少有一个受让方
+					let canSave = false;
+					this.modulesData.jd_gr.forEach(val=>{
+						if(val.grlb=='受让方'){
+							canSave = true;
+						}
+					})
+					if(canSave){
+						await this.$api.saveData(this.modulesData).then(async res=>{
+							let shareConfig = {
+								config1: '坐落:',
+								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+								config11: '业务编号:',
+								config22: this.ywbh,
+								config3: `请${str}使用APP应用扫描此二维码`
+							};
+							let sessionId = 'shareConfig_' + this.$bit.uuid();
+							await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+							await this.$loading.hide();
+							this.$bit.router.replace('/share', {
+								share: encodeURIComponent(`bitscan/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
+								shareType: sessionId
+							});
+						}).catch(err=>{this.$loading.hide();});
+					}else{
 						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`bitscan/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
-							shareType: sessionId
-						});
-					}).catch(err=>{this.$loading.hide();});
+						await this.$confirm('至少有一个受让方',[{text:'知道了'}]);
+					}
+					
 				}
 				
 			}else{
