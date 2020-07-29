@@ -120,6 +120,13 @@ export const mobileRules = [
     v => !!v || '手机号不能为空',
     v => /^1[3456789]\d{9}$/.test(v) || '手机号格式不正确'
 ]
+
+//邮政编码
+export const postcodeRules = [
+    v => !!v || '邮政编码不能为空',
+    v => /^[1-9][0-9]{5}$/.test(v) || '邮政编码格式不正确'
+]
+
 //固定电话
 export const fixedPhoneRules = [
     v => !!v || '固定电话不能为空',
@@ -318,6 +325,7 @@ export const formRules = {
     IDRules,
     nameRules,
     mobileRules,
+	postcodeRules,
     validateCodeRules,
     pasRules,
     NUMRules,
@@ -343,6 +351,7 @@ export default {
     IDRules,
     nameRules,
     mobileRules,
+	postcodeRules,
     validateCodeRules,
     pasRules,
     NUMRules,

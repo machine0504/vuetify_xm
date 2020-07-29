@@ -76,18 +76,6 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		IDRules,
-		mobileRules,
-		pasRules,
-		validateCodeRules,
-		fixedPhoneRules,
-		intRules,
-		emailRules,
-        dateIsBefore,
-        dateIsAfter,
-	} from '@/common/validate-rules'
 	import {zy_queryywdetail,zyChange,zy_query} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -108,19 +96,6 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules,
-				fixedPhoneRules,
-				intRules,
-				emailRules,
-                dateIsBefore,
-                dateIsAfter,
-			},
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
@@ -236,40 +211,31 @@
 			 */
 			change() {
 				//校验
-				this.$refs.form.validate()
-				if (this.valid) {
-					//检验邮政编码长度
-					for (let i=0;i<this.newItems.length;i++) {
-						let obj = this.newItems[i]
-						let lxlist = obj.lx
-						console.log('联系lxlist',lxlist);
-						for(let j=0;j<lxlist.length;j++){
-							if(lxlist[j].yzbm.length<6){
-								this.$message.error('变更后序号'+(i+1)+'的邮政编码必须为6位，请确认!')
-								return false
-							}
+				this.$refs.form.resetValidation()
+				setTimeout(() => {
+					this.$refs.form.validate()
+					if (this.valid) {
+						let pData = {
+							ywxh: this.ywdl,
+							ywbh: this.ywbh_yw,
+							"dws":[{
+								"olddw": this.oldItems,
+								"dw": this.newItems,
+							}]
 						}
-					}
-					let pData = {
-						ywxh: this.ywdl,
-						ywbh: this.ywbh_yw,
-						"dws":[{
-							"olddw": this.oldItems,
-							"dw": this.newItems,
-						}]
-					}
-					zyChange('dw', pData).then(resp => {
-						console.log('变更成功返回数据：',resp)
-						this.ywbh_yw = resp.ywbh
-						this.checkIfExpan()
-						this.$message.success("操作成功");
-					}).catch((err) => {
-						//this.$message.error(err);
-					});
+						zyChange('dw', pData).then(resp => {
+							console.log('变更成功返回数据：',resp)
+							this.ywbh_yw = resp.ywbh
+							this.checkIfExpan()
+							this.$message.success("操作成功");
+						}).catch((err) => {
+							//this.$message.error(err);
+						});
 
-				} else {
-					this.$message.error("输入校验不合格!");
-				}
+					} else {
+						this.$message.error("输入校验不合格!");
+					}
+				},200)	
 			}
 		}
 	}

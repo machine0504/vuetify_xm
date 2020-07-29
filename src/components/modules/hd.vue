@@ -7,22 +7,22 @@
     			<v-card-text class="pa-2 pb-3">
     				<v-row class="pa-0 ma-0">
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input>
+    						<bit-input auto-grow label="业务编号" v-model="ywbh"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="理论业务名称" v-model="hdData.llywmc"></bit-input>
+    						<bit-input auto-grow label="理论业务名称" v-model="hdData.llywmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="实际业务名称" v-model="hdData.sjywmc"></bit-input>
+    						<bit-input auto-grow label="实际业务名称" v-model="hdData.sjywmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="活动名称" v-model="hdData.hdmc"></bit-input>
+    						<bit-input auto-grow label="活动名称" v-model="hdData.hdmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="活动执行人名称" v-model="hdData.cjrmc"></bit-input>
+    						<bit-input auto-grow label="活动执行人名称" v-model="hdData.cjrmc"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="活动提交时间" v-model="hdData.cjsj"></bit-input>
+    						<bit-input auto-grow label="活动提交时间" v-model="hdData.cjsj"></bit-input>
     					</v-col>
     				</v-row>
     			</v-card-text>
@@ -68,7 +68,6 @@ export default {
 	},
 	created() {
 		this.hdData = this.data;
-		console.log('hd组件接受的数据：',this.hdData)
 	},
 	watch:{
 		data(nVal,oVal){

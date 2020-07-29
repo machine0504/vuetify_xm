@@ -77,18 +77,18 @@
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="起始层-开始" v-model="plobj.qsc_begin" hint="必填" type="number" :rules="validateRules.floorRules"
+													<bit-input label="起始层-开始" v-model="plobj.qsc_begin" hint="必填" :rules="validateRules.floorRules"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="起始层-结束" v-model="plobj.qsc_end" hint="必填" type="number" :rules="validateRules.floorRules"
+													<bit-input label="起始层-结束" v-model="plobj.qsc_end" hint="必填" :rules="validateRules.floorRules"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="户号-开始" v-model="plobj.hh_begin" hint="必填" type="number" :rules="validateRules.int3Rules" clearable></bit-input>
+													<bit-input label="户号-开始" v-model="plobj.hh_begin" hint="必填" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="户号-结束" v-model="plobj.hh_end" hint="必填" type="number" :rules="validateRules.int3Rules" clearable></bit-input>
+													<bit-input label="户号-结束" v-model="plobj.hh_end" hint="必填" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -118,9 +118,7 @@
 <script>
 	import {
 		NOEmpty,
-		int3Rules,
-		mjRules,
-		intRules,
+		intMaxLength,
 		floorRules
 	} from '@/common/validate-rules';
 
@@ -142,25 +140,18 @@
 				click_item: {}
 			},
 			dialog: false,
-			showBtn: false,
 			isFristSave: false, //首次户新建，还未保存并且没有业务编号
 			is_btn_add: false, //是否处于户新建填写阶段（未生成业务编号、已生成业务编号）
 			is_btn_zx: false, //是否处于户注销填写阶段
 			//form表单校验结果
 			valid: true,
 			valid_piliang: true,
-			//form 输入项
-			zxh: '',
-			// bussinfo: {},
 			bussinfoItems: [],
 			zh1: [],
-			jzhwzht: '',
 			//校验规则
 			validateRules: {
 				NOEmpty,
-				int3Rules,
-				mjRules,
-				intRules,
+				intMaxLength,
 				floorRules
 			},
 			ywbh_yw: null, //业务编号,即保存五大功能,不是资源上的业务编号
@@ -258,7 +249,7 @@
 						this.dialog = false
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 				} else {
 					this.$message.error(this.$CT.ERR_NOT_NULL);
@@ -362,7 +353,7 @@
 							}
 						}
 					}).catch((err) => {
-						this.$message.error(err)
+						// this.$message.error(err)
 					})
 				} else {
 					this.$message.error('输入校验不合格!')
@@ -380,7 +371,7 @@
 					this.is_btn_zx = false
 					this.$message.success("操作成功")
 				}).catch((err) => {
-					this.$message.error(err)
+					// this.$message.error(err)
 				})
 			},
 		}

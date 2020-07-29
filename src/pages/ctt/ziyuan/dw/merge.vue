@@ -63,18 +63,7 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		IDRules,
-		mobileRules,
-		pasRules,
-		validateCodeRules,
-		fixedPhoneRules,
-		intRules,
-		emailRules,
-        dateIsBefore,
-        dateIsAfter,
-	} from '@/common/validate-rules';
+
 	import {
 		zy_queryywdetail,zyMerge
 	} from '@/apis/ctt-yw/zy.js'
@@ -98,19 +87,6 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules,
-				fixedPhoneRules,
-				intRules,
-				emailRules,
-                dateIsBefore,
-                dateIsAfter,
-			}
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
@@ -216,38 +192,31 @@
 			 */
 			mergeSave() {
 				//校验
-				this.$refs.form.validate()
-				if (this.valid) {
-					//检验邮政编码长度
-					let lxlist = this.dw.lx
-					console.log('联系lxlist',lxlist);
-					for(let j=0;j<lxlist.length;j++){
-						if(lxlist[j].yzbm.length<6){
-							this.$message.error('邮政编码必须为6位，请确认!')
-							return false
+				this.$refs.form.resetValidation()
+				setTimeout(() => {
+					this.$refs.form.validate()
+					if (this.valid) {
+						let pData = {
+							ywxh: this.ywdl,
+							ywbh:this.ywbh_yw,
+							"dws":[{
+								"olddw": this.oldItems,
+								"dw": [this.dw]
+							}]
 						}
-					}
 
-					let pData = {
-						ywxh: this.ywdl,
-						ywbh:this.ywbh_yw,
-						"dws":[{
-							"olddw": this.oldItems,
-							"dw": [this.dw]
-						}]
+						zyMerge('dw', pData).then(resp => {
+							console.log(resp)
+							this.ywbh_yw=resp.ywbh
+							this.dw = resp.dws[0].dw[0]
+							this.$message.success("合并成功");
+						}).catch((err) => {
+							//this.$message.error(err);
+						});
+					} else {
+						this.$message.error("输入校验不合格!");
 					}
-
-					zyMerge('dw', pData).then(resp => {
-						console.log(resp)
-						this.ywbh_yw=resp.ywbh
-						this.dw = resp.dws[0].dw[0]
-						this.$message.success("合并成功");
-					}).catch((err) => {
-						//this.$message.error(err);
-					});
-				} else {
-					this.$message.error("输入校验不合格!");
-				}
+				},200)	
 			}
 
 		},

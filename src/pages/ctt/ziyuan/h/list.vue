@@ -104,7 +104,6 @@
 		zy_querySfql,
 		zy_querybycjrdwmc,
 		zyyw_querylistBydwmc,
-		zyBusinessDelete,
 		zy_querybycjrdwmc_all
 	} from '@/apis/ctt-yw/zy.js'
 
