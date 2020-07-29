@@ -113,7 +113,7 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
-			this.inputVal = nVal;
+			this.inputVal = nVal.split(' ')[0];
 		},
 		inputVal(nVal, oVal) {
 			this.inputVal = nVal;
@@ -133,6 +133,9 @@ export default {
 		if(!this.value&&this.today){
 			let dateobj = await this.returnTodayFn();
 			this.inputVal = `${dateobj.year}-${dateobj.month>9?dateobj.month:('0'+dateobj.month)}-${dateobj.day>9?dateobj.day:('0'+dateobj.day)}`;
+			this.$emit('input', this.inputVal);
+		}else{
+			this.inputVal = this.value?this.value.split(' ')[0]:'';
 			this.$emit('input', this.inputVal);
 		}
 	},
