@@ -55,9 +55,9 @@ export default [
     },
     {
         path: 'ht/mmjj',
-        name: 'ctt-ht-mmjj',
-        component: () => import('@/pages/ctt/ht/mmjj'),
-        meta:{ title: '买卖居间合同',cttBar: true}
+        name: 'ctt-ht-clfjjht',
+        component: () => import('@/pages/ctt/ht/clfwqjjht'),
+        meta:{ title: '存量房网签居间合同',cttBar: true}
     },
     {
         path: 'ht/template',

@@ -65,6 +65,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 export default {
+	name:'gr',
   props:{
 		data:{
 			type:Array,
@@ -81,6 +82,10 @@ export default {
 			default:()=>{
 				return {}
 			}
+		},
+		edit:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data(){
