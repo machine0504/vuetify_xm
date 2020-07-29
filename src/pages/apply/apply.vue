@@ -63,7 +63,38 @@
 						
 				</div>
 			</template>
-
+			<!-- 水电气有线电视 -->
+			<template v-if="ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&ywdy.hddy.llywmc.indexOf('存量房')!=-1">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="联动过户"></bit-title></div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="自来水公司名称" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="水户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="电户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="天然气公司名称" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="天然气户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="有线电视户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
 
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">

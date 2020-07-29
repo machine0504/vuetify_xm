@@ -3,7 +3,8 @@
     <v-img :aspect-ratio="16/9" :src="src" height="150">
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
-          <div class="subheading">欢迎您！{{grqch}}</div>
+          <div class="subheading" style="font-size:22px">欢迎您！{{grqch}}</div>
+          <div style="font-size:16px">当前角色:{{dqjs}}</div>
         </v-col>
       </v-row>
     </v-img>
@@ -34,6 +35,7 @@ export default {
     items: [],
     //单位信息修改参数
     grqch: "",
+    dqjs:""
   }),
   async created() {
     //配置菜单
@@ -43,7 +45,7 @@ export default {
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
+        { text: "我的房屋", icon: "mdi-cup-water", to: "/user/tranfer" },
         { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
       ];
     } else if (baseconf.client == "amazon") {
@@ -59,7 +61,7 @@ export default {
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
         {
-          text: "联动过户",
+          text: "我的房屋",
           icon: "mdi-folder-home-outline",
           to: "/user/tranfer",
         },
@@ -78,6 +80,7 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then((res) => {
         this.grqch = res.userinfo.grqch;
+        this.dqjs=res.dqdwlb[0].dwlb
         //超级管理员
         if (res.userinfo.grxh === 1) {
           this.items.push({
