@@ -41,7 +41,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                                 }
                             })
                         })
-                        return listData
+                        //return listData
                     },
                     fail: msg => {
                         Vue.prototype.$message.error('请上传资料')

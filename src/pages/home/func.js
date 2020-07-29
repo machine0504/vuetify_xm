@@ -73,22 +73,31 @@ function showMenu(menuarr,typeArray,expanArray) {
 }
 //加载多少图标 然后换行到扩展面板
 function expandArr(typeArray,expanArray,initeTypeArray){
-    let num = 0;
     typeArray.forEach((v,i)=>{
         if(document.body.clientWidth>960){
             if(i>15){
                 expanArray.push(v)
+            }else{
+                initeTypeArray.push(v)
             }
         }else if(document.body.clientWidth>320){
             if(i>9){
                 expanArray.push(v)
+            }else{
+                initeTypeArray.push(v)
             }
         }else{
             if(i>6){
                 expanArray.push(v)
+            }else{
+                initeTypeArray.push(v)
             }
         }
     })
+    return {
+        expanArray:expanArray,
+        initeTypeArray:initeTypeArray
+    }
 }
 //添加菜单+路由 
 /*消费者*/
@@ -253,5 +262,5 @@ function userRouter(res, grlb, typeArray) {
     return typeArray
 }
 export {
-    menuRouter, deleteName, spellRow, userRouter, showMenu
+    menuRouter, deleteName, spellRow, userRouter, showMenu, expandArr
 }

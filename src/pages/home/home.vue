@@ -100,7 +100,7 @@
 /* eslint-disable */
 import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
-import {menuRouter, deleteName, spellRow, userRouter, showMenu} from './func'
+import {menuRouter, deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
 export default {
   components: {
     YeWu,
@@ -339,43 +339,11 @@ export default {
         });
     },
     inite() {
+      //加载多少图标 然后换行到扩展面板
       this.expanArray = [];
-      for (let i in this.typeArray) {
-        if (document.body.clientWidth > 960) {
-          if (i > 15) {
-            this.expanArray.push(this.typeArray[i]);
-          }
-        } else if (document.body.clientWidth > 320) {
-          if (i > 9) {
-            this.expanArray.push(this.typeArray[i]);
-          }
-        } else {
-          if (i > 6) {
-            this.expanArray.push(this.typeArray[i]);
-          }
-        }
-      }
       this.initeTypeArray = [];
-      let num = 0;
-      for (let i = 0; this.typeArray.length > i; i++) {
-        if (this.typeArray[i].show == true) {
-          this.initeTypeArray.push(this.typeArray[i]);
-          num++;
-        }
-        if (document.body.clientWidth > 960) {
-          if (num === 16) {
-            break;
-          }
-        } else if (document.body.clientWidth > 320) {
-          if (num === 10) {
-            break;
-          }
-        } else {
-          if (num === 7) {
-            break;
-          }
-        }
-      }
+      this.expanArray=expandArr(this.typeArray,this.expanArray,this.initeTypeArray).expanArray
+      this.initeTypeArray=expandArr(this.typeArray,this.expanArray,this.initeTypeArray).initeTypeArray
     },
     mylist() {
       this.$router.push("list");
