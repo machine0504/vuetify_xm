@@ -233,13 +233,11 @@ export default {
         })
         .then(res => {
           this.items = [];
-          for (let i in res.resultData) {
-            if (i > 9) {
-              break;
-            } else {
-              this.items.push(`${res.resultData[i].QYQCH}`);
+          res.resultData.forEach((v,i)=>{
+            if(i<=9){
+              this.items.push(v.QYQCH)
             }
-          }
+          })
           this.isLoading = false;
         });
     },

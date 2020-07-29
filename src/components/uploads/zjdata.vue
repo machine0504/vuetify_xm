@@ -57,7 +57,7 @@ export default {
     //拉取电子证件照
     async getList() {
       await getZjList(this.grInfo,this.zjlistData,this.ywbh);
-      await this.$http.get(`/file/getYwZjLb/upload?ywbh=${this.ywbh}`).then(res => {
+      await this.$api.getZjList({ywbh:this.ywbh}).then(res => {
         this.zjlistData=res.total
       })
     },
