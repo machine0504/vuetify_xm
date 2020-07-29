@@ -189,25 +189,15 @@
 			<!-- 已登人 -->
 			<template v-if="showData && showData.yd_gr.applyShow">
 				<div class="modules-div">
-					<div class="bit-title">
-						<bit-title :title="showData.yd_gr.name">
-							<template slot="btn">
-								<v-btn class="add-btn" depressed text color="primary" @click="addYdFn">
-									<v-icon size="36">mdi-plus-circle</v-icon>
-								</v-btn>
-							</template>
-						</bit-title>
-					</div>
+					<div class="bit-title"><bit-title :title="showData.yd_gr.name"></bit-title></div>
 					<div class="modules-content" v-for="(yd, index) in modulesData.yd_gr" :key="'index1_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="yd.sfyx!='1'" label="角色" v-model="yd.grlb"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!yd.sfyx||(yd.sfyx&&yd.sfyx!='1')" auto-grow label="全称" v-model="yd.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!yd.sfyx||(yd.sfyx&&yd.sfyx!='1')" auto-grow label="证件类别" v-model="yd.zjlb"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!yd.sfyx||(yd.sfyx&&yd.sfyx!='1')" auto-grow label="证件号码" v-model="yd.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!yd.sfyx||(yd.sfyx&&yd.sfyx!='1')" auto-grow label="联系电话" v-model="yd.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled="!yd.sfyx||(yd.sfyx&&yd.sfyx!='1')" auto-grow label="所占份额" v-model="yd.qlfe"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="全称" v-model="yd.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="yd.zjlb" v-model="yd.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="yd.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="所占份额" v-model="yd.qlfe"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -517,18 +507,6 @@ export default {
 				clearTimeout(timer)
 				this.jdGrChangeFn();
 			})
-		},
-		//添加已登人
-		addYdFn(){
-			let ydObj = {
-				grlb:'',
-				grqch:'',
-				zjlb:'',
-				zjhm:'',
-				lxdh:'',
-				sfyx:'1'
-			}
-			this.modulesData.yd_gr.push(ydObj)
 		},
 		//保存业务
 		async saveFn(callback) {
