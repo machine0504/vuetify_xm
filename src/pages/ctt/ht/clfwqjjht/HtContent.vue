@@ -21,14 +21,6 @@
                                        read-only />
                  </p>
             </span>
-             <p>【共有人】：
-                <ht-auto-complete v-model="zrf.zrfgyrqch"
-                                  read-only />
-            </p>
-             <p>【身份证】：
-                 <ht-auto-complete v-model="zrf.zrfgyrzjhm"
-                                   read-only />
-             </p>
             <p>联系电话：
                 <ht-auto-complete v-model="zrf.zrflxdh"
                                   read-only />
@@ -55,14 +47,6 @@
                                        read-only />
                  </p>
             </span>
-            <p>【共有人】：
-                <ht-auto-complete v-model="srf.srfgyrqch"
-                                  read-only />
-            </p>
-             <p>【身份证】：
-                 <ht-auto-complete v-model="srf.srfgyrzjhm"
-                                   read-only />
-             </p>
             <p>联系电话：
                 <ht-auto-complete v-model="srf.srflxdh"
                                   read-only />
@@ -97,19 +81,20 @@
             第一条 房屋基本情况
         </h3>
         <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-            <ht-auto-complete v-model="ywInfo.syqzh"
-                              read-only />
-            共有权证号为:
-            <ht-auto-complete v-model="ywInfo.gyqzh"
-                              read-only />
-            ,坐落为:
-            <ht-auto-complete v-model="ywInfo.zl"
+            <ht-auto-complete v-model="htnr.syqzzh" />
+        </p>
+        <span v-for="(h,index) in ywInfo.h"
+              :key="'h'+index">
+        <p>
+            坐落为:
+            <ht-auto-complete v-model="h.zl"
                               read-only />
             ,房屋建筑面积为:
-            <ht-auto-complete v-model="ywInfo.jzmj"
+            <ht-auto-complete v-model="h.jzmj"
                               read-only />
             平方米。
         </p>
+        </span>
 
 
         <h3>第二条 成交价格、付款方式及期限</h3>
@@ -135,8 +120,6 @@
                               :history.sync="history.t2d4" />
         </p>
         <p>乙方：
-            <ht-auto-complete v-model="htnr.t2d5"
-                              :history.sync="history.t2d5" />
         </p>
         <p>开户行:
             <ht-auto-complete v-model="htnr.t2d6"
