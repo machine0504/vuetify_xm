@@ -6,7 +6,7 @@
     	<template v-if="grData.length>0">
 				<div v-for="(gr,index) in grData" :key="index">
 					<!-- 抵押权 -->
-					<div class="modules-content" v-if="gr.qllb=='抵押权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
+					<div class="modules-content" v-if="gr.qllb=='抵押权'&&(gr.grlb=='抵押人'||gr.grlb=='抵押权人')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -96,7 +96,7 @@
 						</v-card>
 					</div>
 					<!-- 用益权 -->
-					<div class="modules-content" v-if="gr.qllb=='用益权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
+					<div class="modules-content" v-if="gr.qllb=='用益权'&&(gr.grlb=='出租方'||gr.grlb=='承租方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -141,7 +141,7 @@
 						</v-card>
 					</div>
 					<!-- 限制权 -->
-					<div class="modules-content" v-if="gr.qllb=='限制权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
+					<div class="modules-content" v-if="gr.qllb=='限制权'&&(gr.grlb=='限制方'||gr.grlb=='被限制方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">

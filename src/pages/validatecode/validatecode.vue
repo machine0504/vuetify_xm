@@ -258,9 +258,20 @@ export default {
 				this.modulesData.ywbh = this.ywbh;
 				//验证提交数据的时候至少有一个受让方
 				let canSave = false;
+				let canSaveTip="";
 				this.modulesData.jd_gr.forEach(val=>{
-					if(val.grlb=='受让方'){
+					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
 						canSave = true;
+						canSaveTip = '受让方';
+					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+						canSave = true;
+						canSaveTip = '受让方';
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
+						canSave = true;
+						canSaveTip = '抵押权人';
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
+						canSave = true;
+						canSaveTip = '承租方';
 					}
 				})
 				if(canSave){
@@ -272,7 +283,7 @@ export default {
 						}).catch(async err => {});
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('至少有一个受让方',[{text:'知道了'}]);
+					await this.$confirm(`至少有一个${canSaveTip}`,[{text:'知道了'}]);
 				}
 				
 			} else {
