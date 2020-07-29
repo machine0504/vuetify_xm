@@ -5,7 +5,40 @@
 			<template>
 				<div class="search-div">
 					<div class="l">
-						<v-text-field type="search" class="input-no-border" :placeholder="placeholder" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+						<v-text-field type="search" class="input-no-border" placeholder="全称" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					</div>
+					<!-- <div class="r">
+						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
+							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</div> -->
+				</div>
+				<div class="search-div">
+					<div class="l">
+						<v-text-field type="search" class="input-no-border" placeholder="证件号码" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					</div>
+					<!-- <div class="r">
+						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
+							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</div> -->
+				</div>
+				<div class="search-div">
+					<div class="l">
+						<v-text-field type="search" class="input-no-border" placeholder="产权证号" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					</div>
+					<!-- <div class="r">
+						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
+							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
+							搜索
+						</v-btn>
+					</div> -->
+				</div>
+				<div class="search-div">
+					<div class="l">
+						<v-text-field type="search" class="input-no-border" placeholder="坐落" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
 					</div>
 					<div class="r">
 						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">

@@ -76,16 +76,7 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		nameRules,
-		IDRules,
-		fixedPhoneRules,
-		intRules,
-		mobileRules,
-		emailRules,
-		checkIdNumberValid
-	} from '@/common/validate-rules'
+	import {checkIdNumberValid} from '@/common/validate-rules'
 	import {zy_queryywdetail,zyChange} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -109,13 +100,6 @@
 			yw_obj:{},
 			//校验规则
 			validateRules: {
-				NOEmpty,
-				nameRules,
-				IDRules,
-				fixedPhoneRules,
-				intRules,
-				mobileRules,
-				emailRules,
 				checkIdNumberValid
 			},
 			items_q: [],
@@ -263,17 +247,7 @@
 						//this.newItems[i].hj=this.newItems[i].lxshi
 						this.newItems[i].hj=this.newItems[i].lxs
 						console.log('打印此对象',this.newItems[i])
-						this.newItems[i].zjhm = this.newItems[i].zjhm.toUpperCase()
-						
-						//检验邮政编码长度
-						console.log('联系lxlist',this.newItems[i].lx);
-						for(let j=0;j<this.newItems[i].lx.length;j++){
-							let lxlist=this.newItems[i].lx
-							if(lxlist[j].yzbm.length<6){
-								this.$message.error('变更后序号'+(i+1)+'的邮政编码必须为6位，请确认!')
-								return false
-							}
-						}
+						this.newItems[i].zjhm = this.newItems[i].zjhm.toUpperCase()						
 					}
 					let pData = {
 						ywxh: this.ywdl,

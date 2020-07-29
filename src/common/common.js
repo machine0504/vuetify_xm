@@ -323,6 +323,7 @@ const transformObjToUrl = (parmObj)=>{
 const moduleConfig = (hddy, moduleData) => {
 	let returnModuleData = {};
 	let returnShowData = {};
+	let returnModulesSort = [];
 	if (hddy) {
 		let hdczqllb = hddy.hdczqllb;
 		let index = hddy.hdbgdnr.lastIndexOf("-");
@@ -377,6 +378,8 @@ const moduleConfig = (hddy, moduleData) => {
 			case '转移':
 				//需要确认
 				returnShowData.needSure = true;
+				//排序
+				returnModulesSort = ['hd','jd_gr','jd_ql','yd_gr','yd_f','yd_ql'];
 				if (hdczqllb == '所有权抵押权') {
 					//已登权利
 					//所有权
@@ -391,7 +394,7 @@ const moduleConfig = (hddy, moduleData) => {
 					//所有权
 					returnShowData.jd_ql.syq.show = true;
 					//抵押权
-					returnShowData.jd_ql.dyq.show = true;
+					returnShowData.jd_ql.dyq.show = true;	
 				}
 				if (hdczqllb == '所有权') {
 					//已登权利
@@ -441,6 +444,7 @@ const moduleConfig = (hddy, moduleData) => {
 			case '更名':
 				//需要确认
 				returnShowData.needSure = false;
+				returnModulesSort = ['hd','jd_gr','yd_gr','yd_f','yd_ql'];
 				//将登人
 				returnShowData.jd_gr.applyShow = true;
 				returnShowData.jd_gr.show = true;
@@ -472,6 +476,7 @@ const moduleConfig = (hddy, moduleData) => {
 			case '更物':
 				//需要确认
 				returnShowData.needSure = false;
+				returnModulesSort = ['hd','jd_f','yd_gr','yd_f','yd_ql'];
 				//将登房
 				returnShowData.jd_f.applyShow = true;
 				returnShowData.jd_f.show = true;
@@ -508,6 +513,7 @@ const moduleConfig = (hddy, moduleData) => {
 			case '更内容':
 				//需要确认
 				returnShowData.needSure = false;
+				returnModulesSort = ['hd','jd_ql','yd_gr','yd_f','yd_ql'];
 				if (hdczqllb == '所有权') {
 					//已登权利
 					//所有权
@@ -554,9 +560,9 @@ const moduleConfig = (hddy, moduleData) => {
 		}
 
 
-		return { returnShowData, returnModuleData };
+		return { returnShowData, returnModuleData, returnModulesSort };
 	} else {
-		return { returnShowData, returnModuleData };
+		return { returnShowData, returnModuleData,returnModulesSort };
 	}
 
 }
