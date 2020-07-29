@@ -404,6 +404,12 @@
 			 */
 			async goMerge(){
 				if(this.$ctt_checkMerge(this.selectedItems, "zh1", "zdxh")){
+					for (let i = 0; i < this.selectedItems.length-1; i++) {
+						if(this.selectedItems[i].jzhwzht!=this.selectedItems[i+1].jzhwzht){
+							this.$message.error('待合并幢建筑物状态需一致,请确认')
+							return false
+						}
+					}
 					let haveRight = false;//资源是否有权利
 					await this.$zy_querySfql("zh1",this.selectedItems).catch(err => {
 						haveRight = true;
