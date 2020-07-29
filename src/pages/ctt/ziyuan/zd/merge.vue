@@ -216,7 +216,7 @@
 						if(tzm && tzm.length>1){
 							this.bussinfo.zdtzm = tzm.substring(tzm.length - 1)
 						}
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 				} else {
 					this.$message.error("输入校验不合格!");

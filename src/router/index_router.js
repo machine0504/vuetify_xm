@@ -1,7 +1,7 @@
 export default [{
     path: '/index',
     name: 'index',
-    component: () => import('../pages/home/home'),
+    component: () => import('../pages/home/home.vue'),
 },
 {
     path: '/filecard',

@@ -12,7 +12,6 @@ export const htlx = {
     spqfht: 263801,
     clfjyht_zxjy: 264602,
     clfjyht_jjjg: 264601,
-    mmjjht: 11111,//todo
 }
 
 // 合同维护内容获取

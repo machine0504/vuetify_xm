@@ -68,7 +68,7 @@
                     this.$message.success(SAVE_SUCCESS_MSG)
                     this.ywInfo.hasSaved = true
                 })
-                saveContractHistoryData(htlx.mmjjht,this.ycnr)
+                saveContractHistoryData(htlx.clfjyht_jjjg,this.ycnr)
             }
         },
         watch:{
@@ -87,7 +87,7 @@
             if(this.$route.query.ywbh ) {
                 let data = {
                     ywbh: this.$route.query.ywbh,
-                    htlx: htlx.mmjjht
+                    htlx: htlx.clfjyht_jjjg
                 }
                 queryContractDataByYwbh(data).then((res) => {
                     this.ywInfo = res
@@ -105,7 +105,7 @@
             }
 
             //加载预存数据
-            queryContractHistoryData(htlx.mmjjht).then(resp => {
+            queryContractHistoryData(htlx.clfjyht_jjjg).then(resp => {
                 this.ycnr = resp.ycnr
                 this.ycnrIsOk = true
             })

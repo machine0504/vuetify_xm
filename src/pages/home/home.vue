@@ -84,21 +84,8 @@
           <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
           <v-expansion-panel-content class="expan">
             <v-row>
-              <v-col
-                :cols="cols"
-                align="center"
-                justify="center"
-                v-for="(item, k) in expanArray"
-                :key="k"
-                md="2"
-              >
-                <v-img
-                  width="40"
-                  height="40"
-                  :src="item.src"
-                  @click="item.fn"
-                  lazy-src="../../assets/loading.gif"
-                ></v-img>
+              <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
+                <v-img width="40" height="40" :src="item.src" @click="item.fn" lazy-src="../../assets/loading.gif"></v-img>
                 <span class="icon-text">{{ item.name }}</span>
               </v-col>
             </v-row>
@@ -113,6 +100,7 @@
 /* eslint-disable */
 import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
+import {menuRouter, deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
 export default {
   components: {
     YeWu,
@@ -261,49 +249,8 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              console.log(res);
-              let url = "";
-              res.forEach((item, i) => {
-                this.typeArray.push({
-                  name:
-                    item.hdmc.indexOf("/") == -1
-                      ? item.hdmc
-                      : item.hdmc.split("/")[0],
-                  fn: () => {
-                    this.$bit.router.push(
-                      // ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
-                      // : "filecard",
-                      item.children.length <= 1
-                        ? item.hddyymxh.indexOf("[") !== -1
-                          ? JSON.parse(item.hddyymxh).some((v) => {
-                              if (v.role.indexOf(e.dwinfo.dwlb) !== -1) {
-                                url =
-                                  v.url.split("~")[0] + item.children[0].ywdyxh;
-                                return url;
-                              }
-                            })
-                            ? url
-                            : ""
-                          : item.hddyymxh.split("~")[0] +
-                            item.children[0].ywdyxh
-                        : "filecard",
-                      {
-                        data: item.children.length <= 1 ? "" : item.children,
-                      },
-                      true
-                    );
-                  },
-                  show: true,
-                  src:
-                    item.xtmc === "公共"
-                      ? require("../../assets/icon.png")
-                      : item.hdtb.indexOf("/") == -1
-                      ? require(`../../assets/kfqy1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
-                      : require(`../../assets/kfqy1/${item.hdtb.split("/")[0]}${
-                          e.dwinfo.dwlb
-                        }.svg`),
-                });
-              });
+              //菜单+路由
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
               this.typeArray.forEach((item, i) => {
                 if (item.name === "卖抵期房") {
                   this.newarr = this.typeArray.splice(i, 1);
@@ -311,42 +258,13 @@ export default {
               });
               this.typeArray.unshift(this.newarr[0]);
               //去除重复名称
-              let newarr = [];
-              this.typeArray.forEach((v) => {
-                var flag = true;
-                newarr.forEach((l) => {
-                  if (v.name === l.name) {
-                    flag = false;
-                  }
-                });
-                if (flag) {
-                  newarr.push(v);
-                }
-              });
-              this.typeArray = newarr;
+              this.typeArray = deleteName(this.typeArray);
               //临时显示图标
-              let liarr = [];
-              this.typeArray.forEach((v) => {
-                if (
-                  v.name === "卖抵期房" ||
-                  v.name === "预售许可新建" ||
-                  v.name === "卖期房" ||
-                  v.name === "卖抵现房" ||
-                  v.name === "卖现房" ||
-                  v.name === "现售许可新建" ||
-                  v.name === "首次登记" ||
-                  v.name === "在建工程抵押"
-                ) {
-                  liarr.push(v);
-                } else {
-                  this.expanArray.push(v);
-                }
-              });
-              this.typeArray = liarr;
+              let menuarr=['卖抵期房','预售许可新建','卖期房','卖抵现房','卖现房','现售许可新建','首次登记','在建工程抵押']
+              this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+              this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
               //中文拼音排序
-              this.typeArray = this.typeArray.sort((a, b) => {
-                return a.name.localeCompare(b.name, "zh-CN");
-              });
+              this.typeArray = spellRow(this.typeArray);
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
@@ -356,66 +274,15 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              console.log(res);
-              res.forEach((item, i) => {
-                //银行
-                this.typeArray.push({
-                  name: item.hdmc,
-                  fn: () => {
-                    this.$bit.router.push(
-                      item.children.length <= 1
-                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
-                        : "filecard",
-                      {
-                        data: item.children.length <= 1 ? "" : item.children,
-                      },
-                      true
-                    );
-                  },
-                  show: true,
-                  src:
-                    item.xtmc === "公共"
-                      ? require("../../assets/icon.png")
-                      : item.hdtb.indexOf("/") == -1
-                      ? require(`../../assets/yh1/${item.hdtb}${e.dwinfo.dwlb}.svg`)
-                      : require(`../../assets/yh1/${item.hdtb.split("/")[0]}${
-                          e.dwinfo.dwlb
-                        }.svg`),
-                });
-              });
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
               //去除重复名称
-              let newarr = [];
-              this.typeArray.forEach((v) => {
-                var flag = true;
-                newarr.forEach((l) => {
-                  if (v.name === l.name) {
-                    flag = false;
-                  }
-                });
-                if (flag) {
-                  newarr.push(v);
-                }
-              });
-              this.typeArray = newarr;
+              this.typeArray = deleteName(this.typeArray);
               //临时显示图标
-              let liarr = [];
-              this.typeArray.forEach((v) => {
-                if (
-                  v.name === "现房抵押" ||
-                  v.name === "存量房抵押" ||
-                  v.name === "存量房最高额抵押" ||
-                  v.name === "在建工程抵押"
-                ) {
-                  liarr.push(v);
-                } else {
-                  this.expanArray.push(v);
-                }
-              });
-              this.typeArray = liarr;
+              let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
+              this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+              this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
               //中文拼音排序
-              this.typeArray = this.typeArray.sort((a, b) => {
-                return a.name.localeCompare(b.name, "zh-CN");
-              });
+              this.typeArray = spellRow(this.typeArray);
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "法院") {
@@ -425,230 +292,37 @@ export default {
               xtmc: this.$xtmc,
             })
             .then((res) => {
-              console.log(res);
-              res.forEach((item, i) => {
-                this.typeArray.push({
-                  name: item.hdmc,
-                  fn: () => {
-                    this.$bit.router.push(
-                      item.children.length <= 1
-                        ? item.hddyymxh.split("~")[0] + item.children[0].ywdyxh
-                        : "filecard",
-                      {
-                        data: item.children.length <= 1 ? "" : item.children,
-                      },
-                      true
-                    );
-                  },
-                  show: true,
-                  src:
-                    item.xtmc === "公共"
-                      ? require("../../assets/icon.png")
-                      : item.hdtb.indexOf("/") == -1
-                      ? require(`../../assets/fy1/${item.hdtb}.svg`)
-                      : require(`../../assets/fy1/${
-                          item.hdtb.split("/")[0]
-                        }.svg`),
-                });
-              });
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
               //去除重复名称
-              let newarr = [];
-              this.typeArray.forEach((v) => {
-                var flag = true;
-                newarr.forEach((l) => {
-                  if (v.name === l.name) {
-                    flag = false;
-                  }
-                });
-                if (flag) {
-                  newarr.push(v);
-                }
-              });
-              this.typeArray = newarr;
+              this.typeArray = deleteName(this.typeArray);
+              //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
               this.inite();
             });
         }
       } else {
+        //消费者
         await this.$http
           .post("/qx/tree/getGrantMenus", {
             xtmc: this.$xtmc,
           })
           .then((res) => {
-            console.log(res);
-            res.forEach((item, i) => {
-              //消费者
-              if (item.hdmc === "转出抵存量房/转入抵存量房") {
-                this.typeArray.push(
-                  {
-                    name: item.hdmc.split("/")[1],
-                    fn: () => {
-                      this.$bit.router.push(
-                        item.children.length <= 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard",
-                        //  ? "seodata?ywxh=" + item.children[0].ywdyxh
-                        //   : "filecard",
-                        {
-                          data: item.children.length <= 1 ? "" : item.children,
-                        },
-                        true
-                      );
-                    },
-                    show: true,
-                    src:
-                      item.xtmc === "公共"
-                        ? require("../../assets/icon.png")
-                        : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                        : require(`../../assets/xfz1/${
-                            item.hdtb.split("/")[1]
-                          }${e.userinfo.grlb}.svg`),
-                  },
-                  {
-                    name: item.hdmc.split("/")[0],
-                    fn: () => {
-                      this.$bit.router.push(
-                        item.children.length <= 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard",
-                        {
-                          data: item.children.length <= 1 ? "" : item.children,
-                        },
-                        true
-                      );
-                    },
-                    show: true,
-                    src:
-                      item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                        : require(`../../assets/xfz1/${
-                            item.hdtb.split("/")[0]
-                          }${e.userinfo.grlb}.svg`),
-                  }
-                );
-                this.typeArray.forEach((item, i) => {
-                  if (item.name === "转出抵存量房") {
-                    this.newarr = this.typeArray.splice(i, 1);
-                  }
-                });
-                this.typeArray.unshift(this.newarr[0]);
-              } else {
-                if (item.hdmc === "转出存量房/转入存量房") {
-                  this.typeArray.push(
-                    {
-                      name: item.hdmc.split("/")[1],
-                      fn: () => {
-                        this.$bit.router.push(
-                          item.children.length <= 1
-                            ? "list?ywxh=" + item.children[0].ywdyxh
-                            : "filecard",
-                          {
-                            data:
-                              item.children.length <= 1 ? "" : item.children,
-                          },
-                          true
-                        );
-                      },
-                      show: true,
-                      src:
-                        item.hdtb.indexOf("/") == -1
-                          ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                          : require(`../../assets/xfz1/${
-                              item.hdtb.split("/")[1]
-                            }${e.userinfo.grlb}.svg`),
-                    },
-                    {
-                      name: item.hdmc.split("/")[0],
-                      fn: () => {
-                        this.$bit.router.push(
-                          item.children.length <= 1
-                            ? "list?ywxh=" + item.children[0].ywdyxh
-                            : "filecard",
-                          {
-                            data:
-                              item.children.length <= 1 ? "" : item.children,
-                          },
-                          true
-                        );
-                      },
-                      show: true,
-                      src:
-                        item.hdtb.indexOf("/") == -1
-                          ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                          : require(`../../assets/xfz1/${
-                              item.hdtb.split("/")[0]
-                            }${e.userinfo.grlb}.svg`),
-                    }
-                  );
-                } else {
-                  this.typeArray.push({
-                    name:
-                      item.hdmc.indexOf("/") === -1
-                        ? item.hdmc
-                        : item.hdmc.split("/")[1],
-                    fn: () => {
-                      this.$bit.router.push(
-                        item.children.length <= 1
-                          ? "list?ywxh=" + item.children[0].ywdyxh
-                          : "filecard",
-                        {
-                          data: item.children.length <= 1 ? "" : item.children,
-                        },
-                        true
-                      );
-                    },
-                    show: true,
-                    src:
-                      item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/xfz1/${item.hdtb}${e.userinfo.grlb}.svg`)
-                        : require(`../../assets/xfz1/${
-                            item.hdtb.split("/")[1]
-                          }${e.userinfo.grlb}.svg`),
-                  });
-                }
-              }
-            });
+            //菜单+路由
+            this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
             //去除重复名称
-            let newarr = [];
-            this.typeArray.forEach((v) => {
-              var flag = true;
-              newarr.forEach((l) => {
-                if (v.name === l.name) {
-                  flag = false;
-                }
-              });
-              if (flag) {
-                newarr.push(v);
-              }
-            });
-            this.typeArray = newarr;
+            this.typeArray = deleteName(this.typeArray);
             //临时添加
-            let liarr = [];
-            this.typeArray.forEach((v) => {
-              if (
-                v.name === "转出抵存量房" ||
-                v.name === "转出存量房" ||
-                v.name === "存量房抵押" ||
-                v.name === "现房抵押"
-              ) {
-                liarr.push(v);
-              } else {
-                this.expanArray.push(v);
-              }
-            });
-            this.typeArray = liarr;
+              let menuarr=['转出抵存量房','转出存量房','存量房抵押','现房抵押']
+              this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+              this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
             //中文拼音排序
-            this.typeArray = this.typeArray.sort((a, b) => {
-              return a.name.localeCompare(b.name, "zh-CN");
-            });
+            this.typeArray = spellRow(this.typeArray);
             //this.inite();
           });
       }
     },
     async useInitFn() {
-      await this.$api
-        .getGrInfo()
-        .then(async (res) => {
+      await this.$api.getGrInfo().then(async (res) => {
           console.log(res);
           //存到vuex
           this.$store.commit("userInfo/set", res);
@@ -665,43 +339,11 @@ export default {
         });
     },
     inite() {
+      //加载多少图标 然后换行到扩展面板
       this.expanArray = [];
-      for (let i in this.typeArray) {
-        if (document.body.clientWidth > 960) {
-          if (i > 15) {
-            this.expanArray.push(this.typeArray[i]);
-          }
-        } else if (document.body.clientWidth > 320) {
-          if (i > 9) {
-            this.expanArray.push(this.typeArray[i]);
-          }
-        } else {
-          if (i > 6) {
-            this.expanArray.push(this.typeArray[i]);
-          }
-        }
-      }
       this.initeTypeArray = [];
-      let num = 0;
-      for (let i = 0; this.typeArray.length > i; i++) {
-        if (this.typeArray[i].show == true) {
-          this.initeTypeArray.push(this.typeArray[i]);
-          num++;
-        }
-        if (document.body.clientWidth > 960) {
-          if (num === 16) {
-            break;
-          }
-        } else if (document.body.clientWidth > 320) {
-          if (num === 10) {
-            break;
-          }
-        } else {
-          if (num === 7) {
-            break;
-          }
-        }
-      }
+      this.expanArray=expandArr(this.typeArray,this.expanArray,this.initeTypeArray).expanArray
+      this.initeTypeArray=expandArr(this.typeArray,this.expanArray,this.initeTypeArray).initeTypeArray
     },
     mylist() {
       this.$router.push("list");
