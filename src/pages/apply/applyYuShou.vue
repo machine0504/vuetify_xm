@@ -312,13 +312,15 @@ export default {
 				// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
 				aaa.qllb = "所有权";//"所有权"
 				if(this.grInfo.dwinfo){
-					aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
+					aaa.grlb = "受让方";//单位类别
+					// aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
 					aaa.grqch = this.grInfo.dwinfo.dwqch;//单位全称
 					aaa.zjlb = this.grInfo.dwinfo.zjlb;//证件类别
 					aaa.zjhm = this.grInfo.dwinfo.zjhm;//证件号码
 					aaa.lxdh = this.grInfo.dwinfo.lxdh;//联系电话
 				}else{
-					aaa.grlb = "个人";//个人
+					aaa.grlb = "受让方";
+					// aaa.grlb = "个人";//个人
 					aaa.grqch = this.grInfo.grqch;//单位全称
 					aaa.zjlb = this.grInfo.zjlb;//证件类别
 					aaa.zjhm = this.grInfo.zjhm;//证件号码
