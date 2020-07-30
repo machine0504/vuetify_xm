@@ -63,7 +63,38 @@
 						
 				</div>
 			</template>
-
+			<!-- 水电气有线电视 -->
+			<template v-if="ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&ywdy.hddy.llywmc.indexOf('存量房')!=-1">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="联动过户"></bit-title></div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="自来水公司名称" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="水户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="电户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="天然气公司名称" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="天然气户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="有线电视户号" placeholder="如不需过户请勿填写"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
 
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">
@@ -255,13 +286,37 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					this.modulesData.ldgh = this.ldgh;
 				}
-				console.log(999888,this.modulesData)
-				await this.$api.saveData(this.modulesData).then(async res => {
-						this.ywbh = res;
-						callback();
-					}).catch(async err => {
-						await this.$loading.hide();
-					});
+				//验证提交数据的时候至少有一个出让方
+				let canSave = false;
+				let canSaveTip="";
+				this.modulesData.yd_gr.forEach(val=>{
+					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
+						canSave = true;
+						canSaveTip = '出让方';
+					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+						canSave = true;
+						canSaveTip = '出让方';
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
+						canSave = true;
+						canSaveTip = '抵押人';
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+						canSave = true;
+						canSaveTip = '出租方';
+					}
+				})
+				if(canSave){
+					console.log(999888,this.modulesData)
+					await this.$api.saveData(this.modulesData).then(async res => {
+							this.ywbh = res;
+							callback();
+						}).catch(async err => {
+							await this.$loading.hide();
+						});
+				}else{
+					await this.$loading.hide();
+					await this.$confirm(`至少有一个${canSaveTip}`,[{text:'知道了'}]);
+				}
+				
 			} else {
 				await this.$bit.scrollToErr();
 			}
@@ -310,8 +365,7 @@ export default {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
 					await this.$loading.hide();
-				})
-				.catch(async err => {});
+				}).catch(async err => {});
 		},
 		//分享二维码给购房人
 		async shareFn(str) {

@@ -219,7 +219,7 @@
 						this.obj = resp.hs[0].h[0]
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 				} else {
 					this.$message.error("输入校验不合格!");

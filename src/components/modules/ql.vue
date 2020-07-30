@@ -5,8 +5,53 @@
 			<template v-if="grData.length==0"><div class="modules-content"></div></template>
     	<template v-if="grData.length>0">
 				<div v-for="(gr,index) in grData" :key="index">
+					<!-- 抵押权 -->
+					<div class="modules-content" v-if="gr.qllb=='抵押权'&&(gr.grlb=='抵押人'||gr.grlb=='抵押权人')">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="权利类别" value="抵押权"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="房屋代码"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="gyqkOpts"></bit-select>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date auto-grow label="合同生效日期" v-model="qlData.dyq.htsxrq" :max="qlData.dyq.htzzrq"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date auto-grow label="合同终止日期" v-model="qlData.dyq.htzzrq" :min="qlData.dyq.htsxrq"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date auto-grow label="权利起始日期" v-model="qlData.dyq.qlqsrq" :max="qlData.dyq.qljsrq"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-date auto-grow label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="评估价格" v-model="qlData.dyq.pgjg" suffix="元"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="担保范围" v-model="qlData.syq.wqqk"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
 					<!-- 所有权 -->
-					<div class="modules-content" v-if="gr.qllb=='所有权'&&gr.type=='权利人'">
+					<div class="modules-content" v-if="gr.qllb=='所有权'&&(gr.grlb=='出让方'||gr.grlb=='受让方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -43,51 +88,15 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="成交价格" v-model="qlData.syq.cjjg" suffix="元"></bit-input>
 									</v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-					<!-- 抵押权 -->
-					<div class="modules-content" v-if="gr.qllb=='抵押权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='抵押权')">
-						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="权利类别" value="抵押权"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="房屋代码"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="gyqkOpts"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同生效日期" v-model="qlData.dyq.htsxrq" :max="qlData.dyq.htzzrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同终止日期" v-model="qlData.dyq.htzzrq" :min="qlData.dyq.htsxrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利起始日期" v-model="qlData.dyq.qlqsrq" :max="qlData.dyq.qljsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="物权情况" v-model="qlData.syq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
 					</div>
 					<!-- 用益权 -->
-					<div class="modules-content" v-if="gr.qllb=='用益权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='用益权')">
+					<div class="modules-content" v-if="gr.qllb=='用益权'&&(gr.grlb=='出租方'||gr.grlb=='承租方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -119,14 +128,20 @@
 										<bit-date auto-grow label="权利结束日期" v-model="qlData.yyq.qljsrq" :min="qlData.yyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="出租价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="物权情况" v-model="qlData.yyq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
 					</div>
 					<!-- 限制权 -->
-					<div class="modules-content" v-if="gr.qllb=='限制权'||(!gr.qllb&&ywdy.hddy.hdczqllb=='限制权')">
+					<div class="modules-content" v-if="gr.qllb=='限制权'&&(gr.grlb=='限制方'||gr.grlb=='被限制方')">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
@@ -156,6 +171,15 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date auto-grow label="权利结束日期" v-model="qlData.xzq.qljsrq" :min="qlData.xzq.qlqsrq"></bit-date>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="成交价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="物权情况" v-model="qlData.yyq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -222,7 +246,8 @@ export default {
 				yyq:{},
 				xzq:{}
 			},
-			gyqkOpts:[{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}]
+			gyqkOpts:[{text:'单独所有',value:'单独所有'},{text:'共同共有',value:'共同共有'},{text:'按份共有',value:'按份共有'}],
+			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"]
 		}
 	},
 	created() {
