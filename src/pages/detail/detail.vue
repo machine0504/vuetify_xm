@@ -66,7 +66,7 @@
 			<!-- 上传资料 -->
 			<template v-if="showData && zjlbData.length>0">
 				<div class="modules-div">
-					<up-load :display="isEdit!='0'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					<up-load :uploadUnable="isEdit!='0'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</div>
 			</template>
 			

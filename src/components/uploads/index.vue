@@ -13,7 +13,7 @@
             class="content"
             @error="imgError(item1)"
           >
-            <v-row justify="center" v-if="display">
+            <v-row justify="center" v-if="!uploadUnable">
               <v-col>
                 <v-img
                   src="../../assets/deleteerr.png"
@@ -25,7 +25,7 @@
             </v-row>
           </v-img>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="display">
+        <v-col cols="4" lg="2" xl="1" v-if="!uploadUnable">
           <div class="upload">
             <img src="../../assets/add.png" alt />
             <!-- <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/> -->
@@ -66,9 +66,9 @@ export default {
       type: Array,
       required: true
     },
-    display: {
+    uploadUnable: {
       type: Boolean,
-      default: true
+      default: false
     },
     errimgsrc: {
       type: String,
