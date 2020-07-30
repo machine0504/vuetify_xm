@@ -1,17 +1,18 @@
 <template>
 	<v-row>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- 序号等字段，暂时不对外显示 -->
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢序号" v-model="zh1.zxh" disabled></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="text" item-value="value" :items="qxfItems" :disabled="!isAdd"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢编码" v-model="zh1.zhbm" disabled auto-grow></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select v-show="isAdd" label="宗地坐落" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
 			 :items="zdxhItems"></bit-select>

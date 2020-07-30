@@ -2,28 +2,31 @@
 	<!-- 活动 -->
 	<div v-if="hdData && hdData.ywbh" class="modules-div">
 		<div class="bit-title">
-			<bit-title :title="title?title:'活动'"></bit-title>
+			<bit-title :title="title?title:'业务信息'"></bit-title>
 		</div>
 		<div class="modules-content">
 			<v-card outlined>
-				<v-card-text class="pa-2 pb-3">
-					<v-row class="pa-0 ma-0">
-						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				<v-card-text>
+					<v-row>
+						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="hdData.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" v-model="hdData.llywmc" disabled></bit-input>
 						</v-col>
-						<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="步骤名称" v-model="hdData.bzmc" disabled></bit-input>
+						</v-col>
+						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
     						<bit-input auto-grow label="实际业务名称" v-model="hdData.sjywmc"></bit-input>
     					</v-col>
-    					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+    					<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
     						<bit-input auto-grow label="活动名称" v-model="hdData.hdmc"></bit-input>
     					</v-col>
-    					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+    					<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
     						<bit-input auto-grow label="活动执行人名称" v-model="hdData.cjrmc"></bit-input>
     					</v-col>
-    					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+    					<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
     						<bit-input auto-grow label="活动提交时间" v-model="hdData.cjsj"></bit-input>
     					</v-col> -->
 					</v-row>
@@ -62,6 +65,10 @@
 			edit: {
 				type: Boolean,
 				default: false
+			},
+			class_in: {
+				type: String,
+				default: "py-0"
 			}
 		},
 		data() {
