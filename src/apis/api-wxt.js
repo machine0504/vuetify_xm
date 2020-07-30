@@ -7,6 +7,9 @@ const getGrInfo = () => http.get('/v1/user/getSession',{bitload:false});
 //获取幢列表
 const getLpbZh1 = async (data) => http.post('/businesslpb/getLpbZh1',data,{bitload:false});
 
+//获取pageConf
+const getPageConfig = async (data) => http.get('/restGridController/getAllGridData',{params:{_code:'202007300001',...data},bitload:false});
+
 //获取角色
 const getGrlbDic = async (data) => http.post('/v2/business/getGrlbDic',data,{bitload:false});
 
@@ -60,6 +63,7 @@ const queryhtpage = async (data) => http.post('/v1/business/queryhtpage',data,{b
 export default {
 	getGrInfo,
 	getLpbZh1,
+	getPageConfig,
 	getGrlbDic,
 	getHouseDetail,
 	saveData,

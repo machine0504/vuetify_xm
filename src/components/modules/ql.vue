@@ -44,7 +44,7 @@
 										<bit-input auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="担保范围" v-model="qlData.syq.wqqk"></bit-input>
+										<bit-input auto-grow label="担保范围" v-model="qlData.dyq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -173,13 +173,13 @@
 										<bit-date auto-grow label="权利结束日期" v-model="qlData.xzq.qljsrq" :min="qlData.xzq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="评估价格" v-model="qlData.xzq.pgjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="成交价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="成交价格" v-model="qlData.xzq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="物权情况" v-model="qlData.yyq.wqqk"></bit-input>
+										<bit-input auto-grow label="物权情况" v-model="qlData.xzq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
