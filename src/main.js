@@ -99,6 +99,10 @@ Vue.use(BitResDw)
 import BitResGr from '@/components/res/bit-res-gr/index.js'
 Vue.use(BitResGr)
 
+//CTT活动组件
+import BitHd from '@/components/res/bit-hd/index.js'
+Vue.use(BitHd)
+
 //自定义滚动条
 import ScrollBar from '@/common/scrollbar'
 //对应的css
