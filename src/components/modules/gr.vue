@@ -23,7 +23,7 @@
 									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="全称" v-model="gr.grqch" ></bit-input>
+									<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
@@ -145,13 +145,14 @@ export default {
 		async delGrFn(gr){
 			await this.$loading.show();
 			gr.sfyx = '0';
-			let lsArr = [];
-			this.grData.forEach(val=>{
-				if(!(val.sfyx&&val.sfyx==='0')){
-					lsArr.push(val);
-				}
-			})
-			this.grData = [...lsArr];
+			// let lsArr = [];
+			// this.grData.forEach(val=>{
+			// 	if(!(val.sfyx&&val.sfyx==='0')){
+			// 		lsArr.push(val);
+			// 	}
+			// })
+			// this.grData = [...lsArr];
+			this.grData.splice(this.grData.findIndex(val => val.sfyx&&val.sfyx==='0'), 1);
 			await this.$loading.hide();
 		}
 	}

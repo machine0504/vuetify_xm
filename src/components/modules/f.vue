@@ -64,6 +64,7 @@
     </div>
 </template>
 <script>
+import { formRules } from '@/common/validate-rules.js';
 export default {
 	name:'f',
   props:{
@@ -90,6 +91,7 @@ export default {
 	},
 	data(){
 		return{
+			formRules,
 			fData:{}
 		}
 	},

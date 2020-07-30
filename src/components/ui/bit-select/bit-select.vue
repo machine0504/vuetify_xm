@@ -118,6 +118,7 @@ export default {
 			}else{
 				this.selectVal = '';
 			}
+			this.$emit('input',this.selectVal);
 		}
 	},
 	methods: {
