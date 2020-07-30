@@ -8,7 +8,7 @@
 			</div>
 		</template>
 		<!-- 业务基本信息 -->
-		<template v-if="ywbh_yw">
+		<!-- <template v-if="ywbh_yw">
 			<div class="bit-title">
 				<bit-title title="业务基本信息"></bit-title>
 			</div>
@@ -27,7 +27,7 @@
 					</v-card>
 				</div>
 			</div>
-		</template>
+		</template> -->
 		<!-- 户信息 -->
 		<template>
 			<div class="bit-title">
@@ -116,6 +116,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		NOEmpty,
 		intMaxLength,
@@ -286,7 +287,8 @@
 			},
 			//校验是否编辑
 			checkIfEdit() {
-				console.log("校验是否编辑")
+				console.log("校验是否编辑");
+				Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
@@ -348,7 +350,8 @@
 							this.ywbh_yw = resp.ywbh
 							if (resp.h && resp.h.length > 0) {
 								this.bussinfoItems = resp.h
-								this.isFristSave = false
+								this.isFristSave = false;
+								this.$router.back();
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}
