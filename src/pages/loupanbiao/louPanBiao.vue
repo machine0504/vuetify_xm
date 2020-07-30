@@ -221,7 +221,7 @@ export default {
     },
     getYwdy(){
       this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
-        console.log("getYwdy=====");
+        console.log("getYwdy=====");//hdbgdnr  hdczqllb
         console.log(res);
         if(res.ywdy.llywmc){
           console.log(res.ywdy.llywmc.indexOf("预售许可"));
