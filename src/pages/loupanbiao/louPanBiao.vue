@@ -190,6 +190,7 @@ export default {
       allChoose:false,
       hasChoose:false, 
       queryData:{},
+      hddyData:{},
     };
   },
   created() {
@@ -223,6 +224,7 @@ export default {
       this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
         console.log("getYwdy=====");//hdbgdnr  hdczqllb
         console.log(res);
+        this.hddyData = res.hddy;
         if(res.ywdy.llywmc){
           console.log(res.ywdy.llywmc.indexOf("预售许可"));
           if((res.ywdy.llywmc.indexOf("预售许可") == 0) || (res.ywdy.llywmc.indexOf("现售许可") == 0)){
@@ -266,9 +268,25 @@ export default {
         data.ywxh = this.ywxh;
         data.bdcdyh = [];
         data.bdcdyh.push(Hdjdydm);
-        this.$http.post("/v2/business/validateCanDone", data).then(res => {
+        let url = "";
+        if((this.hddyData.hdczqllb == "所有权抵押权") && (this.hddyData.hdbgdnr.indexOf("转移") == 0)){
+            url = "/applyzydy";//并案
+        }
+        if((this.hddyData.hdczqllb == "所有权") && (this.hddyData.hdbgdnr.indexOf("转移") == 0)){
+            url = "/applyzy";//转移
+        }
+        if(this.hddyData.hdbgdnr.indexOf("更名") == 0){
+            url = "/applygrm";//更名
+        }
+        if(this.hddyData.hdbgdnr.indexOf("更物") == 0){
+            url = "/applygw";//更物
+        }
+        if(this.hddyData.hdbgdnr.indexOf("更内容") == 0){
+            url = "/applygnr";//更内容
+        }
+        this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
             this.$router.push({
-              path: "/apply",
+              path: url,
               query:{ hdjdydm:Hdjdydm, ...this.$route.query}
             });
         });
