@@ -201,6 +201,8 @@ export default {
     this.ywxh = this.$route.query.ywxh;
     this.queryData = this.$route.query;
     let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    console.log("dwInfo=====");
+    console.log(dwInfo);
     if(dwInfo){
       this.queryData.dwxh = dwInfo.dwxh;
     }else{
@@ -219,7 +221,7 @@ export default {
     },
     getYwdy(){
       this.$http.get("/ywdy/getYwdy?ywmcxh=" + this.queryData.ywxh).then(res => {
-        console.log("getYwdy=====");
+        console.log("getYwdy=====");//hdbgdnr  hdczqllb
         console.log(res);
         if(res.ywdy.llywmc){
           console.log(res.ywdy.llywmc.indexOf("预售许可"));

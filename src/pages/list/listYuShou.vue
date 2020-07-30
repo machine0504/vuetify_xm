@@ -42,7 +42,7 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel style="height:auto!important;min-height:80px;max-height: calc(100vh - 200px);" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel style="height:auto!important;min-height:80px;max-height:100%;" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
 							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
 								<v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 						
@@ -455,7 +455,7 @@ export default {
 		height: auto!important;
 		min-height:80px;
 		// max-height:calc(100% - 100px); 
-		max-height: calc(100vh - 200px); 
+		max-height: calc(100vh - 100px); 
 		// max-height: 400x;
 	}
 }
