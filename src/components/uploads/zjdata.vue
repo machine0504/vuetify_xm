@@ -10,7 +10,7 @@
         <span>{{up.wjmc}}:</span>
       </div>
       <up-load
-        :display="display"
+        :uploadUnable="uploadUnable"
         :ywbh="ywbh"
         :wjxh="up.wjxh"
         :wjmc="up.wjmc"
@@ -27,7 +27,8 @@ export default {
     return {
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       isgetList: true,
-      zjlistData:this.zjlbData
+      zjlistData:this.zjlbData,
+			isDisplay:true
     };
   },
   props:{
@@ -37,9 +38,8 @@ export default {
       ywbh:{
           type:[String,Number]
       },
-      display:{
-          type:[Boolean,String],
-					default:true
+      uploadUnable:{
+          type:[Boolean,String]
       }
   },
   components: {
@@ -52,7 +52,15 @@ export default {
     } else {
       this.isgetList = false;
     }
+		this.isDisplay = this.display;
+		console.log(1654321,this.display==false)
   },
+	watch:{
+		display(nVal,oVal){
+			console.log(123456,nVal)
+			this.isDisplay = nVal;
+		}
+	},
   methods: {
     //拉取电子证件照
     async getList() {
