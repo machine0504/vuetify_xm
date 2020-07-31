@@ -53,7 +53,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<!-- <ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql> -->
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql>
 						</template>
 						
 						<!-- 已登权 -->
