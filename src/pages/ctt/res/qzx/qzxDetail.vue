@@ -8,7 +8,7 @@
 				<bit-title title="现幢"></bit-title>
 			</div>
 			<v-form ref="form" v-model="valid_zh">
-				<v-card v-if="zhxx_xf">
+				<v-card class="blue lighten-4" v-if="zhxx_xf">
 					<v-card-text class="py-0">
 						<bit-res-zh1 :zh1="zhxx_xf" :ifEdit="ifEdit"></bit-res-zh1>
 					</v-card-text>
