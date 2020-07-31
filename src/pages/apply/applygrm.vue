@@ -163,6 +163,7 @@
 							<v-col cols="12" sm="8" md="5" lg="3">
 								<bit-tip tip="请仔细核对以上信息真实有效" center nowrap></bit-tip>
 								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人')">分享二维码给购房人</v-btn>
+								<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
 							</v-col>
 						</v-row>
 					</div>
@@ -288,25 +289,25 @@ export default {
 				if(this.ywdy.hddy.hdczqllb == "所有权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "受让方";
-						this.modulesData.yd_gr[i].grlb = "受让方";
+						// this.modulesData.yd_gr[i].grlb = "受让方";
 					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "用益权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "承租方";
-						this.modulesData.yd_gr[i].grlb = "承租方";
+						// this.modulesData.yd_gr[i].grlb = "承租方";
 					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "限制权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "限制方";
-						this.modulesData.yd_gr[i].grlb = "限制方";
+						// this.modulesData.yd_gr[i].grlb = "限制方";
 					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "抵押权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "抵押权人";
-						this.modulesData.yd_gr[i].grlb = "抵押权人";
+						// this.modulesData.yd_gr[i].grlb = "抵押权人";
 					}
 				}
 
