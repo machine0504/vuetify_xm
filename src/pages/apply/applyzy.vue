@@ -129,6 +129,7 @@ export default {
 			pageConfig:null,
 			ywbh:'',
 			ywxh:'',
+			hxh:'',
 			ywdy:null,
 			modulesData:{},
 			zjlbData: [],
@@ -165,10 +166,11 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			if(this.$route.query.hdjdydm && this.$route.query.ywxh){
+			if(this.$route.query.hdjdydm && this.$route.query.ywxh&& this.$route.query.hxh){
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm;
 				this.ywxh = this.$route.query.ywxh;
+				this.hxh = this.$route.query.hxh;
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.getHouseDetail();
@@ -215,7 +217,7 @@ export default {
 		},
 		//根据hdjdydm获取房屋信息
 		async getHouseDetail() {
-			await this.$api.getHouseDetail({ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' }).then(async res=>{
+			await this.$api.getHouseDetail({ywxh:this.ywxh, hxh: this.hxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' }).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				this.isLoad = false;
 				await this.$loading.hide();
