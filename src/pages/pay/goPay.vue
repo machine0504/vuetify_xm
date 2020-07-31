@@ -415,6 +415,7 @@ export default {
             // console.log(res);
             // window.open(res.payUrl, '_blank');
             this.$bit.router.push('/goThreePage',{pdfUrl: res.payUrl});
+            this.getPayList();
             // this.$bit.router.back();
         });
     },
