@@ -33,7 +33,7 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr> -->
+							<gr :title="sort.showName" :data="modulesData.jd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
 						</template>
 						
 						<!-- 已登人 -->
@@ -43,7 +43,7 @@
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<!-- <f :title="sort.showName" :data="modulesData.jd_f" :ywdy="ywdy"></f> -->
+							<f :title="sort.showName" :data="modulesData.jd_f" :ywdy="ywdy"></f>
 						</template>
 						
 						<!-- 已登房 -->
@@ -53,7 +53,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<!-- <ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql> -->
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -234,20 +234,7 @@ export default {
 					this.modulesData.ldgh = this.ldgh;
 				}
 				//验证数据
-				let canSave = false;
-				this.modulesData.jd_gr.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
-						canSave = true;
-					}
-				});
+				let canSave = true;
 				//保存数据
 				if(canSave){
 					await this.$api.saveData(this.modulesData).then(async res=>{
