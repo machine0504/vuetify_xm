@@ -1,5 +1,9 @@
 <template>
 	<v-row>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-input label="坐落" v-model="zh1.zl" maxlength="100" :counter="100" clearable
+			 auto-grow disabled></bit-input>
+		</v-col>
 		<!-- 序号等字段，暂时不对外显示 -->
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢序号" v-model="zh1.zxh" disabled></bit-input>
@@ -47,10 +51,6 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4"
 			 clearable :disabled="!ifEdit"></bit-input>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="坐落" v-model="zh1.zl" maxlength="100" :counter="100" clearable
-			 auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="总层数" v-model="zh1.zcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable

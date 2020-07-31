@@ -59,4 +59,14 @@ export default [
 		component: () => import('@/pages/ctt/res/h/detail'),
 		meta:{ title: '户详情',cttBar: true}
 	},
+	{
+		path: 'res/qzx/list',
+		component: () => import('@/pages/ctt/res/qzx/list'),
+		meta:{ title: '期转现新建'}
+	},
+	{
+		path: 'res/qzx/qzxDetail',
+		component: () => import('@/pages/ctt/res/qzx/qzxDetail'),
+		meta:{ title: '期转现新建-详细'}
+	},
 ]

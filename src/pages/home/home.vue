@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+          <v-img src="../../assets/banner.png" width="100%" :height="height" @click="test"></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -100,7 +100,7 @@
 /* eslint-disable */
 import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
-import {menuRouter, deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
+import {menuRouter, menuRouter1,deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
 export default {
   components: {
     YeWu,
@@ -204,6 +204,15 @@ export default {
     // });
   },
   methods: {
+    test(){
+      // window.open("http://www.baidu.com", '_blank');
+        // window.location.href = 'http://www.baidu.com'; 
+        // plus.runtime.openURL('http://www.baidu.com');
+        // alert("111");
+        // plus.runtime.openWeb('http://www.baidu.com')
+        this.$bit.router.push('/goThreePage',{pdfUrl:encodeURIComponent('http://www.baidu.com')});
+        
+    },
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
@@ -299,8 +308,28 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               this.inite();
             });
-        }
-      } else {
+        }else if(e.dwinfo.dwlb === "体验师"){
+        console.log(456)
+                //体验师
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
+              // //去除重复名称
+              // this.typeArray = deleteName(this.typeArray);
+              // //临时显示图标
+              // let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
+              // this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+              // this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
+              // //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              //this.inite();
+            });
+      }
+      }
+       else {
         //消费者
         await this.$http
           .post("/qx/tree/getGrantMenus", {

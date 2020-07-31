@@ -160,9 +160,12 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="5" lg="3">
-								<bit-tip tip="请仔细核对以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人')">分享二维码给购房人</v-btn>
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+									<v-btn class="px-3" x-large color="primary" @click="submitFn">确认并提交管理部门</v-btn>
+									<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+								</div>
 							</v-col>
 						</v-row>
 					</div>
@@ -288,25 +291,25 @@ export default {
 				if(this.ywdy.hddy.hdczqllb == "所有权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "受让方";
-						this.modulesData.yd_gr[i].grlb = "受让方";
+						// this.modulesData.yd_gr[i].grlb = "受让方";
 					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "用益权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "承租方";
-						this.modulesData.yd_gr[i].grlb = "承租方";
+						// this.modulesData.yd_gr[i].grlb = "承租方";
 					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "限制权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "限制方";
-						this.modulesData.yd_gr[i].grlb = "限制方";
+						// this.modulesData.yd_gr[i].grlb = "限制方";
 					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "抵押权"){
 					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
 						this.modulesData.jd_gr[i].grlb = "抵押权人";
-						this.modulesData.yd_gr[i].grlb = "抵押权人";
+						// this.modulesData.yd_gr[i].grlb = "抵押权人";
 					}
 				}
 
@@ -426,6 +429,25 @@ export default {
 					shareType: sessionId
 				});
 			})
+		},
+		//提交
+		async submitFn(){
+			await document.activeElement.blur();
+			if (this.$refs.form.validate()) {
+				await this.$loading.show();
+				//保存
+				await this.saveFn(async () => {
+					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+						await this.$loading.hide();
+						await this.$message.success('提交成功!');
+						this.$bit.router.replace('/index');
+					}).catch(err=>{this.$loading.hide();});
+				}).catch(async err=>{
+					await this.$loading.hide();
+				});
+			} else {
+				await this.$bit.scrollToErr();
+			}
 		}
 		
 	}
