@@ -1,0 +1,250 @@
+<template>
+	<v-container fluid>
+		<div class="bit-title">
+			<bit-title v-if="yewuItems.length==0" title="业务暂无处理数据"></bit-title>
+			<bit-title v-if="yewuItems.length>0" title="业务处理"></bit-title>
+		</div>
+		<div>
+			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
+				<v-card-text class="py-0">
+					<v-row>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+						</v-col>
+					</v-row>
+				</v-card-text>
+				<v-card-actions class="d-flex justify-space-around">
+					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
+					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
+					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
+				</v-card-actions>
+			</v-card>
+		</div>
+		<v-btn v-if="ywxh==7873" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+			新建
+		</v-btn>
+		<!-- 可操作的资源列表 -->
+		<template v-if="ywxh==7873 || ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
+			<div class="bit-title">
+				<bit-title v-if="ziyuanItems.length==0" title="宗地列表暂无数据"></bit-title>
+				<bit-title v-if="ziyuanItems.length>0" title="宗地列表"></bit-title>
+			</div>
+			<div>
+				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
+					<v-card-text class="py-0">
+						<v-row>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="宗地面积" v-model="item.zdmj" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+							</v-col>
+						</v-row>
+					</v-card-text>
+					<v-card-actions class="d-flex justify-space-around">
+						<v-btn v-if="ywxh==7883" x-large color="primary" @click="goCancel(item)">
+							注销
+						</v-btn>
+						<v-btn v-if="ywxh==7893" x-large color="primary" @click="goChange(item)">
+							变更
+						</v-btn>
+						<v-btn v-if="ywxh==7913" x-large color="primary" @click="goSplit(item)">
+							拆分
+						</v-btn>
+					</v-card-actions>
+				</v-card>
+			</div>
+		</template>
+	</v-container>
+</template>
+
+<script>
+	import {
+		zy_querybycjrdwmc_all,
+		zyyw_querylistBydwmc,
+		zyBusinessDelete
+	} from '@/apis/ctt-yw/zy.js'
+	export default {
+		data: () => ({
+			yewuItems: [],
+			ziyuanItems: [],
+			ywdl: null,
+			ywxh: null, //业务序号
+		}),
+		created() {
+			this.ywdl = this.$route.query.ywdl;
+			this.ywxh = this.$route.query.ywxh;
+			if(this.ywxh == 7873){
+				this.$setAppBar("宗地新建-填写")
+			}else if(this.ywxh == 7878){
+				this.$setAppBar("宗地新建-审核")
+			}else if(this.ywxh == 7883){
+				this.$setAppBar("宗地注销-填写")
+			}else if(this.ywxh == 7888){
+				this.$setAppBar("宗地注销-审核")
+			}else if (this.ywxh == 7893) {
+				this.$setAppBar("宗地变更-填写")
+			} else if (this.ywxh == 7948) {
+				this.$setAppBar("宗地变更-审核")
+			} else {
+				this.$setAppBar("宗地")
+			}
+			this.yewuFresh();
+			if(this.ywxh==7873 || this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
+				this.ziyuanFresh();
+			}
+		},
+		computed: {},
+		methods: {
+			//业务待处理列表
+			yewuFresh() {
+				zyyw_querylistBydwmc(this.ywxh, 'zd', 1, 999, {
+					zt: 0,
+					zylx: "zd"
+				}).then(resp => {
+					this.yewuItems = resp.rows
+				})
+			},
+			//可操作的资源列表
+			ziyuanFresh() {
+				let postData = {
+					// zl:this.zl,
+					// zdxh:this.zdxh
+				}
+				zy_querybycjrdwmc_all('zd', postData).then(resp => {
+					this.ziyuanItems = resp.rows
+				})
+			},
+			//提交
+			tijiao(item) {
+				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
+					this.$message.success(this.$CT.OPER_SUCCESS)
+					this.yewuFresh();
+				})
+			},
+			//回退
+			huitui(item) {
+				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
+					this.$message.success(this.$CT.OPER_SUCCESS)
+					this.yewuFresh();
+				})
+			},
+			// 详情
+			detail(_item) {
+				if (_item) {
+					if (this.ywdl == 6648) { //合并
+						this.$bit.router.push('/ctt/res/zd/merge', {
+							ywbh: _item.ywbh,
+							ywdl: this.ywdl,
+							ywxh: this.ywxh,
+						}, true)
+					} else if (this.ywdl == 6653) { //拆分
+						this.$bit.router.push('/ctt/res/zd/split', {
+							ywbh: _item.ywbh,
+							ywdl: this.ywdl,
+							ywxh: this.ywxh,
+						}, true)
+					} else if (this.ywdl == 6643) { //变更
+						this.$bit.router.push('/ctt/res/zd/change', {
+							ywbh: _item.ywbh,
+							ywdl: this.ywdl,
+							ywxh: this.ywxh,
+						}, true)
+					} else {
+						this.$bit.router.push('/ctt/res/zd/yw/detail', {
+							ywbh: _item.ywbh,
+							ywxh: this.ywxh,
+						}, true)
+					}
+				} else {
+					this.$bit.router.push('/ctt/res/zd/yw/detail', {
+						type: 'zyxj', //区分资源列表中详细和注销与变更的
+						ywxh: this.ywxh,
+					}, true)
+				}
+			},
+			zyDetail(_item) {
+				this.$bit.router.push('/ctt/res/zd/detail', {
+					type: 'zyxx', //区分资源列表中详细和注销与变更的
+					ywxh: this.ywxh,
+					zdxh: _item.zdxh,
+				}, true)
+			},
+			//注销
+			goCancel(_item) {
+				console.log('打印待注销数据:', _item)
+				this.$zy_querySfql("zd", _item).then(resp => {
+					this.$bit.router.push('/ctt/res/zd/yw/detail', {
+						type: 'zyzx', //区分资源列表中详细和注销与变更的
+						ywxh: this.ywxh,
+						zdxh: _item.zdxh,
+					}, true)
+				});
+			},
+			//变更
+			goChange(_item) {
+				console.log('打印待变更数据:', _item)
+				this.$zy_querySfql("zd", _item).then(resp => {
+					this.$bit.router.push('/ctt/res/zd/change', {
+						type: 'zybg', //区分资源列表中详细和注销与变更的
+						ywxh: this.ywxh,
+						ywdl: this.ywdl,
+						item: _item,
+					}, true)
+				});
+			},
+			//拆分
+			goSplit(_item) {
+				this.$zy_querySfql("zd", _item).then(resp => {
+					this.$bit.router.push("/ctt/res/zd/split", {
+						type: 'zycf',
+						ywxh: this.ywxh,
+						ywdl: this.ywdl,
+						item: _item,
+					}, true);
+				});
+			},
+			/**
+			 * 合并
+			 */
+			async goMerge() {
+				if (this.$ctt_checkMerge(this.selectedItems, "zd", "zdxh")) {
+					let haveRight = false; //资源是否有权利
+					await this.$zy_querySfql("zd", this.selectedItems).catch(err => {
+						haveRight = true;
+					});
+					if (haveRight) {
+						return false;
+					}
+					this.$store.commit('CTTYw/zy/clearOrigins')
+					this.$store.commit('CTTYw/zy/setOrigins', this.selectedItems)
+					this.$bit.router.push('/ctt/ziyuan/zd/merge', {
+						type: 'zyhb',
+						ywdl: this.ywdl,
+						ywxh: this.ywxh
+					}, true)
+				}
+			},
+			submit() {
+				this.drawer = !this.drawer;
+				this.queryByPage();
+			},
+			clear() {
+				this.zl = null;
+				this.zdxh = null;
+			},
+		}
+	}
+</script>
+
+<style>
+</style>
