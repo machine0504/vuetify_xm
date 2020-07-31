@@ -1,6 +1,7 @@
 import  ht from './ctt/ht'
 import djq from './ctt/djq'
 import zy from './ctt/zy'
+import res from './ctt/res'
 // ctt路由
 export default [
     {
@@ -10,6 +11,7 @@ export default [
             ...ht,
             ...djq,
 			...zy,
+			...res,
             {
                 path: '/',
                 name: 'ctt-index',

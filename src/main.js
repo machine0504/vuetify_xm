@@ -99,6 +99,10 @@ Vue.use(BitResDw)
 import BitResGr from '@/components/res/bit-res-gr/index.js'
 Vue.use(BitResGr)
 
+//资源-个人组件(调整)：bit-res-gr2
+import BitResGr2 from '@/components/res/bit-res-gr2/index.js'
+Vue.use(BitResGr2)
+
 //CTT活动组件
 import BitHd from '@/components/res/bit-hd/index.js'
 Vue.use(BitHd)

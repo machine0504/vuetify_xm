@@ -1,0 +1,62 @@
+export default [
+	// {
+	// 	path: 'res/zd/list',
+	// 	component: () => import('@/pages/ctt/res/zd/list'),
+	// 	meta:{ title: '宗地'}
+	// },
+	{
+		path: 'res/zh1/list',
+		component: () => import('@/pages/ctt/res/zh1/list'),
+		meta:{ title: '幢'}
+	},
+	{
+		path: 'res/zh1/yw/detail',
+		component: () => import('@/pages/ctt/res/zh1/detail'),
+		meta:{ title: '幢业务详情',cttBar: true}
+	},
+	{
+		path: 'res/zh1/detail',
+		component: () => import('@/pages/ctt/res/zh1/detail'),
+		meta:{ title: '幢详情',cttBar: true}
+	},
+	// {
+	// 	path: 'res/c1/list',
+	// 	component: () => import('@/pages/ctt/res/c1/list'),
+	// 	meta:{ title: '层'}
+	// },
+	{
+		path: 'res/h/list',
+		component: () => import('@/pages/ctt/res/h/list'),
+		meta:{ title: '户'}
+	},
+	// {
+	// 	path: 'res/h/change',
+	// 	name: 'ctt-res-h-xx',
+	// 	component: () => import('@/pages/ctt/res/h/change'),
+	// 	meta:{ title: '户变更详情',cttBar: true}
+	// },
+	{
+		path: 'res/h/yw/detail',
+		name: 'ctt-res-h-yw-detail',
+		component: () => import('@/pages/ctt/res/h/detail'),
+		meta:{ title: '户业务详情',cttBar: true}
+	},
+	// {
+	// 	path: 'res/h/split',
+	// 	name: 'ctt-res-h-xx',
+	// 	component: () => import('@/pages/ctt/res/h/split'),
+	// 	meta:{ title: '户拆分详情',cttBar: true}
+	// },
+	// {
+	// 	path: 'res/h/merge',
+	// 	name: 'ctt-res-h-merge',
+	// 	component: () => import('@/pages/ctt/res/h/merge'),
+	// 	meta:{ title: '户合并详情',cttBar: true}
+	// },
+	{
+		path: 'res/h/detail',
+		name: 'ctt-res-h-detail',
+		component: () => import('@/pages/ctt/res/h/detail'),
+		meta:{ title: '户详情',cttBar: true}
+	},
+]
