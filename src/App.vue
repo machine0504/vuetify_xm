@@ -146,9 +146,6 @@ export default {
 											}
 											this.updateData.await = false;
 										} else {
-											if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
-												
-											}else{
 												let timer = setTimeout(async () => {
 													clearTimeout(timer);
 													window.plugins.launchmyapp.getLastIntent(
@@ -179,7 +176,6 @@ export default {
 													);
 													_this.appShow = true;
 												}, 0);
-											}
 										}
 									}).catch(async err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));
