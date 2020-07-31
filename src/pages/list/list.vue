@@ -4,11 +4,13 @@
 			<!-- 查询 -->
 			<template>
 				<div class="search-div">
-					<v-text-field type="search" placeholder="输入全称" v-model="keyword.grqch" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
-					<v-text-field type="search" placeholder="输入证件号码" v-model="keyword.zjhm" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
-					<!-- <v-text-field type="search" placeholder="输入产权证号" v-model="keyword.djywzmzsh" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field> -->
-					<v-text-field type="search" placeholder="输入坐落" v-model="keyword.zl" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
-					<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+					<bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
+					<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input>
+					<!-- <bit-input auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input> -->
+					<bit-input auto-grow label="坐落" v-model="keyword.zl"></bit-input>
+					<div style="text-align: right;">
+						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>					
+					</div>
 				</div>
 			</template>
 			<template>
