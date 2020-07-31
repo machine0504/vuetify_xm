@@ -2,10 +2,15 @@
 <template>
   <div>
     <div class="bit-title">
-      <bit-title title="附件资料"></bit-title>
+      <bit-title title="附件资料">
+				<template slot="btn">
+					<v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList">
+						<span style="font-size: 16px;">拉取电子证照</span>
+					</v-btn>
+				</template>
+			</bit-title>
     </div>
-    <span style="padding-left:10px;color:#1976d2" @click="getList" v-if="isgetList">拉取电子证件照</span>
-    <div class="modules-content" v-for="(up, index) in zjlistData" :key="index">
+    <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
       <div class="zj-title">
         <span>{{up.wjmc}}:</span>
       </div>
@@ -73,4 +78,8 @@ export default {
 };
 </script>
 <style scoped>
+	.zj-title{
+		padding: 0 10px;
+		color: #999;
+	}
 </style>

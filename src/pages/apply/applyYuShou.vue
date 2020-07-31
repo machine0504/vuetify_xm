@@ -28,7 +28,7 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="单位名称" v-model="jdrData.dwinfo.dwqch"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jdrData.dwinfo.zjlb" v-model="jdrData.dwinfo.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.dwinfo.lxdh"></bit-input></v-col>
+									<!--<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.dwinfo.lxdh"></bit-input></v-col>-->
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -39,14 +39,14 @@
 			<!-- 将登人（当无将登单位的时候） -->
 			<template v-if="!jdrData.dwinfo && jdrData.userinfo">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
+					<div class="bit-title"><bit-title title="将登人1"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="姓名" v-model="jdrData.userinfo.grqch"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jdrData.userinfo.zjlb" v-model="jdrData.userinfo.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.userinfo.lxdh"></bit-input></v-col>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.userinfo.lxdh"></bit-input></v-col>-->
 								</v-row>
 							</v-card-text>
 						</v-card>
