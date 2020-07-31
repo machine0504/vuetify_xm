@@ -4,15 +4,11 @@
 			<!-- 查询 -->
 			<template>
 				<div class="search-div">
-					<div class="l">
-						<v-text-field type="search" class="input-no-border" placeholder="全称" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
-					</div>
-					<div class="r">
-						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
-							<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>
-							搜索
-						</v-btn>
-					</div>
+					<v-text-field type="search" placeholder="输入全称" v-model="keyword.grqch" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					<v-text-field type="search" placeholder="输入证件号码" v-model="keyword.zjhm" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					<!-- <v-text-field type="search" placeholder="输入产权证号" v-model="keyword.djywzmzsh" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field> -->
+					<v-text-field type="search" placeholder="输入坐落" v-model="keyword.zl" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+					<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
 				</div>
 			</template>
 			<template>
@@ -30,7 +26,7 @@
 					>
 						<template v-slot:item.btns="{ item }">
 							<!-- 开发企业 -->
-							<template v-if="listType == 'KFQY' || listType == 'XFZ'">
+							<template v-if="listType == 'KFQY' || listType == 'XFZ' || listType == 'TYS'">
 								<v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">
 									楼盘表
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -96,17 +92,18 @@ export default {
 			listType: null,
 			placeholder: '搜索...',
 			isLoad: true,
-			keyword: '',
+			keyword:{
+				grqch:'',
+				zjhm:'',
+				djywzmzsh:'',
+				zl:''
+			},
 			currPageNo: 1, //当前页
 			pageSize: 10, //每页显示多少
 			pageTotal: 0, //总页数
 			total: 0, //总数
 			headers: [],
-			listData: [],
-			searchHeaders:[],
-			searchItems:[{}],
-			search_ywbh:'',
-			search_zl:''
+			listData: []
 		};
 	},
 	watch: {
@@ -133,6 +130,8 @@ export default {
 					this.listType = 'ZJFG';
 				} else if (this.grInfo.dwinfo.dwlb == '资规局') {
 					this.listType = 'ZGJ';
+				}else if (this.grInfo.dwinfo.dwlb == '体验师') {
+					this.listType = 'TYS';
 				}
 			} else {
 				this.listType = 'XFZ';
@@ -148,6 +147,8 @@ export default {
 			}
 			this.placeholder = '搜索业务编号...';
 		}
+		this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
+		this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
 		await this.init();
 	},
 	methods: {
@@ -157,28 +158,12 @@ export default {
 			console.log('列表类型:', this.listType);
 			//根据类别配置headers
 			if (this.listType == 'DW' || this.listType == 'GR') {
-				this.searchHeaders = [
-					{ text: '', align: 'center', sortable: false, width: '320px', value: 'btn3' },
-					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
-					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
-				]
-				this.placeholder = '搜索业务编号 , 坐落......';
 				await this.getGridData();
-			} else if (this.listType == 'KFQY') {
-				this.searchHeaders = [
-					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
-					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
-				]
-				this.placeholder = '搜索坐落......';
+			} else if (this.listType == 'KFQY'||this.listType == 'TYS') {
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
 				});
 			} else if (this.listType == 'XFZ') {
-				this.searchHeaders = [
-					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
-					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
-				]
-				this.placeholder = '搜索坐落......';
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
 				});
@@ -208,8 +193,7 @@ export default {
 					page: this.currPageNo,
 					type:'company',
 					query:{
-						zl:this.search_zl,
-						ywbh:this.search_ywbh
+						...this.keyword
 					}
 				};
 			} else if (this.listType == 'GR') {
@@ -217,8 +201,7 @@ export default {
 					rows: this.pageSize,
 					page: this.currPageNo,
 					query:{
-						zl:this.search_zl,
-						ywbh:this.search_ywbh
+						...this.keyword
 					}
 				};
 			}
@@ -246,7 +229,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			await this.$api.getLpbZh1({ zl:this.search_zl,ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000'}).then(async res => {
+			await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
 					if (res.zh1.length > 0) {
 						this.headers = [
 							{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
@@ -281,47 +264,13 @@ export default {
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			if(this.keyword&&this.keyword!=''){
-				this.search_ywbh = '';
-				this.search_zl = '';
-				if(this.listType == 'DW' || this.listType == 'GR'){
-					if(this.keyword.indexOf(',')>0){
-						if(/^\d+$/.test(this.keyword.split(',')[0])||/^\d+$/.test(this.keyword.split('，')[0])){
-							this.search_ywbh = this.keyword.split(',')[0]||this.keyword.split('，')[0];
-							this.search_zl = this.keyword.split(',')[1]||this.keyword.split('，')[1];
-						}else{
-							this.search_zl = this.keyword;
-						}
-					}else if(this.keyword.indexOf('，')>0) {
-						if(/^\d+$/.test(this.keyword.split('，')[0])){
-							this.search_ywbh = this.keyword.split('，')[0];
-							this.search_zl = this.keyword.split('，')[1];
-						}else{
-							this.search_zl = this.keyword;
-						}
-					}else{
-						console.log(/^\d+$/.test(this.keyword))
-						if(/^\d+$/.test(this.keyword)){
-							this.search_ywbh = this.keyword;
-						}else{
-							this.search_zl = this.keyword;
-						}
-						
-					}
-				}else{
-					//幢
-					this.search_zl = this.keyword;
-				}
-			}else{
-				this.search_ywbh = '';
-				this.search_zl = '';
-			}
+			console.log(this.keyword)
 			this.currPageNo = 1;
 			this.init();
 		},
 		//楼盘表
 		goLPBFn(item) {
-			this.$bit.router.push('/louPanBiao', { lh: encodeURIComponent(item.lh), zxh: item.zxh, ywxh: this.ywxh });
+			this.$bit.router.push('/louPanBiao', { ...this.keyword, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
 		},
 		//地图
 		goMapFn(item){
@@ -379,25 +328,7 @@ export default {
 }
 
 .search-div{
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	flex-wrap: nowrap;
-	padding: 0 15px;
-	max-width: 960px;
-	margin: 0 auto;
-	.l{
-		flex: 1;
-		border: 2px solid #1867c0;
-		border-radius: 5px;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		flex-wrap: nowrap;
-	}
-	.r{
-		margin-left: 10px;
-	}
+
 }
 
 </style>

@@ -121,11 +121,9 @@ export default {
 		},
 		min(nVal, oVal) {
 			this.min = nVal;
-			console.log('min:',this.min)
 		},
 		max(nVal, oVal) {
 			this.max = nVal;
-			console.log('max:',this.max)
 		}
 	},
 	async created() {

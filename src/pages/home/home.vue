@@ -31,7 +31,7 @@
               align="center"
               justify="center"
               md="2"
-              @click="()=>{$router.replace('/mymap')}"
+              @click="()=>{$router.push('/mymap')}"
               v-if="!listshow"
             >
               <v-img
@@ -74,7 +74,6 @@
               <span class="icon-text">地图测试</span>
             </v-col>
           </v-row>
-          <YeWu class="mt-5" />
         </v-form>
       </v-col>
     </v-row>
@@ -98,12 +97,10 @@
 </template>
 <script>
 /* eslint-disable */
-import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
-import {menuRouter, deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
+import {menuRouter, menuRouter1,deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
 export default {
   components: {
-    YeWu,
     backTop: () => import("../../components/backtop/index"),
   },
   data() {
@@ -299,8 +296,28 @@ export default {
               this.typeArray = spellRow(this.typeArray);
               this.inite();
             });
-        }
-      } else {
+        }else if(e.dwinfo.dwlb === "体验师"){
+        console.log(456)
+                //体验师
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
+              // //去除重复名称
+              // this.typeArray = deleteName(this.typeArray);
+              // //临时显示图标
+              // let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
+              // this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+              // this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
+              // //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              //this.inite();
+            });
+      }
+      }
+       else {
         //消费者
         await this.$http
           .post("/qx/tree/getGrantMenus", {

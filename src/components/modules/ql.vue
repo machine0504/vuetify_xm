@@ -11,13 +11,13 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="权利类别" value="抵押权"></bit-input>
+										<bit-input disabled auto-grow label="权利类别" value="抵押权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="房屋代码"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
+										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="gyqkOpts"></bit-select>
@@ -38,13 +38,13 @@
 										<bit-date auto-grow label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="评估价格" v-model="qlData.dyq.pgjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="评估价格" v-model="qlData.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="担保范围" v-model="qlData.syq.wqqk"></bit-input>
+										<bit-input auto-grow label="担保范围" v-model="qlData.dyq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -56,13 +56,13 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="权利类别" value="所有权"></bit-input>
+										<bit-input disabled auto-grow label="权利类别" value="所有权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="房屋代码"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
+										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.syq.gyqk" :items="gyqkOpts"></bit-select>
@@ -86,7 +86,7 @@
 										<bit-input auto-grow label="评估价格" v-model="qlData.syq.pgjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="成交价格" v-model="qlData.syq.cjjg" suffix="元"></bit-input>
+										<bit-input disabled auto-grow label="成交价格" v-model="qlData.syq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="物权情况" v-model="qlData.syq.wqqk"></bit-input>
@@ -101,13 +101,13 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="权利类别" value="用益权"></bit-input>
+										<bit-input disabled auto-grow label="权利类别" value="用益权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="房屋代码"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
+										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.yyq.gyqk" :items="gyqkOpts"></bit-select>
@@ -131,7 +131,7 @@
 										<bit-input auto-grow label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="出租价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
+										<bit-input disabled auto-grow label="出租价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="物权情况" v-model="qlData.yyq.wqqk"></bit-input>
@@ -146,13 +146,13 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="权利类别" value="限制权"></bit-input>
+										<bit-input disabled auto-grow label="权利类别" value="限制权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="房屋代码"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
+										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.xzq.gyqk" :items="gyqkOpts"></bit-select>
@@ -173,13 +173,13 @@
 										<bit-date auto-grow label="权利结束日期" v-model="qlData.xzq.qljsrq" :min="qlData.xzq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="评估价格" v-model="qlData.xzq.pgjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="成交价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="成交价格" v-model="qlData.xzq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="物权情况" v-model="qlData.yyq.wqqk"></bit-input>
+										<bit-input auto-grow label="物权情况" v-model="qlData.xzq.wqqk"></bit-input>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -190,6 +190,7 @@
 		</div>
 </template>
 <script>
+import { formRules } from '@/common/validate-rules.js';
 export default {
 	name:'ql',
   props:{
@@ -240,6 +241,7 @@ export default {
 	},
 	data(){
 		return{
+			formRules,
 			qlData:{
 				syq:{},
 				dyq:{},
@@ -256,6 +258,10 @@ export default {
 	watch:{
 		data(nVal,oVal){
 			this.qlData = nVal;
+		},
+		grData(nVal,oVal){
+			this.grData = nVal;
+			console.log(999555111,this.grData)
 		}
 	}
 }

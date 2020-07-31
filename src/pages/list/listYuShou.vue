@@ -42,7 +42,7 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel style="height:auto!important;min-height:80px;max-height: calc(100vh - 200px);" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel style="height:auto!important;min-height:80px;max-height:100%;" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
 							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
 								<v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 						
@@ -140,6 +140,7 @@ export default {
 
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			zhuangList:[],
+			kfdwmc:'',
 		};
 	},
 	watch: {
@@ -411,7 +412,7 @@ export default {
 				this.$store.commit("userInfo/set", choosedArr2);
 				this.$router.push({
 					path: "/applyYuShou",
-					query:{ ywxh:this.ywxh}
+					query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
 				});
 			});
 		},
@@ -425,6 +426,7 @@ export default {
 			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
+						this.kfdwmc = this.zhuangList[0].kfdwmc;
 						if(res.zh1.length == 1){
 							await this.stepClick(this.zhuangList[0],1);
 						}else{
@@ -455,7 +457,7 @@ export default {
 		height: auto!important;
 		min-height:80px;
 		// max-height:calc(100% - 100px); 
-		max-height: calc(100vh - 200px); 
+		max-height: calc(100vh - 100px); 
 		// max-height: 400x;
 	}
 }

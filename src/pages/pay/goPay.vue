@@ -2,7 +2,7 @@
   <v-container>
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(买方)</h4>
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(买方)</h4>
             <v-checkbox  v-if="(chenShouData[0].sfzzt=='-1') || ifAmazon || (chenShouData[0].sfzzt=='0')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
@@ -21,7 +21,7 @@
         </v-alert>
 
         <v-alert text color="info" v-if="zhuanRangData.length > 0">
-            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税费(卖方)</h4>
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(卖方)</h4>
             <v-checkbox v-if="(zhuanRangData[0].sfzzt=='-1') || ifAmazon || (zhuanRangData[0].sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
@@ -300,6 +300,8 @@ export default {
             this.zhuanRangData = [];
             this.chenShouZongJi = 0;
             this.chenShouData = [];
+            this.zje = 0;
+            this.ids = [];
             this.ifNeedConfirm = false;
             for (let i = 0; this.shuiData.length > i; i++) {
                 if (this.shuiData[i].sfzzt == '-1') {
@@ -409,10 +411,12 @@ export default {
             }
         }
         await this.$http.post('/pay/createOrder', data).then(res => {
-            console.log('发起下单');
-            console.log(res);
-            window.open(res.payUrl, '_blank');
-            this.$bit.router.back();
+            // console.log('发起下单');
+            // console.log(res);
+            // window.open(res.payUrl, '_blank');
+            this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
+            this.getPayList();
+            // this.$bit.router.back();
         });
     },
     async submit(){

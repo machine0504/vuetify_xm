@@ -92,8 +92,8 @@
 			ifExpan_h:true,
 			panel: 0,
 			//底部导航
-			activeBtn: 0,
-			qhbtn:0,
+			activeBtn: 1,
+			qhbtn:1,
 			is_success: true,
 			is_show_btn: false,
 			oldItems: [], //变更前

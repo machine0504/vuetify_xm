@@ -32,6 +32,37 @@ function menuRouter(res, dwlb, typeArray) {
     });
     return typeArray
 }
+//体验师
+function menuRouter1(res, dwlb, typeArray) {
+    console.log(res)
+    let url = ''
+    res.forEach((item, i) => {
+        typeArray.push({
+            name:item.hdmc.indexOf("/") == -1? item.hdmc: item.hdmc.split("/")[0],
+            fn: () => {
+                Vue.prototype.$bit.router.push(
+                    //根据后台返回判断跳转路由
+                    item.children.length <= 1? item.hddyymxh.indexOf("[") !== -1
+                            ? JSON.parse(item.hddyymxh).some((v) => {
+                                if (v.role.indexOf(dwlb) !== -1) {
+                                    url = v.url.split("~")[0] + item.children[0].ywdyxh;
+                                    return url;
+                                }
+                            }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+                    {
+                        data: item.children.length <= 1 ? "" : item.children,
+                    },
+                    true
+                );
+            },
+            show: true,
+            src: item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+        });
+    });
+    return typeArray
+}
 //去除重复名称
 function deleteName(typeArray) {
     let newarr = [];
@@ -262,5 +293,5 @@ function userRouter(res, grlb, typeArray) {
     return typeArray
 }
 export {
-    menuRouter, deleteName, spellRow, userRouter, showMenu, expandArr
+    menuRouter,menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr
 }

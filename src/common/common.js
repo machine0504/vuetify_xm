@@ -320,251 +320,24 @@ const transformObjToUrl = (parmObj)=>{
 }
 
 //7 大块
-const moduleConfig = (hddy, moduleData) => {
-	let returnModuleData = {};
-	let returnShowData = {};
-	let returnModulesSort = [];
-	if (hddy) {
-		let hdczqllb = hddy.hdczqllb;
-		let index = hddy.hdbgdnr.lastIndexOf("-");
-		let hdbgdnr = hddy.hdbgdnr.substring(index + 1);
-		//活动 默认都显示
-		returnShowData.hd = { applyShow: true, show: true, name: '活动' };
-		returnModuleData.hd = (moduleData && moduleData.hd) ? moduleData.hd : {};
-		//已登房 默认都显示
-		returnShowData.yd_f = { applyShow: true, show: true, name: '已登房' };
-		returnModuleData.yd_f = (moduleData && moduleData.yd_f) ? moduleData.yd_f : {};
-		//已登人 默认都显示
-		returnShowData.yd_gr = { applyShow: true, show: true, name: '已登人' };
-		returnModuleData.yd_gr = (moduleData && moduleData.yd_gr) ? moduleData.yd_gr : [];
-		//已登权利
-		returnShowData.yd_ql = {};
-		returnModuleData.yd_ql = {};
-		//所有权 默认都不显示
-		returnShowData.yd_ql.syq = { applyShow: false, show: false, name: '已登权利--所有权' };
-		returnModuleData.yd_ql.syq = (moduleData && moduleData.yd_ql && moduleData.yd_ql.syq) ? moduleData.yd_ql.syq : {};
-		//抵押权 默认都不显示
-		returnShowData.yd_ql.dyq = { applyShow: false, show: false, name: '已登权利--抵押权' };
-		returnModuleData.yd_ql.dyq = (moduleData && moduleData.yd_ql && moduleData.yd_ql.dyq) ? moduleData.yd_ql.dyq : {};
-		//限制权 默认都不显示
-		returnShowData.yd_ql.xzq = { applyShow: false, show: false, name: '已登权利--限制权' };
-		returnModuleData.yd_ql.xzq = (moduleData && moduleData.yd_ql && moduleData.yd_ql.xzq) ? moduleData.yd_ql.xzq : {};
-		//用益权 默认都不显示
-		returnShowData.yd_ql.yyq = { applyShow: false, show: false, name: '已登权利--用益权' };
-		returnModuleData.yd_ql.yyq = (moduleData && moduleData.yd_ql && moduleData.yd_ql.yyq) ? moduleData.yd_ql.yyq : {};
-		//将登房 默认都不显示
-		returnShowData.jd_f = { applyShow: false, show: false, name: '将登房' };
-		returnModuleData.jd_f = (moduleData && moduleData.jd_f) ? moduleData.jd_f : {};
-		//将登人 默认都不显示
-		returnShowData.jd_gr = { applyShow: false, show: false, name: '将登人' };
-		returnModuleData.jd_gr = (moduleData && moduleData.jd_gr) ? moduleData.jd_gr : [];
-		//将登权利 默认都不显示
-		returnShowData.jd_ql = {};
-		returnModuleData.jd_ql = {};
-		//所有权 默认都不显示
-		returnShowData.jd_ql.syq = { applyShow: false, show: false, name: '将登权利--所有权' };
-		returnModuleData.jd_ql.syq = (moduleData && moduleData.jd_ql && moduleData.jd_ql.syq) ? moduleData.jd_ql.syq : {};
-		//抵押权 默认都不显示
-		returnShowData.jd_ql.dyq = { applyShow: false, show: false, name: '将登权利--抵押权' };
-		returnModuleData.jd_ql.dyq = (moduleData && moduleData.jd_ql && moduleData.jd_ql.dyq) ? moduleData.jd_ql.dyq : {};
-		//限制权 默认都不显示
-		returnShowData.jd_ql.xzq = { applyShow: false, show: false, name: '将登权利--限制权' };
-		returnModuleData.jd_ql.xzq = (moduleData && moduleData.jd_ql && moduleData.jd_ql.xzq) ? moduleData.jd_ql.xzq : {};
-		//用益权 默认都不显示
-		returnShowData.jd_ql.yyq = { applyShow: false, show: false, name: '将登权利--用益权' };
-		returnModuleData.jd_ql.yyq = (moduleData && moduleData.jd_ql && moduleData.jd_ql.yyq) ? moduleData.jd_ql.yyq : {};
-
-		switch (hdbgdnr) {
-			case '转移':
-				//需要确认
-				returnShowData.needSure = true;
-				//排序
-				returnModulesSort = ['hd','jd_gr','jd_ql','yd_gr','yd_f','yd_ql'];
-				if (hdczqllb == '所有权抵押权') {
-					//已登权利
-					//所有权
-					returnShowData.yd_ql.syq.applyShow = true;
-					returnShowData.yd_ql.syq.show = true;
-					//抵押权
-					returnShowData.yd_ql.dyq.applyShow = true;
-					returnShowData.yd_ql.dyq.show = true;
-					//将登人
-					returnShowData.jd_gr.show = true;
-					//将登权利
-					//所有权
-					returnShowData.jd_ql.syq.show = true;
-					//抵押权
-					returnShowData.jd_ql.dyq.show = true;	
-				}
-				if (hdczqllb == '所有权') {
-					//已登权利
-					//所有权
-					returnShowData.yd_ql.syq.applyShow = true;
-					returnShowData.yd_ql.syq.show = true;
-					//将登人
-					returnShowData.jd_gr.show = true;
-					//将登权利
-					//所有权
-					returnShowData.jd_ql.syq.show = true;
-				}
-				if (hdczqllb == '抵押权') {
-					//已登权利
-					//抵押权
-					returnShowData.yd_ql.dyq.applyShow = true;
-					returnShowData.yd_ql.dyq.show = true;
-					//将登人
-					returnShowData.jd_gr.show = true;
-					//将登权利
-					//抵押权
-					returnShowData.jd_ql.dyq.show = true;
-				}
-				if (hdczqllb == '限制权') {
-					//已登权利
-					//限制权
-					returnShowData.yd_ql.xzq.applyShow = true;
-					returnShowData.yd_ql.xzq.show = true;
-					//将登人
-					returnShowData.jd_gr.show = true;
-					//将登权利
-					//限制权
-					returnShowData.jd_ql.xzq.show = true;
-				}
-				if (hdczqllb == '用益权') {
-					//已登权利
-					//用益权
-					returnShowData.yd_ql.yyq.applyShow = true;
-					returnShowData.yd_ql.yyq.show = true;
-					//将登人
-					returnShowData.jd_gr.show = true;
-					//将登权利
-					//用益权
-					returnShowData.jd_ql.yyq.show = true;
-				}
-				break;
-			case '更名':
-				//需要确认
-				returnShowData.needSure = false;
-				returnModulesSort = ['hd','jd_gr','yd_gr','yd_f','yd_ql'];
-				//将登人
-				returnShowData.jd_gr.applyShow = true;
-				returnShowData.jd_gr.show = true;
-				if (hdczqllb == '所有权') {
-					//已登权利
-					//所有权
-					returnShowData.yd_ql.syq.applyShow = true;
-					returnShowData.yd_ql.syq.show = true;
-				}
-				if (hdczqllb == '抵押权') {
-					//已登权利
-					//抵押权
-					returnShowData.yd_ql.dyq.applyShow = true;
-					returnShowData.yd_ql.dyq.show = true;
-				}
-				if (hdczqllb == '限制权') {
-					//已登权利
-					//限制权
-					returnShowData.yd_ql.xzq.applyShow = true;
-					returnShowData.yd_ql.xzq.show = true;
-				}
-				if (hdczqllb == '用益权') {
-					//已登权利
-					//用益权
-					returnShowData.yd_ql.yyq.applyShow = true;
-					returnShowData.yd_ql.yyq.show = true;
-				}
-				break;
-			case '更物':
-				//需要确认
-				returnShowData.needSure = false;
-				returnModulesSort = ['hd','jd_f','yd_gr','yd_f','yd_ql'];
-				//将登房
-				returnShowData.jd_f.applyShow = true;
-				returnShowData.jd_f.show = true;
-				var jd_f = {};
-				if (moduleData && moduleData.yd_f) {
-					jd_f = JSON.parse(JSON.stringify(moduleData.yd_f));
-				}
-				returnModuleData.jd_f = jd_f;
-				if (hdczqllb == '所有权') {
-					//已登权利
-					//所有权
-					returnShowData.yd_ql.syq.applyShow = true;
-					returnShowData.yd_ql.syq.show = true;
-				}
-				if (hdczqllb == '抵押权') {
-					//已登权利
-					//抵押权
-					returnShowData.yd_ql.dyq.applyShow = true;
-					returnShowData.yd_ql.dyq.show = true;
-				}
-				if (hdczqllb == '限制权') {
-					//已登权利
-					//限制权
-					returnShowData.yd_ql.xzq.applyShow = true;
-					returnShowData.yd_ql.xzq.show = true;
-				}
-				if (hdczqllb == '用益权') {
-					//已登权利
-					//用益权
-					returnShowData.yd_ql.yyq.applyShow = true;
-					returnShowData.yd_ql.yyq.show = true;
-				}
-				break;
-			case '更内容':
-				//需要确认
-				returnShowData.needSure = false;
-				returnModulesSort = ['hd','jd_ql','yd_gr','yd_f','yd_ql'];
-				if (hdczqllb == '所有权') {
-					//已登权利
-					//所有权
-					returnShowData.yd_ql.syq.applyShow = true;
-					returnShowData.yd_ql.syq.show = true;
-					//将登权利
-					//所有权
-					returnShowData.jd_ql.syq.applyShow = true;
-					returnShowData.jd_ql.syq.show = true;
-				}
-				if (hdczqllb == '抵押权') {
-					//已登权利
-					//抵押权
-					returnShowData.yd_ql.dyq.applyShow = true;
-					returnShowData.yd_ql.dyq.show = true;
-					//将登权利
-					//抵押权
-					returnShowData.jd_ql.dyq.applyShow = true;
-					returnShowData.jd_ql.dyq.show = true;
-				}
-				if (hdczqllb == '限制权') {
-					//已登权利
-					//限制权
-					returnShowData.yd_ql.xzq.applyShow = true;
-					returnShowData.yd_ql.xzq.show = true;
-					//将登权利
-					//限制权
-					returnShowData.jd_ql.xzq.applyShow = true;
-					returnShowData.jd_ql.xzq.show = true;
-				}
-				if (hdczqllb == '用益权') {
-					//已登权利
-					//用益权
-					returnShowData.yd_ql.yyq.applyShow = true;
-					returnShowData.yd_ql.yyq.show = true;
-					//将登权利
-					//用益权
-					returnShowData.jd_ql.yyq.applyShow = true;
-					returnShowData.jd_ql.yyq.show = true;
-				}
-				break;
-			default:
-				break;
-		}
-
-
-		return { returnShowData, returnModuleData, returnModulesSort };
-	} else {
-		return { returnShowData, returnModuleData,returnModulesSort };
-	}
-
+const modulesData = async (data) => {
+	let returnModulesData = {};
+	returnModulesData.hd = data.hd?data.hd:{};
+	returnModulesData.jd_gr = data.jd_gr?data.jd_gr:[];
+	returnModulesData.yd_gr = data.yd_gr?data.yd_gr:[];
+	returnModulesData.jd_f = data.jd_f?data.jd_f:{};
+	returnModulesData.yd_f = data.yd_f?data.yd_f:{};
+	returnModulesData.jd_ql = {};
+	returnModulesData.jd_ql.syq = (data.jd_ql&&data.jd_ql.syq)?data.jd_ql.syq:{};
+	returnModulesData.jd_ql.dyq = (data.jd_ql&&data.jd_ql.dyq)?data.jd_ql.dyq:{};
+	returnModulesData.jd_ql.yyq = (data.jd_ql&&data.jd_ql.yyq)?data.jd_ql.yyq:{};
+	returnModulesData.jd_ql.xzq = (data.jd_ql&&data.jd_ql.xzq)?data.jd_ql.xzq:{};
+	returnModulesData.yd_ql = {};
+	returnModulesData.yd_ql.syq = (data.yd_ql&&data.yd_ql.syq)?data.yd_ql.syq:{};
+	returnModulesData.yd_ql.dyq = (data.yd_ql&&data.yd_ql.dyq)?data.yd_ql.dyq:{};
+	returnModulesData.yd_ql.yyq = (data.yd_ql&&data.yd_ql.yyq)?data.yd_ql.yyq:{};
+	returnModulesData.yd_ql.xzq = (data.yd_ql&&data.yd_ql.xzq)?data.yd_ql.xzq:{};
+	return returnModulesData;
 }
 
 
@@ -729,6 +502,6 @@ export default {
 	listStatus,
 	scrollToErr,
 	transformObjToUrl,
-	moduleConfig,
+	modulesData,
 	plugins
 }
