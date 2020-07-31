@@ -67,7 +67,7 @@
 
 <script>
 	import {
-		zy_querybycjrdwmc,
+		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
 		zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
@@ -111,7 +111,7 @@
 					xmmc: this.xmmc,
 					zxh: this.zxh,
 				}
-				zy_querybycjrdwmc('zh1', this.pageNo, this.itemsPerPage, postData).then(resp => {
+				zy_querybycjrdwmc_all('zh1', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},
