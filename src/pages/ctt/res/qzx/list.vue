@@ -21,7 +21,8 @@
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
-					<v-btn x-large color="primary" @click="ywDetail(item)">详细</v-btn>
+					<v-btn v-if="ywdl==6733" x-large color="primary" @click="ywDetail(item)">详细</v-btn>
+					<v-btn v-if="ywdl==6738" x-large color="primary" @click="ywZxDetail(item)">详细</v-btn>
 				</v-card-actions>
 			</v-card>
 		</div>
@@ -49,8 +50,33 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn v-if="ywxh==8073" x-large color="primary" @click="goQzx(item)">
+						<v-btn x-large color="primary" @click="goQzx(item)">
 							期转现新建
+						</v-btn>
+					</v-card-actions>
+				</v-card>
+			</div>
+		</template>
+		<!-- 可进行期转现注销的期转现新建业务 -->
+		<template v-if="ywxh==8083">
+			<div class="bit-title">
+				<bit-title title="期转现新建业务列表"></bit-title>
+			</div>
+			<div>
+				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in qzxItems" :key="index">
+					<v-card-text class="py-0">
+						<v-row>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
+							</v-col>
+						</v-row>
+					</v-card-text>
+					<v-card-actions class="d-flex justify-space-around">
+						<v-btn x-large color="primary" @click="qzxZxXjDetail(item)">
+							期转现注销
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -69,6 +95,7 @@
 		data: () => ({
 			yewuItems: [],
 			ziyuanItems: [],
+			qzxItems: [], //期转现新建办结的业务
 			headers: null,
 			ywdl: null,
 			ywxh: null, //业务序号
@@ -81,8 +108,13 @@
 				this.ziyuanFresh();
 			} else if (this.ywdl == 6733 && this.ywxh == 8078) {
 				this.$setAppBar("期转现新建-审核")
+			} else if (this.ywdl == 6738 && this.ywxh == 8083) {
+				this.$setAppBar("期转现注销-填写")
+				this.qzxxjFresh();
+			} else if (this.ywdl == 6738 && this.ywxh == 8088) {
+				this.$setAppBar("期转现注销-审核")
 			} else {
-				this.$setAppBar("期转现新建")
+				this.$setAppBar("期转现");
 			}
 			this.yewuFresh();
 		},
@@ -109,6 +141,17 @@
 					this.ziyuanItems = resp.rows
 				})
 			},
+			/**
+			 * 查询期转现新建办结的业务
+			 */
+			qzxxjFresh() {
+				zyyw_querylistBydwmc(6733, 'zh1', 1, 999999, {
+					sfzx: -1,
+					zt: 1,
+				}).then(resp => {
+					this.qzxItems = resp.rows
+				})
+			},
 			//提交
 			tijiao(item) {
 				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
@@ -127,10 +170,10 @@
 			 * 对某幢进行期转现操作
 			 */
 			goQzx(item) {
-				this.$zy_querySfql("zh1",item).then(resp => {
+				this.$zy_querySfql("zh1", item).then(resp => {
 					this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
 						ywxh: this.ywxh,
-						ifEdit: true ,//首次期转现，可以编辑
+						ifEdit: true, //首次期转现，可以编辑
 						zxh: item.zxh,
 					}, true)
 				});
@@ -139,7 +182,26 @@
 			ywDetail(ywItem) {
 				this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
 					ywbh: ywItem.ywbh,
-					ifEdit: this.ywxh == 8073 ? true : false,//填写步骤可以编辑
+					ifEdit: this.ywxh == 8073 ? true : false, //填写步骤可以编辑
+				}, true)
+			},
+			//期转现注销按钮，跳转界面处理
+			qzxZxXjDetail(ywItem) {
+				this.$zy_querySfql("zh1", ywItem).then(resp => {
+					this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
+						ywbh: ywItem.ywbh,
+						ifEdit: false, //注销界面不能编辑
+						showCancelBtn: true,
+						zhuxiaoYwxh: 8083,
+					}, true)
+				});
+			},
+			//以注销业务为主，查看相关资源
+			ywZxDetail(ywItem) {
+				this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
+					ywbh: ywItem.ywbh,
+					ifEdit: false,
+					ywdl: this.ywdl
 				}, true)
 			},
 		}

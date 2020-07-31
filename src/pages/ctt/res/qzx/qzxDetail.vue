@@ -5,7 +5,10 @@
 		<!-- 现幢 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="现幢"></bit-title>
+				<!-- 期转现注销业务已经生成后 -->
+				<bit-title v-if="ywdl==6738 && yewuMap" title="期幢"></bit-title>
+				<!-- 期转现新建业务、首次期转现注销编辑时界面 -->
+				<bit-title v-else title="现幢"></bit-title>
 			</div>
 			<v-form ref="form" v-model="valid_zh">
 				<v-card class="blue lighten-4" v-if="zhxx_xf">
@@ -15,7 +18,10 @@
 				</v-card>
 			</v-form>
 			<div class="bit-title">
-				<bit-title title="现户"></bit-title>
+				<!-- 期转现注销业务已经生成后 -->
+				<bit-title v-if="ywdl==6738 && yewuMap" title="期户"></bit-title>
+				<!-- 期转现新建业务、首次期转现注销编辑时界面 -->
+				<bit-title v-else title="现户"></bit-title>
 			</div>
 			<v-form ref="form2" v-model="valid_hu">
 				<v-card class="mb-6 blue lighten-5" v-for="(huItem,i) in newHuList" :key="i">
@@ -29,6 +35,9 @@
 		<v-col class="d-flex justify-space-around" cols="12">
 			<v-btn v-if="ifEdit" x-large color="primary" @click="qzx()">
 				保存
+			</v-btn>
+			<v-btn v-if="showCancelBtn" x-large color="primary" @click="qzxCancel()">
+				注销
 			</v-btn>
 		</v-col>
 	</v-container>
@@ -70,19 +79,11 @@
 			zhuxiao_hs: [], //用于期转现注销，反转对象
 			valid_zh: false, //form表单校验结果
 			valid_hu: false, //form2表单校验结果
-			qxfItems: [{
-					text: '期房',
-					value: 2,
-				},
-				{
-					text: '现房',
-					value: 3,
-				}
-			],
 
 			paramObj: null,
 			ywbh: null,
 			ywxh: null,
+			ywdl: null,
 			yewuMap: {},
 			ifEdit: null, //能否编辑保存
 			showCancelBtn: null //注销
@@ -92,6 +93,7 @@
 			console.log("created", this.paramObj)
 			this.ywbh = this.paramObj.ywbh;
 			this.ywxh = this.paramObj.ywxh;
+			this.ywdl = this.paramObj.ywdl;
 			this.ifEdit = this.paramObj.ifEdit;
 			this.showCancelBtn = this.paramObj.showCancelBtn;
 			this.zhuxiaoYwxh = this.paramObj.zhuxiaoYwxh;
@@ -280,6 +282,7 @@
 				};
 				this.$http.post("/businesszy/qzxZx", postData).then(res => {
 					this.is_success = true;
+					this.$router.back();
 					this.$message.success("操作成功");
 				}).catch(err => {
 					this.$message.error(err);
