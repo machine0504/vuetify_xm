@@ -104,7 +104,7 @@
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<!-- <f :title="sort.showName" :data="modulesData.jd_f" :ywdy="ywdy"></f> -->
+							<f :title="sort.showName" :data="modulesData.jd_f" :ywdy="ywdy"></f>
 						</template>
 						
 						<!-- 已登房 -->
@@ -114,7 +114,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<!-- <ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql> -->
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql>
 						</template>
 						
 						<!-- 已登权 -->
