@@ -61,7 +61,7 @@
 						</template>
 						<!-- 未获取到或匹配到数据 end -->
 					</v-data-table>
-					<v-pagination
+					<!-- <v-pagination
 						v-if="+pageTotal > 1 && listType != 'KFQY'"
 						class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10"
 						style="justify-content: flex-end;"
@@ -74,7 +74,7 @@
 						style="justify-content: flex-end;"
 						v-model="currPageNo"
 						:length="Math.ceil(+listData.length / +pageSize)"
-					></v-pagination>
+					></v-pagination> -->
 				</div>
 			</template>
 		</template>
@@ -101,7 +101,7 @@ export default {
 				zl:''
 			},
 			currPageNo: 1, //当前页
-			pageSize: 10, //每页显示多少
+			pageSize: 10000, //每页显示多少
 			pageTotal: 0, //总页数
 			total: 0, //总数
 			headers: [],

@@ -209,8 +209,20 @@ export default {
   },
   methods: {
     //邀请成员
-    visitMember() {
-      this.$router.replace("/user/visitmember");
+    async visitMember() {
+      //this.$router.replace("/user/visitmember");
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+			let shareConfig = {
+				config4: `${grInfo.grqch}(${grInfo.shm}),邀请你加入${grInfo.dwinfo.dwqch}`,
+				config3: `请使用APP应用扫描此二维码`
+			};
+			let sessionId = 'shareConfig_' + this.$bit.uuid();
+			await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+			await this.$loading.hide();
+			this.$bit.router.replace('/share', {
+				share: encodeURIComponent(`bitscan/user/joinunit?dwid=${grInfo.dwinfo.dwid}&dwqch=${grInfo.dwinfo.dwqch}`),
+				shareType: sessionId
+			});
     },
     //解除绑定
     unbind() {
