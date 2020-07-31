@@ -219,7 +219,7 @@ export default {
 }
 .upload {
   width: 90px;
-  height: 90px;
+  height: 100px;
   border: 1px dashed #8a8a8a;
   border-radius: 10px;
   position: relative;

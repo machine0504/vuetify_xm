@@ -44,7 +44,7 @@
 		<template v-if="!appShow && !updateData.await">
 			<v-dialog v-model="cordova" persistent max-width="350" class="bit-app-update">
 				<v-card>
-					<v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ _version }}→{{ updateData.version }}</v-card-title>
+					<v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ _dqversion }}→{{ _fwversion }}</v-card-title>
 					<v-card-text class="pb-0">
 						<div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
 						<div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
@@ -80,7 +80,8 @@ export default {
 			platform: true, //终端判断
 			android: 'camera',
 			ios: false,
-			_version: '',
+			_dqversion: '',
+			_fwversion: '',
 			updateData: {
 				name: '',
 				version: '',
@@ -114,8 +115,8 @@ export default {
 						cordova.getAppVersion.getVersionNumber().then(async version => {
 								//当前版本
 								let _version = +(version + '').split('.').join('');
-								this._version = _version;
-								console.log('获取当前版本成功：', _version);
+								this._dqversion = version;
+								console.log('获取当前版本成功：', version);
 								await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
 										let res;
 										if (typeof response == 'string') {
@@ -126,6 +127,7 @@ export default {
 										console.log('获取配置文件成功：', JSON.stringify(res));
 										this.updateData.name = res.name;
 										this.updateData.version = +(res.version + '').split('.').join('');
+										this._fwversion = res.version;
 										this.updateData.date = res.date;
 										this.updateData.fileName = res.fileName;
 										this.updateData.downUrl = res.downUrl;
@@ -411,8 +413,8 @@ export default {
 							let progress = +(e.loaded / e.total);
 							progress = progress < 0 ? 0 : progress;
 							progress = progress > 100 ? 99.99 : progress;
-							//下载进度
-							_this.updateData.progress = (progress * 100).toFixed(2);
+							//下载进度this.$set(this.yijian,'val',yjStr);
+							_this.$set(_this.updateData,'progress',(progress * 100).toFixed(2))
 						}
 					};
 					//下载APK
