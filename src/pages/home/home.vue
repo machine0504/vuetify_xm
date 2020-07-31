@@ -208,7 +208,7 @@ export default {
       // window.open("http://www.baidu.com", '_blank');
         // window.location.href = 'http://www.baidu.com'; 
         plus.runtime.openURL('http://www.baidu.com');
-        alert("111");
+        // alert("111");
     },
     //角色菜单
     async rolesData(e) {
