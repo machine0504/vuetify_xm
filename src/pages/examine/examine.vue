@@ -319,12 +319,7 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				//验证数据
-				let canSave = false;
-				this.modulesData.jd_gr.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&val.grlb=='抵押权人'){
-						canSave = true;
-					}
-				});
+				let canSave = true;
 				//保存数据
 				if(canSave){
 					await this.$api.saveData(this.modulesData).then(async res=>{
