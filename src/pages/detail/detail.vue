@@ -76,16 +76,28 @@
 			</template>
 			
 			<!-- 按钮 -->
-			<template>
+			<template v-if="ywdy.hddy.hdwzh=='首活动'">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="5" lg="3"  >
-								<div class="my-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-									<v-btn x-large color="error" >返回</v-btn>
-									<v-btn x-large color="primary" >分享二维码</v-btn>
-								</div>
-							</v-col>
+							<template v-if="btnType.type=='share'">
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path)">{{btnType.str}}</v-btn>
+										<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+									</div>
+								</v-col>
+							</template>
+							<template v-if="btnType.type=='submit'">
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+										<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
+										<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+									</div>
+								</v-col>
+							</template>
 						</v-row>
 					</div>
 				</div>
@@ -120,7 +132,13 @@ export default {
 				htwh:null,
 				htyl:null,
 				canEdit:'否',
-				roleTypeData:{}
+				roleTypeData:{},
+				confirmData:{},
+				btnType:{
+					type:'',
+					str:'',
+					path:''
+				}
 	    }
 	},
 	async activated(){
@@ -154,7 +172,9 @@ export default {
 					await this.getYwdyFn(async ()=>{
 						await this.queryhtpageFn(async()=>{
 							await this.getZjlbFn(async()=>{
-								await this.getDetailDataFn();
+								await this.getRightHolderConfirmData(async ()=>{
+									await this.getDetailDataFn();
+								})
 							})
 						})
 					})
@@ -196,6 +216,7 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				//角色判断
 				await this.roleType();
+				await this.btnTypeFn();
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(async err=>{
@@ -206,8 +227,40 @@ export default {
 		async roleType(){
 			if(this.ywdy.hddy.hdwzh=='首活动'){
 				this.canEdit = '是';
-				
-				
+				if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
+					this.roleTypeData.isCjr = '是';
+				}
+				//将登
+				this.modulesData.jd_gr.forEach(val=>{
+					if(this.grInfo.dwinfo){
+						if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
+							this.roleTypeData.isJd = '是';
+							this.roleTypeData.roleJd = val.grlb;
+						}
+					}else{
+						if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
+							this.roleTypeData.isJd = '是';
+							this.roleTypeData.roleJd = val.grlb;
+						}
+					}
+					if(val.grlb=='抵押权人'){
+						this.roleTypeData.hasDyqr = '是';
+					}
+				})
+				//已登
+				this.modulesData.yd_gr.forEach(val=>{
+					if(this.grInfo.dwinfo){
+						if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
+							this.roleTypeData.isYd = '是';
+							this.roleTypeData.roleYd = val.grlb;
+						}
+					}else{
+						if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
+							this.roleTypeData.isYd = '是';
+							this.roleTypeData.roleYd = val.grlb;
+						}
+					}
+				})
 			}else{
 				this.canEdit = '否';
 			}
@@ -247,43 +300,75 @@ export default {
 		async goContractFn1(ht){
 			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.jd_ql.dyq)).replace('?','&')}`);
 		},
+		//根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback){
+			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
+				this.confirmData = res;
+				if(callback){callback()}
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//判断按钮
+		async btnTypeFn(){
+			let jdStr='';
+			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+				jdStr='受让方';
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				jdStr='抵押权人';
+			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+				jdStr='承租方';
+			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+				jdStr='限制方';
+			}
+			let ydStr='';
+			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+				ydStr='出让方';
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				ydStr='抵押人';
+			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+				ydStr='出租方';
+			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+				ydStr='被限制方';
+			}
+			if(this.modulesData.jd_gr.length==0){
+				this.btnType.type = 'share';
+				this.btnType.str = `分享二维码给${jdStr}`;
+				this.btnType.path = '/validatecode';
+			}else if (this.modulesData.yd_gr.length==0){
+				this.btnType.type = 'share';
+				this.btnType.str = `分享二维码给${ydStr}`;
+				this.btnType.path = '/validatecode';
+			}else{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&this.roleTypeData.hasDyqr=='是'||this.ywdy.hddy.hdczqllb!='所有权抵押权'){
+					this.btnType.type = 'submit';
+					this.btnType.str = ``;
+					this.btnType.path = '/detail';
+				}else{
+					this.btnType.type = 'share';
+					this.btnType.str = `分享二维码给银行`;
+					this.btnType.path = '/examine';
+				}
+			}
+		},
 		//保存业务
 		async saveFn(callback) {
 			await document.activeElement.blur();
 			await this.$loading.show();
 			if (this.$refs.form.validate()) {
-				this.yijian.error = false;
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
-				//验证数据
-				let canSave = false;
-				this.modulesData.jd_gr.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
-						canSave = true;
-					}
-				});
-				//保存数据
-				if(canSave){
-					await this.$api.saveData(this.modulesData).then(async res=>{
-						this.ywbh = res;
-						if(callback){callback()}
-					}).catch(async err=>{
+				await this.$api.saveData(this.modulesData).then(async res=>{
+					if(callback){
+						callback();
+					}else{
 						await this.$loading.hide();
-					})
-				}else{
+						await this.$confirm('保存成功',[{text:'知道了'}])
+					}
+				}).catch(async err=>{
 					await this.$loading.hide();
-					await this.$confirm(`将登缺少角色!`,[{text:'知道了'}]);
-				}
-				
+				})
 			}else{
 				await this.$loading.hide();
 				await this.$bit.scrollToErr();
@@ -291,36 +376,74 @@ export default {
 		},
 		//分享二维码
 		async shareFn(str,path){
-			await this.$loading.show();
-			//保存
-			await this.saveFn(async()=>{
-				let shareConfig = {
-					config1: '坐落:',
-					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-					config11: '业务编号:',
-					config22: this.ywbh,
-					config3: `请${str}使用APP应用扫描此二维码`
-				};
-				let sessionId = 'shareConfig_' + this.$bit.uuid();
-				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-				await this.$loading.hide();
-				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan/${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
-					shareType: sessionId
-				});
-			})
+			let shareConfig = {
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请${str}使用APP应用扫描此二维码`
+			};
+			let sessionId = 'shareConfig_' + this.$bit.uuid();
+			await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+			await this.$loading.hide();
+			this.$bit.router.replace('/share', {
+				share: encodeURIComponent(`bitscan/${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
+				shareType: sessionId
+			});
 		},
 		//提交审核
 		async submitFn(){
 			await this.saveFn(async ()=>{
-				await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-					await this.$loading.hide();
-					await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-						await this.init();
-					}}])
-				}).catch(async err=>{
-					await this.$loading.hide();
+				//验证数据
+				let canSave1 = false;
+				let canSave2 = false;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
+						canSave2 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
+						canSave1 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+						canSave1 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
+						canSave1 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
+						canSave1 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
+						canSave1 = true;
+					}
 				});
+				let canSave3 = false;
+				this.modulesData.yd_gr.forEach(val=>{
+					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
+						canSave3 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+						canSave3 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
+						canSave3 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+						canSave3 = true;
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
+						canSave3 = true;
+					}
+				});
+				//保存数据
+				if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
+					await this.$api.saveData(this.modulesData).then(async res=>{
+						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.init();
+							}}])
+						}).catch(async err=>{
+							await this.$loading.hide();
+						});
+					}).catch(async err=>{
+						await this.$loading.hide();
+					})
+				}else{
+					await this.$loading.hide();
+					await this.$confirm(`缺少角色!`,[{text:'知道了'}]);
+				}
 			})
 		}
 	}
