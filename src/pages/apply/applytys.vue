@@ -200,8 +200,14 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
-					if(callback){callback()}
+				let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+				if(dwInfo){
+					if(dwInfo.dwlb == "体验师"){
+						if(callback){callback()}
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('参数错误',[{text:'知道了'}])
+					}
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('参数错误',[{text:'知道了'}])
