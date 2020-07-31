@@ -1,9 +1,21 @@
 export default [
-	// {
-	// 	path: 'res/zd/list',
-	// 	component: () => import('@/pages/ctt/res/zd/list'),
-	// 	meta:{ title: '宗地'}
-	// },
+	{
+		path: 'res/zd/list',
+		component: () => import('@/pages/ctt/res/zd/list'),
+		meta:{ title: '宗地'}
+	},
+	{
+		path: 'res/zd/yw/detail',
+		name: 'ctt-res-zd-yw-detail',
+		component: () => import('@/pages/ctt/res/zd/detail'),
+		meta:{ title: '宗地业务详情',cttBar: true}
+	},
+	{
+		path: 'res/zd/change',
+		name: 'ctt-res-zd-change',
+		component: () => import('@/pages/ctt/res/zd/change'),
+		meta:{ title: '宗地变更详情',cttBar: true}
+	},
 	{
 		path: 'res/zh1/list',
 		component: () => import('@/pages/ctt/res/zh1/list'),
