@@ -8,26 +8,7 @@
 			</div>
 		</template>
 		<!-- 业务基本信息 -->
-		<template v-if="ywbh_yw">
-			<div class="bit-title">
-				<bit-title title="业务基本信息"></bit-title>
-			</div>
-			<div class="seller-content">
-				<div class="seller-div mb-3">
-					<v-card class="pt-2">
-						<v-card-text class="py-2 px-0 pb-0" elevation="5">
-							<v-row class="pa-0 ma-0">
-								<template>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
-										<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
-									</v-col>
-								</template>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-		</template>
+		<bit-hd :data="yw_obj"></bit-hd>
 		<!-- 户信息 -->
 		<template>
 			<div class="bit-title">
@@ -116,6 +97,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		NOEmpty,
 		intMaxLength,
@@ -286,7 +268,8 @@
 			},
 			//校验是否编辑
 			checkIfEdit() {
-				console.log("校验是否编辑")
+				console.log("校验是否编辑");
+				Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
@@ -348,7 +331,8 @@
 							this.ywbh_yw = resp.ywbh
 							if (resp.h && resp.h.length > 0) {
 								this.bussinfoItems = resp.h
-								this.isFristSave = false
+								this.isFristSave = false;
+								this.$router.back();
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}
@@ -367,6 +351,7 @@
 					h: this.bussinfoItems
 				}
 				zyCancel('h', postData).then(resp => {
+					this.yw_obj = resp;
 					this.ywbh_yw = resp.ywbh;
 					this.is_btn_zx = false
 					this.$message.success("操作成功")

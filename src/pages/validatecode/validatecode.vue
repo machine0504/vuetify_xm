@@ -240,9 +240,7 @@ export default {
 			}
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb}).then(async res=>{
 				this.htyl = res.htyl.length>0?res.htyl:null
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
+			}).catch(async err=>{})
 		},
 		//预览合同
 		goContractFn(ht){
