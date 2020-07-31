@@ -24,9 +24,9 @@
 					</v-card-text>
 					<v-card-actions>
 						<!-- <v-spacer></v-spacer> -->
-							<v-btn v-if="yw.zt == 0 && yw.hdwzh == '首活动'" x-large color="primary" @click="shanchu(yw)">
+							<!-- <v-btn v-if="yw.zt == 0 && yw.hdwzh == '首活动'" x-large color="primary" @click="shanchu(yw)">
 								删除
-							</v-btn>
+							</v-btn> -->
 							<v-btn v-if="yw.zt == 0 && yw.hdwzh != '首活动'" x-large color="primary" @click="huitui(yw)">
 								回退
 							</v-btn>
