@@ -31,11 +31,27 @@ export default [
 		component: () => import('@/pages/ctt/res/zh1/detail'),
 		meta:{ title: '幢详情',cttBar: true}
 	},
-	// {
-	// 	path: 'res/c1/list',
-	// 	component: () => import('@/pages/ctt/res/c1/list'),
-	// 	meta:{ title: '层'}
-	// },
+    {
+	 	path: 'res/c1/list',
+	 	component: () => import('@/pages/ctt/res/c1/list'),
+	 	meta:{ title: '层'}
+	},
+	{
+		path: 'res/c1/yw/detail',
+		component: () => import('@/pages/ctt/res/c1/detail'),
+		meta:{ title: '层业务详情',cttBar: true}
+	},
+	{
+		path: 'res/c1/detail',
+		component: () => import('@/pages/ctt/res/c1/detail'),
+		meta:{ title: '层详情',cttBar: true}
+	},
+	{
+		path: 'res/c1/change',
+		name: 'ctt-res-c1-xx',
+		component: () => import('@/pages/ctt/res/c1/change'),
+		meta:{ title: '层变更详情',cttBar: true}
+	},
 	{
 		path: 'res/h/list',
 		component: () => import('@/pages/ctt/res/h/list'),
