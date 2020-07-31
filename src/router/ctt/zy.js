@@ -552,5 +552,17 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/gr/detail'),
 		meta:{ title: '个人业务详情',cttBar: true}
 	},
-
+	//个人（调整）
+	{
+		path: 'ziyuan/gr/grbg',
+		name: 'ctt-ziyuan-gr-grbg',
+		component: () => import('@/pages/ctt/ziyuan/gr2/detail'),
+		meta:{ title: '个人变更',cttBar: true}
+	},
+	{
+		path: 'ziyuan/gr/grzx',
+		name: 'ctt-ziyuan-gr-grzx',
+		component: () => import('@/pages/ctt/ziyuan/gr2/detail'),
+		meta:{ title: '个人注销',cttBar: true}
+	},
 ]
