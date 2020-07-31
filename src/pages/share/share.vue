@@ -19,6 +19,7 @@
 							<span>{{ shareConfig.config22 }}</span>
 						</div>
 					</div>
+					<div class="b" style="text-align: center;" v-if="shareConfig.config4">{{shareConfig.config4}}</div>
 					<div class="b" v-if="shareConfig.config3"><bit-tip :tip="shareConfig.config3" center></bit-tip></div>
 				</template>
 			</v-row>
