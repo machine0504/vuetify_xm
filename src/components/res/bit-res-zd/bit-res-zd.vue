@@ -1,8 +1,8 @@
 <template>
 	<v-row>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地序号" v-model="zd.zdxh" disabled></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="地籍子区名称" v-model="zd.djzqxh" :disabled="!isAdd"
 			:items="djzqxhItems"  item-text="djzqmc" item-value="djzqxh" :rules="validateRules.NOEmpty"></bit-select>
@@ -10,9 +10,9 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地登记单元代码" v-model="zd.zddjdydm" auto-grow disabled></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地代码" v-model="zd.zddm" auto-grow disabled></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="宗地特征码1" v-model="zd.zdtzm1" :items="$selectList.zdtzm1" 
 			:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
@@ -89,14 +89,14 @@
 			<bit-input label="图幅号" v-model="zd.tfh" :rules="validateRules.NOEmpty"
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地图元序号" v-model="zd.zdtyxh" :rules="validateRules.intMaxLength(10)"
 			maxlength="10" :counter="10"  :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地图元编码" v-model="zd.zdtybm" :rules="validateRules.NOEmpty"
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="zd.shm" :rules="validateRules.NOEmpty" auto-grow
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
