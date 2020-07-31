@@ -3,7 +3,7 @@
 		<div class="bit-title">
 			<bit-title title="业务处理"></bit-title>
 		</div>
-		<div class="modules-content">
+		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -30,7 +30,7 @@
 			<div class="bit-title">
 				<bit-title title="幢列表"></bit-title>
 			</div>
-			<div class="modules-content">
+			<div>
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
