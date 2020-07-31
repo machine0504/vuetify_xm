@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+          <v-img src="../../assets/banner.png" width="100%" :height="height" @click="test"></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -204,6 +204,10 @@ export default {
     // });
   },
   methods: {
+    test(){
+      // window.open("http://www.baidu.com", '_blank');
+        window.location.href = 'http://www.baidu.com'; 
+    },
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
