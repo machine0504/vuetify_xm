@@ -411,10 +411,11 @@ export default {
             }
         }
         await this.$http.post('/pay/createOrder', data).then(res => {
-            console.log('发起下单');
-            console.log(res);
-            window.open(res.payUrl, '_blank');
-            this.$bit.router.back();
+            // console.log('发起下单');
+            // console.log(res);
+            // window.open(res.payUrl, '_blank');
+            this.$bit.router.push('/goThreePage',{pdfUrl: res.payUrl});
+            // this.$bit.router.back();
         });
     },
     async submit(){

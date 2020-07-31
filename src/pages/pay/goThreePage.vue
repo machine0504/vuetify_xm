@@ -15,13 +15,11 @@ export default {
     };
   },
   created() {
-	if(this.$route.query.pdfUrl){
-    let viewerUrl = window.location.href.split('#/')[0].replace('index.html','')
-		let pdfUrl = decodeURIComponent(this.$route.query.pdfUrl) ;
-		this.allurl= 'http://www.baidu.com';
+	if(this.$route.query.payUrl){
+		this.allurl= this.$route.query.payUrl;
 		console.log(this.allurl)
 	}else{
-		this.$message.error('paf路径不存在');
+		this.$message.error('支付跳转失败,请稍后重试');
 		let timer = setTimeout(()=>{
 			clearTimeout(timer);
 			this.$bit.router.back();
