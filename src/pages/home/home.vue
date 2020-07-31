@@ -31,7 +31,7 @@
               align="center"
               justify="center"
               md="2"
-              @click="()=>{$router.replace('/mymap')}"
+              @click="()=>{$router.push('/mymap')}"
               v-if="!listshow"
             >
               <v-img
@@ -74,7 +74,6 @@
               <span class="icon-text">地图测试</span>
             </v-col>
           </v-row>
-          <YeWu class="mt-5" />
         </v-form>
       </v-col>
     </v-row>
@@ -98,12 +97,10 @@
 </template>
 <script>
 /* eslint-disable */
-import YeWu from "./yewu";
 import baseconf from "@/common/baseurl.js";
 import {menuRouter, menuRouter1,deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
 export default {
   components: {
-    YeWu,
     backTop: () => import("../../components/backtop/index"),
   },
   data() {
