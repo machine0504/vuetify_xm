@@ -5,7 +5,7 @@
 			<template>
 				<div class="search-div">
 					<div class="l">
-						<v-text-field type="search" class="input-no-border" placeholder="全称" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
+						<v-text-field type="search" class="input-no-border" placeholder="搜索坐落" v-model="keyword" @keydown="keydownFn" solo single-line hide-details clearable></v-text-field>
 					</div>
 					<div class="r">
 						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn">
@@ -30,7 +30,7 @@
 					>
 						<template v-slot:item.btns="{ item }">
 							<!-- 开发企业 -->
-							<template v-if="listType == 'KFQY' || listType == 'XFZ'">
+							<template v-if="listType == 'KFQY' || listType == 'XFZ' || listType == 'TYS'">
 								<v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">
 									楼盘表
 									<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -133,6 +133,8 @@ export default {
 					this.listType = 'ZJFG';
 				} else if (this.grInfo.dwinfo.dwlb == '资规局') {
 					this.listType = 'ZGJ';
+				}else if (this.grInfo.dwinfo.dwlb == '体验师') {
+					this.listType = 'TYS';
 				}
 			} else {
 				this.listType = 'XFZ';
@@ -164,7 +166,7 @@ export default {
 				]
 				this.placeholder = '搜索业务编号 , 坐落......';
 				await this.getGridData();
-			} else if (this.listType == 'KFQY') {
+			} else if (this.listType == 'KFQY'||this.listType == 'TYS') {
 				this.searchHeaders = [
 					{ text: '', align: 'center', sortable: false, width: '', value: 'btn2' },
 					{ text: '', align: 'center', sortable: false, width: '200px', value: 'btn1' },
@@ -321,7 +323,7 @@ export default {
 		},
 		//楼盘表
 		goLPBFn(item) {
-			this.$bit.router.push('/louPanBiao', { lh: encodeURIComponent(item.lh), zxh: item.zxh, ywxh: this.ywxh });
+			this.$bit.router.push('/louPanBiao', { lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
 		},
 		//地图
 		goMapFn(item){
