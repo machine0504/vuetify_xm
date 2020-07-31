@@ -2,7 +2,7 @@
 	<!-- 活动 -->
 	<div v-if="hdData && hdData.ywbh" class="modules-div">
 		<div class="bit-title">
-			<bit-title :title="title?title:'业务信息'"></bit-title>
+			<bit-title title="业务信息"></bit-title>
 		</div>
 		<div class="modules-content">
 			<v-card outlined>
@@ -18,17 +18,21 @@
 							<bit-input auto-grow label="步骤名称" v-model="hdData.bzmc" disabled></bit-input>
 						</v-col>
 						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-    						<bit-input auto-grow label="实际业务名称" v-model="hdData.sjywmc"></bit-input>
+    						<bit-input auto-grow label="实际业务名称" v-model="hdData.sjywmc" disabled></bit-input>
     					</v-col>
     					<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-    						<bit-input auto-grow label="活动名称" v-model="hdData.hdmc"></bit-input>
+    						<bit-input auto-grow label="活动名称" v-model="hdData.hdmc" disabled></bit-input>
     					</v-col>
     					<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-    						<bit-input auto-grow label="活动执行人名称" v-model="hdData.cjrmc"></bit-input>
+    						<bit-input auto-grow label="活动执行人名称" v-model="hdData.cjrmc" disabled></bit-input>
     					</v-col>
     					<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-    						<bit-input auto-grow label="活动提交时间" v-model="hdData.cjsj"></bit-input>
+    						<bit-input auto-grow label="活动提交时间" v-model="hdData.cjsj" disabled></bit-input>
     					</v-col> -->
+						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="状态名称" v-model="hdData.ztmc" disabled></bit-input>
+						</v-col> -->
+						
 					</v-row>
 				</v-card-text>
 			</v-card>
