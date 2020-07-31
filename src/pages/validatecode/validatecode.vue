@@ -270,20 +270,7 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				//验证数据
-				let canSave = false;
-				this.modulesData.jd_gr.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
-						canSave = true;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
-						canSave = true;
-					}
-				});
+				let canSave = true;
 				//保存数据
 				if(canSave){
 					await this.$api.saveData(this.modulesData).then(async res=>{
