@@ -141,11 +141,11 @@
 			},
 			// 详情
 			detail(_item) {
-				let cs = 'fk' //反馈
-				if (this.activeBtn == 0) {
-					cs = 'tx' //填写
-				}
 				if (_item) {
+					let cs = 'fk' //反馈
+					if (_item.bzmc == '填写') {
+						cs = 'tx' //填写
+					}
 					if (this.ywdl == 6673) { //合并
 						this.$bit.router.push('/ctt/res/zh1/merge', {
 							type: cs,
