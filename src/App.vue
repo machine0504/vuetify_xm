@@ -139,15 +139,13 @@ export default {
 										await this.$loading.hide();
 										if (_version < this.updateData.version) {
 											if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
-												this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
+												this.appShow=true;
+												//this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
 											}else{
 												await this.delFile(this.updateData.fileName);
 											}
 											this.updateData.await = false;
 										} else {
-											if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
-												
-											}else{
 												let timer = setTimeout(async () => {
 													clearTimeout(timer);
 													window.plugins.launchmyapp.getLastIntent(
@@ -178,7 +176,6 @@ export default {
 													);
 													_this.appShow = true;
 												}, 0);
-											}
 										}
 									}).catch(async err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));

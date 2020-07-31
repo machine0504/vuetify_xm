@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import http from '../common/http'
 import baseUrl from '@/common/baseurl.js';
+import store from '@/store/index.js'
 
 const $APPCONSTANT = {
 	OPER_SUCCESS: "操作成功",
@@ -169,3 +170,14 @@ export const ctt_dbdhl_forBack = (_this, qhbtn_name, activeBtn_name) => {
 	Vue.prototype.bottom_navigation_state[_this.$route.path] = _this[activeBtn_name] + 100;
 };
 Vue.prototype.$ctt_dbdhl_forBack = ctt_dbdhl_forBack;
+
+/**
+ * 设置导航栏标题
+ */
+export const setAppBar = (title) => {
+	store.commit('appBar/set', {
+		logoType: 2,
+		title: title?title:""
+	});
+};
+Vue.prototype.$setAppBar = setAppBar;
