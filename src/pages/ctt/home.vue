@@ -19,16 +19,16 @@
 		data() {
 			return {
 				typeArray: [
-					{
-						name: '幢变更-填写',
-						show: true,
-						path: "/ctt/res/zh1/list?ywdl=6668&ywxh=7943"
-					},
-					{
-						name: '幢变更-审核',
-						show: true,
-						path: "/ctt/res/zh1/list?ywdl=6668&ywxh=7948"
-					},
+					// {
+					// 	name: '幢变更-填写',
+					// 	show: true,
+					// 	path: "/ctt/res/zh1/list?ywdl=6668&ywxh=7943"
+					// },
+					// {
+					// 	name: '幢变更-审核',
+					// 	show: true,
+					// 	path: "/ctt/res/zh1/list?ywdl=6668&ywxh=7948"
+					// },
 				],
 				cardColors: [
 					'#ecb620', '#20c3ec', '#4520ec', '#d42aeb', '#eb2a9b', '#eb2a34', '#f06e23', '#36dd14', 

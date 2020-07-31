@@ -136,7 +136,6 @@
 					cs = 'tx' //填写
 				}
 				if (_item) {
-					this.$ctt_dbdhl_forBack(this, "qhbtn", "activeBtn");
 					if (this.ywdl == 6673) { //合并
 						this.$bit.router.push('/ctt/ziyuan/zh1/merge', {
 							type: cs,
