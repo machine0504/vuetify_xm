@@ -1,7 +1,14 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理"></bit-title>
+			<bit-title title="业务处理">
+				<template slot="btn">
+					<v-btn depressed text color="primary" @click="doFresh">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-title>
 		</div>
 		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
@@ -24,6 +31,9 @@
 					<v-btn v-if="ywdl==6733" x-large color="primary" @click="ywDetail(item)">详细</v-btn>
 					<v-btn v-if="ywdl==6738" x-large color="primary" @click="ywZxDetail(item)">详细</v-btn>
 				</v-card-actions>
+			</v-card>
+			<v-card v-if="yewuItems.length == 0">
+				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
 		<!-- 可操作的资源列表 -->
@@ -103,23 +113,27 @@
 		created() {
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
-			if (this.ywdl == 6733 && this.ywxh == 8073) {
-				this.$setAppBar("期转现新建-填写")
-				this.ziyuanFresh();
-			} else if (this.ywdl == 6733 && this.ywxh == 8078) {
-				this.$setAppBar("期转现新建-审核")
-			} else if (this.ywdl == 6738 && this.ywxh == 8083) {
-				this.$setAppBar("期转现注销-填写")
-				this.qzxxjFresh();
-			} else if (this.ywdl == 6738 && this.ywxh == 8088) {
-				this.$setAppBar("期转现注销-审核")
-			} else {
-				this.$setAppBar("期转现");
-			}
-			this.yewuFresh();
+			this.doFresh();
 		},
 		computed: {},
 		methods: {
+			//界面刷新
+			doFresh() {
+				if (this.ywdl == 6733 && this.ywxh == 8073) {
+					this.$setAppBar("期转现新建-填写")
+					this.ziyuanFresh();
+				} else if (this.ywdl == 6733 && this.ywxh == 8078) {
+					this.$setAppBar("期转现新建-审核")
+				} else if (this.ywdl == 6738 && this.ywxh == 8083) {
+					this.$setAppBar("期转现注销-填写")
+					this.qzxxjFresh();
+				} else if (this.ywdl == 6738 && this.ywxh == 8088) {
+					this.$setAppBar("期转现注销-审核")
+				} else {
+					this.$setAppBar("期转现");
+				}
+				this.yewuFresh();
+			},
 			//业务待处理列表
 			yewuFresh() {
 				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, 999, {
