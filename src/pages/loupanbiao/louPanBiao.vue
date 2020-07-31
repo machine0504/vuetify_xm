@@ -98,7 +98,7 @@
                       <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
                         <span class="spanZi">{{items2.fh}}</span>
                       </v-card>
-                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
@@ -227,7 +227,7 @@ export default {
         this.hddyData = res.hddy;
         if(res.ywdy.llywmc){
           console.log(res.ywdy.llywmc.indexOf("预售许可"));
-          if((res.ywdy.llywmc.indexOf("预售许可") == 0) || (res.ywdy.llywmc.indexOf("现售许可") == 0)){
+          if((res.ywdy.llywmc.indexOf("预售许可") != -1) || (res.ywdy.llywmc.indexOf("现售许可") != -1)){
             this.hasChoose = true;
             console.log("true");
           }
@@ -263,31 +263,32 @@ export default {
     //     }
 
     // },
-    chooseFangHao2(Hdjdydm,index1,index2){//單選
+    chooseFangHao2(item,index1,index2){//單選
+        let Hdjdydm = item.hdjdydm;
         let data = {};
         data.ywxh = this.ywxh;
         data.bdcdyh = [];
         data.bdcdyh.push(Hdjdydm);
         let url = "";
-        if((this.hddyData.hdczqllb == "所有权抵押权") && (this.hddyData.hdbgdnr.indexOf("转移") == 0)){
+        if((this.hddyData.hdczqllb == "所有权抵押权") && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
             url = "/applyzydy";//并案
         }
-        if((this.hddyData.hdczqllb == "所有权") && (this.hddyData.hdbgdnr.indexOf("转移") == 0)){
+        if((this.hddyData.hdczqllb == "所有权") && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
             url = "/applyzy";//转移
         }
-        if(this.hddyData.hdbgdnr.indexOf("更名") == 0){
+        if(this.hddyData.hdbgdnr.indexOf("更名") != -1){
             url = "/applygrm";//更名
         }
-        if(this.hddyData.hdbgdnr.indexOf("更物") == 0){
+        if(this.hddyData.hdbgdnr.indexOf("更物") != -1){
             url = "/applygw";//更物
         }
-        if(this.hddyData.hdbgdnr.indexOf("更内容") == 0){
+        if(this.hddyData.hdbgdnr.indexOf("更内容") != -1){
             url = "/applygnr";//更内容
         }
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
             this.$router.push({
               path: url,
-              query:{ hdjdydm:Hdjdydm, ...this.$route.query}
+              query:{ hdjdydm:Hdjdydm,hxh:item.hxh, ...this.$route.query}
             });
         });
     },
