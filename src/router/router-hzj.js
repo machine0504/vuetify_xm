@@ -58,4 +58,9 @@ export default [
 			auth:true
 		}
 	},
+	{
+		path: '/goThreePage',
+		name: 'goThreePage',
+		component: () => import('@/pages/pay/goThreePage')
+	},
 ] 
