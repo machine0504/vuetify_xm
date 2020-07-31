@@ -33,12 +33,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr> -->
+							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr> -->
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -90,7 +90,7 @@
 						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
 						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
 					</template>
-					<template v-if="zjlbLoadSt == 'success'">
+					<template v-if="zjlbLoadSt == 'success'&&zjlbData.length>0">
 						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
 				</div>
@@ -134,6 +134,7 @@ export default {
 			zjlbData: [],
 			zjlbLoadSt: '',
 			htwh:null,
+			htyl:null,
 			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''}
 		};
 	},
@@ -201,6 +202,7 @@ export default {
 				}
 				//判断当前业务是否适用本页面
 				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
+					console.log('当前业务:更人')
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
@@ -241,6 +243,8 @@ export default {
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
 						canSave = true;
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+						canSave = true;
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
 						canSave = true;
 					}
 				});
@@ -309,7 +313,7 @@ export default {
 				await this.$loading.hide();
 			});
 		},
-		//分享二维码给购房人
+		//分享二维码
 		async shareFn(str) {
 			await this.$loading.show();
 			//保存
@@ -337,21 +341,5 @@ export default {
 <style lang="scss" scoped>
 .modules-content {
 	margin: 8px auto;
-}
-.zj-title {
-	padding: 0 10px;
-	color: #999;
-}
-.add-btn{
-	min-width: initial !important;
-	padding: 0 !important;
-}
-.del-btn{
-	position: absolute;
-	right: 0;
-	top: 0;
-	z-index: 1;
-	min-width: initial !important;
-	padding: 0 !important;
 }
 </style>
