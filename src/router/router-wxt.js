@@ -23,7 +23,16 @@ export default [
 			keepAlive: true,
 			auth:true
 		}
-	}, {
+	},{
+		path: '/appltys',
+		name: 'appltys',
+		component: () => import('@/pages/apply/appltys'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	},
+	{
 		path: '/applygrm',
 		name: 'applygrm',
 		component: () => import('@/pages/apply/applygrm'),

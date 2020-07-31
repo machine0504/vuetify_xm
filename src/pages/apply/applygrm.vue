@@ -284,21 +284,30 @@ export default {
 				console.log(this.modulesData);
 				// this.modulesData.jd_gr = this.modulesData.yd_gr.slice();
 				this.modulesData.jd_gr = JSON.parse(JSON.stringify(this.modulesData.yd_gr));
+
 				if(this.ywdy.hddy.hdczqllb == "所有权"){
-					this.modulesData.jd_gr.grlb = "受让方";
-					this.modulesData.yd_gr.grlb = "受让方";
+					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
+						this.modulesData.jd_gr[i].grlb = "受让方";
+						this.modulesData.yd_gr[i].grlb = "受让方";
+					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "用益权"){
-					this.modulesData.jd_gr.grlb = "承租方";
-					this.modulesData.yd_gr.grlb = "承租方";
+					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
+						this.modulesData.jd_gr[i].grlb = "承租方";
+						this.modulesData.yd_gr[i].grlb = "承租方";
+					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "限制权"){
-					this.modulesData.jd_gr.grlb = "限制方";
-					this.modulesData.yd_gr.grlb = "限制方";
+					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
+						this.modulesData.jd_gr[i].grlb = "限制方";
+						this.modulesData.yd_gr[i].grlb = "限制方";
+					}
 				}
 				if(this.ywdy.hddy.hdczqllb == "抵押权"){
-					this.modulesData.jd_gr.grlb = "抵押权人";
-					this.modulesData.yd_gr.grlb = "抵押权人";
+					for(let i = 0;this.modulesData.jd_gr.length > i; i++){
+						this.modulesData.jd_gr[i].grlb = "抵押权人";
+						this.modulesData.yd_gr[i].grlb = "抵押权人";
+					}
 				}
 
 
