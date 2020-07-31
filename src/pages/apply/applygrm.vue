@@ -229,7 +229,7 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			if(this.$route.query.hdjdydm && this.$route.query.ywxh){
+			if(this.$route.query.hdjdydm && this.$route.query.ywxh&& this.$route.query.hxh){
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm;
 				this.ywxh = this.$route.query.ywxh;

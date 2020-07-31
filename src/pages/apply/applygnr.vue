@@ -53,7 +53,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<!-- <ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql> -->
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -168,7 +168,7 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			if(this.$route.query.hdjdydm && this.$route.query.ywxh){
+			if(this.$route.query.hdjdydm && this.$route.query.ywxh&& this.$route.query.hxh){
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm;
 				this.ywxh = this.$route.query.ywxh;
@@ -225,7 +225,7 @@ export default {
 				console.log("modulesData");
 				console.log(this.modulesData);
 				// this.modulesData.jd_gr = this.modulesData.yd_gr.slice();
-				this.modulesData.jd_f = JSON.parse(JSON.stringify(this.modulesData.yd_f));
+				this.modulesData.jd_ql = JSON.parse(JSON.stringify(this.modulesData.yd_ql));
 
 				this.isLoad = false;
 				await this.$loading.hide();
