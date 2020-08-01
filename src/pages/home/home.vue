@@ -297,7 +297,7 @@ export default {
 		},
 		async useInitFn() {
 			await this.$api.getGrInfo().then(async res => {
-					alert(res.userinfo.grqch)
+					//alert(res.userinfo.grqch+'→'+this.$bit.storage.getItem('isToken'))
 					console.log('getGrInfo', res);
 					if (res.dwinfo !== undefined) {
 						this.dwinfo = res.dwinfo;
