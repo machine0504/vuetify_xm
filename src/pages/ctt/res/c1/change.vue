@@ -67,24 +67,20 @@
 			})
 			
 			//资源列表过来的  或者业务列表的详细过来
-			if(this.paramObj.type){
-				if(this.paramObj.type == 'zybg'){
-					//vuex获取待变更层信息
-					if(this.paramObj.item&&this.paramObj.item.zrzh){
-						this.oldItems.push(this.paramObj.item)
-						//默认将原层信息复制到变更后的幢
-						let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
-						newObj.zrzh = null
-						this.newItems.push(newObj)
-					}else{
-						this.$message.error("列表界面至变更详情界面数据为空,请核实")
-					}
-					this.checkIfEdit()
+			if(this.paramObj.type == 'zybg'){
+				//vuex获取待变更层信息
+				if(this.paramObj.item&&this.paramObj.item.zrzh){
+					this.oldItems.push(this.paramObj.item)
+					//默认将原层信息复制到变更后的幢
+					let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
+					newObj.zrzh = null
+					this.newItems.push(newObj)
 				}else{
-					this.getZdAndYw()
+					this.$message.error("列表界面至变更详情界面数据为空,请核实")
 				}
+				this.checkIfEdit()
 			}else{
-				this.$message.error("列表界面至变更详情界面type参数为空,请核实")
+				this.getZdAndYw()
 			}
 		},
 		methods: {
@@ -170,13 +166,13 @@
 						}
 						zyChange('c1', pData).then(resp => {
 							console.log(resp)
-							if(resp && resp.c1s && resp.c1s.length>0){
+							/* if(resp && resp.c1s && resp.c1s.length>0){
 								this.ywbh_yw = resp.ywbh
 								let c1s = resp.c1s[0]
 								if(c1s.c1){
 									this.newItems=c1s.c1
 								}
-							}
+							} */
 							this.$router.back();
 							this.$message.success("操作成功");
 						}).catch((err) => {

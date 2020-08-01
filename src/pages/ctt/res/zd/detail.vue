@@ -3,7 +3,6 @@
 		<!-- 业务基本信息 -->
 		<bit-hd :data="yw_obj"></bit-hd>
 		<!-- 宗地信息 -->
-		<!-- 变更后 -->
 		<template>
 			<div class="bit-title"><bit-title title="宗地信息"></bit-title></div>
 			<v-form ref="form" v-model="valid">
@@ -50,6 +49,7 @@ export default {
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
+		this.setTitle()
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zdxh || this.paramObj.ywbh){
 			this.getZdAndYw()
@@ -58,6 +58,16 @@ export default {
 		}
 	},
 	methods: {
+		//设置标题
+		setTitle(){
+			if(this.paramObj.type && this.paramObj.type == 'zyxx'){
+				this.$setAppBar("宗地详情")
+			}else if(this.ywxh == 7873||this.ywxh == 7878){
+				this.$setAppBar("宗地新建详情")
+			}else if(this.ywxh == 7883||this.ywxh == 7888){
+				this.$setAppBar("宗地注销详情")
+			}
+		},
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
