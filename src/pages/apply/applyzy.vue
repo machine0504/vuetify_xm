@@ -295,7 +295,7 @@ export default {
 		async getZjlbFn() {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-				this.zjlbData = res.seller;
+				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
 			}).catch(async err => {
