@@ -42,7 +42,6 @@ export default {
   methods: {
     async loginFn(logData) {
       await this.$loading.show();
-      let wstToken = this.$bit.storage.getItem("wstToken");
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
         .get(`/sys/login/changeRoleType?grxh=${logData}`)
@@ -51,9 +50,6 @@ export default {
           this.$bit.session.clear();
           this.$bit.storage.setItem("isLogin", true);
           this.$bit.storage.setItem("isToken", res);
-          if (wstToken) {
-            this.$bit.storage.setItem("wstToken", wstToken);
-          }
           if (tempSelectList) {
             this.$bit.storage.setItem("tempSelectList", tempSelectList);
           }
