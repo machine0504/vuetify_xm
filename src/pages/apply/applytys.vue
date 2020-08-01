@@ -165,11 +165,11 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			if(this.$route.query.hdjdydm && this.$route.query.ywxh&& this.$route.query.hxh){
+			if(this.$route.query.ywxh){
 				this.isLoad = true;
-				this.hdjdydm = this.$route.query.hdjdydm;
+				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
 				this.ywxh = this.$route.query.ywxh;
-				this.hxh = this.$route.query.hxh;
+				this.hxh = this.$route.query.hxh?this.$route.query.hxh:'';
 				console.log("this.$route.query");
 				console.log(this.$route.query)
 				// await this.$http.post('/v2/business/ysxk/cxkfs',postData).then(async res=>{
