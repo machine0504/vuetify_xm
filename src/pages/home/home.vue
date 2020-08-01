@@ -1,381 +1,354 @@
 <template>
-  <v-container fluid style="padding:0">
-    <v-row no-gutters>
-      <v-col cols="12">
-        <v-form>
-          <v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
-          <v-row>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              v-for="(item, k) in typeArray"
-              :key="k"
-              md="2"
-              @click="item.fn"
-            >
-              <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
-              <span class="icon-text">{{ item.name }}</span>
-            </v-col>
-            <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/worklist.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">查询</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              @click="()=>{$router.push('/mymap')}"
-              v-if="!listshow"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/worklist.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">地图</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="listshow"
-              @click="()=>{$router.push('/jiaoKuan')}"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sendmoney.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">交款</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              @click="()=>{$router.push('/mymap')}"
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sendmoney.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">地图测试</span>
-            </v-col>
-          </v-row>
-        </v-form>
-      </v-col>
-    </v-row>
-    <v-row justify="center" v-if="expanArray.length>0">
-      <v-expansion-panels focusable>
-        <v-expansion-panel v-for="(item,i) in 1" :key="i">
-          <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
-          <v-expansion-panel-content class="expan">
-            <v-row>
-              <v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
-                <v-img width="40" height="40" :src="item.src" @click="item.fn" lazy-src="../../assets/loading.gif"></v-img>
-                <span class="icon-text">{{ item.name }}</span>
-              </v-col>
-            </v-row>
-          </v-expansion-panel-content>
-        </v-expansion-panel>
-      </v-expansion-panels>
-      <back-Top></back-Top>
-    </v-row>
-  </v-container>
+	<v-container fluid style="padding:0">
+		<v-row no-gutters>
+			<v-col cols="12">
+				<v-form>
+					<v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+					<v-row>
+						<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in typeArray" :key="k" md="2" @click="item.fn">
+							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">{{ item.name }}</span>
+						</v-col>
+						<!-- 若是单位管理员、法定代表人登录的，可以进行单位变更、注销、拆分、合并 -->
+						<v-col v-if="isadmin == 1" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
+							<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">单位变更-填写</span>
+						</v-col>
+						<v-col v-if="adminshow == true" :cols="cols" align="center" justify="center" md="2">
+							<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">单位变更-审核</span>
+						</v-col>
+						<!-- 查询图标 -->
+						<v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
+							<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">查询</span>
+						</v-col>
+						<v-col :cols="cols" align="center" justify="center" md="2" @click=" () => { $router.push('/mymap'); } " v-if="!listshow" >
+							<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">地图</span>
+						</v-col>
+						<v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click=" () => { $router.push('/jiaoKuan'); } " >
+							<v-img width="40" height="40" src="../../assets/sendmoney.svg" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">交款</span>
+						</v-col>
+						<v-col :cols="cols" align="center" justify="center" md="2" @click=" () => { $router.push('/mymap'); } " >
+							<v-img width="40" height="40" src="../../assets/sendmoney.svg" lazy-src="../../assets/loading.gif"></v-img>
+							<span class="icon-text">地图测试</span>
+						</v-col>
+					</v-row>
+				</v-form>
+			</v-col>
+		</v-row>
+		<v-row justify="center" v-if="expanArray.length > 0">
+			<v-expansion-panels focusable>
+				<v-expansion-panel v-for="(item, i) in 1" :key="i">
+					<v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
+					<v-expansion-panel-content class="expan">
+						<v-row>
+							<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
+								<v-img width="40" height="40" :src="item.src" @click="item.fn" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">{{ item.name }}</span>
+							</v-col>
+						</v-row>
+					</v-expansion-panel-content>
+				</v-expansion-panel>
+			</v-expansion-panels>
+			<back-Top></back-Top>
+		</v-row>
+	</v-container>
 </template>
 <script>
 /* eslint-disable */
-import baseconf from "@/common/baseurl.js";
-import {menuRouter, menuRouter1,deleteName, spellRow, userRouter, showMenu, expandArr} from './func'
+import baseconf from '@/common/baseurl.js';
+import { menuRouter, menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr } from './func';
 export default {
-  components: {
-    backTop: () => import("../../components/backtop/index"),
-  },
-  data() {
-    return {
-      height: 150,
-      listshow: true,
-      tooltip: false,
-      //用户ID
-      dlzh: "",
-      cols: 3,
-      //扩展面板数据
-      expanArray: [],
-      typeArray: [],
-      newarr: [],
-      initeTypeArray: [],
-    };
-  },
-  async created() {
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //!!!created 不要添加任何代码!!!
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //判断屏幕大小 向下兼容5s等小屏设备
-    if (document.body.clientWidth <= 320) {
-      this.cols = 4;
-    } else {
-      this.cols = 3;
-    }
-    if (document.body.clientWidth > 600) {
-      this.height = 300;
-    } else {
-      this.height = 150;
-    }
-    //判断是否登录没有登录跳往登录页
-    if (
-      this.$bit.storage.getItem("isToken") &&
-      this.$bit.storage.getItem("isLogin")
-    ) {
-      await this.topathFn();
-      await this.useInitFn();
-    } else {
-      if (baseconf.baseconf.client == "amazon") {
-        this.$confirm("未登录或登录已过期!code_003", [
-          {
-            text: "知道了",
-            onPress: () => {
-              this.$bit.storage.clear();
-              this.$bit.session.clear();
-              this.$bit.router.replace("/login");
-            },
-          },
-        ]);
-      } else {
-        this.$confirm("未登录或登录已过期!code_004", [
-          {
-            text: "知道了",
-            onPress: () => {
-              if (this.$bit.storage.getItem("_fromLogin")) {
-                this.$bit.router.replace(
-                  `${this.$bit.storage.getItem("_fromLogin")}`
-                );
-              }
-            },
-          },
-        ]);
-      }
-    }
+	components: {
+		backTop: () => import('../../components/backtop/index')
+	},
+	data() {
+		return {
+			height: 150,
+			listshow: true,
+			tooltip: false,
+			//用户ID
+			dlzh: '',
+			cols: 3,
+			//扩展面板数据
+			expanArray: [],
+			typeArray: [],
+			newarr: [],
+			initeTypeArray: [],
+			isadmin: 0, //是否单位管理员：1是，0否
+			adminshow: false, //是否法定代表人
+			dwinfo: {}
+		};
+	},
+	async created() {
+		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		//!!!created 不要添加任何代码!!!
+		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		//判断屏幕大小 向下兼容5s等小屏设备
+		if (document.body.clientWidth <= 320) {
+			this.cols = 4;
+		} else {
+			this.cols = 3;
+		}
+		if (document.body.clientWidth > 600) {
+			this.height = 300;
+		} else {
+			this.height = 150;
+		}
+		//判断是否登录没有登录跳往登录页
+		if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
+			await this.topathFn();
+			await this.useInitFn();
+		} else {
+			if (baseconf.baseconf.client == 'amazon') {
+				this.$confirm('未登录或登录已过期!code_003', [
+					{
+						text: '知道了',
+						onPress: () => {
+							this.$bit.storage.clear();
+							this.$bit.session.clear();
+							this.$bit.router.replace('/login');
+						}
+					}
+				]);
+			} else {
+				this.$confirm('未登录或登录已过期!code_004', [
+					{
+						text: '知道了',
+						onPress: () => {
+							if (this.$bit.storage.getItem('_fromLogin')) {
+								this.$bit.router.replace(`${this.$bit.storage.getItem('_fromLogin')}`);
+							}
+						}
+					}
+				]);
+			}
+		}
 
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //!!!created 不要添加任何代码!!!
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-  },
-  async mounted() {
-    console.log(123);
-    //弹出绑定单位 勾选菜单或推荐买卖
-    if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
-      delete this.$route.params.firstlogin;
-      this.$confirm("是否需要注册成为单位管理员?", [
-        { text: "暂不需要" },
-        {
-          text: "好的,去注册",
-          onPress: () => {
-            this.$router.push("unitregister");
-          },
-        },
-      ]);
-    }
-    //每次登录弹出提示，是否需要切换角色
-    // await this.$http.get("/v1/user/getSession").then(res => {
-    //   if (res.dwid !== undefined) {
-    //     if (sessionStorage["roles"] === undefined) {
-    //       sessionStorage["roles"] = true;
-    //       this.$confirm("是否需要切换角色?", [
-    //         { text: "暂不需要" },
-    //         { text: "好的,去切换", onPress: () => [this.$router.push("user")] }
-    //       ]);
-    //     }
-    //   }
-    // });
-  },
-  methods: {
-    //角色菜单
-    async rolesData(e) {
-      if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === "住建/房管" || e.dwinfo.dwlb === "资规局") {
-          await this.$http
-            .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc,
-            })
-            .then((res) => {
-              console.log(res);
-              res.forEach((item, i) => {
-                //住建
-                this.typeArray.push({
-                  name: item.llywmc,
-                  fn: () => {
-                    this.$bit.router.push(
-                      item.children.length <= 1
-                        ? item.children[0].hddyymxh
-                        : "filecard",
-                      {
-                        data: item.children.length <= 1 ? "" : item.children,
-                      },
-                      true
-                    );
-                  },
-                  show: true,
-                  src:
-                    item.xtmc === "公共"
-                      ? require("../../assets/icon.png")
-                      : require(`../../assets/zjfg1/${item.llywmc
-                          .replace(new RegExp(/(：)/g), "")
-                          .replace("|", "")
-                          .replace("+", "")
-                          .replace("/", "")}.svg`),
-                });
-              });
-              this.inite();
-            });
-        } else if (e.dwinfo.dwlb === "开发企业") {
-          //开发企业
-          await this.$http
-            .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc,
-            })
-            .then((res) => {
-              //菜单+路由
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
-              this.typeArray.forEach((item, i) => {
-                if (item.name === "卖抵期房") {
-                  this.newarr = this.typeArray.splice(i, 1);
-                }
-              });
-              this.typeArray.unshift(this.newarr[0]);
-              //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
-              //临时显示图标
-              let menuarr=['卖抵期房','预售许可新建','卖期房','卖抵现房','卖现房','现售许可新建','首次登记','在建工程抵押']
-              this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
-              this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
-              //中文拼音排序
-              this.typeArray = spellRow(this.typeArray);
-              //this.inite();
-            });
-        } else if (e.dwinfo.dwlb === "银行") {
-          //银行
-          await this.$http
-            .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc,
-            })
-            .then((res) => {
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
-              //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
-              //临时显示图标
-              let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
-              this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
-              this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
-              //中文拼音排序
-              this.typeArray = spellRow(this.typeArray);
-              //this.inite();
-            });
-        } else if (e.dwinfo.dwlb === "法院") {
-          //法院
-          await this.$http
-            .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc,
-            })
-            .then((res) => {
-              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
-              //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
-              //中文拼音排序
-              this.typeArray = spellRow(this.typeArray);
-              this.inite();
-            });
-        }else if(e.dwinfo.dwlb === "体验师"){
-        console.log(456)
-                //体验师
-          await this.$http
-            .post("/qx/tree/getGrantMenus", {
-              xtmc: this.$xtmc,
-            })
-            .then((res) => {
-              this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
-              // //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
-              // //临时显示图标
-              // let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
-              // this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
-              // this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
-              // //中文拼音排序
-              this.typeArray = spellRow(this.typeArray);
-              //this.inite();
-            });
-      }
-      }
-       else {
-        //消费者
-        await this.$http
-          .post("/qx/tree/getGrantMenus", {
-            xtmc: this.$xtmc,
-          })
-          .then((res) => {
-            //菜单+路由
-            this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
-            //去除重复名称
-            this.typeArray = deleteName(this.typeArray);
-            //临时添加
-              let menuarr=['转出抵存量房','转出存量房','存量房抵押','现房抵押']
-              this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
-              this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
-            //中文拼音排序
-            this.typeArray = spellRow(this.typeArray);
-            //this.inite();
-          });
-      }
-    },
-    async useInitFn() {
-      await this.$api.getGrInfo().then(async (res) => {
-          console.log(res);
-          //存到vuex
-          this.$store.commit("userInfo/set", res);
-          await this.rolesData(res);
-          if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
-            this.listshow = true;
-          } else {
-            this.listshow = false;
-          }
-          await this.$loading.hide();
-        })
-        .catch(async (err) => {
-          await this.$loading.hide();
-        });
-    },
-    inite() {
-      //加载多少图标 然后换行到扩展面板
-      this.expanArray = [];
-      this.initeTypeArray = [];
-      this.expanArray=expandArr(this.typeArray,this.expanArray,this.initeTypeArray).expanArray
-      this.initeTypeArray=expandArr(this.typeArray,this.expanArray,this.initeTypeArray).initeTypeArray
-    },
-    mylist() {
-      this.$router.push("list");
-    },
+		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+		//!!!created 不要添加任何代码!!!
+		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	},
+	async mounted() {
+		console.log(123);
+		//弹出绑定单位 勾选菜单或推荐买卖
+		if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
+			delete this.$route.params.firstlogin;
+			this.$confirm('是否需要注册成为单位管理员?', [
+				{ text: '暂不需要' },
+				{
+					text: '好的,去注册',
+					onPress: () => {
+						this.$router.push('unitregister');
+					}
+				}
+			]);
+		}
+		//每次登录弹出提示，是否需要切换角色
+		// await this.$http.get("/v1/user/getSession").then(res => {
+		//   if (res.dwid !== undefined) {
+		//     if (sessionStorage["roles"] === undefined) {
+		//       sessionStorage["roles"] = true;
+		//       this.$confirm("是否需要切换角色?", [
+		//         { text: "暂不需要" },
+		//         { text: "好的,去切换", onPress: () => [this.$router.push("user")] }
+		//       ]);
+		//     }
+		//   }
+		// });
+	},
+	methods: {
+		//角色菜单
+		async rolesData(e) {
+			if (e.dwinfo !== undefined) {
+				if (e.dwinfo.dwlb === '住建/房管' || e.dwinfo.dwlb === '资规局') {
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							console.log(res);
+							res.forEach((item, i) => {
+								//住建
+								this.typeArray.push({
+									name: item.llywmc,
+									fn: () => {
+										this.$bit.router.push(
+											item.children.length <= 1 ? item.children[0].hddyymxh : 'filecard',
+											{
+												data: item.children.length <= 1 ? '' : item.children
+											},
+											true
+										);
+									},
+									show: true,
+									src:
+										item.xtmc === '公共'
+											? require('../../assets/icon.png')
+											: require(`../../assets/zjfg1/${item.llywmc
+													.replace(new RegExp(/(：)/g), '')
+													.replace('|', '')
+													.replace('+', '')
+													.replace('/', '')}.svg`)
+								});
+							});
+							this.inite();
+						});
+				} else if (e.dwinfo.dwlb === '开发企业') {
+					//开发企业
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							//菜单+路由
+							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+							this.typeArray.forEach((item, i) => {
+								if (item.name === '卖抵期房') {
+									this.newarr = this.typeArray.splice(i, 1);
+								}
+							});
+							this.typeArray.unshift(this.newarr[0]);
+							//去除重复名称
+							this.typeArray = deleteName(this.typeArray);
+							//临时显示图标
+							let menuarr = ['卖抵期房', '预售许可新建', '卖期房', '卖抵现房', '卖现房', '现售许可新建', '首次登记', '在建工程抵押'];
+							this.typeArray = showMenu(menuarr, this.typeArray, this.expanArray).typeArray;
+							this.expanArray = showMenu(menuarr, this.typeArray, this.expanArray).expanArray;
+							//中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							//this.inite();
+						});
+				} else if (e.dwinfo.dwlb === '银行') {
+					//银行
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+							//去除重复名称
+							this.typeArray = deleteName(this.typeArray);
+							//临时显示图标
+							let menuarr = ['现房抵押', '存量房抵押', '存量房最高额抵押', '在建工程抵押'];
+							this.typeArray = showMenu(menuarr, this.typeArray, this.expanArray).typeArray;
+							this.expanArray = showMenu(menuarr, this.typeArray, this.expanArray).expanArray;
+							//中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							//this.inite();
+						});
+				} else if (e.dwinfo.dwlb === '法院') {
+					//法院
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+							//去除重复名称
+							this.typeArray = deleteName(this.typeArray);
+							//中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							this.inite();
+						});
+				} else if (e.dwinfo.dwlb === '体验师') {
+					console.log(456);
+					//体验师
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
+							// //去除重复名称
+							// this.typeArray = deleteName(this.typeArray);
+							// //临时显示图标
+							// let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
+							// this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+							// this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
+							// //中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							//this.inite();
+						});
+				}
+			} else {
+				//消费者
+				await this.$http
+					.post('/qx/tree/getGrantMenus', {
+						xtmc: this.$xtmc
+					})
+					.then(res => {
+						//菜单+路由
+						this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
+						//去除重复名称
+						this.typeArray = deleteName(this.typeArray);
+						//临时添加
+						let menuarr = ['转出抵存量房', '转出存量房', '存量房抵押', '现房抵押'];
+						this.typeArray = showMenu(menuarr, this.typeArray, this.expanArray).typeArray;
+						this.expanArray = showMenu(menuarr, this.typeArray, this.expanArray).expanArray;
+						//中文拼音排序
+						this.typeArray = spellRow(this.typeArray);
+						//this.inite();
+					});
+			}
+		},
+		async useInitFn() {
+			alert(this.$bit.storage.getItem('isToken'))
+			await this.$api
+				.getGrInfo()
+				.then(async res => {
+					console.log('getGrInfo', res);
+					if (res.dwinfo !== undefined) {
+						this.dwinfo = res.dwinfo;
+						this.isadmin = res.dqdwlb[0].isadmin;
+						if (res.userinfo.grlb === '法定代表人') {
+							this.adminshow = true;
+						}
+					}
+					//存到vuex
+					this.$store.commit('userInfo/set', res);
+					await this.rolesData(res);
+					if (res.dwinfo.dwlb !== '住建/房管' && res.dwinfo.dwlb !== '资规局') {
+						this.listshow = true;
+					} else {
+						this.listshow = false;
+					}
+					await this.$loading.hide();
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
+		},
+		inite() {
+			//加载多少图标 然后换行到扩展面板
+			this.expanArray = [];
+			this.initeTypeArray = [];
+			this.expanArray = expandArr(this.typeArray, this.expanArray, this.initeTypeArray).expanArray;
+			this.initeTypeArray = expandArr(this.typeArray, this.expanArray, this.initeTypeArray).initeTypeArray;
+		},
+		mylist() {
+			this.$router.push('list');
+		},
 
-    //有目标页跳转目标页
-    async topathFn() {
-      let _topath_ = await this.$bit.storage.getItem("_topath");
-      await this.$bit.storage.removeItem("_topath");
-      console.log("获取跳转目标:", decodeURIComponent(_topath_));
-      if (_topath_ && _topath_ != null && _topath_ != "null") {
-        await this.$bit.router.push(decodeURIComponent(_topath_));
-      }
-    },
-  },
+		/**
+		 * 单位的相关操作
+		 */
+		orgDeal(ywdl, ywxh) {
+			this.$router.push(`/ctt/res/dw/list?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
+		},
+		//有目标页跳转目标页
+		async topathFn() {
+			let _topath_ = await this.$bit.storage.getItem('_topath');
+			await this.$bit.storage.removeItem('_topath');
+			console.log('获取跳转目标:', decodeURIComponent(_topath_));
+			if (_topath_ && _topath_ != null && _topath_ != 'null') {
+				await this.$bit.router.push(decodeURIComponent(_topath_));
+			}
+		}
+	}
 };
 </script>
 <style lang="scss" scoped>
@@ -388,15 +361,14 @@ export default {
 //   font-size: 14px;
 // }
 .expan {
-  .v-expansion-panel-content__wrap {
-    padding-right: 12px;
-    padding-left: 12px;
-  }
+	.v-expansion-panel-content__wrap {
+		padding-right: 12px;
+		padding-left: 12px;
+	}
 }
 .wrap {
-  .col {
-    padding: 0;
-  }
+	.col {
+		padding: 0;
+	}
 }
 </style>
-
