@@ -135,8 +135,7 @@ export default {
     },
     async testapi() {
       if (this.$refs.form.validate()) {
-        await loginApi({ account: this.username, password: this.password })
-          .then(async res => {
+        await loginApi({ account: this.username, password: this.password }).then(async res => {
             localStorage["isLogin"] = true;
             localStorage["isToken"] = res;
             let isLogin = Boolean(localStorage["isLogin"]);

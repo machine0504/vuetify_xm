@@ -17,6 +17,7 @@ let modules={
 	//同步操作
 	mutations:{
 		isLogin(state,isLogin){
+			console.log('触发',isLogin)
 			state.isLogin={
 				login:isLogin
 			}
