@@ -97,4 +97,9 @@ export default [
 		component: () => import('@/pages/ctt/res/qzx/qzxDetail'),
 		meta:{ title: '期转现-详细'}
 	},
+	{
+		path: 'res/dw/list',
+		component: () => import('@/pages/ctt/res/dw/list'),
+		meta:{ title: '单位'}
+	},
 ]

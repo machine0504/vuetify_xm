@@ -17,6 +17,26 @@
               <v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
+			<!-- 若是单位管理员、法定代表人登录的，可以进行单位变更、注销、拆分、合并 -->
+			<v-col v-if="isadmin == 1" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528,7663)">
+			  <v-img
+			    width="40"
+			    height="40"
+			    src="../../assets/icon.png"
+			    lazy-src="../../assets/loading.gif"
+			  ></v-img>
+			  <span class="icon-text">单位变更-填写</span>
+			</v-col>
+			<v-col v-if="adminshow == true" :cols="cols" align="center" justify="center" md="2" >
+			  <v-img
+			    width="40"
+			    height="40"
+			    src="../../assets/icon.png"
+			    lazy-src="../../assets/loading.gif"
+			  ></v-img>
+			  <span class="icon-text">单位变更-审核</span>
+			</v-col>
+			<!-- 查询图标 -->
             <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
               <v-img
                 width="40"
@@ -116,6 +136,9 @@ export default {
       typeArray: [],
       newarr: [],
       initeTypeArray: [],
+	  isadmin: 0,//是否单位管理员：1是，0否
+	  adminshow: false,//是否法定代表人
+	  dwinfo:{}
     };
   },
   async created() {
@@ -340,7 +363,14 @@ export default {
     },
     async useInitFn() {
       await this.$api.getGrInfo().then(async (res) => {
-          console.log(res);
+          console.log("getGrInfo",res);
+		  if (res.dwinfo !== undefined) {
+			this.dwinfo = res.dwinfo;
+			this.isadmin = res.dqdwlb[0].isadmin;
+			if (res.userinfo.grlb === "法定代表人") {
+			  this.adminshow = true;
+			}
+		  }
           //存到vuex
           this.$store.commit("userInfo/set", res);
           await this.rolesData(res);
@@ -366,6 +396,12 @@ export default {
       this.$router.push("list");
     },
 
+	/**
+	 * 单位的相关操作
+	 */
+	orgDeal(ywdl,ywxh){
+		this.$router.push(`/ctt/res/dw/list?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
+	},
     //有目标页跳转目标页
     async topathFn() {
       let _topath_ = await this.$bit.storage.getItem("_topath");
