@@ -281,8 +281,12 @@ export default {
 			html = this.htmlEntities(a);
 			//识别结果
 			if(html.indexOf('bitscan')==0){
-				this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
-				this.$bit.router.replace('/index');
+				if(this.$route.path=='/index'){
+					this.$bit.router.replace(html.split('bitscan')[1]);
+				}else{
+					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
+					this.$bit.router.replace('/index');
+				}
 			}else{
 				this.$confirm(html,[{text:'好的'}])
 			}
@@ -313,8 +317,12 @@ export default {
 			if (this.$bit.plugins.bitScan) {
 				this.$bit.plugins.bitScan().then(url => {
 					if(url.result.indexOf('bitscan')==0){
-						this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
-						this.$bit.router.replace('/index');
+						if(this.$route.path=='/index'){
+							this.$bit.router.replace(url.result.split('bitscan')[1]);
+						}else{
+							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+							this.$bit.router.replace('/index');
+						}
 					}else{
 						this.$confirm(url.result,[{text:'好的'}])
 					}
