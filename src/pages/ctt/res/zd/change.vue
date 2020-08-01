@@ -54,26 +54,22 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
 			//资源列表过来的  或者业务列表的详细过来
-			if(this.paramObj.type){
-				if(this.paramObj.type == 'zybg'){
-					//获取待变更宗地信息
-					if(this.paramObj.item&&this.paramObj.item.zdxh){
-						let lsList = []
-						lsList.push(this.paramObj.item)
-						this.oldItems=this.fixZdtzm(lsList)
-						//默认将原宗地信息复制到变更后的宗地
-						let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
-						newObj.zdxh = null
-						this.newItems.push(newObj)
-					}else{
-						this.$message.error("列表界面至变更详情界面数据为空,请核实")
-					}
-					this.checkIfEdit()
+			if(this.paramObj.type == 'zybg'){
+				//获取待变更宗地信息
+				if(this.paramObj.item&&this.paramObj.item.zdxh){
+					let lsList = []
+					lsList.push(this.paramObj.item)
+					this.oldItems=this.fixZdtzm(lsList)
+					//默认将原宗地信息复制到变更后的宗地
+					let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
+					newObj.zdxh = null
+					this.newItems.push(newObj)
 				}else{
-					this.getZdAndYw()
+					this.$message.error("列表界面至变更详情界面数据为空,请核实")
 				}
+				this.checkIfEdit()
 			}else{
-				this.$message.error("列表界面至变更详情界面type参数为空,请核实")
+				this.getZdAndYw()
 			}
 		},
 		methods: {
