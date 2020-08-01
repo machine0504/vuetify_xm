@@ -244,6 +244,7 @@ export default {
 						this.isLoad = false;
 						await this.$loading.hide();
 					} else {
+						this.listData =[];
 						if (this.listType == 'XFZ') {
 							await this.$loading.hide();
 							this.isLoad = false;
