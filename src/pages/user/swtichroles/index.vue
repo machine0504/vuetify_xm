@@ -18,6 +18,7 @@
   </v-container>
 </template>
 <script>
+import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
@@ -45,24 +46,42 @@ export default {
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http.get(`/sys/login/changeRoleType?grxh=${logData}`).then(async res => {
           await this.$bit.storage.clear();
-          await this.$bit.session.clear();
-          let timer = setTimeout(async()=>{
-          	clearTimeout(timer);
-          	if (tempSelectList) {
-          	  await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-          	}
-          	//存到vuex
-          	await this.$store.commit("userInfo/set", res);
-          	await this.$store.commit("isLogin", true);
-          	await this.$store.commit("isToken", res);
-          	await this.$loading.hide();
-          	await this.$message.success("账号切换成功!");
-          	await this.$router.replace("/index");
-          },0)
-        }).catch(async err => {
-          await this.$loading.hide();
-          await this.$message.error("角色切换失败,请重试!");
-        });
+					await this.$bit.session.clear();
+					await this.$bit.storage.setItem('isLogin', true);
+					await this.$bit.storage.setItem('isToken', res);
+					await this.$api.getGrInfo().then(async res1 => {
+						if (tempSelectList) {
+							await this.$bit.storage.setItem('tempSelectList', tempSelectList);
+						}
+						//存到vuex
+						await this.$store.commit('userInfo/set', res1);
+						await this.$store.commit('isLogin', true);
+						await this.$store.commit('isToken', res);
+						await this.$loading.hide();
+						await this.$message.success('账号切换成功!');
+						await this.$router.replace('/index');
+					}).catch(async err => {
+						await this.$loading.hide();
+						await this.$bit.storage.clear();
+						await this.$bit.session.clear();
+						await this.$confirm('角色切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
+									if (baseconf.baseconf.client == 'amazon') {
+										await this.$router.replace('/login');
+									}
+								}}
+						]);
+					});
+			}).catch(async err => {
+				await this.$loading.hide();
+				await this.$bit.storage.clear();
+				await this.$bit.session.clear();
+				await this.$confirm('角色切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
+							if (baseconf.baseconf.client == 'amazon') {
+								await this.$router.replace('/login');
+							}
+						}}
+				]);
+			});
     }
   }
 };
