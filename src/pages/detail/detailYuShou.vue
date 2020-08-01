@@ -273,6 +273,7 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
+					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
 				}).catch(async err => {
 					await this.$loading.hide();
 				});

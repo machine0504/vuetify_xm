@@ -310,6 +310,7 @@ export default {
 						this.ifShow = true;
 						await this.$loading.hide();
 					}
+					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
