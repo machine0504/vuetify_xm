@@ -115,9 +115,19 @@ export default {
 		}else{
 			this.listType = 'LSJL';
 		}
-		this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
-		this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
+		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
+		this.keyword.grqch = keyword.grqch?keyword.grqch:(this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch);
+		this.keyword.zjhm = keyword.zjhm?keyword.zjhm:(this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm);
+		this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
+		this.keyword.zl = keyword.zl?keyword.zl:'';
 		await this.init();
+	},
+	async beforeRouteEnter(to, from, next) {
+		if(from.path=='/index'){
+			let session = sessionStorage || window.sessionStorage;
+			session.removeItem('_keyword');
+		}
+		next();
 	},
 	methods: {
 		//初始化 列表类型:YWBL 业务办理  LSJL历史记录
@@ -157,6 +167,7 @@ export default {
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
 				return false;
 			}else{
+				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				let gridData = gridData = {
 						rows: this.pageSize,
 						page: this.currPageNo,
@@ -193,6 +204,7 @@ export default {
 				await this.$loading.hide();
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
 			}else{
+				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
 						if (res.zh1.length > 0) {
 							this.headers = [

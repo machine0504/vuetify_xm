@@ -19,7 +19,7 @@
 			</template>
 
 			<!-- 将登人 -->
-			<template v-if="jdrData2.length > 0">
+			<template v-if="jdrData.length > 0">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="将登人(所有权)">
@@ -30,9 +30,9 @@
 							</template>
 						</bit-title>
 					</div>
-					<div class="modules-content" v-for="(gr, index) in jdrData2" :key="'index2_' + index">
+					<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
 						<v-card outlined>
-							<v-btn v-if="jdrData2.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+							<v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -48,40 +48,6 @@
 					</div>
 				</div>
 			</template>
-
-		<!--<template v-if="jdrData.dwinfo">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登人(所有权)"></bit-title></div>
-					<div class="modules-content">
-						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="单位名称" v-model="jdrData.dwinfo.dwqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jdrData.dwinfo.zjlb" v-model="jdrData.dwinfo.zjhm"></bit-input></v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</div>
-			</template>	 -->
-
-			<!-- 将登人（当无将登单位的时候） -->
-		<!--<template v-if="!jdrData.dwinfo && jdrData.userinfo">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登人1"></bit-title></div>
-					<div class="modules-content">
-						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="姓名" v-model="jdrData.userinfo.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jdrData.userinfo.zjlb" v-model="jdrData.userinfo.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.userinfo.lxdh"></bit-input></v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</div>
-			</template>	 -->
 
 			<!-- 将登房 -->
 			<template v-if="zhlist && zhlist.length > 0">
@@ -223,8 +189,7 @@ export default {
 				"qlqsrq":null,
 				"qljsrq":null,
 			},
-			jdrData:{},
-			jdrData2:[],
+			jdrData:[],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			showData:null,
@@ -273,7 +238,7 @@ export default {
 			this.ywxh = this.$route.query.ywxh;
 			this.htwh = null;
 			this.ywbh = '';
-			this.jdrData = {};
+			this.jdrData = [];
 			this.zjlbData = [];
 			this.jdqlData = {
 				"gyqkArr":["单独所有"],
@@ -300,34 +265,37 @@ export default {
 				console.log("=====");
 				console.log(res);
 				if(res.jd_gr && res.jd_gr.length > 0){
-					this.jdrData2 = res.jd_gr;
-					this.init();
+					this.jdrData = res.jd_gr;
 				}
 			}).catch(err=>{
 				console.log(err);
 			});
 
-			// await this.$http.get("/v1/user/getSession").then(res => {
-			// 	console.log("getSession");
-			// 	console.log(res);
-			// }).catch(err=>{
-			// 	console.log(err);
-			// });
-
 			//获取将登人从getSession
-			if(this.jdrData2.length > 0){
+			if(this.jdrData.length == 0){
 				await this.$http.get("/v1/user/getSession").then(res => {
 					console.log("res");
 					console.log(res);
-					this.jdrData = res;
-					this.init();
+					let aaa = {};
+					if(res.dwinfo){
+						aaa.grlb = res.dwinfo.dwlb;
+						aaa.grqch = res.dwinfo.dwqch;
+						aaa.zjhm = res.dwinfo.zjhm;
+						aaa.zjlb = res.dwinfo.zjlb;
+						aaa.lxdh = res.dwinfo.lxdh;
+					}else{
+						aaa.grlb = res.userinfo.grlb;
+						aaa.grqch = res.userinfo.grqch;
+						aaa.zjhm = res.userinfo.zjhm;
+						aaa.zjlb = res.userinfo.zjlb;
+						aaa.lxdh = res.userinfo.lxdh;
+					}
+					this.jdrData.push(aaa);
 				}).catch(err=>{
 					console.log(err);
 				});
 			}
-
-			
-
+			await this.init();
 		},
 		//初始化
 		async init() {
@@ -342,6 +310,7 @@ export default {
 						this.ifShow = true;
 						await this.$loading.hide();
 					}
+					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
@@ -370,15 +339,15 @@ export default {
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
 					//将登人
 				data.jd_gr = [];
-				for(let i = 0;this.jdrData2.length > i; i++){
+				for(let i = 0;this.jdrData.length > i; i++){
 					let aaa = {};
 					// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
 					aaa.qllb = "所有权";//"所有权"
-					aaa.grlb = this.jdrData2[i].grlb;//单位类别
-					aaa.grqch = this.jdrData2[i].grqch;//单位全称
-					aaa.zjlb = this.jdrData2[i].zjlb;//证件类别
-					aaa.zjhm = this.jdrData2[i].zjhm;//证件号码
-					aaa.lxdh = this.jdrData2[i].lxdh;//联系电话
+					aaa.grlb = this.jdrData[i].grlb;//单位类别
+					aaa.grqch = this.jdrData[i].grqch;//单位全称
+					aaa.zjlb = this.jdrData[i].zjlb;//证件类别
+					aaa.zjhm = this.jdrData[i].zjhm;//证件号码
+					aaa.lxdh = this.jdrData[i].lxdh;//联系电话
 					// if(this.grInfo.dwinfo){
 					// 	aaa.grlb = "受让方";//单位类别
 					// 	// aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
@@ -497,14 +466,14 @@ export default {
 				lxdh:'',
 				sfyx:'1'
 			}
-			this.jdrData2.unshift(rObj);
+			this.jdrData.unshift(rObj);
 			await this.$loading.hide();
 		},
 		//删除人
 		async delGrFn(gr){
 			await this.$loading.show();
 			gr.sfyx = '0';
-			this.jdrData2.splice(this.jdrData2.findIndex(val => val.sfyx&&val.sfyx==='0'), 1);
+			this.jdrData.splice(this.jdrData.findIndex(val => val.sfyx&&val.sfyx==='0'), 1);
 			await this.$loading.hide();
 		}
 	}

@@ -18,41 +18,31 @@
 				</div>
 			</template>
 
-			<!-- 将登单位 -->
-			<template v-if="jdrData.dwinfo">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登人(所有权)"></bit-title></div>
-					<div class="modules-content">
-						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="单位名称" v-model="jdrData.dwinfo.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jdrData.dwinfo.zjlb" v-model="jdrData.dwinfo.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.dwinfo.lxdh"></bit-input></v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</div>
-			</template>	
 
-			<!-- 将登人（当无将登单位的时候） -->
-			<template v-if="!jdrData.dwinfo && jdrData.userinfo">
+			<!-- 将登人 -->
+			<template v-if="jdrData.length > 0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登人"></bit-title></div>
-					<div class="modules-content">
+					<div class="bit-title">
+						<bit-title title="将登人(所有权)">
+						</bit-title>
+					</div>
+					<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="姓名" v-model="jdrData.userinfo.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="jdrData.userinfo.zjlb" v-model="jdrData.userinfo.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled label="联系电话" v-model="jdrData.userinfo.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="角色" disabled :rules="formRules.NOEmpty" v-model="gr.grlb"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled :rules="formRules.NOEmpty" v-model="gr.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" disabled :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" disabled v-model="gr.lxdh"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
 					</div>
 				</div>
-			</template>	
+			</template>
+
+
 
 			<!-- 将登房 -->
 			<template v-if="zhlist && zhlist.length > 0">
@@ -209,7 +199,7 @@ export default {
 				"qllx":"",
 			},
 			gyqkArr:["单独所有"],
-			jdrData:{},
+			jdrData:[],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
 			showData:null,
@@ -252,7 +242,7 @@ export default {
 		async init() {
 			this.htwh = null;
 			this.ywbh = '';
-			this.jdrData = {};
+			this.jdrData = [];
 			this.zjlbData = [];
 			this.jdqlData = {
 				"gyqkArr":["单独所有"],
@@ -274,7 +264,6 @@ export default {
 			}
 
 			this.zhlist = [];
-			this.jdrData = {};//获取将登人
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
 			this.htwh = null;
@@ -284,6 +273,7 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
+					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
@@ -294,16 +284,9 @@ export default {
 					this.ywbh = res1.ywbh;
 					this.zhlist = res1.jd_f.zhlist;
 					this.jdqlData = res1.jd_ql.syq;
-					// this.jdqlData.qljsrq = new Date(this.jdrData.qljsrq);
-					// this.jdqlData.qlqsrq = new Date(this.jdrData.qlqsrq);
-					this.jdrData = res1.jd_gr[0];
-					if(res1.jd_gr[0].grlb == "个人"){
-						this.jdrData.userinfo = res1.jd_gr[0];
-					}else{
-						this.jdrData.dwinfo = res1.jd_gr[0];
-					}
-					// console.log("jdrData");
-					// console.log(this.jdrData);
+
+					this.jdrData = res1.jd_gr;
+
 					this.$loading.hide();
 					this.ifShow = true;
 				}).catch(async err => {
