@@ -220,7 +220,8 @@ export default {
 		},
 		//根据hdjdydm获取房屋信息
 		async getHouseDetail() {
-			await this.$api.getHouseDetail({hxh:this.hxh,ywxh:this.ywxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' }).then(async res=>{
+			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
+			await this.$api.getHouseDetail(data).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				console.log("modulesData");
 				console.log(this.modulesData);
