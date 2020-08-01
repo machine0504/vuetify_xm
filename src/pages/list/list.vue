@@ -6,7 +6,7 @@
 				<div class="search-div">
 					<bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
 					<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input>
-					<!-- <bit-input auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input> -->
+					<bit-input v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1" auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input>
 					<bit-input auto-grow label="坐落" v-model="keyword.zl"></bit-input>
 					<div style="text-align: right;">
 						<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>					
@@ -188,75 +188,85 @@ export default {
 		//获取历史记录（单位/个人） getHandleBussDataList
 		async getGridData() {
 			await this.$loading.show();
-			let gridData = {};
-			if (this.listType == 'DW') {
-				gridData = {
-					rows: this.pageSize,
-					page: this.currPageNo,
-					type:'company',
-					query:{
-						...this.keyword
-					}
-				};
-			} else if (this.listType == 'GR') {
-				gridData = {
-					rows: this.pageSize,
-					page: this.currPageNo,
-					query:{
-						...this.keyword
-					}
-				};
+			if(this.keyword.grqch==''||this.keyword.zjhm==''){
+				await this.$loading.hide();
+				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
+			}else{
+				let gridData = {};
+				if (this.listType == 'DW') {
+					gridData = {
+						rows: this.pageSize,
+						page: this.currPageNo,
+						type:'company',
+						query:{
+							...this.keyword
+						}
+					};
+				} else if (this.listType == 'GR') {
+					gridData = {
+						rows: this.pageSize,
+						page: this.currPageNo,
+						query:{
+							...this.keyword
+						}
+					};
+				}
+				await this.$api.getHandleBussDataList(gridData).then(async res => {
+						this.listData = res.rows;
+						this.pageSize = +res.pageSize;
+						this.currPageNo = +res.currPageNo;
+						this.pageTotal = +res.pageTotal;
+						this.total = +res.total;
+						this.headers = [
+							{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
+							{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
+							{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
+							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
+							{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
+							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
+						];
+						this.isLoad = false;
+						await this.$loading.hide();
+					})
+					.catch(err => {
+						this.isLoad = false;
+					});
 			}
-			await this.$api.getHandleBussDataList(gridData).then(async res => {
-					this.listData = res.rows;
-					this.pageSize = +res.pageSize;
-					this.currPageNo = +res.currPageNo;
-					this.pageTotal = +res.pageTotal;
-					this.total = +res.total;
-					this.headers = [
-						{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
-						{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
-						{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
-						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-						{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
-						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
-					];
-					this.isLoad = false;
-					await this.$loading.hide();
-				})
-				.catch(err => {
-					this.isLoad = false;
-				});
 		},
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
-					if (res.zh1.length > 0) {
-						this.headers = [
-							{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
-							{ text: '幢号', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'lh' },
-							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
-							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
-						];
-						console.log(res.zh1)
-						this.listData = res.zh1;
-						this.isLoad = false;
-						await this.$loading.hide();
-					} else {
-						this.listData =[];
-						if (this.listType == 'XFZ') {
-							await this.$loading.hide();
+			if(this.keyword.grqch==''||this.keyword.zjhm==''){
+				await this.$loading.hide();
+				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
+			}else{
+				await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
+						if (res.zh1.length > 0) {
+							this.headers = [
+								{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
+								{ text: '幢号', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'lh' },
+								{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
+								{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+							];
+							console.log(res.zh1)
+							this.listData = res.zh1;
 							this.isLoad = false;
+							await this.$loading.hide();
 						} else {
-							await this.$loading.hide();
-							this.isLoad = false;
-							await this.$message.error('未查询到房屋信息!');
+							this.listData =[];
+							if (this.listType == 'XFZ') {
+								await this.$loading.hide();
+								this.isLoad = false;
+							} else {
+								await this.$loading.hide();
+								this.isLoad = false;
+								await this.$message.error('未查询到房屋信息!');
+							}
 						}
-					}
-				}).catch(err => {
-					this.isLoad = false;
-				});
+					}).catch(err => {
+						this.isLoad = false;
+					});
+			}
 		},
 		//键盘
 		keydownFn(e){
