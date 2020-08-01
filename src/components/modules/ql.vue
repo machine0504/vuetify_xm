@@ -86,7 +86,7 @@
 										<bit-input auto-grow label="评估价格" v-model="qlData.syq.pgjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="成交价格" v-model="qlData.syq.cjjg" suffix="元"></bit-input>
+										<bit-input auto-grow label="成交价格" v-model="qlData.syq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="物权情况" v-model="qlData.syq.wqqk"></bit-input>

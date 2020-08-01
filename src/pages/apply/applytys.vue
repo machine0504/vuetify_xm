@@ -80,6 +80,17 @@
 			
 			<!-- 从维护合同返回后 -->
 			<template v-if="this.ywbh != ''">
+				<!-- 维护合同 -->
+				<div class="modules-div">
+					<div class="bit-title">
+						<bit-title title="合同维护"></bit-title>
+					</div>
+					<div class="modules-content pa-2">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn1(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
+						</v-btn>
+					</div>
+				</div>
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt != 'success'">
@@ -231,7 +242,8 @@ export default {
 		},
 		//根据hdjdydm获取房屋信息
 		async getHouseDetail() {
-			await this.$api.getHouseDetail({ywxh:this.ywxh, hxh: this.hxh, hdjdydm: this.hdjdydm, dwqch: this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:'000' }).then(async res=>{
+			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
+			await this.$api.getHouseDetail(data).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				this.isLoad = false;
 				await this.$loading.hide();

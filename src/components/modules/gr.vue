@@ -20,7 +20,7 @@
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
 									<!-- <bit-input v-else disabled auto-grow label="角色" v-model="gr.grlb"></bit-input> -->
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -122,7 +122,7 @@ export default {
 		async addGrFn(){
 			await this.$loading.show();
 			let rObj = {
-				qllb:this.addData.qllb,
+				qllb:this.addData.qllb=='所有权抵押权'?'所有权':this.addData.qllb,
 				grlb:'',
 				grqch:'',
 				zjlb:'',
@@ -144,15 +144,14 @@ export default {
 		async delGrFn(gr){
 			await this.$loading.show();
 			gr.sfyx = '0';
-			// let lsArr = [];
-			// this.grData.forEach(val=>{
-			// 	if(!(val.sfyx&&val.sfyx==='0')){
-			// 		lsArr.push(val);
-			// 	}
-			// })
-			// this.grData = [...lsArr];
 			this.grData.splice(this.grData.findIndex(val => val.sfyx&&val.sfyx==='0'), 1);
 			await this.$loading.hide();
+		},
+		//权力改变
+		async grlbChangeFn(e,gr){
+			if(e=='抵押权人'){
+				gr.qllb = '抵押权';
+			}
 		}
 	}
 }

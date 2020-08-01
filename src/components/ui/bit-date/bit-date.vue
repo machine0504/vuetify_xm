@@ -113,6 +113,9 @@ export default {
 	},
 	watch: {
 		value(nVal, oVal) {
+			if(!nVal){
+				nVal = "";
+			}
 			this.inputVal = nVal.split(' ')[0];
 		},
 		inputVal(nVal, oVal) {

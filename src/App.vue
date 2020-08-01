@@ -280,7 +280,16 @@ export default {
 			}
 			html = this.htmlEntities(a);
 			//识别结果
-			this.$router.push(html.split('bitscan')[1]);
+			if(html.indexOf('bitscan')==0){
+				if(this.$route.path=='/index'){
+					this.$bit.router.replace(html.split('bitscan')[1]);
+				}else{
+					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
+					this.$bit.router.replace('/index');
+				}
+			}else{
+				this.$confirm(html,[{text:'好的'}])
+			}
 		},
 		isCanvasSupported() {
 			var elem = document.createElement('canvas');
@@ -306,19 +315,20 @@ export default {
 		//扫描二维码
 		fnScan() {
 			if (this.$bit.plugins.bitScan) {
-				this.$bit.plugins
-					.bitScan()
-					.then(url => {
-						try {
-							this.$router.replace(url.result.split('bitscan')[1]);
-						} catch (e) {
-							this.$message.error(e);
-							this.$router.replace('/index');
+				this.$bit.plugins.bitScan().then(url => {
+					if(url.result.indexOf('bitscan')==0){
+						if(this.$route.path=='/index'){
+							this.$bit.router.replace(url.result.split('bitscan')[1]);
+						}else{
+							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+							this.$bit.router.replace('/index');
 						}
-					})
-					.catch(err => {
-						this.$message.error(err);
-					});
+					}else{
+						this.$confirm(url.result,[{text:'好的'}])
+					}
+				}).catch(err => {
+					this.$message.error(err);
+				});
 			} else {
 				this.$message.error('此设备暂不支持扫描');
 			}
