@@ -116,7 +116,8 @@ export default {
       let isToken = this.$bit.storage.getItem("isToken");
       if(Cordova){//只在自己的APP上进行记住密码
         if (isToken) {
-          await this.$http.get("/v1/user/getSession").then(async res => {
+					alert(isToken)
+          await this.$api.getGrInfo().then(async res => {
 								await this.$store.commit("userInfo/set", res);
                 await this.$router.replace('/index');
             }).catch(err => {
