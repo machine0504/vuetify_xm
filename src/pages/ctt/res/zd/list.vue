@@ -1,8 +1,14 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title v-if="yewuItems.length==0" title="业务暂无处理数据"></bit-title>
-			<bit-title v-if="yewuItems.length>0" title="业务处理"></bit-title>
+			<bit-title title="业务处理">
+				<template slot="btn">
+					<v-btn depressed text color="primary" @click="yewuFresh">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-title>
 		</div>
 		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
@@ -24,6 +30,9 @@
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
 				</v-card-actions>
+			</v-card>
+			<v-card v-if="yewuItems.length == 0">
+				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
 		<v-btn v-if="ywxh==7873" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
@@ -60,6 +69,9 @@
 						<v-btn v-if="ywxh==7913" x-large color="primary" @click="goSplit(item)">
 							拆分
 						</v-btn>
+						<v-btn v-if="ywxh==7873" x-large color="primary" @click="zyDetail(item)">
+							详情
+						</v-btn>
 					</v-card-actions>
 				</v-card>
 			</div>
@@ -81,30 +93,34 @@
 			ywxh: null, //业务序号
 		}),
 		created() {
-			this.ywdl = this.$route.query.ywdl;
-			this.ywxh = this.$route.query.ywxh;
-			if(this.ywxh == 7873){
-				this.$setAppBar("宗地新建-填写")
-			}else if(this.ywxh == 7878){
-				this.$setAppBar("宗地新建-审核")
-			}else if(this.ywxh == 7883){
-				this.$setAppBar("宗地注销-填写")
-			}else if(this.ywxh == 7888){
-				this.$setAppBar("宗地注销-审核")
-			}else if (this.ywxh == 7893) {
-				this.$setAppBar("宗地变更-填写")
-			} else if (this.ywxh == 7948) {
-				this.$setAppBar("宗地变更-审核")
-			} else {
-				this.$setAppBar("宗地")
-			}
-			this.yewuFresh();
+			this.ywdl = this.$route.query.ywdl
+			this.ywxh = this.$route.query.ywxh
+			this.setTitle()
+			this.yewuFresh()
 			if(this.ywxh==7873 || this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
-				this.ziyuanFresh();
+				this.ziyuanFresh()
 			}
 		},
 		computed: {},
 		methods: {
+			//设置标题
+			setTitle(){
+				if(this.ywxh == 7873){
+					this.$setAppBar("宗地新建-填写")
+				}else if(this.ywxh == 7878){
+					this.$setAppBar("宗地新建-审核")
+				}else if(this.ywxh == 7883){
+					this.$setAppBar("宗地注销-填写")
+				}else if(this.ywxh == 7888){
+					this.$setAppBar("宗地注销-审核")
+				}else if (this.ywxh == 7893) {
+					this.$setAppBar("宗地变更-填写")
+				} else if (this.ywxh == 7948) {
+					this.$setAppBar("宗地变更-审核")
+				} else {
+					this.$setAppBar("宗地")
+				}
+			},
 			//业务待处理列表
 			yewuFresh() {
 				zyyw_querylistBydwmc(this.ywxh, 'zd', 1, 999, {
@@ -173,7 +189,7 @@
 				}
 			},
 			zyDetail(_item) {
-				this.$bit.router.push('/ctt/res/zd/detail', {
+				this.$bit.router.push('/ctt/res/zd/yw/detail', {
 					type: 'zyxx', //区分资源列表中详细和注销与变更的
 					ywxh: this.ywxh,
 					zdxh: _item.zdxh,
