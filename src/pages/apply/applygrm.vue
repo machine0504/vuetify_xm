@@ -229,11 +229,11 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			if(this.$route.query.hdjdydm && this.$route.query.ywxh&& this.$route.query.hxh){
+			if(this.$route.query.ywxh){
 				this.isLoad = true;
-				this.hdjdydm = this.$route.query.hdjdydm;
+				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
 				this.ywxh = this.$route.query.ywxh;
-				this.hxh = this.$route.query.hxh;
+				this.hxh = this.$route.query.hxh?this.$route.query.hxh:'';
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.getHouseDetail();
