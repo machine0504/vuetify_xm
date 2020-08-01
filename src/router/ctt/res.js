@@ -53,6 +53,12 @@ export default [
 		meta:{ title: '层变更详情',cttBar: true}
 	},
 	{
+		path: 'res/c1/split',
+		name: 'ctt-res-c1-xx',
+		component: () => import('@/pages/ctt/res/c1/split'),
+		meta:{ title: '层拆分详情',cttBar: true}
+	},
+	{
 		path: 'res/h/list',
 		component: () => import('@/pages/ctt/res/h/list'),
 		meta:{ title: '户'}

@@ -20,7 +20,7 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
-					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn> -->
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
 				</v-card-actions>
@@ -107,7 +107,11 @@
 				this.$setAppBar("层新建-填写")
 			} else if (this.ywdl == 6683 && this.ywxh == 7978) {
 				this.$setAppBar("层新建-审核")
-			} else {
+			} else if (this.ywdl == 6703 && this.ywxh == 8013) {
+				this.$setAppBar("层拆分-填写")
+			} else if (this.ywdl == 6703 && this.ywxh == 8018) {
+				this.$setAppBar("层拆分-审核")
+			}else {
 				this.$setAppBar("层")
 			}
 			
@@ -176,29 +180,25 @@
 			detail(_item) {
 				if(_item){
 					if(this.ywdl == 6698){//层合并
-						this.$bit.router.push('/ctt/ziyuan/c1/merge',{
-							type:'tx',
+						this.$bit.router.push('/ctt/res/c1/merge',{
 							ywbh:_item.ywbh,
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
 					}else if(this.ywdl == 6703){//层拆分
-						this.$bit.router.push('/ctt/ziyuan/c1/split',{
-							type:'tx',
+						this.$bit.router.push('/ctt/res/c1/split',{
 							ywbh:_item.ywbh,
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
 					}else if(this.ywdl == 6693){//变更
 						this.$bit.router.push('/ctt/res/c1/change',{
-							type:'tx',
 							ywbh:_item.ywbh,
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
 					}else{
 						this.$bit.router.push('/ctt/res/c1/yw/detail',{
-							type:'tx',
 							ywbh:_item.ywbh,
 							ywxh:this.ywxh,
 						},true)
@@ -243,7 +243,7 @@
 			//拆分
 			goSplit(_item){
 				this.$zy_querySfql("c1",_item).then(resp => {
-					this.$bit.router.push("/ctt/ziyuan/c1/split", {
+					this.$bit.router.push("/ctt/res/c1/split", {
 						type:'zycf',
 						ywxh:this.ywxh,
 						ywdl:this.ywdl,
