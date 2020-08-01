@@ -113,7 +113,7 @@ export default {
   methods: {
     async ifLogined() {
       let Cordova = window.cordova;
-      let isToken = JSON.parse(this.$bit.storage.getItem("isToken"));
+      let isToken = this.$bit.storage.getItem("isToken");
       if(Cordova){//只在自己的APP上进行记住密码
         if (isToken) {
           await this.$http.get("/v1/user/getSession").then(async res => {
