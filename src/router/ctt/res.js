@@ -17,6 +17,12 @@ export default [
 		meta:{ title: '宗地变更详情',cttBar: true}
 	},
 	{
+		path: 'res/zd/split',
+		name: 'ctt-res-zd-split',
+		component: () => import('@/pages/ctt/res/zd/split'),
+		meta:{ title: '宗地拆分详情',cttBar: true}
+	},
+	{
 		path: 'res/zh1/list',
 		component: () => import('@/pages/ctt/res/zh1/list'),
 		meta:{ title: '幢'}
