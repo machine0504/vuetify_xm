@@ -37,7 +37,6 @@ export default {
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`,{errorHandle:false}).then(async res => {
 					this.$bit.storage.setItem('isLogin', true);
 					this.$bit.storage.setItem('isToken', res.token);
-					this.$bit.storage.setItem('wstToken', _wstToken);
 					this.$bit.storage.setItem('_fromLogin', 'third-login-tls-pc');
 					this.$store.commit('isLogin', true);
 					//存到vuex

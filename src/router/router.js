@@ -36,6 +36,7 @@ const storage = window.localStorage || localStorage;
 
 //路由拦截
 router.beforeEach(async (to, from, next)=>{
+	console.log('路由拦截:',storage.getItem('isLogin'))
 	//index 一级页面 其他二级
 	if(to.path.indexOf('/index') ==0){
 		await store.commit('appBar/set', {
