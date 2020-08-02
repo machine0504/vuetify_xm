@@ -55,7 +55,9 @@ export default {
 	created() {
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
+		this.ywdl = this.paramObj.ywdl
 		this.ywxh = this.paramObj.ywxh
+		this.setTitle()
 		//初始化宗地数据
 		zy_querybycjrdwmc_all('zd').then(res => {
 			console.log('初始化',res)
@@ -73,6 +75,13 @@ export default {
 	watch: {
 	},
 	methods: {
+		setTitle(){
+			if (this.ywdl == 6658) {
+				this.$setAppBar("幢新建详情")
+			} else {
+				this.$setAppBar("幢注销详情")
+			}
+		},
 		//查询数据
 		getZdAndYw(){
 			let postData = {}

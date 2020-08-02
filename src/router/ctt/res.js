@@ -96,30 +96,30 @@ export default [
 		component: () => import('@/pages/ctt/res/h/list'),
 		meta:{ title: '户'}
 	},
-	// {
-	// 	path: 'res/h/change',
-	// 	name: 'ctt-res-h-xx',
-	// 	component: () => import('@/pages/ctt/res/h/change'),
-	// 	meta:{ title: '户变更详情',cttBar: true}
-	// },
+	{
+		path: 'res/h/change',
+		name: 'ctt-res-h-xx',
+		component: () => import('@/pages/ctt/res/h/change'),
+		meta:{ title: '户变更详情',cttBar: true}
+	},
 	{
 		path: 'res/h/yw/detail',
 		name: 'ctt-res-h-yw-detail',
 		component: () => import('@/pages/ctt/res/h/detail'),
 		meta:{ title: '户业务详情',cttBar: true}
 	},
-	// {
-	// 	path: 'res/h/split',
-	// 	name: 'ctt-res-h-xx',
-	// 	component: () => import('@/pages/ctt/res/h/split'),
-	// 	meta:{ title: '户拆分详情',cttBar: true}
-	// },
-	// {
-	// 	path: 'res/h/merge',
-	// 	name: 'ctt-res-h-merge',
-	// 	component: () => import('@/pages/ctt/res/h/merge'),
-	// 	meta:{ title: '户合并详情',cttBar: true}
-	// },
+	{
+		path: 'res/h/split',
+		name: 'ctt-res-h-xx',
+		component: () => import('@/pages/ctt/res/h/split'),
+		meta:{ title: '户拆分详情',cttBar: true}
+	},
+	{
+		path: 'res/h/merge',
+		name: 'ctt-res-h-merge',
+		component: () => import('@/pages/ctt/res/h/merge'),
+		meta:{ title: '户合并详情',cttBar: true}
+	},
 	{
 		path: 'res/h/detail',
 		name: 'ctt-res-h-detail',
