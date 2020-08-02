@@ -39,7 +39,6 @@
 			<div class="bit-title">
 				<bit-title title="户列表"></bit-title>
 			</div>
-			<v-checkbox v-model="selectedItems" label="勾选合并"></v-checkbox>
 			<v-card class="mb-6 blue lighten-5" v-for="(zy, index) in zyItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
