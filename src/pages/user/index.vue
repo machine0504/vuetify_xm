@@ -17,6 +17,15 @@
           <v-list-item-content v-if="item.text==='退出登录'" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
+		  
+		  <v-list-item-content v-else-if="item.text==='个人变更'" @click="go_detail(1)">
+		    <v-list-item-title v-text="item.text"></v-list-item-title>
+		  </v-list-item-content>
+		  
+		  <v-list-item-content v-else-if="item.text==='个人注销'" @click="go_detail(2)">
+		    <v-list-item-title v-text="item.text"></v-list-item-title>
+		  </v-list-item-content>
+		  
           <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -29,6 +38,7 @@
 <script>
 /*eslint-disable*/
 import { baseconf } from "../../common/baseurl";
+import {zy_query} from '@/apis/ctt-yw/zy.js'
 export default {
   data: () => ({
     src: require("../../assets/buyInBg.png"),
@@ -56,8 +66,8 @@ export default {
           icon: "mdi-tablet-android",
           to: "/user/resetmobile",
         },
-		{ text: "个人变更", icon: "mdi-account", to: "/ctt/ziyuan/gr/grbg?ywdl=6553" },
-		{ text: "个人注销", icon: "mdi-account", to: "/ctt/ziyuan/gr/grzx?ywdl=6548" },
+		{ text: "个人变更", icon: "mdi-account", to: "" },
+		{ text: "个人注销", icon: "mdi-account", to: "" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
         {
@@ -133,6 +143,39 @@ export default {
         },
       ]);
     },
+	//注销
+	go_detail(value){
+		let grxh = JSON.parse(this.$bit.storage.getItem('_userinfo')).grxh
+		let postData = {}
+		if(grxh){
+			postData.grxh = grxh
+			postData.issfyx = "1"
+			zy_query('gr',postData).then(resp => {
+				if(resp && resp.rows && resp.rows.length>0){
+					if(value==1){
+						this.$bit.router.push("/ctt/ziyuan/gr/grbg",{
+							ywdl:6553,
+							zyitem:resp,
+						},true)
+					}else{
+						this.qlCheck(resp.rows[0],resp)
+					}
+				}else{
+					this.$message.error("未查询到个人信息，请确认个人信息是否有效！")
+				}
+			})
+		}
+	},
+	//权利检验
+	qlCheck(_item,zyitem){
+		console.log('打印无权利检验注销数据:',_item)
+		this.$zy_querySfql("gr",_item).then(resp => {
+			this.$bit.router.push("/ctt/ziyuan/gr/grzx",{
+				ywdl:6548,
+				zyitem:zyitem,
+			},true)
+		});
+	}
   },
 };
 </script>
