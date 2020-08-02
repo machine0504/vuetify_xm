@@ -65,6 +65,9 @@
 						</v-btn>
 					</v-card-actions>
 				</v-card>
+				<v-card v-if="ziyuanItems.length == 0">
+					<bit-empty :tip="$CT.LIST_SIZE_0_MSG_RES"></bit-empty>
+				</v-card>
 			</div>
 		</template>
 		<!-- 可进行期转现注销的期转现新建业务 -->
@@ -89,6 +92,9 @@
 							期转现注销
 						</v-btn>
 					</v-card-actions>
+				</v-card>
+				<v-card v-if="qzxItems.length == 0">
+					<bit-empty :tip="$CT.LIST_SIZE_0_MSG_RES"></bit-empty>
 				</v-card>
 			</div>
 		</template>
