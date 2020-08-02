@@ -141,4 +141,9 @@ export default [
 		component: () => import('@/pages/ctt/res/dw/list'),
 		meta:{ title: '单位'}
 	},
+	{
+		path: 'res/dw/change',
+		component: () => import('@/pages/ctt/res/dw/change'),
+		meta:{ title: '单位'}
+	},
 ]

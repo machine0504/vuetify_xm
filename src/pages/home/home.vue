@@ -338,7 +338,7 @@ export default {
 		 * 单位的相关操作
 		 */
 		orgDeal(ywdl, ywxh) {
-			this.$router.push(`/ctt/res/dw/list?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
+			this.$router.push(`/ctt/res/dw/change?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
 		},
 		//有目标页跳转目标页
 		async topathFn() {
