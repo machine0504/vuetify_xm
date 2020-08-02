@@ -172,28 +172,32 @@ export default {
 						.then(res => {
 							console.log(res);
 							res.forEach((item, i) => {
-								//住建
-								this.typeArray.push({
-									name: item.llywmc,
-									fn: () => {
-										this.$bit.router.push(
-											item.children.length <= 1 ? item.children[0].hddyymxh : 'filecard',
-											{
-												data: item.children.length <= 1 ? '' : item.children
+								//交易系统的菜单，有父级直接跳转配置的父级路由，不再进入filecard界面。
+								if (item.xtmc === '交易') {
+									this.typeArray.push({
+										name: item.llywmc,
+										fn: () => {
+											this.$bit.router.push(item.hddyymxh,true);
+										},
+										show: true,
+										src: require(`../../assets/zjfg1/${item.llywmc
+														.replace(new RegExp(/(：)/g), '')
+														.replace('|', '')
+														.replace('+', '')
+														.replace('/', '')}.svg`)
+									});
+								} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
+									for(let sunItem of item.children){
+										this.typeArray.push({
+											name: sunItem.llywmc+"-"+sunItem.hdmc,//业务名称+步骤
+											fn: () => {
+												this.$bit.router.push(sunItem.hddyymxh,true);
 											},
-											true
-										);
-									},
-									show: true,
-									src:
-										item.xtmc === '公共'
-											? require('../../assets/icon.png')
-											: require(`../../assets/zjfg1/${item.llywmc
-													.replace(new RegExp(/(：)/g), '')
-													.replace('|', '')
-													.replace('+', '')
-													.replace('/', '')}.svg`)
-								});
+											show: true,
+											src:require('../../assets/icon.png')
+										});
+									}
+								}
 							});
 							this.inite();
 						});
