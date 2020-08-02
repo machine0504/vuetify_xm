@@ -37,29 +37,85 @@ function menuRouter1(res, dwlb, typeArray) {
     console.log(res)
     let url = ''
     res.forEach((item, i) => {
-        typeArray.push({
-            name:item.hdmc.indexOf("/") == -1? item.hdmc: item.hdmc.split("/")[0],
-            fn: () => {
-                Vue.prototype.$bit.router.push(
-                    //根据后台返回判断跳转路由
-                    item.children.length <= 1? item.hddyymxh.indexOf("[") !== -1
-                            ? JSON.parse(item.hddyymxh).some((v) => {
-                                if (v.role.indexOf(dwlb) !== -1) {
-                                    url = v.url.split("~")[0] + item.children[0].ywdyxh;
-                                    return url;
-                                }
-                            }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
-                    {
-                        data: item.children.length <= 1 ? "" : item.children,
+        if(item.hdmc==='卖抵期房/买抵期房'||item.hdmc==='卖期房/买期房'||item.hdmc==='卖抵现房/买抵现房'||item.hdmc==='卖现房/买现房'||item.hdmc==='转出抵存量房/转入抵存量房'||item.hdmc==='转出存量房/转入存量房'){
+            typeArray.push(
+                {
+                    name: item.hdmc.split("/")[1],
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            item.children.length <= 1
+                                ? item.hddyymxh.indexOf("[") !== -1
+                                    ? JSON.parse(item.hddyymxh).some((v) => {
+                                        if (v.role.indexOf(dwlb) !== -1) {
+                                            url =
+                                                v.url.split("~")[0] +
+                                                item.children[0].ywdyxh;
+                                            return url;
+                                        }
+                                    }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+                            {
+                                data: item.children.length <= 1 ? "" : item.children,
+                            },
+                            true
+                        );
                     },
-                    true
-                );
-            },
-            show: true,
-            src: item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
-        });
+                    show: true,
+                    src:item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                    : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                },
+                {
+                    name: item.hdmc.split("/")[0],
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            item.children.length <= 1
+                                ? item.hddyymxh.indexOf("[") !== -1
+                                    ? JSON.parse(item.hddyymxh).some((v) => {
+                                        if (v.role.indexOf(dwlb) !== -1) {
+                                            url =
+                                                v.url.split("~")[0] +
+                                                item.children[0].ywdyxh;
+                                            return url;
+                                        }
+                                    }) ? url : "" : item.hddyymxh.split("~")[0] +
+                                    item.children[0].ywdyxh : "filecard",
+                            {
+                                data: item.children.length <= 1 ? "" : item.children,
+                            },
+                            true
+                        );
+                    },
+                    show: true,
+                    src:item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                    : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                }
+            );
+        }else{
+            typeArray.push({
+                name:item.hdmc.indexOf("/") == -1? item.hdmc: item.hdmc.split("/")[0],
+                fn: () => {
+                    Vue.prototype.$bit.router.push(
+                        //根据后台返回判断跳转路由
+                        item.children.length <= 1? item.hddyymxh.indexOf("[") !== -1
+                                ? JSON.parse(item.hddyymxh).some((v) => {
+                                    if (v.role.indexOf(dwlb) !== -1) {
+                                        url = v.url.split("~")[0] + item.children[0].ywdyxh;
+                                        return url;
+                                    }
+                                }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+                        {
+                            data: item.children.length <= 1 ? "" : item.children,
+                        },
+                        true
+                    );
+                },
+                show: true,
+                src: item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                    : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+            });
+        }
     });
     return typeArray
 }
