@@ -56,9 +56,6 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<!-- <v-btn v-if="ywxh==7973" x-large color="primary" @click="zyDetail(item)">
-							详细
-						</v-btn> -->
 						<v-btn v-if="ywxh==7983" x-large color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
@@ -265,7 +262,7 @@
 					}
 				 	this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
-					this.$bit.router.push('/ctt/ziyuan/c1/merge',{
+					this.$bit.router.push('/ctt/res/c1/merge',{
 						type:'zyhb',
 						ywdl:this.ywdl,
 						ywxh:this.ywxh
