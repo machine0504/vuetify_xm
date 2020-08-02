@@ -136,29 +136,33 @@ export default {
 				//登录
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
-				await this.$store.commit('isLogin', false);
-				await this.$http.post('/sys/login/login', logData).then(async res1 => {
-					await this.$bit.storage.setItem('isLogin', true);
-					await this.$bit.storage.setItem('isToken', res1);
-					if (tempSelectList) {
-						await this.$bit.storage.setItem('tempSelectList', tempSelectList);
-					}
-					await this.$store.commit('isLogin', true);
-					await this.$store.commit('isToken', res1);
-					await this.$loading.hide();
-					await this.$message.success('账号切换成功!');
-					await this.$router.replace('/index');
-				}).catch(async err=>{
-					await this.$loading.hide();
-					await this.$bit.storage.clear();
-					await this.$bit.session.clear();
-					await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-								if (baseconf.baseconf.client == 'amazon') {
-									await this.$router.replace('/login');
-								}
-							}}
-					]);
-				})	
+				let timer = setTimeout(async ()=>{
+					clearTimeout(timer);
+					await this.$http.post('/sys/login/login', logData).then(async res1 => {
+						await this.$bit.storage.setItem('isLogin', true);
+						await this.$bit.storage.setItem('isToken', res1);
+						if (tempSelectList) {
+							await this.$bit.storage.setItem('tempSelectList', tempSelectList);
+						}
+						await this.$store.commit('isLogin', true);
+						await this.$store.commit('isToken', res1);
+						await this.$loading.hide();
+						await this.$message.success('账号切换成功!');
+						let timer2 = setTimeout(async ()=>{
+							await this.$router.replace('/index');
+						},500)
+					}).catch(async err=>{
+						await this.$loading.hide();
+						await this.$bit.storage.clear();
+						await this.$bit.session.clear();
+						await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
+									if (baseconf.baseconf.client == 'amazon') {
+										await this.$router.replace('/login');
+									}
+								}}
+						]);
+					})
+				},500)	
 			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$bit.storage.clear();
