@@ -98,7 +98,8 @@ export default {
 		return{
 			formRules,
 			grData:{},
-			grlbOpts:[]
+			grlbOpts:[],
+			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"]
 		}
 	},
 	async created() {
@@ -149,9 +150,18 @@ export default {
 		},
 		//权力改变
 		async grlbChangeFn(e,gr){
-			if(e=='抵押权人'){
-				gr.qllb = '抵押权';
+			if(this.addData.qllb=='所有权抵押权'){
+				if(e.indexOf('抵押权人')!=-1){
+					gr.qllb = '抵押权';
+				}else if(e.indexOf('受让方')!=-1){
+					gr.qllb = '所有权';
+				}else{
+					gr.qllb = this.addData.qllb;
+				}
+			}else{
+				gr.qllb = this.addData.qllb;
 			}
+			gr.grlb = e;
 		}
 	}
 }

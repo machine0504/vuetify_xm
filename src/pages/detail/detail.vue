@@ -57,7 +57,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动'">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -71,7 +71,7 @@
 			</template>
 			
 			<!-- 上传资料 -->
-			<template v-if="zjlbData.length>0">
+			<template v-if="zjlbData && zjlbData.length>0">
 				<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
 			
@@ -285,7 +285,7 @@ export default {
 		async getZjlbFn(callback) {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-				this.zjlbData = res.buyer;
+				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
 				if(callback){callback()}
 			}).catch(async err => {

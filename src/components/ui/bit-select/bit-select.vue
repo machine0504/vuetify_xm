@@ -106,7 +106,15 @@ export default {
 	},
 	watch:{
 		value(nVal,oVal){
-			this.selectVal = nVal;
+			//默认选中第一
+			if(this.value!=''&&this.value){
+				this.selectVal = this.value;
+			}else if(this.items.length>0){
+				this.selectVal = this.items[0][this.itemValue];
+			}else{
+				this.selectVal = '';
+			}
+			this.$emit('input',this.selectVal);
 		},
 		items(nVal,oVal){
 			this.items = nVal;
