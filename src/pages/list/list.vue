@@ -135,6 +135,8 @@ export default {
 			window.scrollTo(0,0);
 			console.log('列表类型:', this.listType);
 			//根据类别配置headers
+			this.isLoad = true;
+			this.listData = [];
 			if(this.listType == 'YWBL'){
 				await this.getYwdyFn(() => {
 					this.getZhDataFn();
