@@ -23,6 +23,12 @@ export default [
 		meta:{ title: '宗地拆分详情',cttBar: true}
 	},
 	{
+		path: 'res/zd/merge',
+		name: 'ctt-res-zd-merge',
+		component: () => import('@/pages/ctt/res/zd/merge'),
+		meta:{ title: '宗地合并详情',cttBar: true}
+	},
+	{
 		path: 'res/zh1/list',
 		component: () => import('@/pages/ctt/res/zh1/list'),
 		meta:{ title: '幢'}
