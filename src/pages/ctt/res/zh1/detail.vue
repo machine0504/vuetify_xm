@@ -7,33 +7,19 @@
 			<div class="bit-title"><bit-title title="幢信息"></bit-title></div>
 			<div class="seller-content">
 				<div class="seller-div mb-3">
-						<v-form ref="form" v-model="valid">
-								<v-expansion-panels :disabled="ifExpan" v-model="panel">
-								<v-expansion-panel v-for="(zhItem,i) in bussinfoItems" :key="i" active-class="">
-								<v-expansion-panel-header v-if="bussinfoItems.length > 1">
-									<v-row dense>
-										<v-col cols="12">{{'序号' + (i+1)}}</v-col>
-										<span>{{zhItem.zl}}</span>
-									</v-row>
-								</v-expansion-panel-header>
-								<v-expansion-panel-content>
-									<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-zh1>
-								</v-expansion-panel-content>
-								</v-expansion-panel>
-								</v-expansion-panels>
-								<v-card v-if="showBtn" class="pt-2">
-								<v-card-text class="py-2 px-0 pb-0" elevation="5">
-								<v-container>
-								<v-row class="pa-0 ma-0">
-									<v-col class="py-0 d-flex justify-space-around" cols="12">
-										<v-btn width="40%" color="blue darken-1" v-show="is_show_btn" dark @click="save()">保存</v-btn>
-										<v-btn width="40%" color="blue darken-1" v-show="is_btn_zx" dark @click="cancel()">注销</v-btn>
-									</v-col>
-								</v-row>
-								</v-container>
-								</v-card-text>
-								</v-card>
-						</v-form>
+					<v-form ref="form" v-model="valid">
+						<v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in bussinfoItems" :key="i">
+							<v-card-text>
+								<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-zh1>
+							</v-card-text>
+						</v-card>
+					</v-form>
+					<v-row class="pa-0 ma-0">
+						<v-col class="py-0 d-flex justify-space-around" cols="12">
+							<v-btn x-large color="primary" v-show="is_show_btn" @click="save()">保存</v-btn>
+							<v-btn x-large color="primary" v-show="is_btn_zx" @click="cancel()">注销</v-btn>
+						</v-col>
+					</v-row>
 				</div>
 			</div>
 		</template>
@@ -53,20 +39,17 @@ export default {
 	data() {
 		return {
 			isAdd:true,//是否新建
-			ifExpan:true,
-			panel: 0,
 			//form表单校验结果
 			valid: true,
 			is_success: true,//默认不可编辑,不保存
-			showBtn: false,
 			is_show_btn: false,
 			is_btn_zx: false,
-			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//步骤序号
 			paramObj: {},
 			yw_obj:{},
 			bussinfoItems: [],
 			zdxhItems:[],
+			ifEdit: true
 		}
 	},
 	created() {
@@ -97,9 +80,6 @@ export default {
 				zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						this.bussinfoItems = resp.rows
-						if(this.bussinfoItems.length>1){
-							this.ifExpan = false
-						}
 					}
 					this.checkIfEdit()
 				})
@@ -109,14 +89,8 @@ export default {
 					console.log('页面初始化数据',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
-					if(this.paramObj.ywbh){
-						this.ywbh_yw = this.paramObj.ywbh
-					}
 					if(resp && resp.zh1 && resp.zh1.length>0){
 						this.bussinfoItems = resp.zh1
-						if(this.bussinfoItems.length>1){
-							this.ifExpan = false
-						}
 					}
 					this.checkIfEdit()
 				})
@@ -125,21 +99,18 @@ export default {
 		
 		//校验是否编辑
 		checkIfEdit(){
-			if(this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
+			if( this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
 				if(this.ywxh == 7923){
 					this.is_success = false
 					this.is_show_btn = true
 				}else if(this.ywxh == 7933){
 					this.isAdd = false
 				}
-			}else if(this.ywxh == 7933 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
+			}else if(this.ywxh == 7933){//注销first
 				this.is_btn_zx=true
 				this.isAdd = false
-			}else if(this.ywxh == 7923 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
+			}else if(this.ywxh == 7923){//新建first
 				let obj = {}
-				// if(this.$bit.storage && this.$bit.storage.getItem("_dwinfo") && JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch){
-				// 	obj.kfdwmc = JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch
-				// }
 				this.bussinfoItems.push(obj)
 				this.is_success = false
 				this.is_show_btn = true
@@ -149,10 +120,7 @@ export default {
 				this.is_show_btn = false
 				this.is_btn_zx = false
 			}
-			//有一个true,就展开
-			if(this.is_show_btn || this.is_btn_zx){
-				this.showBtn=true
-			}
+			
 		},
 		//保存
 		save() {
@@ -189,21 +157,18 @@ export default {
 				}
 			   const postData = {
 				   ywxh: this.ywxh,
-				   ywbh: this.ywbh_yw,
+				   ywbh: this.yw_obj.ywbh,
 				   zh1: this.bussinfoItems
 			   }
 			   zy_add('zh1',postData).then(resp => {
 				    console.log('保存返回值:',resp)
 					if(resp){
 						this.yw_obj = resp
-						this.ywbh_yw = resp.ywbh
 						if(resp.zh1 && resp.zh1.length>0){
 							this.bussinfoItems=resp.zh1
-							if(this.bussinfoItems.length>1){
-								this.ifExpan = false
-							}
 						}
 					}
+					this.$router.back();
 					this.$message.success("操作成功")
 			   })
 			} else {
@@ -214,14 +179,14 @@ export default {
 		cancel(){
 			const postData = {
 			   ywxh: this.ywxh,
-			   ywbh: this.ywbh_yw,
+			   ywbh: this.paramObj.ywbh,
 			   zh1: this.bussinfoItems
 			}
 			console.log(postData)
 			zyCancel('zh1',postData).then(resp => {
-				this.ywbh_yw = resp.ywbh
+				this.yw_obj = resp
 				this.is_btn_zx=false
-				this.showBtn=false
+				this.$router.back();
 				this.$message.success("操作成功")
 			})
 		},
