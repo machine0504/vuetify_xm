@@ -86,6 +86,12 @@ export default [
 		meta:{ title: '层拆分详情',cttBar: true}
 	},
 	{
+		path: 'res/c1/merge',
+		name: 'ctt-res-c1-merge',
+		component: () => import('@/pages/ctt/res/c1/merge'),
+		meta:{ title: '层合并详情',cttBar: true}
+	},
+	{
 		path: 'res/h/list',
 		component: () => import('@/pages/ctt/res/h/list'),
 		meta:{ title: '户'}
