@@ -131,34 +131,35 @@ export default {
 		async loginFn(logData) {
 			await this.$loading.show();
 			let tempSelectList = this.$bit.storage.getItem('tempSelectList');
-			await this.$http.post('/sys/login/login', logData).then(async res => {
+			//清除后台token
+			await this.$http.get('/sys/login/logout').then(async res=>{
+				//登录
+				await this.$bit.storage.clear();
+				await this.$bit.session.clear();
+				await this.$store.commit('isLogin', false);
+				await this.$http.post('/sys/login/login', logData).then(async res1 => {
+					await this.$bit.storage.setItem('isLogin', true);
+					await this.$bit.storage.setItem('isToken', res1);
+					if (tempSelectList) {
+						await this.$bit.storage.setItem('tempSelectList', tempSelectList);
+					}
+					await this.$store.commit('isLogin', true);
+					await this.$store.commit('isToken', res1);
+					await this.$loading.hide();
+					await this.$message.success('账号切换成功!');
+					await this.$router.replace('/index');
+				}).catch(async err=>{
+					await this.$loading.hide();
 					await this.$bit.storage.clear();
 					await this.$bit.session.clear();
-					await this.$bit.storage.setItem('isLogin', true);
-					await this.$bit.storage.setItem('isToken', res);
-					await this.$api.getGrInfo().then(async res1 => {
-						if (tempSelectList) {
-							await this.$bit.storage.setItem('tempSelectList', tempSelectList);
-						}
-						//存到vuex
-						await this.$store.commit('userInfo/set', res1);
-						await this.$store.commit('isLogin', true);
-						await this.$store.commit('isToken', res);
-						await this.$loading.hide();
-						await this.$message.success('账号切换成功!');
-						await this.$router.replace('/index');
-					}).catch(async err => {
-						await this.$loading.hide();
-						await this.$bit.storage.clear();
-						await this.$bit.session.clear();
-						await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-									if (baseconf.baseconf.client == 'amazon') {
-										await this.$router.replace('/login');
-									}
-								}}
-						]);
-					});
-			}).catch(async err => {
+					await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
+								if (baseconf.baseconf.client == 'amazon') {
+									await this.$router.replace('/login');
+								}
+							}}
+					]);
+				})	
+			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
@@ -168,7 +169,7 @@ export default {
 							}
 						}}
 				]);
-			});
+			})
 		}
 	}
 };
