@@ -1,0 +1,169 @@
+<template>
+    <v-row class="mx-8" v-show="!disabled">
+        <v-col cols="12"
+               style="min-height: 60px;">
+            <span style="font-size: 16px;height: 36px;line-height: 36px;">数据源: </span>
+            <v-chip v-for="(item, i) in selected"
+                    :key="i"
+                    class="ma-2"
+                    color="pink"
+                    label
+                    small
+                    text-color="white"
+                    :disabled="disabled"
+                    close
+                    @click:close="chipClick(i)"
+            >
+                {{ item.name }}
+            </v-chip>
+        </v-col>
+        <v-col v-show="items.length"
+               cols="12"
+               class="mb-4"
+               style="height: 300px;overflow:auto; border: solid 1px rgba(0,0,0,0.2)">
+            <v-list :disabled="disabled">
+                <v-list-item-group>
+                    <v-list-item
+                        v-for="(item, i) in items"
+                        :key="i"
+                    >
+                        <v-list-item-icon>
+                            <v-icon color="green">mdi-bookmark</v-icon>
+                        </v-list-item-icon>
+                        <v-list-item-content @click="listItemClick(item)">
+                            <v-list-item-title v-text="item.name"></v-list-item-title>
+                        </v-list-item-content>
+                    </v-list-item>
+                </v-list-item-group>
+            </v-list>
+        </v-col>
+    </v-row>
+</template>
+
+<script>
+import {ywInfoQueryConfig} from './cfg'
+
+export default {
+    name: "DataSource",
+    props: {
+        value: String,
+        disabled: Boolean,
+    },
+    watch: {
+        disabled(val) {
+            if(!val){
+                this.selected = []
+            }
+        },
+        selected(val){
+            let res = ''
+            if(val && val instanceof Array){
+                for(let i = 0; i < val.length; ){
+                    res += val[i].name
+                    i++
+                    if(i < val.length){
+                       res += '的'
+                    }
+                }
+            }
+           this.$emit('update:text',res)
+        },
+        value(val){
+            if(val){
+                if(this.selected && this.selected.length){
+                    let item = this.selected[this.selected.length -1]
+                    if(item && item.id === val){
+                        return
+                    }
+                }
+                this.initByValue()
+            }else{
+                this.selected = []
+            }
+        }
+    },
+    computed: {
+        items() {
+            let item = this.selected[this.selected.length - 1]
+            if (item) {
+                if (item.children) {
+                    return item.children
+                }
+                return []
+            } else {
+                return ywInfoQueryConfig
+            }
+        }
+    },
+    data() {
+        return {
+            selected: [],
+        }
+    },
+    methods: {
+        listItemClick(item) {
+            if (this.selected[this.selected.length - 1] !== item) {
+                this.selected.push(item)
+            }
+            if (!item.children) {
+                this.$emit('input', item.id)
+            }
+        },
+        chipClick(index) {
+            this.selected = this.selected.slice(0, index)
+        },
+        initByValue(){
+            if(this.value){
+                // console.log('value',this.value)
+                let res = []
+                let findFun = (cfg,items,id) => {
+                    if(cfg){
+                        if(cfg instanceof Array){
+                           for(let oneCfg of cfg){
+                               if(findFun(oneCfg,items,id)){
+                                   return true
+                               }
+                           }
+                        }else{
+                            if(cfg.children && cfg.children instanceof Array){
+                                if(findFun(cfg.children,items,id)){
+                                    items.push(cfg)
+                                    return  true
+                                }
+                            }else{
+                                if(cfg.id === id){
+                                    items.push(cfg)
+                                    return true
+                                }
+                            }
+                        }
+                    }
+                    return false
+
+                }
+
+                findFun(ywInfoQueryConfig,res,this.value)
+                // console.log('findResult',res)
+
+                if(res.length){
+                    //倒序
+                    let selected = []
+                    for(let i = 0; i < res.length ; i++){
+                        selected[i] = res[res.length - i - 1]
+                    }
+                    this.selected = selected
+                }
+            }else{
+                this.selected = []
+            }
+        }
+    },
+    mounted() {
+        this.initByValue()
+    }
+}
+</script>
+
+<style scoped>
+
+</style>
