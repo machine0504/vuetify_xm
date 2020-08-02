@@ -270,9 +270,9 @@ export default {
 							// //去除重复名称
 							// this.typeArray = deleteName(this.typeArray);
 							// //临时显示图标
-							// let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
-							// this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
-							// this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
+							let menuarr=['卖抵期房','买抵期房','卖期房','买期房','卖抵现房','买抵现房','卖现房','买现房','转出抵存量房','转入抵存量房','转出存量房','转入存量房']
+							this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+							this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
 							// //中文拼音排序
 							this.typeArray = spellRow(this.typeArray);
 							//this.inite();

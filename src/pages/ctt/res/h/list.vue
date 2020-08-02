@@ -1,91 +1,85 @@
 <template>
 	<v-container fluid>
+		<!-- 业务处理区 -->
 		<template>
-			<div class="bit-title"><bit-title title="业务区"></bit-title></div>
-			<div class="modules-content" v-for="(yw, index) in ywItems" :key="index">
-				<v-card class="pt-6" outlined>
-					<!-- <v-btn class="del-btn" depressed text color="error" @click="shanchu(yw)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
-					<v-card-text class="pa-2 pb-3">
-						<v-row class="pa-0 ma-0">
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="业务编号" v-model="yw.ywbh" disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="单元" v-model="yw.dy" disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="室号/部位" v-model="yw.fh" disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-								<bit-input auto-grow label="坐落" v-model="yw.zl" disabled></bit-input>
-							</v-col>
-						</v-row>
-						
-					</v-card-text>
-					<v-card-actions>
-						<!-- <v-spacer></v-spacer> -->
-							<!-- <v-btn v-if="yw.zt == 0 && yw.hdwzh == '首活动'" x-large color="primary" @click="shanchu(yw)">
-								删除
-							</v-btn> -->
-							<v-btn v-if="yw.zt == 0 && yw.hdwzh != '首活动'" x-large color="primary" @click="huitui(yw)">
-								回退
-							</v-btn>
-							<v-btn v-if="yw.zt == 0" x-large color="primary" @click="tijiao(yw)">
-								提交
-							</v-btn>
-							<v-btn x-large color="primary" @click="detail(yw)">
-								详细
-							</v-btn>
-					</v-card-actions>
-				</v-card>
+			<div class="bit-title">
+				<bit-title title="业务处理"></bit-title>
 			</div>
+			<v-card class="mb-6 orange lighten-5" v-for="(yw, index) in ywItems" :key="index">
+				<!-- <v-btn class="del-btn" depressed text color="error" @click="shanchu(yw)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
+				<v-card-text class="py-0">
+					<v-row>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input label="业务编号" v-model="yw.ywbh" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务名称" v-model="yw.llywmc" disabled></bit-input>
+						</v-col>
+						<!-- <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input label="单元" v-model="yw.dy" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input label="室号/部位" v-model="yw.fh" disabled></bit-input>
+						</v-col> -->
+						<v-col cols="12">
+							<bit-input auto-grow label="坐落" v-model="yw.zl" disabled></bit-input>
+						</v-col>
+					</v-row>
+				</v-card-text>
+				<v-card-actions class="d-flex justify-space-around">
+					<v-btn v-if="yw.zt == 0 && yw.hdwzh == '首活动'" x-large color="primary" @click="shanchu(yw)">删除</v-btn>
+					<v-btn v-if="yw.zt == 0 && yw.hdwzh != '首活动'" x-large color="primary" @click="huitui(yw)">回退</v-btn>
+					<v-btn v-if="yw.zt == 0" x-large color="primary" @click="tijiao(yw)">提交</v-btn>
+					<v-btn x-large color="primary" @click="detail(yw)">详细</v-btn>
+				</v-card-actions>
+			</v-card>
+		</template>
+		<!-- 可操作的资源列表(注销、变更、拆分、合并) -->
+		<template v-if="ywxh == 8033 || ywxh == 8043 || ywxh == 8053 || ywxh == 8063">
+			<div class="bit-title">
+				<bit-title title="户列表"></bit-title>
+			</div>
+			<v-checkbox v-model="selectedItems" label="勾选合并"></v-checkbox>
+			<v-card class="mb-6 blue lighten-5" v-for="(zy, index) in zyItems" :key="index">
+				<v-card-text class="py-0">
+					<v-row>
+						<!-- <v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input label="户序号" v-model="zy.hxh" disabled></bit-input>
+						</v-col> -->
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input label="建筑物状态" v-model="zy.qxfmc" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input label="建筑面积" v-model="zy.jzmj" disabled></bit-input>
+						</v-col>
+						<!-- <v-col cols="12">
+							<bit-input label="幢坐落" v-model="zy.zhzl" auto-grow disabled></bit-input>
+						</v-col> -->
+						<v-col cols="12">
+							<bit-input label="户坐落" v-model="zy.zl" auto-grow disabled></bit-input>
+						</v-col>
+					</v-row>
+					
+				</v-card-text>
+				<v-card-actions class="d-flex justify-space-around">
+					<!-- <v-btn v-if="ywxh!=8033 && ywxh!=8043" x-large color="primary" @click="zyDetail(zy)">
+						详细
+					</v-btn> -->
+					<v-btn v-if="ywxh==8033" x-large color="primary" @click="goCancel(zy)">
+						注销
+					</v-btn>
+					<v-btn v-if="ywxh==8043" x-large color="primary" @click="goChange(zy)">
+						变更
+					</v-btn>
+					<v-btn v-if="ywxh==8063" x-large color="primary" @click="goSplit(zy)">
+						拆分
+					</v-btn>
+				</v-card-actions>
+			</v-card>
 		</template>
 		<v-btn v-if="ywxh==8023" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		
-		<template v-if="ywdl!=6708">
-			<div class="bit-title"><bit-title title="资源区"></bit-title></div>
-			<div class="modules-content" v-for="(zy, index) in zyItems" :key="index">
-				<v-card class="pt-6" outlined>
-					<v-card-text class="pa-2 pb-3">
-						<v-row class="pa-0 ma-0">
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="户序号" v-model="zy.hxh" disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑物状态" v-model="zy.qxfmc" disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑面积" v-model="zy.jzmj" disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-								<bit-input label="幢坐落" v-model="zy.zhzl" auto-grow disabled></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-								<bit-input label="户坐落" v-model="zy.zl" auto-grow disabled></bit-input>
-							</v-col>
-						</v-row>
-						
-					</v-card-text>
-					<v-card-actions>
-						<!-- <v-spacer></v-spacer> -->
-							<!-- <v-btn v-if="ywxh!=8033 && ywxh!=8043" class="ml-1" color="green lighten-4" small rounded @click="zyDetail(zy)">
-								详细
-							</v-btn>
-							<v-btn v-if="ywxh==8033" class="ml-1" color="blue lighten-4" small rounded @click="goCancel(zy)">
-								注销
-							</v-btn>
-							<v-btn v-if="ywxh==8043" class="ml-1" color="blue lighten-4" small rounded @click="goChange(zy)">
-								变更
-							</v-btn>
-							<v-btn v-if="ywxh==8063" class="ml-1" color="blue lighten-4" small rounded @click="goSplit(zy)">
-								拆分
-							</v-btn> -->
-					</v-card-actions>
-				</v-card>
-			</div>
-		</template>
 	</v-container>
 </template>
 
@@ -106,17 +100,34 @@
 			ywdl: null,
 			zyItems: [],
 			ywItems: [],
-			
+			selectedItems: []
 		}),
 		created() {
 			console.log("户新建",Vue.prototype.if_entered_detail)
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			console.log(this.ywxh)
+			//AppBar
 			if (this.ywdl == 6708 && this.ywxh == 8023) {
 				this.$setAppBar("户新建-填写")
 			} else if (this.ywdl == 6708 && this.ywxh == 8028) {
 				this.$setAppBar("户新建-审核")
+			} else if (this.ywdl == 6718 && this.ywxh == 8043) {
+				this.$setAppBar("户变更-填写")
+			} else if (this.ywdl == 6718 && this.ywxh == 8048) {
+				this.$setAppBar("户变更-审核")
+			} else if (this.ywdl == 6728 && this.ywxh == 8063) {
+				this.$setAppBar("户拆分-填写")
+			} else if (this.ywdl == 6728 && this.ywxh == 8068) {
+				this.$setAppBar("户拆分-审核")
+			} else if (this.ywdl == 6723 && this.ywxh == 8053) {
+				this.$setAppBar("户合并-填写")
+			} else if (this.ywdl == 6723 && this.ywxh == 8058) {
+				this.$setAppBar("户合并-审核")
+			} else if (this.ywdl == 6713 && this.ywxh == 8033) {
+				this.$setAppBar("户注销-填写")
+			} else if (this.ywdl == 6713 && this.ywxh == 8038) {
+				this.$setAppBar("户注销-审核")
 			} else {
 				this.$setAppBar("户")
 			}
@@ -153,38 +164,26 @@
 			// 分页查询
 			queryByPage() {
 				
-				this.ywItems = []
 				/**
 				 * 业务查询列表
 				 */
-				let ywxh = this.ywxh
-				let postData = {}
-				postData.zylx = "h"
-				postData.zt = "0"
-				zyyw_querylistBydwmc(ywxh,'h', 1, 100, postData).then(resp => {
+				zyyw_querylistBydwmc(this.ywxh,'h', 1, 999, {
+					zt: 0,
+					zylx: "h"
+				}).then(resp => {
 					this.ywItems = resp.rows
 				})
 				
-				if(this.ywdl != "6708"){
-					this.zyItems = []
+				//可操作的资源列表
+				if(this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 					let postData = {
 						zxh: this.zxh?this.zxh:null,
 						zl : this.zl,
 						hxh : this.hxh,
 					}
-					// zy_querybycjrdwmc_all('h').then(resp => {
-					// 	console.log(typeof(resp))
-					// 	console.log(resp.rows)
-					// 	console.log(typeof(resp.rows))
-						
-					// 	this.zyItems = resp.rows
-					// 	console.log(this.zyItems)
-					// 	// this.zyItems = JSON.stringify(resp.rows)
-					// })
 					
-					zy_querybycjrdwmc('h', "100", "10", postData).then(resp => {
+					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.zyItems = resp.rows
-						console.log(resp)
 					})
 				}
 				
@@ -212,41 +211,34 @@
 				console.log(_item)
 				
 				if(_item){
-					let cs = 'fk'
-					if(_item.bzmc == '填写'){
-						cs = 'tx'
-					}
 					if(this.ywdl == 6723){//合并
 						this.$bit.router.push('/ctt/res/h/merge',{
-							type:cs,
 							ywbh:_item.ywbh,
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
 					}else if(this.ywdl == 6728){//拆分
 						this.$bit.router.push('/ctt/res/h/split',{
-							type:cs,
 							ywbh:_item.ywbh,
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
 					}else if(this.ywdl == 6718){//变更
 						this.$bit.router.push('/ctt/res/h/change',{
-							type:cs,
 							ywbh:_item.ywbh,
 							ywdl:this.ywdl,
 							ywxh:this.ywxh,
 						},true)
 					}else{
 						this.$bit.router.push('/ctt/res/h/yw/detail',{
-							type:cs,
-							ywbh:_item.ywbh,
-							ywxh:this.ywxh,
+							ywbh: _item.ywbh,
+							ywdl: this.ywdl,
+							ywxh: this.ywxh,
 						},true)
 					}
 				}else{
 					this.$bit.router.push('/ctt/res/h/yw/detail',{
-						type:'zyxj',//区分资源列表中详细和注销与变更的
+						ywdl: this.ywdl,
 						ywxh:this.ywxh
 					},true)
 				}

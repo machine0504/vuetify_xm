@@ -37,6 +37,21 @@ export default [
 		component: () => import('@/pages/ctt/res/zh1/detail'),
 		meta:{ title: '幢详情',cttBar: true}
 	},
+	{
+		path: 'res/zh1/split',
+		component: () => import('@/pages/ctt/res/zh1/split'),
+		meta:{ title: '幢拆分详情',cttBar: true}
+	},
+	{
+		path: 'res/zh1/merge',
+		component: () => import('@/pages/ctt/res/zh1/merge'),
+		meta:{ title: '幢合并详情',cttBar: true}
+	},
+	{
+		path: 'res/zh1/change',
+		component: () => import('@/pages/ctt/res/zh1/change'),
+		meta:{ title: '幢变更详情',cttBar: true}
+	},
     {
 	 	path: 'res/c1/list',
 	 	component: () => import('@/pages/ctt/res/c1/list'),

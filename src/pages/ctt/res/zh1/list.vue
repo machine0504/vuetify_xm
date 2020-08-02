@@ -1,5 +1,12 @@
 <template>
 	<v-container fluid>
+		<template>
+			<div v-if="ywxh==7953">
+				<v-alert color="blue" border="left" elevation="2" colored-border dense icon="mdi-message-text">
+					<strong>提示：点击幢信息卡片，可选择幢进行合并。</strong>
+				</v-alert>
+			</div>
+		</template>
 		<div class="bit-title">
 			<bit-title title="业务处理"></bit-title>
 		</div>
@@ -19,21 +26,20 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">
-						删除
-					</v-btn> -->
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">删除</v-btn>
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
 				</v-card-actions>
 			</v-card>
 		</div>
-		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7923 || ywxh==7933 || ywxh==7943 || ywxh==7953 || ywxh==7963">
+		<!-- 可操作的资源列表(注销、变更、拆分) -->
+		<template v-if="ywxh==7933 || ywxh==7943 || ywxh==7963">
 			<div class="bit-title">
 				<bit-title title="幢列表"></bit-title>
 			</div>
 			<div>
+				<!-- <v-checkbox v-model="selectedItems" label="勾选合并" value="item"></v-checkbox> -->
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
@@ -51,7 +57,7 @@
 							</v-col>
 						</v-row>
 					</v-card-text>
-					<!-- <v-card-actions class="d-flex justify-space-around">
+					<v-card-actions class="d-flex justify-space-around">
 						<v-btn v-if="ywxh==7933" x-large color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
@@ -61,13 +67,50 @@
 						<v-btn v-if="ywxh==7963" x-large color="primary" @click="goSplit(item)">
 							拆分
 						</v-btn>
-					</v-card-actions> -->
+					</v-card-actions>
 				</v-card>
-				<v-btn v-if="ywxh==7923" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
-					新建
-				</v-btn>
 			</div>
 		</template>
+		<v-btn v-if="ywxh==7923" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+			新建
+		</v-btn>
+		<v-btn v-if="ywxh==7953" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+			合并
+		</v-btn>
+		
+		      <v-list two-line v-if="ywxh==7953">
+				  <div class="bit-title">
+				  	<bit-title title="幢列表"></bit-title>
+				  </div>
+		        <v-list-item-group v-model="selected" multiple active-class="blue darken-3">
+		          <template v-for="(item,index) in ziyuanItems">
+		            <v-list-item :key="index">
+						
+		              <template >
+							<v-card class="mb-6 blue lighten-5" >
+								<v-card-text class="py-0">
+									<v-row>
+										<v-col cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
+										</v-col>
+										<v-col cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
+										</v-col>
+										<!-- <v-col cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="总层数" v-model="item.zcs" disabled></bit-input>
+										</v-col> -->
+										<v-col cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+										</v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+		              </template>
+		            </v-list-item>
+		  
+		          </template>
+		        </v-list-item-group>
+		      </v-list>
 	</v-container>
 </template>
 
@@ -75,28 +118,48 @@
 	import {
 		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
-		zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
+	
 	export default {
 		data: () => ({
 			yewuItems: [],
 			ziyuanItems: [],
-			headers: null,
 			ywdl: null,
 			ywxh: null, //业务序号
+			selectedItems:[],
+			selected:[]
 		}),
 		created() {
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
-			if (this.ywdl == 6668 && this.ywxh == 7943) {
+			//AppBar
+			if (this.ywdl == 6658 && this.ywxh == 7923) {
+				this.$setAppBar("幢新建-填写")
+			} else if (this.ywdl == 6658 && this.ywxh == 7928) {
+				this.$setAppBar("幢新建-审核")
+			} else if (this.ywdl == 6668 && this.ywxh == 7943) {
 				this.$setAppBar("幢变更-填写")
 			} else if (this.ywdl == 6668 && this.ywxh == 7948) {
 				this.$setAppBar("幢变更-审核")
+			} else if (this.ywdl == 6678 && this.ywxh == 7963) {
+				this.$setAppBar("幢拆分-填写")
+			} else if (this.ywdl == 6678 && this.ywxh == 7968) {
+				this.$setAppBar("幢拆分-审核")
+			} else if (this.ywdl == 6673 && this.ywxh == 7953) {
+				this.$setAppBar("幢合并-填写")
+			} else if (this.ywdl == 6673 && this.ywxh == 7958) {
+				this.$setAppBar("幢合并-审核")
+			} else if (this.ywdl == 6663 && this.ywxh == 7933) {
+				this.$setAppBar("幢注销-填写")
+			} else if (this.ywdl == 6663 && this.ywxh == 7938) {
+				this.$setAppBar("幢注销-审核")
 			} else {
 				this.$setAppBar("幢")
 			}
 			this.yewuFresh();
-			this.ziyuanFresh();
+			if(this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
+				this.ziyuanFresh();
+			}
 		},
 		computed: {},
 		methods: {
@@ -137,46 +200,39 @@
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("zh1", item.ywbh, ()=>{this.yewuFresh()});
+				this.$ctt_deleteYw("zh1", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
 			},
 			// 详情
 			detail(_item) {
 				if (_item) {
-					let cs = 'fk' //反馈
-					if (_item.bzmc == '填写') {
-						cs = 'tx' //填写
-					}
 					if (this.ywdl == 6673) { //合并
 						this.$bit.router.push('/ctt/res/zh1/merge', {
-							type: cs,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else if (this.ywdl == 6678) { //拆分
 						this.$bit.router.push('/ctt/res/zh1/split', {
-							type: cs,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else if (this.ywdl == 6668) { //变更
 						this.$bit.router.push('/ctt/res/zh1/change', {
-							type: cs,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else {
 						this.$bit.router.push('/ctt/res/zh1/yw/detail', {
-							type: cs,
 							ywbh: _item.ywbh,
+							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					}
 				} else {
 					this.$bit.router.push('/ctt/res/zh1/yw/detail', {
-						type: 'zyxj', //区分资源列表中详细和注销与变更的
+						ywdl: this.ywdl,
 						ywxh: this.ywxh,
 					}, true)
 				}
@@ -226,13 +282,51 @@
 			 * 合并
 			 */
 			async goMerge() {
-				if (this.$ctt_checkMerge(this.selectedItems, "zh1", "zdxh")) {
+				for(let i = 0;i<this.selected.length;i++){
+					this.selectedItems.push(this.ziyuanItems[this.selected[i]])
+				}
+				console.log(this.selected)
+				console.log(this.selectedItems)
+				
+				if (!this.selectedItems.length) {
+					this.$message.error(this.$CT.MERGE_MESSAGE);
+					return false;
+				} else if (this.selectedItems.length < 2) {
+					this.$message.error(this.$CT.MERGE_LESS_MESSAGE)
+					return false
+				} else if (this.selectedItems.length > 5) {
+					this.$message.error(this.$CT.MERGE_MORE_MESSAGE);
+					this.selectedItems = []
+					return false
+				} else {
 					for (let i = 0; i < this.selectedItems.length - 1; i++) {
-						if (this.selectedItems[i].jzhwzht != this.selectedItems[i + 1].jzhwzht) {
-							this.$message.error('待合并幢建筑物状态需一致,请确认')
+						if (this.selectedItems[i].zdxh && this.selectedItems[i + 1].zdxh) {
+							if (this.selectedItems[i].zdxh != this.selectedItems[i + 1].zdxh) {
+								this.$message.error(this.$CT.MERGE_SAMEFATHER_MESSAGE)
+								this.selectedItems = []
+								return false
+							}
+							if (this.selectedItems[i].jzhwzht != this.selectedItems[i + 1].jzhwzht) {
+								this.$message.error('待合并幢建筑物状态需一致,请确认')
+								this.selectedItems = []
+								return false
+							}
+						} else {
+							this.$message.error(this.$CT.MERGE_HAVEFATHER_MESSAGE)
+							this.selectedItems = []
 							return false
 						}
 					}
+				}
+				
+				// if (this.$ctt_checkMerge(this.selectedItems, "zh1", "zdxh")) {
+					// for (let i = 0; i < this.selectedItems.length - 1; i++) {
+					// 	if (this.selectedItems[i].jzhwzht != this.selectedItems[i + 1].jzhwzht) {
+					// 		this.$message.error('待合并幢建筑物状态需一致,请确认')
+					// 		this.selectedItems = []
+					// 		return false
+					// 	}
+					// }
 					let haveRight = false; //资源是否有权利
 					await this.$zy_querySfql("zh1", this.selectedItems).catch(err => {
 						haveRight = true;
@@ -247,7 +341,8 @@
 						ywdl: this.ywdl,
 						ywxh: this.ywxh
 					}, true)
-				}
+					// this.selectedItems = []
+				// }
 			},
 			submit() {
 				this.drawer = !this.drawer;
