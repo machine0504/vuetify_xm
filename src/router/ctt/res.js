@@ -23,6 +23,12 @@ export default [
 		meta:{ title: '宗地拆分详情',cttBar: true}
 	},
 	{
+		path: 'res/zd/merge',
+		name: 'ctt-res-zd-merge',
+		component: () => import('@/pages/ctt/res/zd/merge'),
+		meta:{ title: '宗地合并详情',cttBar: true}
+	},
+	{
 		path: 'res/zh1/list',
 		component: () => import('@/pages/ctt/res/zh1/list'),
 		meta:{ title: '幢'}
@@ -80,34 +86,40 @@ export default [
 		meta:{ title: '层拆分详情',cttBar: true}
 	},
 	{
+		path: 'res/c1/merge',
+		name: 'ctt-res-c1-merge',
+		component: () => import('@/pages/ctt/res/c1/merge'),
+		meta:{ title: '层合并详情',cttBar: true}
+	},
+	{
 		path: 'res/h/list',
 		component: () => import('@/pages/ctt/res/h/list'),
 		meta:{ title: '户'}
 	},
-	// {
-	// 	path: 'res/h/change',
-	// 	name: 'ctt-res-h-xx',
-	// 	component: () => import('@/pages/ctt/res/h/change'),
-	// 	meta:{ title: '户变更详情',cttBar: true}
-	// },
+	{
+		path: 'res/h/change',
+		name: 'ctt-res-h-xx',
+		component: () => import('@/pages/ctt/res/h/change'),
+		meta:{ title: '户变更详情',cttBar: true}
+	},
 	{
 		path: 'res/h/yw/detail',
 		name: 'ctt-res-h-yw-detail',
 		component: () => import('@/pages/ctt/res/h/detail'),
 		meta:{ title: '户业务详情',cttBar: true}
 	},
-	// {
-	// 	path: 'res/h/split',
-	// 	name: 'ctt-res-h-xx',
-	// 	component: () => import('@/pages/ctt/res/h/split'),
-	// 	meta:{ title: '户拆分详情',cttBar: true}
-	// },
-	// {
-	// 	path: 'res/h/merge',
-	// 	name: 'ctt-res-h-merge',
-	// 	component: () => import('@/pages/ctt/res/h/merge'),
-	// 	meta:{ title: '户合并详情',cttBar: true}
-	// },
+	{
+		path: 'res/h/split',
+		name: 'ctt-res-h-xx',
+		component: () => import('@/pages/ctt/res/h/split'),
+		meta:{ title: '户拆分详情',cttBar: true}
+	},
+	{
+		path: 'res/h/merge',
+		name: 'ctt-res-h-merge',
+		component: () => import('@/pages/ctt/res/h/merge'),
+		meta:{ title: '户合并详情',cttBar: true}
+	},
 	{
 		path: 'res/h/detail',
 		name: 'ctt-res-h-detail',
@@ -127,6 +139,11 @@ export default [
 	{
 		path: 'res/dw/list',
 		component: () => import('@/pages/ctt/res/dw/list'),
+		meta:{ title: '单位'}
+	},
+	{
+		path: 'res/dw/change',
+		component: () => import('@/pages/ctt/res/dw/change'),
 		meta:{ title: '单位'}
 	},
 ]

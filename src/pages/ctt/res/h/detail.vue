@@ -14,31 +14,29 @@
 			<div class="bit-title">
 				<bit-title title="户信息"></bit-title>
 			</div>
-			<div class="">
-				<div class=" mb-12">
+			<div class="seller-content">
+				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
-						<v-expansion-panels :value="bussinfoItems.length == 1?0:null" focusable>
-							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
-								<v-expansion-panel-header>
-									<v-row dense float class="float-right">
-										<v-col cols="12" class="">
-											<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
-											<!-- 户新建时，户序号存在的显示批量生成按钮 -->
-											<v-btn v-if="is_btn_add && bussinfo.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
-											 rounded dark @click.stop="openQuick(bussinfo)">批量</v-btn>
-											<!-- 户新建时，至少保留一个户 -->
-											<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
-											 rounded dark @click.stop="delItem(i)">删除</v-btn>
-										</v-col>
-										<span>{{bussinfo.zl}}</span>
-									</v-row>
-
-								</v-expansion-panel-header>
-								<v-expansion-panel-content>
-									<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
-								</v-expansion-panel-content>
-							</v-expansion-panel>
-						</v-expansion-panels>
+						<v-card class="mb-5 blue lighten-5" v-for="(hItem,i) in bussinfoItems" :key="i">
+							<v-card-title>
+								<v-row dense float class="float-right">
+									<v-col cols="12" class="">
+										<div v-if="bussinfoItems.length > 1" class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
+										<!-- 户新建时，户序号存在的显示批量生成按钮 -->
+										<v-btn v-if="is_btn_add && hItem.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+										 rounded dark @click.stop="openQuick(hItem)">批量</v-btn>
+										<!-- 户新建时，至少保留一个户 -->
+										<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
+										 rounded dark @click.stop="delItem(i)">删除</v-btn>
+									</v-col>
+									<span>{{hItem.zl}}</span>
+								</v-row>
+							</v-card-title>
+							<v-card-text>
+								<bit-res-h :h="hItem" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
+							</v-card-text>
+						</v-card>
+					
 					</v-form>
 					<template>
 						<v-row justify="center">
@@ -99,7 +97,6 @@
 </template>
 
 <script>
-	import Vue from 'vue';
 	import {
 		NOEmpty,
 		intMaxLength,
@@ -145,7 +142,9 @@
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数', this.paramObj)
+			this.ywdl = this.paramObj.ywdl
 			this.ywxh = this.paramObj.ywxh
+			this.setTitle()
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if (res && res.rows && res.rows.length > 0) {
@@ -161,10 +160,16 @@
 
 		},
 		computed: {
-
 		},
 
 		methods: {
+			setTitle(){
+				if (this.ywdl == 6708) {
+					this.$setAppBar("户新建详情")
+				} else {
+					this.$setAppBar("户注销详情")
+				}
+			},
 			/**
 			 * 打开快速新建户
 			 */
@@ -267,7 +272,6 @@
 			//校验是否编辑
 			checkIfEdit() {
 				console.log("校验是否编辑");
-				// Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
