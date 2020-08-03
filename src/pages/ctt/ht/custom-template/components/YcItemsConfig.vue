@@ -3,7 +3,7 @@
            v-show="!disabled">
         <v-col cols="12"
                style="min-height: 60px;">
-            <span style="font-size: 16px;height: 36px;line-height: 36px;">可使用数据: </span>
+            <span style="font-size: 16px;height: 36px;line-height: 36px;">可使用的数据: </span>
             <v-chip v-for="(item, i) in selected"
                     :key="i"
                     class="ma-2"

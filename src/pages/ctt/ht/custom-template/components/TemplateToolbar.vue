@@ -112,19 +112,8 @@
 
 <script>
 import {
-    INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT,
-    INPUT_TYPE_USE_YW_INFO,
-    INPUT_TYPE_USE_YC_ITEMS,
-    INPUT_TYPE_FREE_INPUT,
-    INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
     INPUT_CLICK_HANDLER_NAME,
     defaultInputConfig,
-    colorFreeInput,
-    colorFreeInputWithHistory,
-    colorUseYwInfo,
-    colorUseYwInfoAndFreeInput,
-    colorUseYcItems,
-    defaultBlankText,
 } from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {

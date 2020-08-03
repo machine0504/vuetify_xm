@@ -23,7 +23,10 @@ export const defaultInputConfig = {
     inputType: INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
     //业务内容
     valueText: '', //输入框显示的文本
-    valueKey: '',  //从业务数据获取数据的key
+    valueKey: {
+        key: '',
+        finished: false,
+    },  //从业务数据获取数据的key
     //预存内容
     valueItems: [], //可选的值域
 }

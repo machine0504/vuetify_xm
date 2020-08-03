@@ -30,7 +30,7 @@
                         <v-col cols="12">
                             <v-radio-group v-model="tmpInputConfig.inputType"
                                            hide-details
-                                           class="ma-0">
+                                           class="my-0 pt-0 mx-4">
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT"
                                          label="自由输入"
                                          color="red"
@@ -270,7 +270,7 @@ export default {
          *
          * */
         getDefaultInputConfigObj(inputId) {
-            return {...defaultInputConfig, id: inputId}
+            return {...defaultInputConfig,valueKey:{...defaultInputConfig.valueKey}, id: inputId}
         },
         /**
          * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
@@ -305,11 +305,25 @@ export default {
          *  配置输入框的对话框确定后的回调
          * */
         editInputTypeDialogSave() {
+            //校验配置的参数
+            if(this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO
+                || this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT){
+                if(!this.tmpInputConfig.valueKey.finished){
+                    this.$message.error('请选择数据源')
+                    return
+                }
+            }else if(this.tmpInputConfig.inputType === INPUT_TYPE_USE_YC_ITEMS){
+                if(!this.tmpInputConfig.valueItems || !this.tmpInputConfig.valueItems.length){
+                    this.$message.error('请输入预存数据')
+                    return
+                }
+            }
+
             //重新复制防止关闭后被覆盖
             let cfgObj = {...this.tmpInputConfig}
             this.inputCfgInfo[this.tmpInputConfig.id] = cfgObj
             let inputDom = document.getElementById(cfgObj.id)
-            // console.log(inputDom)
+            console.log(cfgObj)
             //在编辑默认模式下，所有输入框不可编辑
             if (inputDom) {
                 inputDom.contentEditable = 'false'
@@ -545,7 +559,7 @@ export default {
 
                         //自动带入业务数据信息
                         if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO || inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
-                            let keys = inputDomCfg.valueKey.split("#")
+                            let keys = inputDomCfg.valueKey.key.split("#")
                             let targetValue = ywInfo
                             let isFindValue = true
                             for (let oneKey of keys) {
