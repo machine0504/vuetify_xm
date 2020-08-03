@@ -81,12 +81,6 @@ export default {
 			type:String,
 			default:''
 		},
-		ywdy:{
-			type:Object,
-			default:()=>{
-				return {}
-			}
-		},
 		addData:{
 			type:Object,
 			default:()=>{

@@ -55,7 +55,7 @@
 						<div class="py-1">
 							<span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span>
 						</div>
-						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="50"></v-progress-linear>
+						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
 					</v-card-actions>
 				</v-card>
 			</v-dialog>
