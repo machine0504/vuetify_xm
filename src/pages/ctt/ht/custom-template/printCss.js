@@ -10,7 +10,7 @@ export default `
 
 .page-break {
     page-break-after: always;
-    display: inline;
+    min-height: 0;
 } 
       
 
@@ -21,7 +21,7 @@ export default `
 .page-content {
     margin: 0;
     padding: 0;
-    font-size: 14pt;
+    font-size: 12pt;
     font-family: SimSun;
     line-height: 2.25;
     min-height: 1.25rem;
@@ -31,7 +31,7 @@ export default `
 p {
     padding: 0;
     margin: 0;
-    font-size: 14pt;
+    font-size: 12pt;
     font-family: SimSun;
     line-height: 2.25;
     min-height: 1.25rem;
@@ -42,7 +42,7 @@ p {
 h1 {
     padding: 0;
     margin: 0;
-    font-size: 32pt;
+    font-size: 42pt;
     font-family: SimSun;
     line-height: 2.25;
     min-height: 1.25rem;
@@ -52,7 +52,7 @@ h1 {
 h2 {
     padding: 0;
     margin: 0;
-    font-size: 21pt;
+    font-size: 36pt;
     font-family: SimSun;
     line-height: 2.25;
     min-height: 1.25rem;
@@ -62,14 +62,50 @@ h2 {
 h3 {
     padding: 0;
     margin: 0;
-    font-size: 17pt;
+    font-size: 26pt;
     font-family: SimSun;
     line-height: 2.25;
     min-height: 1.25rem;
     outline: none;
 }  
 
+h4 {
+    padding: 0;
+    margin: 0;
+    font-size: 22pt;
+    font-family: SimSun;
+    line-height: 2.25;
+    min-height: 1.25rem;
+    outline: none;
+} 
+
+h5 {
+    padding: 0;
+    margin: 0;
+    font-size: 18pt;
+    font-family: SimSun;
+    line-height: 2.25;
+    min-height: 1.25rem;
+    outline: none;
+} 
+
+h6 {
+    padding: 0;
+    margin: 0;
+    font-size: 14pt;
+    font-family: SimSun;
+    line-height: 2.25;
+    min-height: 1.25rem;
+    outline: none;
+} 
+
 .page-input{
      text-indent: 0;
+     font-weight: bold;
+}
+
+.page-input > p{
+     text-indent: 0;
+     font-weight: bold;
 }
 `;
