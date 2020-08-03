@@ -1,0 +1,174 @@
+<template>
+	<div class="page-detail pa-3">
+		<!-- 业务基本信息 -->
+		<bit-hd :data="yw_obj"></bit-hd>
+		<!-- 合并前 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="合并前"></bit-title>
+			</div>
+			<v-card class="mb-6" v-for="(zhItem,i) in oldItems" :key="i">
+				<v-card-text>
+					<bit-res-zh1 :zh1="zhItem"></bit-res-zh1>
+				</v-card-text>
+			</v-card>
+		</template>
+		<!-- 合并后 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="合并后"></bit-title>
+			</div>
+			<v-form ref="form" v-model="valid">
+				<!-- <v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in newItems" :key="i"> -->
+				<v-card class="mb-5 blue lighten-5">
+					<v-card-text>
+						<bit-res-zh1 :zh1="zhxx" :ifEdit="is_btn_hb"></bit-res-zh1>
+					</v-card-text>
+				</v-card>
+			</v-form>
+		</template>
+		<!-- 按钮区 -->
+		<v-col v-if="is_btn_hb" class="d-flex justify-space-around" cols="12">
+			<v-btn x-large color="primary" @click="mergeSave()">保存</v-btn>
+		</v-col>
+	</div>
+</template>
+
+<script>
+	import {zyMerge,zy_queryywdetail,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
+	
+	export default {
+		data: () => ({
+			is_btn_hb:false,
+			zhxx: {}, //合并后户
+			oldItems: [], //合并前户集合
+			valid: true, //form表单校验结果
+			paramObj:{},
+			zdxhItems:[],
+			yw_obj:{}
+		}),
+		computed: {
+		},
+		created() {
+			this.paramObj = this.$bit.router.get(this)
+			this.ywxh = this.paramObj.ywxh
+			this.ywdl = this.paramObj.ywdl
+			//获取宗地
+			zy_querybycjrdwmc_all('zd').then(res => {
+				console.log('初始化',res)
+				if(res && res.rows && res.rows.length>0){
+					this.zdxhItems = res.rows
+				}
+			});
+			
+			if(!this.paramObj.ywbh){
+				//vuex获取待合并幢信息
+				this.oldItems = this.$store.state.CTTYw.zy.origins;
+				//默认将第一个待合并户信息复制到合并后的户
+				this.zhxx = JSON.parse(JSON.stringify(this.oldItems[0]));
+				this.zhxx.ywbh = null;
+				this.zhxx.zxh = null;
+				this.zhxx.zhdjdydm = null;
+				this.zhxx.zhbm = null;
+				this.zhxx.zl = null;
+				this.checkIfEdit()
+			}else{
+				this.getZdAndYw()
+			}
+		},
+		watch: {
+		},
+		methods: {
+			//查询数据
+			getZdAndYw(){
+				let postData = {}
+				if(this.paramObj.ywbh){
+					postData.ywbh = this.paramObj.ywbh
+				}else{
+					this.$message.error("业务编号为空,不能进行查询")
+				}
+				zy_queryywdetail('zh1',postData).then(resp => {
+					console.log('页面初始业务数据:',resp)
+					//获取数据并校验数据
+					this.yw_obj = resp
+					if(resp && resp.zh1s && resp.zh1s.length>0){
+						let zh1s = resp.zh1s[0]
+						if(zh1s.oldzh1){
+							this.oldItems=zh1s.oldzh1
+						}
+						if(zh1s.zh1){
+							this.zhxx=zh1s.zh1[0]
+						}
+					}
+					this.checkIfEdit()
+				})
+			},
+			//校验是否编辑
+			checkIfEdit(){
+				if (this.ywxh == 7953) {//幢合并-填写
+					this.is_btn_hb = true;
+				}
+			},
+			
+			
+			
+			
+			/**
+			 * 合并
+			 */
+			mergeSave() {
+				console.log("mergeSave")
+				//校验
+				this.$refs.form.validate()
+				if (this.valid) {
+					
+					let dsmj = parseInt(this.zhxx.dsmj * 1000)
+					let jzmj = parseInt(this.zhxx.jzmj * 1000)
+					let dxmj = parseInt(this.zhxx.dxmj * 1000)
+					let dscs = parseInt(this.zhxx.dscs)
+					let zcs = parseInt(this.zhxx.zcs)
+					let dxcs = parseInt(this.zhxx.dxcs)
+					if(dscs > zcs){
+						this.$message.error('合并后幢的地上层数大于总层数，不合理，请确认!')
+						return false
+					}else if(dxcs > zcs){
+						this.$message.error('合并后幢的地下层数大于总层数，不合理，请确认!')
+						return false
+					}else if(zcs != (dscs+dxcs)){
+						this.$message.error('合并后幢的总层数不等于地上层数加地下层数，不合理，请确认!')
+						return false
+					}
+					if(dsmj > jzmj){
+						this.$message.error('合并后幢的地上面积大于建筑面积，不合理，请确认!')
+						return false
+					}else if(dxmj > jzmj){
+						this.$message.error('合并后幢的地下面积大于建筑面积，不合理，请确认!')
+						return false
+					}else if(jzmj != (dsmj+dxmj)){
+						this.$message.error('合并后幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
+						return false
+					}
+					let postData = {
+						ywxh: this.ywdl,
+						ywbh: this.yw_obj.ywbh,
+						"zh1s":[{
+							"oldzh1": this.oldItems,
+							"zh1": [this.zhxx]
+						}]
+					}
+					
+					zyMerge("zh1", postData).then(resp => {
+						this.yw_obj = resp
+						this.zhxx = resp.zh1s[0].zh1[0]
+						this.$router.back();
+						this.$message.success(this.$CT.OPER_SUCCESS);
+					})
+				} else {
+					this.$message.error("输入校验不合格!");
+				}
+			}
+		},
+	}
+</script>
+<style>
+</style>

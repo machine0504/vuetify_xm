@@ -38,15 +38,18 @@
 		<v-btn v-if="ywxh==7873" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
+		<v-btn v-if="ywxh==7903" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+			合并
+		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7873 || ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
+		<template v-if="ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
 			<div class="bit-title">
-				<bit-title v-if="ziyuanItems.length==0" title="宗地列表暂无数据"></bit-title>
-				<bit-title v-if="ziyuanItems.length>0" title="宗地列表"></bit-title>
+				<bit-title title="宗地列表"></bit-title>
 			</div>
 			<div>
-				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
+				<v-card v-show="!selectedFjzy||selectedFjzy===item.djzqxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
+						<v-checkbox v-if="ywxh==7903" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
@@ -74,6 +77,9 @@
 						</v-btn>
 					</v-card-actions>
 				</v-card>
+				<v-card v-if="ziyuanItems.length == 0">
+					<bit-empty :tip="$CT.LIST_SIZE_0_MSG_RES"></bit-empty>
+				</v-card>
 			</div>
 		</template>
 	</v-container>
@@ -91,18 +97,28 @@
 			ziyuanItems: [],
 			ywdl: null,
 			ywxh: null, //业务序号
+			selectedFjzy:null
 		}),
 		created() {
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.setTitle()
 			this.yewuFresh()
-			if(this.ywxh==7873 || this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
+			if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
 				this.ziyuanFresh()
 			}
 		},
 		computed: {},
 		methods: {
+			checkboxBt(_item,checkbox){
+				if(checkbox){
+					this.selectedFjzy=_item.djzqxh
+				}else{
+					if(this.checkItemNum().length<1){
+						this.selectedFjzy=null
+					}
+				}
+			},
 			//设置标题
 			setTitle(){
 				if(this.ywxh == 7873){
@@ -115,9 +131,17 @@
 					this.$setAppBar("宗地注销-审核")
 				}else if (this.ywxh == 7893) {
 					this.$setAppBar("宗地变更-填写")
-				} else if (this.ywxh == 7948) {
+				}else if (this.ywxh == 7948) {
 					this.$setAppBar("宗地变更-审核")
-				} else {
+				}else if (this.ywxh == 7903) {
+					this.$setAppBar("宗地合并-填写")
+				}else if (this.ywxh == 7908) {
+					this.$setAppBar("宗地合并-审核")
+				}else if (this.ywxh == 7913) {
+					this.$setAppBar("宗地拆分-填写")
+				}else if (this.ywxh == 7918) {
+					this.$setAppBar("宗地拆分-审核")
+				}else {
 					this.$setAppBar("宗地")
 				}
 			},
@@ -230,20 +254,33 @@
 				});
 			},
 			/**
+			 * 返回ziyuanItems中选中的数据
+			 */
+			checkItemNum(){
+				let arr = []
+				for(let i of this.ziyuanItems){
+					if(i.checked){
+						arr.push(i)
+					}
+				}
+				return arr
+			},
+			/**
 			 * 合并
 			 */
 			async goMerge() {
-				if (this.$ctt_checkMerge(this.selectedItems, "zd", "zdxh")) {
+				let selectedItems=this.checkItemNum()
+				if (this.$ctt_checkMerge(selectedItems, "zd", "djzqxh")) {
 					let haveRight = false; //资源是否有权利
-					await this.$zy_querySfql("zd", this.selectedItems).catch(err => {
+					await this.$zy_querySfql("zd", selectedItems).catch(err => {
 						haveRight = true;
 					});
 					if (haveRight) {
 						return false;
 					}
 					this.$store.commit('CTTYw/zy/clearOrigins')
-					this.$store.commit('CTTYw/zy/setOrigins', this.selectedItems)
-					this.$bit.router.push('/ctt/ziyuan/zd/merge', {
+					this.$store.commit('CTTYw/zy/setOrigins', selectedItems)
+					this.$bit.router.push('/ctt/res/zd/merge', {
 						type: 'zyhb',
 						ywdl: this.ywdl,
 						ywxh: this.ywxh
@@ -263,4 +300,12 @@
 </script>
 
 <style>
+	.check-box{
+		position: absolute;
+		right: 5px;
+		top: 2px;
+		z-index: 1;
+		min-width: initial !important;
+		padding: 0 !important;
+	}
 </style>

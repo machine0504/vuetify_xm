@@ -79,17 +79,12 @@ export default {
 		}
 	},
 	created() {
-		this.ywdl = this.$route.query.ywdl
-		console.log('业务大类',this.ywdl)
-		console.log('个人序号',JSON.parse(this.$bit.storage.getItem('_userinfo')).grxh)
-		let grxh = JSON.parse(this.$bit.storage.getItem('_userinfo')).grxh
-		let postData = {}
-		if(grxh){
-			postData.grxh = grxh
-			postData.issfyx = "1"
-			zy_query('gr',postData).then(resp => {
-				this.fixLx(resp)
-			})
+		this.paramObj = this.$bit.router.get(this)
+		this.ywdl = this.paramObj.ywdl
+		console.log('zyitem',this.paramObj.zyitem)
+		console.log('ywdl',this.ywdl)
+		if(this.paramObj.zyitem){
+			this.fixLx(this.paramObj.zyitem)
 		}
 	},
 	methods: {

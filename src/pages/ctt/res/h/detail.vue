@@ -14,31 +14,29 @@
 			<div class="bit-title">
 				<bit-title title="户信息"></bit-title>
 			</div>
-			<div class="">
-				<div class=" mb-12">
+			<div class="seller-content">
+				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
-						<v-expansion-panels :value="bussinfoItems.length == 1?0:null" focusable>
-							<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="">
-								<v-expansion-panel-header>
-									<v-row dense float class="float-right">
-										<v-col cols="12" class="">
-											<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
-											<!-- 户新建时，户序号存在的显示批量生成按钮 -->
-											<v-btn v-if="is_btn_add && bussinfo.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
-											 rounded dark @click.stop="openQuick(bussinfo)">批量</v-btn>
-											<!-- 户新建时，至少保留一个户 -->
-											<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
-											 rounded dark @click.stop="delItem(i)">删除</v-btn>
-										</v-col>
-										<span>{{bussinfo.zl}}</span>
-									</v-row>
-
-								</v-expansion-panel-header>
-								<v-expansion-panel-content>
-									<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
-								</v-expansion-panel-content>
-							</v-expansion-panel>
-						</v-expansion-panels>
+						<v-card class="mb-5 blue lighten-5" v-for="(hItem,i) in bussinfoItems" :key="i">
+							<v-card-title>
+								<v-row dense float class="float-right">
+									<v-col cols="12" class="">
+										<div v-if="bussinfoItems.length > 1" class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
+										<!-- 户新建时，户序号存在的显示批量生成按钮 -->
+										<v-btn v-if="is_btn_add && hItem.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+										 rounded dark @click.stop="openQuick(hItem)">批量</v-btn>
+										<!-- 户新建时，至少保留一个户 -->
+										<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
+										 rounded dark @click.stop="delItem(i)">删除</v-btn>
+									</v-col>
+									<span>{{hItem.zl}}</span>
+								</v-row>
+							</v-card-title>
+							<v-card-text>
+								<bit-res-h :h="hItem" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
+							</v-card-text>
+						</v-card>
+					
 					</v-form>
 					<template>
 						<v-row justify="center">
@@ -75,7 +73,7 @@
 										</v-card-text>
 										<v-card-actions>
 											<v-col class="pt-0 d-flex justify-space-around" cols="12">
-												<v-btn width="40%" color="blue darken-1" dark @click="quickCreate()">批量生成</v-btn>
+												<v-btn x-large color="primary" @click="quickCreate()">批量生成</v-btn>
 											</v-col>
 										</v-card-actions>
 									</v-form>
@@ -86,18 +84,19 @@
 				</div>
 			</div>
 		</template>
-		<!-- 悬浮按钮区 -->
-		<v-btn v-if="is_btn_add" color="blue darken-3" fab fixed dark right bottom @click="save()">
-			保存
-		</v-btn>
-		<v-btn v-if="is_btn_zx" color="blue darken-3" fab fixed dark right bottom @click="cancel()">
-			注销
-		</v-btn>
+		<!-- 按钮区 -->
+		<v-col class="d-flex justify-space-around" cols="12">
+			<v-btn v-if="is_btn_add" x-large color="primary" @click="save()">
+				保存
+			</v-btn>
+			<v-btn v-if="is_btn_zx" x-large color="primary" @click="cancel()">
+				注销
+			</v-btn>
+		</v-col>
 	</div>
 </template>
 
 <script>
-	import Vue from 'vue';
 	import {
 		NOEmpty,
 		intMaxLength,
@@ -136,7 +135,6 @@
 				intMaxLength,
 				floorRules
 			},
-			ywbh_yw: null, //业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null, //相当于原来的业务大类
 			paramObj: null,
 			yw_obj: {},
@@ -144,7 +142,9 @@
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数', this.paramObj)
+			this.ywdl = this.paramObj.ywdl
 			this.ywxh = this.paramObj.ywxh
+			this.setTitle()
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if (res && res.rows && res.rows.length > 0) {
@@ -160,10 +160,16 @@
 
 		},
 		computed: {
-
 		},
 
 		methods: {
+			setTitle(){
+				if (this.ywdl == 6708) {
+					this.$setAppBar("户新建详情")
+				} else {
+					this.$setAppBar("户注销详情")
+				}
+			},
 			/**
 			 * 打开快速新建户
 			 */
@@ -213,7 +219,7 @@
 					}
 					const postData = {
 						ywxh: this.ywxh,
-						ywbh: this.ywbh_yw,
+						ywbh: this.yw_obj.ywbh,
 						hxh: this.plobj.click_item.hxh,
 						qsc_begin: this.plobj.qsc_begin,
 						qsc_end: this.plobj.qsc_end,
@@ -256,9 +262,6 @@
 						console.log('页面初始化数据', resp)
 						//获取数据并校验数据
 						this.yw_obj = resp
-						if (this.paramObj.ywbh) {
-							this.ywbh_yw = this.paramObj.ywbh
-						}
 						if (resp && resp.h && resp.h.length > 0) {
 							this.bussinfoItems = resp.h
 						}
@@ -269,15 +272,14 @@
 			//校验是否编辑
 			checkIfEdit() {
 				console.log("校验是否编辑");
-				// Vue.prototype.if_entered_detail = true;
-				if (this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
+				if (this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
 						this.is_btn_add = true
 					}
-				} else if (this.ywxh == 8033 && this.paramObj.type && this.paramObj.type == 'zyzx') { //注销first
+				} else if (this.ywxh == 8033) { //注销first
 					this.is_btn_zx = true
-				} else if (this.ywxh == 8023 && this.paramObj.type && this.paramObj.type == 'zyxj') { //新建first
+				} else if (this.ywxh == 8023) { //新建first
 					let obj = {}
 					this.bussinfoItems.push(obj)
 					this.is_btn_add = true
@@ -322,13 +324,12 @@
 					}
 					const postData = {
 						ywxh: this.ywxh,
-						ywbh: this.ywbh_yw,
+						ywbh: this.yw_obj.ywbh,
 						h: this.bussinfoItems
 					}
 					zy_add('h', postData).then(resp => {
 						console.log('保存返回值:', resp)
 						if (resp) {
-							this.ywbh_yw = resp.ywbh
 							this.yw_obj = resp
 							if (resp.h && resp.h.length > 0) {
 								this.bussinfoItems = resp.h
@@ -348,13 +349,13 @@
 			cancel() {
 				const postData = {
 					ywxh: this.ywxh,
-					ywbh: this.ywbh_yw,
+					ywbh: this.paramObj.ywbh,
 					h: this.bussinfoItems
 				}
 				zyCancel('h', postData).then(resp => {
 					this.yw_obj = resp;
-					this.ywbh_yw = resp.ywbh;
 					this.is_btn_zx = false
+					this.$router.back();					
 					this.$message.success("操作成功")
 				}).catch((err) => {
 					// this.$message.error(err)

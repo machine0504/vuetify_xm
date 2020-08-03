@@ -172,28 +172,32 @@ export default {
 						.then(res => {
 							console.log(res);
 							res.forEach((item, i) => {
-								//住建
-								this.typeArray.push({
-									name: item.llywmc,
-									fn: () => {
-										this.$bit.router.push(
-											item.children.length <= 1 ? item.children[0].hddyymxh : 'filecard',
-											{
-												data: item.children.length <= 1 ? '' : item.children
+								//交易系统的菜单，有父级直接跳转配置的父级路由，不再进入filecard界面。
+								if (item.xtmc === '交易') {
+									this.typeArray.push({
+										name: item.llywmc,
+										fn: () => {
+											this.$bit.router.push(item.hddyymxh,true);
+										},
+										show: true,
+										src: require(`../../assets/zjfg1/${item.llywmc
+														.replace(new RegExp(/(：)/g), '')
+														.replace('|', '')
+														.replace('+', '')
+														.replace('/', '')}.svg`)
+									});
+								} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
+									for(let sunItem of item.children){
+										this.typeArray.push({
+											name: sunItem.llywmc+"-"+sunItem.hdmc,//业务名称+步骤
+											fn: () => {
+												this.$bit.router.push(sunItem.hddyymxh,true);
 											},
-											true
-										);
-									},
-									show: true,
-									src:
-										item.xtmc === '公共'
-											? require('../../assets/icon.png')
-											: require(`../../assets/zjfg1/${item.llywmc
-													.replace(new RegExp(/(：)/g), '')
-													.replace('|', '')
-													.replace('+', '')
-													.replace('/', '')}.svg`)
-								});
+											show: true,
+											src:require('../../assets/icon.png')
+										});
+									}
+								}
 							});
 							this.inite();
 						});
@@ -266,9 +270,9 @@ export default {
 							// //去除重复名称
 							// this.typeArray = deleteName(this.typeArray);
 							// //临时显示图标
-							// let menuarr=['现房抵押','存量房抵押','存量房最高额抵押','在建工程抵押']
-							// this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
-							// this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
+							let menuarr=['卖抵期房','买抵期房','卖期房','买期房','卖抵现房','买抵现房','卖现房','买现房','转出抵存量房','转入抵存量房','转出存量房','转入存量房']
+							this.typeArray=showMenu(menuarr,this.typeArray,this.expanArray).typeArray
+							this.expanArray=showMenu(menuarr,this.typeArray,this.expanArray).expanArray
 							// //中文拼音排序
 							this.typeArray = spellRow(this.typeArray);
 							//this.inite();
@@ -297,7 +301,6 @@ export default {
 		},
 		async useInitFn() {
 			await this.$api.getGrInfo().then(async res => {
-					//alert(res.userinfo.grqch+'→'+this.$bit.storage.getItem('isToken'))
 					console.log('getGrInfo', res);
 					if (res.dwinfo !== undefined) {
 						this.dwinfo = res.dwinfo;
@@ -335,7 +338,7 @@ export default {
 		 * 单位的相关操作
 		 */
 		orgDeal(ywdl, ywxh) {
-			this.$router.push(`/ctt/res/dw/list?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
+			this.$router.push(`/ctt/res/dw/change?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
 		},
 		//有目标页跳转目标页
 		async topathFn() {

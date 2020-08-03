@@ -261,7 +261,6 @@ export default {
 		},
 		grData(nVal,oVal){
 			this.grData = nVal;
-			console.log(999555111,this.grData)
 		}
 	}
 }

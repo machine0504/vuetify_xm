@@ -1,7 +1,14 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理"></bit-title>
+			<bit-title title="业务处理">
+				<template slot="btn">
+					<v-btn depressed text color="primary" @click="yewuFresh">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-title>
 		</div>
 		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
@@ -20,14 +27,20 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn>
+					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn> -->
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
 				</v-card-actions>
 			</v-card>
+			<v-card v-if="yewuItems.length == 0">
+				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
+			</v-card>
 		</div>
 		<v-btn v-if="ywxh==7973" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
+		</v-btn>
+		<v-btn v-if="ywxh==8003" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
 		<template v-if="ywxh==7983 || ywxh==7993 || ywxh==8003 || ywxh==8013">
@@ -35,8 +48,9 @@
 				<bit-title title="层列表"></bit-title>
 			</div>
 			<div>
-				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
+				<v-card v-show="!selectedFjzy||selectedFjzy===item.ch" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
+						<v-checkbox v-if="ywxh==8003" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="层序号" v-model="item.zrzh" disabled></bit-input>
@@ -56,9 +70,6 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<!-- <v-btn v-if="ywxh==7973" x-large color="primary" @click="zyDetail(item)">
-							详细
-						</v-btn> -->
 						<v-btn v-if="ywxh==7983" x-large color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
@@ -69,6 +80,9 @@
 							拆分
 						</v-btn>
 					</v-card-actions>
+				</v-card>
+				<v-card v-if="ziyuanItems.length == 0">
+					<bit-empty :tip="$CT.LIST_SIZE_0_MSG_RES"></bit-empty>
 				</v-card>
 			</div>
 		</template>
@@ -91,6 +105,7 @@
 			headers:null,
 			ywdl:null,
 			ywxh:null,//业务序号
+			selectedFjzy:null
 		}),
 		created() {
 			this.ywdl = this.$route.query.ywdl;
@@ -111,6 +126,10 @@
 				this.$setAppBar("层拆分-填写")
 			} else if (this.ywdl == 6703 && this.ywxh == 8018) {
 				this.$setAppBar("层拆分-审核")
+			} else if (this.ywdl == 6698 && this.ywxh == 8003) {
+				this.$setAppBar("层合并-填写")
+			} else if (this.ywdl == 6698 && this.ywxh == 8008) {
+				this.$setAppBar("层合并-审核")
 			}else {
 				this.$setAppBar("层")
 			}
@@ -126,54 +145,59 @@
 			 		Vue.prototype.if_entered_detail = false;
 			 	}
 			 } */
-			 
-			this.queryByPage();			
+			 this.yewuFresh()
+			 if(this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
+			 	this.ziyuanFresh()
+			 }	
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
 		},
 		methods: {
-			// 分页查询
-			queryByPage() {
-				
-				this.yewuItems = []
-				/**
-				 * 业务查询列表
-				 */
-				let ywxh = this.ywxh
-				let postData = {}
-				postData.zylx = "c1"
-				postData.zt = "0"
-				zyyw_querylistBydwmc(ywxh,'c1', 1, 999, postData).then(resp => {
+			checkboxBt(_item,checkbox){
+				if(checkbox){
+					this.selectedFjzy=_item.ch
+				}else{
+					if(this.checkItemNum().length<1){
+						this.selectedFjzy=null
+					}
+				}
+			},
+			//业务待处理列表
+			yewuFresh() {
+				zyyw_querylistBydwmc(this.ywxh, 'c1', 1, 999, {
+					zt: 0,
+					zylx: "c1"
+				}).then(resp => {
 					this.yewuItems = resp.rows
 				})
-				if(this.ywdl != "6683"){
-					this.ziyuanItems = []
-					let postData = {
-						zl: this.zl,
-						zrzh: this.zrzh,
-					}
-					zy_querybycjrdwmc_all('c1', postData).then(resp => {
-						this.ziyuanItems = resp.rows
-					})
+			},
+			//可操作的资源列表
+			ziyuanFresh() {
+				let postData = {
+					// zl: this.zl,
+					// zrzh: this.zrzh,
 				}
+				zy_querybycjrdwmc_all('c1', postData).then(resp => {
+					this.ziyuanItems = resp.rows
+				})
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("c1", item.ywbh, ()=>{this.queryByPage()});
+				this.$ctt_deleteYw("c1", item.ywbh, ()=>{this.yewuFresh()});
 			},
 			//提交
 			tijiao(item) {
 				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
 					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.queryByPage()
+					this.yewuFresh()
 				})
 			},
 			//回退
 			huitui(item) {
 				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
 					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.queryByPage()
+					this.yewuFresh()
 				})
 			},
 			// 详情
@@ -252,20 +276,33 @@
 				});
 			},
 			/**
+			 * 返回ziyuanItems中选中的数据
+			 */
+			checkItemNum(){
+				let arr = []
+				for(let i of this.ziyuanItems){
+					if(i.checked){
+						arr.push(i)
+					}
+				}
+				return arr
+			},
+			/**
 			 * 合并
 			 */
 			async goMerge(){
-				if(this.$ctt_checkMerge(this.selectedItems, "c1", "ch")){
+				let selectedItems=this.checkItemNum()
+				if(this.$ctt_checkMerge(selectedItems, "c1", "ch")){
 					let haveRight = false;//资源是否有权利
-					await this.$zy_querySfql("c1",this.selectedItems).catch(err => {
+					await this.$zy_querySfql("c1",selectedItems).catch(err => {
 						haveRight = true;
 					});
 					if(haveRight){
 						return false;
 					}
 				 	this.$store.commit('CTTYw/zy/clearOrigins')
-					this.$store.commit('CTTYw/zy/setOrigins',this.selectedItems)
-					this.$bit.router.push('/ctt/ziyuan/c1/merge',{
+					this.$store.commit('CTTYw/zy/setOrigins',selectedItems)
+					this.$bit.router.push('/ctt/res/c1/merge',{
 						type:'zyhb',
 						ywdl:this.ywdl,
 						ywxh:this.ywxh
@@ -285,5 +322,12 @@
 </script>
 
 <style>
-
+	.check-box{
+		position: absolute;
+		right: 5px;
+		top: 2px;
+		z-index: 1;
+		min-width: initial !important;
+		padding: 0 !important;
+	}
 </style>

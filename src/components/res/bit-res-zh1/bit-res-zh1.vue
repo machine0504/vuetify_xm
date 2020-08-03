@@ -24,12 +24,12 @@
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-autocomplete v-show="isAdd" label="开发企业" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
-			item-text="dwqch" item-value="dwqch" clearable  auto-grow></bit-autocomplete>
+			item-text="dwqch" item-value="dwqch" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="开发企业" v-model="zh1.kfdwmc" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-autocomplete v-show="isAdd" label="测绘机构" v-model="zh1.chdwmc" select :items="chdwQuery" :text="zh1.chdwmc"
-			item-text="dwqch" item-value="dwqch" clearable  auto-grow></bit-autocomplete>
+			item-text="dwqch" item-value="dwqch" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="测绘机构" v-model="zh1.chdwmc" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
