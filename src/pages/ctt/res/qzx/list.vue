@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="doFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -21,7 +21,10 @@
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+							<bit-input auto-grow label="期幢坐落" v-model="item.qzhzl" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="现幢坐落" v-model="item.xzhzl" disabled></bit-input>
 						</v-col>
 					</v-row>
 				</v-card-text>
@@ -85,6 +88,12 @@
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="期幢坐落" v-model="item.qzhzl" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="现幢坐落" v-model="item.xzhzl" disabled></bit-input>
+							</v-col>
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
@@ -142,9 +151,9 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
-					zylx: "zh1"
+					zylx: "qzx"
 				}).then(resp => {
 					this.yewuItems = resp.rows
 				})
@@ -165,9 +174,10 @@
 			 * 查询期转现新建办结的业务
 			 */
 			qzxxjFresh() {
-				zyyw_querylistBydwmc(6733, 'zh1', 1, 999999, {
+				zyyw_querylistBydwmc(6733, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
 					sfzx: -1,
 					zt: 1,
+					zylx: "qzx"
 				}).then(resp => {
 					this.qzxItems = resp.rows
 				})
