@@ -294,7 +294,12 @@ export default {
 		},
 		//流程进度
 		goProcessFn(item) {
-			this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			if(item.xtmc=='一体化'){
+				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}else{
+				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}
+			
 		},
 		//详情
 		async goDetailFn(item) {
