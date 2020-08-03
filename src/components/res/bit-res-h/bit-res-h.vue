@@ -1,8 +1,8 @@
 <template>
 	<v-row>
-		<v-col v-if="hideCols.indexOf('hxh') == -1" class="py-0" cols="12" sm="6" lg="4">
+		<!-- <v-col v-if="hideCols.indexOf('hxh') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="户序号" v-model="h.hxh" disabled></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col v-if="hideCols.indexOf(',zl') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="坐落" v-model="h.zl" auto-grow disabled></bit-input>
 		</v-col>

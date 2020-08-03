@@ -29,7 +29,7 @@
 		</template>
 		<!-- 按钮区 -->
 		<v-col v-if="is_btn_hb" class="d-flex justify-space-around" cols="12">
-			<v-btn x-large color="primary" @click="mergeSave()">合并</v-btn>
+			<v-btn x-large color="primary" @click="mergeSave()">保存</v-btn>
 		</v-col>
 	</div>
 </template>
@@ -39,17 +39,12 @@
 	
 	export default {
 		data: () => ({
-			activeBtn: 0,
-			//是否变更成功
-			is_success: false,
-			ywbh:null,
 			is_btn_hb:false,
 			zhxx: {}, //合并后户
 			oldItems: [], //合并前户集合
 			valid: true, //form表单校验结果
 			paramObj:{},
 			zdxhItems:[],
-			panel:0,
 			yw_obj:{}
 		}),
 		computed: {
@@ -96,9 +91,6 @@
 					console.log('页面初始业务数据:',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
-					if(this.paramObj.ywbh){
-						this.ywbh = this.paramObj.ywbh
-					}
 					if(resp && resp.zh1s && resp.zh1s.length>0){
 						let zh1s = resp.zh1s[0]
 						if(zh1s.oldzh1){
@@ -113,7 +105,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if (this.ywxh == 7953) {//幢拆分-填写
+				if (this.ywxh == 7953) {//幢合并-填写
 					this.is_btn_hb = true;
 				}
 			},
@@ -158,7 +150,7 @@
 					}
 					let postData = {
 						ywxh: this.ywdl,
-						ywbh:this.ywbh,
+						ywbh: this.yw_obj.ywbh,
 						"zh1s":[{
 							"oldzh1": this.oldItems,
 							"zh1": [this.zhxx]
@@ -166,7 +158,7 @@
 					}
 					
 					zyMerge("zh1", postData).then(resp => {
-						this.ywbh=resp.ywbh
+						this.yw_obj = resp
 						this.zhxx = resp.zh1s[0].zh1[0]
 						this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);

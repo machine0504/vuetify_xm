@@ -29,7 +29,7 @@
 		<!-- 按钮区 -->
 		<v-col v-if="is_show_btn" class="d-flex justify-space-around" cols="12">
 			<v-btn x-large color="primary" @click="splitSave()">
-				拆分
+				保存
 			</v-btn>
 		</v-col>
 	</div>
@@ -155,12 +155,6 @@
 					if(this.newItems.length < 2){
 						this.$message.error("拆分后的幢不应少于2个，请确认")
 						return false
-					}
-					for (let i = 0; i < this.newItems.length-1; i++) {
-						if(this.newItems[i].lh==this.newItems[i+1].lh){
-							this.$message.error('拆分后序号'+(i+1)+'的楼号与序号'+(i+2)+'的楼号相同,需变更!')
-							return false
-						}
 					}
 					
 					for (let i = 0; i < this.newItems.length; i++) {
