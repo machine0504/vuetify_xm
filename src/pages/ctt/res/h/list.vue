@@ -34,7 +34,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn> -->
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn>
 					<v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详细</v-btn>
@@ -49,8 +49,12 @@
 			<div class="bit-title">
 				<bit-title title="户列表"></bit-title>
 			</div>
-			<div  v-if="ziyuanLoadSt != 'success'">
-				<v-card>
+			<v-col cols="12" class="py-2">
+				<bit-select label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
+			</v-col>
+			<div v-if="ziyuanLoadSt != 'success'">
+				<v-card min-height="250px">
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
 					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
 				</v-card>
 			</div>
@@ -118,39 +122,39 @@
 
 	export default {
 		data: () => ({
+			zxh: null,
 			ywxh: null,
 			ywdl: null,
 			selectedFjzy:null,
 			ziyuanLoadSt: '',
 			yewuItems: [],
 			ziyuanItems: [],
-			selectedItems: []
+			selectedItems: [],
+			zxhItems: []
 		}),
 		created() {
 			console.log("户新建",Vue.prototype.if_entered_detail)
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
+			
 			this.setTitle()
-			this.yewuFresh()
-			this.ziyuanFresh()
-			
-			if(this.ywxh==8023){//新建填写
-				if(Vue.prototype.if_entered_detail != true){//没有进入过详情界面
-					this.$bit.router.push('/ctt/res/h/yw/detail',{
-						ywxh:this.ywxh
-					},true)
-				}else{
-					//进入过了，这里再次重置
-					Vue.prototype.if_entered_detail = false;
-				}
+			if(this.ywxh==8023&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/h/yw/detail',{
+					ywdl:this.ywdl,
+					ywxh:this.ywxh
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh()
+				// 初始化筛选区域的下拉框幢数据
+				zy_querybycjrdwmc_all('zh1').then(res => {
+					if(res && res.rows && res.rows.length>0){
+						this.zxhItems = res.rows
+						this.ziyuanFresh()
+					}
+				})
 			}
-			// 初始化筛选区域的下拉框幢数据
-			// zy_querybycjrdwmc_all('zh1').then(res => {
-			// 	if(res && res.rows && res.rows.length>0){
-			// 		this.zxhItems = res.rows
-			// 	}
-			// })
-			
 		},
 		computed: {},
 		methods: {
@@ -192,9 +196,7 @@
 			ziyuanFresh() {
 				if(this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 					let postData = {
-						// zxh: this.zxh?this.zxh:null,
-						// zl : this.zl,
-						// hxh : this.hxh,
+						zxh: this.zxh?this.zxh:this.zxhItems[0].zxh,
 					}
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
@@ -202,6 +204,9 @@
 						console.log(this.ziyuanItems.length)
 					})
 				}
+			},
+			zxhQuery(){
+				this.ziyuanFresh()
 			},
 			//过滤资源信息
 			checkboxBt(_item,checkbox){
