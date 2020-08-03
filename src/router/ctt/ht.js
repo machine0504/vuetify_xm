@@ -60,7 +60,7 @@ export default [
         meta:{ title: '存量房网签居间合同',cttBar: true}
     },
     {
-        path: 'ht/template',
+        path: 'ht/template/:operate?',
         name: 'ctt-ht-template',
         component: () => import('@/pages/ctt/ht/custom-template'),
         meta:{ title: '合同模版编辑',cttBar: true}

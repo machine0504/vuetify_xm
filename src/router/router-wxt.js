@@ -1,13 +1,6 @@
 //路由
 export default [
 	{
-		path: '/entry',
-		name: 'entry',
-		component: () => import('@/pages/entry/entry'),
-		meta:{
-			auth:true
-		}
-	}, {
 		path: '/applyzydy',
 		name: 'applyzydy',
 		component: () => import('@/pages/apply/applyzydy'),
