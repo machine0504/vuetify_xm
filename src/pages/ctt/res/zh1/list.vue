@@ -87,6 +87,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
@@ -105,9 +106,18 @@
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
-			this.yewuFresh();
-			if(this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
-				this.ziyuanFresh();
+			if(this.ywxh==7923&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/zh1/yw/detail',{
+					ywdl:this.ywdl,
+					ywxh:this.ywxh,
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh();
+				if(this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
+					this.ziyuanFresh();
+				}
 			}
 		},
 		computed: {},

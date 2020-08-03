@@ -86,6 +86,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
@@ -103,9 +104,18 @@
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.setTitle()
-			this.yewuFresh()
-			if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
-				this.ziyuanFresh()
+			if(this.ywxh==7873&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/zd/yw/detail',{
+					type:'zyxj',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh()
+				if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
+					this.ziyuanFresh()
+				}
 			}
 		},
 		computed: {},
@@ -131,7 +141,7 @@
 					this.$setAppBar("宗地注销-审核")
 				}else if (this.ywxh == 7893) {
 					this.$setAppBar("宗地变更-填写")
-				}else if (this.ywxh == 7948) {
+				}else if (this.ywxh == 7898) {
 					this.$setAppBar("宗地变更-审核")
 				}else if (this.ywxh == 7903) {
 					this.$setAppBar("宗地合并-填写")

@@ -133,22 +133,19 @@
 			}else {
 				this.$setAppBar("层")
 			}
-			
-			/* if(this.ywxh==7973){//新建填写
-			 	if(Vue.prototype.if_entered_detail != true){//没有进入过详情界面
-			 		this.$bit.router.push('/ctt/res/c1/yw/detail',{
-			 			type:'zyxj',//区分资源列表中详细和注销与变更的
-			 			ywxh:this.ywxh,
-			 		},true)
-			 	}else{
-			 		//进入过了，这里再次重置
-			 		Vue.prototype.if_entered_detail = false;
-			 	}
-			 } */
-			 this.yewuFresh()
-			 if(this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
-			 	this.ziyuanFresh()
-			 }	
+			if(this.ywxh==7973&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/c1/yw/detail',{
+					type:'zyxj',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh()
+				if(this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
+					this.ziyuanFresh()
+				}	
+			}
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
