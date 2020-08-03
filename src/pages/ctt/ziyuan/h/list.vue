@@ -32,7 +32,7 @@
 				 disable-sort>
 					<template v-slot:item.actions="{ item }">
 						<template v-if="activeBtn == -1">
-							<v-btn class="ml-1" color="green lighten-4" small rounded @click="zyDetail(item)">
+							<v-btn v-if="ywxh!=8033 && ywxh!=8043" class="ml-1" color="green lighten-4" small rounded @click="zyDetail(item)">
 								详细
 							</v-btn>
 							<v-btn v-if="ywxh==8033" class="ml-1" color="blue lighten-4" small rounded @click="goCancel(item)">
@@ -46,9 +46,9 @@
 							</v-btn>
 						</template>
 						<template>
-							<v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
+							<!-- <v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh == '首活动'" class="ml-1" color="red lighten-4" small rounded @click="shanchu(item)">
 								删除
-							</v-btn>
+							</v-btn> -->
 							<v-btn v-if="activeBtn == 0 && item.zt == 0 && item.hdwzh != '首活动'" class="ml-1" color="red lighten-4" small rounded @click="huitui(item)">
 								回退
 							</v-btn>
@@ -70,20 +70,20 @@
 		<v-btn v-if="activeBtn == -1" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark left bottom @click.stop="drawer = !drawer">
 			筛选
 		</v-btn>
-		<v-btn v-if="activeBtn == -1 && ywxh==8023" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==8023" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-btn v-if="activeBtn == -1 && ywxh==8053" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
-		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
+		<v-bottom-navigation v-if="ywxh==8033 || ywxh==8043 || ywxh==8053 || ywxh==8063" v-model="qhbtn" fixed color="blue lighten-1">
 			<v-btn @click="hFresh()">
-				<span>户列表</span>
+				<span>可操作资源列表</span>
 				<v-icon>mdi-locker-multiple</v-icon>
 			</v-btn>
 			
 			<v-btn v-if="ywxh==8023 || ywxh==8033 || ywxh==8043 || ywxh==8053 || ywxh==8063" @click="resetFresh_0()">
-				<span>填写</span>
+				<span>提交下一步</span>
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
 			</v-btn>
 			<v-btn v-if="ywxh==8028 || ywxh==8038 || ywxh==8048 || ywxh==8058 || ywxh==8068" @click="resetFresh_0()">
@@ -91,20 +91,20 @@
 				<v-icon>mdi-clipboard-arrow-right</v-icon>
 			</v-btn>
 
-			<v-btn @click="resetFresh_1()">
+			<!-- <v-btn @click="resetFresh_1()">
 				<span>反馈</span>
 				<v-icon>mdi-clipboard-check</v-icon>
-			</v-btn>
+			</v-btn> -->
 		</v-bottom-navigation>
 	</v-container>
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querySfql,
 		zy_querybycjrdwmc,
 		zyyw_querylistBydwmc,
-		zyBusinessDelete,
 		zy_querybycjrdwmc_all
 	} from '@/apis/ctt-yw/zy.js'
 
@@ -137,9 +137,27 @@
 			ywxh:null,
 		}),
 		created() {
+			console.log("户新建",Vue.prototype.if_entered_detail)
+			this.ywdl = this.$route.query.ywdl;
+			this.ywxh = this.$route.query.ywxh;
+			if(this.ywxh==8023){//新建填写
+				this.qhbtn = 0;
+				this.activeBtn = 0;
+				if(Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+					this.$bit.router.push('/ctt/ziyuan/h/yw/detail',{
+						type:'zyxj',//区分资源列表中详细和注销与变更的
+						ywxh:this.ywxh
+					},true)
+				}else{
+					//进入过了，这里再次重置
+					Vue.prototype.if_entered_detail = false;
+				}
+			}
+			if(this.ywxh==8028 || this.ywxh==8038 || this.ywxh==8048 || this.ywxh==8058 || this.ywxh==8068){//审核的阶段
+				this.qhbtn = 0;
+				this.activeBtn = 0;
+			}
 			this.$ctt_dbdhl_init(this,"qhbtn","activeBtn");
-			this.ywdl = this.$route.query.ywdl
-			this.ywxh = this.$route.query.ywxh
 			//初始化筛选区域的下拉框幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
@@ -147,6 +165,7 @@
 				}
 			})
 			this.queryByPage()
+			
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
@@ -203,23 +222,12 @@
 					]
 				}else if(this.activeBtn == 0){
 					this.headers =[
-						{text: '业务编号', value: 'ywbh', align: 'center'},
-						{text: '创建者', value: "cjrmc", align: 'center'},
-						{text: '申请时间',value: "cjsj",align: 'center'},
-						{text: '业务状态',value: "ztmc",align: 'center'},
-						{text: '步骤名称',value: 'bzmc',align: 'center'},
-					    {text: '坐落',value: 'zl',align: 'center', width:"40%"},
+					    {text: '坐落',value: 'zl',align: 'center', width:"80%"},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else if(this.activeBtn == 1){
 					this.headers =[
-						{text: '业务编号', value: 'ywbh', align: 'center'},
-						{text: '创建者', value: "cjrmc", align: 'center'},
-						{text: '申请时间',value: "cjsj",align: 'center'},
-						{text: '办结时间',value: "wcsj",align: 'center'},
-						{text: '业务状态',value: "ztmc",align: 'center'},
-						{text: '步骤名称',value: 'bzmc',align: 'center'},
-						{text: '坐落',value: 'zl',align: 'center', width:"40%"},
+						{text: '坐落',value: 'zl',align: 'center', width:"80%"},
 						{text: '操作',value: 'actions',align: 'center',sortable: false}
 					]
 				}else{

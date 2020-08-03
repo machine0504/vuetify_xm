@@ -221,8 +221,6 @@ export default {
 						}
 					}
 					this.$message.success("操作成功")
-			   }).catch((err) => {
-				   this.$message.error(err)
 			   })
 			} else {
 			    this.$message.error('输入校验不合格!')
@@ -241,8 +239,6 @@ export default {
 				this.is_btn_zx=false
 				this.showBtn=false
 				this.$message.success("操作成功")
-			}).catch((err) => {
-				this.$message.error(err)
 			})
 		},
 	}

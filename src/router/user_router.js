@@ -39,6 +39,14 @@ export default [{
   path: '/user/tranfer',
   name: 'tranfer',
   component: () => import('../pages/user/tranfer/index')
+}, {
+  path: '/user/myhouses',
+  name: 'myhouses',
+  component: () => import('../pages/user/tranfer/myhouses')
+}, {
+  path: '/user/entry',
+  name: 'addhouse',
+  component: () => import('../pages/user/tranfer/addhouse')
 },{
   path: '/user/myunit',
   name: 'myunit',

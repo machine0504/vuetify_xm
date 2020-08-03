@@ -8,26 +8,7 @@
 			</div>
 		</template>
 		<!-- 业务基本信息 -->
-		<template v-if="ywbh_yw">
-			<div class="bit-title">
-				<bit-title title="业务基本信息"></bit-title>
-			</div>
-			<div class="seller-content">
-				<div class="seller-div mb-3">
-					<v-card class="pt-2">
-						<v-card-text class="py-2 px-0 pb-0" elevation="5">
-							<v-row class="pa-0 ma-0">
-								<template>
-									<v-col class="pa-0 px-2" cols="12" sm="6" lg="6">
-										<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
-									</v-col>
-								</template>
-							</v-row>
-						</v-card-text>
-					</v-card>
-				</div>
-			</div>
-		</template>
+		<bit-hd :data="yw_obj"></bit-hd>
 		<!-- 户信息 -->
 		<template>
 			<div class="bit-title">
@@ -77,18 +58,18 @@
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="起始层-开始" v-model="plobj.qsc_begin" hint="必填" type="number" :rules="validateRules.floorRules"
+													<bit-input label="起始层-开始" v-model="plobj.qsc_begin" hint="必填" :rules="validateRules.floorRules"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="起始层-结束" v-model="plobj.qsc_end" hint="必填" type="number" :rules="validateRules.floorRules"
+													<bit-input label="起始层-结束" v-model="plobj.qsc_end" hint="必填" :rules="validateRules.floorRules"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="户号-开始" v-model="plobj.hh_begin" hint="必填" type="number" :rules="validateRules.int3Rules" clearable></bit-input>
+													<bit-input label="户号-开始" v-model="plobj.hh_begin" hint="必填" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="户号-结束" v-model="plobj.hh_end" hint="必填" type="number" :rules="validateRules.int3Rules" clearable></bit-input>
+													<bit-input label="户号-结束" v-model="plobj.hh_end" hint="必填" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -116,11 +97,10 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		NOEmpty,
-		int3Rules,
-		mjRules,
-		intRules,
+		intMaxLength,
 		floorRules
 	} from '@/common/validate-rules';
 
@@ -142,25 +122,18 @@
 				click_item: {}
 			},
 			dialog: false,
-			showBtn: false,
 			isFristSave: false, //首次户新建，还未保存并且没有业务编号
 			is_btn_add: false, //是否处于户新建填写阶段（未生成业务编号、已生成业务编号）
 			is_btn_zx: false, //是否处于户注销填写阶段
 			//form表单校验结果
 			valid: true,
 			valid_piliang: true,
-			//form 输入项
-			zxh: '',
-			// bussinfo: {},
 			bussinfoItems: [],
 			zh1: [],
-			jzhwzht: '',
 			//校验规则
 			validateRules: {
 				NOEmpty,
-				int3Rules,
-				mjRules,
-				intRules,
+				intMaxLength,
 				floorRules
 			},
 			ywbh_yw: null, //业务编号,即保存五大功能,不是资源上的业务编号
@@ -258,7 +231,7 @@
 						this.dialog = false
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 				} else {
 					this.$message.error(this.$CT.ERR_NOT_NULL);
@@ -295,7 +268,8 @@
 			},
 			//校验是否编辑
 			checkIfEdit() {
-				console.log("校验是否编辑")
+				console.log("校验是否编辑");
+				Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.type && this.paramObj.type == 'tx' && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
@@ -357,12 +331,13 @@
 							this.ywbh_yw = resp.ywbh
 							if (resp.h && resp.h.length > 0) {
 								this.bussinfoItems = resp.h
-								this.isFristSave = false
+								this.isFristSave = false;
+								this.$router.back();
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}
 					}).catch((err) => {
-						this.$message.error(err)
+						// this.$message.error(err)
 					})
 				} else {
 					this.$message.error('输入校验不合格!')
@@ -376,11 +351,12 @@
 					h: this.bussinfoItems
 				}
 				zyCancel('h', postData).then(resp => {
+					this.yw_obj = resp;
 					this.ywbh_yw = resp.ywbh;
 					this.is_btn_zx = false
 					this.$message.success("操作成功")
 				}).catch((err) => {
-					this.$message.error(err)
+					// this.$message.error(err)
 				})
 			},
 		}

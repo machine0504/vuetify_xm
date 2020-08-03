@@ -1,24 +1,6 @@
 <template>
 	<div class="page-detail pa-3">
 	<!-- 业务基本信息 -->
-	<template v-if="ywbh_yw">
-		<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
-		<div class="seller-content">
-			<div class="seller-div mb-3">
-				<v-card class="pt-2">
-					<v-card-text class="py-2 px-0 pb-0" elevation="5">
-						<v-row class="pa-0 ma-0">
-							<template>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-									<bit-input disabled label="业务编号" :value="ywbh_yw"></bit-input>
-								</v-col>
-							</template>
-						</v-row>
-					</v-card-text>
-				</v-card>
-			</div>
-		</div>
-	</template>
 	<template>
 		<div class="bit-title"><bit-title title="户信息"></bit-title></div>
 		<div class="seller-content">
@@ -88,7 +70,7 @@
 			is_show_btn:true,
 			zh1: [],
 			//底部导航
-			activeBtn: 0,
+			activeBtn: 1,
 			//是否正在编辑
 			is_success: false,
 			obj: {}, //拆分前户
@@ -263,7 +245,7 @@
 						this.newItems = resp.hs[0].h
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 				} else {
 					this.$message.error("输入校验不合格!");

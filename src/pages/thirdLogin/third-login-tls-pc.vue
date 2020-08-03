@@ -34,17 +34,18 @@ export default {
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
 				this.$store.commit('isLogin', false);
-				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
+				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`,{errorHandle:false}).then(async res => {
 					this.$bit.storage.setItem('isLogin', true);
 					this.$bit.storage.setItem('isToken', res.token);
-					this.$bit.storage.setItem('wstToken', _wstToken);
-					this.$bit.storage.setItem('_fromLogin', 'third-login-tls-pc');
+					this.$bit.storage.setItem('_fromLogin', '/third-login-tls-pc');
 					this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 					await this.$bit.router.replace(replaceUrl);
-				}).catch(async err=>{})
+				}).catch(async err=>{
+					await this.$confirm('登录失败,请重试!',[{text:'取消'},{text:'重试',onPress:async()=>{await this.tlsPcLogin()}}])
+				})
 			} else {
 				//没有token
 				//已登录
@@ -53,11 +54,8 @@ export default {
 					await this.$bit.router.replace(replaceUrl);
 				} else {
 					//未登录
-					let wstLoginUrl = 'https://sso.ahzwfw.gov.cn/uccp-user/resources/appSystem/login/login-select.html?callback=' + encodeURIComponent(herfStr);
+					let wstLoginUrl = 'http://yth.tlsbdc.cn/ii-ui/ahtl/tyrz?callback=' + encodeURIComponent(herfStr);
 					window.location.replace(wstLoginUrl);
-					// await this.$confirm('未获取到token,请重试!',[{text:'知道了',onPress:()=>{
-					// 	this.$bit.plugins.bitExit();
-					// }}])
 				}
 			}
 		}

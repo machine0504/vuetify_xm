@@ -1,8 +1,8 @@
 <template>
 	<v-row>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地序号" v-model="zd.zdxh" disabled></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="地籍子区名称" v-model="zd.djzqxh" :disabled="!isAdd"
 			:items="djzqxhItems"  item-text="djzqmc" item-value="djzqxh" :rules="validateRules.NOEmpty"></bit-select>
@@ -10,9 +10,9 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地登记单元代码" v-model="zd.zddjdydm" auto-grow disabled></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地代码" v-model="zd.zddm" auto-grow disabled></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="宗地特征码1" v-model="zd.zdtzm1" :items="$selectList.zdtzm1" 
 			:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
@@ -23,7 +23,7 @@
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zd.ljx" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="小区/院号" v-model="zd.xqyh" :rules="validateRules.NOEmpty"
@@ -31,31 +31,31 @@
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="东至" v-model="zd.dz" :rules="validateRules.NOEmpty" auto-grow
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable></bit-input>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="西至" v-model="zd.xz" :rules="validateRules.NOEmpty" auto-grow
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable></bit-input>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="南至" v-model="zd.nz" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="北至" v-model="zd.bz" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="坐落" v-model="zd.zl" :rules="validateRules.NOEmpty"
 			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="面积单位" v-model="zd.mjdw" :items="$selectList.mjdw" 
 			:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="宗地面积" v-model="zd.zdmj" :rules="validateRules.float2Rules"
-			maxlength="15" :counter="15" :disabled="!ifEdit" clearable></bit-input>
+			<bit-input label="宗地面积" v-model="zd.zdmj" :rules="validateRules.mjRules" suffix="㎡"
+			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="宗地用途" v-model="zd.tdyt" :items="$selectList.zdyt" 
@@ -66,8 +66,8 @@
 			:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="建筑总面积" v-model="zd.jzzmj" :rules="validateRules.float2Rules"
-			maxlength="15" :counter="15" :disabled="!ifEdit" clearable></bit-input>
+			<bit-input label="建筑总面积" v-model="zd.jzzmj" :rules="validateRules.mjRules" suffix="㎡"
+			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="容积率" v-model="zd.rjl" :rules="validateRules.float2Rules"
@@ -87,19 +87,19 @@
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="图幅号" v-model="zd.tfh" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="宗地图元序号" v-model="zd.zdtyxh" :rules="validateRules.intMaxLength(20)"
-			maxlength="20" :counter="20"  :disabled="!ifEdit" clearable auto-grow></bit-input>
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-input label="宗地图元序号" v-model="zd.zdtyxh" :rules="validateRules.intMaxLength(10)"
+			maxlength="10" :counter="10"  :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地图元编码" v-model="zd.zdtybm" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
+			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="zd.shm" :rules="validateRules.NOEmpty" auto-grow
-			maxlength="500" :counter="500" :disabled="!ifEdit" clearable></bit-input>
+			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 	</v-row>
 </template>

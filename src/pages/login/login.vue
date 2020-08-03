@@ -113,18 +113,19 @@ export default {
   methods: {
     async ifLogined() {
       let Cordova = window.cordova;
-      let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
       if(Cordova){//只在自己的APP上进行记住密码
-        if (grInfo) {
-          await this.$http
-            .get("/v1/user/getSession")
-            .then(res => {
-                this.$router.replace('/index');
-            })
-            .catch(err => {
+        let isToken = this.$bit.storage.getItem("isToken");
+				if (isToken) {
+          await this.$api.getGrInfo().then(async res => {
+								await this.$store.commit("userInfo/set", res);
+                await this.$router.replace('/index');
+            }).catch(err => {
               console.log(err);
             });
-        }
+        }else{
+					await this.$bit.storage.clear();
+					await this.$bit.session.clear();
+				}
       }
     },
     yanzhen() {
@@ -135,10 +136,11 @@ export default {
     },
     async testapi() {
       if (this.$refs.form.validate()) {
-        await loginApi({ account: this.username, password: this.password })
-          .then(async res => {
-            localStorage["isLogin"] = true;
-            localStorage["isToken"] = res;
+        await loginApi({ account: this.username, password: this.password }).then(async res => {
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
+            await this.$bit.storage.setItem('isLogin', true);
+            await this.$bit.storage.setItem('isToken', res);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);

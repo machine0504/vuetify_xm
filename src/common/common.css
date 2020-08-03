@@ -251,8 +251,9 @@
 	padding-top: 3px;
 }
 .bit-input-com.v-input .v-text-field__suffix{
-	padding: 6px 2px 0 !important;
-	color: #bbb !important;
+	padding: 7px 2px 0 !important;
+	color: #f0ad4e !important;
+	font-weight: 700;
 }
 .bit-input-com.v-text-field .v-input__append-inner{
 	margin-top: 10px;

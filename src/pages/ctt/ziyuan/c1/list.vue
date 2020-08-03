@@ -21,11 +21,6 @@
 			</template>
 		</v-navigation-drawer>
 		<v-row class="mb-12">
-			<v-col v-if="czBtn" cols="12 pb-0" class="d-flex">
-				<v-btn color="mr-4 blue darken-3" width="50px" dark @click.stop="drawer = !drawer">筛选</v-btn>
-				<v-btn v-if="showSelect && ywxh==8003" class="mr-4 blue darken-3" dark @click="goMerge()">合并</v-btn>
-			</v-col>
-			<v-divider class="mx-3"></v-divider>
 			<v-col cols="12 py-0">
 				<!-- table 显示           -->
 				<v-data-table class="ctt" v-model="selectedItems" :headers="headers" :items="tableItems" item-key="zrzh"
@@ -69,8 +64,14 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn v-if="ywxh==7973" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="activeBtn == -1" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark left bottom @click.stop="drawer = !drawer">
+			筛选
+		</v-btn>
+		<v-btn v-if="activeBtn == -1 && ywxh==7973" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
+		</v-btn>
+		<v-btn v-if="activeBtn == -1 && ywxh==8003" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+			合并
 		</v-btn>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
 			<v-btn @click="c1Fresh()">

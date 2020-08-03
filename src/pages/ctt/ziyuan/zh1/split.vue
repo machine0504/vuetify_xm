@@ -271,9 +271,7 @@
 						this.ywbh_yw=resp.ywbh
 						this.newItems = resp.zh1s[0].zh1
 						this.$message.success(this.$CT.OPER_SUCCESS);
-					}).catch((err) => {
-						this.$message.error(err);
-					});
+					})
 				} else {
 					this.$message.error("输入校验不合格!");
 				}

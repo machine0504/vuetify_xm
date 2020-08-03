@@ -1,16 +1,50 @@
 //路由
 export default [
 	{
-		path: '/entry',
-		name: 'entry',
-		component: () => import('@/pages/entry/entry'),
-		meta:{
+		path: '/applyzydy',
+		name: 'applyzydy',
+		component: () => import('@/pages/apply/applyzydy'),
+		meta: {
+			keepAlive: true,
 			auth:true
 		}
 	}, {
-		path: '/apply',
-		name: 'apply',
-		component: () => import('@/pages/apply/apply'),
+		path: '/applyzy',
+		name: 'applyzy',
+		component: () => import('@/pages/apply/applyzy'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	},{
+		path: '/applytys',
+		name: 'applytys',
+		component: () => import('@/pages/apply/applytys'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	},
+	{
+		path: '/applygrm',
+		name: 'applygrm',
+		component: () => import('@/pages/apply/applygrm'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	}, {
+		path: '/applygw',
+		name: 'applygw',
+		component: () => import('@/pages/apply/applygw'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	}, {
+		path: '/applygnr',
+		name: 'applygnr',
+		component: () => import('@/pages/apply/applygnr'),
 		meta: {
 			keepAlive: true,
 			auth:true

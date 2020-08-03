@@ -3,7 +3,8 @@
     <v-img :aspect-ratio="16/9" :src="src" height="150">
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
-          <div class="subheading">欢迎您！{{grqch}}</div>
+          <div class="subheading" style="font-size:22px">欢迎您！{{grqch}}</div>
+          <div style="font-size:16px">当前角色:{{dqjs}}</div>
         </v-col>
       </v-row>
     </v-img>
@@ -16,6 +17,15 @@
           <v-list-item-content v-if="item.text==='退出登录'" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
+		  
+		  <v-list-item-content v-else-if="item.text==='个人变更'" @click="go_detail(1)">
+		    <v-list-item-title v-text="item.text"></v-list-item-title>
+		  </v-list-item-content>
+		  
+		  <v-list-item-content v-else-if="item.text==='个人注销'" @click="go_detail(2)">
+		    <v-list-item-title v-text="item.text"></v-list-item-title>
+		  </v-list-item-content>
+		  
           <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -28,12 +38,14 @@
 <script>
 /*eslint-disable*/
 import { baseconf } from "../../common/baseurl";
+import {zy_query} from '@/apis/ctt-yw/zy.js'
 export default {
   data: () => ({
     src: require("../../assets/buyInBg.png"),
     items: [],
     //单位信息修改参数
     grqch: "",
+    dqjs:""
   }),
   async created() {
     //配置菜单
@@ -42,8 +54,7 @@ export default {
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-        { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        { text: "联动过户", icon: "mdi-cup-water", to: "/user/tranfer" },
+        { text: "我的房屋", icon: "mdi-cup-water", to: "/user/myhouses" },
         { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
       ];
     } else if (baseconf.client == "amazon") {
@@ -55,14 +66,11 @@ export default {
           icon: "mdi-tablet-android",
           to: "/user/resetmobile",
         },
+		{ text: "个人变更", icon: "mdi-account", to: "" },
+		{ text: "个人注销", icon: "mdi-account", to: "" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-        { text: "我的业务", icon: "mdi-chart-line", to: "/list?code=gRLbList" },
-        {
-          text: "联动过户",
-          icon: "mdi-folder-home-outline",
-          to: "/user/tranfer",
-        },
+        { text: "我的房屋", icon: "mdi-folder-home-outline", to: "/user/myhouses", },
         { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
         { text: "退出登录", icon: "mdi-handball", to: "" },
       ];
@@ -78,6 +86,7 @@ export default {
     if (localStorage["isToken"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then((res) => {
         this.grqch = res.userinfo.grqch;
+        this.dqjs=res.dqdwlb[0].dwlb
         //超级管理员
         if (res.userinfo.grxh === 1) {
           this.items.push({
@@ -130,6 +139,39 @@ export default {
         },
       ]);
     },
+	//注销
+	go_detail(value){
+		let grxh = JSON.parse(this.$bit.storage.getItem('_userinfo')).grxh
+		let postData = {}
+		if(grxh){
+			postData.grxh = grxh
+			postData.issfyx = "1"
+			zy_query('gr',postData).then(resp => {
+				if(resp && resp.rows && resp.rows.length>0){
+					if(value==1){
+						this.$bit.router.push("/ctt/ziyuan/gr/grbg",{
+							ywdl:6553,
+							zyitem:resp,
+						},true)
+					}else{
+						this.qlCheck(resp.rows[0],resp)
+					}
+				}else{
+					this.$message.error("未查询到个人信息，请确认个人信息是否有效！")
+				}
+			})
+		}
+	},
+	//权利检验
+	qlCheck(_item,zyitem){
+		console.log('打印无权利检验注销数据:',_item)
+		this.$zy_querySfql("gr",_item).then(resp => {
+			this.$bit.router.push("/ctt/ziyuan/gr/grzx",{
+				ywdl:6548,
+				zyitem:zyitem,
+			},true)
+		});
+	}
   },
 };
 </script>

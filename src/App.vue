@@ -7,7 +7,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span @click=" () => { $router.replace('/index'); } " >
+					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); } " >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
@@ -44,7 +44,7 @@
 		<template v-if="!appShow && !updateData.await">
 			<v-dialog v-model="cordova" persistent max-width="350" class="bit-app-update">
 				<v-card>
-					<v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ _version }}→{{ updateData.version }}</v-card-title>
+					<v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ _dqversion }}→{{ _fwversion }}</v-card-title>
 					<v-card-text class="pb-0">
 						<div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
 						<div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
@@ -55,7 +55,7 @@
 						<div class="py-1">
 							<span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span>
 						</div>
-						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="50"></v-progress-linear>
+						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
 					</v-card-actions>
 				</v-card>
 			</v-dialog>
@@ -80,7 +80,8 @@ export default {
 			platform: true, //终端判断
 			android: 'camera',
 			ios: false,
-			_version: '',
+			_dqversion: '',
+			_fwversion: '',
 			updateData: {
 				name: '',
 				version: '',
@@ -111,12 +112,11 @@ export default {
 					//////APP自动升级
 					try {
 						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
-						cordova.getAppVersion.getVersionNumber()
-							.then(async version => {
+						cordova.getAppVersion.getVersionNumber().then(async version => {
 								//当前版本
 								let _version = +(version + '').split('.').join('');
-								this._version = _version;
-								console.log('获取当前版本成功：', _version);
+								this._dqversion = version;
+								console.log('获取当前版本成功：', version);
 								await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
 										let res;
 										if (typeof response == 'string') {
@@ -127,6 +127,7 @@ export default {
 										console.log('获取配置文件成功：', JSON.stringify(res));
 										this.updateData.name = res.name;
 										this.updateData.version = +(res.version + '').split('.').join('');
+										this._fwversion = res.version;
 										this.updateData.date = res.date;
 										this.updateData.fileName = res.fileName;
 										this.updateData.downUrl = res.downUrl;
@@ -139,43 +140,44 @@ export default {
 										console.log('版本对比：', _version, this.updateData.version);
 										await this.$loading.hide();
 										if (_version < this.updateData.version) {
-											if(navigator.platform == "iPhone"){
-												this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
+											this.updateData.await = false;
+											if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
+												this.appShow=true;
+												//this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
 											}else{
 												await this.delFile(this.updateData.fileName);
 											}
-											this.updateData.await = false;
 										} else {
-											let timer = setTimeout(async () => {
-												clearTimeout(timer);
-												window.plugins.launchmyapp.getLastIntent(
-													function(success) {
-														console.log('获取APP URL成功:', JSON.stringify(success));
-														if (success && success != undefined && success != 'undefined') {
-															let toURL = '';
-															if(success.indexOf('bityth://')==0){
-																toURL = (decodeURIComponent(success)).split('bityth://')[1];
-																console.log('测试版本：',toURL)
-															}else if (success.indexOf('bityth-dev://')==0){
-																toURL = (decodeURIComponent(success)).split('bityth-dev://')[1];
-																console.log('开发版本：',toURL)
+												let timer = setTimeout(async () => {
+													clearTimeout(timer);
+													window.plugins.launchmyapp.getLastIntent(
+														function(success) {
+															console.log('获取APP URL成功:', JSON.stringify(success));
+															if (success && success != undefined && success != 'undefined') {
+																let toURL = '';
+																if(success.indexOf('bityth://')==0){
+																	toURL = (decodeURIComponent(success)).split('bityth://')[1];
+																	console.log('测试版本：',toURL)
+																}else if (success.indexOf('bityth-dev://')==0){
+																	toURL = (decodeURIComponent(success)).split('bityth-dev://')[1];
+																	console.log('开发版本：',toURL)
+																}
+																if (toURL.indexOf('bitscan') != -1) {
+																	console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
+																	_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+																}else{
+																	console.log('APP不跳转');
+																}
 															}
-															if (toURL.indexOf('bitscan') != -1) {
-																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
-																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
-															}else{
-																console.log('APP不跳转');
-															}
+															_this.appShow = true;
+														},
+														function(err) {
+															console.log('获取APP URL失败:', JSON.stringify(err));
+															_this.appShow = true;
 														}
-														_this.appShow = true;
-													},
-													function(err) {
-														console.log('获取APP URL失败:', JSON.stringify(err));
-														_this.appShow = true;
-													}
-												);
-												_this.appShow = true;
-											}, 0);
+													);
+													_this.appShow = true;
+												}, 0);
 										}
 									}).catch(async err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));
@@ -192,32 +194,6 @@ export default {
 				},
 				false
 			);
-			// document.addEventListener('resume',()=>{
-			// 	console.log('APP唤醒到前台!');
-			// 	window.plugins.launchmyapp.getLastIntent(function(success){
-			// 		console.log('获取APP URL成功111:', JSON.stringify(success));
-			// 		if (success && success != undefined && success != 'undefined') {
-			// 			let toURL = '';
-			// 			if(success.indexOf('bityth://')==0){
-			// 				toURL = (decodeURIComponent(success)).split('bityth://')[1];
-			// 				console.log('测试版本111：',toURL)
-			// 			}else if (success.indexOf('bityth-dev://')==0){
-			// 				toURL = (decodeURIComponent(success)).split('bityth-dev://')[1];
-			// 				console.log('开发版本111：',toURL)
-			// 			}
-			// 			if (toURL.indexOf('bitscan') != -1) {
-			// 				console.log('APP跳转的地址111:', toURL.split('bitscan')[1]);
-			// 				_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
-			// 			}else{
-			// 				console.log('APP不跳转111');
-			// 			}
-			// 		}
-			// 		_this.appShow = true;
-			// 	},function(error){
-			// 		console.log('获取APP URL失败111:', JSON.stringify(error));
-			// 		_this.appShow = true;
-			// 	})
-			// },false)
 		} else {
 			this.cordova = null;
 			this.appShow = true;
@@ -304,7 +280,16 @@ export default {
 			}
 			html = this.htmlEntities(a);
 			//识别结果
-			this.$router.push(html.split('bitscan')[1]);
+			if(html.indexOf('bitscan')==0){
+				if(this.$route.path=='/index'){
+					this.$bit.router.replace(html.split('bitscan')[1]);
+				}else{
+					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
+					this.$bit.router.replace('/index');
+				}
+			}else{
+				this.$confirm(html,[{text:'好的'}])
+			}
 		},
 		isCanvasSupported() {
 			var elem = document.createElement('canvas');
@@ -330,19 +315,20 @@ export default {
 		//扫描二维码
 		fnScan() {
 			if (this.$bit.plugins.bitScan) {
-				this.$bit.plugins
-					.bitScan()
-					.then(url => {
-						try {
-							this.$router.replace(url.result.split('bitscan')[1]);
-						} catch (e) {
-							this.$message.error(e);
-							this.$router.replace('/index');
+				this.$bit.plugins.bitScan().then(url => {
+					if(url.result.indexOf('bitscan')==0){
+						if(this.$route.path=='/index'){
+							this.$bit.router.replace(url.result.split('bitscan')[1]);
+						}else{
+							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+							this.$bit.router.replace('/index');
 						}
-					})
-					.catch(err => {
-						this.$message.error(err);
-					});
+					}else{
+						this.$confirm(url.result,[{text:'好的'}])
+					}
+				}).catch(err => {
+					this.$message.error(err);
+				});
 			} else {
 				this.$message.error('此设备暂不支持扫描');
 			}
@@ -434,8 +420,8 @@ export default {
 							let progress = +(e.loaded / e.total);
 							progress = progress < 0 ? 0 : progress;
 							progress = progress > 100 ? 99.99 : progress;
-							//下载进度
-							_this.updateData.progress = (progress * 100).toFixed(2);
+							//下载进度this.$set(this.yijian,'val',yjStr);
+							_this.$set(_this.updateData,'progress',(progress * 100).toFixed(2))
 						}
 					};
 					//下载APK

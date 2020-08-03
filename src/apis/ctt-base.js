@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import http from '../common/http'
 import baseUrl from '@/common/baseurl.js';
+import store from '@/store/index.js'
 
 const $APPCONSTANT = {
 	OPER_SUCCESS: "操作成功",
@@ -12,7 +13,11 @@ const $APPCONSTANT = {
 	MERGE_LESS_MESSAGE: "待合并资源不能少于2个,请确认!",
 	MERGE_MORE_MESSAGE: "待合并资源最多为5个,请确认!",
 	MERGE_SAMEFATHER_MESSAGE: "待合并资源必须在同一父级资源下,请确认!",
-	MERGE_HAVEFATHER_MESSAGE: "待合并资源没有隶属父级资源,不能合并,请确认!"
+	MERGE_HAVEFATHER_MESSAGE: "待合并资源没有隶属父级资源,不能合并,请确认!",
+	LIST_SIZE_0_MSG_YEWU: "今日事今日毕，没有可处理的业务",
+	LIST_SIZE_0_MSG_RES: "没有查询到可操作的数据",
+	TITLE_YWCL: "业务处理",
+	PAGESIZI_YEWU: 99999
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
@@ -169,3 +174,14 @@ export const ctt_dbdhl_forBack = (_this, qhbtn_name, activeBtn_name) => {
 	Vue.prototype.bottom_navigation_state[_this.$route.path] = _this[activeBtn_name] + 100;
 };
 Vue.prototype.$ctt_dbdhl_forBack = ctt_dbdhl_forBack;
+
+/**
+ * 设置导航栏标题
+ */
+export const setAppBar = (title) => {
+	store.commit('appBar/set', {
+		logoType: 2,
+		title: title?title:""
+	});
+};
+Vue.prototype.$setAppBar = setAppBar;

@@ -36,6 +36,7 @@ const storage = window.localStorage || localStorage;
 
 //路由拦截
 router.beforeEach(async (to, from, next)=>{
+	console.log('路由拦截:',storage.getItem('isLogin'))
 	//index 一级页面 其他二级
 	if(to.path.indexOf('/index') ==0){
 		await store.commit('appBar/set', {
@@ -58,7 +59,6 @@ router.beforeEach(async (to, from, next)=>{
 	}
 	//已登录 放行  未登录 跳往登录
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-		console.log('已登录',to.fullPath)
 		if(baseconf.baseconf.client=='amazon'){
 			if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
 				let fullPath = to.fullPath;
@@ -77,7 +77,6 @@ router.beforeEach(async (to, from, next)=>{
 			}
 		}
 	}else{
-		console.log('未登录',to.fullPath)
 		if(to.path=='/user/joinunit'){
 			next();
 		}else{

@@ -7,7 +7,7 @@
     			<v-card-text class="pa-2 pb-3">
     				<v-row class="pa-0 ma-0">
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-    						<bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input>
+    						<bit-input disabled auto-grow label="业务编号" v-model="hdData.ywbh"></bit-input>
     					</v-col>
     					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
     						<bit-input disabled auto-grow label="理论业务名称" v-model="hdData.llywmc"></bit-input>
@@ -45,12 +45,6 @@ export default {
 			type:String,
 			default:''
 		},
-		ywdy:{
-			type:Object,
-				default:()=>{
-					return {}
-				}
-		},
 		ywbh:{
 			type:[String,Number],
 			default:''
@@ -68,7 +62,6 @@ export default {
 	},
 	created() {
 		this.hdData = this.data;
-		console.log('hd组件接受的数据：',this.hdData)
 	},
 	watch:{
 		data(nVal,oVal){

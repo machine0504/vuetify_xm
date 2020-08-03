@@ -95,9 +95,21 @@ Vue.use(BitResH)
 import BitResDw from '@/components/res/bit-res-dw/index.js'
 Vue.use(BitResDw)
 
+//资源-单位组件：bit-res-dw2
+import BitResDw2 from '@/components/res/bit-res-dw2/index.js'
+Vue.use(BitResDw2)
+
 //资源-个人组件：bit-res-gr
 import BitResGr from '@/components/res/bit-res-gr/index.js'
 Vue.use(BitResGr)
+
+//资源-个人组件(调整)：bit-res-gr2
+import BitResGr2 from '@/components/res/bit-res-gr2/index.js'
+Vue.use(BitResGr2)
+
+//CTT活动组件
+import BitHd from '@/components/res/bit-hd/index.js'
+Vue.use(BitHd)
 
 //自定义滚动条
 import ScrollBar from '@/common/scrollbar'

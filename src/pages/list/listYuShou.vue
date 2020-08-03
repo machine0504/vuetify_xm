@@ -1,5 +1,18 @@
 <template>
 	<div>
+		<!-- 查询 -->
+		<template>
+			<div class="search-div">
+				<bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
+				<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input>
+				<!-- <bit-input auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input> -->
+				<bit-input auto-grow label="坐落" v-model="keyword.zl"></bit-input>
+				<div style="text-align: right;">
+					<v-btn class="mt-2 px-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>					
+				</div>
+			</div>
+		</template>
+
 		<template>
 			<v-stepper class="stepper1" :value="stepNow" vertical light style="box-shadow: none">
 				<template v-for="(item,n) in zhuangList">
@@ -42,7 +55,7 @@
 							</v-card>
 							</v-container>
 
-							<v-carousel style="height:auto!important;min-height:80px;max-height: calc(100vh - 200px);" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+							<v-carousel style="height:auto!important;min-height:80px;max-height:100%;" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
 							<v-carousel-item v-for="(items1,index1) in listLpbData[danyuanIndex].c" :key="index1">
 								<v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
 						
@@ -114,6 +127,12 @@ export default {
 	components: {},
 	data() {
 		return {
+			keyword:{
+				grqch:'',
+				zjhm:'',
+				djywzmzsh:'',
+				zl:''
+			},
 			stepNow: 0,
 			//楼盘表用的--
 			carouselModel: 0,
@@ -140,6 +159,7 @@ export default {
 
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			zhuangList:[],
+			kfdwmc:'',
 		};
 	},
 	watch: {
@@ -148,6 +168,8 @@ export default {
 
 	},
 	async mounted() {
+		this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
+		this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
 		this.choosedArr = [];
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
@@ -155,6 +177,18 @@ export default {
 		}
 	},
 	methods: {
+		//键盘
+		keydownFn(e){
+			if(e.keyCode==13){
+				this.searchFn();
+			}
+		},
+		//搜索
+		async searchFn() {
+			await document.activeElement.blur();
+			console.log(this.keyword)
+			this.getZhDataFn();
+		},
 		test() {
 		// console.log(`scroll bar update`);
 		},
@@ -411,7 +445,7 @@ export default {
 				this.$store.commit("userInfo/set", choosedArr2);
 				this.$router.push({
 					path: "/applyYuShou",
-					query:{ ywxh:this.ywxh}
+					query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
 				});
 			});
 		},
@@ -421,10 +455,13 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			this.ywxh = this.$route.query.ywxh;
+			this.zhuangList = [];
+			this.kfdwmc = "";
 			await this.$loading.show();
-			await this.$api.getLpbZh1({ ywxh: this.ywxh, dwqch: this.grInfo.dwinfo ? this.grInfo.dwinfo.dwqch : '000' }).then(async res => {
+			await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
+						this.kfdwmc = this.zhuangList[0].kfdwmc;
 						if(res.zh1.length == 1){
 							await this.stepClick(this.zhuangList[0],1);
 						}else{
@@ -455,7 +492,7 @@ export default {
 		height: auto!important;
 		min-height:80px;
 		// max-height:calc(100% - 100px); 
-		max-height: calc(100vh - 200px); 
+		max-height: calc(100vh - 100px); 
 		// max-height: 400x;
 	}
 }

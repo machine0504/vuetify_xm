@@ -35,9 +35,10 @@ export const zy_querybycjrdwmc = (zy, pageno, pagesize, data) => http.post('/bus
 	}
 });
 // 资源的创建者单位查询接口-有效全部
-export const zy_querybycjrdwmc_all = (zy) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
+export const zy_querybycjrdwmc_all = (zy, data) => http.post('/businesszy/' + zy + '/querybycjrdwmc', {
 	query: {
-		issfyx: "1"
+		issfyx: "1",
+		...data
 	}
 });
 //资源条件查询-有效-但不分页
@@ -141,27 +142,27 @@ export const ctt_deleteYw = (zy, ywbh, callback) => {
 Vue.prototype.$ctt_deleteYw = ctt_deleteYw;
 
 //检查合并资源
-export const ctt_checkMerge = (zyList,zy,key) => {
-	if(!zyList.length){
+export const ctt_checkMerge = (zyList, zy, key) => {
+	if (!zyList.length) {
 		Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_MESSAGE);
 		return false;
-	}else if(zyList.length < 2){
-	    Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_LESS_MESSAGE)
-	 	return false
-	}else if(zyList.length > 5){
-	 	Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_MORE_MESSAGE);
-	 	return false
-	}else {
-		for (let i=0;i<zyList.length-1;i++) {
-			if(zyList[i][key] && zyList[i+1][key]){
-				if(zyList[i][key]!=zyList[i+1][key]){
+	} else if (zyList.length < 2) {
+		Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_LESS_MESSAGE)
+		return false
+	} else if (zyList.length > 5) {
+		Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_MORE_MESSAGE);
+		return false
+	} else {
+		for (let i = 0; i < zyList.length - 1; i++) {
+			if (zyList[i][key] && zyList[i + 1][key]) {
+				if (zyList[i][key] != zyList[i + 1][key]) {
 					Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_SAMEFATHER_MESSAGE)
 					return false
 				}
-			}else{
+			} else {
 				Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_HAVEFATHER_MESSAGE)
 				return false
-				}
+			}
 		}
 		return true
 	}

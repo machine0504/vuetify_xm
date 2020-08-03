@@ -15,45 +15,49 @@
 			</template>
 			<template v-if="grData.length>0">
 				<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-					<v-card class="pt-3" outlined>
+					<v-card class="pt-6" outlined>
 						<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="角色" v-model="gr.grlb" ></bit-input>
+									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									<!-- <bit-input v-else disabled auto-grow label="角色" v-model="gr.grlb"></bit-input> -->
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="全称" v-model="gr.grqch" ></bit-input>
+									<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+									<bit-input auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+									<bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+									<bit-input auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="户籍" v-model="gr.hj"></bit-input>
+									<bit-input auto-grow label="户籍" v-model="gr.hj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="微信号"  v-model="gr.wxno"></bit-input>
+									<bit-input auto-grow label="QQ号"  v-model="gr.qqh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="地址" v-model="gr.dz"></bit-input>
+									<bit-input auto-grow label="微信号"  v-model="gr.wxno"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="民族" v-model="gr.mz"></bit-input>
+									<bit-input auto-grow label="地址" v-model="gr.dz"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="国籍" v-model="gr.gj"></bit-input>
+									<bit-input auto-grow label="民族" v-model="gr.mz"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="所属行业" v-model="gr.sshy"></bit-input>
+									<bit-input auto-grow label="国籍" v-model="gr.gj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="发证机关" v-model="gr.fzjg"></bit-input>
+									<bit-input auto-grow label="所属行业" v-model="gr.sshy"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input auto-grow label="发证机关" v-model="gr.fzjg"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -77,25 +81,24 @@ export default {
 			type:String,
 			default:''
 		},
-		ywdy:{
+		addData:{
 			type:Object,
 			default:()=>{
 				return {}
 			}
-		},
-		edit:{
-			type:Boolean,
-			default:false
 		}
 	},
 	data(){
 		return{
 			formRules,
-			grData:{}
+			grData:{},
+			grlbOpts:[],
+			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"]
 		}
 	},
-	created() {
+	async created() {
 		this.grData = this.data;
+		await this.getGrlbDicFn(this.addData);
 	},
 	watch:{
 		data(nVal,oVal){
@@ -103,10 +106,18 @@ export default {
 		}
 	},
 	methods:{
+		//获取getGrlbDic
+		async getGrlbDicFn(data){
+			await this.$api.getGrlbDic(data).then(res=>{
+				//this.grlbOpts = res.filter(val=>{return val.dicKey!='出让方'});
+				this.grlbOpts = res;
+			})
+		},
 		//添加人
 		async addGrFn(){
 			await this.$loading.show();
 			let rObj = {
+				qllb:this.addData.qllb=='所有权抵押权'?'所有权':this.addData.qllb,
 				grlb:'',
 				grqch:'',
 				zjlb:'',
@@ -121,21 +132,30 @@ export default {
 				fzjg:'',
 				sfyx:'1'
 			}
-			this.grData.push(rObj);
+			this.grData.unshift(rObj);
 			await this.$loading.hide();
 		},
 		//删除人
 		async delGrFn(gr){
 			await this.$loading.show();
 			gr.sfyx = '0';
-			let lsArr = [];
-			this.grData.forEach(val=>{
-				if(!(val.sfyx&&val.sfyx==='0')){
-					lsArr.push(val);
-				}
-			})
-			this.grData = [...lsArr];
+			this.grData.splice(this.grData.findIndex(val => val.sfyx&&val.sfyx==='0'), 1);
 			await this.$loading.hide();
+		},
+		//权力改变
+		async grlbChangeFn(e,gr){
+			if(this.addData.qllb=='所有权抵押权'){
+				if(e.indexOf('抵押权人')!=-1){
+					gr.qllb = '抵押权';
+				}else if(e.indexOf('受让方')!=-1){
+					gr.qllb = '所有权';
+				}else{
+					gr.qllb = this.addData.qllb;
+				}
+			}else{
+				gr.qllb = this.addData.qllb;
+			}
+			gr.grlb = e;
 		}
 	}
 }

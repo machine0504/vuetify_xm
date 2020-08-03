@@ -85,18 +85,6 @@
 </template>
 
 <script>
-	import {
-		NOEmpty,
-		IDRules,
-		nameRules,
-		mobileRules,
-		pasRules,
-		validateCodeRules,
-		mjRules,
-		int3Rules,
-		intRules,
-		floorRules
-	} from '@/common/validate-rules'
 	import {zy_queryywdetail,zyChange,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -104,11 +92,10 @@
 			ifExpan_h:true,
 			panel: 0,
 			//底部导航
-			activeBtn: 0,
-			qhbtn:0,
+			activeBtn: 1,
+			qhbtn:1,
 			is_success: true,
 			is_show_btn: false,
-			jzhwzht:'',
 			oldItems: [], //变更前
 			newItems: [], //变更后
 			valid: true, //form表单校验结果
@@ -118,19 +105,6 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
-			//校验规则
-			validateRules: {
-				NOEmpty,
-				IDRules,
-				nameRules,
-				mobileRules,
-				pasRules,
-				validateCodeRules,
-				mjRules,
-				int3Rules,
-				intRules,
-				floorRules
-			},
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
@@ -284,7 +258,7 @@
 						this.checkIfExpan()
 						this.$message.success("操作成功");
 					}).catch((err) => {
-						this.$message.error(err);
+						// this.$message.error(err);
 					});
 					
 				} else {
