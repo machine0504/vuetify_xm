@@ -259,6 +259,20 @@ export default {
 							this.typeArray = spellRow(this.typeArray);
 							this.inite();
 						});
+				}  else if (e.dwinfo.dwlb === '经纪企业') {
+					//经纪企业
+					await this.$http
+						.post('/qx/tree/getGrantMenus', {
+							xtmc: this.$xtmc
+						})
+						.then(res => {
+							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+							//去除重复名称
+							this.typeArray = deleteName(this.typeArray);
+							//中文拼音排序
+							this.typeArray = spellRow(this.typeArray);
+							this.inite();
+						});
 				} else if (e.dwinfo.dwlb === '体验师') {
 					console.log(456);
 					//体验师
