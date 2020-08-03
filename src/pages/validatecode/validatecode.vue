@@ -184,7 +184,7 @@ export default {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				//将当前人添加到将登人
-				await this.setGrToJdFn();
+				//await this.setGrToJdFn();
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(async err=>{

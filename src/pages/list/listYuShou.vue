@@ -468,7 +468,7 @@ export default {
 							await this.$loading.hide();
 						}
 					} else {
-						await this.$message.error('未查询到幢列表!');
+						// await this.$message.error('未查询到幢列表!');
 						await this.$loading.hide();
 					}
 				})
