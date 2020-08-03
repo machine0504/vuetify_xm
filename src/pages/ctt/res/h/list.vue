@@ -34,7 +34,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn>
+					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">删除</v-btn> -->
 					<v-btn v-if="item.zt == 0 && item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详细</v-btn>
@@ -49,7 +49,11 @@
 			<div class="bit-title">
 				<bit-title title="户列表"></bit-title>
 			</div>
-			<div>
+			<div  v-if="ziyuanLoadSt != 'success'">
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+			</div>
+			
+			<div v-if="ziyuanLoadSt == 'success'">
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.zxh" class="mb-6 blue lighten-5" v-for="(item, index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-checkbox v-if="ywxh==8053" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
@@ -102,6 +106,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querySfql,
 		zy_querybycjrdwmc,
@@ -114,17 +119,29 @@
 			ywxh: null,
 			ywdl: null,
 			selectedFjzy:null,
+			ziyuanLoadSt: '',
 			yewuItems: [],
 			ziyuanItems: [],
 			selectedItems: []
 		}),
 		created() {
+			console.log("户新建",Vue.prototype.if_entered_detail)
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
 			this.yewuFresh()
 			this.ziyuanFresh()
 			
+			if(this.ywxh==8023){//新建填写
+				if(Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+					this.$bit.router.push('/ctt/res/h/yw/detail',{
+						ywxh:this.ywxh
+					},true)
+				}else{
+					//进入过了，这里再次重置
+					Vue.prototype.if_entered_detail = false;
+				}
+			}
 			// 初始化筛选区域的下拉框幢数据
 			// zy_querybycjrdwmc_all('zh1').then(res => {
 			// 	if(res && res.rows && res.rows.length>0){
@@ -179,6 +196,7 @@
 					}
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
+						this.ziyuanLoadSt = 'success'
 						console.log(this.ziyuanItems.length)
 					})
 				}

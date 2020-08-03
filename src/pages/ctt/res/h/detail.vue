@@ -97,6 +97,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		NOEmpty,
 		intMaxLength,
@@ -272,6 +273,7 @@
 			//校验是否编辑
 			checkIfEdit() {
 				console.log("校验是否编辑");
+				Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
