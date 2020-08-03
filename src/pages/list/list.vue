@@ -6,6 +6,10 @@
 				<div class="l">
 					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
 					<bit-input class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
+					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && (ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1)">
+						<bit-select class="search-input type" label="是否已网签" v-model="keyword.type" :items="[{text:'否',value:'nocontract'},{text:'是',value:'hascontract'}]"></bit-select>
+						<bit-input class="search-input htbh" v-if="keyword.type=='hascontract'" label="合同编号" v-model="keyword.jyywzmzsh"></bit-input>
+					</template>
 					<bit-input class="search-input cqzh" label="产权证号" v-if="ywdy && ywdy.hddy.llywmc.indexOf('存量房')!=-1" v-model="keyword.djywzmzsh"></bit-input>
 				</div>
 				<div class="r">
@@ -222,7 +226,6 @@ export default {
 						} else {
 							await this.$loading.hide();
 							this.isLoad = false;
-							await this.$message.error('未查询到房屋信息!');
 						}
 					}).catch(err => {
 						this.isLoad = false;
@@ -238,7 +241,23 @@ export default {
 		//搜索
 		async searchFn() {
 			await document.activeElement.blur();
-			console.log(this.keyword)
+			let canSearch = false;
+			if(this.keyword.type == 'hascontract'){
+				if(this.keyword.jyywzmzsh && this.keyword.jyywzmzsh!=''){
+					canSearch = true;
+				}else{
+					await this.$message.warning('请输入合同编号!');
+					return false;
+				}
+			}
+			if(this.keyword.grqch == ''){
+				await this.$message.warning('请输入全称!');
+				return false;
+			}
+			if(this.keyword.zjhm == ''){
+				await this.$message.warning('请输入证件号码!');
+				return false;
+			}
 			this.currPageNo = 1;
 			this.init();
 		},
@@ -317,8 +336,11 @@ export default {
 			flex-wrap: nowrap;
 			padding: 0 8px;
 			.search-input{
-				flex: 1;
+				flex: 2;
 				margin-right:10px;
+				&.type{
+					flex: 1;
+				}
 			}
 		}
 		.r{
@@ -330,7 +352,7 @@ export default {
 			padding: 0 8px;
 			margin-bottom: 10px;
 			.search-input{
-				flex: 1;
+				flex: 2;
 				margin-right:20px;
 			}
 		}

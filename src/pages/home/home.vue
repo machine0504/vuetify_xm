@@ -9,15 +9,6 @@
 							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
 							<span class="icon-text">{{ item.name }}</span>
 						</v-col>
-						<!-- 若是单位管理员、法定代表人登录的，可以进行单位变更、注销、拆分、合并 -->
-						<v-col v-if="isadmin == 1" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
-							<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
-							<span class="icon-text">单位变更-填写</span>
-						</v-col>
-						<v-col v-if="adminshow == true" :cols="cols" align="center" justify="center" md="2">
-							<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
-							<span class="icon-text">单位变更-审核</span>
-						</v-col>
 						<!-- 查询图标 -->
 						<v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
 							<v-img width="40" height="40" src="../../assets/worklist.svg" lazy-src="../../assets/loading.gif"></v-img>
@@ -45,6 +36,16 @@
 					<v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
 					<v-expansion-panel-content class="expan">
 						<v-row>
+							<!-- 若是单位管理员可以进行单位变更-填写 -->
+							<v-col v-if="isadmin == 1" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
+								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">单位变更-填写</span>
+							</v-col>
+							<!-- 若是单位的法定代表人，可以进行单位变更-审核 -->
+							<v-col v-if="adminshow == true" :cols="cols" align="center" justify="center" md="2">
+								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">单位变更-审核</span>
+							</v-col>
 							<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
 								<v-img width="40" height="40" :src="item.src" @click="item.fn" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">{{ item.name }}</span>

@@ -45,12 +45,6 @@ export default {
 			type:String,
 			default:''
 		},
-		ywdy:{
-			type:Object,
-				default:()=>{
-					return {}
-				}
-		},
 		ywbh:{
 			type:[String,Number],
 			default:''

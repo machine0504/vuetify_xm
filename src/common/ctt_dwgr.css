@@ -45,3 +45,12 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
     -moz-appearance: textfield;
 }
+/* ctt资源合并的勾选框 */
+.ctt_zy_checkbox{
+	position: absolute;
+	right: 5px;
+	top: 2px;
+	z-index: 1;
+	min-width: initial !important;
+	padding: 0 !important;
+}
