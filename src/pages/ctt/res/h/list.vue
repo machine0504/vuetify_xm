@@ -50,7 +50,9 @@
 				<bit-title title="户列表"></bit-title>
 			</div>
 			<div  v-if="ziyuanLoadSt != 'success'">
-				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				<v-card>
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				</v-card>
 			</div>
 			
 			<div v-if="ziyuanLoadSt == 'success'">
