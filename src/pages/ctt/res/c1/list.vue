@@ -50,7 +50,7 @@
 			<div>
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.ch" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==8003" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="ywxh==8003" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="层序号" v-model="item.zrzh" disabled></bit-input>
@@ -62,7 +62,7 @@
 								<bit-input auto-grow label="自然终止层" v-model="item.zrzzc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="层建筑面积" v-model="item.cjzmj" disabled></bit-input>
+								<bit-input auto-grow label="层建筑面积" v-model="item.cjzmj" suffix="㎡" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="幢坐落" v-model="item.zl" disabled></bit-input>
@@ -133,22 +133,19 @@
 			}else {
 				this.$setAppBar("层")
 			}
-			
-			/* if(this.ywxh==7973){//新建填写
-			 	if(Vue.prototype.if_entered_detail != true){//没有进入过详情界面
-			 		this.$bit.router.push('/ctt/res/c1/yw/detail',{
-			 			type:'zyxj',//区分资源列表中详细和注销与变更的
-			 			ywxh:this.ywxh,
-			 		},true)
-			 	}else{
-			 		//进入过了，这里再次重置
-			 		Vue.prototype.if_entered_detail = false;
-			 	}
-			 } */
-			 this.yewuFresh()
-			 if(this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
-			 	this.ziyuanFresh()
-			 }	
+			if(this.ywxh==7973&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/c1/yw/detail',{
+					type:'zyxj',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh()
+				if(this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
+					this.ziyuanFresh()
+				}	
+			}
 		},
 		computed: {
 			//对数据项进行数据字典转换等出来
@@ -322,12 +319,4 @@
 </script>
 
 <style>
-	.check-box{
-		position: absolute;
-		right: 5px;
-		top: 2px;
-		z-index: 1;
-		min-width: initial !important;
-		padding: 0 !important;
-	}
 </style>

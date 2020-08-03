@@ -67,20 +67,20 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-date label="建成年代" v-model="zh1.jcnd" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="面积单位" v-model="zh1.mjdw" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.mjdw" disabled></bit-select>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="建筑面积" v-model="zh1.jzmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
+			<bit-input label="建筑面积" v-model="zh1.jzmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="地上面积" v-model="zh1.dsmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
+			<bit-input label="地上面积" v-model="zh1.dsmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="地下面积" v-model="zh1.dxmj" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
+			<bit-input label="地下面积" v-model="zh1.dxmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -96,15 +96,15 @@
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10"
+			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10"
+			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" maxlength="10" :counter="10"
+			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">

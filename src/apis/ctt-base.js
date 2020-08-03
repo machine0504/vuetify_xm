@@ -16,6 +16,8 @@ const $APPCONSTANT = {
 	MERGE_HAVEFATHER_MESSAGE: "待合并资源没有隶属父级资源,不能合并,请确认!",
 	LIST_SIZE_0_MSG_YEWU: "今日事今日毕，没有可处理的业务",
 	LIST_SIZE_0_MSG_RES: "没有查询到可操作的数据",
+	TITLE_YWCL: "业务处理",
+	PAGESIZI_YEWU: 99999
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;

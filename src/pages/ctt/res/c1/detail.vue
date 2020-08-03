@@ -25,6 +25,7 @@
 	</div>
 </template>
 <script>
+import Vue from 'vue';
 import {
 	zy_add,
 	zyCancel,
@@ -108,6 +109,7 @@ export default {
 		},
 		//校验是否编辑
 		checkIfEdit(){
+			Vue.prototype.if_entered_detail = true;
 			if(this.ywxh == 7973 && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){
 				this.is_success = false
 				this.is_show_btn=true
