@@ -1,3 +1,33 @@
+export const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
+export const INPUT_TYPE_FREE_INPUT = 'freeInput'
+export const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
+export const INPUT_TYPE_USE_YC_ITEMS = 'useYcItems'
+export const INPUT_TYPE_USE_YW_INFO = 'useYwInfo'
+export const INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT = 'useInfoAndFreeInput'
+
+//模版编辑时颜色
+export const colorFreeInput = 'red'
+export const colorFreeInputWithHistory = 'red'
+export const colorUseYwInfo = 'blue'
+export const colorUseYcItems = 'blue'
+export const colorUseYwInfoAndFreeInput = 'red'
+//合同填写时颜色
+export const colorEditable = 'red'
+export const colorNonEditable = 'blue'
+
+
+export const defaultInputConfig = {
+    //输入框 id
+    id: '',
+    value: '',
+    inputType: INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
+    //业务内容
+    valueText: '', //输入框显示的文本
+    valueKey: '',  //从业务数据获取数据的key
+    //预存内容
+    valueItems: [], //可选的值域
+}
+
 export const ywInfoQueryConfig = [
     {
         name: '转让方',

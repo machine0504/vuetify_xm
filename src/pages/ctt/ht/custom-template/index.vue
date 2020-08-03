@@ -1,118 +1,9 @@
 <template>
     <v-container fluid
-                 class="pa-0">
+                 class="pa-0" style="overflow: auto">
         <!--顶部工具条-->
-        <v-toolbar v-if="isEditMode"
-                   style="position: fixed;left: 0;right: 0;"
-                   dense
-                   dark>
-            <v-divider vertical></v-divider>
-
-            <v-btn text
-                   @click="formatBlockBthClick('<h1>')">
-                <v-icon>mdi-format-header-1</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="formatBlockBthClick('<h2>')">
-                <v-icon>mdi-format-header-2</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="formatBlockBthClick('<h3>')">
-                <v-icon>mdi-format-header-3</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="formatBlockBthClick('<h4>')">
-                <v-icon>mdi-format-header-4</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="formatBlockBthClick('<h5>')">
-                <v-icon>mdi-format-header-5</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="formatBlockBthClick('<h6>')">
-                <v-icon>mdi-format-header-6</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="formatBlockBthClick('<p>')">
-                <v-icon>mdi-format-paragraph</v-icon>
-            </v-btn>
-
-            <v-divider vertical></v-divider>
-            <v-btn text
-                   @click="boldBtnClick">
-                <v-icon>mdi-format-bold</v-icon>
-            </v-btn>
-            <!--       斜体     -->
-            <!--            <v-btn text-->
-            <!--                   @click="italicBtnClick">-->
-            <!--                <v-icon>mdi-format-italic</v-icon>-->
-            <!--            </v-btn>-->
-            <!--中划线-->
-            <!--            <v-btn text-->
-            <!--                   @click="strikeThroughBtnClick">-->
-            <!--                <v-icon>mdi-format-strikethrough</v-icon>-->
-            <!--            </v-btn>-->
-            <!--下划线-->
-            <!--            <v-btn text-->
-            <!--                   @click="underlineBtnClick">-->
-            <!--                <v-icon>mdi-format-underline</v-icon>-->
-            <!--            </v-btn>-->
-            <!--下角标-->
-            <!--            <v-btn text-->
-            <!--                   @click="subscriptBtnClick">-->
-            <!--                <v-icon>mdi-format-subscript</v-icon>-->
-            <!--            </v-btn>-->
-            <!--上角标-->
-            <!--            <v-btn text-->
-            <!--                   @click="superscriptBtnClick">-->
-            <!--                <v-icon>mdi-format-superscript</v-icon>-->
-            <!--            </v-btn>-->
-            <!--清除格式-->
-            <v-btn text
-                   @click="removeFormatBtnClick">
-                <v-icon>mdi-format-clear</v-icon>
-            </v-btn>
-            <v-divider vertical></v-divider>
-
-
-            <v-btn text
-                   @click="justifyLeftBtnClick">
-                <v-icon>mdi-format-align-left</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="justifyRightBtnClick">
-                <v-icon>mdi-format-align-right</v-icon>
-            </v-btn>
-
-            <v-btn text
-                   @click="justifyCenterBtnClick">
-                <v-icon>mdi-format-align-center</v-icon>
-            </v-btn>
-            <v-btn text
-                   @click="justifyFullBtnClick">
-                <v-icon>mdi-format-align-justify</v-icon>
-            </v-btn>
-            <v-divider vertical></v-divider>
-            <!--插入输入框按钮-->
-            <v-btn @click="insertInputInParagraph"
-                   text>
-                <v-icon>mdi-function-variant</v-icon>
-            </v-btn>
-            <v-divider vertical></v-divider>
-            <!--分页按钮-->
-            <v-btn @click="insertPageBreakInParagraph"
-                   text>
-                <v-icon>mdi-format-page-break</v-icon>
-            </v-btn>
-            <v-divider vertical></v-divider>
-            <!--开关编辑按钮-->
-            <!--            <v-btn @click="isEdit = !isEdit"-->
-            <!--                   text>-->
-            <!--                <v-icon>{{ isEdit ? 'mdi-lock-open-variant-outline' : 'mdi-lock-outline' }}</v-icon>-->
-            <!--            </v-btn>-->
-            <v-divider vertical></v-divider>
-        </v-toolbar>
-
+        <template-toolbar v-if="isEditMode"
+                          style="position: fixed;left: 0;right: 0;"></template-toolbar>
         <!--内容编辑区域-->
         <div class="template-container">
             <div ref="page"
@@ -133,17 +24,20 @@
             <v-card>
                 <v-card-title class="headline">输入项配置</v-card-title>
                 <v-card-text class="pa-0">
-                    <v-divider></v-divider>
-                    <v-row class="flex mx-8">
+                    <v-divider class="mb-2"></v-divider>
+                    <v-row class="flex mx-8"
+                           style="border: solid 1px rgba(0,0,0,0.2)">
                         <v-col cols="12">
-                            <v-radio-group v-model="tmpInputConfig.inputType">
+                            <v-radio-group v-model="tmpInputConfig.inputType"
+                                           hide-details
+                                           class="ma-0">
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT"
                                          label="自由输入"
                                          color="red"
                                          hide-details
                                 ></v-radio>
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT_WITH_HISTORY"
-                                         label="可自由输入有历史数据提示"
+                                         label="自由输入有历史数据提示"
                                          color="red"
                                          hide-details
                                 ></v-radio>
@@ -170,7 +64,7 @@
                                         :text.sync="tmpInputConfig.valueText"></data-source-config>
                     <yc-items-config v-if="tmpInputConfig.inputType === INPUT_TYPE_USE_YC_ITEMS"
                                      v-model="tmpInputConfig.valueItems"></yc-items-config>
-                    <v-divider></v-divider>
+                    <v-divider class="mt-2"></v-divider>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
@@ -278,17 +172,28 @@ import YcItemsConfig from '@/pages/ctt/ht/custom-template/components/YcItemsConf
 import DataSourceConfig from '@/pages/ctt/ht/custom-template/components/DataSourceConfig'
 import ShowYcItems from '@/pages/ctt/ht/custom-template/components/ShowYcItems'
 import ShowInput from '@/pages/ctt/ht/custom-template/components/ShowInput'
+import TemplateToolbar from '@/pages/ctt/ht/custom-template/components/TemplateToolbar'
 
-const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
-const INPUT_TYPE_FREE_INPUT = 'freeInput'
-const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
-const INPUT_TYPE_USE_YC_ITEMS = 'useYcItems'
-const INPUT_TYPE_USE_YW_INFO = 'useInfo'
-const INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT = 'useInfoAndFreeInput'
+import {
+    INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
+    INPUT_TYPE_FREE_INPUT,
+    INPUT_TYPE_USE_YC_ITEMS,
+    INPUT_TYPE_USE_YW_INFO,
+    INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT,
+    INPUT_CLICK_HANDLER_NAME,
+    colorUseYcItems,
+    colorUseYwInfoAndFreeInput,
+    colorUseYwInfo,
+    colorFreeInput,
+    defaultInputConfig,
+    colorNonEditable,
+    colorEditable, colorFreeInputWithHistory
+} from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {
     name: 'ht-template-editor',
     components: {
+        TemplateToolbar,
         DataSourceConfig,
         YcItemsConfig,
         ShowYcItems,
@@ -296,13 +201,13 @@ export default {
     },
     data() {
         return {
-            INPUT_TYPE_FREE_INPUT,
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
+            INPUT_TYPE_FREE_INPUT,
             INPUT_TYPE_USE_YC_ITEMS,
             INPUT_TYPE_USE_YW_INFO,
             INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT,
             //控制每个记录的历史数据最大数量
-            historyMaxLength : 10,
+            historyMaxLength: 10,
             //右下角按钮组控制展开
             floatBtnModel: false,
             //编辑开关
@@ -327,13 +232,6 @@ export default {
             //填写合同时字段
             ywInfo: {},
             history: {},
-            //输入框在不同配置下的颜色
-            colorFreeInput: 'red',
-            colorUseYwInfo: 'blue',
-            colorUseYcItems: 'blue',
-            colorUseYwInfoAndFreeInput: 'red',
-            //
-            defaultBlankText: '&nbsp;&nbsp;&nbsp;&nbsp;'
         }
     },
     methods: {
@@ -341,46 +239,7 @@ export default {
         getParagraphHtml() {
             console.log(this.getEditDom().innerHTML)
         },
-        /**
-         * 在编辑内容中插入输入框
-         */
-        insertInputInParagraph() {
-            ++this.inputId
-            let targetHtml = `<u class="page-input" id='${this.inputIdPrefix + this.inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${this.inputIdPrefix + this.inputId}')" contenteditable="false" style="color:${this.colorFreeInput}">&nbsp;&nbsp;&nbsp;&nbsp;</u>`
 
-            let range = window.getSelection().getRangeAt(0);
-            // 删除选中文本
-            range.deleteContents();
-            // 插入文本
-            let placeholder = `$@`
-            range.insertNode(document.createTextNode(placeholder));
-
-            let content = this.getEditDom()
-            //插入的输入模版替换成元素
-            content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
-        },
-        /**
-         * 在编辑内容中插入分页符
-         */
-        insertPageBreakInParagraph() {
-            let targetHtml = `</p><p class="page-break"><span contenteditable="false">--------------- 分 页 ---------------</span></p><p>`
-            this.insertHtmlOnRange(targetHtml)
-        },
-        /**
-         *  在光标处 或 选中内容 插入成html
-         * */
-        insertHtmlOnRange(targetHtml) {
-            let range = window.getSelection().getRangeAt(0);
-            // 删除选中文本
-            range.deleteContents();
-            // 插入文本
-            let placeholder = '$@'
-            range.insertNode(document.createTextNode(placeholder));
-
-            //替换元素
-            let content = this.getEditDom()
-            content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
-        },
         /**
          * 剪切板粘贴事件
          * */
@@ -391,7 +250,7 @@ export default {
             if (contentOnBlur) {
                 document.execCommand('insertText', false, contentOnBlur);
                 let dom = this.getEditDom()
-                dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>')
+                dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>') //去掉换行符
             }
         },
         /**
@@ -411,17 +270,7 @@ export default {
          *
          * */
         getDefaultInputConfigObj(inputId) {
-            return {
-                //输入框 id
-                id: inputId,
-                value: '',
-                inputType: 'freeInput',
-                //业务内容
-                valueText: '', //输入框显示的文本
-                valueKey: '',  //从业务数据获取数据的key
-                //预存内容
-                valueItems: [], //可选的值域
-            }
+            return {...defaultInputConfig, id: inputId}
         },
         /**
          * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
@@ -437,19 +286,19 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            this.tmpInputConfig = inputConfig
             if (this.isEditMode) {
+                this.tmpInputConfig = inputConfig
                 this.editInputConfigDialog = true
-            } else {
+            } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+                this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history[inputId] || []
-                if(inputConfig.inputType === this.INPUT_TYPE_FREE_INPUT_WITH_HISTORY){
+                if (inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
                     this.tmpIsUseHistory = true
                 }
-                if (inputConfig.inputType !== this.INPUT_TYPE_USE_YW_INFO || inputConfig.inputType !== this.INPUT_TYPE_FREE_INPUT) {
-                    this.tmpInputConfig = inputConfig
-                    this.editInputValueDialog = true
-                }
+
+                this.tmpInputConfig = inputConfig
+                this.editInputValueDialog = true
             }
         },
         /**
@@ -462,25 +311,64 @@ export default {
             let inputDom = document.getElementById(cfgObj.id)
             // console.log(inputDom)
             //在编辑默认模式下，所有输入框不可编辑
-            inputDom.contentEditable = 'false'
-            if (cfgObj.inputType === this.INPUT_TYPE_FREE_INPUT) {
-                inputDom.style.color = this.colorFreeInput
-                inputDom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
-
-            } else if (cfgObj.inputType === this.INPUT_TYPE_USE_YW_INFO) {
-                inputDom.style.color = this.colorUseYwInfo
-                inputDom.innerHTML = `【${cfgObj.valueText}】`
-            } else if (cfgObj.inputType === this.INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
-                inputDom.style.color = this.colorUseYwInfoAndFreeInput
-                inputDom.innerHTML = `【${cfgObj.valueText}】`
-            } else if (cfgObj.inputType === this.INPUT_TYPE_USE_YC_ITEMS) {
-                inputDom.style.color = this.colorUseYcItems
-                inputDom.innerHTML = `【点击选择】`
+            if (inputDom) {
+                inputDom.contentEditable = 'false'
+                this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod(cfgObj))
+                inputDom.style.color = this.getColorOnInputInEditMod(cfgObj)
             }
             this.tmpInputConfig = {}
             this.editInputConfigDialog = false
         },
 
+        /**
+         *  获取编辑模式下输入框显示的文本
+         * */
+        getTextOnInputInEditMod(cfgObj) {
+            console.log(cfgObj)
+            let text = ''
+            switch (cfgObj.inputType) {
+                case INPUT_TYPE_FREE_INPUT :
+                    text = '【自由输入】';
+                    break;
+                case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
+                    text = '【自由输入+历史提示】';
+                    break;
+                case INPUT_TYPE_USE_YC_ITEMS :
+                    text = `【${cfgObj.valueItems.join('/')}】`;
+                    break;
+                case INPUT_TYPE_USE_YW_INFO :
+                    text = `【${cfgObj.valueText}】`;
+                    break;
+                case INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT :
+                    text = `【${cfgObj.valueText}】`;
+                    break;
+            }
+            return text
+        },
+        /**
+         *  获取编辑模式下输入框颜色
+         */
+        getColorOnInputInEditMod(cfgObj) {
+            let color = ''
+            switch (cfgObj.inputType) {
+                case INPUT_TYPE_FREE_INPUT :
+                    color = colorFreeInput;
+                    break;
+                case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
+                    color = colorFreeInputWithHistory;
+                    break;
+                case INPUT_TYPE_USE_YC_ITEMS :
+                    color = colorUseYcItems;
+                    break;
+                case INPUT_TYPE_USE_YW_INFO :
+                    color = colorUseYwInfo;
+                    break;
+                case INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT :
+                    color = colorUseYwInfoAndFreeInput;
+                    break;
+            }
+            return color
+        },
         /**
          *  输入框内容编辑的对话框确定后的回调
          * */
@@ -489,10 +377,10 @@ export default {
             let inputDom = document.getElementById(this.tmpInputConfig.id)
             if (inputDom) {
                 this.inputCfgInfo[this.tmpInputConfig.id].value = this.tmpInputValue
-                inputDom.innerHTML =` ${this.tmpInputValue || this.defaultBlankText} `
+                this.setInputDomInnerText(inputDom, this.tmpInputValue)
             }
             //历史数据更新
-            if(this.tmpIsUseHistory && this.tmpInputValue){
+            if (this.tmpIsUseHistory && this.tmpInputValue) {
                 let itemIndex = this.tmpInputHistory.indexOf(this.tmpInputValue)
                 if (itemIndex !== 0) {
                     if (itemIndex !== -1) {
@@ -515,57 +403,9 @@ export default {
             this.tmpInputConfig = {}
             this.editInputValueDialog = false
         },
-
         /**
-         *  toolbar 按钮click事件处理
-         * @param value
+         *  打印按钮
          */
-        formatBlockBthClick(value) {
-            document.execCommand('formatBlock', false, value)
-        },
-        boldBtnClick() {
-            document.execCommand('bold', false, null)
-        },
-        italicBtnClick() {
-            document.execCommand('italic', false, null)
-        },
-        underlineBtnClick() {
-            document.execCommand('underline', false, null)
-        },
-        strikeThroughBtnClick() {
-            document.execCommand('strikeThrough', false, null)
-        },
-        subscriptBtnClick() {
-            document.execCommand('subscript', false, null)
-            if (document.queryCommandState('subscript')) {
-                document.execCommand('fontSize', false, 1)
-            } else {
-                document.execCommand('removeFormat', false, null)
-            }
-        },
-        superscriptBtnClick() {
-            document.execCommand('superscript', false, null)
-            if (document.queryCommandState('superscript')) {
-                document.execCommand('fontSize', false, 1)
-            } else {
-                document.execCommand('removeFormat', false, null)
-            }
-        },
-        removeFormatBtnClick() {
-            document.execCommand('removeFormat', false, null)
-        },
-        justifyCenterBtnClick() {
-            document.execCommand('justifyCenter', false, null)
-        },
-        justifyLeftBtnClick() {
-            document.execCommand('justifyLeft', false, null)
-        },
-        justifyRightBtnClick() {
-            document.execCommand('justifyRight', false, null)
-        },
-        justifyFullBtnClick() {
-            document.execCommand('justifyFull', false, null)
-        },
         printBtnClick() {
             let content = this.getEditDom()
             let printHtml = content.innerHTML
@@ -576,6 +416,9 @@ export default {
             newWin.print();
             newWin.close(); // 打印完成后关闭
         },
+        /**
+         *  保存按钮
+         */
         saveBtnClick() {
             if (this.isEditMode) {
                 let dom = this.getEditDom()
@@ -590,15 +433,28 @@ export default {
                 saveYwData(html).then(resp => {
                     this.$message.success('保存成功')
                 })
-                // saveHistoryData(this.history)
+                saveHistoryData(this.history)
             }
         },
+        /**
+         *  获取编辑区域的dom
+         */
         getEditDom() {
             let content = this.$refs.pageContent
             if (content instanceof Array) {
                 content = content[0]
             }
             return content
+        },
+        /**
+         *  设置输入框显示文本
+         */
+        setInputDomInnerText(dom, text) {
+            if (text) {
+                dom.innerHTML = `&nbsp;${text}&nbsp;`
+            } else {
+                dom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
+            }
         }
     },
     async mounted() {
@@ -668,19 +524,23 @@ export default {
 
                 //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
                 let htInputIds = queryTemplateResp.html.match(/ht-input-\d+/g);
+                //循环所有输入框
                 for (let inputId of htInputIds) {
                     let inputDomCfg = this.inputCfgInfo[inputId]
                     if (!inputDomCfg) {
                         inputDomCfg = this.getDefaultInputConfigObj(inputId)
                     }
 
+
                     let inputDom = document.getElementById(inputId)
                     if (inputDom) {
                         //设置输入框的可编辑状态
-                        if (inputDomCfg.inputType == INPUT_TYPE_FREE_INPUT || inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
-                            inputDom.contentEditable = 'true'
+                        inputDom.contentEditable = 'false'
+                        //设置输入框颜色
+                        if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                            inputDom.style.color = colorNonEditable
                         } else {
-                            inputDom.contentEditable = 'false'
+                            inputDom.style.color = colorEditable
                         }
 
                         //自动带入业务数据信息
@@ -697,11 +557,11 @@ export default {
                             }
                             if (isFindValue) {
                                 inputDomCfg.value = targetValue
-                                inputDom.innerText = targetValue + ''
+                                this.setInputDomInnerText(inputDom, targetValue)
                             } else {
                                 inputDomCfg.value = undefined
+                                this.setInputDomInnerText(inputDom)
                             }
-
 
                         } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
                             if (history && history[inputId]) {
@@ -709,13 +569,11 @@ export default {
                                 if (text instanceof Array) {
                                     text = text[0]
                                 }
-                                if (text) {
-                                    inputDom.innerText = text
-                                    inputDomCfg.historyValue = text
-                                } else {
-                                    inputDomCfg.historyValue = undefined
-                                }
+                                inputDomCfg.value = text
+                                this.setInputDomInnerText(inputDom, text)
                             }
+                        } else {
+                            this.setInputDomInnerText(inputDom)
                         }
                     }
                 }

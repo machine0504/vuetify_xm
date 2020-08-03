@@ -19,13 +19,14 @@
         </v-col>
         <v-col v-show="items.length"
                cols="12"
-               class="mb-4"
-               style="height: 300px;overflow:auto; border: solid 1px rgba(0,0,0,0.2)">
-            <v-list :disabled="disabled">
+               class="py-0"
+               style="max-height: 200px;overflow:auto; border: solid 1px rgba(0,0,0,0.2)">
+            <v-list :disabled="disabled" class="py-0">
                 <v-list-item-group>
                     <v-list-item
                         v-for="(item, i) in items"
                         :key="i"
+                        dense
                         @click="listItemClick(item)"
                     >
                         <v-list-item-icon>

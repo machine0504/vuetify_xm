@@ -18,7 +18,7 @@
                 {{ item }}
             </v-chip>
         </v-col>
-        <v-col cols="12">
+        <v-col cols="12" class="pa-0">
             <v-text-field v-model="inputValue"
                           outlined
                           append-icon="mdi-keyboard-return"
