@@ -421,11 +421,12 @@
 		</div>
 </template>
 <script>
-
+import { formRules } from '@/common/validate-rules.js';
 export default {
   components:{},
 	data(){
 	    return{
+				formRules,
 				modulesData:{
 					jd_gr:[],
 					jd_f:{zhlist:[{hlist:[{}]}]},
@@ -494,13 +495,29 @@ export default {
 			if(e=='限制方'){gr.qllb = '限制权';}
 			gr.grlb = e;
 		},
-		
-		
-		
-		
 		//保存
-		saveFn(){
+		async saveFn(){
 			console.log(this.modulesData)
+			await document.activeElement.blur();
+			await this.$loading.show();
+			if (this.$refs.form.validate()) {
+				//验证数据
+				let canSave = false;
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.grlb=='受让方'){
+						canSave = true;
+					}
+				})
+				if(canSave){
+					
+				}else{
+					await this.$loading.hide();
+					await this.$confirm(`至少有一个受让方!`,[{text:'知道了'}]);
+				}
+			}else{
+				await this.$loading.hide();
+				await this.$bit.scrollToErr();
+			}
 		}
 	}
 	
