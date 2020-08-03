@@ -190,7 +190,7 @@ export default {
             // }
               //cordova -----
             let Cordova = window.cordova;
-            if(Cordova && !isIOS){
+            if(Cordova){
               this.faceConfirm();//人脸识别
             }else{
               this.$router.push({//face++
