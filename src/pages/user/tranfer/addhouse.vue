@@ -509,7 +509,14 @@ export default {
 					}
 				})
 				if(canSave){
-					
+					await this.$http.post('/houseInput/saveData',this.modulesData,{bitload:false}).then(async res=>{
+						await this.$loading.hide();
+						await this.$confirm(`添加成功!`,[{text:'知道了',onPress:async()=>{
+							await this.$bit.router.back();
+						}}]);
+					}).catch(async err=>{
+						await this.$loading.hide();
+					})
 				}else{
 					await this.$loading.hide();
 					await this.$confirm(`至少有一个受让方!`,[{text:'知道了'}]);

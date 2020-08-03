@@ -57,7 +57,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动'">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -76,7 +76,7 @@
 			</template>
 			
 			<!-- 按钮 -->
-			<template v-if="ywdy.hddy.hdwzh=='首活动'">
+			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
