@@ -105,6 +105,10 @@ export default {
 	async mounted() {
 		let _this = this;
 		if (this.cordova && !this.appShow) {
+			if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
+				this.appShow=true;
+				return;
+				}
 			console.log('进入cordova');
 			document.addEventListener('deviceready',() => {
 				console.log('APP初始化完成!');
