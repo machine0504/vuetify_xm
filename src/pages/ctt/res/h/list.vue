@@ -62,7 +62,7 @@
 			<div v-if="ziyuanLoadSt == 'success'">
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.zxh" class="mb-6 blue lighten-5" v-for="(item, index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==8053" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="ywxh==8053" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input label="户序号" v-model="item.hxh" disabled></bit-input>
@@ -71,7 +71,7 @@
 								<bit-input label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑面积" v-model="item.jzmj" disabled></bit-input>
+								<bit-input label="建筑面积" v-model="item.jzmj" suffix="㎡" disabled></bit-input>
 							</v-col>
 							<!-- <v-col cols="12">
 								<bit-input label="幢坐落" v-model="item.zhzl" auto-grow disabled></bit-input>
@@ -375,13 +375,5 @@
     }
 	.btnzIndex{
 		z-index: 5 !important
-	}
-	.check-box{
-		position: absolute;
-		right: 5px;
-		top: 2px;
-		z-index: 1;
-		min-width: initial !important;
-		padding: 0 !important;
 	}
 </style>

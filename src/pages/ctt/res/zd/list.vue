@@ -49,13 +49,13 @@
 			<div>
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.djzqxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==7903" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="ywxh==7903" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="宗地面积" v-model="item.zdmj" disabled></bit-input>
+								<bit-input auto-grow label="宗地面积" v-model="item.zdmj" suffix="㎡" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
@@ -310,12 +310,4 @@
 </script>
 
 <style>
-	.check-box{
-		position: absolute;
-		right: 5px;
-		top: 2px;
-		z-index: 1;
-		min-width: initial !important;
-		padding: 0 !important;
-	}
 </style>
