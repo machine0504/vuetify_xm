@@ -226,14 +226,6 @@ export default {
 				return []
 			}
 		},
-		ywdy:{
-			type:Object,
-			default:()=>{
-				return {
-					hddy:{}
-				}
-			}
-		},
 		edit:{
 			type:Boolean,
 			default:false

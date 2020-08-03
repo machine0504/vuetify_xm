@@ -54,7 +54,7 @@ export default {
         { text: "返回首页", icon: "mdi-home", to: "/index" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-        { text: "我的房屋", icon: "mdi-cup-water", to: "/user/tranfer" },
+        { text: "我的房屋", icon: "mdi-cup-water", to: "/user/myhouses" },
         { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
       ];
     } else if (baseconf.client == "amazon") {
@@ -70,11 +70,7 @@ export default {
 		{ text: "个人注销", icon: "mdi-account", to: "" },
         { text: "我的单位", icon: "mdi-account", to: "/user/myunit" },
         { text: "我的家庭", icon: "mdi-home-analytics", to: "/user/myhome" },
-        {
-          text: "我的房屋",
-          icon: "mdi-folder-home-outline",
-          to: "/user/tranfer",
-        },
+        { text: "我的房屋", icon: "mdi-folder-home-outline", to: "/user/myhouses", },
         { text: "切换角色", icon: "mdi-meditation", to: "/user/swtichroles" },
         { text: "退出登录", icon: "mdi-handball", to: "" },
       ];

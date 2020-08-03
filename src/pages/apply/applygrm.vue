@@ -33,7 +33,7 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>-->
+							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>-->
 							<div class="bit-title">
 								<bit-title :title="sort.showName">
 								</bit-title>
@@ -99,27 +99,27 @@
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr" :ywdy="ywdy" :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" :ywdy="ywdy"></f>
+							<f :title="sort.showName" :data="modulesData.jd_f" ></f>
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" :ywdy="ywdy"></f>
+							<f :title="sort.showName" :data="modulesData.yd_f" ></f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :ywdy="ywdy"></ql>
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" ></ql>
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :ywdy="ywdy"></ql>
+							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
 						</template>
 
 				</div>
@@ -131,7 +131,7 @@
 					<div class="btn-div">
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="5" lg="3">
-								<bit-tip tip="请仔细核对以上信息真实有效" center nowrap></bit-tip>
+								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
 							</v-col>
 						</v-row>

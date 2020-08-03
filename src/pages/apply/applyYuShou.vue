@@ -106,7 +106,7 @@
 					<div class="btn-div">
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对以上填写的信息真实有效" center nowrap></bit-tip>
+								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
 							</v-col>
 						</v-row>
@@ -144,7 +144,7 @@
 						<v-row justify="center">
 							<template>
 								<v-col cols="12" sm="8" md="4" lg="2">
-									<bit-tip tip="请仔细核对以上填写的信息及合同信息真实有效" center nowrap></bit-tip>
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 									<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交管理部门</v-btn>
 								</v-col>
 							</template>
