@@ -226,7 +226,6 @@ export default {
 						} else {
 							await this.$loading.hide();
 							this.isLoad = false;
-							await this.$message.error('未查询到房屋信息!');
 						}
 					}).catch(err => {
 						this.isLoad = false;
