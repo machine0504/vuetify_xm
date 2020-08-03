@@ -14,7 +14,12 @@
 			<div class="bit-title">
 				<bit-title title="户信息"></bit-title>
 			</div>
-			<div class="seller-content">
+			<div v-if="ziyuanLoadSt != 'success' && !isFristSave && ywdl == 6708">
+				<v-card min-height="250px">
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				</v-card>
+			</div>
+			<div v-if="ziyuanLoadSt == 'success' || isFristSave || !ywdl" class="seller-content">
 				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
 						<v-card class="mb-5 blue lighten-5" v-for="(hItem,i) in bussinfoItems" :key="i">
@@ -97,6 +102,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		NOEmpty,
 		intMaxLength,
@@ -138,6 +144,7 @@
 			ywxh: null, //相当于原来的业务大类
 			paramObj: null,
 			yw_obj: {},
+			ziyuanLoadSt:'',
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
@@ -264,6 +271,7 @@
 						this.yw_obj = resp
 						if (resp && resp.h && resp.h.length > 0) {
 							this.bussinfoItems = resp.h
+							this.ziyuanLoadSt = 'success'
 						}
 						this.checkIfEdit()
 					})
@@ -272,6 +280,7 @@
 			//校验是否编辑
 			checkIfEdit() {
 				console.log("校验是否编辑");
+				Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
 					if (this.ywxh == 8023) {
@@ -335,6 +344,7 @@
 								this.bussinfoItems = resp.h
 								this.isFristSave = false;
 								// this.$router.back();
+								this.ziyuanLoadSt = 'success'
 								this.$message.success(this.$CT.OPER_SUCCESS);
 							}
 						}

@@ -26,7 +26,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">删除</v-btn>
+					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">删除</v-btn> -->
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
@@ -44,7 +44,7 @@
 			<div>
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.zdxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==7953" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="ywxh==7953" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
@@ -87,6 +87,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
@@ -105,9 +106,18 @@
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
-			this.yewuFresh();
-			if(this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
-				this.ziyuanFresh();
+			if(this.ywxh==7923&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/zh1/yw/detail',{
+					ywdl:this.ywdl,
+					ywxh:this.ywxh,
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh();
+				if(this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
+					this.ziyuanFresh();
+				}
 			}
 		},
 		computed: {},
@@ -312,12 +322,4 @@
 </script>
 
 <style>
-	.check-box{
-		position: absolute;
-		right: 5px;
-		top: 2px;
-		z-index: 1;
-		min-width: initial !important;
-		padding: 0 !important;
-	}
 </style>

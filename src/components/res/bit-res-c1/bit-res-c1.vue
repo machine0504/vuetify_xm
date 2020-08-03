@@ -20,27 +20,27 @@
 			maxlength="3" :counter="3" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="层建筑面积" v-model="c1.cjzmj" :rules="validateRules.mjRules"
+			<bit-input label="层建筑面积" v-model="c1.cjzmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="层套内建筑面积" v-model="c1.ctnjzmj" :rules="validateRules.mjRules"
+			<bit-input label="层套内建筑面积" v-model="c1.ctnjzmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="层阳台面积" v-model="c1.cytmj" :rules="validateRules.mjRules"
+			<bit-input label="层阳台面积" v-model="c1.cytmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="层共有建筑面积" v-model="c1.cgyjzmj" :rules="validateRules.mjRules"
+			<bit-input label="层共有建筑面积" v-model="c1.cgyjzmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="层分摊建筑面积" v-model="c1.cftjzmj" :rules="validateRules.mjRules"
+			<bit-input label="层分摊建筑面积" v-model="c1.cftjzmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="层半墙面积" v-model="c1.cbqmj" :rules="validateRules.mjRules"
+			<bit-input label="层半墙面积" v-model="c1.cbqmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -48,7 +48,7 @@
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="水平投影面积" v-model="c1.sptymj" :rules="validateRules.mjRules"
+			<bit-input label="水平投影面积" v-model="c1.sptymj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">

@@ -49,10 +49,20 @@
 			<div class="bit-title">
 				<bit-title title="户列表"></bit-title>
 			</div>
-			<div>
+			<v-col cols="12" class="py-2">
+				<bit-select label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
+			</v-col>
+			<div v-if="ziyuanLoadSt != 'success'">
+				<v-card min-height="250px">
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				</v-card>
+			</div>
+			
+			<div v-if="ziyuanLoadSt == 'success'">
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.zxh" class="mb-6 blue lighten-5" v-for="(item, index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==8053" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="ywxh==8053" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input label="户序号" v-model="item.hxh" disabled></bit-input>
@@ -61,7 +71,7 @@
 								<bit-input label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input label="建筑面积" v-model="item.jzmj" disabled></bit-input>
+								<bit-input label="建筑面积" v-model="item.jzmj" suffix="㎡" disabled></bit-input>
 							</v-col>
 							<!-- <v-col cols="12">
 								<bit-input label="幢坐落" v-model="item.zhzl" auto-grow disabled></bit-input>
@@ -102,6 +112,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querySfql,
 		zy_querybycjrdwmc,
@@ -111,27 +122,39 @@
 
 	export default {
 		data: () => ({
+			zxh: null,
 			ywxh: null,
 			ywdl: null,
 			selectedFjzy:null,
+			ziyuanLoadSt: '',
 			yewuItems: [],
 			ziyuanItems: [],
-			selectedItems: []
+			selectedItems: [],
+			zxhItems: []
 		}),
 		created() {
+			console.log("户新建",Vue.prototype.if_entered_detail)
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
+			
 			this.setTitle()
-			this.yewuFresh()
-			this.ziyuanFresh()
-			
-			// 初始化筛选区域的下拉框幢数据
-			// zy_querybycjrdwmc_all('zh1').then(res => {
-			// 	if(res && res.rows && res.rows.length>0){
-			// 		this.zxhItems = res.rows
-			// 	}
-			// })
-			
+			if(this.ywxh==8023&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/h/yw/detail',{
+					ywdl:this.ywdl,
+					ywxh:this.ywxh
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh()
+				// 初始化筛选区域的下拉框幢数据
+				zy_querybycjrdwmc_all('zh1').then(res => {
+					if(res && res.rows && res.rows.length>0){
+						this.zxhItems = res.rows
+						this.ziyuanFresh()
+					}
+				})
+			}
 		},
 		computed: {},
 		methods: {
@@ -173,15 +196,17 @@
 			ziyuanFresh() {
 				if(this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 					let postData = {
-						// zxh: this.zxh?this.zxh:null,
-						// zl : this.zl,
-						// hxh : this.hxh,
+						zxh: this.zxh?this.zxh:this.zxhItems[0].zxh,
 					}
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
+						this.ziyuanLoadSt = 'success'
 						console.log(this.ziyuanItems.length)
 					})
 				}
+			},
+			zxhQuery(){
+				this.ziyuanFresh()
 			},
 			//过滤资源信息
 			checkboxBt(_item,checkbox){
@@ -350,13 +375,5 @@
     }
 	.btnzIndex{
 		z-index: 5 !important
-	}
-	.check-box{
-		position: absolute;
-		right: 5px;
-		top: 2px;
-		z-index: 1;
-		min-width: initial !important;
-		padding: 0 !important;
 	}
 </style>

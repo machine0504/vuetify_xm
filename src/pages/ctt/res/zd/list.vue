@@ -49,13 +49,13 @@
 			<div>
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.djzqxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==7903" v-model="item.checked" class="check-box" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="ywxh==7903" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="宗地面积" v-model="item.zdmj" disabled></bit-input>
+								<bit-input auto-grow label="宗地面积" v-model="item.zdmj" suffix="㎡" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
@@ -86,6 +86,7 @@
 </template>
 
 <script>
+	import Vue from 'vue';
 	import {
 		zy_querybycjrdwmc_all,
 		zyyw_querylistBydwmc,
@@ -103,9 +104,18 @@
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.setTitle()
-			this.yewuFresh()
-			if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
-				this.ziyuanFresh()
+			if(this.ywxh==7873&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+				this.$bit.router.push('/ctt/res/zd/yw/detail',{
+					type:'zyxj',//区分资源列表中详细和注销与变更的
+					ywxh:this.ywxh,
+				},true)
+			}else{
+				//进入过了，这里再次重置
+				Vue.prototype.if_entered_detail = false;
+				this.yewuFresh()
+				if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
+					this.ziyuanFresh()
+				}
 			}
 		},
 		computed: {},
@@ -131,7 +141,7 @@
 					this.$setAppBar("宗地注销-审核")
 				}else if (this.ywxh == 7893) {
 					this.$setAppBar("宗地变更-填写")
-				}else if (this.ywxh == 7948) {
+				}else if (this.ywxh == 7898) {
 					this.$setAppBar("宗地变更-审核")
 				}else if (this.ywxh == 7903) {
 					this.$setAppBar("宗地合并-填写")
@@ -300,12 +310,4 @@
 </script>
 
 <style>
-	.check-box{
-		position: absolute;
-		right: 5px;
-		top: 2px;
-		z-index: 1;
-		min-width: initial !important;
-		padding: 0 !important;
-	}
 </style>

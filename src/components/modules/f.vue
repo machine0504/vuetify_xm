@@ -78,12 +78,6 @@ export default {
 			type:String,
 			default:''
 		},
-		ywdy:{
-			type:Object,
-				default:()=>{
-					return {}
-				}
-		},
 		edit:{
 			type:Boolean,
 			default:false

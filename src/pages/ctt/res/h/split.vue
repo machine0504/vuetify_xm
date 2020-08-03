@@ -16,10 +16,17 @@
 		<!-- 拆分后 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="拆分后"></bit-title>
+				<bit-title title="拆分后">
+					<template v-if="is_show_btn" slot="btn">
+						<v-btn class="add-btn" depressed text color="primary" @click="addNew">
+							<v-icon size="36">mdi-plus-circle</v-icon>
+						</v-btn>
+					</template>
+				</bit-title>
 			</div>
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(hItem,i) in newItems" :key="i">
+					<v-btn v-if="is_show_btn" class="del-btn" depressed text color="error" @click="delItem(i)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 					<v-card-text>
 						<bit-res-h :h="hItem" :ifEdit="is_show_btn" :zxhItems="zh1"></bit-res-h>
 					</v-card-text>
@@ -206,4 +213,16 @@
 	}
 </script>
 <style>
+	.add-btn{
+		min-width: initial !important;
+		padding: 0 !important;
+	}
+	.del-btn{
+		position: absolute;
+		right: 5px;
+		top: 2px;
+		z-index: 1;
+		min-width: initial !important;
+		padding: 0 !important;
+	}
 </style>
