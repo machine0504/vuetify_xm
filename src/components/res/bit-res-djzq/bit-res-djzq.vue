@@ -73,7 +73,7 @@
                        :disabled="!ifEdit"
                        clearable></bit-input>
         </v-col>
-        <v-col :class="class_in"
+       <!-- <v-col :class="class_in"
                cols="12"
                sm="6"
                lg="4">
@@ -84,9 +84,9 @@
                        :counter="10"
                        :disabled="!ifEdit"
                        clearable></bit-input>
-        </v-col>
+        </v-col> -->
 
-        <v-col :class="class_in"
+        <!-- <v-col :class="class_in"
                cols="12"
                sm="6"
                lg="4">
@@ -98,8 +98,8 @@
                        :disabled="!ifEdit"
                        clearable
                        auto-grow></bit-input>
-        </v-col>
-        <v-col :class="class_in"
+        </v-col> -->
+        <!-- <v-col :class="class_in"
                cols="12"
                sm="6"
                lg="4">
@@ -111,7 +111,7 @@
                        :disabled="!ifEdit"
                        clearable
                        auto-grow></bit-input>
-        </v-col>
+        </v-col> -->
         <v-col :class="class_in"
                cols="12"
                sm="6"
