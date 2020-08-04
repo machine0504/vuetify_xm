@@ -26,8 +26,12 @@
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty"
-			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
+			<bit-input v-if="pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			 type="password" clearable append-icon="mdi-eye"
+			 @click:append="pasShow = !pasShow"></bit-input>
+			<bit-input v-if="!pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			 type="text" clearable append-icon="mdi-eye-off"
+			 @click:append="pasShow = !pasShow"></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select label="户籍" v-model="gr.lxs" :items="$ctt_computed_lxs(gr)" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue"
@@ -141,10 +145,11 @@
 					emailRules,
 					checkIdNumberValid
 				},
+				pasShow: true,
 			}
 		},
 		created() {
-			console.log("公共户组件", this.gr)
+			console.log("公共个人组件", this.gr)
 		},
 		methods: {
 			autocompleteQuery(v){

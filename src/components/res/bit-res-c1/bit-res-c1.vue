@@ -1,11 +1,15 @@
 <template>
 	<v-row>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-select label="幢坐落" v-model="c1.ch" :items="zxhItems" :disabled="!isAdd" 
+			item-text="zl" item-value="zxh" :rules="validateRules.NOEmpty"></bit-select>
+		</v-col>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="层序号" v-model="c1.zrzh" disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="幢坐落" v-model="c1.ch" :items="zxhItems" :disabled="!isAdd" 
-			item-text="zl" item-value="zxh" :rules="validateRules.NOEmpty"></bit-select>
+			<bit-input label="要素代码" v-model="c1.ysdm" :rules="validateRules.NOEmpty"
+			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="自然起始层" v-model="c1.zrqsc" :rules="validateRules.floorRules"
