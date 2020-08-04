@@ -82,7 +82,7 @@
 			<bit-input label="建筑限高" v-model="zd.jzxg" :rules="validateRules.float2Rules"
 			maxlength="5" :counter="5" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="要素代码" v-model="zd.ysdm" :rules="validateRules.NOEmpty"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
@@ -97,7 +97,7 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地图元编码" v-model="zd.zdtybm" :rules="validateRules.NOEmpty"
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="zd.shm" :rules="validateRules.NOEmpty" auto-grow
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>

@@ -21,7 +21,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in newItems" :key="i">
 					<v-card-text>
-						<bit-res-zh1 :zh1="zhItem" :ifEdit="is_show_btn"></bit-res-zh1>
+						<bit-res-zh1 :zh1="zhItem" :ifEdit="is_show_btn" :isChange="is_show_btn"></bit-res-zh1>
 					</v-card-text>
 				</v-card>
 			</v-form>
