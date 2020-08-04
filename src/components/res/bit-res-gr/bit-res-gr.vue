@@ -22,6 +22,18 @@
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="登录账号" v-model="gr.dlzh" :rules="validateRules.NOEmpty"
+			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input v-if="pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			 type="password" clearable append-icon="mdi-eye"
+			 @click:append="pasShow = !pasShow"></bit-input>
+			<bit-input v-if="!pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			 type="text" clearable append-icon="mdi-eye-off"
+			 @click:append="pasShow = !pasShow"></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select label="户籍" v-model="gr.lxs" :items="$ctt_computed_lxs(gr)" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
@@ -33,10 +45,11 @@
 			<bit-select label="所属行业" v-model="gr.sshy" :items="$selectList.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<!-- 不再使用 -->
+		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="发证机关" v-model="gr.fzjg" :rules="validateRules.NOEmpty"
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
-		</v-col>
+		</v-col> -->
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in gr.lx" :key="j" class="pa-0 px-2">
 			<v-col class="py-0" cols="12" sm="6" lg="4">
@@ -132,10 +145,11 @@
 					emailRules,
 					checkIdNumberValid
 				},
+				pasShow: true,
 			}
 		},
 		created() {
-			console.log("公共户组件", this.gr)
+			console.log("公共个人组件", this.gr)
 		},
 		methods: {
 			autocompleteQuery(v){

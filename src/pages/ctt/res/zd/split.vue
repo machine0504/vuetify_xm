@@ -79,12 +79,14 @@
 					newzd1.zdxh = null;
 					newzd1.zddjdydm = null;
 					newzd1.zddm = null;
+					newzd1.zl = null;
 					this.newItems.push(newzd1);
 					let newzd2 = JSON.parse(JSON.stringify(this.bussinfo));
 					newzd2.ywbh = null;
 					newzd2.zdxh = null;
 					newzd2.zddjdydm = null;
 					newzd2.zddm = null;
+					newzd2.zl = null;
 					this.newItems.push(newzd2);
 				}else{
 					this.$message.error("列表界面至拆分详情界面数据为空,请核实")
@@ -149,6 +151,7 @@
 					newzd1.zdxh = null;
 					newzd1.zddjdydm = null;
 					newzd1.zddm = null;
+					newzd1.zl = null;
 					this.newItems.push(newzd1);
 				}
 			},
