@@ -46,8 +46,9 @@
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="坐落" v-model="zd.zl" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
+			<bit-input label="坐落" v-model="zd.zl" disabled auto-grow></bit-input>
+			<!-- <bit-input label="坐落" v-model="zd.zl" :rules="validateRules.NOEmpty"
+			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input> -->
 		</v-col>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="面积单位" v-model="zd.mjdw" :items="$selectList.mjdw" 

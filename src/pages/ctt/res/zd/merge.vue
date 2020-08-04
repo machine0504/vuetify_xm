@@ -64,6 +64,7 @@
 				this.bussinfo.zdxh = null;
 				this.bussinfo.zddjdydm = null;
 				this.bussinfo.zddm = null;
+				this.bussinfo.zl = null;
 				this.checkIfEdit()
 			}else{
 				this.getZdAndYw()

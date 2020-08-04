@@ -161,4 +161,21 @@ export default [
 		component: () => import('@/pages/ctt/res/ndw/detail'),
 		meta:{ title: '单位详情',cttBar: true}
 	},
+	{
+		path: 'res/gr/list',
+		component: () => import('@/pages/ctt/res/gr/list'),
+		meta:{ title: '个人'}
+	},
+	{
+		path: 'res/gr/yw/detail',
+		name: 'ctt-res-gr-yw-detail',
+		component: () => import('@/pages/ctt/res/gr/detail'),
+		meta:{ title: '个人业务详情',cttBar: true}
+	},
+	// {
+	// 	path: 'res/gr/change',
+	// 	name: 'ctt-res-gr-change',
+	// 	component: () => import('@/pages/ctt/res/gr/change'),
+	// 	meta:{ title: '个人变更详情',cttBar: true}
+	// },
 ]
