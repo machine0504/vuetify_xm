@@ -366,6 +366,9 @@
 													<bit-input auto-grow label="房屋代码"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="抵押证明证书号" v-model="gr.djywzmzsh"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -415,6 +418,9 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="产权证号" v-model="gr.djywzmzsh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -517,6 +523,9 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="查封号" v-model="gr.djywzmzsh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -582,6 +591,9 @@
 													<bit-input auto-grow label="房屋代码"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="抵押证明证书号" v-model="gr.djywzmzsh"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -631,6 +643,9 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="产权证号" v-model="gr.djywzmzsh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -733,6 +748,9 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="查封号" v-model="gr.djywzmzsh"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
