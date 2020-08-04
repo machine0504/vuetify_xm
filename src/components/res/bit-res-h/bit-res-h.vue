@@ -3,23 +3,17 @@
 		<!-- <v-col v-if="hideCols.indexOf('hxh') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="户序号" v-model="h.hxh" disabled></bit-input>
 		</v-col> -->
-		<v-col v-if="hideCols.indexOf(',zl') == -1" class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="坐落" v-model="h.zl" auto-grow disabled></bit-input>
-		</v-col>
 		<v-col v-if="hideCols.indexOf('zhzl') == -1" :class="class_in" cols="12" sm="6" lg="4">
 			<!-- 户从无到有，首次保存前的状态，前端可以编辑幢坐落，一旦保存，幢坐落不能编辑 -->
 			<bit-select v-show="isFristSave" label="幢坐落" v-model="h.zxh" :items="zxhItems" item-text="zl" item-value="zxh"
 			 :rules="validateRules.NOEmpty" @change="getQxf(h.zxh)"></bit-select>
 			<bit-input v-show="!isFristSave" label="幢坐落" v-model="h.zhzl" auto-grow disabled></bit-input>
 		</v-col>
-		<v-col v-if="hideCols.indexOf('qxfmc') == -1" class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="建筑物状态" v-model="h.qxfmc" disabled></bit-input>
-		</v-col>
 		<v-col v-if="hideCols.indexOf('hdjdydm') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="户登记单元代码" v-model="h.hdjdydm" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col v-if="hideCols.indexOf('fbm') == -1" class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="户编码" v-model="h.fbm" auto-grow disabled></bit-input>
+			<bit-input label="房编码" v-model="h.fbm" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col v-if="hideCols.indexOf('hh') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="户号" v-model="h.hh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4" clearable
@@ -44,6 +38,12 @@
 			<bit-input label="室号/部位" v-model="h.fh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
+		<v-col v-if="hideCols.indexOf(',zl') == -1" class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="坐落" v-model="h.zl" auto-grow disabled></bit-input>
+		</v-col>
+		<!-- <v-col v-if="hideCols.indexOf('qxfmc') == -1" class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="建筑物状态" v-model="h.qxfmc" disabled></bit-input>
+		</v-col> -->
 		<v-col v-if="hideCols.indexOf('jzjg') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-select label="建筑结构" v-model="h.jzjg" :items="$selectList.jzjg" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 			 :disabled="!ifEdit"></bit-select>
@@ -64,10 +64,10 @@
 			<bit-select label="户型结构" v-model="h.hxjg" :items="$selectList.hxjg" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 			 :disabled="!ifEdit"></bit-select>
 		</v-col>
-		<!-- <v-col v-if="hideCols.indexOf('mjdw') == -1" class="py-0" cols="12" sm="6" lg="4">
+		<v-col v-if="hideCols.indexOf('mjdw') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-select label="面积单位" v-model="h.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-			 :disabled="!isFristSave"></bit-select>
-		</v-col> -->
+			disabled></bit-select>
+		</v-col>
 		<v-col v-if="hideCols.indexOf('jzmj') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="建筑面积" v-model="h.jzmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
@@ -80,19 +80,19 @@
 			<bit-input label="分摊建筑面积" v-model="h.ftjzmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+		<v-col v-if="hideCols.indexOf('dxbfjzmj') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="地下部分建筑面积" v-model="h.dxbfjzmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col class="py-0" cols="12" sm="6" lg="4">
+		<v-col v-if="hideCols.indexOf('qtjzmj') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="其他建筑面积" v-model="h.qtjzmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col class="py-0" cols="12" sm="6" lg="4">
+		<v-col v-if="hideCols.indexOf('ftxs') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="分摊系数" v-model="h.ftxs" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
-		</v-col> -->
-		<!-- <v-col v-if="hideCols.indexOf('gytdmj') == -1" class="py-0" cols="12" sm="6" lg="4">
+		</v-col>
+		<v-col v-if="hideCols.indexOf('gytdmj') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="共有土地面积" v-model="h.gytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
@@ -103,7 +103,19 @@
 		<v-col v-if="hideCols.indexOf('dytdmj') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="独用土地面积" v-model="h.dytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
-		</v-col> -->
+		</v-col>
+		<v-col v-if="hideCols.indexOf('zhl') == -1" class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="种类" v-model="h.zhl" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col v-if="hideCols.indexOf('chx') == -1" class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="朝向" v-model="h.chx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
+		<v-col v-if="hideCols.indexOf('jsh') == -1" class="py-0" cols="12" sm="6" lg="4">
+			<bit-input label="间数" v-model="h.jsh" :rules="validateRules.intRules" maxlength="6" :counter="6" clearable
+			 :disabled="!ifEdit"></bit-input>
+		</v-col>
 		<v-col v-if="hideCols.indexOf('shm') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="h.shm" :rules="validateRules.NOEmpty" auto-grow maxlength="50" :counter="50"
 			 clearable :disabled="!ifEdit"></bit-input>
