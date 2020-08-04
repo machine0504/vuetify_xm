@@ -226,7 +226,6 @@ export default {
 						} else {
 							await this.$loading.hide();
 							this.isLoad = false;
-							await this.$message.error('未查询到房屋信息!');
 						}
 					}).catch(err => {
 						this.isLoad = false;
@@ -295,7 +294,12 @@ export default {
 		},
 		//流程进度
 		goProcessFn(item) {
-			this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			if(item.xtmc=='一体化'){
+				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}else{
+				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
+			}
+			
 		},
 		//详情
 		async goDetailFn(item) {

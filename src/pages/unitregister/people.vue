@@ -108,7 +108,7 @@ export default {
               txdz: this.$refs.company.txdz,
               yzbm: this.$refs.company.yzbm,
               qyzzzsh: this.$refs.company.qyzzzsh,
-              frzqch: this.$refs.company.wtdlrqc,
+              fzrqch: this.$refs.company.wtdlrqc,
               fzrzjhm:this.$refs.company.wtdlrzjhm,
               fzrlxdh: this.$refs.company.wtdlrlxdh
             })
@@ -133,7 +133,7 @@ export default {
               fddbrzjhm: this.$refs.money.frdbzjhm,
               txdz: this.$refs.money.txdz,
               yzbm: this.$refs.money.yzbm,
-              frzqch: this.$refs.money.wtdlrqc,
+              fzrqch: this.$refs.money.wtdlrqc,
               fzrzjhm:this.$refs.money.wtdlrzjhm,
               fzrlxdh: this.$refs.money.wtdlrlxdh
             })
@@ -157,7 +157,7 @@ export default {
               fddbrzjhm: this.$refs.government.frdbzjhm,
               txdz: this.$refs.government.txdz,
               yzbm: this.$refs.government.yzbm,
-              frzqch: this.$refs.government.wtdlrqc,
+              fzrqch: this.$refs.government.wtdlrqc,
               fzrzjhm:this.$refs.government.wtdlrzjhm,
               fzrlxdh: this.$refs.government.wtdlrlxdh
             })
@@ -182,7 +182,7 @@ export default {
               txdz: this.$refs.resouce.txdz,
               yzbm: this.$refs.resouce.yzbm,
               qyzzzsh: this.$refs.resouce.jjjgbazm,
-              frzqch: this.$refs.resouce.wtdlrqc,
+              fzrqch: this.$refs.resouce.wtdlrqc,
               fzrzjhm:this.$refs.resouce.wtdlrzjhm,
               fzrlxdh: this.$refs.resouce.wtdlrlxdh
             })
@@ -207,7 +207,7 @@ export default {
               fddbrzjhm: this.$refs.other.frdbzjhm,
               txdz: this.$refs.other.txdz,
               yzbm: this.$refs.other.yzbm,
-              frzqch: this.$refs.other.wtdlrqc,
+              fzrqch: this.$refs.other.wtdlrqc,
               fzrzjhm:this.$refs.other.wtdlrzjhm,
               fzrlxdh: this.$refs.other.wtdlrlxdh
             })

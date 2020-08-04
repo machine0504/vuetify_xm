@@ -287,11 +287,11 @@ export default {
         }
 
         let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-        if(dwInfo){
-          if(dwInfo.dwlb == "体验师"){
-            url = "/applytys";//更内容
-          }
-        }
+        // if(dwInfo){
+        //   if(dwInfo.dwlb == "体验师"){
+        //     url = "/applytys";//更内容
+        //   }
+        // }
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
             this.$router.push({
               path: url,
