@@ -1,0 +1,186 @@
+<template>
+	<div class="page-detail pa-3">
+		<!-- 业务基本信息 -->
+		<bit-hd :data="yw_obj"></bit-hd>
+		<!-- 单位信息 -->
+		<template>
+			<div class="bit-title"><bit-title title="单位信息"></bit-title></div>
+			<div class="seller-content">
+				<div class="seller-div mb-3">
+					<v-form ref="form" v-model="valid">
+						<v-card class="mb-5 blue lighten-5" v-for="(dwItem,i) in bussinfoItems" :key="i">
+							<v-card-text>
+								<bit-res-dw :dw="dwItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" ></bit-res-dw>
+							</v-card-text>
+						</v-card>
+					</v-form>
+					<v-row class="pa-0 ma-0">
+						<v-col class="py-0 d-flex justify-space-around" cols="12">
+							<v-btn x-large color="primary" v-show="is_show_btn" @click="save()">保存</v-btn>
+							<v-btn x-large color="primary" v-show="is_btn_zx" @click="cancel()">注销</v-btn>
+						</v-col>
+					</v-row>
+				</div>
+			</div>
+		</template>
+	</div>
+</template>
+
+<script>
+	import Vue from 'vue';
+	import {
+		zy_add,
+		zyCancel,
+		zy_query,
+		zy_queryywdetail
+	} from '@/apis/ctt-yw/zy.js'
+
+	export default {
+		data: () => ({
+			isAdd:true,//是否新建
+			panel: 0,
+			//form表单校验结果
+			valid: true,
+			is_success: true,//默认不可编辑,不保存
+			is_show_btn: false,
+			is_btn_zx: false,
+			ywxh: null,//相当于原来的业务大类
+			ywdl: null,
+			paramObj: null,
+			yw_obj:{},
+			bussinfoItems: [{
+				lx:[{
+					lxs:"",
+					lxshi:"",
+					lxqx:"",
+				}]
+			}],
+		}),
+		created() {
+			this.paramObj = this.$bit.router.get(this)
+			console.log('列表至详细的参数',this.paramObj)
+			this.ywdl = this.paramObj.ywdl
+			this.ywxh = this.paramObj.ywxh
+			this.setTitle()
+			//资源列表过来的  或者业务列表的详细过来
+			if(this.paramObj.dwxh || this.paramObj.ywbh){
+				this.getZdAndYw()
+			}else{
+				this.checkIfEdit()
+			}
+		},
+		computed: {},
+		watch: {
+		},
+
+		methods: {
+			setTitle(){
+				if (this.ywdl == 6518) {
+					this.$setAppBar("单位新建详情")
+				} else {
+					this.$setAppBar("单位注销详情")
+				}
+			},
+
+			//查询数据
+			getZdAndYw(){
+				let postData = {}
+				if(this.paramObj.dwxh){
+					postData.dwxh = this.paramObj.dwxh
+					postData.issfyx = "1"
+					zy_query('dw',postData).then(resp => {
+						//获取数据并校验数据
+						this.yw_obj = resp
+						if(resp && resp.rows && resp.rows.length>0){
+							this.bussinfoItems = resp.rows
+						}
+						this.checkIfEdit()
+					})
+				}else if(this.paramObj.ywbh){
+					postData.ywbh = this.paramObj.ywbh
+					zy_queryywdetail('dw',postData).then(resp => {
+						//获取数据并校验数据
+						this.yw_obj = resp
+						if(resp && resp.dw && resp.dw.length>0){
+							this.bussinfoItems = resp.dw
+						}
+						this.checkIfEdit()
+					})
+				}
+			},
+			//校验是否编辑
+			checkIfEdit(){
+				Vue.prototype.if_entered_detail = true;
+				if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
+					if(this.ywxh == 7643){
+						this.is_success = false
+						this.is_show_btn=true
+					}else if(this.ywxh == 7653){
+						this.isAdd = false
+					}
+				}else if(this.ywxh == 7653){//注销first
+					this.is_btn_zx=true
+					this.isAdd = false
+				}else if(this.ywxh == 7643){//新建first
+					this.is_success = false
+					this.is_show_btn = true
+				}else{
+					this.isAdd = false
+					this.is_success = true
+					this.is_show_btn = false
+					this.is_btn_zx = false
+				}
+			},
+
+			/**
+			 * 保存
+			 */
+			save() {
+                this.$refs.form.resetValidation()
+                setTimeout(() => {
+                    this.$refs.form.validate()
+                    if (this.valid) {
+                        const postData = {
+                            ywxh: this.ywxh,
+                            ywbh: this.yw_obj.ywbh,
+                            dw: this.bussinfoItems
+                        }
+                        zy_add('dw', postData).then(resp => {
+                            if(resp){
+                                this.yw_obj = resp
+								this.$router.back();
+                            }
+                            this.$message.success("操作成功")
+                        }).catch((err) => {
+                            //this.$message.error(err);
+                        });
+                    } else {
+                        this.$message.error("输入校验不合格!");
+                    }
+                },200)
+			},
+			//注销
+			cancel(){
+				const postData = {
+				   ywxh: this.ywxh,
+				   ywbh: this.yw_obj.ywbh,
+				   dw: this.bussinfoItems
+				}
+				zyCancel('dw',postData).then(resp => {
+					this.yw_obj = resp
+					this.is_btn_zx=false
+					this.$router.back();
+					this.$message.success("操作成功")
+				}).catch((err) => {
+					//this.$message.error(err)
+				})
+			},
+
+		}
+	}
+</script>
+<style>
+	.fab2 {
+		bottom: calc(72px + 16px) !important;
+	}
+</style>

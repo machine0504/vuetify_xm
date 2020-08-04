@@ -1,7 +1,7 @@
 import moment from 'moment'
 //不可为空
 export const NOEmpty = [
-    v => !!v || '不能为空',
+    v => !!(v + '') || '不能为空',
 ]
 //身份证号
 export const IDRules = [

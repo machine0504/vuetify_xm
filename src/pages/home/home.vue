@@ -134,7 +134,6 @@ export default {
 		//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 	},
 	async mounted() {
-		console.log(123);
 		//弹出绑定单位 勾选菜单或推荐买卖
 		if (this.$route.params.firstlogin && +this.$route.params.firstlogin == 1) {
 			delete this.$route.params.firstlogin;
@@ -279,7 +278,6 @@ export default {
 							//this.inite();
 						});
 				} else if (e.dwinfo.dwlb === '体验师') {
-					console.log(456);
 					//体验师
 					await this.$http
 						.post('/qx/tree/getGrantMenus', {
@@ -321,7 +319,7 @@ export default {
 		},
 		async useInitFn() {
 			await this.$api.getGrInfo().then(async res => {
-					console.log('getGrInfo', res);
+					//console.log('getGrInfo', res);
 					if (res.dwinfo !== undefined) {
 						this.dwinfo = res.dwinfo;
 						this.isadmin = res.dqdwlb[0].isadmin;
@@ -364,7 +362,7 @@ export default {
 		async topathFn() {
 			let _topath_ = await this.$bit.storage.getItem('_topath');
 			await this.$bit.storage.removeItem('_topath');
-			console.log('获取跳转目标:', decodeURIComponent(_topath_));
+			//console.log('获取跳转目标:', decodeURIComponent(_topath_));
 			if (_topath_ && _topath_ != null && _topath_ != 'null') {
 				await this.$bit.router.push(decodeURIComponent(_topath_));
 			}
