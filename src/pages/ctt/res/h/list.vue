@@ -47,11 +47,14 @@
 		<!-- 可操作的资源列表(注销、变更、拆分、合并) -->
 		<template v-if="ywxh == 8033 || ywxh == 8043 || ywxh == 8053 || ywxh == 8063">
 			<div class="bit-title">
-				<bit-title title="户列表"></bit-title>
+				<bit-title title="户筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
 				<bit-select label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
 			</v-col>
+			<div class="bit-title">
+				<bit-title title="户列表"></bit-title>
+			</div>
 			<div v-if="ziyuanLoadSt != 'success'">
 				<v-card min-height="250px">
 					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
@@ -149,10 +152,8 @@
 				this.yewuFresh()
 				// 初始化筛选区域的下拉框幢数据
 				zy_querybycjrdwmc_all('zh1').then(res => {
-					if(res && res.rows && res.rows.length>0){
-						this.zxhItems = res.rows
-						this.ziyuanFresh()
-					}
+					this.zxhItems = res.rows
+					this.ziyuanFresh()
 				})
 			}
 		},
@@ -196,7 +197,7 @@
 			ziyuanFresh() {
 				if(this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 					let postData = {
-						zxh: this.zxh?this.zxh:this.zxhItems[0].zxh,
+						zxh: this.zxh,
 					}
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
