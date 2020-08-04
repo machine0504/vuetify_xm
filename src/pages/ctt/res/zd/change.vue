@@ -63,6 +63,7 @@
 					//默认将原宗地信息复制到变更后的宗地
 					let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
 					newObj.zdxh = null
+					newObj.zl = null
 					this.newItems.push(newObj)
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")
