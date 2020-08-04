@@ -116,35 +116,11 @@
 			<bit-date label="竣工日期" v-model="zh1.jgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑结构1" v-model="zh1.jzjg1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+			<bit-select label="建筑结构" v-model="zh1.jzjg" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑结构2" v-model="zh1.jzjg2" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-			 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑结构3" v-model="zh1.jzjg3" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-			 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑物基本结构" v-model="zh1.jzwjbjg" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-			 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="规划用途1" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="规划用途2" v-model="zh1.ghyt2" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="规划用途3" v-model="zh1.ghyt3" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑物基本用途" v-model="zh1.jzwjbyt" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+			<bit-select label="规划用途" v-model="zh1.ghyt" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -175,7 +151,7 @@
 			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="要素代码" v-model="zh1.ysdm" :rules="validateRules.NOEmpty" maxlength="10" :counter="10" clearable 
 			:disabled="!ifEdit"></bit-input>
 		</v-col>
@@ -186,7 +162,7 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢图元编码" v-model="zh1.ztybm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="是否有电梯" v-model="zh1.sfydt" :rules="validateRules.NOEmpty" item-text="text" item-value="value" 
 			:items="dtItems" :disabled="!ifEdit"></bit-select>
