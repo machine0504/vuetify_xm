@@ -23,9 +23,9 @@
 			<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-autocomplete v-show="isAdd" label="开发企业" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
+			<bit-autocomplete v-show="isAdd" label="所有权人" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
 			item-text="dwqch" item-value="dwqch" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
-			<bit-input v-show="!isAdd" label="开发企业" v-model="zh1.kfdwmc" auto-grow disabled></bit-input>
+			<bit-input v-show="!isAdd" label="所有权人" v-model="zh1.kfdwmc" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-autocomplete v-show="isAdd" label="测绘机构" v-model="zh1.chdwmc" select :items="chdwQuery" :text="zh1.chdwmc"
@@ -64,9 +64,10 @@
 			<bit-input label="地下层数" v-model="zh1.dxcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- 建成年代：张老师说不要了 -->
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-date label="建成年代" v-model="zh1.jcnd" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
-		</v-col>
+		</v-col> -->
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="面积单位" v-model="zh1.mjdw" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.mjdw" disabled></bit-select>
