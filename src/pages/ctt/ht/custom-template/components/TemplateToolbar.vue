@@ -1,112 +1,24 @@
 <template>
-    <v-toolbar
-        dense
-        dark>
-        <v-divider vertical></v-divider>
-
-        <v-btn text
-               @click="formatBlockBthClick('<h1>')">
-            <v-icon>mdi-format-header-1</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="formatBlockBthClick('<h2>')">
-            <v-icon>mdi-format-header-2</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="formatBlockBthClick('<h3>')">
-            <v-icon>mdi-format-header-3</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="formatBlockBthClick('<h4>')">
-            <v-icon>mdi-format-header-4</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="formatBlockBthClick('<h5>')">
-            <v-icon>mdi-format-header-5</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="formatBlockBthClick('<h6>')">
-            <v-icon>mdi-format-header-6</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="formatBlockBthClick('<p>')">
-            <v-icon>mdi-format-paragraph</v-icon>
-        </v-btn>
-
-        <v-divider vertical></v-divider>
-        <v-btn text
-               @click="boldBtnClick">
-            <v-icon>mdi-format-bold</v-icon>
-        </v-btn>
-        <!--       斜体     -->
-        <!--            <v-btn text-->
-        <!--                   @click="italicBtnClick">-->
-        <!--                <v-icon>mdi-format-italic</v-icon>-->
-        <!--            </v-btn>-->
-        <!--中划线-->
-        <!--            <v-btn text-->
-        <!--                   @click="strikeThroughBtnClick">-->
-        <!--                <v-icon>mdi-format-strikethrough</v-icon>-->
-        <!--            </v-btn>-->
-        <!--下划线-->
-        <!--            <v-btn text-->
-        <!--                   @click="underlineBtnClick">-->
-        <!--                <v-icon>mdi-format-underline</v-icon>-->
-        <!--            </v-btn>-->
-        <!--下角标-->
-        <!--            <v-btn text-->
-        <!--                   @click="subscriptBtnClick">-->
-        <!--                <v-icon>mdi-format-subscript</v-icon>-->
-        <!--            </v-btn>-->
-        <!--上角标-->
-        <!--            <v-btn text-->
-        <!--                   @click="superscriptBtnClick">-->
-        <!--                <v-icon>mdi-format-superscript</v-icon>-->
-        <!--            </v-btn>-->
-        <!--清除格式-->
-        <v-btn text
-               @click="removeFormatBtnClick">
-            <v-icon>mdi-format-clear</v-icon>
-        </v-btn>
-        <v-divider vertical></v-divider>
-
-
-        <v-btn text
-               @click="justifyLeftBtnClick">
-            <v-icon>mdi-format-align-left</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="justifyRightBtnClick">
-            <v-icon>mdi-format-align-right</v-icon>
-        </v-btn>
-
-        <v-btn text
-               @click="justifyCenterBtnClick">
-            <v-icon>mdi-format-align-center</v-icon>
-        </v-btn>
-        <v-btn text
-               @click="justifyFullBtnClick">
-            <v-icon>mdi-format-align-justify</v-icon>
-        </v-btn>
-        <v-divider vertical></v-divider>
-        <!--插入输入框按钮-->
-        <v-btn @click="insertInputInParagraph"
-               text>
-            <v-icon>mdi-function-variant</v-icon>
-        </v-btn>
-        <v-divider vertical></v-divider>
-        <!--分页按钮-->
-        <v-btn @click="insertPageBreakInParagraph"
-               text>
-            <v-icon>mdi-format-page-break</v-icon>
-        </v-btn>
-        <v-divider vertical></v-divider>
-        <!--开关编辑按钮-->
-        <!--            <v-btn @click="isEdit = !isEdit"-->
-        <!--                   text>-->
-        <!--                <v-icon>{{ isEdit ? 'mdi-lock-open-variant-outline' : 'mdi-lock-outline' }}</v-icon>-->
-        <!--            </v-btn>-->
-        <v-divider vertical></v-divider>
+    <v-toolbar dense
+               dark>
+        <template v-for="(item,index) in fullToolbar">
+            <v-divider vertical
+                       v-if="item === 'divider'"
+                       :key="index"></v-divider>
+            <v-tooltip bottom
+                       v-else
+                       :key="index">
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn @click="item.click(getVueThis())"
+                           v-bind="attrs"
+                           v-on="on"
+                           text>
+                        <v-icon>{{item.icon}}</v-icon>
+                    </v-btn>
+                </template>
+                <span>{{item.tip}}</span>
+            </v-tooltip>
+        </template>
     </v-toolbar>
 </template>
 
@@ -114,64 +26,25 @@
 import {
     INPUT_CLICK_HANDLER_NAME,
     defaultInputConfig,
+    fullToolbar
 } from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {
     name: "TemplateToolbar",
     data() {
-        return {}
+        return {
+            fullToolbar
+        }
     },
     methods: {
+        getVueThis(){
+            return this
+        },
         /**
          *  toolbar 按钮click事件处理
          * @param value
          */
-        formatBlockBthClick(value) {
-            document.execCommand('formatBlock', false, value)
-        },
-        boldBtnClick() {
-            document.execCommand('bold', false, null)
-        },
-        italicBtnClick() {
-            document.execCommand('italic', false, null)
-        },
-        underlineBtnClick() {
-            document.execCommand('underline', false, null)
-        },
-        strikeThroughBtnClick() {
-            document.execCommand('strikeThrough', false, null)
-        },
-        subscriptBtnClick() {
-            document.execCommand('subscript', false, null)
-            if (document.queryCommandState('subscript')) {
-                document.execCommand('fontSize', false, 1)
-            } else {
-                document.execCommand('removeFormat', false, null)
-            }
-        },
-        superscriptBtnClick() {
-            document.execCommand('superscript', false, null)
-            if (document.queryCommandState('superscript')) {
-                document.execCommand('fontSize', false, 1)
-            } else {
-                document.execCommand('removeFormat', false, null)
-            }
-        },
-        removeFormatBtnClick() {
-            document.execCommand('removeFormat', false, null)
-        },
-        justifyCenterBtnClick() {
-            document.execCommand('justifyCenter', false, null)
-        },
-        justifyLeftBtnClick() {
-            document.execCommand('justifyLeft', false, null)
-        },
-        justifyRightBtnClick() {
-            document.execCommand('justifyRight', false, null)
-        },
-        justifyFullBtnClick() {
-            document.execCommand('justifyFull', false, null)
-        },
+
         /**
          * 在编辑内容中插入输入框
          */
