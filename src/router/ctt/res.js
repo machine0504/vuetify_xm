@@ -178,4 +178,64 @@ export default [
 	// 	component: () => import('@/pages/ctt/res/gr/change'),
 	// 	meta:{ title: '个人变更详情',cttBar: true}
 	// },
+    //地籍区
+    {
+        path: 'res/djq/list',
+        component: () => import('@/pages/ctt/res/djq/list'),
+        meta:{ title: '地籍区'}
+    },
+    {
+        path: 'res/djq/yw/detail',
+        name: 'ctt-res-djq-yw-detail',
+        component: () => import('@/pages/ctt/res/djq/detail'),
+        meta:{ title: '地籍区业务详情',cttBar: true}
+    },
+    {
+        path: 'res/djq/change',
+        name: 'ctt-res-djq-change',
+        component: () => import('@/pages/ctt/res/djq/change'),
+        meta:{ title: '地籍区变更详情',cttBar: true}
+    },
+    {
+        path: 'res/djq/split',
+        name: 'ctt-res-djq-split',
+        component: () => import('@/pages/ctt/res/djq/split'),
+        meta:{ title: '地籍区拆分详情',cttBar: true}
+    },
+    {
+        path: 'res/djq/merge',
+        name: 'ctt-res-djq-merge',
+        component: () => import('@/pages/ctt/res/djq/merge'),
+        meta:{ title: '地籍区合并详情',cttBar: true}
+    },
+    //地籍子区
+    {
+        path: 'res/djzq/list',
+        component: () => import('@/pages/ctt/res/djzq/list'),
+        meta:{ title: '地籍子区'}
+    },
+    {
+        path: 'res/djzq/yw/detail',
+        name: 'ctt-res-djzq-yw-detail',
+        component: () => import('@/pages/ctt/res/djzq/detail'),
+        meta:{ title: '地籍子区业务详情',cttBar: true}
+    },
+    {
+        path: 'res/djzq/change',
+        name: 'ctt-res-djzq-change',
+        component: () => import('@/pages/ctt/res/djzq/change'),
+        meta:{ title: '地籍子区变更详情',cttBar: true}
+    },
+    {
+        path: 'res/djzq/split',
+        name: 'ctt-res-djzq-split',
+        component: () => import('@/pages/ctt/res/djzq/split'),
+        meta:{ title: '地籍子区拆分详情',cttBar: true}
+    },
+    {
+        path: 'res/djzq/merge',
+        name: 'ctt-res-djzq-merge',
+        component: () => import('@/pages/ctt/res/djzq/merge'),
+        meta:{ title: '地籍子区合并详情',cttBar: true}
+    },
 ]

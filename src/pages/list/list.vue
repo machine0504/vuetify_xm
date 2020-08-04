@@ -97,12 +97,7 @@ export default {
 			ywdy: null,
 			ywxh: '',
 			isLoad: true,
-			keyword:{
-				grqch:'',
-				zjhm:'',
-				djywzmzsh:'',
-				zl:''
-			},
+			keyword:{},
 			currPageNo: 1, //当前页
 			pageSize: 10000, //每页显示多少
 			pageTotal: 0, //总页数
