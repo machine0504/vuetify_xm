@@ -60,6 +60,9 @@
 			<bit-input label="坐落" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-input label="面积单位" v-model="zh1.mjdw" disabled></bit-input>
+		</v-col>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="总层数" v-model="zh1.zcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
@@ -194,7 +197,7 @@
 		props: {
 			zh1: {
 				type: Object,
-				default: () => ({})
+				default: () => ({mjdw:'平方米'})
 			},
 			//幢新建填写开发单位、测绘单位和建筑物状态
 			isAdd: {
@@ -237,17 +240,17 @@
 				],
 				qxfItems: [
 					{
-						text: '存量房',
-						value: 1,
-					},
-					{
 						text: '商品期房',
 						value: 2,
 					},
 					{
 						text: '商品现房',
 						value: 3,
-					}
+					},
+					{
+						text: '存量房',
+						value: 1,
+					},
 				],
 			}
 		},
