@@ -9,10 +9,16 @@
 			<bit-input label="所有权人" v-model="zh1.kfdwmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col> -->
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-autocomplete v-show="isAdd" label="所有权人" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
 			item-text="dwqch" item-value="dwqch" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="所有权人" v-model="zh1.kfdwmc" auto-grow disabled></bit-input>
+		</v-col> -->
+		<!-- 所有权人新字段 -->
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-autocomplete v-show="isAdd || isChange" label="所有权人" v-model="zh1.syqrdwxh" select :items="kfdwQuery" :text="zh1.syqrdwmc"
+			item-text="dwqch" item-value="dwxh" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
+			<bit-input v-show="!isAdd" label="所有权人" v-model="zh1.syqrdwmc" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="测绘机构" v-model="zh1.chdwmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
@@ -183,6 +189,10 @@
 			},
 			//幢新建填写开发单位、测绘单位和建筑物状态
 			isAdd: {
+				type: Boolean,
+				default: false
+			},
+			isChange: {
 				type: Boolean,
 				default: false
 			},

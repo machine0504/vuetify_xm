@@ -10,6 +10,9 @@
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="合同编号" v-model="modulesData.hd.jyywzmzsh"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="理论业务名称" v-model="modulesData.hd.llywmc"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -390,10 +393,10 @@
 													<bit-date auto-grow label="权利结束日期" v-model="modulesData.jd_ql.dyq.qljsrq" :min="modulesData.jd_ql.dyq.qlqsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="评估价格" v-model="modulesData.jd_ql.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input auto-grow label="评估价格" v-model="modulesData.jd_ql.dyq.pgjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="债权数额" v-model="modulesData.jd_ql.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input auto-grow label="债权数额" v-model="modulesData.jd_ql.dyq.cjjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="担保范围" v-model="modulesData.jd_ql.dyq.wqqk"></bit-input>
@@ -582,10 +585,10 @@
 													<bit-input disabled auto-grow label="权利类别" value="抵押权"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.jd_ql.dyq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.yd_ql.dyq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.dyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.dyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
@@ -597,31 +600,31 @@
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select auto-grow label="共有情况" v-model="modulesData.jd_ql.dyq.gyqk" :items="gyqkOpts"></bit-select>
+													<bit-select auto-grow label="共有情况" v-model="modulesData.yd_ql.dyq.gyqk" :items="gyqkOpts"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同生效日期" v-model="modulesData.jd_ql.dyq.htsxrq" :max="modulesData.jd_ql.dyq.htzzrq"></bit-date>
+													<bit-date auto-grow label="合同生效日期" v-model="modulesData.yd_ql.dyq.htsxrq" :max="modulesData.yd_ql.dyq.htzzrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同终止日期" v-model="modulesData.jd_ql.dyq.htzzrq" :min="modulesData.jd_ql.dyq.htsxrq"></bit-date>
+													<bit-date auto-grow label="合同终止日期" v-model="modulesData.yd_ql.dyq.htzzrq" :min="modulesData.yd_ql.dyq.htsxrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利起始日期" v-model="modulesData.jd_ql.dyq.qlqsrq" :max="modulesData.jd_ql.dyq.qljsrq"></bit-date>
+													<bit-date auto-grow label="权利起始日期" v-model="modulesData.yd_ql.dyq.qlqsrq" :max="modulesData.yd_ql.dyq.qljsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利结束日期" v-model="modulesData.jd_ql.dyq.qljsrq" :min="modulesData.jd_ql.dyq.qlqsrq"></bit-date>
+													<bit-date auto-grow label="权利结束日期" v-model="modulesData.yd_ql.dyq.qljsrq" :min="modulesData.yd_ql.dyq.qlqsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="评估价格" v-model="modulesData.jd_ql.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input auto-grow label="评估价格" v-model="modulesData.yd_ql.dyq.pgjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="债权数额" v-model="modulesData.jd_ql.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input auto-grow label="债权数额" v-model="modulesData.yd_ql.dyq.cjjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="担保范围" v-model="modulesData.jd_ql.dyq.wqqk"></bit-input>
+													<bit-input auto-grow label="担保范围" v-model="modulesData.yd_ql.dyq.wqqk"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -636,10 +639,10 @@
 													<bit-input disabled auto-grow label="权利类别" value="所有权"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.jd_ql.syq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.yd_ql.syq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
@@ -651,31 +654,31 @@
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select auto-grow label="共有情况" v-model="modulesData.jd_ql.syq.gyqk" :items="gyqkOpts"></bit-select>
+													<bit-select auto-grow label="共有情况" v-model="modulesData.yd_ql.syq.gyqk" :items="gyqkOpts"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同生效日期" v-model="modulesData.jd_ql.syq.htsxrq" :max="modulesData.jd_ql.syq.htzzrq"></bit-date>
+													<bit-date auto-grow label="合同生效日期" v-model="modulesData.yd_ql.syq.htsxrq" :max="modulesData.yd_ql.syq.htzzrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同终止日期" v-model="modulesData.jd_ql.syq.htzzrq" :min="modulesData.jd_ql.syq.htsxrq"></bit-date>
+													<bit-date auto-grow label="合同终止日期" v-model="modulesData.yd_ql.syq.htzzrq" :min="modulesData.yd_ql.syq.htsxrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利起始日期" v-model="modulesData.jd_ql.syq.qlqsrq" :max="modulesData.jd_ql.syq.qljsrq"></bit-date>
+													<bit-date auto-grow label="权利起始日期" v-model="modulesData.yd_ql.syq.qlqsrq" :max="modulesData.yd_ql.syq.qljsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利结束日期" v-model="modulesData.jd_ql.syq.qljsrq" :min="modulesData.jd_ql.syq.qlqsrq"></bit-date>
+													<bit-date auto-grow label="权利结束日期" v-model="modulesData.yd_ql.syq.qljsrq" :min="modulesData.yd_ql.syq.qlqsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="评估价格" v-model="modulesData.jd_ql.syq.pgjg" suffix="元"></bit-input>
+													<bit-input auto-grow label="评估价格" v-model="modulesData.yd_ql.syq.pgjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="成交价格" v-model="modulesData.jd_ql.syq.cjjg" suffix="元"></bit-input>
+													<bit-input auto-grow label="成交价格" v-model="modulesData.yd_ql.syq.cjjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="物权情况" v-model="modulesData.jd_ql.syq.wqqk"></bit-input>
+													<bit-input auto-grow label="物权情况" v-model="modulesData.yd_ql.syq.wqqk"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -690,10 +693,10 @@
 													<bit-input disabled auto-grow label="权利类别" value="用益权"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.jd_ql.yyq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.yd_ql.yyq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.yyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.yyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
@@ -702,31 +705,31 @@
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select auto-grow label="共有情况" v-model="modulesData.jd_ql.yyq.gyqk" :items="gyqkOpts"></bit-select>
+													<bit-select auto-grow label="共有情况" v-model="modulesData.yd_ql.yyq.gyqk" :items="gyqkOpts"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同生效日期" v-model="modulesData.jd_ql.yyq.htsxrq" :max="modulesData.jd_ql.yyq.htzzrq"></bit-date>
+													<bit-date auto-grow label="合同生效日期" v-model="modulesData.yd_ql.yyq.htsxrq" :max="modulesData.yd_ql.yyq.htzzrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同终止日期" v-model="modulesData.jd_ql.yyq.htzzrq" :min="modulesData.jd_ql.yyq.htsxrq"></bit-date>
+													<bit-date auto-grow label="合同终止日期" v-model="modulesData.yd_ql.yyq.htzzrq" :min="modulesData.yd_ql.yyq.htsxrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利起始日期" v-model="modulesData.jd_ql.yyq.qlqsrq" :max="modulesData.jd_ql.yyq.qljsrq"></bit-date>
+													<bit-date auto-grow label="权利起始日期" v-model="modulesData.yd_ql.yyq.qlqsrq" :max="modulesData.yd_ql.yyq.qljsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利结束日期" v-model="modulesData.jd_ql.yyq.qljsrq" :min="modulesData.jd_ql.yyq.qlqsrq"></bit-date>
+													<bit-date auto-grow label="权利结束日期" v-model="modulesData.yd_ql.yyq.qljsrq" :min="modulesData.yd_ql.yyq.qlqsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="评估价格" v-model="modulesData.jd_ql.yyq.pgjg" suffix="元"></bit-input>
+													<bit-input auto-grow label="评估价格" v-model="modulesData.yd_ql.yyq.pgjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="出租价格" v-model="modulesData.jd_ql.yyq.cjjg" suffix="元"></bit-input>
+													<bit-input disabled auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq.cjjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="物权情况" v-model="modulesData.jd_ql.yyq.wqqk"></bit-input>
+													<bit-input auto-grow label="物权情况" v-model="modulesData.yd_ql.yyq.wqqk"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -741,10 +744,10 @@
 													<bit-input disabled auto-grow label="权利类别" value="限制权"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.jd_ql.xzq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利类型" :items="qllxData" v-model="modulesData.yd_ql.xzq.qllx" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.xzq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
+													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.xzq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="房屋代码"></bit-input>
@@ -756,31 +759,31 @@
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select auto-grow label="共有情况" v-model="modulesData.jd_ql.xzq.gyqk" :items="gyqkOpts"></bit-select>
+													<bit-select auto-grow label="共有情况" v-model="modulesData.yd_ql.xzq.gyqk" :items="gyqkOpts"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同生效日期" v-model="modulesData.jd_ql.xzq.htsxrq" :max="modulesData.jd_ql.xzq.htzzrq"></bit-date>
+													<bit-date auto-grow label="合同生效日期" v-model="modulesData.yd_ql.xzq.htsxrq" :max="modulesData.yd_ql.xzq.htzzrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="合同终止日期" v-model="modulesData.jd_ql.xzq.htzzrq" :min="modulesData.jd_ql.xzq.htsxrq"></bit-date>
+													<bit-date auto-grow label="合同终止日期" v-model="modulesData.yd_ql.xzq.htzzrq" :min="modulesData.yd_ql.xzq.htsxrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利起始日期" v-model="modulesData.jd_ql.xzq.qlqsrq" :max="modulesData.jd_ql.xzq.qljsrq"></bit-date>
+													<bit-date auto-grow label="权利起始日期" v-model="modulesData.yd_ql.xzq.qlqsrq" :max="modulesData.yd_ql.xzq.qljsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-date auto-grow label="权利结束日期" v-model="modulesData.jd_ql.xzq.qljsrq" :min="modulesData.jd_ql.xzq.qlqsrq"></bit-date>
+													<bit-date auto-grow label="权利结束日期" v-model="modulesData.yd_ql.xzq.qljsrq" :min="modulesData.yd_ql.xzq.qlqsrq"></bit-date>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="评估价格" v-model="modulesData.jd_ql.xzq.pgjg" suffix="元"></bit-input>
+													<bit-input auto-grow label="评估价格" v-model="modulesData.yd_ql.xzq.pgjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="成交价格" v-model="modulesData.jd_ql.xzq.cjjg" suffix="元"></bit-input>
+													<bit-input auto-grow label="成交价格" v-model="modulesData.yd_ql.xzq.cjjg" suffix="元"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="物权情况" v-model="modulesData.jd_ql.xzq.wqqk"></bit-input>
+													<bit-input auto-grow label="物权情况" v-model="modulesData.yd_ql.xzq.wqqk"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
