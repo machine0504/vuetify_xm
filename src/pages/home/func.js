@@ -3,7 +3,7 @@ import Vue from 'vue'
 //添加菜单+路由 
 /*开发企业，银行，法院*/
 function menuRouter(res, dwlb, typeArray) {
-    console.log(res)
+    //console.log(res)
     let url = ''
     res.forEach((item, i) => {
         typeArray.push({
@@ -34,7 +34,7 @@ function menuRouter(res, dwlb, typeArray) {
 }
 //体验师
 function menuRouter1(res, dwlb, typeArray) {
-    console.log("tiyanshi=",res)
+    //console.log("tiyanshi=",res)
     let url = ''
     res.forEach((item, i) => {
 		if(item.xtmc === "一体化"){
@@ -145,7 +145,7 @@ function menuRouter1(res, dwlb, typeArray) {
 			}
 		}
     });
-	console.log("tiyanshi=typeArray",typeArray)
+	//console.log("tiyanshi=typeArray",typeArray)
     return typeArray
 }
 //去除重复名称
@@ -218,7 +218,7 @@ function expandArr(typeArray,expanArray,initeTypeArray){
 //添加菜单+路由 
 /*消费者*/
 function userRouter(res, grlb, typeArray) {
-    console.log(res);
+    //console.log(res);
     let newarr = []
     let url = ''
     res.forEach((item, i) => {
