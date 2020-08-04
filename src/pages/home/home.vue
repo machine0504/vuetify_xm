@@ -266,12 +266,17 @@ export default {
 							xtmc: this.$xtmc
 						})
 						.then(res => {
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+							//菜单+路由
+							this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
 							//去除重复名称
 							this.typeArray = deleteName(this.typeArray);
+							//临时添加
+							let menuarr = ['转出抵存量房', '转出存量房', '存量房抵押', '现房抵押'];
+							this.typeArray = showMenu(menuarr, this.typeArray, this.expanArray).typeArray;
+							this.expanArray = showMenu(menuarr, this.typeArray, this.expanArray).expanArray;
 							//中文拼音排序
 							this.typeArray = spellRow(this.typeArray);
-							this.inite();
+							//this.inite();
 						});
 				} else if (e.dwinfo.dwlb === '体验师') {
 					console.log(456);
