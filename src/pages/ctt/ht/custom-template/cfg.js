@@ -325,3 +325,224 @@ export const ywInfoQueryConfig = [
         ]
     }
 ]
+
+let toolbarFun = {
+    formatBlockBthClick(value) {
+        document.execCommand('formatBlock', false, value)
+    },
+    boldBtnClick() {
+        document.execCommand('bold', false, null)
+    },
+    italicBtnClick() {
+        document.execCommand('italic', false, null)
+    },
+    underlineBtnClick() {
+        document.execCommand('underline', false, null)
+    },
+    strikeThroughBtnClick() {
+        document.execCommand('strikeThrough', false, null)
+    },
+    subscriptBtnClick() {
+        document.execCommand('subscript', false, null)
+        if (document.queryCommandState('subscript')) {
+            document.execCommand('fontSize', false, 1)
+        } else {
+            document.execCommand('removeFormat', false, null)
+        }
+    },
+    superscriptBtnClick() {
+        document.execCommand('superscript', false, null)
+        if (document.queryCommandState('superscript')) {
+            document.execCommand('fontSize', false, 1)
+        } else {
+            document.execCommand('removeFormat', false, null)
+        }
+    },
+    removeFormatBtnClick() {
+        document.execCommand('removeFormat', false, null)
+    },
+    justifyCenterBtnClick() {
+        document.execCommand('justifyCenter', false, null)
+    },
+    justifyLeftBtnClick() {
+        document.execCommand('justifyLeft', false, null)
+    },
+    justifyRightBtnClick() {
+        document.execCommand('justifyRight', false, null)
+    },
+    justifyFullBtnClick() {
+        document.execCommand('justifyFull', false, null)
+    },
+}
+
+let toolbarOptions = {
+    h1: {
+        tip: '标题1',
+        icon: 'mdi-format-header-1',
+        click() {
+            toolbarFun.formatBlockBthClick('<h1>')
+        }
+    },
+    h2: {
+        tip: '标题2',
+        icon: 'mdi-format-header-2',
+        click() {
+            toolbarFun.formatBlockBthClick('<h2>')
+        }
+    },
+    h3: {
+        tip: '标题3',
+        icon: 'mdi-format-header-3',
+        click() {
+            toolbarFun.formatBlockBthClick('<h3>')
+        }
+    },
+    h4: {
+        tip: '标题4',
+        icon: 'mdi-format-header-4',
+        click() {
+            toolbarFun.formatBlockBthClick('<h4>')
+        }
+    },
+    h5: {
+        tip: '标题5',
+        icon: 'mdi-format-header-5',
+        click() {
+            toolbarFun.formatBlockBthClick('<h5>')
+        }
+    },
+    h6: {
+        tip: '标题6',
+        icon: 'mdi-format-header-6',
+        click() {
+            toolbarFun.formatBlockBthClick('<h6>')
+        }
+    },
+    p: {
+        tip: '段落',
+        icon: 'mdi-format-paragraph',
+        click() {
+            toolbarFun.formatBlockBthClick('<p>')
+        }
+    },
+    bold: {
+        tip: '加粗',
+        icon: 'mdi-format-bold',
+        click() {
+            toolbarFun.boldBtnClick()
+        }
+    },
+    italic: {
+        tip: '斜体',
+        icon: 'mdi-format-italic',
+        click() {
+            toolbarFun.italicBtnClick()
+        }
+    },
+    strikeThrough: {
+        tip: '中划线',
+        icon: 'mdi-format-strikethrough',
+        click() {
+            toolbarFun.strikeThroughBtnClick()
+        }
+    },
+    underline: {
+        tip: '下划线',
+        icon: 'mdi-format-underline',
+        click() {
+            toolbarFun.underlineBtnClick()
+        }
+    },
+    subscript: {
+        tip: '下角标',
+        icon: 'mdi-format-subscript',
+        click() {
+            toolbarFun.subscriptBtnClick()
+        }
+    },
+    superscript: {
+        tip: '上角标',
+        icon: 'mdi-format-superscript',
+        click() {
+            toolbarFun.superscriptBtnClick()
+        }
+    },
+    clear: {
+        tip: '清除格式',
+        icon: 'mdi-format-clear',
+        click() {
+            toolbarFun.removeFormatBtnClick()
+        }
+    },
+    alignLeft: {
+        tip: '左对齐',
+        icon: 'mdi-format-align-left',
+        click() {
+            toolbarFun.justifyLeftBtnClick()
+        }
+    },
+    alignRight: {
+        tip: '右对齐',
+        icon: 'mdi-format-align-right',
+        click() {
+            toolbarFun.justifyRightBtnClick()
+        }
+    },
+    alignCenter: {
+        tip: '居中对齐',
+        icon: 'mdi-format-align-center',
+        click() {
+            toolbarFun.justifyCenterBtnClick()
+        }
+    },
+    alignJustify: {
+        tip: '平铺',
+        icon: 'mdi-format-align-justify',
+        click() {
+            toolbarFun.justifyFullBtnClick()
+        }
+    },
+    filedInput: {
+        tip: '文本域',
+        icon: 'mdi-function-variant',
+        click($vue) {
+            $vue.insertInputInParagraph()
+        }
+    },
+    pageBreak: {
+        tip: '分页',
+        icon: 'mdi-format-page-break',
+        click($vue) {
+            $vue.insertPageBreakInParagraph()
+        }
+    },
+}
+
+
+export const fullToolbar = [
+    "divider",
+    toolbarOptions.h1,
+    toolbarOptions.h2,
+    toolbarOptions.h3,
+    toolbarOptions.h4,
+    toolbarOptions.h5,
+    toolbarOptions.h6,
+    toolbarOptions.p,
+    "divider",
+    toolbarOptions.bold,
+    toolbarOptions.clear,
+    "divider",
+    toolbarOptions.subscript,
+    toolbarOptions.superscript,
+    "divider",
+    toolbarOptions.alignLeft,
+    toolbarOptions.alignRight,
+    toolbarOptions.alignCenter,
+    toolbarOptions.alignJustify,
+    "divider",
+    toolbarOptions.filedInput,
+    toolbarOptions.pageBreak,
+    "divider",
+
+
+]
