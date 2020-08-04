@@ -136,7 +136,7 @@
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="分摊系数" v-model="zh1.ftxs" :rules="validateRules.floatRules" maxlength="15" :counter="15" type="number"
+			<bit-input label="分摊系数" v-model="zh1.ftxs" :rules="validateRules.mjRules" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -156,7 +156,7 @@
 			:disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="幢图元序号" v-model="zh1.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" type="number"
+			<bit-input label="幢图元序号" v-model="zh1.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
