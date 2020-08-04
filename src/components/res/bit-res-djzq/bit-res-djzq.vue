@@ -40,9 +40,9 @@
                lg="4">
             <bit-input label="地籍子区代码"
                        v-model="djzq.jfcdm"
-                       :rules="validateRules.NOEmpty"
-                       maxlength="20"
-                       :counter="20"
+                       :rules="validateRules.intMaxLength(3)"
+                       maxlength="3"
+                       :counter="3"
                        :disabled="!ifEdit"
                        clearable
                        auto-grow></bit-input>
@@ -163,7 +163,7 @@ export default {
     created() {
         console.log("公共宗地组件", this.djzq)
         //初始化地籍子区数据
-        zy_querybycjrdwmc_all('xzqh').then(res => {
+        zy_querybycjrdwmc_all('djq').then(res => {
             console.log('初始化', res)
             if (res && res.rows && res.rows.length > 0) {
                 this.djqItems = res.rows

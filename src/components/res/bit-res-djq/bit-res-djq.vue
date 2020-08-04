@@ -12,8 +12,8 @@
 			<bit-input label="地籍区登记单元代码" v-model="djq.djqdjdydm" auto-grow disabled></bit-input>
 		</v-col>
         <v-col :class="class_in" cols="12" sm="6" lg="4">
-            <bit-input label="地籍区代码" v-model="djq.djqdm" :rules="validateRules.NOEmpty"
-                       maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
+            <bit-input label="地籍区代码" v-model="djq.djqdm" :rules="validateRules.intMaxLength(3)"
+                       maxlength="3" :counter="3" :disabled="!ifEdit" clearable auto-grow></bit-input>
         </v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="街道办/乡镇" v-model="djq.jdb" :rules="validateRules.NOEmpty"
@@ -78,11 +78,6 @@
 				console.log("公共宗地组件", this.djq)
 				//初始化地籍子区数据
                 zy_query('xzqh').then(res => {
-					// console.log('初始化',res)
-					// if(res && res.rows && res.rows.length>0){
-					// 	this.xzqhItems = res.rows
-					// }
-
                     console.log('查询行政区区划', res)
                     let result = []
                     for (let item of res.rows) {

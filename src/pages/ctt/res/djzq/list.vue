@@ -222,19 +222,19 @@
 			// 详情
 			detail(_item) {
 				if (_item) {
-					if (this.ywdl == 6598) { //合并
+					if (this.ywdl == 6623) { //合并
 						this.$bit.router.push('/ctt/res/djzq/merge', {
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
-					} else if (this.ywdl == 6603) { //拆分
+					} else if (this.ywdl == 6628) { //拆分
 						this.$bit.router.push('/ctt/res/djzq/split', {
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
-					} else if (this.ywdl == 6593) { //变更
+					} else if (this.ywdl == 6618) { //变更
 						this.$bit.router.push('/ctt/res/djzq/change', {
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
