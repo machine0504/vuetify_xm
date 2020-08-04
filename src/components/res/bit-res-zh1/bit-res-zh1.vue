@@ -60,7 +60,8 @@
 			<bit-input label="坐落" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="面积单位" v-model="zh1.mjdw" disabled></bit-input>
+			<bit-select label="面积单位" v-model="zh1.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+			 disabled></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="总层数" v-model="zh1.zcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
@@ -197,7 +198,7 @@
 		props: {
 			zh1: {
 				type: Object,
-				default: () => ({mjdw:'平方米'})
+				default: () => ({})
 			},
 			//幢新建填写开发单位、测绘单位和建筑物状态
 			isAdd: {
