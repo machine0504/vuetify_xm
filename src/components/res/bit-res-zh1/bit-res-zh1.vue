@@ -14,8 +14,9 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-			:items="$selectList.jzwzt" :disabled="!ifEdit"></bit-select>
+			<!-- <bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+			:items="$selectList.jzwzt" :disabled="!ifEdit"></bit-select> -->
+			<bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="text" item-value="value" :items="qxfItems" :disabled="!isAdd"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input>
@@ -232,6 +233,20 @@
 					{
 						text: '无',
 						value: 0,
+					}
+				],
+				qxfItems: [
+					{
+						text: '存量房',
+						value: 1,
+					},
+					{
+						text: '商品期房',
+						value: 2,
+					},
+					{
+						text: '商品现房',
+						value: 3,
 					}
 				],
 			}
