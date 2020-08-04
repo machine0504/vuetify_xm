@@ -147,6 +147,11 @@ export default [
 		meta:{ title: '单位'}
 	},
 	{
+		path: 'res/dw/cancel',
+		component: () => import('@/pages/ctt/res/dw/detail'),
+		meta:{ title: '单位'}
+	},
+	{
 	 	path: 'res/ndw/list',
 	 	component: () => import('@/pages/ctt/res/ndw/list'),
 	 	meta:{ title: '单位'}
