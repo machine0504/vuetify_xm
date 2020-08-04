@@ -5,9 +5,14 @@
 			 :items="zdxhItems"></bit-select>
 			<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="所有权人" v-model="zh1.kfdwmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			auto-grow :disabled="!ifEdit"></bit-input>
+		</v-col> -->
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-autocomplete v-show="isAdd" label="所有权人" v-model="zh1.kfdwmc" select :items="kfdwQuery" :text="zh1.kfdwmc"
+			item-text="dwqch" item-value="dwqch" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
+			<bit-input v-show="!isAdd" label="所有权人" v-model="zh1.kfdwmc" auto-grow disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="测绘机构" v-model="zh1.chdwmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
@@ -248,10 +253,6 @@
 						text: '商品现房',
 						value: 3,
 					},
-					{
-						text: '存量房',
-						value: 1,
-					},
 				],
 			}
 		},
@@ -260,10 +261,14 @@
 		},
 		methods: {
 			kfdwQuery(v){
-			    return this.$http.post("businesszy/queryByDwlb", {
-						dwlb: '开发企业',
-			            dwqch: v
-			        })
+			   //  return this.$http.post("businesszy/queryByDwlb", {
+			   //          dwlb:'开发企业'
+			   //          dwqch: v
+			   //      })
+					
+				return this.$http.post("/organization/query", {
+				        dwqch: v
+				    })
 			},
 			chdwQuery(v){
 			    return this.$http.post("businesszy/queryByDwlb", {
