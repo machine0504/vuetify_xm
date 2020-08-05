@@ -140,7 +140,8 @@
 			yewuItems: [],
 			ziyuanItems: [],
 			selectedItems: [],
-			zxhItems: []
+			zxhItems: [],
+			zxhchange: false
 		}),
 		created() {
 			console.log("户新建",Vue.prototype.if_entered_detail)
@@ -205,11 +206,11 @@
 			ziyuanFresh() {
 				if(this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 					let postData = {
-						zxh: this.zxhItems.length>0 ? this.zxhItems[0].zxh : this.zxh,
+						zxh: this.zxh,
 					}
-					// if(this.zxhItems.length>0){
-					// 	postData.zxh = this.zxhItems[0].zxh
-					// }
+					if(this.zxhItems.length>0 && this.zxhchange == false){
+						postData.zxh = this.zxhItems[0].zxh
+					}
 						
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
@@ -220,6 +221,7 @@
 			},
 			zxhQuery(){
 				this.ziyuanFresh()
+				this.zxhchange = true
 			},
 			//过滤资源信息
 			checkboxBt(_item,checkbox){

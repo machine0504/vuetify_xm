@@ -73,6 +73,7 @@
 				//获取待变更信息
 				if(this.paramObj.item.zxh){
 					this.bussinfo=this.paramObj.item
+					this.bussinfo.sfydt+=''
 					//默认将原资源信息复制到拆分后
 					let newZh1 = JSON.parse(JSON.stringify(this.bussinfo));
 					newZh1.ywbh = null;
@@ -115,9 +116,15 @@
 					if(resp && resp.zh1s && resp.zh1s.length>0){
 						let zh1s = resp.zh1s[0]
 						if(zh1s.oldzh1){
+							for(let i=0;i<zh1s.oldzh1.length;i++){
+								zh1s.oldzh1[i].sfydt+=''
+							}
 							this.bussinfo=zh1s.oldzh1[0]
 						}
 						if(zh1s.zh1){
+							for(let i=0;i<zh1s.zh1.length;i++){
+								zh1s.zh1[i].sfydt+=''
+							}
 							this.newItems=zh1s.zh1
 						}
 					}
@@ -204,6 +211,9 @@
 					zySplit("zh1", postData).then(resp => {
 						this.yw_obj = resp
 						this.newItems = resp.zh1s[0].zh1
+						for(let i=0;i<this.newItems.length;i++){
+							this.newItems[i].sfydt+=''
+						}
 						this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})

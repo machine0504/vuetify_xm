@@ -64,6 +64,9 @@
 			if(!this.paramObj.ywbh){
 				//vuex获取待合并幢信息
 				this.oldItems = this.$store.state.CTTYw.zy.origins;
+				for(let i=0;i<this.oldItems.length;i++){
+					this.oldItems[i].sfydt+=''
+				}
 				//默认将第一个待合并户信息复制到合并后的户
 				this.zhxx = JSON.parse(JSON.stringify(this.oldItems[0]));
 				this.zhxx.ywbh = null;
@@ -94,9 +97,15 @@
 					if(resp && resp.zh1s && resp.zh1s.length>0){
 						let zh1s = resp.zh1s[0]
 						if(zh1s.oldzh1){
+							for(let i=0;i<zh1s.oldzh1.length;i++){
+								zh1s.oldzh1[i].sfydt+=''
+							}
 							this.oldItems=zh1s.oldzh1
 						}
 						if(zh1s.zh1){
+							for(let i=0;i<zh1s.zh1.length;i++){
+								zh1s.zh1[i].sfydt+=''
+							}
 							this.zhxx=zh1s.zh1[0]
 						}
 					}

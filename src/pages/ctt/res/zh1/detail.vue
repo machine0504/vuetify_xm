@@ -89,6 +89,9 @@ export default {
 			if(this.paramObj.zxh){
 				zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
+						for(let i=0;i<resp.rows.length;i++){
+							resp.rows[i].sfydt+=''
+						}
 						this.bussinfoItems = resp.rows
 					}
 					this.checkIfEdit()
@@ -100,6 +103,9 @@ export default {
 					//获取数据并校验数据
 					this.yw_obj = resp
 					if(resp && resp.zh1 && resp.zh1.length>0){
+						for(let i=0;i<resp.zh1.length;i++){
+								resp.zh1[i].sfydt+=''
+							}
 						this.bussinfoItems = resp.zh1
 					}
 					this.checkIfEdit()
@@ -178,7 +184,11 @@ export default {
 					if(resp){
 						this.yw_obj = resp
 						if(resp.zh1 && resp.zh1.length>0){
+							for(let i=0;i<resp.zh1.length;i++){
+								resp.zh1[i].sfydt+=''
+							}
 							this.bussinfoItems=resp.zh1
+							
 						}
 					}
 					this.$router.back();
