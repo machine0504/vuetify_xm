@@ -122,9 +122,10 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					
-					let dsmj = parseInt(this.zhxx.dsmj * 1000)
-					let jzmj = parseInt(this.zhxx.jzmj * 1000)
-					let dxmj = parseInt(this.zhxx.dxmj * 1000)
+					let dsmj = parseFloat(this.zhxx.dsmj)
+					let jzmj = parseFloat(this.zhxx.jzmj)
+					let dxmj = parseFloat(this.zhxx.dxmj)
+					let dsdxmj = parseFloat(parseFloat(this.zhxx.dsmj) + parseFloat(this.zhxx.dxmj)).toFixed(2)
 					let dscs = parseInt(this.zhxx.dscs)
 					let zcs = parseInt(this.zhxx.zcs)
 					let dxcs = parseInt(this.zhxx.dxcs)
@@ -144,7 +145,7 @@
 					}else if(dxmj > jzmj){
 						this.$message.error('合并后幢的地下面积大于建筑面积，不合理，请确认!')
 						return false
-					}else if(jzmj != (dsmj+dxmj)){
+					}else if(jzmj != dsdxmj){
 						this.$message.error('合并后幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
 						return false
 					}

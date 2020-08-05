@@ -128,9 +128,10 @@
 				this.$refs.form.validate()
 				if (this.valid) {
 					for (let i = 0; i < this.newItems.length; i++) {
-						let dsmj = parseInt(this.newItems[i].dsmj * 1000)
-						let jzmj = parseInt(this.newItems[i].jzmj * 1000)
-						let dxmj = parseInt(this.newItems[i].dxmj * 1000)
+						let dsmj = parseFloat(this.newItems[i].dsmj)
+						let jzmj = parseFloat(this.newItems[i].jzmj)
+						let dxmj = parseFloat(this.newItems[i].dxmj)
+						let dsdxmj = parseFloat(parseFloat(this.newItems[i].dsmj) + parseFloat(this.newItems[i].dxmj)).toFixed(2)
 						let dscs = parseInt(this.newItems[i].dscs)
 						let zcs = parseInt(this.newItems[i].zcs)
 						let dxcs = parseInt(this.newItems[i].dxcs)
@@ -150,7 +151,7 @@
 						} else if (dxmj > jzmj) {
 							this.$message.error('序号' + (i + 1) + '的幢的地下面积大于建筑面积，不合理，请确认!')
 							return false
-						} else if (jzmj != (dsmj + dxmj)) {
+						} else if (jzmj != dsdxmj) {
 							this.$message.error('序号' + (i + 1) + '的幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
 							return false
 						}
