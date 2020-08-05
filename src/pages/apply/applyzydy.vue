@@ -247,9 +247,6 @@ export default {
 				if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
 					this.modulesData.ldgh = this.ldgh;
 				}
-				await this.$loading.hide();
-				console.log('提交的数据====:',this.modulesData);
-				return false;
 				//验证数据
 				let canSave = true;
 				//保存数据
