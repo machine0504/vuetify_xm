@@ -1,6 +1,14 @@
-//路由
+//路由 applclfyzy
 export default [
 	{
+		path: '/applyclfzy',
+		name: 'applyclfzy',
+		component: () => import('@/pages/apply/applyclfzy'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	}, {
 		path: '/applyzydy',
 		name: 'applyzydy',
 		component: () => import('@/pages/apply/applyzydy'),
