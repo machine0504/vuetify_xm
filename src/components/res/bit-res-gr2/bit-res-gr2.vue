@@ -85,10 +85,10 @@
 				<bit-input  v-model="lxObj.lxgj" :rules="validateRules.NOEmpty"  label="国家"
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
-			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-社区（街坊）"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>
-			</v-col> -->
+			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>

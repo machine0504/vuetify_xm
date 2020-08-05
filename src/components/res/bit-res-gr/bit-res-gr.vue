@@ -102,10 +102,10 @@
 				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>
 			</v-col>
-			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-社区（街坊）"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>
-			</v-col> -->
+			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="联系地址-详细地址" 
 				:rules="validateRules.NOEmpty" clearable placeholder="请输入小区+楼号+房号" auto-grow></bit-input>
