@@ -1,23 +1,55 @@
 <template>
     <v-toolbar dense
-               dark>
+               dark
+               class="pa-0">
         <template v-for="(item,index) in fullToolbar">
             <v-divider vertical
                        v-if="item === 'divider'"
-                       :key="index"></v-divider>
+                       :key="'i'+ index"></v-divider>
             <v-tooltip bottom
-                       v-else
-                       :key="index">
+                       v-else-if="!item.child"
+                       :key="'i'+ index">
                 <template v-slot:activator="{ on, attrs }">
                     <v-btn @click="item.click(getVueThis())"
                            v-bind="attrs"
                            v-on="on"
+                           style="padding: 0"
                            text>
-                        <v-icon>{{item.icon}}</v-icon>
+                        <v-icon>{{ item.icon }}</v-icon>
                     </v-btn>
                 </template>
-                <span>{{item.tip}}</span>
+                <span>{{ item.tip }}</span>
             </v-tooltip>
+            <template v-else>
+                <v-menu
+                    :key="'i' + index"
+                    bottom
+                    right>
+                    <template v-slot:activator="{ on : menuOn, attrs :menuAttr }">
+                        <v-btn text
+                               style="padding: 0">
+                            <v-icon @click="item.btn.click(getVueThis())">{{ item.btn.icon }}</v-icon>
+                            <v-icon v-bind="menuAttr"
+                                    v-on="menuOn">mdi-menu-down
+                            </v-icon>
+                        </v-btn>
+                    </template>
+
+                    <v-list>
+                        <v-list-item
+                            v-for="(subItem, i) in item.child"
+                            :key="i">
+                            <v-list-item-title>
+                                <v-btn @click="subItem.click(getVueThis())"
+                                       style="padding: 0"
+                                       text>
+                                    <v-icon>{{ subItem.icon }}</v-icon>
+                                </v-btn>
+                            </v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
+            </template>
         </template>
     </v-toolbar>
 </template>
@@ -37,7 +69,7 @@ export default {
         }
     },
     methods: {
-        getVueThis(){
+        getVueThis() {
             return this
         },
         /**

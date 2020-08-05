@@ -504,7 +504,7 @@ let toolbarOptions = {
     },
     filedInput: {
         tip: '文本域',
-        icon: 'mdi-function-variant',
+        icon: 'mdi-form-textbox',
         click($vue) {
             $vue.insertInputInParagraph()
         }
@@ -521,28 +521,65 @@ let toolbarOptions = {
 
 export const fullToolbar = [
     "divider",
-    toolbarOptions.h1,
-    toolbarOptions.h2,
-    toolbarOptions.h3,
-    toolbarOptions.h4,
-    toolbarOptions.h5,
-    toolbarOptions.h6,
-    toolbarOptions.p,
+    {
+        btn: toolbarOptions.h1,
+        child: [
+            toolbarOptions.h1,
+            toolbarOptions.h2,
+            toolbarOptions.h3,
+            toolbarOptions.h4,
+            toolbarOptions.h5,
+            toolbarOptions.h6,
+            toolbarOptions.p,
+        ]
+    },
     "divider",
-    toolbarOptions.bold,
-    toolbarOptions.clear,
+    {
+        btn:  toolbarOptions.bold,
+        child: [
+            toolbarOptions.clear,
+        ]
+    },
     "divider",
-    toolbarOptions.subscript,
-    toolbarOptions.superscript,
-    "divider",
-    toolbarOptions.alignLeft,
-    toolbarOptions.alignRight,
-    toolbarOptions.alignCenter,
-    toolbarOptions.alignJustify,
+    {
+        btn: toolbarOptions.alignCenter,
+        child: [
+            toolbarOptions.alignLeft,
+            toolbarOptions.alignRight,
+            toolbarOptions.alignCenter,
+            toolbarOptions.alignJustify,
+        ]
+    },
     "divider",
     toolbarOptions.filedInput,
     toolbarOptions.pageBreak,
     "divider",
-
-
 ]
+
+
+export const getA4WidthPx = () => {
+    function mm2px(mm) {
+        let dpi = getDPI();
+        let pixel = parseFloat(mm) / 25.4 * dpi[0]; //只计算x轴的dPI
+        return (parseInt(pixel))
+    }
+
+    function getDPI() {
+        let arrDPI = [];
+        if (window.screen.deviceXDPI != undefined) {//ie 9
+            arrDPI[0] = window.screen.deviceXDPI;
+            arrDPI[1] = window.screen.deviceYDPI;
+        } else {//chrome firefox
+            let tmpNode = document.createElement("DIV");
+            tmpNode.style.cssText = "width:1in;height:1in;position:absolute;left:0px;top:0px;z-index:99;visibility:hidden";
+            document.body.appendChild(tmpNode);
+            arrDPI[0] = parseInt(tmpNode.offsetWidth);
+            arrDPI[1] = parseInt(tmpNode.offsetHeight);
+            tmpNode.parentNode.removeChild(tmpNode);
+
+        }
+        return arrDPI;
+    }
+
+    return mm2px(210)
+}
