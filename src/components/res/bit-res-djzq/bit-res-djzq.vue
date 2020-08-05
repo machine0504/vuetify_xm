@@ -40,7 +40,7 @@
                lg="4">
             <bit-input label="地籍子区代码"
                        v-model="djzq.jfcdm"
-                       :rules="validateRules.intMaxLength(3)"
+                       :rules="[...validateRules.onlyNum,...validateRules.length(3)]"
                        maxlength="3"
                        :counter="3"
                        :disabled="!ifEdit"
