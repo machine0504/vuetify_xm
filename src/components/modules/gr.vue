@@ -145,9 +145,9 @@ export default {
 		//权力改变
 		async grlbChangeFn(e,gr){
 			if(this.addData.qllb=='所有权抵押权'){
-				if(e.indexOf('抵押权人')!=-1){
+				if(e.indexOf('抵押权人')!=-1||e.indexOf('抵押人')!=-1){
 					gr.qllb = '抵押权';
-				}else if(e.indexOf('受让方')!=-1){
+				}else if(e.indexOf('受让方')!=-1||e.indexOf('出让方')!=-1){
 					gr.qllb = '所有权';
 				}else{
 					gr.qllb = this.addData.qllb;

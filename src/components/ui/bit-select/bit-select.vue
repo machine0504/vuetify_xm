@@ -103,6 +103,7 @@ export default {
 		}
 
 		this.$emit('input',this.selectVal);
+		this.$emit('change',this.selectVal);
 	},
 	watch:{
 		value(nVal,oVal){
@@ -115,6 +116,7 @@ export default {
 				this.selectVal = '';
 			}
 			this.$emit('input',this.selectVal);
+			this.$emit('change',this.selectVal);
 		},
 		items(nVal,oVal){
 			this.items = nVal;
@@ -127,6 +129,7 @@ export default {
 				this.selectVal = '';
 			}
 			this.$emit('input',this.selectVal);
+			this.$emit('change',this.selectVal);
 		}
 	},
 	methods: {
