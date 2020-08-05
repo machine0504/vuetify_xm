@@ -326,12 +326,12 @@ export default {
 			}
 		},
 		async useInitFn() {
-			await this.$http.get('/businesszy/getGrxxBytoken').then(res => {
+			/* await this.$http.get('/businesszy/getGrxxBytoken').then(res => {
 						console.log('getGrInfoBytoken', res);
 						this.isdwadmin=res.isadmin;
 						this.isfrdb=res.isfrdb;
 						this.dwxh=res.dwxh;
-					})
+					}) */
 			await this.$api.getGrInfo().then(async res => {
 					//console.log('getGrInfo', res);
 					if (res.dwinfo !== undefined) {
