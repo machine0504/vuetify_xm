@@ -2,7 +2,7 @@
 	<v-container fluid>
 		<!-- 业务处理区 -->
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -11,7 +11,13 @@
 				</template>
 			</bit-title>
 		</div>
-		<div>
+		<div v-if="yewuLoadSt != 'success'">
+			<v-card min-height="250px">
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+			</v-card>
+		</div>
+		<div v-if="yewuLoadSt == 'success'">
 			<v-card class="mb-6 orange lighten-5" v-for="(item, index) in yewuItems" :key="index">
 				<!-- <v-btn class="del-btn" depressed text color="error" @click="shanchu(item)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 				<v-card-text class="py-0">
@@ -130,10 +136,12 @@
 			ywdl: null,
 			selectedFjzy:null,
 			ziyuanLoadSt: '',
+			yewuLoadSt: '',
 			yewuItems: [],
 			ziyuanItems: [],
 			selectedItems: [],
-			zxhItems: []
+			zxhItems: [],
+			zxhchange: false
 		}),
 		created() {
 			console.log("户新建",Vue.prototype.if_entered_detail)
@@ -186,11 +194,12 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'h', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'h', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "h"
 				}).then(resp => {
 					this.yewuItems = resp.rows
+					this.yewuLoadSt = 'success'
 				})
 			},
 			//可操作的资源列表
@@ -199,6 +208,10 @@
 					let postData = {
 						zxh: this.zxh,
 					}
+					if(this.zxhItems.length>0 && this.zxhchange == false){
+						postData.zxh = this.zxhItems[0].zxh
+					}
+						
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
 						this.ziyuanLoadSt = 'success'
@@ -208,6 +221,7 @@
 			},
 			zxhQuery(){
 				this.ziyuanFresh()
+				this.zxhchange = true
 			},
 			//过滤资源信息
 			checkboxBt(_item,checkbox){

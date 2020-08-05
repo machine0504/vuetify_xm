@@ -122,7 +122,7 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					if(parseFloat(this.obj.jzmj*1000)/1000 != Math.floor((parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj))*1000)/1000){
+					if (parseFloat(this.obj.jzmj).toFixed(2) != (parseFloat(parseFloat(this.obj.tnjzmj) + parseFloat(this.obj.ftjzmj)).toFixed(2))) {
 						this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 						return false
 					}
