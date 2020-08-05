@@ -120,7 +120,7 @@
 				if (this.valid) {
 					for (let i=0;i<this.newItems.length;i++) {
 						let obj = this.newItems[i]
-						if(parseFloat(obj.jzmj*1000)/1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj))*1000)/1000){
+						if (parseFloat(obj.jzmj).toFixed(2) != (parseFloat(parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)).toFixed(2))) {
 							this.$message.error('建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 							return false
 						}

@@ -109,8 +109,8 @@
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col v-if="hideCols.indexOf('chx') == -1" class="py-0" cols="12" sm="6" lg="4">
-			<bit-input label="朝向" v-model="h.chx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
-			 :disabled="!ifEdit"></bit-input>
+			<bit-select label="朝向" v-model="h.chx" :items="$selectList.cx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+			 :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col v-if="hideCols.indexOf('jsh') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-input label="间数" v-model="h.jsh" :rules="validateRules.intRules" maxlength="6" :counter="6" clearable

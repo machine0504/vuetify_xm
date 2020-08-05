@@ -41,6 +41,9 @@
 										<bit-input auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="房屋性质" v-model="f.fwxz"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

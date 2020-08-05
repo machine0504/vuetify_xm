@@ -170,8 +170,8 @@
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="是否有电梯" v-model="zh1.sfydt" :rules="validateRules.NOEmpty" item-text="text" item-value="value" 
-			:items="dtItems" :disabled="!ifEdit"></bit-select>
+			<bit-select label="是否有电梯" v-model="zh1.sfydt" :rules="validateRules.NOEmpty" :items="$selectList.boolean" 
+			item-text="dickey" item-value="dicvalue" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="zh1.shm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
