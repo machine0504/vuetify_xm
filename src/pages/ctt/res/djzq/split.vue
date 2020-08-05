@@ -129,7 +129,7 @@
 			//校验是否编辑
 			checkIfEdit(){
 				if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-					if(this.ywxh == 7813){
+					if(this.ywxh == 7863){
 						this.is_show_btn=true
 					}
 				}else if(this.paramObj.type == 'zycf'){//拆分first

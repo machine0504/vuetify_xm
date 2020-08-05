@@ -5,7 +5,7 @@
                sm="6"
                lg="4">
             <bit-select label="地籍区"
-                        v-model="djzq.xzqhxh"
+                        v-model="djzq.djqxh"
                         :disabled="!isAdd"
                         item-text="djqmc"
                         item-value="djqxh"
