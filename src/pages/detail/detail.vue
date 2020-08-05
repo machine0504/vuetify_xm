@@ -298,7 +298,7 @@ export default {
 		},
 		//维护合同
 		async goContractFn1(ht){
-			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.jd_ql.dyq)).replace('?','&')}`);
+			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)).replace('?','&')}`);
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback){

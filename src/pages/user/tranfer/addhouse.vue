@@ -10,22 +10,10 @@
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="合同编号" v-model="modulesData.hd.jyywzmzsh"></bit-input>
+											<bit-input disabled auto-grow label="理论业务名称" v-model="modulesData.hd.llywmc"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="理论业务名称" v-model="modulesData.hd.llywmc"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="实际业务名称" v-model="modulesData.hd.sjywmc"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="活动名称" v-model="modulesData.hd.hdmc"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="活动执行人名称" v-model="modulesData.hd.cjrmc"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date auto-grow label="活动提交时间" v-model="modulesData.hd.cjsj"></bit-date>
+											<bit-input disabled auto-grow label="实际业务名称" v-model="modulesData.hd.sjywmc"></bit-input>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -231,6 +219,9 @@
 													<bit-input auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="房屋性质" v-model="f.fwxz"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -316,6 +307,9 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="房屋性质" v-model="f.fwxz"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
@@ -854,7 +848,7 @@ export default {
 	    return{
 				formRules,
 				modulesData:{
-					hd:{},
+					hd:{llywmc:'房屋录入',sjywmc:'房屋录入'},
 					jd_gr:[],
 					yd_gr:[],
 					jd_f:{zhlist:[{hlist:[{}]}]},
