@@ -36,16 +36,23 @@
 					<v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
 					<v-expansion-panel-content class="expan">
 						<v-row>
-							<!-- 若是单位管理员可以进行单位变更-填写 -->
-							<v-col v-if="isadmin == 1" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
+							<!-- 若是单位管理员登录，可以进行单位变更-->
+							<!-- <v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
 								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">单位变更-填写</span>
 							</v-col>
-							<!-- 若是单位的法定代表人，可以进行单位变更-审核 -->
-							<v-col v-if="adminshow == true" :cols="cols" align="center" justify="center" md="2">
+							<v-col v-if="isfrdb == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7668)">
 								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">单位变更-审核</span>
 							</v-col>
+							<v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6523, 7653)">
+								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">单位注销-填写</span>
+							</v-col>
+							<v-col v-if="isfrdb == 'true'" :cols="cols" align="center" justify="center" md="2"  @click="orgDeal(6523, 7658)">
+								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">单位注销-审核</span>
+							</v-col> -->
 							<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
 								<v-img width="40" height="40" :src="item.src" @click="item.fn" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">{{ item.name }}</span>
@@ -79,8 +86,9 @@ export default {
 			typeArray: [],
 			newarr: [],
 			initeTypeArray: [],
-			isadmin: 0, //是否单位管理员：1是，0否
-			adminshow: false, //是否法定代表人
+			isdwadmin: false, //是否单位管理员：true是，false否
+			isfrdb:false,//是否法定代表人
+			dwxh:null,
 			dwinfo: {}
 		};
 	},
@@ -318,6 +326,12 @@ export default {
 			}
 		},
 		async useInitFn() {
+			/* await this.$http.get('/businesszy/getGrxxBytoken').then(res => {
+						console.log('getGrInfoBytoken', res);
+						this.isdwadmin=res.isadmin;
+						this.isfrdb=res.isfrdb;
+						this.dwxh=res.dwxh;
+					}) */
 			await this.$api.getGrInfo().then(async res => {
 					//console.log('getGrInfo', res);
 					if (res.dwinfo !== undefined) {
@@ -356,7 +370,11 @@ export default {
 		 * 单位的相关操作
 		 */
 		orgDeal(ywdl, ywxh) {
-			this.$router.push(`/ctt/res/dw/change?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
+			if(ywdl==6528){//单位变更
+				this.$router.push(`/ctt/res/dw/change?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwxh}`);
+			}else if(ywdl==6523){//单位注销
+				this.$router.push(`/ctt/res/dw/cancel?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwxh}`);
+			}
 		},
 		//有目标页跳转目标页
 		async topathFn() {
