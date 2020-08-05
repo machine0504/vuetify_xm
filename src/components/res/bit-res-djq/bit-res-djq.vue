@@ -12,7 +12,7 @@
 			<bit-input label="地籍区登记单元代码" v-model="djq.djqdjdydm" auto-grow disabled></bit-input>
 		</v-col>
         <v-col :class="class_in" cols="12" sm="6" lg="4">
-            <bit-input label="地籍区代码" v-model="djq.djqdm" :rules="validateRules.intMaxLength(3)"
+            <bit-input label="地籍区代码" v-model="djq.djqdm" :rules="[...validateRules.onlyNum,...validateRules.length(3)]" 
                        maxlength="3" :counter="3" :disabled="!ifEdit" clearable auto-grow></bit-input>
         </v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
