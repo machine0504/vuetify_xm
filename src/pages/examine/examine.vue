@@ -296,7 +296,7 @@ export default {
 		},
 		//维护合同
 		async goContractFn1(ht){
-			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.jd_ql.dyq)).replace('?','&')}`);
+			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)).replace('?','&')}`);
 		},
 		//获取资料上传列表
 		async getZjlbFn(callback) {
