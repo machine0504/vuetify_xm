@@ -20,6 +20,9 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
+						</v-col>
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="实际业务名称" v-model="item.sjywmc" disabled></bit-input>
 						</v-col>
