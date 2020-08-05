@@ -189,7 +189,7 @@
 										<v-card-text class="pa-2 pb-3">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="单元代码" v-model="f.hdjdydm"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="区县"></bit-input>
@@ -279,7 +279,7 @@
 										<v-card-text class="pa-2 pb-3">
 											<v-row class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="单元代码" v-model="f.hdjdydm"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="区县"></bit-input>
@@ -360,7 +360,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.dyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.jd_ql.dyq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="抵押证明证书号" v-model="gr.djywzmzsh"></bit-input>
@@ -414,7 +414,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.jd_ql.syq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="产权证号" v-model="gr.djywzmzsh"></bit-input>
@@ -468,7 +468,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.yyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.jd_ql.yyq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -519,7 +519,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.jd_ql.xzq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.jd_ql.xzq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="查封号" v-model="gr.djywzmzsh"></bit-input>
@@ -585,7 +585,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.dyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.yd_ql.dyq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="抵押证明证书号" v-model="gr.djywzmzsh"></bit-input>
@@ -639,7 +639,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.yd_ql.syq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="产权证号" v-model="gr.djywzmzsh"></bit-input>
@@ -693,7 +693,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.yyq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.yd_ql.yyq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -744,7 +744,7 @@
 													<bit-select label="权利性质" :items="qlxzData" v-model="modulesData.yd_ql.xzq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="房屋代码"></bit-input>
+													<bit-input auto-grow label="不动产单元号" v-model="modulesData.yd_ql.xzq.hdjdydm"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow label="查封号" v-model="gr.djywzmzsh"></bit-input>
