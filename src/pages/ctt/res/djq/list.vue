@@ -101,9 +101,8 @@
 <script>
 	import Vue from 'vue';
     import {
-        zy_querybycjrdwmc_all,
-        zyyw_querylistBydwmc,
-        zyBusinessDelete, zy_query
+        zyyw_querylist,
+        zy_query
     } from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -190,7 +189,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'djq', 1, this.$CT.PAGESIZI_YEWU, {
+				zyyw_querylist(this.ywxh, 'djq', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "djq"
 				}).then(resp => {
@@ -203,7 +202,7 @@
 					// zl:this.zl,
 					// djqxh:this.djqxh
 				}
-				zy_querybycjrdwmc_all('djq', postData).then(resp => {
+				zy_query('djq', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},
