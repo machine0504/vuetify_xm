@@ -254,6 +254,7 @@
 				console.log('打印待注销数据:',_item)
 				this.$zy_querySfql("dw",_item).then(resp => {
 					this.$bit.router.push('/ctt/res/ndw/yw/detail',{
+						ywdl:this.ywdl,
 						ywxh:this.ywxh,
 						dwxh:_item.dwxh,
 					},true)

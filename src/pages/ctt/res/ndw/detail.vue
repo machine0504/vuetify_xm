@@ -77,8 +77,10 @@
 			setTitle(){
 				if (this.ywdl == 6518) {
 					this.$setAppBar("单位新建详情")
-				} else {
+				} else if (this.ywdl == 6523) {
 					this.$setAppBar("单位注销详情")
+				} else {
+					this.$setAppBar("单位详情")
 				}
 			},
 
