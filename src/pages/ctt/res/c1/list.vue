@@ -43,7 +43,7 @@
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7983 || ywxh==7993 || ywxh==8003 || ywxh==8013">
+		<template v-if="ywxh==7973 || ywxh==7983 || ywxh==7993 || ywxh==8003 || ywxh==8013">
 			<div class="bit-title">
 				<bit-title title="层列表"></bit-title>
 			</div>
@@ -78,6 +78,9 @@
 						</v-btn>
 						<v-btn v-if="ywxh==8013" x-large color="primary" @click="goSplit(item)">
 							拆分
+						</v-btn>
+						<v-btn v-if="ywxh==7973" x-large color="primary" @click="zyDetail(item)">
+							详情
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -142,7 +145,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
+				if(this.ywxh==7973 || this.ywxh==7983 || this.ywxh==7993 || this.ywxh==8003 || this.ywxh==8013){
 					this.ziyuanFresh()
 				}	
 			}
@@ -232,7 +235,7 @@
 				}
 			},
 			zyDetail(_item){
-				this.$bit.router.push('/ctt/res/c1/detail',{
+				this.$bit.router.push('/ctt/res/c1/yw/detail',{
 					type:'zyxx',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
 					zrzh:_item.zrzh,
