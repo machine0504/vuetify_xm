@@ -121,7 +121,7 @@
 				}else if(this.ywxh == 7653){//注销first
 					this.is_btn_zx=true
 					this.isAdd = false
-				}else if(this.ywxh == 7643){//新建first
+				}else if(this.ywxh == 7643 && !this.paramObj.type){//新建first
 					this.is_success = false
 					this.is_show_btn = true
 				}else{

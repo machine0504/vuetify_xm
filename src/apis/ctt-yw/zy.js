@@ -153,15 +153,17 @@ export const ctt_checkMerge = (zyList, zy, key) => {
 		Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_MORE_MESSAGE);
 		return false
 	} else {
-		for (let i = 0; i < zyList.length - 1; i++) {
-			if (zyList[i][key] && zyList[i + 1][key]) {
-				if (zyList[i][key] != zyList[i + 1][key]) {
-					Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_SAMEFATHER_MESSAGE)
+		if('dw'!=zy){
+			for (let i = 0; i < zyList.length - 1; i++) {
+				if (zyList[i][key] && zyList[i + 1][key]) {
+					if (zyList[i][key] != zyList[i + 1][key]) {
+						Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_SAMEFATHER_MESSAGE)
+						return false
+					}
+				} else {
+					Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_HAVEFATHER_MESSAGE)
 					return false
 				}
-			} else {
-				Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_HAVEFATHER_MESSAGE)
-				return false
 			}
 		}
 		return true
