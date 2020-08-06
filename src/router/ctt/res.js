@@ -177,12 +177,12 @@ export default [
 		component: () => import('@/pages/ctt/res/gr/detail'),
 		meta:{ title: '个人业务详情',cttBar: true}
 	},
-	// {
-	// 	path: 'res/gr/change',
-	// 	name: 'ctt-res-gr-change',
-	// 	component: () => import('@/pages/ctt/res/gr/change'),
-	// 	meta:{ title: '个人变更详情',cttBar: true}
-	// },
+	{
+		path: 'res/gr/change',
+		name: 'ctt-res-gr-change',
+		component: () => import('@/pages/ctt/res/gr/change'),
+		meta:{ title: '个人变更详情',cttBar: true}
+	},
     //地籍区
     {
         path: 'res/djq/list',
