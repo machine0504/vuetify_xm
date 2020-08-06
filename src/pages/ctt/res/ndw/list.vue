@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -37,8 +37,8 @@
 			</v-card>
 		</div>
 		
-		<!-- 可操作的资源列表(注销、变更、拆分、合并) -->
-		<template v-if="ywxh==7653 || ywxh==7663 || ywxh==7673 || ywxh==7683">
+		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
+		<template v-if="ywxh==7643 || ywxh==7653 || ywxh==7663 || ywxh==7673 || ywxh==7683">
 			<div class="bit-title">
 				<bit-title title="单位列表"></bit-title>
 			</div>
@@ -47,10 +47,19 @@
 					<v-card-text class="py-0">
 						<v-checkbox v-if="ywxh==7673" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="所属行业" v-model="item.sshy" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="单位类别" v-model="item.dwlb" disabled></bit-input>
+							</v-col>
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<!-- <v-btn v-if="ywxh==7653" x-large color="primary" @click="goCancel(item)">
+						<v-btn v-if="ywxh==7653" x-large color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
 						<v-btn v-if="ywxh==7663" x-large color="primary" @click="goChange(item)">
@@ -58,7 +67,10 @@
 						</v-btn>
 						<v-btn v-if="ywxh==7683" x-large color="primary" @click="goSplit(item)">
 							拆分
-						</v-btn> -->
+						</v-btn>
+						<v-btn v-if="ywxh==7643" x-large color="primary" @click="zyDetail(item)">
+							详情
+						</v-btn>
 					</v-card-actions>
 				</v-card>
 				<v-card v-if="ziyuanItems.length == 0">
@@ -104,7 +116,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh();
-				if(this.ywxh == 7653 || this.ywxh == 7663 || this.ywxh == 7673 || this.ywxh == 7683){
+				if(this.ywxh == 7643 || this.ywxh == 7653 || this.ywxh == 7663 || this.ywxh == 7673 || this.ywxh == 7683){
 					this.ziyuanFresh();
 				}
 			}
@@ -232,6 +244,7 @@
 			zyDetail(_item){
 				console.log('打印资源详细数据:',_item)
 				this.$bit.router.push('/ctt/res/ndw/detail',{
+					type: 'zyxx',
 					ywxh:this.ywxh,
 					dwxh:_item.dwxh,
 				},true)
@@ -241,6 +254,7 @@
 				console.log('打印待注销数据:',_item)
 				this.$zy_querySfql("dw",_item).then(resp => {
 					this.$bit.router.push('/ctt/res/ndw/yw/detail',{
+						ywdl:this.ywdl,
 						ywxh:this.ywxh,
 						dwxh:_item.dwxh,
 					},true)
