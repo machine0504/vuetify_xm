@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -42,7 +42,7 @@
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
+		<template v-if="ywxh==7873 || ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
 			<div class="bit-title">
 				<bit-title title="宗地列表"></bit-title>
 			</div>
@@ -113,7 +113,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
+				if(this.ywxh==7873 || this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
 					this.ziyuanFresh()
 				}
 			}
@@ -157,7 +157,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'zd', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'zd', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "zd"
 				}).then(resp => {

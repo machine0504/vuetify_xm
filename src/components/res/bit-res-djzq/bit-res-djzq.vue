@@ -5,7 +5,7 @@
                sm="6"
                lg="4">
             <bit-select label="地籍区"
-                        v-model="djzq.xzqhxh"
+                        v-model="djzq.djqxh"
                         :disabled="!isAdd"
                         item-text="djqmc"
                         item-value="djqxh"
@@ -40,7 +40,7 @@
                lg="4">
             <bit-input label="地籍子区代码"
                        v-model="djzq.jfcdm"
-                       :rules="validateRules.intMaxLength(3)"
+                       :rules="[...validateRules.onlyNum,...validateRules.length(3)]"
                        maxlength="3"
                        :counter="3"
                        :disabled="!ifEdit"

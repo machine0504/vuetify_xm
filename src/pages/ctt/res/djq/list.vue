@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -19,6 +19,9 @@
 						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
+						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+						    <bit-input auto-grow label="地籍区名称" v-model="item.djqmc" disabled></bit-input>
 						</v-col>
                        <!-- <v-col cols="12" sm="12" md="6" lg="4">
                             <bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
@@ -48,7 +51,7 @@
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7783 || ywxh==7793 || ywxh==7803 || ywxh==7813">
+		<template v-if="ywxh==7773 || ywxh==7783 || ywxh==7793 || ywxh==7803 || ywxh==7813">
 			<div class="bit-title">
 				<bit-title title="地籍区列表"></bit-title>
 			</div>
@@ -143,7 +146,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7783 || this.ywxh==7793 || this.ywxh==7803 || this.ywxh==7813){
+				if(this.ywxh==7773 || this.ywxh==7783 || this.ywxh==7793 || this.ywxh==7803 || this.ywxh==7813){
 					this.ziyuanFresh()
 				}
 			}
@@ -187,7 +190,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'djq', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'djq', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "djq"
 				}).then(resp => {

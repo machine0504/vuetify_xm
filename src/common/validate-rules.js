@@ -219,6 +219,12 @@ export const intMaxLength = (len) => {
     ]
 }
 
+//只能输入纯数字不带小数点
+export const onlyNum = [
+		v => !!v || '不能为空',
+		v => /^[0-9]\d*$/.test(v) || '只能输入数字',
+    ]
+
 //银行卡号
 export const bankRules = [
     v => !!v || '银行卡不能为空',
@@ -376,4 +382,5 @@ export default {
     dateIsBefore,
 	float2Rules,
 	floorRules,
+	onlyNum
 }
