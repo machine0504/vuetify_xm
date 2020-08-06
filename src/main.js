@@ -10,6 +10,10 @@ import 'vue-image-swipe/dist/vue-image-swipe.css'
 Vue.use(VueImageSwipe)
 
 
+//公共方法的JS
+import Bit from '@/common/common.js'
+Vue.prototype.$bit = Bit;
+
 Vue.config.productionTip = false
 //http请求挂载
 import http from './common/http'
@@ -34,10 +38,6 @@ Vue.use(Loading)
 //业务日志组件
 import ywrz from '@/components/ywrz'
 Vue.use(ywrz)
-
-//公共方法的JS
-import Bit from '@/common/common.js'
-Vue.prototype.$bit = Bit;
 
 //api的JS
 import BitApi from '@/apis/api-wxt.js'
