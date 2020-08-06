@@ -39,7 +39,7 @@
 			新建
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7703 || ywxh==7713">
+		<template v-if="ywxh==7693 || ywxh==7703 || ywxh==7713">
 			<div class="bit-title">
 				<bit-title title="个人列表"></bit-title>
 			</div>
@@ -64,6 +64,9 @@
 						</v-btn>
 						<v-btn v-if="ywxh==7713" x-large color="primary" @click="goChange(item)">
 							变更
+						</v-btn>
+						<v-btn v-if="ywxh==7693" x-large color="primary" @click="zyDetail(item)">
+							详情
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -102,7 +105,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7703 || this.ywxh==7713){
+				if(this.ywxh==7693 || this.ywxh==7703 || this.ywxh==7713){
 					this.ziyuanFresh()
 				}
 			}
@@ -205,7 +208,7 @@
 				}
 			},
 			zyDetail(_item){
-				this.$bit.router.push('/ctt/res/gr/detail',{
+				this.$bit.router.push('/ctt/res/gr/yw/detail',{
 					type:'zyxx',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
 					grxh:_item.grxh,

@@ -85,9 +85,9 @@
 				<bit-select v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)"
 				 label="区县" clearable :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
-			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty"></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty"
 				 auto-grow></bit-input>

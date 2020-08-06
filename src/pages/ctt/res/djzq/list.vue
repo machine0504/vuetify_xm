@@ -51,7 +51,7 @@
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7833 || ywxh==7843 || ywxh==7853 || ywxh==7863">
+		<template v-if="ywxh==7823 || ywxh==7833 || ywxh==7843 || ywxh==7853 || ywxh==7863">
 			<div class="bit-title">
 				<bit-title title="地籍子区列表"></bit-title>
 			</div>
@@ -147,7 +147,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7833 || this.ywxh==7843 || this.ywxh==7853 || this.ywxh==7863){
+				if(this.ywxh==7823 || this.ywxh==7833 || this.ywxh==7843 || this.ywxh==7853 || this.ywxh==7863){
 					this.ziyuanFresh()
 				}
 			}
