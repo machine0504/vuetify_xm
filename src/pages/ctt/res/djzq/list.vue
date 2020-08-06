@@ -101,9 +101,8 @@
 <script>
 	import Vue from 'vue';
     import {
-        zy_querybycjrdwmc_all,
-        zyyw_querylistBydwmc,
-        zyBusinessDelete, zy_query
+        zyyw_querylist,
+        zy_query
     } from '@/apis/ctt-yw/zy.js'
 	export default {
         name: 'djzqList',
@@ -117,7 +116,7 @@
 		}),
 		created() {
             console.log('进入地籍子区详细')
-            zy_querybycjrdwmc_all('djq').then(res => {
+            zy_query('djq').then(res => {
                      console.log('查询地籍区', res)
                 let result = []
                 if (res && res.rows && res.rows.length > 0) {
@@ -191,11 +190,11 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'djzq', 1, this.$CT.PAGESIZI_YEWU, {
+				zyyw_querylist(this.ywxh, 'djzq', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "djzq"
 				}).then(resp => {
-					this.yewuItems = resp.rows
+					this.yewuItems = resp.rows;
 				})
 			},
 			//可操作的资源列表
@@ -204,7 +203,7 @@
 					// zl:this.zl,
 					// djzqxh:this.djzqxh
 				}
-				zy_querybycjrdwmc_all('djzq', postData).then(resp => {
+				zy_query('djzq', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},
