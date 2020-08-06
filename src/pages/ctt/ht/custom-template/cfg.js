@@ -360,6 +360,7 @@ let toolbarFun = {
     },
     removeFormatBtnClick() {
         document.execCommand('removeFormat', false, null)
+        document.execCommand('formatBlock', false, '<div>')
     },
     justifyCenterBtnClick() {
         document.execCommand('justifyCenter', false, null)
@@ -423,6 +424,13 @@ let toolbarOptions = {
         icon: 'mdi-format-paragraph',
         click() {
             toolbarFun.formatBlockBthClick('<p>')
+        }
+    },
+    text : {
+        tip: '段落',
+        icon: 'mdi-format-text ',
+        click() {
+            toolbarFun.formatBlockBthClick('<h7>')
         }
     },
     bold: {

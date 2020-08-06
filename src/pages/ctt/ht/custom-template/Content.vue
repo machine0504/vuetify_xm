@@ -41,7 +41,7 @@
                                          hide-details
                                 ></v-radio>
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT_WITH_HISTORY"
-                                         label="自由输入+数据提示"
+                                         label="读取历史数据"
                                          color="red"
                                          hide-details
                                 ></v-radio>
@@ -50,16 +50,16 @@
                                 <!--                                         color="red"-->
                                 <!--                                         hide-details-->
                                 <!--                                ></v-radio>-->
-                                <!--                                <v-radio :value="INPUT_TYPE_USE_YW_INFO"-->
-                                <!--                                         label="自动填写业务数据"-->
-                                <!--                                         color="red"-->
-                                <!--                                         hide-details-->
-                                <!--                                ></v-radio>-->
-                                <v-radio :value="INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT"
-                                         label="填写业务数据"
+                                <v-radio :value="INPUT_TYPE_USE_YW_INFO"
+                                         label="读取申请数据"
                                          color="red"
                                          hide-details
                                 ></v-radio>
+                                <!--                                <v-radio :value="INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT"-->
+                                <!--                                         label="读取申请数据"-->
+                                <!--                                         color="red"-->
+                                <!--                                         hide-details-->
+                                <!--                                ></v-radio>-->
                             </v-radio-group>
                         </v-col>
                     </v-row>
@@ -106,6 +106,13 @@
                     <v-icon v-else>mdi-plus</v-icon>
                 </v-btn>
             </template>
+            <v-btn v-if="isEditMode"
+                   fab
+                   dark
+                   color="green"
+                   @click="saveBtnClick">
+                另存为
+            </v-btn>
             <v-btn fab
                    dark
                    color="green"
@@ -245,6 +252,8 @@ export default {
             A4PxWidth: 0,
             A4PxHeight: 0,
             isBiggerThanA4: true,
+            //inputTimer
+            inputTimer: null,
         }
     },
     computed: {},
@@ -359,7 +368,7 @@ export default {
                     text = '【自由输入】';
                     break;
                 case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
-                    text = '【自由输入+历史提示】';
+                    text = '【读取历史数据】';
                     break;
                 case INPUT_TYPE_USE_YC_ITEMS :
                     text = `【${cfgObj.valueItems.join('/')}】`;
@@ -450,7 +459,7 @@ export default {
         saveBtnClick() {
             if (this.isEditMode) {
                 let dom = this.getEditDom()
-                dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>')
+                dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>').replace(/<p><\/p>/g, '')
                 updateHtTemplate(this.templateId, this.htlx, this.templateName, {
                     html: this.getEditDom().innerHTML,
                     inputCfg: this.inputCfgInfo
@@ -464,7 +473,7 @@ export default {
                 saveContractData(this.ywInfo).then(resp => {
                     this.$message.success('保存成功')
                 })
-                saveContractHistoryData(this.history)
+                saveContractHistoryData(this.htlx, this.history)
             }
         },
         /**
@@ -482,7 +491,7 @@ export default {
          */
         setInputDomInnerText(dom, text) {
             if (text) {
-                dom.innerHTML = `&nbsp;${text}&nbsp;`
+                dom.innerHTML = text
             } else {
                 dom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
             }
@@ -505,7 +514,7 @@ export default {
             window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
             //设置styleWithCSS
             document.execCommand('styleWithCSS', false, 'true')
-            document.execCommand('defaultParagraphSeparator', false, 'p')
+            document.execCommand('defaultParagraphSeparator', false, 'div')
 
             let content = this.getEditDom()
             //绑定粘贴事件
@@ -599,9 +608,9 @@ export default {
             let htIds = [];
             if (resp.mbnr.html) {
                 htIds = resp.mbnr.html.match(/ht-input-\d+/g);
-                htIds = new Set(htIds)
+                htIds = [...new Set(htIds)]
             }
-
+            console.log(htIds)
             if (htIds && htIds.length) {
                 let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
                 this.inputId = Math.max(...idNumbers) + 1
@@ -712,6 +721,12 @@ $ht-template_page-padding-right: 3cm;
                 span {
                     display: inline-block;
                 }
+            }
+
+            div {
+                padding: 0;
+                margin: 0;
+                font-size: 12pt;
             }
 
             p {

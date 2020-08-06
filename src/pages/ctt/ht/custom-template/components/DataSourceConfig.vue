@@ -3,7 +3,7 @@
         <v-col cols="12"
                class="flex align-center py-0"
                style="min-height: 60px;">
-            <span style="font-size: 16px;height: 36px;line-height: 36px;">数据源: </span>
+            <span style="font-size: 16px;height: 36px;line-height: 36px;">申请项: </span>
             <span>
                 <v-chip-group>
                 <v-chip v-for="(item, i) in selected"
