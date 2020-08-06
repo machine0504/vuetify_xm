@@ -1,3 +1,4 @@
+/*eslint-disable*/
 var bridge = {
     default:this,// for typescript
     call: function (method, args, cb) {
