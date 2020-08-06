@@ -250,8 +250,7 @@ export default {
 				await this.$loading.hide();
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
 			}else{
-				this.keyword.grqch = '朱琪';
-				this.keyword.zjhm = '340703197612140010';
+			
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				await this.$http.post('/v2/business/bdc/house/list',{ ...this.keyword,ywxh: this.ywxh,houseType:this.ywdy.hddy.llywmc.indexOf('存量房')!=-1?'存量房':''}).then(async res=>{
 					if(res.length>0){
