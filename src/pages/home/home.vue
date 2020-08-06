@@ -3,7 +3,7 @@
 		<v-row no-gutters>
 			<v-col cols="12">
 				<v-form>
-					<v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+					<v-img @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
 					<v-row>
 						<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in typeArray" :key="k" md="2" @click="item.fn">
 							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
@@ -169,6 +169,28 @@ export default {
 		// });
 	},
 	methods: {
+		test(){
+			this.$bit.plugins.bitKyc({
+			grqch: "黄祖江",//姓名
+			zjhm: "510121199602046718"//身份证号
+			}).then(res=>{
+			alert("111")
+			alert(res)
+			alert("222")
+			let res2 = JSON.stringify(obj);
+			alert(res2)
+			// res = JSON.parse(res);//字符串转对象
+			if(res.msg == "活体核验成功"){
+
+			}else{
+				this.$message.error(res.msg);
+			}
+			}).catch(err=>{
+			// alert(res)
+			this.$message.error(res);
+			
+			})
+		},
 		//角色菜单
 		async rolesData(e) {
 			if (e.dwinfo !== undefined) {
