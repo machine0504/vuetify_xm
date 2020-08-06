@@ -40,10 +40,8 @@ export default {
 			isAdd: false,
 			//form表单校验结果
 			valid: true,
-			is_success: true,//默认不可编辑,不保存
 			is_show_btn: false,
 			is_btn_zx: false,
-			ywbh_yw:null,//业务编号,即保存五大功能,不是资源上的业务编号
 			ywxh: null,//步骤序号
 			paramObj: null,
 			yw_obj:{},
@@ -65,12 +63,7 @@ export default {
 				this.zh1Items = itemList
 			}
 		})
-		if (this.ywxh == 7983 || this.ywxh == 7988) {
-			this.$setAppBar("层注销详情")
-		} else  {
-			this.$setAppBar("层详情")
-		} 
-		
+		this.setTitle()
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zrzh || this.paramObj.ywbh){
 			this.getZdAndYw()
@@ -79,6 +72,16 @@ export default {
 		}
 	},
 	methods: {
+		//设置标题
+		setTitle(){
+			if(this.paramObj.type && this.paramObj.type == 'zyxx'){
+				this.$setAppBar("层详情")
+			}else if(this.ywxh == 7973||this.ywxh == 7978){
+				this.$setAppBar("层新建详情")
+			}else if (this.ywxh == 7983 || this.ywxh == 7988) {
+				this.$setAppBar("层注销详情")
+			}
+		},
 		//查询数据
 		getZdAndYw(){
 			let postData = {}
@@ -97,9 +100,6 @@ export default {
 					console.log('页面初始化数据',resp)
 					//获取数据并校验数据
 					this.yw_obj = resp
-					if(this.paramObj.ywbh){
-						this.ywbh_yw = this.paramObj.ywbh
-					}
 					if(resp && resp.c1 && resp.c1.length>0){
 						this.bussinfoItems = resp.c1
 					}
@@ -111,7 +111,6 @@ export default {
 		checkIfEdit(){
 			Vue.prototype.if_entered_detail = true;
 			if(this.ywxh == 7973 && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){
-				this.is_success = false
 				this.is_show_btn=true
 				this.isAdd = true
 			}else if(this.ywxh == 7983 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
@@ -119,17 +118,11 @@ export default {
 			}else if(this.ywxh == 7973 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				let obj = {}
 				this.bussinfoItems.push(obj)
-				this.is_success = false
 				this.is_show_btn = true
 				this.isAdd = true
 			}else{
-				this.is_success = true
 				this.is_show_btn = false
 				this.is_btn_zx = false
-			}
-			//有一个true,就展开
-			if(this.is_show_btn || this.is_btn_zx){
-				this.showBtn=true
 			}
 		},
 		//保存
@@ -164,13 +157,12 @@ export default {
 				}
 			   const postData = {
 				   ywxh: this.ywxh,
-				   ywbh: this.ywbh_yw,
+				   ywbh: this.yw_obj.ywbh,
 				   c1: this.bussinfoItems
 			   }
 			   zy_add('c1',postData).then(resp => {
 				    console.log('保存返回值:',resp)
 					/* if(resp){
-						this.ywbh_yw = resp.ywbh
 						if(resp.c1 && resp.c1.length>0){
 							this.bussinfoItems=[]
 							this.bussinfoItems = resp.c1
@@ -178,8 +170,6 @@ export default {
 					} */
 					this.$router.back();
 					this.$message.success("操作成功")
-			   }).catch((err) => {
-				   // this.$message.error(err)
 			   })
 			} else {
 			    this.$message.error('输入校验不合格!')
@@ -189,18 +179,13 @@ export default {
 		cancel(){
 			const postData = {
 			   ywxh: this.ywxh,
-			   ywbh: this.ywbh_yw,
+			   ywbh: this.yw_obj.ywbh,
 			   c1: this.bussinfoItems
 			}
 			console.log(postData)
 			zyCancel('c1',postData).then(resp => {
-				/* this.ywbh_yw = resp.ywbh
-				this.is_btn_zx=false
-				this.showBtn=false */
 				this.$router.back();
 				this.$message.success("操作成功")
-			}).catch((err) => {
-				// this.$message.error(err)
 			})
 		},
 	}

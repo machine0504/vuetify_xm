@@ -42,7 +42,7 @@
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
+		<template v-if="ywxh==7873 || ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
 			<div class="bit-title">
 				<bit-title title="宗地列表"></bit-title>
 			</div>
@@ -113,7 +113,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
+				if(this.ywxh==7873 || this.ywxh==7883 || this.ywxh==7893 || this.ywxh==7903 || this.ywxh==7913){
 					this.ziyuanFresh()
 				}
 			}
