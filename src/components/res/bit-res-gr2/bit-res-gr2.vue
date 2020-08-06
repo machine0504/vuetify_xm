@@ -33,9 +33,9 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select label="所属行业" v-model="gr.sshy" :items="$selectList.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="国籍" v-model="gr.gj" maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="gr.shm" maxlength="100" :counter="100" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
@@ -81,10 +81,10 @@
 				<bit-select v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
 				 clearable :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input  v-model="lxObj.lxgj" :rules="validateRules.NOEmpty"  label="国家"
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-社区（街坊）"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>

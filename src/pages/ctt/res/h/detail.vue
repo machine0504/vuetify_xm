@@ -19,7 +19,7 @@
 					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
 				</v-card>
 			</div>
-			<div v-if="ziyuanLoadSt == 'success' || isFristSave || !ywdl" class="seller-content">
+			<div v-if="ziyuanLoadSt == 'success' || isFristSave || ywdl != 6708" class="seller-content">
 				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
 						<div v-if="$CT.HU_SHOW_CARD">
@@ -59,7 +59,6 @@
 											</v-col>
 											<span>{{bussinfo.zl}}</span>
 										</v-row>
-							
 									</v-expansion-panel-header>
 									<v-expansion-panel-content>
 										<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
@@ -198,8 +197,10 @@
 			setTitle(){
 				if (this.ywdl == 6708) {
 					this.$setAppBar("户新建详情")
-				} else {
+				} else if(this.ywdl == 6713){
 					this.$setAppBar("户注销详情")
+				} else {
+					this.$setAppBar("户详情")
 				}
 			},
 			/**
@@ -313,7 +314,7 @@
 					}
 				} else if (this.ywxh == 8033) { //注销first
 					this.is_btn_zx = true
-				} else if (this.ywxh == 8023) { //新建first
+				} else if (this.ywxh == 8023 && !this.paramObj.type) { //新建first
 					let obj = {}
 					this.bussinfoItems.push(obj)
 					this.is_btn_add = true
