@@ -2,7 +2,7 @@
     <v-toolbar dense
                dark
                class="pa-0">
-        <template v-for="(item,index) in fullToolbar">
+        <template v-for="(item,index) in toolbarCfg">
             <v-divider vertical
                        v-if="item === 'divider'"
                        :key="'i'+ index"></v-divider>
@@ -58,14 +58,26 @@
 import {
     INPUT_CLICK_HANDLER_NAME,
     defaultInputConfig,
-    fullToolbar
+    fullToolbar, smallToolbar, middleToolbar
 } from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {
     name: "TemplateToolbar",
     data() {
         return {
-            fullToolbar
+
+        }
+    },
+    computed:{
+        toolbarCfg(){
+            switch (this.$vuetify.breakpoint.name) {
+                case 'xs': return  smallToolbar
+                case 'sm': return  middleToolbar
+                case 'md': return fullToolbar
+                case 'lg': return fullToolbar
+                case 'xl': return fullToolbar
+            }
+            return []
         }
     },
     methods: {

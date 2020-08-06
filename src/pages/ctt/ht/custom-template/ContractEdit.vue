@@ -49,7 +49,7 @@ import ContentView from './Content'
 import {queryHtTemplateList} from '@/apis/ctt-ht'
 
 export default {
-    name: "TemplateEdit",
+    name: "ContractEdit",
     components: {
         ContentView
     },
@@ -66,6 +66,7 @@ export default {
     },
     methods: {
         OkBtnClick() {
+            this.templateId = this.htTemplateList[this.radioSelected].id
             this.isShowContractEdit = true
         }
     },
@@ -77,31 +78,10 @@ export default {
             if (!(data instanceof Array) || data.length === 0) {
                 this.errorMsg = '没有可用的合同模版'
             } else {
-                this.htTemplateList = this.data
+                this.htTemplateList = data
             }
         }).catch(() => {
-            // this.errorMsg = '没有可用的合同模版'
-            this.htTemplateList = [{
-                "id": 1231,
-                "htlx": "264601",
-                "htmc": "存量房网签自行交易合同",
-                "jlsj": "2020-06-10 12:22:22"
-            },
-                {
-                    "id": 1231,
-                    "htlx": "264601",
-                    "htmc": "存量房网签自行交易合同",
-                    "jlsj": "2020-06-10 12:22:22"
-                },
-                {
-                    "id": 1231,
-                    "htlx": "264601",
-                    "htmc": "存量房网签自行交易合同",
-                    "jlsj": "2020-06-10 12:22:22"
-                }
-
-            ]
-
+            this.errorMsg = '没有可用的合同模版'
         })
     }
 }

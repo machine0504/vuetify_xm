@@ -9,11 +9,12 @@
         <div class="template-container">
             <div ref="page"
                  class="page"
-                 :class="{'mobile-page': !isBiggerThanA4}">
+                 :class="{'no-edit': !isEditMode}">
                 <div ref="pageContent"
                      class="page-content"
-
+                     :class="{'mobile-page': !isBiggerThanA4}"
                      :contenteditable="isEditMode"
+                     :style="{minHeight: A4PxHeight + 'px'}"
                      @input="onInputToParagraph">
                 </div>
             </div>
@@ -163,12 +164,11 @@
 
 <script>
 import {
-    queryHistoryData,
-    saveHistoryData,
-    saveHtTemplate,
-    queryTemplate,
-    queryYwInfoData,
-    saveYwData
+    queryContractHistoryData,
+    saveContractHistoryData,
+    saveContractData,
+    queryContractDataByYwbh,
+    queryHtTemplateById, updateHtTemplate, htlx
 } from '@/apis/ctt-ht'
 import printCss from './printCss'
 import YcItemsConfig from '@/pages/ctt/ht/custom-template/components/YcItemsConfig'
@@ -190,8 +190,9 @@ import {
     colorFreeInput,
     defaultInputConfig,
     colorNonEditable,
-    colorEditable, colorFreeInputWithHistory, getA4WidthPx
+    colorEditable, colorFreeInputWithHistory, getA4Px
 } from '@/pages/ctt/ht/custom-template/cfg'
+import ht from '@/router/ctt/ht'
 
 export default {
     name: 'ht-template-editor',
@@ -206,33 +207,8 @@ export default {
         isEditMode: Boolean,
         htlx: [String, Number],
         templateId: [String, Number],
+        templateName: String,
         ywbh: String,
-        //合同填写，是否需要初始化
-        init: Boolean,
-        //合同内容(第一次使用是为空)
-        htnr: {
-            type: String,
-            default: ''
-        },
-        ywInfoObj: {
-            type: Object,
-            default() {
-                return {}
-            }
-        },
-        history: {
-            type: Object,
-            default() {
-                return {}
-            }
-        },
-        //
-        inputCfg: {
-            type: Object,
-            default() {
-                return {}
-            }
-        }
     },
     data() {
         return {
@@ -263,13 +239,15 @@ export default {
             tmpInputHistory: [],
             tmpIsUseHistory: false,
             //填写合同时字段
-            // ywInfo: {},
-            // history: {},
+            ywInfo: {},
+            history: {},
             //A4页面宽度
-            a4WidthPx: 0,
+            A4PxWidth: 0,
+            A4PxHeight: 0,
             isBiggerThanA4: true,
         }
     },
+    computed: {},
     methods: {
         //测试打印 编辑区所有html
         getParagraphHtml() {
@@ -473,17 +451,20 @@ export default {
             if (this.isEditMode) {
                 let dom = this.getEditDom()
                 dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>')
-                saveHtTemplate(this.getEditDom().innerHTML, this.inputCfgInfo).then(res => {
+                updateHtTemplate(this.templateId, this.htlx, this.templateName, {
+                    html: this.getEditDom().innerHTML,
+                    inputCfg: this.inputCfgInfo
+                }).then(res => {
                     this.$message.success('保存成功')
                 })
             } else {
                 let html = this.getEditDom().innerHTML
                 this.ywInfo.htnr = html
                 this.ywInfo.inputCfg = this.inputCfgInfo
-                saveYwData(html).then(resp => {
+                saveContractData(this.ywInfo).then(resp => {
                     this.$message.success('保存成功')
                 })
-                saveHistoryData(this.history)
+                saveContractHistoryData(this.history)
             }
         },
         /**
@@ -513,7 +494,7 @@ export default {
          */
         onResize() {
             // console.log( window.innerWidth,this.a4WidthPx)
-            this.isBiggerThanA4 = window.innerWidth >= this.a4WidthPx
+            this.isBiggerThanA4 = window.innerWidth >= this.A4PxWidth
         },
 
         /**
@@ -537,110 +518,112 @@ export default {
          */
         initHtContentInputText(htnrHtml, ywInfo) {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
-            let htInputIds = htnrHtml.match(/ht-input-\d+/g);
-            if (htInputIds && htInputIds instanceof Array && htInputIds.length > 0) {
-                //循环所有输入框
-                if (htInputIds && htInputIds instanceof Array && htInputIds.length) {
-                    for (let inputId of htInputIds) {
-                        let inputDomCfg = this.inputCfgInfo[inputId]
-                        if (!inputDomCfg) {
-                            inputDomCfg = this.getDefaultInputConfigObj(inputId)
-                        }
+            let htInputIds = []
+            if (htnrHtml) {
+                htInputIds = htnrHtml.match(/ht-input-\d+/g);
+                htInputIds = new Set(htInputIds)
+            }
+            console.log(htInputIds)
+
+            //循环所有输入框
+            for (let inputId of htInputIds) {
+                let inputDomCfg = this.inputCfgInfo[inputId]
+                if (!inputDomCfg) {
+                    inputDomCfg = this.getDefaultInputConfigObj(inputId)
+                }
 
 
-                        let inputDom = document.getElementById(inputId)
-                        if (inputDom) {
-                            //设置输入框的可编辑状态
-                            inputDom.contentEditable = 'false'
-                            //设置输入框颜色
-                            if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
-                                inputDom.style.color = colorNonEditable
-                            } else {
-                                inputDom.style.color = colorEditable
-                            }
+                let inputDom = document.getElementById(inputId)
+                if (inputDom) {
+                    //设置输入框的可编辑状态
+                    inputDom.contentEditable = 'false'
+                    //设置输入框颜色
+                    if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                        inputDom.style.color = colorNonEditable
+                    } else {
+                        inputDom.style.color = colorEditable
+                    }
 
-                            //自动带入业务数据信息
-                            if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO || inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
-                                let keys = inputDomCfg.valueKey.key.split("#")
-                                let targetValue = ywInfo
-                                let isFindValue = true
-                                for (let oneKey of keys) {
-                                    targetValue = targetValue[oneKey]
-                                    if (!targetValue) {
-                                        isFindValue = false
-                                        break
-                                    }
-                                }
-                                if (isFindValue) {
-                                    inputDomCfg.value = targetValue
-                                    this.setInputDomInnerText(inputDom, targetValue)
-                                } else {
-                                    inputDomCfg.value = undefined
-                                    this.setInputDomInnerText(inputDom)
-                                }
-
-                            } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-                                if (history && history[inputId]) {
-                                    let text = history[inputId]
-                                    if (text instanceof Array) {
-                                        text = text[0]
-                                    }
-                                    inputDomCfg.value = text
-                                    this.setInputDomInnerText(inputDom, text)
-                                } else {
-                                    this.setInputDomInnerText(inputDom)
-                                }
-                            } else {
-                                this.setInputDomInnerText(inputDom)
+                    //自动带入业务数据信息
+                    if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO || inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
+                        let keys = inputDomCfg.valueKey.key.split("#")
+                        let targetValue = ywInfo
+                        let isFindValue = true
+                        for (let oneKey of keys) {
+                            targetValue = targetValue[oneKey]
+                            if (!targetValue) {
+                                isFindValue = false
+                                break
                             }
                         }
+                        if (isFindValue) {
+                            inputDomCfg.value = targetValue
+                            this.setInputDomInnerText(inputDom, targetValue)
+                        } else {
+                            inputDomCfg.value = undefined
+                            this.setInputDomInnerText(inputDom)
+                        }
+
+                    } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+                        if (this.history && this.history[inputId]) {
+                            let text = this.history[inputId]
+                            if (text instanceof Array) {
+                                text = text[0]
+                            }
+                            inputDomCfg.value = text
+                            this.setInputDomInnerText(inputDom, text)
+                        } else {
+                            this.setInputDomInnerText(inputDom)
+                        }
+                    } else {
+                        this.setInputDomInnerText(inputDom)
                     }
                 }
             }
         }
     },
     async mounted() {
-        this.a4WidthPx = getA4WidthPx()
-        this.isBiggerThanA4 = window.innerWidth >= this.a4WidthPx
+        let A4Px = getA4Px()
+        this.A4PxHeight = A4Px.height
+        this.A4PxWidth = A4Px.width
+        this.isBiggerThanA4 = window.innerWidth >= this.A4PxWidth
         let content = this.initEditContent()
         //如果是非编辑模式，直接获取业务信息进行填充
         if (this.isEditMode) {
             //查询模版配置信息
-            let resp = await queryTemplate()
-            if (!resp) {
-                resp = {}
-            }
-            if (!resp.html) {
-                resp.html = ''
-            }
-            if (!resp.inputCfg) {
-                resp.inputCfg = {}
-            }
+            let resp = await queryHtTemplateById(this.templateId)
             //加载已有的内容
-            content.innerHTML = resp.html
+            content.innerHTML = resp.mbnr.html
 
             //筛选所有输入框的id，重置 id的计数器
-            let htIds = resp.html.match(/ht-input-\d+/g);
-            if (htIds && htIds instanceof Array && htIds.length > 0) {
-                if (htIds && htIds instanceof Array && htIds.length) {
-                    let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
-                    this.inputId = Math.max(...idNumbers) + 1
-
-                    this.inputCfgInfo = {}
-                    // 根据已有的合同id 删除多余配置信息
-                    for (let htId of htIds) {
-                        if (resp.inputCfg[htId]) {
-                            this.inputCfgInfo[htId] = resp.inputCfg[htId]
-                        }
-                    }
-                }
+            let htIds = [];
+            if (resp.mbnr.html) {
+                htIds = resp.mbnr.html.match(/ht-input-\d+/g);
+                htIds = new Set(htIds)
             }
 
+            if (htIds && htIds.length) {
+                let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
+                this.inputId = Math.max(...idNumbers) + 1
+            }
+            console.log(htIds)
+            this.inputCfgInfo = {}
+            // 根据已有的合同id 删除多余配置信息
+            for (let htId of htIds) {
+                // console.log(htId,resp.mbnr.inputCfg)
+                if (resp.mbnr.inputCfg[htId]) {
+                    this.inputCfgInfo[htId] = resp.mbnr.inputCfg[htId]
+                }
+            }
         } else {
-            let history = await queryHistoryData()
-            let ywInfo = await queryYwInfoData()
+            let history = await queryContractHistoryData(this.htlx)
+
+            let ywInfo = await queryContractDataByYwbh({
+                ywbh: this.ywbh,
+                htlx: this.htlx,
+            })
             this.ywInfo = ywInfo
-            this.history = history
+            this.history = history.ycnr
 
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
             if (ywInfo.htnr && ywInfo.inputCfg) {
@@ -650,11 +633,11 @@ export default {
 
             } else {
                 console.log('首次初始化')
-                let queryTemplateResp = await queryTemplate();
-                this.inputCfgInfo = queryTemplateResp.inputCfg
-                this.getEditDom().innerHTML = queryTemplateResp.html
+                let queryTemplateResp = await queryHtTemplateById(this.templateId);
+                this.inputCfgInfo = queryTemplateResp.mbnr.inputCfg
+                this.getEditDom().innerHTML = queryTemplateResp.mbnr.html
 
-                this.initHtContentInputText(queryTemplateResp.html, ywInfo)
+                this.initHtContentInputText(queryTemplateResp.mbnr.html, ywInfo)
             }
         }
     }
@@ -673,12 +656,13 @@ $ht-template_page-padding-left: 3cm;
 $ht-template_page-padding-right: 3cm;
 
 .mobile-page {
-    margin: 10px 0 10px 0 !important;
-
-    .page-content {
-        padding: 20px 20px 20px 20px !important;
-    }
+    padding: 20px 20px 20px 20px !important;
 }
+
+.no-edit {
+    margin: 10px 0 10px 0 !important;
+}
+
 
 .template-container {
     display: flex;

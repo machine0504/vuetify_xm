@@ -3,7 +3,7 @@ export const INPUT_TYPE_FREE_INPUT = 'freeInput'
 export const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
 export const INPUT_TYPE_USE_YC_ITEMS = 'useYcItems'
 export const INPUT_TYPE_USE_YW_INFO = 'useYwInfo'
-export const INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT = 'useInfoAndFreeInput'
+export const INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT = 'useYwInfoAndFreeInput'
 
 //模版编辑时颜色
 export const colorFreeInput = 'red'
@@ -519,7 +519,7 @@ let toolbarOptions = {
 }
 
 
-export const fullToolbar = [
+export const smallToolbar = [
     "divider",
     {
         btn: toolbarOptions.h1,
@@ -556,10 +556,70 @@ export const fullToolbar = [
     "divider",
 ]
 
+export const middleToolbar = [
+    "divider",
+    {
+        btn: toolbarOptions.h1,
+        child: [
+            toolbarOptions.h1,
+            toolbarOptions.h2,
+            toolbarOptions.h3,
+            toolbarOptions.h4,
+            toolbarOptions.h5,
+            toolbarOptions.h6,
+            toolbarOptions.p,
+        ]
+    },
+    "divider",
+    toolbarOptions.p,
+    "divider",
+    toolbarOptions.bold,
+    toolbarOptions.clear,
+    "divider",
+    {
+        btn: toolbarOptions.alignCenter,
+        child: [
+            toolbarOptions.alignLeft,
+            toolbarOptions.alignRight,
+            toolbarOptions.alignCenter,
+            toolbarOptions.alignJustify,
+        ]
+    },
+    "divider",
+    toolbarOptions.filedInput,
+    toolbarOptions.pageBreak,
+    "divider",
+]
 
-export const getA4WidthPx = () => {
+export const fullToolbar = [
+    "divider",
+    toolbarOptions.h1,
+    toolbarOptions.h2,
+    toolbarOptions.h3,
+    toolbarOptions.h4,
+    toolbarOptions.h5,
+    toolbarOptions.h6,
+    toolbarOptions.p,
+    "divider",
+    toolbarOptions.bold,
+    toolbarOptions.clear,
+    "divider",
+    toolbarOptions.alignLeft,
+    toolbarOptions.alignRight,
+    toolbarOptions.alignCenter,
+    toolbarOptions.alignJustify,
+    "divider",
+    toolbarOptions.filedInput,
+    toolbarOptions.pageBreak,
+    "divider",
+]
+
+
+export const getA4Px = () => {
+
+    let pageDpi = null
     function mm2px(mm) {
-        let dpi = getDPI();
+        let dpi = pageDpi || getDPI();
         let pixel = parseFloat(mm) / 25.4 * dpi[0]; //只计算x轴的dPI
         return (parseInt(pixel))
     }
@@ -578,8 +638,9 @@ export const getA4WidthPx = () => {
             tmpNode.parentNode.removeChild(tmpNode);
 
         }
+        pageDpi = arrDPI
         return arrDPI;
     }
 
-    return mm2px(210)
+    return { width: mm2px(210),height: mm2px(297)}
 }
