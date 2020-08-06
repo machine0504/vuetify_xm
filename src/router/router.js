@@ -87,14 +87,15 @@ router.beforeEach(async (to, from, next)=>{
 					next('/login')
 				}
 			}else{
-				if(to.path.indexOf('/third-login')!=-1){
+				if(to.path.indexOf('/third-login')!=-1||to.path == '/login'){
 					next()
 				}else{
 					await Vue.prototype.$confirm('未登录或登录已过期!code_005',[{text:'知道了',onPress:()=>{
 						if(storage.getItem('_fromLogin')){
 							next(`${storage.getItem('_fromLogin')}`)
 						}else{
-							next(false)
+							//next(false)
+							next('/login')
 						}
 					}}]);
 				}

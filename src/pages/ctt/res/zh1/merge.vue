@@ -50,6 +50,7 @@
 		computed: {
 		},
 		created() {
+			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
