@@ -200,7 +200,7 @@
 			 * 对某幢进行期转现操作
 			 */
 			goQzx(item) {
-				this.$zy_querySfql("zh1", item).then(resp => {
+				this.$zy_querySfql("zh1", item, this.ywxh).then(resp => {
 					this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
 						ywxh: this.ywxh,
 						ifEdit: true, //首次期转现，可以编辑
@@ -217,7 +217,7 @@
 			},
 			//期转现注销按钮，跳转界面处理
 			qzxZxXjDetail(ywItem) {
-				this.$zy_querySfql("zh1", ywItem).then(resp => {
+				this.$zy_querySfql("zh1", ywItem, this.ywxh).then(resp => {
 					this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
 						ywbh: ywItem.ywbh,
 						ifEdit: false, //注销界面不能编辑

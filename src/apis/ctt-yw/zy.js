@@ -4,12 +4,13 @@ import http from '../../common/http'
 import cttbase from '../ctt-base.js'
 
 /**
- * 查询资源是否无权利接口：1.成功则无权利。2.失败则有权利，会有提示【该资源存在权利，无法进行相关操作！】。
+ * 查询资源是否无权利及是否有在办的业务的接口：1.成功则无权利。2.失败则有权利，会有提示【该资源存在权利，无法进行相关操作！】。
  * zy：资源名小写
  * obj: 资源对象或数组
+ * ywxh: 业务序号（期转现的时候，只校验是否有在办的业务）
  */
-const zy_querySfql = (zy, obj) => {
-	let temp = {};
+const zy_querySfql = (zy, obj, ywxh) => {
+	let temp = {ywxh};
 	if (Array.isArray(obj)) {
 		temp[zy] = [...obj];
 	} else {
