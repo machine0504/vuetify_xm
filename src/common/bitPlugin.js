@@ -155,7 +155,7 @@ if(baseconf.baseconf.client=='tls'){
 //连云港市 我的连云港
 if(baseconf.baseconf.client=='lyg'){
 	js_sdk = js_sdk_lyg;
-	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V1.8.0'};
+	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
 	//获取登录信息
 	plugins.getUserInfo = async ()=>{
 		return new Promise(async(resolve, reject)=>{

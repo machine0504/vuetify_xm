@@ -40,9 +40,9 @@ export default {
 					loginData.grlb = "用户";
 					loginData.zjlb = "身份证";
 					loginData.smrz = "1";
-					loginData.grqch = res.data.userRealName;
-					loginData.lxdh = res.data.phoneNo;
-					loginData.zjhm = res.data.idCardNo;
+					loginData.grqch = res.userRealName;
+					loginData.lxdh = res.phoneNo;
+					loginData.zjhm = res.idCardNo;
 					this.$bit.storage.clear();
 					this.$bit.session.clear();
 					this.$store.commit('isLogin', false);
@@ -61,7 +61,7 @@ export default {
 					})
 				}).catch(async err=>{
 					await this.$loading.hide();
-					await this.$confirm('未获取到个人信息,请退出重试!',[{text:'知道了'}])
+					await this.$confirm(err,[{text:'知道了'}])
 				})
 			}
 		}
