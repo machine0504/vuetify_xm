@@ -4,18 +4,15 @@
 			<template>
 				<div class="search-div">
 					<div class="l">
-						<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
-						<bit-input class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
-						<bit-input class="search-input cqzh" label="产权证号"  v-model="keyword.djywzmzsh"></bit-input>
 					</div>
 					<div class="r">
 						<bit-input class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
-						<v-btn class="search-btn ml-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
-						<v-btn class="search-btn ml-2" large color="primary" to="/user/entry"><v-icon size="20" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-home-edit</v-icon>录入房屋</v-btn>
+						<v-btn class="search-btn ml-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+						<!-- <v-btn class="search-btn ml-2 mb-2" large color="primary" to="/user/entry"><v-icon size="20" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-home-edit</v-icon>录入房屋</v-btn> -->
 					</div>
 				</div>
 			</template>
-			<template>
+			<template v-if="!isLoad">
 				<div class="my-houses-list mt-4 mt-md-8 mt-lg-10">
 					<v-data-table
 						class="bit-table"
@@ -46,6 +43,7 @@ export default {
     components:{},
 	data(){
 	    return{
+				isLoad:false,
 				keyword:{},
 				currPageNo: 1, //当前页
 				pageSize: 10000, //每页显示多少
@@ -59,8 +57,18 @@ export default {
 		
 	},
 	methods:{
+		//初始化
+		async init() {
+			window.scrollTo(0,0);
+			this.isLoad = true;
+			this.listData = [];
+			await this.getHousesListFn()
+		},
 		//获取房屋信息
-		getHousesListFn(){
+		async getHousesListFn(){
+			//let data = 
+			await this.$http.post()
+			
 			this.headers = [
 				{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
 				{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
@@ -69,9 +77,10 @@ export default {
 				{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
 			];
+			this.isLoad = false;
 		},
 		//搜索
-		searchFn(){
+		async searchFn(){
 			
 		}
 	}

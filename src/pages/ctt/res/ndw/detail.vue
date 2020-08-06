@@ -77,8 +77,10 @@
 			setTitle(){
 				if (this.ywdl == 6518) {
 					this.$setAppBar("单位新建详情")
-				} else {
+				} else if (this.ywdl == 6523) {
 					this.$setAppBar("单位注销详情")
+				} else {
+					this.$setAppBar("单位详情")
 				}
 			},
 
@@ -121,7 +123,7 @@
 				}else if(this.ywxh == 7653){//注销first
 					this.is_btn_zx=true
 					this.isAdd = false
-				}else if(this.ywxh == 7643){//新建first
+				}else if(this.ywxh == 7643 && !this.paramObj.type){//新建first
 					this.is_success = false
 					this.is_show_btn = true
 				}else{

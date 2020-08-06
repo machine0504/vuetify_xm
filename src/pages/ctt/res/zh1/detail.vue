@@ -79,8 +79,10 @@ export default {
 		setTitle(){
 			if (this.ywdl == 6658) {
 				this.$setAppBar("幢新建详情")
-			} else {
+			} else if(this.ywdl == 6663){
 				this.$setAppBar("幢注销详情")
+			} else {
+				this.$setAppBar("幢详情")
 			}
 		},
 		//查询数据
@@ -126,7 +128,7 @@ export default {
 			}else if(this.ywxh == 7933){//注销first
 				this.is_btn_zx=true
 				this.isAdd = false
-			}else if(this.ywxh == 7923){//新建first
+			}else if(this.ywxh == 7923 && !this.paramObj.type){//新建first
 				let obj = {}
 				this.bussinfoItems.push(obj)
 				this.is_success = false
