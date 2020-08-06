@@ -181,8 +181,11 @@ if(baseconf.baseconf.client=='lyg'){
 					actualName:kycObj.grqch,
 					cardId:kycObj.zjhm
 				}});
+				alert("3333")
 				js_sdk.call('BusinessApi.doSocialLiving',data,(response)=>{
 					let res = JSON.parse(response);
+					alert("3333")
+					alert(JSON.stringify(res))
 					if(res.code=='0000'){
 						if(res.data.resultStatus == "9000"){
 							res.msg = '活体核验成功';
