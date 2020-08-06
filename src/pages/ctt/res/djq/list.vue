@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -190,7 +190,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'djq', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'djq', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "djq"
 				}).then(resp => {

@@ -151,7 +151,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'dw', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'dw', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "dw"
 				}).then(resp => {
