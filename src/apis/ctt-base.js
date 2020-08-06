@@ -186,3 +186,18 @@ export const setAppBar = (title) => {
 	});
 };
 Vue.prototype.$setAppBar = setAppBar;
+
+/**
+ * 回到页面顶部
+ */
+export const getTop = () => {
+    let timer = setInterval(() => {
+        let top = document.documentElement.scrollTop;
+        let speed = Math.ceil(top / 1);
+        document.documentElement.scrollTop = top - speed;
+        if (top === 0) {
+          clearInterval(timer);
+        }
+    },);
+};
+Vue.prototype.$getTop = getTop;

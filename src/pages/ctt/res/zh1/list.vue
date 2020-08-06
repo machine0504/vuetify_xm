@@ -106,6 +106,7 @@
 			selectedItems: []
 		}),
 		created() {
+			this.$getTop()
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
