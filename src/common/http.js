@@ -102,13 +102,14 @@ service.interceptors.response.use(async response => {
 			await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
 				text: '知道了',
 				onPress: () => {
+					let _fromLogin = storage.getItem('_fromLogin');
 					storage.clear();
 					session.clear();
 					if (baseconf.baseconf.client == 'amazon') {
 						Router.replace('/login')
 					} else {
-						if (storage.getItem('_fromLogin')) {
-							Router.replace(`${storage.getItem('_fromLogin')}`)
+						if (_fromLogin) {
+							Router.replace(`${_fromLogin}`)
 						}
 					}
 				}

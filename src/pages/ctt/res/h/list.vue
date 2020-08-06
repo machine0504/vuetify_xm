@@ -144,6 +144,7 @@
 			zxhchange: false
 		}),
 		created() {
+			this.$getTop()
 			console.log("户新建",Vue.prototype.if_entered_detail)
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
