@@ -107,7 +107,7 @@
 
 <script>
 	import validateRules from '@/common/validate-rules'
-	import { zy_querybycjrdwmc_all } from '@/apis/ctt-yw/zy.js'
+	import { zy_querybycjrdwmc_all, zy_query } from '@/apis/ctt-yw/zy.js'
 	export default {
 			props: {
 				zd: {
@@ -139,7 +139,7 @@
 			created() {
 				console.log("公共宗地组件", this.zd)
 				//初始化地籍子区数据
-				zy_querybycjrdwmc_all('djzq').then(res => {
+				zy_query('djzq').then(res => {
 					console.log('初始化',res)
 					if(res && res.rows && res.rows.length>0){
 						this.djzqxhItems = res.rows
