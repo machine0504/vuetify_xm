@@ -2,7 +2,6 @@
 	<span></span>
 </template>
 <script>
-import baseconf from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
@@ -12,8 +11,8 @@ export default {
 		};
 	},
 	async created() {
-		this.deviceType = baseconf.baseconf.deviceType;
-		this.client = baseconf.baseconf.client;
+		this.deviceType = window.baseConfig.baseconf.deviceType;
+		this.client = window.baseConfig.baseconf.client;
 		console.log('当前设备：', this.deviceType, this.client);
 		if (this.client == 'tls') {
 			await this.tlsPcLogin();

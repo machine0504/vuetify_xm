@@ -53,7 +53,6 @@
 </template>
 
 <script>
-	import baseUrl from '@/common/baseurl.js';
 	import {
 		zy_add,
 		zyCancel,

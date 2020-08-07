@@ -83,7 +83,6 @@
 <script>
 // import {http} from '@/common/http'
 import { loginApi } from "../../apis/login-login";
-import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
@@ -101,8 +100,8 @@ export default {
     };
   },
   created() {
-    console.log(baseconf.versionUrl)
-    this.$http.get(baseconf.versionUrl).then(res=>{
+    console.log(window.baseConfig.versionUrl)
+    this.$http.get(window.baseConfig.versionUrl).then(res=>{
       this.downUrl=res.downUrl
       this.$loading.hide()
     })

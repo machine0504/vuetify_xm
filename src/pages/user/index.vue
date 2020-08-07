@@ -27,7 +27,6 @@
 
 <script>
 /*eslint-disable*/
-import { baseconf } from '../../common/baseurl';
 import { zy_query } from '@/apis/ctt-yw/zy.js';
 export default {
 	data: () => ({
@@ -39,7 +38,7 @@ export default {
 	}),
 	async created() {
 		//配置菜单
-		if (baseconf.client == 'amazon') {
+		if (window.baseConfig.baseconf.client == 'amazon') {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
@@ -65,7 +64,7 @@ export default {
 				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' }
 			];
 		}
-		if (baseconf.sysid !== 'yth') {
+		if (window.baseConfig.baseconf.sysid !== 'yth') {
 			this.items[0].to = '/ctt';
 		}
 		if (!this.$system()) {

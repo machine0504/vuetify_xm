@@ -39,7 +39,6 @@
 	</v-container>
 </template>
 <script>
-import baseconf from '@/common/baseurl.js';
 /*eslint-disable*/
 export default {
 	data() {
@@ -52,8 +51,8 @@ export default {
 		};
 	},
 	async created() {
-		console.log(baseconf)
-		this.deviceType = baseconf.baseconf.deviceType;
+		console.log(window.baseConfig)
+		this.deviceType = window.baseConfig.baseconf.deviceType;
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
@@ -74,14 +73,14 @@ export default {
 		async getCodeUrlFn() {
 			await this.$loading.show();
 			//承载页
-			let sharePageURL = baseconf.versionUrl.replace('/apk/version.json', '/html/index.html');
+			let sharePageURL = window.baseConfig.versionUrl.replace('/apk/version.json', '/html/index.html');
 			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
 			//字符串
-			let codeUrl = baseconf.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-			if(baseconf.baseconf.client=='tls'){
+			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
+			if(window.baseConfig.baseconf.client=='tls'){
 				this.shareUrl = codeUrl;
 			}else{
-				this.shareUrl = baseconf.baseUrl + `/common/QRCode?content=${codeContent}`;
+				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
 			}
 			console.log('shareUrl',this.shareUrl)
 			this.isLoad = false;

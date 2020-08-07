@@ -4,10 +4,6 @@
   </div>
 </template>
 <script>
-
-
-import baseUrl from '@/common/baseurl'
-
 export default {
   data() {
     return {

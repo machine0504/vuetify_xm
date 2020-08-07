@@ -11,7 +11,6 @@
 <script>
 /*eslint-disable*/
 import Unit from "./components/unit";
-import baseconf from "@/common/baseurl.js";
 export default {
   data() {
     return {
@@ -25,7 +24,7 @@ export default {
   created() {
     if (!this.$app()) {
       this.cordovash = false;
-      this.$http.get(baseconf.versionUrl).then(res => {
+      this.$http.get(window.baseConfig.versionUrl).then(res => {
         this.downUrl = res.downUrl;
         this.$loading.hide()
       });

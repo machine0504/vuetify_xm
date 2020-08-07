@@ -69,7 +69,6 @@
   </v-container>
 </template>
 <script>
-import { baseconf } from "../../common/baseurl";
 export default {
   data() {
     return {
@@ -110,7 +109,7 @@ export default {
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
             //依据本地配置参数，跳转不同首页
-            if (baseconf.sysid == "yth") {
+            if (window.baseConfig.sysid == "yth") {
               if (this.$route.query.id === "1") {
                 this.$http.get("/v1/user/getSession").then(res => {
                   this.userid = res.userid;
@@ -121,7 +120,7 @@ export default {
               } else {
                 this.$router.replace("/index");
               }
-            } else if (baseconf.sysid == "ctt") {
+            } else if (window.baseConfig.sysid == "ctt") {
               this.$router.replace("/ctt");
             } else {
               this.$router.replace("/index");
