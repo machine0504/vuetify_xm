@@ -3,7 +3,7 @@ let js_sdk;
 let plugins = {};
 
 //亚马逊
-if(window.baseConfig.baseconf.client=='tls'){
+if(window.baseConfig.baseconf.client=='amazon'){
 	//人脸识别 
 	plugins.bitKyc = async (kycObj)=>{
 		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
