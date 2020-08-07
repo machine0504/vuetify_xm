@@ -32,17 +32,6 @@ export default {
 						});
 					}
 				},
-				//孟秀明
-				// {
-				//   text: "消费者",
-				//   icon: "mdi-account",
-				//   fn: () => {
-				//     this.loginFn({
-				//       account: "18225621182",
-				//       password: "123456",
-				//     });
-				//   },
-				// },
 				// 张凯
 				{
 					text: '消费者',
@@ -75,7 +64,7 @@ export default {
 					}
 				},
 				{
-					text: '存量房主',
+					text: '资规',
 					icon: 'mdi-garage-variant',
 					fn: () => {
 						this.loginFn({
@@ -90,6 +79,16 @@ export default {
 					fn: () => {
 						this.loginFn({
 							account: '13808205237',
+							password: '123456'
+						});
+					}
+				},
+				{
+					text: '经纪企业',
+					icon: 'mdi-home-flood',
+					fn: () => {
+						this.loginFn({
+							account: '18202867959',
 							password: '123456'
 						});
 					}
