@@ -52,8 +52,7 @@ if (versionType == 'develop') {
 if (baseconf.client == 'amazon') {
 	if (versionType == 'develop') {
 		//baseUrl =  'http://52.81.9.94:30999/ii-ui';
-		//baseUrl =  'http://yth.bit-service.com:30999/ii-ui';
-		baseUrl = 'http://yth.tlsbdc.cn/ii-ui';
+		baseUrl =  'http://yth.bit-service.com:30999/ii-ui';
 	} else if (versionType == 'test') {
 		//baseUrl =  'http://52.81.9.94:30997/ii-ui';
 		baseUrl = 'http://yth.bit-service.com:30997/ii-ui'
