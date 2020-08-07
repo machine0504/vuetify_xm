@@ -116,6 +116,7 @@ export default {
         let isToken = this.$bit.storage.getItem("isToken");
 				if (isToken) {
           await this.$api.getGrInfo().then(async res => {
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 								await this.$store.commit("userInfo/set", res);
                 await this.$router.replace('/index');
             }).catch(err => {
@@ -148,6 +149,7 @@ export default {
               //获取用户信息
               await this.$api.getGrInfo().then(async res => {
                 //存到vuex
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                 await this.$store.commit("userInfo/set", res);
 								if (this.$route.query._id) {
                   this.userid = res.userid;

@@ -78,7 +78,7 @@ if(window.baseConfig.baseconf.client=='tls'){
 
 //铜陵市 皖事通
 if(window.baseConfig.baseconf.client=='tls'){
-	js_sdk = croods || window.croods;
+	js_sdk = window.croods;
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
 		return new Promise((resolve, reject) => {
