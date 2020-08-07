@@ -113,6 +113,7 @@
 <script>
 	import {
 		zy_querybycjrdwmc_all,
+		zyyw_querylist,
 		zyyw_querylistBydwmc,
 		zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
@@ -151,14 +152,26 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
-					zt: 0,
-					zylx: "qzx"
-				}).then(resp => {
-					this.yewuItems = resp.rows
-				})
+				//填写阶段时，按创建者查询
+				if (this.ywxh == 8073 || this.ywxh == 8083) {
+					zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
+						zt: 0,
+						zylx: "qzx"
+					}).then(resp => {
+						this.yewuItems = resp.rows
+					})
+				} else {
+					//审核阶段时，查询所有业务。即谁有菜单，谁就能查询并审核
+					zyyw_querylist(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
+						zt: 0,
+						zylx: "qzx"
+					}).then(resp => {
+						this.yewuItems = resp.rows
+					})
+				}
+
 			},
-			//可操作的资源列表
+			//期转现新建-填写，可操作的资源列表
 			ziyuanFresh() {
 				let postData = {
 					jzhwzht: 2,
@@ -166,6 +179,7 @@
 					xmmc: this.xmmc,
 					zxh: this.zxh,
 				}
+				//todo:查询所有权人单位名称是当前登录者单位名称的，可以做期转现新建的期幢
 				zy_querybycjrdwmc_all('zh1', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
