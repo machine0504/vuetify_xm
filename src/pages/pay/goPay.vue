@@ -185,7 +185,6 @@
 
 </template>
 <script>
-import baseUrl from '@/common/baseurl.js';
 import Vue from 'vue'
 export default {
   components: {
@@ -250,7 +249,7 @@ export default {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(baseUrl.baseconf.client == "amazon"){//是亚马逊就不需要申报，也不需要拉取建行
+    if(window.baseConfig.baseconf.client == "amazon"){//是亚马逊就不需要申报，也不需要拉取建行
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;
@@ -463,7 +462,7 @@ export default {
             this.$message.success("支付成功!");
             this.$bit.router.back();
         });
-        // if(baseUrl.version == "test"){
+        // if(window.baseConfig.version == "test"){
         //     //  this.$http2.post('/sfzj/paying', data2).then(res => {
         //     // });
 

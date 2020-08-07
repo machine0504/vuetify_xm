@@ -1,5 +1,5 @@
 /*eslint-disable*/
-var bridge = {
+window.bridge = {
     default:this,// for typescript
     call: function (method, args, cb) {
         var ret = '';
@@ -129,5 +129,3 @@ var bridge = {
          }
     })
 }();
-
-module.exports = bridge;

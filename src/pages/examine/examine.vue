@@ -121,7 +121,6 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
-import baseUrl from '@/common/baseurl.js';
 import hd from '@/components/modules/hd.vue';
 import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
@@ -292,7 +291,7 @@ export default {
 		},
 		//预览合同
 		async goContractFn(ht){
-			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
+			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
 		},
 		//维护合同
 		async goContractFn1(ht){

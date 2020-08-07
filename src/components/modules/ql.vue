@@ -22,7 +22,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="gyqkOpts"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.dyq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -67,7 +67,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.syq.gyqk" :items="gyqkOpts"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.syq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -112,7 +112,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.yyq.gyqk" :items="gyqkOpts"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.yyq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -157,7 +157,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-select auto-grow label="共有情况" v-model="qlData.xzq.gyqk" :items="gyqkOpts"></bit-select>
 									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.xzq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -252,6 +252,7 @@ export default {
 			this.qlData = nVal;
 		},
 		grData(nVal,oVal){
+			console.log(this.grData.length)
 			this.grData = nVal;
 		}
 	}

@@ -65,7 +65,6 @@
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
-import baseconf from '@/common/baseurl.js';
 export default {
 	name: 'App',
 	data() {
@@ -121,7 +120,7 @@ export default {
 								let _version = +(version + '').split('.').join('');
 								this._dqversion = version;
 								console.log('获取当前版本成功：', version);
-								await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
+								await this.$http.get(window.baseConfig.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
 										let res;
 										if (typeof response == 'string') {
 											res = JSON.parse(response);
@@ -208,7 +207,7 @@ export default {
 		if (this.cordova) {
 			this.appShow = false;
 		}
-		if (baseconf.baseconf.client == 'amazon') {
+		if (window.baseConfig.baseconf.client == 'amazon') {
 			this.wanshiscan = false;
 			let cordova = window.cordova;
 			if (cordova) {
@@ -222,7 +221,7 @@ export default {
 				}
 				this.load();
 			}
-		} else if (baseconf.baseconf.client == 'tls') {
+		} else if (window.baseConfig.baseconf.client == 'tls') {
 			this.wanshiscan = true;
 		}
 		if (localStorage['isLogin'] !== undefined) {

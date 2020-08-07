@@ -138,7 +138,6 @@
 </template>
 <script>
 /*eslint-disable*/
-import baseconf from "@/common/baseurl.js";
 export default {
   data() {
     return {
@@ -185,7 +184,7 @@ export default {
     }
   },
   created() {
-    if (baseconf.baseconf.client == "tls") {
+    if (window.baseConfig.baseconf.client == "tls") {
       this.istls = true;
     } else {
       this.istls = false;

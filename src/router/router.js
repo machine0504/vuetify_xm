@@ -12,7 +12,6 @@ import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
 import thirdLogin from './third-login.js';
-import baseconf from '@/common/baseurl.js';
 
 Vue.use(Router)
 let router = new Router({
@@ -58,7 +57,7 @@ router.beforeEach(async (to, from, next)=>{
 	}
 	//已登录 放行  未登录 跳往登录
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-		if(baseconf.baseconf.client=='amazon'){
+		if(window.baseConfig.baseconf.client=='amazon'){
 			if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
 				let fullPath = to.fullPath;
 				fullPath = fullPath.replace('/','');
@@ -80,7 +79,7 @@ router.beforeEach(async (to, from, next)=>{
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(baseconf.baseconf.client=='amazon'){
+			if(window.baseConfig.baseconf.client=='amazon'){
 				if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
 					next()
 				}else{

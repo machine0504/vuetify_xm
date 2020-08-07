@@ -1,6 +1,5 @@
 import Vue from 'vue'
 import http from '../common/http'
-import baseUrl from '@/common/baseurl.js';
 import store from '@/store/index.js'
 
 const $APPCONSTANT = {
@@ -27,7 +26,7 @@ Vue.prototype.$CT = $APPCONSTANT;
 export const getPDFSrc = (mbid, ywbh) => {
 	console.log("getPDFSrc", mbid, ywbh);
 	let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-	let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=` + mbid + `&ywbh=` + ywbh
+	let pdfUrl = window.baseConfig.baseUrl + `/export/file/download?id=` + mbid + `&ywbh=` + ywbh
 	let pdfSrc = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
 	return pdfSrc;
 };

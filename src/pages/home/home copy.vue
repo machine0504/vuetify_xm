@@ -60,7 +60,6 @@
 </template>
 <script>
 /* eslint-disable */
-import baseconf from '@/common/baseurl.js';
 import { menuRouter, menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr } from './func';
 export default {
 	components: {
@@ -104,7 +103,7 @@ export default {
 			await this.topathFn();
 			await this.useInitFn();
 		} else {
-			if (baseconf.baseconf.client == 'amazon') {
+			if (window.baseConfig.baseconf.client == 'amazon') {
 				this.$confirm('未登录或登录已过期!code_003', [
 					{
 						text: '知道了',

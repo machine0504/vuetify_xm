@@ -25,7 +25,6 @@
   </div>
 </template>
 <script>
-import baseUrl from "@/common/baseurl.js";
 import { getZjList } from "@/common/getZjList";
 export default {
   data() {
@@ -52,7 +51,7 @@ export default {
   },
   created() {
     //是否拉取电子证件照
-    if (baseUrl.baseconf.client == "tls") {
+    if (window.baseConfig.baseconf.client == "tls") {
       this.isgetList = true;
     } else {
       this.isgetList = false;

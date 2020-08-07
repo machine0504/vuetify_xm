@@ -1,19 +1,12 @@
 /* eslint-disable */
-import baseconf from '@/common/baseurl.js';
-import js_sdk_tls from '@/jsSDK/croods-1.3.3.js';//铜陵市 皖事通
-import js_sdk_lyg from '@/jsSDK/dsbridge.js';//连云港市 我的连云港
-
-
-
-
 let js_sdk;
 let plugins = {};
 
 //亚马逊
-if(baseconf.baseconf.client=='tls'){
+if(window.baseConfig.baseconf.client=='tls'){
 	//人脸识别 
 	plugins.bitKyc = async (kycObj)=>{
-		let kycobj = {url: baseconf.baseUrl,...kycObj}
+		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
 		return new Promise((resolve, reject) => {
 			let bitkyc = window.bitKycFn;
 			if (bitkyc) {
@@ -84,8 +77,8 @@ if(baseconf.baseconf.client=='tls'){
 
 
 //铜陵市 皖事通
-if(baseconf.baseconf.client=='tls'){
-	js_sdk = js_sdk_tls;
+if(window.baseConfig.baseconf.client=='tls'){
+	js_sdk = croods || window.croods;
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
 		return new Promise((resolve, reject) => {
@@ -153,9 +146,9 @@ if(baseconf.baseconf.client=='tls'){
 
 
 //连云港市 我的连云港
-if(baseconf.baseconf.client=='lyg'){
-	js_sdk = js_sdk_lyg;
-	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V1.8.0'};
+if(window.baseConfig.baseconf.client=='lyg'){
+	js_sdk = window.bridge;
+	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
 	//获取登录信息
 	plugins.getUserInfo = async ()=>{
 		return new Promise(async(resolve, reject)=>{
@@ -181,8 +174,11 @@ if(baseconf.baseconf.client=='lyg'){
 					actualName:kycObj.grqch,
 					cardId:kycObj.zjhm
 				}});
+				alert("3333")
 				js_sdk.call('BusinessApi.doSocialLiving',data,(response)=>{
 					let res = JSON.parse(response);
+					alert("3333")
+					alert(JSON.stringify(res))
 					if(res.code=='0000'){
 						if(res.data.resultStatus == "9000"){
 							res.msg = '活体核验成功';
