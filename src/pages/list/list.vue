@@ -123,10 +123,16 @@ export default {
 			this.listType = 'LSJL';
 		}
 		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		this.keyword.grqch = keyword.grqch?keyword.grqch:(this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch);
-		this.keyword.zjhm = keyword.zjhm?keyword.zjhm:(this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm);
-		this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
-		this.keyword.zl = keyword.zl?keyword.zl:'';
+		if(this.grInfo.dqdwlb=='消费者'){
+			this.keyword.grqch = keyword.grqch?keyword.grqch:(this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch);
+			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:(this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm);
+			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
+			this.keyword.zl = keyword.zl?keyword.zl:'';
+		}else{
+			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
+			this.keyword.zl = keyword.zl?keyword.zl:'';
+		}
+		
 		await this.init('否');
 	},
 	async beforeRouteEnter(to, from, next) {
