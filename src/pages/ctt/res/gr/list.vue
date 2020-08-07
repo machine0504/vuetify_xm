@@ -10,7 +10,13 @@
 				</template>
 			</bit-title>
 		</div>
-		<div>
+		<div v-if="yewuLoadSt != 'success'">
+			<v-card min-height="250px">
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+			</v-card>
+		</div>
+		<div v-if="yewuLoadSt == 'success'">
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -43,7 +49,13 @@
 			<div class="bit-title">
 				<bit-title title="个人列表"></bit-title>
 			</div>
-			<div>
+			<div v-if="ziyuanLoadSt != 'success'">
+				<v-card min-height="250px">
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				</v-card>
+			</div>
+			<div v-if="ziyuanLoadSt == 'success'">
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
@@ -89,6 +101,8 @@
 		data: () => ({
 			yewuItems: [],
 			ziyuanItems: [],
+			ziyuanLoadSt: '',
+			yewuLoadSt: '',
 			ywdl: null,
 			ywxh: null, //业务序号
 		}),
@@ -137,6 +151,7 @@
 					zylx: "gr"
 				}).then(resp => {
 					this.yewuItems = resp.rows
+					this.yewuLoadSt = 'success'
 				})
 			},
 			//可操作的资源列表
@@ -146,6 +161,7 @@
 				}
 				zy_querybycjrdwmc_all('gr', postData).then(resp => {
 					this.ziyuanItems = resp.rows
+					this.ziyuanLoadSt = 'success'
 				})
 			},
 			//提交
