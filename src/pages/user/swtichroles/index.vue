@@ -9,7 +9,7 @@
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
             <v-list-item-content @click="loginFn(item.grxh)">
-              <v-list-item-title v-text="item.dwlb"></v-list-item-title>
+              <v-list-item-title v-text="item.dwlb==='消费者'?'个人':item.dwlb+'-'+item.dwqch"></v-list-item-title>
             </v-list-item-content>
           </v-list-item>
         </v-list-item-group>
