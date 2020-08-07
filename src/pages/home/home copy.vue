@@ -310,6 +310,7 @@ export default {
 						}
 					}
 					//存到vuex
+					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 					this.$store.commit('userInfo/set', res);
 					await this.rolesData(res);
 					if (res.dwinfo.dwlb !== '住建/房管' && res.dwinfo.dwlb !== '资规局') {
