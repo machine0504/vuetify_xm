@@ -3,7 +3,7 @@ let js_sdk;
 let plugins = {};
 
 //亚马逊
-if(window.baseConfig.baseconf.client=='amazon'){
+if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	//人脸识别 
 	plugins.bitKyc = async (kycObj)=>{
 		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
@@ -77,7 +77,7 @@ if(window.baseConfig.baseconf.client=='amazon'){
 
 
 //铜陵市 皖事通
-if(window.baseConfig.baseconf.client=='tls'){
+if(window.baseConfig.versionType.indexOf('tl')!=-1){
 	js_sdk = window.croods;
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
@@ -146,7 +146,7 @@ if(window.baseConfig.baseconf.client=='tls'){
 
 
 //连云港市 我的连云港
-if(window.baseConfig.baseconf.client=='lyg'){
+if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	js_sdk = window.bridge;
 	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
 	//获取登录信息

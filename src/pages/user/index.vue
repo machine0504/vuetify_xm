@@ -38,7 +38,7 @@ export default {
 	}),
 	async created() {
 		//配置菜单
-		if (window.baseConfig.baseconf.client == 'amazon') {
+		if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
@@ -63,9 +63,6 @@ export default {
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
 				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' }
 			];
-		}
-		if (window.baseConfig.baseconf.sysid !== 'yth') {
-			this.items[0].to = '/ctt';
 		}
 		if (!this.$system()) {
 			this.src = require('../../assets/userbg.jpg');
