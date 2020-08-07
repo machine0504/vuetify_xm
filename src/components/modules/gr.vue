@@ -39,9 +39,6 @@
 									<bit-input auto-grow label="户籍" v-model="gr.hj"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="QQ号"  v-model="gr.qqh"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="微信号"  v-model="gr.wxno"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -52,12 +49,6 @@
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="国籍" v-model="gr.gj"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="所属行业" v-model="gr.sshy"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="发证机关" v-model="gr.fzjg"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
