@@ -17,7 +17,6 @@
 	</v-container>
 </template>
 <script>
-import baseconf from '@/common/baseurl.js';
 export default {
 	data() {
 		return {
@@ -156,7 +155,7 @@ export default {
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
 				await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-							if (baseconf.baseconf.client == 'amazon') {
+							if (window.baseConfig.baseconf.client == 'amazon') {
 								await this.$router.replace('/login');
 							}
 						}}

@@ -230,9 +230,8 @@
 	</div>
 </template>
 <script>
-import {timeTypeChange} from '@/common/access'
-import Vue from 'vue'
-import baseUrl from '@/common/baseurl.js';
+import {timeTypeChange} from '@/common/access';
+import Vue from 'vue';
 export default {
 	components: {},
 	data() {
@@ -375,7 +374,7 @@ export default {
 		},
 		//查看合同
 		goPdfViewFn(url){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
 		},
 	}
 };

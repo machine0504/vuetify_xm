@@ -1,7 +1,6 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-import baseconf from '@/common/baseurl.js';
 import bitPlugin from '@/common/bitPlugin.js'
 const session = window.sessionStorage || sessionStorage;
 const storage = window.localStorage || localStorage;
@@ -13,8 +12,8 @@ const returnImgUrl = (img) => {
 		if (url.indexOf('http') == 0) {
 			return url;
 		} else {
-			console.log(baseconf.baseUrl + '/file/download?id=' + img.wjxh)
-			return baseconf.baseUrl + '/file/download?id=' + img.wjxh;
+			console.log(window.baseConfig.baseUrl + '/file/download?id=' + img.wjxh)
+			return window.baseConfig.baseUrl + '/file/download?id=' + img.wjxh;
 		}
 	} else {
 		return url;
