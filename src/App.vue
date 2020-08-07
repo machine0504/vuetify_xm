@@ -103,6 +103,7 @@ export default {
 	},
 	async mounted() {
 		let _this = this;
+		
 		if (this.cordova && !this.appShow) {
 			if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
 				this.appShow=true;

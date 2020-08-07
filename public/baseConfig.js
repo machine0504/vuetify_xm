@@ -26,7 +26,7 @@ deviceType = flag ? "PC" : "Mobile";
 const baseconf = {
 	sysid: "yth",
 	deviceType,
-	client: 'amazon'
+	client: 'tls'
 };
 
 //版本配置 develop 开发  test测试

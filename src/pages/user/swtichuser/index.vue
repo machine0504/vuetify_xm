@@ -143,6 +143,7 @@ export default {
 				let timer = setTimeout(async ()=>{
 					clearTimeout(timer);
 					await this.$api.getGrInfo().then(async res=>{
+						res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);
 						await this.$loading.hide();
