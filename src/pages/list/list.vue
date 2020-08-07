@@ -3,7 +3,7 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
-				<div class="l" v-if="listType=='YWBLZH'">
+				<div class="l" v-if="listType=='YWBLZH'||(grInfo.dwinfo&&grInfo.dwinfo.dwlb==='体验师')">
 					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
 					<bit-input class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
 					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && (ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1)">
