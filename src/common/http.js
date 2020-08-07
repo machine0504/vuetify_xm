@@ -58,7 +58,7 @@ service.interceptors.response.use(async response => {
 				onPress: () => {
 					storage.clear();
 					session.clear();
-					if (window.baseConfig.baseconf.client == 'amazon') {
+					if (window.baseConfig.versionType.indexOf('aws')==0) {
 						Router.replace('/login')
 					} else {
 						if (storage.getItem('_fromLogin')) {
@@ -104,7 +104,7 @@ service.interceptors.response.use(async response => {
 					let _fromLogin = storage.getItem('_fromLogin');
 					storage.clear();
 					session.clear();
-					if (window.baseConfig.baseconf.client == 'amazon') {
+					if (window.baseConfig.versionType.indexOf('aws')==0) {
 						Router.replace('/login')
 					} else {
 						if (_fromLogin) {

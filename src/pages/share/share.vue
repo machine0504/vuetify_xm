@@ -51,8 +51,7 @@ export default {
 		};
 	},
 	async created() {
-		console.log(window.baseConfig)
-		this.deviceType = window.baseConfig.baseconf.deviceType;
+		this.deviceType = this.$bit.deviceType;
 		window.scrollTo(0, 50);
 		if (this.$route.query.share) {
 			this.shareContent = decodeURIComponent(this.$route.query.share);
@@ -77,7 +76,7 @@ export default {
 			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
 			//字符串
 			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-			if(window.baseConfig.baseconf.client=='tls'){
+			if(window.baseConfig.versionType.indexOf('tl')!=-1){
 				this.shareUrl = codeUrl;
 			}else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;

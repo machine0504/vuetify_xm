@@ -205,6 +205,7 @@ export default {
 				this.modulesData.jd_ql.yyq.hdjdydm = this.modulesData.jd_ql.yyq.hdjdydm?this.modulesData.jd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
 				this.modulesData.jd_ql.xzq.hdjdydm = this.modulesData.jd_ql.xzq.hdjdydm?this.modulesData.jd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
 				
+				this.modulesData.yd_ql.syq.cjjg = this.modulesData.yd_ql.syq.cjjg?this.modulesData.yd_ql.syq.cjjg:this.modulesData.hd.yd_cjjg;
 				this.modulesData.yd_ql.syq.hdjdydm = this.modulesData.yd_ql.syq.hdjdydm?this.modulesData.yd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
 				this.modulesData.yd_ql.dyq.hdjdydm = this.modulesData.yd_ql.dyq.hdjdydm?this.modulesData.yd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
 				this.modulesData.yd_ql.yyq.hdjdydm = this.modulesData.yd_ql.yyq.hdjdydm?this.modulesData.yd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;

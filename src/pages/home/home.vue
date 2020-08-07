@@ -111,7 +111,7 @@ export default {
 			await this.topathFn();
 			await this.useInitFn();
 		} else {
-			if (window.baseConfig.baseconf.client == 'amazon') {
+			if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 				this.$confirm('未登录或登录已过期!code_003', [
 					{
 						text: '知道了',

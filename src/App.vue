@@ -208,7 +208,7 @@ export default {
 		if (this.cordova) {
 			this.appShow = false;
 		}
-		if (window.baseConfig.baseconf.client == 'amazon') {
+		if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 			this.wanshiscan = false;
 			let cordova = window.cordova;
 			if (cordova) {
@@ -222,7 +222,7 @@ export default {
 				}
 				this.load();
 			}
-		} else if (window.baseConfig.baseconf.client == 'tls') {
+		} else if (window.baseConfig.versionType.indexOf('tl')!=-1) {
 			this.wanshiscan = true;
 		}
 		if (localStorage['isLogin'] !== undefined) {
