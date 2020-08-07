@@ -111,6 +111,7 @@
         label="单位负责人姓名"
         color="#9575cd"
         v-model="wtdlrqc"
+        disabled
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -121,6 +122,7 @@
         label="单位负责人身份证号码"
         color="#9575cd"
         v-model="wtdlrzjhm"
+        disabled
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -131,6 +133,7 @@
         label="单位负责人联系电话"
         color="#9575cd"
         v-model="wtdlrlxdh"
+        disabled
         :rules="Mobilerules"
       ></v-text-field>
     </v-col>
@@ -189,6 +192,10 @@ export default {
     } else {
       this.istls = false;
     }
+    let _userinfo=JSON.parse(localStorage.getItem('_userinfo'))
+    this.wtdlrqc=_userinfo.grqch
+    this.wtdlrzjhm=_userinfo.zjhm
+    this.wtdlrlxdh=_userinfo.lxdh
   },
   methods: {
     selectUnit(v) {
