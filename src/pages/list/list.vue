@@ -192,8 +192,8 @@ export default {
 			await this.$loading.show();
 			if(this.keyword.grqch==''||this.keyword.zjhm==''){
 				await this.$loading.hide();
+				this.isLoad = false;
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
-				return false;
 			}else{
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				let gridData = gridData = {
@@ -235,6 +235,7 @@ export default {
 			await this.$loading.show();
 			if(this.keyword.grqch==''||this.keyword.zjhm==''){
 				await this.$loading.hide();
+				this.isLoad = false;
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
 			}else{
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
@@ -262,6 +263,7 @@ export default {
 		async getFDataFn(){
 			if(this.keyword.grqch==''||this.keyword.zjhm==''){
 				await this.$loading.hide();
+				this.isLoad = false;
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
 			}else{
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
@@ -279,7 +281,9 @@ export default {
 						await this.$loading.hide();
 						this.isLoad = false;
 					}
-				})
+				}).catch(err => {
+						this.isLoad = false;
+					});
 			}
 		},
 		//键盘
