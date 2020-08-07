@@ -45,11 +45,11 @@
                                          color="red"
                                          hide-details
                                 ></v-radio>
-                                <!--                                <v-radio :value="INPUT_TYPE_USE_YC_ITEMS"-->
-                                <!--                                         label="使用预存数据"-->
-                                <!--                                         color="red"-->
-                                <!--                                         hide-details-->
-                                <!--                                ></v-radio>-->
+<!--                                <v-radio :value="INPUT_TYPE_USE_YC_ITEMS"-->
+<!--                                         label="读取预存数据"-->
+<!--                                         color="red"-->
+<!--                                         hide-details-->
+<!--                                ></v-radio>-->
                                 <v-radio :value="INPUT_TYPE_USE_YW_INFO"
                                          label="读取申请数据"
                                          color="red"
@@ -175,7 +175,8 @@ import {
     saveContractHistoryData,
     saveContractData,
     queryContractDataByYwbh,
-    queryHtTemplateById, updateHtTemplate, htlx
+    queryHtTemplateById,
+    updateHtTemplate
 } from '@/apis/ctt-ht'
 import printCss from './printCss'
 import YcItemsConfig from '@/pages/ctt/ht/custom-template/components/YcItemsConfig'
@@ -199,7 +200,6 @@ import {
     colorNonEditable,
     colorEditable, colorFreeInputWithHistory, getA4Px
 } from '@/pages/ctt/ht/custom-template/cfg'
-import ht from '@/router/ctt/ht'
 
 export default {
     name: 'ht-template-editor',
@@ -297,7 +297,7 @@ export default {
         },
         /**
          * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
-         * @param inputId
+         * @param event
          */
         inputClickEventHandler(event) {
             let inputId = event
@@ -371,7 +371,7 @@ export default {
                     text = '【读取历史数据】';
                     break;
                 case INPUT_TYPE_USE_YC_ITEMS :
-                    text = `【${cfgObj.valueItems.join('/')}】`;
+                    text = `【${cfgObj.valueItems.join('】【')}】`;
                     break;
                 case INPUT_TYPE_USE_YW_INFO :
                     text = `【${cfgObj.valueText}】`;
@@ -463,14 +463,13 @@ export default {
                 updateHtTemplate(this.templateId, this.htlx, this.templateName, {
                     html: this.getEditDom().innerHTML,
                     inputCfg: this.inputCfgInfo
-                }).then(res => {
+                }).then(() => {
                     this.$message.success('保存成功')
                 })
             } else {
-                let html = this.getEditDom().innerHTML
-                this.ywInfo.htnr = html
+                this.ywInfo.htnr = this.getEditDom().innerHTML
                 this.ywInfo.inputCfg = this.inputCfgInfo
-                saveContractData(this.ywInfo).then(resp => {
+                saveContractData(this.ywInfo).then(() => {
                     this.$message.success('保存成功')
                 })
                 saveContractHistoryData(this.htlx, this.history)
@@ -491,7 +490,7 @@ export default {
          */
         setInputDomInnerText(dom, text) {
             if (text) {
-                dom.innerHTML = text
+                dom.innerHTML = `&nbsp;${text}&nbsp;`
             } else {
                 dom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
             }
