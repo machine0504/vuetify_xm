@@ -252,25 +252,14 @@ export default {
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
               this.$store.commit("isToken", res);
-              if (window.baseConfig.sysid == "yth") {
-                this.$router.push({
-                  name:'index',
-                  params:{
-                    account: this.lxdh,
-                    password: this.dlmm,
-                    firstlogin: 1
-                  }
-                })
-              } else {
-                this.$router.push({
-                  name:'ctt',
-                  params:{
-                    account: this.lxdh,
-                    password: this.dlmm,
-                    firstlogin: 1
-                  }
-                })
-              }
+              this.$router.push({
+                name:'index',
+                params:{
+                  account: this.lxdh,
+                  password: this.dlmm,
+                  firstlogin: 1
+                }
+              })
             })
             .catch(err => {
               this.$message.error(err);

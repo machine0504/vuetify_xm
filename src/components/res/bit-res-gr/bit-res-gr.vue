@@ -26,10 +26,10 @@
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-if="pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			<bit-input v-if="pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.loginPassword" maxlength="16" :counter="16" :disabled="!ifEdit"
 			 type="password" clearable append-icon="mdi-eye"
 			 @click:append="pasShow = !pasShow"></bit-input>
-			<bit-input v-if="!pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			<bit-input v-if="!pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.loginPassword" maxlength="16" :counter="16" :disabled="!ifEdit"
 			 type="text" clearable append-icon="mdi-eye-off"
 			 @click:append="pasShow = !pasShow"></bit-input>
 		</v-col>
@@ -122,6 +122,7 @@
 			intRules,
 			mobileRules,
 			postcodeRules,
+			loginPassword,
 			emailRules,
 			checkIdNumberValid
 		} from '@/common/validate-rules';
@@ -156,6 +157,7 @@
 					intRules,
 					mobileRules,
 					postcodeRules,
+					loginPassword,
 					emailRules,
 					checkIdNumberValid
 				},

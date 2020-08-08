@@ -187,7 +187,7 @@ export default {
     }
   },
   created() {
-    if (window.baseConfig.baseconf.client == "tls") {
+    if (window.baseConfig.versionType.indexOf('tl')!=-1) {
       this.istls = true;
     } else {
       this.istls = false;

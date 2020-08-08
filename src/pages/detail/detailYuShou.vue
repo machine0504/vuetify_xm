@@ -111,16 +111,8 @@
 				</div>
 
 				<!-- 上传资料 -->
-				<template v-if="zjlbData.length>0">
-					<div class="modules-div">
-						<div class="bit-title">
-							<bit-title title="已上传附件资料"></bit-title>
-						</div>
-						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-							<up-load :display="false" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-						</div>
-					</div>
+				<template v-if="zjlbData && zjlbData.length>0">
+					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
 
 				<!-- 按钮 -->
@@ -183,7 +175,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/zjdata';
 export default {
 	components: { upLoad },
 	data() {
@@ -304,13 +296,13 @@ export default {
 					console.log(err);
 					await this.$loading.hide();
 				});
-				await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
-						this.zjlbData = res.total;
-						this.zjlbLoadSt = 'success';
-						await this.$loading.hide();
-					}).catch(async err => {
-						await this.$loading.hide();
-					});
+			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
+					this.zjlbData = res.total;
+					this.zjlbLoadSt = 'success';
+					await this.$loading.hide();
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//保存业务
 		async saveFn(callback) {

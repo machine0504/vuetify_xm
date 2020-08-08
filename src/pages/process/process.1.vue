@@ -367,7 +367,7 @@ export default {
 			// this.$message.error(res);
 			
 			// })
-			if(window.baseConfig.version == "test"){
+			if(window.baseConfig.versionType.indexOf('test')!=-1){
                 this.$router.push({
                 path: "/goPay",
                 query: {

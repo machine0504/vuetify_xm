@@ -1,9 +1,23 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-import bitPlugin from '@/common/bitPlugin.js'
+import BitPlugin from '@/common/bitPlugin.js';
 const session = window.sessionStorage || sessionStorage;
 const storage = window.localStorage || localStorage;
+
+
+//PC还是移动端
+let userAgentInfo = navigator.userAgent;
+let Agents = ["Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod"];
+let flag = true;
+for (let v = 0; v < Agents.length; v++) {
+	if (userAgentInfo.indexOf(Agents[v]) > 0) {
+		flag = false;
+		break;
+	}
+}
+
+const deviceType = flag ? "PC" : "Mobile";
 
 //返回证件图片url
 const returnImgUrl = (img) => {
@@ -342,13 +356,13 @@ const modulesData = async (data) => {
 
 
 //调用原生方法
-const plugins = {...bitPlugin};
-
+const plugins = {...BitPlugin};
 
 
 export default {
 	session,
 	storage,
+	deviceType,
 	returnImgUrl,
 	uuid,
 	router,

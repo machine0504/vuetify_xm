@@ -127,14 +127,8 @@
 				</div>
 				<!-- 上传资料 拉取-->
 				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
-					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-					<template>
-						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title">
-								<span>{{ up.wjmc }}:</span>
-							</div>
-							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-						</div>
+					<template v-if="zjlbData && zjlbData.length>0">
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
 				</div>
 
@@ -171,7 +165,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/zjdata';
 export default {
 	components: { upLoad },
 	data() {

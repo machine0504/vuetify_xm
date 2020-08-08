@@ -69,7 +69,7 @@ export default {
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
 				await this.$confirm('角色切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-							if (window.baseConfig.baseconf.client == 'amazon') {
+							if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 								await this.$router.replace('/login');
 							}
 						}}

@@ -5,17 +5,10 @@
 export default {
 	components: {},
 	data() {
-		return {
-			token:'',
-			deviceType: '',
-			client: ''
-		};
+		return {};
 	},
 	async created() {
-		this.deviceType = window.baseConfig.baseconf.deviceType;
-		this.client = window.baseConfig.baseconf.client;
-		console.log('当前设备：', this.deviceType, this.client);
-		if (this.client == 'lyg') {
+		if (window.baseConfig.versionType.indexOf('lyg')!=-1) {
 			await this.lygMobileLogin();
 		} else {
 			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);
