@@ -136,13 +136,17 @@ export default {
     async testapi() {
       if (this.$refs.form.validate()) {
         await loginApi({ account: this.username, password: this.password }).then(async res => {
-            // await this.$bit.storage.clear();
-            // await this.$bit.session.clear();
+            let tempSelectList = this.$bit.storage.getItem('tempSelectList');
+            await this.$bit.storage.clear();
+            await this.$bit.session.clear();
             await this.$bit.storage.setItem('isLogin', true);
             await this.$bit.storage.setItem('isToken', res);
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
+            if (tempSelectList) {
+								this.$bit.storage.setItem('tempSelectList', tempSelectList);
+							}
             //依据本地配置参数，跳转不同首页
               //登陆之后 有目标路由就跳往目标路由
               //获取用户信息
