@@ -3,26 +3,35 @@
                  v-resize="onResize"
                  class="pa-0">
         <!--顶部工具条-->
-        <template-toolbar v-if="isEditMode"
+        <template-toolbar v-if="isDomEdit"
                           style="position: fixed;left: 0;right: 0;"></template-toolbar>
         <!--内容编辑区域-->
         <div class="template-container">
             <div ref="page"
                  class="page"
-                 :class="{'no-edit': !isEditMode}">
+                 :class="{'no-edit': !isDomEdit}">
+                <!--                <v-touch @pinchend="pageContentPinchEndHandler"-->
+                <!--                         @swipeup="pageContentSwipeUpAndDown"-->
+                <!--                         @swipedown="pageContentSwipeUpAndDown">-->
+
                 <div ref="pageContent"
                      class="page-content"
                      :class="{'mobile-page': !isBiggerThanA4}"
-                     :contenteditable="isEditMode"
-                     :style="{minHeight: A4PxHeight + 'px'}"
-                     @input="onInputToParagraph">
+                     :contenteditable="isDomEdit"
+                     :style="{minHeight: A4PxHeight + 'px',fontSize : baseFontSie + 'pt'}"
+                     @input="onInputToParagraph"
+                     @touchstart="pageContentTouchStartHandler"
+                     @touchend="pageContentTouchEndHandler"
+                     @touchcancel="pageContentTouchCancelHandler"
+                     @touchmove="pageContentTouchMoveHandler">
                 </div>
+                <!--                </v-touch>-->
             </div>
         </div>
 
         <!--输入框编辑dialog-->
         <v-dialog v-model="editInputConfigDialog"
-                  v-if="isEditMode"
+                  v-if="isDomEdit"
                   persistent
                   max-width="500">
             <v-card>
@@ -45,11 +54,11 @@
                                          color="red"
                                          hide-details
                                 ></v-radio>
-<!--                                <v-radio :value="INPUT_TYPE_USE_YC_ITEMS"-->
-<!--                                         label="读取预存数据"-->
-<!--                                         color="red"-->
-<!--                                         hide-details-->
-<!--                                ></v-radio>-->
+                                <!--                                <v-radio :value="INPUT_TYPE_USE_YC_ITEMS"-->
+                                <!--                                         label="读取预存数据"-->
+                                <!--                                         color="red"-->
+                                <!--                                         hide-details-->
+                                <!--                                ></v-radio>-->
                                 <v-radio :value="INPUT_TYPE_USE_YW_INFO"
                                          label="读取申请数据"
                                          color="red"
@@ -106,7 +115,7 @@
                     <v-icon v-else>mdi-plus</v-icon>
                 </v-btn>
             </template>
-            <v-btn v-if="isEditMode"
+            <v-btn v-if="isDomEdit"
                    fab
                    dark
                    color="green"
@@ -136,7 +145,7 @@
 
         <!--输入框提示信息-->
         <v-dialog v-model="editInputValueDialog"
-                  v-if="!isEditMode"
+                  v-if="!isDomEdit"
                   persistent
                   max-width="500">
             <v-card>
@@ -192,6 +201,8 @@ import {
     INPUT_TYPE_USE_YW_INFO,
     INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT,
     INPUT_CLICK_HANDLER_NAME,
+    INPUT_TYPE_MONEY_NUMBER_UPPERCASE,
+    INPUT_TYPE_USE_YC_ITEMSAndFreeInput,
     colorUseYcItems,
     colorUseYwInfoAndFreeInput,
     colorUseYwInfo,
@@ -211,10 +222,17 @@ export default {
         ShowInput,
     },
     props: {
+        //是否增量编辑
         isEditMode: Boolean,
+        //是否全局编辑
+        isAdminMode: Boolean,
+        //合同类型
         htlx: [String, Number],
+        //模版ID
         templateId: [String, Number],
+        //模版名称
         templateName: String,
+        //业务编号
         ywbh: String,
     },
     data() {
@@ -252,15 +270,113 @@ export default {
             A4PxWidth: 0,
             A4PxHeight: 0,
             isBiggerThanA4: true,
-            //inputTimer
-            inputTimer: null,
+            //设置基础字体大小，用于实现缩放 单位 pt
+            baseFontSie: 12,
+            //缓存手指触发触发信息
+            store : {
+                scale: 1
+            },
+            fontChangeTimer: null
         }
     },
-    computed: {},
+    computed: {
+        isDomEdit() {
+            return this.isEditMode || this.isAdminMode
+        }
+    },
     methods: {
         //测试打印 编辑区所有html
         getParagraphHtml() {
             console.log(this.getEditDom().innerHTML)
+        },
+        /**
+         * 双指缩放
+         * */
+        pageContentTouchStartHandler(event) {
+            let touches = event.touches;
+            let events = touches[0];
+            let events2 = touches[1];
+
+            // event.preventDefault();
+
+            // 第一个触摸点的坐标
+            this.store.pageX = events.pageX;
+            this.store.pageY = events.pageY;
+
+            this.store.moveable = true;
+
+            if (events2) {
+                this.store.pageX2 = events2.pageX;
+                this.store.pageY2 = events2.pageY;
+            }
+
+            this.store.originScale =  this.store.scale || 1;
+
+        },
+        pageContentTouchEndHandler(event) {
+            this.store.moveable = false;
+
+            delete this.store.pageX2;
+            delete this.store.pageY2;
+
+        },
+        pageContentTouchCancelHandler(event) {
+            this.store.moveable = false;
+
+            delete this.store.pageX2;
+            delete this.store.pageY2;
+
+        },
+        pageContentTouchMoveHandler(event) {
+            if (!this.store.moveable) {
+                return;
+            }
+
+            // event.preventDefault();
+
+            let touches = event.touches;
+            let events = touches[0];
+            let events2 = touches[1];
+            // 双指移动
+            if (events2) {
+                // 第2个指头坐标在touchmove时候获取
+                if (!this.store.pageX2) {
+                    this.store.pageX2 = events2.pageX;
+                }
+                if (!this.store.pageY2) {
+                    this.store.pageY2 = events2.pageY;
+                }
+
+                // 获取坐标之间的举例
+                let getDistance = function (start, stop) {
+                    return Math.hypot(stop.x - start.x, stop.y - start.y);
+                };
+                // 双指缩放比例计算
+                let zoom = getDistance({
+                        x: events.pageX,
+                        y: events.pageY
+                    }, {
+                        x: events2.pageX,
+                        y: events2.pageY
+                    }) /
+                    getDistance({
+                        x: this.store.pageX,
+                        y: this.store.pageY
+                    }, {
+                        x: this.store.pageX2,
+                        y: this.store.pageY2
+                    });
+                // 应用在元素上的缩放比例
+                let newScale = this.store.originScale * zoom;
+                // 最大缩放比例限制
+                if (newScale > 3) {
+                    newScale = 3;
+                }
+                // 记住使用的缩放值
+                this.store.scale = newScale;
+                console.log(newScale)
+               // this.baseFontSie = this.baseFontSie * newScale
+            }
         },
 
         /**
@@ -309,7 +425,7 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            if (this.isEditMode) {
+            if (this.isDomEdit) {
                 this.tmpInputConfig = inputConfig
                 this.editInputConfigDialog = true
             } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
@@ -457,8 +573,14 @@ export default {
          *  保存按钮
          */
         saveBtnClick() {
-            if (this.isEditMode) {
+            if (this.isDomEdit) {
                 let dom = this.getEditDom()
+                //如果是非admin的模式，将子节点全部设置位不可编辑
+                // if(!this.isAdminMode) {
+                    // for (let childDom of dom.childNodes) {
+                    //     childDom.contentEditable = 'false'
+                    // }
+                // }
                 dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>').replace(/<p><\/p>/g, '')
                 updateHtTemplate(this.templateId, this.htlx, this.templateName, {
                     html: this.getEditDom().innerHTML,
@@ -597,7 +719,7 @@ export default {
         this.isBiggerThanA4 = window.innerWidth >= this.A4PxWidth
         let content = this.initEditContent()
         //如果是非编辑模式，直接获取业务信息进行填充
-        if (this.isEditMode) {
+        if (this.isDomEdit) {
             //查询模版配置信息
             let resp = await queryHtTemplateById(this.templateId)
             //加载已有的内容
@@ -623,6 +745,13 @@ export default {
                     this.inputCfgInfo[htId] = resp.mbnr.inputCfg[htId]
                 }
             }
+            //如果是admin 模式下，将子节点设置位可编辑
+            // if(this.isAdminMode) {
+                // for (let childDom of this.getEditDom().childNodes) {
+                //     childDom.contentEditable = 'true'
+                // }
+            // }
+
         } else {
             let history = await queryContractHistoryData(this.htlx)
 
@@ -648,6 +777,14 @@ export default {
                 this.initHtContentInputText(queryTemplateResp.mbnr.html, ywInfo)
             }
         }
+    },
+    created() {
+        // this.fontChangeTimer = setInterval(() => {
+        //     this.baseFontSie = this.baseFontSie * this.store.scale
+        // },1000)
+    },
+    destroyed() {
+        // clearInterval(this.fontChangeTimer)
     }
 };
 </script>
@@ -693,7 +830,7 @@ $ht-template_page-padding-right: 3cm;
         .page-content {
             margin: 0;
             padding: $ht-template_page-padding-top $ht-template_page-padding-right $ht-template_page-padding-bottom $ht-template_page-padding-left;
-            font-size: 12pt;
+            //font-size: 12pt;
             font-family: $ht_template-font-family;
             line-height: $ht-template-page-line-height;
             min-height: 1.25rem;
@@ -712,7 +849,8 @@ $ht-template_page-padding-right: 3cm;
 
             .page-break {
                 color: #bbbbbb;
-                font-size: 10pt;
+                //font-size: 10pt;
+                font-size: .83pt;
                 text-align: center;
                 page-break-after: always;
                 margin: 30px 0 30px 0;
@@ -725,50 +863,56 @@ $ht-template_page-padding-right: 3cm;
             div {
                 padding: 0;
                 margin: 0;
-                font-size: 12pt;
+                //font-size: 12pt;
             }
 
             p {
                 padding: 0;
                 margin: 0;
                 text-indent: 2rem;
-                font-size: 12pt;
+                //font-size: 12pt;
             }
 
             h1 {
                 padding: 0;
                 margin: 0;
-                font-size: 42pt;
+                //font-size: 42pt;
+                font-size: 3.5rem;
             }
 
             h2 {
                 padding: 0;
                 margin: 0;
-                font-size: 36pt;
+                //font-size: 36pt;
+                font-size: 3rem;
             }
 
             h3 {
                 padding: 0;
                 margin: 0;
-                font-size: 26pt;
+                //font-size: 26pt;
+                font-size: 2.17rem;
             }
 
             h4 {
                 padding: 0;
                 margin: 0;
-                font-size: 22pt;
+                //font-size: 22pt;
+                font-size: 1.83rem;
             }
 
             h5 {
                 padding: 0;
                 margin: 0;
-                font-size: 18pt;
+                //font-size: 18pt;
+                font-size: 1.5rem;
             }
 
             h6 {
                 padding: 0;
                 margin: 0;
-                font-size: 14pt;
+                //font-size: 14pt;
+                font-size: 1.7rem;
             }
 
         }

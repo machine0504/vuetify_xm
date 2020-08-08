@@ -2,8 +2,10 @@ export const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
 export const INPUT_TYPE_FREE_INPUT = 'freeInput'
 export const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
 export const INPUT_TYPE_USE_YC_ITEMS = 'useYcItems'
+export const INPUT_TYPE_USE_YC_ITEMSAndFreeInput = 'useYcItemsAndFreeInput'
 export const INPUT_TYPE_USE_YW_INFO = 'useYwInfo'
 export const INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT = 'useYwInfoAndFreeInput'
+export const INPUT_TYPE_MONEY_NUMBER_UPPERCASE = 'moneyNumberUppercase'
 
 //模版编辑时颜色
 export const colorFreeInput = 'red'
@@ -426,7 +428,7 @@ let toolbarOptions = {
             toolbarFun.formatBlockBthClick('<p>')
         }
     },
-    text : {
+    text: {
         tip: '段落',
         icon: 'mdi-format-text ',
         click() {
@@ -526,6 +528,7 @@ let toolbarOptions = {
     },
 }
 
+export const toolbarHandler = toolbarOptions
 
 export const smallToolbar = [
     "divider",
@@ -543,7 +546,7 @@ export const smallToolbar = [
     },
     "divider",
     {
-        btn:  toolbarOptions.bold,
+        btn: toolbarOptions.bold,
         child: [
             toolbarOptions.clear,
         ]
@@ -626,6 +629,7 @@ export const fullToolbar = [
 export const getA4Px = () => {
 
     let pageDpi = null
+
     function mm2px(mm) {
         let dpi = pageDpi || getDPI();
         let pixel = parseFloat(mm) / 25.4 * dpi[0]; //只计算x轴的dPI
@@ -650,5 +654,40 @@ export const getA4Px = () => {
         return arrDPI;
     }
 
-    return { width: mm2px(210),height: mm2px(297)}
+    return {width: mm2px(210), height: mm2px(297)}
+}
+
+export const digitUppercase = (n) => {
+    if (!n) {
+        return ''
+    }
+    let fraction = ['角', '分'];
+    let digit = [
+        '零', '壹', '贰', '叁', '肆',
+        '伍', '陆', '柒', '捌', '玖'
+    ];
+    let unit = [
+        ['元', '万', '亿'],
+        ['', '拾', '佰', '仟']
+    ];
+    let head = n < 0 ? '欠' : '';
+    n = Math.abs(n);
+    let s = '';
+    let i = 0;
+    for (; i < fraction.length; i++) {
+        s += (digit[Math.floor(n * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');
+    }
+    s = s || '整';
+    n = Math.floor(n);
+    for (i = 0; i < unit[0].length && n > 0; i++) {
+        var p = '';
+        for (var j = 0; j < unit[1].length && n > 0; j++) {
+            p = digit[n % 10] + unit[1][j] + p;
+            n = Math.floor(n / 10);
+        }
+        s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
+    }
+    return head + s.replace(/(零.)*零元/, '元')
+        .replace(/(零.)+/g, '零')
+        .replace(/^整$/, '零元整');
 }

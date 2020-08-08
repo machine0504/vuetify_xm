@@ -1,86 +1,246 @@
 <template>
-    <v-toolbar dense
-               dark
-               class="pa-0">
-        <template v-for="(item,index) in toolbarCfg">
-            <v-divider vertical
-                       v-if="item === 'divider'"
-                       :key="'i'+ index"></v-divider>
-            <v-tooltip bottom
-                       v-else-if="!item.child"
-                       :key="'i'+ index">
-                <template v-slot:activator="{ on, attrs }">
-                    <v-btn @click="item.click(getVueThis())"
-                           v-bind="attrs"
-                           v-on="on"
-                           style="padding: 0"
-                           text>
-                        <v-icon>{{ item.icon }}</v-icon>
-                    </v-btn>
-                </template>
-                <span>{{ item.tip }}</span>
-            </v-tooltip>
-            <template v-else>
-                <v-menu
-                    :key="'i' + index"
-                    bottom
-                    right>
-                    <template v-slot:activator="{ on : menuOn, attrs :menuAttr }">
-                        <v-btn text
-                               style="padding: 0">
-                            <v-icon @click="item.btn.click(getVueThis())">{{ item.btn.icon }}</v-icon>
-                            <v-icon v-bind="menuAttr"
-                                    v-on="menuOn">mdi-menu-down
-                            </v-icon>
+    <div>
+        <v-toolbar v-if="!isSimple"
+                   dense
+                   dark
+                   class="pa-0">
+            <template v-for="(item,index) in toolbarCfg">
+                <v-divider vertical
+                           v-if="item === 'divider'"
+                           :key="'i'+ index"></v-divider>
+                <v-tooltip bottom
+                           v-else-if="!item.child"
+                           :key="'i'+ index">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn @click="item.click(getVueThis())"
+                               v-bind="attrs"
+                               v-on="on"
+                               style="padding: 0"
+                               text>
+                            <v-icon>{{ item.icon }}</v-icon>
                         </v-btn>
                     </template>
+                    <span>{{ item.tip }}</span>
+                </v-tooltip>
+                <template v-else>
+                    <v-menu
+                        :key="'i' + index"
+                        bottom
+                        right>
+                        <template v-slot:activator="{ on : menuOn, attrs :menuAttr }">
+                            <v-btn text
+                                   style="padding: 0">
+                                <v-icon @click="item.btn.click(getVueThis())">{{ item.btn.icon }}</v-icon>
+                                <v-icon v-bind="menuAttr"
+                                        v-on="menuOn">mdi-menu-down
+                                </v-icon>
+                            </v-btn>
+                        </template>
 
-                    <v-list>
-                        <v-list-item
-                            v-for="(subItem, i) in item.child"
-                            :key="i">
-                            <v-list-item-title>
-                                <v-btn @click="subItem.click(getVueThis())"
-                                       style="padding: 0"
-                                       text>
-                                    <v-icon>{{ subItem.icon }}</v-icon>
-                                </v-btn>
-                            </v-list-item-title>
-                        </v-list-item>
-                    </v-list>
-                </v-menu>
+                        <v-list>
+                            <v-list-item
+                                v-for="(subItem, i) in item.child"
+                                :key="i">
+                                <v-list-item-title>
+                                    <v-btn @click="subItem.click(getVueThis())"
+                                           style="padding: 0"
+                                           text>
+                                        <v-icon>{{ subItem.icon }}</v-icon>
+                                    </v-btn>
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
             </template>
-        </template>
-    </v-toolbar>
+        </v-toolbar>
+        <v-toolbar v-else
+                   dense
+                   dark
+                   class="pa-0">
+            <v-divider vertical></v-divider>
+            <v-menu v-if="$vuetify.breakpoint.smAndDown"
+                    bottom>
+                <template v-slot:activator="{ on : menuOn, attrs :menuAttr }">
+                    <v-btn text
+                           class="px-1">
+                        <span @click="headerHandler(getVueThis())">{{ headerText }}</span>
+                        <v-icon v-bind="menuAttr"
+                                v-on="menuOn"
+                                text>mdi-menu-down
+                        </v-icon>
+                    </v-btn>
+                </template>
+                <v-list>
+                    <v-list-item
+                        v-for="(subItem, i) in headerMenuItems"
+                        :key="i">
+                        <v-list-item-title>
+                            <v-btn text
+                                   @click="subItem.handler(getVueThis())">
+                                {{ subItem.text }}
+                            </v-btn>
+                        </v-list-item-title>
+                    </v-list-item>
+                </v-list>
+            </v-menu>
+            <template v-else>
+                <template v-for="(subItem, i) in headerMenuItems">
+                    <v-btn text
+                           :key="i"
+                           @click="subItem.handler(getVueThis())">
+                        {{ subItem.text }}
+                    </v-btn>
+                    <v-divider :key="'div'+i"
+                               vertical></v-divider>
+                </template>
+            </template>
+            <v-divider vertical></v-divider>
+            <v-btn text
+                   @click="toolbarHandler.p.click">
+                正文
+            </v-btn>
+            <v-divider vertical></v-divider>
+            <v-btn text
+                   @click="insertInputInParagraph">
+                输入框
+            </v-btn>
+            <v-divider vertical></v-divider>
+            <v-btn text
+                   @click="insertPageBreakInParagraph">
+                分页
+            </v-btn>
+            <v-divider vertical></v-divider>
+<!--            <v-btn text-->
+<!--                   @click="fontSizeClick">-->
+<!--                <v-icon>mdi-eye-plus</v-icon>-->
+<!--            </v-btn>-->
+<!--            <v-divider vertical></v-divider>-->
+        </v-toolbar>
+        <!--输入框提示信息-->
+        <v-dialog v-model="fontSizeDialog"
+                  max-width="300">
+            <v-card class="pa-4">
+                <v-row class="ma-0">
+                    <v-col cols="12"
+                           class="pb-0" style="justify-content: center;display: flex;">
+                        <v-icon class="mr-1" @click="fontSizeModel = fontSizeModel - 1">mdi-minus</v-icon>
+                        {{ fontSizeModel }}
+                        <v-icon class="ml-1" @click="fontSizeModel = fontSizeModel + 1">mdi-plus</v-icon>
+                    </v-col>
+                    <v-col cols="12"
+                           class="pt-0">
+                        <v-slider
+                            v-model="fontSizeModel"
+                            max="5"
+                            min="1"
+                            hide-details
+                        ></v-slider>
+                    </v-col>
+                </v-row>
+            </v-card>
+
+        </v-dialog>
+    </div>
 </template>
 
 <script>
 import {
     INPUT_CLICK_HANDLER_NAME,
     defaultInputConfig,
+    toolbarHandler,
     fullToolbar, smallToolbar, middleToolbar
 } from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {
     name: "TemplateToolbar",
     data() {
-        return {
+        let headerMenuItems = {
+            mainHeader: {
+                text: '封页标题',
+                handler: () => {
+                    this.handler = () => {
+                        toolbarHandler.h5.click()
+                        toolbarHandler.alignCenter.click()
+                    }
+                    this.headerText = '封页标题'
+                    toolbarHandler.h1.click()
+                    toolbarHandler.alignCenter.click()
+                }
+            },
+            subHeader: {
+                text: '封页小标题',
+                handler: () => {
+                    this.handler = () => {
+                        toolbarHandler.h6.click()
+                        toolbarHandler.alignCenter.click()
+                    }
+                    this.headerText = '封页小标题'
+                    toolbarHandler.h6.click()
+                    toolbarHandler.alignCenter.click()
+                }
+            },
+            header1: {
+                text: '内容标题1',
+                handler: () => {
+                    this.handler = toolbarHandler.h3.click
+                    toolbarHandler.alignCenter.click()
+                    this.headerText = '内容标题1'
+                    toolbarHandler.h3.click()
+                    toolbarHandler.alignCenter.click()
+                }
+            },
+            header2: {
+                text: '内容标题2',
+                handler: () => {
+                    this.handler = toolbarHandler.h4.click
+                    this.headerText = '内容标题2'
+                    toolbarHandler.h4.click()
+                }
+            },
+            header3: {
+                text: '内容标题3',
+                handler: () => {
+                    this.handler = toolbarHandler.h5.click
+                    this.headerText = '内容标题3'
+                    toolbarHandler.h5.click()
+                }
+            },
+        }
 
+        return {
+            isSimple: true,
+            headerText: '封页标题',
+            headerHandler: headerMenuItems['mainHeader'].handler,
+            headerMenuItems,
+            toolbarHandler,
+            fontSizeDialog: false,
+            fontSizeModel: 1,
+            fontMax: 0,
+            fontMin: 5,
         }
     },
-    computed:{
-        toolbarCfg(){
+    computed: {
+        toolbarCfg() {
             switch (this.$vuetify.breakpoint.name) {
-                case 'xs': return  smallToolbar
-                case 'sm': return  middleToolbar
-                case 'md': return fullToolbar
-                case 'lg': return fullToolbar
-                case 'xl': return fullToolbar
+                case 'xs':
+                    return smallToolbar
+                case 'sm':
+                    return middleToolbar
+                case 'md':
+                    return fullToolbar
+                case 'lg':
+                    return fullToolbar
+                case 'xl':
+                    return fullToolbar
             }
             return []
         }
     },
     methods: {
+        fontSizeClick() {
+            this.fontSizeDialog = true
+        },
         getVueThis() {
             return this
         },
