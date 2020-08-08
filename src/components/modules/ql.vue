@@ -20,7 +20,7 @@
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="gyqkOpts"></bit-select>
+										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.dyq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
@@ -59,13 +59,13 @@
 										<bit-input disabled auto-grow label="权利类别" value="所有权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="不动产单元号" v-model="qlData.syq.hdjdydm"></bit-input>
+										<bit-input disabled auto-grow label="不动产单元号" v-model="qlData.syq.hdjdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select auto-grow label="共有情况" v-model="qlData.syq.gyqk" :items="gyqkOpts"></bit-select>
+										<bit-select auto-grow label="共有情况" v-model="qlData.syq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.syq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
@@ -77,10 +77,10 @@
 										<bit-date auto-grow label="合同终止日期" v-model="qlData.syq.htzzrq" :min="qlData.syq.htsxrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利起始日期" v-model="qlData.syq.qlqsrq" :max="qlData.syq.qljsrq"></bit-date>
+										<bit-date disabled auto-grow label="权利起始日期" v-model="qlData.syq.qlqsrq" :max="qlData.syq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利结束日期" v-model="qlData.syq.qljsrq" :min="qlData.syq.qlqsrq"></bit-date>
+										<bit-date disabled auto-grow label="权利结束日期" v-model="qlData.syq.qljsrq" :min="qlData.syq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="评估价格" v-model="qlData.syq.pgjg" suffix="元"></bit-input>
@@ -110,7 +110,7 @@
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select auto-grow label="共有情况" v-model="qlData.yyq.gyqk" :items="gyqkOpts"></bit-select>
+										<bit-select auto-grow label="共有情况" v-model="qlData.yyq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.yyq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
@@ -155,7 +155,7 @@
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select auto-grow label="共有情况" v-model="qlData.xzq.gyqk" :items="gyqkOpts"></bit-select>
+										<bit-select auto-grow label="共有情况" v-model="qlData.xzq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.xzq.gyqk=='按份共有'">
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
@@ -233,6 +233,7 @@ export default {
 	},
 	data(){
 		return{
+			tempSelectList:JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			formRules,
 			qlData:{
 				syq:{},

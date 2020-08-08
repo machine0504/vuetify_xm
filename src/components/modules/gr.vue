@@ -27,7 +27,7 @@
 									<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+									<bit-select auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
@@ -36,20 +36,20 @@
 									<bit-input auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="户籍" v-model="gr.hj"></bit-input>
+									<bit-input auto-grow label="地址" v-model="gr.dz"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="微信号"  v-model="gr.wxno"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="地址" v-model="gr.dz"></bit-input>
+									<bit-input auto-grow label="户籍" v-model="gr.hj"></bit-input>
+								</v-col>
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-select auto-grow label="民族" v-model="gr.mz" :items="tempSelectList.mz" itemValue="dickey" itemText="dicvalue"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="民族" v-model="gr.mz"></bit-input>
-								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input auto-grow label="国籍" v-model="gr.gj"></bit-input>
-								</v-col>
+									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+								</v-col> -->
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -81,6 +81,7 @@ export default {
 	},
 	data(){
 		return{
+			tempSelectList:JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			formRules,
 			grData:{},
 			grlbOpts:[],
