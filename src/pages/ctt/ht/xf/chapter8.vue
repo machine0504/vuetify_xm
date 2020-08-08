@@ -67,7 +67,7 @@
         <p>出卖人和买受人保证在本合同中记载的通讯地址、联系电话均真实有效。任何根据本合同发出的文件，均应采用书面形式，以
             <ht-radio-group-input v-model="htnr.t22p1_1"
                                   :history.sync="history.t22p1_1"
-                                  :items="['邮政快递','邮寄挂号信','电子邮件']" />
+                                  :items="['邮政快递','邮寄挂号信']" />
             方式送达对方。任何一方变更通讯地址、联系电话的，应在变更之日起
             <ht-auto-complete sm
                               v-model="htnr.t22p1_2"
@@ -145,8 +145,19 @@
                               number />
             份。合同附件与本合同具有同等法律效力。
         </p>
-
-        <h3>附件一 房屋平面图（应当标明方位）</h3>
+		<p>出卖人（签字或盖章）：</p>
+		<p>【法定代表人】（签字或盖章）：</p>
+		<p>【委托代理人】（签字或盖章）：</p>
+		<p>签订时间：<ht-date-picker v-model="htnr.t26p3_1" :history.sync="history.t26p3_1" /></p>
+		<p>签订地点：<ht-auto-complete md :history.sync="history.t26p4_1" v-model="htnr.t26p4_1" /></p>
+		<p>买受人（签字或盖章）：</p>
+		<p>【法定代表人】（签字或盖章）：</p>
+		<p>【委托代理人】（签字或盖章）：</p>
+		<p>【法定代理人】（签字或盖章）：</p>
+		<p>签订时间：<ht-date-picker v-model="htnr.t26p5_1" :history.sync="history.t26p5_1" /></p>
+		<p>签订地点：<ht-auto-complete md :history.sync="history.t26p6_1" v-model="htnr.t26p6_1" /></p>
+        
+		<h3>附件一 房屋平面图（应当标明方位）</h3>
         <!--   f1p1     -->
         <p>1．房屋分层分户图（应当标明详细尺寸，并约定误差范围）</p>
         <!--   f1p2     -->
@@ -232,7 +243,7 @@
 
         <h3>附件七 关于装饰装修及相关设备标准的约定</h3>
         <!--   f7p1     -->
-        <p>交付的商品房达不到本附件约定装修标准的，按照本合同第十六条第（三）款约定处理。出卖人未经双方约定增加的装置、装修、装饰，视为无条件赠送给买受人。</p>
+        <p>交付的商品房达不到本附件约定装修标准的，按照本合同第十四条第（三）款约定处理。出卖人未经双方约定增加的装置、装修、装饰，视为无条件赠送给买受人。</p>
         <!--   f7p2     -->
         <p>双方就装饰装修主要材料和设备的品牌、产地、规格、数量等内容约定如下： </p>
         <!--   f7p3     -->
@@ -586,10 +597,11 @@
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
     import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
     import HtSelect from '@/pages/ctt/ht/components/HtSelect'
-
+	import HtDatePicker from '../components/HtDatePicker'
+	
     export default {
         name: "chapter8",
-        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput},
+        components: {HtDatePicker, HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput},
         props: {
             value: Object,
             ywInfo: Object,

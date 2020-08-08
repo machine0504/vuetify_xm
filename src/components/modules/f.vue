@@ -14,10 +14,10 @@
 								<bit-input auto-grow label="宗地面积" v-model="fData.zdmj" suffix="㎡"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="宗地用途" v-model="fData.tdyt"></bit-input>
+								<bit-select auto-grow label="宗地用途" v-model="fData.tdyt" :items="tempSelectList.zdyt_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="宗地等级" v-model="fData.tddj"></bit-input>
+								<bit-input disabled auto-grow label="宗地等级" v-model="fData.tddj"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -32,25 +32,25 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
+										<bit-input disabled auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="房屋坐落" v-model="f.zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
+										<bit-select auto-grow label="建筑结构" v-model="f.jzjg" :items="tempSelectList.jzjg" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="房屋性质" v-model="f.fwxz"></bit-input>
+										<bit-select auto-grow label="房屋性质" v-model="f.fwxz" :items="tempSelectList.fwxz" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
+										<bit-select auto-grow label="规划用途" v-model="f.ghyt" :items="tempSelectList.fwghyt_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
+										<bit-select auto-grow label="房屋类型" v-model="f.fwlx" :items="tempSelectList.fwlx" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="户型结构" v-model="f.fwjg"></bit-input>
+										<bit-select auto-grow label="户型结构" v-model="f.fwjg" :items="tempSelectList.hxjg" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="建筑面积" v-model="f.jzmj" suffix="㎡"></bit-input>
@@ -88,6 +88,7 @@ export default {
 	},
 	data(){
 		return{
+			tempSelectList:JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			formRules,
 			fData:{}
 		}
