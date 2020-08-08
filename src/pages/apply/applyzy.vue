@@ -33,12 +33,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -60,7 +60,7 @@
 						<template v-if="sort.module=='yd_ql'">
 							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
 						</template>
-
+						
 				</div>
 			</template>
 			
@@ -86,7 +86,7 @@
 						<bit-title title="合同维护"></bit-title>
 					</div>
 					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn1(ht)">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
 						</v-btn>
 					</div>
@@ -214,8 +214,8 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
-					console.log('当前业务:更人')
+				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb!='所有权抵押权'){
+					console.log('当前业务:并案')
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
@@ -226,7 +226,7 @@ export default {
 				await this.$loading.hide();
 			})
 		},
-		//根据hdjdydm获取房屋信息
+		//根据hdjdydm hxh获取房屋信息
 		async getHouseDetail() {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
@@ -293,6 +293,9 @@ export default {
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
+				}
+				if(res.htyl){
+					this.htyl = res.htyl?res.htyl:null;
 				}
 				if(callback){callback()}
 			}).catch(async err=>{

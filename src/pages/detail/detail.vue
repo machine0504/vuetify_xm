@@ -136,7 +136,8 @@ export default {
 				btnType:{
 					type:'',
 					str:'',
-					path:''
+					path:'',
+					param:''
 				}
 	    }
 	},
@@ -325,42 +326,55 @@ export default {
 		//判断按钮
 		async btnTypeFn(){
 			let jdStr='';
+			let jdQl='';
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 				jdStr='受让方';
+				jdQl="jd_syq";
 			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 				jdStr='抵押权人';
+				jdQl="jd_dyq";
 			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 				jdStr='承租方';
+				jdQl="jd_yyq";
 			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 				jdStr='限制方';
+				jdQl="jd_xzq";
 			}
 			let ydStr='';
+			let ydQl='';
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 				ydStr='出让方';
+				ydQl="yd_syq";
 			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 				ydStr='抵押人';
+				ydQl="yd_dyq";
 			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 				ydStr='出租方';
+				ydQl="yd_yyq";
 			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 				ydStr='被限制方';
+				ydQl="yd_xzq";
 			}
 			if(this.modulesData.jd_gr.length==0){
 				this.btnType.type = 'share';
 				this.btnType.str = `分享二维码给${jdStr}`;
 				this.btnType.path = '/validatecode';
+				this.btnType.param = 'autofill='+jdQl;
 			}else if (this.modulesData.yd_gr.length==0){
 				this.btnType.type = 'share';
 				this.btnType.str = `分享二维码给${ydStr}`;
 				this.btnType.path = '/validatecode';
+				this.btnType.param = 'autofill='+ydQl;
+			}else if(this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr=='否'){
+				this.btnType.type = 'share';
+				this.btnType.str = `分享二维码给抵押权人`;
+				this.btnType.path = '/validatecode';
+				this.btnType.param = 'autofill=js_dyq';
 			}else{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&this.roleTypeData.hasDyqr=='是'||this.ywdy.hddy.hdczqllb!='所有权抵押权'){
+				if(this.roleTypeData.isCjr=='是'&&((this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr=='是')||this.ywdy.hddy.hdczqllb!='所有权抵押权')){
 					this.btnType.type = 'submit';
 					this.btnType.str = ``;
 					this.btnType.path = '/detail';
-				}else{
-					this.btnType.type = 'share';
-					this.btnType.str = `分享二维码给银行`;
-					this.btnType.path = '/examine';
 				}
 			}
 		},
