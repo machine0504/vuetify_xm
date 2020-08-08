@@ -233,3 +233,17 @@ export const ctt_computed_lxqx = (_lx) => {
 	return newItems;
 };
 Vue.prototype.$ctt_computed_lxqx = ctt_computed_lxqx;
+
+//资源上传文件
+export const zy_upload = (data) => http.post('/file/upload', {
+	...data
+});
+
+//删除资源
+export const zy_delete = (data) => http.get('/file/delete',{
+	id:data
+})
+
+export const zy_query_wj = (data) => http.get('file/getPicsByZy',{
+	data
+})
