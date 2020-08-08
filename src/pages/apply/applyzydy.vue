@@ -60,7 +60,7 @@
 						<template v-if="sort.module=='yd_ql'">
 							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
 						</template>
-
+						
 				</div>
 			</template>
 			
