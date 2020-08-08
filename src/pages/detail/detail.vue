@@ -353,11 +353,11 @@ export default {
 				this.btnType.str = `分享二维码给${ydStr}`;
 				this.btnType.path = '/validatecode';
 			}else{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&this.roleTypeData.hasDyqr=='是'||this.ywdy.hddy.hdczqllb!='所有权抵押权'){
+				if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&this.roleTypeData.hasDyqr=='是')||this.ywdy.hddy.hdczqllb!='所有权抵押权'){
 					this.btnType.type = 'submit';
 					this.btnType.str = ``;
 					this.btnType.path = '/detail';
-				}else{
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.roleTypeData.hasDyqr=='否'){
 					this.btnType.type = 'share';
 					this.btnType.str = `分享二维码给银行`;
 					this.btnType.path = '/examine';
