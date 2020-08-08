@@ -26,10 +26,10 @@
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input v-if="pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			<bit-input v-if="pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.loginPassword" maxlength="16" :counter="16" :disabled="!ifEdit"
 			 type="password" clearable append-icon="mdi-eye"
 			 @click:append="pasShow = !pasShow"></bit-input>
-			<bit-input v-if="!pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit"
+			<bit-input v-if="!pasShow" label="登录密码" v-model="gr.dlmm" :rules="validateRules.loginPassword" maxlength="16" :counter="16" :disabled="!ifEdit"
 			 type="text" clearable append-icon="mdi-eye-off"
 			 @click:append="pasShow = !pasShow"></bit-input>
 		</v-col>
@@ -45,9 +45,9 @@
 			<bit-select label="所属行业" v-model="gr.sshy" :items="$selectList.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="国籍" v-model="gr.gj" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="gr.shm" :rules="validateRules.NOEmpty" maxlength="100" :counter="100" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
@@ -94,10 +94,10 @@
 				<bit-select v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
 				:rules="validateRules.NOEmpty" clearable></bit-select>
 			</v-col>
-			<v-col class="py-0" cols="12" sm="6" lg="4">
+			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input  v-model="lxObj.lxgj" :rules="validateRules.NOEmpty"  label="国家"
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>
@@ -122,6 +122,7 @@
 			intRules,
 			mobileRules,
 			postcodeRules,
+			loginPassword,
 			emailRules,
 			checkIdNumberValid
 		} from '@/common/validate-rules';
@@ -156,6 +157,7 @@
 					intRules,
 					mobileRules,
 					postcodeRules,
+					loginPassword,
 					emailRules,
 					checkIdNumberValid
 				},

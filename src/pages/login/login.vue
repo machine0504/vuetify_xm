@@ -83,7 +83,6 @@
 <script>
 // import {http} from '@/common/http'
 import { loginApi } from "../../apis/login-login";
-import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
@@ -101,8 +100,7 @@ export default {
     };
   },
   created() {
-    console.log(baseconf.versionUrl)
-    this.$http.get(baseconf.versionUrl).then(res=>{
+    this.$http.get(window.baseConfig.versionUrl).then(res=>{
       this.downUrl=res.downUrl
       this.$loading.hide()
     })
@@ -117,6 +115,7 @@ export default {
         let isToken = this.$bit.storage.getItem("isToken");
 				if (isToken) {
           await this.$api.getGrInfo().then(async res => {
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 								await this.$store.commit("userInfo/set", res);
                 await this.$router.replace('/index');
             }).catch(err => {
@@ -124,7 +123,7 @@ export default {
             });
         }else{
 					await this.$bit.storage.clear();
-					await this.$bit.session.clear();
+          await this.$bit.session.clear();
 				}
       }
     },
@@ -137,6 +136,7 @@ export default {
     async testapi() {
       if (this.$refs.form.validate()) {
         await loginApi({ account: this.username, password: this.password }).then(async res => {
+            let tempSelectList = this.$bit.storage.getItem('tempSelectList');
             await this.$bit.storage.clear();
             await this.$bit.session.clear();
             await this.$bit.storage.setItem('isLogin', true);
@@ -144,11 +144,15 @@ export default {
             let isLogin = Boolean(localStorage["isLogin"]);
             this.$store.commit("isLogin", isLogin);
             this.$store.commit("isToken", res);
+            if (tempSelectList) {
+								this.$bit.storage.setItem('tempSelectList', tempSelectList);
+							}
             //依据本地配置参数，跳转不同首页
               //登陆之后 有目标路由就跳往目标路由
               //获取用户信息
               await this.$api.getGrInfo().then(async res => {
                 //存到vuex
+								res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
                 await this.$store.commit("userInfo/set", res);
 								if (this.$route.query._id) {
                   this.userid = res.userid;

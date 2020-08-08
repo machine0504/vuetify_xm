@@ -64,7 +64,6 @@ import {
 	zy_queryywdetail,
 	zy_querybycjrdwmc_all
 } from '@/apis/ctt-yw/zy.js'
-import baseUrl from '@/common/baseurl.js';
 	
 export default {
 	data() {

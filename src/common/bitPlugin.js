@@ -1,0 +1,235 @@
+/* eslint-disable */
+let js_sdk;
+let plugins = {};
+
+//亚马逊
+if(window.baseConfig.versionType.indexOf('aws')!=-1){
+	//人脸识别 
+	plugins.bitKyc = async (kycObj)=>{
+		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
+		return new Promise((resolve, reject) => {
+			let bitkyc = window.bitKycFn;
+			if (bitkyc) {
+				bitkyc(kycobj, function (res) {
+					resolve(JSON.parse(res))
+				}, function (err) {
+					reject(err)
+				})
+			} else {
+				reject('cordova 不存在 bitkyc')
+			}
+		})
+	};
+	//扫描
+	plugins.bitScan = async ()=>{
+		return new Promise((resolve, reject) => {
+			let cordova = window.cordova;
+			if (cordova) {
+				cordova.plugins.gizscanqrcode.scan({
+						//全部参数
+						baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
+						//bar
+						// "title": "我是标题",              //(标题文字)
+						barColor: "4e8dec", //(导航栏颜色)
+						statusBarColor: "white", //(状态栏字体颜色 white为白，不填为默认)
+						//describe string
+						// "describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
+						describeFontSize: "15", //(字体大小)
+						describeLineSpacing: "8", //(行间距)
+						describeColor: "ffffff", //(文字颜色)
+						//scan border
+						borderColor: "4e8dec", //(扫描框颜色)
+						borderScale: "0.6", //(边框大小，0.1 ~ 1)
+						//oose photo button
+						choosePhotoEnable: "true", //(支持相册选取, 默认false)
+						choosePhotoBtnTitle: "相册", //(选取按钮文字)
+						choosePhotoBtnColor: "4e8dec", //(选取按钮颜色)
+						//flashlight
+						flashlightEnable: "true" //(支持手电筒, 默认false)
+					},res => {
+						let url = JSON.parse(res);
+						resolve(url)
+					},error => {
+						let url = JSON.parse(error);
+						if (url.result === "cancel") {
+							return;
+						} else {
+							reject('扫描调取失败,请重试!')
+						}
+					}
+				);
+			} else {
+				reject('此设备暂不支持')
+			}
+		})
+	};
+	//分享
+	plugins.bitShare = async (shareObj)=>{
+		let cordova = window.cordova;
+		if (cordova) {
+			window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
+		} else {
+			Vue.prototype.$message.error('请在app中分享')
+		}
+	}
+	
+}
+
+
+//铜陵市 皖事通
+if(window.baseConfig.versionType.indexOf('tl')!=-1){
+	js_sdk = window.croods;
+	//人脸识别
+	plugins.bitKyc = async (kycObj)=>{
+		return new Promise((resolve, reject) => {
+			if (js_sdk) {
+				js_sdk.customPlugin({
+					action: 'ALIFacePlugin.faceConfirmParam',
+					params: { name: kycObj.grqch, code: kycObj.zjhm },
+					success: function (res) {
+						if (res.flag == true) {
+							res.msg = '活体核验成功';
+							resolve(res)
+						} else {
+							res.msg = '活体核验失败';
+							reject(res)
+						}
+					},
+					fail: function (msg) {
+						reject(msg)
+					}
+				});
+			} else {
+				reject('croods 不存在')
+			}
+		})
+	};
+	//扫描
+	plugins.bitScan = async ()=>{
+		return new Promise((resolve, reject) => {
+			if (js_sdk) {
+				js_sdk.scanQRCode({
+					success: function (res) {
+						res.text = res.result;
+						resolve(res);
+					},
+					fail: function (msg) {
+						reject(msg)
+					}
+				});
+			} else {
+				reject('croods 不存在')
+			}
+		})
+	};
+	//退出
+	plugins.bitExit = async ()=>{
+		if (js_sdk) {
+			js_sdk.exit();
+		}
+	};
+	//分享
+	plugins.bitShare = async (shareObj)=>{
+		if (js_sdk) {
+			js_sdk.customPlugin({
+				action: 'AppSharePlugin.singlePictureShare',
+				params: { imageUrl: shareObj.imageUrl, platformType: '1' },
+				success: function (res) {},
+				fail: function (err) {}
+			});
+		} else {
+			Vue.prototype.$message.error('分享失败!')
+		}
+	}
+	
+}
+
+
+//连云港市 我的连云港
+if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+	js_sdk = window.bridge;
+	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
+	//获取登录信息
+	plugins.getUserInfo = async ()=>{
+		return new Promise(async(resolve, reject)=>{
+			if(js_sdk){
+				js_sdk.call('BusinessApi.getUserInfo',js_sdk_lyg_config,(response)=>{
+					let res = JSON.parse(response);
+					if(res.code=='0000'){
+						resolve(res.data);
+					}else{
+						reject('获取个人信息失败!')
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
+	//人脸识别
+	plugins.bitKyc = async (kycObj)=>{
+		return new Promise(async(resolve, reject)=>{
+			if(js_sdk){
+				let data=Object.assign(js_sdk_lyg_config,{data:{
+					actualName:kycObj.grqch,
+					cardId:kycObj.zjhm
+				}});
+				alert("3333")
+				js_sdk.call('BusinessApi.doSocialLiving',data,(response)=>{
+					let res = JSON.parse(response);
+					alert("3333")
+					alert(JSON.stringify(res))
+					if(res.code=='0000'){
+						if(res.data.resultStatus == "9000"){
+							res.msg = '活体核验成功';
+							resolve(res)
+						}else{
+							res.msg = '活体核验失败';
+							reject(res)
+						}
+					}else{
+						reject(`${res.msg}`);
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
+	//扫描
+	plugins.bitScan = async ()=>{
+		return new Promise(async(resolve, reject)=>{
+			if(js_sdk){
+				js_sdk.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
+					let res = JSON.parse(response);
+					if(res.code=='0000'){
+						resolve({text:res.data.qrContent});
+					}else{
+						reject(`${res.msg}`);
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
+	//分享
+	plugins.bitShare = async (shareObj)=>{
+		return new Promise(async(resolve, reject)=>{
+			if(js_sdk){
+				let shareData=Object.assign(js_sdk_lyg_config,{data:{
+					title:shareObj.title?shareObj.title:'',
+					text:shareObj.text?shareObj.text:'',
+					imgUrl:shareObj.imageUrl,
+					siteUrl:shareObj.siteUrl?shareObj.siteUrl:''
+				}});
+				js_sdk.call('FunctionApi.startShare',shareData,(response)=>{});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
+}
+
+
+export default plugins;

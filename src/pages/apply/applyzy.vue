@@ -19,10 +19,10 @@
 													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
 												</v-col>
 												<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="成交价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 												</v-col>
 												<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="出租价格" v-model="modulesData.hd.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -33,12 +33,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -60,7 +60,7 @@
 						<template v-if="sort.module=='yd_ql'">
 							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
 						</template>
-
+						
 				</div>
 			</template>
 			
@@ -86,7 +86,7 @@
 						<bit-title title="合同维护"></bit-title>
 					</div>
 					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn1(ht)">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
 						</v-btn>
 					</div>
@@ -112,7 +112,7 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="5" lg="3">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人')">分享二维码给购房人</v-btn>
+								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
 							</v-col>
 						</v-row>
 					</div>
@@ -214,8 +214,8 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
-					console.log('当前业务:更人')
+				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+					console.log('当前业务:并案')
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
@@ -226,7 +226,7 @@ export default {
 				await this.$loading.hide();
 			})
 		},
-		//根据hdjdydm获取房屋信息
+		//根据hdjdydm hxh获取房屋信息
 		async getHouseDetail() {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
@@ -294,6 +294,9 @@ export default {
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
 				}
+				if(res.htyl){
+					this.htyl = res.htyl?res.htyl:null;
+				}
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -315,7 +318,7 @@ export default {
 			});
 		},
 		//分享二维码
-		async shareFn(str) {
+		async shareFn(str,fillType) {
 			await this.$loading.show();
 			//保存
 			await this.saveFn(async()=>{
@@ -330,7 +333,7 @@ export default {
 				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 				await this.$loading.hide();
 				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
+					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=${fillType}`),
 					shareType: sessionId
 				});
 			})

@@ -24,11 +24,30 @@
 				<bit-title v-else title="现户"></bit-title>
 			</div>
 			<v-form ref="form2" v-model="valid_hu">
-				<v-card class="mb-6 blue lighten-5" v-for="(huItem,i) in newHuList" :key="i">
-					<v-card-text class="py-0">
-						<bit-res-h :h="huItem" :ifEdit="ifEdit" hideCols="hxh,zhzl,qxfmc,hdjdydm,fbm,jzjg,ghyt"></bit-res-h>
-					</v-card-text>
-				</v-card>
+				<div v-if="$CT.HU_SHOW_CARD">
+					<v-card class="mb-6 blue lighten-5" v-for="(huItem,i) in newHuList" :key="i">
+						<v-card-text class="py-0">
+							<bit-res-h :h="huItem" :ifEdit="ifEdit" hideCols="hxh,zhzl,qxfmc,hdjdydm,fbm,jzjg,ghyt"></bit-res-h>
+						</v-card-text>
+					</v-card>
+				</div>
+				<div v-if="!$CT.HU_SHOW_CARD">
+					<v-expansion-panels :value="0" focusable>
+						<v-expansion-panel v-for="(huItem,i) in newHuList" :key="i" active-class="" class="mb-6 blue lighten-5">
+							<v-expansion-panel-header>
+								<v-row dense float class="float-right">
+									<v-col cols="12" class="">
+										<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
+									</v-col>
+									<span>{{huItem.zl}}</span>
+								</v-row>
+							</v-expansion-panel-header>
+							<v-expansion-panel-content>
+								<bit-res-h :h="huItem" :ifEdit="ifEdit" hideCols="hxh,zhzl,qxfmc,hdjdydm,fbm,jzjg,ghyt"></bit-res-h>
+							</v-expansion-panel-content>
+						</v-expansion-panel>
+					</v-expansion-panels>
+				</div>
 			</v-form>
 		</template>
 		<!-- 按钮区 -->

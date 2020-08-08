@@ -4,18 +4,15 @@
 			<template>
 				<div class="search-div">
 					<div class="l">
-						<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
-						<bit-input class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
-						<bit-input class="search-input cqzh" label="产权证号"  v-model="keyword.djywzmzsh"></bit-input>
 					</div>
 					<div class="r">
 						<bit-input class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
-						<v-btn class="search-btn ml-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
-						<v-btn class="search-btn ml-2" large color="primary" to="/user/entry"><v-icon size="20" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-home-edit</v-icon>录入房屋</v-btn>
+						<v-btn class="search-btn ml-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+						<!-- <v-btn class="search-btn ml-2 mb-2" large color="primary" to="/user/entry"><v-icon size="20" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-home-edit</v-icon>录入房屋</v-btn> -->
 					</div>
 				</div>
 			</template>
-			<template>
+			<template v-if="!isLoad">
 				<div class="my-houses-list mt-4 mt-md-8 mt-lg-10">
 					<v-data-table
 						class="bit-table"
@@ -28,6 +25,12 @@
 						hide-default-footer
 						fixed-header
 					>
+					<template v-slot:item.btns="{ item }">
+						<v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
+							地图
+							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 					<!-- 未获取到或匹配到数据 start -->
 					<template v-slot:no-data>
 						<bit-empty tip="未获取到数据"></bit-empty>
@@ -46,6 +49,8 @@ export default {
     components:{},
 	data(){
 	    return{
+				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+				isLoad:false,
 				keyword:{},
 				currPageNo: 1, //当前页
 				pageSize: 10000, //每页显示多少
@@ -55,24 +60,56 @@ export default {
 				listData: [],
 	    }
 	},
-	mounted() {
-		
+	async mounted() {
+		let keyword = this.$bit.session.getItem('_keyword1')?JSON.parse(this.$bit.session.getItem('_keyword1')):{};
+		this.keyword.zl = keyword.zl?keyword.zl:'';
+		await this.init();
+	},
+	async beforeRouteEnter(to, from, next) {
+		if(from.path=='/user'){
+			let session = sessionStorage || window.sessionStorage;
+			session.removeItem('_keyword1');
+		}
+		next();
 	},
 	methods:{
+		//初始化
+		async init() {
+			window.scrollTo(0,0);
+			this.isLoad = true;
+			this.listData = [];
+			await this.getHousesListFn()
+		},
 		//获取房屋信息
-		getHousesListFn(){
-			this.headers = [
-				{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
-				{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
-				{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
-				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-				{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
-				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
-			];
+		async getHousesListFn(){
+			await this.$loading.show();
+			this.$bit.session.setItem('_keyword1',JSON.stringify(this.keyword));
+			await this.$http.post('/v2/business/bdc/house/list',{ ...this.keyword,grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,zjhm:this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm}).then(async res=>{
+				if(res.length>0){
+					this.headers = [
+						{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+						{ text: '建筑面积(㎡)', align: 'center', sortable: false, class: 'bit-table-header', width: '95', value: 'jzmj' },
+						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+					];
+					this.listData = res;
+					this.isLoad = false;
+					await this.$loading.hide();
+				}else{
+					await this.$loading.hide();
+					this.isLoad = false;
+				}
+			})
+
 		},
 		//搜索
-		searchFn(){
-			
+		async searchFn(){
+			this.currPageNo = 1;
+			this.init();
+		},
+		//地图
+		goMapFn(item){
+			this.$bit.router.push('/mymap',{searchkey:item.hdjdydm?item.hdjdydm:''})
 		}
 	}
 	

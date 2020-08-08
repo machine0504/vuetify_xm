@@ -17,7 +17,6 @@
   </v-card>
 </template>
 <script>
-import baseconf from "@/common/baseurl.js";
 export default {
   data() {
     return {};
@@ -49,7 +48,7 @@ export default {
     },
     share(){
       let shareObj={
-        imageUrl:`${baseconf.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`
+        imageUrl:`${window.baseConfig.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`
       }
       this.$bit.plugins.bitShare(shareObj)
     }

@@ -12,12 +12,6 @@ export default [
             ...djq,
 			...zy,
 			...res,
-            {
-                path: '/',
-                name: 'ctt-index',
-                component: () => import('../pages/ctt/home'),
-                meta:{ title: '公共',cttBar: true}
-            },
 			{
 				path: 'xzqh/add',
 				name: 'ctt-xzqh-add',

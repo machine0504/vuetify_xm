@@ -9,20 +9,24 @@ import VueImageSwipe from 'vue-image-swipe'
 import 'vue-image-swipe/dist/vue-image-swipe.css'
 Vue.use(VueImageSwipe)
 
-
 Vue.config.productionTip = false
+
 //http请求挂载
 import http from './common/http'
 Vue.prototype.$http=http
+
 //终端判断挂载
 import isSystem from './common/system'
 Vue.prototype.$system=isSystem
+
 //是否app
 import isapp from './common/isapp'
 Vue.prototype.$app=isapp
+
 //引入confirm组件
 import confirm from './components/confirm/index'
 Vue.use(confirm)
+
 //引入message组件
 import Message from './components/Message'
 Vue.use(Message)
@@ -34,10 +38,6 @@ Vue.use(Loading)
 //业务日志组件
 import ywrz from '@/components/ywrz'
 Vue.use(ywrz)
-
-//公共方法的JS
-import Bit from '@/common/common.js'
-Vue.prototype.$bit = Bit;
 
 //api的JS
 import BitApi from '@/apis/api-wxt.js'
@@ -74,6 +74,10 @@ Vue.use(BitTitle)
 //bit-tip组件
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
+
+//公共方法的JS
+import Bit from '@/common/common.js'
+Vue.prototype.$bit = Bit;
 
 //资源-地籍区组件：bit-res-djq
 import BitResDjq from '@/components/res/bit-res-djq/index.js'
@@ -114,6 +118,10 @@ Vue.use(BitResGr)
 //资源-个人组件(调整)：bit-res-gr2
 import BitResGr2 from '@/components/res/bit-res-gr2/index.js'
 Vue.use(BitResGr2)
+
+//资源-上传组件：bit-res-upload
+import BitResUpload from '@/components/res/bit-res-upload/index.js'
+Vue.use(BitResUpload)
 
 //CTT活动组件
 import BitHd from '@/components/res/bit-hd/index.js'

@@ -3,7 +3,7 @@
 		<v-row no-gutters>
 			<v-col cols="12">
 				<v-form>
-					<v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+					<v-img @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
 					<v-row>
 						<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in typeArray" :key="k" md="2" @click="item.fn">
 							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
@@ -67,7 +67,6 @@
 </template>
 <script>
 /* eslint-disable */
-import baseconf from '@/common/baseurl.js';
 import { menuRouter, menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr } from './func';
 export default {
 	components: {
@@ -112,7 +111,7 @@ export default {
 			await this.topathFn();
 			await this.useInitFn();
 		} else {
-			if (baseconf.baseconf.client == 'amazon') {
+			if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 				this.$confirm('未登录或登录已过期!code_003', [
 					{
 						text: '知道了',
@@ -169,6 +168,30 @@ export default {
 		// });
 	},
 	methods: {
+		test(){
+			// console.log("111aaa");
+			// alert("000")
+			// this.$bit.plugins.bitKyc({
+			// grqch: "黄祖江",//姓名
+			// zjhm: "510121199602046718"//身份证号
+			// }).then(res=>{
+			// alert("111")
+			// alert(res)
+			// alert("222")
+			// let res2 = JSON.stringify(obj);
+			// alert(res2)
+			// // res = JSON.parse(res);//字符串转对象
+			// if(res.msg == "活体核验成功"){
+
+			// }else{
+			// 	this.$message.error(res.msg);
+			// }
+			// }).catch(err=>{
+			// // alert(res)
+			// this.$message.error(res);
+			
+			// })
+		},
 		//角色菜单
 		async rolesData(e) {
 			if (e.dwinfo !== undefined) {
@@ -342,6 +365,7 @@ export default {
 						}
 					}
 					//存到vuex
+					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 					this.$store.commit('userInfo/set', res);
 					await this.rolesData(res);
 					if (res.dwinfo.dwlb !== '住建/房管' && res.dwinfo.dwlb !== '资规局') {

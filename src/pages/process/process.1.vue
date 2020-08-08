@@ -222,7 +222,6 @@
 <script>
 import {timeTypeChange} from '@/common/access'
 import Vue from 'vue'
-import baseUrl from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
@@ -336,7 +335,7 @@ export default {
 		wqHeTong(id){
 			//http://111.38.12.221/ii-ui/export/file/download?id=1005&ywbh=2020063000024
 			let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
+			let pdfUrlBazm = window.baseConfig.baseUrl + `/export/file/download?id=${id}&ywbh=${this.paramData.ywbh}`
 			console.log("pdfUrlBazm",pdfUrlBazm)
 			this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			this.dialog = true;
@@ -350,7 +349,7 @@ export default {
 			// zjhm: grInfo.zjhm//身份证号
 			// }).then(res=>{
 			// if(res.msg == "活体核验成功"){
-			// 	if(baseUrl.version == "test"){
+			// 	if(window.baseConfig.version == "test"){
 			// 		this.$router.push({
 			// 		path: "/goPay",
 			// 		query: {
@@ -368,7 +367,7 @@ export default {
 			// this.$message.error(res);
 			
 			// })
-			if(baseUrl.version == "test"){
+			if(window.baseConfig.versionType.indexOf('test')!=-1){
                 this.$router.push({
                 path: "/goPay",
                 query: {
@@ -693,21 +692,21 @@ export default {
 		},
 		//查看合同
 		goPdfViewFn(url){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + url + this.paramData.ywbh)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url + this.paramData.ywbh)});
 		},
 		wqHeTong1(){
 			// let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-			// let pdfUrlBazm = baseUrl.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
+			// let pdfUrlBazm = window.baseConfig.baseUrl + `/export/file/download?id=1023&qlzl=ygdj&ywbh=${this.paramData.ywbh}`
 			// console.log("pdfUrlBazm",pdfUrlBazm)
 			// this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
 			// this.dialog = true;
 			
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=ygdj&ywbh=${this.paramData.ywbh}`)});
 		},
 		wqHeTong2(){
 			let mbid = 1023;
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
+			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
 		},
 	}
 };

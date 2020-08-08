@@ -58,7 +58,6 @@
 <script>
 /*eslint-disable*/
 import { loginApi } from "../../../apis/login-login";
-import { baseconf } from "../../../common/baseurl";
 import Vue from "vue";
 export default {
   data() {
@@ -160,25 +159,14 @@ export default {
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
               this.$store.commit("isToken", res);
-              if (baseconf.sysid == "yth") {
-                this.$router.push({
-                  name:'index',
-                  params:{
-                    account: this.registerData.dlzh,
-                    password: this.registerData.dlmm,
-                    firstlogin: 1
-                  }
-                })
-              } else {
-                this.$router.push({
-                  name:'ctt',
-                  params:{
-                    account: this.registerData.dlzh,
-                    password: this.registerData.dlmm,
-                    firstlogin: 1
-                  }
-                })
-              }
+              this.$router.push({
+                name:'index',
+                params:{
+                  account: this.registerData.dlzh,
+                  password: this.registerData.dlmm,
+                  firstlogin: 1
+                }
+              })
             })
             .catch(err => {
               this.$message.error(err);

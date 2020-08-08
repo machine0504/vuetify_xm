@@ -40,7 +40,7 @@
                lg="4">
             <bit-input label="地籍子区代码"
                        v-model="djzq.jfcdm"
-                       :rules="validateRules.intMaxLength(3)"
+                       :rules="[...validateRules.onlyNum,...validateRules.length(3)]"
                        maxlength="3"
                        :counter="3"
                        :disabled="!ifEdit"
@@ -130,7 +130,7 @@
 
 <script>
 import validateRules from '@/common/validate-rules'
-import {zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
+import {zy_querybycjrdwmc_all,zy_query} from '@/apis/ctt-yw/zy.js'
 
 export default {
     props: {
@@ -161,9 +161,9 @@ export default {
         }
     },
     created() {
-        console.log("公共宗地组件", this.djzq)
+        console.log("公共地籍子区组件", this.djzq)
         //初始化地籍子区数据
-        zy_querybycjrdwmc_all('djq').then(res => {
+        zy_query('djq').then(res => {
             console.log('初始化', res)
             if (res && res.rows && res.rows.length > 0) {
                 this.djqItems = res.rows

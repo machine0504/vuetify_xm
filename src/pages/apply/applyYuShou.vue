@@ -127,14 +127,8 @@
 				</div>
 				<!-- 上传资料 拉取-->
 				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
-					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-					<template>
-						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title">
-								<span>{{ up.wjmc }}:</span>
-							</div>
-							<up-load :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-						</div>
+					<template v-if="zjlbData && zjlbData.length>0">
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
 				</div>
 
@@ -142,12 +136,13 @@
 				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
 					<div class="btn-div">
 						<v-row justify="center">
-							<template>
-								<v-col cols="12" sm="8" md="4" lg="2">
-									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="submitFn">提交管理部门</v-btn>
-								</v-col>
-							</template>
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+									<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
+									<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+								</div>
+							</v-col>
 						</v-row>
 					</div>
 				</div>
@@ -170,7 +165,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/zjdata';
 export default {
 	components: { upLoad },
 	data() {

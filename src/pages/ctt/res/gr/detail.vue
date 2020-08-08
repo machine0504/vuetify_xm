@@ -31,8 +31,7 @@ import {
 	zyCancel,
 	zy_query,
 	zy_queryywdetail
-} from '@/apis/ctt-yw/zy.js'
-import baseUrl from '@/common/baseurl.js';
+} from '@/apis/ctt-yw/zy.js';
 import { checkIdNumberValid } from '@/common/validate-rules';
 	
 export default {
