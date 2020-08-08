@@ -203,7 +203,7 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 				js_sdk.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
-						resolve({text:res.data.qrContent});
+						resolve({text:res.data.qrContent,result:res.data.qrContent});
 					}else{
 						reject(`${res.msg}`);
 					}

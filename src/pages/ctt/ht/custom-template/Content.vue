@@ -1,24 +1,37 @@
 <template>
     <v-container fluid
-                 class="pa-0" style="overflow: auto">
+                 v-resize="onResize"
+                 class="pa-0">
         <!--顶部工具条-->
-        <template-toolbar v-if="isEditMode"
+        <template-toolbar v-if="isDomEdit"
                           style="position: fixed;left: 0;right: 0;"></template-toolbar>
         <!--内容编辑区域-->
         <div class="template-container">
             <div ref="page"
-                 class="page">
+                 class="page"
+                 :class="{'no-edit': !isDomEdit}">
+                <!--                <v-touch @pinchend="pageContentPinchEndHandler"-->
+                <!--                         @swipeup="pageContentSwipeUpAndDown"-->
+                <!--                         @swipedown="pageContentSwipeUpAndDown">-->
+
                 <div ref="pageContent"
                      class="page-content"
-                     :contenteditable="isEdit && isEditMode"
-                     @input="onInputToParagraph">
+                     :class="{'mobile-page': !isBiggerThanA4}"
+                     :contenteditable="isDomEdit"
+                     :style="{minHeight: A4PxHeight + 'px',fontSize : baseFontSie + 'pt'}"
+                     @input="onInputToParagraph"
+                     @touchstart="pageContentTouchStartHandler"
+                     @touchend="pageContentTouchEndHandler"
+                     @touchcancel="pageContentTouchCancelHandler"
+                     @touchmove="pageContentTouchMoveHandler">
                 </div>
+                <!--                </v-touch>-->
             </div>
         </div>
 
         <!--输入框编辑dialog-->
         <v-dialog v-model="editInputConfigDialog"
-                  v-if="isEditMode"
+                  v-if="isDomEdit"
                   persistent
                   max-width="500">
             <v-card>
@@ -37,25 +50,25 @@
                                          hide-details
                                 ></v-radio>
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT_WITH_HISTORY"
-                                         label="自由输入有历史数据提示"
+                                         label="读取历史数据"
                                          color="red"
                                          hide-details
                                 ></v-radio>
-                                <v-radio :value="INPUT_TYPE_USE_YC_ITEMS"
-                                         label="使用预存数据"
-                                         color="red"
-                                         hide-details
-                                ></v-radio>
+                                <!--                                <v-radio :value="INPUT_TYPE_USE_YC_ITEMS"-->
+                                <!--                                         label="读取预存数据"-->
+                                <!--                                         color="red"-->
+                                <!--                                         hide-details-->
+                                <!--                                ></v-radio>-->
                                 <v-radio :value="INPUT_TYPE_USE_YW_INFO"
-                                         label="自动填写业务数据"
+                                         label="读取申请数据"
                                          color="red"
                                          hide-details
                                 ></v-radio>
-                                <v-radio :value="INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT"
-                                         label="自动填写业务数据并可自由输入"
-                                         color="red"
-                                         hide-details
-                                ></v-radio>
+                                <!--                                <v-radio :value="INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT"-->
+                                <!--                                         label="读取申请数据"-->
+                                <!--                                         color="red"-->
+                                <!--                                         hide-details-->
+                                <!--                                ></v-radio>-->
                             </v-radio-group>
                         </v-col>
                     </v-row>
@@ -102,6 +115,13 @@
                     <v-icon v-else>mdi-plus</v-icon>
                 </v-btn>
             </template>
+            <v-btn v-if="isDomEdit"
+                   fab
+                   dark
+                   color="green"
+                   @click="saveBtnClick">
+                另存为
+            </v-btn>
             <v-btn fab
                    dark
                    color="green"
@@ -125,7 +145,7 @@
 
         <!--输入框提示信息-->
         <v-dialog v-model="editInputValueDialog"
-                  v-if="!isEditMode"
+                  v-if="!isDomEdit"
                   persistent
                   max-width="500">
             <v-card>
@@ -160,12 +180,12 @@
 
 <script>
 import {
-    queryHistoryData,
-    saveHistoryData,
-    saveHtTemplate,
-    queryTemplate,
-    queryYwInfoData,
-    saveYwData
+    queryContractHistoryData,
+    saveContractHistoryData,
+    saveContractData,
+    queryContractDataByYwbh,
+    queryHtTemplateById,
+    updateHtTemplate
 } from '@/apis/ctt-ht'
 import printCss from './printCss'
 import YcItemsConfig from '@/pages/ctt/ht/custom-template/components/YcItemsConfig'
@@ -181,13 +201,15 @@ import {
     INPUT_TYPE_USE_YW_INFO,
     INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT,
     INPUT_CLICK_HANDLER_NAME,
+    INPUT_TYPE_MONEY_NUMBER_UPPERCASE,
+    INPUT_TYPE_USE_YC_ITEMSAndFreeInput,
     colorUseYcItems,
     colorUseYwInfoAndFreeInput,
     colorUseYwInfo,
     colorFreeInput,
     defaultInputConfig,
     colorNonEditable,
-    colorEditable, colorFreeInputWithHistory
+    colorEditable, colorFreeInputWithHistory, getA4Px
 } from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {
@@ -198,6 +220,20 @@ export default {
         YcItemsConfig,
         ShowYcItems,
         ShowInput,
+    },
+    props: {
+        //是否增量编辑
+        isEditMode: Boolean,
+        //是否全局编辑
+        isAdminMode: Boolean,
+        //合同类型
+        htlx: [String, Number],
+        //模版ID
+        templateId: [String, Number],
+        //模版名称
+        templateName: String,
+        //业务编号
+        ywbh: String,
     },
     data() {
         return {
@@ -210,10 +246,8 @@ export default {
             historyMaxLength: 10,
             //右下角按钮组控制展开
             floatBtnModel: false,
-            //编辑开关
-            isEdit: false,
             //控制toolbar及其他相关按钮显示
-            isEditMode: false,
+            // isEditMode: false,
             //模版中输入框计数ID,自增防止重复
             inputId: 0,
             inputIdPrefix: 'ht-input-',
@@ -232,12 +266,117 @@ export default {
             //填写合同时字段
             ywInfo: {},
             history: {},
+            //A4页面宽度
+            A4PxWidth: 0,
+            A4PxHeight: 0,
+            isBiggerThanA4: true,
+            //设置基础字体大小，用于实现缩放 单位 pt
+            baseFontSie: 12,
+            //缓存手指触发触发信息
+            store : {
+                scale: 1
+            },
+            fontChangeTimer: null
+        }
+    },
+    computed: {
+        isDomEdit() {
+            return this.isEditMode || this.isAdminMode
         }
     },
     methods: {
         //测试打印 编辑区所有html
         getParagraphHtml() {
             console.log(this.getEditDom().innerHTML)
+        },
+        /**
+         * 双指缩放
+         * */
+        pageContentTouchStartHandler(event) {
+            let touches = event.touches;
+            let events = touches[0];
+            let events2 = touches[1];
+
+            // event.preventDefault();
+
+            // 第一个触摸点的坐标
+            this.store.pageX = events.pageX;
+            this.store.pageY = events.pageY;
+
+            this.store.moveable = true;
+
+            if (events2) {
+                this.store.pageX2 = events2.pageX;
+                this.store.pageY2 = events2.pageY;
+            }
+
+            this.store.originScale =  this.store.scale || 1;
+
+        },
+        pageContentTouchEndHandler(event) {
+            this.store.moveable = false;
+
+            delete this.store.pageX2;
+            delete this.store.pageY2;
+
+        },
+        pageContentTouchCancelHandler(event) {
+            this.store.moveable = false;
+
+            delete this.store.pageX2;
+            delete this.store.pageY2;
+
+        },
+        pageContentTouchMoveHandler(event) {
+            if (!this.store.moveable) {
+                return;
+            }
+
+            // event.preventDefault();
+
+            let touches = event.touches;
+            let events = touches[0];
+            let events2 = touches[1];
+            // 双指移动
+            if (events2) {
+                // 第2个指头坐标在touchmove时候获取
+                if (!this.store.pageX2) {
+                    this.store.pageX2 = events2.pageX;
+                }
+                if (!this.store.pageY2) {
+                    this.store.pageY2 = events2.pageY;
+                }
+
+                // 获取坐标之间的举例
+                let getDistance = function (start, stop) {
+                    return Math.hypot(stop.x - start.x, stop.y - start.y);
+                };
+                // 双指缩放比例计算
+                let zoom = getDistance({
+                        x: events.pageX,
+                        y: events.pageY
+                    }, {
+                        x: events2.pageX,
+                        y: events2.pageY
+                    }) /
+                    getDistance({
+                        x: this.store.pageX,
+                        y: this.store.pageY
+                    }, {
+                        x: this.store.pageX2,
+                        y: this.store.pageY2
+                    });
+                // 应用在元素上的缩放比例
+                let newScale = this.store.originScale * zoom;
+                // 最大缩放比例限制
+                if (newScale > 3) {
+                    newScale = 3;
+                }
+                // 记住使用的缩放值
+                this.store.scale = newScale;
+                console.log(newScale)
+               // this.baseFontSie = this.baseFontSie * newScale
+            }
         },
 
         /**
@@ -270,11 +409,11 @@ export default {
          *
          * */
         getDefaultInputConfigObj(inputId) {
-            return {...defaultInputConfig,valueKey:{...defaultInputConfig.valueKey}, id: inputId}
+            return {...defaultInputConfig, valueKey: {...defaultInputConfig.valueKey}, id: inputId}
         },
         /**
          * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
-         * @param inputId
+         * @param event
          */
         inputClickEventHandler(event) {
             let inputId = event
@@ -286,7 +425,7 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            if (this.isEditMode) {
+            if (this.isDomEdit) {
                 this.tmpInputConfig = inputConfig
                 this.editInputConfigDialog = true
             } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
@@ -306,14 +445,14 @@ export default {
          * */
         editInputTypeDialogSave() {
             //校验配置的参数
-            if(this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO
-                || this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT){
-                if(!this.tmpInputConfig.valueKey.finished){
+            if (this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO
+                || this.tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
+                if (!this.tmpInputConfig.valueKey.finished) {
                     this.$message.error('请选择数据源')
                     return
                 }
-            }else if(this.tmpInputConfig.inputType === INPUT_TYPE_USE_YC_ITEMS){
-                if(!this.tmpInputConfig.valueItems || !this.tmpInputConfig.valueItems.length){
+            } else if (this.tmpInputConfig.inputType === INPUT_TYPE_USE_YC_ITEMS) {
+                if (!this.tmpInputConfig.valueItems || !this.tmpInputConfig.valueItems.length) {
                     this.$message.error('请输入预存数据')
                     return
                 }
@@ -345,10 +484,10 @@ export default {
                     text = '【自由输入】';
                     break;
                 case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
-                    text = '【自由输入+历史提示】';
+                    text = '【读取历史数据】';
                     break;
                 case INPUT_TYPE_USE_YC_ITEMS :
-                    text = `【${cfgObj.valueItems.join('/')}】`;
+                    text = `【${cfgObj.valueItems.join('】【')}】`;
                     break;
                 case INPUT_TYPE_USE_YW_INFO :
                     text = `【${cfgObj.valueText}】`;
@@ -434,20 +573,28 @@ export default {
          *  保存按钮
          */
         saveBtnClick() {
-            if (this.isEditMode) {
+            if (this.isDomEdit) {
                 let dom = this.getEditDom()
-                dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>')
-                saveHtTemplate(this.getEditDom().innerHTML, this.inputCfgInfo).then(res => {
+                //如果是非admin的模式，将子节点全部设置位不可编辑
+                // if(!this.isAdminMode) {
+                    // for (let childDom of dom.childNodes) {
+                    //     childDom.contentEditable = 'false'
+                    // }
+                // }
+                dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>').replace(/<p><\/p>/g, '')
+                updateHtTemplate(this.templateId, this.htlx, this.templateName, {
+                    html: this.getEditDom().innerHTML,
+                    inputCfg: this.inputCfgInfo
+                }).then(() => {
                     this.$message.success('保存成功')
                 })
             } else {
-                let html = this.getEditDom().innerHTML
-                this.ywInfo.htnr = html
+                this.ywInfo.htnr = this.getEditDom().innerHTML
                 this.ywInfo.inputCfg = this.inputCfgInfo
-                saveYwData(html).then(resp => {
+                saveContractData(this.ywInfo).then(() => {
                     this.$message.success('保存成功')
                 })
-                saveHistoryData(this.history)
+                saveContractHistoryData(this.htlx, this.history)
             }
         },
         /**
@@ -469,60 +616,151 @@ export default {
             } else {
                 dom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
             }
+        },
+
+        /**
+         *  计算当前页面宽度啊
+         *
+         */
+        onResize() {
+            // console.log( window.innerWidth,this.a4WidthPx)
+            this.isBiggerThanA4 = window.innerWidth >= this.A4PxWidth
+        },
+
+        /**
+         * 初始化编辑区域相关属性及事件
+         */
+        initEditContent() {
+            // 定义输入框点击事件
+            window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
+            //设置styleWithCSS
+            document.execCommand('styleWithCSS', false, 'true')
+            document.execCommand('defaultParagraphSeparator', false, 'div')
+
+            let content = this.getEditDom()
+            //绑定粘贴事件
+            content.addEventListener('paste', this.onPasteIntoParagraph)
+            return content
+        },
+
+        /**
+         *  初始化合同内容中的数据数据（合同第一次填写时使用）
+         */
+        initHtContentInputText(htnrHtml, ywInfo) {
+            //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
+            let htInputIds = []
+            if (htnrHtml) {
+                htInputIds = htnrHtml.match(/ht-input-\d+/g);
+                htInputIds = new Set(htInputIds)
+            }
+            console.log(htInputIds)
+
+            //循环所有输入框
+            for (let inputId of htInputIds) {
+                let inputDomCfg = this.inputCfgInfo[inputId]
+                if (!inputDomCfg) {
+                    inputDomCfg = this.getDefaultInputConfigObj(inputId)
+                }
+
+
+                let inputDom = document.getElementById(inputId)
+                if (inputDom) {
+                    //设置输入框的可编辑状态
+                    inputDom.contentEditable = 'false'
+                    //设置输入框颜色
+                    if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                        inputDom.style.color = colorNonEditable
+                    } else {
+                        inputDom.style.color = colorEditable
+                    }
+
+                    //自动带入业务数据信息
+                    if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO || inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
+                        let keys = inputDomCfg.valueKey.key.split("#")
+                        let targetValue = ywInfo
+                        let isFindValue = true
+                        for (let oneKey of keys) {
+                            targetValue = targetValue[oneKey]
+                            if (!targetValue) {
+                                isFindValue = false
+                                break
+                            }
+                        }
+                        if (isFindValue) {
+                            inputDomCfg.value = targetValue
+                            this.setInputDomInnerText(inputDom, targetValue)
+                        } else {
+                            inputDomCfg.value = undefined
+                            this.setInputDomInnerText(inputDom)
+                        }
+
+                    } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+                        if (this.history && this.history[inputId]) {
+                            let text = this.history[inputId]
+                            if (text instanceof Array) {
+                                text = text[0]
+                            }
+                            inputDomCfg.value = text
+                            this.setInputDomInnerText(inputDom, text)
+                        } else {
+                            this.setInputDomInnerText(inputDom)
+                        }
+                    } else {
+                        this.setInputDomInnerText(inputDom)
+                    }
+                }
+            }
         }
     },
     async mounted() {
-        //设置编辑状态
-        if (this.$route.params.operate === 'edit') {
-            this.isEditMode = true
-            this.isEdit = true
-        }
-        // 定义输入框点击事件
-        window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
-        //设置styleWithCSS
-        document.execCommand('styleWithCSS', false, 'true')
-        document.execCommand('defaultParagraphSeparator', false, 'p')
-
-        let content = this.getEditDom()
-        //绑定粘贴事件
-        content.addEventListener('paste', this.onPasteIntoParagraph)
-
+        let A4Px = getA4Px()
+        this.A4PxHeight = A4Px.height
+        this.A4PxWidth = A4Px.width
+        this.isBiggerThanA4 = window.innerWidth >= this.A4PxWidth
+        let content = this.initEditContent()
         //如果是非编辑模式，直接获取业务信息进行填充
-        let templateId = this.$route.query.id  //模版id
-        let ywbh = this.$route.query.ywbh
-        if (this.isEditMode) {
+        if (this.isDomEdit) {
             //查询模版配置信息
-            let resp = await queryTemplate()
-            if (!resp) {
-                resp = {}
-            }
-            if (!resp.html) {
-                resp.html = ''
-            }
-            if (!resp.inputCfg) {
-                resp.inputCfg = {}
-            }
+            let resp = await queryHtTemplateById(this.templateId)
             //加载已有的内容
-            content.innerHTML = resp.html
+            content.innerHTML = resp.mbnr.html
 
             //筛选所有输入框的id，重置 id的计数器
-            let htIds = resp.html.match(/ht-input-\d+/g);
-            let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
-            this.inputId = Math.max(...idNumbers) + 1
-
+            let htIds = [];
+            if (resp.mbnr.html) {
+                htIds = resp.mbnr.html.match(/ht-input-\d+/g);
+                htIds = [...new Set(htIds)]
+            }
+            console.log(htIds)
+            if (htIds && htIds.length) {
+                let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
+                this.inputId = Math.max(...idNumbers) + 1
+            }
+            console.log(htIds)
             this.inputCfgInfo = {}
             // 根据已有的合同id 删除多余配置信息
             for (let htId of htIds) {
-                if (resp.inputCfg[htId]) {
-                    this.inputCfgInfo[htId] = resp.inputCfg[htId]
+                // console.log(htId,resp.mbnr.inputCfg)
+                if (resp.mbnr.inputCfg[htId]) {
+                    this.inputCfgInfo[htId] = resp.mbnr.inputCfg[htId]
                 }
             }
+            //如果是admin 模式下，将子节点设置位可编辑
+            // if(this.isAdminMode) {
+                // for (let childDom of this.getEditDom().childNodes) {
+                //     childDom.contentEditable = 'true'
+                // }
+            // }
 
         } else {
-            let history = await queryHistoryData()
-            let ywInfo = await queryYwInfoData()
+            let history = await queryContractHistoryData(this.htlx)
+
+            let ywInfo = await queryContractDataByYwbh({
+                ywbh: this.ywbh,
+                htlx: this.htlx,
+            })
             this.ywInfo = ywInfo
-            this.history = history
+            this.history = history.ycnr
 
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
             if (ywInfo.htnr && ywInfo.inputCfg) {
@@ -532,67 +770,21 @@ export default {
 
             } else {
                 console.log('首次初始化')
-                let queryTemplateResp = await queryTemplate();
-                this.inputCfgInfo = queryTemplateResp.inputCfg
-                this.getEditDom().innerHTML = queryTemplateResp.html
+                let queryTemplateResp = await queryHtTemplateById(this.templateId);
+                this.inputCfgInfo = queryTemplateResp.mbnr.inputCfg
+                this.getEditDom().innerHTML = queryTemplateResp.mbnr.html
 
-                //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
-                let htInputIds = queryTemplateResp.html.match(/ht-input-\d+/g);
-                //循环所有输入框
-                for (let inputId of htInputIds) {
-                    let inputDomCfg = this.inputCfgInfo[inputId]
-                    if (!inputDomCfg) {
-                        inputDomCfg = this.getDefaultInputConfigObj(inputId)
-                    }
-
-
-                    let inputDom = document.getElementById(inputId)
-                    if (inputDom) {
-                        //设置输入框的可编辑状态
-                        inputDom.contentEditable = 'false'
-                        //设置输入框颜色
-                        if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
-                            inputDom.style.color = colorNonEditable
-                        } else {
-                            inputDom.style.color = colorEditable
-                        }
-
-                        //自动带入业务数据信息
-                        if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO || inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT) {
-                            let keys = inputDomCfg.valueKey.key.split("#")
-                            let targetValue = ywInfo
-                            let isFindValue = true
-                            for (let oneKey of keys) {
-                                targetValue = targetValue[oneKey]
-                                if (!targetValue) {
-                                    isFindValue = false
-                                    break
-                                }
-                            }
-                            if (isFindValue) {
-                                inputDomCfg.value = targetValue
-                                this.setInputDomInnerText(inputDom, targetValue)
-                            } else {
-                                inputDomCfg.value = undefined
-                                this.setInputDomInnerText(inputDom)
-                            }
-
-                        } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-                            if (history && history[inputId]) {
-                                let text = history[inputId]
-                                if (text instanceof Array) {
-                                    text = text[0]
-                                }
-                                inputDomCfg.value = text
-                                this.setInputDomInnerText(inputDom, text)
-                            }
-                        } else {
-                            this.setInputDomInnerText(inputDom)
-                        }
-                    }
-                }
+                this.initHtContentInputText(queryTemplateResp.mbnr.html, ywInfo)
             }
         }
+    },
+    created() {
+        // this.fontChangeTimer = setInterval(() => {
+        //     this.baseFontSie = this.baseFontSie * this.store.scale
+        // },1000)
+    },
+    destroyed() {
+        // clearInterval(this.fontChangeTimer)
     }
 };
 </script>
@@ -607,6 +799,15 @@ $ht-template_page-padding-top: 2.54cm;
 $ht-template_page-padding-bottom: 2.54cm;
 $ht-template_page-padding-left: 3cm;
 $ht-template_page-padding-right: 3cm;
+
+.mobile-page {
+    padding: 20px 20px 20px 20px !important;
+}
+
+.no-edit {
+    margin: 10px 0 10px 0 !important;
+}
+
 
 .template-container {
     display: flex;
@@ -629,7 +830,7 @@ $ht-template_page-padding-right: 3cm;
         .page-content {
             margin: 0;
             padding: $ht-template_page-padding-top $ht-template_page-padding-right $ht-template_page-padding-bottom $ht-template_page-padding-left;
-            font-size: 12pt;
+            //font-size: 12pt;
             font-family: $ht_template-font-family;
             line-height: $ht-template-page-line-height;
             min-height: 1.25rem;
@@ -648,7 +849,8 @@ $ht-template_page-padding-right: 3cm;
 
             .page-break {
                 color: #bbbbbb;
-                font-size: 10pt;
+                //font-size: 10pt;
+                font-size: .83pt;
                 text-align: center;
                 page-break-after: always;
                 margin: 30px 0 30px 0;
@@ -658,47 +860,59 @@ $ht-template_page-padding-right: 3cm;
                 }
             }
 
+            div {
+                padding: 0;
+                margin: 0;
+                //font-size: 12pt;
+            }
+
             p {
                 padding: 0;
                 margin: 0;
                 text-indent: 2rem;
-                font-size: 12pt;
+                //font-size: 12pt;
             }
 
             h1 {
                 padding: 0;
                 margin: 0;
-                font-size: 42pt;
+                //font-size: 42pt;
+                font-size: 3.5rem;
             }
 
             h2 {
                 padding: 0;
                 margin: 0;
-                font-size: 36pt;
+                //font-size: 36pt;
+                font-size: 3rem;
             }
 
             h3 {
                 padding: 0;
                 margin: 0;
-                font-size: 26pt;
+                //font-size: 26pt;
+                font-size: 2.17rem;
             }
 
             h4 {
                 padding: 0;
                 margin: 0;
-                font-size: 22pt;
+                //font-size: 22pt;
+                font-size: 1.83rem;
             }
 
             h5 {
                 padding: 0;
                 margin: 0;
-                font-size: 18pt;
+                //font-size: 18pt;
+                font-size: 1.5rem;
             }
 
             h6 {
                 padding: 0;
                 margin: 0;
-                font-size: 14pt;
+                //font-size: 14pt;
+                font-size: 1.7rem;
             }
 
         }

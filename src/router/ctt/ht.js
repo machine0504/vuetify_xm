@@ -60,9 +60,16 @@ export default [
         meta:{ title: '存量房网签居间合同',cttBar: true}
     },
     {
-        path: 'ht/template/:operate?',
-        name: 'ctt-ht-template',
-        component: () => import('@/pages/ctt/ht/custom-template'),
+        path: 'ht/editTemplate',
+        name: 'ctt-ht-template-edit',
+        component: () => import('@/pages/ctt/ht/custom-template/TemplateEdit'),
         meta:{ title: '合同模版编辑',cttBar: true}
-    }
+    },
+    {
+        path: 'ht/editContract',
+        name: 'ctt-ht-contract-edit',
+        component: () => import('@/pages/ctt/ht/custom-template/ContractEdit'),
+        meta:{ title: '合同编辑',cttBar: true}
+    },
+
 ]
