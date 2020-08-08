@@ -23,36 +23,51 @@ export default {
 			//获取当前登录人
 			await this.$loading.show();
 			await this.$bit.plugins.getUserInfo().then(async res=>{
-				//单点登录
-				let loginData = {};
-				loginData.grlb = "用户";
-				loginData.zjlb = "身份证";
-				loginData.smrz = "1";
-				loginData.grqch = res.userRealName;
-				loginData.lxdh = res.phoneNo;
-				loginData.zjhm = res.idCardNo;
-				this.$bit.storage.clear();
-				this.$bit.session.clear();
-				this.$store.commit('isLogin', false);
-				await this.$http.post('/signIn/lyg/signIn',loginData).then(async res1=>{
-					await this.$bit.storage.setItem('isLogin', true);
-					await this.$bit.storage.setItem('isToken', res1.token);
-					await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile');
-					await this.$store.commit('isLogin', true);
-					//存到vuex
-					await this.$store.commit('userInfo/set', res1);
-					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
-					await this.$bit.router.replace(replaceUrl);
-				}).catch(async err=>{
-					await this.$loading.hide();
-					await this.$confirm('获取个人信息失败,请退出重试!',[{text:'知道了'}])
+
+				this.$bit.plugins.bitKyc({
+				grqch: res.userRealName,//姓名
+				zjhm: res.idCardNo//身份证号
+				}).then(res1=>{
+					if(res1.msg == "活体核验成功"){
+						await this.goLogin(res);
+					}else{
+						this.$message.error(res1.msg);
+					}
+				}).catch(err=>{
+					this.$message.error(res1);
 				})
-				
+
 			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$confirm(err,[{text:'知道了'}])
 			})
-		}
+		},
+		async goLogin(res){
+			//单点登录
+			let loginData = {};
+			loginData.grlb = "用户";
+			loginData.zjlb = "身份证";
+			loginData.smrz = "1";
+			loginData.grqch = res.userRealName;
+			loginData.lxdh = res.phoneNo;
+			loginData.zjhm = res.idCardNo;
+			this.$bit.storage.clear();
+			this.$bit.session.clear();
+			this.$store.commit('isLogin', false);
+			await this.$http.post('/signIn/lyg/signIn',loginData).then(async res1=>{
+				await this.$bit.storage.setItem('isLogin', true);
+				await this.$bit.storage.setItem('isToken', res1.token);
+				await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile');
+				await this.$store.commit('isLogin', true);
+				//存到vuex
+				await this.$store.commit('userInfo/set', res1);
+				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
+				await this.$bit.router.replace(replaceUrl);
+			}).catch(async err=>{
+				await this.$loading.hide();
+				await this.$confirm('获取个人信息失败,请退出重试!',[{text:'知道了'}])
+			})
+		},
 	}
 };
 </script>
