@@ -1,7 +1,7 @@
 export default `
 @page {
     size: a4;
-    margin: 2.54cm 3cm 2.54cm 3cm;
+    margin: 2.5cm 3cm 2.5cm 3cm;
 }
 
 @page rotated {
@@ -21,6 +21,16 @@ export default `
 .page-content {
     margin: 0;
     padding: 0;
+    font-size: 12pt;
+    font-family: SimSun;
+    line-height: 2.25;
+    min-height: 1.25rem;
+    outline: none;
+}
+
+div {
+    padding: 0;
+    margin: 0;
     font-size: 12pt;
     font-family: SimSun;
     line-height: 2.25;
