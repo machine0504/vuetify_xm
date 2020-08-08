@@ -44,7 +44,6 @@ export default {
 			} else {
 				//没有token
 				//已登录
-				console.log(12313);
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 					console.log('已登录---');
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);

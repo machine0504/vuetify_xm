@@ -23,13 +23,14 @@ export default {
 			//获取当前登录人
 			await this.$loading.show();
 			await this.$bit.plugins.getUserInfo().then(async res=>{
-				await this.$bit.plugins.bitKyc({grqch: res.userRealName,zjhm: res.idCardNo}).then(async res2=>{
-					if(res2.msg == "活体核验成功"){
-						this.goLogin(res,queObj);
-					}else{
-						this.$message.error(res2.msg);
-					}
-				})
+				this.goLogin(res,queObj);
+				// await this.$bit.plugins.bitKyc({grqch: res.userRealName,zjhm: res.idCardNo}).then(async res2=>{
+				// 	if(res2.msg == "活体核验成功"){
+				// 		this.goLogin(res,queObj);
+				// 	}else{
+				// 		this.$message.error(res2.msg);
+				// 	}
+				// })
 			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$confirm(err,[{text:'知道了'}])
