@@ -1,4 +1,4 @@
-//路由
+//路由 applclfyzy
 export default [
 	{
 		path: '/applyzydy',
@@ -71,14 +71,7 @@ export default [
 		meta: {
 			auth: true
 		}
-	}, {
-		path: '/search',
-		name: 'search',
-		component: () => import('@/pages/list/search'),
-		meta: {
-			auth: true
-		}
-	}, {
+	},{
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: () => import('@/pages/list/listYuShou'),

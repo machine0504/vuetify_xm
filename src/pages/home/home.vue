@@ -3,7 +3,7 @@
 		<v-row no-gutters>
 			<v-col cols="12">
 				<v-form>
-					<v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+					<v-img @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
 					<v-row>
 						<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in typeArray" :key="k" md="2" @click="item.fn">
 							<v-img width="40" height="40" :src="item.src" lazy-src="../../assets/loading.gif"></v-img>
@@ -36,16 +36,23 @@
 					<v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
 					<v-expansion-panel-content class="expan">
 						<v-row>
-							<!-- 若是单位管理员可以进行单位变更-填写 -->
-							<v-col v-if="isadmin == 1" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
+							<!-- 若是单位管理员登录，可以进行单位变更-->
+							<!-- <v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
 								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">单位变更-填写</span>
 							</v-col>
-							<!-- 若是单位的法定代表人，可以进行单位变更-审核 -->
-							<v-col v-if="adminshow == true" :cols="cols" align="center" justify="center" md="2">
+							<v-col v-if="isfrdb == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7668)">
 								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">单位变更-审核</span>
 							</v-col>
+							<v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6523, 7653)">
+								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">单位注销-填写</span>
+							</v-col>
+							<v-col v-if="isfrdb == 'true'" :cols="cols" align="center" justify="center" md="2"  @click="orgDeal(6523, 7658)">
+								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
+								<span class="icon-text">单位注销-审核</span>
+							</v-col> -->
 							<v-col :cols="cols" align="center" justify="center" v-for="(item, k) in expanArray" :key="k" md="2">
 								<v-img width="40" height="40" :src="item.src" @click="item.fn" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">{{ item.name }}</span>
@@ -60,7 +67,6 @@
 </template>
 <script>
 /* eslint-disable */
-import baseconf from '@/common/baseurl.js';
 import { menuRouter, menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr } from './func';
 export default {
 	components: {
@@ -79,8 +85,9 @@ export default {
 			typeArray: [],
 			newarr: [],
 			initeTypeArray: [],
-			isadmin: 0, //是否单位管理员：1是，0否
-			adminshow: false, //是否法定代表人
+			isdwadmin: false, //是否单位管理员：true是，false否
+			isfrdb:false,//是否法定代表人
+			dwxh:null,
 			dwinfo: {}
 		};
 	},
@@ -104,7 +111,7 @@ export default {
 			await this.topathFn();
 			await this.useInitFn();
 		} else {
-			if (baseconf.baseconf.client == 'amazon') {
+			if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 				this.$confirm('未登录或登录已过期!code_003', [
 					{
 						text: '知道了',
@@ -161,6 +168,30 @@ export default {
 		// });
 	},
 	methods: {
+		test(){
+			// console.log("111aaa");
+			// alert("000")
+			// this.$bit.plugins.bitKyc({
+			// grqch: "黄祖江",//姓名
+			// zjhm: "510121199602046718"//身份证号
+			// }).then(res=>{
+			// alert("111")
+			// alert(res)
+			// alert("222")
+			// let res2 = JSON.stringify(obj);
+			// alert(res2)
+			// // res = JSON.parse(res);//字符串转对象
+			// if(res.msg == "活体核验成功"){
+
+			// }else{
+			// 	this.$message.error(res.msg);
+			// }
+			// }).catch(err=>{
+			// // alert(res)
+			// this.$message.error(res);
+			
+			// })
+		},
 		//角色菜单
 		async rolesData(e) {
 			if (e.dwinfo !== undefined) {
@@ -265,12 +296,17 @@ export default {
 							xtmc: this.$xtmc
 						})
 						.then(res => {
-							this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+							//菜单+路由
+							this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
 							//去除重复名称
 							this.typeArray = deleteName(this.typeArray);
+							//临时添加
+							let menuarr = ['转出抵存量房', '转出存量房', '存量房抵押', '现房抵押'];
+							this.typeArray = showMenu(menuarr, this.typeArray, this.expanArray).typeArray;
+							this.expanArray = showMenu(menuarr, this.typeArray, this.expanArray).expanArray;
 							//中文拼音排序
 							this.typeArray = spellRow(this.typeArray);
-							this.inite();
+							//this.inite();
 						});
 				} else if (e.dwinfo.dwlb === '体验师') {
 					//体验师
@@ -313,6 +349,12 @@ export default {
 			}
 		},
 		async useInitFn() {
+			/* await this.$http.get('/businesszy/getGrxxBytoken').then(res => {
+						console.log('getGrInfoBytoken', res);
+						this.isdwadmin=res.isadmin;
+						this.isfrdb=res.isfrdb;
+						this.dwxh=res.dwxh;
+					}) */
 			await this.$api.getGrInfo().then(async res => {
 					//console.log('getGrInfo', res);
 					if (res.dwinfo !== undefined) {
@@ -323,6 +365,7 @@ export default {
 						}
 					}
 					//存到vuex
+					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 					this.$store.commit('userInfo/set', res);
 					await this.rolesData(res);
 					if (res.dwinfo.dwlb !== '住建/房管' && res.dwinfo.dwlb !== '资规局') {
@@ -351,7 +394,11 @@ export default {
 		 * 单位的相关操作
 		 */
 		orgDeal(ywdl, ywxh) {
-			this.$router.push(`/ctt/res/dw/change?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwinfo.dwxh}`);
+			if(ywdl==6528){//单位变更
+				this.$router.push(`/ctt/res/dw/change?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwxh}`);
+			}else if(ywdl==6523){//单位注销
+				this.$router.push(`/ctt/res/dw/cancel?ywdl=${ywdl}&ywxh=${ywxh}&dwxh=${this.dwxh}`);
+			}
 		},
 		//有目标页跳转目标页
 		async topathFn() {

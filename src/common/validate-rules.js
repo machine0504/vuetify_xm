@@ -1,7 +1,7 @@
 import moment from 'moment'
 //不可为空
 export const NOEmpty = [
-    v => !!v || '不能为空',
+    v => !!(v + '') || '不能为空',
 ]
 //身份证号
 export const IDRules = [
@@ -127,6 +127,12 @@ export const postcodeRules = [
     v => /^[1-9][0-9]{5}$/.test(v) || '邮政编码格式不正确'
 ]
 
+//登陆密码
+export const loginPassword = [
+    v => !!v || '登录密码不能为空',
+    v => /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/.test(v) || '必须包含字母和数字，长度为8-16个字符',
+]
+
 //固定电话
 export const fixedPhoneRules = [
     v => !!v || '固定电话不能为空',
@@ -218,6 +224,12 @@ export const intMaxLength = (len) => {
         },
     ]
 }
+
+//只能输入纯数字不带小数点
+export const onlyNum = [
+		v => !!v || '不能为空',
+		v => /^[0-9]\d*$/.test(v) || '只能输入数字',
+    ]
 
 //银行卡号
 export const bankRules = [
@@ -326,6 +338,7 @@ export const formRules = {
     nameRules,
     mobileRules,
 	postcodeRules,
+	loginPassword,
     validateCodeRules,
     pasRules,
     NUMRules,
@@ -339,6 +352,7 @@ export const formRules = {
     maxLength,
     length,
     checkIdNumberValid,
+	fixedPhoneRules,
     qlfeRules,
     dateIsAfter,
     dateIsBefore,
@@ -352,6 +366,7 @@ export default {
     nameRules,
     mobileRules,
 	postcodeRules,
+	loginPassword,
     validateCodeRules,
     pasRules,
     NUMRules,
@@ -369,9 +384,11 @@ export default {
     maxLength,
     length,
     checkIdNumberValid,
+	fixedPhoneRules,
     qlfeRules,
     dateIsAfter,
     dateIsBefore,
 	float2Rules,
 	floorRules,
+	onlyNum
 }

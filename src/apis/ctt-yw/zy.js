@@ -4,12 +4,13 @@ import http from '../../common/http'
 import cttbase from '../ctt-base.js'
 
 /**
- * 查询资源是否无权利接口：1.成功则无权利。2.失败则有权利，会有提示【该资源存在权利，无法进行相关操作！】。
+ * 查询资源是否无权利及是否有在办的业务的接口：1.成功则无权利。2.失败则有权利，会有提示【该资源存在权利，无法进行相关操作！】。
  * zy：资源名小写
  * obj: 资源对象或数组
+ * ywxh: 业务序号（期转现的时候，只校验是否有在办的业务）
  */
-const zy_querySfql = (zy, obj) => {
-	let temp = {};
+const zy_querySfql = (zy, obj, ywxh) => {
+	let temp = {ywxh};
 	if (Array.isArray(obj)) {
 		temp[zy] = [...obj];
 	} else {
@@ -153,15 +154,17 @@ export const ctt_checkMerge = (zyList, zy, key) => {
 		Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_MORE_MESSAGE);
 		return false
 	} else {
-		for (let i = 0; i < zyList.length - 1; i++) {
-			if (zyList[i][key] && zyList[i + 1][key]) {
-				if (zyList[i][key] != zyList[i + 1][key]) {
-					Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_SAMEFATHER_MESSAGE)
+		if('dw'!=zy){
+			for (let i = 0; i < zyList.length - 1; i++) {
+				if (zyList[i][key] && zyList[i + 1][key]) {
+					if (zyList[i][key] != zyList[i + 1][key]) {
+						Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_SAMEFATHER_MESSAGE)
+						return false
+					}
+				} else {
+					Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_HAVEFATHER_MESSAGE)
 					return false
 				}
-			} else {
-				Vue.prototype.$message.error(Vue.prototype.$CT.MERGE_HAVEFATHER_MESSAGE)
-				return false
 			}
 		}
 		return true
@@ -230,3 +233,17 @@ export const ctt_computed_lxqx = (_lx) => {
 	return newItems;
 };
 Vue.prototype.$ctt_computed_lxqx = ctt_computed_lxqx;
+
+//资源上传文件
+export const zy_upload = (data) => http.post('/file/upload', {
+	...data
+});
+
+//删除资源
+export const zy_delete = (data) => http.get('/file/delete',{
+	id:data
+})
+
+export const zy_query_wj = (data) => http.get('file/getPicsByZy',{
+	data
+})

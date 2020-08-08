@@ -45,15 +45,18 @@
 				<bit-title title="期幢列表"></bit-title>
 			</div>
 			<div>
+				<v-alert color="blue" border="left" elevation="2" colored-border dense icon="mdi-message-text">
+					<strong>说明：幢的所有权人可以查询到自己名下的期幢，然后发起期转现新建业务。</strong>
+				</v-alert>
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
 							</v-col>
-							<v-col cols="12" sm="12" md="6" lg="4">
+							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
-							</v-col>
+							</v-col> -->
 							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="总层数" v-model="item.zcs" disabled></bit-input>
 							</v-col> -->
@@ -113,6 +116,7 @@
 <script>
 	import {
 		zy_querybycjrdwmc_all,
+		zyyw_querylist,
 		zyyw_querylistBydwmc,
 		zyBusinessDelete
 	} from '@/apis/ctt-yw/zy.js'
@@ -151,22 +155,38 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
-					zt: 0,
-					zylx: "qzx"
-				}).then(resp => {
-					this.yewuItems = resp.rows
-				})
-			},
-			//可操作的资源列表
-			ziyuanFresh() {
-				let postData = {
-					jzhwzht: 2,
-					zl: this.zl,
-					xmmc: this.xmmc,
-					zxh: this.zxh,
+				//填写阶段时，按创建者查询
+				if (this.ywxh == 8073 || this.ywxh == 8083) {
+					zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
+						zt: 0,
+						zylx: "qzx"
+					}).then(resp => {
+						this.yewuItems = resp.rows
+					})
+				} else {
+					//审核阶段时，查询所有业务。即谁有菜单，谁就能查询并审核
+					zyyw_querylist(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
+						zt: 0,
+						zylx: "qzx"
+					}).then(resp => {
+						this.yewuItems = resp.rows
+					})
 				}
-				zy_querybycjrdwmc_all('zh1', postData).then(resp => {
+
+			},
+			//期转现新建-填写，可操作的资源列表
+			ziyuanFresh() {
+				// let postData = {
+				// 	jzhwzht: 2,
+				// 	zl: this.zl,
+				// 	xmmc: this.xmmc,
+				// 	zxh: this.zxh,
+				// }
+				//todo:查询所有权人单位名称是当前登录者单位名称的，可以做期转现新建的期幢
+				this.$http.post("/businesszy/getQzxZhBytoken", {
+					pageno: 1,
+					pagesize: this.$CT.PAGESIZI_YEWU,
+				}).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},
@@ -200,7 +220,7 @@
 			 * 对某幢进行期转现操作
 			 */
 			goQzx(item) {
-				this.$zy_querySfql("zh1", item).then(resp => {
+				this.$zy_querySfql("zh1", item, this.ywxh).then(resp => {
 					this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
 						ywxh: this.ywxh,
 						ifEdit: true, //首次期转现，可以编辑
@@ -217,7 +237,7 @@
 			},
 			//期转现注销按钮，跳转界面处理
 			qzxZxXjDetail(ywItem) {
-				this.$zy_querySfql("zh1", ywItem).then(resp => {
+				this.$zy_querySfql("zh1", ywItem, this.ywxh).then(resp => {
 					this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
 						ywbh: ywItem.ywbh,
 						ifEdit: false, //注销界面不能编辑

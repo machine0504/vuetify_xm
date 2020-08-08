@@ -39,7 +39,6 @@ import {
 	zy_query,
 	zy_queryywdetail
 } from '@/apis/ctt-yw/zy.js'
-import baseUrl from '@/common/baseurl.js';
 import { checkIdNumberValid } from '@/common/validate-rules';
 	
 export default {
@@ -162,6 +161,9 @@ export default {
 				this.$http.post("businesszy/gr/changeGr", {"gr":this.bussinfoItems})
 				.then(res => {
 					console.log('返回参数',res)
+					if(res && res.rows && res.rows.length>0){
+						this.bussinfoItems[0].lx = res.rows[0].lx
+					}
 					this.$message.success("操作成功");
 				}).catch((err) => {
 					//this.$message.error(err);

@@ -1,6 +1,5 @@
 import Vue from 'vue'
 import http from '../common/http'
-import baseUrl from '@/common/baseurl.js';
 import store from '@/store/index.js'
 
 const $APPCONSTANT = {
@@ -17,7 +16,8 @@ const $APPCONSTANT = {
 	LIST_SIZE_0_MSG_YEWU: "今日事今日毕，没有可处理的业务",
 	LIST_SIZE_0_MSG_RES: "没有查询到可操作的数据",
 	TITLE_YWCL: "业务处理",
-	PAGESIZI_YEWU: 99999
+	PAGESIZI_YEWU: 99999,
+	HU_SHOW_CARD: false
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
@@ -26,7 +26,7 @@ Vue.prototype.$CT = $APPCONSTANT;
 export const getPDFSrc = (mbid, ywbh) => {
 	console.log("getPDFSrc", mbid, ywbh);
 	let viewerUrl = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
-	let pdfUrl = baseUrl.baseUrl + `/export/file/download?id=` + mbid + `&ywbh=` + ywbh
+	let pdfUrl = window.baseConfig.baseUrl + `/export/file/download?id=` + mbid + `&ywbh=` + ywbh
 	let pdfSrc = viewerUrl + '?file=' + window.encodeURIComponent(pdfUrl);
 	return pdfSrc;
 };
@@ -185,3 +185,18 @@ export const setAppBar = (title) => {
 	});
 };
 Vue.prototype.$setAppBar = setAppBar;
+
+/**
+ * 回到页面顶部
+ */
+export const getTop = () => {
+    let timer = setInterval(() => {
+        let top = document.documentElement.scrollTop;
+        let speed = Math.ceil(top / 1);
+        document.documentElement.scrollTop = top - speed;
+        if (top === 0) {
+          clearInterval(timer);
+        }
+    },);
+};
+Vue.prototype.$getTop = getTop;

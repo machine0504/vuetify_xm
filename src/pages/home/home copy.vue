@@ -60,7 +60,6 @@
 </template>
 <script>
 /* eslint-disable */
-import baseconf from '@/common/baseurl.js';
 import { menuRouter, menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr } from './func';
 export default {
 	components: {
@@ -104,7 +103,7 @@ export default {
 			await this.topathFn();
 			await this.useInitFn();
 		} else {
-			if (baseconf.baseconf.client == 'amazon') {
+			if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 				this.$confirm('未登录或登录已过期!code_003', [
 					{
 						text: '知道了',
@@ -311,6 +310,7 @@ export default {
 						}
 					}
 					//存到vuex
+					res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 					this.$store.commit('userInfo/set', res);
 					await this.rolesData(res);
 					if (res.dwinfo.dwlb !== '住建/房管' && res.dwinfo.dwlb !== '资规局') {

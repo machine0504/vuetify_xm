@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -36,8 +36,8 @@
 				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
-		<!-- 可操作的资源列表(注销、变更、拆分、合并) -->
-		<template v-if="ywxh==7933 || ywxh==7943 || ywxh==7953 || ywxh==7963">
+		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
+		<template v-if="ywxh==7923 || ywxh==7933 || ywxh==7943 || ywxh==7953 || ywxh==7963">
 			<div class="bit-title">
 				<bit-title title="幢列表"></bit-title>
 			</div>
@@ -69,6 +69,9 @@
 						</v-btn>
 						<v-btn v-if="ywxh==7963" x-large color="primary" @click="goSplit(item)">
 							拆分
+						</v-btn>
+						<v-btn v-if="ywxh==7923" x-large color="primary" @click="zyDetail(item)">
+							详情
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -103,6 +106,7 @@
 			selectedItems: []
 		}),
 		created() {
+			this.$getTop()
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
@@ -115,7 +119,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh();
-				if(this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
+				if(this.ywxh==7923 || this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
 					this.ziyuanFresh();
 				}
 			}
@@ -150,7 +154,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "zh1"
 				}).then(resp => {
@@ -244,6 +248,7 @@
 			},
 			zyDetail(_item) {
 				this.$bit.router.push('/ctt/res/zh1/detail', {
+					type: 'zyxx',
 					ywxh: this.ywxh,
 					zxh: _item.zxh,
 				}, true)
@@ -253,6 +258,7 @@
 				console.log('打印待注销数据:', _item)
 				this.$zy_querySfql("zh1", _item).then(resp => {
 					this.$bit.router.push('/ctt/res/zh1/yw/detail', {
+						ywdl: this.ywdl,
 						ywxh: this.ywxh,
 						zxh: _item.zxh,
 					}, true)

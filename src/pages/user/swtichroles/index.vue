@@ -9,7 +9,7 @@
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
             <v-list-item-content @click="loginFn(item.grxh)">
-              <v-list-item-title v-text="item.dwlb"></v-list-item-title>
+              <v-list-item-title v-text="item.dwlb==='消费者'?'个人':item.dwlb+'-'+item.dwqch"></v-list-item-title>
             </v-list-item-content>
           </v-list-item>
         </v-list-item-group>
@@ -18,7 +18,6 @@
   </v-container>
 </template>
 <script>
-import baseconf from '@/common/baseurl.js';
 export default {
   data() {
     return {
@@ -57,6 +56,7 @@ export default {
           let timer = setTimeout(async ()=>{
           	clearTimeout(timer);
           	await this.$api.getGrInfo().then(async res=>{
+							res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           		//存到vuex
           		await this.$store.commit('userInfo/set', res);
           		await this.$loading.hide();
@@ -69,7 +69,7 @@ export default {
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
 				await this.$confirm('角色切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-							if (baseconf.baseconf.client == 'amazon') {
+							if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 								await this.$router.replace('/login');
 							}
 						}}

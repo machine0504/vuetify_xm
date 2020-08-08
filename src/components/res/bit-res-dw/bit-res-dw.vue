@@ -1,10 +1,14 @@
 <template>
 	<v-row class="pa-0 ma-0">
 		<!-- 单位信息 -->
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-autocomplete v-show="isAdd" label="父级单位名称" :disabled="!ifEdit" v-model="dw.fjdwxh" select :items="autocompleteQuery" :text="dw.fjdwqch"
 							 item-text="dwqch" item-value="dwxh" clearable  auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="父级单位名称" v-model="dw.fjdwqch" disabled auto-grow></bit-input>				 
+		</v-col> -->
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" :rules="validateRules.intMaxLength(20)" 
+			 maxlength="12" :counter="12" autofocus="" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
@@ -42,15 +46,17 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-date label="资质失效日期" placeholder="未获取到值" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
-		<v-card-text class="py-4 px-0 pb-0" elevation="6">
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" autofocus="" clearable auto-grow ></bit-input>
+		</v-col>
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in dw.lx" :key="j" class="pa-0 ma-0">
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" clearable  :rules="validateRules.fixedPhoneRules"></bit-input>
 			</v-col>
-			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
+			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" clearable :rules="validateRules.mobileRules"  outlined dense></bit-input>
-			</v-col> -->
+			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" clearable :rules="validateRules.intRules" ></bit-input>
 			</v-col>
@@ -72,8 +78,14 @@
 				<bit-select v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
 				 clearable :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
+			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+			</v-col> -->
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+			</v-col>
+			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
@@ -82,23 +94,10 @@
 				<bit-input v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
 			</v-col>
 		</v-row>
-		</v-card-text>
 	</v-row>
 </template>
 <script>
-	import {
-		NOEmpty,
-		IDRules,
-		mobileRules,
-		postcodeRules,
-		pasRules,
-		validateCodeRules,
-		fixedPhoneRules,
-		intRules,
-		emailRules,
-	    dateIsBefore,
-	    dateIsAfter,
-	} from '@/common/validate-rules';
+	import validateRules from '@/common/validate-rules'
 	export default {
 		props: {
 			dw: {
@@ -123,17 +122,7 @@
 			return {
 				//校验规则
 				validateRules: {
-					NOEmpty,
-					IDRules,
-					mobileRules,
-					postcodeRules,
-					pasRules,
-					validateCodeRules,
-					fixedPhoneRules,
-					intRules,
-					emailRules,
-				    dateIsAfter,
-				    dateIsBefore,
+					...validateRules
 				},
 				ywxh: null,
 			}

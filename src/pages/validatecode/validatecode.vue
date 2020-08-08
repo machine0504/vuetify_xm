@@ -42,14 +42,28 @@
 				</div>
 			</template>
 			
-			<!-- 合同 -->
-			<template v-if="htyl">
+			<!-- 合同预览 -->
+			<template v-if="htyl && htyl.length>0">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="合同"></bit-title>
+						<bit-title title="合同预览"></bit-title>
 					</div>
 					<div class="modules-content pa-2">
 						<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
+						</v-btn>
+					</div>
+				</div>
+			</template>
+			
+			<!-- 合同维护 -->
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'">
+				<div class="modules-div">
+					<div class="bit-title">
+						<bit-title title="合同维护"></bit-title>
+					</div>
+					<div class="modules-content pa-2">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn1(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
 						</v-btn>
 					</div>
@@ -81,7 +95,6 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
-import baseUrl from '@/common/baseurl.js';
 import hd from '@/components/modules/hd.vue';
 import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
@@ -168,7 +181,7 @@ export default {
 				}
 				//判断当前业务是否适用本页面
 				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-					console.log('当前业务:转移购房扫码')
+					console.log('当前业务:转移扫码')
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
@@ -183,48 +196,93 @@ export default {
 		async getDetailDataFn() {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
-				//将当前人添加到将登人
-				//await this.setGrToJdFn();
+				//自动添加当前人
+				await this.autoFillFn();
+				console.log(this.modulesData)
+				this.modulesData.jd_ql.syq.cjjg = this.modulesData.jd_ql.syq.cjjg?this.modulesData.jd_ql.syq.cjjg:this.modulesData.hd.jd_cjjg;
+				this.modulesData.jd_ql.syq.hdjdydm = this.modulesData.jd_ql.syq.hdjdydm?this.modulesData.jd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.jd_ql.dyq.hdjdydm = this.modulesData.jd_ql.dyq.hdjdydm?this.modulesData.jd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.jd_ql.yyq.hdjdydm = this.modulesData.jd_ql.yyq.hdjdydm?this.modulesData.jd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.jd_ql.xzq.hdjdydm = this.modulesData.jd_ql.xzq.hdjdydm?this.modulesData.jd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				
+				this.modulesData.yd_ql.syq.cjjg = this.modulesData.yd_ql.syq.cjjg?this.modulesData.yd_ql.syq.cjjg:this.modulesData.hd.yd_cjjg;
+				this.modulesData.yd_ql.syq.hdjdydm = this.modulesData.yd_ql.syq.hdjdydm?this.modulesData.yd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.yd_ql.dyq.hdjdydm = this.modulesData.yd_ql.dyq.hdjdydm?this.modulesData.yd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.yd_ql.yyq.hdjdydm = this.modulesData.yd_ql.yyq.hdjdydm?this.modulesData.yd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.yd_ql.xzq.hdjdydm = this.modulesData.yd_ql.xzq.hdjdydm?this.modulesData.yd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				
+				console.log(4444,this.modulesData)
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
 		},
-		//将当前人添加到将登人
-		async setGrToJdFn(){
-			let isExist = false;
-			if(!isExist){
-				this.modulesData.jd_gr.forEach(val=>{
-					if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
-						isExist = true;
+		//自动添加当前人
+		async autoFillFn(){
+			let autofill = this.$route.query.autofill?this.$route.query.autofill:'';
+			if(autofill&&autofill.indexOf('_')!=-1){
+				let fillGR = autofill.split('_')[0];
+				let fillQL = autofill.split('_')[1];
+				let isExist = false;
+				if(!isExist){
+					if(fillGR=='jd'){
+						this.modulesData.jd_gr.forEach(val=>{
+							if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+								isExist = true;
+							}
+						});
 					}
-				});
-			}
-			if(!isExist && this.grInfo.dwinfo){
-				this.modulesData.jd_gr.forEach(val=>{
-					if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
-						isExist = true;
+					if(fillGR=='yd'){
+						this.modulesData.yd_gr.forEach(val=>{
+							if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+								isExist = true;
+							}
+						});
 					}
-				});
+				}
+				if(!isExist && this.grInfo.dwinfo){
+					if(fillGR=='jd'){
+						this.modulesData.jd_gr.forEach(val=>{
+							if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+								isExist = true;
+							}
+						});
+					}
+					if(fillGR=='yd'){
+						this.modulesData.yd_gr.forEach(val=>{
+							if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+								isExist = true;
+							}
+						});
+					}	
+				}
+				if(!isExist){
+					let grObj = {
+						grlb:fillGR=='jd'?'受让方':(fillGR=='yd'?'出让方':''),
+						qllb:this.ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':this.ywdy.hddy.hdczqllb,
+						grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
+						zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
+						zjhm:this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.dwinfo?this.grInfo.dwinfo.lxdh:this.grInfo.lxdh,
+						hj:this.grInfo.dwinfo?this.grInfo.dwinfo.hj:this.grInfo.hj,
+						wxno:this.grInfo.dwinfo?this.grInfo.dwinfo.wxno:this.grInfo.wxno,
+						dz:this.grInfo.dwinfo?this.grInfo.dwinfo.dz:this.grInfo.dz,
+						mz:this.grInfo.dwinfo?this.grInfo.dwinfo.mz:this.grInfo.mz,
+						gj:this.grInfo.dwinfo?this.grInfo.dwinfo.gj:this.grInfo.gj,
+						sshy:this.grInfo.dwinfo?this.grInfo.dwinfo.sshy:this.grInfo.sshy,
+						fzjg:this.grInfo.dwinfo?this.grInfo.dwinfo.fzjg:this.grInfo.fzjg,
+					}
+					if(fillGR=='jd'){
+						console.log(1)
+						this.modulesData.jd_gr.unshift(grObj);
+					}
+					if(fillGR=='yd'){
+						console.log(1)
+						this.modulesData.yd_gr.unshift(grObj);
+					}
+				}	
 			}
-			if(!isExist){
-				this.modulesData.jd_gr.unshift({
-					grlb:'受让方',
-					qllb:this.ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':this.ywdy.hddy.hdczqllb,
-					grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
-					zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.dwinfo?this.grInfo.dwinfo.lxdh:this.grInfo.lxdh,
-					hj:this.grInfo.dwinfo?this.grInfo.dwinfo.hj:this.grInfo.hj,
-					wxno:this.grInfo.dwinfo?this.grInfo.dwinfo.wxno:this.grInfo.wxno,
-					dz:this.grInfo.dwinfo?this.grInfo.dwinfo.dz:this.grInfo.dz,
-					mz:this.grInfo.dwinfo?this.grInfo.dwinfo.mz:this.grInfo.mz,
-					gj:this.grInfo.dwinfo?this.grInfo.dwinfo.gj:this.grInfo.gj,
-					sshy:this.grInfo.dwinfo?this.grInfo.dwinfo.sshy:this.grInfo.sshy,
-					fzjg:this.grInfo.dwinfo?this.grInfo.dwinfo.fzjg:this.grInfo.fzjg,
-				});
-			}	
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
@@ -248,7 +306,11 @@ export default {
 		},
 		//预览合同
 		async goContractFn(ht){
-			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
+			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
+		},
+		//维护合同
+		async goContractFn1(ht){
+			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)).replace('?','&')}`);
 		},
 		//获取资料上传列表
 		async getZjlbFn(callback) {

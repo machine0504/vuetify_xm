@@ -57,6 +57,7 @@
 			zdxhItems: [],
 		}),
 		created() {
+			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
@@ -73,6 +74,7 @@
 				//获取待变更信息
 				if(this.paramObj.item.zxh){
 					this.bussinfo=this.paramObj.item
+					this.bussinfo.sfydt+=''
 					//默认将原资源信息复制到拆分后
 					let newZh1 = JSON.parse(JSON.stringify(this.bussinfo));
 					newZh1.ywbh = null;
@@ -115,9 +117,15 @@
 					if(resp && resp.zh1s && resp.zh1s.length>0){
 						let zh1s = resp.zh1s[0]
 						if(zh1s.oldzh1){
+							for(let i=0;i<zh1s.oldzh1.length;i++){
+								zh1s.oldzh1[i].sfydt+=''
+							}
 							this.bussinfo=zh1s.oldzh1[0]
 						}
 						if(zh1s.zh1){
+							for(let i=0;i<zh1s.zh1.length;i++){
+								zh1s.zh1[i].sfydt+=''
+							}
 							this.newItems=zh1s.zh1
 						}
 					}
@@ -165,9 +173,10 @@
 					}
 					
 					for (let i = 0; i < this.newItems.length; i++) {
-						let dsmj = parseInt(this.newItems[i].dsmj * 1000)
-						let jzmj = parseInt(this.newItems[i].jzmj * 1000)
-						let dxmj = parseInt(this.newItems[i].dxmj * 1000)
+						let dsmj = parseFloat(this.newItems[i].dsmj)
+						let jzmj = parseFloat(this.newItems[i].jzmj)
+						let dxmj = parseFloat(this.newItems[i].dxmj)
+						let dsdxmj = parseFloat(parseFloat(this.newItems[i].dsmj) + parseFloat(this.newItems[i].dxmj)).toFixed(2)
 						let dscs = parseInt(this.newItems[i].dscs)
 						let zcs = parseInt(this.newItems[i].zcs)
 						let dxcs = parseInt(this.newItems[i].dxcs)
@@ -177,7 +186,7 @@
 						} else if (dxmj > jzmj) {
 							this.$message.error('序号' + (i + 1) + '的幢的地下面积大于建筑面积，不合理，请确认!')
 							return false
-						} else if (jzmj != (dsmj + dxmj)) {
+						} else if (jzmj != dsdxmj) {
 							this.$message.error('序号' + (i + 1) + '的幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
 							return false
 						}
@@ -203,6 +212,9 @@
 					zySplit("zh1", postData).then(resp => {
 						this.yw_obj = resp
 						this.newItems = resp.zh1s[0].zh1
+						for(let i=0;i<this.newItems.length;i++){
+							this.newItems[i].sfydt+=''
+						}
 						this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})

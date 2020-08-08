@@ -2,7 +2,7 @@
 	<v-container fluid>
 		<!-- 业务处理区 -->
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -11,7 +11,13 @@
 				</template>
 			</bit-title>
 		</div>
-		<div>
+		<div v-if="yewuLoadSt != 'success'">
+			<v-card min-height="250px">
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+			</v-card>
+		</div>
+		<div v-if="yewuLoadSt == 'success'">
 			<v-card class="mb-6 orange lighten-5" v-for="(item, index) in yewuItems" :key="index">
 				<!-- <v-btn class="del-btn" depressed text color="error" @click="shanchu(item)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn> -->
 				<v-card-text class="py-0">
@@ -44,13 +50,16 @@
 				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
-		<!-- 可操作的资源列表(注销、变更、拆分、合并) -->
-		<template v-if="ywxh == 8033 || ywxh == 8043 || ywxh == 8053 || ywxh == 8063">
+		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
+		<template v-if="ywxh==8023 || ywxh == 8033 || ywxh == 8043 || ywxh == 8053 || ywxh == 8063">
 			<div class="bit-title">
 				<bit-title title="户筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
 				<bit-select label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
+			</v-col>
+			<v-col cols="12" class="py-2">
+				<bit-input label="户坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
 			</v-col>
 			<div class="bit-title">
 				<bit-title title="户列表"></bit-title>
@@ -86,9 +95,6 @@
 						
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<!-- <v-btn v-if="ywxh!=8033 && ywxh!=8043" x-large color="primary" @click="zyDetail(item)">
-							详细
-						</v-btn> -->
 						<v-btn v-if="ywxh==8033" x-large color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
@@ -97,6 +103,9 @@
 						</v-btn>
 						<v-btn v-if="ywxh==8063" x-large color="primary" @click="goSplit(item)">
 							拆分
+						</v-btn>
+						<v-btn v-if="ywxh==8023" x-large color="primary" @click="zyDetail(item)">
+							详情
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -125,17 +134,21 @@
 
 	export default {
 		data: () => ({
+			zl: null,
 			zxh: null,
 			ywxh: null,
 			ywdl: null,
 			selectedFjzy:null,
 			ziyuanLoadSt: '',
+			yewuLoadSt: '',
 			yewuItems: [],
 			ziyuanItems: [],
 			selectedItems: [],
-			zxhItems: []
+			zxhItems: [],
+			zxhchange: false
 		}),
 		created() {
+			this.$getTop()
 			console.log("户新建",Vue.prototype.if_entered_detail)
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
@@ -186,28 +199,34 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'h', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'h', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "h"
 				}).then(resp => {
 					this.yewuItems = resp.rows
+					this.yewuLoadSt = 'success'
 				})
 			},
 			//可操作的资源列表
 			ziyuanFresh() {
-				if(this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
+				if(this.ywxh==8023 || this.ywxh == 8033 || this.ywxh == 8043 || this.ywxh == 8053 || this.ywxh == 8063){
 					let postData = {
 						zxh: this.zxh,
+						zl: this.zl
 					}
+					if(this.zxhItems.length>0 && this.zxhchange == false){
+						postData.zxh = this.zxhItems[0].zxh
+					}
+						
 					zy_querybycjrdwmc_all('h', postData).then(resp => {
 						this.ziyuanItems = resp.rows
 						this.ziyuanLoadSt = 'success'
-						console.log(this.ziyuanItems.length)
 					})
 				}
 			},
 			zxhQuery(){
 				this.ziyuanFresh()
+				this.zxhchange = true
 			},
 			//过滤资源信息
 			checkboxBt(_item,checkbox){
@@ -284,6 +303,7 @@
 			},
 			zyDetail(_item){
 				this.$bit.router.push('/ctt/res/h/detail',{
+					type: 'zyxx',
 					ywxh:this.ywxh,
 					hxh:_item.hxh
 				},true)
@@ -293,6 +313,7 @@
 				console.log('打印待注销数据:',_item)
 				this.$zy_querySfql("h",_item).then(resp => {
 					this.$bit.router.push('/ctt/res/h/yw/detail',{
+						ywdl:this.ywdl,
 						ywxh:this.ywxh,
 						hxh:_item.hxh
 					},true)

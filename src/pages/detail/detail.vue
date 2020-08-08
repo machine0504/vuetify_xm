@@ -110,7 +110,6 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
-import baseUrl from '@/common/baseurl.js';
 import hd from '@/components/modules/hd.vue';
 import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
@@ -137,7 +136,8 @@ export default {
 				btnType:{
 					type:'',
 					str:'',
-					path:''
+					path:'',
+					param:''
 				}
 	    }
 	},
@@ -214,6 +214,20 @@ export default {
 		async getDetailDataFn() {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
+				
+				this.modulesData.jd_ql.syq.cjjg = this.modulesData.jd_ql.syq.cjjg?this.modulesData.jd_ql.syq.cjjg:this.modulesData.hd.jd_cjjg;
+				this.modulesData.jd_ql.syq.hdjdydm = this.modulesData.jd_ql.syq.hdjdydm?this.modulesData.jd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.jd_ql.dyq.hdjdydm = this.modulesData.jd_ql.dyq.hdjdydm?this.modulesData.jd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.jd_ql.yyq.hdjdydm = this.modulesData.jd_ql.yyq.hdjdydm?this.modulesData.jd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.jd_ql.xzq.hdjdydm = this.modulesData.jd_ql.xzq.hdjdydm?this.modulesData.jd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				
+				this.modulesData.yd_ql.syq.cjjg = this.modulesData.yd_ql.syq.cjjg?this.modulesData.yd_ql.syq.cjjg:this.modulesData.hd.yd_cjjg;
+				this.modulesData.yd_ql.syq.hdjdydm = this.modulesData.yd_ql.syq.hdjdydm?this.modulesData.yd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.yd_ql.dyq.hdjdydm = this.modulesData.yd_ql.dyq.hdjdydm?this.modulesData.yd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.yd_ql.yyq.hdjdydm = this.modulesData.yd_ql.yyq.hdjdydm?this.modulesData.yd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.modulesData.yd_ql.xzq.hdjdydm = this.modulesData.yd_ql.xzq.hdjdydm?this.modulesData.yd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				
+				
 				//角色判断
 				await this.roleType();
 				await this.btnTypeFn();
@@ -294,11 +308,11 @@ export default {
 		},
 		//预览合同
 		async goContractFn(ht){
-			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(baseUrl.baseUrl + ht.lj)});
+			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
 		},
 		//维护合同
 		async goContractFn1(ht){
-			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.jd_ql.dyq)).replace('?','&')}`);
+			await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)).replace('?','&')}`);
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback){
@@ -312,42 +326,55 @@ export default {
 		//判断按钮
 		async btnTypeFn(){
 			let jdStr='';
+			let jdQl='';
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 				jdStr='受让方';
+				jdQl="jd_syq";
 			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 				jdStr='抵押权人';
+				jdQl="jd_dyq";
 			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 				jdStr='承租方';
+				jdQl="jd_yyq";
 			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 				jdStr='限制方';
+				jdQl="jd_xzq";
 			}
 			let ydStr='';
+			let ydQl='';
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 				ydStr='出让方';
+				ydQl="yd_syq";
 			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 				ydStr='抵押人';
+				ydQl="yd_dyq";
 			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 				ydStr='出租方';
+				ydQl="yd_yyq";
 			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 				ydStr='被限制方';
+				ydQl="yd_xzq";
 			}
 			if(this.modulesData.jd_gr.length==0){
 				this.btnType.type = 'share';
 				this.btnType.str = `分享二维码给${jdStr}`;
 				this.btnType.path = '/validatecode';
+				this.btnType.param = 'autofill='+jdQl;
 			}else if (this.modulesData.yd_gr.length==0){
 				this.btnType.type = 'share';
 				this.btnType.str = `分享二维码给${ydStr}`;
 				this.btnType.path = '/validatecode';
+				this.btnType.param = 'autofill='+ydQl;
+			}else if(this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr=='否'){
+				this.btnType.type = 'share';
+				this.btnType.str = `分享二维码给抵押权人`;
+				this.btnType.path = '/validatecode';
+				this.btnType.param = 'autofill=js_dyq';
 			}else{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&this.roleTypeData.hasDyqr=='是'||this.ywdy.hddy.hdczqllb!='所有权抵押权'){
+				if(this.roleTypeData.isCjr=='是'&&((this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr=='是')||this.ywdy.hddy.hdczqllb!='所有权抵押权')){
 					this.btnType.type = 'submit';
 					this.btnType.str = ``;
 					this.btnType.path = '/detail';
-				}else{
-					this.btnType.type = 'share';
-					this.btnType.str = `分享二维码给银行`;
-					this.btnType.path = '/examine';
 				}
 			}
 		},

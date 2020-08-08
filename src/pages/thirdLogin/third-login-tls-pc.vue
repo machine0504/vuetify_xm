@@ -2,20 +2,14 @@
 	<span></span>
 </template>
 <script>
-import baseconf from '@/common/baseurl.js';
 export default {
 	components: {},
 	data() {
 		return {
-			deviceType: '',
-			client: ''
 		};
 	},
 	async created() {
-		this.deviceType = baseconf.baseconf.deviceType;
-		this.client = baseconf.baseconf.client;
-		console.log('当前设备：', this.deviceType, this.client);
-		if (this.client == 'tls') {
+		if (window.baseConfig.versionType.indexOf('tl')!=-1) {
 			await this.tlsPcLogin();
 		} else {
 			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);

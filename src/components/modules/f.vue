@@ -32,13 +32,16 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="单元代码" v-model="f.hdjdydm"></bit-input>
+										<bit-input auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="房屋坐落" v-model="f.zl"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										<bit-input auto-grow label="房屋性质" v-model="f.fwxz"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="规划用途" v-model="f.ghyt"></bit-input>

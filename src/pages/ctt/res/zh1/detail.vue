@@ -33,8 +33,7 @@ import {
 	zy_query,
 	zy_queryywdetail,
 	zy_querybycjrdwmc_all
-} from '@/apis/ctt-yw/zy.js'
-import baseUrl from '@/common/baseurl.js';
+} from '@/apis/ctt-yw/zy.js';
 	
 export default {
 	data() {
@@ -54,6 +53,7 @@ export default {
 		}
 	},
 	created() {
+		this.$getTop()
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywdl = this.paramObj.ywdl
@@ -79,8 +79,10 @@ export default {
 		setTitle(){
 			if (this.ywdl == 6658) {
 				this.$setAppBar("幢新建详情")
-			} else {
+			} else if(this.ywdl == 6663){
 				this.$setAppBar("幢注销详情")
+			} else {
+				this.$setAppBar("幢详情")
 			}
 		},
 		//查询数据
@@ -89,6 +91,9 @@ export default {
 			if(this.paramObj.zxh){
 				zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
+						for(let i=0;i<resp.rows.length;i++){
+							resp.rows[i].sfydt+=''
+						}
 						this.bussinfoItems = resp.rows
 					}
 					this.checkIfEdit()
@@ -100,6 +105,9 @@ export default {
 					//获取数据并校验数据
 					this.yw_obj = resp
 					if(resp && resp.zh1 && resp.zh1.length>0){
+						for(let i=0;i<resp.zh1.length;i++){
+								resp.zh1[i].sfydt+=''
+							}
 						this.bussinfoItems = resp.zh1
 					}
 					this.checkIfEdit()
@@ -120,7 +128,7 @@ export default {
 			}else if(this.ywxh == 7933){//注销first
 				this.is_btn_zx=true
 				this.isAdd = false
-			}else if(this.ywxh == 7923){//新建first
+			}else if(this.ywxh == 7923 && !this.paramObj.type){//新建first
 				let obj = {}
 				this.bussinfoItems.push(obj)
 				this.is_success = false
@@ -139,12 +147,14 @@ export default {
 			this.$refs.form.validate()
 			if (this.valid) {
 				for (let i=0;i<this.bussinfoItems.length;i++) {
-					let dsmj = parseInt(this.bussinfoItems[i].dsmj * 1000)
-					let jzmj = parseInt(this.bussinfoItems[i].jzmj * 1000)
-					let dxmj = parseInt(this.bussinfoItems[i].dxmj * 1000)
+					let dsmj = parseFloat(this.bussinfoItems[i].dsmj)
+					let jzmj = parseFloat(this.bussinfoItems[i].jzmj)
+					let dxmj = parseFloat(this.bussinfoItems[i].dxmj)
+					let dsdxmj = parseFloat(parseFloat(this.bussinfoItems[i].dsmj) + parseFloat(this.bussinfoItems[i].dxmj)).toFixed(2)
 					let dscs = parseInt(this.bussinfoItems[i].dscs)
 					let zcs = parseInt(this.bussinfoItems[i].zcs)
 					let dxcs = parseInt(this.bussinfoItems[i].dxcs)
+					console.log(typeof(jzmj))
 					if(dscs > zcs){
 						this.$message.error('序号'+(i+1)+'的幢的地上层数大于总层数，不合理，请确认!')
 						return false
@@ -161,7 +171,7 @@ export default {
 					}else if(dxmj > jzmj){
 						this.$message.error('序号'+(i+1)+'的幢的地下面积大于建筑面积，不合理，请确认!')
 						return false
-					}else if(jzmj != (dsmj+dxmj)){
+					}else if(jzmj != dsdxmj){
 						this.$message.error('序号'+(i+1)+'的幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
 						return false
 					}
@@ -176,7 +186,11 @@ export default {
 					if(resp){
 						this.yw_obj = resp
 						if(resp.zh1 && resp.zh1.length>0){
+							for(let i=0;i<resp.zh1.length;i++){
+								resp.zh1[i].sfydt+=''
+							}
 							this.bussinfoItems=resp.zh1
+							
 						}
 					}
 					this.$router.back();

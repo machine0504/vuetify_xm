@@ -19,29 +19,53 @@
 					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
 				</v-card>
 			</div>
-			<div v-if="ziyuanLoadSt == 'success' || isFristSave || !ywdl" class="seller-content">
+			<div v-if="ziyuanLoadSt == 'success' || isFristSave || ywdl != 6708" class="seller-content">
 				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
-						<v-card class="mb-5 blue lighten-5" v-for="(hItem,i) in bussinfoItems" :key="i">
-							<v-card-title>
-								<v-row dense float class="float-right">
-									<v-col cols="12" class="">
-										<div v-if="bussinfoItems.length > 1" class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
-										<!-- 户新建时，户序号存在的显示批量生成按钮 -->
-										<v-btn v-if="is_btn_add && hItem.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
-										 rounded dark @click.stop="openQuick(hItem)">批量</v-btn>
-										<!-- 户新建时，至少保留一个户 -->
-										<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
-										 rounded dark @click.stop="delItem(i)">删除</v-btn>
-									</v-col>
-									<span>{{hItem.zl}}</span>
-								</v-row>
-							</v-card-title>
-							<v-card-text>
-								<bit-res-h :h="hItem" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
-							</v-card-text>
-						</v-card>
-					
+						<div v-if="$CT.HU_SHOW_CARD">
+							<v-card class="mb-5 blue lighten-5" v-for="(hItem,i) in bussinfoItems" :key="i">
+								<v-card-title>
+									<v-row dense float class="float-right">
+										<v-col cols="12" class="">
+											<div v-if="bussinfoItems.length > 1" class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
+											<!-- 户新建时，户序号存在的显示批量生成按钮 -->
+											<v-btn v-if="is_btn_add && hItem.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+											 rounded dark @click.stop="openQuick(hItem)">批量</v-btn>
+											<!-- 户新建时，至少保留一个户 -->
+											<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
+											 rounded dark @click.stop="delItem(i)">删除</v-btn>
+										</v-col>
+										<span>{{hItem.zl}}</span>
+									</v-row>
+								</v-card-title>
+								<v-card-text>
+									<bit-res-h :h="hItem" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
+								</v-card-text>
+							</v-card>
+						</div>
+						<div v-if="!$CT.HU_SHOW_CARD">
+							<v-expansion-panels :value="0" focusable>
+								<v-expansion-panel v-for="(bussinfo,i) in bussinfoItems" :key="i" active-class="" class="mb-5 blue lighten-5">
+									<v-expansion-panel-header>
+										<v-row dense float class="float-right">
+											<v-col cols="12" class="">
+												<div class="d-inline-flex align-center" style="height: 28px;">{{'序号' + (i+1)}}</div>
+												<!-- 户新建时，户序号存在的显示批量生成按钮 -->
+												<v-btn v-if="is_btn_add && bussinfo.hxh" top float small right max-width="50" class="mr-2 blue lighten-1 float-right"
+												 rounded dark @click.stop="openQuick(bussinfo)">批量</v-btn>
+												<!-- 户新建时，至少保留一个户 -->
+												<v-btn v-if="is_btn_add && bussinfoItems.length > 1" float small right max-width="50" class="mr-2 red lighten-1 float-right"
+												 rounded dark @click.stop="delItem(i)">删除</v-btn>
+											</v-col>
+											<span>{{bussinfo.zl}}</span>
+										</v-row>
+									</v-expansion-panel-header>
+									<v-expansion-panel-content>
+										<bit-res-h :h="bussinfo" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
+									</v-expansion-panel-content>
+								</v-expansion-panel>
+							</v-expansion-panels>
+						</div>
 					</v-form>
 					<template>
 						<v-row justify="center">
@@ -147,6 +171,7 @@
 			ziyuanLoadSt:'',
 		}),
 		created() {
+			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数', this.paramObj)
 			this.ywdl = this.paramObj.ywdl
@@ -173,8 +198,10 @@
 			setTitle(){
 				if (this.ywdl == 6708) {
 					this.$setAppBar("户新建详情")
-				} else {
+				} else if(this.ywdl == 6713){
 					this.$setAppBar("户注销详情")
+				} else {
+					this.$setAppBar("户详情")
 				}
 			},
 			/**
@@ -288,7 +315,7 @@
 					}
 				} else if (this.ywxh == 8033) { //注销first
 					this.is_btn_zx = true
-				} else if (this.ywxh == 8023) { //新建first
+				} else if (this.ywxh == 8023 && !this.paramObj.type) { //新建first
 					let obj = {}
 					this.bussinfoItems.push(obj)
 					this.is_btn_add = true
@@ -303,8 +330,7 @@
 
 					for (let i = 0; i < this.bussinfoItems.length; i++) {
 						let obj = this.bussinfoItems[i]
-						if (parseFloat(obj.jzmj * 1000) / 1000 != Math.floor((parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)) * 1000) /
-							1000) {
+						if (parseFloat(obj.jzmj).toFixed(2) != (parseFloat(parseFloat(obj.tnjzmj) + parseFloat(obj.ftjzmj)).toFixed(2))) {
 							this.$message.error('序号' + (i + 1) + '的户建筑面积必须等于分摊建筑面积与套内建筑面积之和，请确认!')
 							return false
 						}

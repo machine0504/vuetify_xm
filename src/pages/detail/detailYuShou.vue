@@ -20,21 +20,21 @@
 
 
 			<!-- 将登人 -->
-			<template v-if="jdrData.length > 0">
+			<template v-if="listData.jd_gr.length > 0">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="将登人(所有权)">
 						</bit-title>
 					</div>
-					<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
+					<div class="modules-content" v-for="(gr, index) in listData.jd_gr" :key="'index2_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="角色" disabled :rules="formRules.NOEmpty" v-model="gr.grlb"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled :rules="formRules.NOEmpty" v-model="gr.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" disabled :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" disabled v-model="gr.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="gr.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" :disabled="!canEdit" v-model="gr.lxdh"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -45,13 +45,13 @@
 
 
 			<!-- 将登房 -->
-			<template v-if="zhlist && zhlist.length > 0">
+			<template v-if="listData.jd_f && listData.jd_f.length > 0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
 					<div class="modules-content">
 						<v-row class="pa-0 ma-0">
 							<v-expansion-panels>
-								<v-expansion-panel v-for="(item,i) in zhlist" :key="i">
+								<v-expansion-panel v-for="(item,i) in listData.jd_f" :key="i">
 								<v-expansion-panel-header>
 									<v-row>
 										<v-col class="pa-1 px-2" cols="12">
@@ -76,38 +76,24 @@
 			</template>	
 
 			<!-- 将登权利 -->
-			<template>
+			<template v-if="listData.jd_ql.syq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登权利(所有权)"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" disabled :items="gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" disabled :items="qlxzData" v-model="jdqlData.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" disabled :items="qllxData" v-model="jdqlData.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="起始日期" v-model="jdqlData.qlqsrq" :max="jdqlData.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date disabled label="结束日期" :min="jdqlData.qlqsrq" :rules="formRules.NOEmpty" v-model="jdqlData.qljsrq" ></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :disabled="!canEdit" :items="gyqkArr" v-model="listData.jd_ql.syq.gyqk"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :disabled="!canEdit" :items="qlxzData" v-model="listData.jd_ql.syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :disabled="!canEdit" :items="qllxData" v-model="listData.jd_ql.syq.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit" label="起始日期" v-model="listData.jd_ql.syq.qlqsrq" :max="listData.jd_ql.syq.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit" label="结束日期" :min="listData.jd_ql.syq.qlqsrq" :rules="formRules.NOEmpty" v-model="listData.jd_ql.syq.qljsrq" ></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
 					</div>
 				</div>
 			</template>	
-
-			<!-- 下一步 填写合同-->
-			<template v-if="this.ywbh == ''">
-				<div class="modules-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
-							</v-col>
-						</v-row>
-					</div>
-				</div>
-			</template>
 
 			<!-- 从填写合同后返回 -->
 			<template v-if="this.ywbh != ''">
@@ -125,16 +111,8 @@
 				</div>
 
 				<!-- 上传资料 -->
-				<template v-if="zjlbData.length>0">
-					<div class="modules-div">
-						<div class="bit-title">
-							<bit-title title="已上传附件资料"></bit-title>
-						</div>
-						<div class="modules-content" v-for="(up, index) in zjlbData" :key="index">
-							<div class="zj-title"><span>{{up.wjmc}}:</span></div>
-							<up-load :display="false" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></up-load>
-						</div>
-					</div>
+				<template v-if="zjlbData && zjlbData.length>0">
+					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
 
 				<!-- 按钮 -->
@@ -150,7 +128,8 @@
 						</v-row>
 					</div>
 				</div> -->
-				<div class="modules-div">
+
+				<div class="modules-div" v-if="canEdit == false">
 					<div class="btn-div">
 						<v-row justify="center">
 							<template>
@@ -161,6 +140,22 @@
 						</v-row>
 					</div>
 				</div>
+
+				<!-- 按钮 -->
+				<div class="modules-div" v-else>
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+									<v-btn class="px-3" x-large color="primary" @click="submitFn">确认并提交管理部门</v-btn>
+									<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+								</div>
+							</v-col>
+						</v-row>
+					</div>
+				</div>
+
 			</template>
 		</v-form>
 
@@ -180,7 +175,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
-import upLoad from '@/components/uploads/index';
+import upLoad from '@/components/uploads/zjdata';
 export default {
 	components: { upLoad },
 	data() {
@@ -215,7 +210,9 @@ export default {
 				qhh:'',
 				yxdshh:''
 			},
-			htwh:null
+			canEdit:false,
+			htwh:null,
+			listData:{},
 		};
 	},
 	async activated() {
@@ -274,6 +271,11 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
 					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
+					if(this.ywdy.hddy.hdwzh=='首活动'){
+						this.canEdit = true;
+					}else{
+						this.canEdit = false;
+					}
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
@@ -286,7 +288,7 @@ export default {
 					this.jdqlData = res1.jd_ql.syq;
 
 					this.jdrData = res1.jd_gr;
-
+					this.listData = res1;
 					this.$loading.hide();
 					this.ifShow = true;
 				}).catch(async err => {
@@ -294,13 +296,13 @@ export default {
 					console.log(err);
 					await this.$loading.hide();
 				});
-				await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
-						this.zjlbData = res.total;
-						this.zjlbLoadSt = 'success';
-						await this.$loading.hide();
-					}).catch(async err => {
-						await this.$loading.hide();
-					});
+			await this.$api.getZjList({ ywbh: this.ywbh }).then(async res => {
+					this.zjlbData = res.total;
+					this.zjlbLoadSt = 'success';
+					await this.$loading.hide();
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -310,48 +312,9 @@ export default {
 				if (callback == void 0) {
 					callback = () => {};
 				}
-				//组装数据
-				let data = {};
-				data.ywbh = this.ywbh;
-				data.ywxh = this.ywxh;
-					//活动
-				data.hd = {};
-				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
-					//将登人
-				data.jd_gr = [];
-				let aaa = {};
-				// data.jd_gr.qllb = this.ywdy.hddy.hdczqllb;//"所有权"
-				aaa.qllb = "所有权";//"所有权"
-				if(this.grInfo.dwinfo){
-					aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
-					aaa.grqch = this.grInfo.dwinfo.dwqch;//单位全称
-					aaa.zjlb = this.grInfo.dwinfo.zjlb;//证件类别
-					aaa.zjhm = this.grInfo.dwinfo.zjhm;//证件号码
-					aaa.lxdh = this.grInfo.dwinfo.lxdh;//联系电话
-				}else{
-					aaa.grlb = "个人";//个人
-					aaa.grqch = this.grInfo.grqch;//单位全称
-					aaa.zjlb = this.grInfo.zjlb;//证件类别
-					aaa.zjhm = this.grInfo.zjhm;//证件号码
-					aaa.lxdh = this.grInfo.lxdh;//联系电话
-				}
-				data.jd_gr.push(aaa);
-					//将登权利
-				data.jd_ql = {};
-				data.jd_ql.syq = {};
-				data.jd_ql.syq.qllx = this.jdqlData.qllx;
-				data.jd_ql.syq.qlxz = this.jdqlData.qlxz;
-				data.jd_ql.syq.qllb = "所有权";
-				data.jd_ql.syq.qljsrq = this.jdqlData.qljsrq;
-				data.jd_ql.syq.qlqsrq = this.jdqlData.qlqsrq;
-				data.jd_ql.syq.gyqk = "单独所有";
-
-					//将登房
-				data.jd_f = {};
-				data.jd_f.zhlist = this.zhlist;
-				console.log("data----")
-				console.log(data)
-				await this.$api.saveData(data).then(async res => {
+				console.log("listData1111");
+				console.log(this.listData);
+				await this.$api.saveData(this.listData).then(async res => {
 						this.ywbh = res;
 						callback();
 					}).catch(async err => {

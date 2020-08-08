@@ -60,7 +60,7 @@
 						<template v-if="sort.module=='yd_ql'">
 							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
 						</template>
-
+						
 				</div>
 			</template>
 			
@@ -86,7 +86,7 @@
 						<bit-title title="合同维护"></bit-title>
 					</div>
 					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn1(ht)">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
 						</v-btn>
 					</div>
@@ -112,7 +112,7 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="5" lg="3">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人')">分享二维码给购房人</v-btn>
+								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
 							</v-col>
 						</v-row>
 					</div>
@@ -318,7 +318,7 @@ export default {
 			});
 		},
 		//分享二维码
-		async shareFn(str) {
+		async shareFn(str,fillType) {
 			await this.$loading.show();
 			//保存
 			await this.saveFn(async()=>{
@@ -333,7 +333,7 @@ export default {
 				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 				await this.$loading.hide();
 				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
+					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=${fillType}`),
 					shareType: sessionId
 				});
 			})

@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -20,15 +20,18 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" v-model="item.llywmc" disabled></bit-input>
 						</v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-                            <bit-input auto-grow label="实际业务名称" v-model="item.sjywmc" disabled></bit-input>
-                        </v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
+						<v-col cols="12" sm="12" md="6" lg="4">
+						    <bit-input auto-grow label="地籍区名称" v-model="item.djqmc" disabled></bit-input>
+						</v-col>
+                       <!-- <v-col cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="业务名称" v-model="item.sjywmc" disabled></bit-input>
+                        </v-col> -->
+                        <!-- <v-col cols="12" sm="12" md="6" lg="4">
                             <bit-input auto-grow label="创建人" v-model="item.cjrmc" disabled></bit-input>
                         </v-col>
                         <v-col cols="12" sm="12" md="6" lg="4">
                             <bit-input auto-grow label="创建人单位名称" v-model="item.cjrdwmc" disabled></bit-input>
-                        </v-col>
+                        </v-col> -->
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
@@ -48,7 +51,7 @@
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7783 || ywxh==7793 || ywxh==7803 || ywxh==7813">
+		<template v-if="ywxh==7773 || ywxh==7783 || ywxh==7793 || ywxh==7803 || ywxh==7813">
 			<div class="bit-title">
 				<bit-title title="地籍区列表"></bit-title>
 			</div>
@@ -98,9 +101,8 @@
 <script>
 	import Vue from 'vue';
     import {
-        zy_querybycjrdwmc_all,
-        zyyw_querylistBydwmc,
-        zyBusinessDelete, zy_query
+        zyyw_querylist,
+        zy_query
     } from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -143,7 +145,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7783 || this.ywxh==7793 || this.ywxh==7803 || this.ywxh==7813){
+				if(this.ywxh==7773 || this.ywxh==7783 || this.ywxh==7793 || this.ywxh==7803 || this.ywxh==7813){
 					this.ziyuanFresh()
 				}
 			}
@@ -187,7 +189,7 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'djq', 1, 999, {
+				zyyw_querylist(this.ywxh, 'djq', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "djq"
 				}).then(resp => {
@@ -200,7 +202,7 @@
 					// zl:this.zl,
 					// djqxh:this.djqxh
 				}
-				zy_querybycjrdwmc_all('djq', postData).then(resp => {
+				zy_query('djq', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},

@@ -4,10 +4,9 @@ import Vue from 'vue';
 import Router from '@/router/router.js';
 const storage = window.localStorage || localStorage;
 const session = window.sessionStorage || sessionStorage;
-import baseconf from '@/common/baseurl.js';
 
 const service = axios.create({
-	baseURL: baseconf.baseUrl,
+	baseURL: window.baseConfig.baseUrl,
 	timeout: 60000, //超时15s
 });
 //请求之前
@@ -59,7 +58,7 @@ service.interceptors.response.use(async response => {
 				onPress: () => {
 					storage.clear();
 					session.clear();
-					if (baseconf.baseconf.client == 'amazon') {
+					if (window.baseConfig.versionType.indexOf('aws')==0) {
 						Router.replace('/login')
 					} else {
 						if (storage.getItem('_fromLogin')) {
@@ -102,13 +101,14 @@ service.interceptors.response.use(async response => {
 			await Vue.prototype.$confirm('未登录或登录已过期!code_002', [{
 				text: '知道了',
 				onPress: () => {
+					let _fromLogin = storage.getItem('_fromLogin');
 					storage.clear();
 					session.clear();
-					if (baseconf.baseconf.client == 'amazon') {
+					if (window.baseConfig.versionType.indexOf('aws')==0) {
 						Router.replace('/login')
 					} else {
-						if (storage.getItem('_fromLogin')) {
-							Router.replace(`${storage.getItem('_fromLogin')}`)
+						if (_fromLogin) {
+							Router.replace(`${_fromLogin}`)
 						}
 					}
 				}

@@ -1,7 +1,7 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="yewuFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -10,7 +10,13 @@
 				</template>
 			</bit-title>
 		</div>
-		<div>
+		<div v-if="yewuLoadSt != 'success'">
+			<v-card min-height="250px">
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+			</v-card>
+		</div>
+		<div v-if="yewuLoadSt == 'success'">
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -39,11 +45,17 @@
 			新建
 		</v-btn>
 		<!-- 可操作的资源列表 -->
-		<template v-if="ywxh==7703 || ywxh==7713">
+		<template v-if="ywxh==7693 || ywxh==7703 || ywxh==7713">
 			<div class="bit-title">
 				<bit-title title="个人列表"></bit-title>
 			</div>
-			<div>
+			<div v-if="ziyuanLoadSt != 'success'">
+				<v-card min-height="250px">
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
+				</v-card>
+			</div>
+			<div v-if="ziyuanLoadSt == 'success'">
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
@@ -64,6 +76,9 @@
 						</v-btn>
 						<v-btn v-if="ywxh==7713" x-large color="primary" @click="goChange(item)">
 							变更
+						</v-btn>
+						<v-btn v-if="ywxh==7693" x-large color="primary" @click="zyDetail(item)">
+							详情
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -86,6 +101,8 @@
 		data: () => ({
 			yewuItems: [],
 			ziyuanItems: [],
+			ziyuanLoadSt: '',
+			yewuLoadSt: '',
 			ywdl: null,
 			ywxh: null, //业务序号
 		}),
@@ -102,7 +119,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh()
-				if(this.ywxh==7703 || this.ywxh==7713){
+				if(this.ywxh==7693 || this.ywxh==7703 || this.ywxh==7713){
 					this.ziyuanFresh()
 				}
 			}
@@ -129,11 +146,12 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'gr', 1, 999, {
+				zyyw_querylistBydwmc(this.ywxh, 'gr', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
 					zylx: "gr"
 				}).then(resp => {
 					this.yewuItems = resp.rows
+					this.yewuLoadSt = 'success'
 				})
 			},
 			//可操作的资源列表
@@ -143,6 +161,7 @@
 				}
 				zy_querybycjrdwmc_all('gr', postData).then(resp => {
 					this.ziyuanItems = resp.rows
+					this.ziyuanLoadSt = 'success'
 				})
 			},
 			//提交
@@ -205,7 +224,7 @@
 				}
 			},
 			zyDetail(_item){
-				this.$bit.router.push('/ctt/res/gr/detail',{
+				this.$bit.router.push('/ctt/res/gr/yw/detail',{
 					type:'zyxx',//区分资源列表中详细和注销与变更的
 					ywxh:this.ywxh,
 					grxh:_item.grxh,

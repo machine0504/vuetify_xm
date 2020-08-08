@@ -104,7 +104,6 @@
 /*eslint-disable*/
 import Vue from 'vue';
 import { loginApi } from "../../../apis/login-login";
-import { baseconf } from "../../../common/baseurl";
 export default {
   data() {
     return {
@@ -253,25 +252,14 @@ export default {
               let isLogin = Boolean(localStorage["isLogin"]);
               this.$store.commit("isLogin", isLogin);
               this.$store.commit("isToken", res);
-              if (baseconf.sysid == "yth") {
-                this.$router.push({
-                  name:'index',
-                  params:{
-                    account: this.lxdh,
-                    password: this.dlmm,
-                    firstlogin: 1
-                  }
-                })
-              } else {
-                this.$router.push({
-                  name:'ctt',
-                  params:{
-                    account: this.lxdh,
-                    password: this.dlmm,
-                    firstlogin: 1
-                  }
-                })
-              }
+              this.$router.push({
+                name:'index',
+                params:{
+                  account: this.lxdh,
+                  password: this.dlmm,
+                  firstlogin: 1
+                }
+              })
             })
             .catch(err => {
               this.$message.error(err);

@@ -65,7 +65,6 @@
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
-import baseconf from '@/common/baseurl.js';
 export default {
 	name: 'App',
 	data() {
@@ -104,6 +103,7 @@ export default {
 	},
 	async mounted() {
 		let _this = this;
+		
 		if (this.cordova && !this.appShow) {
 			if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
 				this.appShow=true;
@@ -121,7 +121,7 @@ export default {
 								let _version = +(version + '').split('.').join('');
 								this._dqversion = version;
 								console.log('获取当前版本成功：', version);
-								await this.$http.get(baseconf.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
+								await this.$http.get(window.baseConfig.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
 										let res;
 										if (typeof response == 'string') {
 											res = JSON.parse(response);
@@ -204,13 +204,11 @@ export default {
 		}
 	},
 	async created() {
-		console.log(`当前版本：${baseconf.baseUrl}`);
-		console.log(`当前版本：${baseconf.versionUrl}`);
 		this.cordova = window.cordova ? window.cordova : null;
 		if (this.cordova) {
 			this.appShow = false;
 		}
-		if (baseconf.baseconf.client == 'amazon') {
+		if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 			this.wanshiscan = false;
 			let cordova = window.cordova;
 			if (cordova) {
@@ -224,7 +222,7 @@ export default {
 				}
 				this.load();
 			}
-		} else if (baseconf.baseconf.client == 'tls') {
+		} else if (window.baseConfig.versionType.indexOf('tl')!=-1) {
 			this.wanshiscan = true;
 		}
 		if (localStorage['isLogin'] !== undefined) {
@@ -232,10 +230,10 @@ export default {
 			this.$store.commit('isLogin', isLogin);
 			let ua = navigator.userAgent;
 		}
-		Vue.prototype.$selectList = {};
-		if (!Vue.prototype.tempSelectList) {
+		let tempSelectListArr = JSON.parse(window.localStorage.getItem('tempSelectList'));
+		if (!tempSelectListArr) {
 			//数据字典
-			await this.$http.get('/dictionary/all', { bitload: false }).then(res => {
+			await this.$http.get('/dictionary/all').then(res => {
 				let tempSelectList = {};
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
@@ -246,11 +244,10 @@ export default {
 					}
 				}
 				window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-				this.$store.commit('dicton', JSON.parse(window.localStorage.getItem('tempSelectList')));
 				//将数据字典挂载到vue上
-				Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
+				Vue.prototype.$selectList = tempSelectList;
 			}).catch(err=>{
-				console.log('数据字典错误!')
+				console.log('数据字典错误!');
 			});
 		} else {
 			console.log(587);

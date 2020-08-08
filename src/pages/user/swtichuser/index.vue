@@ -17,7 +17,6 @@
 	</v-container>
 </template>
 <script>
-import baseconf from '@/common/baseurl.js';
 export default {
 	data() {
 		return {
@@ -33,17 +32,6 @@ export default {
 						});
 					}
 				},
-				//孟秀明
-				// {
-				//   text: "消费者",
-				//   icon: "mdi-account",
-				//   fn: () => {
-				//     this.loginFn({
-				//       account: "18225621182",
-				//       password: "123456",
-				//     });
-				//   },
-				// },
 				// 张凯
 				{
 					text: '消费者',
@@ -76,7 +64,7 @@ export default {
 					}
 				},
 				{
-					text: '存量房主',
+					text: '资规',
 					icon: 'mdi-garage-variant',
 					fn: () => {
 						this.loginFn({
@@ -91,6 +79,16 @@ export default {
 					fn: () => {
 						this.loginFn({
 							account: '13808205237',
+							password: '123456'
+						});
+					}
+				},
+				{
+					text: '经纪企业',
+					icon: 'mdi-home-flood',
+					fn: () => {
+						this.loginFn({
+							account: '18202867959',
 							password: '123456'
 						});
 					}
@@ -144,6 +142,7 @@ export default {
 				let timer = setTimeout(async ()=>{
 					clearTimeout(timer);
 					await this.$api.getGrInfo().then(async res=>{
+						res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);
 						await this.$loading.hide();
@@ -156,7 +155,7 @@ export default {
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
 				await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-							if (baseconf.baseconf.client == 'amazon') {
+							if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 								await this.$router.replace('/login');
 							}
 						}}

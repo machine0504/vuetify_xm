@@ -147,6 +147,11 @@ export default [
 		meta:{ title: '单位'}
 	},
 	{
+		path: 'res/dw/cancel',
+		component: () => import('@/pages/ctt/res/dw/detail'),
+		meta:{ title: '单位'}
+	},
+	{
 	 	path: 'res/ndw/list',
 	 	component: () => import('@/pages/ctt/res/ndw/list'),
 	 	meta:{ title: '单位'}
@@ -162,6 +167,21 @@ export default [
 		meta:{ title: '单位详情',cttBar: true}
 	},
 	{
+		path: 'res/ndw/change',
+		component: () => import('@/pages/ctt/res/ndw/change'),
+		meta:{ title: '单位变更详情',cttBar: true}
+	},
+	{
+		path: 'res/ndw/split',
+		component: () => import('@/pages/ctt/res/ndw/split'),
+		meta:{ title: '单位拆分详情',cttBar: true}
+	},
+	{
+		path: 'res/ndw/merge',
+		component: () => import('@/pages/ctt/res/ndw/merge'),
+		meta:{ title: '单位合并详情',cttBar: true}
+	},
+	{
 		path: 'res/gr/list',
 		component: () => import('@/pages/ctt/res/gr/list'),
 		meta:{ title: '个人'}
@@ -172,12 +192,12 @@ export default [
 		component: () => import('@/pages/ctt/res/gr/detail'),
 		meta:{ title: '个人业务详情',cttBar: true}
 	},
-	// {
-	// 	path: 'res/gr/change',
-	// 	name: 'ctt-res-gr-change',
-	// 	component: () => import('@/pages/ctt/res/gr/change'),
-	// 	meta:{ title: '个人变更详情',cttBar: true}
-	// },
+	{
+		path: 'res/gr/change',
+		name: 'ctt-res-gr-change',
+		component: () => import('@/pages/ctt/res/gr/change'),
+		meta:{ title: '个人变更详情',cttBar: true}
+	},
     //地籍区
     {
         path: 'res/djq/list',

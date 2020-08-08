@@ -1,4 +1,5 @@
 <template>
+	<div>
 	<v-row>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地序号" v-model="zd.zdxh" disabled></bit-input>
@@ -10,9 +11,9 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地登记单元代码" v-model="zd.zddjdydm" auto-grow disabled></bit-input>
 		</v-col>
-		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地代码" v-model="zd.zddm" auto-grow disabled></bit-input>
-		</v-col> -->
+		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="宗地特征码1" v-model="zd.zdtzm1" :items="$selectList.zdtzm1" 
 			:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
@@ -28,6 +29,11 @@
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="小区/院号" v-model="zd.xqyh" :rules="validateRules.NOEmpty"
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
+		</v-col>
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<bit-input label="坐落" v-model="zd.zl" disabled auto-grow></bit-input>
+			<!-- <bit-input label="坐落" v-model="zd.zl" :rules="validateRules.NOEmpty"
+			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input> -->
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="东至" v-model="zd.dz" :rules="validateRules.NOEmpty" auto-grow
@@ -46,14 +52,9 @@
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="坐落" v-model="zd.zl" disabled auto-grow></bit-input>
-			<!-- <bit-input label="坐落" v-model="zd.zl" :rules="validateRules.NOEmpty"
-			maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input> -->
-		</v-col>
-		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select label="面积单位" v-model="zd.mjdw" :items="$selectList.mjdw" 
-			:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
-		</v-col> -->
+			disabled item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
+		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地面积" v-model="zd.zdmj" :rules="validateRules.mjRules" suffix="㎡"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
@@ -82,7 +83,7 @@
 			<bit-input label="建筑限高" v-model="zd.jzxg" :rules="validateRules.float2Rules"
 			maxlength="5" :counter="5" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="要素代码" v-model="zd.ysdm" :rules="validateRules.NOEmpty"
 			maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
@@ -90,7 +91,7 @@
 			<bit-input label="图幅号" v-model="zd.tfh" :rules="validateRules.NOEmpty"
 			maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
-		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地图元序号" v-model="zd.zdtyxh" :rules="validateRules.intMaxLength(10)"
 			maxlength="10" :counter="10"  :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col>
@@ -103,11 +104,25 @@
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 	</v-row>
+			<div v-if="zd.zdxh" class="page-apply pa-4">
+				<div class="modules-div">
+					<div class="modules-content">
+						<div class="zj-title"><span>宗地矢量图:</span></div>
+						<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1609" :wjmc="zdslt" :uploadUnable="ifEdit" :imgdata="uploadList"></bit-res-upload>
+					</div>
+					<div class="modules-content">
+						<div class="zj-title"><span>宗地影像图:</span></div>
+						<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1610" :wjmc="zdyxt" :uploadUnable="ifEdit" :imgdata="zdyxtList"></bit-res-upload>
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- 上传资料 -->
 </template>
 
 <script>
 	import validateRules from '@/common/validate-rules'
-	import { zy_querybycjrdwmc_all } from '@/apis/ctt-yw/zy.js'
+	import { zy_querybycjrdwmc_all, zy_query } from '@/apis/ctt-yw/zy.js'
 	export default {
 			props: {
 				zd: {
@@ -126,6 +141,10 @@
 					type: String,
 					default: "py-0"
 				},
+				ywbh:{
+					type: String,
+					default: ""
+				},
 			},
 			data() {
 				return {
@@ -133,13 +152,18 @@
 					validateRules: {
 						...validateRules
 					},
-					djzqxhItems: []
+					djzqxhItems: [],
+					zjlbData: [],
+					uploadList:[],
+					zdyxtList:[],
+					zdslt:'宗地矢量图',
+					zdyxt:'宗地影像图'
 				}
 			},
 			created() {
 				console.log("公共宗地组件", this.zd)
 				//初始化地籍子区数据
-				zy_querybycjrdwmc_all('djzq').then(res => {
+				zy_query('djzq').then(res => {
 					console.log('初始化',res)
 					if(res && res.rows && res.rows.length>0){
 						this.djzqxhItems = res.rows

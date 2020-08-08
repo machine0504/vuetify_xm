@@ -185,7 +185,6 @@
 
 </template>
 <script>
-import baseUrl from '@/common/baseurl.js';
 import Vue from 'vue'
 export default {
   components: {
@@ -250,7 +249,7 @@ export default {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(baseUrl.baseconf.client == "amazon"){//是亚马逊就不需要申报，也不需要拉取建行
+    if(window.baseConfig.versionType.indexOf('aws')!=-1){//是亚马逊就不需要申报，也不需要拉取建行
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;
@@ -382,32 +381,44 @@ export default {
         data.payItems = [];
         if(this.checkbox1 == true){
             for(let i = 0; this.chenShouData.length > i; i++){
-                data.payItems.push(this.chenShouData[i].sfzjxh);
+                if(this.chenShouData[i].sfzzt != "1"){
+                    data.payItems.push(this.chenShouData[i].sfzjxh);
+                }
             }
         }
         if(this.checkbox1_2 == true){
             for(let i = 0; this.zhuanRangData.length > i; i++){
-                data.payItems.push(this.zhuanRangData[i].sfzjxh);
+                if(this.zhuanRangData[i].sfzzt != "1"){
+                    data.payItems.push(this.zhuanRangData[i].sfzjxh);
+                }
             }
         }
         if(this.checkbox2 == true){
             for(let i = 0; this.allList.ldgh.length > i; i++){
-                data.payItems.push(this.allList.ldgh[i].sfzjxh);
+                if(this.allList.ldgh[i].sfzzt != "1"){
+                    data.payItems.push(this.allList.ldgh[i].sfzjxh);
+                }
             }
         }
         if(this.checkbox3 == true){
             for(let i = 0; this.allList.fei.length > i; i++){
-                data.payItems.push(this.allList.fei[i].sfzjxh);
+                if(this.allList.fei[i].sfzzt != "1"){
+                    data.payItems.push(this.allList.fei[i].sfzjxh);
+                }
             }
         }
         if(this.checkbox4 == true){
             for(let i = 0; this.allList.fksfk.length > i; i++){
-                data.payItems.push(this.allList.fksfk[i].sfzjxh);
+                if(this.allList.fksfk[i].sfzzt != "1"){
+                    data.payItems.push(this.allList.fksfk[i].sfzjxh);
+                }
             }
         }
         if(this.checkbox5 == true){
             for(let i = 0; this.allList.wxzj.length > i; i++){
-                data.payItems.push(this.allList.wxzj[i].sfzjxh);
+                if(this.allList.wxzj[i].sfzzt != "1"){
+                    data.payItems.push(this.allList.wxzj[i].sfzjxh);
+                }
             }
         }
         await this.$http.post('/pay/createOrder', data).then(res => {
@@ -451,7 +462,7 @@ export default {
             this.$message.success("支付成功!");
             this.$bit.router.back();
         });
-        // if(baseUrl.version == "test"){
+        // if(window.baseConfig.version == "test"){
         //     //  this.$http2.post('/sfzj/paying', data2).then(res => {
         //     // });
 
