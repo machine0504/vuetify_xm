@@ -45,15 +45,18 @@
 				<bit-title title="期幢列表"></bit-title>
 			</div>
 			<div>
+				<v-alert color="blue" border="left" elevation="2" colored-border dense icon="mdi-message-text">
+					<strong>说明：幢的所有权人可以查询到自己名下的期幢，然后发起期转现新建业务。</strong>
+				</v-alert>
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
 							</v-col>
-							<v-col cols="12" sm="12" md="6" lg="4">
+							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
-							</v-col>
+							</v-col> -->
 							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="总层数" v-model="item.zcs" disabled></bit-input>
 							</v-col> -->
@@ -173,14 +176,17 @@
 			},
 			//期转现新建-填写，可操作的资源列表
 			ziyuanFresh() {
-				let postData = {
-					jzhwzht: 2,
-					zl: this.zl,
-					xmmc: this.xmmc,
-					zxh: this.zxh,
-				}
+				// let postData = {
+				// 	jzhwzht: 2,
+				// 	zl: this.zl,
+				// 	xmmc: this.xmmc,
+				// 	zxh: this.zxh,
+				// }
 				//todo:查询所有权人单位名称是当前登录者单位名称的，可以做期转现新建的期幢
-				zy_querybycjrdwmc_all('zh1', postData).then(resp => {
+				this.$http.post("/businesszy/getQzxZhBytoken", {
+					pageno: 1,
+					pagesize: this.$CT.PAGESIZI_YEWU,
+				}).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},
