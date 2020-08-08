@@ -6,29 +6,58 @@ function menuRouter(res, dwlb, typeArray) {
     //console.log(res)
     let url = ''
     res.forEach((item, i) => {
-        typeArray.push({
-            name:item.hdmc.indexOf("/") == -1? item.hdmc: item.hdmc.split("/")[0],
-            fn: () => {
-                Vue.prototype.$bit.router.push(
-                    //根据后台返回判断跳转路由
-                    item.children.length <= 1? item.hddyymxh.indexOf("[") !== -1
-                            ? JSON.parse(item.hddyymxh).some((v) => {
-                                if (v.role.indexOf(dwlb) !== -1) {
-                                    url = v.url.split("~")[0] + item.children[0].ywdyxh;
-                                    return url;
-                                }
-                            }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
-                    {
-                        data: item.children.length <= 1 ? "" : item.children,
-                    },
-                    true
-                );
-            },
-            show: true,
-            src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
-        });
+		if(item.xtmc === "一体化"){
+			typeArray.push({
+				name:item.hdmc.indexOf("/") == -1? item.hdmc: item.hdmc.split("/")[0],
+				fn: () => {
+					Vue.prototype.$bit.router.push(
+						//根据后台返回判断跳转路由
+						item.children.length <= 1? item.hddyymxh.indexOf("[") !== -1
+								? JSON.parse(item.hddyymxh).some((v) => {
+									if (v.role.indexOf(dwlb) !== -1) {
+										url = v.url.split("~")[0] + item.children[0].ywdyxh;
+										return url;
+									}
+								}) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+						{
+							data: item.children.length <= 1 ? "" : item.children,
+						},
+						true
+					);
+				},
+				show: true,
+				src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+					? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+					: require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+			});
+		} else {
+			if (item.xtmc === '交易') {
+				typeArray.push({
+					name: item.llywmc,
+					fn: () => {
+						Vue.prototype.$bit.router.push(item.hddyymxh,true);
+					},
+					show: true,
+					// src: require(`../../assets/zjfg1/${item.llywmc
+					// 				.replace(new RegExp(/(：)/g), '')
+					// 				.replace('|', '')
+					// 				.replace('+', '')
+			        // 				.replace('/', '')}.svg`)
+			        src:require('../../assets/icon.png')
+				});
+			} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
+				for(let sunItem of item.children){
+					typeArray.push({
+						name: sunItem.llywmc+"-"+sunItem.hdmc,//业务名称+步骤
+						fn: () => {
+							Vue.prototype.$bit.router.push(sunItem.hddyymxh,true);
+						},
+						show: true,
+						src:require('../../assets/icon.png')
+					});
+				}
+			}
+		}
     });
     return typeArray
 }
