@@ -25,3 +25,4 @@ alias.config.js
 /ui
 /ii
 /src/common/baseurl.js
+/public/config.js

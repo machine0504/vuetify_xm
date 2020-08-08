@@ -230,10 +230,10 @@ export default {
 			this.$store.commit('isLogin', isLogin);
 			let ua = navigator.userAgent;
 		}
-		Vue.prototype.$selectList = {};
-		if (!Vue.prototype.tempSelectList) {
+		let tempSelectListArr = JSON.parse(window.localStorage.getItem('tempSelectList'));
+		if (!tempSelectListArr) {
 			//数据字典
-			await this.$http.get('/dictionary/all', { bitload: false }).then(res => {
+			await this.$http.get('/dictionary/all').then(res => {
 				let tempSelectList = {};
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
@@ -244,11 +244,10 @@ export default {
 					}
 				}
 				window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-				this.$store.commit('dicton', JSON.parse(window.localStorage.getItem('tempSelectList')));
 				//将数据字典挂载到vue上
-				Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
+				Vue.prototype.$selectList = tempSelectList;
 			}).catch(err=>{
-				console.log('数据字典错误!')
+				console.log('数据字典错误!');
 			});
 		} else {
 			console.log(587);
