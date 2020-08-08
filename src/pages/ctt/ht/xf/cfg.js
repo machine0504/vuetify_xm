@@ -20,7 +20,7 @@ let cfg = [
         content: () => import('./chapter4')
     },
     {
-        title: '第五章 面积差异处理方式',
+        title: '第五章 商品房质量及保修责任',
         name:'chapter5',
         content: () => import('./chapter5')
     },
