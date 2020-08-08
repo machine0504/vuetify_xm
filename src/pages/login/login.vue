@@ -124,7 +124,7 @@ export default {
             });
         }else{
 					await this.$bit.storage.clear();
-					await this.$bit.session.clear();
+          await this.$bit.session.clear();
 				}
       }
     },
@@ -137,8 +137,8 @@ export default {
     async testapi() {
       if (this.$refs.form.validate()) {
         await loginApi({ account: this.username, password: this.password }).then(async res => {
-            await this.$bit.storage.clear();
-            await this.$bit.session.clear();
+            // await this.$bit.storage.clear();
+            // await this.$bit.session.clear();
             await this.$bit.storage.setItem('isLogin', true);
             await this.$bit.storage.setItem('isToken', res);
             let isLogin = Boolean(localStorage["isLogin"]);
