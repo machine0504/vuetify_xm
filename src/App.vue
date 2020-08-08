@@ -317,7 +317,7 @@ export default {
 		fnScan() {
 			if (this.$bit.plugins.bitScan) {
 				this.$bit.plugins.bitScan().then(url => {
-					if(url.result.indexOf('bitscan')==0){
+					if(url.result.indexOf('bitscan')!=-1){
 						if(this.$route.path=='/index'){
 							this.$bit.router.replace(url.result.split('bitscan')[1]);
 						}else{

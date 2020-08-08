@@ -214,7 +214,7 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb!='所有权抵押权'){
 					console.log('当前业务:并案')
 					if(callback){callback()}
 				}else{
