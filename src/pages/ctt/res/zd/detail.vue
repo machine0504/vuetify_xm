@@ -8,7 +8,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(zdItem,i) in bussinfoItems" :key="i">
 					<v-card-text>
-						<bit-res-zd :zd="zdItem" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-zd>
+						<bit-res-zd :zd="zdItem" :ywbh="yw_obj.ywbh" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-zd>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -30,7 +30,8 @@ import {
 	zy_add,
 	zyCancel,
 	zy_query,
-	zy_queryywdetail
+	zy_queryywdetail,
+	zy_query_wj
 } from '@/apis/ctt-yw/zy.js'
 export default {
 	data() {
@@ -88,6 +89,9 @@ export default {
 						this.fixZdtzm(resp.zd)
 					}
 					this.checkIfEdit()
+					// this.$http.get(`file/getPicsByZy?zylx=zd&zyid=`+resp.zd[0].zdxh).then(res => {
+					//   console.log('打印下请求的文件res',res)
+					// });
 				})
 			}
 		},
