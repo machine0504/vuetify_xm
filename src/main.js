@@ -119,6 +119,10 @@ Vue.use(BitResGr)
 import BitResGr2 from '@/components/res/bit-res-gr2/index.js'
 Vue.use(BitResGr2)
 
+//资源-上传组件：bit-res-upload
+import BitResUpload from '@/components/res/bit-res-upload/index.js'
+Vue.use(BitResUpload)
+
 //CTT活动组件
 import BitHd from '@/components/res/bit-hd/index.js'
 Vue.use(BitHd)
