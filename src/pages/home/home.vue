@@ -211,11 +211,14 @@ export default {
 											this.$bit.router.push(item.hddyymxh,true);
 										},
 										show: true,
-										src: require(`../../assets/zjfg1/${item.llywmc
-														.replace(new RegExp(/(：)/g), '')
-														.replace('|', '')
-														.replace('+', '')
-														.replace('/', '')}.svg`)
+										// src: require(`../../assets/zjfg1/${item.llywmc
+										// 				.replace(new RegExp(/(：)/g), '')
+										// 				.replace('|', '')
+										// 				.replace('+', '')
+										// 				.replace('/', '')}.svg`)
+									    src:require('../../assets/icon.png')		
+										// src:require.context('../../assets/zjfg1',false,new RegExp("\\"+item.llywmc.replace(new RegExp(/(：)/g), '').replace('|', '').replace('+', '').replace('/', '')+".svg$"))?
+										// 				require('../../assets/icon.png'):require('../../assets/icon.png')
 									});
 								} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 									for(let sunItem of item.children){
@@ -227,6 +230,7 @@ export default {
 											show: true,
 											src:require('../../assets/icon.png')
 										});
+										console.log(this.typeArray)
 									}
 								}
 							});

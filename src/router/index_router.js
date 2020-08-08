@@ -15,5 +15,10 @@ export default [{
     path: '/seodata/apply',
     name: 'apply',
     component: () => import('../pages/search/apply'), 
+},
+{
+    path: '/qianming',
+    name: 'qianming',
+    component: () => import('../components/qianming/test'), 
 }
 ]
