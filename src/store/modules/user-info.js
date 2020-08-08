@@ -8,6 +8,7 @@ const state = {
 	lxdh: '',
 	grxh:'',
 	dwinfo:null,
+	ssdwlb:null,
 	choosedArr:null,
 	
 }
@@ -30,12 +31,14 @@ const mutations = {
 		state.token = storage.getItem('isToken')?storage.getItem('isToken'):'';
 		state.dwinfo = data.dwinfo;
 		state.userinfo = data.userinfo;
+		state.ssdwlb=data.ssdwlb
 		if(data.userinfo){
 			if(data.dwinfo){
 				storage.setItem('_dwinfo', JSON.stringify(data.dwinfo))
 				data.userinfo.dwinfo = data.dwinfo;
 			}
 			storage.setItem('_userinfo', JSON.stringify(data.userinfo))
+			storage.setItem('_ssdwlb',JSON.stringify(data.ssdwlb))
 		}
 		if(data[0]){
 			if(data[0].hlist){

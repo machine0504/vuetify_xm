@@ -69,6 +69,7 @@ export default {
 		}
 		if (localStorage['isToken'] !== undefined) {
 			await this.$http.get('/v1/user/getSession').then(res => {
+				console.log(res)
 				this.grqch = res.userinfo.grqch;
 				this.dqjs = res.dqdwlb[0].dwlb;
 				//超级管理员
