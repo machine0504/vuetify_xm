@@ -23,26 +23,19 @@ export default {
 			//获取当前登录人
 			await this.$loading.show();
 			await this.$bit.plugins.getUserInfo().then(async res=>{
-
-				this.$bit.plugins.bitKyc({
-				grqch: res.userRealName,//姓名
-				zjhm: res.idCardNo//身份证号
-				}).then(res1=>{
-					if(res1.msg == "活体核验成功"){
-						await this.goLogin(res);
+				await this.$bit.plugins.bitKyc({grqch: res.userRealName,zjhm: res.idCardNo}).then(async res2=>{
+					if(res2.msg == "活体核验成功"){
+						this.goLogin(res,queObj);
 					}else{
-						this.$message.error(res1.msg);
+						this.$message.error(res2.msg);
 					}
-				}).catch(err=>{
-					this.$message.error(res1);
 				})
-
 			}).catch(async err=>{
 				await this.$loading.hide();
 				await this.$confirm(err,[{text:'知道了'}])
 			})
 		},
-		async goLogin(res){
+		async goLogin(res,queObj){
 			//单点登录
 			let loginData = {};
 			loginData.grlb = "用户";
