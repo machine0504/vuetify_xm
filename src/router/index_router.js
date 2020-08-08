@@ -19,6 +19,6 @@ export default [{
 {
     path: '/qianming',
     name: 'qianming',
-    component: () => import('../components/qianming/test'), 
+    component: () => import('../components/qianming/index'), 
 }
 ]
