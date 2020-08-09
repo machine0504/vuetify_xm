@@ -127,13 +127,12 @@
 
 <script>
     import HtRadioGroup from '../components/HtRadioGroup'
-    // import HtRadioGroupInput from '../components/HtRadioGroupInput'
+    import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
 
     export default {
         name: "chapter1",
-        // components: {HtRadioGroup, HtRadioGroupInput,HtAutoComplete},
-		components: {HtRadioGroup, HtAutoComplete},
+        components: {HtRadioGroup, HtRadioGroupInput,HtAutoComplete},
         props: {
             value: Object,
             ywInfo: Object
