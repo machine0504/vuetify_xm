@@ -33,22 +33,22 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" ></f>
+							<f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></f>
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" ></f>
+							<f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></f>
 						</template>
 						
 						<!-- 将登权 -->
