@@ -552,12 +552,12 @@ export default [
 		path: 'ziyuan/gr/grbg',
 		name: 'ctt-ziyuan-gr-grbg',
 		component: () => import('@/pages/ctt/ziyuan/gr2/detail'),
-		meta:{ title: '个人变更',cttBar: true}
+		meta:{ title: '我的信息',cttBar: true}
 	},
 	{
 		path: 'ziyuan/gr/grzx',
 		name: 'ctt-ziyuan-gr-grzx',
 		component: () => import('@/pages/ctt/ziyuan/gr2/detail'),
-		meta:{ title: '个人注销',cttBar: true}
+		meta:{ title: '我的注销',cttBar: true}
 	},
 ]
