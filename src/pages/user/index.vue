@@ -47,8 +47,8 @@ export default {
 					icon: 'mdi-tablet-android',
 					to: '/user/resetmobile'
 				},
-				{ text: '个人变更', icon: 'mdi-account', to: '' },
-				{ text: '个人注销', icon: 'mdi-account', to: '' },
+				{ text: '个人变更', icon: 'mdi-account-edit', to: '' },
+				{ text: '个人注销', icon: 'mdi-account-cancel', to: '' },
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
