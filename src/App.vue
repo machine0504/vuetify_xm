@@ -311,6 +311,7 @@ export default {
 				console.log('数据字典错误!');
 			});
 		} else {
+			Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
 			console.log(587);
 		}
 	},
