@@ -224,7 +224,7 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	plugins.bitWebView = async (toUrl)=>{
 		return new Promise(async(resolve, reject)=>{
 			if(window.bridge){
-				let webViewData=Object.assign(bridgeJson,{data:{
+				let webViewData=Object.assign(js_sdk_lyg_config,{data:{
 					url:toUrl
 				}});
 				window.bridge.call('UIApi.newWebview',webViewData,(response)=>{
