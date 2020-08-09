@@ -94,7 +94,7 @@
         <p>（四）室内空气质量、建筑隔声和民用建筑节能措施</p>
         <!--   t16p17     -->
         <p>1．该商品房室内空气质量符合
-            <ht-radio-group :items="['国家','地方标准']"
+            <ht-radio-group :items="['国家','地方']"
                             :history.sync="history.t16p17_1"
                             v-model="htnr.t16p17_1" />
             标准，标准名称：
@@ -108,7 +108,7 @@
         </p>
         <!--   t16p18     -->
         <p>该商品房为住宅的，建筑隔声情况符合
-            <ht-radio-group :items="['国家','地方标准']"
+            <ht-radio-group :items="['国家','地方']"
                             :history.sync="history.t16p18_1"
                             v-model="htnr.t16p18_1" />
             标准，标准名称：
