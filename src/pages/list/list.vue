@@ -123,7 +123,7 @@ export default {
 			this.listType = 'LSJL';
 		}
 		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		if(this.grInfo.dqdwlb=='消费者'){
+		if(this.grInfo.dqdwlb=='消费者'||this.grInfo.dqdwlb=='体验师'){
 			this.keyword.grqch = keyword.grqch?keyword.grqch:(this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch);
 			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:(this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm);
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
@@ -133,7 +133,7 @@ export default {
 			this.keyword.zl = keyword.zl?keyword.zl:'';
 		}
 		
-		await this.init('否');
+		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
 		if(from.path=='/index'){
@@ -144,12 +144,12 @@ export default {
 	},
 	methods: {
 		//初始化 列表类型:YWBLZH 业务办理  LSJL历史记录
-		async init(fload) {
+		async init() {
 			window.scrollTo(0,0);
 			this.isLoad = true;
 			this.listData = [];
 			if(this.listType == 'YWBL'||this.listType == 'YWBLZH'||this.listType == 'YWBLF'){
-				await this.getYwdyFn(fload);
+				await this.getYwdyFn();
 			}else if(this.listType == 'LSJL'){
 				console.log('列表类型:', this.listType);
 				await this.getGridData();
@@ -158,7 +158,7 @@ export default {
 			}
 		},
 		//根据ywxh获取业务定义
-		async getYwdyFn(fload) {
+		async getYwdyFn() {
 			await this.$loading.show();
 			await this.$api.getYwdy({
 					ywmcxh: this.ywxh
@@ -171,7 +171,7 @@ export default {
 						//房
 						this.listType = 'YWBLF';
 						console.log('列表类型:', this.listType);
-						if(fload&&fload=='否'&&this.grInfo.dqdwlb!='消费者'){
+						if(this.grInfo.dqdwlb!='消费者'&&this.grInfo.dqdwlb!='体验师'){
 							console.log('不初始加载');
 							this.isLoad = false;
 							await this.$loading.hide();
