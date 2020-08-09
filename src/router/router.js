@@ -57,7 +57,7 @@ router.beforeEach(async (to, from, next)=>{
 	}
 	//已登录 放行  未登录 跳往登录
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-		if(window.baseConfig.versionType.indexOf('aws')!=-1){
+		if(window.baseConfig.versionType.indexOf('aws')!=-1||window.baseConfig.versionType.indexOf('bh')!=-1){
 			if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
 				let fullPath = to.fullPath;
 				fullPath = fullPath.replace('/','');
@@ -79,7 +79,7 @@ router.beforeEach(async (to, from, next)=>{
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(window.baseConfig.versionType.indexOf('aws')!=-1){
+			if(window.baseConfig.versionType.indexOf('aws')!=-1||window.baseConfig.versionType.indexOf('bh')!=-1){
 				if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
 					next()
 				}else{

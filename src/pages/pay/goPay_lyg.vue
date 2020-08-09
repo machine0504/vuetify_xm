@@ -24,7 +24,7 @@
         <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
             
-			<v-btn v-if="(ldgh_sfzzt=='-1') || (ldgh_sfzzt=='0')" color="deep-orange" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay()">支付</v-btn>
+			<v-btn v-if="(ldgh_sfzzt=='-1') || (ldgh_sfzzt=='0')" color="deep-orange" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('ldgh')">支付</v-btn>
 
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="deep-orange">{{ldgh_sfzzt | getSfzztName}}</v-chip>
@@ -42,7 +42,7 @@
         <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
 
-			<v-btn v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" color="deep-orange" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay()">支付</v-btn>
+			<v-btn v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" color="green" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('fei')">支付</v-btn>
 
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
@@ -175,6 +175,7 @@ export default {
         shui_sfzzt:null,
         zhuanRang_sfzzt:null,
         chenShou_sfzzt:null,
+        payItems:[],
     };
   },
   filters:{
@@ -324,56 +325,11 @@ export default {
         let data = {};
         data.ywbh = this.ywbh;
         data.amount = this.zhiFuJinEr;
-        data.payItems = [];
-        if(this.checkbox1 == true){
-            for(let i = 0; this.chenShouData.length > i; i++){
-                if(this.chenShouData[i].sfzzt != "1"){
-                    data.payItems.push(this.chenShouData[i].sfzjxh);
-                }
-            }
-        }
-        if(this.checkbox1_2 == true){
-            for(let i = 0; this.zhuanRangData.length > i; i++){
-                if(this.zhuanRangData[i].sfzzt != "1"){
-                    data.payItems.push(this.zhuanRangData[i].sfzjxh);
-                }
-            }
-        }
-        if(this.checkbox2 == true){
-            for(let i = 0; this.allList.ldgh.length > i; i++){
-                if(this.allList.ldgh[i].sfzzt != "1"){
-                    data.payItems.push(this.allList.ldgh[i].sfzjxh);
-                }
-            }
-        }
-        if(this.checkbox3 == true){
-            for(let i = 0; this.allList.fei.length > i; i++){
-                if(this.allList.fei[i].sfzzt != "1"){
-                    data.payItems.push(this.allList.fei[i].sfzjxh);
-                }
-            }
-        }
-        if(this.checkbox4 == true){
-            for(let i = 0; this.allList.fksfk.length > i; i++){
-                if(this.allList.fksfk[i].sfzzt != "1"){
-                    data.payItems.push(this.allList.fksfk[i].sfzjxh);
-                }
-            }
-        }
-        if(this.checkbox5 == true){
-            for(let i = 0; this.allList.wxzj.length > i; i++){
-                if(this.allList.wxzj[i].sfzzt != "1"){
-                    data.payItems.push(this.allList.wxzj[i].sfzjxh);
-                }
-            }
-        }
+        data.payItems = this.payItems;
+
         await this.$http.post('/pay/createOrder', data).then(res => {
-            // console.log('发起下单');
-            // console.log(res);
-            // window.open(res.payUrl, '_blank');
             this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
             this.getPayList();
-            // this.$bit.router.back();
         });
     },
     async submit(){
@@ -436,11 +392,36 @@ export default {
 
     },
     toPay(type){
+        let userinfo = this.$bit.storage.getItem('_userinfo')
+        console.log(userinfo);
         if(type == "shui"){
-            // let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
-            // let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.shuiData.yd.swuuid}&sfzjhm=${this.loginData.zjhm}&nsrmc=${this.loginData.grqch}`;
-            // let p =  encodeURIComponent(`${parm}`);
-            // this.bitcom.bridgeApi.webView(`${url+p}`)
+            // this.allList.shui
+            let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
+            let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
+            let p =  encodeURIComponent(`${parm}`);
+            this.$bit.plugins.bitWebView(`${url+p}`)
+        }
+        if(type == "fei"){
+            this.zhiFuJinEr = 0;
+            this.payItems = [];
+            for (let i = 0; i < this.allList.fei.length; i++) {
+                this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.fei[i].xzhbqfs*100)/100;
+                if(this.allList.fei[i].sfzzt != "1"){
+                    this.payItems.push(this.allList.fei[i].sfzjxh);
+                }
+            }
+            this.pay1();
+        }
+        if(type == "ldgh"){
+            this.zhiFuJinEr = 0;
+            this.payItems = [];
+            for (let i = 0; i < this.allList.ldgh.length; i++) {
+                this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
+                if(this.allList.ldgh[i].sfzzt != "1"){
+                    this.payItems.push(this.allList.ldgh[i].sfzjxh);
+                }
+            }
+            this.pay1();
         }
     },
   }
