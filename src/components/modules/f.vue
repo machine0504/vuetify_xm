@@ -92,10 +92,6 @@ export default {
 		title:{
 			type:String,
 			default:''
-		},
-		edit:{
-			type:Boolean,
-			default:false
 		}
 	},
 	data(){
