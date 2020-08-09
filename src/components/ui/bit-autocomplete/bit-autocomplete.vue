@@ -95,7 +95,7 @@ export default {
         },
         placeholder: {
             type: String,
-            default: '请关键字自动补全'
+            default: '输入关键字自动补全'
         },
         readonly: {
             type: Boolean,
@@ -162,7 +162,7 @@ export default {
                 return '加载中,请稍后...'
             }
             if (!this.search) {
-                return '请输入关键字...'
+                return '请输入关键字'
             }
             return this.noDataText
         }
