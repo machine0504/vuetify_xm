@@ -7,8 +7,7 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	plugins.bitKyc = async (kycObj)=>{
 		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
 		return new Promise((resolve, reject) => {
-			let bitkyc = window.bitKycFn;
-			if (bitkyc) {
+			if (window.bitKycFn) {
 				bitkyc(kycobj, function (res) {
 					resolve(JSON.parse(res))
 				}, function (err) {
@@ -22,9 +21,8 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	//扫描
 	plugins.bitScan = async ()=>{
 		return new Promise((resolve, reject) => {
-			let cordova = window.cordova;
-			if (cordova) {
-				cordova.plugins.gizscanqrcode.scan({
+			if (window.cordova) {
+				window.cordova.plugins.gizscanqrcode.scan({
 						//全部参数
 						baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
 						//bar
@@ -64,8 +62,7 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	};
 	//分享
 	plugins.bitShare = async (shareObj)=>{
-		let cordova = window.cordova;
-		if (cordova) {
+		if (window.cordova) {
 			window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
 		} else {
 			Vue.prototype.$message.error('请在app中分享')
