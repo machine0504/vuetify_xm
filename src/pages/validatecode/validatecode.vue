@@ -258,27 +258,91 @@ export default {
 					}	
 				}
 				if(!isExist){
-					let grObj = {
-						grlb:fillGR=='jd'?'受让方':(fillGR=='yd'?'出让方':''),
-						qllb:this.ywdy.hddy.hdczqllb=='所有权抵押权'?'所有权':this.ywdy.hddy.hdczqllb,
-						grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
-						zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
-						zjhm:this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm,
-						lxdh:this.grInfo.dwinfo?this.grInfo.dwinfo.lxdh:this.grInfo.lxdh,
-						hj:this.grInfo.dwinfo?this.grInfo.dwinfo.hj:this.grInfo.hj,
-						wxno:this.grInfo.dwinfo?this.grInfo.dwinfo.wxno:this.grInfo.wxno,
-						dz:this.grInfo.dwinfo?this.grInfo.dwinfo.dz:this.grInfo.dz,
-						mz:this.grInfo.dwinfo?this.grInfo.dwinfo.mz:this.grInfo.mz,
-						gj:this.grInfo.dwinfo?this.grInfo.dwinfo.gj:this.grInfo.gj,
-						sshy:this.grInfo.dwinfo?this.grInfo.dwinfo.sshy:this.grInfo.sshy,
-						fzjg:this.grInfo.dwinfo?this.grInfo.dwinfo.fzjg:this.grInfo.fzjg,
-					}
+					let grObj_grlb;
+					let grObj_qllb;
 					if(fillGR=='jd'){
-						console.log(1)
-						this.modulesData.jd_gr.unshift(grObj);
+						if(fillQL=='syq'){
+							grObj_grlb = '受让方';
+							grObj_qllb = '所有权';
+						}else if(fillQL=='dyq'){
+							grObj_grlb = '抵押权人'
+							grObj_qllb = '抵押权';
+						}if(fillQL=='yyq'){
+							grObj_grlb = '承租方'
+							grObj_qllb = '用益权';
+						}if(fillQL=='xzq'){
+							grObj_grlb = '限制方'
+							grObj_qllb = '限制权';
+						}
+					}else if(fillGR=='yd'){
+						if(fillQL=='syq'){
+							grObj_grlb = '出让方';
+							grObj_qllb = '所有权';
+						}else if(fillQL=='dyq'){
+							grObj_grlb = '抵押人'
+							grObj_qllb = '抵押权';
+						}if(fillQL=='yyq'){
+							grObj_grlb = '出租方'
+							grObj_qllb = '用益权';
+						}if(fillQL=='xzq'){
+							grObj_grlb = '被限制方'
+							grObj_qllb = '限制权';
+						}
 					}
-					if(fillGR=='yd'){
-						console.log(1)
+					let grObj;
+					 if(this.grInfo.dwinfo){
+						 grObj = {
+						 	grlb:grObj_grlb,
+						 	qllb:grObj_qllb,
+						 	grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,
+						 	zjlb:this.grInfo.dwinfo?this.grInfo.dwinfo.zjlb:this.grInfo.zjlb,
+						 	zjhm:this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm,
+						 	lxdh:this.grInfo.dwinfo?this.grInfo.dwinfo.lxdh:this.grInfo.lxdh,
+						 	hj:this.grInfo.dwinfo?this.grInfo.dwinfo.hj:this.grInfo.hj,
+						 	wxno:this.grInfo.dwinfo?this.grInfo.dwinfo.wxno:this.grInfo.wxno,
+						 	dz:this.grInfo.dwinfo?this.grInfo.dwinfo.dz:this.grInfo.dz,
+						 	mz:this.grInfo.dwinfo?this.grInfo.dwinfo.mz:this.grInfo.mz,
+						 	gj:this.grInfo.dwinfo?this.grInfo.dwinfo.gj:this.grInfo.gj,
+						 	sshy:this.grInfo.dwinfo?this.grInfo.dwinfo.sshy:this.grInfo.sshy,
+						 	fzjg:this.grInfo.dwinfo?this.grInfo.dwinfo.fzjg:this.grInfo.fzjg,
+						 }
+					 }else{
+						grObj = {
+							grlb:grObj_grlb,
+							qllb:grObj_qllb,
+							grqch:this.grInfo.grqch,
+							zjlb:this.grInfo.zjlb,
+							zjhm:this.grInfo.zjhm,
+							lxdh:this.grInfo.lxdh,
+							hj:this.grInfo.hj,
+							wxno:this.grInfo.wxno,
+							dz:this.grInfo.dz,
+							mz:this.grInfo.mz,
+							gj:this.grInfo.gj,
+							sshy:this.grInfo.sshy,
+							fzjg:this.grInfo.fzjg,
+						} 
+					 }
+					if(fillGR=='jd'){
+						this.modulesData.jd_gr.unshift(grObj);
+						if(grObj_qllb=='dyq'&&this.grInfo.dwinfo){
+							this.modulesData.jd_gr.unshift({
+								grlb:'抵押权人委托代理',
+								qllb:grObj_qllb,
+								grqch:this.grInfo.grqch,
+								zjlb:this.grInfo.zjlb,
+								zjhm:this.grInfo.zjhm,
+								lxdh:this.grInfo.lxdh,
+								hj:this.grInfo.hj,
+								wxno:this.grInfo.wxno,
+								dz:this.grInfo.dz,
+								mz:this.grInfo.mz,
+								gj:this.grInfo.gj,
+								sshy:this.grInfo.sshy,
+								fzjg:this.grInfo.fzjg,
+							});
+						}
+					}else if(fillGR=='yd'){
 						this.modulesData.yd_gr.unshift(grObj);
 					}
 				}	

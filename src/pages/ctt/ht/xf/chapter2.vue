@@ -79,7 +79,10 @@
             <p>
 
                 1、该商品房的规划用途为
-                <ht-auto-complete v-model="h.ghyt" sm read-only />
+				<ht-radio-group-input v-model="h.ghyt"
+				                      :items="['住宅','办公','商业']"
+				                      read-only />
+                <!-- <ht-auto-complete v-model="h.ghyt" sm read-only /> -->
                 。
             </p>
             <!--   t3p2      -->

@@ -20,8 +20,7 @@
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled v-if="grConfig.includes('grlb')" auto-grow label="角色" v-model="gr.grlb"></bit-input>
-									<bit-select v-else auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -86,7 +85,7 @@ export default {
 			grData:{},
 			grlbOpts:[],
 			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"],
-			grConfig:[]
+			grConfig:{}
 		}
 	},
 	async created() {
@@ -110,7 +109,7 @@ export default {
 						
 					}
 				}else if(this.config.type=='已登'){
-					this.grConfig = ['grqch','zjlb','zjhm'];
+					
 				}
 			}else{
 				console.error('配置出错!')

@@ -123,7 +123,7 @@ export default {
 			this.listType = 'LSJL';
 		}
 		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		if(this.grInfo.dqdwlb=='消费者'){
+		if(!(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院')){
 			this.keyword.grqch = keyword.grqch?keyword.grqch:(this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch);
 			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:(this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm);
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
@@ -171,7 +171,7 @@ export default {
 						//房
 						this.listType = 'YWBLF';
 						console.log('列表类型:', this.listType);
-						if(fload&&fload=='否'&&this.grInfo.dqdwlb!='消费者'){
+						if(fload&&fload=='否'&&this.grInfo.dqdwlb!='消费者'&&this.grInfo.dqdwlb!='体验师'){
 							console.log('不初始加载');
 							this.isLoad = false;
 							await this.$loading.hide();
