@@ -53,12 +53,12 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" ></ql>
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
+							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></ql>
 						</template>
 						
 				</div>
