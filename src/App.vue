@@ -256,7 +256,6 @@ export default {
 				});
 		} else {
 			Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
-			console.log(587);
 		}
 	},
 	methods: {
