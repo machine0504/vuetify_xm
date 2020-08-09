@@ -31,9 +31,9 @@
             <ht-auto-complete v-model="ywInfo.ysxx.tdyt"
 			label="城镇住宅用地/其他商服用地"
                               :history.sync="history.t1p1_6" />
-            ，土地使用权起始日期为
+            <!-- ，土地使用权起始日期为
             <ht-date-picker v-model="ywInfo.ysxx.zdsyqqsrq"
-                            :history.sync="history.t1p1_7" />
+                            :history.sync="history.t1p1_7" /> -->
             ，土地使用权终止日期为
             <ht-date-picker v-model="ywInfo.ysxx.zdsyqzzrq"
                             :history.sync="history.t1p1_8" />
@@ -77,9 +77,10 @@
             <p>
 
                 1、该商品房的规划用途为
-                <ht-radio-group-input v-model="h.ghyt"
+               <!-- <ht-radio-group-input v-model="h.ghyt"
                                       :items="['住宅','办公','商业']"
-                                      read-only />
+                                      read-only /> -->
+				<ht-auto-complete v-model="h.ghyt" sm read-only />					  
                 。
             </p>
             <!--   t3p2      -->
