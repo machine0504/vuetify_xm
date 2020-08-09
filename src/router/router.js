@@ -70,12 +70,12 @@ router.beforeEach(async (to, from, next)=>{
 		}else{
 			await store.commit('barShow', false);
 			if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
-				next()
+				next();
 			}else{
 				if(storage.getItem('_fromLogin')){
 					next(storage.getItem('_fromLogin'))
 				}else{
-					next('/login')
+					next('/login');
 				}
 			}
 		}
