@@ -62,8 +62,8 @@
             </p>
             <!--  证件类型      -->
             <p>证件类型：
-                <!-- <ht-radio-group-input v-model="srf.srfzjlb" :items="['居民身份证', '护照', '营业执照']" read-only /> -->
-				<ht-auto-complete v-model="srf.srfzjlb" read-only />
+                <ht-radio-group-input v-model="srf.srfzjlb" :items="['身份证', '护照', '企业统一社会信用代码']" read-only />
+				<!-- <ht-auto-complete v-model="srf.srfzjlb" read-only /> -->
             </p>
             <p>证号：
                 <ht-auto-complete v-model="srf.srfzjhm" read-only />
@@ -96,8 +96,8 @@
                 </p>
                 <!--  证件类型     -->
                 <p>证件类型：
-                    <!-- <ht-radio-group-input v-model="srfdlr.dlrzjlb" :items="['居民身份证', '护照', '营业执照']" read-only /> -->
-					<ht-auto-complete v-model="srfdlr.dlrzjlb" read-only />
+                    <ht-radio-group-input v-model="srfdlr.dlrzjlb" :items="['身份证', '护照', '企业统一社会信用代码']" read-only />
+					<!-- <ht-auto-complete v-model="srfdlr.dlrzjlb" read-only /> -->
                 </p>
                 <p>证号：
                     <ht-auto-complete v-model="srfdlr.dlrzjhm" read-only />
@@ -125,13 +125,12 @@
 
 <script>
     import HtRadioGroup from '../components/HtRadioGroup'
-    //import HtRadioGroupInput from '../components/HtRadioGroupInput'
+    import HtRadioGroupInput from '../components/HtRadioGroupInput'
     import HtAutoComplete from '@/pages/ctt/ht/components/HtAutoComplete'
 
     export default {
         name: "chapter1",
-        //components: {HtAutoComplete, HtRadioGroup, HtRadioGroupInput},
-		components: {HtAutoComplete, HtRadioGroup},
+        components: {HtAutoComplete, HtRadioGroup, HtRadioGroupInput},
         props: {
             value: Object,
             ywInfo: Object

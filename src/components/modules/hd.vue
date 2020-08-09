@@ -35,6 +35,12 @@ import { formRules } from '@/common/validate-rules.js';
 export default {
 	name:'hd',
   props:{
+		config:{
+			type:Object,
+			default:()=>{
+				return {}
+			}
+		},
 		data:{
 			type:Object,
 			default:()=>{
@@ -48,10 +54,6 @@ export default {
 		ywbh:{
 			type:[String,Number],
 			default:''
-		},
-		edit:{
-			type:Boolean,
-			default:false
 		}
 	},
 	data(){
