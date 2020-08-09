@@ -304,7 +304,7 @@ export default {
 						 	mz:this.grInfo.dwinfo?this.grInfo.dwinfo.mz:this.grInfo.mz,
 						 	gj:this.grInfo.dwinfo?this.grInfo.dwinfo.gj:this.grInfo.gj,
 						 	sshy:this.grInfo.dwinfo?this.grInfo.dwinfo.sshy:this.grInfo.sshy,
-						 	fzjg:this.grInfo.dwinfo?this.grInfo.dwinfo.fzjg:this.grInfo.fzjg,
+						 	fzjg:this.grInfo.dwinfo?this.grInfo.dwinfo.fzjg:this.grInfo.fzjg
 						 }
 					 }else{
 						grObj = {
@@ -320,7 +320,7 @@ export default {
 							mz:this.grInfo.mz,
 							gj:this.grInfo.gj,
 							sshy:this.grInfo.sshy,
-							fzjg:this.grInfo.fzjg,
+							fzjg:this.grInfo.fzjg
 						} 
 					 }
 					if(fillGR=='jd'){
@@ -339,7 +339,7 @@ export default {
 								mz:this.grInfo.mz,
 								gj:this.grInfo.gj,
 								sshy:this.grInfo.sshy,
-								fzjg:this.grInfo.fzjg,
+								fzjg:this.grInfo.fzjg
 							});
 						}
 					}else if(fillGR=='yd'){
