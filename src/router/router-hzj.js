@@ -31,6 +31,11 @@ export default [
 		component: () => import('@/pages/pay/goPay')
 	},
 	{
+		path: '/goPay_lyg',
+		name: 'goPay_lyg',
+		component: () => import('@/pages/pay/goPay_lyg')
+	},
+	{
 		path: '/jiaoKuan',
 		name: 'jiaoKuan',
 		component: () => import('@/pages/pay/jiaoKuan')
