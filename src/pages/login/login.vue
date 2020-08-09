@@ -100,10 +100,12 @@ export default {
     };
   },
   created() {
-    this.$http.get(window.baseConfig.versionUrl).then(res=>{
-      this.downUrl=res.downUrl
-      this.$loading.hide()
-    })
+		if(window.baseConfig.versionUrl){
+			this.$http.get().then(res=>{
+			  this.downUrl=res.downUrl
+			  this.$loading.hide()
+			})
+		}
 		this.ifLogined();
     this.cordovash=this.$app()
   },
