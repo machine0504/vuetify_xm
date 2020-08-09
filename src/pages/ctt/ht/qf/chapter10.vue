@@ -83,7 +83,7 @@
         <!--   t25p1     -->
         <p>出卖人和买受人保证在本合同中记载的通讯地址、联系电话均真实有效。任何根据本合同发出的文件，均应采用书面形式，以
             <ht-radio-group-input v-model="htnr.t25p1_1"
-                                  :items="['邮政快递','邮寄挂号信','电子邮件']"
+                                  :items="['邮政快递','邮寄挂号信']"
                                   :history.sync="history.t25p1_1"/>
             方式送达对方。任何一方变更通讯地址、联系电话的，应在变更之日起
             <ht-auto-complete sm
@@ -164,6 +164,18 @@
             份。合同附件与本合同具有同等法律效力。
         </p>
 
+		<p>出卖人（签字或盖章）：</p>
+		<p>【法定代表人】（签字或盖章）：</p>
+		<p>【委托代理人】（签字或盖章）：</p>
+		<p>签订时间：<ht-date-picker v-model="htnr.t29p3_1" :history.sync="history.t29p3_1" accent/></p>
+		<p>签订地点：<ht-auto-complete md :history.sync="history.t29p4_1" v-model="htnr.t29p4_1" /></p>
+		<p>买受人（签字或盖章）：</p>
+		<p>【法定代表人】（签字或盖章）：</p>
+		<p>【委托代理人】（签字或盖章）：</p>
+		<p>【法定代理人】（签字或盖章）：</p>
+		<p>签订时间：<ht-date-picker v-model="htnr.t29p5_1" :history.sync="history.t29p5_1" accent/></p>
+		<p>签订地点：<ht-auto-complete md :history.sync="history.t29p6_1" v-model="htnr.t29p6_1" /></p>
+		
         <h3>附件一 房屋平面图（应当标明方位）</h3>
         <!--   f1p1     -->
         <p>1．房屋分层分户图（应当标明详细尺寸，并约定误差范围）</p>
@@ -599,10 +611,11 @@
     import HtTextAreaAutoComplete from '@/pages/ctt/ht/components/HtTextAreaAutoComplete'
     import HtSelect from '@/pages/ctt/ht/components/HtSelect'
 	import HtRadioGroup from '@/pages/ctt/ht/components/HtRadioGroup'
+	import HtDatePicker from '../components/HtDatePicker'
 
     export default {
         name: "chapter10",
-        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput, HtRadioGroup},
+        components: {HtSelect, HtTextAreaAutoComplete, HtAutoComplete, HtRadioGroupInput, HtRadioGroup,HtDatePicker},
         props: {
             value: Object,
             ywInfo: Object,
