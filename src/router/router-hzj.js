@@ -68,4 +68,9 @@ export default [
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
 	},
+	{
+		path: '/housesDetail',
+		name: 'housesDetail',
+		component: () => import('../pages/user/tranfer/housesDetail')
+	},
 ] 
