@@ -20,9 +20,9 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col cols="12" sm="12" md="6" lg="4">
+						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
-						</v-col>
+						</v-col> -->
 						<v-col v-if="item.llywmc.indexOf('许可') == -1" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
 						</v-col>
