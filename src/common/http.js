@@ -37,7 +37,7 @@ service.interceptors.request.use(async config => {
 //响应之后
 service.interceptors.response.use(async response => {
 	//console.log('返回数据:',response)
-	if (response.config.url.endsWith('.json')) {
+	if (response.config.url && response.config.url.endsWith('.json')) {
 		return Promise.resolve(response.data);
 	} else {
 		let res = response.data

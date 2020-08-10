@@ -121,7 +121,6 @@ export default {
 					console.log(window.plugins.launchmyapp.clearIntent);
 					//////APP自动升级
 					try {
-						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
 						cordova.getAppVersion.getVersionNumber().then(async version => {
 								//当前版本
 								let _version = +(version + '').split('.').join('');
@@ -155,6 +154,7 @@ export default {
 												this.appShow = true;
 												//this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
 											} else {
+												console.log('版本更新：', _version, this.updateData.version);
 												await this.delFile(this.updateData.fileName);
 											}
 										} else {
@@ -189,9 +189,6 @@ export default {
 												_this.appShow = true;
 											}, 0);
 										}
-									}).catch(async err => {
-										console.log('获取配置文件失败：', JSON.stringify(err));
-										alert('获取配置文件失败');
 									});
 							}).catch(err => {
 								console.log('获取版本失败1：', JSON.stringify(err));
@@ -366,6 +363,98 @@ export default {
 				}
 			} else {
 				this.$message.error('请在app中进行操作');
+			}
+		},
+
+		//创建文件
+		async createFile(fileName) {
+			let _this = this;
+			console.log('开始创建文件：');
+			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fs) {
+				fs.getFile(
+					fileName,
+					{ create: true, exclusive: true },
+					function(fileEntry) {
+						console.log('创建文件成功：', JSON.stringify(fileEntry));
+						_this.downLoadApp(fileEntry);
+					},
+					function(err) {
+						console.log('创建文件失败：', JSON.stringify(err));
+						this.delFile(fileName);
+					}
+				);
+			});
+		},
+		//删除文件
+		async delFile(fileName) {
+			let _this = this;
+			console.log('删除文件路径：', cordova.file.externalDataDirectory + fileName);
+			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fentry) {
+				fentry.getFile(
+					fileName,
+					{ create: false },
+					function(fileEntry) {
+						fileEntry.remove(
+							function() {
+								console.log('删除文件成功：');
+								_this.createFile(fileName);
+							},
+							function() {
+								console.log('删除文件失败：');
+								//_this.delFile(fileName)
+							}
+						);
+					},
+					function() {
+						console.log('文件不存在：');
+						_this.createFile(fileName);
+					}
+				);
+			});
+		},
+		//从服务器下载APP
+		async downLoadApp(fileEntry) {
+			try {
+				let cordova = window.cordova;
+				let _this = this;
+				if (cordova) {
+					let uri = encodeURI(_this.updateData.downUrl);
+					let fileTransfer = new FileTransfer();
+					//监听下载进度
+					fileTransfer.onprogress = function(e) {
+						if (e.lengthComputable) {
+							let progress = +(e.loaded / e.total);
+							progress = progress < 0 ? 0 : progress;
+							progress = progress > 100 ? 99.99 : progress;
+							//下载进度this.$set(this.yijian,'val',yjStr);
+							_this.$set(_this.updateData, 'progress', (progress * 100).toFixed(2));
+						}
+					};
+					//下载APK
+					fileTransfer.download(
+						uri,
+						fileEntry.toURL(),
+						function(entry) {
+							if (_this.updateData.progress > 1 || _this.updateData.progress === 1) {
+								console.log('下载文件成功1：', JSON.stringify(entry));
+								console.log('下载文件成功2：', JSON.stringify(entry.toURL()));
+								// entry.file(data=>{
+								//  console.log('下载文件成功3：',JSON.stringify(data));
+								//  console.log('下载文件成功4：',JSON.stringify(data.toURL()));
+								//  console.log('下载文件成功5：',JSON.stringify(data));
+								// })
+								_this.openApp(entry.toURL());
+							}
+						},
+						function(err) {
+							throw JSON.stringify(err);
+						}
+					);
+				} else {
+					throw 'cordova不存在!!';
+				}
+			} catch (e) {
+				alert('插件使用失败！--' + JSON.stringify(e));
 			}
 		},
 
