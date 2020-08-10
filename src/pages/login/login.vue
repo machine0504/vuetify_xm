@@ -101,7 +101,7 @@ export default {
   },
   created() {
 		if(window.baseConfig.versionUrl){
-			this.$http.get().then(res=>{
+			this.$http.get(window.baseConfig.versionUrl).then(res=>{
 			  this.downUrl=res.downUrl
 			  this.$loading.hide()
 			})

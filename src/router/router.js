@@ -57,46 +57,25 @@ router.beforeEach(async (to, from, next)=>{
 	}
 	//已登录 放行  未登录 跳往登录
 	if(storage.getItem('isToken')&&storage.getItem('isLogin')){
-		if(window.baseConfig.versionType.indexOf('aws')!=-1||window.baseConfig.versionType.indexOf('bh')!=-1){
-			if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
-				let fullPath = to.fullPath;
-				fullPath = fullPath.replace('/','');
-				next(`${decodeURIComponent(fullPath)}`)
-			}else{
-				next();
-			}
-			
+		if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
+			let fullPath = to.fullPath;
+			fullPath = fullPath.replace('/','');
+			next(`${decodeURIComponent(fullPath)}`)
 		}else{
-			//第三方登录 禁用路由
-			if(to.path == '/login'|| to.path == '/register'){
-				next(false);
-			}else{
-				next();
-			}
+			next();
 		}
 	}else{
 		if(to.path=='/user/joinunit'){
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(window.baseConfig.versionType.indexOf('aws')!=-1||window.baseConfig.versionType.indexOf('bh')!=-1){
-				if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
-					next()
-				}else{
-					next('/login')
-				}
+			if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
+				next();
 			}else{
-				if(to.path.indexOf('/third-login')!=-1){
-					next()
+				if(storage.getItem('_fromLogin')){
+					next(storage.getItem('_fromLogin'))
 				}else{
-					await Vue.prototype.$confirm('未登录或登录已过期!code_005',[{text:'知道了',onPress:()=>{
-						if(storage.getItem('_fromLogin')){
-							next(`${storage.getItem('_fromLogin')}`)
-						}else{
-							next(false)
-							
-						}
-					}}]);
+					next('/login');
 				}
 			}
 		}
