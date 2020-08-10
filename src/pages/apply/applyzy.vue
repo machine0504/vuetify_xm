@@ -130,7 +130,7 @@ import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
 import ql from '@/components/modules/ql.vue';
 export default {
-	components: { gr,f,ql,upLoad },
+	components: { gr,f,ql,upLoad,},
 	data() {
 		return {
 			formRules,
