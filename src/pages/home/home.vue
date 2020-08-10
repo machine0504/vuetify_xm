@@ -229,7 +229,7 @@ export default {
       ]);
     }
     //每次登录弹出提示，是否需要切换体验师
-    if (window.baseConfig.versionType.indexOf("test") !== -1) {
+    if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
       if (sessionStorage["roles"] === undefined) {
         sessionStorage["roles"] = true;
         this.$confirm("是否需要切换为体验师?", [

@@ -44,11 +44,11 @@
         <p>（一）基础设施设备</p>
         <!--   t10p2     -->
         <p>1．供水、排水：
-            <ht-checkbox v-model="htnr.t10p2_1"
-                         :history.sync="history.t10p2_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p2_1"
+                         :history.sync="history.t10p2_1" /> -->
             交付时供水、排水配套设施齐全，并与城市公共供水、排水管网连接。
-            <ht-checkbox v-model="htnr.t10p2_2"
-                         :history.sync="history.t10p2_2" />
+            <!-- <ht-checkbox v-model="htnr.t10p2_2"
+                         :history.sync="history.t10p2_2" /> -->
             使用自建设施供水的，供水的水质符合国家规定的饮用水卫生标准，
         </p>
         <!--   t10p3     -->
@@ -59,8 +59,8 @@
         </p>
         <!--   t10p4     -->
         <p>
-            <ht-checkbox v-model="htnr.t10p4_1"
-                         :history.sync="history.t10p4_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p4_1"
+                         :history.sync="history.t10p4_1" /> -->
             2．供电：交付时纳入城市供电网络并正式供电，
         </p>
         <!--   t10p5     -->
@@ -71,8 +71,8 @@
         </p>
         <!--   t10p6     -->
         <p>
-            <ht-checkbox v-model="htnr.t10p6_1"
-                         :history.sync="history.t10p6_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p6_1"
+                         :history.sync="history.t10p6_1" /> -->
             3．供暖：交付时供热系统符合供热配建标准，使用城市集中供热的，纳入城市集中供热管网，
         </p>
         <!--   t10p7     -->
@@ -83,8 +83,8 @@
         </p>
         <!--   t10p8     -->
         <p>
-            <ht-checkbox v-model="htnr.t10p8_1"
-                         :history.sync="history.t10p8_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p8_1"
+                         :history.sync="history.t10p8_1" /> -->
             4．燃气：交付时完成室内燃气管道的敷设，并与城市燃气管网连接，保证燃气供应，
         </p>
         <!--   t10p9     -->
@@ -95,20 +95,20 @@
         </p>
         <!--   t10p10     -->
         <p>
-            <ht-checkbox v-model="htnr.t10p10_1"
-                         :history.sync="history.t10p10_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p10_1"
+                         :history.sync="history.t10p10_1" /> -->
             5．电话通信：交付时线路敷设到户；
         </p>
         <!--   t10p11     -->
         <p>
-            <ht-checkbox v-model="htnr.t10p11_1"
-                         :history.sync="history.t10p11_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p11_1"
+                         :history.sync="history.t10p11_1" /> -->
             6．有线电视：交付时线路敷设到户；
         </p>
         <!--   t10p12     -->
         <p>
-            <ht-checkbox v-model="htnr.t10p12_1"
-                         :history.sync="history.t10p12_1" />
+            <!-- <ht-checkbox v-model="htnr.t10p12_1"
+                         :history.sync="history.t10p12_1" /> -->
             7．宽带网络：交付时线路敷设到户。
         </p>
         <!--   t10p13     -->
@@ -248,7 +248,7 @@
         <!--   t10p29     -->
         <p>1．小区内绿地率未达到上述约定条件的，
             <ht-auto-complete v-model="htnr.t10p29_1"
-                              :label=SFYDe
+                              :label=SFYD
                               xxxl
                               :history.sync="history.t10p29_1" />
             。

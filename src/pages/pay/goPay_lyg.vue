@@ -1,0 +1,436 @@
+<template>
+  <v-container>
+    <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
+        <v-alert text color="info" v-if="allList.shui.length > 0">
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款</h4>
+
+			<v-btn v-if="(shui_sfzzt=='-1') || (shui_sfzzt=='0')" color="info" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('shui')">支付</v-btn>
+
+            <div v-else style="position:absolute;top:20px;right:10px;">
+                <v-chip dark small color="info">{{chenShou_sfzzt | getSfzztName}}</v-chip>
+            </div>
+            <template v-if="allList.shui.length > 0">
+                <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters v-for="(item, index) in allList.shui" :key="index">
+                    <v-col cols="6" class="text-left">
+                    {{ item.sfzjlb }}：
+                    </v-col>
+                    <v-col cols="6" class="text-right">
+                    {{ item.xzhbqfs }}元
+                    </v-col>
+                </v-row>
+            </template>
+        </v-alert>
+
+        <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
+            
+			<v-btn v-if="(ldgh_sfzzt=='-1') || (ldgh_sfzzt=='0')" color="deep-orange" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('ldgh')">支付</v-btn>
+
+            <div v-else style="position:absolute;top:20px;right:10px;">
+                <v-chip dark small color="deep-orange">{{ldgh_sfzzt | getSfzztName}}</v-chip>
+            </div>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
+                <v-col cols="6" class="text-left">
+                {{ item.sfzjlb }}
+                </v-col>
+                <v-col cols="6" class="text-right">
+                {{ item.xzhbqfs }}元
+                </v-col>
+            </v-row>
+        </v-alert>
+
+        <v-alert text color="green" v-if="allList.fei.length > 0">
+            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
+
+			<v-btn v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" color="green" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('fei')">支付</v-btn>
+
+            <div v-else style="position:absolute;top:20px;right:10px;">
+                <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
+            </div>
+            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
+                <v-col cols="6" class="text-left">
+                {{ item.sfzjlb }}
+                </v-col>
+                <v-col cols="6" class="text-right">
+                {{ item.xzhbqfs }}元
+                </v-col>
+            </v-row>
+        </v-alert>
+
+        <!-- <v-col cols="12" style="margin-top:25px;" align="center" justify="center">
+            <v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
+                <v-icon dark left>mdi-keyboard-return</v-icon>
+                返回
+            </v-btn>
+        </v-col> -->
+
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
+            <v-col cols="6" align="end">{{zje}}元</v-col>
+        </v-row>
+
+
+        <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
+            <v-btn v-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
+        </v-col>
+    </v-card>
+
+
+    <!-- 未获取到或匹配到数据 start -->
+    <template v-else>
+        <bit-empty tip="未获取到数据">
+            <template v-slot:btn>
+                <v-btn depressed small @click="getPayList" color="primary">
+                    <v-icon size="18">mdi-refresh</v-icon>
+                    <span style="line-height: 20px;">刷新</span>
+                </v-btn>
+            </template>
+        </bit-empty>
+    </template>
+    <!-- 未获取到或匹配到数据 end -->
+
+
+  <div class="text-center">
+    <v-bottom-sheet v-model="sheet">
+      <v-sheet class="text-center pa-4" height="330px">
+        <!-- <v-btn
+          class="mt-0"
+          style="position:relative;left:10px;top:10px;"
+          text
+          color="red"
+          @click="sheet = !sheet"
+        >close</v-btn> -->
+        <v-row cols="12" align="center" justify="center">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
+            <v-col cols="6" align="end">
+                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
+                <v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select>
+            </v-col>
+        </v-row>
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
+            <v-col cols="6" align="end">一体化平台-消费</v-col>
+        </v-row>
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
+            <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
+        </v-row>
+
+        <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
+            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
+                立即支付
+            </v-btn> -->
+            <v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn>
+        </v-col>
+      </v-sheet>
+    </v-bottom-sheet>
+  </div>
+
+  </v-container>
+
+</template>
+<script>
+import Vue from 'vue'
+export default {
+  components: {
+
+  },
+  data() {
+    return {
+        sheet: false,
+        checkbox1:false,
+        checkbox1_2:false,
+        checkbox2:false,
+        checkbox3:false,
+        checkbox4:false,
+        checkbox5:false,
+        shuiData: [],
+        allList:[],
+        zhuanRangZongJi: 0,
+        zhuanRangData: [],
+        chenShouZongJi: 0,
+        chenShouData: [],
+        ifNeedConfirm: false,
+        selectModel:'',
+        items: ['建设银行', '中国银行', '招商银行', '工商银行'],
+        zfyhData:[],
+        realMoney:null,
+        zje:0,
+        zhiFuJinEr:0,
+        ywxh:"",
+        ywbh:"",
+        ids:[],
+        payOrderNo:"",
+        orderNo:"",
+        payItemsId:[],
+        keZhiFu:false,
+        // allList.fksfk||allList.ldgh||allList.shui||allList.wxzj
+        fksfk_sfzzt:null,
+        ldgh_sfzzt:null,
+        fei_sfzzt:null,
+        wxzj_sfzzt:null,
+        shui_sfzzt:null,
+        zhuanRang_sfzzt:null,
+        chenShou_sfzzt:null,
+        payItems:[],
+    };
+  },
+  filters:{
+      getSfzztName(sfzzt){
+          if(sfzzt == -1){//未申报，可发起申报
+              return "未支付";
+          }
+          if(sfzzt == 0){//已申报
+              return "已申报";
+          }
+          if(sfzzt == 1){//已支付成功
+              return "已支付";
+          }
+          if(sfzzt == 2){//已支付、待确认
+              return "已支付";
+          }
+          if(sfzzt == 3){//支付失败
+              return "支付失败";
+          }
+          return "核实中";
+      }
+  },
+  created() {
+      if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
+          this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
+      }
+      if(this.zfyhData.length > 0){
+          this.selectModel = this.zfyhData[0].dicvalue;
+      }
+    this.ywxh = this.$route.query.ywxh;
+    this.ywbh = this.$route.query.ywbh;
+    this.getPayList();
+  },
+  async mounted() { 
+
+  },
+  methods: {
+    checkboxBt(item,checkbox){
+        console.log('checkboxBt');
+        console.log(item);
+        console.log(checkbox);
+        let money = 0;
+        for(let i = 0;item.length > i; i++){
+            money = (money*100 + item[i].xzhbqfs*100)/100;
+        }
+        console.log('money');
+        console.log(money);
+        if(checkbox == false){
+            this.zhiFuJinEr = (this.zhiFuJinEr*100 - money*100)/100;
+        }else{
+            this.zhiFuJinEr = (this.zhiFuJinEr*100 + money*100)/100;
+        }
+        console.log('zhiFuJinEr');
+        console.log(this.zhiFuJinEr);
+        // this.zhiFuJinEr = this.zhiFuJinEr.toFixed(2);
+
+    },
+    goTaxDeclaration(){
+        this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shuiData[0].ywbh }).then(res => {
+            console.log('Confirm');
+            console.log(res);
+            this.getPayList();
+        });
+    },
+    async getPayList() {
+        this.$http.post('/sfzj/list', { ywbh: this.ywbh }).then(res => {
+            console.log('获取税费列表');
+            console.log(res);
+            this.allList = res;
+            this.shuiData = res.shui;
+            this.zhuanRangZongJi = 0;
+            this.zhuanRangData = [];
+            this.chenShouZongJi = 0;
+            this.chenShouData = [];
+            this.zje = 0;
+            this.ifNeedConfirm = false;
+            this.fksfk_sfzzt = null;
+            this.ldgh_sfzzt = null;
+            this.fei_sfzzt = null;
+            this.wxzj_sfzzt = null;
+            this.zhuanRang_sfzzt = null;
+            this.chenShou_sfzzt = null;
+
+            //总金额-------
+            this.keZhiFu = false;
+                //sfzzt获取状态fei
+            if(this.allList.fei.length > 0){
+                this.fei_sfzzt = this.allList.fei[0].sfzzt;
+            }
+            for(let i = 0; this.allList.fei.length > i; i++){
+                this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
+                if(this.allList.fei[i].sfzzt == "-1" || this.allList.fei[i].sfzzt == "0"){
+                    this.keZhiFu = true;
+                }
+                //sfzzt获取状态fei
+                if(this.allList.fei[i].xzhbqfs != 0){
+                    this.fei_sfzzt = this.allList.fei[i].sfzzt;
+                }
+            }
+
+                //sfzzt获取状态ldgh
+            if(this.allList.ldgh.length > 0){
+                this.ldgh_sfzzt = this.allList.ldgh[0].sfzzt;
+            }
+            for(let i = 0; this.allList.ldgh.length > i; i++){
+                this.zje = (this.zje*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
+                if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
+                    this.keZhiFu = true;
+                }
+                //sfzzt获取状态ldgh
+                if(this.allList.ldgh[i].xzhbqfs != 0){
+                    this.ldgh_sfzzt = this.allList.ldgh[i].sfzzt;
+                }
+            }
+
+                //sfzzt获取状态shui
+            if(this.allList.shui.length > 0){
+                this.shui_sfzzt = this.allList.shui[0].sfzzt;
+            }
+            for(let i = 0; this.allList.shui.length > i; i++){
+                this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;
+                if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
+                    this.keZhiFu = true;
+                }
+                //sfzzt获取状态shui
+                if(this.allList.shui[i].xzhbqfs != 0){
+                    this.shui_sfzzt = this.allList.shui[i].sfzzt;
+                }
+            }
+        });
+    },
+    async submit1(){
+        if(!this.allList.fei&&!this.allList.fksfk&&!this.allList.ldgh&&!this.allList.shui&&!this.allList.wxzj){
+            this.sheet = !this.sheet;
+        }
+
+        if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+            this.$message.error("请勾选需要支付的费用!");
+            return;
+        }
+
+        this.pay1();
+
+        
+    },
+    async pay1(){
+        let data = {};
+        data.ywbh = this.ywbh;
+        data.amount = this.zhiFuJinEr;
+        data.payItems = this.payItems;
+
+        await this.$http.post('/pay/createOrder', data).then(res => {
+            this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
+            this.getPayList();
+        });
+    },
+    async submit(){
+        // this.payOrderNo = "";
+        // this.orderNo = "";
+        // for(let i = 0;8 > i; i++){
+        //     this.payOrderNo = this.payOrderNo + "" + Math.floor(Math.random() * 10 + 0);
+        // }
+        // for(let i = 0;8 > i; i++){
+        //     this.orderNo = this.orderNo + "" + Math.floor(Math.random() * 10 + 0);
+        // }
+
+        let data = {};
+        data.hdxh = this.ywxh;
+        data.ywbh = this.ywbh;
+        data.yijian = "同意";
+
+        // let data2 = {};
+        // data2.ids = this.ids;
+        // data2.ywbh = this.ywbh;
+        // data2.orderInfo = {};
+        // data2.orderInfo.payOrderNo = this.payOrderNo;
+        // data2.orderInfo.orderNo = this.orderNo;
+
+        // if((this.checkbox1 == false)&&(this.checkbox1_2 == false)&&(this.checkbox2 == false)&&(this.checkbox3 == false)&&(this.checkbox4 == false)&&(this.checkbox5 == false)){
+        //     this.$message.error("请勾选需要支付的费用!");
+        //     return;
+        // }
+        this.$http.post('/workflow/submit', data).then(res => {
+            console.log('立即支付');
+            console.log(res);
+            this.$message.success("支付成功!");
+            this.$bit.router.back();
+        });
+        // if(window.baseConfig.version == "test"){
+        //     //  this.$http2.post('/sfzj/paying', data2).then(res => {
+        //     // });
+
+        //     this.$message.success("支付成功!");
+        //     console.log("2222");
+        //     Vue.prototype.$loading.show();
+        //     await setTimeout(()=>{
+        //         console.log("3333");
+        //         Vue.prototype.$loading.hide();
+        //         this.$bit.router.push('/jiaoKuan');
+        //         console.log("1111");
+        //     },3000);
+
+        // }else{
+        //     this.$http.post('/workflow/submit', data).then(res => {
+        //         console.log('立即支付');
+        //         console.log(res);
+        //         this.$message.success("支付成功!");
+        //         this.$bit.router.push('/process', { ywbh: this.ywbh, ywxh: this.ywxh });
+        //     });
+        // }
+
+
+
+
+    },
+    toPay(type){
+        let userinfo = this.$bit.storage.getItem('_userinfo')
+        console.log(userinfo);
+        if(type == "shui"){
+            // this.allList.shui
+            let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
+            let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
+            let p =  encodeURIComponent(`${parm}`);
+            this.$bit.plugins.bitWebView(`${url+p}`)
+        }
+        if(type == "fei"){
+            this.zhiFuJinEr = 0;
+            this.payItems = [];
+            for (let i = 0; i < this.allList.fei.length; i++) {
+                this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.fei[i].xzhbqfs*100)/100;
+                if(this.allList.fei[i].sfzzt != "1"){
+                    this.payItems.push(this.allList.fei[i].sfzjxh);
+                }
+            }
+            this.pay1();
+        }
+        if(type == "ldgh"){
+            this.zhiFuJinEr = 0;
+            this.payItems = [];
+            for (let i = 0; i < this.allList.ldgh.length; i++) {
+                this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
+                if(this.allList.ldgh[i].sfzzt != "1"){
+                    this.payItems.push(this.allList.ldgh[i].sfzjxh);
+                }
+            }
+            this.pay1();
+        }
+    },
+  }
+};
+</script>
+<style>
+.aaa{
+    color: #c0c0c0;
+    font-weight: bolder;
+}
+</style>
+ 

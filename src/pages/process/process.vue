@@ -399,14 +399,24 @@ export default {
             //     }
             //     });
 			// }
-			this.$router.push({
-			path: "/goPay",
-			query: {
-				ywbh:this.paramData.ywbh,
-				ywxh:this.paramData.ywxh
+
+			if(window.baseConfig.versionType.indexOf('lyg')!=-1){//连云港
+				this.$router.push({
+				path: "/goPay_lyg",
+				query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+				}
+				});
+			}else{
+				this.$router.push({
+				path: "/goPay",
+				query: {
+					ywbh:this.paramData.ywbh,
+					ywxh:this.paramData.ywxh
+				}
+				});
 			}
-			});
-			
 		},
 		//获取流程合同信息
 		async getProcessHt(){

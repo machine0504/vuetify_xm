@@ -21,7 +21,6 @@
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
-									<!-- <bit-input v-else disabled auto-grow label="角色" v-model="gr.grlb"></bit-input> -->
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -62,6 +61,12 @@ import { formRules } from '@/common/validate-rules.js';
 export default {
 	name:'gr',
   props:{
+		config:{
+			type:Object,
+			default:()=>{
+				return {}
+			}
+		},
 		data:{
 			type:Array,
 			default:()=>{
@@ -71,12 +76,6 @@ export default {
 		title:{
 			type:String,
 			default:''
-		},
-		addData:{
-			type:Object,
-			default:()=>{
-				return {}
-			}
 		}
 	},
 	data(){
@@ -85,12 +84,14 @@ export default {
 			formRules,
 			grData:{},
 			grlbOpts:[],
-			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"]
+			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"],
+			grConfig:{}
 		}
 	},
 	async created() {
+		await this.grConfigFn();
 		this.grData = this.data;
-		await this.getGrlbDicFn(this.addData);
+		await this.getGrlbDicFn(this.config);
 	},
 	watch:{
 		data(nVal,oVal){
@@ -98,10 +99,26 @@ export default {
 		}
 	},
 	methods:{
+		//定义
+		async grConfigFn(){
+			if(this.config.hdbgdnr&&this.config.type){
+				if(this.config.type=='将登'){
+					if(this.config.hdbgdnr.indexOf('更物')>0){
+						
+					}else{
+						
+					}
+				}else if(this.config.type=='已登'){
+					
+				}
+			}else{
+				console.error('配置出错!')
+			}
+		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data){
+			data.sfyd = data.type;
 			await this.$api.getGrlbDic(data).then(res=>{
-				//this.grlbOpts = res.filter(val=>{return val.dicKey!='出让方'});
 				this.grlbOpts = res;
 			})
 		},
@@ -109,7 +126,7 @@ export default {
 		async addGrFn(){
 			await this.$loading.show();
 			let rObj = {
-				qllb:this.addData.qllb=='所有权抵押权'?'所有权':this.addData.qllb,
+				qllb:this.config.qllb=='所有权抵押权'?'所有权':this.config.qllb,
 				grlb:'',
 				grqch:'',
 				zjlb:'',
@@ -136,16 +153,16 @@ export default {
 		},
 		//权力改变
 		async grlbChangeFn(e,gr){
-			if(this.addData.qllb=='所有权抵押权'){
+			if(this.config.qllb=='所有权抵押权'){
 				if(e.indexOf('抵押权人')!=-1||e.indexOf('抵押人')!=-1){
 					gr.qllb = '抵押权';
 				}else if(e.indexOf('受让方')!=-1||e.indexOf('出让方')!=-1){
 					gr.qllb = '所有权';
 				}else{
-					gr.qllb = this.addData.qllb;
+					gr.qllb = this.config.qllb;
 				}
 			}else{
-				gr.qllb = this.addData.qllb;
+				gr.qllb = this.config.qllb;
 			}
 			gr.grlb = e;
 		}

@@ -33,7 +33,7 @@ export default {
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
 					await this.$bit.storage.setItem('isLogin', true);
 					await this.$bit.storage.setItem('isToken', res.token);
-					await this.$bit.storage.setItem('_fromLogin', '/third-login-tls-mobile');
+					await this.$bit.storage.setItem('_fromLogin', '/third-login-tls-mobile'+this.$bit.transformObjToUrl(this.$route.query));
 					await this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);

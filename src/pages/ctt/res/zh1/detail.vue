@@ -60,12 +60,12 @@ export default {
 		this.ywxh = this.paramObj.ywxh
 		this.setTitle()
 		//初始化宗地数据
-		zy_querybycjrdwmc_all('zd').then(res => {
-			console.log('初始化',res)
-			if(res && res.rows && res.rows.length>0){
-				this.zdxhItems = res.rows
-			}
-		})
+		// zy_querybycjrdwmc_all('zd').then(res => {
+		// 	console.log('初始化',res)
+		// 	if(res && res.rows && res.rows.length>0){
+		// 		this.zdxhItems = res.rows
+		// 	}
+		// })
 		//资源列表过来的  或者业务列表的详细过来
 		if(this.paramObj.zxh || this.paramObj.ywbh){
 			this.getZdAndYw()

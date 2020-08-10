@@ -23,7 +23,7 @@ export default {
 			//获取当前登录人
 			await this.$loading.show();
 			await this.$bit.plugins.getUserInfo().then(async res=>{
-				this.goLogin(res,queObj);
+				await this.goLogin(res,queObj);
 				// await this.$bit.plugins.bitKyc({grqch: res.userRealName,zjhm: res.idCardNo}).then(async res2=>{
 				// 	if(res2.msg == "活体核验成功"){
 				// 		this.goLogin(res,queObj);
@@ -51,7 +51,7 @@ export default {
 			await this.$http.post('/signIn/lyg/signIn',loginData).then(async res1=>{
 				await this.$bit.storage.setItem('isLogin', true);
 				await this.$bit.storage.setItem('isToken', res1.token);
-				await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile');
+				await this.$bit.storage.setItem('_fromLogin', '/third-login-lyg-mobile'+this.$bit.transformObjToUrl(this.$route.query));
 				await this.$store.commit('isLogin', true);
 				//存到vuex
 				await this.$store.commit('userInfo/set', res1);
