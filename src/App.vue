@@ -7,14 +7,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span
-						style="cursor: pointer;"
-						@click="
-							() => {
-								$router.replace('/index');
-							}
-						"
-					>
+					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); } ">
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
@@ -36,10 +29,11 @@
 					<v-btn icon v-if="isLogin && cordovash && !wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 					<v-btn icon v-if="isLogin && cordovash && wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 					<v-btn icon color="pink" v-if="isLogin" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
+					<v-btn icon width="80" style="letter-spacing: 0;" @click="geolocationFn"><v-icon size="18">mdi-map-marker-radius</v-icon>{{geolocation}}</v-btn>
 				</v-toolbar-items>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;" v-if="+appBar.logoType > 1">
 					<v-img width="47" height="25" src="@/assets/applogo3.jpg"></v-img>
-					<span class="d-none d-sm-inline-block" style="font-size: 12px;letter-spacing: 0;color: #ccc; margin-left: 5px;">必特思维©2020</span>
+					<v-btn icon width="80" style="letter-spacing: 0;"><v-icon size="18">mdi-map-marker-radius</v-icon>{{geolocation}}</v-btn>
 				</v-toolbar-items>
 			</v-app-bar>
 
@@ -97,7 +91,8 @@ export default {
 				desc: '',
 				progress: 0,
 				await: true
-			}
+			},
+			geolocation:'获取...'
 		};
 	},
 	computed: {
@@ -365,7 +360,15 @@ export default {
 				this.$message.error('请在app中进行操作');
 			}
 		},
-
+		
+		//获取定位
+		async geolocationFn(){
+			await this.$bit.geolocation().then(res=>{
+				this.geolocation =  res;
+			});
+			console.log(12123123,this.geolocation)
+		},
+		
 		//创建文件
 		async createFile(fileName) {
 			let _this = this;

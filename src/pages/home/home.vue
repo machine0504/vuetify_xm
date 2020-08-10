@@ -232,7 +232,7 @@ export default {
     if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
       if (sessionStorage["roles"] === undefined) {
         sessionStorage["roles"] = true;
-        this.$confirm("是否需要切换为体验师?", [
+        this.$confirm("您可以切换为体验用户,体验业务申请的功能", [
           { text: "暂不需要" },
           {
             text: "好的,切换",
