@@ -55,6 +55,12 @@
 								<my-cn></my-cn>
 								<!-- 水电气有线电视过户 -->
 								<my-gh></my-gh>
+								<!-- 将登合同信息 -->
+								<yd-ht></yd-ht>
+								<!-- 将登合同信息 -->
+								<jd-ht></jd-ht>
+								<!-- 收件信息 -->
+								<my-express></my-express>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -88,6 +94,9 @@ export default {
 		myHome:() => import("../../components/myhome/index"),
 		myCn:() => import("../../components/modules/cn"),
 		myGh:() => import("../../components/modules/gh"),
+		ydHt:()=> import("../../components/modules/ydht"),
+		jdHt:()=> import("../../components/modules/jdht"),
+		myExpress:()=> import("../../components/modules/express"),
 	},
 	data(){
 		return{
