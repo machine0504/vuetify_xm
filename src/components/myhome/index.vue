@@ -1,16 +1,8 @@
 <template>
   <v-container fluid>
-    <v-card class="pt-6" outlined>
-      <!-- <v-list-item>
-        <v-list-item-avatar color="grey">
-          <v-icon size="36">mdi-home-account</v-icon>
-        </v-list-item-avatar>
-        <v-list-item-content>
-          <v-list-item-title class="headline">{{grqch}}之家</v-list-item-title>
-          <v-list-item-subtitle>{{zjlb}}:{{zjhm.replace(/^(.{6})(?:\d+)(.{4})$/, "$1********$2")}}</v-list-item-subtitle>
-        </v-list-item-content>
-      </v-list-item> -->
-      <!-- 配偶信息/监护人 -->
+    <v-card outlined>
+      <v-card-title style="color:#F0AD4E">据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</v-card-title>
+        <!-- 配偶信息/监护人 -->
       <v-card-actions>
         <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
         <v-spacer></v-spacer>
@@ -232,7 +224,7 @@ export default {
       this.grqch = JSON.parse(localStorage.getItem('_userinfo')).grqch;
       this.zjlb = JSON.parse(localStorage.getItem('_userinfo')).zjlb;
       this.zjhm = JSON.parse(localStorage.getItem('_userinfo')).zjhm;
-    await this.getMyfamily();
+    //await this.getMyfamily();
   },
   methods: {
     getMyfamily() {
