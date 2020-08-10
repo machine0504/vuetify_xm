@@ -168,10 +168,7 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 					actualName:kycObj.grqch,
 					cardId:kycObj.zjhm
 				}});
-				alert("aaa");
-				alert(JSON.stringify(data));
 				window.bridge.call('BusinessApi.doSocialLiving',data,(response)=>{
-					alert("bbb");
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
 						if(res.data.resultStatus == "9000"){
