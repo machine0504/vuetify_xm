@@ -2,7 +2,7 @@
   <v-container fluid>
     <v-card outlined>
       <!-- <v-card-title style="color:#F0AD4E">据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</v-card-title> -->
-       <bit-title title="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写" style="margin-left:16px"></bit-title>
+       <bit-title title="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写" style="margin-left:16px;"></bit-title>
         <!-- 配偶信息/监护人 -->
       <v-card-actions>
         <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
