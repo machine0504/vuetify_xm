@@ -51,6 +51,10 @@
 								</v-col> -->
 								<!-- 家庭信息 -->
 								<my-home></my-home>
+								<!-- 承诺书 -->
+								<my-cn></my-cn>
+								<!-- 水电气有线电视过户 -->
+								<my-gh></my-gh>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -81,7 +85,9 @@ export default {
 		}
 	},
 	components:{
-		myHome:() => import("../../components/myhome/index")
+		myHome:() => import("../../components/myhome/index"),
+		myCn:() => import("../../components/modules/cn"),
+		myGh:() => import("../../components/modules/gh"),
 	},
 	data(){
 		return{
@@ -96,6 +102,7 @@ export default {
 	async created() {
 		await this.grConfigFn();
 		this.grData = this.data;
+		console.log(this.grData)
 		await this.getGrlbDicFn(this.config);
 	},
 	watch:{
