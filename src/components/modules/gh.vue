@@ -1,30 +1,49 @@
 <template>
   <v-container fluid>
     <v-card outlined>
-      <v-card-title style="color:#F0AD4E">水 电 气 有线电视联动过户</v-card-title>
-      <v-card-text class="text--primary" style="padding-bottom:0">
-        <div
-          style="text-indent:20px;"
-        >应税务部门要求,在本平台交易的房屋买卖双方,须如实申报交易时现有的家庭住房套数,税务部门将根据买卖双方房屋套数核定应缴税率。</div>
-        <div
-          style="text-indent:20px;"
-        >本人承诺：本人填报的家庭住房套数真实无误,如不属实,愿意接受税务部门根据《中华人民共和国税收征收管理法》等有关法律法规的规定给予处理。</div>
-        <div style="text-indent:20px;">卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次购买的房屋）</div>
-      </v-card-text>
-      <v-card-actions>
-        <v-radio-group v-model="radioGroup" dense>
-          <v-radio v-for="n in 3" :key="n" :label="n===3?'3套及以上':`${n}套`" :value="n"></v-radio>
-        </v-radio-group>
-      </v-card-actions>
+      <!-- <v-card-title style="color:#F0AD4E">水 电 气 有线电视联动过户</v-card-title> -->
+      <bit-title title="水 电 气 有线电视联动过户" style="margin-left:16px"></bit-title>
+      <v-form>
+        <v-container>
+          <v-row>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="自来水用户余额" suffix="元"></bit-input>
+              <span style="font-size:16px">
+                已确认信息无误,阅读并同意,
+                <span style="color:#F0AD4E">《自来水用户过户协议》</span>愿意承担截止日期之后的费用。
+              </span>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="供电用户余额" suffix="元"></bit-input>
+              <span style="font-size:16px">
+                已确认信息无误,阅读并同意,
+                <span style="color:#F0AD4E">《供电用户过户协议》</span>愿意承担截止日期之后的费用。
+              </span>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="燃气用户余额" suffix="元"></bit-input>
+              <span style="font-size:16px">
+                已确认信息无误,阅读并同意,
+                <span style="color:#F0AD4E">《燃气用户过户协议》</span>愿意承担截止日期之后的费用。
+              </span>
+            </v-col>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="有线电视用户余额" suffix="元"></bit-input>
+              <span style="font-size:16px">
+                已确认信息无误,阅读并同意,
+                <span style="color:#F0AD4E">《有线电视用户过户协议》</span>愿意承担截止日期之后的费用。
+              </span>
+            </v-col>
+          </v-row>
+        </v-container>
+      </v-form>
     </v-card>
   </v-container>
 </template>
 <script>
 export default {
-    data(){
-        return{
-            radioGroup:1
-        }
-    }
-}
+  data() {
+    return {};
+  },
+};
 </script>
