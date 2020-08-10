@@ -197,7 +197,7 @@ export default {
 			if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
 			}else{
-				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
+				// this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
 			}
 		},
 		//详情
