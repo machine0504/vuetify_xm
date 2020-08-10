@@ -232,7 +232,7 @@ export default {
     if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
       if (sessionStorage["roles"] === undefined) {
         sessionStorage["roles"] = true;
-        this.$confirm("是否需要切换为体验师?", [
+        this.$confirm("您可以切换为体验用户,体验业务申请的功能", [
           { text: "暂不需要" },
           {
             text: "好的,切换",
@@ -251,25 +251,24 @@ export default {
     test() {
       // console.log("111aaa");
       // alert("000")
-      this.$bit.plugins.bitKyc({
-        grqch: "黄祖江",//姓名
-        zjhm: "510121199602046718"//身份证号
-      }).then(res=>{
-        alert("111")
-        alert(res)
-        alert("222")
-        let res2 = JSON.stringify(obj);
-        alert(res2)
-        // res = JSON.parse(res);//字符串转对象
-        if(res.msg == "活体核验成功"){
-          
-        }else{
-          this.$message.error(res.msg);
-        }
-      }).catch(err=>{
+      // this.$bit.plugins.bitKyc({
+      // grqch: "黄祖江",//姓名
+      // zjhm: "510121199602046718"//身份证号
+      // }).then(res=>{
+      // alert("111")
       // alert(res)
-      this.$message.error(res);
-      })
+      // alert("222")
+      // let res2 = JSON.stringify(obj);
+      // alert(res2)
+      // // res = JSON.parse(res);//字符串转对象
+      // if(res.msg == "活体核验成功"){
+      // }else{
+      // 	this.$message.error(res.msg);
+      // }
+      // }).catch(err=>{
+      // // alert(res)
+      // this.$message.error(res);
+      // })
     },
     //角色菜单
     async rolesData(e) {
