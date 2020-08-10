@@ -1,12 +1,15 @@
 <template>
 	<v-row>
+		<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4">
+		    <bit-select label="行政区划" v-model="zh1.xzqhxh" :items="xzqhItems"  :rules="validateRules.NOEmpty"></bit-select>
+		</v-col>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-select v-show="isAdd" label="宗地坐落" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
 			 :items="zdxhItems"></bit-select>
 			<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="validateRules.NOEmpty" maxlength="19" :counter="19" clearable
+			<bit-input label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<!-- 所有权人新字段 -->
@@ -19,7 +22,7 @@
 			<template v-else>
 				<bit-autocomplete v-show="isAdd || isChange" label="所有权人" v-model="zh1.syqr" select :items="dwQuery" :text="zh1.syqrmc"
 				 item-text="dwqch" item-value="dwxh" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
-				<bit-input v-show="!isAdd" label="所有权人" v-model="zh1.syqrmc" auto-grow disabled></bit-input>
+				<bit-input v-show="!(isAdd || isChange)" label="所有权人" v-model="zh1.syqrmc" auto-grow disabled></bit-input>
 			</template>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -187,6 +190,7 @@
 </template>
 <script>
 	import validateRules from '@/common/validate-rules'
+	import { zy_query } from '@/apis/ctt-yw/zy.js'
 	export default {
 		props: {
 			zh1: {
@@ -227,6 +231,7 @@
 				validateRules: {
 					...validateRules
 				},
+				xzqhItems: [],
 				dtItems: [{
 						text: '有',
 						value: 1,
@@ -257,7 +262,24 @@
 			if (this.grInfo.dqdwlb == '测绘企业' && this.isAdd) { //测绘企业时，默认测绘机构为自己
 				this.zh1.chdwmc = this.grInfo.dwinfo.dwqch;
 			}
-			
+			//查询行政区划
+			zy_query('xzqh').then(res => {
+			    let result = []
+			    for (let item of res.rows) {
+			        let text = item.qxmc
+			        if (item.sh2mc) {
+			            text = item.sh2mc + '-' + text
+			        }
+			        if (item.sh1mc) {
+			            text = item.sh1mc + '-' + text
+			        }
+			        result.push({
+			            value: item.xzqhxh,
+			            text: text
+			        })
+			    }
+			    this.xzqhItems = result
+			})
 		},
 		methods: {
 			dwQuery(v) {
