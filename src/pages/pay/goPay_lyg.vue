@@ -71,9 +71,9 @@
         </v-row>
 
 
-        <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
+        <!-- <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
             <v-btn v-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
-        </v-col>
+        </v-col> -->
     </v-card>
 
 
@@ -120,9 +120,6 @@
         </v-row>
 
         <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
-            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
-                立即支付
-            </v-btn> -->
             <v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn>
         </v-col>
       </v-sheet>
@@ -392,12 +389,13 @@ export default {
 
     },
     toPay(type){
-        let userinfo = this.$bit.storage.getItem('_userinfo')
-        console.log(userinfo);
+        let userinfo = JSON.parse(this.$bit.storage.getItem('_userinfo'))
         if(type == "shui"){
             // this.allList.shui
             let url = 'http://222.189.10.17:54879/zrr/templates/csfw/wdlyg/wdlygclf/clfsb.html?';
             let parm = `token=sfjklsfdjlsf&fcjycjxxuuid=${this.allList.shui[0].swuuid}&sfzjhm=${userinfo.zjhm}&nsrmc=${userinfo.grqch}`;
+            console.log("parm");
+            console.log(parm);
             let p =  encodeURIComponent(`${parm}`);
             this.$bit.plugins.bitWebView(`${url+p}`)
         }
