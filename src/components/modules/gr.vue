@@ -49,6 +49,8 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
 								</v-col> -->
+								<!-- 家庭信息 -->
+								<my-home></my-home>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -77,6 +79,9 @@ export default {
 			type:String,
 			default:''
 		}
+	},
+	components:{
+		myHome:() => import("../../components/myhome/index")
 	},
 	data(){
 		return{
