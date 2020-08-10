@@ -111,7 +111,6 @@ export default {
 	async created() {
 		await this.grConfigFn();
 		this.grData = this.data;
-		console.log(this.grData)
 		await this.getGrlbDicFn(this.config);
 	},
 	watch:{
