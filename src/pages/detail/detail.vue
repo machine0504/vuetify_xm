@@ -127,7 +127,7 @@ export default {
 				ywdy:null,
 				modulesData:{},
 				zjlbData: [],
-				zjlbLoadSt: '',
+				zjlbLoadStr: '',
 				htwh:null,
 				htyl:null,
 				canEdit:'否',
@@ -164,6 +164,25 @@ export default {
 		//初始化
 		async init(){
 			await this.$loading.show();
+			this.isLoad = true;
+			this.pageConfig = null;
+			this.ywbh = '';
+			this.ywxh = '';
+			this.ywdy = null;
+			this.modulesData = {};
+			this.zjlbData = [];
+			this.zjlbLoadStr = '';
+			this.htwh = null;
+			this.htyl = null;
+			this.canEdit = '否';
+			this.roleTypeData = {};
+			this.confirmData = {};
+			this.btnType = {
+				type:'',
+				str:'',
+				path:'',
+				param:''
+			}
 			if(this.$route.query.ywbh && this.$route.query.ywxh){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
@@ -300,7 +319,7 @@ export default {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
 				this.zjlbData = res.total;
-				this.zjlbLoadSt = 'success';
+				this.zjlbLoadStr = 'success';
 				if(callback){callback()}
 			}).catch(async err => {
 				await this.$loading.hide();
