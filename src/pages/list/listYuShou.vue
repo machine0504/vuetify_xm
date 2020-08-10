@@ -3,8 +3,8 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
-				<bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
-				<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input>
+				<!-- <bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
+				<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input> -->
 				<!-- <bit-input auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input> -->
 				<bit-input auto-grow label="坐落" v-model="keyword.zl"></bit-input>
 				<div style="text-align: right;">
