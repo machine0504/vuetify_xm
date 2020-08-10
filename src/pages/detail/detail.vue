@@ -369,7 +369,7 @@ export default {
 				this.btnType.type = 'share';
 				this.btnType.str = `分享二维码给抵押权人`;
 				this.btnType.path = '/validatecode';
-				this.btnType.param = 'autofill=js_dyq';
+				this.btnType.param = 'autofill=jd_dyq';
 			}else{
 				if(this.roleTypeData.isCjr=='是'&&((this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr=='是')||this.ywdy.hddy.hdczqllb!='所有权抵押权')){
 					this.btnType.type = 'submit';
