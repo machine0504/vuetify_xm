@@ -4,7 +4,7 @@ import Vue from 'vue'
 import BitPlugin from '@/common/bitPlugin.js';
 const session = window.sessionStorage || sessionStorage;
 const storage = window.localStorage || localStorage;
-
+		
 
 //PC还是移动端
 let userAgentInfo = navigator.userAgent;
@@ -18,6 +18,25 @@ for (let v = 0; v < Agents.length; v++) {
 }
 
 const deviceType = flag ? "PC" : "Mobile";
+
+//定位
+const geolocation = async ()=>{
+	return new Promise((resolve, reject)=>{
+		let baiduMap = new window.BMap.Geolocation();
+		if(baiduMap){
+			baiduMap.getCurrentPosition((r)=>{
+				if(r&&r.address&&r.address.province&&r.address.city){
+					window.bitGeolocation = ''+r.address.city;
+					resolve(window.bitGeolocation);
+				}else{
+					reject('位置获取失败1!')
+				}
+			})
+		}else{
+			reject('位置获取失败2!')
+		}
+	})
+}
 
 //返回证件图片url
 const returnImgUrl = (img) => {
@@ -178,6 +197,7 @@ export default {
 	session,
 	storage,
 	deviceType,
+	geolocation,
 	returnImgUrl,
 	uuid,
 	router,
