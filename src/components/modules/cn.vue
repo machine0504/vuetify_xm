@@ -1,7 +1,8 @@
 <template>
   <v-container fluid>
     <v-card outlined>
-      <v-card-title style="color:#F0AD4E">如实申报家庭住房套数承诺书</v-card-title>
+      <!-- <v-card-title style="color:#F0AD4E">如实申报家庭住房套数承诺书</v-card-title> -->
+      <bit-title title="如实申报家庭住房套数承诺书" style="margin-left:16px"></bit-title>
       <v-card-text class="text--primary" style="padding-bottom:0">
         <div
           style="text-indent:20px;"
@@ -12,19 +13,25 @@
         <div style="text-indent:20px;">卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次购买的房屋）</div>
       </v-card-text>
       <v-card-actions>
-        <v-radio-group v-model="radioGroup" dense>
-          <v-radio v-for="n in 3" :key="n" :label="n===3?'3套及以上':`${n}套`" :value="n"></v-radio>
-        </v-radio-group>
+        <v-container>
+          <v-row>
+            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-radio-group v-model="radioGroup" dense>
+                <v-radio v-for="n in 2" :key="n" :label="n===1?'唯一':'非唯一'" :value="n"></v-radio>
+              </v-radio-group>
+            </v-col>
+          </v-row>
+        </v-container>
       </v-card-actions>
     </v-card>
   </v-container>
 </template>
 <script>
 export default {
-    data(){
-        return{
-            radioGroup:1
-        }
-    }
-}
+  data() {
+    return {
+      radioGroup: 1,
+    };
+  },
+};
 </script>
