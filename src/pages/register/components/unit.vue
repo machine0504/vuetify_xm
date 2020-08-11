@@ -16,7 +16,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
-            label="身份证号"
+            label="居民身份证"
             maxlength="18"
             :counter="18"
             clearable
@@ -196,7 +196,7 @@ export default {
                 path: "/registerFace",
                 query: {
                   grqch: this.grqch,
-                  zjlb: "身份证",
+                  zjlb: "居民身份证",
                   zjhm: this.Idcard,
                   lxdh: this.lxdh,
                   dlzh: this.lxdh,
@@ -234,7 +234,7 @@ export default {
       await this.$http
         .post("/v1/user/register", {
           grqch: this.grqch,
-          zjlb: "身份证",
+          zjlb: "居民身份证",
           zjhm: this.Idcard,
           lxdh: this.lxdh,
           dlzh: this.lxdh,
