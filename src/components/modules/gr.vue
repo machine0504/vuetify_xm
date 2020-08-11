@@ -50,7 +50,7 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
 								</v-col> -->
 								<!-- 家庭信息 -->
-								<my-home></my-home>
+								<my-home :data="gr"></my-home>
 								<!-- 承诺书 -->
 								<my-cn></my-cn>
 								<!-- 水电气有线电视过户 -->
@@ -111,7 +111,7 @@ export default {
 	async created() {
 		await this.grConfigFn();
 		this.grData = this.data;
-		console.log(this.grData)
+		console.log(595,this.grData)
 		await this.getGrlbDicFn(this.config);
 	},
 	watch:{
