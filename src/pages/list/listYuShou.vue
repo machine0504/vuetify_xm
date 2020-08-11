@@ -3,8 +3,8 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
-				<bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
-				<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input>
+				<!-- <bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
+				<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input> -->
 				<!-- <bit-input auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input> -->
 				<bit-input auto-grow label="坐落" v-model="keyword.zl"></bit-input>
 				<div style="text-align: right;">
@@ -216,7 +216,7 @@ export default {
 					this.choosedArr.push(item);
 					this.choosedArrIndex = 0;
 				}
-				this.$http.post("/businesslpb/getlpb", {"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
+				this.$http.post("/businesslpb/getlpb", {zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
 					if(res.dy.length == 0){
 						this.$message.error("该楼无房间,请重新选择");
 						return;

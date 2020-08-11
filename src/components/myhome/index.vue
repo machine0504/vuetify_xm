@@ -1,15 +1,14 @@
 <template>
   <v-container fluid>
-    <v-card class="pt-6" outlined>
-      <!-- <v-list-item>
-        <v-list-item-avatar color="grey">
-          <v-icon size="36">mdi-home-account</v-icon>
-        </v-list-item-avatar>
-        <v-list-item-content>
-          <v-list-item-title class="headline">{{grqch}}之家</v-list-item-title>
-          <v-list-item-subtitle>{{zjlb}}:{{zjhm.replace(/^(.{6})(?:\d+)(.{4})$/, "$1********$2")}}</v-list-item-subtitle>
-        </v-list-item-content>
-      </v-list-item> -->
+    <v-card outlined>
+      <!-- <v-card-title style="color:#F0AD4E">据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</v-card-title> -->
+      <!-- <bit-title title="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写" style="margin-left:16px;"></bit-title> -->
+      <div class="l">
+        <span class="stripe"></span>
+        <span class="title-text">
+          <span>据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</span>
+        </span>
+      </div>
       <!-- 配偶信息/监护人 -->
       <v-card-actions>
         <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
@@ -214,29 +213,29 @@ export default {
       cgrqch1: "添加未成年子女信息",
       children: [],
       formrules: {
-        namerules: [v => !!v || "姓名不能为空"],
+        namerules: [(v) => !!v || "姓名不能为空"],
         mobilerules: [
-          v => !!v || "手机号不能为空",
-          v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+          (v) => !!v || "手机号不能为空",
+          (v) => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确",
         ],
         cardrules: [
-          v => !!v || "身份证不能为空",
-          v =>
+          (v) => !!v || "身份证不能为空",
+          (v) =>
             /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-            "身份证格式不正确"
-        ]
-      }
+            "身份证格式不正确",
+        ],
+      },
     };
   },
   async created() {
-      this.grqch = JSON.parse(localStorage.getItem('_userinfo')).grqch;
-      this.zjlb = JSON.parse(localStorage.getItem('_userinfo')).zjlb;
-      this.zjhm = JSON.parse(localStorage.getItem('_userinfo')).zjhm;
-    await this.getMyfamily();
+    this.grqch = JSON.parse(localStorage.getItem("_userinfo")).grqch;
+    this.zjlb = JSON.parse(localStorage.getItem("_userinfo")).zjlb;
+    this.zjhm = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
+    //await this.getMyfamily();
   },
   methods: {
     getMyfamily() {
-      this.$http.get("/family/getMyFamily").then(res => {
+      this.$http.get("/family/getMyFamily").then((res) => {
         console.log(res);
         let date = this.zjhm.substring(6, 10);
         let newdate = new Date().getFullYear();
@@ -310,11 +309,11 @@ export default {
               grqch: this.wname,
               zjlb: this.wzjlb,
               lxdh: this.wlxdh,
-              zjhm: this.wzjhm
+              zjhm: this.wzjhm,
             },
-            wcnzn: this.childata
+            wcnzn: this.childata,
           })
-          .then(res => {
+          .then((res) => {
             console.log(res);
             this.getMyfamily();
           });
@@ -329,9 +328,9 @@ export default {
       await this.$http
         .post("/family/saveFamilyMembers", {
           poxx: null,
-          wcnzn: this.childata
+          wcnzn: this.childata,
         })
-        .then(res => {
+        .then((res) => {
           console.log(res);
           this.getMyfamily();
         });
@@ -357,11 +356,11 @@ export default {
               {
                 grqch: this.cname,
                 zjlb: this.czjlb,
-                zjhm: this.czjhm
-              }
-            ]
+                zjhm: this.czjhm,
+              },
+            ],
           })
-          .then(res => {
+          .then((res) => {
             this.getMyfamily();
           });
       }
@@ -383,9 +382,9 @@ export default {
       await this.$http
         .post("/family/saveFamilyMembers", {
           poxx: this.wifedata,
-          wcnzn: newarr
+          wcnzn: newarr,
         })
-        .then(res => {
+        .then((res) => {
           this.addstate = false;
           this.getMyfamily();
         });
@@ -407,17 +406,17 @@ export default {
           {
             grqch: this.cname1,
             zjlb: this.czjlb1,
-            zjhm: this.czjhm1
-          }
+            zjhm: this.czjhm1,
+          },
         ];
         this.childata.push.apply(this.childata, newarr);
         console.log(this.childata);
         await this.$http
           .post("/family/saveFamilyMembers", {
             poxx: this.wifedata,
-            wcnzn: this.childata
+            wcnzn: this.childata,
           })
-          .then(res => {
+          .then((res) => {
             this.addstate = false;
             console.log(res);
             this.getMyfamily();
@@ -431,7 +430,29 @@ export default {
     cdelete1(i) {
       console.log(i);
       console.log("555");
-    }
-  }
+    },
+  },
 };
 </script>
+<style lang="scss" scoped>
+		.l{
+			display: flex;
+			justify-content: flex-start;
+			align-items: center;
+			flex: 1;
+      margin-left:16px;
+			.title-text{
+				font-size: 18px;
+				letter-spacing: 1px;
+				line-height: 44px;
+			}
+			.stripe{
+				display: inline-block;
+				width: 6px;
+				min-width: 6px;
+				height: 22px;
+				background-color: #F0AD4E;
+				margin-right: 8px;
+			}
+		}
+</style>

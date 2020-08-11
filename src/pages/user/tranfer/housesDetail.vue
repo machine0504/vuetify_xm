@@ -1,5 +1,5 @@
 <template>
-	<div>
+	<div class="pa-3">
 		<template>
 			<div class="modules-div">
 				<div class="bit-title"><bit-title title="房屋信息"></bit-title></div>
@@ -52,16 +52,36 @@ export default {
 
 	},
 	async created() {
-		console.log("this.$route.query.hdjdydm");
-		console.log(this.$route.query.hdjdydm);
 		this.getHouseInfo();
 	},
 	methods:{
 		async getHouseInfo(){
 			let keyword = {};
 			keyword.hdjdydm = this.$route.query.hdjdydm;
+			//获取水电气户号
+			await this.$http.post('/houseInput/queryLdghzh',{"hdjdydm":this.$route.query.hdjdydm}).then(async res=>{
+				if(res.ldgh){
+					for (let i = 0; i < res.ldgh.length; i++) {
+						if(res.ldgh[i].type == "water"){
+							this.water = res.ldgh[i].accountNo;
+						}
+						if(res.ldgh[i].type == "electricity"){
+							this.electricity = res.ldgh[i].accountNo;
+						}
+						if(res.ldgh[i].type == "gas"){
+							this.gas = res.ldgh[i].accountNo;
+						}
+						if(res.ldgh[i].type == "tv"){
+							this.tv = res.ldgh[i].accountNo;
+						}
+					}
+				}
+			})
+			//获取户信息
 			await this.$http.post('/v2/business/bdc/house/list',{bdcdyh:this.$route.query.hdjdydm,grqch:this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch,zjhm:this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm}).then(async res=>{
-				this.houseInfo = res[0];
+				if(res[0]){
+					this.houseInfo = res[0];
+				}
 			})
 		},
 		async submit(){
@@ -73,10 +93,7 @@ export default {
 			data.ldgh.push({"type":"gas",accountNo:this.gas});
 			data.ldgh.push({"type":"tv",accountNo:this.tv});
 			await this.$http.post('/houseInput/saveLdghzh',data).then(async res=>{
-				
-			})
-			await this.$http.post('/houseInput/queryLdghzh',{"hdjdydm":this.$route.query.hdjdydm}).then(async res=>{
-				
+				this.$message.success('保存成功!');
 			})
 		}
 	}

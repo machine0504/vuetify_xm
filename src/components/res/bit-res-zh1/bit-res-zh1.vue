@@ -43,7 +43,10 @@
 			<bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="text" item-value="value" :items="qxfItems" :disabled="!isAdd"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input>
+			<!-- 示例：990101101102GA00001F00050000 -->
+			<!-- <bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input> -->
+			<bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(28)]" maxlength="28" :counter="28" clearable
+			 :disabled="!ifEdit" auto-grow></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="幢编码" v-model="zh1.zhbm" disabled auto-grow></bit-input>
