@@ -190,7 +190,7 @@ const modulesData = async (data) => {
 
 
 //调用原生方法
-const plugins = {...BitPlugin};
+const plugins = BitPlugin;
 
 
 export default {

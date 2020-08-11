@@ -5,14 +5,14 @@ import Router from '@/router/router.js';
 const storage = window.localStorage || localStorage;
 const session = window.sessionStorage || sessionStorage;
 
-const service = axios.create({
-	baseURL: window.baseConfig.baseUrl,
-	timeout: 60000, //超时15s
-});
+const service = axios.create();
 //请求之前
 service.interceptors.request.use(async config => {
+	console.log(888,window.baseConfig.baseUrl)
 	config = Object.assign({
-		bitload: true
+		bitload: true,
+		baseURL: window.baseConfig.baseUrl,
+		timeout: 60000
 	}, config);
 	config.headers = { ...config.headers,
 		...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '' }
@@ -56,14 +56,13 @@ service.interceptors.response.use(async response => {
 			await Vue.prototype.$confirm('未登录或登录已过期!code_001', [{
 				text: '知道了',
 				onPress: () => {
+					let _fromLogin = storage.getItem('_fromLogin');
 					storage.clear();
 					session.clear();
-					if (window.baseConfig.versionType.indexOf('aws')==0) {
+					if (_fromLogin) {
+						Router.replace(`${_fromLogin}`)
+					}else{
 						Router.replace('/login')
-					} else {
-						if (storage.getItem('_fromLogin')) {
-							Router.replace(`${storage.getItem('_fromLogin')}`)
-						}
 					}
 				}
 			}]);
@@ -104,12 +103,10 @@ service.interceptors.response.use(async response => {
 					let _fromLogin = storage.getItem('_fromLogin');
 					storage.clear();
 					session.clear();
-					if (window.baseConfig.versionType.indexOf('aws')==0) {
+					if (_fromLogin) {
+						Router.replace(`${_fromLogin}`)
+					}else{
 						Router.replace('/login')
-					} else {
-						if (_fromLogin) {
-							Router.replace(`${_fromLogin}`)
-						}
 					}
 				}
 			}]);
