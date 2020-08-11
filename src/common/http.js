@@ -40,7 +40,7 @@ service.interceptors.response.use(async response => {
 		return Promise.resolve(response.data);
 	} else {
 		let res = response.data
-		if (res.type === 'success') {
+		if (res.type == 'success') {
 			if (response.config['bitload']) {
 				await Vue.prototype.$loading.hide();
 			}

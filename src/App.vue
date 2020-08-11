@@ -94,7 +94,7 @@ export default {
 	async created() {
 		this.load();
 		await this.getTempSelectList();
-		await this.$loading.hide();
+		//await this.$loading.hide();
 	},
 	async mounted() {
 		await this.geolocationFn();
@@ -208,7 +208,7 @@ export default {
 		//字典获取
 		async getTempSelectList(){
 			//数据字典
-			await this.$http.get('/dictionary/all').then(res => {
+			await this.$http.get('/dictionary/all',{bitload:false}).then(res => {
 				let tempSelectList = {};
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
