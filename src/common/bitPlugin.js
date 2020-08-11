@@ -100,7 +100,9 @@ if(window.baseConfig.versionType.indexOf('tl')!=-1){
 	//扫描
 	plugins.bitScan = async ()=>{
 		return new Promise((resolve, reject) => {
+			console.log(1)
 			if (window.croods) {
+				console.log(2)
 				window.croods.scanQRCode({
 					success: function (res) {
 						res.text = res.result;
