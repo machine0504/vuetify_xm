@@ -51,6 +51,16 @@
 								</v-col> -->
 								<!-- 家庭信息 -->
 								<my-home></my-home>
+								<!-- 承诺书 -->
+								<my-cn></my-cn>
+								<!-- 水电气有线电视过户 -->
+								<my-gh v-if="gr.grlb==='出让方'"></my-gh>
+								<!-- 已登合同信息 -->
+								<yd-ht v-if="gr.grlb==='出让方'"></yd-ht>
+								<!-- 将登合同信息 -->
+								<jd-ht v-if="gr.grlb==='受让方'"></jd-ht>
+								<!-- 收件信息 -->
+								<my-express v-if="gr.grlb==='受让方'"></my-express>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -81,7 +91,12 @@ export default {
 		}
 	},
 	components:{
-		myHome:() => import("../../components/myhome/index")
+		myHome:() => import("../../components/myhome/index"),
+		myCn:() => import("../../components/modules/cn"),
+		myGh:() => import("../../components/modules/gh"),
+		ydHt:()=> import("../../components/modules/ydht"),
+		jdHt:()=> import("../../components/modules/jdht"),
+		myExpress:()=> import("../../components/modules/express"),
 	},
 	data(){
 		return{
@@ -90,7 +105,7 @@ export default {
 			grData:{},
 			grlbOpts:[],
 			grlbArr:["出让方","受让方","抵押人","抵押权人","出租方","承租方","被限制方","限制方"],
-			grConfig:{}
+			grConfig:{},
 		}
 	},
 	async created() {

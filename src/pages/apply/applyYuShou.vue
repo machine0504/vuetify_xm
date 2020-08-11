@@ -273,13 +273,13 @@ export default {
 					console.log(res);
 					let aaa = {};
 					if(res.dwinfo){
-						aaa.grlb = res.dwinfo.dwlb;
+						aaa.grlb = "受让方";
 						aaa.grqch = res.dwinfo.dwqch;
 						aaa.zjhm = res.dwinfo.zjhm;
 						aaa.zjlb = res.dwinfo.zjlb;
 						aaa.lxdh = res.dwinfo.lxdh;
 					}else{
-						aaa.grlb = res.userinfo.grlb;
+						aaa.grlb = "受让方";
 						aaa.grqch = res.userinfo.grqch;
 						aaa.zjhm = res.userinfo.zjhm;
 						aaa.zjlb = res.userinfo.zjlb;

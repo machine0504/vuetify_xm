@@ -229,23 +229,23 @@ export default {
       ]);
     }
     //每次登录弹出提示，是否需要切换体验师
-    if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
-      if (sessionStorage["roles"] === undefined) {
-        sessionStorage["roles"] = true;
-        this.$confirm("您可以切换为体验用户,体验业务申请的功能", [
-          { text: "暂不需要" },
-          {
-            text: "好的,切换",
-            onPress: () => {
-              this.loginFn({
-                account: "exp123",
-                password: "123456",
-              });
-            },
-          },
-        ]);
-      }
-    }
+    // if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
+    //   if (sessionStorage["roles"] === undefined) {
+    //     sessionStorage["roles"] = true;
+    //     this.$confirm("您可以切换为体验用户,体验业务申请的功能", [
+    //       { text: "暂不需要" },
+    //       {
+    //         text: "好的,切换",
+    //         onPress: () => {
+    //           this.loginFn({
+    //             account: "exp123",
+    //             password: "123456",
+    //           });
+    //         },
+    //       },
+    //     ]);
+    //   }
+    // }
   },
   methods: {
     test() {

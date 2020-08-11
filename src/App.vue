@@ -100,7 +100,7 @@ export default {
 			return this.$store.getters['appBar/get'];
 		},
 		isLogin() {
-			return this.$store.state.login.isLogin.login;
+			return Boolean(localStorage.getItem('isLogin'));
 		}
 	},
 	async mounted() {
