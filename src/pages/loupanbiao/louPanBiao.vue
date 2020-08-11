@@ -265,6 +265,7 @@ export default {
     // },
     chooseFangHao2(item,index1,index2){//單選
         let Hdjdydm = item.hdjdydm;
+        let Fbm = item.fbm;
         let data = {};
         data.ywxh = this.ywxh;
         data.bdcdyh = [];
@@ -295,7 +296,7 @@ export default {
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
             this.$router.push({
               path: url,
-              query:{ hdjdydm:Hdjdydm,hxh:item.hxh,...this.queryData}
+              query:{ hdjdydm:Hdjdydm,fbm:Fbm,hxh:item.hxh,...this.queryData}
             });
         });
     },
