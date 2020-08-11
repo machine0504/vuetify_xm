@@ -36,7 +36,7 @@
                   dense
                   prepend-icon="mdi-account-circle"
                   color="#9575cd"
-                  label="身份证号码"
+                  label="居民身份证"
                   clearable
                   v-model="zjhm"
                 ></v-text-field>

@@ -48,7 +48,7 @@
             </v-col>
             <v-col cols="12" sm="12" md="6" lg="4">
               <bit-input
-                label="身份证"
+                label="居民身份证"
                 :rules="formrules.cardrules"
                 :disabled="wdisable"
                 v-model="wzjhm"
@@ -80,7 +80,7 @@
                 </v-col>
                 <v-col cols="12" sm="12" md="6" lg="4">
                   <bit-input
-                    label="身份证"
+                    label="居民身份证"
                     :rules="formrules.cardrules"
                     :disabled="cdisable"
                     v-model="item.zjhm"
@@ -120,7 +120,7 @@
                 </v-col>
                 <v-col cols="12" sm="12" md="6" lg="4">
                   <bit-input
-                    label="身份证"
+                    label="居民身份证"
                     :rules="formrules.cardrules"
                     :disabled="cdisable1"
                     v-model="czjhm1"
@@ -158,7 +158,7 @@
               </v-col>
               <v-col cols="12" sm="12" md="6" lg="4">
                 <bit-input
-                  label="身份证"
+                  label="居民身份证"
                   :rules="formrules.cardrules"
                   :disabled="cdisable"
                   v-model="czjhm"
@@ -189,7 +189,7 @@ export default {
       wsaveshow: false,
       wdisable: false,
       wname: "",
-      wzjlb: "身份证",
+      wzjlb: "居民身份证",
       wlxdh: "",
       wzjhm: "",
       wifedata: null,
@@ -200,7 +200,7 @@ export default {
       cdisable: false,
       childata: [],
       cname: "",
-      czjlb: "身份证",
+      czjlb: "居民身份证",
       czjhm: "",
       cgrqch: "添加未成年子女信息",
       //
@@ -209,7 +209,7 @@ export default {
       csaveshow1: false,
       cdisable1: false,
       cname1: "",
-      czjlb1: "身份证",
+      czjlb1: "居民身份证",
       czjhm1: "",
       cgrqch1: "添加未成年子女信息",
       children: [],
@@ -220,10 +220,10 @@ export default {
           v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
         ],
         cardrules: [
-          v => !!v || "身份证不能为空",
+          v => !!v || "居民身份证不能为空",
           v =>
             /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-            "身份证格式不正确"
+            "居民身份证格式不正确"
         ]
       }
     };

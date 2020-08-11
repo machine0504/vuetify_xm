@@ -140,7 +140,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-card-account-details-star-outline"
-        label="单位负责人身份证号码"
+        label="单位负责人居民身份证号"
         color="#9575cd"
         v-model="wtdlrzjhm"
         disabled
@@ -189,7 +189,7 @@ export default {
       items: [],
       isLoading: false,
       search: null,
-      frdbzjmc: "身份证",
+      frdbzjmc: "居民身份证",
       frdbzjhm: "",
       sshy: "",
       txdz: "",
