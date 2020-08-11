@@ -216,7 +216,7 @@ export default {
 					this.choosedArr.push(item);
 					this.choosedArrIndex = 0;
 				}
-				this.$http.post("/businesslpb/getlpb", {zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
+				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
 					if(res.dy.length == 0){
 						this.$message.error("该楼无房间,请重新选择");
 						return;
