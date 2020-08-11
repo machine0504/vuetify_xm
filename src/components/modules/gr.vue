@@ -15,7 +15,7 @@
 			</template>
 			<template v-if="grData.length>0">
 				<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-					<v-card class="pt-6" outlined>
+					<v-card class="pt-6" outlined v-if="gr.qllb==config.qllb">
 						<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
@@ -147,7 +147,7 @@ export default {
 		async addGrFn(){
 			await this.$loading.show();
 			let rObj = {
-				qllb:this.config.qllb=='所有权抵押权'?'所有权':this.config.qllb,
+				qllb:this.config.qllb,
 				grlb:'',
 				grqch:'',
 				zjlb:'',
@@ -174,17 +174,7 @@ export default {
 		},
 		//权力改变
 		async grlbChangeFn(e,gr){
-			if(this.config.qllb=='所有权抵押权'){
-				if(e.indexOf('抵押权人')!=-1||e.indexOf('抵押人')!=-1){
-					gr.qllb = '抵押权';
-				}else if(e.indexOf('受让方')!=-1||e.indexOf('出让方')!=-1){
-					gr.qllb = '所有权';
-				}else{
-					gr.qllb = this.config.qllb;
-				}
-			}else{
-				gr.qllb = this.config.qllb;
-			}
+			gr.qllb = this.config.qllb;
 			gr.grlb = e;
 		}
 	}
