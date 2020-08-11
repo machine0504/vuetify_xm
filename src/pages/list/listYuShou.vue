@@ -68,10 +68,10 @@
 										<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 											<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 											</v-card>
-											<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
+											<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
 												<span class="spanZi">{{items2.fh}}</span>
 											</v-card>
-											<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
+											<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseFangHao2(items2.hdjdydm,index1,index2)">
 												<span class="spanZi">{{items2.fh}}</span>
 												<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
 											</v-card>
