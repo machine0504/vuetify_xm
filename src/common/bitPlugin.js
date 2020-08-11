@@ -1,20 +1,18 @@
 /* eslint-disable */
 let plugins = {};
 
-//亚马逊
+//亚马逊 cordova
 if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	//人脸识别 
 	plugins.bitKyc = async (kycObj)=>{
 		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
 		return new Promise((resolve, reject) => {
-			if (window.bitKycFn) {
-				bitkyc(kycobj, function (res) {
+			if(window.cordova){
+				window.cordova.plugins.KYCPlugin.kyc(kycObj, function(res) {
 					resolve(JSON.parse(res))
-				}, function (err) {
-					reject(err)
+				}, function(err) {
+					reject(err);
 				})
-			} else {
-				reject('cordova 不存在 bitkyc')
 			}
 		})
 	};
@@ -102,7 +100,9 @@ if(window.baseConfig.versionType.indexOf('tl')!=-1){
 	//扫描
 	plugins.bitScan = async ()=>{
 		return new Promise((resolve, reject) => {
+			console.log(1)
 			if (window.croods) {
+				console.log(2)
 				window.croods.scanQRCode({
 					success: function (res) {
 						res.text = res.result;

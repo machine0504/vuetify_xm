@@ -190,6 +190,7 @@ const modulesData = async (data) => {
 
 
 //调用原生方法
+console.log(window.baseConfig.versionType)
 const plugins = {...BitPlugin};
 
 

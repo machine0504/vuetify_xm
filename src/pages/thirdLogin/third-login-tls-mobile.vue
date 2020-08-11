@@ -8,11 +8,7 @@ export default {
 		return {};
 	},
 	async created() {
-		if (window.baseConfig.versionType.indexOf('tl')!=-1) {
-			await this.tlsMobileLogin();
-		} else {
-			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);
-		}
+		await this.tlsMobileLogin();
 	},
 	methods: {
 		//铜陵市 mobile登录
