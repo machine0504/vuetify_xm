@@ -33,12 +33,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'将登'}"></gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:ywdy.hddy.hdczqllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -209,6 +209,7 @@ export default {
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+				console.log(888,res)
 				this.ywdy = res;
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
