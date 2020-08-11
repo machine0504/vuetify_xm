@@ -119,7 +119,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-card-account-details-star-outline"
-        label="单位负责人身份证号码"
+        label="单位负责人居民身份证"
         color="#9575cd"
         v-model="wtdlrzjhm"
         disabled
@@ -153,10 +153,10 @@ export default {
         v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
       ],
       Idrules: [
-        v => !!v || "身份证不能为空",
+        v => !!v || "居民身份证不能为空",
         v =>
           /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-          "身份证格式不正确"
+          "居民身份证格式不正确"
       ],
       name: "",
       zjlb: "统一社会信用代码",
@@ -167,7 +167,7 @@ export default {
       items: [],
       isLoading: false,
       search: null,
-      frdbzjmc: "身份证",
+      frdbzjmc: "居民身份证",
       frdbzjhm: "",
       sshy: "",
       txdz: "",
