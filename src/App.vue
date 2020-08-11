@@ -92,16 +92,16 @@ export default {
 		}
 	},
 	async created() {
+		this.load();
+		await this.getTempSelectList();
+		//await this.$loading.hide();
+	},
+	async mounted() {
+		await this.geolocationFn();
 		if (window.cordova) {
 			this.appShow = false;
 			await this.updateAppFn();
 		}
-		this.load();
-		await this.getTempSelectList();
-		await this.$loading.hide();
-	},
-	async mounted() {
-		this.geolocationFn();
 	},
 
 	methods: {
@@ -113,7 +113,7 @@ export default {
 				// window.baseConfig.baseUrl = 'http://ythtest.tlsbdc.cn:8080/ii-ui';
 				console.log(window.baseConfig)
 			});
-			console.log(12123123, this.geolocation);
+			console.log('定位:', this.geolocation);
 		},
 		//扫描二维码
 		fnScan() {
@@ -206,29 +206,24 @@ export default {
 		
 		//字典获取
 		async getTempSelectList(){
-			let tempSelectListArr = JSON.parse(window.localStorage.getItem('tempSelectList'));
-			if (!tempSelectListArr) {
-				//数据字典
-				await this.$http.get('/dictionary/all').then(res => {
-						let tempSelectList = {};
-						for (let dicObj of res) {
-							if (tempSelectList[dicObj.dictype]) {
-								tempSelectList[dicObj.dictype].push(dicObj);
-							} else {
-								tempSelectList[dicObj.dictype] = [];
-								tempSelectList[dicObj.dictype].push(dicObj);
-							}
-						}
-						window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-						//将数据字典挂载到vue上
-						Vue.prototype.$selectList = tempSelectList;
-					}).catch(err => {
-						console.log('数据字典错误!');
-						this.$confirm('数据字典错误!',[{text:'知道了'}])
-					});
-			} else {
-				Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
-			}
+			//数据字典
+			await this.$http.get('/dictionary/all',{bitload:false}).then(res => {
+				let tempSelectList = {};
+				for (let dicObj of res) {
+					if (tempSelectList[dicObj.dictype]) {
+						tempSelectList[dicObj.dictype].push(dicObj);
+					} else {
+						tempSelectList[dicObj.dictype] = [];
+						tempSelectList[dicObj.dictype].push(dicObj);
+					}
+				}
+				window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+				//将数据字典挂载到vue上
+				Vue.prototype.$selectList = tempSelectList;
+			}).catch(err => {
+				console.log('数据字典错误!');
+				this.$confirm('数据字典错误!',[{text:'知道了'}])
+			});
 		},
 		
 		//更新APP

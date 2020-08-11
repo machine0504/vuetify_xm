@@ -8,7 +8,6 @@ const session = window.sessionStorage || sessionStorage;
 const service = axios.create();
 //请求之前
 service.interceptors.request.use(async config => {
-	console.log(888,window.baseConfig.baseUrl)
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,
@@ -41,7 +40,7 @@ service.interceptors.response.use(async response => {
 		return Promise.resolve(response.data);
 	} else {
 		let res = response.data
-		if (res.type === 'success') {
+		if (res.type == 'success') {
 			if (response.config['bitload']) {
 				await Vue.prototype.$loading.hide();
 			}
