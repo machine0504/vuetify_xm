@@ -8,7 +8,6 @@ const session = window.sessionStorage || sessionStorage;
 const service = axios.create();
 //请求之前
 service.interceptors.request.use(async config => {
-	console.log(888,window.baseConfig.baseUrl)
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,
