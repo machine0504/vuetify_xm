@@ -49,6 +49,7 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
+			ywdy: ''
 		}),
 		computed: {
 		},
@@ -57,6 +58,7 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
@@ -112,14 +114,8 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-					if(this.ywxh == 8003){
-						this.is_show_btn = true
-					}
-				}else if(this.paramObj.type == 'zyhb'){//新建first
-					this.is_show_btn = true
-				}else{
-					this.is_show_btn = false
+				if ('hb_tx' == this.ywdy) {//合并-填写
+					this.is_show_btn = true;
 				}
 			},
 			checkIfhl(){

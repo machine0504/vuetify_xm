@@ -46,13 +46,15 @@ export default {
 			paramObj: null,
 			yw_obj:{},
 			bussinfoItems: [],
-			zh1Items:[]
+			zh1Items:[],
+			ywdy:''
 		}
 	},
 	created() {
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
+		this.ywdy = this.paramObj.ywdy
 		//初始化幢数据
 		zy_querybycjrdwmc_all('zh1').then(res => {
 			if(res && res.rows && res.rows.length>0){
@@ -76,9 +78,9 @@ export default {
 		setTitle(){
 			if(this.paramObj.type && this.paramObj.type == 'zyxx'){
 				this.$setAppBar("层详情")
-			}else if(this.ywxh == 7973||this.ywxh == 7978){
+			}else if('xj_tx' == this.ywdy||'xj_sh' == this.ywdy){
 				this.$setAppBar("层新建详情")
-			}else if (this.ywxh == 7983 || this.ywxh == 7988) {
+			}else if ('zx_tx' == this.ywdy||'xs_sh' == this.ywdy) {
 				this.$setAppBar("层注销详情")
 			}
 		},
@@ -110,12 +112,12 @@ export default {
 		//校验是否编辑
 		checkIfEdit(){
 			Vue.prototype.if_entered_detail = true;
-			if(this.ywxh == 7973 && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){
+			if('xj_tx' == this.ywdy && this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){
 				this.is_show_btn=true
 				this.isAdd = true
-			}else if(this.ywxh == 7983 && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
+			}else if('zx_tx' == this.ywdy && this.paramObj.type && this.paramObj.type == 'zyzx'){//注销first
 				this.is_btn_zx=true
-			}else if(this.ywxh == 7973 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
+			}else if('xj_tx' == this.ywdy && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				let obj = {}
 				this.bussinfoItems.push(obj)
 				this.is_show_btn = true
