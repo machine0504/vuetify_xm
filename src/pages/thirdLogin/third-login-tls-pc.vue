@@ -9,11 +9,7 @@ export default {
 		};
 	},
 	async created() {
-		if (window.baseConfig.versionType.indexOf('tl')!=-1) {
-			await this.tlsPcLogin();
-		} else {
-			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);
-		}
+		await this.tlsPcLogin();
 	},
 	methods: {
 		//铜陵市 PC登录

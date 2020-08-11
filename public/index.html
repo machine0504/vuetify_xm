@@ -15,8 +15,8 @@
 		<link href="assets/cdn/fonts.css" />
 		<link href="assets/cdn/jsdelivr.css" />
 		<link href="assets/cdn/cloudflare.css" />
-		<script type="text/javascript" src="./config.js"></script>
 		<script type="text/javascript" src="https://api.map.baidu.com/api?v=2.0&ak=SoG2MQMsOghtMWUFv3pGTKh3shnUqFbw"></script>
+		<script type="text/javascript" src="./config.js"></script>
 		<script type="text/javascript" src="./llqrcode.js"></script>
 		<script type="text/javascript" src="./baseConfig.js"></script>
 		<script type="text/javascript">
@@ -39,20 +39,7 @@
 				alert('versionType不存在!');
 			}
 		</script>
-		<script type="text/javascript">
-			window.bitKycFn = function(kycObj, callBack, errBack) {
-				let Cordova = window.cordova;
-				if (Cordova) {
-					document.addEventListener('deviceready', function() {
-						Cordova.plugins.KYCPlugin.kyc(kycObj, function(res) {
-							callBack(res);
-						}, function(err) {
-							errBack(err);
-						})
-					}, false);
-				}
-			}
-		</script>
+		
 		<style>
 			#loader-wrapper {
 				position: fixed;
@@ -144,7 +131,6 @@
 				}
 			}
 		</style>
-
 	</head>
 	<body style="width: 100%;overflow-x: hidden;">
 		<noscript>

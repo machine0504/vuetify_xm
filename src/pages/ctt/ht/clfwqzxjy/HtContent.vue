@@ -6,7 +6,7 @@
                 <ht-auto-complete v-model="zrf.zrfqch"
                                   read-only />
             </p>
-             <p>【身份证】：
+             <p>【居民身份证】：
                  <ht-auto-complete v-model="zrf.zrfzjhm"
                                    read-only />
              </p>
@@ -16,7 +16,7 @@
                     <ht-auto-complete v-model="dlr.dlrqch"
                                       read-only />
                 </p>
-                 <p>【身份证】：
+                 <p>【居民身份证】：
                      <ht-auto-complete v-model="dlr.dlrzjhm"
                                        read-only />
                  </p>
@@ -36,7 +36,7 @@
                 <ht-auto-complete v-model="srf.srfqch"
                                   read-only />
             </p>
-             <p>【身份证】：
+             <p>【居民身份证】：
                  <ht-auto-complete v-model="srf.srfzjhm"
                                    read-only />
              </p>
@@ -46,7 +46,7 @@
                     <ht-auto-complete v-model="dlr.dlrqch"
                                       read-only />
                 </p>
-                 <p>【身份证】：
+                 <p>【居民身份证】：
                      <ht-auto-complete v-model="dlr.dlrzjhm"
                                        read-only />
                  </p>

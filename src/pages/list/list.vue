@@ -317,7 +317,7 @@ export default {
 		},
 		//楼盘表
 		goLPBFn(item) {
-			this.$bit.router.push('/louPanBiao', { ...this.keyword, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
+			this.$bit.router.push('/louPanBiao', { ...this.keyword, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
 		},
 		//申请
 		goApplyFn(item){

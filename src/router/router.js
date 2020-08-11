@@ -69,7 +69,7 @@ router.beforeEach(async (to, from, next)=>{
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
+			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking'){
 				next();
 			}else{
 				if(storage.getItem('_fromLogin')){

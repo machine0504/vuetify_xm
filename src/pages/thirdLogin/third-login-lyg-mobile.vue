@@ -8,11 +8,7 @@ export default {
 		return {};
 	},
 	async created() {
-		if (window.baseConfig.versionType.indexOf('lyg')!=-1) {
-			await this.lygMobileLogin();
-		} else {
-			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);
-		}
+		await this.lygMobileLogin();
 	},
 	methods: {
 		//连云港市 mobile登录
@@ -40,7 +36,7 @@ export default {
 			//单点登录
 			let loginData = {};
 			loginData.grlb = "用户";
-			loginData.zjlb = "身份证";
+			loginData.zjlb = "居民身份证";
 			loginData.smrz = "1";
 			loginData.grqch = res.userRealName;
 			loginData.lxdh = res.phoneNo;

@@ -2,7 +2,7 @@
   <v-container fluid>
     <v-card outlined>
       <!-- <v-card-title style="color:#F0AD4E">水 电 气 有线电视联动过户</v-card-title> -->
-      <bit-title title="水 电 气 有线电视联动过户" style="margin-left:16px"></bit-title>
+      <bit-title title="水、电、气、有线电视联动过户" style="margin-left:16px"></bit-title>
       <v-form>
         <v-container>
           <v-row>

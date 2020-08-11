@@ -15,7 +15,7 @@
 			</template>
 			<template v-if="grData.length>0">
 				<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-					<v-card class="pt-6" outlined>
+					<v-card class="pt-6" outlined v-if="gr.qllb==config.qllb">
 						<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						<v-card-text class="pa-2 pb-3">
 							<v-row class="pa-0 ma-0">
@@ -54,13 +54,13 @@
 								<!-- 承诺书 -->
 								<my-cn></my-cn>
 								<!-- 水电气有线电视过户 -->
-								<my-gh v-if="gr.grlb==='出让方'"></my-gh>
+								<my-gh v-if="config.type==='将登'&&config.qllb.indexOf('转移')!==-1&&config.llywmc.indexOf('存量房')!==-1"></my-gh>
 								<!-- 已登合同信息 -->
-								<yd-ht v-if="gr.grlb==='出让方'"></yd-ht>
+								<yd-ht v-if="config.type==='将登'"></yd-ht>
 								<!-- 将登合同信息 -->
-								<jd-ht v-if="gr.grlb==='受让方'"></jd-ht>
+								<jd-ht v-if="config.type==='已登'"></jd-ht>
 								<!-- 收件信息 -->
-								<my-express v-if="gr.grlb==='受让方'"></my-express>
+								<my-express v-if="config.type==='已登'"></my-express>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -111,6 +111,7 @@ export default {
 	async created() {
 		await this.grConfigFn();
 		this.grData = this.data;
+		console.log(this.grData)
 		await this.getGrlbDicFn(this.config);
 	},
 	watch:{
@@ -146,7 +147,7 @@ export default {
 		async addGrFn(){
 			await this.$loading.show();
 			let rObj = {
-				qllb:this.config.qllb=='所有权抵押权'?'所有权':this.config.qllb,
+				qllb:this.config.qllb,
 				grlb:'',
 				grqch:'',
 				zjlb:'',
@@ -173,17 +174,7 @@ export default {
 		},
 		//权力改变
 		async grlbChangeFn(e,gr){
-			if(this.config.qllb=='所有权抵押权'){
-				if(e.indexOf('抵押权人')!=-1||e.indexOf('抵押人')!=-1){
-					gr.qllb = '抵押权';
-				}else if(e.indexOf('受让方')!=-1||e.indexOf('出让方')!=-1){
-					gr.qllb = '所有权';
-				}else{
-					gr.qllb = this.config.qllb;
-				}
-			}else{
-				gr.qllb = this.config.qllb;
-			}
+			gr.qllb = this.config.qllb;
 			gr.grlb = e;
 		}
 	}
