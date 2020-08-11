@@ -68,8 +68,8 @@ export default {
 		return {
 			dialog: true,
 			appShow: true,
-			dqversion: '100',
-			fwversion: '222',
+			dqversion: '',
+			fwversion: '',
 			updateData: {
 				name: '',
 				version: '',
@@ -225,6 +225,7 @@ export default {
 						Vue.prototype.$selectList = tempSelectList;
 					}).catch(err => {
 						console.log('数据字典错误!');
+						this.$confirm('数据字典错误!',[{text:'知道了'}])
 					});
 			} else {
 				Vue.prototype.$selectList = JSON.parse(window.localStorage.getItem('tempSelectList'));
