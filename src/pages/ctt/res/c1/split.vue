@@ -57,12 +57,14 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
+			ywdy:''
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
@@ -129,7 +131,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if (this.ywxh == 8013) {//层拆分-填写
+				if ('cf_tx' == this.ywdy) {//层拆分-填写
 					this.is_show_btn = true;
 				}
 			},
@@ -179,10 +181,9 @@
 					}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
 						this.$message.error('序号'+(i+1)+'的层自然起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
 						return false
-					}else{
-						return true
 					}
 				}
+				return true
 			},
 			/**
 			 * 拆分
