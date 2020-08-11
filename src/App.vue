@@ -92,16 +92,16 @@ export default {
 		}
 	},
 	async created() {
-		if (window.cordova) {
-			this.appShow = false;
-			await this.updateAppFn();
-		}
 		this.load();
 		await this.getTempSelectList();
 		await this.$loading.hide();
 	},
 	async mounted() {
-		this.geolocationFn();
+		await this.geolocationFn();
+		if (window.cordova) {
+			this.appShow = false;
+			await this.updateAppFn();
+		}
 	},
 
 	methods: {
@@ -113,7 +113,7 @@ export default {
 				// window.baseConfig.baseUrl = 'http://ythtest.tlsbdc.cn:8080/ii-ui';
 				console.log(window.baseConfig)
 			});
-			console.log(12123123, this.geolocation);
+			console.log('定位:', this.geolocation);
 		},
 		//扫描二维码
 		fnScan() {
