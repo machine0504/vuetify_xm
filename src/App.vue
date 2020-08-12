@@ -4,7 +4,7 @@
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<!-- <v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img> -->
+					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
@@ -15,9 +15,9 @@
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="geolocationFn">
-							<v-icon size="20">mdi-map-marker-radius</v-icon>
-							{{ geolocation }}
+						<v-btn v-if="dqCity!=''" icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="geolocationFn">
+							<v-icon size="20">mdi-database-marker</v-icon>
+							{{ dqCity }}
 						</v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
@@ -27,12 +27,12 @@
 						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
 					</template>
 					<template v-if="+appBar.logoType > 1">
-						<!-- <v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img> -->
+						<v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img>
 					</template>
 				</v-toolbar-items>
 			</v-app-bar>
 			<!-- 路由 -->
-			<v-content>
+			<v-content v-if="routerShow">
 				<keep-alive><router-view v-if="$route.meta.keepAlive"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive"></router-view>
 			</v-content>
@@ -66,6 +66,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
+			routerShow:true,
 			dialog: true,
 			appShow: true,
 			dqversion: '',
@@ -80,7 +81,8 @@ export default {
 				progress: 0,
 				await: true
 			},
-			geolocation: '获取...'
+			dqCity:'',
+			cityOpts:[],
 		};
 	},
 	computed: {
@@ -97,7 +99,7 @@ export default {
 		//await this.$loading.hide();
 	},
 	async mounted() {
-		await this.geolocationFn();
+		await this.getConfigJson();
 		if (window.cordova) {
 			this.appShow = false;
 			await this.updateAppFn();
@@ -105,15 +107,59 @@ export default {
 	},
 
 	methods: {
+		//获取config.json
+		async getConfigJson(){
+			console.log(window.baseConfig.baseUrl)
+			await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
+				if(window.baseConfig.versionType.indexOf('test')>0){
+					res.forEach(val=>{
+						this.cityOpts.push({
+							name:val.name,
+							baseUrl:val.testenv.h5apiurl,
+							versionType:val.testenv.type
+						})
+					})
+				}else if(window.baseConfig.versionType.indexOf('prod')>0){
+					this.cityOpts.push({
+						name:val.name,
+						baseUrl:val.prodenv.h5apiurl,
+						versionType:val.prodenv.type
+					})
+				}
+				console.log('cityOpts',this.cityOpts);
+				this.cityOpts.forEach(val=>{
+					if(val.versionType==window.baseConfig.versionType){
+						this.dqCity = val.name;
+					}
+				})
+				await this.geolocationFn();
+			})
+		},
 		//获取定位
 		async geolocationFn() {
 			await this.$bit.geolocation().then(res => {
-				this.geolocation = res;
-				// window.baseConfig.versionType = 'tl-test';
-				// window.baseConfig.baseUrl = 'http://ythtest.tlsbdc.cn:8080/ii-ui';
-				console.log(window.baseConfig)
+				let hasDQ = false;
+				let geolocationUrl = '';
+				this.cityOpts.forEach(val=>{
+					if(val.name==res||val.name==(res+'').replace('市','')){
+						hasDQ = true;
+						geolocationUrl = val.baseUrl;
+					}
+				});
+				if(hasDQ&&geolocationUrl!=window.baseConfig.baseUrl){
+					this.$confirm(`定位显示您在:${res}!`,[{text:'不切换'},{text:`切换到${res}`,onPress:()=>{
+						this.dqCity = res;
+						console.log('切换前:',window.baseConfig.baseUrl)
+						window.baseConfig.baseUrl = geolocationUrl?geolocationUrl:window.baseConfig.baseUrl;
+						this.routerShow = false;
+						let timer =  setTimeout(()=>{
+							clearTimeout(timer);
+							this.routerShow = true;
+							console.log('切换后:',window.baseConfig.baseUrl)
+						},0)
+					}}]);
+				}
 			});
-			console.log('定位:', this.geolocation);
 		},
 		//扫描二维码
 		fnScan() {
