@@ -54,13 +54,14 @@
 								<!-- 承诺书 -->
 								<my-cn></my-cn>
 								<!-- 水电气有线电视过户 -->
-								<my-gh v-if="config.type==='将登'&&config.qllb.indexOf('转移')!==-1&&config.llywmc.indexOf('存量房')!==-1"></my-gh>
+								<my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh>
+								<!-- <my-gh v-if="config.type==='已登'"></my-gh> -->
 								<!-- 已登合同信息 -->
-								<yd-ht v-if="config.type==='将登'"></yd-ht>
+								<yd-ht v-if="config.type==='已登'" :item="gr"></yd-ht>
 								<!-- 将登合同信息 -->
-								<jd-ht v-if="config.type==='已登'"></jd-ht>
+								<jd-ht v-if="config.type==='将登'"></jd-ht>
 								<!-- 收件信息 -->
-								<my-express v-if="config.type==='已登'"></my-express>
+								<my-express v-if="config.type==='将登'"></my-express>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -110,8 +111,8 @@ export default {
 	},
 	async created() {
 		await this.grConfigFn();
+		console.log(886,this.data)
 		this.grData = this.data;
-		console.log(595,this.grData)
 		await this.getGrlbDicFn(this.config);
 	},
 	watch:{
