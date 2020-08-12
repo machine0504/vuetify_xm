@@ -31,7 +31,7 @@
               </div>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="燃气用户号"></bit-input>
+              <bit-input auto-grow label="燃气用户号" @change="selectData"></bit-input>
               <bit-input auto-grow label="燃气用户余额" suffix="元" disabled></bit-input>
               <div style="display:flex;align-items:center">
                 <v-checkbox class="mx-2"></v-checkbox>
@@ -71,10 +71,9 @@ export default {
   },
   methods: {
     selectData() {
-      alert(565);
       this.$http
-        .post("/form/validate/water", {
-          account: "002115118",
+        .post("/form/validate/electricity", {
+          account: "1000010210",
         })
         .then((res) => {
           console.log(res);

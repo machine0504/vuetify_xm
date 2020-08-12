@@ -57,18 +57,12 @@
         <v-btn dark color="primary" fab x-small @click="addchild">
           <v-icon size="24">mdi-plus</v-icon>
         </v-btn>
-        <!-- <v-btn dark color="error" fab x-small @click="cdelete" v-if="!childshow">
-          <v-icon size="24">mdi-minus</v-icon>
-        </v-btn>-->
       </v-card-actions>
       <div v-for="(item1,i) in grData.jtcy" :key="'index'+i">
         <div v-if="item1.grlb==='未成年子女'">
           <v-card-actions>
             <span style="margin-left:8px">{{cgrqch}}</span>
             <v-spacer></v-spacer>
-            <!-- <v-btn dark color="primary" fab x-small @click="addchild" v-if="childshow">
-              <v-icon size="24">mdi-plus</v-icon>
-            </v-btn>-->
             <v-btn dark color="error" fab x-small @click="cdelete(i)" v-if="!childshow">
               <v-icon size="24">mdi-minus</v-icon>
             </v-btn>
