@@ -1,5 +1,6 @@
 <template>
-    <v-card outlined>
+  <v-container fluid>
+        <v-card outlined>
       <!-- <v-card-title style="color:#F0AD4E">如实申报家庭住房套数承诺书</v-card-title> -->
       <bit-title title="如实申报家庭住房套数承诺书" style="margin-left:16px"></bit-title>
       <v-card-text class="text--primary" style="padding-bottom:0">
@@ -23,6 +24,7 @@
         </v-container>
       </v-card-actions>
     </v-card>
+  </v-container>
 </template>
 <script>
 export default {
