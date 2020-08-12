@@ -629,6 +629,7 @@
     </v-container>
 </template>
 <script>
+/*eslint_disable*/
 export default {
 	name:'index',
     components: {
@@ -715,16 +716,16 @@ export default {
 				this.total = +res.total;
 			});
 		},
-		getYhmk(){
-			this.$http.post('/bms/maintain/page/bms_yhmk', {currPageNo:1,pageSize:10}).then(res => {
-				console.log(res);
-				this.yhmk = res.rows;
-				this.pageSize = +res.pageSize;
-				this.currPageNo = +res.currPageNo;
-				this.pageTotal = +res.pageTotal;
-				this.total = +res.total;
-			});
-		},
+		// getYhmk(){
+		// 	this.$http.post('/bms/maintain/page/bms_yhmk', {currPageNo:1,pageSize:10}).then(res => {
+		// 		console.log(res);
+		// 		this.yhmk = res.rows;
+		// 		this.pageSize = +res.pageSize;
+		// 		this.currPageNo = +res.currPageNo;
+		// 		this.pageTotal = +res.pageTotal;
+		// 		this.total = +res.total;
+		// 	});
+		// },
 		getRk(){
 			this.$http.post('/bms/maintain/page/bms_rk', {currPageNo:1,pageSize:10}).then(res => {
 				console.log(res);

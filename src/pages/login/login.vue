@@ -178,7 +178,7 @@ export default {
           alert(JSON.stringify(res))
         }).catch(err=>{
           // alert(res)
-          this.$message.error(res);
+          this.$message.error(err);
           
         })
       // this.$router.replace("/forgetPassworld");
