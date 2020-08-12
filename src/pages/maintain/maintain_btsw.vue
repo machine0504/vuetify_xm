@@ -87,6 +87,9 @@
 							<v-btn class="ml-1 l0" color="primary" @click="save(item)">
                              保存
 							</v-btn>
+							<v-btn class="ml-1 l0" color="error" @click="Delete(item)">
+                             删除
+							</v-btn>
 						</template>
 					</template>
 
@@ -766,9 +769,48 @@ export default {
 				this.total = +res.total;
 			});
 		},
+		async Delete(item){
+			if(this.radioRow == "yhmk"){
+				if(!item.xh){
+					item.sfyx = "0";
+					this.yhmk.splice(
+						this.yhmk.findIndex((val) => val.sfyx && val.sfyx === "0"),
+						1
+					);
+					return;
+				}else{
+					await this.$http.get('/bms/maintain/delete/bms_yhmk/' + item.xh).then(res => {
+						this.$message.success('删除成功');
+						this.getYhmk();
+					});
+				}
+			}
+			if(this.radioRow == "rk"){
+				await this.$http.post('/bms/maintain/save/bms_rk', item).then(res => {
+					this.$message.success('保存成功');
+					this.getRk();
+				});
+			}
+			if(this.radioRow == "kj"){
+				await this.$http.post('/bms/maintain/save/bms_kj', item).then(res => {
+					this.$message.success('保存成功');
+					this.getKj();
+				});
+			}
+			if(this.radioRow == "yfwq"){
+				await this.$http.post('/bms/maintain/save/bms_uri', item).then(res => {
+					this.$message.success('保存成功');
+					this.getYfwq();
+				});
+			}
+			if(this.radioRow == "sc"){
+				await this.$http.post('/bms/maintain/save/bms_sc', item).then(res => {
+					this.$message.success('保存成功');
+					this.getSc();
+				});
+			}
+		},
 		async save(item){
-			console.log("save---");
-			console.log(item);
 			if(this.radioRow == "yhmk"){
 				await this.$http.post('/bms/maintain/save/bms_yhmk', item).then(res => {
 					this.$message.success('保存成功');
@@ -807,7 +849,8 @@ export default {
 					yhdwmc:"",
 					yhdwzjhm:"",
 					mkmc:"",
-					sm:""
+					sm:"",
+					sfyx: "1",
 				});
 			}
 			if(this.radioRow == "rk"){
@@ -817,6 +860,7 @@ export default {
 					yhdwzjhm:"",
 					RKXTMC:"",
 					sm:"",
+					sfyx: "1",
 				});
 			}
 			if(this.radioRow == "kj"){
@@ -826,6 +870,7 @@ export default {
 					yhdwzjhm:"",
 					kjzb:"",
 					sm:"",
+					sfyx: "1",
 				});
 			}
 			if(this.radioRow == "sc"){
@@ -838,6 +883,7 @@ export default {
 					scbglb:"",
 					scbgmc:"",
 					sm:"",
+					sfyx: "1",
 				});
 			}
 			if(this.radioRow == "yfwq"){
@@ -850,6 +896,7 @@ export default {
 					uriip:"",
 					uriym:"",
 					sm:"",
+					sfyx: "1",
 				});
 			}
 		},

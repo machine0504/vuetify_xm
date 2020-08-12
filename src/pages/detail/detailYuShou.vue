@@ -45,13 +45,13 @@
 
 
 			<!-- 将登房 -->
-			<template v-if="listData.jd_f && listData.jd_f.length > 0">
+			<template v-if="listData.jd_f && listData.jd_f.zhlist.length > 0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
 					<div class="modules-content">
 						<v-row class="pa-0 ma-0">
 							<v-expansion-panels>
-								<v-expansion-panel v-for="(item,i) in listData.jd_f" :key="i">
+								<v-expansion-panel v-for="(item,i) in listData.jd_f.zhlist" :key="i">
 								<v-expansion-panel-header>
 									<v-row>
 										<v-col class="pa-1 px-2" cols="12">
@@ -112,7 +112,7 @@
 
 				<!-- 上传资料 -->
 				<template v-if="zjlbData && zjlbData.length>0">
-					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					<up-load :uploadUnable="canEdit == false" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
 
 				<!-- 按钮 -->
