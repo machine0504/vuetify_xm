@@ -68,17 +68,17 @@
               </v-col>-->
               <!-- 家庭信息 -->
               <my-home :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-home>
+			  	  <!-- 承诺书 -->
+      		  <my-cn :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
       </div>
-	  <!-- 承诺书 -->
-      <my-cn :data="businessinfo"></my-cn>
       <!-- 水电气有线电视过户 -->
-      <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh>
+      <!-- <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh> -->
       <!-- <my-gh v-if="config.type==='已登'"></my-gh> -->
       <!-- 已登合同信息 -->
-      <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht>
+      <!-- <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht> -->
       <!-- 将登合同信息 -->
       <jd-ht v-if="config.type==='将登'"></jd-ht>
       <!-- 收件信息 -->
@@ -115,8 +115,8 @@ export default {
   components: {
     myHome: () => import("../../components/myhome/index"),
     myCn: () => import("../../components/modules/cn"),
-    myGh: () => import("../../components/modules/gh"),
-    ydHt: () => import("../../components/modules/ydht"),
+    // myGh: () => import("../../components/modules/gh"),
+    // ydHt: () => import("../../components/modules/ydht"),
     jdHt: () => import("../../components/modules/jdht"),
     myExpress: () => import("../../components/modules/express"),
   },

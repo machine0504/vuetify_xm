@@ -1,7 +1,7 @@
 <template>
+  <div>
+    <bit-title title="收款信息"></bit-title>
     <v-card outlined>
-      <!-- <v-card-title style="color:#F0AD4E">合同信息</v-card-title> -->
-      <bit-title title="收款信息" style="margin-left:16px"></bit-title>
       <v-form>
         <v-container>
           <v-row>
@@ -14,7 +14,14 @@
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <!-- <bit-input auto-grow label="收款方姓名" v-model="grData.grqch"></bit-input> -->
-              <bit-select auto-grow label="收款方姓名" :items="nitems" v-model="name"></bit-select>
+              <bit-select
+                auto-grow
+                label="收款方姓名"
+                :items="grData"
+                v-model="grData.grqch"
+                itemValue="grqch"
+                itemText="grqch"
+              ></bit-select>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="收款方银行卡号"></bit-input>
@@ -26,6 +33,7 @@
         </v-container>
       </v-form>
     </v-card>
+  </div>
 </template>
 <script>
 export default {
@@ -35,7 +43,7 @@ export default {
       items: ["建设银行", "工商银行"],
       grData: [],
       nitems: [],
-      name:''
+      name: "",
     };
   },
   props: {
@@ -45,17 +53,14 @@ export default {
         return [];
       },
     },
+    title: {
+      type: String,
+      default: "",
+    },
   },
   created() {
     this.grData = this.item;
-    this.grData.forEach(v=>{
-      if(v.grlb==='出让方'){
-        this.nitems.push(v.grqch)
-      }
-    })
-    if(this.nitems.length>0){
-      this.name=this.nitems[0]
-    }
+    console.log(598,this.grData)
   },
   watch: {
     data(nVal, oVal) {
