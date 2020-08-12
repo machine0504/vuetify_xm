@@ -67,7 +67,12 @@
 
           <!-- 将登人 -->
           <template v-if="sort.module=='jd_gr'">
-            <!-- <gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'将登'}"></gr> -->
+            <!-- <gr
+              :title="sort.showName"
+              :data="modulesData.jd_gr"
+              :business="modulesData.businessinfo"
+              :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'将登'}"
+            ></gr> -->
           </template>
 
           <!-- 已登人 -->
@@ -75,7 +80,6 @@
             <gr
               :title="sort.showName"
               :data="modulesData.yd_gr"
-              :business="modulesData.businessinfo"
               :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'已登'}"
             ></gr>
           </template>
@@ -110,13 +114,21 @@
           </template>
         </div>
       </template>
-	  <!-- 收款信息 -->
-	  <template>
-		  	<ydht :title="ydht" :item="modulesData.yd_gr"></ydht>
-	  </template>
+      <!-- 付款信息 -->
+      <template>
+        <jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
+      </template>
+	  <!-- 收件信息 -->
+      <template>
+        <express :title="express" v-if="modulesData.jd_gr.length>0"></express>
+      </template>
+      <!-- 收款信息 -->
+      <template>
+        <ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+      </template>
       <!-- 水电气有线电视过户 -->
       <template>
-        <gh :title="ghinfo"></gh>
+        <gh :title="ghinfo" v-if="modulesData.yd_gr.length>0"></gh>
       </template>
       <!-- 下一步 填写合同-->
       <template v-if="this.ywbh == ''">
@@ -198,9 +210,11 @@ import gr from "@/components/modules/gr.vue";
 import f from "@/components/modules/f.vue";
 import ql from "@/components/modules/ql.vue";
 import gh from "@/components/modules/gh.vue";
-import ydht from '@/components/modules/ydht.vue'
+import ydht from "@/components/modules/ydht.vue";
+import jdht from "@/components/modules/jdht.vue";
+import express from "@/components/modules/express.vue";
 export default {
-  components: { gr, f, ql, upLoad, gh,ydht },
+  components: { gr, f, ql, upLoad, gh, ydht, jdht, express },
   data() {
     return {
       formRules,
@@ -218,8 +232,10 @@ export default {
       htwh: null,
       htyl: null,
       ldgh: { shh: "", dhh: "", qhh: "", yxdshh: "" },
-	  ghinfo: "水、电、气、有线电视联动过户",
-	  ydht:'收款信息'
+      ghinfo: "水、电、气、有线电视联动过户",
+      ydht: "收款信息",
+      jdht: "付款信息",
+      express: "EMS快递",
     };
   },
   async activated() {
@@ -342,34 +358,34 @@ export default {
     },
     //保存业务
     async saveFn(callback) {
-      // await document.activeElement.blur();
-      // if (this.$refs.form.validate()) {
-      // 	//组装数据
-      // 	this.modulesData.ywxh = this.ywxh;
-      // 	this.modulesData.ywbh = this.ywbh;
-      // 	if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-      // 		this.modulesData.ldgh = this.ldgh;
-      // 	}
-      // 	//验证数据
-      // 	let canSave = true;
-      // 	//保存数据
-      // 	if(canSave){
-      // 		await this.$api.saveData(this.modulesData).then(async res=>{
-      // 			this.ywbh = res;
-      // 			if(callback){callback()}
-      // 		}).catch(async err=>{
-      // 			await this.$loading.hide();
-      // 		})
-      // 	}else{
-      // 		await this.$loading.hide();
-      // 		await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
-      // 	}
+      await document.activeElement.blur();
+      if (this.$refs.form.validate()) {
+      	//组装数据
+      	this.modulesData.ywxh = this.ywxh;
+      	this.modulesData.ywbh = this.ywbh;
+      	if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+      		this.modulesData.ldgh = this.ldgh;
+      	}
+      	//验证数据
+      	let canSave = true;
+      	//保存数据
+      	if(canSave){
+      		await this.$api.saveData(this.modulesData).then(async res=>{
+      			this.ywbh = res;
+      			if(callback){callback()}
+      		}).catch(async err=>{
+      			await this.$loading.hide();
+      		})
+      	}else{
+      		await this.$loading.hide();
+      		await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
+      	}
 
-      // }else{
-      // 	await this.$loading.hide();
-      // 	await this.$bit.scrollToErr();
-      // }
-      console.log(this.modulesData);
+      }else{
+      	await this.$loading.hide();
+      	await this.$bit.scrollToErr();
+      }
+    //   console.log(this.modulesData);
     },
     //下一步填写合同
     async goNextFn() {
