@@ -234,16 +234,17 @@ export const ctt_computed_lxqx = (_lx) => {
 };
 Vue.prototype.$ctt_computed_lxqx = ctt_computed_lxqx;
 
-//资源上传文件
-export const zy_upload = (data) => http.post('/file/upload', {
+//资源文件保存
+export const zy_save_photo = (data) => http.post('businesszy/savePhoto', {
 	...data
 });
 
-//删除资源
-export const zy_delete = (data) => http.get('/file/delete',{
-	id:data
+//资源文件查询
+export const zy_get_photo = (data) => http.post('businesszy/getPhoto',{
+	...data
 })
 
-export const zy_query_wj = (data) => http.get('file/getPicsByZy',{
-	data
+//资源文件删除
+export const zy_del_photo = (data) => http.post('businesszy/delPhoto',{
+	...data
 })
