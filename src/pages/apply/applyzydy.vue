@@ -110,10 +110,18 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="5" lg="3">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
-							</v-col>
+							<!-- <template>
+								<v-col cols="12" sm="8" md="5" lg="3">
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')"></v-btn>
+								</v-col>
+							</template> -->
+							<template>
+								<v-col cols="12" sm="8" md="5" lg="3">
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
+								</v-col>
+							</template>
 						</v-row>
 					</div>
 				</div>
@@ -147,7 +155,8 @@ export default {
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
-			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''}
+			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''},
+			confirmData:{}
 		};
 	},
 	async activated() {
@@ -185,6 +194,7 @@ export default {
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.getHouseDetail();
+						await this.getRightHolderConfirmData()
 					})
 				})
 			}else{
@@ -234,6 +244,16 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				this.isLoad = false;
 				await this.$loading.hide();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback){
+			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
+				this.confirmData = res;
+				console.log('confirmData',this.confirmData)
+				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
