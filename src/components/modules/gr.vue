@@ -16,34 +16,20 @@
     <template v-if="grData.length>0">
       <div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
         <v-card class="pt-6" outlined v-if="gr.qllb==config.qllb">
-          <v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+          <v-btn class="del-btn" v-if="gr.grlb!='出让方'&&gr.grlb!='抵押人'&&gr.grlb!='出租方'&&gr.grlb!='被限制方'" depressed text color="error" @click="delGrFn(gr)">
             <v-icon size="36">mdi-minus-circle</v-icon>
           </v-btn>
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select
-                  auto-grow
-                  label="角色"
-                  v-model="gr.grlb"
-                  :items="grlbOpts"
-                  @change="grlbChangeFn($event,gr)"
-                  itemValue="dicKey"
-                  itemText="dicValue"
-                ></bit-select>
+								<bit-input disabled v-if="gr.grlb=='出让方'||gr.grlb=='抵押人'||gr.grlb=='出租方'||gr.grlb=='被限制方'" auto-grow label="角色" v-model="gr.grlb"></bit-input>
+                <bit-select v-else auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select
-                  auto-grow
-                  label="证件名称"
-                  v-model="gr.zjlb"
-                  :items="tempSelectList.zjzl_ty"
-                  itemValue="dickey"
-                  itemText="dicvalue"
-                ></bit-select>
+                <bit-select auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
@@ -164,7 +150,16 @@ export default {
     async getGrlbDicFn(data) {
       data.sfyd = data.type;
       await this.$api.getGrlbDic(data).then((res) => {
-        this.grlbOpts = res;
+				//已登权利人不可添加
+				if(this.config.type=='已登'){
+					this.grlbOpts = res.filter(item=>{
+						if(item.dicKey!='出让方'&&item.dicKey!='抵押人'&&item.dicKey!='出租方'&&item.dicKey!='被限制方'){
+							return item
+						}
+					});
+				}else{
+					this.grlbOpts = res;
+				}
       });
     },
     //添加人
