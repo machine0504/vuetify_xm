@@ -691,3 +691,52 @@ export const digitUppercase = (n) => {
         .replace(/(零.)+/g, '零')
         .replace(/^整$/, '零元整');
 }
+
+
+function fake_click(obj) {
+    let ev = document.createEvent("MouseEvents");
+    ev.initMouseEvent(
+        "click", true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null
+    );
+    obj.dispatchEvent(ev);
+}
+
+function download(name, data) {
+    console.log(name, data)
+    let urlObject = window.URL || window.webkitURL || window;
+
+    let downloadData = new Blob([data]);
+
+    let save_link = document.createElementNS("http://www.w3.org/1999/xhtml", "a")
+    save_link.href = urlObject.createObjectURL(downloadData);
+    save_link.download = name;
+    fake_click(save_link);
+}
+
+//调用方法
+export const InnerHtmlSave = download
+
+
+export const readFileContent = (file) => {
+    return new Promise((resolve,reject) => {
+        console.log(file)
+        let name = file.name;//读取选中文件的文件名
+        let size = file.size;//读取选中文件的大小
+        console.log("文件名:" + name + "大小:" + size);
+
+        let reader = new FileReader();//这是核心,读取操作就是由它完成.
+        reader.readAsText(file);//读取文件的内容,也可以读取文件的URL
+        let _this = this
+        reader.onload = function () {
+            //当读取完成后回调这个函数,然后此时文件的内容存储到了result中,直接操作即可
+            // console.log(this.result);
+            resolve(this.result)
+        }
+        reader.onerror = function (err){
+            reject(err)
+        }
+    })
+
+}
+
+
