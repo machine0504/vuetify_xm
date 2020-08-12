@@ -29,7 +29,7 @@
 			<bit-input label="开户银行" v-model="gr.khyh" maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="银行卡账号" v-model="gr.yhkzh" maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
+			<bit-input label="银行卡账号" v-model="gr.yhzh" maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="公积金账号" v-model="gr.gjjzh" maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
