@@ -13,6 +13,8 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 				}, function(err) {
 					reject(err);
 				})
+			}else{
+				reject('cordova 不存在');
 			}
 		})
 	};

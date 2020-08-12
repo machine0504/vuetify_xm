@@ -122,16 +122,20 @@ export default {
 		type:{
 			type: String,
 			default: 'text'
-		}
+		},
+		date: {
+			type: Boolean,
+			default: false
+		},
 	},
 	data() {
 		return {
-			inputVal: this.value
+			inputVal: this.date?(this.value+'').split(' ')[0]:this.value
 		};
 	},
 	watch: {
 		value(nVal, oVal) {
-			this.inputVal = nVal;
+			this.inputVal = this.date?(nVal+'').split(' ')[0]:nVal;
 			this.$emit('input', this.inputVal);
 		}
 	},
