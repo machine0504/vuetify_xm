@@ -52,6 +52,7 @@ export default {
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
+				{ text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
 				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
@@ -61,6 +62,7 @@ export default {
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
+				{ text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
 				{ text: '我的信息', icon: 'mdi-account-edit', to: '' },
 				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' }
 			];
