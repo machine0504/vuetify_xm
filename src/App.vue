@@ -175,7 +175,6 @@ export default {
 				.replace(/"/g, '&quot;');
 		},
 		read(a) {
-			console.log(88,a);
 			var html = '';
 			if (a.indexOf('http://') === 0 || a.indexOf('https://') === 0) {
 				html += a;
