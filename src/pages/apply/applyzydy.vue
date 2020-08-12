@@ -146,7 +146,7 @@ export default {
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad:true,
 			pageConfig:null,
-			ywbh:'2020081200007',
+			ywbh:'',
 			ywxh:'',
 			hxh:'',
 			ywdy:null,
