@@ -233,17 +233,17 @@ export default {
   },
   methods: {
     test() {
-      this.$bit.plugins.bitKyc({
-        grqch: "黄祖江",//姓名
-        zjhm: "510121199602046718"//身份证号
-      }).then(res=>{
-        alert("111")
-        alert(JSON.stringify(res))
-      }).catch(err=>{
-        alert("222")
-        alert(err)
-        this.$message.error(res);
-      })
+      // this.$bit.plugins.bitKyc({
+      //   grqch: "黄祖江",//姓名
+      //   zjhm: "510121199602046718"//身份证号
+      // }).then(res=>{
+      //   alert("111")
+      //   alert(JSON.stringify(res))
+      // }).catch(err=>{
+      //   alert("222")
+      //   alert(err)
+      //   this.$message.error(res);
+      // })
     },
     //角色菜单
     async rolesData(e) {
