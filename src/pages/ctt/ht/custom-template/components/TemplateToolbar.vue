@@ -102,7 +102,7 @@
             </v-btn>
             <v-divider vertical></v-divider>
             <v-btn text
-                   @click="insertInputInParagraph">
+                   @click="newInsertInputInParagraph">
                 输入框
             </v-btn>
             <v-divider vertical></v-divider>
@@ -116,6 +116,12 @@
 <!--                <v-icon>mdi-eye-plus</v-icon>-->
 <!--            </v-btn>-->
 <!--            <v-divider vertical></v-divider>-->
+            <v-btn text
+                   @click="$refs.templateFile.click()">
+                插入模版
+                <input type="file" style="display: none" ref="templateFile" @change="insertTextFromFile" />
+            </v-btn>
+            <v-divider vertical></v-divider>
         </v-toolbar>
         <!--输入框提示信息-->
         <v-dialog v-model="fontSizeDialog"
@@ -151,6 +157,7 @@ import {
     toolbarHandler,
     fullToolbar, smallToolbar, middleToolbar
 } from '@/pages/ctt/ht/custom-template/cfg'
+import {readFileContent} from '@/pages/ctt/ht/custom-template/cfg'
 
 export default {
     name: "TemplateToolbar",
@@ -180,32 +187,32 @@ export default {
                     toolbarHandler.alignCenter.click()
                 }
             },
-            header1: {
-                text: '内容标题1',
-                handler: () => {
-                    this.handler = toolbarHandler.h3.click
-                    toolbarHandler.alignCenter.click()
-                    this.headerText = '内容标题1'
-                    toolbarHandler.h3.click()
-                    toolbarHandler.alignCenter.click()
-                }
-            },
-            header2: {
-                text: '内容标题2',
-                handler: () => {
-                    this.handler = toolbarHandler.h4.click
-                    this.headerText = '内容标题2'
-                    toolbarHandler.h4.click()
-                }
-            },
-            header3: {
-                text: '内容标题3',
-                handler: () => {
-                    this.handler = toolbarHandler.h5.click
-                    this.headerText = '内容标题3'
-                    toolbarHandler.h5.click()
-                }
-            },
+            // header1: {
+            //     text: '内容标题1',
+            //     handler: () => {
+            //         this.handler = toolbarHandler.h3.click
+            //         toolbarHandler.alignCenter.click()
+            //         this.headerText = '内容标题1'
+            //         toolbarHandler.h3.click()
+            //         toolbarHandler.alignCenter.click()
+            //     }
+            // },
+            // header2: {
+            //     text: '内容标题2',
+            //     handler: () => {
+            //         this.handler = toolbarHandler.h4.click
+            //         this.headerText = '内容标题2'
+            //         toolbarHandler.h4.click()
+            //     }
+            // },
+            // header3: {
+            //     text: '内容标题3',
+            //     handler: () => {
+            //         this.handler = toolbarHandler.h5.click
+            //         this.headerText = '内容标题3'
+            //         toolbarHandler.h5.click()
+            //     }
+            // },
         }
 
         return {
@@ -238,6 +245,18 @@ export default {
         }
     },
     methods: {
+        insertTextFromFile(event){
+           readFileContent(event.target.files[0]).then(data => {
+               // console.log(data)
+               if (data) {
+                   let dom = this.$parent.getEditDom()
+                   console.log(dom)
+                   dom.focus()
+                   document.execCommand('insertHtml', false, ''+data);
+                   dom.innerHTML = dom.innerHTML.replace(/[\n\r]/g, '<br>') //去掉换行符
+               }
+           })
+        },
         fontSizeClick() {
             this.fontSizeDialog = true
         },
@@ -260,7 +279,10 @@ export default {
             let color = this.$parent.getColorOnInputInEditMod(defaultInputConfig)
             let inputText = this.$parent.getTextOnInputInEditMod(defaultInputConfig)
 
-            let targetHtml = `<u class="page-input" id='${inputIdPrefix + inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')" contenteditable="false" style="color:${color}">${inputText}</u>`
+            //是否是标准的输入框
+            let inputTypeClassName = this.$parent.isAdminMode ? 'standard-input' : 'no-standard-input'
+
+            let targetHtml = `<u class="page-input ${inputTypeClassName}" id='${inputIdPrefix + inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')" contenteditable="false" style="color:${color}">${inputText}</u>`
 
             let range = window.getSelection().getRangeAt(0);
             // 删除选中文本
@@ -273,11 +295,85 @@ export default {
             //插入的输入模版替换成元素
             content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
         },
+
+        newInsertInputInParagraph() {
+            ++this.$parent.inputId
+            let inputId = this.$parent.inputId
+            let inputIdPrefix = this.$parent.inputIdPrefix
+            //根据默认输入框配置，获取输入框的 颜色 显示内容
+            let color = this.$parent.getColorOnInputInEditMod(defaultInputConfig)
+            let inputText = this.$parent.getTextOnInputInEditMod(defaultInputConfig)
+
+            //是否是标准的输入框
+            let inputTypeClassName = this.$parent.isAdminMode ? 'standard-input' : 'no-standard-input'
+
+            let targetHtml = `<u class="page-input ${inputTypeClassName}" id='${inputIdPrefix + inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')" contenteditable="false" style="color:${color}">${inputText}</u>`
+
+            let isSpanNode = function (node){
+                return node && node.nodeName === 'SPAN'
+                    && node.style.textDecoration === 'underline'
+                    && node.innerText.trim() === ''
+            }
+
+            let selection = window.getSelection();
+            //验证是否是有下滑线的span
+            let baseNode = selection.baseNode
+            let span = baseNode.parentElement
+            if(baseNode.nodeType === 3 && isSpanNode(baseNode.parentElement)){
+                console.log('insert')
+                baseNode.parentElement.innerHTML = targetHtml
+                //删掉前面及后面的空节点
+                let deleteNodeList = []
+                let current = span
+                while (isSpanNode(current.nextSibling)){
+                    current = current.nextSibling
+                    deleteNodeList.push(current)
+                }
+                current = span
+                while (isSpanNode(current.previousSibling)){
+                    current = current.previousSibling
+                    deleteNodeList.push(current)
+                }
+                for(let dom of deleteNodeList){
+                    dom.remove()
+                }
+            }else{
+                let range = selection.getRangeAt(0);
+                // 删除选中文本
+                range.deleteContents();
+                // 插入文本
+                let placeholder = `$@`
+                range.insertNode(document.createTextNode(placeholder));
+
+                let content = this.getEditDom()
+                //插入的输入模版替换成元素
+                content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
+            }
+        },
+        /**
+         * 将内容中全部替换输入框
+         */
+        insertAllInput(){
+            let dom = this.$parent.getEdit()
+            for(let paragraphDom of dom.getElementsByTagName("p")){
+                let childDom = paragraphDom.childNodes
+
+
+
+
+            }
+
+        },
+        /**
+         *
+         */
+
+
         /**
          * 在编辑内容中插入分页符
          */
         insertPageBreakInParagraph() {
-            let targetHtml = `</p><p class="page-break"><span contenteditable="false">--------------- 分 页 ---------------</span></p><p>`
+            let targetHtml = `<div class="page-break"><span contenteditable="false">--------------- 分 页 ---------------</span></div>`
             this.insertHtmlOnRange(targetHtml)
         },
         /**
