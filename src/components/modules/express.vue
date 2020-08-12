@@ -1,5 +1,4 @@
 <template>
-  <v-container fluid>
     <v-card outlined>
       <!-- <v-card-title style="color:#F0AD4E">EMS快递</v-card-title> -->
       <bit-title title="EMS快递" style="margin-left:16px"></bit-title>
@@ -19,7 +18,6 @@
         </v-container>
       </v-form>
     </v-card>
-  </v-container>
 </template>
 <script>
 export default {
