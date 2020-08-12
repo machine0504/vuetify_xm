@@ -5,6 +5,7 @@ let plugins = {};
 if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	//人脸识别 
 	plugins.bitKyc = async (kycObj)=>{
+		alert("亚马逊");
 		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
 		return new Promise((resolve, reject) => {
 			if(window.cordova){
@@ -76,6 +77,7 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 if(window.baseConfig.versionType.indexOf('tl')!=-1){
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
+		alert("皖事通");
 		return new Promise((resolve, reject) => {
 			if (window.croods) {
 				window.croods.customPlugin({
@@ -164,6 +166,7 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	};
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
+		alert("连云港市");
 		return new Promise(async(resolve, reject)=>{
 			if(window.bridge){
 				let data=Object.assign(js_sdk_lyg_config,{data:{

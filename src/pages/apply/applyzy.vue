@@ -210,6 +210,7 @@ export default {
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 				this.ywdy = res;
+				console.log(8885,res)
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}

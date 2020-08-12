@@ -73,4 +73,9 @@ export default [
 		name: 'housesDetail',
 		component: () => import('../pages/user/tranfer/housesDetail')
 	},
+	{
+		path: '/maintain_btsw',
+		name: 'maintain_btsw',
+		component: () => import('../pages/maintain/maintain_btsw')
+	},
 ] 
