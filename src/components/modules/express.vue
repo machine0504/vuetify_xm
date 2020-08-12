@@ -1,7 +1,7 @@
 <template>
+  <div>
+    <bit-title title="EMS快递"></bit-title>
     <v-card outlined>
-      <!-- <v-card-title style="color:#F0AD4E">EMS快递</v-card-title> -->
-      <bit-title title="EMS快递" style="margin-left:16px"></bit-title>
       <v-form>
         <v-container>
           <v-row>
@@ -18,13 +18,18 @@
         </v-container>
       </v-form>
     </v-card>
+  </div>
 </template>
 <script>
 export default {
   data() {
-    return {
-
-    };
+    return {};
+  },
+  props: {
+    title: {
+      type: String,
+      default: "",
+    },
   },
 };
 </script>

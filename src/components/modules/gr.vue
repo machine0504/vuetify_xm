@@ -80,9 +80,9 @@
       <!-- 已登合同信息 -->
       <!-- <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht> -->
       <!-- 将登合同信息 -->
-      <jd-ht v-if="config.type==='将登'"></jd-ht>
+      <!-- <jd-ht v-if="config.type==='将登'"></jd-ht> -->
       <!-- 收件信息 -->
-      <my-express v-if="config.type==='将登'"></my-express>
+      <!-- <my-express v-if="config.type==='将登'"></my-express> -->
     </template>
   </div>
 </template>
@@ -107,18 +107,14 @@ export default {
       type: String,
       default: "",
 	},
-	business:{
-		type:Object||String,
-		default:{}
-	}
   },
   components: {
     myHome: () => import("../../components/myhome/index"),
     myCn: () => import("../../components/modules/cn"),
     // myGh: () => import("../../components/modules/gh"),
     // ydHt: () => import("../../components/modules/ydht"),
-    jdHt: () => import("../../components/modules/jdht"),
-    myExpress: () => import("../../components/modules/express"),
+    // jdHt: () => import("../../components/modules/jdht"),
+    // myExpress: () => import("../../components/modules/express"),
   },
   data() {
     return {
@@ -142,16 +138,12 @@ export default {
   },
   async created() {
     await this.grConfigFn();
-    this.businessinfo=this.business
 	this.grData = this.data;
     await this.getGrlbDicFn(this.config);
   },
   watch: {
     data(nVal, oVal) {
       this.grData = nVal;
-	},
-	business(nVal, oVal) {
-      this.businessinfo = nVal;
 	},
   },
   methods: {
