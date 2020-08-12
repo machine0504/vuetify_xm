@@ -110,10 +110,18 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="5" lg="3">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
-							</v-col>
+							<!-- <template>
+								<v-col cols="12" sm="8" md="5" lg="3">
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')"></v-btn>
+								</v-col>
+							</template> -->
+							<template>
+								<v-col cols="12" sm="8" md="5" lg="3">
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
+								</v-col>
+							</template>
 						</v-row>
 					</div>
 				</div>
@@ -138,7 +146,7 @@ export default {
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad:true,
 			pageConfig:null,
-			ywbh:'2020081200006',
+			ywbh:'',
 			ywxh:'',
 			hxh:'',
 			ywdy:null,
