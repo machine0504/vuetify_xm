@@ -170,18 +170,7 @@ export default {
       this.$router.replace("/register");
     },
     forgetPassworld() {
-        this.$bit.plugins.bitKyc({
-          grqch: "黄祖江",//姓名
-          zjhm: "510121199602046718"//身份证号
-        }).then(res=>{
-          alert("aa11")
-          alert(JSON.stringify(res))
-        }).catch(err=>{
-          // alert(res)
-          this.$message.error(err);
-          
-        })
-      // this.$router.replace("/forgetPassworld");
+      this.$router.replace("/forgetPassworld");
     }
   }
 };
