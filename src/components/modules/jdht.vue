@@ -1,8 +1,8 @@
 <template>
-  <v-container fluid>
-    <v-card outlined>
+  <div style="padding:8px 0">
+        <v-card outlined>
       <!-- <v-card-title style="color:#F0AD4E">合同信息</v-card-title> -->
-      <bit-title title="资金监管信息" style="margin-left:16px"></bit-title>
+      <bit-title title="付款信息" style="margin-left:16px"></bit-title>
       <v-form>
         <v-container>
           <v-row>
@@ -19,7 +19,7 @@
         </v-container>
       </v-form>
     </v-card>
-  </v-container>
+  </div>
 </template>
 <script>
 export default {

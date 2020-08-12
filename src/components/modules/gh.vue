@@ -1,6 +1,6 @@
 <template>
-  <v-container fluid>
-    <v-card outlined>
+  <div style="padding:8px 0">
+       <v-card outlined>
       <!-- <v-card-title style="color:#F0AD4E">水 电 气 有线电视联动过户</v-card-title> -->
       <bit-title title="水、电、气、有线电视联动过户" style="margin-left:16px"></bit-title>
               <span style="margin-left:28px;color:#ccc">线上过户时需填写,如果不需要线上过户请勿填写</span>
@@ -55,7 +55,7 @@
         </v-container>
       </v-form>
     </v-card>
-  </v-container>
+  </div>
 </template>
 <script>
 export default {
