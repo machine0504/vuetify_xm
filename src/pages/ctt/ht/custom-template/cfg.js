@@ -725,12 +725,13 @@ export const readFileContent = (file) => {
         console.log("文件名:" + name + "大小:" + size);
 
         let reader = new FileReader();//这是核心,读取操作就是由它完成.
-        reader.readAsText(file);//读取文件的内容,也可以读取文件的URL
+        // reader.readAsText(file);//读取文件的内容,也可以读取文件的URL
+        reader.readAsDataURL(file)
         let _this = this
         reader.onload = function () {
             //当读取完成后回调这个函数,然后此时文件的内容存储到了result中,直接操作即可
             // console.log(this.result);
-            resolve(this.result)
+            resolve({name,size,data:this.result})
         }
         reader.onerror = function (err){
             reject(err)

@@ -17,16 +17,6 @@
             <v-divider vertical></v-divider>
 
             <!--            <v-btn text-->
-            <!--                   @click="insertNewParagraphBefore">-->
-            <!--                前方插入段落-->
-            <!--            </v-btn>-->
-            <!--            <v-divider vertical></v-divider>-->
-            <!--            <v-btn text-->
-            <!--                   @click="insertNewParagraphAfter">-->
-            <!--                后方插入段落-->
-            <!--            </v-btn>-->
-            <!--            <v-divider vertical></v-divider>-->
-            <!--            <v-btn text-->
             <!--                   @click="execCommandUndo">-->
             <!--                文本撤销-->
             <!--            </v-btn>-->
@@ -81,6 +71,7 @@ import {
     toolbarHandler,
 } from '@/pages/ctt/ht/custom-template/cfg'
 import {readFileContent} from '@/pages/ctt/ht/custom-template/cfg'
+import {contractWordToHtml} from '@/apis/ctt-ht'
 
 export default {
     name: "TemplateToolbar",
@@ -103,54 +94,54 @@ export default {
         execCommandRedo() {
             document.execCommand('redo', false, null)
         },
-        insertNewParagraphBefore() {
-
-        },
-        insertNewParagraphAfter() {
-
-        },
         insertTextFromFile(event) {
-            readFileContent(event.target.files[0]).then(data => {
-                // console.log(data)
-                if (data) {
-                    //对html内容处理
-                    //截取body
-                    let start = /<body.*?>/.exec(data)
-                    if (start.index && start[0]) {
-                        let startIndex = start.index + start[0].length
-                        let end = /<\/body>/.exec(data)
-                        if (end && end.index) {
-                            let endIndex = end.index
-                            data = data.substr(startIndex, endIndex - startIndex)
-                        }
-                        // console.log(data)
-                    }
-                    // <br style="page-break-before:always; clear:both" />
-
-                    //替换换行符
-                    // data = data.replace(/<br style="page-break-before:always; clear:both" \/>/g, '<div style="page-break-before:always; clear:both;display: inline"><br/></div>')
-
-                    let dom = this.getEditDom()
-                    dom.innerHTML = data
-                    //根据dom替换换行符
-                    let brDomList = dom.getElementsByTagName('br')
-                    for (let brDom of brDomList) {
-                        console.log(brDom, this.getStyle(brDom, 'page-break-before'))
-                        if (this.getStyle(brDom, 'page-break-before') === 'always') {
-                            let divDom = document.createElement('div')
-                            divDom.classList.add('page-break')
-                            divDom.innerHTML = '<br/>'
-                            console.log(divDom)
-
-                            if (brDom.parentElement.nodeName === 'P') {
-                                this.addElement(brDom.parentElement, divDom)
-                            } else {
-                                this.addElement(brDom, divDom)
+            readFileContent(event.target.files[0]).then(file => {
+                // console.log(file)
+                let base64 = file.data.substring(file.data.indexOf(',')+1)
+                //发往后台转换
+                contractWordToHtml(file.name,base64).then( data => {
+                    console.log('返回html',data)
+                    if (data) {
+                        //对html内容处理
+                        //截取body
+                        let start = /<body.*?>/.exec(data)
+                        if (start.index && start[0]) {
+                            let startIndex = start.index + start[0].length
+                            let end = /<\/body>/.exec(data)
+                            if (end && end.index) {
+                                let endIndex = end.index
+                                data = data.substr(startIndex, endIndex - startIndex)
                             }
-                            brDom.remove()
+                            // console.log(data)
+                        }
+                        // <br style="page-break-before:always; clear:both" />
+
+                        //替换换行符
+                        // data = data.replace(/<br style="page-break-before:always; clear:both" \/>/g, '<div style="page-break-before:always; clear:both;display: inline"><br/></div>')
+
+                        let dom = this.getEditDom()
+                        dom.innerHTML = data
+                        //根据dom替换换行符
+                        let brDomList = dom.getElementsByTagName('br')
+                        for (let brDom of brDomList) {
+                            console.log(brDom, this.getStyle(brDom, 'page-break-before'))
+                            if (this.getStyle(brDom, 'page-break-before') === 'always') {
+                                let divDom = document.createElement('div')
+                                divDom.classList.add('page-break')
+                                divDom.innerHTML = '<br/>'
+                                console.log(divDom)
+
+                                if (brDom.parentElement.nodeName === 'P') {
+                                    this.addElement(brDom.parentElement, divDom)
+                                } else {
+                                    this.addElement(brDom, divDom)
+                                }
+                                brDom.remove()
+                            }
                         }
                     }
-                }
+                })
+
             })
         },
 
