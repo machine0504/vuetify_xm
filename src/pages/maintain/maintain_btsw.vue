@@ -1,12 +1,34 @@
 <template>
-    <v-container class="list" fluid style="padding:0px;position: absolute;top:30px;width:100%;">
-		<v-radio-group v-model="radioRow" row @change="changeRadio">
-			<v-radio label="用户模块" value="yhmk"></v-radio>
-			<v-radio label="入口" value="rk"></v-radio>
-			<v-radio label="空间" value="kj"></v-radio>
-			<v-radio label="云服务器地址" value="yfwq"></v-radio>
-			<v-radio label="输出" value="sc"></v-radio>
-		</v-radio-group>
+    <v-container class="list" fluid style="padding:0px;position: absolute;top:20px;width:100%;">
+		<v-row
+			align="center"
+			justify="center"
+		>
+			<v-btn-toggle
+			v-model="radioRow"
+			mandatory
+			rounded
+			color="primary"
+			@change="changeRadio"
+			>
+			<v-btn elevation="3" value="yhmk">
+				用户模块
+			</v-btn>
+			<v-btn elevation="3" value="rk">
+				入口
+			</v-btn>
+			<v-btn elevation="3" value="kj">
+				空间
+			</v-btn>
+			<v-btn elevation="3" value="yfwq">
+				云服务器地址
+			</v-btn>
+			<v-btn elevation="3" value="sc">
+				输出
+			</v-btn>
+			</v-btn-toggle>
+		</v-row>
+
 		<template v-if="radioRow == 'yhmk'">
 			<v-card flat class="pa-2 result-div mt-4 mt-md-8 mt-lg-10" style="padding:0px;margin-top: 10px !important;">
 
@@ -14,6 +36,8 @@
 					class="bit-table"
 					:headers="headers_yhmk"
 					:items="yhmk"
+					:page="+currPageNo"
+					:items-per-page="+pageSize"
                     hide-default-footer
 				>
 					<template v-slot:item.valueA="{ item }">
@@ -47,7 +71,7 @@
 						<template>
                             <v-text-field
                                 v-model="item.yhdwzjhm"
-                                label="输入用户单位证件号码"
+                                label="输入用户单位证件号"
                                 solo
                                 flat
                                 hide-details
@@ -154,7 +178,7 @@
 						<template>
                             <v-text-field
                                 v-model="item.yhdwzjhm"
-                                label="输入用户单位证件号码"
+                                label="输入用户单位证件号"
                                 solo
                                 flat
                                 hide-details
@@ -193,6 +217,9 @@
 						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="save(item)">
                              保存
+							</v-btn>
+							<v-btn class="ml-1 l0" color="error" @click="Delete(item)">
+                             删除
 							</v-btn>
 						</template>
 					</template>
@@ -258,7 +285,7 @@
 						<template>
                             <v-text-field
                                 v-model="item.yhdwzjhm"
-                                label="输入用户单位证件号码"
+                                label="输入用户单位证件号"
                                 solo
                                 flat
                                 hide-details
@@ -297,6 +324,9 @@
 						<template>
 							<v-btn class="ml-1 l0" color="primary" @click="save(item)">
                              保存
+							</v-btn>
+							<v-btn class="ml-1 l0" color="error" @click="Delete(item)">
+                             删除
 							</v-btn>
 						</template>
 					</template>
@@ -362,7 +392,7 @@
 						<template>
                             <v-text-field
                                 v-model="item.yhdwzjhm"
-                                label="输入用户单位证件号码"
+                                label="输入用户单位证件号"
                                 solo
                                 flat
                                 hide-details
@@ -441,6 +471,9 @@
 							<v-btn class="ml-1 l0" color="primary" @click="save(item)">
                              保存
 							</v-btn>
+							<v-btn class="ml-1 l0" color="error" @click="Delete(item)">
+                             删除
+							</v-btn>
 						</template>
 					</template>
 
@@ -505,7 +538,7 @@
 						<template>
                             <v-text-field
                                 v-model="item.yhdwzjhm"
-                                label="输入用户单位证件号码"
+                                label="输入用户单位证件号"
                                 solo
                                 flat
                                 hide-details
@@ -584,6 +617,9 @@
 							<v-btn class="ml-1 l0" color="primary" @click="save(item)">
                              保存
 							</v-btn>
+							<v-btn class="ml-1 l0" color="error" @click="Delete(item)">
+                             删除
+							</v-btn>
 						</template>
 					</template>
 
@@ -609,10 +645,19 @@
 			</v-card>
 		</template>
 
+		<div class="text-center pt-2">
+			<v-pagination
+				class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10"
+				style="justify-content: flex-end;"
+				v-model="currPageNo"
+				:length="+pageTotal"
+			></v-pagination>
+		</div>
+
 		<template>
 			<v-speed-dial
-				style="margin-top:40px;"
-				top
+				style="margin-bottom:120px;"
+				bottom
 				right
 				fixed
 				direction="left"
@@ -647,7 +692,7 @@ export default {
             headers_yhmk: [
 				{ text: '行政区划', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueA' },
 				{ text: '用户单位名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueB' },
-				{ text: '用户单位证件号码', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
+				{ text: '用户单位证件号', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
 				{ text: '模块名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueD' },
 				{ text: '说明', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueE' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
@@ -655,7 +700,7 @@ export default {
             headers_rk: [
 				{ text: '行政区划', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueA' },
 				{ text: '用户单位名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueB' },
-				{ text: '用户单位证件号码', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
+				{ text: '用户单位证件号', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
 				{ text: '入口系统名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueD' },
 				{ text: '说明', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueE' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
@@ -663,7 +708,7 @@ export default {
             headers_kj: [
 				{ text: '行政区划', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueA' },
 				{ text: '用户单位名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueB' },
-				{ text: '用户单位证件号码', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
+				{ text: '用户单位证件号', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
 				{ text: '空间坐标', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueD' },
 				{ text: '说明', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueE' },
 				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
@@ -671,7 +716,7 @@ export default {
             headers_yfwq: [
 				{ text: '行政区划', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueA' },
 				{ text: '用户单位名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueB' },
-				{ text: '用户单位证件号码', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
+				{ text: '用户单位证件号', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
 				{ text: '服务器类别', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueD' },
 				{ text: '数据库名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueE' },
 				{ text: 'uriIP', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueF' },
@@ -682,7 +727,7 @@ export default {
             headers_sc: [
 				{ text: '行政区划', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueA' },
 				{ text: '用户单位名称', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueB' },
-				{ text: '用户单位证件号码', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
+				{ text: '用户单位证件号', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueC' },
 				{ text: '输出报告维护类别', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueD' },
 				{ text: '业务类别', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueE' },
 				{ text: '输出报告类别', align: 'start',justify: 'end', sortable: false, class: 'bit-table-header', width: '', value: 'valueF' },
@@ -700,7 +745,27 @@ export default {
 			kj:[],
 			yfwq:[],
 			sc:[],
+			pageSize:6,
 	    }
+	},
+	watch: {
+		currPageNo(nV, oV) {
+			if(this.radioRow == "yhmk"){
+				this.getYhmk();
+			}
+			if(this.radioRow == "rk"){
+				this.getRk();
+			}
+			if(this.radioRow == "kj"){
+				this.getKj();
+			}
+			if(this.radioRow == "sc"){
+				this.getSc();
+			}
+			if(this.radioRow == "yfwq"){
+				this.getYfwq();
+			}
+		}
 	},
     created() {
 		this.getYhmk();
@@ -710,7 +775,7 @@ export default {
 	},
 	methods:{
 		getYhmk(){
-			this.$http.post('/bms/maintain/page/bms_yhmk', {currPageNo:1,pageSize:10}).then(res => {
+			this.$http.post('/bms/maintain/page/bms_yhmk', {currPageNo:this.currPageNo,pageSize:6}).then(res => {
 				console.log(res);
 				this.yhmk = res.rows;
 				this.pageSize = +res.pageSize;
@@ -719,18 +784,8 @@ export default {
 				this.total = +res.total;
 			});
 		},
-		// getYhmk(){
-		// 	this.$http.post('/bms/maintain/page/bms_yhmk', {currPageNo:1,pageSize:10}).then(res => {
-		// 		console.log(res);
-		// 		this.yhmk = res.rows;
-		// 		this.pageSize = +res.pageSize;
-		// 		this.currPageNo = +res.currPageNo;
-		// 		this.pageTotal = +res.pageTotal;
-		// 		this.total = +res.total;
-		// 	});
-		// },
 		getRk(){
-			this.$http.post('/bms/maintain/page/bms_rk', {currPageNo:1,pageSize:10}).then(res => {
+			this.$http.post('/bms/maintain/page/bms_rk', {currPageNo:this.currPageNo,pageSize:6}).then(res => {
 				console.log(res);
 				this.rk = res.rows;
 				this.pageSize = +res.pageSize;
@@ -740,7 +795,7 @@ export default {
 			});
 		},
 		getKj(){
-			this.$http.post('/bms/maintain/page/bms_kj', {currPageNo:1,pageSize:10}).then(res => {
+			this.$http.post('/bms/maintain/page/bms_kj', {currPageNo:this.currPageNo,pageSize:6}).then(res => {
 				console.log(res);
 				this.kj = res.rows;
 				this.pageSize = +res.pageSize;
@@ -750,7 +805,7 @@ export default {
 			});
 		},
 		getSc(){
-			this.$http.post('/bms/maintain/page/bms_sc', {currPageNo:1,pageSize:10}).then(res => {
+			this.$http.post('/bms/maintain/page/bms_sc', {currPageNo:this.currPageNo,pageSize:6}).then(res => {
 				console.log(res);
 				this.sc = res.rows;
 				this.pageSize = +res.pageSize;
@@ -760,7 +815,7 @@ export default {
 			});
 		},
 		getYfwq(){
-			this.$http.post('/bms/maintain/page/bms_uri', {currPageNo:1,pageSize:10}).then(res => {
+			this.$http.post('/bms/maintain/page/bms_uri', {currPageNo:this.currPageNo,pageSize:6}).then(res => {
 				console.log(res);
 				this.yfwq = res.rows;
 				this.pageSize = +res.pageSize;
@@ -779,35 +834,129 @@ export default {
 					);
 					return;
 				}else{
-					await this.$http.get('/bms/maintain/delete/bms_yhmk/' + item.xh).then(res => {
-						this.$message.success('删除成功');
-						this.getYhmk();
-					});
+					this.$confirm("是否删除该条数据?", [
+						{ text: "否" },
+						{
+							text: "是",
+							onPress: () => {
+								this.$http.get('/bms/maintain/delete/bms_yhmk/' + item.xh).then(res => {
+									this.$message.success('删除成功');
+									console.log("pageSize",this.pageSize);
+									console.log("currPageNo",this.currPageNo);
+									if((this.yhmk.length == 1) && (this.currPageNo > 1)){
+										this.currPageNo--;
+										console.log("111aaa");
+									}
+									this.getYhmk();
+								});
+							},
+						},
+					]);
 				}
 			}
 			if(this.radioRow == "rk"){
-				await this.$http.post('/bms/maintain/save/bms_rk', item).then(res => {
-					this.$message.success('保存成功');
-					this.getRk();
-				});
+				if(!item.xh){
+					item.sfyx = "0";
+					this.rk.splice(
+						this.rk.findIndex((val) => val.sfyx && val.sfyx === "0"),
+						1
+					);
+					return;
+				}else{
+					this.$confirm("是否删除该条数据?", [
+						{ text: "否" },
+						{
+							text: "是",
+							onPress: () => {
+								this.$http.get('/bms/maintain/delete/bms_rk/' + item.xh).then(res => {
+									this.$message.success('删除成功');
+									if((this.rk.length == 1) && (this.currPageNo > 1)){
+										this.currPageNo--;
+									}
+									this.getRk();
+								});
+							},
+						},
+					]);
+				}
 			}
 			if(this.radioRow == "kj"){
-				await this.$http.post('/bms/maintain/save/bms_kj', item).then(res => {
-					this.$message.success('保存成功');
-					this.getKj();
-				});
+				if(!item.xh){
+					item.sfyx = "0";
+					this.kj.splice(
+						this.kj.findIndex((val) => val.sfyx && val.sfyx === "0"),
+						1
+					);
+					return;
+				}else{
+					this.$confirm("是否删除该条数据?", [
+						{ text: "否" },
+						{
+							text: "是",
+							onPress: () => {
+								this.$http.get('/bms/maintain/delete/bms_kj/' + item.xh).then(res => {
+									this.$message.success('删除成功');
+									if((this.kj.length == 1) && (this.currPageNo > 1)){
+										this.currPageNo--;
+									}
+									this.getKj();
+								});
+							},
+						},
+					]);
+				}
 			}
 			if(this.radioRow == "yfwq"){
-				await this.$http.post('/bms/maintain/save/bms_uri', item).then(res => {
-					this.$message.success('保存成功');
-					this.getYfwq();
-				});
+				if(!item.xh){
+					item.sfyx = "0";
+					this.yfwq.splice(
+						this.yfwq.findIndex((val) => val.sfyx && val.sfyx === "0"),
+						1
+					);
+					return;
+				}else{
+					this.$confirm("是否删除该条数据?", [
+						{ text: "否" },
+						{
+							text: "是",
+							onPress: () => {
+								this.$http.get('/bms/maintain/delete/bms_uri/' + item.xh).then(res => {
+									this.$message.success('删除成功');
+									if((this.yfwq.length == 1) && (this.currPageNo > 1)){
+										this.currPageNo--;
+									}
+									this.getYfwq();
+								});
+							},
+						},
+					]);
+				}
 			}
 			if(this.radioRow == "sc"){
-				await this.$http.post('/bms/maintain/save/bms_sc', item).then(res => {
-					this.$message.success('保存成功');
-					this.getSc();
-				});
+				if(!item.xh){
+					item.sfyx = "0";
+					this.sc.splice(
+						this.sc.findIndex((val) => val.sfyx && val.sfyx === "0"),
+						1
+					);
+					return;
+				}else{
+					this.$confirm("是否删除该条数据?", [
+						{ text: "否" },
+						{
+							text: "是",
+							onPress: () => {
+								this.$http.get('/bms/maintain/delete/bms_sc/' + item.xh).then(res => {
+									this.$message.success('删除成功');
+									if((this.sc.length == 1) && (this.currPageNo > 1)){
+										this.currPageNo--;
+									}
+									this.getSc();
+								});
+							},
+						},
+					]);
+				}
 			}
 		},
 		async save(item){
@@ -843,7 +992,9 @@ export default {
 			}
         },
 		add(){
+			this.pageSize++;
 			if(this.radioRow == "yhmk"){
+				console.log(1111);
 				this.yhmk.push({
 					xzqh:"",
 					yhdwmc:"",
@@ -858,7 +1009,7 @@ export default {
 					xzqh:"",
 					yhdwmc:"",
 					yhdwzjhm:"",
-					RKXTMC:"",
+					rkxtmc:"",
 					sm:"",
 					sfyx: "1",
 				});
@@ -903,6 +1054,7 @@ export default {
 		async changeRadio(item){
 			console.log("item---");
 			console.log(item);
+			this.currPageNo = 1;
 			if(item == "yhmk"){
 				await this.getYhmk();
 			}
