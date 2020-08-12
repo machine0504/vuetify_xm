@@ -1,6 +1,7 @@
 <template>
 	<div>
 	<v-row>
+		<!-- 先放开测试没有问题了,隐藏 -->
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="宗地序号" v-model="zd.zdxh" disabled></bit-input>
 		</v-col> -->
@@ -108,11 +109,11 @@
 				<div class="modules-div">
 					<div class="modules-content">
 						<div class="zj-title"><span>宗地矢量图:</span></div>
-						<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1609" :wjmc="zdslt" :uploadUnable="ifEdit" :imgdata="uploadList"></bit-res-upload>
+						<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1609" :wjmc="zdslt" :zyid="zd.zdxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 					</div>
 					<div class="modules-content">
 						<div class="zj-title"><span>宗地影像图:</span></div>
-						<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1610" :wjmc="zdyxt" :uploadUnable="ifEdit" :imgdata="zdyxtList"></bit-res-upload>
+						<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1610" :wjmc="zdyxt" :zyid="zd.zdxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 					</div>
 				</div>
 			</div>
@@ -153,11 +154,9 @@
 						...validateRules
 					},
 					djzqxhItems: [],
-					zjlbData: [],
-					uploadList:[],
-					zdyxtList:[],
 					zdslt:'宗地矢量图',
-					zdyxt:'宗地影像图'
+					zdyxt:'宗地影像图',
+					zylx:'zd'
 				}
 			},
 			created() {

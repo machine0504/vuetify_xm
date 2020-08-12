@@ -1,8 +1,6 @@
 <template>
   <v-container fluid>
     <v-card outlined>
-      <!-- <v-card-title style="color:#F0AD4E">据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</v-card-title> -->
-      <!-- <bit-title title="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写" style="margin-left:16px;"></bit-title> -->
       <div class="l">
         <span class="stripe"></span>
         <span class="title-text">
@@ -16,157 +14,89 @@
         <v-btn dark color="primary" fab x-small @click="addWife" v-if="wifeshow">
           <v-icon size="24">mdi-plus</v-icon>
         </v-btn>
-        <v-btn dark color="primary" fab x-small @click="wsure" v-if="weditshow">
-          <v-icon size="24">mdi-check</v-icon>
-        </v-btn>
-        <v-btn dark color="red" fab x-small @click="wclose" v-if="weditshow">
-          <v-icon size="24">mdi-close</v-icon>
-        </v-btn>
-        <v-btn dark color="pink" fab x-small @click="wdelete" v-if="wsaveshow">
+        <v-btn dark color="error" fab x-small @click="wdelete" v-if="!wifeshow">
           <v-icon size="24">mdi-minus</v-icon>
         </v-btn>
       </v-card-actions>
-      <v-form v-if="!wifeshow" ref="form" lazy-validation v-model="valid">
-        <v-container>
-          <v-row>
-            <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input
-                label="姓名"
-                :rules="formrules.namerules"
-                :disabled="wdisable"
-                v-model="wname"
-              ></bit-input>
-            </v-col>
-            <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input
-                label="电话"
-                :rules="formrules.mobilerules"
-                :disabled="wdisable"
-                v-model="wlxdh"
-              ></bit-input>
-            </v-col>
-            <v-col cols="12" sm="12" md="6" lg="4">
-              <bit-input
-                label="居民身份证"
-                :rules="formrules.cardrules"
-                :disabled="wdisable"
-                v-model="wzjhm"
-              ></bit-input>
-            </v-col>
-          </v-row>
-        </v-container>
-      </v-form>
+      <div v-for="(item,i) in grData.jtcy" :key="i">
+        <div v-if="item.grlb==='配偶'">
+          <v-form ref="form" lazy-validation v-model="valid">
+            <v-container>
+              <v-row>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="关系" :rules="formrules.namerules" v-model="item.grlb" disabled></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="姓名" :rules="formrules.namerules" v-model="item.grqch"></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="电话" :rules="formrules.mobilerules" v-model="item.lxdh"></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-select
+                    auto-grow
+                    label="证件名称"
+                    :items="tempSelectList.zjzl_ty"
+                    itemValue="dickey"
+                    itemText="dicvalue"
+                    v-model="item.zjlb"
+                  ></bit-select>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item.zjhm"></bit-input>
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-form>
+        </div>
+      </div>
       <!-- 未成年子女信息 -->
-      <div v-if="childata.length>0">
-        <div v-for="(item,i) in childata" :key="i">
-          <v-card-actions>
-            <span style="margin-left:8px;font-size:16px">{{cgrqch}}</span>
-            <v-spacer></v-spacer>
-            <v-btn dark color="pink" fab x-small @click="cdelete(i)" v-if="csaveshow">
-              <v-icon size="24">mdi-minus</v-icon>
-            </v-btn>
-          </v-card-actions>
-          <v-form v-if="!childshow" ref="cform" lazy-validation v-model="valid">
+      <v-card-actions>
+        <span style="margin-left:8px">{{cgrqch}}</span>
+        <v-spacer></v-spacer>
+        <v-btn dark color="primary" fab x-small @click="addchild" v-if="childshow">
+          <v-icon size="24">mdi-plus</v-icon>
+        </v-btn>
+        <v-btn dark color="error" fab x-small @click="cdelete" v-if="!childshow">
+          <v-icon size="24">mdi-minus</v-icon>
+        </v-btn>
+      </v-card-actions>
+      <div v-for="(item1,i) in grData.jtcy" :key="'index'+i">
+        <div v-if="item1.grlb==='未成年子女'">
+          <v-form ref="cform" lazy-validation v-model="valid">
             <v-container>
               <v-row>
                 <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    label="姓名"
-                    :rules="formrules.namerules"
-                    :disabled="cdisable"
-                    v-model="item.grqch"
-                  ></bit-input>
+                  <bit-input label="关系" :rules="formrules.namerules" v-model="item1.grlb" disabled></bit-input>
                 </v-col>
                 <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    label="居民身份证"
-                    :rules="formrules.cardrules"
-                    :disabled="cdisable"
-                    v-model="item.zjhm"
-                  ></bit-input>
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-form>
-        </div>
-        <div v-if="addstate">
-          <v-card-actions>
-            <span style="margin-left:8px">{{cgrqch1}}</span>
-            <v-spacer></v-spacer>
-            <v-btn dark color="primary" fab x-small @click="addchild1" v-if="childshow1">
-              <v-icon size="24">mdi-plus</v-icon>
-            </v-btn>
-            <v-btn dark color="primary" fab x-small @click="csure1" v-if="ceditshow1">
-              <v-icon size="24">mdi-check</v-icon>
-            </v-btn>
-            <v-btn dark color="red" fab x-small @click="cclose1" v-if="ceditshow1">
-              <v-icon size="24">mdi-close</v-icon>
-            </v-btn>
-            <v-btn dark color="pink" fab x-small @click="cdelete1(i)" v-if="csaveshow1">
-              <v-icon size="24">mdi-minus</v-icon>
-            </v-btn>
-          </v-card-actions>
-          <v-form v-if="!childshow1" ref="cform" lazy-validation v-model="valid">
-            <v-container>
-              <v-row>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    label="姓名"
-                    :rules="formrules.namerules"
-                    :disabled="cdisable1"
-                    v-model="cname1"
-                  ></bit-input>
+                  <bit-input label="姓名" :rules="formrules.namerules" v-model="item1.grqch"></bit-input>
                 </v-col>
                 <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    label="居民身份证"
-                    :rules="formrules.cardrules"
-                    :disabled="cdisable1"
-                    v-model="czjhm1"
-                  ></bit-input>
+                  <bit-select
+                    auto-grow
+                    label="证件名称"
+                    v-model="item1.zjlb"
+                    :items="tempSelectList.zjzl_ty"
+                    itemValue="dickey"
+                    itemText="dicvalue"
+                  ></bit-select>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item1.zjhm"></bit-input>
                 </v-col>
               </v-row>
             </v-container>
           </v-form>
         </div>
       </div>
-      <div v-else>
-        <v-card-actions>
-          <span style="margin-left:8px">{{cgrqch}}</span>
-          <v-spacer></v-spacer>
-          <v-btn dark color="primary" fab x-small @click="addchild" v-if="childshow">
-            <v-icon size="24">mdi-plus</v-icon>
-          </v-btn>
-          <v-btn dark color="primary" fab x-small @click="csure" v-if="ceditshow">
-            <v-icon size="24">mdi-check</v-icon>
-          </v-btn>
-          <v-btn dark color="red" fab x-small @click="cclose" v-if="ceditshow">
-            <v-icon size="24">mdi-close</v-icon>
-          </v-btn>
-        </v-card-actions>
-        <v-form v-if="!childshow" ref="cform" lazy-validation v-model="valid">
-          <v-container>
-            <v-row>
-              <v-col cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  label="姓名"
-                  :rules="formrules.namerules"
-                  :disabled="cdisable"
-                  v-model="cname"
-                ></bit-input>
-              </v-col>
-              <v-col cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  label="居民身份证"
-                  :rules="formrules.cardrules"
-                  :disabled="cdisable"
-                  v-model="czjhm"
-                ></bit-input>
-              </v-col>
-            </v-row>
-          </v-container>
-        </v-form>
-      </div>
+      <v-card-actions v-if="!childshow">
+        <span style="margin-left:8px">{{cgrqch}}</span>
+        <v-spacer></v-spacer>
+        <v-btn dark color="primary" fab x-small @click="addchild">
+          <v-icon size="24">mdi-plus</v-icon>
+        </v-btn>
+      </v-card-actions>
     </v-card>
   </v-container>
 </template>
@@ -174,44 +104,15 @@
 export default {
   data() {
     return {
-      //state
-      state: false,
-      addstate: true,
+      grData: {},
+      tempSelectList: JSON.parse(this.$bit.storage.getItem("tempSelectList")),
       valid: true,
-      grqch: "",
-      zjlb: "",
-      zjhm: "",
       //添加配偶信息
       wifeshow: true,
-      weditshow: false,
       wgrqch: "添加配偶信息",
-      wsaveshow: false,
-      wdisable: false,
-      wname: "",
-      wzjlb: "居民身份证",
-      wlxdh: "",
-      wzjhm: "",
-      wifedata: null,
       //添加未成年子女信息
       childshow: true,
-      ceditshow: false,
-      csaveshow: false,
-      cdisable: false,
-      childata: [],
-      cname: "",
-      czjlb: "居民身份证",
-      czjhm: "",
       cgrqch: "添加未成年子女信息",
-      //
-      childshow1: true,
-      ceditshow1: false,
-      csaveshow1: false,
-      cdisable1: false,
-      cname1: "",
-      czjlb1: "居民身份证",
-      czjhm1: "",
-      cgrqch1: "添加未成年子女信息",
-      children: [],
       formrules: {
         namerules: [(v) => !!v || "姓名不能为空"],
         mobilerules: [
@@ -225,234 +126,95 @@ export default {
             "身份证格式不正确",
         ],
       },
+      n: 1,
     };
   },
+  props: {
+    data: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
   async created() {
-    this.grqch = JSON.parse(localStorage.getItem("_userinfo")).grqch;
-    this.zjlb = JSON.parse(localStorage.getItem("_userinfo")).zjlb;
-    this.zjhm = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
-    //await this.getMyfamily();
+    this.grData = this.data;
+    this.grData.jtcy=[]
+  },
+  watch: {
+    data(nVal, oVal) {
+      this.grData = nVal;
+    },
   },
   methods: {
-    getMyfamily() {
-      this.$http.get("/family/getMyFamily").then((res) => {
-        console.log(res);
-        let date = this.zjhm.substring(6, 10);
-        let newdate = new Date().getFullYear();
-        if (res.poxx !== null) {
-          if (newdate - date < 18) {
-            this.wifeshow = false;
-            this.wsaveshow = true;
-            this.wname = res.poxx.grqch;
-            this.wlxdh = res.poxx.lxdh;
-            this.wzjhm = res.poxx.zjhm;
-            this.wdisable = true;
-            this.wgrqch = "监护人信息";
-            this.wifedata = res.poxx;
-          } else {
-            this.wifeshow = false;
-            this.wsaveshow = true;
-            this.wname = res.poxx.grqch;
-            this.wlxdh = res.poxx.lxdh;
-            this.wzjhm = res.poxx.zjhm;
-            this.wdisable = true;
-            this.wgrqch = "配偶信息";
-            this.wifedata = res.poxx;
-          }
-        } else {
-          if (newdate - date < 18) {
-            this.wifedata = res.poxx;
-            this.wgrqch = "添加监护人信息";
-            this.wifeshow = true;
-            this.wsaveshow = false;
-            this.wdisable = false;
-          } else {
-            this.wifedata = res.poxx;
-            this.wgrqch = "配偶信息";
-            this.wifeshow = true;
-            this.wsaveshow = false;
-            this.wdisable = false;
-          }
-        }
-        if (res.wcnzn.length > 0) {
-          this.childshow = false;
-          this.csaveshow = true;
-          this.cdisable = true;
-          this.cgrqch = "未成年子女信息";
-          this.childata = res.wcnzn;
-          this.addstate = true;
-        } else {
-          this.cgrqch = "添加未成年子女信息";
-          this.childshow = true;
-          this.csaveshow = false;
-          this.cdisable = false;
-          this.childata = res.wcnzn;
-        }
-      });
-    },
     //添加配偶
     addWife() {
+      this.grData.jtcy.push({
+        grlb: "配偶",
+        grqch: "",
+        lxdh: "",
+        zjlb: "居民身份证",
+        zjhm: "",
+      });
+      this.$forceUpdate();
       this.wifeshow = false;
-      this.weditshow = true;
     },
-    //保存配偶信息
-    async wsure() {
-      if (this.$refs.form.validate()) {
-        this.wifeshow = false;
-        this.weditshow = false;
-        this.wsaveshow = true;
-        this.wdisable = true;
-        this.wgrqch = "配偶信息";
-        await this.$http
-          .post("/family/saveFamilyMembers", {
-            poxx: {
-              grqch: this.wname,
-              zjlb: this.wzjlb,
-              lxdh: this.wlxdh,
-              zjhm: this.wzjhm,
-            },
-            wcnzn: this.childata,
-          })
-          .then((res) => {
-            console.log(res);
-            this.getMyfamily();
-          });
-      }
-    },
-    wclose() {
+    //删除配偶
+    wdelete() {
+      let data=[]
+      this.grData.jtcy.forEach(v=>{
+        if(v.grlb!=='配偶'){
+          data.push(v)
+        }
+      })
+      this.grData.jtcy=data
       this.wifeshow = true;
-      this.weditshow = false;
-    },
-    //删除配偶信息
-    async wdelete() {
-      await this.$http
-        .post("/family/saveFamilyMembers", {
-          poxx: null,
-          wcnzn: this.childata,
-        })
-        .then((res) => {
-          console.log(res);
-          this.getMyfamily();
-        });
     },
     //添加未成年子女信息
     addchild() {
+      this.grData.jtcy.push({
+        grlb: "未成年子女",
+        grqch: "",
+        lxdh: "",
+        zjlb: "居民身份证",
+        zjhm: "",
+      });
+      this.$forceUpdate();
       this.childshow = false;
-      this.ceditshow = true;
-    },
-    //保存未成年子女信息
-    async csure() {
-      console.log("uu", this.wifedata);
-      if (this.$refs.cform.validate()) {
-        this.childshow = false;
-        this.ceditshow = false;
-        this.csaveshow = true;
-        this.cdisable = true;
-        this.cgrqch = "未成年子女信息";
-        await this.$http
-          .post("/family/saveFamilyMembers", {
-            poxx: this.wifedata,
-            wcnzn: [
-              {
-                grqch: this.cname,
-                zjlb: this.czjlb,
-                zjhm: this.czjhm,
-              },
-            ],
-          })
-          .then((res) => {
-            this.getMyfamily();
-          });
-      }
-    },
-    cclose() {
-      this.childshow = true;
-      this.ceditshow = false;
     },
     //删除未成年信息
-    async cdelete(i) {
-      let newarr = [];
-      for (let k in this.childata) {
-        console.log(typeof k);
-        if (Number(k) !== i) {
-          console.log(567);
-          newarr.push(this.childata[k]);
+    cdelete() {
+            let data=[]
+      this.grData.jtcy.forEach(v=>{
+        if(v.grlb!=='未成年子女'){
+          data.push(v)
         }
-      }
-      await this.$http
-        .post("/family/saveFamilyMembers", {
-          poxx: this.wifedata,
-          wcnzn: newarr,
-        })
-        .then((res) => {
-          this.addstate = false;
-          this.getMyfamily();
-        });
-    },
-    addchild1() {
-      this.childshow1 = false;
-      this.ceditshow1 = true;
-    },
-    async csure1() {
-      console.log(111);
-      console.log(this.addstate);
-      if (this.$refs.cform.validate()) {
-        this.childshow1 = true;
-        this.ceditshow1 = false;
-        this.csaveshow1 = false;
-        this.cdisable1 = false;
-        this.cgrqch1 = "添加未成年子女信息";
-        let newarr = [
-          {
-            grqch: this.cname1,
-            zjlb: this.czjlb1,
-            zjhm: this.czjhm1,
-          },
-        ];
-        this.childata.push.apply(this.childata, newarr);
-        console.log(this.childata);
-        await this.$http
-          .post("/family/saveFamilyMembers", {
-            poxx: this.wifedata,
-            wcnzn: this.childata,
-          })
-          .then((res) => {
-            this.addstate = false;
-            console.log(res);
-            this.getMyfamily();
-          });
-      }
-    },
-    cclose1() {
-      this.childshow1 = true;
-      this.ceditshow1 = false;
-    },
-    cdelete1(i) {
-      console.log(i);
-      console.log("555");
+      })
+      this.grData.jtcy=data
+      this.childshow = true;
     },
   },
 };
 </script>
 <style lang="scss" scoped>
-		.l{
-			display: flex;
-			justify-content: flex-start;
-			align-items: center;
-			flex: 1;
-      margin-left:16px;
-			.title-text{
-				font-size: 18px;
-				letter-spacing: 1px;
-				line-height: 44px;
-			}
-			.stripe{
-				display: inline-block;
-				width: 6px;
-				min-width: 6px;
-				height: 22px;
-				background-color: #F0AD4E;
-				margin-right: 8px;
-			}
-		}
+.l {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  margin-left: 16px;
+  .title-text {
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 44px;
+  }
+  .stripe {
+    display: inline-block;
+    width: 6px;
+    min-width: 6px;
+    height: 22px;
+    background-color: #f0ad4e;
+    margin-right: 8px;
+  }
+}
 </style>

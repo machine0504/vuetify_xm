@@ -71,15 +71,14 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/listYuShou',
 		name: 'listYuShou',
 		component: () => import('@/pages/list/listYuShou'),
 		meta: {
 			auth: true
 		}
-	},
-	{
+	}, {
 		path: '/detail',
 		name: 'detail',
 		component: () => import('@/pages/detail/detail'),
@@ -106,5 +105,9 @@ export default [
 			keepAlive: true,
 			auth: true
 		}
+	}, {
+		path: '/development',
+		name: 'development',
+		component: () => import('@/pages/development/development')
 	}
 ]

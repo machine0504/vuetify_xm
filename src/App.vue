@@ -4,7 +4,7 @@
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<!-- <v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img> -->
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
@@ -27,7 +27,7 @@
 						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
 					</template>
 					<template v-if="+appBar.logoType > 1">
-						<v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img>
+						<!-- <v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img> -->
 					</template>
 				</v-toolbar-items>
 			</v-app-bar>
@@ -94,7 +94,7 @@ export default {
 	async created() {
 		this.load();
 		await this.getTempSelectList();
-		await this.$loading.hide();
+		//await this.$loading.hide();
 	},
 	async mounted() {
 		await this.geolocationFn();
@@ -175,7 +175,6 @@ export default {
 				.replace(/"/g, '&quot;');
 		},
 		read(a) {
-			console.log(88,a);
 			var html = '';
 			if (a.indexOf('http://') === 0 || a.indexOf('https://') === 0) {
 				html += a;
@@ -208,7 +207,7 @@ export default {
 		//字典获取
 		async getTempSelectList(){
 			//数据字典
-			await this.$http.get('/dictionary/all').then(res => {
+			await this.$http.get('/dictionary/all',{bitload:false}).then(res => {
 				let tempSelectList = {};
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
