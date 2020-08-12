@@ -123,7 +123,7 @@
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="地下深度" v-model="zh1.dxsd" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="地下深度" v-model="zh1.dxsd" :rules="validateRules.mjRules" suffix="m" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -134,11 +134,11 @@
 			<bit-date label="竣工日期" v-model="zh1.jgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑结构" v-model="zh1.jzjg" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+			<bit-select label="建筑结构" v-model="zh1.jzjg1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="规划用途" v-model="zh1.ghyt" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+			<bit-select label="规划用途" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
