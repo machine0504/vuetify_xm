@@ -107,24 +107,24 @@
 				</div>
 				
 				<!-- 按钮 -->
-				<div class="modules-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<!-- <template>
-								<v-col cols="12" sm="8" md="5" lg="3">
-									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')"></v-btn>
-								</v-col>
-							</template> -->
-							<template>
-								<v-col cols="12" sm="8" md="5" lg="3">
-									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
-								</v-col>
-							</template>
-						</v-row>
+				<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'">
+					<div class="modules-div">
+						<div class="btn-div">
+							<v-row justify="center">
+								<template v-if="btnType.type=='share'">
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path)">{{btnType.str}}</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+										</div>
+									</v-col>
+								</template>
+							</v-row>
+						</div>
 					</div>
-				</div>
+				</template>
+				
 			</template>
 			
 			
@@ -156,7 +156,13 @@ export default {
 			htwh:null,
 			htyl:null,
 			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''},
-			confirmData:{}
+			confirmData:{},
+			btnType:{
+				type:'',
+				str:'',
+				path:'',
+				param:''
+			}
 		};
 	},
 	async activated() {
@@ -194,12 +200,11 @@ export default {
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.getHouseDetail();
-						await this.getRightHolderConfirmData()
 					})
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('参数错误',[{text:'知道了'}])
+				await this.$confirm('参数错误',[{text:'知道了'}]);
 			}
 		},
 		//根据ywxh获取pageConfig
@@ -219,7 +224,6 @@ export default {
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
-				console.log(888,res)
 				this.ywdy = res;
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
@@ -250,13 +254,34 @@ export default {
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback){
-			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
-				this.confirmData = res;
-				console.log('confirmData',this.confirmData)
-				if(callback){callback()}
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
+			if(this.ywbh){
+				await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
+					this.confirmData = res;
+					let hasCoowner = false;
+					let brsfty = false;
+					//str:'',path:'',param:''
+					if(res.yd_qlrsfty+''=='1'){
+						this.btnType.type = 'share';
+						console.log(this.pageConfig)
+						this.btnType.str = '分享二维码给转入方';
+						this.btnType.path = '/validatecode';
+						this.btnType.param = 'autofill=jd_syq';
+					}else{
+						this.btnType.type = 'share';
+						console.log(this.pageConfig)
+						this.btnType.str = '分享二维码给共有人';
+						this.btnType.path = '/detail';
+						this.btnType.param = '';
+					}
+					console.log('confirmData',this.confirmData)
+					if(callback){callback()}
+				}).catch(async err=>{
+					await this.$loading.hide();
+				})
+			}else{
+				await this.$confirm('缺少业务编号',[{text:'知道了'}]);
+			}
+			
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -293,14 +318,16 @@ export default {
 			await this.$loading.show();
 			//保存
 			await this.saveFn(async()=>{
-				//获取合同
-				await this.queryhtpageFn(async()=>{
-					if(this.htwh){
-						await this.$bit.router.push(`${this.htwh[0].lj}`);
-					}else{
-						await this.getZjlbFn();
-					}
-				});
+				await this.getRightHolderConfirmData(async ()=>{
+					//获取合同
+					await this.queryhtpageFn(async()=>{
+						if(this.htwh){
+							await this.$bit.router.push(`${this.htwh[0].lj}`);
+						}else{
+							await this.getZjlbFn();
+						}
+					});
+				})
 			});
 		},
 		//根据ywbh获取合同
