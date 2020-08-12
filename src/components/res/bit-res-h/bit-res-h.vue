@@ -56,6 +56,10 @@
 			<bit-select label="房屋类型" v-model="h.fwlx" :items="$selectList.fwlx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 			 :disabled="!ifEdit"></bit-select>
 		</v-col>
+		<v-col v-if="hideCols.indexOf('fwxz') == -1" class="py-0" cols="12" sm="6" lg="4">
+			<bit-select label="房屋性质" v-model="h.fwxz" :items="$selectList.fwxz" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+			 :disabled="!ifEdit"></bit-select>
+		</v-col>
 		<v-col v-if="hideCols.indexOf('hx') == -1" class="py-0" cols="12" sm="6" lg="4">
 			<bit-select label="户型" v-model="h.hx" :items="$selectList.hx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 			 :disabled="!ifEdit"></bit-select>
