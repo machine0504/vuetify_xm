@@ -170,6 +170,7 @@ const transformObjToUrl = (parmObj)=>{
 //7 大块
 const modulesData = async (data) => {
 	let returnModulesData = {};
+	returnModulesData.businessinfo = data.businessinfo?data.businessinfo:{};
 	returnModulesData.hd = data.hd?data.hd:{};
 	returnModulesData.jd_gr = data.jd_gr?data.jd_gr:[];
 	returnModulesData.yd_gr = data.yd_gr?data.yd_gr:[];
