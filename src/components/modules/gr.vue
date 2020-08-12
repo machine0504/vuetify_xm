@@ -67,13 +67,13 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
-              <my-home :data="gr"></my-home>
-			        <!-- 承诺书 -->
+              <my-home :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-home>
             </v-row>
           </v-card-text>
         </v-card>
       </div>
-      <my-cn></my-cn>
+	  <!-- 承诺书 -->
+      <my-cn :data="businessinfo"></my-cn>
       <!-- 水电气有线电视过户 -->
       <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh>
       <!-- <my-gh v-if="config.type==='已登'"></my-gh> -->
@@ -106,7 +106,11 @@ export default {
     title: {
       type: String,
       default: "",
-    },
+	},
+	business:{
+		type:Object||String,
+		default:{}
+	}
   },
   components: {
     myHome: () => import("../../components/myhome/index"),
@@ -120,7 +124,8 @@ export default {
     return {
       tempSelectList: JSON.parse(this.$bit.storage.getItem("tempSelectList")),
       formRules,
-      grData: {},
+	  grData: {},
+	  businessinfo:{},
       grlbOpts: [],
       grlbArr: [
         "出让方",
@@ -137,14 +142,17 @@ export default {
   },
   async created() {
     await this.grConfigFn();
-    console.log(886, this.data);
-    this.grData = this.data;
+    this.businessinfo=this.business
+	this.grData = this.data;
     await this.getGrlbDicFn(this.config);
   },
   watch: {
     data(nVal, oVal) {
       this.grData = nVal;
-    },
+	},
+	business(nVal, oVal) {
+      this.businessinfo = nVal;
+	},
   },
   methods: {
     //定义
