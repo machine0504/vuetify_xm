@@ -1,6 +1,6 @@
 <template>
   <div>
-    <bit-title title="收款信息" style="margin-left:16px"></bit-title>
+    <bit-title title="收款信息"></bit-title>
     <v-card outlined>
       <v-form>
         <v-container>
