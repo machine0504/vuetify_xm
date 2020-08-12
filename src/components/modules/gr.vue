@@ -69,7 +69,7 @@
               <!-- 家庭信息 -->
               <my-home :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-home>
 			  	  <!-- 承诺书 -->
-      		  <my-cn></my-cn>
+      		  <my-cn :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
