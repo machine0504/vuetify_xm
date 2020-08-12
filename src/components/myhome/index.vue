@@ -139,7 +139,7 @@ export default {
   },
   async created() {
     this.grData = this.data;
-    this.grData.jtcy=[]
+    this.grData.jtcy = [];
   },
   watch: {
     data(nVal, oVal) {
@@ -156,18 +156,18 @@ export default {
         zjlb: "居民身份证",
         zjhm: "",
       });
-      this.$forceUpdate();
       this.wifeshow = false;
+      this.$forceUpdate();
     },
     //删除配偶
     wdelete() {
-      let data=[]
-      this.grData.jtcy.forEach(v=>{
-        if(v.grlb!=='配偶'){
-          data.push(v)
+      let data = [];
+      this.grData.jtcy.forEach((v) => {
+        if (v.grlb !== "配偶") {
+          data.push(v);
         }
-      })
-      this.grData.jtcy=data
+      });
+      this.grData.jtcy = data;
       this.wifeshow = true;
     },
     //添加未成年子女信息
@@ -179,18 +179,18 @@ export default {
         zjlb: "居民身份证",
         zjhm: "",
       });
-      this.$forceUpdate();
       this.childshow = false;
+      this.$forceUpdate();
     },
     //删除未成年信息
     cdelete() {
-            let data=[]
-      this.grData.jtcy.forEach(v=>{
-        if(v.grlb!=='未成年子女'){
-          data.push(v)
+      let data = [];
+      this.grData.jtcy.forEach((v) => {
+        if (v.grlb !== "未成年子女") {
+          data.push(v);
         }
-      })
-      this.grData.jtcy=data
+      });
+      this.grData.jtcy = data;
       this.childshow = true;
     },
   },
