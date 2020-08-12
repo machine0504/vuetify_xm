@@ -190,10 +190,8 @@ export default {
               //cordova -----
             let Cordova = window.cordova;
             if(Cordova){
-              alert("111");
               this.faceConfirm();//人脸识别
             }else{
-              alert("222");
               this.$router.push({//face++
                 path: "/registerFace",
                 query: {
@@ -233,7 +231,6 @@ export default {
     },
     //人脸识别成功
     async faceConfirmOk(){
-      alert("aaa")
       await this.$http
         .post("/v1/user/register", {
           grqch: this.grqch,

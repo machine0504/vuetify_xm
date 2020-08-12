@@ -138,7 +138,7 @@ export default {
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad:true,
 			pageConfig:null,
-			ywbh:'',
+			ywbh:'2020081200006',
 			ywxh:'',
 			hxh:'',
 			ywdy:null,
@@ -147,7 +147,8 @@ export default {
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
-			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''}
+			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''},
+			confirmData:{}
 		};
 	},
 	async activated() {
@@ -185,6 +186,7 @@ export default {
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.getHouseDetail();
+						await this.getRightHolderConfirmData()
 					})
 				})
 			}else{
@@ -234,6 +236,16 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				this.isLoad = false;
 				await this.$loading.hide();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback){
+			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
+				this.confirmData = res;
+				console.log('confirmData',this.confirmData)
+				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
