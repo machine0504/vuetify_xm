@@ -89,9 +89,6 @@ export default {
 						this.fixZdtzm(resp.zd)
 					}
 					this.checkIfEdit()
-					// this.$http.get(`file/getPicsByZy?zylx=zd&zyid=`+resp.zd[0].zdxh).then(res => {
-					//   console.log('打印下请求的文件res',res)
-					// });
 				})
 			}
 		},
@@ -146,7 +143,11 @@ export default {
 				   zd: objList
 			   }
 			   zy_add('zd',postData).then(resp => {
-					this.$router.back();
+					// this.$router.back();
+					this.yw_obj = resp
+					if(resp && resp.zd && resp.zd.length>0){
+						this.fixZdtzm(resp.zd)
+					}
 					this.$message.success("操作成功")
 			   }).catch((err) => {
 				    for(let i=0;i<objList.length;i++){

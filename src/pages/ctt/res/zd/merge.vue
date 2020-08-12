@@ -65,6 +65,8 @@
 				this.bussinfo.zddjdydm = null;
 				this.bussinfo.zddm = null;
 				this.bussinfo.zl = null;
+				this.bussinfo.zdslt = null
+				this.bussinfo.zdyxt = null
 				this.checkIfEdit()
 			}else{
 				this.getZdAndYw()
@@ -142,7 +144,14 @@
 						}]
 					}
 					zyMerge('zd', pData).then(resp => {
-						this.$router.back();
+						// this.$router.back();
+						this.yw_obj=resp
+						if(resp.zds[0].zd){
+							let objList=this.fixZdtzm(resp.zds[0].zd)
+							if(objList&&objList.length>0){
+								this.bussinfo=objList[0]
+							}
+						}
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						let tzm = this.bussinfo.zdtzm
