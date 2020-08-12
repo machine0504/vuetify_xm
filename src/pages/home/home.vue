@@ -43,7 +43,7 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -57,7 +57,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">地图测试</span>
-            </v-col>
+            </v-col> -->
           </v-row>
         </v-form>
       </v-col>

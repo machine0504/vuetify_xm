@@ -62,13 +62,13 @@ export default [
     {
         path: 'ht/editTemplate',
         name: 'ctt-ht-template-edit',
-        component: () => import('@/pages/ctt/ht/custom-template/TemplateEdit'),
+        component: () => import('@/pages/ctt/ht/custom-template/AdminTemplateEdit/index'),
         meta:{ title: '合同模版编辑',cttBar: true}
     },
     {
         path: 'ht/editContract',
         name: 'ctt-ht-contract-edit',
-        component: () => import('@/pages/ctt/ht/custom-template/ContractEdit'),
+        component: () => import('@/pages/ctt/ht/custom-template/ContractEdit/index'),
         meta:{ title: '合同编辑',cttBar: true}
     },
 

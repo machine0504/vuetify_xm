@@ -6,10 +6,9 @@
         <template-toolbar v-if="isDomEdit"
                           style="position: fixed;left: 0;right: 0;"></template-toolbar>
         <!--内容编辑区域-->
-        <div class="template-container">
+        <div :class="isBiggerThanA4? 'template-container' : ''">
             <div ref="page"
-                 class="page"
-                 :class="{'no-edit': !isDomEdit}">
+                 :class="{'page': isBiggerThanA4,'no-edit': !isDomEdit}">
                 <!--                <v-touch @pinchend="pageContentPinchEndHandler"-->
                 <!--                         @swipeup="pageContentSwipeUpAndDown"-->
                 <!--                         @swipedown="pageContentSwipeUpAndDown">-->
@@ -234,6 +233,8 @@ export default {
         templateName: String,
         //业务编号
         ywbh: String,
+        //上传的fileHtml
+        fileHtml:String,
     },
     data() {
         return {

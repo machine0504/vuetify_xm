@@ -9,13 +9,13 @@
         <div
           style="text-indent:20px;"
         >本人承诺：本人填报的家庭住房套数真实无误,如不属实,愿意接受税务部门根据《中华人民共和国税收征收管理法》等有关法律法规的规定给予处理。</div>
-        <div style="text-indent:20px;">卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次购买的房屋）</div>
+        <div style="text-indent:20px;">卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次出售的房屋）</div>
       </v-card-text>
       <v-card-actions>
         <v-container>
           <v-row>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <v-radio-group v-model="radioGroup" dense>
+              <v-radio-group v-model="radioGroup" dense @change="changdeData">
                 <v-radio v-for="n in 2" :key="n" :label="n===1?'唯一':'非唯一'" :value="n"></v-radio>
               </v-radio-group>
             </v-col>
@@ -29,7 +29,34 @@ export default {
   data() {
     return {
       radioGroup: 1,
+      grData:{}
     };
   },
+  props: {
+    data: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
+  created() {
+    this.grData = this.data;
+    this.grData.yd_wyzfcn=this.radioGroup
+  },
+  watch: {
+    data(nVal, oVal) {
+      this.grData = nVal;
+    },
+  },
+  methods:{
+    changdeData(e){
+      if(e===1){
+        this.grData.yd_wyzfcn=1
+      }else{
+        this.grData.yd_wyzfcn=0
+      }
+    }
+  }
 };
 </script>
