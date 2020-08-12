@@ -36,7 +36,7 @@
 			maxlength="12" :counter="12" :disabled="!ifEdit" clearable auto-grow></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="说明" v-model="djq.shm" :rules="validateRules.NOEmpty" auto-grow
+			<bit-input label="说明" v-model="djq.shm" auto-grow
 			maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 	</v-row>
