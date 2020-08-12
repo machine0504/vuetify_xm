@@ -11,7 +11,7 @@
                 <input type="file"
                        style="display: none"
                        ref="templateFile"
-                       accept=".doc,.docx,.html"
+                       accept=".doc,.docx"
                        @change="insertTextFromFile" />
             </v-btn>
             <v-divider vertical></v-divider>
@@ -97,6 +97,12 @@ export default {
         insertTextFromFile(event) {
             readFileContent(event.target.files[0]).then(file => {
                 // console.log(file)
+                let type = file.name.substring(file.name.lastIndexOf('.') + 1);
+                if (type.toLowerCase() != "doc" && type.toLowerCase() != 'docx') {
+                    this.$message.error("格式错误，请上传 doc、docx 格式文件")
+                    return;
+                }
+
                 let base64 = file.data.substring(file.data.indexOf(',')+1)
                 //发往后台转换
                 contractWordToHtml(file.name,base64).then( data => {
