@@ -203,7 +203,14 @@
 					zt: 0,
 					zylx: "h"
 				}).then(resp => {
-					this.yewuItems = resp.rows
+					let resultList = resp.rows
+					for(let i=0;i<resultList.length;i++){
+						let count = resultList[i].zl.split("，").length
+						if(count>1){
+							resultList[i].zl=resultList[i].zl.substring(0,30)+'...等'+count+'项记录'
+						}
+					}
+					this.yewuItems = resultList
 					this.yewuLoadSt = 'success'
 				})
 			},

@@ -176,6 +176,7 @@ const transformObjToUrl = (parmObj)=>{
 const modulesData = async (data) => {
 	let returnModulesData = {};
 	returnModulesData.businessinfo = data.businessinfo?data.businessinfo:{};
+	returnModulesData.ldgh=data.ldgh?data.ldgh:[]
 	returnModulesData.hd = data.hd?data.hd:{};
 	returnModulesData.jd_gr = data.jd_gr?data.jd_gr:[];
 	returnModulesData.yd_gr = data.yd_gr?data.yd_gr:[];

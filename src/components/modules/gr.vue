@@ -53,22 +53,22 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
-              <my-home :data="gr"></my-home>
-			        <!-- 承诺书 -->
+              <my-home :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-home>
+			  	  <!-- 承诺书 -->
+      		  <my-cn :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
       </div>
-      <my-cn></my-cn>
       <!-- 水电气有线电视过户 -->
-      <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh>
+      <!-- <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh> -->
       <!-- <my-gh v-if="config.type==='已登'"></my-gh> -->
       <!-- 已登合同信息 -->
-      <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht>
+      <!-- <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht> -->
       <!-- 将登合同信息 -->
-      <jd-ht v-if="config.type==='将登'"></jd-ht>
+      <!-- <jd-ht v-if="config.type==='将登'"></jd-ht> -->
       <!-- 收件信息 -->
-      <my-express v-if="config.type==='将登'"></my-express>
+      <!-- <my-express v-if="config.type==='将登'"></my-express> -->
     </template>
   </div>
 </template>
@@ -92,21 +92,22 @@ export default {
     title: {
       type: String,
       default: "",
-    },
+	},
   },
   components: {
     myHome: () => import("../../components/myhome/index"),
     myCn: () => import("../../components/modules/cn"),
-    myGh: () => import("../../components/modules/gh"),
-    ydHt: () => import("../../components/modules/ydht"),
-    jdHt: () => import("../../components/modules/jdht"),
-    myExpress: () => import("../../components/modules/express"),
+    // myGh: () => import("../../components/modules/gh"),
+    // ydHt: () => import("../../components/modules/ydht"),
+    // jdHt: () => import("../../components/modules/jdht"),
+    // myExpress: () => import("../../components/modules/express"),
   },
   data() {
     return {
       tempSelectList: JSON.parse(this.$bit.storage.getItem("tempSelectList")),
       formRules,
-      grData: {},
+	  grData: {},
+	  businessinfo:{},
       grlbOpts: [],
       grlbArr: [
         "出让方",
@@ -123,14 +124,13 @@ export default {
   },
   async created() {
     await this.grConfigFn();
-    console.log(886, this.data);
-    this.grData = this.data;
+	this.grData = this.data;
     await this.getGrlbDicFn(this.config);
   },
   watch: {
     data(nVal, oVal) {
       this.grData = nVal;
-    },
+	},
   },
   methods: {
     //定义

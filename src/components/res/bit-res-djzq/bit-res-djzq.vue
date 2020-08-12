@@ -118,7 +118,6 @@
                lg="4">
             <bit-input label="说明"
                        v-model="djzq.shm"
-                       :rules="validateRules.NOEmpty"
                        auto-grow
                        maxlength="50"
                        :counter="50"

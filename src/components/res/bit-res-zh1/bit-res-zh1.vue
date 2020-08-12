@@ -67,10 +67,10 @@
 			<bit-input label="楼序号" v-model="zh1.lxh" :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="楼编码" v-model="zh1.lbm" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 :disabled="!ifEdit"></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="路街巷" v-model="zh1.ljx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
@@ -123,22 +123,22 @@
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="地下深度" v-model="zh1.dxsd" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="地下深度" v-model="zh1.dxsd" :rules="validateRules.mjRules" suffix="m" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="其他面积" v-model="zh1.qtmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="其他面积" v-model="zh1.qtmj" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-date label="竣工日期" v-model="zh1.jgrq" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="建筑结构" v-model="zh1.jzjg" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+			<bit-select label="建筑结构" v-model="zh1.jzjg1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-select label="规划用途" v-model="zh1.ghyt" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+			<bit-select label="规划用途" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
 			 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -146,39 +146,39 @@
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="幢占地面积" v-model="zh1.zzdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="幢占地面积" v-model="zh1.zzdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="幢用地面积" v-model="zh1.zydmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="幢用地面积" v-model="zh1.zydmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="分摊系数" v-model="zh1.ftxs" :rules="validateRules.mjRules" maxlength="10" :counter="10" clearable
+			<bit-input label="分摊系数" v-model="zh1.ftxs" :rules="validateRules.mjRulesCanNull" maxlength="10" :counter="10" clearable
 			 :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="共有土地面积" v-model="zh1.gytdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="分摊土地面积" v-model="zh1.fttdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRules" suffix="㎡" maxlength="10" :counter="10"
+			<bit-input label="独用土地面积" v-model="zh1.dytdmj" :rules="validateRules.mjRulesCanNull" suffix="㎡" maxlength="10" :counter="10"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="要素代码" v-model="zh1.ysdm" :rules="validateRules.NOEmpty" maxlength="10" :counter="10" clearable 
+			<bit-input label="要素代码" v-model="zh1.ysdm" maxlength="10" :counter="10" clearable 
 			:disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="幢图元序号" v-model="zh1.ztyxh" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+			<bit-input label="幢图元序号" v-model="zh1.ztyxh" maxlength="20" :counter="20"
 			 clearable :disabled="!ifEdit"></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="幢图元编码" v-model="zh1.ztybm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
+			<bit-input label="幢图元编码" v-model="zh1.ztybm" maxlength="50" :counter="50" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col> -->
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -186,7 +186,7 @@
 			 item-value="dicvalue" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="说明" v-model="zh1.shm" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" clearable
+			<bit-input label="说明" v-model="zh1.shm" maxlength="50" :counter="50" clearable
 			 auto-grow :disabled="!ifEdit"></bit-input>
 		</v-col>
 	</v-row>
