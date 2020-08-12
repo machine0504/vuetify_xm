@@ -7,7 +7,7 @@
           <v-text-field
             dense
             prepend-icon="mdi-badge-account-horizontal-outline"
-            label="身份证号"
+            label="居民身份证"
             clearable
             color="#9575cd"
             :rules="Idrules"
@@ -65,10 +65,10 @@ export default {
       code: "",
       uuid: "",
       Idrules: [
-        v => !!v || "身份证不能为空",
+        v => !!v || "居民身份证不能为空",
         v =>
           /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-          "身份证格式不正确"
+          "居民身份证格式不正确"
       ],
       Mobilerules: [
         v => !!v || "手机号不能为空",

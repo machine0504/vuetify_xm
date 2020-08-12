@@ -33,7 +33,7 @@
         :rules="rules"
       ></v-autocomplete>
     </v-col>
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="6" v-if="!islyg">
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
@@ -41,6 +41,17 @@
         color="#9575cd"
         v-model="card"
         :rules="rules"
+      ></v-text-field>
+    </v-col>
+        <v-col cols="12" sm="6" v-else>
+      <v-text-field
+        dense
+        prepend-icon="mdi-badge-account-horizontal-outline"
+        label="统一社会信用代码"
+        color="#9575cd"
+        v-model="card"
+        :rules="rules"
+        @blur="lygSelectCompany"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -129,7 +140,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-card-account-details-star-outline"
-        label="单位负责人身份证号码"
+        label="单位负责人居民身份证号"
         color="#9575cd"
         v-model="wtdlrzjhm"
         disabled
@@ -178,7 +189,7 @@ export default {
       items: [],
       isLoading: false,
       search: null,
-      frdbzjmc: "身份证",
+      frdbzjmc: "居民身份证",
       frdbzjhm: "",
       sshy: "",
       txdz: "",
@@ -187,7 +198,8 @@ export default {
       wtdlrqc: "",
       wtdlrzjhm:"",
       wtdlrlxdh: "",
-      istls: true
+      istls: true,
+      islyg:true
     };
   },
   components: {
@@ -201,8 +213,13 @@ export default {
   created() {
     if (window.baseConfig.versionType.indexOf('tl')!=-1) {
       this.istls = true;
-    } else {
+      this.islyg=false
+    } else if(window.baseConfig.versionType.indexOf('lyg')!=-1) {
       this.istls = false;
+      this.islyg=true
+    }else{
+      this.islyg=false
+      this.istls=false
     }
     let _userinfo=JSON.parse(localStorage.getItem('_userinfo'))
     this.wtdlrqc=_userinfo.grqch
@@ -237,6 +254,10 @@ export default {
           this.frdbzjhm = res.resultData[0].FRDBZJHM;
           this.sshy = res.resultData[0].SSHY;
         });
+    },
+    //连云港查询企业
+    lygSelectCompany(){
+      console.log(this.name)
     }
   }
 };

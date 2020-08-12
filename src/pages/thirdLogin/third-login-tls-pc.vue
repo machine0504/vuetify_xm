@@ -9,11 +9,7 @@ export default {
 		};
 	},
 	async created() {
-		if (window.baseConfig.versionType.indexOf('tl')!=-1) {
-			await this.tlsPcLogin();
-		} else {
-			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);
-		}
+		await this.tlsPcLogin();
 	},
 	methods: {
 		//铜陵市 PC登录
@@ -31,7 +27,7 @@ export default {
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`,{errorHandle:false}).then(async res => {
 					this.$bit.storage.setItem('isLogin', true);
 					this.$bit.storage.setItem('isToken', res.token);
-					this.$bit.storage.setItem('_fromLogin', '/third-login-tls-pc');
+					this.$bit.storage.setItem('_fromLogin', '/third-login-tls-pc'+this.$bit.transformObjToUrl(this.$route.query));
 					this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);

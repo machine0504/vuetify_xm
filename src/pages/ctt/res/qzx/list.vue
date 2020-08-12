@@ -182,7 +182,7 @@
 				// 	xmmc: this.xmmc,
 				// 	zxh: this.zxh,
 				// }
-				//todo:查询所有权人单位名称是当前登录者单位名称的，可以做期转现新建的期幢
+				//todo:查询所有权人单位序号是当前登录者单位序号的，可以做期转现新建的期幢
 				this.$http.post("/businesszy/getQzxZhBytoken", {
 					pageno: 1,
 					pagesize: this.$CT.PAGESIZI_YEWU,

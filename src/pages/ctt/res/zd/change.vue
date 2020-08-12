@@ -64,6 +64,8 @@
 					let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
 					newObj.zdxh = null
 					newObj.zl = null
+					newObj.zdslt = null
+					newObj.zdyxt = null
 					this.newItems.push(newObj)
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")
@@ -147,14 +149,14 @@
 					}
 					zyChange('zd', pData).then(resp => {
 						console.log(resp)
-						// if(resp && resp.zds && resp.zds.length>0){
-						// 	this.yw_obj = resp
-						// 	let zds = resp.zds[0]
-						// 	if(zds.zd){
-						// 		this.newItems=this.fixZdtzm(zds.zd)
-						// 	}
-						// }
-						this.$router.back();
+						if(resp && resp.zds && resp.zds.length>0){
+							this.yw_obj = resp
+							let zds = resp.zds[0]
+							if(zds.zd){
+								this.newItems=this.fixZdtzm(zds.zd)
+							}
+						}
+						// this.$router.back();
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						for(let i=0;i<objList.length;i++){

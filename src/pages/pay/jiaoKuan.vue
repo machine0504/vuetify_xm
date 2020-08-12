@@ -192,9 +192,13 @@ export default {
 			// 	})
             // }else{
 			// 	this.$message.error("请用手机交款!");
-            // }
-
-			this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
+			// }
+			
+			if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
+			}else{
+				// this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
+			}
 		},
 		//详情
 		async goDetailPay(item) {

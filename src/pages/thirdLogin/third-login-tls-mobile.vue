@@ -8,11 +8,7 @@ export default {
 		return {};
 	},
 	async created() {
-		if (window.baseConfig.versionType.indexOf('tl')!=-1) {
-			await this.tlsMobileLogin();
-		} else {
-			await this.$confirm('配置文件出错!', [{ text: '知道了' }]);
-		}
+		await this.tlsMobileLogin();
 	},
 	methods: {
 		//铜陵市 mobile登录
@@ -33,7 +29,7 @@ export default {
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
 					await this.$bit.storage.setItem('isLogin', true);
 					await this.$bit.storage.setItem('isToken', res.token);
-					await this.$bit.storage.setItem('_fromLogin', '/third-login-tls-mobile');
+					await this.$bit.storage.setItem('_fromLogin', '/third-login-tls-mobile'+this.$bit.transformObjToUrl(this.$route.query));
 					await this.$store.commit('isLogin', true);
 					//存到vuex
 					await this.$store.commit('userInfo/set', res);
@@ -44,7 +40,6 @@ export default {
 			} else {
 				//没有token
 				//已登录
-				console.log(12313);
 				if (this.$bit.storage.getItem('isToken') && this.$bit.storage.getItem('isLogin')) {
 					console.log('已登录---');
 					let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);

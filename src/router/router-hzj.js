@@ -31,6 +31,11 @@ export default [
 		component: () => import('@/pages/pay/goPay')
 	},
 	{
+		path: '/goPay_lyg',
+		name: 'goPay_lyg',
+		component: () => import('@/pages/pay/goPay_lyg')
+	},
+	{
 		path: '/jiaoKuan',
 		name: 'jiaoKuan',
 		component: () => import('@/pages/pay/jiaoKuan')
@@ -62,5 +67,15 @@ export default [
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
+	},
+	{
+		path: '/housesDetail',
+		name: 'housesDetail',
+		component: () => import('../pages/user/tranfer/housesDetail')
+	},
+	{
+		path: '/maintain_btsw',
+		name: 'maintain_btsw',
+		component: () => import('../pages/maintain/maintain_btsw')
 	},
 ] 

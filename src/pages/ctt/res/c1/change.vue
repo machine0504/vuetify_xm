@@ -49,12 +49,14 @@
 			ywdl:null,
 			paramObj: null,
 			yw_obj:{},
+			ywdy: ''
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
@@ -114,7 +116,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if (this.ywxh == 7993) {//层变更-填写
+				if ('bg_tx' == this.ywdy) {//层变更-填写
 					this.is_show_btn = true;
 				}
 			},

@@ -1,17 +1,17 @@
 <template>
     <div class="page-my-houses  pa-4">
 			<!-- 查询 -->
-			<template>
+			<!-- <template>
 				<div class="search-div">
 					<div class="l">
 					</div>
 					<div class="r">
 						<bit-input class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
 						<v-btn class="search-btn ml-2 mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
-						<!-- <v-btn class="search-btn ml-2 mb-2" large color="primary" to="/user/entry"><v-icon size="20" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-home-edit</v-icon>录入房屋</v-btn> -->
+						<v-btn class="search-btn ml-2 mb-2" large color="primary" to="/user/entry"><v-icon size="20" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-home-edit</v-icon>录入房屋</v-btn>
 					</div>
 				</div>
-			</template>
+			</template> -->
 			<template v-if="!isLoad">
 				<div class="my-houses-list mt-4 mt-md-8 mt-lg-10">
 					<v-data-table
@@ -26,8 +26,12 @@
 						fixed-header
 					>
 					<template v-slot:item.btns="{ item }">
-						<v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
+						<!-- <v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
 							地图
+							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+						</v-btn> -->
+						<v-btn class="ml-1 l0" color="primary" @click="housesDetail(item)">
+							详情
 							<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
@@ -110,7 +114,15 @@ export default {
 		//地图
 		goMapFn(item){
 			this.$bit.router.push('/mymap',{searchkey:item.hdjdydm?item.hdjdydm:''})
-		}
+		},
+		housesDetail(item){
+			console.log("item");
+			console.log(item);
+            this.$router.push({
+              path: '/housesDetail',
+              query:{ hdjdydm:item.hdjdydm}
+            });
+		},
 	}
 	
 }

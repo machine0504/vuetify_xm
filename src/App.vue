@@ -1,50 +1,47 @@
 <template>
 	<v-app>
 		<template v-if="appShow">
+			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<v-img width="40" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<!-- <v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img> -->
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); } " >
+					<span style="cursor: pointer;" @click="() => {$router.replace('/index');}">
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
 				<v-spacer></v-spacer>
-				<v-toolbar-items v-if="+appBar.logoType == 1">
-					<v-btn text to="/login" v-if="!isLogin">登录</v-btn>
-					<v-btn icon v-if="isLogin && !cordovash && !wanshiscan" class="wrapFile" style="position:relative;margin-right:24px">
-						<input
-							type="file"
-							class="fileBtn"
-							@change="handleFiles($event)"
-							style="opacity:0;width:24px;height:24px;z-index:1;"
-							:capture="platform ? ios : android"
-							mutiple="mutiple"
-							accept="image/*"
-						/>
-						<v-icon style="position:absolute;left:12px;top:0">mdi-credit-card-scan-outline</v-icon>
-					</v-btn>
-					<v-btn icon v-if="isLogin && cordovash && !wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
-					<v-btn icon v-if="isLogin && cordovash && wanshiscan" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
-					<v-btn icon color="pink" v-if="isLogin" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
-				</v-toolbar-items>
-				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;" v-if="+appBar.logoType > 1">
-					<v-img width="47" height="25" src="@/assets/applogo3.jpg"></v-img>
-					<span class="d-none d-sm-inline-block" style="font-size: 12px;letter-spacing: 0;color: #ccc; margin-left: 5px;">必特思维©2020</span>
+				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
+					<template v-if="+appBar.logoType == 1">
+						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="geolocationFn">
+							<v-icon size="20">mdi-map-marker-radius</v-icon>
+							{{ geolocation }}
+						</v-btn>
+						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
+						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
+							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
+							<v-icon>mdi-credit-card-scan-outline</v-icon>
+						</v-btn>
+						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
+					</template>
+					<template v-if="+appBar.logoType > 1">
+						<!-- <v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img> -->
+					</template>
 				</v-toolbar-items>
 			</v-app-bar>
-
+			<!-- 路由 -->
 			<v-content>
 				<keep-alive><router-view v-if="$route.meta.keepAlive"></router-view></keep-alive>
 				<router-view v-if="!$route.meta.keepAlive"></router-view>
 			</v-content>
 		</template>
+		<!-- app升级 -->
 		<template v-if="!appShow && !updateData.await">
-			<v-dialog v-model="cordova" persistent max-width="350" class="bit-app-update">
+			<v-dialog v-model="dialog" persistent max-width="350" class="bit-app-update">
 				<v-card>
-					<v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ _dqversion }}→{{ _fwversion }}</v-card-title>
+					<v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ dqversion }}→{{ fwversion }}</v-card-title>
 					<v-card-text class="pb-0">
 						<div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
 						<div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
@@ -69,18 +66,10 @@ export default {
 	name: 'App',
 	data() {
 		return {
-			cordova: null,
+			dialog: true,
 			appShow: true,
-			c: 0,
-			stype: 0,
-			v: null,
-			cordovash: true,
-			wanshiscan: true,
-			platform: true, //终端判断
-			android: 'camera',
-			ios: false,
-			_dqversion: '',
-			_fwversion: '',
+			dqversion: '',
+			fwversion: '',
 			updateData: {
 				name: '',
 				version: '',
@@ -90,7 +79,8 @@ export default {
 				desc: '',
 				progress: 0,
 				await: true
-			}
+			},
+			geolocation: '获取...'
 		};
 	},
 	computed: {
@@ -98,162 +88,72 @@ export default {
 			return this.$store.getters['appBar/get'];
 		},
 		isLogin() {
-			return this.$store.state.login.isLogin.login;
-		}
-	},
-	async mounted() {
-		let _this = this;
-		
-		if (this.cordova && !this.appShow) {
-			if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
-				this.appShow=true;
-				return;
-				}
-			console.log('进入cordova');
-			document.addEventListener('deviceready',() => {
-				console.log('APP初始化完成!');
-				console.log(window.plugins.launchmyapp.clearIntent)
-					//////APP自动升级
-					try {
-						console.log('版本:' + cordova.getAppVersion.getVersionNumber());
-						cordova.getAppVersion.getVersionNumber().then(async version => {
-								//当前版本
-								let _version = +(version + '').split('.').join('');
-								this._dqversion = version;
-								console.log('获取当前版本成功：', version);
-								await this.$http.get(window.baseConfig.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
-										let res;
-										if (typeof response == 'string') {
-											res = JSON.parse(response);
-										} else {
-											res = response;
-										}
-										console.log('获取配置文件成功：', JSON.stringify(res));
-										this.updateData.name = res.name;
-										this.updateData.version = +(res.version + '').split('.').join('');
-										this._fwversion = res.version;
-										this.updateData.date = res.date;
-										this.updateData.fileName = res.fileName;
-										this.updateData.downUrl = res.downUrl;
-										if (res.desc != '') {
-											this.updateData.desc = res.desc.split('@&@');
-										} else {
-											this.updateData.desc = ['修复已知BUG'];
-										}
-
-										console.log('版本对比：', _version, this.updateData.version);
-										await this.$loading.hide();
-										if (_version < this.updateData.version) {
-											this.updateData.await = false;
-											if(/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)){
-												this.appShow=true;
-												//this.$confirm(`发现新版本 ${_version}→${this.updateData.version},请前往APP Store更新!`,[{text:'知道了'}])
-											}else{
-												await this.delFile(this.updateData.fileName);
-											}
-										} else {
-												let timer = setTimeout(async () => {
-													clearTimeout(timer);
-													window.plugins.launchmyapp.getLastIntent(
-														function(success) {
-															console.log('获取APP URL成功:', JSON.stringify(success));
-															if (success && success != undefined && success != 'undefined') {
-																let toURL = '';
-																if(success.indexOf('bityth://')==0){
-																	toURL = (decodeURIComponent(success)).split('bityth://')[1];
-																	console.log('测试版本：',toURL)
-																}else if (success.indexOf('bityth-dev://')==0){
-																	toURL = (decodeURIComponent(success)).split('bityth-dev://')[1];
-																	console.log('开发版本：',toURL)
-																}
-																if (toURL.indexOf('bitscan') != -1) {
-																	console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
-																	_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
-																}else{
-																	console.log('APP不跳转');
-																}
-															}
-															_this.appShow = true;
-														},
-														function(err) {
-															console.log('获取APP URL失败:', JSON.stringify(err));
-															_this.appShow = true;
-														}
-													);
-													_this.appShow = true;
-												}, 0);
-										}
-									}).catch(async err => {
-										console.log('获取配置文件失败：', JSON.stringify(err));
-										alert('获取配置文件失败');
-									});
-							}).catch(err => {
-								console.log('获取版本失败1：', JSON.stringify(err));
-								alert('获取版本失败,请重新打开APP!');
-							});
-					} catch (err) {
-						console.log('获取版本失败2：', JSON.stringify(err));
-						alert('获取版本失败,请重新打开APP!');
-					}
-				},
-				false
-			);
-		} else {
-			this.cordova = null;
-			this.appShow = true;
+			return Boolean(localStorage.getItem('isLogin'));
 		}
 	},
 	async created() {
-		this.cordova = window.cordova ? window.cordova : null;
-		if (this.cordova) {
+		this.load();
+		await this.getTempSelectList();
+		//await this.$loading.hide();
+	},
+	async mounted() {
+		await this.geolocationFn();
+		if (window.cordova) {
 			this.appShow = false;
-		}
-		if (window.baseConfig.versionType.indexOf('aws')!=-1) {
-			this.wanshiscan = false;
-			let cordova = window.cordova;
-			if (cordova) {
-				this.cordovash = true;
-			} else {
-				this.cordovash = false;
-				if (/iphone/i.test(navigator.userAgent)) {
-					this.platform = true;
-				} else if (/Android/i.test(navigator.userAgent)) {
-					this.platform = false;
-				}
-				this.load();
-			}
-		} else if (window.baseConfig.versionType.indexOf('tl')!=-1) {
-			this.wanshiscan = true;
-		}
-		if (localStorage['isLogin'] !== undefined) {
-			let isLogin = Boolean(localStorage['isLogin']);
-			this.$store.commit('isLogin', isLogin);
-			let ua = navigator.userAgent;
-		}
-		let tempSelectListArr = JSON.parse(window.localStorage.getItem('tempSelectList'));
-		if (!tempSelectListArr) {
-			//数据字典
-			await this.$http.get('/dictionary/all').then(res => {
-				let tempSelectList = {};
-				for (let dicObj of res) {
-					if (tempSelectList[dicObj.dictype]) {
-						tempSelectList[dicObj.dictype].push(dicObj);
-					} else {
-						tempSelectList[dicObj.dictype] = [];
-						tempSelectList[dicObj.dictype].push(dicObj);
-					}
-				}
-				window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-				//将数据字典挂载到vue上
-				Vue.prototype.$selectList = tempSelectList;
-			}).catch(err=>{
-				console.log('数据字典错误!');
-			});
-		} else {
-			console.log(587);
+			await this.updateAppFn();
 		}
 	},
+
 	methods: {
+		//获取定位
+		async geolocationFn() {
+			await this.$bit.geolocation().then(res => {
+				this.geolocation = res;
+				// window.baseConfig.versionType = 'tl-test';
+				// window.baseConfig.baseUrl = 'http://ythtest.tlsbdc.cn:8080/ii-ui';
+				console.log(window.baseConfig)
+			});
+			console.log('定位:', this.geolocation);
+		},
+		//扫描二维码
+		fnScan() {
+			this.$bit.plugins.bitScan().then(url => {
+					if (url.result.indexOf('bitscan') != -1) {
+						if (this.$route.path == '/index') {
+							this.$bit.router.replace(url.result.split('bitscan')[1]);
+						} else {
+							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
+							this.$bit.router.replace('/index');
+						}
+					} else {
+						this.$confirm(url.result, [{ text: '好的' }]);
+					}
+				}).catch(err => {
+					this.$message.error(err);
+				});
+		},
+		//跳转个人页/登录页
+		goUser(e) {
+			e.stopPropagation();
+			e.preventDefault();
+			if (this.$bit.storage.getItem('isLogin') && this.$bit.storage.getItem('isToken')) {
+				this.$router.push('/user');
+			} else {
+				if (this.$bit.storage.getItem('_fromLogin')) {
+				}
+			}
+		},
+		backFn() {
+			document.activeElement.blur();
+			if (this.$route.Path !== '/index') {
+				if (window.history.length > 1) {
+					this.$router.back();
+				} else {
+					window.close();
+				}
+			}
+		},
+		
 		handleFiles(f) {
 			f.stopPropagation();
 			f.preventDefault();
@@ -262,6 +162,7 @@ export default {
 				reader.onload = (function(theFile) {
 					return function(e) {
 						qrcode.decode(e.target.result);
+						f.target.value='';
 					};
 				})(f[i]);
 				reader.readAsDataURL(f.target.files[i]);
@@ -274,22 +175,21 @@ export default {
 				.replace(/"/g, '&quot;');
 		},
 		read(a) {
-			console.log(a);
 			var html = '';
 			if (a.indexOf('http://') === 0 || a.indexOf('https://') === 0) {
 				html += a;
 			}
 			html = this.htmlEntities(a);
 			//识别结果
-			if(html.indexOf('bitscan')==0){
-				if(this.$route.path=='/index'){
+			if (html.indexOf('bitscan') == 0) {
+				if (this.$route.path == '/index') {
 					this.$bit.router.replace(html.split('bitscan')[1]);
-				}else{
+				} else {
 					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
 					this.$bit.router.replace('/index');
 				}
-			}else{
-				this.$confirm(html,[{text:'好的'}])
+			} else {
+				this.$confirm(html, [{ text: '好的' }]);
 			}
 		},
 		isCanvasSupported() {
@@ -303,92 +203,120 @@ export default {
 				alert('浏览器不支持');
 			}
 		},
-		backFn() {
-			document.activeElement.blur();
-			if (this.$route.Path !== '/index') {
-				if (window.history.length > 1) {
-					this.$router.back();
-				} else {
-					window.close();
-				}
-			}
-		},
-		//扫描二维码
-		fnScan() {
-			if (this.$bit.plugins.bitScan) {
-				this.$bit.plugins.bitScan().then(url => {
-					if(url.result.indexOf('bitscan')==0){
-						if(this.$route.path=='/index'){
-							this.$bit.router.replace(url.result.split('bitscan')[1]);
-						}else{
-							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
-							this.$bit.router.replace('/index');
-						}
-					}else{
-						this.$confirm(url.result,[{text:'好的'}])
+		
+		//字典获取
+		async getTempSelectList(){
+			//数据字典
+			await this.$http.get('/dictionary/all',{bitload:false}).then(res => {
+				let tempSelectList = {};
+				for (let dicObj of res) {
+					if (tempSelectList[dicObj.dictype]) {
+						tempSelectList[dicObj.dictype].push(dicObj);
+					} else {
+						tempSelectList[dicObj.dictype] = [];
+						tempSelectList[dicObj.dictype].push(dicObj);
 					}
-				}).catch(err => {
-					this.$message.error(err);
-				});
-			} else {
-				this.$message.error('此设备暂不支持扫描');
-			}
-		},
-		//跳转个人页
-		goUser(e) {
-			e.stopPropagation();
-			e.preventDefault();
-			this.$router.replace('/user');
-		},
-		fnCamera() {
-			let cordova = window.cordova;
-			if (cordova) {
-				navigator.camera.getPicture(takeSuccess, onFail, {
-					quality: 50, //像素质量[0,100]
-					destinationType: Camera.DestinationType.DATA_URL,
-					sourceType: Camera.PictureSourceType.PHOTOLIBRARY
-				});
-				//成功回调
-				function takeSuccess(imageData) {
-					alert(imageData);
 				}
-				//失败回调
-				function onFail(message) {
-					alert('Failed because: ' + message);
-				}
-			} else {
-				this.$message.error('请在app中进行操作');
-			}
-		},
-
-		//创建文件
-		async createFile(fileName) {
-			let _this = this;
-			console.log('开始创建文件：');
-			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fs) {
-				fs.getFile(
-					fileName,
-					{ create: true, exclusive: true },
-					function(fileEntry) {
-						console.log('创建文件成功：', JSON.stringify(fileEntry));
-						_this.downLoadApp(fileEntry);
-					},
-					function(err) {
-						console.log('创建文件失败：', JSON.stringify(err));
-						this.delFile(fileName);
-					}
-				);
+				window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+				//将数据字典挂载到vue上
+				Vue.prototype.$selectList = tempSelectList;
+			}).catch(err => {
+				console.log('数据字典错误!');
+				this.$confirm('数据字典错误!',[{text:'知道了'}])
 			});
+		},
+		
+		//更新APP
+		async updateAppFn() {
+			let _this = this;
+			if (window.cordova && !this.appShow) {
+				//苹果不更新
+				if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
+					this.appShow = true;
+					return;
+				}
+				console.log('进入cordova');
+				document.addEventListener('deviceready',() => {
+						console.log('cordova初始化完成');
+						cordova.getAppVersion.getVersionNumber().then(async version => {
+								//当前版本
+								let _version = +(version + '').split('.').join('');
+								this.dqversion = version;
+								console.log('获取当前版本成功：', version);
+								await this.$http.get(window.baseConfig.versionUrl, { headers: { 'Cache-Control': 'no-cache' } }).then(async response => {
+										let res;
+										if (typeof response == 'string') {
+											res = JSON.parse(response);
+										} else {
+											res = response;
+										}
+										console.log('获取配置文件成功：', JSON.stringify(res));
+										this.updateData.name = res.name;
+										this.updateData.version = +(res.version + '').split('.').join('');
+										this.fwversion = res.version;
+										this.updateData.date = res.date;
+										this.updateData.fileName = res.fileName;
+										this.updateData.downUrl = res.downUrl;
+										if (res.desc == '') {
+											this.updateData.desc = ['修复已知BUG'];
+										}
+										console.log('版本对比：', _version, this.updateData.version);
+										await this.$loading.hide();
+										if (_version < this.updateData.version) {
+											this.updateData.await = false;
+											console.log('版本开始更新');
+											await this.delFile(this.updateData.fileName);
+										} else {
+											let timer = setTimeout(async () => {
+												clearTimeout(timer);
+												window.plugins.launchmyapp.getLastIntent(
+													function(success) {
+														console.log('获取APP URL成功:', JSON.stringify(success));
+														if (success && success != undefined && success != 'undefined') {
+															let toURL = '';
+															if (success.indexOf('bityth://') == 0) {
+																toURL = decodeURIComponent(success).split('bityth://')[1];
+																console.log('测试版本：', toURL);
+															} else if (success.indexOf('bityth-dev://') == 0) {
+																toURL = decodeURIComponent(success).split('bityth-dev://')[1];
+																console.log('开发版本：', toURL);
+															}
+															if (toURL.indexOf('bitscan') != -1) {
+																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
+																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+															} else {
+																console.log('APP不跳转');
+															}
+														}
+														_this.appShow = true;
+													},
+													function(err) {
+														console.log('获取APP URL失败:', JSON.stringify(err));
+														_this.appShow = true;
+													}
+												);
+												_this.appShow = true;
+											}, 0);
+										}
+									}).catch(err => {
+										console.log('获取配置文件失败：', JSON.stringify(err));
+										alert('获取配置文件失败,请重新打开APP!');
+									});
+							}).catch(err => {
+								console.log('获取版本失败：', JSON.stringify(err));
+								alert('获取版本失败,请重新打开APP!');
+							});
+					},
+					false
+				);
+			}
 		},
 		//删除文件
 		async delFile(fileName) {
 			let _this = this;
 			console.log('删除文件路径：', cordova.file.externalDataDirectory + fileName);
 			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fentry) {
-				fentry.getFile(
-					fileName,
-					{ create: false },
-					function(fileEntry) {
+				fentry.getFile(fileName,{ create: false },function(fileEntry) {
 						fileEntry.remove(
 							function() {
 								console.log('删除文件成功：');
@@ -407,62 +335,67 @@ export default {
 				);
 			});
 		},
+		//创建文件
+		async createFile(fileName) {
+			let _this = this;
+			console.log('开始创建文件：');
+			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fs) {
+				fs.getFile(fileName,{ create: true, exclusive: true },function(fileEntry) {
+						console.log('创建文件成功：', JSON.stringify(fileEntry));
+						_this.downLoadApp(fileEntry);
+					},
+					function(err) {
+						console.log('创建文件失败：', JSON.stringify(err));
+						this.delFile(fileName);
+					}
+				);
+			});
+		},
 		//从服务器下载APP
 		async downLoadApp(fileEntry) {
-			try {
-				let cordova = window.cordova;
-				let _this = this;
-				if (cordova) {
-					let uri = encodeURI(_this.updateData.downUrl);
-					let fileTransfer = new FileTransfer();
-					//监听下载进度
-					fileTransfer.onprogress = function(e) {
-						if (e.lengthComputable) {
-							let progress = +(e.loaded / e.total);
-							progress = progress < 0 ? 0 : progress;
-							progress = progress > 100 ? 99.99 : progress;
-							//下载进度this.$set(this.yijian,'val',yjStr);
-							_this.$set(_this.updateData,'progress',(progress * 100).toFixed(2))
+			let cordova = window.cordova;
+			let _this = this;
+			if (cordova) {
+				let uri = encodeURI(_this.updateData.downUrl);
+				let fileTransfer = new FileTransfer();
+				//监听下载进度
+				fileTransfer.onprogress = function(e) {
+					if (e.lengthComputable) {
+						let progress = +(e.loaded / e.total).toFixed(2);
+						progress = progress < 0 ? 0 : progress;
+						progress = progress >= 99.99 ? 99.99 : progress;
+						_this.$set(_this.updateData, 'progress', progress);
+					}
+				};
+				//下载APK
+				fileTransfer.download(uri,fileEntry.toURL(),function(entry) {
+						if (_this.updateData.progress > 1 || _this.updateData.progress === 1) {
+							console.log('下载文件成功1：', JSON.stringify(entry));
+							console.log('下载文件成功2：', JSON.stringify(entry.toURL()));
+							// entry.file(data=>{
+							//  console.log('下载文件成功3：',JSON.stringify(data));
+							//  console.log('下载文件成功4：',JSON.stringify(data.toURL()));
+							//  console.log('下载文件成功5：',JSON.stringify(data));
+							// })
+							_this.openApp(entry.toURL());
 						}
-					};
-					//下载APK
-					fileTransfer.download(
-						uri,
-						fileEntry.toURL(),
-						function(entry) {
-							if (_this.updateData.progress > 1 || _this.updateData.progress === 1) {
-								console.log('下载文件成功1：', JSON.stringify(entry));
-								console.log('下载文件成功2：', JSON.stringify(entry.toURL()));
-								// entry.file(data=>{
-								//  console.log('下载文件成功3：',JSON.stringify(data));
-								//  console.log('下载文件成功4：',JSON.stringify(data.toURL()));
-								//  console.log('下载文件成功5：',JSON.stringify(data));
-								// })
-								_this.openApp(entry.toURL());
-							}
-						},
-						function(err) {
-							throw JSON.stringify(err);
-						}
-					);
-				} else {
-					throw 'cordova不存在!!';
-				}
-			} catch (e) {
-				alert('插件使用失败！--' + JSON.stringify(e));
+					},
+					function(err) {
+						throw JSON.stringify(err);
+					}
+				);
+			} else {
+				console.log('cordova不存在!!');
+				alert('cordova不存在!!');
 			}
 		},
-
 		//打开apk
 		async openApp(filePath) {
 			let cordova = window.cordova;
 			let _this = this;
 			if (cordova) {
 				console.log('开始打开APK');
-				cordova.plugins.fileOpener2.showOpenWithDialog(
-					filePath,
-					'application/vnd.android.package-archive',
-					function(data) {
+				cordova.plugins.fileOpener2.showOpenWithDialog(filePath,'application/vnd.android.package-archive',function(data) {
 						console.log('打开APK成功');
 						if (navigator.app.exitApp) {
 							navigator.app.exitApp();

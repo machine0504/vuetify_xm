@@ -35,11 +35,7 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a
-          :href="downUrl"
-          download
-          style="text-decoration: none" v-if="!cordovash"
-        >安卓app下载</a>
+        <a :href="downUrl" download style="text-decoration: none" v-if="!cordovash &&downUrl" >安卓app下载</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row justify="center">
@@ -100,10 +96,14 @@ export default {
     };
   },
   created() {
-    this.$http.get(window.baseConfig.versionUrl).then(res=>{
-      this.downUrl=res.downUrl
-      this.$loading.hide()
-    })
+		if(window.baseConfig.versionUrl){
+			this.$http.get(window.baseConfig.versionUrl).then(res=>{
+			  this.downUrl=res.downUrl
+			  this.$loading.hide()
+			})
+		}else{
+			this.$loading.hide()
+		}
 		this.ifLogined();
     this.cordovash=this.$app()
   },

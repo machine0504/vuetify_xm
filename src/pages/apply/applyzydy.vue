@@ -33,32 +33,32 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
+							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'将登'}"></gr> -->
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" ></f>
+							<!-- <f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></f> -->
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" ></f>
+							<f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" ></ql>
+							<!-- <ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql> -->
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
+							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></ql>
 						</template>
 						
 				</div>
@@ -110,10 +110,18 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="5" lg="3">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
-							</v-col>
+							<!-- <template>
+								<v-col cols="12" sm="8" md="5" lg="3">
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')"></v-btn>
+								</v-col>
+							</template> -->
+							<template>
+								<v-col cols="12" sm="8" md="5" lg="3">
+									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+									<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人','jd_syq')">分享二维码给购房人</v-btn>
+								</v-col>
+							</template>
 						</v-row>
 					</div>
 				</div>
@@ -147,7 +155,8 @@ export default {
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
-			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''}
+			ldgh:{shh:'',dhh:'',qhh:'',yxdshh:''},
+			confirmData:{}
 		};
 	},
 	async activated() {
@@ -185,6 +194,7 @@ export default {
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.getHouseDetail();
+						await this.getRightHolderConfirmData()
 					})
 				})
 			}else{
@@ -209,6 +219,7 @@ export default {
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
+				console.log(888,res)
 				this.ywdy = res;
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
@@ -233,6 +244,16 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				this.isLoad = false;
 				await this.$loading.hide();
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback){
+			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
+				this.confirmData = res;
+				console.log('confirmData',this.confirmData)
+				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})

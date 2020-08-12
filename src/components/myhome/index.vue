@@ -1,0 +1,220 @@
+<template>
+  <v-container fluid>
+    <v-card outlined>
+      <div class="l">
+        <span class="stripe"></span>
+        <span class="title-text">
+          <span>据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</span>
+        </span>
+      </div>
+      <!-- 配偶信息/监护人 -->
+      <v-card-actions>
+        <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
+        <v-spacer></v-spacer>
+        <v-btn dark color="primary" fab x-small @click="addWife" v-if="wifeshow">
+          <v-icon size="24">mdi-plus</v-icon>
+        </v-btn>
+        <v-btn dark color="error" fab x-small @click="wdelete" v-if="!wifeshow">
+          <v-icon size="24">mdi-minus</v-icon>
+        </v-btn>
+      </v-card-actions>
+      <div v-for="(item,i) in grData.jtcy" :key="i">
+        <div v-if="item.grlb==='配偶'">
+          <v-form ref="form" lazy-validation v-model="valid">
+            <v-container>
+              <v-row>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="关系" :rules="formrules.namerules" v-model="item.grlb" disabled></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="姓名" :rules="formrules.namerules" v-model="item.grqch"></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="电话" :rules="formrules.mobilerules" v-model="item.lxdh"></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-select
+                    auto-grow
+                    label="证件名称"
+                    :items="tempSelectList.zjzl_ty"
+                    itemValue="dickey"
+                    itemText="dicvalue"
+                    v-model="item.zjlb"
+                  ></bit-select>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item.zjhm"></bit-input>
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-form>
+        </div>
+      </div>
+      <!-- 未成年子女信息 -->
+      <v-card-actions>
+        <span style="margin-left:8px">{{cgrqch}}</span>
+        <v-spacer></v-spacer>
+        <v-btn dark color="primary" fab x-small @click="addchild" v-if="childshow">
+          <v-icon size="24">mdi-plus</v-icon>
+        </v-btn>
+        <v-btn dark color="error" fab x-small @click="cdelete" v-if="!childshow">
+          <v-icon size="24">mdi-minus</v-icon>
+        </v-btn>
+      </v-card-actions>
+      <div v-for="(item1,i) in grData.jtcy" :key="'index'+i">
+        <div v-if="item1.grlb==='未成年子女'">
+          <v-form ref="cform" lazy-validation v-model="valid">
+            <v-container>
+              <v-row>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="关系" :rules="formrules.namerules" v-model="item1.grlb" disabled></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="姓名" :rules="formrules.namerules" v-model="item1.grqch"></bit-input>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-select
+                    auto-grow
+                    label="证件名称"
+                    v-model="item1.zjlb"
+                    :items="tempSelectList.zjzl_ty"
+                    itemValue="dickey"
+                    itemText="dicvalue"
+                  ></bit-select>
+                </v-col>
+                <v-col cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item1.zjhm"></bit-input>
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-form>
+        </div>
+      </div>
+      <v-card-actions v-if="!childshow">
+        <span style="margin-left:8px">{{cgrqch}}</span>
+        <v-spacer></v-spacer>
+        <v-btn dark color="primary" fab x-small @click="addchild">
+          <v-icon size="24">mdi-plus</v-icon>
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-container>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      grData: {},
+      tempSelectList: JSON.parse(this.$bit.storage.getItem("tempSelectList")),
+      valid: true,
+      //添加配偶信息
+      wifeshow: true,
+      wgrqch: "添加配偶信息",
+      //添加未成年子女信息
+      childshow: true,
+      cgrqch: "添加未成年子女信息",
+      formrules: {
+        namerules: [(v) => !!v || "姓名不能为空"],
+        mobilerules: [
+          (v) => !!v || "手机号不能为空",
+          (v) => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确",
+        ],
+        cardrules: [
+          (v) => !!v || "身份证不能为空",
+          (v) =>
+            /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
+            "身份证格式不正确",
+        ],
+      },
+      n: 1,
+    };
+  },
+  props: {
+    data: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
+  async created() {
+    this.grData = this.data;
+    this.grData.jtcy=[]
+  },
+  watch: {
+    data(nVal, oVal) {
+      this.grData = nVal;
+    },
+  },
+  methods: {
+    //添加配偶
+    addWife() {
+      this.grData.jtcy.push({
+        grlb: "配偶",
+        grqch: "",
+        lxdh: "",
+        zjlb: "居民身份证",
+        zjhm: "",
+      });
+      this.$forceUpdate();
+      this.wifeshow = false;
+    },
+    //删除配偶
+    wdelete() {
+      let data=[]
+      this.grData.jtcy.forEach(v=>{
+        if(v.grlb!=='配偶'){
+          data.push(v)
+        }
+      })
+      this.grData.jtcy=data
+      this.wifeshow = true;
+    },
+    //添加未成年子女信息
+    addchild() {
+      this.grData.jtcy.push({
+        grlb: "未成年子女",
+        grqch: "",
+        lxdh: "",
+        zjlb: "居民身份证",
+        zjhm: "",
+      });
+      this.$forceUpdate();
+      this.childshow = false;
+    },
+    //删除未成年信息
+    cdelete() {
+            let data=[]
+      this.grData.jtcy.forEach(v=>{
+        if(v.grlb!=='未成年子女'){
+          data.push(v)
+        }
+      })
+      this.grData.jtcy=data
+      this.childshow = true;
+    },
+  },
+};
+</script>
+<style lang="scss" scoped>
+.l {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  margin-left: 16px;
+  .title-text {
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 44px;
+  }
+  .stripe {
+    display: inline-block;
+    width: 6px;
+    min-width: 6px;
+    height: 22px;
+    background-color: #f0ad4e;
+    margin-right: 8px;
+  }
+}
+</style>

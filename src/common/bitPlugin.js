@@ -1,31 +1,28 @@
 /* eslint-disable */
-let js_sdk;
 let plugins = {};
 
-//亚马逊
+//亚马逊 cordova
 if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	//人脸识别 
 	plugins.bitKyc = async (kycObj)=>{
-		let kycobj = {url: window.baseConfig.baseUrl,...kycObj}
+		let kycObjData = {url: window.baseConfig.baseUrl,...kycObj}
 		return new Promise((resolve, reject) => {
-			let bitkyc = window.bitKycFn;
-			if (bitkyc) {
-				bitkyc(kycobj, function (res) {
+			if(window.cordova){
+				window.cordova.plugins.KYCPlugin.kyc(kycObjData, function(res) {
 					resolve(JSON.parse(res))
-				}, function (err) {
-					reject(err)
+				}, function(err) {
+					reject(err);
 				})
-			} else {
-				reject('cordova 不存在 bitkyc')
+			}else{
+				reject('cordova 不存在');
 			}
 		})
 	};
 	//扫描
 	plugins.bitScan = async ()=>{
 		return new Promise((resolve, reject) => {
-			let cordova = window.cordova;
-			if (cordova) {
-				cordova.plugins.gizscanqrcode.scan({
+			if (window.cordova) {
+				window.cordova.plugins.gizscanqrcode.scan({
 						//全部参数
 						baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
 						//bar
@@ -65,8 +62,7 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 	};
 	//分享
 	plugins.bitShare = async (shareObj)=>{
-		let cordova = window.cordova;
-		if (cordova) {
+		if (window.cordova) {
 			window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
 		} else {
 			Vue.prototype.$message.error('请在app中分享')
@@ -78,12 +74,11 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 
 //铜陵市 皖事通
 if(window.baseConfig.versionType.indexOf('tl')!=-1){
-	js_sdk = window.croods;
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
 		return new Promise((resolve, reject) => {
-			if (js_sdk) {
-				js_sdk.customPlugin({
+			if (window.croods) {
+				window.croods.customPlugin({
 					action: 'ALIFacePlugin.faceConfirmParam',
 					params: { name: kycObj.grqch, code: kycObj.zjhm },
 					success: function (res) {
@@ -107,8 +102,10 @@ if(window.baseConfig.versionType.indexOf('tl')!=-1){
 	//扫描
 	plugins.bitScan = async ()=>{
 		return new Promise((resolve, reject) => {
-			if (js_sdk) {
-				js_sdk.scanQRCode({
+			console.log(1)
+			if (window.croods) {
+				console.log(2)
+				window.croods.scanQRCode({
 					success: function (res) {
 						res.text = res.result;
 						resolve(res);
@@ -124,14 +121,14 @@ if(window.baseConfig.versionType.indexOf('tl')!=-1){
 	};
 	//退出
 	plugins.bitExit = async ()=>{
-		if (js_sdk) {
-			js_sdk.exit();
+		if (window.croods) {
+			window.croods.exit();
 		}
 	};
 	//分享
 	plugins.bitShare = async (shareObj)=>{
-		if (js_sdk) {
-			js_sdk.customPlugin({
+		if (window.croods) {
+			window.croods.customPlugin({
 				action: 'AppSharePlugin.singlePictureShare',
 				params: { imageUrl: shareObj.imageUrl, platformType: '1' },
 				success: function (res) {},
@@ -147,13 +144,12 @@ if(window.baseConfig.versionType.indexOf('tl')!=-1){
 
 //连云港市 我的连云港
 if(window.baseConfig.versionType.indexOf('lyg')!=-1){
-	js_sdk = window.bridge;
 	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
 	//获取登录信息
 	plugins.getUserInfo = async ()=>{
 		return new Promise(async(resolve, reject)=>{
-			if(js_sdk){
-				js_sdk.call('BusinessApi.getUserInfo',js_sdk_lyg_config,(response)=>{
+			if(window.bridge){
+				window.bridge.call('BusinessApi.getUserInfo',js_sdk_lyg_config,(response)=>{
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
 						resolve(res.data);
@@ -169,16 +165,13 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
 		return new Promise(async(resolve, reject)=>{
-			if(js_sdk){
+			if(window.bridge){
 				let data=Object.assign(js_sdk_lyg_config,{data:{
 					actualName:kycObj.grqch,
 					cardId:kycObj.zjhm
 				}});
-				alert("3333")
-				js_sdk.call('BusinessApi.doSocialLiving',data,(response)=>{
+				window.bridge.call('BusinessApi.doSocialLiving',data,(response)=>{
 					let res = JSON.parse(response);
-					alert("3333")
-					alert(JSON.stringify(res))
 					if(res.code=='0000'){
 						if(res.data.resultStatus == "9000"){
 							res.msg = '活体核验成功';
@@ -199,11 +192,11 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	//扫描
 	plugins.bitScan = async ()=>{
 		return new Promise(async(resolve, reject)=>{
-			if(js_sdk){
-				js_sdk.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
+			if(window.bridge){
+				window.bridge.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
-						resolve({text:res.data.qrContent});
+						resolve({text:res.data.qrContent,result:res.data.qrContent});
 					}else{
 						reject(`${res.msg}`);
 					}
@@ -216,19 +209,39 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	//分享
 	plugins.bitShare = async (shareObj)=>{
 		return new Promise(async(resolve, reject)=>{
-			if(js_sdk){
+			if(window.bridge){
 				let shareData=Object.assign(js_sdk_lyg_config,{data:{
 					title:shareObj.title?shareObj.title:'',
 					text:shareObj.text?shareObj.text:'',
 					imgUrl:shareObj.imageUrl,
 					siteUrl:shareObj.siteUrl?shareObj.siteUrl:''
 				}});
-				js_sdk.call('FunctionApi.startShare',shareData,(response)=>{});
+				window.bridge.call('FunctionApi.startShare',shareData,(response)=>{});
 			}else{
 				reject('dsbridge 不存在')
 			}	
 		});
 	};
+	//打开web view
+	plugins.bitWebView = async (toUrl)=>{
+		return new Promise(async(resolve, reject)=>{
+			if(window.bridge){
+				let webViewData=Object.assign(js_sdk_lyg_config,{data:{
+					url:toUrl
+				}});
+				window.bridge.call('UIApi.newWebview',webViewData,(response)=>{
+					let res = JSON.parse(response);
+					if(res.code=='0000'){
+						resolve(res.msg);
+					}else{
+						alerts.alert(`${res.msg}`);
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	}
 }
 
 

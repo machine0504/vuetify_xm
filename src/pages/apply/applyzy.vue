@@ -33,32 +33,32 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'将登'}"></gr>
+							<!-- <gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'将登'}"></gr> -->
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :addData="{'qllb':ywdy.hddy.hdczqllb,'sfyd':'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr"  :business="modulesData.businessinfo"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" ></f>
+							<!-- <f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></f> -->
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" ></f>
+							<f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" ></ql>
+							<!-- <ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql> -->
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" ></ql>
+							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></ql>
 						</template>
 						
 				</div>
@@ -130,7 +130,7 @@ import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
 import ql from '@/components/modules/ql.vue';
 export default {
-	components: { gr,f,ql,upLoad },
+	components: { gr,f,ql,upLoad,},
 	data() {
 		return {
 			formRules,
@@ -210,11 +210,12 @@ export default {
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 				this.ywdy = res;
+				console.log(8885,res)
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb!='所有权抵押权'){
 					console.log('当前业务:并案')
 					if(callback){callback()}
 				}else{
@@ -231,6 +232,8 @@ export default {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
+				console.log(100,res)
+				console.log(999,this.modulesData)
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(async err=>{
@@ -239,33 +242,34 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
-			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
-				//组装数据
-				this.modulesData.ywxh = this.ywxh;
-				this.modulesData.ywbh = this.ywbh;
-				if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-					this.modulesData.ldgh = this.ldgh;
-				}
-				//验证数据
-				let canSave = true;
-				//保存数据
-				if(canSave){
-					await this.$api.saveData(this.modulesData).then(async res=>{
-						this.ywbh = res;
-						if(callback){callback()}
-					}).catch(async err=>{
-						await this.$loading.hide();
-					})
-				}else{
-					await this.$loading.hide();
-					await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
-				}
+			// await document.activeElement.blur();
+			// if (this.$refs.form.validate()) {
+			// 	//组装数据
+			// 	this.modulesData.ywxh = this.ywxh;
+			// 	this.modulesData.ywbh = this.ywbh;
+			// 	if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+			// 		this.modulesData.ldgh = this.ldgh;
+			// 	}
+			// 	//验证数据
+			// 	let canSave = true;
+			// 	//保存数据
+			// 	if(canSave){
+			// 		await this.$api.saveData(this.modulesData).then(async res=>{
+			// 			this.ywbh = res;
+			// 			if(callback){callback()}
+			// 		}).catch(async err=>{
+			// 			await this.$loading.hide();
+			// 		})
+			// 	}else{
+			// 		await this.$loading.hide();
+			// 		await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
+			// 	}
 				
-			}else{
-				await this.$loading.hide();
-				await this.$bit.scrollToErr();
-			}
+			// }else{
+			// 	await this.$loading.hide();
+			// 	await this.$bit.scrollToErr();
+			// }
+			console.log(this.modulesData)
 		},
 		//下一步填写合同
 		async goNextFn() {

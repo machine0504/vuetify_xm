@@ -24,9 +24,6 @@
             平方米。买受人购买的商品房(以下简称该商品房)所占用的土地用途为
             <ht-auto-complete v-model="htnr.t1p1_6"
                               :history.sync="history.t1p1_6" />
-            ，土地使用权起始日期为
-            <ht-date-picker v-model="htnr.t1p1_7"
-                            :history.sync="history.t1p1_7" />
             ，土地使用权终止日期为
             <ht-date-picker v-model="htnr.t1p1_8"
                             :history.sync="history.t1p1_8" />
@@ -48,7 +45,7 @@
         </p>
 
 
-        <h3>第二条 预售依据</h3>
+        <h3>第二条 销售依据</h3>
         <!--   t2p1      -->
         <p> 该商品房已取得
             <ht-radio-group v-model="htnr.t2p1_1"
@@ -82,9 +79,10 @@
             <p>
 
                 1、该商品房的规划用途为
-                <ht-radio-group-input v-model="h.ghyt"
-                                      :items="['住宅','办公','商业']"
-                                      read-only />
+				<ht-radio-group-input v-model="h.ghyt"
+				                      :items="['住宅','办公','商业']"
+				                      read-only />
+                <!-- <ht-auto-complete v-model="h.ghyt" sm read-only /> -->
                 。
             </p>
             <!--   t3p2      -->
@@ -115,7 +113,7 @@
                 <ht-auto-complete v-model="h.zl"
                                   xxl
                                   read-only />
-                。房屋竣工后，如房号发生改变，不影响该商品房的特定位置。该商品房的平面图见附件一。
+                。该商品房的平面图见附件一。
             </p>
             <!--   t3p4      -->
             <p>
@@ -216,7 +214,7 @@
             。
         </p>
         <!--   t5p3      -->
-        <p>租赁期限：
+        <p>租赁期限：从
             <ht-date-picker v-model="htnr.t5p3_1"
                             :history.sync="history.t5p3_1" />
             至

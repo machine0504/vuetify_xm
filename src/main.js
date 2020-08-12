@@ -1,19 +1,30 @@
-
-import Vue from 'vue'
-import App from './App.vue'
+import Vue from 'vue';
+import App from './App.vue';
 import vuetify from './plugins/vuetify';
-import router from './router/router'
-import 'url-search-params-polyfill' //让IE兼容new URLSearchParams()
-import store from './store/index'
-import VueImageSwipe from 'vue-image-swipe'
-import 'vue-image-swipe/dist/vue-image-swipe.css'
-Vue.use(VueImageSwipe)
+import router from './router/router';
+import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
+import store from './store/index';
+import VueImageSwipe from 'vue-image-swipe';
+import 'vue-image-swipe/dist/vue-image-swipe.css';
 
-Vue.config.productionTip = false
+//引入loading组件
+import Loading from './components/Loading'
+Vue.use(Loading)
+Vue.prototype.$loading.show();
+
+//公共方法的JS
+import Bit from '@/common/common.js'
+Vue.prototype.$bit = Bit;
 
 //http请求挂载
 import http from './common/http'
 Vue.prototype.$http=http
+
+
+Vue.use(VueImageSwipe)
+
+Vue.config.productionTip = false
+
 
 //终端判断挂载
 import isSystem from './common/system'
@@ -30,10 +41,6 @@ Vue.use(confirm)
 //引入message组件
 import Message from './components/Message'
 Vue.use(Message)
-
-//引入loading组件
-import Loading from './components/Loading'
-Vue.use(Loading)
 
 //业务日志组件
 import ywrz from '@/components/ywrz'
@@ -75,9 +82,6 @@ Vue.use(BitTitle)
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
 
-//公共方法的JS
-import Bit from '@/common/common.js'
-Vue.prototype.$bit = Bit;
 
 //资源-地籍区组件：bit-res-djq
 import BitResDjq from '@/components/res/bit-res-djq/index.js'
