@@ -130,12 +130,12 @@ export default {
 	},
 	data() {
 		return {
-			inputVal: this.date?(this.value+'').split(' ')[0]:this.value
+			inputVal: this.date?(this.value?this.value+'':'').split(' ')[0]:this.value
 		};
 	},
 	watch: {
 		value(nVal, oVal) {
-			this.inputVal = this.date?(nVal+'').split(' ')[0]:nVal;
+			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:nVal;
 			this.$emit('input', this.inputVal);
 		}
 	},
