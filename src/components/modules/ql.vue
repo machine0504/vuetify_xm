@@ -27,19 +27,19 @@
 										<bit-input :disabled="qlConfig.syq_disabled.includes('qlfe')" auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled v-if="qlConfig.syq_disabled.includes('htsxrq')" auto-grow label="合同生效日期" v-model="qlData.syq.htsxrq"></bit-input>
+										<bit-input disabled v-if="qlConfig.syq_disabled.includes('htsxrq')" auto-grow date label="合同生效日期" v-model="qlData.syq.htsxrq"></bit-input>
 										<bit-date v-else auto-grow label="合同生效日期" v-model="qlData.syq.htsxrq" :max="qlData.syq.htzzrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled v-if="qlConfig.syq_disabled.includes('htzzrq')" auto-grow label="合同终止日期" v-model="qlData.syq.htzzrq"></bit-input>
+										<bit-input disabled v-if="qlConfig.syq_disabled.includes('htzzrq')" auto-grow date label="合同终止日期" v-model="qlData.syq.htzzrq"></bit-input>
 										<bit-date v-else auto-grow label="合同终止日期" v-model="qlData.syq.htzzrq" :min="qlData.syq.htsxrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled v-if="qlConfig.syq_disabled.includes('qlqsrq')" auto-grow label="权利起始日期" v-model="qlData.syq.qlqsrq"></bit-input>
+										<bit-input disabled v-if="qlConfig.syq_disabled.includes('qlqsrq')" auto-grow date label="权利起始日期" v-model="qlData.syq.qlqsrq"></bit-input>
 										<bit-date v-else auto-grow label="权利起始日期" v-model="qlData.syq.qlqsrq" :max="qlData.syq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled v-if="qlConfig.syq_disabled.includes('qljsrq')" auto-grow label="权利结束日期" v-model="qlData.syq.qljsrq"></bit-input>
+										<bit-input disabled v-if="qlConfig.syq_disabled.includes('qljsrq')" auto-grow date label="权利结束日期" v-model="qlData.syq.qljsrq"></bit-input>
 										<bit-date v-else auto-grow label="权利结束日期" v-model="qlData.syq.qljsrq" :min="qlData.syq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -76,16 +76,16 @@
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同生效日期" v-model="qlData.dyq.htsxrq" :max="qlData.dyq.htzzrq"></bit-date>
+										<bit-date auto-grow date label="合同生效日期" v-model="qlData.dyq.htsxrq" :max="qlData.dyq.htzzrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同终止日期" v-model="qlData.dyq.htzzrq" :min="qlData.dyq.htsxrq"></bit-date>
+										<bit-date auto-grow date label="合同终止日期" v-model="qlData.dyq.htzzrq" :min="qlData.dyq.htsxrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利起始日期" v-model="qlData.dyq.qlqsrq" :max="qlData.dyq.qljsrq"></bit-date>
+										<bit-date auto-grow date label="权利起始日期" v-model="qlData.dyq.qlqsrq" :max="qlData.dyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
+										<bit-date auto-grow date label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="评估价格" v-model="qlData.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
@@ -121,16 +121,16 @@
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同生效日期" v-model="qlData.yyq.htsxrq" :max="qlData.yyq.htzzrq"></bit-date>
+										<bit-date auto-grow date label="合同生效日期" v-model="qlData.yyq.htsxrq" :max="qlData.yyq.htzzrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同终止日期" v-model="qlData.yyq.htzzrq" :min="qlData.yyq.htsxrq"></bit-date>
+										<bit-date auto-grow date label="合同终止日期" v-model="qlData.yyq.htzzrq" :min="qlData.yyq.htsxrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利起始日期" v-model="qlData.yyq.qlqsrq" :max="qlData.yyq.qljsrq"></bit-date>
+										<bit-date auto-grow date label="权利起始日期" v-model="qlData.yyq.qlqsrq" :max="qlData.yyq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利结束日期" v-model="qlData.yyq.qljsrq" :min="qlData.yyq.qlqsrq"></bit-date>
+										<bit-date auto-grow date label="权利结束日期" v-model="qlData.yyq.qljsrq" :min="qlData.yyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
@@ -166,16 +166,16 @@
 										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同生效日期" v-model="qlData.xzq.htsxrq" :max="qlData.xzq.htzzrq"></bit-date>
+										<bit-date auto-grow date label="合同生效日期" v-model="qlData.xzq.htsxrq" :max="qlData.xzq.htzzrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="合同终止日期" v-model="qlData.xzq.htzzrq" :min="qlData.xzq.htsxrq"></bit-date>
+										<bit-date auto-grow date label="合同终止日期" v-model="qlData.xzq.htzzrq" :min="qlData.xzq.htsxrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利起始日期" v-model="qlData.xzq.qlqsrq" :max="qlData.xzq.qljsrq"></bit-date>
+										<bit-date auto-grow date label="权利起始日期" v-model="qlData.xzq.qlqsrq" :max="qlData.xzq.qljsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-date auto-grow label="权利结束日期" v-model="qlData.xzq.qljsrq" :min="qlData.xzq.qlqsrq"></bit-date>
+										<bit-date auto-grow date label="权利结束日期" v-model="qlData.xzq.qljsrq" :min="qlData.xzq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="评估价格" v-model="qlData.xzq.pgjg" suffix="元"></bit-input>
