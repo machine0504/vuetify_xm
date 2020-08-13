@@ -118,7 +118,7 @@
       <template>
         <jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
       </template>
-	  <!-- 收件信息 -->
+	    <!-- 收件信息 -->
       <template>
         <express :title="express" v-if="modulesData.jd_gr.length>0"></express>
       </template>
@@ -128,7 +128,7 @@
       </template>
       <!-- 水电气有线电视过户 -->
       <template>
-        <gh :title="ghinfo" v-if="modulesData.yd_gr.length>0" :data="modulesData.ldgh"></gh>
+        <gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&&ywdy.hddy.llywmc.indexOf('存量房转移')!==-1" :data="modulesData.ldgh"></gh>
       </template>
       <!-- 下一步 填写合同-->
       <template v-if="this.ywbh == ''">
@@ -358,34 +358,34 @@ export default {
     },
     //保存业务
     async saveFn(callback) {
-      await document.activeElement.blur();
-      if (this.$refs.form.validate()) {
-      	//组装数据
-      	this.modulesData.ywxh = this.ywxh;
-      	this.modulesData.ywbh = this.ywbh;
-      	if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-      		this.modulesData.ldgh = this.ldgh;
-      	}
-      	//验证数据
-      	let canSave = true;
-      	//保存数据
-      	if(canSave){
-      		await this.$api.saveData(this.modulesData).then(async res=>{
-      			this.ywbh = res;
-      			if(callback){callback()}
-      		}).catch(async err=>{
-      			await this.$loading.hide();
-      		})
-      	}else{
-      		await this.$loading.hide();
-      		await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
-      	}
+      // await document.activeElement.blur();
+      // if (this.$refs.form.validate()) {
+      // 	//组装数据
+      // 	this.modulesData.ywxh = this.ywxh;
+      // 	this.modulesData.ywbh = this.ywbh;
+      // 	if(this.ywdy.hddy.hdbgdnr.indexOf('所有权')!=-1&&this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+      // 		this.modulesData.ldgh = this.ldgh;
+      // 	}
+      // 	//验证数据
+      // 	let canSave = true;
+      // 	//保存数据
+      // 	if(canSave){
+      // 		await this.$api.saveData(this.modulesData).then(async res=>{
+      // 			this.ywbh = res;
+      // 			if(callback){callback()}
+      // 		}).catch(async err=>{
+      // 			await this.$loading.hide();
+      // 		})
+      // 	}else{
+      // 		await this.$loading.hide();
+      // 		await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
+      // 	}
 
-      }else{
-      	await this.$loading.hide();
-      	await this.$bit.scrollToErr();
-      }
-      // console.log(this.modulesData);
+      // }else{
+      // 	await this.$loading.hide();
+      // 	await this.$bit.scrollToErr();
+      // }
+      console.log(this.modulesData);
     },
     //下一步填写合同
     async goNextFn() {
