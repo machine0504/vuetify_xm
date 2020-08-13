@@ -158,5 +158,5 @@ export const createHtTemplate = (htlx,htmc,mbnr) => http.post('/saveContractTemp
 export const deleteHtTemplate = (id) => http.post('/deleteContractTemplateData',{id})
 
 //word转html
-export const contractWordToHtml = (fileName,base64file) => http.post('/ContractWordToHtml',{fileName,base64file})
+export const contractWordToHtml = (fileName,base64file) => http.post('/contractWordToHtml',{fileName,base64file})
 

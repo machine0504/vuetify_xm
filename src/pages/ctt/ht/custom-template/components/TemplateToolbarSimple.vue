@@ -7,12 +7,12 @@
             <v-divider vertical></v-divider>
             <v-btn @click="$refs.templateFile.click()">
                 <v-icon class="mr-1">mdi-file-word-box-outline</v-icon>
-                模版文件导入
+                导入模版文件
                 <input type="file"
                        style="display: none"
                        ref="templateFile"
                        accept=".doc,.docx"
-                       @change="insertTextFromFile" />
+                       @input="insertTextFromFile" />
             </v-btn>
             <v-divider vertical></v-divider>
 
@@ -28,7 +28,7 @@
             <!--            <v-divider vertical></v-divider>-->
             <v-btn @click="newInsertInputInParagraph">
                 <v-icon class="mr-1">mdi-form-textbox</v-icon>
-                替换成输入框
+                设置输入框
             </v-btn>
             <v-divider vertical></v-divider>
         </v-toolbar>
@@ -120,10 +120,6 @@ export default {
                             }
                             // console.log(data)
                         }
-                        // <br style="page-break-before:always; clear:both" />
-
-                        //替换换行符
-                        // data = data.replace(/<br style="page-break-before:always; clear:both" \/>/g, '<div style="page-break-before:always; clear:both;display: inline"><br/></div>')
 
                         let dom = this.getEditDom()
                         dom.innerHTML = data
@@ -148,6 +144,8 @@ export default {
                     }
                 })
 
+            }).catch(err => {
+                console.log(err)
             })
         },
 
@@ -273,24 +271,6 @@ export default {
                 content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
             }
         },
-        /**
-         * 将内容中全部替换输入框
-         */
-        insertAllInput() {
-            console.log('insertAll')
-            let dom = this.getEditDom()
-            for (let paragraphDom of dom.getElementsByTagName("p")) {
-                let childDom = paragraphDom.childNodes
-                console.log(childDom)
-                //todo
-
-
-            }
-        },
-        /**
-         *
-         */
-
 
         /**
          * 在编辑内容中插入分页符

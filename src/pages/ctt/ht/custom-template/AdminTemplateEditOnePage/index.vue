@@ -7,11 +7,10 @@
         <!--内容编辑区域-->
         <div :class="isBiggerThanA4? 'template-container' : ''">
             <div ref="page"
-                 :class="{'page': isBiggerThanA4}">
-
+                 :class="isBiggerThanA4 ? 'page': ''">
                 <div ref="pageContent"
                      class="page-content"
-                     :class="{'mobile-page': !isBiggerThanA4}"
+                     :class="{'mobile-page-content': !isBiggerThanA4}"
                      :contenteditable="true"
                      style="outline: none;"
                      :style="{minHeight: A4PxHeight + 'px'}">
@@ -535,7 +534,17 @@ export default {
                 this.queryHtTemplateList()
             })
         },
-
+        queryHtTemplateList() {
+            //查询合同模版列表
+            queryHtTemplateList(this.htlx).then(data => {
+                if (!(data instanceof Array) || data.length === 0) {
+                    //直接显示
+                } else {
+                    this.htTemplateList = data
+                    this.isShowTemplateSelectDialog = true
+                }
+            })
+        },
         /**
          *  保存、另存为 填写名称dialog确定后回调
          */
@@ -597,15 +606,7 @@ export default {
         this.templateName = this.$route.query.name
 
         if (!this.templateId) {
-            //查询合同模版列表
-            queryHtTemplateList(this.htlx).then(data => {
-                if (!(data instanceof Array) || data.length === 0) {
-                    //直接显示
-                } else {
-                    this.htTemplateList = data
-                    this.isShowTemplateSelectDialog = true
-                }
-            })
+          this.queryHtTemplateList()
         } else {
             this.initTemplateByTemplateId()
         }
@@ -624,8 +625,9 @@ $ht-template_page-padding-bottom: 2.54cm;
 $ht-template_page-padding-left: 3cm;
 $ht-template_page-padding-right: 3cm;
 
-.mobile-page {
-    padding: 20px 20px 20px 20px !important;
+
+.mobile-page-content {
+    padding: 60px 20px 20px 20px !important;
     width: 100% !important;
 }
 

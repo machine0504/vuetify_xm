@@ -216,7 +216,9 @@ export default {
             isShowTemplateSelectDialog: false,
             radioSelected: '',
             htTemplateList: [],
-            errorMsg: ''
+            errorMsg: '',
+            //无值时占位符
+            placeholder: 'X',
         }
     },
     computed: {},
@@ -326,7 +328,7 @@ export default {
             if (text) {
                 dom.innerHTML = `&nbsp;${text}&nbsp;`
             } else {
-                dom.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;'
+                dom.innerHTML = `&nbsp;&nbsp;${this.placeholder}&nbsp;&nbsp;`
             }
         },
 
