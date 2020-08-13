@@ -108,12 +108,13 @@
                     <v-icon v-else>mdi-plus</v-icon>
                 </v-btn>
             </template>
-<!--            <v-btn fab-->
-<!--                   dark-->
-<!--                   color="green"-->
-<!--                   @click="saveBtnClick">-->
-<!--                另存为-->
-<!--            </v-btn>-->
+            <v-btn v-if="false"
+                   fab
+                   dark
+                   color="green"
+                   @click="saveBtnClick">
+                另存为
+            </v-btn>
             <v-btn fab
                    dark
                    color="green"
@@ -126,7 +127,8 @@
                    @click="printBtnClick">
                 打印
             </v-btn>
-            <v-btn fab
+            <v-btn v-if="false"
+                   fab
                    dark
                    color="indigo"
                    @click="getParagraphHtml">
