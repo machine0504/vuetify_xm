@@ -22,15 +22,20 @@ const deviceType = flag ? "PC" : "Mobile";
 //定位
 const geolocation = async ()=>{
 	return new Promise((resolve, reject)=>{
-		let baiduMap = new window.BMap.Geolocation();
-		if(baiduMap){
-			baiduMap.getCurrentPosition((r)=>{
+		let baiduMapGeolocation = new window.BMap.Geolocation();
+		let baiduMapLocalCity = new window.BMap.LocalCity();
+		if(baiduMapGeolocation){
+			baiduMapGeolocation.getCurrentPosition((r)=>{
 				if(r&&r.address&&r.address.province&&r.address.city){
 					window.bitGeolocation = ''+r.address.city;
 					resolve(window.bitGeolocation);
 				}else{
-					reject('位置获取失败1!')
+					baiduMapLocalCity.get(r=>{
+						window.bitGeolocation = r.name;
+						resolve(window.bitGeolocation);
+					})
 				}
+				
 			})
 		}else{
 			reject('位置获取失败2!')
@@ -189,7 +194,6 @@ const modulesData = async (data) => {
 	returnModulesData.yd_ql.xzq = (data.yd_ql&&data.yd_ql.xzq)?data.yd_ql.xzq:{};
 	return returnModulesData;
 }
-
 
 //调用原生方法
 console.log(window.baseConfig.versionType)
