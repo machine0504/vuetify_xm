@@ -70,6 +70,23 @@
 				</div>
 			</template>
 			
+			<!-- 付款信息 -->
+			<template>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
+			</template>
+			<!-- 收件信息 -->
+			<template>
+				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
+			</template>
+			<!-- 收款信息 -->
+			<template>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+			</template>
+			<!-- 水电气有线电视过户 -->
+			<template>
+				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0"></gh>
+			</template>
+
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length>0">
 				<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
@@ -114,8 +131,12 @@ import hd from '@/components/modules/hd.vue';
 import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
 import ql from '@/components/modules/ql.vue';
+import gh from "@/components/modules/gh.vue";
+import ydht from "@/components/modules/ydht.vue";
+import jdht from "@/components/modules/jdht.vue";
+import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,hd,gr,f,ql},
+  components:{upLoad,hd,gr,f,ql,gh, ydht, jdht, express},
 	data(){
 	    return{
 				formRules,
@@ -138,7 +159,11 @@ export default {
 					str:'',
 					path:'',
 					param:''
-				}
+				},
+				ghinfo: "水、电、气、有线电视联动过户",
+				ydht: "收款信息",
+				jdht: "付款信息",
+				express: "EMS快递",
 	    }
 	},
 	async activated(){

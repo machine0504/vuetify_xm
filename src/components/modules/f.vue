@@ -4,7 +4,7 @@
     	<div class="bit-title"><bit-title :title="title"></bit-title></div>
     	<!-- 地 -->
 			<div class="modules-content">
-				<!-- <v-card outlined>
+				<v-card outlined>
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -22,7 +22,7 @@
 							</v-col>
 						</v-row>
 					</v-card-text>
-				</v-card> -->
+				</v-card>
 			</div>
 			<!-- 幢 -->
 			<template v-for="(zh,index) in fData.zhlist">
@@ -117,7 +117,8 @@ export default {
 			if(this.config.hdbgdnr&&this.config.type){
 				if(this.config.type=='将登'){
 					if(this.config.hdbgdnr.indexOf('更物')>0){
-						this.fConfig.zd_disabled = ['zdzl','zdmj','zdyt','zddj'];
+						this.fConfig.zd_disabled = [];
+						// this.fConfig.zd_disabled = ['zdzl','zdmj','zdyt','zddj'];
 						this.fConfig.f_disabled = ['bdcdyh'];
 					}else{
 						this.fConfig.zd_disabled = ['zdzl','zdmj','zdyt','zddj'];

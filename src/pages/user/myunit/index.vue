@@ -213,7 +213,7 @@ export default {
       //this.$router.replace("/user/visitmember");
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			let shareConfig = {
-				config4: `${grInfo.grqch}(${grInfo.shm}),邀请你加入${grInfo.dwinfo.dwqch}`,
+				config4: `${grInfo.grqch}(${grInfo.grlb==='用户'?'单位管理员':'法定代表人'}),邀请你加入${grInfo.dwinfo.dwqch}`,
 				config3: `请使用APP应用扫描此二维码`
 			};
 			let sessionId = 'shareConfig_' + this.$bit.uuid();

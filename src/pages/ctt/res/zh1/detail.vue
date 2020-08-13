@@ -154,7 +154,7 @@ export default {
 					let dscs = parseInt(this.bussinfoItems[i].dscs)
 					let zcs = parseInt(this.bussinfoItems[i].zcs)
 					let dxcs = parseInt(this.bussinfoItems[i].dxcs)
-					console.log(typeof(jzmj))
+					// console.log(typeof(jzmj))
 					if(dscs > zcs){
 						this.$message.error('序号'+(i+1)+'的幢的地上层数大于总层数，不合理，请确认!')
 						return false

@@ -145,6 +145,7 @@ export default {
     };
   },
   async created() {
+		console.log('首页')
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -233,25 +234,16 @@ export default {
   },
   methods: {
     test() {
-      // console.log("111aaa");
-      // alert("000")
       // this.$bit.plugins.bitKyc({
-      // grqch: "黄祖江",//姓名
-      // zjhm: "510121199602046718"//身份证号
+      //   grqch: "黄祖江",//姓名
+      //   zjhm: "510121199602046718"//身份证号
       // }).then(res=>{
-      // alert("111")
-      // alert(res)
-      // alert("222")
-      // let res2 = JSON.stringify(obj);
-      // alert(res2)
-      // // res = JSON.parse(res);//字符串转对象
-      // if(res.msg == "活体核验成功"){
-      // }else{
-      // 	this.$message.error(res.msg);
-      // }
+      //   alert("111")
+      //   alert(JSON.stringify(res))
       // }).catch(err=>{
-      // // alert(res)
-      // this.$message.error(res);
+      //   alert("222")
+      //   alert(err)
+      //   this.$message.error(res);
       // })
     },
     //角色菜单
@@ -284,17 +276,16 @@ export default {
                   });
                 } else {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
-                  for (let sunItem of item.children) {
-                    this.typeArray.push({
-                      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
-                      fn: () => {
-                        this.$bit.router.push(sunItem.hddyymxh, true);
-                      },
-                      show: true,
-                      src: require("../../assets/icon.png"),
-                    });
-                    console.log(this.typeArray);
-                  }
+				  for (let sunItem of item.children) {
+				    this.typeArray.push({
+				      name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc, //业务名称+步骤
+				      fn: () => {
+				        this.$bit.router.push(sunItem.hddyymxh, true);
+				      },
+				      show: true,
+				      src: require("../../assets/icon.png"),
+				    });
+				  }
                 }
               });
               this.inite();

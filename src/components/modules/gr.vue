@@ -16,34 +16,20 @@
     <template v-if="grData.length>0">
       <div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
         <v-card class="pt-6" outlined v-if="gr.qllb==config.qllb">
-          <v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+          <v-btn class="del-btn" v-if="gr.grlb!='出让方'&&gr.grlb!='抵押人'&&gr.grlb!='出租方'&&gr.grlb!='被限制方'" depressed text color="error" @click="delGrFn(gr)">
             <v-icon size="36">mdi-minus-circle</v-icon>
           </v-btn>
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select
-                  auto-grow
-                  label="角色"
-                  v-model="gr.grlb"
-                  :items="grlbOpts"
-                  @change="grlbChangeFn($event,gr)"
-                  itemValue="dicKey"
-                  itemText="dicValue"
-                ></bit-select>
+								<bit-input disabled v-if="gr.grlb=='出让方'||gr.grlb=='抵押人'||gr.grlb=='出租方'||gr.grlb=='被限制方'" auto-grow label="角色" v-model="gr.grlb"></bit-input>
+                <bit-select v-else auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event,gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select
-                  auto-grow
-                  label="证件名称"
-                  v-model="gr.zjlb"
-                  :items="tempSelectList.zjzl_ty"
-                  itemValue="dickey"
-                  itemText="dicvalue"
-                ></bit-select>
+                <bit-select auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
@@ -68,21 +54,21 @@
               </v-col>-->
               <!-- 家庭信息 -->
               <my-home :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-home>
+			  	  <!-- 承诺书 -->
+      		  <my-cn :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
       </div>
-	  <!-- 承诺书 -->
-      <my-cn :data="businessinfo"></my-cn>
       <!-- 水电气有线电视过户 -->
-      <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh>
+      <!-- <my-gh v-if="config.type==='已登'&&config.llywmc.indexOf('存量房转移')!==-1"></my-gh> -->
       <!-- <my-gh v-if="config.type==='已登'"></my-gh> -->
       <!-- 已登合同信息 -->
-      <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht>
+      <!-- <yd-ht v-if="config.type==='已登'" :item="grData"></yd-ht> -->
       <!-- 将登合同信息 -->
-      <jd-ht v-if="config.type==='将登'"></jd-ht>
+      <!-- <jd-ht v-if="config.type==='将登'"></jd-ht> -->
       <!-- 收件信息 -->
-      <my-express v-if="config.type==='将登'"></my-express>
+      <!-- <my-express v-if="config.type==='将登'"></my-express> -->
     </template>
   </div>
 </template>
@@ -107,18 +93,14 @@ export default {
       type: String,
       default: "",
 	},
-	business:{
-		type:Object||String,
-		default:{}
-	}
   },
   components: {
     myHome: () => import("../../components/myhome/index"),
     myCn: () => import("../../components/modules/cn"),
-    myGh: () => import("../../components/modules/gh"),
-    ydHt: () => import("../../components/modules/ydht"),
-    jdHt: () => import("../../components/modules/jdht"),
-    myExpress: () => import("../../components/modules/express"),
+    // myGh: () => import("../../components/modules/gh"),
+    // ydHt: () => import("../../components/modules/ydht"),
+    // jdHt: () => import("../../components/modules/jdht"),
+    // myExpress: () => import("../../components/modules/express"),
   },
   data() {
     return {
@@ -142,16 +124,12 @@ export default {
   },
   async created() {
     await this.grConfigFn();
-    this.businessinfo=this.business
 	this.grData = this.data;
     await this.getGrlbDicFn(this.config);
   },
   watch: {
     data(nVal, oVal) {
       this.grData = nVal;
-	},
-	business(nVal, oVal) {
-      this.businessinfo = nVal;
 	},
   },
   methods: {
@@ -172,7 +150,16 @@ export default {
     async getGrlbDicFn(data) {
       data.sfyd = data.type;
       await this.$api.getGrlbDic(data).then((res) => {
-        this.grlbOpts = res;
+				//已登权利人不可添加
+				if(this.config.type=='已登'){
+					this.grlbOpts = res.filter(item=>{
+						if(item.dicKey!='出让方'&&item.dicKey!='抵押人'&&item.dicKey!='出租方'&&item.dicKey!='被限制方'){
+							return item
+						}
+					});
+				}else{
+					this.grlbOpts = res;
+				}
       });
     },
     //添加人

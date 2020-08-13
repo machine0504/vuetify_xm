@@ -1,19 +1,25 @@
 <template>
-  <div style="padding:8px 0">
-        <v-card outlined>
-      <!-- <v-card-title style="color:#F0AD4E">合同信息</v-card-title> -->
-      <bit-title title="付款信息" style="margin-left:16px"></bit-title>
+  <div>
+    <bit-title title="付款信息"></bit-title>
+    <v-card outlined>
       <v-form>
         <v-container>
           <v-row>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="付款方姓名"></bit-input>
+              <bit-select
+                auto-grow
+                label="付款方姓名"
+                :items="grData"
+                v-model="busiDaTa.zjjg_fkfqc"
+                itemValue="grqch"
+                itemText="grqch"
+              ></bit-select>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="付款方银行卡号"></bit-input>
+              <bit-select auto-grow label="付款方开户银行" v-model="busiDaTa.zjjg_fkfkhyh" :items="items"></bit-select>
             </v-col>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="付款方开户银行"></bit-input>
+              <bit-input auto-grow label="付款方银行卡号" v-model="busiDaTa.zjjg_fkfyhkh"></bit-input>
             </v-col>
           </v-row>
         </v-container>
@@ -25,20 +31,44 @@
 export default {
   data() {
     return {
-      isbinan:true,
-      isbin: "并案",
-      isnobin:'不并案',
-      items1: ["商业贷款", "公积金贷款", "组合贷款"],
-      items2: ["一次性付款", "分期付款", "其他方式"],
-      isdai: "商业贷款",
-      isnodai:"一次性付款",
+      grData: [],
+      busiData:{},
+      items: ["建设银行", "工商银行"],
     };
   },
+  props: {
+    title: {
+      type: String,
+      default: "",
+    },
+    item: {
+      type: Array,
+      default: () => {
+        return [];
+      },
+    },
+    data: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+  },
   created() {
-    
+    this.grData = this.item;
+    console.log(898,this.grData)
+    this.busiDaTa=this.data;
+    this.busiDaTa.zjjg_fkfkhyh='建设银行'
+    this.busiDaTa.zjjg_fkfqc=this.grData[0].grqch
   },
-  methods: {
-
+  watch: {
+    data(nVal, oVal) {
+      this.busiData = nVal;
+    },
+    item(nVal, oVal) {
+      this.grData = nVal;
+    },
   },
+  methods: {},
 };
 </script>
