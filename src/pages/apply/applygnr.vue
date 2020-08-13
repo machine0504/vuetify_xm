@@ -53,7 +53,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
+							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -227,11 +227,11 @@ export default {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
-				console.log("modulesData");
-				console.log(this.modulesData);
+
 				// this.modulesData.jd_gr = this.modulesData.yd_gr.slice();
 				this.modulesData.jd_ql = JSON.parse(JSON.stringify(this.modulesData.yd_ql));
-
+				console.log("modulesData");
+				console.log(this.modulesData);
 				this.isLoad = false;
 				await this.$loading.hide();
 			}).catch(async err=>{
@@ -321,7 +321,7 @@ export default {
 		async getZjlbFn() {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-				this.zjlbData = res.seller;
+				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
 			}).catch(async err => {
