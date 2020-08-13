@@ -71,4 +71,10 @@ export default [
         component: () => import('@/pages/ctt/ht/custom-template/ContractEditOnePage'),
         meta:{ title: '合同编辑',cttBar: true}
     },
+    {
+        path: 'ht/clfmm',
+        name: 'ctt-ht-clfmm',
+        component: () => import('@/pages/ctt/ht/lygclf'),
+        meta:{ title: '存量房买卖合同',cttBar: true}
+    },
 ]
