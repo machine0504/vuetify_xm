@@ -231,6 +231,7 @@ export default {
 		//初始化
 		async init1() {
 			this.ywxh = this.$route.query.ywxh;
+			this.zjlbLoadSt= '';
 			this.htwh = null;
 			this.ywbh = '';
 			this.jdrData = [];
