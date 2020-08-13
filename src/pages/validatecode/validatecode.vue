@@ -16,7 +16,7 @@
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}" :jtinfo="jtinfo"></gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -46,9 +46,9 @@
 				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
 			</template>
 			<!-- 收件信息 -->
-			<template>
+			<!-- <template>
 				<express :title="express" v-if="modulesData.jd_gr.length>0" :item="modulesData.jd_gr"></express>
-			</template>
+			</template> -->
 			<!-- 收款信息 -->
 			<template>
 				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
@@ -117,9 +117,9 @@ import ql from '@/components/modules/ql.vue';
 import ghm from "@/components/modules/ghm.vue";
 import ydht from "@/components/modules/ydht.vue";
 import jdht from "@/components/modules/jdht.vue";
-import express from "@/components/modules/express.vue";
+// import express from "@/components/modules/express.vue";
 export default {
-	components: { hd,gr,f,ql,upLoad ,ghm, ydht, jdht, express},
+	components: { hd,gr,f,ql,upLoad ,ghm, ydht, jdht},
 	data() {
 		return {
 			formRules,
@@ -138,6 +138,8 @@ export default {
 			ydht: "收款信息",
 			jdht: "付款信息",
 			express: "EMS快递",
+			//不显示家庭信息
+			jtinfo:0
 		};
 	},
 	async activated() {
