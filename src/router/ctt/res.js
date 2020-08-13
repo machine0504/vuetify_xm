@@ -72,13 +72,13 @@ export default [
 	},
 	{
 		path: 'res/c1/change',
-		name: 'ctt-res-c1-xx',
+		name: 'ctt-res-c1-change',
 		component: () => import('@/pages/ctt/res/c1/change'),
 		meta:{ title: '层变更详情',cttBar: true}
 	},
 	{
 		path: 'res/c1/split',
-		name: 'ctt-res-c1-xx',
+		name: 'ctt-res-c1-split',
 		component: () => import('@/pages/ctt/res/c1/split'),
 		meta:{ title: '层拆分详情',cttBar: true}
 	},
@@ -95,7 +95,7 @@ export default [
 	},
 	{
 		path: 'res/h/change',
-		name: 'ctt-res-h-xx',
+		name: 'ctt-res-h-change',
 		component: () => import('@/pages/ctt/res/h/change'),
 		meta:{ title: '户变更详情',cttBar: true}
 	},
@@ -107,7 +107,7 @@ export default [
 	},
 	{
 		path: 'res/h/split',
-		name: 'ctt-res-h-xx',
+		name: 'ctt-res-h-split',
 		component: () => import('@/pages/ctt/res/h/split'),
 		meta:{ title: '户拆分详情',cttBar: true}
 	},
