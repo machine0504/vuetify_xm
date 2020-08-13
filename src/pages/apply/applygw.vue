@@ -91,17 +91,10 @@
 						</v-btn>
 					</div>
 				</div>
-				<!-- 上传资料-->
-				<div class="modules-div">
-					<template v-if="zjlbLoadSt != 'success'">
-						<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-						<!-- 骨架加载 -->
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-					</template>
-					<template v-if="zjlbLoadSt == 'success'">
+				
+				<!-- 上传资料 拉取-->
+				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
+					<template v-if="zjlbData && zjlbData.length>0">
 						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
 				</div>
@@ -328,7 +321,7 @@ export default {
 		async getZjlbFn() {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-				this.zjlbData = res.seller;
+				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
 			}).catch(async err => {
