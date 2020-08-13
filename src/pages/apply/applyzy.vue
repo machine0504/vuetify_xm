@@ -128,7 +128,7 @@
       </template>
       <!-- 水电气有线电视过户 -->
       <template>
-        <gh :title="ghinfo" v-if="modulesData.yd_gr.length>0"></gh>
+        <gh :title="ghinfo" v-if="modulesData.yd_gr.length>0" :data="modulesData.ldgh"></gh>
       </template>
       <!-- 下一步 填写合同-->
       <template v-if="this.ywbh == ''">
@@ -385,7 +385,7 @@ export default {
       	await this.$loading.hide();
       	await this.$bit.scrollToErr();
       }
-    //   console.log(this.modulesData);
+      // console.log(this.modulesData);
     },
     //下一步填写合同
     async goNextFn() {
