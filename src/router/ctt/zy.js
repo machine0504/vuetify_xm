@@ -38,7 +38,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/zd/change',
-		name: 'ctt-ziyuan-zd-xx',
+		name: 'ctt-ziyuan-zd-change',
 		component: () => import('@/pages/ctt/ziyuan/zd/change'),
 		meta:{ title: '宗地变更详情',cttBar: true}
 	},
@@ -56,7 +56,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/zd/split',
-		name: 'ctt-ziyuan-zd-xx',
+		name: 'ctt-ziyuan-zd-split',
 		component: () => import('@/pages/ctt/ziyuan/zd/split'),
 		meta:{ title: '宗地拆分详情',cttBar: true}
 	},
@@ -165,7 +165,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/zh1/change',
-		name: 'ctt-ziyuan-zh1-xx',
+		name: 'ctt-ziyuan-zh1-change',
 		component: () => import('@/pages/ctt/ziyuan/zh1/change'),
 		meta:{ title: '幢变更详情',cttBar: true}
 	},
@@ -183,7 +183,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/zh1/split',
-		name: 'ctt-ziyuan-zh1-xx',
+		name: 'ctt-ziyuan-zh1-split',
 		component: () => import('@/pages/ctt/ziyuan/zh1/split'),
 		meta:{ title: '幢拆分详情',cttBar: true}
 	},
@@ -217,7 +217,7 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/zh1/detail'),
 		meta:{ title: '幢业务详情',cttBar: true}
 	},
-	
+
 	//层
 	{
 		path: 'ziyuan/c1/xjsq',
@@ -257,7 +257,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/c1/change',
-		name: 'ctt-ziyuan-c1-xx',
+		name: 'ctt-ziyuan-c1-change',
 		component: () => import('@/pages/ctt/ziyuan/c1/change'),
 		meta:{ title: '层变更详情',cttBar: true}
 	},
@@ -275,7 +275,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/c1/split',
-		name: 'ctt-ziyuan-c1-xx',
+		name: 'ctt-ziyuan-c1-split',
 		component: () => import('@/pages/ctt/ziyuan/c1/split'),
 		meta:{ title: '层拆分详情',cttBar: true}
 	},
@@ -348,7 +348,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/h/change',
-		name: 'ctt-ziyuan-h-xx',
+		name: 'ctt-ziyuan-h-change',
 		component: () => import('@/pages/ctt/ziyuan/h/change'),
 		meta:{ title: '户变更详情',cttBar: true}
 	},
@@ -372,7 +372,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/h/split',
-		name: 'ctt-ziyuan-h-xx',
+		name: 'ctt-ziyuan-h-split',
 		component: () => import('@/pages/ctt/ziyuan/h/split'),
 		meta:{ title: '户拆分详情',cttBar: true}
 	},
@@ -439,7 +439,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/dw/change',
-		name: 'ctt-ziyuan-dw-xx',
+		name: 'ctt-ziyuan-dw-change',
 		component: () => import('@/pages/ctt/ziyuan/dw/change'),
 		meta:{ title: '单位变更详情',cttBar: true}
 	},
@@ -475,7 +475,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/dw/split',
-		name: 'ctt-ziyuan-dw-xx',
+		name: 'ctt-ziyuan-dw-split',
 		component: () => import('@/pages/ctt/ziyuan/dw/split'),
 		meta:{ title: '单位拆分详情',cttBar: true}
 	},
@@ -491,7 +491,7 @@ export default [
 		component: () => import('@/pages/ctt/ziyuan/dw/detail'),
 		meta:{ title: '单位业务详情',cttBar: true}
 	},
-	
+
 	//个人
 	{
 		path: 'ziyuan/gr/xjsq',
@@ -531,7 +531,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/gr/change',
-		name: 'ctt-ziyuan-gr-xx',
+		name: 'ctt-ziyuan-gr-change',
 		component: () => import('@/pages/ctt/ziyuan/gr/change'),
 		meta:{ title: '个人变更详情',cttBar: true}
 	},
