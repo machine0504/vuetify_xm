@@ -41,7 +41,22 @@
 			
 				</div>
 			</template>
-			
+			<!-- 付款信息 -->
+			<template>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
+			</template>
+			<!-- 收件信息 -->
+			<template>
+				<express :title="express" v-if="modulesData.jd_gr.length>0" :item="modulesData.jd_gr"></express>
+			</template>
+			<!-- 收款信息 -->
+			<template>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+			</template>
+			<!-- 水电气有线电视过户 -->
+			<template>
+				<ghm :title="ghinfo" v-if="modulesData.yd_gr.length>0&&ywdy.hddy.llywmc.indexOf('存量房转移')!==-1" :data="modulesData.ldgh"></ghm>
+			</template>
 			<!-- 合同预览 -->
 			<template v-if="htyl && htyl.length>0">
 				<div class="modules-div">
@@ -99,8 +114,12 @@ import hd from '@/components/modules/hd.vue';
 import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
 import ql from '@/components/modules/ql.vue';
+import ghm from "@/components/modules/ghm.vue";
+import ydht from "@/components/modules/ydht.vue";
+import jdht from "@/components/modules/jdht.vue";
+import express from "@/components/modules/express.vue";
 export default {
-	components: { hd,gr,f,ql,upLoad },
+	components: { hd,gr,f,ql,upLoad ,ghm, ydht, jdht, express},
 	data() {
 		return {
 			formRules,
@@ -114,7 +133,11 @@ export default {
 			zjlbData: [],
 			zjlbLoadSt: '',
 			htwh:null,
-			htyl:null
+			htyl:null,
+			ghinfo: "水、电、气、有线电视联动过户",
+			ydht: "收款信息",
+			jdht: "付款信息",
+			express: "EMS快递",
 		};
 	},
 	async activated() {
