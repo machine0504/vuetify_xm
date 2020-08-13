@@ -1,3 +1,5 @@
+import printCss from '@/pages/ctt/ht/custom-template/AdminTemplateEditOnePage/printCss'
+
 export const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
 export const INPUT_TYPE_FREE_INPUT = 'freeInput'
 export const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
@@ -325,6 +327,14 @@ export const ywInfoQueryConfig = [
             {name: '封闭阳台数量', id: 'h#fbytsl'},
             {name: '开放阳台数量', id: 'h#kfytsl'},
         ]
+    },
+    {
+        name:'合同号',
+        id: 'htbh'
+    },
+    {
+        name:'业务编号',
+        id: 'ywbh'
     }
 ]
 
@@ -725,18 +735,28 @@ export const readFileContent = (file) => {
         console.log("文件名:" + name + "大小:" + size);
 
         let reader = new FileReader();//这是核心,读取操作就是由它完成.
-        reader.readAsText(file);//读取文件的内容,也可以读取文件的URL
-        let _this = this
+        // reader.readAsText(file);//读取文件的内容,也可以读取文件的URL
+        reader.readAsDataURL(file)
+
         reader.onload = function () {
             //当读取完成后回调这个函数,然后此时文件的内容存储到了result中,直接操作即可
             // console.log(this.result);
-            resolve(this.result)
+            resolve({name,size,data:this.result})
         }
         reader.onerror = function (err){
             reject(err)
         }
     })
 
+}
+
+export const pagePrint = (printCss,printHtml) => {
+    const newWin = window.open('', 'newWindow');
+    let html = `<html><head><meta charset="utf-8"><title>合同</title><style>${printCss}</style></head><body>${printHtml}</body></html>`
+    console.log(html)
+    newWin.document.write(html);
+    newWin.print();
+    newWin.close(); // 打印完成后关闭
 }
 
 

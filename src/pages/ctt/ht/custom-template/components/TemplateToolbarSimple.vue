@@ -7,25 +7,15 @@
             <v-divider vertical></v-divider>
             <v-btn @click="$refs.templateFile.click()">
                 <v-icon class="mr-1">mdi-file-word-box-outline</v-icon>
-                模版文件导入
+                导入模版文件
                 <input type="file"
                        style="display: none"
                        ref="templateFile"
-                       accept=".doc,.docx,.html"
-                       @change="insertTextFromFile" />
+                       accept=".doc,.docx"
+                       @input="insertTextFromFile" />
             </v-btn>
             <v-divider vertical></v-divider>
 
-            <!--            <v-btn text-->
-            <!--                   @click="insertNewParagraphBefore">-->
-            <!--                前方插入段落-->
-            <!--            </v-btn>-->
-            <!--            <v-divider vertical></v-divider>-->
-            <!--            <v-btn text-->
-            <!--                   @click="insertNewParagraphAfter">-->
-            <!--                后方插入段落-->
-            <!--            </v-btn>-->
-            <!--            <v-divider vertical></v-divider>-->
             <!--            <v-btn text-->
             <!--                   @click="execCommandUndo">-->
             <!--                文本撤销-->
@@ -38,7 +28,7 @@
             <!--            <v-divider vertical></v-divider>-->
             <v-btn @click="newInsertInputInParagraph">
                 <v-icon class="mr-1">mdi-form-textbox</v-icon>
-                替换成输入框
+                设置输入框
             </v-btn>
             <v-divider vertical></v-divider>
         </v-toolbar>
@@ -81,6 +71,7 @@ import {
     toolbarHandler,
 } from '@/pages/ctt/ht/custom-template/cfg'
 import {readFileContent} from '@/pages/ctt/ht/custom-template/cfg'
+import {contractWordToHtml} from '@/apis/ctt-ht'
 
 export default {
     name: "TemplateToolbar",
@@ -103,54 +94,58 @@ export default {
         execCommandRedo() {
             document.execCommand('redo', false, null)
         },
-        insertNewParagraphBefore() {
-
-        },
-        insertNewParagraphAfter() {
-
-        },
         insertTextFromFile(event) {
-            readFileContent(event.target.files[0]).then(data => {
-                // console.log(data)
-                if (data) {
-                    //对html内容处理
-                    //截取body
-                    let start = /<body.*?>/.exec(data)
-                    if (start.index && start[0]) {
-                        let startIndex = start.index + start[0].length
-                        let end = /<\/body>/.exec(data)
-                        if (end && end.index) {
-                            let endIndex = end.index
-                            data = data.substr(startIndex, endIndex - startIndex)
-                        }
-                        // console.log(data)
-                    }
-                    // <br style="page-break-before:always; clear:both" />
-
-                    //替换换行符
-                    // data = data.replace(/<br style="page-break-before:always; clear:both" \/>/g, '<div style="page-break-before:always; clear:both;display: inline"><br/></div>')
-
-                    let dom = this.getEditDom()
-                    dom.innerHTML = data
-                    //根据dom替换换行符
-                    let brDomList = dom.getElementsByTagName('br')
-                    for (let brDom of brDomList) {
-                        console.log(brDom, this.getStyle(brDom, 'page-break-before'))
-                        if (this.getStyle(brDom, 'page-break-before') === 'always') {
-                            let divDom = document.createElement('div')
-                            divDom.classList.add('page-break')
-                            divDom.innerHTML = '<br/>'
-                            console.log(divDom)
-
-                            if (brDom.parentElement.nodeName === 'P') {
-                                this.addElement(brDom.parentElement, divDom)
-                            } else {
-                                this.addElement(brDom, divDom)
-                            }
-                            brDom.remove()
-                        }
-                    }
+            readFileContent(event.target.files[0]).then(file => {
+                // console.log(file)
+                let type = file.name.substring(file.name.lastIndexOf('.') + 1);
+                if (type.toLowerCase() != "doc" && type.toLowerCase() != 'docx') {
+                    this.$message.error("格式错误，请上传 doc、docx 格式文件")
+                    return;
                 }
+
+                let base64 = file.data.substring(file.data.indexOf(',')+1)
+                //发往后台转换
+                contractWordToHtml(file.name,base64).then( data => {
+                    console.log('返回html',data)
+                    if (data) {
+                        //对html内容处理
+                        //截取body
+                        let start = /<body.*?>/.exec(data)
+                        if (start.index && start[0]) {
+                            let startIndex = start.index + start[0].length
+                            let end = /<\/body>/.exec(data)
+                            if (end && end.index) {
+                                let endIndex = end.index
+                                data = data.substr(startIndex, endIndex - startIndex)
+                            }
+                            // console.log(data)
+                        }
+
+                        let dom = this.getEditDom()
+                        dom.innerHTML = data
+                        //根据dom替换换行符
+                        let brDomList = dom.getElementsByTagName('br')
+                        for (let brDom of brDomList) {
+                            console.log(brDom, this.getStyle(brDom, 'page-break-before'))
+                            if (this.getStyle(brDom, 'page-break-before') === 'always') {
+                                let divDom = document.createElement('div')
+                                divDom.classList.add('page-break')
+                                divDom.innerHTML = '<br/>'
+                                console.log(divDom)
+
+                                if (brDom.parentElement.nodeName === 'P') {
+                                    this.addElement(brDom.parentElement, divDom)
+                                } else {
+                                    this.addElement(brDom, divDom)
+                                }
+                                brDom.remove()
+                            }
+                        }
+                    }
+                })
+
+            }).catch(err => {
+                console.log(err)
             })
         },
 
@@ -276,24 +271,6 @@ export default {
                 content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
             }
         },
-        /**
-         * 将内容中全部替换输入框
-         */
-        insertAllInput() {
-            console.log('insertAll')
-            let dom = this.getEditDom()
-            for (let paragraphDom of dom.getElementsByTagName("p")) {
-                let childDom = paragraphDom.childNodes
-                console.log(childDom)
-                //todo
-
-
-            }
-        },
-        /**
-         *
-         */
-
 
         /**
          * 在编辑内容中插入分页符

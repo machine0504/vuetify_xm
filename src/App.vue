@@ -95,7 +95,7 @@ export default {
 	},
 	async created() {
 		this.load();
-		await this.getTempSelectList();
+		// await this.getTempSelectList();
 		//await this.$loading.hide();
 	},
 	async mounted() {
