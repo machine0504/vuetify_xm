@@ -401,17 +401,17 @@ export default {
 			}
 			if(this.modulesData.jd_gr.length==0){
 				this.btnType.type = 'share';
-				this.btnType.str = `分享二维码给${jdStr}`;
+				this.btnType.str = jdStr;
 				this.btnType.path = '/validatecode';
 				this.btnType.param = 'autofill='+jdQl;
 			}else if (this.modulesData.yd_gr.length==0){
 				this.btnType.type = 'share';
-				this.btnType.str = `分享二维码给${ydStr}`;
+				this.btnType.str = ydStr;
 				this.btnType.path = '/validatecode';
 				this.btnType.param = 'autofill='+ydQl;
 			}else if(this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr!='是'){
 				this.btnType.type = 'share';
-				this.btnType.str = `分享二维码给抵押权人`;
+				this.btnType.str = '抵押权人';
 				this.btnType.path = '/validatecode';
 				this.btnType.param = 'autofill=jd_dyq';
 			}else{
