@@ -82,6 +82,15 @@
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
 										</v-stepper-content>
 									</template>
+									<!-- 未进行的业务 -->
+									<template v-if="lc.zt+''=='null'">
+										<v-stepper-step step="">
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div class="zw"></div>
+										</v-stepper-content>
+									</template>
 									<v-divider v-if="index<processData.length-1" style="display: none !important;"></v-divider>
 								</div>
 							</v-stepper>
