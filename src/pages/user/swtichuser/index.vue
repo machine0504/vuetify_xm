@@ -106,24 +106,22 @@ export default {
 			]
 		};
 	},
-	async created() {
+    created() {
 		//默认进来选中角色
-		await this.$http.get('/v1/user/getSession').then(res => {
-			console.log(res);
-			for (let i in this.items) {
-				if (res.dwinfo !== undefined) {
-					if (this.items[i].text === res.dwinfo.dwlb) {
-						this.item = Number(i);
-					}
+	let res=JSON.parse(localStorage.getItem('_userinfo'))
+		this.items.forEach((v,i)=>{
+			if(res.dwinfo !== undefined){
+				if(v.text===res.dwinfo.dwlb){
+					this.item=Number(i)
+				}
+			}else{
+				if (res.grxh === 71162) {
+					this.item = 5;
 				} else {
-					if (res.userinfo.grxh === 71162) {
-						this.item = 5;
-					} else {
-						this.item = 1;
-					}
+					this.item = 1;
 				}
 			}
-		});
+		})
 	},
 	methods: {
 		async loginFn(logData) {
