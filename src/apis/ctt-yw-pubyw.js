@@ -35,7 +35,7 @@ Vue.prototype.p_loadMore = async (_this, listNameStr, otherUrl, paramData, ifRef
 		paramData = {};
 	}
 	paramData.currPageNo = Vue.prototype.pageNo;
-	paramData.pageSize = 6;
+	paramData.pageSize = 10;
 	//发送请求
 	await http.post(otherUrl, paramData).then(async data => {
 		console.log("处理结果")
