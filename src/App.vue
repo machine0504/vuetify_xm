@@ -8,20 +8,34 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span style="cursor: pointer;" @click="() => {$router.replace('/index');}">
+					<span
+						style="cursor: pointer;"
+						@click="
+							() => {
+								$router.replace('/index');
+							}
+						"
+					>
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn v-if="dqCity!=''" icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="geolocationFn">
+						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="changeBaseUrl">
 							<v-icon size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
 						</v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
+							<input
+								type="file"
+								class="fileBtn"
+								@change="handleFiles($event)"
+								style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
+								capture="camera"
+								accept=".png, .jpg, .jpeg"
+							/>
 							<v-icon>mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
 						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
@@ -66,7 +80,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
-			routerShow:true,
+			routerShow: true,
 			dialog: true,
 			appShow: true,
 			dqversion: '',
@@ -81,8 +95,8 @@ export default {
 				progress: 0,
 				await: true
 			},
-			dqCity:'',
-			cityOpts:[],
+			dqCity: '',
+			cityOpts: []
 		};
 	},
 	computed: {
@@ -99,67 +113,189 @@ export default {
 		//await this.$loading.hide();
 	},
 	async mounted() {
-		await this.getConfigJson();
-		if (window.cordova) {
-			this.appShow = false;
-			await this.updateAppFn();
-		}
+		await this.getConfigJson(async ()=>{
+			if (window.cordova) {
+				this.appShow = false;
+				await this.updateAppFn();
+			}
+		});
 	},
 
 	methods: {
 		//获取config.json
-		async getConfigJson(){
-			console.log(window.baseConfig.baseUrl)
-			await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
-				if(window.baseConfig.versionType.indexOf('test')>0){
-					res.forEach(val=>{
-						this.cityOpts.push({
-							name:val.name,
-							baseUrl:val.testenv.h5apiurl,
-							versionType:val.testenv.type
-						})
-					})
-				}else if(window.baseConfig.versionType.indexOf('prod')>0){
-					this.cityOpts.push({
-						name:val.name,
-						baseUrl:val.prodenv.h5apiurl,
-						versionType:val.prodenv.type
-					})
+		async getConfigJson(callback) {
+			this.dqCity = window.baseConfig.name;
+			let res = [
+				{
+					name: 'aws',
+					sship: '172.31.3.230',
+					sshport: '22022',
+					testenv: {
+						type: 'aws-test',
+						h5apiurl: 'http://yth.bit-service.com:30999/ii-ui',
+						androidversion: 'http://yth.bit-service.com:30987/download/apk/version.json'
+					},
+					prodenv: {
+						type: 'aws-prod',
+						h5apiurl: 'http://yth.bit-service.com:30997/ii-ui',
+						androidversion: 'http://yth.bit-service.com:30988/download/apk/version.json'
+					}
+				},
+				{
+					name: '铜陵市',
+					testenv: {
+						type: 'tl-test',
+						h5apiurl: 'http://ythtest.tlsbdc.cn:8080/ii-ui',
+						androidversion: 'http://yth.bit-service.com:30987/download/apk/version.json'
+					},
+					prodenv: {
+						type: 'tl-prod',
+						h5apiurl: 'http://192.168.125.26:8080/ii-ui',
+						androidversion: 'http://yth.bit-service.com:30988/download/apk/version.json'
+					}
+				},
+				{
+					name: '连云港',
+					sship: '117.60.146.227',
+					sshport: '8443',
+					testenv: {
+						type: 'lyg-test',
+						h5apiurl: 'http://bdc.mylyg.cn/ii-ui',
+						androidversion: ''
+					},
+					prodenv: {
+						type: 'lyg-prod',
+						h5apiurl: 'http://bdc.mylyg.cn/ii-ui',
+						androidversion: ''
+					}
+				},
+				{
+					name: '北海',
+					sship: '180.142.131.11',
+					sshport: '8443',
+					testenv: {
+						type: 'bh-test',
+						h5apiurl: 'http://180.142.131.11:8080/ii-ui',
+						androidversion: ''
+					},
+					prodenv: {
+						type: 'bh-prod',
+						h5apiurl: 'http://180.142.131.11:8080/ii-ui',
+						androidversion: ''
+					}
 				}
-				console.log('cityOpts',this.cityOpts);
-				this.cityOpts.forEach(val=>{
-					if(val.versionType==window.baseConfig.versionType){
-						this.dqCity = val.name;
-					}
-				})
-				await this.geolocationFn();
-			})
-		},
-		//获取定位
-		async geolocationFn() {
-			await this.$bit.geolocation().then(res => {
-				let hasDQ = false;
-				let geolocationUrl = '';
-				this.cityOpts.forEach(val=>{
-					if(val.name==res||val.name==(res+'').replace('市','')){
-						hasDQ = true;
-						geolocationUrl = val.baseUrl;
-					}
+			];
+			if (window.baseConfig.versionType.indexOf('test') > 0) {
+				res.forEach(val => {
+					this.cityOpts.push({
+						name: val.name,
+						baseUrl: val.testenv.h5apiurl,
+						versionType: val.testenv.type
+					});
 				});
-				if(hasDQ&&geolocationUrl!=window.baseConfig.baseUrl){
-					this.$confirm(`定位显示您在:${res}!`,[{text:'不切换'},{text:`切换到${res}`,onPress:()=>{
-						this.dqCity = res;
-						console.log('切换前:',window.baseConfig.baseUrl)
-						window.baseConfig.baseUrl = geolocationUrl?geolocationUrl:window.baseConfig.baseUrl;
-						this.routerShow = false;
-						let timer =  setTimeout(()=>{
-							clearTimeout(timer);
-							this.routerShow = true;
-							console.log('切换后:',window.baseConfig.baseUrl)
-						},0)
-					}}]);
+			} else if (window.baseConfig.versionType.indexOf('prod') > 0) {
+				this.cityOpts.push({
+					name: val.name,
+					baseUrl: val.prodenv.h5apiurl,
+					versionType: val.prodenv.type
+				});
+			}
+			console.log('cityOpts', this.cityOpts);
+			this.cityOpts.forEach(val => {
+				if (val.versionType == window.baseConfig.versionType) {
+					this.dqCity = val.name;
 				}
 			});
+			if(callback){callback()}
+			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
+			// 	if(window.baseConfig.versionType.indexOf('test')>0){
+			// 		res.forEach(val=>{
+			// 			this.cityOpts.push({
+			// 				name:val.name,
+			// 				baseUrl:val.testenv.h5apiurl,
+			// 				versionType:val.testenv.type
+			// 			})
+			// 		})
+			// 	}else if(window.baseConfig.versionType.indexOf('prod')>0){
+			// 		this.cityOpts.push({
+			// 			name:val.name,
+			// 			baseUrl:val.prodenv.h5apiurl,
+			// 			versionType:val.prodenv.type
+			// 		})
+			// 	}
+			// 	console.log('cityOpts',this.cityOpts);
+			// 	this.cityOpts.forEach(val=>{
+			// 		if(val.versionType==window.baseConfig.versionType){
+			// 			this.dqCity = val.name;
+			// 		}
+			// 	})
+			// 	await this.geolocationFn();
+			// })
+		},
+		//获取定位
+		async geolocationFn(callback) {
+			if(window.AmapLocation){
+				console.log('开始定位...');
+				// 进行定位
+				let config = {
+				  // ios配置
+				  locationTimeout: 10, // 定位Timeout(s)
+				  reGeocodeTimeout: 10, // 地址信息Timeout(s)
+				  iosAccuracy: 1000, // 精确度(m)
+				  distanceFilter: 10, // 连续定位最小位移(m)
+				  watchWithReGeocode: false, // 连续定位是否返回地址信息
+				  iosBackground: true, // 后台定位
+				  // android配置
+				  interval: 2000, // 连续定位时间间隔（ms）
+				  androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
+				  needAddress: true // 是否返回地址信息
+				}
+				window.AmapLocation.getCurrentPosition(config,res=>{
+						console.log('定位成功====',res.city)
+				    let hasDQ = false;
+				    let geolocationUrl = '';
+				    this.cityOpts.forEach(val => {
+				    	if (val.name == res.city || val.name == (res.city + '').replace('市', '')) {
+				    		hasDQ = true;
+				    		geolocationUrl = val.baseUrl;
+				    	}
+				    });
+				    if (geolocationUrl != window.baseConfig.baseUrl) {
+				    	this.$confirm(`定位显示您在:${res.city}!`, [
+				    		{ text: '不切换' },
+				    		{
+				    			text: `切换到${res.city}`,
+				    			onPress: () => {
+				    				this.dqCity = res.city;
+				    				console.log('切换前:', window.baseConfig.baseUrl);
+				    				window.baseConfig.baseUrl = geolocationUrl ? geolocationUrl : window.baseConfig.baseUrl;
+				    				this.routerShow = false;
+				    				let timer = setTimeout(() => {
+				    					clearTimeout(timer);
+				    					this.routerShow = true;
+				    					console.log('切换后:', window.baseConfig.baseUrl);
+											if(callback){callback()}
+				    				}, 0);
+				    			}
+				    		}
+				    	]);
+				    }else{
+							if(callback){callback()}
+						}
+				  },
+				  e => {
+						console.log('定位失败====',JSON.stringify(e))
+						if(callback){callback()}
+				});
+			}else{
+				if(callback){callback()}
+			}
+		},
+		//APP切换baseurl &&window.cordova
+		async changeBaseUrl(){
+			if(this.cityOpts.length>0){
+				alert(JSON.stringify(this.cityOpts))
+			}
 		},
 		//扫描二维码
 		fnScan() {
@@ -174,7 +310,8 @@ export default {
 					} else {
 						this.$confirm(url.result, [{ text: '好的' }]);
 					}
-				}).catch(err => {
+				})
+				.catch(err => {
 					this.$message.error(err);
 				});
 		},
@@ -199,7 +336,7 @@ export default {
 				}
 			}
 		},
-		
+
 		handleFiles(f) {
 			f.stopPropagation();
 			f.preventDefault();
@@ -208,7 +345,7 @@ export default {
 				reader.onload = (function(theFile) {
 					return function(e) {
 						qrcode.decode(e.target.result);
-						f.target.value='';
+						f.target.value = '';
 					};
 				})(f[i]);
 				reader.readAsDataURL(f.target.files[i]);
@@ -249,11 +386,11 @@ export default {
 				alert('浏览器不支持');
 			}
 		},
-		
+
 		//字典获取
-		async getTempSelectList(){
+		async getTempSelectList() {
 			//数据字典
-			await this.$http.get('/dictionary/all',{bitload:false}).then(res => {
+			await this.$http.get('/dictionary/all', { bitload: false }).then(async res => {
 				let tempSelectList = {};
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
@@ -263,15 +400,15 @@ export default {
 						tempSelectList[dicObj.dictype].push(dicObj);
 					}
 				}
-				window.localStorage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+				await this.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
 				//将数据字典挂载到vue上
 				Vue.prototype.$selectList = tempSelectList;
-			}).catch(err => {
+			}).catch(async err => {
 				console.log('数据字典错误!');
-				this.$confirm('数据字典错误!',[{text:'知道了'}])
+				await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
 			});
 		},
-		
+
 		//更新APP
 		async updateAppFn() {
 			let _this = this;
@@ -282,7 +419,7 @@ export default {
 					return;
 				}
 				console.log('进入cordova');
-				document.addEventListener('deviceready',() => {
+				document.addEventListener( 'deviceready', () => {
 						console.log('cordova初始化完成');
 						cordova.getAppVersion.getVersionNumber().then(async version => {
 								//当前版本
@@ -335,20 +472,25 @@ export default {
 															}
 														}
 														_this.appShow = true;
+														_this.geolocationFn();
 													},
 													function(err) {
 														console.log('获取APP URL失败:', JSON.stringify(err));
 														_this.appShow = true;
+														_this.geolocationFn();
 													}
 												);
 												_this.appShow = true;
+												_this.geolocationFn();
 											}, 0);
 										}
-									}).catch(err => {
+									})
+									.catch(err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));
 										alert('获取配置文件失败,请重新打开APP!');
 									});
-							}).catch(err => {
+							})
+							.catch(err => {
 								console.log('获取版本失败：', JSON.stringify(err));
 								alert('获取版本失败,请重新打开APP!');
 							});
@@ -362,7 +504,10 @@ export default {
 			let _this = this;
 			console.log('删除文件路径：', cordova.file.externalDataDirectory + fileName);
 			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fentry) {
-				fentry.getFile(fileName,{ create: false },function(fileEntry) {
+				fentry.getFile(
+					fileName,
+					{ create: false },
+					function(fileEntry) {
 						fileEntry.remove(
 							function() {
 								console.log('删除文件成功：');
@@ -386,7 +531,10 @@ export default {
 			let _this = this;
 			console.log('开始创建文件：');
 			window.resolveLocalFileSystemURL(cordova.file.externalDataDirectory, function(fs) {
-				fs.getFile(fileName,{ create: true, exclusive: true },function(fileEntry) {
+				fs.getFile(
+					fileName,
+					{ create: true, exclusive: true },
+					function(fileEntry) {
 						console.log('创建文件成功：', JSON.stringify(fileEntry));
 						_this.downLoadApp(fileEntry);
 					},
@@ -414,7 +562,10 @@ export default {
 					}
 				};
 				//下载APK
-				fileTransfer.download(uri,fileEntry.toURL(),function(entry) {
+				fileTransfer.download(
+					uri,
+					fileEntry.toURL(),
+					function(entry) {
 						if (_this.updateData.progress > 1 || _this.updateData.progress === 1) {
 							console.log('下载文件成功1：', JSON.stringify(entry));
 							console.log('下载文件成功2：', JSON.stringify(entry.toURL()));
@@ -441,7 +592,10 @@ export default {
 			let _this = this;
 			if (cordova) {
 				console.log('开始打开APK');
-				cordova.plugins.fileOpener2.showOpenWithDialog(filePath,'application/vnd.android.package-archive',function(data) {
+				cordova.plugins.fileOpener2.showOpenWithDialog(
+					filePath,
+					'application/vnd.android.package-archive',
+					function(data) {
 						console.log('打开APK成功');
 						if (navigator.app.exitApp) {
 							navigator.app.exitApp();

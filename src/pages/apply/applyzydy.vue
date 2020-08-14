@@ -192,6 +192,25 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
+			this.hdjdydm = null,
+			this.pageConfig = null,
+			this.ywbh = '',
+			this.ywxh = '',
+			this.hxh = '',
+			this.ywdy = null,
+			this.modulesData = {},
+			this.zjlbData =  [],
+			this.zjlbLoadSt =  '',
+			this.htwh = null,
+			this.htyl = null,
+			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''},
+			this.confirmData = {},
+			this.btnType = {
+				type:'',
+				str:'',
+				path:'',
+				param:''
+			}
 			if(this.$route.query.ywxh){
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
