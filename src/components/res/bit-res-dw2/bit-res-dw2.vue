@@ -15,7 +15,7 @@
 			 autofocus="" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select label="单位类型" :disabled="true" v-model="dw.dwlb" item-text="dickey" item-value="dickey" 
+			<bit-select label="单位类别" :disabled="true" v-model="dw.dwlb" item-text="dickey" item-value="dickey" 
 			 :items="$selectList.dwlx" clearable></bit-select>
 		</v-col>
 		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
