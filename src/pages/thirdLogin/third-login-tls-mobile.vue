@@ -23,8 +23,12 @@ export default {
 				delete queObj.token;
 				//单点登录
 				console.log('单点登录');
+				let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 				this.$bit.storage.clear();
 				this.$bit.session.clear();
+				if (tempSelectList) {
+					this.$bit.storage.setItem('tempSelectList', tempSelectList);
+				}
 				this.$store.commit('isLogin', false);
 				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`).then(async res => {
 					await this.$bit.storage.setItem('isLogin', true);

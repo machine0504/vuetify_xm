@@ -173,8 +173,12 @@ export default {
           {
             text: "知道了",
             onPress: () => {
+							let tempSelectList = this.$bit.storage.getItem('tempSelectList');
               this.$bit.storage.clear();
               this.$bit.session.clear();
+							if(tempSelectList){
+								this.$bit.storage.setItem('tempSelectList',tempSelectList);
+							}
               this.$bit.router.replace("/login");
             },
           },
@@ -184,6 +188,12 @@ export default {
           {
             text: "知道了",
             onPress: () => {
+							let tempSelectList = this.$bit.storage.getItem('tempSelectList');
+							this.$bit.storage.clear();
+							this.$bit.session.clear();
+							if(tempSelectList){
+								this.$bit.storage.setItem('tempSelectList',tempSelectList);
+							}
               if (this.$bit.storage.getItem("_fromLogin")) {
                 this.$bit.router.replace(
                   `${this.$bit.storage.getItem("_fromLogin")}`
@@ -592,6 +602,9 @@ export default {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
+					if (tempSelectList) {
+					  await this.$bit.storage.setItem("tempSelectList", tempSelectList);
+					}
           await this.$confirm("账号切换失败,请重新登录!", [
             {
               text: "知道了",
@@ -603,31 +616,7 @@ export default {
             },
           ]);
         });
-    },
-    //字典获取
-		// async getTempSelectList() {
-		// 	//数据字典
-		// 	let tempSelectList = this.$bit.storage.getItem('tempSelectList');
-		// 	if(!tempSelectList){
-		// 		await this.$http.get('/dictionary/all', { bitload: false }).then(res => {
-		// 			let tempSelectList = {};
-		// 			for (let dicObj of res) {
-		// 				if (tempSelectList[dicObj.dictype]) {
-		// 					tempSelectList[dicObj.dictype].push(dicObj);
-		// 				} else {
-		// 					tempSelectList[dicObj.dictype] = [];
-		// 					tempSelectList[dicObj.dictype].push(dicObj);
-		// 				}
-		// 			}
-		// 			this.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-		// 			//将数据字典挂载到vue上
-		// 			Vue.prototype.$selectList = tempSelectList;
-		// 		}).catch(err => {
-		// 			console.log('数据字典错误!');
-		// 			this.$confirm('数据字典错误!', [{ text: '知道了' }]);
-		// 		});
-		// 	}
-		// }
+    }
 
   },
 };
