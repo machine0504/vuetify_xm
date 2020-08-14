@@ -53,6 +53,7 @@
 			paramObj: null,
 			yw_obj: {},
 			zdxhItems: [],
+			ywdy: ''
 		}),
 		created() {
 			this.$getTop()
@@ -60,6 +61,7 @@
 			console.log('列表至详细的参数', this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//初始化宗地数据
 			zy_querybycjrdwmc_all('zd').then(res => {
 				if (res && res.rows && res.rows.length > 0) {
@@ -124,7 +126,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit() {
-				if (this.ywxh == 7943) {//幢变更-填写
+				if ('bg_tx' == this.ywdy) {//幢变更-填写
 					this.is_show_btn = true;
 				}
 			},
