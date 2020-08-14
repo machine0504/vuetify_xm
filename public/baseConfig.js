@@ -7,7 +7,7 @@
 const baseObj = window.baseObj?window.baseObj:null;
 
 if(baseObj){
-	
+	const name = baseObj.name;
 	const versionType = baseObj.versionType;
 	const baseUrl = baseObj.apiUrl;
 	const versionUrl = baseObj.versionurl;
@@ -19,6 +19,7 @@ if(baseObj){
 	
 	
 	window.baseConfig={
+		name:name,
 		baseUrl:baseUrl,
 		versionUrl:versionUrl,
 		versionType:versionType

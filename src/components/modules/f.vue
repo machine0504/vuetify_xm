@@ -55,8 +55,8 @@
 										<bit-select v-else auto-grow label="房屋类型" v-model="f.fwlx" :items="tempSelectList.fwlx" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled v-if="fConfig.f_disabled.includes('hxjg')" auto-grow label="户型结构" v-model="f.fwjg"></bit-input>
-										<bit-select v-else auto-grow label="户型结构" v-model="f.fwjg" :items="tempSelectList.hxjg" itemValue="dickey" itemText="dicvalue"></bit-select>
+										<bit-input disabled v-if="fConfig.f_disabled.includes('hxjg')" auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
+										<bit-select v-else auto-grow label="户型结构" v-model="f.hxjg" :items="tempSelectList.hxjg" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input :disabled="fConfig.f_disabled.includes('jzmj')" auto-grow label="建筑面积" v-model="f.jzmj" suffix="㎡"></bit-input>
