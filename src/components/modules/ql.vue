@@ -275,8 +275,7 @@ export default {
 						this.qlConfig.yyq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.xzq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 					}else if(this.config.hdbgdnr.indexOf('更内容')>0){
-						this.qlConfig.syq_disabled = ['qllb','bdcdyh','grqch'];
-						// this.qlConfig.syq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
+						this.qlConfig.syq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.dyq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.yyq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.xzq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
