@@ -3,6 +3,7 @@
 		<v-textarea
 			v-if="autoGrow"
 			class="bit-input-com"
+			:class="{'bit-required':required}"
 			persistent-hint
 			hide-details="auto"
 			:rows="rows"
@@ -127,6 +128,10 @@ export default {
 			type: Boolean,
 			default: false
 		},
+		required: {
+			type: Boolean,
+			default: false
+		}
 	},
 	data() {
 		return {

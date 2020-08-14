@@ -71,6 +71,19 @@
 				</v-card>
 			</v-dialog>
 		</template>
+		<!-- 环境选择 -->
+		<template>
+			<v-overlay :value="overlay_city">
+				<v-card light class="mx-auto pa-4 py-2" width="280">
+					<v-radio-group v-model="dqCity" :mandatory="false">
+						<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
+					</v-radio-group>
+					<v-card-actions style="justify-content:center">
+						<v-btn large color="success">切换</v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-overlay>
+		</template>
 	</v-app>
 </template>
 <script>
@@ -80,6 +93,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
+			overlay_city:false,
 			routerShow: true,
 			dialog: true,
 			appShow: true,

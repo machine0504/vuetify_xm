@@ -27,17 +27,19 @@ export default {
   },
   async created() {
     //默认进来选中角色
-    await this.$http.get("/v1/user/getSession").then(res => {
-      console.log(res);
-      this.items = res.ssdwlb;
-      let dqdwlb = res.dqdwlb[0].dwlb;
+    // await this.$http.get("/v1/user/getSession").then(res => {
+    //   console.log(res);
+      // this.items = res.ssdwlb;
+      let res=JSON.parse(localStorage.getItem('_ssdwlb'))
+      this.items=res
+      let dqdwlb = JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
       this.items.map((v, i) => {
         if (v.dwlb === dqdwlb) {
           this.item = i;
           return;
         }
       });
-    });
+    // });
   },
   methods: {
     async loginFn(logData) {

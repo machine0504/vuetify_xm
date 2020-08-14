@@ -250,6 +250,10 @@
 .bit-input-com.v-input.v-textarea .v-text-field__prefix::after{
 	padding-top: 3px;
 }
+.bit-input-com.v-input.v-textarea.bit-required .v-text-field__prefix,.bit-input-com.v-input.v-textarea.bit-required .v-text-field__prefix::after{
+	color: #ff5252 !important;
+	font-weight: 700;
+}
 .bit-input-com.v-input .v-text-field__suffix{
 	padding: 7px 2px 0 !important;
 	color: #f0ad4e !important;
