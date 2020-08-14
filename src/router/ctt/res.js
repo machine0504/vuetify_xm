@@ -34,6 +34,11 @@ export default [
 		meta:{ title: '幢'}
 	},
 	{
+		path: 'res/zh1/fklist',
+		component: () => import('@/pages/ctt/res/zh1/fklist'),
+		meta:{ title: '幢反馈'}
+	},
+	{
 		path: 'res/zh1/yw/detail',
 		component: () => import('@/pages/ctt/res/zh1/detail'),
 		meta:{ title: '幢业务详情',cttBar: true}
@@ -57,6 +62,11 @@ export default [
 		path: 'res/zh1/change',
 		component: () => import('@/pages/ctt/res/zh1/change'),
 		meta:{ title: '幢变更详情',cttBar: true}
+	},
+	{
+		path: 'res/lpb/lpb',
+		component: () => import('@/pages/ctt/res/lpb/lpb'),
+		meta:{ title: '楼盘表',cttBar: true}
 	},
     {
 	 	path: 'res/c1/list',

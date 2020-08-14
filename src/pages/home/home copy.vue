@@ -108,8 +108,12 @@ export default {
 					{
 						text: '知道了',
 						onPress: () => {
+							let tempSelectList = storage.getItem('tempSelectList');
 							this.$bit.storage.clear();
 							this.$bit.session.clear();
+							if(tempSelectList){
+								storage.setItem('tempSelectList',tempSelectList);
+							}
 							this.$bit.router.replace('/login');
 						}
 					}

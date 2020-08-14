@@ -47,6 +47,7 @@
 			oldItems: [], //合并前户集合
 			valid: true, //form表单校验结果
 			yw_obj:{},
+			ywdy: ''
 		}),
 		computed: {
 		},
@@ -56,7 +57,7 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
-			
+			this.ywdy = this.paramObj.ywdy
 			
 			if(!this.paramObj.ywbh){
 				//vuex获取待合并户信息
@@ -111,7 +112,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if (this.ywxh == 8053) {//户合并-填写
+				if ('hb_tx' == this.ywdy) {//户合并-填写
 					this.is_btn_hb = true;
 				}
 			},

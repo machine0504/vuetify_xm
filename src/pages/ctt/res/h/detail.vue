@@ -14,12 +14,12 @@
 			<div class="bit-title">
 				<bit-title title="户信息"></bit-title>
 			</div>
-			<div v-if="ziyuanLoadSt != 'success' && !isFristSave && ywdl == 6708">
+			<div v-if="ziyuanLoadSt != 'success' && !isFristSave && ywdy == 'xj_tx' && ywdy == 'xj_sh'">
 				<v-card min-height="250px">
 					<v-skeleton-loader class="mb-6" type="article, actions"></v-skeleton-loader>
 				</v-card>
 			</div>
-			<div v-if="ziyuanLoadSt == 'success' || isFristSave || ywdl != 6708" class="seller-content">
+			<div v-if="ziyuanLoadSt == 'success' || isFristSave || !(ywdy == 'xj_tx' && ywdy == 'xj_sh')" class="seller-content">
 				<div class="seller-div mb-3">
 					<v-form ref="form" v-model="valid">
 						<div v-if="$CT.HU_SHOW_CARD">
@@ -169,6 +169,7 @@
 			paramObj: null,
 			yw_obj: {},
 			ziyuanLoadSt:'',
+			ywdy:''
 		}),
 		created() {
 			this.$getTop()
@@ -176,6 +177,7 @@
 			console.log('列表至详细的参数', this.paramObj)
 			this.ywdl = this.paramObj.ywdl
 			this.ywxh = this.paramObj.ywxh
+			this.ywdy = this.paramObj.ywdy
 			this.setTitle()
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
@@ -196,9 +198,9 @@
 
 		methods: {
 			setTitle(){
-				if (this.ywdl == 6708) {
+				if ('xj_tx' == this.ywdy||'xj_sh' == this.ywdy) {
 					this.$setAppBar("户新建详情")
-				} else if(this.ywdl == 6713){
+				} else if('zx_tx' == this.ywdy||'xs_sh' == this.ywdy){
 					this.$setAppBar("户注销详情")
 				} else {
 					this.$setAppBar("户详情")
@@ -310,12 +312,12 @@
 				Vue.prototype.if_entered_detail = true;
 				if (this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc &&
 					this.yw_obj.ztmc == '进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh == '首活动') { //业务列表至详细
-					if (this.ywxh == 8023) {
+					if ('xj_tx' == this.ywdy) {
 						this.is_btn_add = true
 					}
-				} else if (this.ywxh == 8033) { //注销first
+				} else if ('zx_tx' == this.ywdy) { //注销first
 					this.is_btn_zx = true
-				} else if (this.ywxh == 8023 && !this.paramObj.type) { //新建first
+				} else if ('xj_tx' == this.ywdy && !this.paramObj.type) { //新建first
 					let obj = {}
 					this.bussinfoItems.push(obj)
 					this.is_btn_add = true
