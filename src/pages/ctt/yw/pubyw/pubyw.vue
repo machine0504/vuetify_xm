@@ -1,7 +1,15 @@
 <template>
 	<v-container fluid>
 		<div class="bit-title">
-			<bit-title title="业务处理">
+			<bit-title v-if="zt == 0" :title="$CT.TITLE_YWCL">
+				<template slot="btn">
+					<v-btn depressed text color="primary" @click="doFresh">
+						<v-icon size="18">mdi-refresh</v-icon>
+						<span style="line-height: 20px;">刷新</span>
+					</v-btn>
+				</template>
+			</bit-title>
+			<bit-title v-if="zt == 1" :title="$CT.TITLE_YWFK">
 				<template slot="btn">
 					<v-btn depressed text color="primary" @click="doFresh">
 						<v-icon size="18">mdi-refresh</v-icon>
@@ -10,7 +18,7 @@
 				</template>
 			</bit-title>
 		</div>
-		<div>
+		<div class="mb-12">
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -32,7 +40,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn large color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
+					<v-btn v-if="item.zt != 1" large color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
 					<v-btn large color="primary" @click="detail(item)">详细</v-btn>
 					<v-btn large color="primary" @click="goYwjd(item)">进度</v-btn>
 				</v-card-actions>
@@ -41,6 +49,17 @@
 				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
+		<v-bottom-navigation v-model="zt" @change="doFresh()" fixed color="blue lighten-1">
+			<v-btn>
+				<span>处理</span>
+				<v-icon>mdi-clipboard-arrow-right</v-icon>
+			</v-btn>
+
+			<v-btn>
+				<span>反馈</span>
+				<v-icon>mdi-clipboard-check</v-icon>
+			</v-btn>
+		</v-bottom-navigation>		
 		<!-- 录入意见 -->
 		<v-dialog v-model="dialog" max-width="90%">
 			<v-card>
@@ -74,6 +93,7 @@
 
 	export default {
 		data: () => ({
+			zt:0,
 			llywmc:"",
 			yewuItems:[],
 			dialog: false,
@@ -87,6 +107,7 @@
 		created() {
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
+			this.$ctt_dbdhl_init(this,"zt","zt");
 			this.doFresh();
 		},
 		computed: {
@@ -97,8 +118,9 @@
 			 * 业务查询列表
 			 */
 			doFresh() {
+				//console.log("当前状态：",this.zt)
 				let postData = {
-					zt: 0
+					zt: this.zt
 				};
 				yw_querylist(this.ywxh, 1, 999999, postData).then(resp => {
 					this.yewuItems = resp.rows;
@@ -132,6 +154,7 @@
 			},
 			// 详情
 			detail(item) {
+				this.$ctt_dbdhl_forBack(this,"zt","zt");
 				if (this.llywmc.indexOf("许可") > -1) {
 					this.$bit.router.push('/detailYuShou', {
 						ywxh: item.ywxh,
@@ -153,6 +176,7 @@
 
 			//业务进度
 			goYwjd(item) {
+				this.$ctt_dbdhl_forBack(this,"zt","zt");
 				this.$bit.router.push('/ctt/yw/pubyw/process', {
 					ywxh: this.ywxh,
 					ywbh: item.ywbh

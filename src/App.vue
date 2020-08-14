@@ -22,7 +22,7 @@
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="changeBaseUrl">
+						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="overlay_city = true">
 							<v-icon size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
 						</v-btn>
@@ -73,16 +73,17 @@
 		</template>
 		<!-- 环境选择 -->
 		<template>
-			<v-overlay :value="overlay_city">
-				<v-card light class="mx-auto pa-4 py-2" width="280">
-					<v-radio-group v-model="dqCity" :mandatory="false">
-						<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
-					</v-radio-group>
-					<v-card-actions style="justify-content:center">
-						<v-btn large color="success">切换</v-btn>
-					</v-card-actions>
-				</v-card>
-			</v-overlay>
+			<v-dialog v-model="overlay_city" width="280" >
+				<div>
+					<v-card light class="mx-auto pa-4 py-2" width="280">
+						<div>
+							<v-radio-group v-model="dqCity" @change="changeBaseUrl" :mandatory="false">
+								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
+							</v-radio-group>
+						</div>
+					</v-card>
+				</div>
+			</v-dialog>
 		</template>
 	</v-app>
 </template>
@@ -284,6 +285,7 @@ export default {
 				    				console.log('切换前:', window.baseConfig.baseUrl);
 				    				window.baseConfig.baseUrl = geolocationUrl ? geolocationUrl : window.baseConfig.baseUrl;
 				    				this.routerShow = false;
+										this.$message.success(`切换到${this.dqCity}成功`);
 				    				let timer = setTimeout(() => {
 				    					clearTimeout(timer);
 				    					this.routerShow = true;
@@ -306,11 +308,23 @@ export default {
 			}
 		},
 		//APP切换baseurl &&window.cordova
-		async changeBaseUrl(){
-			if(this.cityOpts.length>0){
-				alert(JSON.stringify(this.cityOpts))
-			}
+		async changeBaseUrl(e){
+			console.log(e)
+			this.cityOpts.forEach(val=>{
+				if(val.name==e){
+					window.baseConfig.baseUrl = val.baseUrl;
+					this.overlay_city = false;
+					this.routerShow = false;
+					this.$message.success(`切换到${this.dqCity}成功`);
+					let timer = setTimeout(() => {
+						clearTimeout(timer);
+						this.routerShow = true;
+					}, 0);
+					return false;
+				}
+			})
 		},
+		
 		//扫描二维码
 		fnScan() {
 			this.$bit.plugins.bitScan().then(url => {
@@ -569,7 +583,7 @@ export default {
 				//监听下载进度
 				fileTransfer.onprogress = function(e) {
 					if (e.lengthComputable) {
-						let progress = +(e.loaded / e.total).toFixed(2);
+						let progress = (+(e.loaded / e.total)*100).toFixed(2);
 						progress = progress < 0 ? 0 : progress;
 						progress = progress >= 99.99 ? 99.99 : progress;
 						_this.$set(_this.updateData, 'progress', progress);
