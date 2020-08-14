@@ -53,9 +53,9 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
-              <my-home :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-home>
-			  	  <!-- 承诺书 -->
-      		  <my-cn :data="gr" v-if="gr.grlb==='出让方'||gr.grlb==='受让方'"></my-cn>
+              <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0"></my-home>
+			  	    <!-- 承诺书 -->
+      		    <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
@@ -92,7 +92,11 @@ export default {
     title: {
       type: String,
       default: "",
-	},
+    },
+    jtinfo:{
+      type:Number,
+      default:1
+    }
   },
   components: {
     myHome: () => import("../../components/myhome/index"),

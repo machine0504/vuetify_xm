@@ -5,8 +5,8 @@
         <!--内容编辑区域-->
         <div :class="isBiggerThanA4? 'template-container' : ''">
             <div ref="page"
-                 :class="{'page': isBiggerThanA4,'no-edit': true}">
-
+                 class="no-toolbar"
+                 :class="{'page': isBiggerThanA4}">
                 <div ref="pageContent"
                      class="page-content"
                      :class="{'mobile-page': !isBiggerThanA4}"
@@ -57,7 +57,8 @@
                    @click="printBtnClick">
                 打印
             </v-btn>
-            <v-btn fab
+            <v-btn v-if="false"
+                   fab
                    dark
                    color="indigo"
                    @click="getParagraphHtml">
@@ -431,7 +432,7 @@ $ht-template_page-padding-right: 3cm;
     padding: 20px 20px 20px 20px !important;
 }
 
-.no-edit {
+.no-toolbar {
     margin: 10px 0 10px 0 !important;
 }
 

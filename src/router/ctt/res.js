@@ -34,6 +34,11 @@ export default [
 		meta:{ title: '幢'}
 	},
 	{
+		path: 'res/zh1/fklist',
+		component: () => import('@/pages/ctt/res/zh1/fklist'),
+		meta:{ title: '幢反馈'}
+	},
+	{
 		path: 'res/zh1/yw/detail',
 		component: () => import('@/pages/ctt/res/zh1/detail'),
 		meta:{ title: '幢业务详情',cttBar: true}
@@ -58,6 +63,11 @@ export default [
 		component: () => import('@/pages/ctt/res/zh1/change'),
 		meta:{ title: '幢变更详情',cttBar: true}
 	},
+	{
+		path: 'res/lpb/lpb',
+		component: () => import('@/pages/ctt/res/lpb/lpb'),
+		meta:{ title: '楼盘表',cttBar: true}
+	},
     {
 	 	path: 'res/c1/list',
 	 	component: () => import('@/pages/ctt/res/c1/list'),
@@ -72,13 +82,13 @@ export default [
 	},
 	{
 		path: 'res/c1/change',
-		name: 'ctt-res-c1-xx',
+		name: 'ctt-res-c1-change',
 		component: () => import('@/pages/ctt/res/c1/change'),
 		meta:{ title: '层变更详情',cttBar: true}
 	},
 	{
 		path: 'res/c1/split',
-		name: 'ctt-res-c1-xx',
+		name: 'ctt-res-c1-split',
 		component: () => import('@/pages/ctt/res/c1/split'),
 		meta:{ title: '层拆分详情',cttBar: true}
 	},
@@ -95,7 +105,7 @@ export default [
 	},
 	{
 		path: 'res/h/change',
-		name: 'ctt-res-h-xx',
+		name: 'ctt-res-h-change',
 		component: () => import('@/pages/ctt/res/h/change'),
 		meta:{ title: '户变更详情',cttBar: true}
 	},
@@ -107,7 +117,7 @@ export default [
 	},
 	{
 		path: 'res/h/split',
-		name: 'ctt-res-h-xx',
+		name: 'ctt-res-h-split',
 		component: () => import('@/pages/ctt/res/h/split'),
 		meta:{ title: '户拆分详情',cttBar: true}
 	},

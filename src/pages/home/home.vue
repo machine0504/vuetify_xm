@@ -213,6 +213,7 @@ export default {
         },
       ]);
     }
+    // await this.getTempSelectList();
     //每次登录弹出提示，是否需要切换体验师
     // if (window.baseConfig.versionType.indexOf("test") !== -1&&localStorage.getItem('isToken')) {
     //   if (sessionStorage["roles"] === undefined) {
@@ -276,17 +277,16 @@ export default {
                   });
                 } else {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
-                  for (let sunItem of item.children) {
-                    this.typeArray.push({
-                      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
-                      fn: () => {
-                        this.$bit.router.push(sunItem.hddyymxh, true);
-                      },
-                      show: true,
-                      src: require("../../assets/icon.png"),
-                    });
-                    console.log(this.typeArray);
-                  }
+				  for (let sunItem of item.children) {
+				    this.typeArray.push({
+				      name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc, //业务名称+步骤
+				      fn: () => {
+				        this.$bit.router.push(sunItem.hddyymxh, true);
+				      },
+				      show: true,
+				      src: require("../../assets/icon.png"),
+				    });
+				  }
                 }
               });
               this.inite();
@@ -604,6 +604,31 @@ export default {
           ]);
         });
     },
+    //字典获取
+		// async getTempSelectList() {
+		// 	//数据字典
+		// 	let tempSelectList = this.$bit.storage.getItem('tempSelectList');
+		// 	if(!tempSelectList){
+		// 		await this.$http.get('/dictionary/all', { bitload: false }).then(res => {
+		// 			let tempSelectList = {};
+		// 			for (let dicObj of res) {
+		// 				if (tempSelectList[dicObj.dictype]) {
+		// 					tempSelectList[dicObj.dictype].push(dicObj);
+		// 				} else {
+		// 					tempSelectList[dicObj.dictype] = [];
+		// 					tempSelectList[dicObj.dictype].push(dicObj);
+		// 				}
+		// 			}
+		// 			this.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+		// 			//将数据字典挂载到vue上
+		// 			Vue.prototype.$selectList = tempSelectList;
+		// 		}).catch(err => {
+		// 			console.log('数据字典错误!');
+		// 			this.$confirm('数据字典错误!', [{ text: '知道了' }]);
+		// 		});
+		// 	}
+		// }
+
   },
 };
 </script>

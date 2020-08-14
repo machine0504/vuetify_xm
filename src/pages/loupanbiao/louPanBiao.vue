@@ -38,8 +38,8 @@
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
                 楼层
-                <v-icon v-if="allChoose && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
-                <v-icon v-if="!allChoose && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+                <v-icon v-if="allChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                <v-icon v-if="!allChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
               </v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
@@ -64,8 +64,8 @@
                     <span v-if="visible">{{danYuanHao}}</span>
                   </transition> -->
                   单元
-                  <v-icon v-if="listData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
-                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+                  <v-icon v-if="listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-check-circle-outline</v-icon>
+                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
                 </v-col>
                 <v-col>
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
@@ -95,10 +95,10 @@
                       </v-card> -->
                       <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
                       </v-card>
-                      <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
+                      <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu()">
                         <span class="spanZi">{{items2.fh}}</span>
                       </v-card>
-                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
+                      <v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true'))" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
                         <span class="spanZi">{{items2.fh}}</span>
                         <span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
@@ -109,12 +109,6 @@
                     </div>
                   </v-col>
                 </v-col>
-              </v-row>
-              <v-row v-if="hasChoose" justify="center" style="margin-top:0px;">
-                  <v-btn @click="submit" class="ma-2" dark ripple min-width="250" color="#64B5F6">
-                    提交
-                    <v-icon dark right>mdi-checkbox-marked-circle</v-icon>
-                  </v-btn>
               </v-row>
             </v-container>
           </v-carousel-item>
@@ -188,7 +182,6 @@ export default {
           timeStemp:null
       },
       allChoose:false,
-      hasChoose:false, 
       queryData:{},
       hddyData:{},
     };
@@ -225,13 +218,6 @@ export default {
         console.log("getYwdy=====");//hdbgdnr  hdczqllb
         console.log(res);
         this.hddyData = res.hddy;
-        if(res.ywdy.llywmc){
-          console.log(res.ywdy.llywmc.indexOf("预售许可"));
-          if((res.ywdy.llywmc.indexOf("预售许可") != -1) || (res.ywdy.llywmc.indexOf("现售许可") != -1)){
-            this.hasChoose = true;
-            console.log("true");
-          }
-        }
         this.getlpb();
       });
     },
@@ -252,17 +238,6 @@ export default {
     chooseFangHao(index0,index1,index2){//多選
       this.listData[index0].c[index1].h[index2].choose = !this.listData[index0].c[index1].h[index2].choose;
     },
-    // chooseFangHao2(Hdjdydm,index1,index2){//單選
-    //     if(this.hasChoose){
-    //       this.chooseFangBt("fang",index1,index2);
-    //     }else{
-    //       this.$router.push({
-    //         path: "/apply",
-    //         query:{ hdjdydm:Hdjdydm, ...this.$route.query}
-    //       });
-    //     }
-
-    // },
     chooseFangHao2(item,index1,index2){//單選
         let Hdjdydm = item.hdjdydm;
         let Fbm = item.fbm;
@@ -288,11 +263,6 @@ export default {
         }
 
         let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
-        // if(dwInfo){
-        //   if(dwInfo.dwlb == "体验师"){
-        //     url = "/applytys";//更内容
-        //   }
-        // }
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
             this.$router.push({
               path: url,
@@ -301,9 +271,6 @@ export default {
         });
     },
     chooseFangBt(type,louCengIndex,fangIndex){
-      if(!this.hasChoose){
-        return;
-      }
       
       if(type == "all")
       {

@@ -51,9 +51,9 @@
 						</template>
 						
 						<!-- 将登权 -->
-						<template v-if="sort.module=='jd_ql'">
+						<!-- <template v-if="sort.module=='jd_ql'">
 							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
-						</template>
+						</template> -->
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
@@ -80,7 +80,7 @@
 			<!-- 从维护合同返回后 -->
 			<template v-if="this.ywbh != ''">
 				<!-- 维护合同 -->
-				<div class="modules-div">
+				<div class="modules-div" v-if="htwh">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
 					</div>
@@ -90,21 +90,14 @@
 						</v-btn>
 					</div>
 				</div>
-				<!-- 上传资料-->
-				<div class="modules-div">
-					<template v-if="zjlbLoadSt != 'success'">
-						<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-						<!-- 骨架加载 -->
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-					</template>
-					<template v-if="zjlbLoadSt == 'success'">
+
+				<!-- 上传资料 拉取-->
+				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
+					<template v-if="zjlbData && zjlbData.length>0">
 						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
 				</div>
-				
+
 				<!-- 按钮 -->
 				<div class="modules-div">
 					<div class="btn-div">
@@ -177,6 +170,10 @@ export default {
 	methods: {
 		//初始化
 		async init() {
+			this.zjlbLoadSt= '';
+			this.htwh = null;
+			this.ywbh = '';
+			this.zjlbData = [];
 			await this.$loading.show();
 			if(this.$route.query.ywxh){
 				this.isLoad = true;
@@ -353,7 +350,7 @@ export default {
 		async getZjlbFn() {
 			await this.$loading.show();
 			await this.$api.getZjList({ ywbh: `${this.ywbh}` }).then(async res => {
-				this.zjlbData = res.seller;
+				this.zjlbData = res.total;
 				this.zjlbLoadSt = 'success';
 				await this.$loading.hide();
 			}).catch(async err => {

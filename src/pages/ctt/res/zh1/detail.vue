@@ -49,7 +49,7 @@ export default {
 			yw_obj:{},
 			bussinfoItems: [],
 			zdxhItems:[],
-			ifEdit: true
+			ywdy:''
 		}
 	},
 	created() {
@@ -58,6 +58,7 @@ export default {
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywdl = this.paramObj.ywdl
 		this.ywxh = this.paramObj.ywxh
+		this.ywdy = this.paramObj.ywdy
 		this.setTitle()
 		//初始化宗地数据
 		// zy_querybycjrdwmc_all('zd').then(res => {
@@ -77,9 +78,9 @@ export default {
 	},
 	methods: {
 		setTitle(){
-			if (this.ywdl == 6658) {
+			if ('xj_tx' == this.ywdy||'xj_sh' == this.ywdy) {
 				this.$setAppBar("幢新建详情")
-			} else if(this.ywdl == 6663){
+			} else if('zx_tx' == this.ywdy||'xs_sh' == this.ywdy){
 				this.$setAppBar("幢注销详情")
 			} else {
 				this.$setAppBar("幢详情")
@@ -119,16 +120,16 @@ export default {
 		checkIfEdit(){
 			Vue.prototype.if_entered_detail = true;
 			if( this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-				if(this.ywxh == 7923){
+				if('xj_tx' == this.ywdy){
 					this.is_success = false
 					this.is_show_btn = true
-				}else if(this.ywxh == 7933){
+				}else if('zx_tx' == this.ywdy){
 					this.isAdd = false
 				}
-			}else if(this.ywxh == 7933){//注销first
+			}else if('zx_tx' == this.ywdy){//注销first
 				this.is_btn_zx=true
 				this.isAdd = false
-			}else if(this.ywxh == 7923 && !this.paramObj.type){//新建first
+			}else if('xj_tx' == this.ywdy && !this.paramObj.type){//新建first
 				let obj = {}
 				this.bussinfoItems.push(obj)
 				this.is_success = false

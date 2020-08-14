@@ -117,7 +117,8 @@ export default {
 			if(this.config.hdbgdnr&&this.config.type){
 				if(this.config.type=='将登'){
 					if(this.config.hdbgdnr.indexOf('更物')>0){
-						this.fConfig.zd_disabled = ['zdzl','zdmj','zdyt','zddj'];
+						this.fConfig.zd_disabled = [];
+						// this.fConfig.zd_disabled = ['zdzl','zdmj','zdyt','zddj'];
 						this.fConfig.f_disabled = ['bdcdyh'];
 					}else{
 						this.fConfig.zd_disabled = ['zdzl','zdmj','zdyt','zddj'];

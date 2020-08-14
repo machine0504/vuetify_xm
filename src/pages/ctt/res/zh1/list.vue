@@ -26,7 +26,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<!-- <v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">删除</v-btn> -->
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">清除</v-btn>
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
@@ -37,14 +37,14 @@
 			</v-card>
 		</div>
 		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
-		<template v-if="ywxh==7923 || ywxh==7933 || ywxh==7943 || ywxh==7953 || ywxh==7963">
+		<template v-if="ywdy.substring(ywdy.length-2) == 'tx'">
 			<div class="bit-title">
 				<bit-title title="幢列表"></bit-title>
 			</div>
 			<div>
 				<v-card v-show="!selectedFjzy||selectedFjzy===item.zdxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<v-checkbox v-if="ywxh==7953" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
+						<v-checkbox v-if="'hb_tx' == ywdy" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
@@ -61,18 +61,21 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn v-if="ywxh==7933" x-large color="primary" @click="goCancel(item)">
+						<v-btn v-if="'zx_tx' == ywdy" x-large color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
-						<v-btn v-if="ywxh==7943" x-large color="primary" @click="goChange(item)">
+						<v-btn v-if="'bg_tx' == ywdy" x-large color="primary" @click="goChange(item)">
 							变更
 						</v-btn>
-						<v-btn v-if="ywxh==7963" x-large color="primary" @click="goSplit(item)">
+						<v-btn v-if="'cf_tx' == ywdy" x-large color="primary" @click="goSplit(item)">
 							拆分
 						</v-btn>
-						<v-btn v-if="ywxh==7923" x-large color="primary" @click="zyDetail(item)">
+						<v-btn v-if="'xj_tx' == ywdy" x-large color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
+						<!-- <v-btn x-large color="primary" @click="lpb(item)">
+							楼盘表
+						</v-btn> -->
 					</v-card-actions>
 				</v-card>
 				<v-card v-if="ziyuanItems.length == 0">
@@ -80,10 +83,10 @@
 				</v-card>
 			</div>
 		</template>
-		<v-btn v-if="ywxh==7923" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-btn v-if="ywxh==7953" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+		<v-btn v-if="'hb_tx' == ywdy" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
 	</v-container>
@@ -103,15 +106,18 @@
 			selectedFjzy: null,
 			yewuItems: [],
 			ziyuanItems: [],
-			selectedItems: []
+			selectedItems: [],
+			ywdy:''
 		}),
 		created() {
 			this.$getTop()
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
+			this.ywdy = this.$route.query.ywdy;
 			this.setTitle()
-			if(this.ywxh==7923&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true){//没有进入过详情界面
 				this.$bit.router.push('/ctt/res/zh1/yw/detail',{
+					ywdy:this.ywdy,
 					ywdl:this.ywdl,
 					ywxh:this.ywxh,
 				},true)
@@ -119,7 +125,7 @@
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
 				this.yewuFresh();
-				if(this.ywxh==7923 || this.ywxh == 7933 || this.ywxh == 7943 || this.ywxh == 7953 || this.ywxh == 7963){
+				if(this.ywdy.substring(this.ywdy.length-2) == 'tx'){
 					this.ziyuanFresh();
 				}
 			}
@@ -128,27 +134,27 @@
 		methods: {
 			//AppBar
 			setTitle(){
-				if (this.ywxh == 7923) {
-					this.$setAppBar("幢新建-填写")
-				} else if (this.ywxh == 7928) {
-					this.$setAppBar("幢新建-审核")
-				} else if (this.ywxh == 7943) {
+				if ('bg_tx' == this.ywdy) {
 					this.$setAppBar("幢变更-填写")
-				} else if (this.ywxh == 7948) {
+				} else if ('bg_sh' == this.ywdy) {
 					this.$setAppBar("幢变更-审核")
-				} else if (this.ywxh == 7963) {
-					this.$setAppBar("幢拆分-填写")
-				} else if (this.ywxh == 7968) {
-					this.$setAppBar("幢拆分-审核")
-				} else if (this.ywxh == 7953) {
-					this.$setAppBar("幢合并-填写")
-				} else if (this.ywxh == 7958) {
-					this.$setAppBar("幢合并-审核")
-				} else if (this.ywxh == 7933) {
+				} else if ('zx_tx' == this.ywdy) {
 					this.$setAppBar("幢注销-填写")
-				} else if (this.ywxh == 7938) {
+				} else if ('zx_sh' == this.ywdy) {
 					this.$setAppBar("幢注销-审核")
-				} else {
+				} else if ('xj_tx' == this.ywdy) {
+					this.$setAppBar("幢新建-填写")
+				} else if ('xj_sh' == this.ywdy) {
+					this.$setAppBar("幢新建-审核")
+				} else if ('cf_tx' == this.ywdy) {
+					this.$setAppBar("幢拆分-填写")
+				} else if ('cf_sh' == this.ywdy) {
+					this.$setAppBar("幢拆分-审核")
+				} else if ('hb_tx' == this.ywdy) {
+					this.$setAppBar("幢合并-填写")
+				} else if ('hb_sh' == this.ywdy) {
+					this.$setAppBar("幢合并-审核")
+				}else {
 					this.$setAppBar("幢")
 				}
 			},
@@ -214,26 +220,30 @@
 			// 详情
 			detail(_item) {
 				if (_item) {
-					if (this.ywdl == 6673) { //合并
+					if ('hb_tx' == this.ywdy || 'hb_sh' == this.ywdy) { //合并
 						this.$bit.router.push('/ctt/res/zh1/merge', {
+							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
-					} else if (this.ywdl == 6678) { //拆分
+					} else if ('cf_tx' == this.ywdy || 'cf_sh' == this.ywdy) { //拆分
 						this.$bit.router.push('/ctt/res/zh1/split', {
+							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
-					} else if (this.ywdl == 6668) { //变更
+					} else if ('bg_tx' == this.ywdy || 'bg_sh' == this.ywdy) { //变更
 						this.$bit.router.push('/ctt/res/zh1/change', {
+							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
 						}, true)
 					} else {
 						this.$bit.router.push('/ctt/res/zh1/yw/detail', {
+							ywdy: this.ywdy,
 							ywbh: _item.ywbh,
 							ywdl: this.ywdl,
 							ywxh: this.ywxh,
@@ -241,6 +251,7 @@
 					}
 				} else {
 					this.$bit.router.push('/ctt/res/zh1/yw/detail', {
+						ywdy: this.ywdy,
 						ywdl: this.ywdl,
 						ywxh: this.ywxh,
 					}, true)
@@ -249,8 +260,14 @@
 			zyDetail(_item) {
 				this.$bit.router.push('/ctt/res/zh1/detail', {
 					type: 'zyxx',
+					ywdy: this.ywdy,
 					ywxh: this.ywxh,
 					zxh: _item.zxh,
+				}, true)
+			},
+			lpb(_item){
+				this.$bit.router.push('/ctt/res/lpb/lpb', {
+					item:_item
 				}, true)
 			},
 			//注销
@@ -258,6 +275,7 @@
 				console.log('打印待注销数据:', _item)
 				this.$zy_querySfql("zh1", _item).then(resp => {
 					this.$bit.router.push('/ctt/res/zh1/yw/detail', {
+						ywdy: this.ywdy,
 						ywdl: this.ywdl,
 						ywxh: this.ywxh,
 						zxh: _item.zxh,
@@ -269,6 +287,7 @@
 				console.log('打印待变更数据:', _item)
 				this.$zy_querySfql("zh1", _item).then(resp => {
 					this.$bit.router.push('/ctt/res/zh1/change', {
+						ywdy: this.ywdy,
 						ywxh: this.ywxh,
 						ywdl: this.ywdl,
 						item: _item,
@@ -279,6 +298,7 @@
 			goSplit(_item) {
 				this.$zy_querySfql("zh1", _item).then(resp => {
 					this.$bit.router.push("/ctt/res/zh1/split", {
+						ywdy: this.ywdy,
 						ywxh: this.ywxh,
 						ywdl: this.ywdl,
 						item: _item,
@@ -290,7 +310,7 @@
 			 */
 			async goMerge() {
 				let selectedItems=this.checkItemNum()
-				if (this.$ctt_checkMerge(selectedItems, "zh1", "zdxh")) {
+				if (this.$ctt_checkMerge(selectedItems, "zh1", "zddjdydm")) {
 					for (let i = 0; i < selectedItems.length - 1; i++) {
 						if (selectedItems[i].jzhwzht != selectedItems[i + 1].jzhwzht) {
 							this.$message.error('待合并幢建筑物状态需一致,请确认')
@@ -307,6 +327,7 @@
 					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins', selectedItems)
 					this.$bit.router.push('/ctt/res/zh1/merge', {
+						ywdy: this.ywdy,
 						ywdl: this.ywdl,
 						ywxh: this.ywxh
 					}, true)
