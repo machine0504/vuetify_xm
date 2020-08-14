@@ -72,19 +72,20 @@ export default {
 			this.src = require('../../assets/userbg.jpg');
 		}
 		if (localStorage['isToken'] !== undefined) {
-			await this.$http.get('/v1/user/getSession').then(res => {
-				console.log(res)
-				this.grqch = res.userinfo.grqch;
-				this.dqjs = res.dqdwlb[0].dwlb;
+			// await this.$http.get('/v1/user/getSession').then(res => {
+				// console.log(res)
+				let res=JSON.parse(localStorage.getItem('_userinfo'))
+				this.grqch = res.grqch
+				this.dqjs = JSON.parse(localStorage.getItem('_ssdwlb'))[0].dwlb
 				//超级管理员
-				if (res.userinfo.grxh === 1) {
+				if (res.grxh === 1) {
 					this.items.push({
 						text: '管理设置',
 						icon: 'mdi-youtube-studio',
 						to: '/user/setting'
 					});
 				}
-			});
+			// });
 			//特殊用户切换角色 --amazon
 			await this.$http.get('/restGridController/getAllGridData?_code=202007050001').then(res => {
 				if (res.length > 0) {
