@@ -249,7 +249,7 @@ export default {
 			};
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+				this.$confirm('你还没有登录,请先登录!',[{text:'知道了'}])
 				return false;
 			}else{
 				if(this.$route.query.ywbh&&this.$route.query.ywxh){
@@ -271,7 +271,7 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
 					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
-					if(this.ywdy.hddy.hdwzh=='首活动'){
+					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 						this.canEdit = true;
 					}else{
 						this.canEdit = false;
