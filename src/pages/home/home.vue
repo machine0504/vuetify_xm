@@ -141,7 +141,6 @@ export default {
       isdwadmin: false, //是否单位管理员：true是，false否
       isfrdb: false, //是否法定代表人
       dwxh: null,
-      dwinfo: {},
     };
   },
   async created() {
@@ -478,7 +477,7 @@ export default {
           })
           .then((res) => {
             //菜单+路由
-            this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
+            this.typeArray = userRouter(res, e.grlb, this.typeArray);
             //去除重复名称
             this.typeArray = deleteName(this.typeArray);
             //临时添加
@@ -511,30 +510,15 @@ export default {
 						this.isfrdb=res.isfrdb;
 						this.dwxh=res.dwxh;
 					}) */
-      // await this.$api.getGrInfo().then(async (res) => {
-          //console.log('getGrInfo', res);
           let res=JSON.parse(localStorage.getItem('_userinfo'))
+          await this.rolesData(res);
           if (res.dwinfo !== undefined) {
-            this.dwinfo = res.dwinfo;
-            //this.isadmin = res.dqdwlb[0].isadmin;
-            if (res.grlb === "法定代表人") {
-              this.adminshow = true;
+            if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
+              this.listshow = true;
+            } else {
+              this.listshow = false;
             }
           }
-          //存到vuex
-          // res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-          // this.$store.commit("userInfo/set", res);
-          this.rolesData(res);
-          if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
-            this.listshow = true;
-          } else {
-            this.listshow = false;
-          }
-        //   await this.$loading.hide();
-        // })
-        // .catch(async (err) => {
-        //   await this.$loading.hide();
-        // });
     },
     inite() {
       //加载多少图标 然后换行到扩展面板
