@@ -276,14 +276,17 @@ export default {
                       this.$bit.router.push(item.hddyymxh, true);
                     },
                     show: true,
-                    // src: require(`../../assets/zjfg1/${item.llywmc
-                    // 				.replace(new RegExp(/(：)/g), '')
-                    // 				.replace('|', '')
-                    // 				.replace('+', '')
-                    // 				.replace('/', '')}.svg`)
-                    src: require("../../assets/icon.png"),
-                    // src:require.context('../../assets/zjfg1',false,new RegExp("\\"+item.llywmc.replace(new RegExp(/(：)/g), '').replace('|', '').replace('+', '').replace('/', '')+".svg$"))?
-                    // 				require('../../assets/icon.png'):require('../../assets/icon.png')
+                    src:(function (){
+                      try{
+                        return require(`../../assets/zjfg1/${item.llywmc
+                              .replace(new RegExp(/(：)/g), '')
+                              .replace('|', '')
+                              .replace('+', '')
+                              .replace('/', '')}.svg`)
+                      }catch(e){
+                        return require("../../assets/icon.png")
+                      }
+                    }())
                   });
                 } else {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
@@ -501,31 +504,30 @@ export default {
 						this.isfrdb=res.isfrdb;
 						this.dwxh=res.dwxh;
 					}) */
-      await this.$api
-        .getGrInfo()
-        .then(async (res) => {
+      // await this.$api.getGrInfo().then(async (res) => {
           //console.log('getGrInfo', res);
+          let res=JSON.parse(localStorage.getItem('_userinfo'))
           if (res.dwinfo !== undefined) {
             this.dwinfo = res.dwinfo;
-            this.isadmin = res.dqdwlb[0].isadmin;
-            if (res.userinfo.grlb === "法定代表人") {
+            //this.isadmin = res.dqdwlb[0].isadmin;
+            if (res.grlb === "法定代表人") {
               this.adminshow = true;
             }
           }
           //存到vuex
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-          this.$store.commit("userInfo/set", res);
-          await this.rolesData(res);
+          // res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+          // this.$store.commit("userInfo/set", res);
+          this.rolesData(res);
           if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
             this.listshow = true;
           } else {
             this.listshow = false;
           }
-          await this.$loading.hide();
-        })
-        .catch(async (err) => {
-          await this.$loading.hide();
-        });
+        //   await this.$loading.hide();
+        // })
+        // .catch(async (err) => {
+        //   await this.$loading.hide();
+        // });
     },
     inite() {
       //加载多少图标 然后换行到扩展面板

@@ -320,18 +320,16 @@ export const qlfeRules = [
 //校验日期
 export const dateIsBefore = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFormat = 'YYYY-MM-DD') => {
     return [
-        v => !!v || '不能为空',
         v => {
-            return !compareDateStr || moment(v,vFormat).isBefore(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之前`
+            return  !v || !compareDateStr || moment(v,vFormat).isBefore(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之前`
         },
     ]
 }
 
 export const dateIsAfter = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFormat = 'YYYY-MM-DD') => {
     return [
-        v => !!v || '不能为空',
         v => {
-            return !compareDateStr || moment(v,vFormat).isAfter(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之后`
+            return !v || !compareDateStr || moment(v,vFormat).isAfter(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之后`
         },
     ]
 }
