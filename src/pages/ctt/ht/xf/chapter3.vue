@@ -351,7 +351,7 @@
         },
         data() {
             return {
-                bzItems: ['人民币', '美元', '欧元'],
+                bzItems: ['人民币'],
             }
         },
         computed: {
