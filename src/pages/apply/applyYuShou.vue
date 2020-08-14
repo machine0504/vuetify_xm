@@ -22,7 +22,7 @@
 			<template v-if="jdrData.length > 0">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="将登人(所有权)">
+						<bit-title title="开发企业">
 							<template slot="btn">
 								<v-btn class="add-btn" depressed text color="primary" @click="addGrFn">
 									<v-icon size="36">mdi-plus-circle</v-icon>
@@ -52,7 +52,7 @@
 			<!-- 将登房 -->
 			<template v-if="zhlist && zhlist.length > 0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
+					<div class="bit-title"><bit-title title="不动产"></bit-title></div>
 					<div class="modules-content">
 						<v-row class="pa-0 ma-0">
 							<v-expansion-panels>
@@ -83,7 +83,7 @@
 			<!-- 将登权利 -->
 			<template>
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登权利(所有权)"></bit-title></div>
+					<div class="bit-title"><bit-title title="物权"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
