@@ -17,7 +17,7 @@
          </span>
         <span v-for="(srf,index) in ywInfo.srf"
               :key="'srf'+index">
-            <p class="mt-6">乙方(买方)：
+            <p class="mt-6">乙方(买受人)：
                 <ht-auto-complete v-model="srf.srfqch"
                                   read-only />
             </p>
@@ -65,10 +65,12 @@
                                   xxl />
                 ,房屋建筑面积:
                 <ht-auto-complete v-model="h.jzmj"
-                                  read-only sm/>
+                                  read-only
+                                  sm />
                 平方米，房屋用途：
                 <ht-auto-complete v-model="h.ghyt"
-                                  read-only sm />
+                                  read-only
+                                  sm />
             </p>
         </span>
         <p>
@@ -79,7 +81,8 @@
             ，土地使用权取得方式：
             <ht-select :items="['出让','划拨']"
                        v-model="htnr.tdhqfs"
-                       :history.sync="history.tdhqfs" />，
+                       :history.sync="history.tdhqfs" />
+            ，
             土地用途：
             <ht-auto-complete v-model="htnr.tdyt"
                               :history.sync="history.tdyt" />
@@ -96,10 +99,12 @@
             平方米，
             土地使用权起止日期：
             <ht-date-picker v-model="htnr.syqksrq"
-                            :history.sync="history.syqksrq" zh/>
+                            :history.sync="history.syqksrq"
+                            zh />
             至
             <ht-date-picker v-model="htnr.syqjsrq"
-                            :history.sync="history.syqjsrq" zh/>
+                            :history.sync="history.syqjsrq"
+                            zh />
             。
         </p>
 
@@ -107,7 +112,7 @@
         <p>乙方约定共有份额为：
             <ht-auto-complete v-model="htnr.t2d1"
                               :history.sync="history.t2d1"
-                              sm />
+                              xxxl />
             。
         </p>
 
@@ -117,8 +122,8 @@
                               :history.sync="history.t3d1"
                               number
                               sm />
-            万元，（大写）
-            <ht-money-uppercase :value="htnr.t3d1 * 10000" />
+            元，（大写）
+            <ht-money-uppercase :value="htnr.t3d1" />
             。
         </p>
         <p>定金为
@@ -126,119 +131,153 @@
                               :history.sync="history.t3d2"
                               number
                               sm />
-            万元，（大写）
-            <ht-money-uppercase :value="htnr.t3d2 * 10000" />
+            元，（大写）
+            <ht-money-uppercase :value="htnr.t3d2" />
             。使用人才劵，人才劵金额为：
             <ht-auto-complete v-model="htnr.t3d3"
                               :history.sync="history.t3d3"
                               number
                               sm />
-            万元，（大写）
-            <ht-money-uppercase :value="htnr.t3d3 * 10000" />
+            元，（大写）
+            <ht-money-uppercase :value="htnr.t3d3" />
             。
         </p>
 
         <p class="mt-3 mb-1"><strong>第四条</strong> 付款方式</p>
+        <p>按下列第
+            <ht-select v-model="htnr.t4d0"
+                       :items="['1','2','3','4','5']"
+                       :history.sync="history.t4d0"
+                       ssm />
+            项方式付款：
+        </p>
         <p>1.一次性付款。乙方于
             <ht-date-picker v-model="htnr.t4d1"
-                            :history.sync="history.t4d1" zh/>
+                            :history.sync="history.t4d1"
+                            :disabled="htnr.t4d0 !== '1'"
+                            zh />
             前根据合同第三条约定的转让价款一次
             性支付给甲方。交易资金存入以下托管账户，开户名称：
             <ht-auto-complete v-model="htnr.t4d2"
-                              :history.sync="history.t4d2" xl/>
+                              :history.sync="history.t4d2"
+                              :disabled="htnr.t4d0 !== '1'"
+                              xl />
             ，
             开户行：
             <ht-auto-complete v-model="htnr.t4d3"
-                              :history.sync="history.t4d3" xxl/>
+                              :history.sync="history.t4d3"
+                              :disabled="htnr.t4d0 !== '1'"
+                              xxl />
             ，开户账号：
             <ht-auto-complete v-model="htnr.t4d4"
-                              :history.sync="history.t4d4" xl/>
+                              :history.sync="history.t4d4"
+                              :disabled="htnr.t4d0 !== '1'"
+                              xl />
             。
         </p>
-        2.分期付款。<p>
+        <p>2.分期付款。</p>
         <p> 乙方于
             <ht-date-picker v-model="htnr.t4d5"
-                            :history.sync="history.t4d5" zh/>
+                            :history.sync="history.t4d5"
+                            :disabled="htnr.t4d0 !== '2'"
+                            zh />
             前，支付人民币
             <ht-auto-complete v-model="htnr.t4d6"
                               :history.sync="history.t4d6"
+                              :disabled="htnr.t4d0 !== '2'"
                               number
                               sm />
-            万元，大写
-            <ht-money-uppercase :value="htnr.t4d6 * 10000" />
+            元，大写
+            <ht-money-uppercase :value="htnr.t4d6" />
             。
         </p>
         <p> 乙方于
             <ht-date-picker v-model="htnr.t4d7"
-                            :history.sync="history.t4d7" zh/>
+                            :history.sync="history.t4d7"
+                            :disabled="htnr.t4d0 !== '2'"
+                            zh />
             前，支付人民币
             <ht-auto-complete v-model="htnr.t4d8"
                               :history.sync="history.t4d8"
+                              :disabled="htnr.t4d0 !== '2'"
                               number
                               sm />
-            万元，大写
-            <ht-money-uppercase :value="htnr.t4d8 * 10000" />
+            元，大写
+            <ht-money-uppercase :value="htnr.t4d8" />
             。
         </p>
         <p> 乙方于
             <ht-date-picker v-model="htnr.t4d9"
-                            :history.sync="history.t4d9" zh/>
+                            :history.sync="history.t4d9"
+                            :disabled="htnr.t4d0 !== '2'"
+                            zh />
             前，支付人民币
             <ht-auto-complete v-model="htnr.t4d10"
                               :history.sync="history.t4d10"
+                              :disabled="htnr.t4d0 !== '2'"
                               number
                               sm />
-            万元，大写
-            <ht-money-uppercase :value="htnr.t4d10 * 10000" />
+            元，大写
+            <ht-money-uppercase :value="htnr.t4d10" />
             。
         </p>
         <p>
             <ht-text-area-auto-complete v-model="htnr.t4d11"
-                                        :history.sync="history.t4d11" />
+                                        :history.sync="history.t4d11"
+                                        :disabled="htnr.t4d0 !== '2'"/>
         </p>
         <p>3.贷款方式付款（商业贷款/公积金贷款/组合贷款：）</p>
         <p>其中：首付款
             <ht-auto-complete v-model="htnr.t4d12"
                               :history.sync="history.t4d12"
+                              :disabled="htnr.t4d0 !== '3'"
                               number
                               sm />
-            万元，不包含定金
+            元，不包含定金
             <ht-auto-complete v-model="htnr.t4d13"
                               :history.sync="history.t4d13"
+                              :disabled="htnr.t4d0 !== '3'"
                               number
                               sm />
-            万元，贷款
+            元，贷款
             <ht-auto-complete v-model="htnr.t4d14"
                               :history.sync="history.t4d14"
+                              :disabled="htnr.t4d0 !== '3'"
                               number
                               sm />
-            万元（其中：商业贷款
+            元（其中：商业贷款
             <ht-auto-complete v-model="htnr.t4d15"
                               :history.sync="history.t4d15"
+                              :disabled="htnr.t4d0 !== '3'"
                               number
                               sm />
-            万元，公积金贷款
+            元，公积金贷款
             <ht-auto-complete v-model="htnr.t4d16"
                               :history.sync="history.t4d16"
+                              :disabled="htnr.t4d0 !== '3'"
                               number
                               sm />
-            万元）；
+            元）；
         </p>
         <p>4.免资金托管一次性付款方式。乙方应在
             <ht-date-picker v-model="htnr.t4d17"
-                            :history.sync="history.t4d17" zh/>
+                            :history.sync="history.t4d17"
+                            :disabled="htnr.t4d0 !== '4'"
+                            zh />
             前支付全部房价款给甲方。
         </p>
         <p>5.其他方式。</p>
         <p>
             <ht-text-area-auto-complete v-model="htnr.t4d18"
-                                        :history.sync="history.t4d18" />
+                                        :history.sync="history.t4d18"
+                                        :disabled="htnr.t4d0 !== '5'"/>
         </p>
 
         <p class="mt-3 mb-1"><strong>第五条</strong> 不动产交付</p>
         <p>甲方应在
             <ht-date-picker v-model="htnr.t5d1"
-                            :history.sync="history.t5d1" zh/>
+                            :history.sync="history.t5d1"
+                            zh />
             前将上述不动产交给乙方占有。
         </p>
 
