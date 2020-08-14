@@ -45,33 +45,14 @@
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<v-speed-dial
-												class="speed_dial"
-												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
-												:top="false"
-												:bottom="true"
-												:right="true"
-												:left="false"
-												:direction="directionGet(index)"
-												:open-on-hover="false"
-												transition="slide-y-reverse-transition"
-												>
-													<template v-slot:activator>
-														<v-btn
-														v-model="ht.fab"
-														color="blue darken-2"
-														small
-														dark
-														fab
-														>
-														<v-icon v-if="ht.fab">mdi-close</v-icon>
-														<v-icon v-else>mdi-plus</v-icon>
-														</v-btn>
-													</template>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')">
 													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														v-for="(htBt,htBtIndex) in ht.wj" 
+														:key="htBtIndex"
+														style="margin:5px;"
 														dark
 														small
 														color="indigo"
@@ -79,10 +60,8 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
-												</v-speed-dial>
+												</div>
 											</div>
-										</v-stepper-step>
-										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
 											<div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
@@ -98,33 +77,14 @@
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
 											<!-- <span @click="goPayPay()" style="color:#1976dc;">请去完成交款</span> -->
 											<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='交款'" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<v-speed-dial
-												class="speed_dial"
-												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
-												:top="false"
-												:bottom="true"
-												:right="true"
-												:left="false"
-												:direction="directionGet(index)"
-												:open-on-hover="false"
-												transition="slide-y-reverse-transition"
-												>
-													<template v-slot:activator>
-														<v-btn
-														v-model="ht.fab"
-														color="blue darken-2"
-														small
-														dark
-														fab
-														>
-														<v-icon v-if="ht.fab">mdi-close</v-icon>
-														<v-icon v-else>mdi-plus</v-icon>
-														</v-btn>
-													</template>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')">
 													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
+														v-for="(htBt,htBtIndex) in ht.wj" 
+														:key="htBtIndex"
+														style="margin:5px;"
 														dark
 														small
 														color="indigo"
@@ -132,10 +92,8 @@
 													>
 														<span>{{htBt.mc}}</span>
 													</v-btn>
-												</v-speed-dial>
+												</div>
 											</div>
-										</v-stepper-step>
-										<v-stepper-content step="" class="py-0">
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj" v-if="!lc.tips">业务进行中</div>
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
@@ -145,52 +103,6 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-												<!-- <v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1011')">申请表</v-btn>
-												<v-btn :disabled="!(lc.zt=='1')" small outlined color="primary" @click="goPdfViewFn('1005')">网签合同</v-btn> -->
-											<!-- <div  class="btPosition" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<template v-if="lc.hdmc==ht.jd">
-													<v-btn :disabled="lc.zt!='0'" v-if="lc.hdmc=='缴费'" style="float:right;" small outlined color="primary" @click="goToPay()">去支付</v-btn>
-													<v-btn  style="float:right;" v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" :disabled="!((lc.zt=='1') || lc.hdmc=='申请')" small outlined color="primary" @click="goPdfViewFn(htBt.lj)">{{htBt.mc}}</v-btn>
-												</template>
-
-											</div> -->
-											<div :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<v-speed-dial
-												class="speed_dial"
-												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
-												:top="false"
-												:bottom="true"
-												:right="true"
-												:left="false"
-												:direction="directionGet(index)"
-												:open-on-hover="false"
-												transition="slide-y-reverse-transition"
-												>
-													<template v-slot:activator>
-														<v-btn
-														v-model="ht.fab"
-														color="blue darken-2"
-														small
-														dark
-														fab
-														>
-														<v-icon v-if="ht.fab">mdi-close</v-icon>
-														<!-- <span v-else>合同</span> -->
-														<v-icon v-else>mdi-plus</v-icon>
-														</v-btn>
-													</template>
-													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
-														dark
-														small
-														color="indigo"
-														@click="goPdfViewFn(htBt.lj)"
-													>
-														<span>{{htBt.mc}}</span>
-													</v-btn>
-												</v-speed-dial>
-											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="zw"></div>
