@@ -101,7 +101,7 @@
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path)">{{btnType.str}}</v-btn>
+										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">确认并分享二维码给{{btnType.str}}</v-btn>
 										<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 									</div>
 								</v-col>
@@ -417,8 +417,6 @@ export default {
 			}else{
 				if(this.roleTypeData.isCjr=='是'&&((this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1&&this.roleTypeData.hasDyqr=='是')||this.ywdy.hddy.hdczqllb!='所有权抵押权')){
 					this.btnType.type = 'submit';
-					this.btnType.str = ``;
-					this.btnType.path = '/detail';
 				}
 			}
 		},
@@ -446,21 +444,25 @@ export default {
 			}
 		},
 		//分享二维码
-		async shareFn(str,path){
-			let shareConfig = {
-				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-				config11: '业务编号:',
-				config22: this.ywbh,
-				config3: `请${str}使用APP应用扫描此二维码`
-			};
-			let sessionId = 'shareConfig_' + this.$bit.uuid();
-			await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-			await this.$loading.hide();
-			this.$bit.router.replace('/share', {
-				share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${this.btnType.param}`),
-				shareType: sessionId
-			});
+		async shareFn(str,path,param) {
+			await this.$loading.show();
+			//保存
+			await this.saveFn(async()=>{
+				let shareConfig = {
+					config1: '坐落:',
+					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11: '业务编号:',
+					config22: this.ywbh,
+					config3: `请${str}使用APP应用扫描此二维码`
+				};
+				let sessionId = 'shareConfig_' + this.$bit.uuid();
+				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+				await this.$loading.hide();
+				this.$bit.router.replace('/share', {
+					share: encodeURIComponent(`bitscan/${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
+					shareType: sessionId
+				});
+			})
 		},
 		//提交审核
 		async submitFn(){

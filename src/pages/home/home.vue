@@ -160,10 +160,7 @@ export default {
       this.height = 150;
     }
     //判断是否登录没有登录跳往登录页
-    if (
-      this.$bit.storage.getItem("isToken") &&
-      this.$bit.storage.getItem("isLogin")
-    ) {
+    if (this.$bit.storage.getItem("isToken") &&this.$bit.storage.getItem("isLogin")) {
 			await this.$loading.show();
 			await this.$api.getGrInfo().then(async (res) => {
 			  res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
@@ -171,7 +168,7 @@ export default {
 			  await this.$store.commit("userInfo/set", res);
 			  await this.topathFn();
 			  await this.useInitFn();
-			});
+			}).catch(err=>{});
       
     } else {
       if (window.baseConfig.versionType.indexOf("aws") != -1) {

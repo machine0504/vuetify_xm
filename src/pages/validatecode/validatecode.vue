@@ -165,6 +165,15 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
+			this.pageConfig = null;
+			this.ywbh = '';
+			this.ywxh = '';
+			this.ywdy = null;
+			this.modulesData = {};
+			this.zjlbData = [];
+			this.zjlbLoadSt = '';
+			this.htwh = null;
+			this.htyl = null;
 			if(this.$route.query.ywbh && this.$route.query.ywxh){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
