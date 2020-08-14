@@ -9,10 +9,10 @@
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="资金监管金额" suffix="元" v-model="busiDaTa.zjjg_jgje"></bit-input>
+                <bit-input auto-grow label="资金托管金额" suffix="元" v-model="busiDaTa.zjjg_jgje"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select auto-grow label="资金监管银行名称" v-model="busiDaTa.zjjg_khyh" :items="items"></bit-select>
+                <bit-select auto-grow label="资金托管银行名称" v-model="busiDaTa.zjjg_khyh" :items="items"></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select
