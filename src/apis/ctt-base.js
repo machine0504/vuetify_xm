@@ -16,6 +16,7 @@ const $APPCONSTANT = {
 	LIST_SIZE_0_MSG_YEWU: "今日事今日毕，没有可处理的业务",
 	LIST_SIZE_0_MSG_RES: "没有查询到可操作的数据",
 	TITLE_YWCL: "业务处理",
+	TITLE_YWFK: "业务反馈",
 	PAGESIZI_YEWU: 99999,
 	HU_SHOW_CARD: false
 }
