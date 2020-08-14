@@ -115,7 +115,7 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path)">{{btnType.str}}</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">确认并分享二维码给{{btnType.str}}</v-btn>
 											<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 										</div>
 									</v-col>
@@ -284,13 +284,13 @@ export default {
 					if(res.yd_qlrsfty+''=='1'){
 						this.btnType.type = 'share';
 						console.log(this.pageConfig)
-						this.btnType.str = '分享二维码给转入方';
+						this.btnType.str = '转入方';
 						this.btnType.path = '/validatecode';
 						this.btnType.param = 'autofill=jd_syq';
 					}else{
 						this.btnType.type = 'share';
 						console.log(this.pageConfig)
-						this.btnType.str = '分享二维码给共有人';
+						this.btnType.str = '共有人';
 						this.btnType.path = '/detail';
 						this.btnType.param = '';
 					}
@@ -387,7 +387,7 @@ export default {
 			});
 		},
 		//分享二维码
-		async shareFn(str,fillType) {
+		async shareFn(str,path,param) {
 			await this.$loading.show();
 			//保存
 			await this.saveFn(async()=>{
@@ -402,7 +402,7 @@ export default {
 				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 				await this.$loading.hide();
 				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=${fillType}`),
+					share: encodeURIComponent(`bitscan/${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
 					shareType: sessionId
 				});
 			})
