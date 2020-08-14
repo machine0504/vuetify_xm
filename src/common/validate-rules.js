@@ -167,7 +167,7 @@ export const mjRules = [
 
 //面积数字可为空
 export const mjRulesCanNull = [
-    v => /^[0-9](\d{0,10}|\d{0,7}(\.\d{0,2})?|\d{0,8}(\.\d{0,1})?)$/.test(v) || '数字长度应在10位内包含两位小数',
+    v =>  !v || (/^[0-9](\d{0,10}|\d{0,7}(\.\d{0,2})?|\d{0,8}(\.\d{0,1})?)$/.test(v)) || '数字长度应在10位内包含两位小数',
 ]
 
 //只能输入非零整数,最多三位
@@ -348,6 +348,7 @@ export const formRules = {
     pasRules,
     NUMRules,
     mjRules,
+	mjRulesCanNull,
     floatRules,
     float6Rules,
     intRules,
@@ -376,6 +377,7 @@ export default {
     pasRules,
     NUMRules,
     mjRules,
+	mjRulesCanNull,
     floatRules,
     float6Rules,
     intRules,
