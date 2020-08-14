@@ -76,7 +76,7 @@ export default {
 				// console.log(res)
 				let res=JSON.parse(localStorage.getItem('_userinfo'))
 				this.grqch = res.grqch
-				this.dqjs = JSON.parse(localStorage.getItem('_ssdwlb'))[0].dwlb
+				this.dqjs = res.dqdwlb
 				//超级管理员
 				if (res.grxh === 1) {
 					this.items.push({
