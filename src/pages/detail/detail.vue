@@ -82,9 +82,13 @@
 			<template>
 				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
 			</template>
-			<!-- 水电气有线电视过户 -->
+			<!-- 水电气有线电视过户-卖方 -->
 			<template>
-				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0"></gh>
+				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
+			</template>
+			<!-- 水电气有线电视过户-买方 -->
+			<template>
+				<ghm :title="ghinfo" v-if="modulesData.jd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></ghm>
 			</template>
 
 			<!-- 上传资料 -->
@@ -132,11 +136,12 @@ import gr from '@/components/modules/gr.vue';
 import f from '@/components/modules/f.vue';
 import ql from '@/components/modules/ql.vue';
 import gh from "@/components/modules/gh.vue";
+import ghm from "@/components/modules/ghm.vue";
 import ydht from "@/components/modules/ydht.vue";
 import jdht from "@/components/modules/jdht.vue";
 import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,hd,gr,f,ql,gh, ydht, jdht, express},
+  components:{upLoad,hd,gr,f,ql,gh, ydht, jdht, express,ghm},
 	data(){
 	    return{
 				formRules,
