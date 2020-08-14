@@ -14,9 +14,6 @@
 										<bit-input disabled auto-grow label="权利类别" value="所有权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="不动产单元号" v-model="qlData.syq.djdydm"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -64,9 +61,6 @@
 										<bit-input disabled auto-grow label="权利类别" value="抵押权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input disabled auto-grow label="不动产单元号" v-model="qlData.dyq.djdydm"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -109,9 +103,6 @@
 										<bit-input disabled auto-grow label="权利类别" value="用益权"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="不动产单元号" v-model="qlData.yyq.djdydm"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -152,9 +143,6 @@
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="权利类别" value="限制权"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="不动产单元号" v-model="qlData.xzq.djdydm"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
@@ -275,7 +263,8 @@ export default {
 						this.qlConfig.yyq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.xzq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 					}else if(this.config.hdbgdnr.indexOf('更内容')>0){
-						this.qlConfig.syq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
+						this.qlConfig.syq_disabled = ['qllb','bdcdyh','grqch'];
+						// this.qlConfig.syq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.dyq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.yyq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];
 						this.qlConfig.xzq_disabled = ['qllb','bdcdyh','grqch','gyqk','qlfe','htsxrq','htzzrq','qlqsrq','qljsrq','pgjg','cjjg','wqqk'];

@@ -22,7 +22,7 @@
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="changeBaseUrl">
+						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="overlay_city = true">
 							<v-icon size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
 						</v-btn>
@@ -64,7 +64,8 @@
 					</v-card-text>
 					<v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 						<div class="py-1">
-							<span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span>
+							<!-- <span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span> -->
+							<span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
 						</div>
 						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
 					</v-card-actions>
@@ -73,16 +74,17 @@
 		</template>
 		<!-- 环境选择 -->
 		<template>
-			<v-overlay :value="overlay_city">
-				<v-card light class="mx-auto pa-4 py-2" width="280">
-					<v-radio-group v-model="dqCity" :mandatory="false">
-						<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
-					</v-radio-group>
-					<v-card-actions style="justify-content:center">
-						<v-btn large color="success">切换</v-btn>
-					</v-card-actions>
-				</v-card>
-			</v-overlay>
+			<v-dialog v-model="overlay_city" width="280" >
+				<div>
+					<v-card light class="mx-auto pa-4 py-2" width="280">
+						<div>
+							<v-radio-group v-model="dqCity" @change="changeBaseUrl" :mandatory="false">
+								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
+							</v-radio-group>
+						</div>
+					</v-card>
+				</div>
+			</v-dialog>
 		</template>
 	</v-app>
 </template>
@@ -106,6 +108,8 @@ export default {
 				fileName: '',
 				downUrl: '',
 				desc: '',
+				loaded: 0,
+				total: 0,
 				progress: 0,
 				await: true
 			},
@@ -139,112 +143,29 @@ export default {
 		//获取config.json
 		async getConfigJson(callback) {
 			this.dqCity = window.baseConfig.name;
-			let res = [
-				{
-					name: 'aws',
-					sship: '172.31.3.230',
-					sshport: '22022',
-					testenv: {
-						type: 'aws-test',
-						h5apiurl: 'http://yth.bit-service.com:30999/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30987/download/apk/version.json'
-					},
-					prodenv: {
-						type: 'aws-prod',
-						h5apiurl: 'http://yth.bit-service.com:30997/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30988/download/apk/version.json'
+			await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
+				res.forEach(val=>{
+					for(let obj in val){
+						if(val[obj]&&val[obj].type){
+							if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
+								this.cityOpts.push({
+									name:val.name,
+									baseUrl:val[obj].h5apiurl,
+									versionType:val[obj].type
+								})
+							}
+						}
 					}
-				},
-				{
-					name: '铜陵市',
-					testenv: {
-						type: 'tl-test',
-						h5apiurl: 'http://ythtest.tlsbdc.cn:8080/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30987/download/apk/version.json'
-					},
-					prodenv: {
-						type: 'tl-prod',
-						h5apiurl: 'http://192.168.125.26:8080/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30988/download/apk/version.json'
+					
+				})
+				console.log('cityOpts',this.cityOpts);
+				this.cityOpts.forEach(val=>{
+					if(val.versionType==window.baseConfig.versionType){
+						this.dqCity = val.name;
 					}
-				},
-				{
-					name: '连云港',
-					sship: '117.60.146.227',
-					sshport: '8443',
-					testenv: {
-						type: 'lyg-test',
-						h5apiurl: 'http://bdc.mylyg.cn/ii-ui',
-						androidversion: ''
-					},
-					prodenv: {
-						type: 'lyg-prod',
-						h5apiurl: 'http://bdc.mylyg.cn/ii-ui',
-						androidversion: ''
-					}
-				},
-				{
-					name: '北海',
-					sship: '180.142.131.11',
-					sshport: '8443',
-					testenv: {
-						type: 'bh-test',
-						h5apiurl: 'http://180.142.131.11:8080/ii-ui',
-						androidversion: ''
-					},
-					prodenv: {
-						type: 'bh-prod',
-						h5apiurl: 'http://180.142.131.11:8080/ii-ui',
-						androidversion: ''
-					}
-				}
-			];
-			if (window.baseConfig.versionType.indexOf('test') > 0) {
-				res.forEach(val => {
-					this.cityOpts.push({
-						name: val.name,
-						baseUrl: val.testenv.h5apiurl,
-						versionType: val.testenv.type
-					});
-				});
-			} else if (window.baseConfig.versionType.indexOf('prod') > 0) {
-				this.cityOpts.push({
-					name: val.name,
-					baseUrl: val.prodenv.h5apiurl,
-					versionType: val.prodenv.type
-				});
-			}
-			console.log('cityOpts', this.cityOpts);
-			this.cityOpts.forEach(val => {
-				if (val.versionType == window.baseConfig.versionType) {
-					this.dqCity = val.name;
-				}
-			});
-			if(callback){callback()}
-			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
-			// 	if(window.baseConfig.versionType.indexOf('test')>0){
-			// 		res.forEach(val=>{
-			// 			this.cityOpts.push({
-			// 				name:val.name,
-			// 				baseUrl:val.testenv.h5apiurl,
-			// 				versionType:val.testenv.type
-			// 			})
-			// 		})
-			// 	}else if(window.baseConfig.versionType.indexOf('prod')>0){
-			// 		this.cityOpts.push({
-			// 			name:val.name,
-			// 			baseUrl:val.prodenv.h5apiurl,
-			// 			versionType:val.prodenv.type
-			// 		})
-			// 	}
-			// 	console.log('cityOpts',this.cityOpts);
-			// 	this.cityOpts.forEach(val=>{
-			// 		if(val.versionType==window.baseConfig.versionType){
-			// 			this.dqCity = val.name;
-			// 		}
-			// 	})
-			// 	await this.geolocationFn();
-			// })
+				})
+				if(callback){callback()}
+			})
 		},
 		//获取定位
 		async geolocationFn(callback) {
@@ -284,6 +205,7 @@ export default {
 				    				console.log('切换前:', window.baseConfig.baseUrl);
 				    				window.baseConfig.baseUrl = geolocationUrl ? geolocationUrl : window.baseConfig.baseUrl;
 				    				this.routerShow = false;
+										this.$message.success(`切换到${this.dqCity}成功`);
 				    				let timer = setTimeout(() => {
 				    					clearTimeout(timer);
 				    					this.routerShow = true;
@@ -306,11 +228,23 @@ export default {
 			}
 		},
 		//APP切换baseurl &&window.cordova
-		async changeBaseUrl(){
-			if(this.cityOpts.length>0){
-				alert(JSON.stringify(this.cityOpts))
-			}
+		async changeBaseUrl(e){
+			console.log(e)
+			this.cityOpts.forEach(val=>{
+				if(val.name==e){
+					window.baseConfig.baseUrl = val.baseUrl;
+					this.overlay_city = false;
+					this.routerShow = false;
+					this.$message.success(`切换到${this.dqCity}成功`);
+					let timer = setTimeout(() => {
+						clearTimeout(timer);
+						this.routerShow = true;
+					}, 0);
+					return false;
+				}
+			})
 		},
+		
 		//扫描二维码
 		fnScan() {
 			this.$bit.plugins.bitScan().then(url => {
@@ -569,9 +503,11 @@ export default {
 				//监听下载进度
 				fileTransfer.onprogress = function(e) {
 					if (e.lengthComputable) {
-						let progress = +(e.loaded / e.total).toFixed(2);
+						let progress = (+(e.loaded / e.total)*100).toFixed(2);
 						progress = progress < 0 ? 0 : progress;
 						progress = progress >= 99.99 ? 99.99 : progress;
+						_this.$set(_this.updateData, 'loaded', (+e.loaded/1024/1024).toFixed(2));
+						_this.$set(_this.updateData, 'total', (+e.total/1024/1024).toFixed(2));
 						_this.$set(_this.updateData, 'progress', progress);
 					}
 				};
