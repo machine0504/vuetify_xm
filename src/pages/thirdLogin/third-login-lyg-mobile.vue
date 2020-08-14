@@ -41,8 +41,12 @@ export default {
 			loginData.grqch = res.userRealName;
 			loginData.lxdh = res.phoneNo;
 			loginData.zjhm = res.idCardNo;
+			let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 			this.$bit.storage.clear();
 			this.$bit.session.clear();
+			if (tempSelectList) {
+				this.$bit.storage.setItem('tempSelectList', tempSelectList);
+			}
 			this.$store.commit('isLogin', false);
 			await this.$http.post('/signIn/lyg/signIn',loginData).then(async res1=>{
 				await this.$bit.storage.setItem('isLogin', true);

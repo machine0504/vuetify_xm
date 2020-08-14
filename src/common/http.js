@@ -56,8 +56,12 @@ service.interceptors.response.use(async response => {
 				text: '知道了',
 				onPress: () => {
 					let _fromLogin = storage.getItem('_fromLogin');
+					let tempSelectList = storage.getItem('tempSelectList');
 					storage.clear();
 					session.clear();
+					if(tempSelectList){
+						storage.setItem('tempSelectList',tempSelectList);
+					}
 					if (_fromLogin) {
 						Router.replace(`${_fromLogin}`)
 					}else{
@@ -100,8 +104,12 @@ service.interceptors.response.use(async response => {
 				text: '知道了',
 				onPress: () => {
 					let _fromLogin = storage.getItem('_fromLogin');
+					let tempSelectList = storage.getItem('tempSelectList');
 					storage.clear();
 					session.clear();
+					if(tempSelectList){
+						storage.setItem('tempSelectList',tempSelectList);
+					}
 					if (_fromLogin) {
 						Router.replace(`${_fromLogin}`)
 					}else{

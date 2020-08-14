@@ -68,6 +68,9 @@ export default {
 				await this.$loading.hide();
 				await this.$bit.storage.clear();
 				await this.$bit.session.clear();
+				if (tempSelectList) {
+					this.$bit.storage.setItem('tempSelectList', tempSelectList);
+				}
 				await this.$confirm('角色切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
 							if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 								await this.$router.replace('/login');
