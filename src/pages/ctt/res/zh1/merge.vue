@@ -45,7 +45,8 @@
 			valid: true, //form表单校验结果
 			paramObj:{},
 			zdxhItems:[],
-			yw_obj:{}
+			yw_obj:{},
+			ywdy: ''
 		}),
 		computed: {
 		},
@@ -54,6 +55,7 @@
 			this.paramObj = this.$bit.router.get(this)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//获取宗地
 			zy_querybycjrdwmc_all('zd').then(res => {
 				console.log('初始化',res)
@@ -115,7 +117,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if (this.ywxh == 7953) {//幢合并-填写
+				if ('hb_tx' == this.ywdy) {//幢合并-填写
 					this.is_btn_hb = true;
 				}
 			},

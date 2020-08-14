@@ -55,6 +55,7 @@
 			newItems: [], //拆分后
 			valid: true, //form表单校验结果
 			zdxhItems: [],
+			ywdy:''
 		}),
 		created() {
 			this.$getTop()
@@ -62,6 +63,7 @@
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//初始化宗地数据
 			zy_querybycjrdwmc_all('zd').then(res => {
 				if(res && res.rows && res.rows.length>0){
@@ -134,7 +136,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if (this.ywxh == 7963) {//幢拆分-填写
+				if ('cf_tx' == this.ywdy) {//幢拆分-填写
 					this.is_show_btn = true;
 				}
 			},

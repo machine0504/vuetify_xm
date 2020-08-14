@@ -34,6 +34,11 @@ export default [
 		meta:{ title: '幢'}
 	},
 	{
+		path: 'res/zh1/fklist',
+		component: () => import('@/pages/ctt/res/zh1/fklist'),
+		meta:{ title: '幢反馈'}
+	},
+	{
 		path: 'res/zh1/yw/detail',
 		component: () => import('@/pages/ctt/res/zh1/detail'),
 		meta:{ title: '幢业务详情',cttBar: true}

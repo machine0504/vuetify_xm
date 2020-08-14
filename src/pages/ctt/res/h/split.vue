@@ -55,6 +55,7 @@
 			newItems: [], //拆分后单位集合
 			valid: true, //form表单校验结果
 			yw_obj:{},
+			ywdy:''
 		}),
 		computed: {
 		},
@@ -63,10 +64,10 @@
 			this.paramObj = this.$bit.router.get(this);
 			this.ywxh = this.paramObj.ywxh
 			this.ywdl = this.paramObj.ywdl
+			this.ywdy = this.paramObj.ywdy
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(resp => {
 				this.zh1 = resp.rows;
-				console.log(this.zh1)
 			})
 			
 			//资源列表过来的  或者业务列表的详细过来
@@ -122,7 +123,7 @@
 			},
 			//校验是否编辑
 			checkIfEdit(){
-				if(this.ywxh == 8063){
+				if('cf_tx' == this.ywdy){
 					this.is_show_btn = true
 				}
 			},

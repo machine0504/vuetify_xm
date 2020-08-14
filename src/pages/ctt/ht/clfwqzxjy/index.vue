@@ -97,6 +97,7 @@
 					if(!this.htnr || !this.htnr.hasSaved){
 						console.log("未保存过当前业务的合同数据");
 						this.htnr.t2p1_1 = this.ywInfo.t6p3_4;
+						this.htnr.t2p9_1 = this.ywInfo.t6p3_4;
                         this.htnr.syqzzh = this.ywInfo.bdcqzh
 					}
                 })
