@@ -167,7 +167,7 @@ export const mjRules = [
 
 //面积数字可为空
 export const mjRulesCanNull = [
-    v => /^[0-9](\d{0,10}|\d{0,7}(\.\d{0,2})?|\d{0,8}(\.\d{0,1})?)$/.test(v) || '数字长度应在10位内包含两位小数',
+    v =>  !v || (/^[0-9](\d{0,10}|\d{0,7}(\.\d{0,2})?|\d{0,8}(\.\d{0,1})?)$/.test(v)) || '数字长度应在10位内包含两位小数',
 ]
 
 //只能输入非零整数,最多三位
@@ -320,18 +320,16 @@ export const qlfeRules = [
 //校验日期
 export const dateIsBefore = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFormat = 'YYYY-MM-DD') => {
     return [
-        v => !!v || '不能为空',
         v => {
-            return !compareDateStr || moment(v,vFormat).isBefore(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之前`
+            return  !v || !compareDateStr || moment(v,vFormat).isBefore(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之前`
         },
     ]
 }
 
 export const dateIsAfter = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFormat = 'YYYY-MM-DD') => {
     return [
-        v => !!v || '不能为空',
         v => {
-            return !compareDateStr || moment(v,vFormat).isAfter(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之后`
+            return !v || !compareDateStr || moment(v,vFormat).isAfter(compareDateStr,compareDateFormat) || `日期应该在${compareDateStr}之后`
         },
     ]
 }
@@ -348,6 +346,7 @@ export const formRules = {
     pasRules,
     NUMRules,
     mjRules,
+	mjRulesCanNull,
     floatRules,
     float6Rules,
     intRules,
@@ -376,6 +375,7 @@ export default {
     pasRules,
     NUMRules,
     mjRules,
+	mjRulesCanNull,
     floatRules,
     float6Rules,
     intRules,

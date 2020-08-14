@@ -445,7 +445,7 @@ export default [
 	},
 	{
 		path: 'ziyuan/dw/hbsq',
-		name: 'ctt-ziyuan-dw-hbsh',
+		name: 'ctt-ziyuan-dw-hbsq',
 		component: () => import('@/pages/ctt/ziyuan/dw/list'),
 		meta:{ title: '单位合并申请',cttBar: true}
 	},

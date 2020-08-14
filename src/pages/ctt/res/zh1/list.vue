@@ -73,6 +73,9 @@
 						<v-btn v-if="'xj_tx' == ywdy" x-large color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
+						<!-- <v-btn x-large color="primary" @click="lpb(item)">
+							楼盘表
+						</v-btn> -->
 					</v-card-actions>
 				</v-card>
 				<v-card v-if="ziyuanItems.length == 0">
@@ -260,6 +263,11 @@
 					ywdy: this.ywdy,
 					ywxh: this.ywxh,
 					zxh: _item.zxh,
+				}, true)
+			},
+			lpb(_item){
+				this.$bit.router.push('/ctt/res/lpb/lpb', {
+					item:_item
 				}, true)
 			},
 			//注销
