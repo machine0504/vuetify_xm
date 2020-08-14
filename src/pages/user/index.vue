@@ -113,8 +113,8 @@ export default {
 						//清除后台token
 						let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 						this.$http.get('/sys/login/logout').then(res => {
-							localStorage.clear();
-							sessionStorage.clear();
+							this.$bit.storage.clear();
+							this.$bit.session.clear();
 							if (tempSelectList) {
 								this.$bit.storage.setItem('tempSelectList', tempSelectList);
 							}

@@ -122,8 +122,12 @@ export default {
               console.log(err);
             });
         }else{
+					let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 					await this.$bit.storage.clear();
           await this.$bit.session.clear();
+					if (tempSelectList) {
+							this.$bit.storage.setItem('tempSelectList', tempSelectList);
+						}
 				}
       }
     },
