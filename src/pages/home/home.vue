@@ -164,8 +164,15 @@ export default {
       this.$bit.storage.getItem("isToken") &&
       this.$bit.storage.getItem("isLogin")
     ) {
-      await this.topathFn();
-      await this.useInitFn();
+			await this.$loading.show();
+			await this.$api.getGrInfo().then(async (res) => {
+			  res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+			  //存到vuex
+			  await this.$store.commit("userInfo/set", res);
+			  await this.topathFn();
+			  await this.useInitFn();
+			});
+      
     } else {
       if (window.baseConfig.versionType.indexOf("aws") != -1) {
         this.$confirm("未登录或登录已过期!code_003", [
