@@ -64,7 +64,8 @@
 					</v-card-text>
 					<v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 						<div class="py-1">
-							<span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span>
+							<!-- <span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span> -->
+							<span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
 						</div>
 						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
 					</v-card-actions>
@@ -107,6 +108,8 @@ export default {
 				fileName: '',
 				downUrl: '',
 				desc: '',
+				loaded: 0,
+				total: 0,
 				progress: 0,
 				await: true
 			},
@@ -586,6 +589,8 @@ export default {
 						let progress = (+(e.loaded / e.total)*100).toFixed(2);
 						progress = progress < 0 ? 0 : progress;
 						progress = progress >= 99.99 ? 99.99 : progress;
+						_this.$set(_this.updateData, 'loaded', (+e.loaded/1024/1024).toFixed(2));
+						_this.$set(_this.updateData, 'total', (+e.total/1024/1024).toFixed(2));
 						_this.$set(_this.updateData, 'progress', progress);
 					}
 				};
