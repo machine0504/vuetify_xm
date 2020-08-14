@@ -24,7 +24,7 @@
 										<bit-select v-else auto-grow label="共有情况" v-model="qlData.syq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.syq.gyqk=='按份共有'">
-										<bit-input :disabled="qlConfig.syq_disabled.includes('qlfe')" auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
+										<bit-input required :disabled="qlConfig.syq_disabled.includes('qlfe')" auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled v-if="qlConfig.syq_disabled.includes('htsxrq')" auto-grow date label="合同生效日期" v-model="qlData.syq.htsxrq"></bit-input>
@@ -73,7 +73,7 @@
 										<bit-select auto-grow label="共有情况" v-model="qlData.dyq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.dyq.gyqk=='按份共有'">
-										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
+										<bit-input required auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date auto-grow date label="合同生效日期" v-model="qlData.dyq.htsxrq" :max="qlData.dyq.htzzrq"></bit-date>
@@ -88,10 +88,10 @@
 										<bit-date auto-grow date label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="评估价格" v-model="qlData.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+										<bit-input required auto-grow label="评估价格" v-model="qlData.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+										<bit-input required auto-grow label="债权数额" v-model="qlData.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="担保范围" v-model="qlData.dyq.wqqk"></bit-input>
@@ -118,7 +118,7 @@
 										<bit-select auto-grow label="共有情况" v-model="qlData.yyq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.yyq.gyqk=='按份共有'">
-										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
+										<bit-input required auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date auto-grow date label="合同生效日期" v-model="qlData.yyq.htsxrq" :max="qlData.yyq.htzzrq"></bit-date>
@@ -163,7 +163,7 @@
 										<bit-select auto-grow label="共有情况" v-model="qlData.xzq.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="qlData.xzq.gyqk=='按份共有'">
-										<bit-input auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
+										<bit-input required auto-grow label="共有份额" v-model="gr.qlfe" suffix="%"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-date auto-grow date label="合同生效日期" v-model="qlData.xzq.htsxrq" :max="qlData.xzq.htzzrq"></bit-date>
