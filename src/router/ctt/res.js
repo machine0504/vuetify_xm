@@ -63,6 +63,11 @@ export default [
 		component: () => import('@/pages/ctt/res/zh1/change'),
 		meta:{ title: '幢变更详情',cttBar: true}
 	},
+	{
+		path: 'res/lpb/lpb',
+		component: () => import('@/pages/ctt/res/lpb/lpb'),
+		meta:{ title: '楼盘表',cttBar: true}
+	},
     {
 	 	path: 'res/c1/list',
 	 	component: () => import('@/pages/ctt/res/c1/list'),
