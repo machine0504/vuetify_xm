@@ -62,7 +62,7 @@
             <ht-auto-complete v-model="h.jzmj"
                               read-only />
             平方米，房屋用途：
-            <ht-auto-complete v-model="h.fwlx"
+            <ht-auto-complete v-model="h.ghyt"
                               read-only />
             土地性质：
             <ht-select :items="['国有','集体所有']"
@@ -73,11 +73,11 @@
                        v-model="htnr.tdhqfs"
                        :history.sync="history.tdhqfs" />，
             土地用途：
-            <ht-auto-complete v-model="htnr.ghyt"
-                              :history.sync="history.ghyt" />
+            <ht-auto-complete v-model="htnr.tdyt"
+                              :history.sync="history.tdyt" />
             ，宗地面积：
-            <ht-auto-complete v-model="htnr.jzmj"
-                              :history.sync="history.fwyt"
+            <ht-auto-complete v-model="htnr.zdmj"
+                              :history.sync="history.zdmj"
                               number
                               sm />
             平方米，土地分摊面积：
@@ -88,10 +88,10 @@
             平方米，
             土地使用权起止日期：
             <ht-date-picker v-model="htnr.syqksrq"
-                            :history.sync="history.fwyt" />
+                            :history.sync="history.syqksrq" />
             至
             <ht-date-picker v-model="htnr.syqjsrq"
-                            :history.sync="history.fwyt" />
+                            :history.sync="history.syqjsrq" />
             。
         </p>
         </span>
@@ -163,7 +163,8 @@
             。
         </p>
         <p> 乙方于
-            <ht-date-picker v-model="htnr.t4d7" />
+            <ht-date-picker v-model="htnr.t4d7"
+                            :history.sync="history.t4d7"/>
             前，支付人民币
             <ht-auto-complete v-model="htnr.t4d8"
                               :history.sync="history.t4d8"
@@ -174,7 +175,8 @@
             。
         </p>
         <p> 乙方于
-            <ht-date-picker v-model="htnr.t4d9" />
+            <ht-date-picker v-model="htnr.t4d9"
+                            :history.sync="history.t4d9"/>
             前，支付人民币
             <ht-auto-complete v-model="htnr.t4d10"
                               :history.sync="history.t4d10"
@@ -253,13 +255,14 @@
             <ht-select v-model="htnr.t7d1"
                        :items="['1','2']"
                        :history.sync="history.t7d1"
-                       sm />
+                       ssm />
             项方式处理：
         </p>
         <p>1.甲、乙双方各自按照国家和省、市相关规定分别缴纳；</p>
         <p>2.
             <ht-text-area-auto-complete v-model="htnr.t7d2"
-                                        :history.sync="history.t7d2" :disabled="htnr.t7d1 !== '2'" />
+                                        :history.sync="history.t7d2"
+                                        :disabled="htnr.t7d1 !== '2'" />
         </p>
 
         <p class="mt-3 mb-1"><strong>第八条</strong> 违约责任</p>
@@ -279,7 +282,7 @@
         <p class="mt-3 mb-1"><strong>第九条</strong> 因执行本合同发生争议，由甲乙双方协商解决，协商不成，可按下述第
             <ht-select v-model="htnr.t8d3"
                        :items="['1','2']"
-                       :history.sync="history.t8d3" />
+                       :history.sync="history.t8d3" ssm />
             项方式解决。
         </p>
         <p>1.连云港仲裁委员会仲裁；</p>
