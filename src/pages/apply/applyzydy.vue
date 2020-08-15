@@ -290,19 +290,24 @@ export default {
 					let hasCoowner = false;
 					let brsfty = false;
 					//str:'',path:'',param:''
-					if(res.yd_qlrsfty+''=='1'){
-						this.btnType.type = 'share';
-						console.log(this.pageConfig)
-						this.btnType.str = '转入方';
-						this.btnType.path = '/validatecode';
-						this.btnType.param = 'autofill=jd_syq';
-					}else{
-						this.btnType.type = 'share';
-						console.log(this.pageConfig)
-						this.btnType.str = '共有人';
-						this.btnType.path = '/detail';
-						this.btnType.param = '';
-					}
+					// if(res.yd_qlrsfty+''=='1'){
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '转入方';
+					// 	this.btnType.path = '/validatecode';
+					// 	this.btnType.param = 'autofill=jd_syq';
+					// }else{
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '共有人';
+					// 	this.btnType.path = '/detail';
+					// 	this.btnType.param = '';
+					// }
+					this.btnType.type = 'share';
+					console.log(this.pageConfig)
+					this.btnType.str = '转入方';
+					this.btnType.path = '/validatecode';
+					this.btnType.param = 'autofill=jd_syq';
 					console.log('confirmData',this.confirmData)
 					if(callback){callback()}
 				}).catch(async err=>{
