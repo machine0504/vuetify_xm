@@ -25,7 +25,7 @@
                 src="../../assets/worklist.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">查询</span>
+              <span class="icon-text">办件查询</span>
             </v-col>
             <v-col
               :cols="cols"
@@ -249,8 +249,8 @@ export default {
   methods: {
     test() {
       // this.$bit.plugins.bitKyc({
-      //   grqch: "黄祖江",//姓名
-      //   zjhm: "510121199602046718"//身份证号
+      //   grqch: "李祥",//姓名
+      //   zjhm: "510121199009137213"//身份证号
       // }).then(res=>{
       //   alert("111")
       //   alert(JSON.stringify(res))
