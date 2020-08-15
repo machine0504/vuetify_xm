@@ -147,7 +147,7 @@ export default {
 						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
 					}
 				}, {
-					"name": "连云港",
+					"name": "连云港市",
 					"sship": "117.60.146.227",
 					"sshport": "8443",
 					"testenv": {
@@ -161,7 +161,7 @@ export default {
 						"androidversion": ""
 					}
 				}, {
-					"name": "北海",
+					"name": "北海市",
 					"sship": "180.142.131.11",
 					"sshport": "8443",
 					"testenv": {
@@ -176,7 +176,7 @@ export default {
 					}
 				},
 				{
-					"name": "铜陵",
+					"name": "铜陵市",
 					"sship": "111.38.12.221",
 					"sshport": "8084",
 					"testenv": {
@@ -206,6 +206,7 @@ export default {
 					this.dqCity = val.name;
 				}
 			})
+			await this.$loading.hide();
 			if(callback){callback()}
 			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
 				
@@ -273,7 +274,7 @@ export default {
 				if(callback){callback()}
 			}
 		},
-		//APP切换baseurl &&window.cordova
+		//APP切换
 		async changeBaseUrl(e){
 			console.log(e)
 			this.cityOpts.forEach(val=>{
