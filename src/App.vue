@@ -8,14 +8,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span
-						style="cursor: pointer;"
-						@click="
-							() => {
-								$router.replace('/index');
-							}
-						"
-					>
+					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); }" >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
@@ -28,11 +21,7 @@
 						</v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-							<input
-								type="file"
-								class="fileBtn"
-								@change="handleFiles($event)"
-								style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
+							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
 								capture="camera"
 								accept=".png, .jpg, .jpeg"
 							/>
@@ -252,7 +241,9 @@ export default {
 				    });
 				    if (geolocationUrl != window.baseConfig.baseUrl) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
-				    		{ text: '不切换' },
+				    		{ text: '不切换' ,onPress:()=>{
+									if(callback){callback()}
+								}},
 				    		{
 				    			text: `切换到${res.city}`,
 				    			onPress: () => {
