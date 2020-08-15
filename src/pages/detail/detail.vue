@@ -93,7 +93,7 @@
 
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length>0">
-				<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				<up-load :uploadUnable="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
 			
 			<!-- 按钮 -->
@@ -105,7 +105,7 @@
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">确认并分享二维码给{{btnType.str}}</v-btn>
+										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
 										<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 									</div>
 								</v-col>

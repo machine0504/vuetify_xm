@@ -64,10 +64,9 @@
 					</v-card-text>
 					<v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 						<div class="py-1">
-							<!-- <span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span> -->
 							<span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
 						</div>
-						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
+						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
 					</v-card-actions>
 				</v-card>
 			</v-dialog>
