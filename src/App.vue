@@ -142,29 +142,85 @@ export default {
 		//获取config.json
 		async getConfigJson(callback) {
 			this.dqCity = window.baseConfig.name;
-			await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
-				res.forEach(val=>{
-					for(let obj in val){
-						if(val[obj]&&val[obj].type){
-							if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
-								this.cityOpts.push({
-									name:val.name,
-									baseUrl:val[obj].h5apiurl,
-									versionType:val[obj].type
-								})
-							}
+			let res = [{
+					"name": "aws",
+					"sship": "172.31.3.230",
+					"sshport": "22022",
+					"devenv": {
+						"type": "aws-test",
+						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
+
+					},
+					"testenv": {
+						"type": "aws-prod",
+						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
+					}
+				}, {
+					"name": "连云港",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
+						"androidversion": ""
+					}
+				}, {
+					"name": "北海",
+					"sship": "180.142.131.11",
+					"sshport": "8443",
+					"testenv": {
+						"type": "bh-test",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "bh-prod",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"androidversion": ""
+					}
+				},
+				{
+					"name": "铜陵",
+					"sship": "111.38.12.221",
+					"sshport": "8084",
+					"testenv": {
+						"type": "tl-test",
+						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
+						"androidversion": ""
+					}
+				}
+			]
+			res.forEach(val=>{
+				for(let obj in val){
+					if(val[obj]&&val[obj].type){
+						if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
+							this.cityOpts.push({
+								name:val.name,
+								baseUrl:val[obj].h5apiurl,
+								versionType:val[obj].type
+							})
 						}
 					}
-					
-				})
-				console.log('cityOpts',this.cityOpts);
-				this.cityOpts.forEach(val=>{
-					if(val.versionType==window.baseConfig.versionType){
-						this.dqCity = val.name;
-					}
-				})
-				if(callback){callback()}
+				}
+				
 			})
+			console.log('cityOpts',this.cityOpts);
+			this.cityOpts.forEach(val=>{
+				if(val.versionType==window.baseConfig.versionType){
+					this.dqCity = val.name;
+				}
+			})
+			if(callback){callback()}
+			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
+				
+			// })
 		},
 		//获取定位
 		async geolocationFn(callback) {
