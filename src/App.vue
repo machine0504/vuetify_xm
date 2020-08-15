@@ -455,40 +455,42 @@ export default {
 										} else {
 											let timer = setTimeout(async () => {
 												clearTimeout(timer);
-												window.plugins.launchmyapp.getLastIntent(
-													function(success) {
-														console.log('获取APP URL成功:', JSON.stringify(success));
-														if (success && success != undefined && success != 'undefined') {
-															let toURL = '';
-															if (success.indexOf('bityth://') == 0) {
-																toURL = decodeURIComponent(success).split('bityth://')[1];
-																console.log('测试版本：', toURL);
-															} else if (success.indexOf('bityth-dev://') == 0) {
-																toURL = decodeURIComponent(success).split('bityth-dev://')[1];
-																console.log('开发版本：', toURL);
+												if(window.plugins&&window.plugins.launchmyapp){
+													window.plugins.launchmyapp.getLastIntent(
+														function(success) {
+															console.log('获取APP URL成功:', JSON.stringify(success));
+															if (success && success != undefined && success != 'undefined') {
+																let toURL = '';
+																if (success.indexOf('bityth://') == 0) {
+																	toURL = decodeURIComponent(success).split('bityth://')[1];
+																	console.log('测试版本：', toURL);
+																} else if (success.indexOf('bityth-dev://') == 0) {
+																	toURL = decodeURIComponent(success).split('bityth-dev://')[1];
+																	console.log('开发版本：', toURL);
+																}
+																if (toURL.indexOf('bitscan') != -1) {
+																	console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
+																	_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+																} else {
+																	console.log('APP不跳转');
+																}
 															}
-															if (toURL.indexOf('bitscan') != -1) {
-																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
-																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
-															} else {
-																console.log('APP不跳转');
-															}
+															_this.appShow = true;
+															_this.geolocationFn();
+														},
+														function(err) {
+															console.log('获取APP URL失败:', JSON.stringify(err));
+															_this.appShow = true;
+															_this.geolocationFn();
 														}
-														_this.appShow = true;
-														_this.geolocationFn();
-													},
-													function(err) {
-														console.log('获取APP URL失败:', JSON.stringify(err));
-														_this.appShow = true;
-														_this.geolocationFn();
-													}
-												);
-												_this.appShow = true;
-												_this.geolocationFn();
+													);
+												}else{
+													_this.appShow = true;
+													_this.geolocationFn();
+												}
 											}, 0);
 										}
-									})
-									.catch(err => {
+									}).catch(err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));
 										alert('获取配置文件失败,请重新打开APP!');
 									});
