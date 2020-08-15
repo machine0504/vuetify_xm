@@ -121,10 +121,15 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col cols="12" sm="8" md="5" lg="3">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="shareFn('购房人', 'jd_syq')">分享二维码给购房人</v-btn>
-							</v-col>
+							<template v-if="btnType.type=='share'">
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
+										<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+									</div>
+								</v-col>
+							</template>
 						</v-row>
 					</div>
 				</div>
@@ -161,6 +166,13 @@ export default {
 			htwh: null,
 			htyl: null,
 			ldgh: { shh: '', dhh: '', qhh: '', yxdshh: '' },
+			confirmData:{},
+			btnType:{
+				type:'',
+				str:'',
+				path:'',
+				param:''
+			},
 			ghinfo: '水、电、气、有线电视联动过户',
 			ydht: '收款信息',
 			jdht: '付款信息',
@@ -282,14 +294,50 @@ export default {
 				.getHouseDetail(data)
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
-					console.log(333, res);
-					console.log(999, this.modulesData);
+					this.modulesData.jd_ql.syq.qlqsrq = this.modulesData.yd_ql.syq.qlqsrq;
+					this.modulesData.jd_ql.syq.qljsrq = this.modulesData.yd_ql.syq.qljsrq;
 					this.isLoad = false;
 					await this.$loading.hide();
 				})
 				.catch(async err => {
 					await this.$loading.hide();
 				});
+		},
+		//根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback){
+			if(this.ywbh){
+				await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
+					this.confirmData = res;
+					let hasCoowner = false;
+					let brsfty = false;
+					//str:'',path:'',param:''
+					// if(res.yd_qlrsfty+''=='1'){
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '转入方';
+					// 	this.btnType.path = '/validatecode';
+					// 	this.btnType.param = 'autofill=jd_syq';
+					// }else{
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '共有人';
+					// 	this.btnType.path = '/detail';
+					// 	this.btnType.param = '';
+					// }
+					this.btnType.type = 'share';
+					console.log(this.pageConfig)
+					this.btnType.str = '转入方';
+					this.btnType.path = '/validatecode';
+					this.btnType.param = 'autofill=jd_syq';
+					console.log('confirmData',this.confirmData)
+					if(callback){callback()}
+				}).catch(async err=>{
+					await this.$loading.hide();
+				})
+			}else{
+				await this.$confirm('缺少业务编号',[{text:'知道了'}]);
+			}
+			
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -330,15 +378,17 @@ export default {
 		async goNextFn() {
 			await this.$loading.show();
 			//保存
-			await this.saveFn(async () => {
-				//获取合同
-				await this.queryhtpageFn(async () => {
-					if (this.htwh) {
-						await this.$bit.router.push(`${this.htwh[0].lj}`);
-					} else {
-						await this.getZjlbFn();
-					}
-				});
+			await this.saveFn(async()=>{
+				await this.getRightHolderConfirmData(async ()=>{
+					//获取合同
+					await this.queryhtpageFn(async()=>{
+						if(this.htwh){
+							await this.$bit.router.push(`${this.htwh[0].lj}`);
+						}else{
+							await this.getZjlbFn();
+						}
+					});
+				})
 			});
 		},
 		//根据ywbh获取合同
@@ -385,10 +435,10 @@ export default {
 				});
 		},
 		//分享二维码
-		async shareFn(str, fillType) {
+		async shareFn(str,path,param) {
 			await this.$loading.show();
 			//保存
-			await this.saveFn(async () => {
+			await this.saveFn(async()=>{
 				let shareConfig = {
 					config1: '坐落:',
 					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
@@ -400,10 +450,10 @@ export default {
 				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 				await this.$loading.hide();
 				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=${fillType}`),
+					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
 					shareType: sessionId
 				});
-			});
+			})
 		}
 	}
 };
