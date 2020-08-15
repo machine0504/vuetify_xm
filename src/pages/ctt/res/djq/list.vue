@@ -36,6 +36,7 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">清除</v-btn>
 					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
 					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
 				</v-card-actions>
@@ -205,6 +206,10 @@
 				zy_query('djq', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
+			},
+			//业务删除
+			shanchu(item){
+				this.$ctt_deleteYw("djq", item.ywbh, ()=>{this.yewuFresh()});
 			},
 			//提交
 			tijiao(item) {
