@@ -143,8 +143,7 @@ export default {
   },
   async created() {
     this.grData = this.data;
-    console.log(8485,this.grData)
-    this.grData.jtcy = [];
+    // this.grData.jtcy = [];
   },
   watch: {
     data(nVal, oVal) {

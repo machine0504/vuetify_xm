@@ -59,7 +59,7 @@
 
 <script>
 import {ywInfoQueryConfig} from '../cfg'
-import {syq} from '../ywinfoCfg'
+import {applyItems} from '../ywinfoCfg'
 
 export default {
     name: "DataSource",
@@ -70,6 +70,7 @@ export default {
                 return {}
             }
         },
+        htlx:String,
     },
     watch: {
         selected(val) {
@@ -109,13 +110,14 @@ export default {
                 return []
             } else {
                 // return ywInfoQueryConfig
-                return syq
+                return this.selectItems
             }
         }
     },
     data() {
         return {
             selected: [],
+            selectItems:[]
         }
     },
     methods: {
@@ -164,7 +166,7 @@ export default {
                 }
 
                 // findFun(ywInfoQueryConfig, res, this.value.key)
-                findFun(syq, res, this.value.key)
+                findFun(this.selectItems, res, this.value.key)
                 // console.log('findResult',res)
 
                 if (res.length) {
@@ -183,8 +185,9 @@ export default {
         }
     },
     mounted() {
+        this.selectItems = applyItems[this.htlx] || []
         this.initByValue()
-    }
+    },
 }
 </script>
 

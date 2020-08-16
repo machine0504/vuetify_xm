@@ -53,9 +53,9 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
-              <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0"></my-home>
+              <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&hd.llywmc.indexOf('转移')!==-1"></my-home>
 			  	    <!-- 承诺书 -->
-      		    <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0"></my-cn>
+      		    <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&hd.llywmc.indexOf('转移')!==-1"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
@@ -96,6 +96,12 @@ export default {
     jtinfo:{
       type:Number,
       default:1
+    },
+    hd:{
+      type:Object,
+      default:()=>{
+        return {}
+      }
     }
   },
   components: {
@@ -110,7 +116,7 @@ export default {
     return {
       tempSelectList: JSON.parse(this.$bit.storage.getItem("tempSelectList")),
       formRules,
-	  grData: {},
+	  grData: [],
 	  businessinfo:{},
       grlbOpts: [],
       grlbArr: [
@@ -124,12 +130,22 @@ export default {
         "限制方",
       ],
       grConfig: {},
+      isshow:true
     };
   },
   async created() {
     await this.grConfigFn();
-	this.grData = this.data;
+	  this.grData = this.data;
     await this.getGrlbDicFn(this.config);
+    //判断当前登录人
+    let zjhm=JSON.parse(localStorage.getItem('_userinfo')).zjhm
+    this.grData.forEach(v=>{
+      if(v.zjhm===zjhm){
+        this.isshow=true
+      }else{
+        this.isshow=false
+      }
+    })
   },
   watch: {
     data(nVal, oVal) {
