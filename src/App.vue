@@ -214,6 +214,7 @@ export default {
 		},
 		//获取定位
 		async geolocationFn(callback) {
+			await this.$loading.hide();
 			if(window.AmapLocation){
 				console.log('开始定位...');
 				// 进行定位
