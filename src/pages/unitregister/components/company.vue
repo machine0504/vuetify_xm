@@ -132,7 +132,6 @@
         label="单位负责人姓名"
         color="#9575cd"
         v-model="wtdlrqc"
-        disabled
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -143,7 +142,6 @@
         label="单位负责人居民身份证号"
         color="#9575cd"
         v-model="wtdlrzjhm"
-        disabled
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -154,7 +152,6 @@
         label="单位负责人联系电话"
         color="#9575cd"
         v-model="wtdlrlxdh"
-        disabled
         :rules="Mobilerules"
       ></v-text-field>
     </v-col>
