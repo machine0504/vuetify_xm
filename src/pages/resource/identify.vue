@@ -92,6 +92,11 @@
           </v-col>
         </v-row>
       </v-card-text>
+      <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="error">添加</v-btn>
+          <v-btn color="success">保存</v-btn>
+      </v-card-actions>
     </v-card>
   </v-container>
 </template>

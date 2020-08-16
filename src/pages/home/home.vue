@@ -49,7 +49,39 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource'); } "
+              @click=" () => { $router.push('/resource/identify'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">资源标识</span>
+            </v-col>
+                        <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click=" () => { $router.push('/resource/identify'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">资源关系</span>
+            </v-col>
+                                    <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click=" () => { $router.push('/resource/server'); } "
             >
               <v-img
                 width="40"

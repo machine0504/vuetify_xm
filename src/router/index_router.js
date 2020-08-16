@@ -23,8 +23,13 @@ export default [{
 },
 //资源管理
 {
-    path: '/resource',
-    name: 'resource',
+    path: '/resource/identify',
+    name: 'identify',
     component: () => import('../pages/resource/identify'), 
+},
+{
+    path: '/resource/server',
+    name: 'server',
+    component: () => import('../pages/resource/server'), 
 },
 ]
