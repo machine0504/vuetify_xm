@@ -247,7 +247,7 @@ export default {
     // }
   },
   methods: {
-    test() {
+    test() { 
       // this.$bit.plugins.bitKyc({
       //   grqch: "李祥",//姓名
       //   zjhm: "510121199009137213"//身份证号
@@ -305,7 +305,7 @@ export default {
 				  }
                 }
               });
-              this.inite();
+              // this.inite();
             });
         } else if (e.dwinfo.dwlb === "开发企业") {
           //开发企业

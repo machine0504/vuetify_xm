@@ -35,7 +35,7 @@
         <v-col v-show="items.length"
                cols="12"
                class="py-0"
-               style="max-height: 200px;overflow:auto; border: solid 1px rgba(0,0,0,0.2)">
+               style="max-height: 202px;overflow:auto; border: solid 1px rgba(0,0,0,0.2)">
             <v-list class="py-0">
                 <v-list-item-group>
                     <v-list-item
@@ -59,6 +59,7 @@
 
 <script>
 import {ywInfoQueryConfig} from '../cfg'
+import {syq} from '../ywinfoCfg'
 
 export default {
     name: "DataSource",
@@ -107,7 +108,8 @@ export default {
                 }
                 return []
             } else {
-                return ywInfoQueryConfig
+                // return ywInfoQueryConfig
+                return syq
             }
         }
     },
@@ -161,7 +163,8 @@ export default {
                     return false
                 }
 
-                findFun(ywInfoQueryConfig, res, this.value.key)
+                // findFun(ywInfoQueryConfig, res, this.value.key)
+                findFun(syq, res, this.value.key)
                 // console.log('findResult',res)
 
                 if (res.length) {
