@@ -20,5 +20,11 @@ export default [{
     path: '/qianming',
     name: 'qianming',
     component: () => import('../components/qianming/index'), 
-}
+},
+//资源管理
+{
+    path: '/resource',
+    name: 'resource',
+    component: () => import('../pages/resource/identify'), 
+},
 ]
