@@ -8,7 +8,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); }" >
+					<span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
