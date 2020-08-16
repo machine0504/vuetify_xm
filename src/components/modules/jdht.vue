@@ -19,14 +19,10 @@
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input
-                  auto-grow
-                  label="付款方开户银行"
-                  v-model="busiDaTa.zjjg_fkfkhyh"
-                ></bit-input>
+                <bit-input auto-grow label="付款方银行卡号" v-model="busiDaTa.zjjg_fkfyhkh"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="付款方银行卡号" v-model="busiDaTa.zjjg_fkfyhkh"></bit-input>
+                <bit-input auto-grow label="付款方开户银行" v-model="busiDaTa.zjjg_fkfkhyh"></bit-input>
               </v-col>
             </v-row>
           </v-card-text>

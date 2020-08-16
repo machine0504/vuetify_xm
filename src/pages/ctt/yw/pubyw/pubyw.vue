@@ -1,24 +1,41 @@
 <template>
-	<v-container fluid>
-		<div class="bit-title">
-			<bit-title v-if="zt == 0" :title="$CT.TITLE_YWCL">
-				<template slot="btn">
-					<v-btn depressed text color="primary" @click="doFresh">
-						<v-icon size="18">mdi-refresh</v-icon>
-						<span style="line-height: 20px;">刷新</span>
-					</v-btn>
-				</template>
-			</bit-title>
-			<bit-title v-if="zt == 1" :title="$CT.TITLE_YWFK">
-				<template slot="btn">
-					<v-btn depressed text color="primary" @click="doFresh">
-						<v-icon size="18">mdi-refresh</v-icon>
-						<span style="line-height: 20px;">刷新</span>
-					</v-btn>
-				</template>
-			</bit-title>
-		</div>
-		<div class="mb-12">
+	<v-container fluid class="pt-0">
+		<!-- 业务处理 -->
+		<bit-title v-if="zt == 0" :title="$CT.TITLE_YWCL">
+			<template slot="btn">
+				<v-btn depressed text color="primary" @click="doFresh">
+					<v-icon size="18">mdi-refresh</v-icon>
+					<span style="line-height: 20px;">刷新</span>
+				</v-btn>
+			</template>
+		</bit-title>
+		<!-- 业务反馈-筛选 -->
+		<!-- <template v-if="zt == 1">
+			<div class="bit-title">
+				<bit-title title="筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="业务编号" v-model="ywbh" placeholder="请输入业务编号" clearable></bit-input>
+			</v-col>
+			<v-card-actions class="d-flex justify-space-around">
+				<v-btn x-large color="primary" @click="ywbh ='' ">
+					重置
+				</v-btn>
+				<v-btn x-large color="primary" @click="doFresh">
+					查询
+				</v-btn>
+			</v-card-actions>
+		</template> -->
+		<!-- 业务反馈 -->
+		<bit-title v-if="zt == 1" :title="$CT.TITLE_YWFK">
+			<template slot="btn">
+				<v-btn depressed text color="primary" @click="doFresh">
+					<v-icon size="18">mdi-refresh</v-icon>
+					<span style="line-height: 20px;">刷新</span>
+				</v-btn>
+			</template>
+		</bit-title>
+		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
 				<v-card-text class="py-0">
 					<v-row>
@@ -47,9 +64,9 @@
 			</v-card>
 			<!-- 加载更多区域 -->
 			<v-card class="mb-12" elevation="0">
-				<v-card-text v-if="more_status == 'noMore'" class="py-0 d-flex justify-space-around">
+				<v-card-text v-if="more_status == 'noMore' && yewuItems.length != 0" class="py-0 d-flex justify-space-around">
 					<v-alert color="blue" elevation="0" colored-border dense>
-						<strong>-----已经到底了----</strong>
+						<strong>-----已经到底了-----</strong>
 					</v-alert>
 				</v-card-text>
 				<v-card-actions v-if="more_status == 'more'" class="d-flex justify-space-around">
@@ -76,14 +93,13 @@
 			<v-card>
 				<v-card-title class="headline">
 					{{click_item.bzmc}}
-					<v-btn icon color="red" absolute right="8px" @click="dialog = !dialog">
+					<v-btn icon color="red" absolute :right="true" @click="dialog = !dialog">
 						<v-icon>mdi-close</v-icon>
 					</v-btn>
 				</v-card-title>
 				<v-card-text>
 					<v-form ref="form" v-model="valid">
-						<v-textarea v-model="yjnr" placeholder="请输入意见内容" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" rows="3"
-						 clearable outlined></v-textarea>
+						<text-area-auto-complete :rules="validateRules.NOEmpty" label="请选择或输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
 					</v-form>
 				</v-card-text>
 				<v-card-actions>
@@ -106,9 +122,14 @@
 	import {
 		yw_querylist,
 	} from '@/apis/ctt-yw-pubyw.js'
+	import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
 
 	export default {
+		components: {
+			TextAreaAutoComplete
+		},
 		data: () => ({
+			ywbh: "",
 			more_status: "",
 			zt: 0,
 			llywmc: "",
@@ -116,15 +137,19 @@
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
+			yjnrList: ["材料齐全，同意受理", "同意", "不同意"],
 			valid: false,
 			validateRules: {
 				...validateRules
-			}
+			},
+			grInfo: {},
 		}),
 		created() {
+			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
 			this.$ctt_dbdhl_init(this, "zt", "zt");
+			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
 		},
 		computed: {
@@ -145,11 +170,16 @@
 						zt: this.zt,
 					}
 				};
+				if(this.zt == 1){
+					//postData.ywbh = this.ywbh;
+				}
+				
 				this.p_loadMore(this, "yewuItems", "/v1/business/getAllyw/page", postData, ifRefresh, null)
 			},
 			//提交
 			tijiao(item) {
 				this.$refs.form.validate();
+				// console.log("yjnr",!!this.yjnr);
 				if (this.valid) {
 					this.$ctt_workflow_submit(item.ywxh, item.ywbh, this.yjnr).then(resp => {
 						this.$message.success(this.$CT.OPER_SUCCESS);
