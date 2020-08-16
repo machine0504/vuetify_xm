@@ -173,10 +173,11 @@ const transformObjToUrl = (parmObj)=>{
 }
 
 //金额转大写
-const digitUppercase = (n)=>{
-		if(!n){
+const digitUppercase = (num)=>{
+		if(!num||num==null||num==undefined){
 				return ''
 		}
+		let n = (num+'').split(',').join('');
 		let fraction = ['角', '分'];
 		let digit = [
 				'零', '壹', '贰', '叁', '肆',

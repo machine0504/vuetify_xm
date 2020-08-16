@@ -36,6 +36,7 @@ const mutations = {
 			if(data.dwinfo){
 				storage.setItem('_dwinfo', JSON.stringify(data.dwinfo))
 				data.userinfo.dwinfo = data.dwinfo;
+				data.userinfo.dwinfo.dwid = data.dwid;
 			}
 			storage.setItem('_userinfo', JSON.stringify(data.userinfo))
 			storage.setItem('_ssdwlb',JSON.stringify(data.ssdwlb))

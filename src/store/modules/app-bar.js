@@ -3,7 +3,10 @@ const state = {
 	logoType:1,
 	title:'',
 	canBack:false,
-
+	version:{
+		dqversion:'',
+		fwversion:''
+	}
 }
 
 const getters = {
@@ -20,6 +23,9 @@ const mutations = {
 	},
 	setTitle(state,title){
 			state.title = title;
+	},
+	setVersion(state,data){
+		state.version.version = data;
 	}
 }
 
