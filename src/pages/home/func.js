@@ -3,7 +3,7 @@ import Vue from 'vue'
 //添加菜单+路由 
 /*开发企业，银行，法院*/
 function menuRouter(res, dwlb, typeArray) {
-    //console.log(res)
+    console.log(res)
     let url = ''
     res.forEach((item, i) => {
         if (item.xtmc === "一体化") {
@@ -212,6 +212,22 @@ function menuRouter1(res, dwlb, typeArray) {
                     });
                 }
             }
+        }
+    });
+    return typeArray
+}
+//牵头单位
+function menuRouter2(res, typeArray){
+    res.forEach((item, i) => {
+        for (let sunItem of item.children) {
+            typeArray.push({
+                name: sunItem.llywmc + "-" + sunItem.hdmc,//业务名称+步骤
+                fn: () => {
+                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.split("~")[0] + item.children[0].ywdyxh, true);
+                },
+                show: true,
+                src: require('../../assets/icon.png')
+            });
         }
     });
     return typeArray
@@ -492,5 +508,5 @@ function userRouter(res, grlb, typeArray) {
     return typeArray
 }
 export {
-    menuRouter, menuRouter1, deleteName, spellRow, userRouter, showMenu, expandArr
+    menuRouter, menuRouter1,menuRouter2, deleteName, spellRow, userRouter, showMenu, expandArr
 }

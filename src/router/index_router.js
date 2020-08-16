@@ -28,6 +28,11 @@ export default [{
     component: () => import('../pages/resource/identify'), 
 },
 {
+    path: '/resource/relation',
+    name: 'relation',
+    component: () => import('../pages/resource/relation'), 
+},
+{
     path: '/resource/server',
     name: 'server',
     component: () => import('../pages/resource/server'), 

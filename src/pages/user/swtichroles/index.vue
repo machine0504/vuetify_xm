@@ -25,7 +25,7 @@ export default {
       items: [],
     };
   },
-  created() {
+  async created() {
     //默认进来选中角色
     // await this.$http.get("/v1/user/getSession").then(res => {
     //   console.log(res);
