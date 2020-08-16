@@ -16,6 +16,7 @@ const $APPCONSTANT = {
 	LIST_SIZE_0_MSG_YEWU: "今日事今日毕，没有可处理的业务",
 	LIST_SIZE_0_MSG_RES: "没有查询到可操作的数据",
 	TITLE_YWCL: "业务处理",
+	TITLE_YWFK: "业务反馈",
 	PAGESIZI_YEWU: 99999,
 	HU_SHOW_CARD: false
 }
@@ -117,26 +118,6 @@ export const ctt_computed_qx = (_lx) => {
 	return newItems;
 };
 Vue.prototype.$ctt_computed_qx = ctt_computed_qx;
-
-//申请单位/响应单位，单位类别过滤
-export const ctt_computed_dwlb = (ywxh) => {
-	let newItems = [];
-	for (let item of Vue.prototype.$selectList.dwlb) {
-		if (ywxh && ywxh == "1110") {
-			if (!(item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0)) {
-				newItems.push(item)
-			}
-		} else if (ywxh && ywxh == "1130") {
-			if (item.dickey.indexOf("本组织") == 0 || item.dickey.indexOf("区县管理单位") == 0) {
-				newItems.push(item);
-			}
-		} else {
-			newItems = Vue.prototype.$selectList.dwlb;
-		}
-	}
-	return newItems;
-};
-Vue.prototype.$ctt_computed_dwlb = ctt_computed_dwlb;
 
 /**
  * 底部导航栏点亮图标、状态标记位还原处理

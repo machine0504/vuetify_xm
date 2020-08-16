@@ -25,7 +25,7 @@
                 src="../../assets/worklist.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">查询</span>
+              <span class="icon-text">办件查询</span>
             </v-col>
             <v-col
               :cols="cols"
@@ -141,7 +141,6 @@ export default {
       isdwadmin: false, //是否单位管理员：true是，false否
       isfrdb: false, //是否法定代表人
       dwxh: null,
-      dwinfo: {},
     };
   },
   async created() {
@@ -161,12 +160,16 @@ export default {
       this.height = 150;
     }
     //判断是否登录没有登录跳往登录页
-    if (
-      this.$bit.storage.getItem("isToken") &&
-      this.$bit.storage.getItem("isLogin")
-    ) {
-      await this.topathFn();
-      await this.useInitFn();
+    if (this.$bit.storage.getItem("isToken") &&this.$bit.storage.getItem("isLogin")) {
+			await this.$loading.show();
+			await this.$api.getGrInfo().then(async (res) => {
+			  res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+			  //存到vuex
+			  await this.$store.commit("userInfo/set", res);
+			  await this.topathFn();
+			  await this.useInitFn();
+			}).catch(err=>{});
+      
     } else {
       if (window.baseConfig.versionType.indexOf("aws") != -1) {
         this.$confirm("未登录或登录已过期!code_003", [
@@ -244,10 +247,10 @@ export default {
     // }
   },
   methods: {
-    test() {
+    test() { 
       // this.$bit.plugins.bitKyc({
-      //   grqch: "黄祖江",//姓名
-      //   zjhm: "510121199602046718"//身份证号
+      //   grqch: "李祥",//姓名
+      //   zjhm: "510121199009137213"//身份证号
       // }).then(res=>{
       //   alert("111")
       //   alert(JSON.stringify(res))
@@ -276,20 +279,23 @@ export default {
                       this.$bit.router.push(item.hddyymxh, true);
                     },
                     show: true,
-                    // src: require(`../../assets/zjfg1/${item.llywmc
-                    // 				.replace(new RegExp(/(：)/g), '')
-                    // 				.replace('|', '')
-                    // 				.replace('+', '')
-                    // 				.replace('/', '')}.svg`)
-                    src: require("../../assets/icon.png"),
-                    // src:require.context('../../assets/zjfg1',false,new RegExp("\\"+item.llywmc.replace(new RegExp(/(：)/g), '').replace('|', '').replace('+', '').replace('/', '')+".svg$"))?
-                    // 				require('../../assets/icon.png'):require('../../assets/icon.png')
+                    src:(function (){
+                      try{
+                        return require(`../../assets/zjfg1/${item.llywmc
+                              .replace(new RegExp(/(：)/g), '')
+                              .replace('|', '')
+                              .replace('+', '')
+                              .replace('/', '')}.svg`)
+                      }catch(e){
+                        return require("../../assets/icon.png")
+                      }
+                    }())
                   });
                 } else {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 				  for (let sunItem of item.children) {
 				    this.typeArray.push({
-				      name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc, //业务名称+步骤
+				      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
 				      fn: () => {
 				        this.$bit.router.push(sunItem.hddyymxh, true);
 				      },
@@ -299,7 +305,7 @@ export default {
 				  }
                 }
               });
-              this.inite();
+              // this.inite();
             });
         } else if (e.dwinfo.dwlb === "开发企业") {
           //开发企业
@@ -468,7 +474,7 @@ export default {
           })
           .then((res) => {
             //菜单+路由
-            this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
+            this.typeArray = userRouter(res, e.grlb, this.typeArray);
             //去除重复名称
             this.typeArray = deleteName(this.typeArray);
             //临时添加
@@ -501,31 +507,15 @@ export default {
 						this.isfrdb=res.isfrdb;
 						this.dwxh=res.dwxh;
 					}) */
-      await this.$api
-        .getGrInfo()
-        .then(async (res) => {
-          //console.log('getGrInfo', res);
+          let res=JSON.parse(localStorage.getItem('_userinfo'))
+          await this.rolesData(res);
           if (res.dwinfo !== undefined) {
-            this.dwinfo = res.dwinfo;
-            this.isadmin = res.dqdwlb[0].isadmin;
-            if (res.userinfo.grlb === "法定代表人") {
-              this.adminshow = true;
+            if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
+              this.listshow = true;
+            } else {
+              this.listshow = false;
             }
           }
-          //存到vuex
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-          this.$store.commit("userInfo/set", res);
-          await this.rolesData(res);
-          if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
-            this.listshow = true;
-          } else {
-            this.listshow = false;
-          }
-          await this.$loading.hide();
-        })
-        .catch(async (err) => {
-          await this.$loading.hide();
-        });
     },
     inite() {
       //加载多少图标 然后换行到扩展面板

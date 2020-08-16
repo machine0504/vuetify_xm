@@ -9,7 +9,7 @@
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="自来水用户号" @change="selectWaterData"></bit-input>
+                <bit-input auto-grow label="自来水用户号" @change="selectWaterData" v-model="water.account" disabled></bit-input>
                 <bit-input auto-grow label="自来水用户余额" suffix="元" disabled v-model="water.ye"></bit-input>
                 <div style="display:flex;align-items:center">
                   <v-checkbox class="mx-2"></v-checkbox>
@@ -19,7 +19,7 @@
                 </div>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="供电用户号" @change="selectElectricityData"></bit-input>
+                <bit-input auto-grow label="供电用户号" @change="selectElectricityData" v-model="electricity.account" disabled></bit-input>
                 <bit-input auto-grow label="供电用户余额" suffix="元" disabled v-model="electricity.ye"></bit-input>
                 <div style="display:flex;align-items:center">
                   <v-checkbox class="mx-2"></v-checkbox>
@@ -29,7 +29,7 @@
                 </div>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="燃气用户号" @change="selectGasData"></bit-input>
+                <bit-input auto-grow label="燃气用户号" @change="selectGasData" v-model="gas.account" disabled></bit-input>
                 <bit-input auto-grow label="燃气用户余额" suffix="元" disabled v-model="gas.ye"></bit-input>
                 <div style="display:flex;align-items:center">
                   <v-checkbox class="mx-2"></v-checkbox>
@@ -39,7 +39,7 @@
                 </div>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="有线电视用户号" @change="selectTvData"></bit-input>
+                <bit-input auto-grow label="有线电视用户号" @change="selectTvData" v-model="tv.account" disabled></bit-input>
                 <bit-input auto-grow label="有线电视用户余额" suffix="元" disabled v-model="tv.ye"></bit-input>
                 <div style="display:flex;align-items:center">
                   <v-checkbox class="mx-2"></v-checkbox>
@@ -61,15 +61,19 @@ export default {
     return {
       water: {
         ye: "",
+        account:""
       },
       electricity: {
         ye: "",
+        account:""
       },
       gas: {
         ye: "",
+        account:""
       },
       tv: {
         ye: "",
+        account:""
       },
       grData: [],
     };
@@ -98,8 +102,8 @@ export default {
     selectWaterData() {
       this.$http
         .post("/form/validate/water", {
-          account: "00235793",
-        })
+          account: this.water.account,
+        },{errorHandle:false})
         .then((res) => {
           console.log(res);
           this.grData.push({
@@ -112,13 +116,17 @@ export default {
             ye: res.fy.YSFZHYE,
           });
           this.water.ye = res.fy.YSFZHYE;
+        }).catch(err=>{
+          this.$confirm('账号错误',[{
+					  text: '知道了'
+				  }])
         });
     },
     selectElectricityData() {
       this.$http
         .post("/form/validate/electricity", {
-          account: "1000002955",
-        })
+          account: this.electricity.account,
+        },{errorHandle:false})
         .then((res) => {
           console.log(res);
           this.grData.push({
@@ -131,13 +139,17 @@ export default {
             ye: res.fy.YSFZHYE,
           });
           this.electricity.ye = res.fy.YSFZHYE;
+        }).catch(err=>{
+          this.$confirm('账号错误',[{
+					  text: '知道了'
+				  }])
         });
     },
     selectGasData() {
       this.$http
         .post("/form/validate/gas", {
-          account: "1000002955",
-        })
+          account: this.gas.account,
+        },{errorHandle:false})
         .then((res) => {
           this.grData.push({
             type: "gas",
@@ -149,13 +161,17 @@ export default {
             ye: res.fy.YSFZHYE,
           });
           this.gas.ye = res.fy.YSFZHYE;
+        }).catch(err=>{
+          this.$confirm('账号错误',[{
+					  text: '知道了'
+				  }])
         });
     },
     selectTvData() {
       this.$http
         .post("/form/validate/tv", {
-          account: "9218767",
-        })
+          account: this.tv.account,
+        },{errorHandle:false})
         .then((res) => {
           this.grData.push({
             type: "tv",
@@ -167,6 +183,10 @@ export default {
             ye: res.fy.YSFZHYE,
           });
           this.tv.ye = res.fy.YSFZHYE;
+        }).catch(err=>{
+          this.$confirm('账号错误',[{
+					  text: '知道了'
+				  }])
         });
     },
   },

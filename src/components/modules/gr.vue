@@ -35,7 +35,7 @@
                 <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+                <bit-input required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="地址" v-model="gr.dz"></bit-input>

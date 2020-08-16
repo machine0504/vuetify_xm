@@ -250,6 +250,10 @@
 .bit-input-com.v-input.v-textarea .v-text-field__prefix::after{
 	padding-top: 3px;
 }
+.bit-input-com.v-input.v-textarea.bit-required .v-text-field__prefix,.bit-input-com.v-input.v-textarea.bit-required .v-text-field__prefix::after{
+	color: #ff5252 !important;
+	font-weight: 700;
+}
 .bit-input-com.v-input .v-text-field__suffix{
 	padding: 7px 2px 0 !important;
 	color: #f0ad4e !important;
@@ -409,5 +413,9 @@
 	top: 0;
 	transform: translateX(-100%);
 	z-index: 1;
+	background: -webkit-linear-gradient(90deg,hsla(0,0%,100%,0),hsla(0,0%,100%,.8),hsla(0,0%,100%,0));
+	background: -moz-linear-gradient(90deg,hsla(0,0%,100%,0),hsla(0,0%,100%,.8),hsla(0,0%,100%,0));
+	background: -o-linear-gradient(90deg,hsla(0,0%,100%,0),hsla(0,0%,100%,.8),hsla(0,0%,100%,0));
+	background: -ms-linear-gradient(90deg,hsla(0,0%,100%,0),hsla(0,0%,100%,.8),hsla(0,0%,100%,0));
 	background: linear-gradient(90deg,hsla(0,0%,100%,0),hsla(0,0%,100%,.8),hsla(0,0%,100%,0));
 }

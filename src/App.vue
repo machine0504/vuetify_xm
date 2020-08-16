@@ -8,31 +8,20 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span
-						style="cursor: pointer;"
-						@click="
-							() => {
-								$router.replace('/index');
-							}
-						"
-					>
+					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); }" >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="changeBaseUrl">
+						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="overlay_city = true">
 							<v-icon size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
 						</v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-							<input
-								type="file"
-								class="fileBtn"
-								@change="handleFiles($event)"
-								style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
+							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
 								capture="camera"
 								accept=".png, .jpg, .jpeg"
 							/>
@@ -64,11 +53,25 @@
 					</v-card-text>
 					<v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 						<div class="py-1">
-							<span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span>
+							<span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
 						</div>
-						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
+						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
 					</v-card-actions>
 				</v-card>
+			</v-dialog>
+		</template>
+		<!-- 环境选择 -->
+		<template>
+			<v-dialog v-model="overlay_city" width="280" >
+				<div>
+					<v-card light class="mx-auto pa-4 py-2" width="280">
+						<div>
+							<v-radio-group v-model="dqCity" @change="changeBaseUrl" :mandatory="false">
+								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
+							</v-radio-group>
+						</div>
+					</v-card>
+				</div>
 			</v-dialog>
 		</template>
 	</v-app>
@@ -80,6 +83,7 @@ export default {
 	name: 'App',
 	data() {
 		return {
+			overlay_city:false,
 			routerShow: true,
 			dialog: true,
 			appShow: true,
@@ -92,6 +96,8 @@ export default {
 				fileName: '',
 				downUrl: '',
 				desc: '',
+				loaded: 0,
+				total: 0,
 				progress: 0,
 				await: true
 			},
@@ -125,111 +131,85 @@ export default {
 		//获取config.json
 		async getConfigJson(callback) {
 			this.dqCity = window.baseConfig.name;
-			let res = [
-				{
-					name: 'aws',
-					sship: '172.31.3.230',
-					sshport: '22022',
-					testenv: {
-						type: 'aws-test',
-						h5apiurl: 'http://yth.bit-service.com:30999/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30987/download/apk/version.json'
+			let res = [{
+					"name": "aws",
+					"sship": "172.31.3.230",
+					"sshport": "22022",
+					"devenv": {
+						"type": "aws-test",
+						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
+
 					},
-					prodenv: {
-						type: 'aws-prod',
-						h5apiurl: 'http://yth.bit-service.com:30997/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30988/download/apk/version.json'
+					"testenv": {
+						"type": "aws-prod",
+						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
+					}
+				}, {
+					"name": "连云港市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
+						"androidversion": ""
+					}
+				}, {
+					"name": "北海市",
+					"sship": "180.142.131.11",
+					"sshport": "8443",
+					"testenv": {
+						"type": "bh-test",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "bh-prod",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"androidversion": ""
 					}
 				},
 				{
-					name: '铜陵市',
-					testenv: {
-						type: 'tl-test',
-						h5apiurl: 'http://ythtest.tlsbdc.cn:8080/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30987/download/apk/version.json'
-					},
-					prodenv: {
-						type: 'tl-prod',
-						h5apiurl: 'http://192.168.125.26:8080/ii-ui',
-						androidversion: 'http://yth.bit-service.com:30988/download/apk/version.json'
-					}
-				},
-				{
-					name: '连云港',
-					sship: '117.60.146.227',
-					sshport: '8443',
-					testenv: {
-						type: 'lyg-test',
-						h5apiurl: 'http://bdc.mylyg.cn/ii-ui',
-						androidversion: ''
-					},
-					prodenv: {
-						type: 'lyg-prod',
-						h5apiurl: 'http://bdc.mylyg.cn/ii-ui',
-						androidversion: ''
-					}
-				},
-				{
-					name: '北海',
-					sship: '180.142.131.11',
-					sshport: '8443',
-					testenv: {
-						type: 'bh-test',
-						h5apiurl: 'http://180.142.131.11:8080/ii-ui',
-						androidversion: ''
-					},
-					prodenv: {
-						type: 'bh-prod',
-						h5apiurl: 'http://180.142.131.11:8080/ii-ui',
-						androidversion: ''
+					"name": "铜陵市",
+					"sship": "111.38.12.221",
+					"sshport": "8084",
+					"testenv": {
+						"type": "tl-test",
+						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
+						"androidversion": ""
 					}
 				}
-			];
-			if (window.baseConfig.versionType.indexOf('test') > 0) {
-				res.forEach(val => {
-					this.cityOpts.push({
-						name: val.name,
-						baseUrl: val.testenv.h5apiurl,
-						versionType: val.testenv.type
-					});
-				});
-			} else if (window.baseConfig.versionType.indexOf('prod') > 0) {
-				this.cityOpts.push({
-					name: val.name,
-					baseUrl: val.prodenv.h5apiurl,
-					versionType: val.prodenv.type
-				});
-			}
-			console.log('cityOpts', this.cityOpts);
-			this.cityOpts.forEach(val => {
-				if (val.versionType == window.baseConfig.versionType) {
+			]
+			res.forEach(val=>{
+				for(let obj in val){
+					if(val[obj]&&val[obj].type){
+						if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
+							this.cityOpts.push({
+								name:val.name,
+								baseUrl:val[obj].h5apiurl,
+								versionType:val[obj].type
+							})
+						}
+					}
+				}
+				
+			})
+			console.log('cityOpts',this.cityOpts);
+			this.cityOpts.forEach(val=>{
+				if(val.versionType==window.baseConfig.versionType){
 					this.dqCity = val.name;
 				}
-			});
+			})
+			await this.$loading.hide();
 			if(callback){callback()}
 			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
-			// 	if(window.baseConfig.versionType.indexOf('test')>0){
-			// 		res.forEach(val=>{
-			// 			this.cityOpts.push({
-			// 				name:val.name,
-			// 				baseUrl:val.testenv.h5apiurl,
-			// 				versionType:val.testenv.type
-			// 			})
-			// 		})
-			// 	}else if(window.baseConfig.versionType.indexOf('prod')>0){
-			// 		this.cityOpts.push({
-			// 			name:val.name,
-			// 			baseUrl:val.prodenv.h5apiurl,
-			// 			versionType:val.prodenv.type
-			// 		})
-			// 	}
-			// 	console.log('cityOpts',this.cityOpts);
-			// 	this.cityOpts.forEach(val=>{
-			// 		if(val.versionType==window.baseConfig.versionType){
-			// 			this.dqCity = val.name;
-			// 		}
-			// 	})
-			// 	await this.geolocationFn();
+				
 			// })
 		},
 		//获取定位
@@ -262,7 +242,9 @@ export default {
 				    });
 				    if (geolocationUrl != window.baseConfig.baseUrl) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
-				    		{ text: '不切换' },
+				    		{ text: '不切换' ,onPress:()=>{
+									if(callback){callback()}
+								}},
 				    		{
 				    			text: `切换到${res.city}`,
 				    			onPress: () => {
@@ -270,6 +252,7 @@ export default {
 				    				console.log('切换前:', window.baseConfig.baseUrl);
 				    				window.baseConfig.baseUrl = geolocationUrl ? geolocationUrl : window.baseConfig.baseUrl;
 				    				this.routerShow = false;
+										this.$message.success(`切换到${this.dqCity}成功`);
 				    				let timer = setTimeout(() => {
 				    					clearTimeout(timer);
 				    					this.routerShow = true;
@@ -291,12 +274,24 @@ export default {
 				if(callback){callback()}
 			}
 		},
-		//APP切换baseurl &&window.cordova
-		async changeBaseUrl(){
-			if(this.cityOpts.length>0){
-				alert(JSON.stringify(this.cityOpts))
-			}
+		//APP切换
+		async changeBaseUrl(e){
+			console.log(e)
+			this.cityOpts.forEach(val=>{
+				if(val.name==e){
+					window.baseConfig.baseUrl = val.baseUrl;
+					this.overlay_city = false;
+					this.routerShow = false;
+					this.$message.success(`切换到${this.dqCity}成功`);
+					let timer = setTimeout(() => {
+						clearTimeout(timer);
+						this.routerShow = true;
+					}, 0);
+					return false;
+				}
+			})
 		},
+		
 		//扫描二维码
 		fnScan() {
 			this.$bit.plugins.bitScan().then(url => {
@@ -452,40 +447,42 @@ export default {
 										} else {
 											let timer = setTimeout(async () => {
 												clearTimeout(timer);
-												window.plugins.launchmyapp.getLastIntent(
-													function(success) {
-														console.log('获取APP URL成功:', JSON.stringify(success));
-														if (success && success != undefined && success != 'undefined') {
-															let toURL = '';
-															if (success.indexOf('bityth://') == 0) {
-																toURL = decodeURIComponent(success).split('bityth://')[1];
-																console.log('测试版本：', toURL);
-															} else if (success.indexOf('bityth-dev://') == 0) {
-																toURL = decodeURIComponent(success).split('bityth-dev://')[1];
-																console.log('开发版本：', toURL);
+												if(window.plugins&&window.plugins.launchmyapp){
+													window.plugins.launchmyapp.getLastIntent(
+														function(success) {
+															console.log('获取APP URL成功:', JSON.stringify(success));
+															if (success && success != undefined && success != 'undefined') {
+																let toURL = '';
+																if (success.indexOf('bityth://') == 0) {
+																	toURL = decodeURIComponent(success).split('bityth://')[1];
+																	console.log('测试版本：', toURL);
+																} else if (success.indexOf('bityth-dev://') == 0) {
+																	toURL = decodeURIComponent(success).split('bityth-dev://')[1];
+																	console.log('开发版本：', toURL);
+																}
+																if (toURL.indexOf('bitscan') != -1) {
+																	console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
+																	_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+																} else {
+																	console.log('APP不跳转');
+																}
 															}
-															if (toURL.indexOf('bitscan') != -1) {
-																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
-																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
-															} else {
-																console.log('APP不跳转');
-															}
+															_this.appShow = true;
+															_this.geolocationFn();
+														},
+														function(err) {
+															console.log('获取APP URL失败:', JSON.stringify(err));
+															_this.appShow = true;
+															_this.geolocationFn();
 														}
-														_this.appShow = true;
-														_this.geolocationFn();
-													},
-													function(err) {
-														console.log('获取APP URL失败:', JSON.stringify(err));
-														_this.appShow = true;
-														_this.geolocationFn();
-													}
-												);
-												_this.appShow = true;
-												_this.geolocationFn();
+													);
+												}else{
+													_this.appShow = true;
+													_this.geolocationFn();
+												}
 											}, 0);
 										}
-									})
-									.catch(err => {
+									}).catch(err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));
 										alert('获取配置文件失败,请重新打开APP!');
 									});
@@ -555,9 +552,11 @@ export default {
 				//监听下载进度
 				fileTransfer.onprogress = function(e) {
 					if (e.lengthComputable) {
-						let progress = +(e.loaded / e.total).toFixed(2);
+						let progress = (+(e.loaded / e.total)*100).toFixed(2);
 						progress = progress < 0 ? 0 : progress;
 						progress = progress >= 99.99 ? 99.99 : progress;
+						_this.$set(_this.updateData, 'loaded', (+e.loaded/1024/1024).toFixed(2));
+						_this.$set(_this.updateData, 'total', (+e.total/1024/1024).toFixed(2));
 						_this.$set(_this.updateData, 'progress', progress);
 					}
 				};

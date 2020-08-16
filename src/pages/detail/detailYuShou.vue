@@ -23,7 +23,7 @@
 			<template v-if="listData.jd_gr.length > 0">
 				<div class="modules-div">
 					<div class="bit-title">
-						<bit-title title="将登人(所有权)">
+						<bit-title title="开发企业">
 						</bit-title>
 					</div>
 					<div class="modules-content" v-for="(gr, index) in listData.jd_gr" :key="'index2_' + index">
@@ -47,7 +47,7 @@
 			<!-- 将登房 -->
 			<template v-if="listData.jd_f && listData.jd_f.zhlist.length > 0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登房"></bit-title></div>
+					<div class="bit-title"><bit-title title="不动产"></bit-title></div>
 					<div class="modules-content">
 						<v-row class="pa-0 ma-0">
 							<v-expansion-panels>
@@ -78,7 +78,7 @@
 			<!-- 将登权利 -->
 			<template v-if="listData.jd_ql.syq">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="将登权利(所有权)"></bit-title></div>
+					<div class="bit-title"><bit-title title="物权"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
@@ -249,7 +249,7 @@ export default {
 			};
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
-				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
+				this.$confirm('你还没有登录,请先登录!',[{text:'知道了'}])
 				return false;
 			}else{
 				if(this.$route.query.ywbh&&this.$route.query.ywxh){
@@ -271,7 +271,7 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.ywdy);
 					}
 					this.selectYwxl = this.ywdy.ywdy.ywdyxh;
-					if(this.ywdy.hddy.hdwzh=='首活动'){
+					if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 						this.canEdit = true;
 					}else{
 						this.canEdit = false;

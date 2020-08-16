@@ -19,10 +19,10 @@
 													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
 												</v-col>
 												<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input required auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 												</v-col>
 												<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+													<bit-input required auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
@@ -115,11 +115,20 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path)">{{btnType.str}}</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
 											<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 										</div>
 									</v-col>
 								</template>
+								<!-- <template>
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+										</div>
+									</v-col>
+								</template> -->
 							</v-row>
 						</div>
 					</div>
@@ -192,6 +201,25 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
+			this.hdjdydm = null,
+			this.pageConfig = null,
+			this.ywbh = '',
+			this.ywxh = '',
+			this.hxh = '',
+			this.ywdy = null,
+			this.modulesData = {},
+			this.zjlbData =  [],
+			this.zjlbLoadSt =  '',
+			this.htwh = null,
+			this.htyl = null,
+			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''},
+			this.confirmData = {},
+			this.btnType = {
+				type:'',
+				str:'',
+				path:'',
+				param:''
+			}
 			if(this.$route.query.ywxh){
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
@@ -262,19 +290,24 @@ export default {
 					let hasCoowner = false;
 					let brsfty = false;
 					//str:'',path:'',param:''
-					if(res.yd_qlrsfty+''=='1'){
-						this.btnType.type = 'share';
-						console.log(this.pageConfig)
-						this.btnType.str = '分享二维码给转入方';
-						this.btnType.path = '/validatecode';
-						this.btnType.param = 'autofill=jd_syq';
-					}else{
-						this.btnType.type = 'share';
-						console.log(this.pageConfig)
-						this.btnType.str = '分享二维码给共有人';
-						this.btnType.path = '/detail';
-						this.btnType.param = '';
-					}
+					// if(res.yd_qlrsfty+''=='1'){
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '转入方';
+					// 	this.btnType.path = '/validatecode';
+					// 	this.btnType.param = 'autofill=jd_syq';
+					// }else{
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '共有人';
+					// 	this.btnType.path = '/detail';
+					// 	this.btnType.param = '';
+					// }
+					this.btnType.type = 'share';
+					console.log(this.pageConfig)
+					this.btnType.str = '转入方';
+					this.btnType.path = '/validatecode';
+					this.btnType.param = 'autofill=jd_syq';
 					console.log('confirmData',this.confirmData)
 					if(callback){callback()}
 				}).catch(async err=>{
@@ -368,7 +401,7 @@ export default {
 			});
 		},
 		//分享二维码
-		async shareFn(str,fillType) {
+		async shareFn(str,path,param) {
 			await this.$loading.show();
 			//保存
 			await this.saveFn(async()=>{
@@ -383,7 +416,7 @@ export default {
 				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 				await this.$loading.hide();
 				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan/validatecode?ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=${fillType}`),
+					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
 					shareType: sessionId
 				});
 			})

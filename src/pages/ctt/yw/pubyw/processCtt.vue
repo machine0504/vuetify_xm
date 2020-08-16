@@ -2,7 +2,9 @@
 	<div class="page-process  px-3 py-4" v-if="!isLoad">
 		<!-- 业务基本信息 -->
 		<template>
-			<div class="bit-title"><bit-title title="业务基本信息"></bit-title></div>
+			<div class="bit-title">
+				<bit-title title="业务基本信息"></bit-title>
+			</div>
 			<div class="process-content">
 				<div class="process-div mb-3">
 					<v-card>
@@ -11,7 +13,9 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="业务名称" :value="ywmc"></bit-input>
 								</v-col>
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input></v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input>
+								</v-col>
 							</v-row>
 						</v-card-text>
 					</v-card>
@@ -40,49 +44,21 @@
 										<!-- 已完成的业务 -->
 										<v-stepper-step complete step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<v-speed-dial
-												class="speed_dial"
-												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1')"
-												:top="false"
-												:bottom="true"
-												:right="true"
-												:left="false"
-												:direction="directionGet(index)"
-												:open-on-hover="false"
-												transition="slide-y-reverse-transition"
-												>
-													<template v-slot:activator>
-														<v-btn
-														v-model="ht.fab"
-														color="blue darken-2"
-														small
-														dark
-														fab
-														>
-														<v-icon v-if="ht.fab">mdi-close</v-icon>
-														<v-icon v-else>mdi-plus</v-icon>
-														</v-btn>
-													</template>
-													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
-														dark
-														small
-														color="indigo"
-														@click="goPdfViewFn(htBt.lj)"
-													>
-														<span>{{htBt.mc}}</span>
-													</v-btn>
-												</v-speed-dial>
-											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
+											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1')">
+													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
+													 @click="goPdfViewFn(htBt.lj)">
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</div>
+											</div>
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
 											<div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 												<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
-													<span >{{itemSp}}</span>
+													<span>{{itemSp}}</span>
 												</div>
 											</div>
 										</v-stepper-content>
@@ -91,44 +67,16 @@
 										<!-- 进行中的业务 -->
 										<v-stepper-step complete complete-icon="" step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-											<div  :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<v-speed-dial
-												class="speed_dial"
-												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd) && (lc.hdmc=='受理')"
-												:top="false"
-												:bottom="true"
-												:right="true"
-												:left="false"
-												:direction="directionGet(index)"
-												:open-on-hover="false"
-												transition="slide-y-reverse-transition"
-												>
-													<template v-slot:activator>
-														<v-btn
-														v-model="ht.fab"
-														color="blue darken-2"
-														small
-														dark
-														fab
-														>
-														<v-icon v-if="ht.fab">mdi-close</v-icon>
-														<v-icon v-else>mdi-plus</v-icon>
-														</v-btn>
-													</template>
-													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
-														dark
-														small
-														color="indigo"
-														@click="goPdfViewFn(htBt.lj)"
-													>
-														<span>{{htBt.mc}}</span>
-													</v-btn>
-												</v-speed-dial>
-											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
+											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<div v-if="(lc.hdmc==ht.jd) && (lc.hdmc=='受理')">
+													<v-btn v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex" style="margin:5px;" dark small color="indigo"
+													 @click="goPdfViewFn(htBt.lj)">
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</div>
+											</div>
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj" v-if="!lc.tips">业务进行中</div>
 											<bit-tip v-if="lc.tips" :tip="'温馨提示: '+lc.tips"></bit-tip>
@@ -138,43 +86,6 @@
 									<template v-if="lc.zt+''=='null'">
 										<v-stepper-step step="">
 											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
-											<div :class="btPositionGet(index)" v-for="(ht,htIndex) in processHtData" :key="htIndex">
-												<v-speed-dial
-												class="speed_dial"
-												v-model="ht.fab"
-												v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')"
-												:top="false"
-												:bottom="true"
-												:right="true"
-												:left="false"
-												:direction="directionGet(index)"
-												:open-on-hover="false"
-												transition="slide-y-reverse-transition"
-												>
-													<template v-slot:activator>
-														<v-btn
-														v-model="ht.fab"
-														color="blue darken-2"
-														small
-														dark
-														fab
-														>
-														<v-icon v-if="ht.fab">mdi-close</v-icon>
-														<!-- <span v-else>合同</span> -->
-														<v-icon v-else>mdi-plus</v-icon>
-														</v-btn>
-													</template>
-													<v-btn
-														v-for="(htBt,htBtIndex) in ht.wj" :key="htBtIndex"
-														dark
-														small
-														color="indigo"
-														@click="goPdfViewFn(htBt.lj)"
-													>
-														<span>{{htBt.mc}}</span>
-													</v-btn>
-												</v-speed-dial>
-											</div>
 										</v-stepper-step>
 										<v-stepper-content step="" class="py-0">
 											<div class="zw"></div>
@@ -190,7 +101,9 @@
 			</div>
 		</template>
 		<template>
-			<div class="bit-title"><bit-title title="业务日志"></bit-title></div>
+			<div class="bit-title">
+				<bit-title title="业务日志"></bit-title>
+			</div>
 			<v-card>
 				<v-timeline dense>
 					<v-timeline-item :color="rz.tjfx =='打回'?'red':'blue'" right small v-for="(rz,index) in ywrz" :key="index">
@@ -208,221 +121,237 @@
 					</v-timeline-item>
 				</v-timeline>
 			</v-card>
-			
+
 		</template>
 
 		<v-dialog v-model="dialog" fullscreen hide-overlay transition="fab-transition">
-		<v-card>
-			<v-toolbar dark color="primary">
-				<v-btn icon dark @click="closeDialog">
-					<v-icon large>mdi-close</v-icon>
-				</v-btn>
-				<v-spacer></v-spacer>
-			</v-toolbar>
-			<v-list three-line subheader>
-				<v-row justify="start" class="wrap">
-					<iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
-				</v-row>
-			</v-list>
-			<v-divider></v-divider>
-		</v-card>
+			<v-card>
+				<v-toolbar dark color="primary">
+					<v-btn icon dark @click="closeDialog">
+						<v-icon large>mdi-close</v-icon>
+					</v-btn>
+					<v-spacer></v-spacer>
+				</v-toolbar>
+				<v-list three-line subheader>
+					<v-row justify="start" class="wrap">
+						<iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe>
+					</v-row>
+				</v-list>
+				<v-divider></v-divider>
+			</v-card>
 		</v-dialog>
 	</div>
 </template>
 <script>
-import {timeTypeChange} from '@/common/access';
-import Vue from 'vue';
-export default {
-	components: {},
-	data() {
-		return {
-			zongYongShi:0,
-			jysp:"", 
-			swsp:"", 
-			djsp:"",
-			allUrlBazm:null,
-			dialog: false,
-			isLoad:true,
-			paramData:null,
-			ywbh:'',
-			ywmc:'',
-			spyjData:[],
-			processData:[],
-			processHtData:[],
-			indexBz:0
-		};
-	},
-	async mounted() {
-		await this.$loading.show();
-		if(this.$route.query){
-			this.paramData = this.$route.query;
-			await this.getProcessFn();
-			await this.getProcessHt();
-		}
-		await this.$loading.hide();
-	},
-	created() {
-
-	},
-	methods: {
-		directionGet(index){
-			if(index == this.processData.length - 1){//最后一个
-				return "top"
-			}else{
-				return "bottom"
-			}
+	import {
+		timeTypeChange
+	} from '@/common/access';
+	import Vue from 'vue';
+	export default {
+		components: {},
+		data() {
+			return {
+				zongYongShi: 0,
+				jysp: "",
+				swsp: "",
+				djsp: "",
+				allUrlBazm: null,
+				dialog: false,
+				isLoad: true,
+				paramData: null,
+				ywbh: '',
+				ywmc: '',
+				spyjData: [],
+				processData: [],
+				processHtData: [],
+				indexBz: 0
+			};
 		},
-		btPositionGet(index){
-			if(index == "0"){//第一个
-				return "btPositionOne"
-			}else{
-				return "btPositionNoOne"
-			}
-		},
-		closeDialog() {
-			this.dialog = false;
-		},
-		goToPay(){
-			this.$router.push({
-			path: "/goPay",
-			query: {
-				ywbh:this.paramData.ywbh,
-				ywxh:this.paramData.ywxh
-			}
-			});
-			
-		},
-		//获取流程合同信息
-		async getProcessHt(){
-			await this.$http.post("/v1/business/queryPdfForWorkflow", {ywbh:this.paramData.ywbh}).then(res => {
-				console.log("流程合同信息=====");
-				console.log(res);
-				this.processHtData = res;
-				for(let i = 0; this.processHtData.length > i; i++){
-					// this.processHtData[i].fab = false;
-					Vue.set(this.processHtData[i],"fab",false);
-				}
-			});
-		},
-		//获取流程
-		async getProcessFn(){
-			await this.$api.getProcess({ywbh:this.paramData.ywbh}).then(async res=>{
-				console.log("res");
-				console.log(res);
-				for(let i = 0; res.ywlc.length > i; i++){
-					//删除流程中包含逗号的节点
-					if(res.ywlc[i].hdmc && res.ywlc[i].hdmc.indexOf(",") > -1){
-						res.ywlc.splice(i, 1);
-					}
-				}
-				this.processData = JSON.parse(JSON.stringify(res.ywlc));
-				this.ywrz = res.ywrz.reverse();
-				this.zongYongShi = 0; 
-				for(let i = 0; this.processData.length > i; i++){
-					if(this.processData[i].wcsj){
-						let dateA = this.processData[i].cjsj.slice();
-						dateA = dateA.replace(/-/g,'/');
-						let dateB = this.processData[i].wcsj.slice();
-						dateB = dateB.replace(/-/g,'/');
-						dateA = new Date(dateA);
-						dateB = new Date(dateB);
-						// this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
-						console.log("dateA");
-						console.log(dateA);
-						console.log("dateB");
-						console.log(dateB);
-						this.processData[i].yongShi = (dateB - dateA)/1000;
-						this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
-
-						this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
-						// if(this.processData[i].yongShi > 59){
-						// 	this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
-						// }else{
-						// 	this.processData[i].yongShi = this.processData[i].yongShi + "秒";
-						// }
-					}else{
-						this.processData[i].yongShi = null;
-					}
-				}
-				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
-				this.spyjData = [];
-				// if(this.processData[3].zt){
-				// 	if((this.processData[3].zt == 1) && this.processData[3].yjnr){
-				// 		let spyjStr = this.processData[3].yjnr.slice();
-				// 		spyjStr = spyjStr.split("/");
-				// 		for(let i = 0; spyjStr.length > i; i++){
-				// 			if(spyjStr[i]){
-				// 				this.spyjData.push(spyjStr[i]);
-				// 			}
-				// 		}
-				// 	}
-				// }
-				console.log("processData");
-				console.log(this.processData);
-
-				this.ywbh = res.jbxx.ywbh;
-				this.ywmc = res.jbxx.llywmc;
-				this.isLoad = false;
-				await this.$loading.hide();
-			})
-		},
-		//刷新
-		async refreshFn(){
+		async mounted() {
 			await this.$loading.show();
-			await this.getProcessFn();
-			await this.getProcessHt();
+			if (this.$route.query) {
+				this.paramData = this.$route.query;
+				await this.getProcessFn();
+				await this.getProcessHt();
+			}
+			await this.$loading.hide();
 		},
-		//查看合同
-		goPdfViewFn(url){
-			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + url)});
+		created() {
+
 		},
-	}
-};
+		methods: {
+			directionGet(index) {
+				if (index == this.processData.length - 1) { //最后一个
+					return "top"
+				} else {
+					return "bottom"
+				}
+			},
+			btPositionGet(index) {
+				if (index == "0") { //第一个
+					return "btPositionOne"
+				} else {
+					return "btPositionNoOne"
+				}
+			},
+			closeDialog() {
+				this.dialog = false;
+			},
+			goToPay() {
+				this.$router.push({
+					path: "/goPay",
+					query: {
+						ywbh: this.paramData.ywbh,
+						ywxh: this.paramData.ywxh
+					}
+				});
+
+			},
+			//获取流程合同信息
+			async getProcessHt() {
+				await this.$http.post("/v1/business/queryPdfForWorkflow", {
+					ywbh: this.paramData.ywbh
+				}).then(res => {
+					console.log("流程合同信息=====");
+					console.log(res);
+					this.processHtData = res;
+					for (let i = 0; this.processHtData.length > i; i++) {
+						// this.processHtData[i].fab = false;
+						Vue.set(this.processHtData[i], "fab", false);
+					}
+				});
+			},
+			//获取流程
+			async getProcessFn() {
+				await this.$api.getProcess({
+					ywbh: this.paramData.ywbh
+				}).then(async res => {
+					console.log("res");
+					console.log(res);
+					for (let i = 0; res.ywlc.length > i; i++) {
+						//删除流程中包含逗号的节点
+						if (res.ywlc[i].hdmc && res.ywlc[i].hdmc.indexOf(",") > -1) {
+							res.ywlc.splice(i, 1);
+						}
+					}
+					this.processData = JSON.parse(JSON.stringify(res.ywlc));
+					this.ywrz = res.ywrz.reverse();
+					this.zongYongShi = 0;
+					for (let i = 0; this.processData.length > i; i++) {
+						if (this.processData[i].wcsj) {
+							let dateA = this.processData[i].cjsj.slice();
+							dateA = dateA.replace(/-/g, '/');
+							let dateB = this.processData[i].wcsj.slice();
+							dateB = dateB.replace(/-/g, '/');
+							dateA = new Date(dateA);
+							dateB = new Date(dateB);
+							// this.processData[i].yongShi = (new Date(this.processData[i].wcsj) - new Date(this.processData[i].cjsj))/1000;
+							console.log("dateA");
+							console.log(dateA);
+							console.log("dateB");
+							console.log(dateB);
+							this.processData[i].yongShi = (dateB - dateA) / 1000;
+							this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
+
+							this.processData[i].yongShi = (this.processData[i].yongShi / 60).toFixed(2) + "分钟";
+							// if(this.processData[i].yongShi > 59){
+							// 	this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
+							// }else{
+							// 	this.processData[i].yongShi = this.processData[i].yongShi + "秒";
+							// }
+						} else {
+							this.processData[i].yongShi = null;
+						}
+					}
+					this.zongYongShi = (this.zongYongShi / 60).toFixed(2) + "分钟";
+					this.spyjData = [];
+					// if(this.processData[3].zt){
+					// 	if((this.processData[3].zt == 1) && this.processData[3].yjnr){
+					// 		let spyjStr = this.processData[3].yjnr.slice();
+					// 		spyjStr = spyjStr.split("/");
+					// 		for(let i = 0; spyjStr.length > i; i++){
+					// 			if(spyjStr[i]){
+					// 				this.spyjData.push(spyjStr[i]);
+					// 			}
+					// 		}
+					// 	}
+					// }
+					console.log("processData");
+					console.log(this.processData);
+
+					this.ywbh = res.jbxx.ywbh;
+					this.ywmc = res.jbxx.llywmc;
+					this.isLoad = false;
+					await this.$loading.hide();
+				})
+			},
+			//刷新
+			async refreshFn() {
+				await this.$loading.show();
+				await this.getProcessFn();
+				await this.getProcessHt();
+			},
+			//查看合同
+			goPdfViewFn(url) {
+				this.$bit.router.push('/pdf-view', {
+					pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url)
+				});
+			},
+		}
+	};
 </script>
 <style lang="scss" scoped>
-	.bz{
+	.bz {
 		font-size: 17px;
 		font-weight: 600;
 		line-height: 24px;
 	}
-	.sj{
+
+	.sj {
 		font-size: 15px;
 		opacity: .85;
 		margin-bottom: 6px;
 		padding: 0 3px;
 	}
-	.zw{
+
+	.zw {
 		min-height: 30px;
 	}
-    .pdf-iframe{
-        width: 100%;
-        height: calc(100vh - 60px);
-        padding: 0;
-        margin: 0;
-        background-color: black;
-    }   
-	.btPosition{
+
+	.pdf-iframe {
+		width: 100%;
+		height: calc(100vh - 60px);
+		padding: 0;
+		margin: 0;
+		background-color: black;
+	}
+
+	.btPosition {
 		display: block;
 		position: absolute;
 		right: 0;
 		max-width: 65%;
 	}
-	.btPosition2{
+
+	.btPosition2 {
 		position: absolute;
 		right: 0;
 		// z-index: 11!important;
 	}
-	.btPositionOne{
+
+	.btPositionOne {
 		position: absolute;
 		right: 0;
 		z-index: 4;
 	}
-	.btPositionNoOne{
+
+	.btPositionNoOne {
 		position: absolute;
 		right: 0;
 		z-index: 4;
 	}
-	.speed_dial{
+
+	.speed_dial {
 		margin-top: 28px;
 		margin-right: 22px;
 		// z-index: 55!important;
