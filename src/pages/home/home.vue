@@ -43,6 +43,22 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click=" () => { $router.push('/resource'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">资源管理</span>
+            </v-col>
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -347,6 +363,7 @@ export default {
               ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "银行") {
@@ -378,6 +395,7 @@ export default {
               ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "法院") {
@@ -392,6 +410,7 @@ export default {
               this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              // this.typeArray = spellRow(this.typeArray);
               this.inite();
             });
         } else if (e.dwinfo.dwlb === "经纪企业") {
@@ -402,7 +421,7 @@ export default {
             })
             .then((res) => {
               //菜单+路由
-              this.typeArray = userRouter(res, e.userinfo.grlb, this.typeArray);
+              this.typeArray = userRouter(res, e.grlb, this.typeArray);
               //去除重复名称
               this.typeArray = deleteName(this.typeArray);
               //临时添加
@@ -424,6 +443,7 @@ export default {
               ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+               this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "体验师") {
@@ -463,6 +483,7 @@ export default {
               ).expanArray;
               // //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
+              this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
         }
@@ -497,6 +518,7 @@ export default {
             ).expanArray;
             //中文拼音排序
             this.typeArray = spellRow(this.typeArray);
+            this.expanArray = spellRow(this.expanArray);
             //this.inite();
           });
       }

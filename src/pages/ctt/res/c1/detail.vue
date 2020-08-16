@@ -82,6 +82,8 @@ export default {
 				this.$setAppBar("层新建详情")
 			}else if ('zx_tx' == this.ywdy||'xs_sh' == this.ywdy) {
 				this.$setAppBar("层注销详情")
+			}else{
+				this.$setAppBar("层详情")
 			}
 		},
 		//查询数据

@@ -113,7 +113,7 @@ export default {
               fzrlxdh: this.$refs.company.wtdlrlxdh
             })
             .then(res => {
-              this.$router.replace("/index");
+              this.$router.replace("/user/swtichroles");
             })
             .catch(err => {
               console.log(err);
