@@ -26,9 +26,19 @@ function menuRouter(res, dwlb, typeArray) {
 					);
 				},
 				show: true,
-				src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-					? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-					: require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                src: 
+                // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+				// 	? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                //     : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                    (function (){
+                        try{
+                            return item.hdtb.indexOf("/") == -1
+                            ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                            : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        }catch(e){
+                          return require("../../assets/icon.png")
+                        }
+                      }())
 			});
 		} else {
 			if (item.xtmc === '交易') {
@@ -90,9 +100,19 @@ function menuRouter1(res, dwlb, typeArray) {
                             );
                         },
                         show: true,
-                        src:item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                        : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        src:
+                        // item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                        // ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                        // : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                     },
                     {
                         name: item.hdmc.split("/")[0],
@@ -116,9 +136,19 @@ function menuRouter1(res, dwlb, typeArray) {
                             );
                         },
                         show: true,
-                        src:item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                        : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        src:
+                        // item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                        // ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                        // : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                     }
                 );
             }else{
@@ -141,9 +171,19 @@ function menuRouter1(res, dwlb, typeArray) {
                         );
                     },
                     show: true,
-                    src: item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                        : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                    src: 
+                    // item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    //     ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                    //     : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                 });
             }
 		} else {
@@ -277,11 +317,18 @@ function userRouter(res, grlb, typeArray) {
                     },
                     show: true,
                     src:
-                        item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                            : require(`../../assets/icon/${
-                                item.hdtb.split("/")[1]
-                                }${grlb}.svg`),
+                    // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    //         ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                    //         : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                            (function (){
+                                try{
+                                    return item.hdtb.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                    : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                                }catch(e){
+                                  return require("../../assets/icon.png")
+                                }
+                              }())
                 },
                 {
                     name: item.hdmc.split("/")[0],
@@ -306,10 +353,18 @@ function userRouter(res, grlb, typeArray) {
                     },
                     show: true,
                     src:
-                        item.xtmc === "公共"
-                            ? require("../../assets/icon.png")
-                            : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                    // item.xtmc === "公共"? require("../../assets/icon.png")
+                    //         : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                    //         : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                    (function (){
+                        try{
+                            return item.hdtb.indexOf("/") == -1
+                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                            : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                        }catch(e){
+                          return require("../../assets/icon.png")
+                        }
+                      }())
                 }
             );
             typeArray.forEach((item, i) => {
@@ -342,9 +397,19 @@ function userRouter(res, grlb, typeArray) {
                             );
                         },
                         show: true,
-                        src: item.xtmc === "公共" ? require("../../assets/icon.png")
-                            : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        src: 
+                        // item.xtmc === "公共" ? require("../../assets/icon.png")
+                        //     : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                        //         : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        (function (){
+                            try{
+                             return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                            }catch(e){
+                             return require("../../assets/icon.png")
+                            }
+                          }())
                     },
                     {
                         name: item.hdmc.split("/")[0],
@@ -366,9 +431,19 @@ function userRouter(res, grlb, typeArray) {
                             );
                         },
                         show: true,
-                        src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                            : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        src: 
+                        // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                        //     ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                        //     : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                     }
                 );
             } else {
@@ -396,11 +471,21 @@ function userRouter(res, grlb, typeArray) {
                         );
                     },
                     show: true,
-                    src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                        : require(`../../assets/icon/${
-                            item.hdtb.split("/")[1]
-                            }${grlb}.svg`),
+                    src: 
+                    // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    //     ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                    //     : require(`../../assets/icon/${
+                    //         item.hdtb.split("/")[1]
+                    //         }${grlb}.svg`),
+                    (function (){
+                        try{
+                            return item.hdtb.indexOf("/") == -1
+                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                            : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                        }catch(e){
+                          return require("../../assets/icon.png")
+                        }
+                      }())
                 });
             }
         }
