@@ -48,7 +48,7 @@ function menuRouter(res, dwlb, typeArray) {
 			} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 				for(let sunItem of item.children){
 					typeArray.push({
-						name: sunItem.llywmc + "-" + sunItem.hdmc,//业务名称+步骤
+						name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc,//业务名称+步骤
 						fn: () => {
 							Vue.prototype.$bit.router.push(sunItem.hddyymxh,true);
 						},
@@ -164,7 +164,7 @@ function menuRouter1(res, dwlb, typeArray) {
 			} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 				for(let sunItem of item.children){
 					typeArray.push({
-						name: sunItem.llywmc + "-" + sunItem.hdmc,//业务名称+步骤
+						name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc,//业务名称+步骤
 						fn: () => {
 							Vue.prototype.$bit.router.push(sunItem.hddyymxh,true);
 						},
