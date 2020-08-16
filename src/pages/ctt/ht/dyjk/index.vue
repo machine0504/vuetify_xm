@@ -100,17 +100,19 @@
                     //使用页面传递的数据
                     if(!this.htnr.hasSaved){
                         let dysj = this.$bit.router.get(this)
-                        if(!this.ywInfo.pgjg && dysj.pgjg){
-                            this.ywInfo.pgjg = dysj.pgjg
-                        }
-                        if(!this.ywInfo.cjjg && dysj.cjjg){
-                            this.ywInfo.cjjg = dysj.cjjg
-                        }
-                        if(!this.ywInfo.qlqsrq && dysj.qlqsrq){
-                            this.ywInfo.qlqsrq = dysj.qlqsrq
-                        }
-                        if(!this.ywInfo.qljsrq && dysj.qljsrq){
-                            this.ywInfo.qljsrq = dysj.qljsrq
+                        if(dysj) {
+                            if (!this.ywInfo.pgjg && dysj.pgjg) {
+                                this.ywInfo.pgjg = dysj.pgjg
+                            }
+                            if (!this.ywInfo.cjjg && dysj.cjjg) {
+                                this.ywInfo.cjjg = dysj.cjjg
+                            }
+                            if (!this.ywInfo.qlqsrq && dysj.qlqsrq) {
+                                this.ywInfo.qlqsrq = dysj.qlqsrq
+                            }
+                            if (!this.ywInfo.qljsrq && dysj.qljsrq) {
+                                this.ywInfo.qljsrq = dysj.qljsrq
+                            }
                         }
                     }
                     this.ywInfoIsOk = true
