@@ -12,11 +12,12 @@
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
-			:hint="hint"
+			:hint="hint||tip"
 			:error-messages="errorMessages"
 			:suffix="suffix"
 			:prefix="label+' '"
 			:clearable="clearable"
+			:uppercase = "uppercase"
 			v-model="inputVal"
 			:placeholder="!disabled?placeholder:'未获取到值'"
 			@input="inputFn"
@@ -35,12 +36,13 @@
 			:readonly="readonly"
 			:disabled="disabled"
 			:error="error"
-			:hint="hint"
+			:hint="hint||tip"
 			:error-messages="errorMessages"
 			:suffix="suffix"
 			:prefix="label+' '"
 			:clearable="clearable"
 			:append-icon="appendIcon"
+			:uppercase = "uppercase"
 			v-model="inputVal"
 			:placeholder="!disabled?placeholder:'未获取到值'"
 			@input="inputFn"
@@ -131,17 +133,25 @@ export default {
 		required: {
 			type: Boolean,
 			default: false
+		},
+		uppercase: {
+			type: Boolean,
+			default: false
 		}
 	},
 	data() {
 		return {
-			inputVal: this.date?(this.value?this.value+'':'').split(' ')[0]:this.value
+			inputVal: this.date?(this.value?this.value+'':'').split(' ')[0]:this.value,
+			tip:'',
 		};
 	},
 	watch: {
 		value(nVal, oVal) {
 			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:nVal;
 			this.$emit('input', this.inputVal);
+			if(this.uppercase){
+				this.tip = this.$bit.digitUppercase(this.inputVal)
+			}
 		}
 	},
 	methods: {

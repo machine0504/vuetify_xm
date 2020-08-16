@@ -179,6 +179,7 @@
 	padding: 0 6px;
 	padding-top: 2px;
 	font-size: 14px;
+	text-align: right;
 }
 .bit-input-com.v-text-field--outlined legend{
 	width: auto !important;
@@ -255,7 +256,7 @@
 	font-weight: 700;
 }
 .bit-input-com.v-input .v-text-field__suffix{
-	padding: 7px 2px 0 !important;
+	padding: 8.5px 2px 0 !important;
 	color: #f0ad4e !important;
 	font-weight: 700;
 }
