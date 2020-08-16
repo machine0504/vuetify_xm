@@ -144,6 +144,9 @@ export default {
   async created() {
     this.grData = this.data;
     // this.grData.jtcy = [];
+    if(this.grData.jtcy===null){
+      this.grData.jtcy = [];
+    }
   },
   watch: {
     data(nVal, oVal) {
@@ -153,6 +156,7 @@ export default {
   methods: {
     //添加配偶
     addWife() {
+      console.log(this.grData)
       this.grData.jtcy.push({
         grlb: "配偶",
         grqch: "",
