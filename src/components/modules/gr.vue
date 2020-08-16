@@ -53,9 +53,9 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
-              <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&(config.llywmc?config.llywmc.indexOf('转移')!==-1:config.hdbgdnr.indexOf('转移')!==-1)"></my-home>
+              <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&config.hdbgdnr.indexOf('转移')!==-1"></my-home>
 			  	    <!-- 承诺书 -->
-      		    <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&(config.llywmc?config.llywmc.indexOf('转移')!==-1:config.hdbgdnr.indexOf('转移')!==-1)"></my-cn>
+      		    <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&config.hdbgdnr.indexOf('转移')!==-1"></my-cn>
             </v-row>
           </v-card-text>
         </v-card>
