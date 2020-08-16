@@ -14,9 +14,9 @@
 					<v-list-item-icon><v-icon v-text="item.icon" color="info"></v-icon></v-list-item-icon>
 					<v-list-item-content v-if="item.text === '退出登录'" @click="logout"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
 
-					<v-list-item-content v-else-if="item.text === '我的信息'" @click="go_detail(1)"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
+					<!-- <v-list-item-content v-else-if="item.text === '我的信息'" @click="go_detail(1)"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
 
-					<v-list-item-content v-else-if="item.text === '我的注销'" @click="go_detail(2)"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
+					<v-list-item-content v-else-if="item.text === '我的注销'" @click="go_detail(2)"><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content> -->
 
 					<v-list-item-content v-else><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
 				</v-list-item>
@@ -56,8 +56,8 @@ export default {
 					icon: 'mdi-tablet-android',
 					to: '/user/resetmobile'
 				},
-				{ text: '我的信息', icon: 'mdi-account-edit', to: '' },
-				{ text: '我的注销', icon: 'mdi-account-cancel', to: '' },
+				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
+				// { text: '我的注销', icon: 'mdi-account-cancel', to: '' },
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
 				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
@@ -72,7 +72,7 @@ export default {
 				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
 				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
-				{ text: '我的信息', icon: 'mdi-account-edit', to: '' },
+				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
 				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
