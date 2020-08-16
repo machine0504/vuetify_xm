@@ -18,7 +18,7 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <!-- 查询图标 -->
-            <v-col :cols="cols" align="center" justify="center" md="2" @click="mylist">
+            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click="mylist">
               <v-img
                 width="40"
                 height="40"
@@ -295,7 +295,7 @@ export default {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 				  for (let sunItem of item.children) {
 				    this.typeArray.push({
-				      name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc, //业务名称+步骤
+				      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
 				      fn: () => {
 				        this.$bit.router.push(sunItem.hddyymxh, true);
 				      },
@@ -473,6 +473,7 @@ export default {
             xtmc: this.$xtmc,
           })
           .then((res) => {
+            console.log(res)
             //菜单+路由
             this.typeArray = userRouter(res, e.grlb, this.typeArray);
             //去除重复名称

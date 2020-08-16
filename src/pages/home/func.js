@@ -26,9 +26,19 @@ function menuRouter(res, dwlb, typeArray) {
 					);
 				},
 				show: true,
-				src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-					? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-					: require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                src: 
+                // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+				// 	? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                //     : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                    (function (){
+                        try{
+                            return item.hdtb.indexOf("/") == -1
+                            ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                            : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        }catch(e){
+                          return require("../../assets/icon.png")
+                        }
+                      }())
 			});
 		} else {
 			if (item.xtmc === '交易') {
@@ -48,7 +58,7 @@ function menuRouter(res, dwlb, typeArray) {
 			} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 				for(let sunItem of item.children){
 					typeArray.push({
-						name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc,//业务名称+步骤
+						name: sunItem.llywmc + "-" + sunItem.hdmc,//业务名称+步骤
 						fn: () => {
 							Vue.prototype.$bit.router.push(sunItem.hddyymxh,true);
 						},
@@ -90,9 +100,19 @@ function menuRouter1(res, dwlb, typeArray) {
                             );
                         },
                         show: true,
-                        src:item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                        : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        src:
+                        // item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                        // ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                        // : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                     },
                     {
                         name: item.hdmc.split("/")[0],
@@ -116,9 +136,19 @@ function menuRouter1(res, dwlb, typeArray) {
                             );
                         },
                         show: true,
-                        src:item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                        : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        src:
+                        // item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                        // ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                        // : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                     }
                 );
             }else{
@@ -141,9 +171,19 @@ function menuRouter1(res, dwlb, typeArray) {
                         );
                     },
                     show: true,
-                    src: item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                        : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                    src: 
+                    // item.xtmc === "一体化" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    //     ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                    //     : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`),
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                 });
             }
 		} else {
@@ -164,7 +204,7 @@ function menuRouter1(res, dwlb, typeArray) {
 			} else {//公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
 				for(let sunItem of item.children){
 					typeArray.push({
-						name: sunItem.hdmc!=='反馈'?(sunItem.llywmc + "-" + sunItem.hdmc):sunItem.llywmc,//业务名称+步骤
+						name: sunItem.llywmc + "-" + sunItem.hdmc,//业务名称+步骤
 						fn: () => {
 							Vue.prototype.$bit.router.push(sunItem.hddyymxh,true);
 						},
@@ -277,11 +317,18 @@ function userRouter(res, grlb, typeArray) {
                     },
                     show: true,
                     src:
-                        item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                            : require(`../../assets/icon/${
-                                item.hdtb.split("/")[1]
-                                }${grlb}.svg`),
+                    // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    //         ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                    //         : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                            (function (){
+                                try{
+                                    return item.hdtb.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                    : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                                }catch(e){
+                                  return require("../../assets/icon.png")
+                                }
+                              }())
                 },
                 {
                     name: item.hdmc.split("/")[0],
@@ -306,10 +353,18 @@ function userRouter(res, grlb, typeArray) {
                     },
                     show: true,
                     src:
-                        item.xtmc === "公共"
-                            ? require("../../assets/icon.png")
-                            : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                    // item.xtmc === "公共"? require("../../assets/icon.png")
+                    //         : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                    //         : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                    (function (){
+                        try{
+                            return item.hdtb.indexOf("/") == -1
+                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                            : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                        }catch(e){
+                          return require("../../assets/icon.png")
+                        }
+                      }())
                 }
             );
             typeArray.forEach((item, i) => {
@@ -342,9 +397,19 @@ function userRouter(res, grlb, typeArray) {
                             );
                         },
                         show: true,
-                        src: item.xtmc === "公共" ? require("../../assets/icon.png")
-                            : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        src: 
+                        // item.xtmc === "公共" ? require("../../assets/icon.png")
+                        //     : item.hdtb.indexOf("/") == -1 ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                        //         : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        (function (){
+                            try{
+                             return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                            }catch(e){
+                             return require("../../assets/icon.png")
+                            }
+                          }())
                     },
                     {
                         name: item.hdmc.split("/")[0],
@@ -366,9 +431,19 @@ function userRouter(res, grlb, typeArray) {
                             );
                         },
                         show: true,
-                        src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                            : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        src: 
+                        // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                        //     ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                        //     : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`),
+                        (function (){
+                            try{
+                                return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                            }catch(e){
+                              return require("../../assets/icon.png")
+                            }
+                          }())
                     }
                 );
             } else {
@@ -396,11 +471,21 @@ function userRouter(res, grlb, typeArray) {
                         );
                     },
                     show: true,
-                    src: item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
-                        ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                        : require(`../../assets/icon/${
-                            item.hdtb.split("/")[1]
-                            }${grlb}.svg`),
+                    src: 
+                    // item.xtmc === "公共" ? require("../../assets/icon.png") : item.hdtb.indexOf("/") == -1
+                    //     ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                    //     : require(`../../assets/icon/${
+                    //         item.hdtb.split("/")[1]
+                    //         }${grlb}.svg`),
+                    (function (){
+                        try{
+                            return item.hdtb.indexOf("/") == -1
+                            ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                            : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                        }catch(e){
+                          return require("../../assets/icon.png")
+                        }
+                      }())
                 });
             }
         }

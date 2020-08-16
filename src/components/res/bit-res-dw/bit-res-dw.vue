@@ -6,10 +6,11 @@
 							 item-text="dwqch" item-value="dwxh" clearable  auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="父级单位名称" v-model="dw.fjdwqch" disabled auto-grow></bit-input>				 
 		</v-col> -->
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<!-- 与联系中的区县重复，已去掉 -->
+		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" autofocus="" clearable auto-grow ></bit-input>
-		</v-col>
+		</v-col> -->
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
 			 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlx"></bit-select>
@@ -85,7 +86,7 @@
 				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="街道办" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
+				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="社区（街坊）" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="详细地址" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>

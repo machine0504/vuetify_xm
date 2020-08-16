@@ -105,6 +105,12 @@ export default {
 			cityOpts: []
 		};
 	},
+	provide(){
+		return {
+			dqversion:this.dqversion,
+			fwversion:this.fwversion
+		}
+	},
 	computed: {
 		appBar() {
 			return this.$store.getters['appBar/get'];
@@ -114,9 +120,8 @@ export default {
 		}
 	},
 	async created() {
-		this.load();
+		await this.load();
 		await this.getTempSelectList();
-		//await this.$loading.hide();
 	},
 	async mounted() {
 		await this.getConfigJson(async ()=>{
@@ -208,9 +213,6 @@ export default {
 			})
 			await this.$loading.hide();
 			if(callback){callback()}
-			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
-				
-			// })
 		},
 		//获取定位
 		async geolocationFn(callback) {
@@ -258,20 +260,24 @@ export default {
 				    					clearTimeout(timer);
 				    					this.routerShow = true;
 				    					console.log('切换后:', window.baseConfig.baseUrl);
+											this.$loading.hide();
 											if(callback){callback()}
 				    				}, 0);
 				    			}
 				    		}
 				    	]);
 				    }else{
+							this.$loading.hide();
 							if(callback){callback()}
 						}
 				  },
 				  e => {
-						console.log('定位失败====',JSON.stringify(e))
+						console.log('定位失败====',JSON.stringify(e));
+						this.$loading.hide();
 						if(callback){callback()}
 				});
 			}else{
+				this.$loading.hide();
 				if(callback){callback()}
 			}
 		},
@@ -375,11 +381,9 @@ export default {
 			var elem = document.createElement('canvas');
 			return !!(elem.getContext && elem.getContext('2d'));
 		},
-		load() {
+		async load() {
 			if (this.isCanvasSupported() && window.File && window.FileReader) {
 				qrcode.callback = this.read;
-			} else {
-				alert('浏览器不支持');
 			}
 		},
 
