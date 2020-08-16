@@ -1,4 +1,3 @@
-import printCss from '@/pages/ctt/ht/custom-template/AdminTemplateEditOnePage/printCss'
 
 export const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
 export const INPUT_TYPE_FREE_INPUT = 'freeInput'

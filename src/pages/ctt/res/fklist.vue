@@ -10,8 +10,9 @@
 				<!-- <bit-input v-if="res==='gr'" label="姓名" v-model="grqch" placeholder="请输入姓名" clearable></bit-input> -->
 				<bit-input v-if="res==='djq'" label="地籍区名称" v-model="djqmc" placeholder="请输入地籍区名称" clearable></bit-input>
 				<bit-input v-if="res==='djzq'" label="地籍子区名称" v-model="djzqmc" placeholder="请输入地籍子区名称" clearable></bit-input>
+				<bit-select v-if="res==='h'" label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
 			</v-col>
-			<v-col v-if="res==='zd'||res==='zh1'||res==='c1'||res==='h'" cols="12" class="py-2">
+			<v-col v-if="res==='zd'||res==='zh1'||res==='c1'||res==='h'||res==='qxz'" cols="12" class="py-2">
 				<bit-input label="坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
@@ -30,18 +31,22 @@
 								<bit-input v-if="res==='djq'" auto-grow label="地籍区名称" v-model="item.djqmc" disabled></bit-input>
 								<bit-input v-if="res==='djzq' || res==='zd'" auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="自然起始层" v-model="item.zrqsc" disabled></bit-input>
+								<bit-input v-if="res==='zh1'||res==='qxz'" auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
+								<bit-input v-if="res==='h'" label="户坐落" v-model="item.zl" auto-grow disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 							    <bit-input v-if="res==='djq'" auto-grow label="街道办/乡镇" v-model="item.jdb" disabled></bit-input>
 								<bit-input v-if="res==='djzq'" auto-grow label="社区（街坊）/村组" v-model="item.sq" disabled></bit-input>
 								<bit-input v-if="res==='zd'" auto-grow label="宗地面积" v-model="item.zdmj" suffix="㎡" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="自然终止层" v-model="item.zrzzc" disabled></bit-input>
+								<bit-input v-if="res==='zh1'||res==='h'" auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input v-if="res==='djq'" auto-grow label="地籍区面积" v-model="item.djqmj" suffix="㎡" disabled></bit-input>
 								<bit-input v-if="res==='djzq'" auto-grow label="地籍子区面积" v-model="item.jfcmj" suffix="㎡" disabled></bit-input>
-								<bit-input v-if="res==='zd'" auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
+								<bit-input v-if="res==='zd'||res==='zh1'||res==='qxz'" auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="层建筑面积" v-model="item.cjzmj" suffix="㎡" disabled></bit-input>
+								<bit-input v-if="res==='h'" auto-grow label="建筑面积" v-model="item.jzmj" suffix="㎡" disabled></bit-input>
 							</v-col>
 							<v-col v-if="res==='c1'" cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="幢坐落" v-model="item.zl" disabled></bit-input>
@@ -77,7 +82,7 @@
 <script>
 	import Vue from 'vue';
 	import {
-		zy_queryFkList,
+		zy_queryFkList,zy_querybycjrdwmc_all
 	} from '@/apis/ctt-yw/zy.js'
 	
 	export default {
@@ -89,9 +94,10 @@
 			// dwmc:null,
 			// grqch:null,
 			zl:null,
-			
+			zxh:null,
 			ziyuanItems: [],
-			
+			zxhItems:[],
+			zxhchange: false,
 			res:'',
 			resmc:'',
 			ywdy:'',
@@ -109,10 +115,23 @@
 			console.log('打印首页至反馈列表的参数',this.$route.query)
 			this.setTitle();
             // this.grInfo=JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			this.ziyuanFresh();
+			
+			if(this.res==='h'){
+				// 初始化筛选区域的下拉框幢数据
+				zy_querybycjrdwmc_all('zh1').then(res => {
+					this.zxhItems = res.rows
+					this.ziyuanFresh()
+				})
+			}else{
+				this.ziyuanFresh();
+			}
 		},
 		computed: {},
 		methods: {
+			zxhQuery(){
+				this.ziyuanFresh()
+				this.zxhchange = true
+			},
 			submit () {
 				this.ziyuanFresh();
 			},
@@ -134,6 +153,8 @@
 					this.resmc='单位'
 				}else if(this.res==='gr'){
 					this.resmc='个人'
+				}else if(this.res==='qxz'){
+					this.resmc='期转现'
 				}
 				if(this.ywdy==='xj'){
 					this.ywdymc='新建'
@@ -162,6 +183,7 @@
 					// dwmc:this.dwmc,
 					// grqch:this.grqch,
 					zl: this.zl,
+					zxh: this.zxh
 				}
 				zy_queryFkList(this.res, this.ywxh, postData).then(resp => {
 					this.ziyuanItems = resp.rows
@@ -184,7 +206,11 @@
 				}
 				console.log('详细的参数','/ctt/res/'+this.res+'/'+this.endInfo)
 				console.log(pData)
-				this.$bit.router.push('/ctt/res/'+this.res+'/'+this.endInfo, pData, true)
+				if(this.res==='qxz'){
+					this.$bit.router.push('/ctt/res/qzx/qzxDetail', pData, true)
+				}else{
+					this.$bit.router.push('/ctt/res/'+this.res+'/'+this.endInfo, pData, true)
+				}
 			},
 		}
 	}
