@@ -48,6 +48,15 @@ export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', 
 		issfyx: "1"
 	}
 });
+
+//资源反馈查询-有效-但不分页
+export const zy_queryFkList = (zy,ywxh,data) => http.post('/queryBusinesszy/' + zy + '/queryByDwlb', {
+	ywxh:ywxh,
+	query: { ...data,
+		issfyx: "1"
+	}
+});
+
 //详细界面使用ywbh-旧(后续替代)
 export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	query: {
@@ -117,7 +126,7 @@ export const quickCreateHu = (data) => http.post('/businesszy/quickCreateHu', da
 
 //删除
 export const ctt_deleteYw = (zy, ywbh, callback) => {
-	Vue.prototype.$confirm("确认删除?", [{
+	Vue.prototype.$confirm("确认清除?", [{
 			text: "取消",
 			onPress: () => {
 				console.log("取消");

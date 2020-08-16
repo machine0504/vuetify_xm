@@ -115,7 +115,7 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">确认并分享二维码给{{btnType.str}}</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
 											<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 										</div>
 									</v-col>
@@ -124,7 +124,7 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">确认并分享二维码给{{btnType.str}}</v-btn>
+											<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
 											<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 										</div>
 									</v-col>
@@ -290,19 +290,24 @@ export default {
 					let hasCoowner = false;
 					let brsfty = false;
 					//str:'',path:'',param:''
-					if(res.yd_qlrsfty+''=='1'){
-						this.btnType.type = 'share';
-						console.log(this.pageConfig)
-						this.btnType.str = '转入方';
-						this.btnType.path = '/validatecode';
-						this.btnType.param = 'autofill=jd_syq';
-					}else{
-						this.btnType.type = 'share';
-						console.log(this.pageConfig)
-						this.btnType.str = '共有人';
-						this.btnType.path = '/detail';
-						this.btnType.param = '';
-					}
+					// if(res.yd_qlrsfty+''=='1'){
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '转入方';
+					// 	this.btnType.path = '/validatecode';
+					// 	this.btnType.param = 'autofill=jd_syq';
+					// }else{
+					// 	this.btnType.type = 'share';
+					// 	console.log(this.pageConfig)
+					// 	this.btnType.str = '共有人';
+					// 	this.btnType.path = '/detail';
+					// 	this.btnType.param = '';
+					// }
+					this.btnType.type = 'share';
+					console.log(this.pageConfig)
+					this.btnType.str = '转入方';
+					this.btnType.path = '/validatecode';
+					this.btnType.param = 'autofill=jd_syq';
 					console.log('confirmData',this.confirmData)
 					if(callback){callback()}
 				}).catch(async err=>{

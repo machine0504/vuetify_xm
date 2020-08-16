@@ -8,14 +8,7 @@
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
-					<span
-						style="cursor: pointer;"
-						@click="
-							() => {
-								$router.replace('/index');
-							}
-						"
-					>
+					<span style="cursor: pointer;" @click=" () => { $router.replace('/index'); }" >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
@@ -28,11 +21,7 @@
 						</v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
-							<input
-								type="file"
-								class="fileBtn"
-								@change="handleFiles($event)"
-								style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
+							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
 								capture="camera"
 								accept=".png, .jpg, .jpeg"
 							/>
@@ -64,10 +53,9 @@
 					</v-card-text>
 					<v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 						<div class="py-1">
-							<!-- <span style="font-size: 14px;">正在更新... {{ updateData.progress }}%</span> -->
 							<span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
 						</div>
-						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded :value="updateData.progress"></v-progress-linear>
+						<v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
 					</v-card-actions>
 				</v-card>
 			</v-dialog>
@@ -143,29 +131,86 @@ export default {
 		//获取config.json
 		async getConfigJson(callback) {
 			this.dqCity = window.baseConfig.name;
-			await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
-				res.forEach(val=>{
-					for(let obj in val){
-						if(val[obj]&&val[obj].type){
-							if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
-								this.cityOpts.push({
-									name:val.name,
-									baseUrl:val[obj].h5apiurl,
-									versionType:val[obj].type
-								})
-							}
+			let res = [{
+					"name": "aws",
+					"sship": "172.31.3.230",
+					"sshport": "22022",
+					"devenv": {
+						"type": "aws-test",
+						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
+
+					},
+					"testenv": {
+						"type": "aws-prod",
+						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
+					}
+				}, {
+					"name": "连云港市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
+						"androidversion": ""
+					}
+				}, {
+					"name": "北海市",
+					"sship": "180.142.131.11",
+					"sshport": "8443",
+					"testenv": {
+						"type": "bh-test",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "bh-prod",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"androidversion": ""
+					}
+				},
+				{
+					"name": "铜陵市",
+					"sship": "111.38.12.221",
+					"sshport": "8084",
+					"testenv": {
+						"type": "tl-test",
+						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
+						"androidversion": ""
+					}
+				}
+			]
+			res.forEach(val=>{
+				for(let obj in val){
+					if(val[obj]&&val[obj].type){
+						if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
+							this.cityOpts.push({
+								name:val.name,
+								baseUrl:val[obj].h5apiurl,
+								versionType:val[obj].type
+							})
 						}
 					}
-					
-				})
-				console.log('cityOpts',this.cityOpts);
-				this.cityOpts.forEach(val=>{
-					if(val.versionType==window.baseConfig.versionType){
-						this.dqCity = val.name;
-					}
-				})
-				if(callback){callback()}
+				}
+				
 			})
+			console.log('cityOpts',this.cityOpts);
+			this.cityOpts.forEach(val=>{
+				if(val.versionType==window.baseConfig.versionType){
+					this.dqCity = val.name;
+				}
+			})
+			await this.$loading.hide();
+			if(callback){callback()}
+			// await this.$http.get('http://yth.bit-service.com:30987/download/config.json',{bitload:false}).then(async res=>{
+				
+			// })
 		},
 		//获取定位
 		async geolocationFn(callback) {
@@ -197,7 +242,9 @@ export default {
 				    });
 				    if (geolocationUrl != window.baseConfig.baseUrl) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
-				    		{ text: '不切换' },
+				    		{ text: '不切换' ,onPress:()=>{
+									if(callback){callback()}
+								}},
 				    		{
 				    			text: `切换到${res.city}`,
 				    			onPress: () => {
@@ -227,7 +274,7 @@ export default {
 				if(callback){callback()}
 			}
 		},
-		//APP切换baseurl &&window.cordova
+		//APP切换
 		async changeBaseUrl(e){
 			console.log(e)
 			this.cityOpts.forEach(val=>{
@@ -400,40 +447,42 @@ export default {
 										} else {
 											let timer = setTimeout(async () => {
 												clearTimeout(timer);
-												window.plugins.launchmyapp.getLastIntent(
-													function(success) {
-														console.log('获取APP URL成功:', JSON.stringify(success));
-														if (success && success != undefined && success != 'undefined') {
-															let toURL = '';
-															if (success.indexOf('bityth://') == 0) {
-																toURL = decodeURIComponent(success).split('bityth://')[1];
-																console.log('测试版本：', toURL);
-															} else if (success.indexOf('bityth-dev://') == 0) {
-																toURL = decodeURIComponent(success).split('bityth-dev://')[1];
-																console.log('开发版本：', toURL);
+												if(window.plugins&&window.plugins.launchmyapp){
+													window.plugins.launchmyapp.getLastIntent(
+														function(success) {
+															console.log('获取APP URL成功:', JSON.stringify(success));
+															if (success && success != undefined && success != 'undefined') {
+																let toURL = '';
+																if (success.indexOf('bityth://') == 0) {
+																	toURL = decodeURIComponent(success).split('bityth://')[1];
+																	console.log('测试版本：', toURL);
+																} else if (success.indexOf('bityth-dev://') == 0) {
+																	toURL = decodeURIComponent(success).split('bityth-dev://')[1];
+																	console.log('开发版本：', toURL);
+																}
+																if (toURL.indexOf('bitscan') != -1) {
+																	console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
+																	_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
+																} else {
+																	console.log('APP不跳转');
+																}
 															}
-															if (toURL.indexOf('bitscan') != -1) {
-																console.log('APP跳转的地址:', toURL.split('bitscan')[1]);
-																_this.$bit.storage.setItem('_topath', toURL.split('bitscan')[1]);
-															} else {
-																console.log('APP不跳转');
-															}
+															_this.appShow = true;
+															_this.geolocationFn();
+														},
+														function(err) {
+															console.log('获取APP URL失败:', JSON.stringify(err));
+															_this.appShow = true;
+															_this.geolocationFn();
 														}
-														_this.appShow = true;
-														_this.geolocationFn();
-													},
-													function(err) {
-														console.log('获取APP URL失败:', JSON.stringify(err));
-														_this.appShow = true;
-														_this.geolocationFn();
-													}
-												);
-												_this.appShow = true;
-												_this.geolocationFn();
+													);
+												}else{
+													_this.appShow = true;
+													_this.geolocationFn();
+												}
 											}, 0);
 										}
-									})
-									.catch(err => {
+									}).catch(err => {
 										console.log('获取配置文件失败：', JSON.stringify(err));
 										alert('获取配置文件失败,请重新打开APP!');
 									});
