@@ -141,12 +141,15 @@
 			valid: false,
 			validateRules: {
 				...validateRules
-			}
+			},
+			grInfo: {},
 		}),
 		created() {
+			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
 			this.$ctt_dbdhl_init(this, "zt", "zt");
+			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
 		},
 		computed: {
@@ -168,7 +171,7 @@
 					}
 				};
 				if(this.zt == 1){
-					postData.ywbh = this.ywbh;
+					//postData.ywbh = this.ywbh;
 				}
 				
 				this.p_loadMore(this, "yewuItems", "/v1/business/getAllyw/page", postData, ifRefresh, null)

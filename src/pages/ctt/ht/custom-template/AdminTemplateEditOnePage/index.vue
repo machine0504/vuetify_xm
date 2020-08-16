@@ -63,7 +63,8 @@
                     </v-row>
                     <data-source-config v-if="tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO ||tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT "
                                         v-model="tmpInputConfig.valueKey"
-                                        :text.sync="tmpInputConfig.valueText"></data-source-config>
+                                        :text.sync="tmpInputConfig.valueText"
+                                        :htlx="htlx"></data-source-config>
                     <yc-items-config v-if="tmpInputConfig.inputType === INPUT_TYPE_USE_YC_ITEMS"
                                      v-model="tmpInputConfig.valueItems"></yc-items-config>
                     <v-divider class="mt-2"></v-divider>
@@ -605,7 +606,7 @@ export default {
         this.templateName = this.$route.query.name
 
         if (!this.templateId) {
-          this.queryHtTemplateList()
+            this.queryHtTemplateList()
         } else {
             this.initTemplateByTemplateId()
         }

@@ -1,118 +1,496 @@
-export const syq = [
+import {htlx} from '@/apis/ctt-ht'
+
+let syq = [
     {
         name: '买方',
         id: 'jdr',
         children: [
-            {name: '全称', id: 'jdr#0#jdrqch'},
-            {name: '证件名称', id: 'jdr#0#zjmc'},
-            {name: '证件号码', id: 'jdr#0#zjhm'},
-            {name: '联系电话', id: 'jdr#0#lxdh'},
-            {name: '微信号', id: 'jdr#0#wxh'},
-            {name: '联系地址', id: 'jdr#0#xxdz'},
-            {name: '法人', id: 'jdr#0#fr'},
-            {name: '法人联系电话', id: 'jdr#0#frlxdh'},
-            {name: '委托代理人', id: 'jdr#0#wtdlr'},
-            {name: '委托代理人联系电话', id: 'jdr#0#wtdlrlxdh'},
+            {name: '全称', id: 'jdr#jdrqch'},
+            {name: '证件名称', id: 'jdr#zjlb'},
+            {name: '证件号码', id: 'jdr#zjhm'},
+            {name: '联系电话', id: 'jdr#lxdh'},
+            {name: '微信号', id: 'jdr#wxh'},
+            {name: '联系地址', id: 'jdr#lxdz'},
+            {name: '法人', id: 'jdr#fr'},
+            {name: '法人联系电话', id: 'jdr#frlxdh'},
+            {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
         ],
     },
     {
         name: '卖方',
         id: 'ydr',
         children: [
-            {name: '全称', id: 'jdr#0#jdrqch'},
-            {name: '证件名称', id: 'jdr#0#zjmc'},
-            {name: '证件号码', id: 'jdr#0#zjhm'},
-            {name: '联系电话', id: 'jdr#0#lxdh'},
-            {name: '微信号', id: 'jdr#0#wxh'},
-            {name: '联系地址', id: 'jdr#0#xxdz'},
-            {name: '法人', id: 'jdr#0#fr'},
-            {name: '法人联系电话', id: 'jdr#0#frlxdh'},
-            {name: '委托代理人', id: 'jdr#0#wtdlr'},
-            {name: '委托代理人联系电话', id: 'jdr#0#wtdlrlxdh'},
+            {name: '全称', id: 'ydr#ydrqch'},
+            {name: '证件名称', id: 'ydr#zjlb'},
+            {name: '证件号码', id: 'ydr#zjhm'},
+            {name: '联系电话', id: 'ydr#lxdh'},
+            {name: '微信号', id: 'ydr#wxh'},
+            {name: '联系地址', id: 'ydr#lxdz'},
+            {name: '法人', id: 'ydr#fr'},
+            {name: '法人联系电话', id: 'ydr#frlxdh'},
+            {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
         ],
     },
     {
         name: '不动产',
         id: 'jdw',
         children: [
-            {name: '宗地坐落', id: 'jdw#0#zdzl'},
-            {name: '宗地面积', id: 'jdw#0#zdmj'},
-            {name: '宗地用途', id: 'jdw#0#zdyt'},
-            {name: '土地等级', id: 'jdw#0#tddj'},
-            {name: '总层数', id: 'jdw#0#zcs'},
-            {name: '是否有电梯', id: 'jdw#0#sfydt'},
-            {name: '不动产权单元代码', id: 'jdw#0#hdjdydm'},
-            {name: '起始层', id: '#jdw#0#qsc'},
-            {name: '终止层', id: 'jdw#0#jdw#0#zhzhc'},
-            {name: '户坐落', id: 'jdw#0#jdw#0#hzl'},
-            {name: '建筑结构', id: 'jdw#0#jzjg'},
-            {name: '规划用途', id: 'jdw#0#ghyt'},
-            {name: '房屋类型', id: 'jdw#0#fwlx'},
-            {name: '房屋性质', id: 'jdw#0#fwxz'},
-            {name: '户型居室', id: 'jdw#0#hx'},
-            {name: '户型结构', id: 'jdw#0#hxjg'},
-            {name: '建筑面积', id: 'jdw#0#jzmj'},
-            {name: '套内建筑面积', id: 'jdw#0#tnmj'},
+            {name: '宗地坐落', id: 'jdw#zdzl'},
+            {name: '宗地面积', id: 'jdw#zdmj'},
+            {name: '宗地用途', id: 'jdw#zdyt'},
+            {name: '土地等级', id: 'jdw#tddj'},
+            {name: '总层数', id: 'jdw#zcs'},
+            {name: '是否有电梯', id: 'jdw#sfydt'},
+            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
+            {name: '起始层', id: 'jdw#qsc'},
+            {name: '终止层', id: 'jdw#zhzhc'},
+            {name: '户坐落', id: 'jdw#hzl'},
+            {name: '建筑结构', id: 'jdw#jzjg'},
+            {name: '规划用途', id: 'jdw#ghyt'},
+            {name: '房屋类型', id: 'jdw#fwlx'},
+            {name: '房屋性质', id: 'jdw#fwxz'},
+            {name: '户型居室', id: 'jdw#hx'},
+            {name: '户型结构', id: 'jdw#hxjg'},
+            {name: '建筑面积', id: 'jdw#jzmj'},
+            {name: '套内建筑面积', id: 'jdw#tnmj'},
         ],
     },
     {
         name: '买方物权',
         id: 'jdq',
         children: [
-            {name: '登记单元代码', id: 'jdq#0#djdydm'},
-            {name: '权利类别', id: 'jdq#0#qllb'},
-            {name: '权利性质', id: 'jdq#0#qlxz'},
-            {name: '权利类型', id: 'jdq#0#qllx'},
-            {name: '共有情况', id: 'jdq#0#gyqk'},
-            {name: '共有份额', id: 'jdq#0#gyfe'},
-            {name: '合同生效日期', id: 'jdq#0#htsxrq'},
-            {name: '合同终止日期', id: 'jdq#0#htzzrq'},
-            {name: '权利起始日期', id: 'jdq#0#qlqsrq'},
-            {name: '权利结束日期', id: 'jdq#0#qljsrq'},
-            {name: '评估价格', id: 'jdq#0#pgjg'},
-            {name: '成交价格', id: 'jdq#0#cjjg'},
-            {name: '物权情况', id: 'jdq#0#wqqk'},
-            {name: '合同号', id: 'jdq#0#hth'},
-            {name: '权证号', id: 'jdq#0#qzh'},
-            {name: '权利人名称', id: 'jdq#0#qlrmc'},
+            {name: '登记单元代码', id: 'jdq#djdydm'},
+            {name: '权利类别', id: 'jdq#qllb'},
+            {name: '权利性质', id: 'jdq#qlxz'},
+            {name: '权利类型', id: 'jdq#qllx'},
+            {name: '共有情况', id: 'jdq#gyqk'},
+            {name: '共有份额', id: 'jdq#gyfe'},
+            {name: '合同生效日期', id: 'jdq#htsxrq'},
+            {name: '合同终止日期', id: 'jdq#htzzrq'},
+            {name: '权利起始日期', id: 'jdq#qlqsrq'},
+            {name: '权利结束日期', id: 'jdq#qljsrq'},
+            {name: '评估价格', id: 'jdq#pgjg'},
+            {name: '成交价格', id: 'jdq#cjjg'},
+            {name: '物权情况', id: 'jdq#wqqk'},
+            {name: '合同号', id: 'jdq#hth'},
+            {name: '权证号', id: 'jdq#qzh'},
+            {name: '权利人名称', id: 'jdq#qlrmc'},
         ],
     },
     {
         name: '卖方物权',
         id: 'ydq',
         children: [
-            {name: '登记单元代码', id: 'ydq#0#djdydm'},
-            {name: '权利类别', id: 'ydq#0#qllb'},
-            {name: '权利性质', id: 'ydq#0#qlxz'},
-            {name: '权利类型', id: 'ydq#0#qllx'},
-            {name: '共有情况', id: 'ydq#0#gyqk'},
-            {name: '共有份额', id: 'ydq#0#gyfe'},
-            {name: '合同生效日期', id: 'ydq#0#htsxrq'},
-            {name: '合同终止日期', id: 'ydq#0#htzzrq'},
-            {name: '权利起始日期', id: 'ydq#0#qlqsrq'},
-            {name: '权利结束日期', id: 'ydq#0#qljsrq'},
-            {name: '评估价格', id: 'ydq#0#pgjg'},
-            {name: '成交价格', id: 'ydq#0#cjjg'},
-            {name: '物权情况', id: 'ydq#0#wqqk'},
-            {name: '合同号', id: 'ydq#0#hth'},
-            {name: '权证号', id: 'ydq#0#qzh'},
-            {name: '权利人名称', id: 'ydq#0#qlrmc'},
+            {name: '登记单元代码', id: 'ydq#djdydm'},
+            {name: '权利类别', id: 'ydq#qllb'},
+            {name: '权利性质', id: 'ydq#qlxz'},
+            {name: '权利类型', id: 'ydq#qllx'},
+            {name: '共有情况', id: 'ydq#gyqk'},
+            {name: '共有份额', id: 'ydq#gyfe'},
+            {name: '合同生效日期', id: 'ydq#htsxrq'},
+            {name: '合同终止日期', id: 'ydq#htzzrq'},
+            {name: '权利起始日期', id: 'ydq#qlqsrq'},
+            {name: '权利结束日期', id: 'ydq#qljsrq'},
+            {name: '评估价格', id: 'ydq#pgjg'},
+            {name: '成交价格', id: 'ydq#cjjg'},
+            {name: '物权情况', id: 'ydq#wqqk'},
+            {name: '合同号', id: 'ydq#hth'},
+            {name: '权证号', id: 'ydq#qzh'},
+            {name: '权利人名称', id: 'ydq#qlrmc'},
         ],
     }
 ]
 
-let translateBaseData = (data,jdrJs,ydrJs,jdq) => {
+let syq_clf = [
+    {
+        name: '转入方',
+        id: 'jdr',
+        children: [
+            {name: '全称', id: 'jdr#jdrqch'},
+            {name: '证件名称', id: 'jdr#zjlb'},
+            {name: '证件号码', id: 'jdr#zjhm'},
+            {name: '联系电话', id: 'jdr#lxdh'},
+            {name: '微信号', id: 'jdr#wxh'},
+            {name: '联系地址', id: 'jdr#lxdz'},
+            {name: '法人', id: 'jdr#fr'},
+            {name: '法人联系电话', id: 'jdr#frlxdh'},
+            {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
+        ],
+    },
+    {
+        name: '转出方',
+        id: 'ydr',
+        children: [
+            {name: '全称', id: 'ydr#ydrqch'},
+            {name: '证件名称', id: 'ydr#zjlb'},
+            {name: '证件号码', id: 'ydr#zjhm'},
+            {name: '联系电话', id: 'ydr#lxdh'},
+            {name: '微信号', id: 'ydr#wxh'},
+            {name: '联系地址', id: 'ydr#lxdz'},
+            {name: '法人', id: 'ydr#fr'},
+            {name: '法人联系电话', id: 'ydr#frlxdh'},
+            {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
+        ],
+    },
+    {
+        name: '不动产',
+        id: 'jdw',
+        children: [
+            {name: '宗地坐落', id: 'jdw#zdzl'},
+            {name: '宗地面积', id: 'jdw#zdmj'},
+            {name: '宗地用途', id: 'jdw#zdyt'},
+            {name: '土地等级', id: 'jdw#tddj'},
+            {name: '总层数', id: 'jdw#zcs'},
+            {name: '是否有电梯', id: 'jdw#sfydt'},
+            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
+            {name: '起始层', id: 'jdw#qsc'},
+            {name: '终止层', id: 'jdw#zhzhc'},
+            {name: '户坐落', id: 'jdw#hzl'},
+            {name: '建筑结构', id: 'jdw#jzjg'},
+            {name: '规划用途', id: 'jdw#ghyt'},
+            {name: '房屋类型', id: 'jdw#fwlx'},
+            {name: '房屋性质', id: 'jdw#fwxz'},
+            {name: '户型居室', id: 'jdw#hx'},
+            {name: '户型结构', id: 'jdw#hxjg'},
+            {name: '建筑面积', id: 'jdw#jzmj'},
+            {name: '套内建筑面积', id: 'jdw#tnmj'},
+        ],
+    },
+    {
+        name: '转入方物权',
+        id: 'jdq',
+        children: [
+            {name: '登记单元代码', id: 'jdq#djdydm'},
+            {name: '权利类别', id: 'jdq#qllb'},
+            {name: '权利性质', id: 'jdq#qlxz'},
+            {name: '权利类型', id: 'jdq#qllx'},
+            {name: '共有情况', id: 'jdq#gyqk'},
+            {name: '共有份额', id: 'jdq#gyfe'},
+            {name: '合同生效日期', id: 'jdq#htsxrq'},
+            {name: '合同终止日期', id: 'jdq#htzzrq'},
+            {name: '权利起始日期', id: 'jdq#qlqsrq'},
+            {name: '权利结束日期', id: 'jdq#qljsrq'},
+            {name: '评估价格', id: 'jdq#pgjg'},
+            {name: '成交价格', id: 'jdq#cjjg'},
+            {name: '物权情况', id: 'jdq#wqqk'},
+            {name: '合同号', id: 'jdq#hth'},
+            {name: '权证号', id: 'jdq#qzh'},
+            {name: '权利人名称', id: 'jdq#qlrmc'},
+        ],
+    },
+    {
+        name: '转出方物权',
+        id: 'ydq',
+        children: [
+            {name: '登记单元代码', id: 'ydq#djdydm'},
+            {name: '权利类别', id: 'ydq#qllb'},
+            {name: '权利性质', id: 'ydq#qlxz'},
+            {name: '权利类型', id: 'ydq#qllx'},
+            {name: '共有情况', id: 'ydq#gyqk'},
+            {name: '共有份额', id: 'ydq#gyfe'},
+            {name: '合同生效日期', id: 'ydq#htsxrq'},
+            {name: '合同终止日期', id: 'ydq#htzzrq'},
+            {name: '权利起始日期', id: 'ydq#qlqsrq'},
+            {name: '权利结束日期', id: 'ydq#qljsrq'},
+            {name: '评估价格', id: 'ydq#pgjg'},
+            {name: '成交价格', id: 'ydq#cjjg'},
+            {name: '物权情况', id: 'ydq#wqqk'},
+            {name: '合同号', id: 'ydq#hth'},
+            {name: '权证号', id: 'ydq#qzh'},
+            {name: '权利人名称', id: 'ydq#qlrmc'},
+        ],
+    }
+]
 
-    //将登人
-    let jdrList = []
-    let sourceData = data.jdr || []
-        //根据角色筛选
-    // sourceData.filter( jdr => )
-    // for(let jdr of sourceData){
-    //     // if()
-    // }
+
+let dyq = [
+    {
+        name: '抵押权人',
+        id: 'jdr',
+        children: [
+            {name: '全称', id: 'jdr#jdrqch'},
+            {name: '证件名称', id: 'jdr#zjlb'},
+            {name: '证件号码', id: 'jdr#zjhm'},
+            {name: '联系电话', id: 'jdr#lxdh'},
+            {name: '微信号', id: 'jdr#wxh'},
+            {name: '联系地址', id: 'jdr#lxdz'},
+            {name: '法人', id: 'jdr#fr'},
+            {name: '法人联系电话', id: 'jdr#frlxdh'},
+            {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
+        ],
+    },
+    {
+        name: '抵押人',
+        id: 'ydr',
+        children: [
+            {name: '全称', id: 'ydr#ydrqch'},
+            {name: '证件名称', id: 'ydr#zjlb'},
+            {name: '证件号码', id: 'ydr#zjhm'},
+            {name: '联系电话', id: 'ydr#lxdh'},
+            {name: '微信号', id: 'ydr#wxh'},
+            {name: '联系地址', id: 'ydr#lxdz'},
+            {name: '法人', id: 'ydr#fr'},
+            {name: '法人联系电话', id: 'ydr#frlxdh'},
+            {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
+        ],
+    },
+    {
+        name: '不动产',
+        id: 'jdw',
+        children: [
+            {name: '宗地坐落', id: 'jdw#zdzl'},
+            {name: '宗地面积', id: 'jdw#zdmj'},
+            {name: '宗地用途', id: 'jdw#zdyt'},
+            {name: '土地等级', id: 'jdw#tddj'},
+            {name: '总层数', id: 'jdw#zcs'},
+            {name: '是否有电梯', id: 'jdw#sfydt'},
+            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
+            {name: '起始层', id: 'jdw#qsc'},
+            {name: '终止层', id: 'jdw#zhzhc'},
+            {name: '户坐落', id: 'jdw#hzl'},
+            {name: '建筑结构', id: 'jdw#jzjg'},
+            {name: '规划用途', id: 'jdw#ghyt'},
+            {name: '房屋类型', id: 'jdw#fwlx'},
+            {name: '房屋性质', id: 'jdw#fwxz'},
+            {name: '户型居室', id: 'jdw#hx'},
+            {name: '户型结构', id: 'jdw#hxjg'},
+            {name: '建筑面积', id: 'jdw#jzmj'},
+            {name: '套内建筑面积', id: 'jdw#tnmj'},
+        ],
+    },
+    {
+        name: '新抵押权',
+        id: 'jdq',
+        children: [
+            {name: '登记单元代码', id: 'jdq#djdydm'},
+            {name: '权利类别', id: 'jdq#qllb'},
+            {name: '权利性质', id: 'jdq#qlxz'},
+            {name: '权利类型', id: 'jdq#qllx'},
+            {name: '共有情况', id: 'jdq#gyqk'},
+            {name: '共有份额', id: 'jdq#gyfe'},
+            {name: '合同生效日期', id: 'jdq#htsxrq'},
+            {name: '合同终止日期', id: 'jdq#htzzrq'},
+            {name: '权利起始日期', id: 'jdq#qlqsrq'},
+            {name: '权利结束日期', id: 'jdq#qljsrq'},
+            {name: '评估价格', id: 'jdq#pgjg'},
+            {name: '成交价格', id: 'jdq#cjjg'},
+            {name: '物权情况', id: 'jdq#wqqk'},
+            {name: '合同号', id: 'jdq#hth'},
+            {name: '权证号', id: 'jdq#qzh'},
+            {name: '权利人名称', id: 'jdq#qlrmc'},
+        ],
+    },
+    {
+        name: '旧抵押权',
+        id: 'ydq',
+        children: [
+            {name: '登记单元代码', id: 'ydq#djdydm'},
+            {name: '权利类别', id: 'ydq#qllb'},
+            {name: '权利性质', id: 'ydq#qlxz'},
+            {name: '权利类型', id: 'ydq#qllx'},
+            {name: '共有情况', id: 'ydq#gyqk'},
+            {name: '共有份额', id: 'ydq#gyfe'},
+            {name: '合同生效日期', id: 'ydq#htsxrq'},
+            {name: '合同终止日期', id: 'ydq#htzzrq'},
+            {name: '权利起始日期', id: 'ydq#qlqsrq'},
+            {name: '权利结束日期', id: 'ydq#qljsrq'},
+            {name: '评估价格', id: 'ydq#pgjg'},
+            {name: '成交价格', id: 'ydq#cjjg'},
+            {name: '物权情况', id: 'ydq#wqqk'},
+            {name: '合同号', id: 'ydq#hth'},
+            {name: '权证号', id: 'ydq#qzh'},
+            {name: '权利人名称', id: 'ydq#qlrmc'},
+        ],
+    }
+]
 
 
+let yyq = [
+    {
+        name: '承租人',
+        id: 'jdr',
+        children: [
+            {name: '全称', id: 'jdr#jdrqch'},
+            {name: '证件名称', id: 'jdr#zjlb'},
+            {name: '证件号码', id: 'jdr#zjhm'},
+            {name: '联系电话', id: 'jdr#lxdh'},
+            {name: '微信号', id: 'jdr#wxh'},
+            {name: '联系地址', id: 'jdr#lxdz'},
+            {name: '法人', id: 'jdr#fr'},
+            {name: '法人联系电话', id: 'jdr#frlxdh'},
+            {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
+        ],
+    },
+    {
+        name: '出租人',
+        id: 'ydr',
+        children: [
+            {name: '全称', id: 'ydr#ydrqch'},
+            {name: '证件名称', id: 'ydr#zjlb'},
+            {name: '证件号码', id: 'ydr#zjhm'},
+            {name: '联系电话', id: 'ydr#lxdh'},
+            {name: '微信号', id: 'ydr#wxh'},
+            {name: '联系地址', id: 'ydr#lxdz'},
+            {name: '法人', id: 'ydr#fr'},
+            {name: '法人联系电话', id: 'ydr#frlxdh'},
+            {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
+        ],
+    },
+    {
+        name: '不动产',
+        id: 'jdw',
+        children: [
+            {name: '宗地坐落', id: 'jdw#zdzl'},
+            {name: '宗地面积', id: 'jdw#zdmj'},
+            {name: '宗地用途', id: 'jdw#zdyt'},
+            {name: '土地等级', id: 'jdw#tddj'},
+            {name: '总层数', id: 'jdw#zcs'},
+            {name: '是否有电梯', id: 'jdw#sfydt'},
+            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
+            {name: '起始层', id: 'jdw#qsc'},
+            {name: '终止层', id: 'jdw#zhzhc'},
+            {name: '户坐落', id: 'jdw#hzl'},
+            {name: '建筑结构', id: 'jdw#jzjg'},
+            {name: '规划用途', id: 'jdw#ghyt'},
+            {name: '房屋类型', id: 'jdw#fwlx'},
+            {name: '房屋性质', id: 'jdw#fwxz'},
+            {name: '户型居室', id: 'jdw#hx'},
+            {name: '户型结构', id: 'jdw#hxjg'},
+            {name: '建筑面积', id: 'jdw#jzmj'},
+            {name: '套内建筑面积', id: 'jdw#tnmj'},
+        ],
+    },
+    {
+        name: '用益权',
+        id: 'jdq',
+        children: [
+            {name: '登记单元代码', id: 'jdq#djdydm'},
+            // {name: '权利类别', id: 'jdq#qllb'},
+            // {name: '权利性质', id: 'jdq#qlxz'},
+            // {name: '权利类型', id: 'jdq#qllx'},
+            // {name: '共有情况', id: 'jdq#gyqk'},
+            // {name: '共有份额', id: 'jdq#gyfe'},
+            {name: '合同生效日期', id: 'jdq#htsxrq'},
+            {name: '合同终止日期', id: 'jdq#htzzrq'},
+            {name: '权利起始日期', id: 'jdq#qlqsrq'},
+            {name: '权利结束日期', id: 'jdq#qljsrq'},
+            {name: '评估价格', id: 'jdq#pgjg'},
+            {name: '成交价格', id: 'jdq#cjjg'},
+            {name: '物权情况', id: 'jdq#wqqk'},
+            {name: '合同号', id: 'jdq#hth'},
+            {name: '权证号', id: 'jdq#qzh'},
+            {name: '权利人名称', id: 'jdq#qlrmc'},
+        ],
+    },
+]
 
+export const applyItems = {
+    [htlx.spqfht]: syq,
+    [htlx.clfjyht_zxjy]: syq_clf,
+    [htlx.spxfht]: syq,
+    [htlx.zlht]: yyq,
+    [htlx.dydbht]: dyq,
+    [htlx.dyjkht]: dyq,
 }
 
+
+let joinArrayObjProp = (arr, prop) => {
+    arr = arr.map(one => one[prop]).filter(data => data)
+    return arr.filter((item, index) => arr.indexOf(item, 0) === index).join(',')
+}
+
+
+let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
+    console.log('translate', data, jdrJs, ydrJs, qllb)
+    //将登人
+    let jdrResult = {}
+    let sourceData = data.jdr || []
+    //根据角色筛选
+    sourceData = sourceData.filter(jdr => jdr.js === jdrJs)
+    jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
+    jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
+    jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
+    jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
+    jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
+    jdrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
+    jdrResult.fr = joinArrayObjProp(sourceData, 'fr')
+    jdrResult.frlxdh = joinArrayObjProp(sourceData, 'frlxdh')
+    jdrResult.wtdlr = joinArrayObjProp(sourceData, 'wtdlr')
+    jdrResult.wtdlrlxdh = joinArrayObjProp(sourceData, 'wtdlrlxdh')
+
+    //已登人
+    let ydrResult = {}
+    sourceData = data.ydr || []
+    //根据角色筛选
+    sourceData = sourceData.filter(ydr => ydr.js === ydrJs)
+    ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
+    ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
+    ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
+    ydrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
+    ydrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
+    ydrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
+    ydrResult.fr = joinArrayObjProp(sourceData, 'fr')
+    ydrResult.frlxdh = joinArrayObjProp(sourceData, 'frlxdh')
+    ydrResult.wtdlr = joinArrayObjProp(sourceData, 'wtdlr')
+    ydrResult.wtdlrlxdh = joinArrayObjProp(sourceData, 'wtdlrlxdh')
+
+    //权利筛选
+    let jdqResult = data.jdq || []
+    jdqResult = jdqResult.filter(item => item.qllb === qllb)
+    jdqResult = jdqResult[0] || {}
+
+    //不动产
+    let jdwResult = data.jdw || []
+    jdwResult = jdwResult[0] || {}
+
+    return {jdr: jdrResult, ydr: ydrResult, jdw: jdwResult, jdq: jdqResult}
+}
+
+let syqTranslate = (data) => {
+    console.log('qf')
+    return translateBaseData(data, '受让方', '出让方', '所有权')
+}
+
+
+let syqClfTranslate = (data) => {
+    return translateBaseData(data, '转入方', '转出方', '所有权')
+}
+
+let yyqTranslate = (data) => {
+    return translateBaseData(data, '承租方', '出租方', '用益权')
+}
+
+let dyqTranslate = (data) => {
+    return translateBaseData(data, '抵押权方', '抵押方', '抵押权')
+}
+
+export const ywInfoTranslate = (lx, data) => {
+    switch (+lx) {
+        case htlx.spqfht:
+            return syqTranslate(data);
+            break;
+        case htlx.clfjyht_zxjy:
+            return syqClfTranslate(data);
+            break;
+        case htlx.spxfht:
+            return syqTranslate(data);
+            break;
+        case htlx.zlht:
+            return yyqTranslate(data);
+            break;
+        case htlx.dyjkht:
+            return dyqTranslate(data);
+            break;
+        case htlx.dydbht:
+            return dyqTranslate(data);
+            break;
+    }
+}

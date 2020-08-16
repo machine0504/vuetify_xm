@@ -11,12 +11,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.jd_gr" :hd="modulesData.hd"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></gr>
+							<gr :title="sort.showName" :data="modulesData.yd_gr" :hd="modulesData.hd"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -267,8 +267,9 @@ export default {
 		//根据ywbh获取详情
 		async getDetailDataFn() {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+		
 				this.modulesData = await this.$bit.modulesData(res);
-				// console.log(777,this.modulesData)
+				console.log(777,this.modulesData)
 				
 				this.modulesData.jd_ql.syq.cjjg = this.modulesData.jd_ql.syq.cjjg?this.modulesData.jd_ql.syq.cjjg:this.modulesData.hd.jd_cjjg;
 				this.modulesData.jd_ql.syq.hdjdydm = this.modulesData.jd_ql.syq.hdjdydm?this.modulesData.jd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
@@ -440,6 +441,7 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				await this.$api.saveData(this.modulesData).then(async res=>{
+					console.log(888,this.modulesData,res)
 					if(callback){
 						callback();
 					}else{

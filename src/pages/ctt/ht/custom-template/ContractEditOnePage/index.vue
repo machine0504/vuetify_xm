@@ -146,7 +146,7 @@ import {
     saveContractData,
     queryContractDataByYwbh,
     queryHtTemplateById,
-    queryHtTemplateList
+    queryHtTemplateList, queryContractBaseData
 } from '@/apis/ctt-ht'
 import printCss from './printCss'
 import YcItemsConfig from '@/pages/ctt/ht/custom-template/components/YcItemsConfig'
@@ -167,6 +167,7 @@ import {
     colorNonEditable,
     colorEditable, getA4Px, pagePrint
 } from '@/pages/ctt/ht/custom-template/cfg'
+import {ywInfoTranslate} from '@/pages/ctt/ht/custom-template/ywinfoCfg'
 
 export default {
     name: 'ht-editor',
@@ -218,7 +219,7 @@ export default {
             htTemplateList: [],
             errorMsg: '',
             //无值时占位符
-            placeholder: 'X',
+            placeholder: '/',
         }
     },
     computed: {},
@@ -417,10 +418,15 @@ export default {
             window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
 
             let history = await queryContractHistoryData(this.htlx)
-            let ywInfo = await queryContractDataByYwbh({
-                ywbh: this.ywbh,
-                htlx: this.htlx,
-            })
+            // let ywInfo = await queryContractDataByYwbh({
+            //     ywbh: this.ywbh,
+            //     htlx: this.htlx,
+            // })
+           let ywInfo =  await queryContractBaseData(this.htlx,this.ywbh)
+            console.log('baseData',ywInfo)
+            ywInfo = ywInfoTranslate(this.htlx,ywInfo)
+            console.log(ywInfo)
+
             this.ywInfo = ywInfo
             this.history = history.ycnr
 
