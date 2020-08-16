@@ -161,3 +161,7 @@ export const deleteHtTemplate = (id) => http.post('/deleteContractTemplateData',
 //word转html
 export const contractWordToHtml = (fileName,base64file) => http.post('/contractWordToHtml',{fileName,base64file})
 
+
+//查询合同的基本信息
+export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBaseData',{htlx,ywbh})
+
