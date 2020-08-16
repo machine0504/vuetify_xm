@@ -20,7 +20,7 @@
 
 					<v-list-item-content v-else><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
 				</v-list-item>
-				<v-list-item v-if="cordova">
+				<v-list-item v-if="cordova&&dqversion">
 					<v-list-item-icon><v-icon color="info">mdi-copyright</v-icon></v-list-item-icon>
 					<v-list-item-content>
 						<v-list-item-title v-if="dqversion<fwversion">{{dqversion +'→'+fwversion}}</v-list-item-title>
@@ -36,16 +36,20 @@
 /*eslint-disable*/
 import { zy_query } from '@/apis/ctt-yw/zy.js';
 export default {
-	inject: ['dqversion','fwversion'],
 	data: () => ({
 		src: require('../../assets/buyInBg.png'),
 		items: [],
 		//单位信息修改参数
 		grqch: '',
 		dqjs: '',
-		cordova:window.cordova
+		dqversion:'',
+		fwversion:'',
+		cordova:''
 	}),
 	async created() {
+		this.dqversion = this.$store.getters['appBar/get'].version.dqversion;
+		this.fwversion = this.$store.getters['appBar/get'].version.fwversion;
+		this.cordova = window.cordova;
 		//配置菜单
 		if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 			this.items = [
