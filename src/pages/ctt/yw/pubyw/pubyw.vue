@@ -64,9 +64,9 @@
 			</v-card>
 			<!-- 加载更多区域 -->
 			<v-card class="mb-12" elevation="0">
-				<v-card-text v-if="more_status == 'noMore'" class="py-0 d-flex justify-space-around">
+				<v-card-text v-if="more_status == 'noMore' && yewuItems.length != 0" class="py-0 d-flex justify-space-around">
 					<v-alert color="blue" elevation="0" colored-border dense>
-						<strong>-----已经到底了----</strong>
+						<strong>-----已经到底了-----</strong>
 					</v-alert>
 				</v-card-text>
 				<v-card-actions v-if="more_status == 'more'" class="d-flex justify-space-around">
