@@ -36,18 +36,20 @@
 /*eslint-disable*/
 import { zy_query } from '@/apis/ctt-yw/zy.js';
 export default {
-	inject: ['dqversion','fwversion'],
 	data: () => ({
 		src: require('../../assets/buyInBg.png'),
 		items: [],
 		//单位信息修改参数
 		grqch: '',
 		dqjs: '',
-		dqversion:$store.getters['appBar/get'].version.dqversion,
-		fwversion:$store.getters['appBar/get'].version.fwversion,
-		cordova:window.cordova
+		dqversion:'',
+		fwversion:'',
+		cordova:''
 	}),
 	async created() {
+		this.dqversion = this.$store.getters['appBar/get'].version.dqversion;
+		this.fwversion = this.$store.getters['appBar/get'].version.fwversion;
+		this.cordova = window.cordova;
 		//配置菜单
 		if (window.baseConfig.versionType.indexOf('aws')!=-1) {
 			this.items = [
