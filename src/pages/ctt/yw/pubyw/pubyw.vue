@@ -70,11 +70,16 @@
 				<span>反馈</span>
 				<v-icon>mdi-clipboard-check</v-icon>
 			</v-btn>
-		</v-bottom-navigation>		
+		</v-bottom-navigation>
 		<!-- 录入意见 -->
 		<v-dialog v-model="dialog" max-width="90%">
 			<v-card>
-				<v-card-title class="headline">{{click_item.bzmc}}</v-card-title>
+				<v-card-title class="headline">
+					{{click_item.bzmc}}
+					<v-btn icon color="red" absolute right="8px" @click="dialog = !dialog">
+						<v-icon>mdi-close</v-icon>
+					</v-btn>
+				</v-card-title>
 				<v-card-text>
 					<v-form ref="form" v-model="valid">
 						<v-textarea v-model="yjnr" placeholder="请输入意见内容" :rules="validateRules.NOEmpty" maxlength="50" :counter="50" rows="3"
@@ -104,10 +109,10 @@
 
 	export default {
 		data: () => ({
-			more_status:"",
-			zt:0,
-			llywmc:"",
-			yewuItems:[],
+			more_status: "",
+			zt: 0,
+			llywmc: "",
+			yewuItems: [],
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
@@ -119,7 +124,7 @@
 		created() {
 			this.ywxh = this.$route.query.ywxh;
 			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
-			this.$ctt_dbdhl_init(this,"zt","zt");
+			this.$ctt_dbdhl_init(this, "zt", "zt");
 			this.doFresh();
 		},
 		computed: {
@@ -170,7 +175,7 @@
 			},
 			// 详情
 			detail(item) {
-				this.$ctt_dbdhl_forBack(this,"zt","zt");
+				this.$ctt_dbdhl_forBack(this, "zt", "zt");
 				if (this.llywmc.indexOf("许可") > -1) {
 					this.$bit.router.push('/detailYuShou', {
 						ywxh: item.ywxh,
@@ -192,7 +197,7 @@
 
 			//业务进度
 			goYwjd(item) {
-				this.$ctt_dbdhl_forBack(this,"zt","zt");
+				this.$ctt_dbdhl_forBack(this, "zt", "zt");
 				this.$bit.router.push('/ctt/yw/pubyw/process', {
 					ywxh: this.ywxh,
 					ywbh: item.ywbh
