@@ -219,7 +219,7 @@ export default {
             htTemplateList: [],
             errorMsg: '',
             //无值时占位符
-            placeholder: 'X',
+            placeholder: '/',
         }
     },
     computed: {},

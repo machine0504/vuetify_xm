@@ -6,7 +6,7 @@ let syq = [
         id: 'jdr',
         children: [
             {name: '全称', id: 'jdr#jdrqch'},
-            {name: '证件名称', id: 'jdr#zjmc'},
+            {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
             {name: '联系电话', id: 'jdr#lxdh'},
             {name: '微信号', id: 'jdr#wxh'},
@@ -22,7 +22,7 @@ let syq = [
         id: 'ydr',
         children: [
             {name: '全称', id: 'ydr#ydrqch'},
-            {name: '证件名称', id: 'ydr#zjmc'},
+            {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
             {name: '联系电话', id: 'ydr#lxdh'},
             {name: '微信号', id: 'ydr#wxh'},
@@ -109,7 +109,7 @@ let syq_clf = [
         id: 'jdr',
         children: [
             {name: '全称', id: 'jdr#jdrqch'},
-            {name: '证件名称', id: 'jdr#zjmc'},
+            {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
             {name: '联系电话', id: 'jdr#lxdh'},
             {name: '微信号', id: 'jdr#wxh'},
@@ -125,7 +125,7 @@ let syq_clf = [
         id: 'ydr',
         children: [
             {name: '全称', id: 'ydr#ydrqch'},
-            {name: '证件名称', id: 'ydr#zjmc'},
+            {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
             {name: '联系电话', id: 'ydr#lxdh'},
             {name: '微信号', id: 'ydr#wxh'},
@@ -213,7 +213,7 @@ let dyq = [
         id: 'jdr',
         children: [
             {name: '全称', id: 'jdr#jdrqch'},
-            {name: '证件名称', id: 'jdr#zjmc'},
+            {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
             {name: '联系电话', id: 'jdr#lxdh'},
             {name: '微信号', id: 'jdr#wxh'},
@@ -229,7 +229,7 @@ let dyq = [
         id: 'ydr',
         children: [
             {name: '全称', id: 'ydr#ydrqch'},
-            {name: '证件名称', id: 'ydr#zjmc'},
+            {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
             {name: '联系电话', id: 'ydr#lxdh'},
             {name: '微信号', id: 'ydr#wxh'},
@@ -317,7 +317,7 @@ let yyq = [
         id: 'jdr',
         children: [
             {name: '全称', id: 'jdr#jdrqch'},
-            {name: '证件名称', id: 'jdr#zjmc'},
+            {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
             {name: '联系电话', id: 'jdr#lxdh'},
             {name: '微信号', id: 'jdr#wxh'},
@@ -333,7 +333,7 @@ let yyq = [
         id: 'ydr',
         children: [
             {name: '全称', id: 'ydr#ydrqch'},
-            {name: '证件名称', id: 'ydr#zjmc'},
+            {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
             {name: '联系电话', id: 'ydr#lxdh'},
             {name: '微信号', id: 'ydr#wxh'},
@@ -416,7 +416,7 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     //根据角色筛选
     sourceData = sourceData.filter(jdr => jdr.js === jdrJs)
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
-    jdrResult.zjmc = joinArrayObjProp(sourceData, 'zjmc')
+    jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
@@ -432,7 +432,7 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     //根据角色筛选
     sourceData = sourceData.filter(ydr => ydr.js === ydrJs)
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
-    ydrResult.zjmc = joinArrayObjProp(sourceData, 'zjmc')
+    ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
     ydrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     ydrResult.wxh = joinArrayObjProp(sourceData, 'wxh')

@@ -265,4 +265,11 @@ export default [
         component: () => import('@/pages/ctt/res/djzq/merge'),
         meta:{ title: '地籍子区合并详情',cttBar: true}
     },
+	
+	{
+	    path: 'res/fklist',
+	    name: 'ctt-res-fklist',
+	    component: () => import('@/pages/ctt/res/fklist'),
+	    meta:{ title: '资源反馈',cttBar: true}
+	},
 ]

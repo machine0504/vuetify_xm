@@ -48,6 +48,15 @@ export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', 
 		issfyx: "1"
 	}
 });
+
+//资源反馈查询-有效-但不分页
+export const zy_queryFkList = (zy,ywxh,data) => http.post('/queryBusinesszy/' + zy + '/queryByDwlb', {
+	ywxh:ywxh,
+	query: { ...data,
+		issfyx: "1"
+	}
+});
+
 //详细界面使用ywbh-旧(后续替代)
 export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	query: {
