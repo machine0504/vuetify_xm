@@ -372,7 +372,7 @@ export default {
 				await this.$loading.hide();
 				await this.$bit.scrollToErr();
 			}
-			// console.log(this.modulesData);
+			// console.log(5986,this.modulesData);
 		},
 		//下一步填写合同
 		async goNextFn() {
