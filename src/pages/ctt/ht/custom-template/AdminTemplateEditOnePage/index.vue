@@ -234,8 +234,6 @@ import {
     INPUT_TYPE_USE_YW_INFO,
     INPUT_TYPE_USE_YW_INFO_AND_FREE_INPUT,
     INPUT_CLICK_HANDLER_NAME,
-    INPUT_TYPE_MONEY_NUMBER_UPPERCASE,
-    INPUT_TYPE_USE_YC_ITEMSAndFreeInput,
     colorUseYcItems,
     colorUseYwInfoAndFreeInput,
     colorUseYwInfo,
@@ -539,6 +537,7 @@ export default {
             queryHtTemplateList(this.htlx).then(data => {
                 if (!(data instanceof Array) || data.length === 0) {
                     //直接显示
+                    this.initTemplateByTemplateId()
                 } else {
                     this.htTemplateList = data
                     this.isShowTemplateSelectDialog = true
