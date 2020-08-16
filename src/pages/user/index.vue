@@ -20,7 +20,7 @@
 
 					<v-list-item-content v-else><v-list-item-title v-text="item.text"></v-list-item-title></v-list-item-content>
 				</v-list-item>
-				<v-list-item v-if="cordova">
+				<v-list-item v-if="cordova&&dqversion">
 					<v-list-item-icon><v-icon color="info">mdi-copyright</v-icon></v-list-item-icon>
 					<v-list-item-content>
 						<v-list-item-title v-if="dqversion<fwversion">{{dqversion +'→'+fwversion}}</v-list-item-title>
@@ -43,6 +43,8 @@ export default {
 		//单位信息修改参数
 		grqch: '',
 		dqjs: '',
+		dqversion:$store.getters['appBar/get'].version.dqversion,
+		fwversion:$store.getters['appBar/get'].version.fwversion,
 		cordova:window.cordova
 	}),
 	async created() {

@@ -105,12 +105,6 @@ export default {
 			cityOpts: []
 		};
 	},
-	provide(){
-		return {
-			dqversion:this.dqversion,
-			fwversion:this.fwversion
-		}
-	},
 	computed: {
 		appBar() {
 			return this.$store.getters['appBar/get'];
@@ -444,6 +438,7 @@ export default {
 											this.updateData.desc = ['修复已知BUG'];
 										}
 										console.log('版本对比：', _version, this.updateData.version);
+										this.$store.commit('appBar/setVersion',{dqversion:this.dqversion,fwversion:this.fwversion});
 										await this.$loading.hide();
 										if (_version < this.updateData.version) {
 											this.updateData.await = false;

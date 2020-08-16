@@ -246,7 +246,7 @@ export const bankRules = [
 //金额
 export const moneyRules = [
     v => !!v || '金额不能为空',
-    v => /^\d+(\.\d{0,2})?$/.test(v) || '金额只能输入数字且小数位不超过两位',
+		v => /^\d+(\.\d{0,2})?$/.test(v) || '金额格式不正确',
 ]
 
 //最大长度
