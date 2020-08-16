@@ -2,7 +2,7 @@
   <v-container fluid>
     <v-card outlined>
       <v-card-text>
-        <p class="display-1 text--primary">统一资源标识</p>
+        <p class="display-1 text--primary">统一资源关系</p>
         <v-row>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field prepend-icon="mdi-domain" label="序号" color="#9575cd"></v-text-field>

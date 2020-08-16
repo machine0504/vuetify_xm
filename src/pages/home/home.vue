@@ -65,7 +65,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/identify'); } "
+              @click=" () => { $router.push('/resource/relation'); } "
             >
               <v-img
                 width="40"
@@ -163,6 +163,7 @@
 import {
   menuRouter,
   menuRouter1,
+  menuRouter2,
   deleteName,
   spellRow,
   userRouter,
@@ -514,6 +515,49 @@ export default {
                 this.expanArray
               ).expanArray;
               // //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              this.expanArray = spellRow(this.expanArray);
+              //this.inite();
+            });
+        }else{
+            //开发企业
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              //菜单+路由
+              this.typeArray = menuRouter2(res, this.typeArray);
+              // this.typeArray.forEach((item, i) => {
+              //   if (item.name === "卖抵期房") {
+              //     this.newarr = this.typeArray.splice(i, 1);
+              //   }
+              // });
+              // this.typeArray.unshift(this.newarr[0]);
+              // //去除重复名称
+              // this.typeArray = deleteName(this.typeArray);
+              // //临时显示图标
+              // let menuarr = [
+              //   "卖抵期房",
+              //   "预售许可新建",
+              //   "卖期房",
+              //   "卖抵现房",
+              //   "卖现房",
+              //   "现售许可新建",
+              //   "首次登记",
+              //   "在建工程抵押",
+              // ];
+              // this.typeArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).typeArray;
+              // this.expanArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).expanArray;
+              //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               this.expanArray = spellRow(this.expanArray);
               //this.inite();
