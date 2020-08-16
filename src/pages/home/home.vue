@@ -305,7 +305,7 @@ export default {
 				  }
                 }
               });
-              this.inite();
+              // this.inite();
             });
         } else if (e.dwinfo.dwlb === "开发企业") {
           //开发企业
