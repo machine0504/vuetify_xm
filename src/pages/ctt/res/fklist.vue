@@ -6,8 +6,8 @@
 			</div>
 			<v-col cols="12" class="py-2">
 				<bit-input v-if="res==='zh1'" label="项目全称" v-model="xmmc" placeholder="请输入项目全称" clearable></bit-input>
-				<!-- <bit-input v-if="res==='dw'" label="单位名称" v-model="dwmc" placeholder="请输入单位全称" clearable></bit-input> -->
-				<!-- <bit-input v-if="res==='gr'" label="姓名" v-model="grqch" placeholder="请输入姓名" clearable></bit-input> -->
+				<bit-input v-if="res==='dw'" label="单位名称" v-model="dwqch" placeholder="支持模糊查询" clearable></bit-input>
+				<bit-input v-if="res==='gr'" label="姓名" v-model="grqch" placeholder="支持模糊查询" clearable></bit-input>
 				<bit-input v-if="res==='djq'" label="地籍区名称" v-model="djqmc" placeholder="请输入地籍区名称" clearable></bit-input>
 				<bit-input v-if="res==='djzq'" label="地籍子区名称" v-model="djzqmc" placeholder="请输入地籍子区名称" clearable></bit-input>
 				<bit-select v-if="res==='h'" label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
@@ -33,6 +33,8 @@
 								<bit-input v-if="res==='c1'" auto-grow label="自然起始层" v-model="item.zrqsc" disabled></bit-input>
 								<bit-input v-if="res==='zh1'||res==='qxz'" auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
 								<bit-input v-if="res==='h'" label="户坐落" v-model="item.zl" auto-grow disabled></bit-input>
+								<bit-input v-if="res==='gr'" auto-grow label="姓名" v-model="item.grqch" disabled></bit-input>
+								<bit-input v-if="res==='dw'" auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 							    <bit-input v-if="res==='djq'" auto-grow label="街道办/乡镇" v-model="item.jdb" disabled></bit-input>
@@ -40,6 +42,8 @@
 								<bit-input v-if="res==='zd'" auto-grow label="宗地面积" v-model="item.zdmj" suffix="㎡" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="自然终止层" v-model="item.zrzzc" disabled></bit-input>
 								<bit-input v-if="res==='zh1'||res==='h'" auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
+								<bit-input v-if="res==='gr'" auto-grow label="证件类别" v-model="item.zjlb" disabled></bit-input>
+								<bit-input v-if="res==='dw'" auto-grow label="所属行业" v-model="item.sshy" disabled></bit-input>
 							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input v-if="res==='djq'" auto-grow label="地籍区面积" v-model="item.djqmj" suffix="㎡" disabled></bit-input>
@@ -47,6 +51,8 @@
 								<bit-input v-if="res==='zd'||res==='zh1'||res==='qxz'" auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="层建筑面积" v-model="item.cjzmj" suffix="㎡" disabled></bit-input>
 								<bit-input v-if="res==='h'" auto-grow label="建筑面积" v-model="item.jzmj" suffix="㎡" disabled></bit-input>
+								<bit-input v-if="res==='gr'" auto-grow label="证件号码" v-model="item.zjhm" disabled></bit-input>
+								<bit-input v-if="res==='dw'" auto-grow label="单位类别" v-model="item.dwlb" disabled></bit-input>
 							</v-col>
 							<v-col v-if="res==='c1'" cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="幢坐落" v-model="item.zl" disabled></bit-input>
@@ -91,8 +97,8 @@
 			djqmc:null,
 			djzqmc:null,
 			xmmc:null,
-			// dwmc:null,
-			// grqch:null,
+			dwqch:null,
+			grqch:null,
 			zl:null,
 			zxh:null,
 			ziyuanItems: [],
@@ -180,8 +186,8 @@
 					djqmc:this.djqmc,
 					djzqmc:this.djzqmc,
 					xmmc: this.xmmc,
-					// dwmc:this.dwmc,
-					// grqch:this.grqch,
+					dwqch:this.dwqch,
+					grqch:this.grqch,
 					zl: this.zl,
 					zxh: this.zxh
 				}
@@ -204,11 +210,17 @@
 				}else if(this.res==='h'){
 					pData.hxh = _item.hxh
 					pData.ywdy = this.ywdy
+				}else if(this.res==='dw'){
+					pData.dwxh = _item.dwxh
+				}else if(this.res==='gr'){
+					pData.grxh = _item.grxh
 				}
 				console.log('详细的参数','/ctt/res/'+this.res+'/'+this.endInfo)
 				console.log(pData)
 				if(this.res==='qxz'){
 					this.$bit.router.push('/ctt/res/qzx/qzxDetail', pData, true)
+				}else if(this.res==='dw'){
+					this.$bit.router.push('/ctt/res/ndw/detail',pData,true)
 				}else{
 					this.$bit.router.push('/ctt/res/'+this.res+'/'+this.endInfo, pData, true)
 				}
