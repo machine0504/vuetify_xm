@@ -21,31 +21,37 @@
             <v-text-field prepend-icon="mdi-map-marker" label="编码" color="#9575cd"></v-text-field>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-select
+            <v-select
+              prepend-icon="mdi-map-marker"
               item-text="dickey"
               item-value="dicvalue"
-              :items="$ctt_computed_lxs"
-              label="联系地址-省"
+              :items="$ctt_computed_lxs(lxObj)"
+              v-model="lxObj.lxs"
+              label="行政区划-省"
               clearable
-            ></bit-select>
+            ></v-select>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-select
+            <v-select
+              prepend-icon="mdi-map-marker"
               item-text="dickey"
               item-value="dicvalue"
-              :items="$ctt_computed_lxshi"
-              label="联系地址-市"
+              :items="$ctt_computed_lxshi(lxObj)"
+              v-model="lxObj.lxshi"
+              label="行政区划-市"
               clearable
-            ></bit-select>
+            ></v-select>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-select
+            <v-select
+              prepend-icon="mdi-map-marker"
               item-text="dickey"
               item-value="dicvalue"
-              :items="$ctt_computed_lxqx"
-              label="联系地址-区县"
+              :items="$ctt_computed_lxqx(lxObj)"
+              v-model="lxObj.lxqx"
+              label="行政区划-区县"
               clearable
-            ></bit-select>
+            ></v-select>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field prepend-icon="mdi-clipboard-list-outline" label="乡镇街道办" color="#9575cd"></v-text-field>
@@ -86,9 +92,24 @@
           </v-col>
         </v-row>
       </v-card-text>
+      <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="error">添加</v-btn>
+          <v-btn color="success">保存</v-btn>
+      </v-card-actions>
     </v-card>
   </v-container>
 </template>
 <script>
-export default {};
+export default {
+    data(){
+        return{
+            lxObj:{
+                lxs:'',
+                lxshi:'',
+                lxqx:''
+            }
+        }
+    }
+};
 </script>

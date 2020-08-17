@@ -27,7 +27,7 @@
       <v-row justify="center" align="center">
         <v-checkbox
           v-model="checkbox"
-          :rules="[v => !!v || 'You must agree to continue!']"
+          :rules="[v => !!v || '请同意注册相关协议']"
           required
           color="green"
         >

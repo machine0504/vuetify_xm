@@ -57,6 +57,12 @@ export const zy_queryFkList = (zy,ywxh,data) => http.post('/queryBusinesszy/' + 
 	}
 });
 
+//资源反馈详细查询-此接口使用的是新的资源详细查询方法
+export const zy_queryFkxx = (zy,ywxh,data) => http.post('/businesszy/' + zy + '/queryByZyxh', {
+	ywxh:ywxh,
+	query: { ...data}
+});
+
 //详细界面使用ywbh-旧(后续替代)
 export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	query: {
@@ -185,7 +191,7 @@ Vue.prototype.$ctt_checkMerge = ctt_checkMerge;
 export const ctt_computed_lxs = (_lx) => {
 	// console.log("全局ctt_computed_s", _lx);
 	let newItems = [];
-	for (let item of Vue.prototype.$selectList.sshqx) {
+	for (let item of JSON.parse(localStorage.getItem('tempSelectList')).sshqx) {
 		if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
 			newItems.push(item)
 		}
@@ -200,7 +206,7 @@ export const ctt_computed_lxshi = (_lx) => {
 	let newItems = [];
 	if (_lx.lxs) {
 		let lxs = (_lx.lxs + "").substr(0, 2);
-		for (let item of Vue.prototype.$selectList.sshqx) {
+		for (let item of JSON.parse(localStorage.getItem('tempSelectList')).sshqx) {
 			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
 					4, 2) == "00") {
 				newItems.push(item);
@@ -226,7 +232,7 @@ export const ctt_computed_lxqx = (_lx) => {
 	if (_lx.lxshi) {
 		let lxs = (_lx.lxs + "").substr(0, 2);
 		let lxshi = (_lx.lxshi + "").substr(0, 4);
-		for (let item of Vue.prototype.$selectList.sshqx) {
+		for (let item of JSON.parse(localStorage.getItem('tempSelectList')).sshqx) {
 			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(0, 4) == lxshi && item.dicvalue.substr(
 					4, 2) != "00") {
 				newItems.push(item)

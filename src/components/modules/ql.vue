@@ -82,10 +82,10 @@
 										<bit-date auto-grow date label="权利结束日期" v-model="qlData.dyq.qljsrq" :min="qlData.dyq.qlqsrq"></bit-date>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required auto-grow uppercase label="评估价格" v-model="qlData.dyq.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+										<bit-input required auto-grow uppercase label="评估价格" v-model="qlData.dyq.pgjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required auto-grow uppercase label="债权数额" v-model="qlData.dyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+										<bit-input required auto-grow uppercase label="债权数额" v-model="qlData.dyq.cjjg" suffix="元"></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input auto-grow label="担保范围" v-model="qlData.dyq.wqqk"></bit-input>

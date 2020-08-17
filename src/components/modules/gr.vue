@@ -53,9 +53,9 @@
 									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
-              <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&hd.llywmc.indexOf('转移')!==-1"></my-home>
+              <!-- <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&config.hdbgdnr.indexOf('转移')!==-1"></my-home> -->
 			  	    <!-- 承诺书 -->
-      		    <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&hd.llywmc.indexOf('转移')!==-1"></my-cn>
+      		    <!-- <my-cn :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&config.hdbgdnr.indexOf('转移')!==-1"></my-cn> -->
             </v-row>
           </v-card-text>
         </v-card>
@@ -97,16 +97,10 @@ export default {
       type:Number,
       default:1
     },
-    hd:{
-      type:Object,
-      default:()=>{
-        return {}
-      }
-    }
   },
   components: {
-    myHome: () => import("../../components/myhome/index"),
-    myCn: () => import("../../components/modules/cn"),
+    // myHome: () => import("../../components/myhome/index"),
+    // myCn: () => import("../../components/modules/cn"),
     // myGh: () => import("../../components/modules/gh"),
     // ydHt: () => import("../../components/modules/ydht"),
     // jdHt: () => import("../../components/modules/jdht"),
@@ -135,17 +129,18 @@ export default {
   },
   async created() {
     await this.grConfigFn();
-	  this.grData = this.data;
+    this.grData = this.data;
+    console.log(this.config,this.grData)
     await this.getGrlbDicFn(this.config);
     //判断当前登录人
     let zjhm=JSON.parse(localStorage.getItem('_userinfo')).zjhm
-    this.grData.forEach(v=>{
-      if(v.zjhm===zjhm){
-        this.isshow=true
-      }else{
-        this.isshow=false
-      }
-    })
+    // this.grData.forEach(v=>{
+    //   if(v.zjhm===zjhm){
+    //     this.isshow=true
+    //   }else{
+    //     this.isshow=false
+    //   }
+    // })
   },
   watch: {
     data(nVal, oVal) {
