@@ -67,19 +67,7 @@
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
-			<v-card class="mb-12" elevation="0">
-				<v-card-text v-if="more_status == 'noMore' && yewuItems.length != 0" class="py-0 d-flex justify-space-around">
-					<v-alert color="blue" elevation="0" colored-border dense>
-						<strong>-----已经到底了-----</strong>
-					</v-alert>
-				</v-card-text>
-				<v-card-actions v-if="more_status == 'more'" class="d-flex justify-space-around">
-					<v-btn rounded large color="primary" @click="loadMore()">加载更多</v-btn>
-				</v-card-actions>
-			</v-card>
-			<v-card v-if="yewuItems.length == 0">
-				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
-			</v-card>
+			<bit-loadmore :more_status="more_status" @fatherFn="loadMore()" :list="yewuItems" class_in="mb-12"></bit-loadmore>
 		</div>
 		<v-bottom-navigation v-model="zt" @change="doFresh()" fixed color="blue lighten-1">
 			<v-btn>

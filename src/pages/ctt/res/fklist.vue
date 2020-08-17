@@ -191,6 +191,11 @@
 					zl: this.zl,
 					zxh: this.zxh
 				}
+				if(this.ywdy==='zx'){
+					postData.issfyx=0
+				}else{
+					postData.issfyx=1
+				}
 				zy_queryFkList(this.res, this.ywxh, postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})

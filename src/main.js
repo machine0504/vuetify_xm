@@ -131,6 +131,10 @@ Vue.use(BitResUpload)
 import BitHd from '@/components/res/bit-hd/index.js'
 Vue.use(BitHd)
 
+//公共加载更多组件
+import BitLoadmore from '@/components/loadmore/index.js'
+Vue.use(BitLoadmore)
+
 //自定义滚动条
 import ScrollBar from '@/common/scrollbar'
 //对应的css
