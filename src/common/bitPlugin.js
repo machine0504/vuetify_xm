@@ -60,6 +60,23 @@ if(window.baseConfig.versionType.indexOf('aws')!=-1){
 			}
 		})
 	};
+	// 返回上一级地 (页面层级返回，若是没有上层 URL 则关闭 webvie)
+	plugins.goBackLyg = async ()=>{
+		return new Promise(async(resolve, reject)=>{
+			if(window.bridge){
+				window.bridge.call('UIApi.goBack',js_sdk_lyg_config,(response)=>{
+					let res = JSON.parse(response);
+					if(res.code=='0000'){
+						resolve("返回成功");
+					}else{
+						reject(`${res.msg}`);
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
 	//分享
 	plugins.bitShare = async (shareObj)=>{
 		if (window.cordova) {
@@ -145,7 +162,23 @@ if(window.baseConfig.versionType.indexOf('tl')!=-1){
 //连云港市 我的连云港
 if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
-	
+	//获取登录信息
+	plugins.getUserInfo = async ()=>{
+		return new Promise(async(resolve, reject)=>{
+			if(window.bridge){
+				window.bridge.call('BusinessApi.getUserInfo',js_sdk_lyg_config,(response)=>{
+					let res = JSON.parse(response);
+					if(res.code=='0000'){
+						resolve(res.data);
+					}else{
+						reject('获取个人信息失败!')
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
 		return new Promise(async(resolve, reject)=>{
@@ -173,34 +206,18 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 			}	
 		});
 	};
-	// 返回上一级地 (页面层级返回，若是没有上层 URL 则关闭 webvie)
-	plugins.goBackLyg = async ()=>{
+	//扫描
+	plugins.bitScan = async ()=>{
 		return new Promise(async(resolve, reject)=>{
 			if(window.bridge){
-				window.bridge.call('UIApi.goBack',js_sdk_lyg_config,(response)=>{
+				window.bridge.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
-						resolve("返回成功");
+						resolve({text:res.data.qrContent,result:res.data.qrContent});
 					}else{
 						reject(`${res.msg}`);
 					}
 				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	//分享
-	plugins.bitShare = async (shareObj)=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				let shareData=Object.assign(js_sdk_lyg_config,{data:{
-					title:shareObj.title?shareObj.title:'',
-					text:shareObj.text?shareObj.text:'',
-					imgUrl:shareObj.imageUrl,
-					siteUrl:shareObj.siteUrl?shareObj.siteUrl:''
-				}});
-				window.bridge.call('FunctionApi.startShare',shareData,(response)=>{});
 			}else{
 				reject('dsbridge 不存在')
 			}	

@@ -28,14 +28,14 @@ export default {
 					}
 				})
 			}).catch(async err=>{
-				// if(err.data){
-				// 	if(err.data.resultStatus){
-				// 		if(err.data.resultStatus == '6001'){
-				// 			this.$bit.plugins.goBackLyg().then(async res3=>{
-				// 			})
-				// 		}
-				// 	}
-				// }
+				if(err.data){
+					if(err.data.resultStatus){
+						if(err.data.resultStatus == '6001'){
+							await this.$bit.plugins.goBackLyg().then(async res3=>{
+							})
+						}
+					}
+				}
 				await this.$loading.hide();
 				await this.$confirm(err,[{text:'知道了'}])
 			})
