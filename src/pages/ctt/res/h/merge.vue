@@ -69,6 +69,7 @@
 				this.obj.hdjdydm = null;
 				this.obj.fbm = null;
 				this.obj.zl = null;
+				this.obj.fcfht = null;
 				this.checkIfEdit()
 			}else{
 				this.getZdAndYw()
@@ -163,7 +164,7 @@
 					zyMerge("h", postData).then(resp => {
 						this.yw_obj=resp
 						this.obj = resp.hs[0].h[0]
-						this.$router.back();
+						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						// this.$message.error(err);
