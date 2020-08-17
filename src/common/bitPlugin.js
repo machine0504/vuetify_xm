@@ -162,6 +162,23 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 			}	
 		});
 	};
+	// 返回上一级地 (页面层级返回，若是没有上层 URL 则关闭 webvie)
+	plugins.goBackLyg = async ()=>{
+		return new Promise(async(resolve, reject)=>{
+			if(window.bridge){
+				window.bridge.call('UIApi.goBack',js_sdk_lyg_config,(response)=>{
+					let res = JSON.parse(response);
+					if(res.code=='0000'){
+						resolve("返回成功");
+					}else{
+						reject(`${res.msg}`);
+					}
+				});
+			}else{
+				reject('dsbridge 不存在')
+			}	
+		});
+	};
 	//人脸识别
 	plugins.bitKyc = async (kycObj)=>{
 		return new Promise(async(resolve, reject)=>{

@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col cols="12">
         <v-form>
-          <v-img src="../../assets/banner.png" width="100%" :height="height"></v-img>
+          <v-img @click="test" src="../../assets/banner.png" width="100%" :height="height"></v-img>
           <v-row>
             <v-col
               :cols="cols"
@@ -326,6 +326,32 @@ export default {
     // }
   },
   methods: {
+    async test(){
+      // alert(111)
+      // await this.$bit.plugins.bitKyc({
+      //   grqch: "黄祖江",//姓名
+      //   zjhm: "510121199602046718"//身份证号
+      // }).then(async res=>{
+      //   alert(222)
+      //   alert(JSON.parse(res))
+      //   // res = JSON.parse(res);//字符串转对象
+      //   if(res.msg == "活体核验成功"){
+
+      //   }else{
+      //     this.$message.error(res.msg);
+      //   }
+      // }).catch(err=>{
+      //   alert(333)
+			// 	if(err.data){
+			// 		if(err.data.resultStatus){
+			// 			if(err.data.resultStatus == '6001'){
+			// 				this.$bit.plugins.goBackLyg().then(res3=>{
+			// 				})
+			// 			}
+			// 		}
+			// 	}
+      // })
+    },
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
