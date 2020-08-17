@@ -57,6 +57,12 @@ export const zy_queryFkList = (zy,ywxh,data) => http.post('/queryBusinesszy/' + 
 	}
 });
 
+//资源反馈详细查询-此接口使用的是新的资源详细查询方法
+export const zy_queryFkxx = (zy,ywxh,data) => http.post('/Businesszy/' + zy + '/queryByZyxh', {
+	ywxh:ywxh,
+	query: { ...data}
+});
+
 //详细界面使用ywbh-旧(后续替代)
 export const zy_query_ywbh = (zy, data) => http.post('/businesszy/' + zy + '/query', {
 	query: {
