@@ -82,7 +82,7 @@
 		</v-bottom-navigation>
 		<!-- 录入意见 -->
 		<v-dialog v-model="dialog" max-width="90%">
-			<v-card>
+			<v-card v-if="dialog">
 				<v-card-title class="headline">
 					{{click_item.bzmc}}
 					<v-btn icon color="red" absolute :right="true" @click="dialog = !dialog">
@@ -129,7 +129,7 @@
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
-			yjnrList: ["材料齐全，同意受理", "同意", "不同意"],
+			yjnrList: [],
 			valid: false,
 			validateRules: {
 				...validateRules
@@ -148,6 +148,21 @@
 
 		},
 		methods: {
+			//动态获取历史意见内容
+			getYjnr(ywxh) {
+				this.$http.post('/v1/business/getAllYjnr', {
+					ywxh
+				}).then(res => {
+					if (res.length > 0) {
+						this.yjnrList = res.map((item) => {return item.yjnr});
+						if(this.yjnrList.length > 5){
+							this.yjnrList = this.yjnrList.slice(0,5)
+						}
+					}else{
+						this.yjnrList = []
+					}
+				})
+			},
 			/**
 			 * 业务查询列表
 			 */
@@ -239,7 +254,9 @@
 
 			//打开审批对话框，数据预处理
 			shenpi(item) {
+				this.yjnr = null;
 				this.click_item = item;
+				this.getYjnr(item.ywxh)
 				this.dialog = true;
 			}
 		}
