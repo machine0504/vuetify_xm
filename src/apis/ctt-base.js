@@ -23,6 +23,11 @@ const $APPCONSTANT = {
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
 
+//页面刷新导致下拉数据字典丢失时，取本地缓存中的数据字典
+if(!Vue.prototype.$selectList){
+	Vue.prototype.$selectList = JSON.parse(localStorage.getItem('tempSelectList'));
+}
+
 //获取合同PDF路径
 export const getPDFSrc = (mbid, ywbh) => {
 	console.log("getPDFSrc", mbid, ywbh);
