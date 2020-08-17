@@ -31,7 +31,7 @@ export default {
 				if(err.data){
 					if(err.data.resultStatus){
 						if(err.data.resultStatus == '6001'){
-							await this.$bit.plugins.goBackLyg().then(async res3=>{
+							this.$bit.plugins.goBackLyg().then(res3=>{
 							})
 						}
 					}
