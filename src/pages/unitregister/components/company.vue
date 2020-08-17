@@ -245,6 +245,7 @@ export default {
           qc: this.name
         })
         .then(res => {
+          console.log(res)
           this.person = res.resultData[0].FRDBMC;
           this.card = res.resultData[0].ZJHM;
           this.frdbzjmc = res.resultData[0].FRDBZJMC;
