@@ -92,7 +92,6 @@
         color="#9575cd"
         v-model="frdbzjhm"
         :rules="Idrules"
-        @change="testPeople"
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -165,7 +164,6 @@ export default {
       wtdlrzjhm:"",
       wtdlrlxdh: "",
       istls: true,
-      sfpp:'1'//默认匹配
     };
   },
   components: {
@@ -215,18 +213,6 @@ export default {
           this.frdbzjhm = res.resultData[0].FRDBZJHM;
           this.sshy = res.resultData[0].SSHY;
         });
-    },
-    testPeople(){
-      this.$http.post('/publicSecurity/identityVerification',{
-        grqch:this.person,
-        zjhm:this.frdbzjhm
-      }).then(res=>{
-        if(res.sfpp==='1'){
-          this.sfpp='1'
-        }else{
-          this.sfpp='0'
-        }
-      })
     }
   }
 };
