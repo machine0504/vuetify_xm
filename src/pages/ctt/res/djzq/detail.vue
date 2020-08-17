@@ -8,7 +8,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(djzqItem,i) in bussinfoItems" :key="i">
 					<v-card-text>
-						<bit-res-djzq :djzq="djzqItem" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-djzq>
+						<bit-res-djzq :djzq="djzqItem" :ywbh="yw_obj.ywbh" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-djzq>
 					</v-card-text>
 				</v-card>
 			</v-form>
