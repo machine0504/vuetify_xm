@@ -5,7 +5,7 @@
                    hide-details
                    v-model="index"
                    :class="backgroundColor"
-                   :disabled="disabled"
+                   :disabled="disabled || readOnly"
                    :readonly="readOnly"
     >
         <v-radio
