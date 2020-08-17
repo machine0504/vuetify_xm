@@ -110,10 +110,12 @@
 				this.$refs.form.resetValidation()
 				setTimeout(() => {
 					this.$refs.form.validate()
+					console.log('变更数据:',this.newItems)
+					/* this.newItems[0].dwxh=null; */
 					if (this.valid) {
 						let pData = {
 							ywxh: this.ywdl,
-							ywbh: this.ywbh_yw,
+							ywbh: this.yw_obj.ywbh,
 							"dws":[{
 								"olddw": this.oldItems,
 								"dw": this.newItems,
