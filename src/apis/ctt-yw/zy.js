@@ -52,9 +52,7 @@ export const zy_query = (zy, data) => http.post('/businesszy/' + zy + '/query', 
 //资源反馈查询-有效-但不分页
 export const zy_queryFkList = (zy,ywxh,data) => http.post('/queryBusinesszy/' + zy + '/queryByDwlb', {
 	ywxh:ywxh,
-	query: { ...data,
-		issfyx: "1"
-	}
+	query: { ...data}
 });
 
 //资源反馈详细查询-此接口使用的是新的资源详细查询方法

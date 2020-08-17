@@ -21,7 +21,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(djqItem,i) in newItems" :key="i">
 					<v-card-text>
-						<bit-res-djq :djq="djqItem" :ifEdit="is_show_btn"></bit-res-djq>
+						<bit-res-djq :djq="djqItem" :ywbh="yw_obj.ywbh" :ifEdit="is_show_btn"></bit-res-djq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -63,6 +63,9 @@
 					//默认将原地籍区信息复制到变更后的地籍区
 					let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
 					newObj.djqxh = null
+					newObj.ywbh = null;
+					newObj.djqslt = null
+					newObj.djqyxt = null
 					this.newItems.push(newObj)
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")

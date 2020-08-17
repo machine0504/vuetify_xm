@@ -21,7 +21,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5">
 					<v-card-text>
-						<bit-res-djzq :djzq="bussinfo" :ifEdit="is_show_btn"></bit-res-djzq>
+						<bit-res-djzq :djzq="bussinfo" :ywbh="yw_obj.ywbh" :ifEdit="is_show_btn"></bit-res-djzq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -65,6 +65,8 @@
 				this.bussinfo.djzqxh = null;
 				this.bussinfo.djzqdjdydm = null;
 				this.bussinfo.djzqdm = null;
+				this.bussinfo.jfcslt = null
+				this.bussinfo.jfcyxt = null
 				this.checkIfEdit()
 			}else{
 				this.getdjzqAndYw()

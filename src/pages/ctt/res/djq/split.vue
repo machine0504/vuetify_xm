@@ -28,7 +28,7 @@
 				<v-card class="mb-5 blue lighten-5" v-for="(djqItem,i) in newItems" :key="i">
 					<v-btn v-if="is_show_btn" class="del-btn" depressed text color="error" @click="delItem(i)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 					<v-card-text>
-						<bit-res-djq :djq="djqItem" :ifEdit="is_show_btn"></bit-res-djq>
+						<bit-res-djq :djq="djqItem" :ywbh="yw_obj.ywbh" :ifEdit="is_show_btn"></bit-res-djq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -79,12 +79,16 @@
 					newdjq1.djqxh = null;
 					newdjq1.djqdjdydm = null;
 					newdjq1.djqdm = null;
+					newdjq1.djqslt = null;
+					newdjq1.djqyxt = null;
 					this.newItems.push(newdjq1);
 					let newdjq2 = JSON.parse(JSON.stringify(this.bussinfo));
 					newdjq2.ywbh = null;
 					newdjq2.djqxh = null;
 					newdjq2.djqdjdydm = null;
 					newdjq2.djqdm = null;
+					newdjq2.djqslt = null;
+					newdjq2.djqyxt = null;
 					this.newItems.push(newdjq2);
 				}else{
 					this.$message.error("列表界面至拆分详情界面数据为空,请核实")
@@ -149,6 +153,8 @@
 					newdjq1.djqxh = null;
 					newdjq1.djqdjdydm = null;
 					newdjq1.djqdm = null;
+					newdjq1.djqslt = null;
+					newdjq1.djqyxt = null;
 					this.newItems.push(newdjq1);
 				}
 			},
