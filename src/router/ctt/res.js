@@ -272,4 +272,16 @@ export default [
 	    component: () => import('@/pages/ctt/res/fklist'),
 	    meta:{ title: '资源反馈',cttBar: true}
 	},
+	{
+		path: 'res/xzqhfk/fklist',
+		name: 'ctt-res-xzqhfk-fklist',
+		component: () => import('@/pages/ctt/res/xzqhfk/fklist'),
+		meta:{ title: '行政区划反馈'}
+	},
+	{
+	    path: 'res/xzqhfk/detail',
+	    name: 'ctt-res-xzqhfk-detail',
+	    component: () => import('@/pages/ctt/res/xzqhfk/detail'),
+	    meta:{ title: '行政区划详情',cttBar: true}
+	},
 ]

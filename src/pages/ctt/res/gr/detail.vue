@@ -30,7 +30,8 @@ import {
 	zy_add,
 	zyCancel,
 	zy_query,
-	zy_queryywdetail
+	zy_queryywdetail,
+	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js';
 import { checkIdNumberValid } from '@/common/validate-rules';
 	
@@ -85,11 +86,18 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.grxh){
-				postData.grxh = this.paramObj.grxh
-				postData.issfyx = "1"
-				zy_query('gr',postData).then(resp => {
-					this.fixLx(resp)
-				})
+				if(this.paramObj.type==='zyfk'){
+					postData.zyxh = this.paramObj.grxh
+					zy_queryFkxx("gr",this.ywxh,postData).then(resp => {
+						this.fixLx(resp)
+					})
+				}else{
+					postData.grxh = this.paramObj.grxh
+					postData.issfyx = "1"
+					zy_query('gr',postData).then(resp => {
+						this.fixLx(resp)
+					})
+				}
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 				zy_queryywdetail('gr',postData).then(resp => {

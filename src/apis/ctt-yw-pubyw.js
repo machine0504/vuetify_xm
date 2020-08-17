@@ -35,7 +35,7 @@ Vue.prototype.p_loadMore = async (_this, listNameStr, otherUrl, paramData, ifRef
 		paramData = {};
 	}
 	paramData.currPageNo = Vue.prototype.pageNo;
-	paramData.pageSize = 10;
+	paramData.pageSize = Vue.prototype.$CT.ITEMSPERPAGE;
 	//发送请求
 	await http.post(otherUrl, paramData).then(async data => {
 		console.log("处理结果")
@@ -47,7 +47,7 @@ Vue.prototype.p_loadMore = async (_this, listNameStr, otherUrl, paramData, ifRef
 		if ((data && data.rows && data.rows.length < paramData.pageSize) || (data && data.currPageNo == data.pageTotal)) { //已经是最后一页
 			_this.more_status = "noMore";
 			Vue.prototype.pageNo = Vue.prototype.pageNo + 1;
-		} else { //可能还有数据：特殊状况是，下一个刚好没有了。
+		} else {
 			_this.more_status = "more";
 			Vue.prototype.pageNo = Vue.prototype.pageNo + 1;
 		}

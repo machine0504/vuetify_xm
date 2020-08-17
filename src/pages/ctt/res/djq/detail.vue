@@ -8,7 +8,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(djqItem,i) in bussinfoItems" :key="i">
 					<v-card-text>
-						<bit-res-djq :djq="djqItem" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-djq>
+						<bit-res-djq :djq="djqItem" :ywbh="yw_obj.ywbh" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-djq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -30,7 +30,8 @@ import {
 	zy_add,
 	zyCancel,
 	zy_query,
-	zy_queryywdetail
+	zy_queryywdetail,
+	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js'
 export default {
 	data() {
@@ -73,12 +74,22 @@ export default {
 		getdjqAndYw(){
 			let postData = {}
 			if(this.paramObj.djqxh){
-				zy_query("djq", {djqxh: this.paramObj.djqxh}).then(resp => {
-					if(resp && resp.rows && resp.rows.length>0){
-						this.fixdjqtzm(resp.rows)
-					}
-					this.checkIfEdit()
-				})
+				if(this.paramObj.type==='zyfk'){
+					postData.zyxh = this.paramObj.djqxh
+					zy_queryFkxx("djq",this.ywxh,postData).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.fixdjqtzm(resp.rows)
+						}
+						this.checkIfEdit()
+					})
+				}else{
+					zy_query("djq", {djqxh: this.paramObj.djqxh}).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.fixdjqtzm(resp.rows)
+						}
+						this.checkIfEdit()
+					})
+				}
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 				zy_queryywdetail('djq',postData).then(resp => {

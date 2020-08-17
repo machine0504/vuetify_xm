@@ -21,7 +21,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(djzqItem,i) in newItems" :key="i">
 					<v-card-text>
-						<bit-res-djzq :djzq="djzqItem" :ifEdit="is_show_btn"></bit-res-djzq>
+						<bit-res-djzq :djzq="djzqItem" :ywbh="yw_obj.ywbh" :ifEdit="is_show_btn"></bit-res-djzq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -64,6 +64,9 @@
 					//默认将原地籍子区信息复制到变更后的地籍子区
 					let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
 					newObj.djzqxh = null
+					newObj.ywbh = null
+					newObj.jfcslt = null
+					newObj.jfcyxt = null
 					this.newItems.push(newObj)
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")
@@ -147,14 +150,14 @@
 					}
 					zyChange('djzq', pData).then(resp => {
 						console.log(resp)
-						// if(resp && resp.djzqs && resp.djzqs.length>0){
-						// 	this.yw_obj = resp
-						// 	let djzqs = resp.djzqs[0]
-						// 	if(djzqs.djzq){
-						// 		this.newItems=this.fixdjzqtzm(djzqs.djzq)
-						// 	}
-						// }
-						this.$router.back();
+						if(resp && resp.djzqs && resp.djzqs.length>0){
+							this.yw_obj = resp
+							let djzqs = resp.djzqs[0]
+							if(djzqs.djzq){
+								this.newItems=this.fixdjzqtzm(djzqs.djzq)
+							}
+						}
+						// this.$router.back();
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						for(let i=0;i<objList.length;i++){
