@@ -25,12 +25,7 @@
       <other v-else-if="other" ref="other"></other>
 
       <v-row justify="center" align="center">
-        <v-checkbox
-          v-model="checkbox"
-          :rules="[v => !!v || '请同意注册相关协议']"
-          required
-          color="green"
-        >
+        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
           <template v-slot:label>
             <div @click.stop>
               是否同意?
@@ -59,7 +54,7 @@ export default {
   data() {
     const defaultForm = Object.freeze({
       dwlb: "消费者",
-      zjlb: ""
+      zjlb: "",
     });
     return {
       form: Object.assign({}, defaultForm),
@@ -70,7 +65,7 @@ export default {
       items: JSON.parse(window.localStorage.getItem("tempSelectList")).dwlx,
       dwlb: "",
       valid: true,
-      typerules: [v => !!v || "单位名称不能为空"],
+      typerules: [(v) => !!v || "单位名称不能为空"],
       //开发企业
       company: false,
       //银行
@@ -80,7 +75,7 @@ export default {
       //中介机构
       resouce: false,
       //非开发企业
-      other: false
+      other: false,
     };
   },
   components: {
@@ -88,7 +83,7 @@ export default {
     money,
     government,
     resouce,
-    other
+    other,
   },
   methods: {
     goPage() {
@@ -109,13 +104,13 @@ export default {
               yzbm: this.$refs.company.yzbm,
               qyzzzsh: this.$refs.company.qyzzzsh,
               fzrqch: this.$refs.company.wtdlrqc,
-              fzrzjhm:this.$refs.company.wtdlrzjhm,
-              fzrlxdh: this.$refs.company.wtdlrlxdh
+              fzrzjhm: this.$refs.company.wtdlrzjhm,
+              fzrlxdh: this.$refs.company.wtdlrlxdh,
             })
             .then(res => {
-              this.$router.replace("/user/swtichroles");
+               this.$router.replace("/index");
             })
-            .catch(err => {
+            .catch((err) => {
               console.log(err);
             });
         }
@@ -134,13 +129,13 @@ export default {
               txdz: this.$refs.money.txdz,
               yzbm: this.$refs.money.yzbm,
               fzrqch: this.$refs.money.wtdlrqc,
-              fzrzjhm:this.$refs.money.wtdlrzjhm,
-              fzrlxdh: this.$refs.money.wtdlrlxdh
+              fzrzjhm: this.$refs.money.wtdlrzjhm,
+              fzrlxdh: this.$refs.money.wtdlrlxdh,
             })
             .then(res => {
               this.$router.replace("/index");
             })
-            .catch(err => {
+            .catch((err) => {
               console.log(err);
             });
           //政府单位
@@ -158,13 +153,13 @@ export default {
               txdz: this.$refs.government.txdz,
               yzbm: this.$refs.government.yzbm,
               fzrqch: this.$refs.government.wtdlrqc,
-              fzrzjhm:this.$refs.government.wtdlrzjhm,
-              fzrlxdh: this.$refs.government.wtdlrlxdh
+              fzrzjhm: this.$refs.government.wtdlrzjhm,
+              fzrlxdh: this.$refs.government.wtdlrlxdh,
             })
-            .then(res => {
+            .then( res => {
               this.$router.replace("/index");
             })
-            .catch(err => {
+            .catch((err) => {
               console.log(err);
             });
           //中介机构
@@ -183,13 +178,13 @@ export default {
               yzbm: this.$refs.resouce.yzbm,
               qyzzzsh: this.$refs.resouce.jjjgbazm,
               fzrqch: this.$refs.resouce.wtdlrqc,
-              fzrzjhm:this.$refs.resouce.wtdlrzjhm,
-              fzrlxdh: this.$refs.resouce.wtdlrlxdh
+              fzrzjhm: this.$refs.resouce.wtdlrzjhm,
+              fzrlxdh: this.$refs.resouce.wtdlrlxdh,
             })
-            .then(res => {
+            .then( res => {
               this.$router.replace("/index");
             })
-            .catch(err => {
+            .catch((err) => {
               console.log(err);
             });
         }
@@ -208,13 +203,13 @@ export default {
               txdz: this.$refs.other.txdz,
               yzbm: this.$refs.other.yzbm,
               fzrqch: this.$refs.other.wtdlrqc,
-              fzrzjhm:this.$refs.other.wtdlrzjhm,
-              fzrlxdh: this.$refs.other.wtdlrlxdh
+              fzrzjhm: this.$refs.other.wtdlrzjhm,
+              fzrlxdh: this.$refs.other.wtdlrlxdh,
             })
-            .then(res => {
+            .then( res => {
               this.$router.replace("/index");
             })
-            .catch(err => {
+            .catch((err) => {
               console.log(err);
             });
         }
@@ -275,8 +270,8 @@ export default {
           this.resouce = false;
           this.other = false;
       }
-    }
-  }
+    },
+  },
 };
 </script>
 <style scoped>
