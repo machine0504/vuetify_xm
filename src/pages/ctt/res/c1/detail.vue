@@ -31,7 +31,8 @@ import {
 	zyCancel,
 	zy_query,
 	zy_queryywdetail,
-	zy_querybycjrdwmc_all
+	zy_querybycjrdwmc_all,
+	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js'
 	
 export default {
@@ -90,14 +91,24 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zrzh){
-				zy_query("c1", {
-					zrzh: this.paramObj.zrzh
-				}).then(resp => {
-					if(resp && resp.rows && resp.rows.length>0){
-						this.bussinfoItems = resp.rows
-					}
-					this.checkIfEdit()
-				})
+				if(this.paramObj.type==='zyfk'){
+					postData.zyxh = this.paramObj.zrzh
+					zy_queryFkxx("c1",this.ywxh,postData).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.bussinfoItems = resp.rows
+						}
+						this.checkIfEdit()
+					})
+				}else{
+					zy_query("c1", {
+						zrzh: this.paramObj.zrzh
+					}).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.bussinfoItems = resp.rows
+						}
+						this.checkIfEdit()
+					})
+				}
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 				zy_queryywdetail('c1',postData).then(resp => {

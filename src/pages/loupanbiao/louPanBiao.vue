@@ -38,8 +38,8 @@
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
               <v-col @click="chooseFangBt('all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
                 楼层
-                <v-icon v-if="allChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
-                <v-icon v-if="!allChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+                <!-- <v-icon v-if="allChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+                <v-icon v-if="!allChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon> -->
               </v-col>
               <!-- 左右滑動事件 -->
                 <!-- <v-col class="pa-3" cols="2">
@@ -64,8 +64,8 @@
                     <span v-if="visible">{{danYuanHao}}</span>
                   </transition> -->
                   单元
-                  <v-icon v-if="listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-check-circle-outline</v-icon>
-                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+                  <!-- <v-icon v-if="listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-check-circle-outline</v-icon>
+                  <v-icon v-if="!listData[danyuanIndex].chooseDanYuan" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon> -->
                 </v-col>
                 <v-col>
                   <v-btn fab @click="moveRight" x-small color="#77b5e9">
@@ -104,7 +104,7 @@
                         <span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
                         <span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
                         <span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
-                        <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+                        <!-- <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span> -->
                       </v-card>
                     </div>
                   </v-col>

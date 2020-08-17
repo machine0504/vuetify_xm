@@ -71,10 +71,10 @@
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <v-btn color="primary"
-                           class="mr-4"
-                           @click="editInputConfigDialog = false">取消
-                    </v-btn>
+<!--                    <v-btn color="primary"-->
+<!--                           class="mr-4"-->
+<!--                           @click="editInputConfigDialog = false">取消-->
+<!--                    </v-btn>-->
                     <v-btn color="primary"
                            class="mr-4"
                            @click="editInputTypeDialogSave">确认
