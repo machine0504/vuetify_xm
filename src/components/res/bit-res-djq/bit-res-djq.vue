@@ -25,23 +25,23 @@
 				maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="地籍区界限(要素)代码" v-model="djq.djqjxdm" 
+				<bit-input label="地籍区界线(要素)代码" v-model="djq.djqjxdm" auto-grow
 				maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="地籍区界线类型" v-model="djq.djqjxlx"
 				maxlength="15" :counter="15" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="地籍区界线性质" v-model="djq.djqjxxz"
 				maxlength="15" :counter="15" :disabled="!ifEdit" clearable></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="地籍区界线说明" v-model="djq.djqjxsm" auto-grow
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="地籍区图元序号" v-model="djq.djqtyxh" :rules="validateRules.intMaxLength(10)"
+				<bit-input label="地籍区图元序号" v-model="djq.djqtyxh" :rules="validateRules.intMaxLengthNull(10)"
 				maxlength="10" :counter="10"  :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">

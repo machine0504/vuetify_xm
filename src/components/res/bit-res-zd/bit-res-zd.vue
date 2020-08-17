@@ -93,7 +93,7 @@
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="宗地图元序号" v-model="zd.zdtyxh" :rules="validateRules.intMaxLength(10)"
+				<bit-input label="宗地图元序号" v-model="zd.zdtyxh" :rules="validateRules.intMaxLengthNull(10)"
 				maxlength="10" :counter="10"  :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">

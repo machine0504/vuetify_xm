@@ -150,14 +150,14 @@
 					}
 					zyChange('djzq', pData).then(resp => {
 						console.log(resp)
-						// if(resp && resp.djzqs && resp.djzqs.length>0){
-						// 	this.yw_obj = resp
-						// 	let djzqs = resp.djzqs[0]
-						// 	if(djzqs.djzq){
-						// 		this.newItems=this.fixdjzqtzm(djzqs.djzq)
-						// 	}
-						// }
-						this.$router.back();
+						if(resp && resp.djzqs && resp.djzqs.length>0){
+							this.yw_obj = resp
+							let djzqs = resp.djzqs[0]
+							if(djzqs.djzq){
+								this.newItems=this.fixdjzqtzm(djzqs.djzq)
+							}
+						}
+						// this.$router.back();
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						for(let i=0;i<objList.length;i++){

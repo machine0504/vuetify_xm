@@ -83,9 +83,10 @@
 						   maxlength="10"
 						   :counter="10"
 						   :disabled="!ifEdit"
+						   auto-grow
 						   clearable></bit-input>
 			</v-col>
-			<v-col :class="class_in"
+			<!-- <v-col :class="class_in"
 				   cols="12"
 				   sm="6"
 				   lg="4">
@@ -108,7 +109,7 @@
 						   :disabled="!ifEdit"
 						   clearable
 						   auto-grow></bit-input>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in"
 				   cols="12"
 				   sm="6"
@@ -127,7 +128,7 @@
 				   lg="4">
 				<bit-input label="地籍区图元序号"
 						   v-model="djzq.jfctyxh"
-						   :rules="validateRules.intMaxLength(10)"
+						   :rules="validateRules.intMaxLengthNull(10)"
 						   maxlength="10"
 						   :counter="10"
 						   :disabled="!ifEdit"
