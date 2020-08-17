@@ -196,7 +196,7 @@
 				})
 			},
 			zyDetail(_item) {
-				let pData = {type: 'zyfk'}
+				let pData = {type: 'zyfk',ywxh:this.ywxh}
 				if(this.res==='djq'){
 					pData.djqxh = _item.djqxh
 				}else if(this.res==='djzq'){
