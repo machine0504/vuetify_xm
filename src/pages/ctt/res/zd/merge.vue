@@ -21,7 +21,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5">
 					<v-card-text>
-						<bit-res-zd :zd="bussinfo" :ifEdit="is_show_btn"></bit-res-zd>
+						<bit-res-zd :zd="bussinfo" :ywbh="yw_obj.ywbh" :ifEdit="is_show_btn"></bit-res-zd>
 					</v-card-text>
 				</v-card>
 			</v-form>
