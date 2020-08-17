@@ -39,6 +39,9 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
 						</v-col>
+						<v-col cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务状态" v-model="item.ztmc" disabled></bit-input>
+						</v-col>
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
 						</v-col> -->
@@ -56,19 +59,7 @@
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
-			<v-card elevation="0">
-				<v-card-text v-if="more_status == 'noMore' && yewuItems.length != 0" class="py-0 d-flex justify-space-around">
-					<v-alert color="blue" elevation="0" colored-border dense>
-						<strong>-----已经到底了-----</strong>
-					</v-alert>
-				</v-card-text>
-				<v-card-actions v-if="more_status == 'more'" class="d-flex justify-space-around">
-					<v-btn rounded large color="primary" @click="loadMore()">加载更多</v-btn>
-				</v-card-actions>
-			</v-card>
-			<v-card v-if="yewuItems.length == 0">
-				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
-			</v-card>
+			<bit-loadmore :more_status="more_status" @fatherFn="loadMore()" :list="yewuItems"></bit-loadmore>
 		</div>
 	</v-container>
 </template>
