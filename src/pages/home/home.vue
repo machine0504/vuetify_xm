@@ -27,6 +27,16 @@
               ></v-img>
               <span class="icon-text">办件查询</span>
             </v-col>
+			<!-- 住建房管的交易类查询图标 -->
+			<v-col :cols="cols" align="center" justify="center" md="2" v-if="showTransactionQuery" @click="transactionQuerylist">
+			  <v-img
+			    width="40"
+			    height="40"
+			    src="../../assets/worklist.svg"
+			    lazy-src="../../assets/loading.gif"
+			  ></v-img>
+			  <span class="icon-text">查询</span>
+			</v-col>
             <v-col
               :cols="cols"
               align="center"
@@ -178,6 +188,7 @@ export default {
     return {
       height: 150,
       listshow: true,
+	  showTransactionQuery: false,//交易类业务查询
       tooltip: false,
       //用户ID
       dlzh: "",
@@ -612,6 +623,10 @@ export default {
             if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
               this.listshow = true;
             } else {
+			  //住建/房管时，显示交易类查询图标
+			  if(res.dwinfo.dwlb === "住建/房管"){
+				  this.showTransactionQuery = true;
+			  }
               this.listshow = false;
             }
           }
@@ -634,6 +649,11 @@ export default {
     mylist() {
       this.$router.push("list");
     },
+	
+	//交易类业务查询
+	transactionQuerylist() {
+		this.$router.push("/ctt/yw/pubyw/queryList");
+	},
 
     /**
      * 单位的相关操作
