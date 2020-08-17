@@ -31,7 +31,7 @@ import {
 	zyCancel,
 	zy_query,
 	zy_queryywdetail,
-	zy_query_wj
+	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js'
 export default {
 	data() {
@@ -73,12 +73,22 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zdxh){
-				zy_query("zd", {zdxh: this.paramObj.zdxh}).then(resp => {
-					if(resp && resp.rows && resp.rows.length>0){
-						this.fixZdtzm(resp.rows)
-					}
-					this.checkIfEdit()
-				})
+				if(this.paramObj.type==='zyfk'){
+					postData.zyxh = this.paramObj.zdxh
+					zy_queryFkxx("zd",this.ywxh,postData).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.fixZdtzm(resp.rows)
+						}
+						this.checkIfEdit()
+					})
+				}else{
+					zy_query("zd", {zdxh: this.paramObj.zdxh}).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.fixZdtzm(resp.rows)
+						}
+						this.checkIfEdit()
+					})
+				}
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 				zy_queryywdetail('zd',postData).then(resp => {
