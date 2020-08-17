@@ -79,6 +79,8 @@
 						let newObj = JSON.parse(JSON.stringify(this.paramObj.item))
 						newObj.zxh = null
 						newObj.ywbh = null;
+						newObj.zslt = null;
+						newObj.zyxt = null;
 						this.newItems.push(newObj)
 					} else {
 						this.$message.error("列表界面至变更详情界面数据为空,请核实")
@@ -183,7 +185,7 @@
 						// 	this.newItems[0].zhbm = resp.zh1s[0].zh1[0].zhbm
 						// 	this.newItems[0].zl = resp.zh1s[0].zh1[0].zl
 						// }
-						this.$router.back();
+						// this.$router.back();
 						this.$message.success("操作成功");
 					})
 				} else {

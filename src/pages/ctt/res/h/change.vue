@@ -71,6 +71,7 @@
 					//默认将原层信息复制到变更后的幢
 					let newObj  = JSON.parse(JSON.stringify(this.paramObj.item))
 					newObj.hxh = null
+					newObj.fcfht = null
 					this.newItems.push(newObj)
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")
@@ -168,7 +169,7 @@
 								this.newItems=hs.h
 							}
 						}
-						this.$router.back();
+						// this.$router.back();
 						this.$message.success("操作成功");
 					}).catch((err) => {
 						// this.$message.error(err);

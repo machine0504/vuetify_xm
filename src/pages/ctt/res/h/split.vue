@@ -82,6 +82,7 @@
 					newHu1.hdjdydm = null;
 					newHu1.fbm = null;
 					newHu1.zl = null;
+					newHu1.fcfht = null;
 					this.newItems.push(newHu1);
 					let newHu2 = JSON.parse(JSON.stringify(newHu1));
 					this.newItems.push(newHu2);
@@ -201,7 +202,7 @@
 					zySplit('h', postData).then(resp => {
 						this.yw_obj = resp
 						this.newItems = resp.hs[0].h
-						this.$router.back();
+						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					}).catch((err) => {
 						// this.$message.error(err);
