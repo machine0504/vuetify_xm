@@ -18,10 +18,10 @@ export default {
     };
   },
   mounted() {
-    console.log("pdfUrl");
-    console.log(this.$route.query.pdfUrl);
     if(this.$route.query.pdfUrl){
-      this.allurl = this.$route.query.pdfUrl;
+      this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+      console.log("this.allurl");
+      console.log(this.allurl);
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       axios.get(this.allurl, {
           responseType: 'arraybuffer'
