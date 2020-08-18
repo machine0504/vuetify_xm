@@ -374,6 +374,7 @@ export const formRules = {
     dateIsBefore,
 	float2Rules,
 	floorRules,
+	emailRules
 }
 
 export default {
@@ -408,5 +409,6 @@ export default {
     dateIsBefore,
 	float2Rules,
 	floorRules,
-	onlyNum
+	onlyNum,
+	emailRules
 }
