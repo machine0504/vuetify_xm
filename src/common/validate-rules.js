@@ -317,6 +317,12 @@ export const qlfeRules = [
     v => (+v > 0 && +v <= 100) || '权利份额只能大于0至100',
 ]
 
+//共有份额
+export const gyfeRules = [
+    v => !!v || '共有份额不能为空',
+    v => (+v > 0 && +v <= 100) || '共有份额只能大于0至100',
+]
+
 
 //校验日期
 export const dateIsBefore = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFormat = 'YYYY-MM-DD') => {
@@ -359,6 +365,7 @@ export const formRules = {
     checkIdNumberValid,
 	fixedPhoneRules,
     qlfeRules,
+		gyfeRules,
     dateIsAfter,
     dateIsBefore,
 	float2Rules,
@@ -392,6 +399,7 @@ export default {
     checkIdNumberValid,
 	fixedPhoneRules,
     qlfeRules,
+		gyfeRules,
     dateIsAfter,
     dateIsBefore,
 	float2Rules,
