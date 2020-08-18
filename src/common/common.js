@@ -220,15 +220,15 @@ const modulesData = async (data) => {
 	returnModulesData.jd_f = data.jd_f?data.jd_f:{};
 	returnModulesData.yd_f = data.yd_f?data.yd_f:{};
 	returnModulesData.jd_ql = {};
-	returnModulesData.jd_ql.syq = (data.jd_ql&&data.jd_ql.syq)?data.jd_ql.syq:{};
-	returnModulesData.jd_ql.dyq = (data.jd_ql&&data.jd_ql.dyq)?data.jd_ql.dyq:{};
-	returnModulesData.jd_ql.yyq = (data.jd_ql&&data.jd_ql.yyq)?data.jd_ql.yyq:{};
-	returnModulesData.jd_ql.xzq = (data.jd_ql&&data.jd_ql.xzq)?data.jd_ql.xzq:{};
+	returnModulesData.jd_ql.syq = (data.jd_ql&&data.jd_ql.syq)?data.jd_ql.syq:[];
+	returnModulesData.jd_ql.dyq = (data.jd_ql&&data.jd_ql.dyq)?data.jd_ql.dyq:[];
+	returnModulesData.jd_ql.yyq = (data.jd_ql&&data.jd_ql.yyq)?data.jd_ql.yyq:[];
+	returnModulesData.jd_ql.xzq = (data.jd_ql&&data.jd_ql.xzq)?data.jd_ql.xzq:[];
 	returnModulesData.yd_ql = {};
-	returnModulesData.yd_ql.syq = (data.yd_ql&&data.yd_ql.syq)?data.yd_ql.syq:{};
-	returnModulesData.yd_ql.dyq = (data.yd_ql&&data.yd_ql.dyq)?data.yd_ql.dyq:{};
-	returnModulesData.yd_ql.yyq = (data.yd_ql&&data.yd_ql.yyq)?data.yd_ql.yyq:{};
-	returnModulesData.yd_ql.xzq = (data.yd_ql&&data.yd_ql.xzq)?data.yd_ql.xzq:{};
+	returnModulesData.yd_ql.syq = (data.yd_ql&&data.yd_ql.syq)?data.yd_ql.syq:[];
+	returnModulesData.yd_ql.dyq = (data.yd_ql&&data.yd_ql.dyq)?data.yd_ql.dyq:[];
+	returnModulesData.yd_ql.yyq = (data.yd_ql&&data.yd_ql.yyq)?data.yd_ql.yyq:[];
+	returnModulesData.yd_ql.xzq = (data.yd_ql&&data.yd_ql.xzq)?data.yd_ql.xzq:[];
 	return returnModulesData;
 }
 

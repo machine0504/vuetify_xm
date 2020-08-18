@@ -67,13 +67,13 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-            <!-- <v-col
+            <v-col
               :cols="cols"
               align="center"
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/identify'); } "
+              @click=" () => { $router.push('/resource/list'); } "
             >
               <v-img
                 width="40"
@@ -81,9 +81,9 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">资源标识</span>
+              <span class="icon-text">资源办理</span>
             </v-col>
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
