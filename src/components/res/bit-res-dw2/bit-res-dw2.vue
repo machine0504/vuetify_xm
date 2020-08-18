@@ -8,7 +8,7 @@
 		</v-col> -->
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
-			 maxlength="12" :counter="12" autofocus="" clearable auto-grow ></bit-input>
+			 maxlength="6" :counter="6" autofocus="" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="单位全称" :disabled="true" v-model="dw.dwqch"  maxlength="50" :counter="50"
@@ -28,6 +28,10 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="证件号码" :disabled="true" v-model="dw.zjhm" maxlength="50"  :counter="50"
 			 clearable auto-grow></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="角色" :disabled="!ifEdit" v-model="dw.js" maxlength="50"
+			 :counter="50" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select v-model="dw.sshy" :disabled="true" item-text="dickey" item-value="dickey" :items="$selectList.sshy"
