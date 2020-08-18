@@ -166,7 +166,10 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 	plugins.goBackLyg = async ()=>{
 		return new Promise(async(resolve, reject)=>{
 			if(window.bridge){
+				alert("aaa");
 				window.bridge.call('UIApi.goBack',js_sdk_lyg_config,(response)=>{
+					alert("bbb");
+					alert(response);
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
 						resolve("返回成功");

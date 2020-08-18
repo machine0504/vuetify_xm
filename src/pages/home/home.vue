@@ -351,7 +351,80 @@ export default {
 			// 		}
 			// 	}
       // })
+
+
+        // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
+        //   credentials: 'include',
+        // }).then(res => res.blob().then(blob => {
+        //   const a = document.createElement('a');
+        //   const url = window.URL.createObjectURL(blob);
+        //   let fname = 'download.pdf';
+        //   a.href = url;
+        //   a.download = url;
+        //   a.setAttribute('download', fname);
+        //   a.click();
+        //   window.URL.revokeObjectURL(url);
+        // }))
+
+      // window.open('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004');
+
+      // this.$router.replace("/pdfView2");
+
+      let _this = this
+      let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
+      alert(platform);
+      if (platform === "android") {
+          window.resolveLocalFileSystemURL(cordova.file.externalRootDirectory, _this.onFileSystemSuccess, _this.onError);
+      } else {
+          // for iOS
+          window.requestFileSystem(LocalFileSystem.PERSISTENT, 0, _this.onFileSystemSuccess, _this.onError);
+      }
     },
+    onFileSystemSuccess(fileSystem) {
+        let _this = this
+        let entry = "";
+        let platform = device.platform.toLowerCase()
+        if (platform === "android") {
+            entry = fileSystem;
+        } else {
+            entry = fileSystem.root;
+        }
+        entry.getDirectory("Cordova", {
+            create: true,
+            exclusive: false
+        }, _this.onGetDirectorySuccess, _this.onGetDirectoryFail);
+    },
+    onGetDirectorySuccess(dir) {
+        let _this = this
+        this.cdr = dir;
+        dir.getFile(_this.fileName, {
+            create: true,
+            exclusive: false
+        }, _this.downloadFile, _this.errorHandler);
+    },
+    downloadFile(fileEntry) {
+        this.$toast('正在下载...');
+        let fileTransfer = new FileTransfer();
+        let _this = this
+        fileTransfer.download(
+            encodeURI('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004'), //uri网络下载路径
+            fileEntry.toURL(), //文件本地存储路径
+            function (entry) {
+                _this.$toast('下载成功');
+            },
+            function (error) {
+                _this.$toast('下载失败');
+            },
+            false, {
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('CFA0')}`
+                },
+            }
+        );
+    },
+
+
+
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
