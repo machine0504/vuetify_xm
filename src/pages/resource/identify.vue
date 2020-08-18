@@ -145,15 +145,37 @@ export default {
       HOST: "",
       PORT: "",
       PATH: "",
+      id:""
     };
   },
-  created() {},
+  created() {
+      if(this.$route.params.data){
+          let data=JSON.parse(this.$route.params.data)
+          console.log(data)
+          this.BM=data.bm
+          this.LB=data.lb
+          this.MC=data.mc
+          this.XZJDB=data.xzjdb
+          this.SQCZ=data.sqcz
+          this.SCHEME.scheme
+          this.USER=data.user
+          this.PASSWORD=data.password
+          this.HOST=data.host
+          this.PORT=data.port
+          this.PATH=data.path
+          this.lxObj.lxqx=data.xzqh.lxqx
+          this.lxObj.lxs=data.xzqh.lxs
+          this.lxObj.lxshi=data.xzqh.lxshi
+          this.id=data.xh
+      }
+  },
   methods: {
     saveData() {
       this.$http
         .post("/bms/tyzybs/save", {
           data: [
             {
+              xh:this.id,
               lb: this.LB,
               mc: this.MC,
               bm: this.BM,

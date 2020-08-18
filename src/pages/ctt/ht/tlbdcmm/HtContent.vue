@@ -139,7 +139,11 @@
 
         <h3>不动产状况</h3>
         <p>
-            <strong>第一条</strong> 不动产权属情况:不动产产权人:
+            <strong>第一条</strong> 不动产权属情况:</p>
+        <p>
+            不动产产权人:
+            <ht-auto-complete v-model="bdcqr"
+                              read-only />
         </p>
         <p>不动产权证号:
             <ht-auto-complete v-model="htnr.bdcqzh"
@@ -147,8 +151,9 @@
         </p>
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
-            <p>{{ index + 1 }}、
-                不动产坐落:<ht-auto-complete v-model="h.zl"
+            <p>房号：<ht-auto-complete v-model="h.hh"
+                                    read-only />
+                不动产坐落：<ht-auto-complete v-model="h.zl"
                                         read-only />
                 总层数：
                     <ht-auto-complete v-model="h.zcs"
@@ -253,7 +258,7 @@
 
         <p><strong>第四条</strong>甲、乙双方就不动产买卖过程涉及的有关税费，按
             <ht-select v-model="htnr.t4d1"
-                       :history="history.t4d1"
+                       :history.sync="history.t4d1"
                        :items="['1','2','3','4']"
                        sm />
             定:
@@ -354,7 +359,7 @@
         <p><strong>第十六条</strong> 本合同未尽事宜，各方可易行签订补充协议。</p>
         <p><strong>第十七条</strong> 其他约事项:
             <ht-text-area-auto-complete v-model="htnr.t17d1"
-                                        :history="history.t17d1" />
+                                        :history.sync="history.t17d1" />
         </p>
         <p><strong>第十八条</strong> 本合同一式
             <ht-auto-complete v-model="htnr.t18d1"
@@ -392,6 +397,12 @@ export default {
         return {}
     },
     computed: {
+        bdcqr() {
+            if(this.ywInfo && this.ywInfo.zrf && this.ywInfo.zrf instanceof Array){
+                return this.ywInfo.zrf.map(item => item.zrfqch).join(',')
+            }
+            return  ''
+        },
         htnr: {
             get() {
                 return this.value

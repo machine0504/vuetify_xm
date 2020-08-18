@@ -6,7 +6,7 @@
 		<template>
 			<div class="bit-title">
 				<!-- 期转现注销业务已经生成后 -->
-				<bit-title v-if="ywdl==6738 && yewuMap" title="期幢"></bit-title>
+				<bit-title v-if="(ywdl==6738 && yewuMap) || ywdy == 'zx'" title="期幢"></bit-title>
 				<!-- 期转现新建业务、首次期转现注销编辑时界面 -->
 				<bit-title v-else title="现幢"></bit-title>
 			</div>
@@ -19,7 +19,7 @@
 			</v-form>
 			<div class="bit-title">
 				<!-- 期转现注销业务已经生成后 -->
-				<bit-title v-if="ywdl==6738 && yewuMap" title="期户"></bit-title>
+				<bit-title v-if="(ywdl==6738 && yewuMap) || ywdy == 'zx'" title="期户"></bit-title>
 				<!-- 期转现新建业务、首次期转现注销编辑时界面 -->
 				<bit-title v-else title="现户"></bit-title>
 			</div>
@@ -76,7 +76,7 @@
 		zh1Split
 	} from '@/apis/ctt-zh'
 	import {
-		zy_query,
+		zy_query,zy_queryFkxx
 	} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
@@ -105,7 +105,8 @@
 			ywdl: null,
 			yewuMap: {},
 			ifEdit: null, //能否编辑保存
-			showCancelBtn: null //注销
+			showCancelBtn: null ,//注销
+			ywdy:''
 		}),
 		created() {
 			this.paramObj = this.$bit.router.get(this);
@@ -113,6 +114,7 @@
 			this.ywbh = this.paramObj.ywbh;
 			this.ywxh = this.paramObj.ywxh;
 			this.ywdl = this.paramObj.ywdl;
+			this.ywdy = this.paramObj.ywdy;
 			this.ifEdit = this.paramObj.ifEdit;
 			this.showCancelBtn = this.paramObj.showCancelBtn;
 			this.zhuxiaoYwxh = this.paramObj.zhuxiaoYwxh;
@@ -120,6 +122,18 @@
 			this.zxh = this.paramObj.zxh;
 			if (this.ywbh) { //期转现业务已经生成
 				this.doFresh();
+			} else if (this.paramObj.type==='zyfk'){
+				zy_queryFkxx("zh1",this.ywxh,{zyxh:this.paramObj.zxh}).then(resp => {
+					if(resp && resp.rows && resp.rows.length>0){
+						this.zhxx_xf = resp.rows[0]
+					}
+				})
+				//获取期幢下的户信息
+				zy_query("h", {
+					zxh: this.paramObj.zxh
+				}).then(resp => {
+					this.newHuList = resp.rows;
+				})
 			} else { //首次期转现
 				// 通过接口获取
 				let pData = {
