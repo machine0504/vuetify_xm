@@ -23,7 +23,7 @@ export default [{
 },
 //资源管理
 {
-    path: '/resource/identify',
+    path: '/resource/identify/:data',
     name: 'identify',
     component: () => import('../pages/resource/identify'), 
 },

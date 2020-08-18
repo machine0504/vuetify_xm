@@ -9,10 +9,21 @@
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="资金托管金额" suffix="元" uppercase v-model="busiDaTa.zjjg_jgje"></bit-input>
+                <bit-input
+                  auto-grow
+                  label="资金托管金额"
+                  suffix="元"
+                  uppercase
+                  v-model="busiDaTa.zjjg_jgje"
+                ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select auto-grow label="资金托管银行名称" v-model="busiDaTa.zjjg_khyh" :items="items"></bit-select>
+                <bit-select
+                  auto-grow
+                  label="资金托管银行名称"
+                  v-model="busiDaTa.zjjg_khyh"
+                  :items="items"
+                ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select
@@ -63,7 +74,7 @@ export default {
       ],
       grData: [],
       busiDaTa: {},
-      hdjgdata:{}
+      hdjgdata: {},
     };
   },
   props: {
@@ -85,16 +96,18 @@ export default {
     },
     hdjg: {
       type: Object,
-      default: ()=>{
-        return {}
-      }
+      default: () => {
+        return {};
+      },
     },
   },
   created() {
     this.grData = this.item;
     this.busiDaTa = this.data;
-    this.hdjgdata=this.hdjg
-    this.busiDaTa.zjjg_khyh = "中国银行股份有限公司连云港新浦支行",
+    this.hdjgdata = this.hdjg;
+    if (!this.busiDaTa.zjjg_khyh) {
+      this.busiDaTa.zjjg_khyh = "中国银行股份有限公司连云港新浦支行";
+    }
     this.busiDaTa.zjjg_skfqc = this.grData[0].grqch;
   },
   watch: {
@@ -104,13 +117,13 @@ export default {
     data(nVal, oVal) {
       this.busiDaTa = nVal;
     },
-    hdjg:{
-      deep:true,
-      handler(nVal, oVal){
-        this.hdjgdata=nVal
-        this.$set(this.busiDaTa,'zjjg_jgje',this.hdjgdata.jd_cjjg)
-      }
-    }
+    hdjg: {
+      deep: true,
+      handler(nVal, oVal) {
+        this.hdjgdata = nVal;
+        this.$set(this.busiDaTa, "zjjg_jgje", this.hdjgdata.jd_cjjg);
+      },
+    },
   },
 };
 </script>
