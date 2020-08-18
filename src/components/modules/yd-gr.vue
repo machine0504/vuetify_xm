@@ -62,9 +62,9 @@
 							
 
 							<!-- 家庭信息 -->
-							<!-- <my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-home> -->
+							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-home>
 							<!-- 承诺书 -->
-							<!-- <my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-cn> -->
+							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-cn>
 						</v-row>
 					</v-card-text>
 				</v-card>
@@ -99,8 +99,8 @@ export default {
 		}
 	},
 	components: {
-		//myHome: () => import('../../components/myhome/index'),
-		//myCn: () => import('../../components/modules/cn')
+		myHome: () => import('../../components/myhome/index'),
+		myCn: () => import('../../components/modules/cn')
 	},
 	data() {
 		return {
