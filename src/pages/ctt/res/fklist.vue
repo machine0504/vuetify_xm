@@ -41,7 +41,7 @@
 								<bit-input v-if="res==='djzq'" auto-grow label="社区（街坊）/村组" v-model="item.sq" disabled></bit-input>
 								<bit-input v-if="res==='zd'" auto-grow label="宗地面积" v-model="item.zdmj" suffix="㎡" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="自然终止层" v-model="item.zrzzc" disabled></bit-input>
-								<bit-input v-if="res==='zh1'||res==='h'" auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
+								<bit-input v-if="res==='zh1'||res==='h'||res==='qzx'" auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 								<bit-input v-if="res==='gr' || res==='yhzc'" auto-grow label="证件类别" v-model="item.zjlb" disabled></bit-input>
 								<bit-input v-if="res==='dw'" auto-grow label="所属行业" v-model="item.sshy" disabled></bit-input>
 							</v-col>
@@ -160,7 +160,7 @@
 				}else if(this.res==='gr'){
 					this.resmc='个人'
 				}else if(this.res==='qzx'){
-					this.resmc='期转现'
+					this.resmc='幢'
 				}else if(this.res==='yhzc'){
 					this.resmc='用户注册'
 				}
@@ -180,7 +180,11 @@
 					this.ywdymc='合并'
 					// this.endInfo='merge'
 				}
-				this.$setAppBar(this.resmc+this.ywdymc+"反馈")
+				if(this.res==='qzx'){
+					this.$setAppBar("期转现"+this.ywdymc+"反馈")
+				} else {
+					this.$setAppBar(this.resmc+this.ywdymc+"反馈")
+				}
 			},
 			//可操作的资源列表
 			ziyuanFresh() {
@@ -193,10 +197,15 @@
 					zl: this.zl,
 					zxh: this.zxh
 				}
-				if(this.ywdy==='zx'){
-					postData.issfyx=0
-				}else{
+				
+				if(this.res==='qzx'){
 					postData.issfyx=1
+				} else {
+					if(this.ywdy==='zx'){
+						postData.issfyx=0
+					}else{
+						postData.issfyx=1
+					}
 				}
 				zy_queryFkList(this.res, this.ywxh, postData).then(resp => {
 					this.ziyuanItems = resp.rows
@@ -222,6 +231,7 @@
 					pData.grxh = _item.grxh
 				}else if(this.res==='qzx'){
 					pData.zxh = _item.zxh
+					pData.ywdy = this.ywdy
 				}else if(this.res==='yhzc'){
 					pData.grxh = _item.grxh
 				}

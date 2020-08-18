@@ -139,7 +139,11 @@
 
         <h3>不动产状况</h3>
         <p>
-            <strong>第一条</strong> 不动产权属情况:不动产产权人:
+            <strong>第一条</strong> 不动产权属情况:</p>
+        <p>
+            不动产产权人:
+            <ht-auto-complete v-model="bdcqr"
+                              read-only />
         </p>
         <p>不动产权证号:
             <ht-auto-complete v-model="htnr.bdcqzh"
@@ -147,8 +151,9 @@
         </p>
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
-            <p>{{ index + 1 }}、
-                不动产坐落:<ht-auto-complete v-model="h.zl"
+            <p>房号：<ht-auto-complete v-model="h.hh"
+                                    read-only />
+                不动产坐落：<ht-auto-complete v-model="h.zl"
                                         read-only />
                 总层数：
                     <ht-auto-complete v-model="h.zcs"
@@ -392,6 +397,12 @@ export default {
         return {}
     },
     computed: {
+        bdcqr() {
+            if(this.ywInfo && this.ywInfo.zrf && this.ywInfo.zrf instanceof Array){
+                return this.ywInfo.zrf.map(item => item.zrfqch).join(',')
+            }
+            return  ''
+        },
         htnr: {
             get() {
                 return this.value
