@@ -10,9 +10,20 @@
 						</template >
 						
 						<!-- 将登人 -->
-						<template v-if="sort.module=='jd_gr'">
-							<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+						<template v-if="ywdy.hddy.hdczqllb=='所有权抵押权'">
+							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr=='是'&&modulesData.jd_gr.length>0">
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+							</template>
+							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr!='是'&&sort.qllb!='抵押权'&&modulesData.jd_gr.length>0">
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+							</template>
 						</template>
+						<template v-if="ywdy.hddy.hdczqllb!='所有权抵押权'">
+							<template v-if="sort.module=='jd_gr'&&modulesData.jd_gr.length>0">
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+							</template>
+						</template>
+						
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
@@ -308,6 +319,11 @@ export default {
 				this.qlDefaultData.yd.dyq = this.modulesData.yd_ql.dyq[0]?this.modulesData.yd_ql.dyq[0]:{};
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
+				this.qlDefaultData.jd.syq.cjjg = this.qlDefaultData.jd.syq.cjjg?this.qlDefaultData.jd.syq.cjjg:this.modulesData.hd.jd_cjjg;
+				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
+				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
+				this.qlDefaultData.jd.syq.qljsrq = this.qlDefaultData.jd.syq.qljsrq?this.qlDefaultData.jd.syq.qljsrq:this.modulesData.yd_ql.syq[0].qljsrq;
+				
 				//角色判断
 				await this.roleType();
 				await this.btnTypeFn();

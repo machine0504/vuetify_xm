@@ -169,9 +169,7 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 				let data=Object.assign(js_sdk_lyg_config,{data:{
 					url:URL
 				}});
-				alert(222);
 				window.bridge.call('UIApi.openInBrowser',data,(response)=>{
-					alert(response);
 					let res = JSON.parse(response);
 					if(res.code=='0000'){
 						reject("跳转成功")

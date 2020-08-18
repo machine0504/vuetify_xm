@@ -1,0 +1,141 @@
+<template>
+    <v-container >
+        <v-row  class="ht-step">
+            <v-col cols="12">
+                <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="ycnr" v-if="showContent"/>
+            </v-col>
+        </v-row>
+		<v-btn
+                @click="saveHt"
+                fixed
+                fab
+                bottom
+                right
+                dark
+                color="primary"
+
+        >
+           保存
+        </v-btn>
+    </v-container>
+</template>
+
+<script>
+    import HtContent from './HtContent'
+    import {
+        queryContractDataByYwbh,
+        saveContractData,
+        htlx,
+        saveContractHistoryData,
+        queryContractHistoryData,
+		SAVE_SUCCESS_MSG
+    } from '../../../../apis/ctt-ht'
+
+
+    export default {
+        name: "jujian",
+        components: {
+            HtContent
+        },
+        data() {
+            return {
+                //业务Json数据
+                ywInfo: {
+                    zrf:[{}],
+                    srf:[{
+                        srfdlr:[{}]
+                    }],
+                    jjjg:{},
+                    h:[{}]
+                },
+                htnr: {},
+                ycnr:{},
+                //控制合同数据收到后显示合同
+                ywInfoIsOk:false,
+                ycnrIsOk:false,
+                showContent:false,
+            }
+        },
+        computed: {},
+        methods: {
+            saveHt() {
+                let data = {...this.ywInfo,}
+                this.htnr.hasSaved = true
+                data.htnr = this.htnr
+                //发送请求
+                saveContractData(data).then((res) => {
+                    //todo 保存成功后操作
+                    this.$message.success(SAVE_SUCCESS_MSG)
+                    this.ywInfo.hasSaved = true
+                })
+                saveContractHistoryData(htlx.clf_tl,this.ycnr)
+            }
+        },
+        watch:{
+            ywInfoIsOk(val){
+                if(val && this.ycnrIsOk){
+                    this.showContent = true
+                }
+            },
+            ycnrIsOk(val){
+                if(val && this.ywInfoIsOk){
+                    this.showContent = true
+                }
+            }
+        },
+        created() {
+            if(this.$route.query.ywbh ) {
+                let data = {
+                    ywbh: this.$route.query.ywbh,
+                    htlx: htlx.clf_tl
+                }
+                queryContractDataByYwbh(data).then((res) => {
+                    this.ywInfo = res
+                    this.htnr = this.ywInfo.htnr
+                    this.ywInfoIsOk = true
+					//未保存过当前业务的合同数据，【总价】，取业务返回的数据
+					if(!this.htnr || !this.htnr.hasSaved){
+						console.log("未保存过当前业务的合同数据");
+						this.htnr.cjjg = this.ywInfo.t6p3_4;
+                        this.htnr.bdcqzh = this.ywInfo.bdcqzh
+					}
+                })
+            }else{
+                this.$message.error('未获取到 ywbh的值')
+            }
+
+            //加载预存数据
+            queryContractHistoryData(htlx.clf_tl).then(resp => {
+                this.ycnr = resp.ycnr
+                this.ycnrIsOk = true
+            })
+        },
+        beforeRouteLeave(to,from,next){
+            if(!this.htnr.hasSaved){
+                this.saveHt()
+            }
+						next()
+        }
+    }
+</script>
+
+<style>
+    .ht-step p {
+        text-indent: 2em;
+        line-height: 2.5em;
+        margin-bottom: 0;
+    }
+
+    .ht-step h3 {
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
+
+    .ht-step input {
+        text-align: center;
+    }
+
+    .ht-step label {
+        text-indent: 0;
+    }
+</style>

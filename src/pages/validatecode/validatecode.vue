@@ -255,12 +255,14 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdwzh=='首活动'){
 					console.log('当前业务:转移扫码')
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('参数错误',[{text:'知道了'}])
+					await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
+						this.$bit.router.back();
+					}}])
 				}
 				
 			}).catch(async err=>{
