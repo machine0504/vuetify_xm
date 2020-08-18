@@ -6,23 +6,23 @@
 							:items="xzqhItems"  :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="地籍区名称" v-model="djq.djqmc" :rules="validateRules.NOEmpty"
+				<bit-input required label="地籍区名称" v-model="djq.djqmc" :rules="validateRules.NOEmpty"
 						   maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="地籍区登记单元代码" v-model="djq.djqdjdydm" auto-grow disabled></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="地籍区代码" v-model="djq.djqdm" :rules="[...validateRules.onlyNum,...validateRules.length(3)]" 
+				<bit-input required label="地籍区代码" v-model="djq.djqdm" :rules="[...validateRules.onlyNum,...validateRules.length(3)]" 
 						   maxlength="3" :counter="3" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="街道办/乡镇" v-model="djq.jdb" :rules="validateRules.NOEmpty"
+				<bit-input required label="街道办/乡镇" v-model="djq.jdb" :rules="validateRules.NOEmpty"
 				maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="地籍区面积" v-model="djq.djqmj" :rules="validateRules.mjRules" suffix="㎡"
-				maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
+				<bit-input required label="地籍区面积" v-model="djq.djqmj" :rules="validateRules.mjRules" suffix="㎡"
+				maxlength="10" :counter="10" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="地籍区界线(要素)代码" v-model="djq.djqjxdm" auto-grow

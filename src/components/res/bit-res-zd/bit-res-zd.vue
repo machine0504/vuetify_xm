@@ -6,7 +6,7 @@
 				<bit-input label="宗地序号" v-model="zd.zdxh" disabled></bit-input>
 			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="地籍子区名称" v-model="zd.djzqxh" :disabled="!isAdd"
+				<bit-select required label="地籍子区名称" v-model="zd.djzqxh" :disabled="!isAdd"
 				:items="djzqxhItems"  item-text="djzqmc" item-value="djzqxh" :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -16,19 +16,19 @@
 				<bit-input label="宗地代码" v-model="zd.zddm" auto-grow disabled></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="宗地特征码1" v-model="zd.zdtzm1" :items="$selectList.zdtzm1" 
+				<bit-select required label="宗地特征码1" v-model="zd.zdtzm1" :items="$selectList.zdtzm1" 
 				:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="宗地特征码2" v-model="zd.zdtzm" :items="$selectList.zdtzm" 
+				<bit-select required label="宗地特征码2" v-model="zd.zdtzm" :items="$selectList.zdtzm" 
 				:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="路街巷" v-model="zd.ljx" :rules="validateRules.NOEmpty"
+				<bit-input required label="路街巷" v-model="zd.ljx" :rules="validateRules.NOEmpty"
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="小区/院号" v-model="zd.xqyh" :rules="validateRules.NOEmpty"
+				<bit-input required label="小区/院号" v-model="zd.xqyh" :rules="validateRules.NOEmpty"
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -37,51 +37,51 @@
 				maxlength="100" :counter="100" :disabled="!ifEdit" clearable auto-grow></bit-input> -->
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="东至" v-model="zd.dz" :rules="validateRules.NOEmpty" auto-grow
+				<bit-input required label="东至" v-model="zd.dz" :rules="validateRules.NOEmpty" auto-grow
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="西至" v-model="zd.xz" :rules="validateRules.NOEmpty" auto-grow
+				<bit-input required label="西至" v-model="zd.xz" :rules="validateRules.NOEmpty" auto-grow
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="南至" v-model="zd.nz" :rules="validateRules.NOEmpty"
+				<bit-input required label="南至" v-model="zd.nz" :rules="validateRules.NOEmpty"
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="北至" v-model="zd.bz" :rules="validateRules.NOEmpty"
+				<bit-input required label="北至" v-model="zd.bz" :rules="validateRules.NOEmpty"
 				maxlength="20" :counter="20" :disabled="!ifEdit" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="面积单位" v-model="zd.mjdw" :items="$selectList.mjdw" 
+				<bit-select required label="面积单位" v-model="zd.mjdw" :items="$selectList.mjdw" 
 				disabled item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="宗地面积" v-model="zd.zdmj" :rules="validateRules.mjRules" suffix="㎡"
+				<bit-input required auto-grow label="宗地面积" v-model="zd.zdmj" :rules="validateRules.mjRules" suffix="㎡"
 				maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="宗地用途" v-model="zd.tdyt" :items="$selectList.zdyt" 
+				<bit-select required label="宗地用途" v-model="zd.tdyt" :items="$selectList.zdyt" 
 				:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="土地等级" v-model="zd.tddj" :items="$selectList.tddj" 
+				<bit-select required label="土地等级" v-model="zd.tddj" :items="$selectList.tddj" 
 				:disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="建筑总面积" v-model="zd.jzzmj" :rules="validateRules.mjRules" suffix="㎡"
+				<bit-input required auto-grow label="建筑总面积" v-model="zd.jzzmj" :rules="validateRules.mjRules" suffix="㎡"
 				maxlength="10" :counter="10" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="容积率" v-model="zd.rjl" :rules="validateRules.float2Rules"
+				<bit-input required auto-grow label="容积率" v-model="zd.rjl" :rules="validateRules.float2Rules"
 				maxlength="5" :counter="5" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="建筑密度" v-model="zd.jzmd" :rules="validateRules.floatRules"
+				<bit-input required auto-grow label="建筑密度" v-model="zd.jzmd" :rules="validateRules.floatRules"
 				maxlength="5" :counter="5" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="建筑限高" v-model="zd.jzxg" :rules="validateRules.float2Rules"
+				<bit-input required auto-grow label="建筑限高" v-model="zd.jzxg" :rules="validateRules.float2Rules"
 				maxlength="5" :counter="5" :disabled="!ifEdit" clearable></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
