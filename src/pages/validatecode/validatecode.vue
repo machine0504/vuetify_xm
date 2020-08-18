@@ -10,7 +10,10 @@
 						</template >
 						
 						<!-- 将登人 -->
-						<template v-if="sort.module=='jd_gr'">
+						<template v-if="sort.module=='jd_gr'&&autofill=='jd_syq'&&sort.qllb!='抵押权'">
+							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></jd-gr>
+						</template>
+						<template v-if="sort.module=='jd_gr'&&autofill=='jd_dyq'">
 							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></jd-gr>
 						</template>
 						
@@ -137,6 +140,7 @@ export default {
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
+			autofill:null,
 			qlDefaultData:{
 				jd:{
 					syq:{},
@@ -191,6 +195,7 @@ export default {
 			this.zjlbLoadSt = '';
 			this.htwh = null;
 			this.htyl = null;
+			this.autofill = null;
 			this.qlDefaultData = {
 				jd:{
 					syq:{},
@@ -205,10 +210,11 @@ export default {
 					xzq:{}
 				}
 			}
-			if(this.$route.query.ywbh && this.$route.query.ywxh){
+			if(this.$route.query.ywbh && this.$route.query.ywxh && (this.$route.query.autofill=='jd_syq'||this.$route.query.autofill=='jd_dyq')){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
 				this.ywxh = this.$route.query.ywxh;
+				this.autofill = this.$route.query.autofill;
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.queryhtpageFn(async()=>{
@@ -220,7 +226,9 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('参数错误',[{text:'知道了'}])
+				await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
+					this.$bit.router.back();
+				}}])
 			}
 		},
 		//根据ywxh获取pageConfig
@@ -231,7 +239,9 @@ export default {
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
+					await this.$confirm('未获取到页面配置信息',[{text:'知道了',onPress:()=>{
+						this.$bit.router.back();
+					}}])
 				}
 			}).catch(async err=>{
 				await this.$loading.hide();

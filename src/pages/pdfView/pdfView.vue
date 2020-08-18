@@ -41,18 +41,26 @@ export default {
   },
   methods: {
     downloadPDf() {//下载文件
-        fetch(this.allurl ,{
-          credentials: 'include',
-        }).then(res => res.blob().then(blob => {
-          const a = document.createElement('a');
-          const url = window.URL.createObjectURL(blob);
-          let fname = 'download.pdf';
-          a.href = url;
-          a.download = url;
-          a.setAttribute('download', fname);
-          a.click();
-          window.URL.revokeObjectURL(url);
-        }))
+        //连云港市 我的连云港
+        if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+          this.$bit.plugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
+          })
+        }else{
+          window.location.href = this.allurl;
+        }
+
+        // fetch(this.allurl ,{
+        //   credentials: 'include',
+        // }).then(res => res.blob().then(blob => {
+        //   const a = document.createElement('a');
+        //   const url = window.URL.createObjectURL(blob);
+        //   let fname = 'download.pdf';
+        //   a.href = url;
+        //   a.download = url;
+        //   a.setAttribute('download', fname);
+        //   a.click();
+        //   window.URL.revokeObjectURL(url);
+        // }))
     }
   }
 };
