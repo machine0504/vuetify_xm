@@ -337,7 +337,7 @@ export default {
 			console.log(e)
 			this.cityOpts.forEach(val=>{
 				if(val.name==e){
-					window.baseConfig.baseUrl = val.baseUrl;
+					window.baseConfig.baseUrl = val.baseUrl?val.baseUrl:window.baseConfig.baseUrl;
 					this.overlay_city = false;
 					this.routerShow = false;
 					this.$message.success(`切换到${this.dqCity}成功`);
