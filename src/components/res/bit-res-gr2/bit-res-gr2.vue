@@ -4,21 +4,21 @@
 			<bit-input label="所属单位名称" v-model="gr.dwqch" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="个人类别" v-model="gr.grlb" disabled></bit-input>
+			<bit-input required label="个人类别" v-model="gr.grlb" disabled auto-grow></bit-input>
 			<!-- <bit-select label="个人类别" v-model="gr.grlb" :items="$selectList.grlb" disabled item-text="dickey" item-value="dickey"></bit-select> -->
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="个人全称" v-model="gr.grqch" disabled></bit-input>
+			<bit-input required label="个人全称" v-model="gr.grqch" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="证件类别" v-model="gr.zjlb" disabled></bit-input>
+			<bit-input required label="证件类别" v-model="gr.zjlb" disabled auto-grow></bit-input>
 			<!-- <bit-select label="证件类别" v-model="gr.zjlb" :items="$selectList.personzjlb" disabled item-text="dickey" item-value="dickey"></bit-select> -->
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="证件号码" v-model="gr.zjhm" disabled></bit-input>
+			<bit-input required label="证件号码" v-model="gr.zjhm" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="登录账号" v-model="gr.dlzh"  disabled></bit-input>
+			<bit-input required label="登录账号" v-model="gr.dlzh"  disabled auto-grow></bit-input>
 		</v-col>
 
 		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -36,7 +36,7 @@
 		</v-col>
 		<!-- 银行信息 -->
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select label="户籍" v-model="gr.lxs" :items="$ctt_computed_lxs(gr)" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue"
+			<bit-select required label="户籍" v-model="gr.lxs" :items="$ctt_computed_lxs(gr)" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue"
 			:rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -55,39 +55,39 @@
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in gr.lx" :key="j" class="pa-0 px-2">
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" 
-				:rules="validateRules.fixedPhoneRules" clearable></bit-input>
+				<bit-input required v-model="lxObj.gddhhm" :disabled="!ifEdit" maxlength="15" :counter="15" label="固定电话" 
+				:rules="validateRules.fixedPhoneRules" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" 
-				:rules="validateRules.mobileRules" clearable></bit-input>
+				<bit-input required v-model="lxObj.yddhhm" :disabled="!ifEdit" maxlength="11" :counter="11" label="移动电话" 
+				:rules="validateRules.mobileRules" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" 
-				:rules="validateRules.intRules" clearable></bit-input>
+				<bit-input required v-model="lxObj.qqh" :disabled="!ifEdit" maxlength="20" :counter="20" label="QQ号" 
+				:rules="validateRules.intRules" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.wxh" :disabled="!ifEdit" maxlength="50" :counter="50" label="微信号" 
-				:rules="validateRules.NOEmpty" clearable></bit-input>
+				<bit-input required v-model="lxObj.wxh" :disabled="!ifEdit" maxlength="50" :counter="50" label="微信号" 
+				:rules="validateRules.NOEmpty" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" 
-				:rules="validateRules.emailRules" clearable></bit-input>
+				<bit-input required v-model="lxObj.yx" :disabled="!ifEdit" maxlength="50" :counter="50" label="邮箱" 
+				:rules="validateRules.emailRules" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" 
-				:rules="validateRules.postcodeRules" clearable></bit-input>
+				<bit-input required v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" 
+				:rules="validateRules.postcodeRules" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-select v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="联系地址-省"
+				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="联系地址-省"
 				 clearable :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-select v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="联系地址-市"
+				<bit-select required v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="联系地址-市"
 				 clearable :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-select v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
+				<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
 				 clearable :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
@@ -95,15 +95,15 @@
 				maxlength="50" :counter="50" :disabled="!ifEdit" clearable></bit-input>
 			</v-col> -->
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-社区（街坊）"  auto-grow
+				<bit-input required v-model="lxObj.sq" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-社区（街坊）"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
+				<bit-input required v-model="lxObj.lxjdb" :disabled="!ifEdit" maxlength="50" :counter="50" label="联系地址-街道办"  auto-grow
 				:rules="validateRules.NOEmpty" clearable></bit-input>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
-				<bit-input v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="联系地址-详细地址" 
+				<bit-input required v-model="lxObj.lxxxdz" :disabled="!ifEdit" maxlength="100" :counter="100" label="联系地址-详细地址" 
 				:rules="validateRules.NOEmpty" clearable  auto-grow></bit-input>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">

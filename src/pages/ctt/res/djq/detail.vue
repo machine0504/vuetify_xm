@@ -78,14 +78,14 @@ export default {
 					postData.zyxh = this.paramObj.djqxh
 					zy_queryFkxx("djq",this.ywxh,postData).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
-							this.fixdjqtzm(resp.rows)
+							this.bussinfoItems=resp.rows
 						}
 						this.checkIfEdit()
 					})
 				}else{
 					zy_query("djq", {djqxh: this.paramObj.djqxh}).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
-							this.fixdjqtzm(resp.rows)
+							this.bussinfoItems=resp.rows
 						}
 						this.checkIfEdit()
 					})
@@ -97,25 +97,10 @@ export default {
 					//获取数据并校验数据
 					this.yw_obj = resp
 					if(resp && resp.djq && resp.djq.length>0){
-						this.fixdjqtzm(resp.djq)
+						this.bussinfoItems=resp.djq
 					}
 					this.checkIfEdit()
 				})
-			}
-		},
-		//处理后台返回的数据中的地籍区特征码字段
-		fixdjqtzm(lsList){
-			this.bussinfoItems=[]
-			for (let i=0;i < lsList.length;i++){
-				let obj = lsList[i]
-				let tzm = obj.djqtzm
-				if(tzm && tzm.length==2){
-					obj.djqtzm1 = tzm.substring(0,1)
-					obj.djqtzm = tzm.substring(1)
-				}else{
-					obj.djqtzm1 = ''
-				}
-				this.bussinfoItems.push(obj)
 			}
 		},
 		//校验是否编辑
@@ -140,29 +125,18 @@ export default {
 			//校验
 			this.$refs.form.validate()
 			if (this.valid) {
-				let objList = []
-				for(let i=0;i<this.bussinfoItems.length;i++){
-					let obj = this.bussinfoItems[i]
-					if(obj.djqtzm1 && obj.djqtzm){
-						obj.djqtzm = obj.djqtzm1+obj.djqtzm
-					}
-					objList.push(obj)
-				}
 			   const postData = {
 				   ywxh: this.ywxh,
 				   ywbh: this.yw_obj.ywbh,
-				   djq: objList
+				   djq: this.bussinfoItems
 			   }
 			   zy_add('djq',postData).then(resp => {
-					this.$router.back();
-					this.$message.success("操作成功")
-			   }).catch((err) => {
-				    for(let i=0;i<objList.length;i++){
-						let tzm = objList[i].djqtzm
-						if(tzm && tzm.length>1){
-							this.bussinfoItems[i].djqtzm = tzm.substring(tzm.length - 1)
-						}
+					// this.$router.back();
+					this.yw_obj = resp
+					if(resp && resp.djq && resp.djq.length>0){
+						this.bussinfoItems=resp.djq
 					}
+					this.$message.success("操作成功")
 			   })
 			} else {
 			    this.$message.error('输入校验不合格!')

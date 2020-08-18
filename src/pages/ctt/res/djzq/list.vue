@@ -171,7 +171,7 @@
 					this.$setAppBar("地籍子区新建-审核")
 				}else if(this.ywxh == 7833){
 					this.$setAppBar("地籍子区注销-填写")
-				}else if(this.ywxh == 7788){
+				}else if(this.ywxh == 7838){
 					this.$setAppBar("地籍子区注销-审核")
 				}else if (this.ywxh == 7843) {
 					this.$setAppBar("地籍子区变更-填写")
