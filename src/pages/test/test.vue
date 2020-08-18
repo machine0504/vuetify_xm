@@ -1,43 +1,78 @@
 <template>
-	<div>
-		<div v-for="(item,index) in personData" :key="index">
-			<span> 个人序号:{{item.grxh}} </span>
-			<span> 姓名:{{item.grqch}} </span>
-			<span> 身份证号:{{item.zjhm}}</span>
-		</div>
-	</div>
+  <v-row justify="center">
+    <v-btn
+      color="primary"
+      dark
+      @click.stop="dialog = true"
+    >
+      Open Dialog
+    </v-btn>
+
+    <v-dialog
+      v-model="dialog"
+      max-width="290"
+    >
+      <v-card>
+        <v-card-title class="headline">请复制链接使用浏览器打开下载</v-card-title>
+
+        <v-card-text>
+          {{url}}
+		  <input type="text" value="form_tone" id="form_tone">
+        </v-card-text>
+
+        <v-card-actions>
+          <v-spacer></v-spacer>
+
+          <v-btn
+            color="green darken-1"
+            text
+			class="tag-read"
+            data-clipboard-text="我是可以复制的内容，请点击复制" 
+			@click="copy"
+          >
+            复制
+          </v-btn>
+
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialog = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+  </v-row>
 </template>
+
 <script>
-export default {
-	data(){
-	    return{
-			personData:[{
-				"grxh":1,
-				"grqch":"张三",
-				"zjhm":"2371264781241909"
-			},{
-				"grxh":2,
-				"grqch":"李四",
-				"zjhm":"1238218312131321"
-			},{
-				"grxh":3,
-				"grqch":"王五",
-				"zjhm":"12837128312831231"
-			}]
-	    }
+import Clipboard from 'clipboard';
+  export default {
+    data () {
+      return {
+		dialog: false,
+		url:'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1',
+      }
 	},
-    created() {
-
-    },
-	async mounted() {
-
-	},
-	methods:{
-
+	methods: {
+		// copy(){
+		// 	var oInput = document.createElement("input");
+		// 	oInput.value = "aaaacccc";
+		// 	document.body.appendChild(oInput);
+		// 	oInput.select(); // 选择对象
+		// 	document.execCommand("Copy"); // 执行浏览器复制命令
+		// 	oInput.className = "oInput";
+		// 	oInput.style.display = "none";
+		// 	this.$message.success("链接复制成功!");
+		// },
+		copy() {
+			var copycode = document.getElementById("form_tone");
+			console.log(copycode.value);
+			copycode.value = "aaaacccsdf"
+            copycode.select(); // 选择对象
+            document.execCommand("Copy"); // 执行浏览器复制命令
+		}
 	}
-	
-}
+  }
 </script>
-<style lang="scss">
-
-</style>
