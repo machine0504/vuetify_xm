@@ -8,11 +8,11 @@
 		</v-col> -->
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
-			 maxlength="6" :counter="6" autofocus="" clearable auto-grow ></bit-input>
+			 maxlength="6" :counter="6" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="单位全称" :disabled="true" v-model="dw.dwqch"  maxlength="50" :counter="50"
-			 autofocus="" clearable auto-grow></bit-input>
+			 clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select label="单位类别" :disabled="true" v-model="dw.dwlb" item-text="dickey" item-value="dickey" 
@@ -58,7 +58,7 @@
 			 :disabled="true"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="说明" :disabled="true" v-model="dw.shm"  maxlength="100" :counter="100" autofocus="" clearable auto-grow ></bit-input>
+			<bit-input label="说明" :disabled="true" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
 		</v-col>
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in dw.lx" :key="j" class="pa-0 ma-0">
