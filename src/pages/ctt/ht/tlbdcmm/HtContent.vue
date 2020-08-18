@@ -253,7 +253,7 @@
 
         <p><strong>第四条</strong>甲、乙双方就不动产买卖过程涉及的有关税费，按
             <ht-select v-model="htnr.t4d1"
-                       :history="history.t4d1"
+                       :history.sync="history.t4d1"
                        :items="['1','2','3','4']"
                        sm />
             定:
@@ -354,7 +354,7 @@
         <p><strong>第十六条</strong> 本合同未尽事宜，各方可易行签订补充协议。</p>
         <p><strong>第十七条</strong> 其他约事项:
             <ht-text-area-auto-complete v-model="htnr.t17d1"
-                                        :history="history.t17d1" />
+                                        :history.sync="history.t17d1" />
         </p>
         <p><strong>第十八条</strong> 本合同一式
             <ht-auto-complete v-model="htnr.t18d1"
