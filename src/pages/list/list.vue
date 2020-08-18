@@ -335,7 +335,7 @@ export default {
 			}
 			console.log(path)
 			if(path){
-				this.$bit.router.push(path,{...this.keyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:''});
+				this.$bit.router.push(path,{...this.keyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 			}
 		},
 		//地图
