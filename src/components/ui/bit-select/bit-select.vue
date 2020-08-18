@@ -2,6 +2,7 @@
 	<div class="select-container">
 		<v-select
 			class="bit-select-com"
+			:class="{'bit-required':required}"
 			persistent-hint
 			hide-details="auto"
 			:rules="rules"
@@ -85,7 +86,11 @@ export default {
 		itemValue:{
 			type: String,
 			default: 'value'
-		}
+		},
+		required: {
+			type: Boolean,
+			default: false
+		},
 	},
 	data() {
 		return {
@@ -103,7 +108,7 @@ export default {
 		}
 
 		this.$emit('input',this.selectVal);
-		this.$emit('change',this.selectVal);
+		this.$emit('change',this.selectVal,this.items[0]);
 	},
 	watch:{
 		value(nVal,oVal){

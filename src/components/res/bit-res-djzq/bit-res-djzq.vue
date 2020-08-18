@@ -18,6 +18,7 @@
 				   sm="6"
 				   lg="4">
 				<bit-input label="地籍子区名称"
+						   required
 						   v-model="djzq.djzqmc"
 						   :rules="validateRules.NOEmpty"
 						   maxlength="100"
@@ -40,6 +41,7 @@
 				   sm="6"
 				   lg="4">
 				<bit-input label="地籍子区代码"
+						   required
 						   v-model="djzq.jfcdm"
 						   :rules="[...validateRules.onlyNum,...validateRules.length(3)]"
 						   maxlength="3"
@@ -53,6 +55,7 @@
 				   sm="6"
 				   lg="4">
 				<bit-input label="社区（街坊）/村组"
+						   required
 						   v-model="djzq.sq"
 						   :rules="validateRules.NOEmpty"
 						   maxlength="100"
@@ -66,6 +69,8 @@
 				   sm="6"
 				   lg="4">
 				<bit-input label="地籍子区面积"
+				           required
+						   auto-grow
 						   v-model="djzq.jfcmj"
 						   :rules="validateRules.mjRules"
 						   suffix="㎡"

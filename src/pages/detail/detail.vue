@@ -11,32 +11,32 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></gr>
+							<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></f>
+							<jd-f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-f>
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></f>
+							<yd-f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
+							<jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}" ></ql>
+							<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-ql>
 						</template>
 			
 				</div>
@@ -136,9 +136,12 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import hd from '@/components/modules/hd.vue';
-import gr from '@/components/modules/gr.vue';
-import f from '@/components/modules/f.vue';
-import ql from '@/components/modules/ql.vue';
+import ydGr from '@/components/modules/yd-gr.vue';
+import jdGr from '@/components/modules/jd-gr.vue';
+import ydF from '@/components/modules/yd-f.vue';
+import jdF from '@/components/modules/jd-f.vue';
+import ydQl from '@/components/modules/yd-ql.vue';
+import jdQl from '@/components/modules/jd-ql.vue';
 // import gh from "@/components/modules/gh.vue";
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from "@/components/modules/ghd.vue";
@@ -146,7 +149,7 @@ import ydht from "@/components/modules/ydht.vue";
 import jdht from "@/components/modules/jdht.vue";
 // import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,hd,gr,f,ql, ydht, jdht,ghd},
+  components:{upLoad,hd,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ydht,jdht,ghd},
 	data(){
 	    return{
 				formRules,
@@ -169,6 +172,20 @@ export default {
 					str:'',
 					path:'',
 					param:''
+				},
+				qlDefaultData:{
+					jd:{
+						syq:{},
+						dyq:{},
+						yyq:{},
+						xzq:{}
+					},
+					yd:{
+						syq:{},
+						dyq:{},
+						yyq:{},
+						xzq:{}
+					}
 				},
 				ghinfo: "水、电、气、有线电视联动过户",
 				ydht: "收款信息",
@@ -217,6 +234,20 @@ export default {
 				str:'',
 				path:'',
 				param:''
+			}
+			this.qlDefaultData = {
+				jd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				},
+				yd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				}
 			}
 			if(this.$route.query.ywbh && this.$route.query.ywxh){
 				this.isLoad = true;
@@ -267,23 +298,16 @@ export default {
 		//根据ywbh获取详情
 		async getDetailDataFn() {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
-		
 				this.modulesData = await this.$bit.modulesData(res);
 				console.log(777,this.modulesData)
-				
-				this.modulesData.jd_ql.syq.cjjg = this.modulesData.jd_ql.syq.cjjg?this.modulesData.jd_ql.syq.cjjg:this.modulesData.hd.jd_cjjg;
-				this.modulesData.jd_ql.syq.hdjdydm = this.modulesData.jd_ql.syq.hdjdydm?this.modulesData.jd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.jd_ql.dyq.hdjdydm = this.modulesData.jd_ql.dyq.hdjdydm?this.modulesData.jd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.jd_ql.yyq.hdjdydm = this.modulesData.jd_ql.yyq.hdjdydm?this.modulesData.jd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.jd_ql.xzq.hdjdydm = this.modulesData.jd_ql.xzq.hdjdydm?this.modulesData.jd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				
-				this.modulesData.yd_ql.syq.cjjg = this.modulesData.yd_ql.syq.cjjg?this.modulesData.yd_ql.syq.cjjg:this.modulesData.hd.yd_cjjg;
-				this.modulesData.yd_ql.syq.hdjdydm = this.modulesData.yd_ql.syq.hdjdydm?this.modulesData.yd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.yd_ql.dyq.hdjdydm = this.modulesData.yd_ql.dyq.hdjdydm?this.modulesData.yd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.yd_ql.yyq.hdjdydm = this.modulesData.yd_ql.yyq.hdjdydm?this.modulesData.yd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.yd_ql.xzq.hdjdydm = this.modulesData.yd_ql.xzq.hdjdydm?this.modulesData.yd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				
-				
+				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
+				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
+				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
+				this.qlDefaultData.jd.xzq = this.modulesData.jd_ql.xzq[0]?this.modulesData.jd_ql.xzq[0]:{};
+				this.qlDefaultData.yd.syq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0]:{};
+				this.qlDefaultData.yd.dyq = this.modulesData.yd_ql.dyq[0]?this.modulesData.yd_ql.dyq[0]:{};
+				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
+				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				//角色判断
 				await this.roleType();
 				await this.btnTypeFn();
@@ -455,7 +479,7 @@ export default {
 				await this.$loading.hide();
 				await this.$bit.scrollToErr();
 			}
-			// console.log(this.modulesData)
+			console.log(this.modulesData)
 		},
 		//分享二维码
 		async shareFn(str,path,param) {
@@ -519,7 +543,7 @@ export default {
 						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 							await this.$loading.hide();
 							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-								await this.init();
+								await this.$bit.router.back();
 							}}])
 						}).catch(async err=>{
 							await this.$loading.hide();

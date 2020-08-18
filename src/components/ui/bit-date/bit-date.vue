@@ -4,6 +4,7 @@
 			<template v-slot:activator="{ on, attrs }">
 				<v-text-field
 					class="bit-input-com bit-date-com"
+					:class="{'bit-required':required}"
 					persistent-hint
 					hide-details="auto"
 					:rules="disabled?[]:rules"
@@ -20,7 +21,7 @@
 					v-model="inputVal"
 					v-bind="attrs"
 					v-on="on"
-					:placeholder="placeholder"
+					:placeholder="!disabled?placeholder:'未获取到值'"
 					@click:append="menu = true"
 					@input="inputFn"
 					@change="changeFn"
@@ -58,7 +59,7 @@ export default {
 		},
 		placeholder: {
 			type: String,
-			default: '未获取到值'
+			default: '请选择日期'
 		},
 		disabled: {
 			type: Boolean,
@@ -103,7 +104,11 @@ export default {
 		max:{
 			type:String,
 			default:''
-		}
+		},
+		required: {
+			type: Boolean,
+			default: false
+		},
 	},
 	data() {
 		return {

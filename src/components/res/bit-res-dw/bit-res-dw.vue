@@ -6,18 +6,17 @@
 							 item-text="dwqch" item-value="dwxh" clearable  auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="父级单位名称" v-model="dw.fjdwqch" disabled auto-grow></bit-input>				 
 		</v-col> -->
-		<!-- 与联系中的区县重复，已去掉 -->
-		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
-			 maxlength="6" :counter="6" autofocus="" clearable auto-grow ></bit-input>
-		</v-col> -->
+			 maxlength="6" :counter="6" clearable auto-grow ></bit-input>
+		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
 			 item-value="dickey" :rules="validateRules.NOEmpty" :items="$selectList.dwlx"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input required label="单位全称" :disabled="!ifEdit" v-model="dw.dwqch"   :rules="validateRules.NOEmpty"
-			 maxlength="50" :counter="50" autofocus="" clearable auto-grow ></bit-input>
+			<bit-input required label="单位全称" :disabled="!ifEdit" v-model="dw.dwqch" :rules="validateRules.NOEmpty"
+			 maxlength="50" :counter="50" clearable auto-grow ></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="证件类别" :disabled="!ifEdit" v-model="dw.zjlb"   item-text="dickey"
@@ -25,6 +24,10 @@
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input required label="证件号码" :disabled="!ifEdit" v-model="dw.zjhm" maxlength="50" :rules="validateRules.NOEmpty"
+			 :counter="50" clearable auto-grow></bit-input>
+		</v-col>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
+			<bit-input label="角色" :disabled="!ifEdit" v-model="dw.js" maxlength="50"
 			 :counter="50" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -48,7 +51,7 @@
 			<bit-date required label="资质失效日期" placeholder="未获取到值" v-model="dw.zzsx2rq" :rules="validateRules.dateIsAfter(dw.zzsx1rq)" :disabled="!ifEdit"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" autofocus="" clearable auto-grow ></bit-input>
+			<bit-input label="说明" :disabled="!ifEdit" v-model="dw.shm"  maxlength="100" :counter="100" clearable auto-grow ></bit-input>
 		</v-col>
 		<!-- 联系信息 -->
 		<v-row v-for="(lxObj,j) in dw.lx" :key="j" class="pa-0 ma-0">

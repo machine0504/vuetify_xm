@@ -145,6 +145,11 @@ export default {
 			tip:'',
 		};
 	},
+	created() {
+		if(this.uppercase&&this.inputVal){
+			this.tip = this.$bit.digitUppercase(this.inputVal)
+		}
+	},
 	watch: {
 		value(nVal, oVal) {
 			this.inputVal = this.date?(nVal?nVal+'':'').split(' ')[0]:nVal;

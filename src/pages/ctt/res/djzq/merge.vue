@@ -58,7 +58,7 @@
 			if(this.paramObj.type == 'zyhb'){
 				//vuex获取待合并地籍子区信息
 				let lsList = this.$store.state.CTTYw.zy.origins
-				this.oldItems=this.fixdjzqtzm(lsList)
+				this.oldItems=lsList
 				//默认将第一个待合并户信息复制到合并后的户
 				this.bussinfo = JSON.parse(JSON.stringify(this.oldItems[0]))
 				this.bussinfo.ywbh = null;
@@ -88,10 +88,10 @@
 					if(resp && resp.djzqs && resp.djzqs.length>0){
 						let djzqs = resp.djzqs[0]
 						if(djzqs.olddjzq){
-							this.oldItems=this.fixdjzqtzm(djzqs.olddjzq)
+							this.oldItems=djzqs.olddjzq
 						}
 						if(djzqs.djzq){
-							let objList=this.fixdjzqtzm(djzqs.djzq)
+							let objList=djzqs.djzq
 							if(objList&&objList.length>0){
 								this.bussinfo=objList[0]
 							}
@@ -103,7 +103,7 @@
 			//校验是否编辑
 			checkIfEdit(){
 				if(this.paramObj.ywbh && this.yw_obj && this.yw_obj.ztmc && this.yw_obj.ztmc =='进行中' && this.yw_obj.hdwzh && this.yw_obj.hdwzh =='首活动'){//业务列表至详细
-					if(this.ywxh == 7803){
+					if(this.ywxh == 7853){
 						this.is_show_btn = true
 					}
 				}else if(this.paramObj.type == 'zyhb'){//新建first
@@ -112,19 +112,6 @@
 					this.is_show_btn = false
 				}
 			},
-			//处理后台返回的数据中的地籍子区特征码字段
-			fixdjzqtzm(lsList){
-				for (let i=0;i < lsList.length;i++){
-					let tzm = lsList[i].djzqtzm
-					if(tzm && tzm.length==2){
-						lsList[i].djzqtzm1 = tzm.substring(0,1)
-						lsList[i].djzqtzm = tzm.substring(1)
-					}else{
-						lsList[i].djzqtzm1 = ''
-					}
-				}
-				return lsList
-			},
 			/**
 			 * 合并
 			 */
@@ -132,9 +119,6 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					if(this.bussinfo.djzqtzm1 && this.bussinfo.djzqtzm){
-						this.bussinfo.djzqtzm = this.bussinfo.djzqtzm1+this.bussinfo.djzqtzm
-					}
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh:this.yw_obj.ywbh,
@@ -144,14 +128,13 @@
 						}]
 					}
 					zyMerge('djzq', pData).then(resp => {
-						this.$router.back();
-						this.$message.success("操作成功");
-					}).catch((err) => {
-						let tzm = this.bussinfo.djzqtzm
-						if(tzm && tzm.length>1){
-							this.bussinfo.djzqtzm = tzm.substring(tzm.length - 1)
+						// this.$router.back();
+						this.yw_obj=resp
+						if(resp.djzqs[0].djzq){
+							this.bussinfo=resp.djzqs[0].djzq[0]
 						}
-					});
+						this.$message.success("操作成功");
+					})
 				} else {
 					this.$message.error("输入校验不合格!");
 				}
