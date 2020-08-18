@@ -8,7 +8,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5" v-for="(djzqItem,i) in bussinfoItems" :key="i">
 					<v-card-text>
-						<bit-res-djzq :djzq="djzqItem" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-djzq>
+						<bit-res-djzq :djzq="djzqItem" :ywbh="yw_obj.ywbh" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-djzq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -30,7 +30,8 @@ import {
 	zy_add,
 	zyCancel,
 	zy_query,
-	zy_queryywdetail
+	zy_queryywdetail,
+	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js'
 
 export default {
@@ -75,12 +76,23 @@ export default {
 		getdjzqAndYw(){
 			let postData = {}
 			if(this.paramObj.djzqxh){
-				zy_query("djzq", {djzqxh: this.paramObj.djzqxh}).then(resp => {
-					if(resp && resp.rows && resp.rows.length>0){
-						this.fixdjzqtzm(resp.rows)
-					}
-					this.checkIfEdit()
-				})
+				if(this.paramObj.type==='zyfk'){
+					postData.zyxh = this.paramObj.djzqxh
+					zy_queryFkxx("djzq",this.ywxh,postData).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.bussinfoItems=resp.rows
+						}
+						this.checkIfEdit()
+					})
+				}else{
+					zy_query("djzq", {djzqxh: this.paramObj.djzqxh}).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							this.bussinfoItems=resp.rows
+						}
+						this.checkIfEdit()
+					})
+				}
+				
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 				zy_queryywdetail('djzq',postData).then(resp => {
@@ -88,25 +100,10 @@ export default {
 					//获取数据并校验数据
 					this.yw_obj = resp
 					if(resp && resp.djzq && resp.djzq.length>0){
-						this.fixdjzqtzm(resp.djzq)
+						this.bussinfoItems=resp.djzq
 					}
 					this.checkIfEdit()
 				})
-			}
-		},
-		//处理后台返回的数据中的地籍子区特征码字段
-		fixdjzqtzm(lsList){
-			this.bussinfoItems=[]
-			for (let i=0;i < lsList.length;i++){
-				let obj = lsList[i]
-				let tzm = obj.djzqtzm
-				if(tzm && tzm.length==2){
-					obj.djzqtzm1 = tzm.substring(0,1)
-					obj.djzqtzm = tzm.substring(1)
-				}else{
-					obj.djzqtzm1 = ''
-				}
-				this.bussinfoItems.push(obj)
 			}
 		},
 		//校验是否编辑
@@ -131,29 +128,18 @@ export default {
 			//校验
 			this.$refs.form.validate()
 			if (this.valid) {
-				let objList = []
-				for(let i=0;i<this.bussinfoItems.length;i++){
-					let obj = this.bussinfoItems[i]
-					if(obj.djzqtzm1 && obj.djzqtzm){
-						obj.djzqtzm = obj.djzqtzm1+obj.djzqtzm
-					}
-					objList.push(obj)
-				}
 			   const postData = {
 				   ywxh: this.ywxh,
 				   ywbh: this.yw_obj.ywbh,
-				   djzq: objList
+				   djzq: this.bussinfoItems
 			   }
 			   zy_add('djzq',postData).then(resp => {
-					this.$router.back();
-					this.$message.success("操作成功")
-			   }).catch((err) => {
-				    for(let i=0;i<objList.length;i++){
-						let tzm = objList[i].djzqtzm
-						if(tzm && tzm.length>1){
-							this.bussinfoItems[i].djzqtzm = tzm.substring(tzm.length - 1)
-						}
+					// this.$router.back();
+					this.yw_obj = resp
+					if(resp && resp.djzq && resp.djzq.length>0){
+						this.bussinfoItems=resp.djzq
 					}
+					this.$message.success("操作成功")
 			   })
 			} else {
 			    this.$message.error('输入校验不合格!')

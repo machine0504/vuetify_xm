@@ -53,6 +53,11 @@ export default [
 			    component: () => import('../pages/ctt/yw/pubyw/processCtt'),
 			    meta:{ title: '业务进度',cttBar: true}
 			},
+			{
+			    path: 'yw/pubyw/queryList',
+			    component: () => import('../pages/ctt/yw/pubyw/queryList'),
+			    meta:{ title: '查询'}
+			},
         ]
     }
 ]

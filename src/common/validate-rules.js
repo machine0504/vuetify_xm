@@ -231,6 +231,17 @@ export const intMaxLength = (len) => {
     ]
 }
 
+//只能输入正整数，最长多少位,可为空
+export const intMaxLengthNull = (len) => {
+    return [
+        v => !v || (/^[1-9]\d*$/.test(v)) || '只能输入正整数',
+        v => {
+            v = v + ''
+            return !v || (v && v.length && v.length <= len) || `长度最大为${len}位`
+        },
+    ]
+}
+
 //只能输入纯数字不带小数点
 export const onlyNum = [
 		v => !!v || '不能为空',
@@ -370,6 +381,7 @@ export const formRules = {
     dateIsBefore,
 	float2Rules,
 	floorRules,
+	emailRules
 }
 
 export default {
@@ -388,6 +400,7 @@ export default {
     float6Rules,
     intRules,
     intMaxLength,
+	intMaxLengthNull,
     bankRules,
     moneyRules,
     nullableAndMinLength,
@@ -404,5 +417,6 @@ export default {
     dateIsBefore,
 	float2Rules,
 	floorRules,
-	onlyNum
+	onlyNum,
+	emailRules
 }

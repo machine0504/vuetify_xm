@@ -37,7 +37,7 @@
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
-        label="金融许可证机构编码"
+        label="统一社会信用代码"
         color="#9575cd"
         v-model="card"
         :rules="rules"
@@ -60,16 +60,6 @@
         label="通讯地址"
         color="#9575cd"
         v-model="txdz"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-format-list-numbered"
-        label="邮政编码"
-        color="#9575cd"
-        v-model="yzbm"
         :rules="rules"
       ></v-text-field>
     </v-col>
@@ -112,6 +102,7 @@
         color="#9575cd"
         v-model="wtdlrqc"
         :rules="rules"
+        disabled
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -122,6 +113,7 @@
         color="#9575cd"
         v-model="wtdlrzjhm"
         :rules="rules"
+        disabled
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -168,11 +160,10 @@ export default {
       frdbzjhm: "",
       sshy: "",
       txdz: "",
-      yzbm: "",
       wtdlrqc: "",
       wtdlrzjhm:"",
       wtdlrlxdh: "",
-      istls: true
+      istls: true,
     };
   },
   components: {

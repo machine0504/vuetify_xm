@@ -39,7 +39,7 @@
 									</v-row>
 								</v-card-title>
 								<v-card-text>
-									<bit-res-h :h="hItem" class_in="pa-0 px-2" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
+									<bit-res-h :h="hItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="is_btn_add" :isFristSave="isFristSave" :zxhItems="zh1"></bit-res-h>
 								</v-card-text>
 							</v-card>
 						</div>
@@ -139,7 +139,8 @@
 		zyCancel,
 		quickCreateHu,
 		zy_queryywdetail,
-		zy_querybycjrdwmc_all
+		zy_querybycjrdwmc_all,
+		zy_queryFkxx
 	} from '@/apis/ctt-yw/zy.js'
 
 
@@ -284,14 +285,24 @@
 			getHAndYw() {
 				let postData = {}
 				if (this.paramObj.hxh) {
-					zy_query("h", {
-						hxh: this.paramObj.hxh
-					}).then(resp => {
-						if (resp && resp.rows && resp.rows.length > 0) {
-							this.bussinfoItems = resp.rows
-						}
-						this.checkIfEdit()
-					})
+					if(this.paramObj.type==='zyfk'){
+						postData.zyxh = this.paramObj.hxh
+						zy_queryFkxx("h",this.ywxh,postData).then(resp => {
+							if(resp && resp.rows && resp.rows.length>0){
+								this.bussinfoItems = resp.rows
+							}
+							this.checkIfEdit()
+						})
+					}else{
+						zy_query("h", {
+							hxh: this.paramObj.hxh
+						}).then(resp => {
+							if (resp && resp.rows && resp.rows.length > 0) {
+								this.bussinfoItems = resp.rows
+							}
+							this.checkIfEdit()
+						})
+					}
 				} else if (this.paramObj.ywbh) {
 					postData.ywbh = this.paramObj.ywbh
 					zy_queryywdetail('h', postData).then(resp => {

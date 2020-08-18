@@ -9,7 +9,7 @@
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="资金托管金额" suffix="元" v-model="busiDaTa.zjjg_jgje"></bit-input>
+                <bit-input auto-grow label="资金托管金额" suffix="元" uppercase v-model="busiDaTa.zjjg_jgje"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select auto-grow label="资金托管银行名称" v-model="busiDaTa.zjjg_khyh" :items="items"></bit-select>
@@ -41,13 +41,29 @@
 export default {
   data() {
     return {
-      items: ["中国银行股份有限公司连云港新浦支行", "中国建设银行股份有限公司连云港城南支行","中国农业银行股份有限公司连云港分行营业部","交通银行股份有限公司连云港新浦支行",
-      "中国工商银行股份有限公司连云港分行营业部","中国邮政储蓄银行股份有限公司连云港分行营业部","上海浦东发展银行股份有限公司连云港分行",
-      "连云港东方农村商业银行营业部","南京银行股份有限公司连云港分行","江苏银行股份有限公司连云港苍梧支行","华夏银行股份有限公司连云港分行",
-      "苏州银行股份有限公司连云港分行","兴业银行股份有限公司连云港分行","江苏张家港农村商业银行股份有限公司连云港新浦支行",
-      "江苏太仓农村商业银行股份有限公司新浦支行","中国民生银行股份有限公司连云港分行","中国光大银行股份有限公司连云港分行营业部","恒丰银行股份有限公司连云港分行"],
+      items: [
+        "中国银行股份有限公司连云港新浦支行",
+        "中国建设银行股份有限公司连云港城南支行",
+        "中国农业银行股份有限公司连云港分行营业部",
+        "交通银行股份有限公司连云港新浦支行",
+        "中国工商银行股份有限公司连云港分行营业部",
+        "中国邮政储蓄银行股份有限公司连云港分行营业部",
+        "上海浦东发展银行股份有限公司连云港分行",
+        "连云港东方农村商业银行营业部",
+        "南京银行股份有限公司连云港分行",
+        "江苏银行股份有限公司连云港苍梧支行",
+        "华夏银行股份有限公司连云港分行",
+        "苏州银行股份有限公司连云港分行",
+        "兴业银行股份有限公司连云港分行",
+        "江苏张家港农村商业银行股份有限公司连云港新浦支行",
+        "江苏太仓农村商业银行股份有限公司新浦支行",
+        "中国民生银行股份有限公司连云港分行",
+        "中国光大银行股份有限公司连云港分行营业部",
+        "恒丰银行股份有限公司连云港分行",
+      ],
       grData: [],
       busiDaTa: {},
+      hdjgdata:{}
     };
   },
   props: {
@@ -67,12 +83,19 @@ export default {
       type: String,
       default: "",
     },
+    hdjg: {
+      type: Object,
+      default: ()=>{
+        return {}
+      }
+    },
   },
   created() {
     this.grData = this.item;
     this.busiDaTa = this.data;
-    (this.busiDaTa.zjjg_khyh = "中国银行股份有限公司连云港新浦支行"),
-      (this.busiDaTa.zjjg_skfqc = this.grData[0].grqch);
+    this.hdjgdata=this.hdjg
+    this.busiDaTa.zjjg_khyh = "中国银行股份有限公司连云港新浦支行",
+    this.busiDaTa.zjjg_skfqc = this.grData[0].grqch;
   },
   watch: {
     item(nVal, oVal) {
@@ -81,6 +104,13 @@ export default {
     data(nVal, oVal) {
       this.busiDaTa = nVal;
     },
+    hdjg:{
+      deep:true,
+      handler(nVal, oVal){
+        this.hdjgdata=nVal
+        this.$set(this.busiDaTa,'zjjg_jgje',this.hdjgdata.jd_cjjg)
+      }
+    }
   },
 };
 </script>
