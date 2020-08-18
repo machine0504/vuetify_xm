@@ -130,20 +130,62 @@ export default {
 		//获取config.json
 		async getConfigJson(callback) {
 			this.dqCity = window.baseConfig.name;
-			let res = [{
-					"name": "aws",
-					"sship": "172.31.3.230",
-					"sshport": "22022",
-					"devenv": {
-						"type": "aws-test",
-						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
-						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
-
-					},
+			let res = [
+				{
+					"name": "北京市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
 					"testenv": {
-						"type": "aws-prod",
-						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
-						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
+					}
+				}, {
+					"name": "南京市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
+					}
+				}, {
+					"name": "宝鸡市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
+					}
+				}, {
+					"name": "盐城市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
 					}
 				}, {
 					"name": "连云港市",
@@ -184,6 +226,21 @@ export default {
 						"androidversion": ""
 					}
 				}
+				// ,  {
+				// 	"name": "aws",
+				// 	"sship": "172.31.3.230",
+				// 	"sshport": "22022",
+				// 	"devenv": {
+				// 		"type": "aws-test",
+				// 		"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
+				// 		"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
+				// 	},
+				// 	"testenv": {
+				// 		"type": "aws-prod",
+				// 		"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
+				// 		"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
+				// 	}
+				// }
 			]
 			res.forEach(val=>{
 				for(let obj in val){
