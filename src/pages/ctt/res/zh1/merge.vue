@@ -77,6 +77,8 @@
 				this.zhxx.zhdjdydm = null;
 				this.zhxx.zhbm = null;
 				this.zhxx.zl = null;
+				this.zhxx.zslt = null;
+				this.zhxx.zyxt = null;
 				this.checkIfEdit()
 			}else{
 				this.getZdAndYw()
@@ -173,7 +175,7 @@
 					zyMerge("zh1", postData).then(resp => {
 						this.yw_obj = resp
 						this.zhxx = resp.zh1s[0].zh1[0]
-						this.$router.back();
+						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})
 				} else {

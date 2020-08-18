@@ -75,5 +75,9 @@ export default [{
   path: '/user/myinfo',
   name: 'myinfo',
   component: () => import('../pages/user/myinfo/index')
+},{
+  path: '/test/array',
+  name: 'array',
+  component: () => import('../pages/test/array')
 }
 ]

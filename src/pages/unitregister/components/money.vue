@@ -66,16 +66,6 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-format-list-numbered"
-        label="邮政编码"
-        color="#9575cd"
-        v-model="yzbm"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
         prepend-icon="mdi-account"
         label="法定代表人名称"
         color="#9575cd"
@@ -112,6 +102,7 @@
         color="#9575cd"
         v-model="wtdlrqc"
         :rules="rules"
+        disabled
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -122,6 +113,7 @@
         color="#9575cd"
         v-model="wtdlrzjhm"
         :rules="rules"
+        disabled
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -168,11 +160,10 @@ export default {
       frdbzjhm: "",
       sshy: "",
       txdz: "",
-      yzbm: "",
       wtdlrqc: "",
       wtdlrzjhm:"",
       wtdlrlxdh: "",
-      istls: true
+      istls: true,
     };
   },
   components: {

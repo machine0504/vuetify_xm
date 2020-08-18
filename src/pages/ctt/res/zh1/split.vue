@@ -84,6 +84,8 @@
 					newZh1.zhdjdydm = null;
 					newZh1.zhbm = null;
 					newZh1.zl = null;
+					newZh1.zslt = null;
+					newZh1.zyxt = null;
 					this.newItems.push(newZh1);
 					let newZh2 = JSON.parse(JSON.stringify(this.bussinfo));
 					newZh2.ywbh = null;
@@ -91,6 +93,8 @@
 					newZh2.zhdjdydm = null;
 					newZh2.zhbm = null;
 					newZh2.zl = null;
+					newZh2.zslt = null;
+					newZh2.zyxt = null;
 					this.newItems.push(newZh2);
 				}else{
 					this.$message.error("列表界面至变更详情界面数据为空,请核实")
@@ -217,7 +221,7 @@
 						for(let i=0;i<this.newItems.length;i++){
 							this.newItems[i].sfydt+=''
 						}
-						this.$router.back();
+						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})
 				} else {

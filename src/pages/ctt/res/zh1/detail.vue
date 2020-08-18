@@ -10,7 +10,7 @@
 					<v-form ref="form" v-model="valid">
 						<v-card class="mb-5 blue lighten-5" v-for="(zhItem,i) in bussinfoItems" :key="i">
 							<v-card-text>
-								<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-zh1>
+								<bit-res-zh1 :zh1="zhItem" class_in="pa-0 px-2" :ywbh="yw_obj.ywbh" :ifEdit="!is_success" :isAdd="isAdd" :zdxhItems="zdxhItems"></bit-res-zh1>
 							</v-card-text>
 						</v-card>
 					</v-form>
@@ -32,7 +32,8 @@ import {
 	zyCancel,
 	zy_query,
 	zy_queryywdetail,
-	zy_querybycjrdwmc_all
+	zy_querybycjrdwmc_all,
+	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js';
 	
 export default {
@@ -90,15 +91,28 @@ export default {
 		getZdAndYw(){
 			let postData = {}
 			if(this.paramObj.zxh){
-				zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
-					if(resp && resp.rows && resp.rows.length>0){
-						for(let i=0;i<resp.rows.length;i++){
-							resp.rows[i].sfydt+=''
+				if(this.paramObj.type==='zyfk'){
+					postData.zyxh = this.paramObj.zxh
+					zy_queryFkxx("zh1",this.ywxh,postData).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							for(let i=0;i<resp.rows.length;i++){
+								resp.rows[i].sfydt+=''
+							}
+							this.bussinfoItems = resp.rows
 						}
-						this.bussinfoItems = resp.rows
-					}
-					this.checkIfEdit()
-				})
+						this.checkIfEdit()
+					})
+				}else{
+					zy_query("zh1", { zxh: this.paramObj.zxh }).then(resp => {
+						if(resp && resp.rows && resp.rows.length>0){
+							for(let i=0;i<resp.rows.length;i++){
+								resp.rows[i].sfydt+=''
+							}
+							this.bussinfoItems = resp.rows
+						}
+						this.checkIfEdit()
+					})
+				}
 			}else if(this.paramObj.ywbh){
 				postData.ywbh = this.paramObj.ywbh
 				zy_queryywdetail('zh1',postData).then(resp => {
@@ -194,7 +208,7 @@ export default {
 							
 						}
 					}
-					this.$router.back();
+					// this.$router.back();
 					this.$message.success("操作成功")
 			   })
 			} else {
