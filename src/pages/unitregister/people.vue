@@ -23,14 +23,8 @@
       <government v-else-if="government" ref="government"></government>
       <resouce v-else-if="resouce" ref="resouce"></resouce>
       <other v-else-if="other" ref="other"></other>
-
       <v-row justify="center" align="center">
-        <v-checkbox
-          v-model="checkbox"
-          :rules="[v => !!v || '请同意注册相关协议']"
-          required
-          color="green"
-        >
+        <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
           <template v-slot:label>
             <div @click.stop>
               是否同意?
@@ -59,7 +53,7 @@ export default {
   data() {
     const defaultForm = Object.freeze({
       dwlb: "消费者",
-      zjlb: ""
+      zjlb: "",
     });
     return {
       form: Object.assign({}, defaultForm),
@@ -70,7 +64,7 @@ export default {
       items: JSON.parse(window.localStorage.getItem("tempSelectList")).dwlx,
       dwlb: "",
       valid: true,
-      typerules: [v => !!v || "单位名称不能为空"],
+      typerules: [(v) => !!v || "单位名称不能为空"],
       //开发企业
       company: false,
       //银行
@@ -80,7 +74,7 @@ export default {
       //中介机构
       resouce: false,
       //非开发企业
-      other: false
+      other: false,
     };
   },
   components: {
@@ -88,134 +82,229 @@ export default {
     money,
     government,
     resouce,
-    other
+    other,
   },
   methods: {
-    goPage() {
+    async goPage() {
       if (this.$refs.form.validate()) {
         //开发企业
         if (this.company) {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.dwlb,
-              dwqch: this.$refs.company.name,
-              zjlb: this.$refs.company.zjlb,
-              zjhm: this.$refs.company.card,
-              sshy: this.$refs.company.sshy,
-              fddbrqc: this.$refs.company.person,
-              fddbrzjlb: this.$refs.company.frdbzjmc,
-              fddbrzjhm: this.$refs.company.frdbzjhm,
-              txdz: this.$refs.company.txdz,
-              yzbm: this.$refs.company.yzbm,
-              qyzzzsh: this.$refs.company.qyzzzsh,
-              fzrqch: this.$refs.company.wtdlrqc,
-              fzrzjhm:this.$refs.company.wtdlrzjhm,
-              fzrlxdh: this.$refs.company.wtdlrlxdh
+          await this.$http
+            .post("/publicSecurity/identityVerification", {
+              grqch: this.$refs.company.person,
+              zjhm: this.$refs.company.frdbzjhm,
             })
-            .then(res => {
-              this.$router.replace("/user/swtichroles");
-            })
-            .catch(err => {
-              console.log(err);
+            .then(async (res) => {
+              if (res.sfpp === "1") {
+                await this.$http
+                  .post("/organization/register", {
+                    dwlb: this.dwlb,
+                    dwqch: this.$refs.company.name,
+                    zjlb: this.$refs.company.zjlb,
+                    zjhm: this.$refs.company.card,
+                    sshy: this.$refs.company.sshy,
+                    fddbrqc: this.$refs.company.person,
+                    fddbrzjlb: this.$refs.company.frdbzjmc,
+                    fddbrzjhm: this.$refs.company.frdbzjhm,
+                    txdz: this.$refs.company.txdz,
+                    qyzzzsh: this.$refs.company.qyzzzsh,
+                    fzrqch: this.$refs.company.wtdlrqc,
+                    fzrzjhm: this.$refs.company.wtdlrzjhm,
+                    fzrlxdh: this.$refs.company.wtdlrlxdh,
+                  })
+                  .then((res) => {
+                    if (res.newUserID) {
+                      this.func(res.newUserID);
+                    } else {
+                      $confirm("注册成功！请使用管理员账号登录", [
+                        {
+                          text: "知道了",
+                        },
+                      ]);
+                    }
+                  });
+              } else {
+                await $confirm("法人名称与证件号码不相符", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
             });
         }
         //银行
         else if (this.money) {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.dwlb,
-              dwqch: this.$refs.money.name,
-              zjlb: this.$refs.money.zjlb,
-              zjhm: this.$refs.money.card,
-              sshy: this.$refs.money.sshy,
-              fddbrqc: this.$refs.money.person,
-              fddbrzjlb: this.$refs.money.frdbzjmc,
-              fddbrzjhm: this.$refs.money.frdbzjhm,
-              txdz: this.$refs.money.txdz,
-              yzbm: this.$refs.money.yzbm,
-              fzrqch: this.$refs.money.wtdlrqc,
-              fzrzjhm:this.$refs.money.wtdlrzjhm,
-              fzrlxdh: this.$refs.money.wtdlrlxdh
+          await this.$http
+            .post("/publicSecurity/identityVerification", {
+              grqch: this.$refs.money.person,
+              zjhm: this.$refs.money.frdbzjhm,
             })
-            .then(res => {
-              this.$router.replace("/index");
-            })
-            .catch(err => {
-              console.log(err);
+            .then(async (res) => {
+              if (res.sfpp === "1") {
+                await this.$http
+                  .post("/organization/register", {
+                    dwlb: this.dwlb,
+                    dwqch: this.$refs.money.name,
+                    zjlb: this.$refs.money.zjlb,
+                    zjhm: this.$refs.money.card,
+                    sshy: this.$refs.money.sshy,
+                    fddbrqc: this.$refs.money.person,
+                    fddbrzjlb: this.$refs.money.frdbzjmc,
+                    fddbrzjhm: this.$refs.money.frdbzjhm,
+                    txdz: this.$refs.money.txdz,
+                    fzrqch: this.$refs.money.wtdlrqc,
+                    fzrzjhm: this.$refs.money.wtdlrzjhm,
+                    fzrlxdh: this.$refs.money.wtdlrlxdh,
+                  })
+                  .then((res) => {
+                    if (res.newUserID) {
+                      this.func(res.newUserID);
+                    } else {
+                      $confirm("注册成功！请使用管理员账号登录", [
+                        {
+                          text: "知道了",
+                        },
+                      ]);
+                    }
+                  });
+              } else {
+                await $confirm("法人名称与证件号码不相符", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
             });
           //政府单位
         } else if (this.government) {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.dwlb,
-              dwqch: this.$refs.government.name,
-              zjlb: this.$refs.government.zjlb,
-              zjhm: this.$refs.government.card,
-              sshy: this.$refs.government.sshy,
-              fddbrqc: this.$refs.government.person,
-              fddbrzjlb: this.$refs.government.frdbzjmc,
-              fddbrzjhm: this.$refs.government.frdbzjhm,
-              txdz: this.$refs.government.txdz,
-              yzbm: this.$refs.government.yzbm,
-              fzrqch: this.$refs.government.wtdlrqc,
-              fzrzjhm:this.$refs.government.wtdlrzjhm,
-              fzrlxdh: this.$refs.government.wtdlrlxdh
+          await this.$http
+            .post("/publicSecurity/identityVerification", {
+              grqch: this.$refs.government.person,
+              zjhm: this.$refs.government.frdbzjhm,
             })
-            .then(res => {
-              this.$router.replace("/index");
-            })
-            .catch(err => {
-              console.log(err);
+            .then(async (res) => {
+              if (res.sfpp === "1") {
+                await this.$http
+                  .post("/organization/register", {
+                    dwlb: this.dwlb,
+                    dwqch: this.$refs.government.name,
+                    zjlb: this.$refs.government.zjlb,
+                    zjhm: this.$refs.government.card,
+                    sshy: this.$refs.government.sshy,
+                    fddbrqc: this.$refs.government.person,
+                    fddbrzjlb: this.$refs.government.frdbzjmc,
+                    fddbrzjhm: this.$refs.government.frdbzjhm,
+                    txdz: this.$refs.government.txdz,
+                    fzrqch: this.$refs.government.wtdlrqc,
+                    fzrzjhm: this.$refs.government.wtdlrzjhm,
+                    fzrlxdh: this.$refs.government.wtdlrlxdh,
+                  })
+                  .then((res) => {
+                    if (res.newUserID) {
+                      this.func(res.newUserID);
+                    } else {
+                      $confirm("注册成功！请使用管理员账号登录", [
+                        {
+                          text: "知道了",
+                        },
+                      ]);
+                    }
+                  });
+              } else {
+                await $confirm("法人名称与证件号码不相符", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
             });
           //中介机构
         } else if (this.resouce) {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.dwlb,
-              dwqch: this.$refs.resouce.name,
-              zjlb: this.$refs.resouce.zjlb,
-              zjhm: this.$refs.resouce.card,
-              sshy: this.$refs.resouce.sshy,
-              fddbrqc: this.$refs.resouce.person,
-              fddbrzjlb: this.$refs.resouce.frdbzjmc,
-              fddbrzjhm: this.$refs.resouce.frdbzjhm,
-              txdz: this.$refs.resouce.txdz,
-              yzbm: this.$refs.resouce.yzbm,
-              qyzzzsh: this.$refs.resouce.jjjgbazm,
-              fzrqch: this.$refs.resouce.wtdlrqc,
-              fzrzjhm:this.$refs.resouce.wtdlrzjhm,
-              fzrlxdh: this.$refs.resouce.wtdlrlxdh
+          await this.$http
+            .post("/publicSecurity/identityVerification", {
+              grqch: this.$refs.resouce.person,
+              zjhm: this.$refs.resouce.frdbzjhm,
             })
-            .then(res => {
-              this.$router.replace("/index");
-            })
-            .catch(err => {
-              console.log(err);
+            .then(async (res) => {
+              if (res.sfpp === "1") {
+                await this.$http
+                  .post("/organization/register", {
+                    dwlb: this.dwlb,
+                    dwqch: this.$refs.resouce.name,
+                    zjlb: this.$refs.resouce.zjlb,
+                    zjhm: this.$refs.resouce.card,
+                    sshy: this.$refs.resouce.sshy,
+                    fddbrqc: this.$refs.resouce.person,
+                    fddbrzjlb: this.$refs.resouce.frdbzjmc,
+                    fddbrzjhm: this.$refs.resouce.frdbzjhm,
+                    txdz: this.$refs.resouce.txdz,
+                    qyzzzsh: this.$refs.resouce.jjjgbazm,
+                    fzrqch: this.$refs.resouce.wtdlrqc,
+                    fzrzjhm: this.$refs.resouce.wtdlrzjhm,
+                    fzrlxdh: this.$refs.resouce.wtdlrlxdh,
+                  })
+                  .then((res) => {
+                    if (res.newUserID) {
+                      this.func(res.newUserID);
+                    } else {
+                      $confirm("注册成功！请使用管理员账号登录", [
+                        {
+                          text: "知道了",
+                        },
+                      ]);
+                    }
+                  });
+              } else {
+                await $confirm("法人名称与证件号码不相符", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
             });
         }
         //非开发企业
         else if (this.other) {
-          this.$http
-            .post("/organization/register", {
-              dwlb: this.dwlb,
-              dwqch: this.$refs.other.name,
-              zjlb: this.$refs.other.zjlb,
-              zjhm: this.$refs.other.card,
-              sshy: this.$refs.other.sshy,
-              fddbrqc: this.$refs.other.person,
-              fddbrzjlb: this.$refs.other.frdbzjmc,
-              fddbrzjhm: this.$refs.other.frdbzjhm,
-              txdz: this.$refs.other.txdz,
-              yzbm: this.$refs.other.yzbm,
-              fzrqch: this.$refs.other.wtdlrqc,
-              fzrzjhm:this.$refs.other.wtdlrzjhm,
-              fzrlxdh: this.$refs.other.wtdlrlxdh
+          await this.$http
+            .post("/publicSecurity/identityVerification", {
+              grqch: this.$refs.other.person,
+              zjhm: this.$refs.other.frdbzjhm,
             })
-            .then(res => {
-              this.$router.replace("/index");
-            })
-            .catch(err => {
-              console.log(err);
+            .then(async (res) => {
+              if (res.sfpp === "1") {
+                await this.$http
+                  .post("/organization/register", {
+                    dwlb: this.dwlb,
+                    dwqch: this.$refs.other.name,
+                    zjlb: this.$refs.other.zjlb,
+                    zjhm: this.$refs.other.card,
+                    sshy: this.$refs.other.sshy,
+                    fddbrqc: this.$refs.other.person,
+                    fddbrzjlb: this.$refs.other.frdbzjmc,
+                    fddbrzjhm: this.$refs.other.frdbzjhm,
+                    txdz: this.$refs.other.txdz,
+                    fzrqch: this.$refs.other.wtdlrqc,
+                    fzrzjhm: this.$refs.other.wtdlrzjhm,
+                    fzrlxdh: this.$refs.other.wtdlrlxdh,
+                  })
+                  .then((res) => {
+                    if (res.newUserID) {
+                      this.func(res.newUserID);
+                    } else {
+                      $confirm("注册成功！请使用管理员账号登录", [
+                        {
+                          text: "知道了",
+                        },
+                      ]);
+                    }
+                  });
+              } else {
+                await $confirm("法人名称与证件号码不相符", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
             });
         }
       }
@@ -275,8 +364,53 @@ export default {
           this.resouce = false;
           this.other = false;
       }
-    }
-  }
+    },
+    async func(data) {
+      await this.$loading.show();
+      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+      await this.$http
+        .get(`/sys/login/changeRoleType?grxh=${data}`, { bitload: false })
+        .then(async (res1) => {
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          await this.$bit.storage.setItem("isLogin", true);
+          await this.$bit.storage.setItem("isToken", res1);
+          if (tempSelectList) {
+            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
+          await this.$store.commit("isLogin", true);
+          await this.$store.commit("isToken", res1);
+          let timer = setTimeout(async () => {
+            clearTimeout(timer);
+            await this.$api.getGrInfo().then(async (res) => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              //存到vuex
+              await this.$store.commit("userInfo/set", res);
+              await this.$loading.hide();
+              await this.$message.success("注册成功!");
+              await this.$router.replace("/user/myunit");
+            });
+          }, 1000);
+        })
+        .catch(async (err) => {
+          console.log(err);
+          await this.$loading.hide();
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          if (tempSelectList) {
+            this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
+          await this.$confirm("注册失败,请重新登录!", [
+            {
+              text: "知道了",
+              onPress: async () => {
+                await this.$router.replace("/login");
+              },
+            },
+          ]);
+        });
+    },
+  },
 };
 </script>
 <style scoped>

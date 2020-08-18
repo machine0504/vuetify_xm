@@ -18,10 +18,10 @@ export default {
     };
   },
   mounted() {
-    console.log("pdfUrl");
-    console.log(this.$route.query.pdfUrl);
     if(this.$route.query.pdfUrl){
-      this.allurl = this.$route.query.pdfUrl;
+      this.allurl = decodeURIComponent(this.$route.query.pdfUrl);
+      console.log("this.allurl");
+      console.log(this.allurl);
       // this.allurl = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       axios.get(this.allurl, {
           responseType: 'arraybuffer'
@@ -41,18 +41,26 @@ export default {
   },
   methods: {
     downloadPDf() {//下载文件
-        fetch(this.allurl ,{
-          credentials: 'include',
-        }).then(res => res.blob().then(blob => {
-          const a = document.createElement('a');
-          const url = window.URL.createObjectURL(blob);
-          let fname = 'download.pdf';
-          a.href = url;
-          a.download = url;
-          a.setAttribute('download', fname);
-          a.click();
-          window.URL.revokeObjectURL(url);
-        }))
+        //连云港市 我的连云港
+        if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+          this.$bit.plugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
+          })
+        }else{
+          window.location.href = this.allurl;
+        }
+
+        // fetch(this.allurl ,{
+        //   credentials: 'include',
+        // }).then(res => res.blob().then(blob => {
+        //   const a = document.createElement('a');
+        //   const url = window.URL.createObjectURL(blob);
+        //   let fname = 'download.pdf';
+        //   a.href = url;
+        //   a.download = url;
+        //   a.setAttribute('download', fname);
+        //   a.click();
+        //   window.URL.revokeObjectURL(url);
+        // }))
     }
   }
 };

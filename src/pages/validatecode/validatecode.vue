@@ -10,35 +10,38 @@
 						</template >
 						
 						<!-- 将登人 -->
-						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></gr>
+						<template v-if="sort.module=='jd_gr'&&autofill=='jd_syq'&&sort.qllb!='抵押权'">
+							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></jd-gr>
+						</template>
+						<template v-if="sort.module=='jd_gr'&&autofill=='jd_dyq'">
+							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></jd-gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}" :jtinfo="jtinfo"></gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></f>
+							<jd-f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-f>
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></f>
+							<yd-f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
+							<jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></ql>
+							<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-ql>
 						</template>
-			
+						
 				</div>
 			</template>
 			<!-- 付款信息 -->
@@ -111,15 +114,18 @@
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import hd from '@/components/modules/hd.vue';
-import gr from '@/components/modules/gr.vue';
-import f from '@/components/modules/f.vue';
-import ql from '@/components/modules/ql.vue';
+import ydGr from '@/components/modules/yd-gr.vue';
+import jdGr from '@/components/modules/jd-gr.vue';
+import ydF from '@/components/modules/yd-f.vue';
+import jdF from '@/components/modules/jd-f.vue';
+import ydQl from '@/components/modules/yd-ql.vue';
+import jdQl from '@/components/modules/jd-ql.vue';
 import ghm from "@/components/modules/ghm.vue";
 import ydht from "@/components/modules/ydht.vue";
 import jdht from "@/components/modules/jdht.vue";
 // import express from "@/components/modules/express.vue";
 export default {
-	components: { hd,gr,f,ql,upLoad ,ghm, ydht, jdht},
+	components: { hd,ydGr,ydF,ydQl,jdGr,jdF,jdQl,upLoad ,ghm, ydht, jdht},
 	data() {
 		return {
 			formRules,
@@ -134,6 +140,21 @@ export default {
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
+			autofill:null,
+			qlDefaultData:{
+				jd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				},
+				yd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				}
+			},
 			ghinfo: "水、电、气、有线电视联动过户",
 			ydht: "收款信息",
 			jdht: "付款信息",
@@ -174,10 +195,26 @@ export default {
 			this.zjlbLoadSt = '';
 			this.htwh = null;
 			this.htyl = null;
-			if(this.$route.query.ywbh && this.$route.query.ywxh){
+			this.autofill = null;
+			this.qlDefaultData = {
+				jd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				},
+				yd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				}
+			}
+			if(this.$route.query.ywbh && this.$route.query.ywxh && (this.$route.query.autofill=='jd_syq'||this.$route.query.autofill=='jd_dyq')){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
 				this.ywxh = this.$route.query.ywxh;
+				this.autofill = this.$route.query.autofill;
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
 						await this.queryhtpageFn(async()=>{
@@ -189,7 +226,9 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('参数错误',[{text:'知道了'}])
+				await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
+					this.$bit.router.back();
+				}}])
 			}
 		},
 		//根据ywxh获取pageConfig
@@ -200,7 +239,9 @@ export default {
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
+					await this.$confirm('未获取到页面配置信息',[{text:'知道了',onPress:()=>{
+						this.$bit.router.back();
+					}}])
 				}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -232,18 +273,18 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				//自动添加当前人
 				await this.autoFillFn();
-				console.log(this.modulesData)
-				this.modulesData.jd_ql.syq.cjjg = this.modulesData.jd_ql.syq.cjjg?this.modulesData.jd_ql.syq.cjjg:this.modulesData.hd.jd_cjjg;
-				this.modulesData.jd_ql.syq.hdjdydm = this.modulesData.jd_ql.syq.hdjdydm?this.modulesData.jd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.jd_ql.dyq.hdjdydm = this.modulesData.jd_ql.dyq.hdjdydm?this.modulesData.jd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.jd_ql.yyq.hdjdydm = this.modulesData.jd_ql.yyq.hdjdydm?this.modulesData.jd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.jd_ql.xzq.hdjdydm = this.modulesData.jd_ql.xzq.hdjdydm?this.modulesData.jd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				
-				this.modulesData.yd_ql.syq.cjjg = this.modulesData.yd_ql.syq.cjjg?this.modulesData.yd_ql.syq.cjjg:this.modulesData.hd.yd_cjjg;
-				this.modulesData.yd_ql.syq.hdjdydm = this.modulesData.yd_ql.syq.hdjdydm?this.modulesData.yd_ql.syq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.yd_ql.dyq.hdjdydm = this.modulesData.yd_ql.dyq.hdjdydm?this.modulesData.yd_ql.dyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.yd_ql.yyq.hdjdydm = this.modulesData.yd_ql.yyq.hdjdydm?this.modulesData.yd_ql.yyq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
-				this.modulesData.yd_ql.xzq.hdjdydm = this.modulesData.yd_ql.xzq.hdjdydm?this.modulesData.yd_ql.xzq.hdjdydm:this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
+				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
+				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
+				this.qlDefaultData.jd.xzq = this.modulesData.jd_ql.xzq[0]?this.modulesData.jd_ql.xzq[0]:{};
+				this.qlDefaultData.yd.syq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0]:{};
+				this.qlDefaultData.yd.dyq = this.modulesData.yd_ql.dyq[0]?this.modulesData.yd_ql.dyq[0]:{};
+				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
+				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
+				this.qlDefaultData.jd.syq.cjjg = this.qlDefaultData.jd.syq.cjjg?this.qlDefaultData.jd.syq.cjjg:this.modulesData.hd.jd_cjjg;
+				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
+				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
+				this.qlDefaultData.jd.syq.qljsrq = this.qlDefaultData.jd.syq.qljsrq?this.qlDefaultData.jd.syq.qljsrq:this.modulesData.yd_ql.syq[0].qljsrq;
 				
 				console.log(4444,this.modulesData)
 				this.isLoad = false;
@@ -260,37 +301,39 @@ export default {
 				let fillQL = autofill.split('_')[1];
 				let isExist = false;
 				if(!isExist){
-					if(fillGR=='jd'){
-						this.modulesData.jd_gr.forEach(val=>{
-							if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
-								isExist = true;
-							}
-						});
-					}
-					if(fillGR=='yd'){
-						this.modulesData.yd_gr.forEach(val=>{
-							if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
-								isExist = true;
-							}
-						});
+					//代表单位
+					if(this.grInfo.dwinfo){
+						if(fillGR=='jd'){
+							this.modulesData.jd_gr.forEach(val=>{
+								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+									isExist = true;
+								}
+							});
+						}else if(fillGR=='yd'){
+							this.modulesData.yd_gr.forEach(val=>{
+								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+									isExist = true;
+								}
+							});
+						}	
+					}else{
+						//代表个人
+						if(fillGR=='jd'){
+							this.modulesData.jd_gr.forEach(val=>{
+								if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+									isExist = true;
+								}
+							});
+						}else if(fillGR=='yd'){
+							this.modulesData.yd_gr.forEach(val=>{
+								if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+									isExist = true;
+								}
+							});
+						}
 					}
 				}
-				if(!isExist && this.grInfo.dwinfo){
-					if(fillGR=='jd'){
-						this.modulesData.jd_gr.forEach(val=>{
-							if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
-								isExist = true;
-							}
-						});
-					}
-					if(fillGR=='yd'){
-						this.modulesData.yd_gr.forEach(val=>{
-							if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
-								isExist = true;
-							}
-						});
-					}	
-				}
+				console.log('是否存在',isExist)
 				if(!isExist){
 					let grObj_grlb;
 					let grObj_qllb;

@@ -77,16 +77,6 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-format-list-numbered"
-        label="邮政编码"
-        color="#9575cd"
-        v-model="yzbm"
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
         prepend-icon="mdi-clipboard-list-outline"
         label="企业资质证书号"
         color="#9575cd"
@@ -133,6 +123,7 @@
         color="#9575cd"
         v-model="wtdlrqc"
         :rules="rules"
+        disabled
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -143,6 +134,7 @@
         color="#9575cd"
         v-model="wtdlrzjhm"
         :rules="rules"
+        disabled
       ></v-text-field>
     </v-col>
     <v-col cols="12" sm="6">
@@ -190,7 +182,6 @@ export default {
       frdbzjhm: "",
       sshy: "",
       txdz: "",
-      yzbm: "",
       qyzzzsh: "",
       wtdlrqc: "",
       wtdlrzjhm:"",
@@ -245,6 +236,7 @@ export default {
           qc: this.name
         })
         .then(res => {
+          console.log(res)
           this.person = res.resultData[0].FRDBMC;
           this.card = res.resultData[0].ZJHM;
           this.frdbzjmc = res.resultData[0].FRDBZJMC;

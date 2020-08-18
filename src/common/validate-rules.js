@@ -131,7 +131,8 @@ export const postcodeRules = [
 //登陆密码
 export const loginPassword = [
     v => !!v || '登录密码不能为空',
-    v => /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/.test(v) || '必须包含字母和数字，长度为8-16个字符',
+	v => /^(?=.*[A-Za-z])(?=.*[A-Za-z])(?=.*\d)[^]{8,16}$/.test(v) || '必须包含字母和数字，长度为8-16个字符',
+    //v => /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,16}$/.test(v) || '必须包含字母和数字，长度为8-16个字符',
 ]
 
 //固定电话
@@ -231,6 +232,17 @@ export const intMaxLength = (len) => {
     ]
 }
 
+//只能输入正整数，最长多少位,可为空
+export const intMaxLengthNull = (len) => {
+    return [
+        v => !v || (/^[1-9]\d*$/.test(v)) || '只能输入正整数',
+        v => {
+            v = v + ''
+            return !v || (v && v.length && v.length <= len) || `长度最大为${len}位`
+        },
+    ]
+}
+
 //只能输入纯数字不带小数点
 export const onlyNum = [
 		v => !!v || '不能为空',
@@ -317,6 +329,12 @@ export const qlfeRules = [
     v => (+v > 0 && +v <= 100) || '权利份额只能大于0至100',
 ]
 
+//共有份额
+export const gyfeRules = [
+    v => !!v || '共有份额不能为空',
+    v => (+v > 0 && +v <= 100) || '共有份额只能大于0至100',
+]
+
 
 //校验日期
 export const dateIsBefore = (compareDateStr, compareDateFormat = 'YYYY-MM-DD',vFormat = 'YYYY-MM-DD') => {
@@ -359,10 +377,12 @@ export const formRules = {
     checkIdNumberValid,
 	fixedPhoneRules,
     qlfeRules,
+		gyfeRules,
     dateIsAfter,
     dateIsBefore,
 	float2Rules,
 	floorRules,
+	emailRules
 }
 
 export default {
@@ -381,6 +401,7 @@ export default {
     float6Rules,
     intRules,
     intMaxLength,
+	intMaxLengthNull,
     bankRules,
     moneyRules,
     nullableAndMinLength,
@@ -392,9 +413,11 @@ export default {
     checkIdNumberValid,
 	fixedPhoneRules,
     qlfeRules,
+		gyfeRules,
     dateIsAfter,
     dateIsBefore,
 	float2Rules,
 	floorRules,
-	onlyNum
+	onlyNum,
+	emailRules
 }

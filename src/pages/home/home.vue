@@ -18,7 +18,14 @@
               <span class="icon-text">{{ item.name }}</span>
             </v-col>
             <!-- 查询图标 -->
-            <v-col :cols="cols" align="center" justify="center" md="2" v-if="listshow" @click="mylist">
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click="mylist"
+            >
               <v-img
                 width="40"
                 height="40"
@@ -26,6 +33,23 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">办件查询</span>
+            </v-col>
+            <!-- 住建房管的交易类查询图标 -->
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="showTransactionQuery"
+              @click="transactionQuerylist"
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/worklist.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">查询</span>
             </v-col>
             <v-col
               :cols="cols"
@@ -49,7 +73,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/identify'); } "
+              @click=" () => { $router.push('/resource/list'); } "
             >
               <v-img
                 width="40"
@@ -57,9 +81,9 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">资源标识</span>
+              <span class="icon-text">资源办理</span>
             </v-col>
-                        <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -75,7 +99,7 @@
               ></v-img>
               <span class="icon-text">资源关系</span>
             </v-col>
-                                    <v-col
+            <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -90,7 +114,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">资源管理</span>
-            </v-col>
+            </v-col> -->
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -105,7 +129,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">地图测试</span>
-            </v-col> -->
+            </v-col>-->
           </v-row>
         </v-form>
       </v-col>
@@ -178,6 +202,7 @@ export default {
     return {
       height: 150,
       listshow: true,
+      showTransactionQuery: false, //交易类业务查询
       tooltip: false,
       //用户ID
       dlzh: "",
@@ -193,7 +218,7 @@ export default {
     };
   },
   async created() {
-		console.log('首页')
+    console.log("首页");
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -209,28 +234,33 @@ export default {
       this.height = 150;
     }
     //判断是否登录没有登录跳往登录页
-    if (this.$bit.storage.getItem("isToken") &&this.$bit.storage.getItem("isLogin")) {
-			await this.$loading.show();
-			await this.$api.getGrInfo().then(async (res) => {
-			  res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-			  //存到vuex
-			  await this.$store.commit("userInfo/set", res);
-			  await this.topathFn();
-			  await this.useInitFn();
-			}).catch(err=>{});
-      
+    if (
+      this.$bit.storage.getItem("isToken") &&
+      this.$bit.storage.getItem("isLogin")
+    ) {
+      await this.$loading.show();
+      await this.$api
+        .getGrInfo()
+        .then(async (res) => {
+          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+          //存到vuex
+          await this.$store.commit("userInfo/set", res);
+          await this.topathFn();
+          await this.useInitFn();
+        })
+        .catch((err) => {});
     } else {
       if (window.baseConfig.versionType.indexOf("aws") != -1) {
         this.$confirm("未登录或登录已过期!code_003", [
           {
             text: "知道了",
             onPress: () => {
-							let tempSelectList = this.$bit.storage.getItem('tempSelectList');
+              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
               this.$bit.storage.clear();
               this.$bit.session.clear();
-							if(tempSelectList){
-								this.$bit.storage.setItem('tempSelectList',tempSelectList);
-							}
+              if (tempSelectList) {
+                this.$bit.storage.setItem("tempSelectList", tempSelectList);
+              }
               this.$bit.router.replace("/login");
             },
           },
@@ -240,12 +270,12 @@ export default {
           {
             text: "知道了",
             onPress: () => {
-							let tempSelectList = this.$bit.storage.getItem('tempSelectList');
-							this.$bit.storage.clear();
-							this.$bit.session.clear();
-							if(tempSelectList){
-								this.$bit.storage.setItem('tempSelectList',tempSelectList);
-							}
+              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+              this.$bit.storage.clear();
+              this.$bit.session.clear();
+              if (tempSelectList) {
+                this.$bit.storage.setItem("tempSelectList", tempSelectList);
+              }
               if (this.$bit.storage.getItem("_fromLogin")) {
                 this.$bit.router.replace(
                   `${this.$bit.storage.getItem("_fromLogin")}`
@@ -296,19 +326,115 @@ export default {
     // }
   },
   methods: {
-    test() { 
-      // this.$bit.plugins.bitKyc({
-      //   grqch: "李祥",//姓名
-      //   zjhm: "510121199009137213"//身份证号
-      // }).then(res=>{
-      //   alert("111")
-      //   alert(JSON.stringify(res))
+    async test(){
+      // alert(111)
+      // await this.$bit.plugins.bitKyc({
+      //   grqch: "黄祖江",//姓名
+      //   zjhm: "510121199602046718"//身份证号
+      // }).then(async res=>{
+      //   alert(222)
+      //   alert(JSON.parse(res))
+      //   // res = JSON.parse(res);//字符串转对象
+      //   if(res.msg == "活体核验成功"){
+
+      //   }else{
+      //     this.$message.error(res.msg);
+      //   }
       // }).catch(err=>{
-      //   alert("222")
-      //   alert(err)
-      //   this.$message.error(res);
+      //   alert(333)
+			// 	if(err.data){
+			// 		if(err.data.resultStatus){
+			// 			if(err.data.resultStatus == '6001'){
+			// 				this.$bit.plugins.goBackLyg().then(res3=>{
+			// 				})
+			// 			}
+			// 		}
+			// 	}
       // })
+
+      if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+        alert(111);
+        this.$bit.plugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
+        })
+      }else{
+        window.location.href = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
+      }
+      // window.location.href = "http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1";
+
+        // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
+
+        // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
+        //   credentials: 'include',
+        // }).then(res => res.blob().then(blob => {
+        //     let url = window.URL.createObjectURL(blob);
+        //     let link = document.createElement('a');
+        //     link.style.display = 'none';
+        //     link.href = url;
+        //     link.setAttribute('download','download.pdf');
+        //     document.body.appendChild(link);
+        //     link.click()
+        //     alert("aaa");
+        // }))
+
+      // window.open('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004');
+
+      // this.$router.replace("/pdfView2");
+
+      // let _this = this
+      // let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
+      // alert(platform);
+      // if (platform === "android") {
+      //     window.resolveLocalFileSystemURL(cordova.file.externalRootDirectory, _this.onFileSystemSuccess, _this.onError);
+      // } else {
+      //     // for iOS
+      //     window.requestFileSystem(LocalFileSystem.PERSISTENT, 0, _this.onFileSystemSuccess, _this.onError);
+      // }
     },
+    onFileSystemSuccess(fileSystem) {
+        let _this = this
+        let entry = "";
+        let platform = device.platform.toLowerCase()
+        if (platform === "android") {
+            entry = fileSystem;
+        } else {
+            entry = fileSystem.root;
+        }
+        entry.getDirectory("Cordova", {
+            create: true,
+            exclusive: false
+        }, _this.onGetDirectorySuccess, _this.onGetDirectoryFail);
+    },
+    onGetDirectorySuccess(dir) {
+        let _this = this
+        this.cdr = dir;
+        dir.getFile(_this.fileName, {
+            create: true,
+            exclusive: false
+        }, _this.downloadFile, _this.errorHandler);
+    },
+    downloadFile(fileEntry) {
+        this.$toast('正在下载...');
+        let fileTransfer = new FileTransfer();
+        let _this = this
+        fileTransfer.download(
+            encodeURI('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004'), //uri网络下载路径
+            fileEntry.toURL(), //文件本地存储路径
+            function (entry) {
+                _this.$toast('下载成功');
+            },
+            function (error) {
+                _this.$toast('下载失败');
+            },
+            false, {
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('CFA0')}`
+                },
+            }
+        );
+    },
+
+
+
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
@@ -328,30 +454,30 @@ export default {
                       this.$bit.router.push(item.hddyymxh, true);
                     },
                     show: true,
-                    src:(function (){
-                      try{
+                    src: (function () {
+                      try {
                         return require(`../../assets/zjfg1/${item.llywmc
-                              .replace(new RegExp(/(：)/g), '')
-                              .replace('|', '')
-                              .replace('+', '')
-                              .replace('/', '')}.svg`)
-                      }catch(e){
-                        return require("../../assets/icon.png")
+                          .replace(new RegExp(/(：)/g), "")
+                          .replace("|", "")
+                          .replace("+", "")
+                          .replace("/", "")}.svg`);
+                      } catch (e) {
+                        return require("../../assets/icon.png");
                       }
-                    }())
+                    })(),
                   });
                 } else {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
-				  for (let sunItem of item.children) {
-				    this.typeArray.push({
-				      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
-				      fn: () => {
-				        this.$bit.router.push(sunItem.hddyymxh, true);
-				      },
-				      show: true,
-				      src: require("../../assets/icon.png"),
-				    });
-				  }
+                  for (let sunItem of item.children) {
+                    this.typeArray.push({
+                      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
+                      fn: () => {
+                        this.$bit.router.push(sunItem.hddyymxh, true);
+                      },
+                      show: true,
+                      src: require("../../assets/icon.png"),
+                    });
+                  }
                 }
               });
               // this.inite();
@@ -476,7 +602,7 @@ export default {
               ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-               this.expanArray = spellRow(this.expanArray);
+              this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
         } else if (e.dwinfo.dwlb === "体验师") {
@@ -519,8 +645,8 @@ export default {
               this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
-        }else{
-            //开发企业
+        } else {
+          //其它
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc,
@@ -528,35 +654,8 @@ export default {
             .then((res) => {
               //菜单+路由
               this.typeArray = menuRouter2(res, this.typeArray);
-              // this.typeArray.forEach((item, i) => {
-              //   if (item.name === "卖抵期房") {
-              //     this.newarr = this.typeArray.splice(i, 1);
-              //   }
-              // });
-              // this.typeArray.unshift(this.newarr[0]);
-              // //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
-              // //临时显示图标
-              // let menuarr = [
-              //   "卖抵期房",
-              //   "预售许可新建",
-              //   "卖期房",
-              //   "卖抵现房",
-              //   "卖现房",
-              //   "现售许可新建",
-              //   "首次登记",
-              //   "在建工程抵押",
-              // ];
-              // this.typeArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).typeArray;
-              // this.expanArray = showMenu(
-              //   menuarr,
-              //   this.typeArray,
-              //   this.expanArray
-              // ).expanArray;
+              //去除重复名称
+              this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               this.expanArray = spellRow(this.expanArray);
@@ -570,7 +669,7 @@ export default {
             xtmc: this.$xtmc,
           })
           .then((res) => {
-            console.log(res)
+            console.log(res);
             //菜单+路由
             this.typeArray = userRouter(res, e.grlb, this.typeArray);
             //去除重复名称
@@ -606,15 +705,19 @@ export default {
 						this.isfrdb=res.isfrdb;
 						this.dwxh=res.dwxh;
 					}) */
-          let res=JSON.parse(localStorage.getItem('_userinfo'))
-          await this.rolesData(res);
-          if (res.dwinfo !== undefined) {
-            if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
-              this.listshow = true;
-            } else {
-              this.listshow = false;
-            }
+      let res = JSON.parse(localStorage.getItem("_userinfo"));
+      await this.rolesData(res);
+      if (res.dwinfo !== undefined) {
+        if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
+          this.listshow = true;
+        } else {
+          //住建/房管时，显示交易类查询图标
+          if (res.dwinfo.dwlb === "住建/房管") {
+            this.showTransactionQuery = true;
           }
+          this.listshow = false;
+        }
+      }
     },
     inite() {
       //加载多少图标 然后换行到扩展面板
@@ -633,6 +736,11 @@ export default {
     },
     mylist() {
       this.$router.push("list");
+    },
+
+    //交易类业务查询
+    transactionQuerylist() {
+      this.$router.push("/ctt/yw/pubyw/queryList");
     },
 
     /**
@@ -691,9 +799,9 @@ export default {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
-					if (tempSelectList) {
-					  await this.$bit.storage.setItem("tempSelectList", tempSelectList);
-					}
+          if (tempSelectList) {
+            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
           await this.$confirm("账号切换失败,请重新登录!", [
             {
               text: "知道了",
@@ -705,8 +813,7 @@ export default {
             },
           ]);
         });
-    }
-
+    },
   },
 };
 </script>

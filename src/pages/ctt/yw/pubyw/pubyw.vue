@@ -10,7 +10,7 @@
 			</template>
 		</bit-title>
 		<!-- 业务反馈-筛选 -->
-		<!-- <template v-if="zt == 1">
+		<template v-if="zt == 1">
 			<div class="bit-title">
 				<bit-title title="筛选"></bit-title>
 			</div>
@@ -25,15 +25,15 @@
 					查询
 				</v-btn>
 			</v-card-actions>
-		</template> -->
+		</template>
 		<!-- 业务反馈 -->
 		<bit-title v-if="zt == 1" :title="$CT.TITLE_YWFK">
-			<template slot="btn">
+			<!-- <template slot="btn">
 				<v-btn depressed text color="primary" @click="doFresh">
 					<v-icon size="18">mdi-refresh</v-icon>
 					<span style="line-height: 20px;">刷新</span>
 				</v-btn>
-			</template>
+			</template> -->
 		</bit-title>
 		<div>
 			<v-card class="mb-6 orange lighten-5" v-for="(item,index) in yewuItems" :key="index">
@@ -44,6 +44,9 @@
 						</v-col>
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" v-model="item.ywbh" disabled></bit-input>
+						</v-col>
+						<v-col v-if="zt == 1" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务状态" v-model="item.ztmc" disabled></bit-input>
 						</v-col>
 						<!-- <v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="权利人" v-model="item.qlr" disabled></bit-input>
@@ -57,25 +60,14 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.zt != 1" large color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
+					<!-- 反馈界面时，不显示审核菜单 -->
+					<v-btn v-if="zt == 0" large color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
 					<v-btn large color="primary" @click="detail(item)">详细</v-btn>
 					<v-btn large color="primary" @click="goYwjd(item)">进度</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
-			<v-card class="mb-12" elevation="0">
-				<v-card-text v-if="more_status == 'noMore' && yewuItems.length != 0" class="py-0 d-flex justify-space-around">
-					<v-alert color="blue" elevation="0" colored-border dense>
-						<strong>-----已经到底了-----</strong>
-					</v-alert>
-				</v-card-text>
-				<v-card-actions v-if="more_status == 'more'" class="d-flex justify-space-around">
-					<v-btn rounded large color="primary" @click="loadMore()">加载更多</v-btn>
-				</v-card-actions>
-			</v-card>
-			<v-card v-if="yewuItems.length == 0">
-				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
-			</v-card>
+			<bit-loadmore :more_status="more_status" @fatherFn="loadMore()" :list="yewuItems" class_in="mb-12"></bit-loadmore>
 		</div>
 		<v-bottom-navigation v-model="zt" @change="doFresh()" fixed color="blue lighten-1">
 			<v-btn>
@@ -90,7 +82,7 @@
 		</v-bottom-navigation>
 		<!-- 录入意见 -->
 		<v-dialog v-model="dialog" max-width="90%">
-			<v-card>
+			<v-card v-if="dialog">
 				<v-card-title class="headline">
 					{{click_item.bzmc}}
 					<v-btn icon color="red" absolute :right="true" @click="dialog = !dialog">
@@ -137,7 +129,7 @@
 			dialog: false,
 			click_item: {}, //选中某行进行处理
 			yjnr: "", //意见内容
-			yjnrList: ["材料齐全，同意受理", "同意", "不同意"],
+			yjnrList: [],
 			valid: false,
 			validateRules: {
 				...validateRules
@@ -156,6 +148,21 @@
 
 		},
 		methods: {
+			//动态获取历史意见内容
+			getYjnr(ywxh) {
+				this.$http.post('/v1/business/getAllYjnr', {
+					ywxh
+				}).then(res => {
+					if (res.length > 0) {
+						this.yjnrList = res.map((item) => {return item.yjnr});
+						if(this.yjnrList.length > 5){
+							this.yjnrList = this.yjnrList.slice(0,5)
+						}
+					}else{
+						this.yjnrList = []
+					}
+				})
+			},
 			/**
 			 * 业务查询列表
 			 */
@@ -165,15 +172,26 @@
 			},
 			loadMore(ifRefresh) {
 				let postData = {
-					query: {
-						ywxh: this.ywxh,
-						zt: this.zt,
-					}
+
 				};
-				if(this.zt == 1){
-					//postData.ywbh = this.ywbh;
+				if (this.zt == 0) {
+					postData = {
+						query: {
+							ywxh: this.ywxh,
+							zt: 0
+						}
+					}
 				}
-				
+				if (this.zt == 1) {
+					postData = {
+						query: {
+							ywxh: this.ywxh,
+							zt: 1,
+							ywbh: this.ywbh,
+						}
+					}
+				}
+
 				this.p_loadMore(this, "yewuItems", "/v1/business/getAllyw/page", postData, ifRefresh, null)
 			},
 			//提交
@@ -236,7 +254,9 @@
 
 			//打开审批对话框，数据预处理
 			shenpi(item) {
+				this.yjnr = null;
 				this.click_item = item;
+				this.getYjnr(item.ywxh)
 				this.dialog = true;
 			}
 		}

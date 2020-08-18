@@ -21,7 +21,7 @@
 			<v-form ref="form" v-model="valid">
 				<v-card class="mb-5 blue lighten-5">
 					<v-card-text>
-						<bit-res-djq :djq="bussinfo" :ifEdit="is_show_btn"></bit-res-djq>
+						<bit-res-djq :djq="bussinfo" :ywbh="yw_obj.ywbh" :ifEdit="is_show_btn"></bit-res-djq>
 					</v-card-text>
 				</v-card>
 			</v-form>
@@ -57,13 +57,15 @@
 			if(this.paramObj.type == 'zyhb'){
 				//vuex获取待合并地籍区信息
 				let lsList = this.$store.state.CTTYw.zy.origins
-				this.oldItems=this.fixdjqtzm(lsList)
+				this.oldItems=lsList
 				//默认将第一个待合并户信息复制到合并后的户
 				this.bussinfo = JSON.parse(JSON.stringify(this.oldItems[0]))
 				this.bussinfo.ywbh = null;
 				this.bussinfo.djqxh = null;
 				this.bussinfo.djqdjdydm = null;
 				this.bussinfo.djqdm = null;
+				this.bussinfo.djqslt = null
+				this.bussinfo.djqyxt = null
 				this.checkIfEdit()
 			}else{
 				this.getdjqAndYw()
@@ -85,10 +87,10 @@
 					if(resp && resp.djqs && resp.djqs.length>0){
 						let djqs = resp.djqs[0]
 						if(djqs.olddjq){
-							this.oldItems=this.fixdjqtzm(djqs.olddjq)
+							this.oldItems=djqs.olddjq
 						}
 						if(djqs.djq){
-							let objList=this.fixdjqtzm(djqs.djq)
+							let objList=djqs.djq
 							if(objList&&objList.length>0){
 								this.bussinfo=objList[0]
 							}
@@ -109,19 +111,6 @@
 					this.is_show_btn = false
 				}
 			},
-			//处理后台返回的数据中的地籍区特征码字段
-			fixdjqtzm(lsList){
-				for (let i=0;i < lsList.length;i++){
-					let tzm = lsList[i].djqtzm
-					if(tzm && tzm.length==2){
-						lsList[i].djqtzm1 = tzm.substring(0,1)
-						lsList[i].djqtzm = tzm.substring(1)
-					}else{
-						lsList[i].djqtzm1 = ''
-					}
-				}
-				return lsList
-			},
 			/**
 			 * 合并
 			 */
@@ -129,9 +118,6 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					if(this.bussinfo.djqtzm1 && this.bussinfo.djqtzm){
-						this.bussinfo.djqtzm = this.bussinfo.djqtzm1+this.bussinfo.djqtzm
-					}
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh:this.yw_obj.ywbh,
@@ -141,14 +127,13 @@
 						}]
 					}
 					zyMerge('djq', pData).then(resp => {
-						this.$router.back();
-						this.$message.success("操作成功");
-					}).catch((err) => {
-						let tzm = this.bussinfo.djqtzm
-						if(tzm && tzm.length>1){
-							this.bussinfo.djqtzm = tzm.substring(tzm.length - 1)
+						// this.$router.back();
+						this.yw_obj=resp
+						if(resp.djqs[0].djq){
+							this.bussinfo=resp.djqs[0].djq[0]
 						}
-					});
+						this.$message.success("操作成功");
+					})
 				} else {
 					this.$message.error("输入校验不合格!");
 				}

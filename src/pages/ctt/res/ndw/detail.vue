@@ -32,7 +32,8 @@
 		zy_add,
 		zyCancel,
 		zy_query,
-		zy_queryywdetail
+		zy_queryywdetail,
+		zy_queryFkxx
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -88,16 +89,27 @@
 			getZdAndYw(){
 				let postData = {}
 				if(this.paramObj.dwxh){
-					postData.dwxh = this.paramObj.dwxh
-					postData.issfyx = "1"
-					zy_query('dw',postData).then(resp => {
-						//获取数据并校验数据
-						this.yw_obj = resp
-						if(resp && resp.rows && resp.rows.length>0){
-							this.bussinfoItems = resp.rows
-						}
-						this.checkIfEdit()
-					})
+					if(this.paramObj.type==='zyfk'){
+						postData.zyxh = this.paramObj.dwxh
+						zy_queryFkxx("dw",this.ywxh,postData).then(resp => {
+							if(resp && resp.rows && resp.rows.length>0){
+								this.bussinfoItems = resp.rows
+							}
+							this.checkIfEdit()
+						})
+					}else{
+						postData.dwxh = this.paramObj.dwxh
+						postData.issfyx = "1"
+						zy_query('dw',postData).then(resp => {
+							//获取数据并校验数据
+							this.yw_obj = resp
+							if(resp && resp.rows && resp.rows.length>0){
+								this.bussinfoItems = resp.rows
+							}
+							this.checkIfEdit()
+						})
+					}
+					
 				}else if(this.paramObj.ywbh){
 					postData.ywbh = this.paramObj.ywbh
 					zy_queryywdetail('dw',postData).then(resp => {
