@@ -262,7 +262,9 @@ export default {
 			formRules,
 			qlData:{},
 			syqrOpts:[],
-			dyqrOpts:[]
+			dyqrOpts:[],
+			yyqrOpts:[],
+			xzqrOpts:[],
 		}
 	},
 	async created() {
@@ -277,6 +279,20 @@ export default {
 		if(this.config.qllb=='抵押权'){
 			this.dyqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
+					return item;
+				}
+			})
+		}
+		if(this.config.qllb=='用益权'){
+			this.yyqrOpts = this.grData.filter(item=>{
+				if(item.qllb=='用益权'&&item.grlb=='承租方'){
+					return item;
+				}
+			})
+		}
+		if(this.config.qllb=='限制权'){
+			this.xzqrOpts = this.grData.filter(item=>{
+				if(item.qllb=='限制权'&&item.grlb=='被限制方'){
 					return item;
 				}
 			})
@@ -330,6 +346,46 @@ export default {
 							})
 						});
 						this.qlData.dyq = lsData;
+					}
+				}else if(this.config.qllb=='用益权'){
+					this.yyqrOpts = this.grData.filter(item=>{
+						if(item.qllb=='用益权'&&item.grlb=='承租方'){
+							return item;
+						}
+					});
+					if(this.yyqrOpts.length==0){
+						this.qlData.yyq = [];
+					}else{
+						let lsData = [];
+						this.qlData.yyq.forEach(val=>{
+							let dyqrExist = false;
+							this.yyqrOpts.forEach(val1=>{
+								if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+									lsData.push(val);
+								}
+							})
+						});
+						this.qlData.yyq = lsData;
+					}
+				}else if(this.config.qllb=='限制权'){
+					this.xzqrOpts = this.grData.filter(item=>{
+						if(item.qllb=='限制权'&&item.grlb=='被限制方'){
+							return item;
+						}
+					});
+					if(this.xzqrOpts.length==0){
+						this.qlData.xzq = [];
+					}else{
+						let lsData = [];
+						this.qlData.xzq.forEach(val=>{
+							let dyqrExist = false;
+							this.xzqrOpts.forEach(val1=>{
+								if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+									lsData.push(val);
+								}
+							})
+						});
+						this.qlData.xzq = lsData;
 					}
 				}
 			}

@@ -15,7 +15,7 @@
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="overlay_city = true">
+						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity">
 							<v-icon size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
 						</v-btn>
@@ -60,7 +60,7 @@
 				</v-card>
 			</v-dialog>
 		</template>
-		<!-- 环境选择 -->
+		<!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
 		<template>
 			<v-dialog v-model="overlay_city" width="280" >
 				<div>
@@ -105,6 +105,12 @@ export default {
 			cityOpts: []
 		};
 	},
+	provide () {
+	  return {
+	    showOverlayCity: this.showOverlayCity,
+	    hideOverlayCity:this.hideOverlayCity
+	  }
+	},
 	computed: {
 		appBar() {
 			return this.$store.getters['appBar/get'];
@@ -125,25 +131,66 @@ export default {
 			}
 		});
 	},
-
 	methods: {
 		//获取config.json
 		async getConfigJson(callback) {
 			this.dqCity = window.baseConfig.name;
-			let res = [{
-					"name": "aws",
-					"sship": "172.31.3.230",
-					"sshport": "22022",
-					"devenv": {
-						"type": "aws-test",
-						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
-						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
-
-					},
+			let res = [
+				{
+					"name": "北京市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
 					"testenv": {
-						"type": "aws-prod",
-						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
-						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
+					}
+				}, {
+					"name": "南京市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
+					}
+				}, {
+					"name": "宝鸡市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
+					}
+				}, {
+					"name": "盐城市",
+					"sship": "117.60.146.227",
+					"sshport": "8443",
+					"testenv": {
+						"type": "lyg-test",
+						"h5apiurl": "",
+						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "lyg-prod",
+						"h5apiurl": "",
+						"androidversion": ""
 					}
 				}, {
 					"name": "连云港市",
@@ -182,6 +229,21 @@ export default {
 						"type": "tl-test",
 						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
 						"androidversion": ""
+					}
+				}
+				,  {
+					"name": "aws",
+					"sship": "172.31.3.230",
+					"sshport": "22022",
+					"devenv": {
+						"type": "aws-test",
+						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
+					},
+					"testenv": {
+						"type": "aws-prod",
+						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
+						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
 					}
 				}
 			]
@@ -275,12 +337,12 @@ export default {
 				if(callback){callback()}
 			}
 		},
-		//APP切换
+		//APP环境切换
 		async changeBaseUrl(e){
 			console.log(e)
 			this.cityOpts.forEach(val=>{
 				if(val.name==e){
-					window.baseConfig.baseUrl = val.baseUrl;
+					window.baseConfig.baseUrl = val.baseUrl?val.baseUrl:window.baseConfig.baseUrl;
 					this.overlay_city = false;
 					this.routerShow = false;
 					this.$message.success(`切换到${this.dqCity}成功`);
@@ -291,6 +353,14 @@ export default {
 					return false;
 				}
 			})
+		},
+		//showOverlayCity
+		showOverlayCity(){
+			this.overlay_city = true;
+		},
+		//hideOverlayCity
+		hideOverlayCity(){
+			this.overlay_city = false;
 		},
 		
 		//扫描二维码

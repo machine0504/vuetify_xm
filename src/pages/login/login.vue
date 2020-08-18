@@ -35,10 +35,11 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a :href="downUrl" download style="text-decoration: none" v-if="!cordovash &&downUrl" >安卓app下载</a>
+        <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl" >安卓app下载</a>
+        <a style="text-decoration: none;display: flex;align-items: center;" v-if="cordovash" @click="showOverlayCity">切换城市</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
-      <v-row justify="center">
+      <v-row class="mt-6" justify="center">
         <v-btn class="ma-2" dark ripple large min-width="250" color="#64B5F6" @click="testapi">
           登录
         </v-btn>
@@ -80,6 +81,7 @@
 // import {http} from '@/common/http'
 import { loginApi } from "../../apis/login-login";
 export default {
+	inject:['showOverlayCity','hideOverlayCity'],
   data() {
     return {
       dialog: false,
