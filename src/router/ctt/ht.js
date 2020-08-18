@@ -77,4 +77,10 @@ export default [
         component: () => import('@/pages/ctt/ht/lygclf'),
         meta:{ title: '存量房买卖合同',cttBar: true}
     },
+    {
+        path: 'ht/tlbdcmm',
+        name: 'ctt-ht-tlbdcmm',
+        component: () => import('@/pages/ctt/ht/tlbdcmm'),
+        meta:{ title: '存量房买卖合同',cttBar: true}
+    },
 ]
