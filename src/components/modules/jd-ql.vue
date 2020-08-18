@@ -20,10 +20,10 @@
 											<bit-input disabled auto-grow label="将登所有权号" ></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
+											<bit-select required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk=='按份共有'">
 											<bit-input required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%" :rules="formRules.gyfeRules"></bit-input>
@@ -68,10 +68,10 @@
 											<bit-input disabled auto-grow label="权证号"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="贷款类别" v-model="ql.dklb" :items="[{text:'商业贷款',value:'商业贷款'},{text:'公积金贷款',value:'公积金贷款'}]"></bit-select>
+											<bit-select required auto-grow label="贷款类别" v-model="ql.dklb" :items="[{text:'商业贷款',value:'商业贷款'},{text:'公积金贷款',value:'公积金贷款'}]"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
