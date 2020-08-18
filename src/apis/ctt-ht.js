@@ -12,7 +12,10 @@ export const htlx = {
     spqfht: 263801,
     clfjyht_zxjy: 264602,
     clfjyht_jjjg: 264601,
+    //连云港
     clf_lyg:264604,
+    //铜陵
+    clf_tl:264605,
 }
 
 // 合同维护内容获取
