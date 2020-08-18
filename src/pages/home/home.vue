@@ -370,15 +370,15 @@ export default {
 
       // this.$router.replace("/pdfView2");
 
-      let _this = this
-      let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
-      alert(platform);
-      if (platform === "android") {
-          window.resolveLocalFileSystemURL(cordova.file.externalRootDirectory, _this.onFileSystemSuccess, _this.onError);
-      } else {
-          // for iOS
-          window.requestFileSystem(LocalFileSystem.PERSISTENT, 0, _this.onFileSystemSuccess, _this.onError);
-      }
+      // let _this = this
+      // let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
+      // alert(platform);
+      // if (platform === "android") {
+      //     window.resolveLocalFileSystemURL(cordova.file.externalRootDirectory, _this.onFileSystemSuccess, _this.onError);
+      // } else {
+      //     // for iOS
+      //     window.requestFileSystem(LocalFileSystem.PERSISTENT, 0, _this.onFileSystemSuccess, _this.onError);
+      // }
     },
     onFileSystemSuccess(fileSystem) {
         let _this = this
