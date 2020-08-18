@@ -111,6 +111,10 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	align-items: center;
 	padding-top: 5px;
 }
+.bit-select-com.v-text-field.bit-required .v-text-field__prefix,.bit-select-com.v-text-field.bit-required .v-text-field__prefix::after{
+	color: #ff5252 !important;
+	font-weight: 700;
+}
 .bit-select-com.v-text-field .v-input__control > .v-input__slot{
 	padding-bottom: 6px;
 }

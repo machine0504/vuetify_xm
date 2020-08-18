@@ -11,23 +11,24 @@
 						
 						<!-- 将登人 -->
 						<template v-if="ywdy.hddy.hdczqllb=='所有权抵押权'">
-							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr=='是'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+							
+							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr=='是'">
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}" :jtinfo="roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr!='是'&&sort.qllb!='抵押权'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}" :jtinfo="roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 						</template>
 						<template v-if="ywdy.hddy.hdczqllb!='所有权抵押权'">
 							<template v-if="sort.module=='jd_gr'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-gr>
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}" :jtinfo="roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 						</template>
 						
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}" :jtinfo="roleTypeData.isJd==='是'?jtinfo:1"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -202,6 +203,7 @@ export default {
 				ydht: "收款信息",
 				jdht: "付款信息",
 				express: "EMS快递",
+				jtinfo:0
 	    }
 	},
 	async activated(){
@@ -337,43 +339,44 @@ export default {
 		async roleType(){
 			if(this.ywdy.hddy.hdwzh=='首活动'){
 				this.canEdit = '是';
-				if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
-					this.roleTypeData.isCjr = '是';
-				}
-				//将登
-				this.modulesData.jd_gr.forEach(val=>{
-					if(this.grInfo.dwinfo){
-						if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
-							this.roleTypeData.isJd = '是';
-							this.roleTypeData.roleJd = val.grlb;
-						}
-					}else{
-						if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
-							this.roleTypeData.isJd = '是';
-							this.roleTypeData.roleJd = val.grlb;
-						}
-					}
-					if(val.grlb=='抵押权人'){
-						this.roleTypeData.hasDyqr = '是';
-					}
-				})
-				//已登
-				this.modulesData.yd_gr.forEach(val=>{
-					if(this.grInfo.dwinfo){
-						if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
-							this.roleTypeData.isYd = '是';
-							this.roleTypeData.roleYd = val.grlb;
-						}
-					}else{
-						if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
-							this.roleTypeData.isYd = '是';
-							this.roleTypeData.roleYd = val.grlb;
-						}
-					}
-				})
 			}else{
 				this.canEdit = '否';
 			}
+			if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
+				this.roleTypeData.isCjr = '是';
+			}
+			//将登
+			this.modulesData.jd_gr.forEach(val=>{
+				if(this.grInfo.dwinfo){
+					if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
+						this.roleTypeData.isJd = '是';
+						this.roleTypeData.roleJd = val.grlb;
+					}
+				}else{
+					if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
+						this.roleTypeData.isJd = '是';
+						this.roleTypeData.roleJd = val.grlb;
+					}
+				}
+				if(val.grlb=='抵押权人'){
+					this.roleTypeData.hasDyqr = '是';
+				}
+			})
+			//已登
+			this.modulesData.yd_gr.forEach(val=>{
+				if(this.grInfo.dwinfo){
+					if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
+						this.roleTypeData.isYd = '是';
+						this.roleTypeData.roleYd = val.grlb;
+					}
+				}else{
+					if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
+						this.roleTypeData.isYd = '是';
+						this.roleTypeData.roleYd = val.grlb;
+					}
+				}
+			})
+			console.log(this.roleTypeData)
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
