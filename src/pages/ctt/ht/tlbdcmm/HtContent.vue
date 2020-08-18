@@ -8,41 +8,39 @@
                                   read-only />
                  国籍:
                  <ht-auto-complete v-model="zrf.zrfgj"
-                                   read-only />
+                                   :history="['中国']" />
             </p>
              <p>身份证：
                  <ht-auto-complete v-model="zrf.zrfzjhm"
                                    read-only />
+                 </p><p>
                  联系地址：
-                 <ht-auto-complete v-model="zrf.zrflxdz"
-                                   read-only />
+                 <ht-auto-complete v-model="zrf.zrflxdz" xxxl/>
              </p>
              <p>邮政编码：
-                <ht-auto-complete v-model="zrf.zrfyzbm"
-                                  read-only />
+                <ht-auto-complete v-model="zrf.zrfyzbm" />
                  联系电话：
-                <ht-auto-complete v-model="zrf.zrflxdh"
-                                  read-only />
+                <ht-auto-complete v-model="zrf.zrflxdh" />
             </p>
               <span v-for="(dlr,index) in zrf.zrfdlr"
                     :key="'zrfdlr'+index">
                  <p>委托代理人：
                     <ht-auto-complete v-model="dlr.dlrqch"
-                                      read-only />
+                    />
                      国籍：
                     <ht-auto-complete v-model="dlr.dlrgj"
-                                      read-only />
+                                      :history="['中国']" />
                 </p>
                   <p>联系地址：
                      <ht-auto-complete v-model="dlr.dlrlxdz"
-                                       read-only />
+                                       xxxl />
                  </p>
                   <p>邮政编码：
                      <ht-auto-complete v-model="dlr.dlryzbm"
-                                       read-only />
+                     />
                        联系电话：
                      <ht-auto-complete v-model="dlr.dlrlxdh"
-                                       read-only />
+                     />
                  </p>
             </span>
 
@@ -55,70 +53,64 @@
                                   read-only />
                  国籍:
                  <ht-auto-complete v-model="srf.srfgj"
-                                   read-only />
+                                   :history="['中国']" />
             </p>
              <p>身份证：
                  <ht-auto-complete v-model="srf.srfzjhm"
                                    read-only />
+             </p><p>
                  联系地址：
                  <ht-auto-complete v-model="srf.srflxdz"
-                                   read-only />
+                                   xxxl />
              </p>
              <p>邮政编码：
                 <ht-auto-complete v-model="srf.srfyzbm"
-                                  read-only />
+                />
                  联系电话：
                 <ht-auto-complete v-model="srf.srflxdh"
-                                  read-only />
+                />
             </p>
               <span v-for="(dlr,index) in srf.srfdlr"
                     :key="'srfdlr'+index">
                  <p>委托代理人：
                     <ht-auto-complete v-model="dlr.dlrqch"
-                                      read-only />
+                    />
                      国籍：
                     <ht-auto-complete v-model="dlr.dlrgj"
-                                      read-only />
+                                      :history="['中国']" />
                 </p>
                  <p>联系地址：
                      <ht-auto-complete v-model="dlr.dlrlxdz"
-                                       read-only />
+                                       xxxl />
                  </p>
                    <p>邮政编码：
                      <ht-auto-complete v-model="dlr.dlryzbm"
-                                       read-only />
+                     />
                        联系电话：
                      <ht-auto-complete v-model="dlr.dlrlxdh"
-                                       read-only />
+                     />
                  </p>
             </span>
 
          </span>
         <p class="mt-10"><strong>中介方(丙方):</strong>
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjgqch"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjgqch" />
         </p>
         <p>法定代表人：
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjgfrdb"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjgfrdb" />
             邮政编码：
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjgyzbm"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjgyzbm" />
         </p>
         <p>注册地址：
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdz"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdz" xxxl/>
         </p>
         <p>营业执照注册号：
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjgzjhm"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjgzjhm" />
             联系电话：
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdh"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdh" />
         </p>
         <p>经纪机构备案证号：
-            <ht-auto-complete v-model="ywInfo.jjjgbazmh"
-                              read-only />
+            <ht-auto-complete v-model="ywInfo.jjjgbazmh" />
         </p>
         <p>经纪人：
             <ht-auto-complete v-model="htnr.jjjgjjr"
@@ -143,6 +135,7 @@
         <p>
             不动产产权人:
             <ht-auto-complete v-model="bdcqr"
+                              xxxl
                               read-only />
         </p>
         <p>不动产权证号:
@@ -154,6 +147,7 @@
             <p>房号：<ht-auto-complete v-model="h.hh"
                                     read-only />
                 不动产坐落：<ht-auto-complete v-model="h.zl"
+                                        xxxl
                                         read-only />
                 总层数：
                     <ht-auto-complete v-model="h.zcs"
@@ -398,10 +392,10 @@ export default {
     },
     computed: {
         bdcqr() {
-            if(this.ywInfo && this.ywInfo.zrf && this.ywInfo.zrf instanceof Array){
+            if (this.ywInfo && this.ywInfo.zrf && this.ywInfo.zrf instanceof Array) {
                 return this.ywInfo.zrf.map(item => item.zrfqch).join(',')
             }
-            return  ''
+            return ''
         },
         htnr: {
             get() {
