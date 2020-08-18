@@ -67,13 +67,13 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-            <!-- <v-col
+            <v-col
               :cols="cols"
               align="center"
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/identify'); } "
+              @click=" () => { $router.push('/resource/list'); } "
             >
               <v-img
                 width="40"
@@ -81,9 +81,9 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">资源标识</span>
+              <span class="icon-text">资源办理</span>
             </v-col>
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -352,18 +352,27 @@ export default {
 			// 	}
       // })
 
+      if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+        this.$bit.plugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
+        })
+      }else{
+        window.location.href = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
+      }
+      // window.location.href = "http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1";
+
+        // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
 
         // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
         //   credentials: 'include',
         // }).then(res => res.blob().then(blob => {
-        //   const a = document.createElement('a');
-        //   const url = window.URL.createObjectURL(blob);
-        //   let fname = 'download.pdf';
-        //   a.href = url;
-        //   a.download = url;
-        //   a.setAttribute('download', fname);
-        //   a.click();
-        //   window.URL.revokeObjectURL(url);
+        //     let url = window.URL.createObjectURL(blob);
+        //     let link = document.createElement('a');
+        //     link.style.display = 'none';
+        //     link.href = url;
+        //     link.setAttribute('download','download.pdf');
+        //     document.body.appendChild(link);
+        //     link.click()
+        //     alert("aaa");
         // }))
 
       // window.open('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004');
