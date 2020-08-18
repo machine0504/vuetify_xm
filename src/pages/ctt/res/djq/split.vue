@@ -65,13 +65,6 @@
 				//获取待拆分地籍区信息
 				if(this.paramObj.item.djqxh){
 					let obj = this.paramObj.item
-					let tzm = obj.djqtzm
-					if(tzm&&tzm.length==2){
-						obj.djqtzm1 = tzm.substring(0,1)
-						obj.djqtzm = tzm.substring(1)
-					}else{
-						obj.djqtzm1 = ''
-					}
 					this.bussinfo = obj
 					//默认将原幢信息复制两份到拆分后的幢
 					let newdjq1 = JSON.parse(JSON.stringify(this.bussinfo));
@@ -117,13 +110,13 @@
 					if(resp && resp.djqs && resp.djqs.length>0){
 						let djqs = resp.djqs[0]
 						if(djqs.olddjq && djqs.olddjq.length>0){
-							let objList=this.fixdjqtzm(djqs.olddjq)
+							let objList=djqs.olddjq
 							if(objList&&objList.length>0){
 								this.bussinfo=objList[0]
 							}
 						}
 						if(djqs.djq){
-							this.newItems=this.fixdjqtzm(djqs.djq)
+							this.newItems=djqs.djq
 						}
 					}
 					this.checkIfEdit()
@@ -164,19 +157,6 @@
 			delItem(i) {
 				this.newItems.splice(i, 1);
 			},
-			//处理后台返回的数据中的地籍区特征码字段
-			fixdjqtzm(lsList){
-				for (let i=0;i < lsList.length;i++){
-					let tzm = lsList[i].djqtzm
-					if(tzm && tzm.length==2){
-						lsList[i].djqtzm1 = tzm.substring(0,1)
-						lsList[i].djqtzm = tzm.substring(1)
-					}else{
-						lsList[i].djqtzm1 = ''
-					}
-				}
-				return lsList
-			},
 			/**
 			 * 拆分
 			 */
@@ -188,36 +168,20 @@
 						this.$message.error("拆分后的地籍区不应少于2个，请确认")
 						return false
 					}
-					let objList = []
-					for(let i=0;i<this.newItems.length;i++){
-						let obj = this.newItems[i]
-						if(obj.djqtzm1 && obj.djqtzm){
-							obj.djqtzm = obj.djqtzm1+obj.djqtzm
-						}
-						objList.push(obj)
-					}
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh:this.yw_obj.ywbh,
 						"djqs":[{
 							"olddjq": [this.bussinfo],
-							"djq": objList
+							"djq": this.newItems
 						}]
 					}
 					zySplit('djq', pData).then(resp => {
-						// this.yw_obj=resp
-						// this.newItems = this.fixdjqtzm(resp.djqs[0].djq)
-						this.$router.back();
+						this.yw_obj=resp
+						this.newItems = resp.djqs[0].djq
+						// this.$router.back();
 						this.$message.success("操作成功");
-					}).catch((err) => {
-						for(let i=0;i<objList.length;i++){
-							let tzm = objList[i].djqtzm
-							if(tzm && tzm.length>1){
-								this.newItems[i].djqtzm = tzm.substring(tzm.length - 1)
-								console.log('地籍区特征码2:',this.newItems[i].djqtzm)
-							}
-						}
-					});
+					})
 				} else {
 					this.$message.error("输入校验不合格!");
 				}
