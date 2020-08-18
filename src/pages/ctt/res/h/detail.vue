@@ -78,25 +78,25 @@
 										<v-card-text class="pb-0">
 											<v-row>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-select label="房号连接符" v-model="plobj.fhljf" hint="必填" :items="['0', '-']" :rules="validateRules.NOEmpty"></bit-select>
+													<bit-select required label="房号连接符" v-model="plobj.fhljf" :items="['0', '-']" :rules="validateRules.NOEmpty"></bit-select>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="单元" v-model="plobj.dy" hint="必填" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
+													<bit-input required auto-grow label="单元" v-model="plobj.dy" :rules="validateRules.NOEmpty" maxlength="20" :counter="20"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="起始层-开始" v-model="plobj.qsc_begin" hint="必填" :rules="validateRules.floorRules"
+													<bit-input required auto-grow label="起始层-开始" v-model="plobj.qsc_begin" :rules="validateRules.floorRules"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="起始层-结束" v-model="plobj.qsc_end" hint="必填" :rules="validateRules.floorRules"
+													<bit-input required auto-grow label="起始层-结束" v-model="plobj.qsc_end" :rules="validateRules.floorRules"
 													 clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="户号-开始" v-model="plobj.hh_begin" hint="必填" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
+													<bit-input required auto-grow label="户号-开始" v-model="plobj.hh_begin" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
 												</v-col>
 												<v-col cols="12" sm="6" class="py-0">
-													<bit-input label="户号-结束" v-model="plobj.hh_end" hint="必填" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
+													<bit-input required auto-grow label="户号-结束" v-model="plobj.hh_end" :rules="validateRules.intMaxLength(3)" maxlength="3" :counter="3" clearable></bit-input>
 												</v-col>
 											</v-row>
 										</v-card-text>
