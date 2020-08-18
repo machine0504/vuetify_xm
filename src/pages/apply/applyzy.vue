@@ -71,7 +71,7 @@
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
 			</template>
 			<!-- 水电气有线电视过户 -->
 			<template>
@@ -176,7 +176,7 @@ export default {
 			ghinfo: '水、电、气、有线电视联动过户',
 			ydht: '收款信息',
 			jdht: '付款信息',
-			express: 'EMS快递'
+			express: 'EMS快递',
 		};
 	},
 	async activated() {

@@ -59,7 +59,7 @@
 				if(this.paramObj.item&&this.paramObj.item.djqxh){
 					let lsList = []
 					lsList.push(this.paramObj.item)
-					this.oldItems=this.fixdjqtzm(lsList)
+					this.oldItems=lsList
 					//默认将原地籍区信息复制到变更后的地籍区
 					let newObj  = JSON.parse(JSON.stringify(this.oldItems[0]))
 					newObj.djqxh = null
@@ -92,27 +92,14 @@
 					if(resp && resp.djqs && resp.djqs.length>0){
 						let djqs = resp.djqs[0]
 						if(djqs.olddjq){
-							this.oldItems=this.fixdjqtzm(djqs.olddjq)
+							this.oldItems=djqs.olddjq
 						}
 						if(djqs.djq){
-							this.newItems=this.fixdjqtzm(djqs.djq)
+							this.newItems=djqs.djq
 						}
 					}
 					this.checkIfEdit()
 				})
-			},
-			//处理后台返回的数据中的地籍区特征码字段
-			fixdjqtzm(lsList){
-				for (let i=0;i < lsList.length;i++){
-					let tzm = lsList[i].djqtzm
-					if(tzm && tzm.length==2){
-						lsList[i].djqtzm1 = tzm.substring(0,1)
-						lsList[i].djqtzm = tzm.substring(1)
-					}else{
-						lsList[i].djqtzm1 = ''
-					}
-				}
-				return lsList
 			},
 			//校验是否编辑
 			checkIfEdit(){
@@ -131,41 +118,26 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					let objList = []
-					for(let i=0;i<this.newItems.length;i++){
-						let obj = this.newItems[i]
-						if(obj.djqtzm1 && obj.djqtzm){
-							obj.djqtzm = obj.djqtzm1+obj.djqtzm
-						}
-						objList.push(obj)
-					}
 					let pData = {
 						ywxh: this.ywdl,
 						ywbh: this.yw_obj.ywbh,
 						"djqs":[{
 							"olddjq": this.oldItems,
-							"djq": objList,
+							"djq": this.newItems,
 						}]
 					}
 					zyChange('djq', pData).then(resp => {
 						console.log(resp)
-						// if(resp && resp.djqs && resp.djqs.length>0){
-						// 	this.yw_obj = resp
-						// 	let djqs = resp.djqs[0]
-						// 	if(djqs.djq){
-						// 		this.newItems=this.fixdjqtzm(djqs.djq)
-						// 	}
-						// }
-						this.$router.back();
-						this.$message.success("操作成功");
-					}).catch((err) => {
-						for(let i=0;i<objList.length;i++){
-							let tzm = objList[i].djqtzm
-							if(tzm && tzm.length>1){
-								this.newItems[i].djqtzm = tzm.substring(tzm.length - 1)
+						if(resp && resp.djqs && resp.djqs.length>0){
+							this.yw_obj = resp
+							let djqs = resp.djqs[0]
+							if(djqs.djq){
+								this.newItems=djqs.djq
 							}
 						}
-					});
+						// this.$router.back();
+						this.$message.success("操作成功");
+					})
 				} else {
 					this.$message.error("输入校验不合格!");
 				}
