@@ -122,14 +122,14 @@
         </p>
         <p>经纪人：
             <ht-auto-complete v-model="htnr.jjjgjjr"
-                              :history="history.jjjgjjr" />
+                              :history.sync="history.jjjgjjr" />
             资格证书号：
-            <ht-auto-complete v-model="htnr.jjjgzgzsh"
-                              :history="history.jjjgjjrzgzsh" />
+            <ht-auto-complete v-model="htnr.jjjgjjrzgzsh"
+                              :history.sync="history.jjjgjjrzgzsh" />
         </p>
         <p>联系电话：
             <ht-auto-complete v-model="htnr.jjjgjjrlxdh"
-                              :history="history.jjjgjjrlxdh" />
+                              :history.sync="history.jjjgjjrlxdh" />
         </p>
         <p>以上所列各方地址均为履行本合同期间之法定送达地址，若有变更应及时通知所有各方。</p>
 
@@ -171,9 +171,9 @@
             <ht-auto-complete v-model="htnr.cjjg"
                               :history.sync="history.cjjg"
                               number />
-            元(大写)
+            元，(大写)
             <ht-money-uppercase :value="htnr.cjjg" />
-            特别条款:
+            ，特别条款:
             <ht-text-area-auto-complete v-model="htnr.t2d2"
                                         :history.sync="history.t2d2" />
         </p>
@@ -205,7 +205,7 @@
                               :disabled="htnr.t2d3 !== '2'"
                               number
                               sm />
-            元,大写
+            元，(大写)
             <ht-money-uppercase :value="htnr.t2d6"
                                 :disabled="htnr.t2d3 !== '2'" />
         </p>
@@ -214,13 +214,13 @@
                             :history.sync="history.t2d7"
                             :disabled="htnr.t2d3 !== '2'"
                             zh />
-            (遇节假日或双休日顺延前，向甲方支付房价款(小写)
+            (遇节假日或双休日顺延)前，向甲方支付房价款(小写)
             <ht-auto-complete v-model="htnr.t2d8"
                               :history.sync="history.t2d8"
                               :disabled="htnr.t2d3 !== '2'"
                               number
                               sm />
-            元，大写
+            元，(大写)
             <ht-money-uppercase :value="htnr.t2d8"
                                 :disabled="htnr.t2d3 !== '2'" />
         </p>
@@ -230,7 +230,7 @@
                               :disabled="htnr.t2d3 !== '2'"
                               number
                               sm />
-            元，大写
+            元，(大写)
             <ht-money-uppercase :value="htnr.t2d9"
                                 :disabled="htnr.t2d3 !== '2'" />
             乙方在
@@ -331,7 +331,7 @@
                               :history.sync="history.t12d1"
                               number
                               sm />
-            大写
+            元，(大写)
             <ht-money-uppercase :value="htnr.t12d1" />
         </p>
         <p>其他：
