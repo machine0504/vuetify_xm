@@ -229,6 +229,11 @@ export default {
 						"type": "tl-test",
 						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
 						"androidversion": ""
+					},
+					"prodenv": {
+						"type": "tl-prod",
+						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
+						"androidversion": ""
 					}
 				}
 				,  {
