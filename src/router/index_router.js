@@ -37,4 +37,9 @@ export default [{
     name: 'server',
     component: () => import('../pages/resource/server'), 
 },
+{
+    path: '/resource/list',
+    name: 'list',
+    component: () => import('../pages/resource/list'), 
+},
 ]
