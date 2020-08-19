@@ -98,11 +98,11 @@ export default {
         // }else{
         //   // window.location.href = this.allurl;
         // }
-        setTimeout(()=>{
-            alert("111");
-            window.location.href = this.allurl;
-        },0);
-        // this.dialog = true;
+        // setTimeout(()=>{
+        //     alert("111");
+        //     window.location.href = this.allurl;
+        // },0);
+        this.dialog = true;
 
         // fetch(this.allurl ,{
         //   credentials: 'include',
