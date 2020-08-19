@@ -104,8 +104,11 @@ export default {
 
         //   // window.location.href = this.allurl;
         // }
-
-        this.dialog = true;
+        setTimeout(
+          function(){
+              window.location.href = this.allurl;
+        }, 0);
+        // this.dialog = true;
 
         // fetch(this.allurl ,{
         //   credentials: 'include',
