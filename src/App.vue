@@ -141,12 +141,12 @@ export default {
 					"sship": "117.60.146.227",
 					"sshport": "8443",
 					"testenv": {
-						"type": "lyg-test",
+						"type": "bj-test",
 						"h5apiurl": "",
 						"androidversion": ""
 					},
 					"prodenv": {
-						"type": "lyg-prod",
+						"type": "bj-prod",
 						"h5apiurl": "",
 						"androidversion": ""
 					}
@@ -155,12 +155,12 @@ export default {
 					"sship": "117.60.146.227",
 					"sshport": "8443",
 					"testenv": {
-						"type": "lyg-test",
+						"type": "nj-test",
 						"h5apiurl": "",
 						"androidversion": ""
 					},
 					"prodenv": {
-						"type": "lyg-prod",
+						"type": "nj-prod",
 						"h5apiurl": "",
 						"androidversion": ""
 					}
@@ -169,13 +169,13 @@ export default {
 					"sship": "117.60.146.227",
 					"sshport": "8443",
 					"testenv": {
-						"type": "lyg-test",
-						"h5apiurl": "",
+						"type": "bj-test",
+						"h5apiurl": "http://172.16.104.152:30780/ii-ui",
 						"androidversion": ""
 					},
 					"prodenv": {
-						"type": "lyg-prod",
-						"h5apiurl": "",
+						"type": "bj-prod",
+						"h5apiurl": "http://172.16.104.152:30780/ii-ui",
 						"androidversion": ""
 					}
 				}, {
@@ -183,12 +183,12 @@ export default {
 					"sship": "117.60.146.227",
 					"sshport": "8443",
 					"testenv": {
-						"type": "lyg-test",
+						"type": "yc-test",
 						"h5apiurl": "",
 						"androidversion": ""
 					},
 					"prodenv": {
-						"type": "lyg-prod",
+						"type": "yc-prod",
 						"h5apiurl": "",
 						"androidversion": ""
 					}
@@ -217,7 +217,7 @@ export default {
 					},
 					"prodenv": {
 						"type": "bh-prod",
-						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
+						"h5apiurl": "http://180.142.131.11:30888/ii-ui",
 						"androidversion": ""
 					}
 				},
