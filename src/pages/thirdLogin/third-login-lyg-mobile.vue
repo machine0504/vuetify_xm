@@ -31,13 +31,13 @@ export default {
 				if(err.data){
 					if(err.data.resultStatus){
 						if(err.data.resultStatus == '6001'){
-							this.$bit.plugins.goBackLyg().then(res3=>{
+							await this.$bit.plugins.goBackLyg().then(async res3=>{
 							})
 						}
 					}
 				}
-				await this.$loading.hide();
-				await this.$confirm(err,[{text:'知道了'}])
+				// await this.$loading.hide();
+				// await this.$confirm(err,[{text:'知道了'}])
 			})
 		},
 		async goLogin(res,queObj){
