@@ -189,11 +189,12 @@
 			},
 			//删除文件
 			deleteImg(e, item) {
+				const that = this;
 				// console.log('打印deleteImg',item)
 				//阻止冒泡
 				e.stopPropagation();
 				let pData={
-					zyid:item.zyid,
+					zyid:that.zyid,
 					zylx:item.zylx,
 					zjxh:item.zjxh,
 					zjmc:item.zjmc,
