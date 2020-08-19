@@ -36,8 +36,8 @@ export default {
 						}
 					}
 				}
-				await this.$loading.hide();
-				await this.$confirm(err,[{text:'知道了'}])
+				// await this.$loading.hide();
+				// await this.$confirm(err,[{text:'知道了'}])
 			})
 		},
 		async goLogin(res,queObj){

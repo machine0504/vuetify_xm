@@ -104,10 +104,9 @@ export default {
 
         //   // window.location.href = this.allurl;
         // }
-        setTimeout(
-          function(){
-              window.location.href = this.allurl;
-        }, 0);
+        setTimeout(()=>{
+            window.location.href = this.allurl;
+        },0);
         // this.dialog = true;
 
         // fetch(this.allurl ,{
