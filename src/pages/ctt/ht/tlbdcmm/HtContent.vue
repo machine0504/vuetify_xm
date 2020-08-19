@@ -8,39 +8,46 @@
                                   read-only />
                  国籍:
                  <ht-auto-complete v-model="zrf.zrfgj"
-                                   :history="['中国']" />
+                                   :history="['中国']"
+                                   read-only />
             </p>
              <p>身份证：
                  <ht-auto-complete v-model="zrf.zrfzjhm"
                                    read-only />
                  </p><p>
                  联系地址：
-                 <ht-auto-complete v-model="zrf.zrflxdz" xxxl/>
+                 <ht-auto-complete v-model="zrf.zrflxdz"
+                                   read-only
+                                   xxxl />
              </p>
              <p>邮政编码：
-                <ht-auto-complete v-model="zrf.zrfyzbm" />
+                <ht-auto-complete v-model="zrf.zrfyzbm"
+                                  read-only />
                  联系电话：
-                <ht-auto-complete v-model="zrf.zrflxdh" />
+                <ht-auto-complete v-model="zrf.zrflxdh"
+                                  read-only />
             </p>
               <span v-for="(dlr,index) in zrf.zrfdlr"
                     :key="'zrfdlr'+index">
                  <p>委托代理人：
                     <ht-auto-complete v-model="dlr.dlrqch"
-                    />
+                                      read-only />
                      国籍：
                     <ht-auto-complete v-model="dlr.dlrgj"
-                                      :history="['中国']" />
+                                      :history="['中国']"
+                                      read-only />
                 </p>
                   <p>联系地址：
                      <ht-auto-complete v-model="dlr.dlrlxdz"
-                                       xxxl />
+                                       xxxl
+                                       read-only />
                  </p>
                   <p>邮政编码：
                      <ht-auto-complete v-model="dlr.dlryzbm"
-                     />
+                                       read-only />
                        联系电话：
                      <ht-auto-complete v-model="dlr.dlrlxdh"
-                     />
+                                       read-only />
                  </p>
             </span>
 
@@ -53,7 +60,8 @@
                                   read-only />
                  国籍:
                  <ht-auto-complete v-model="srf.srfgj"
-                                   :history="['中国']" />
+                                   :history="['中国']"
+                                   read-only />
             </p>
              <p>身份证：
                  <ht-auto-complete v-model="srf.srfzjhm"
@@ -61,34 +69,37 @@
              </p><p>
                  联系地址：
                  <ht-auto-complete v-model="srf.srflxdz"
+                                   read-only
                                    xxxl />
              </p>
              <p>邮政编码：
                 <ht-auto-complete v-model="srf.srfyzbm"
-                />
+                                  read-only />
                  联系电话：
                 <ht-auto-complete v-model="srf.srflxdh"
-                />
+                                  read-only />
             </p>
               <span v-for="(dlr,index) in srf.srfdlr"
                     :key="'srfdlr'+index">
                  <p>委托代理人：
                     <ht-auto-complete v-model="dlr.dlrqch"
-                    />
+                                      read-only />
                      国籍：
                     <ht-auto-complete v-model="dlr.dlrgj"
+                                      read-only
                                       :history="['中国']" />
                 </p>
                  <p>联系地址：
                      <ht-auto-complete v-model="dlr.dlrlxdz"
+                                       read-only
                                        xxxl />
                  </p>
                    <p>邮政编码：
                      <ht-auto-complete v-model="dlr.dlryzbm"
-                     />
+                                       read-only />
                        联系电话：
                      <ht-auto-complete v-model="dlr.dlrlxdh"
-                     />
+                                       read-only />
                  </p>
             </span>
 
@@ -102,7 +113,8 @@
             <ht-auto-complete v-model="ywInfo.jjjg.jjjgyzbm" />
         </p>
         <p>注册地址：
-            <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdz" xxxl/>
+            <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdz"
+                              xxxl />
         </p>
         <p>营业执照注册号：
             <ht-auto-complete v-model="ywInfo.jjjg.jjjgzjhm" />

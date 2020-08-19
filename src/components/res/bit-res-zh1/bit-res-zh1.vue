@@ -279,7 +279,7 @@
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				zslt:'幢矢量图',
 				zyxt:'幢影像图',
-				zylx:'zh1'
+				zylx:'zh'
 			}
 		},
 		created() {
