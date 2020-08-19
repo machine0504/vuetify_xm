@@ -96,12 +96,6 @@ export default {
         //   this.$bit.plugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
         //   })
         // }else{
-
-        //   setTimeout(
-        //     function(){
-        //         window.location.href = this.allurl;
-        //   }, 0);
-
         //   // window.location.href = this.allurl;
         // }
         setTimeout(()=>{
