@@ -28,9 +28,9 @@
                 <span class="text">云服务器IP:{{item.yfwqip}}</span>
               </template>
               <div>
-                <v-btn color="error" @click="deletedata(item,item.xh)" style="margin-right:12px;">删除</v-btn>
+                <v-btn color="error" @click="deletedata(item)" style="margin-right:12px;">删除</v-btn>
                 <v-btn color="success" @click="adddata" style="margin-right:12px;">添加</v-btn>
-                <v-btn color="info" @click="gopage(item)">编辑</v-btn>
+                <v-btn color="info" @click="gopage(item)" v-if="$route.query.id!=='3'">编辑</v-btn>
               </div>
             </div>
           </v-list-item>
@@ -176,21 +176,21 @@ export default {
         this.$router.replace("/resource/relation?id=3");
       }
     },
-    deletedata(v, e) {
+    deletedata(e) {
       if (this.$route.query.id === "1") {
-        this.$http.get(`/bms/tyzybs/delete/${e}`).then((res) => {
+        this.$http.get(`/bms/tyzybs/delete/${e.xh}`).then((res) => {
           if (res) {
             window.location.reload();
           }
         });
       } else if (this.$route.query.id === "2") {
-        this.$http.get(`/bms/yfwq/delete/${e}`).then((res) => {
+        this.$http.get(`/bms/yfwq/delete/${e.xh}`).then((res) => {
           if (res) {
             window.location.reload();
           }
         });
       } else if (this.$route.query.id === "3") {
-        this.$http.get(`/bms/tyzygx/delete/${e}`).then((res) => {
+        this.$http.get(`/bms/tyzygx/delete/${e.qlxh}`).then((res) => {
           if (res) {
             window.location.reload();
           }
@@ -214,5 +214,6 @@ export default {
   font-size: 16px;
   margin-right: 16px;
   width: auto;
+word-break:break-all
 }
 </style>
