@@ -121,7 +121,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list'); } "
+              @click=" () => { $router.push('/resource/list?id=3'); } "
             >
               <v-img
                 width="40"
@@ -129,8 +129,8 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">资源办理</span>
-            </v-col> -->
+              <span class="icon-text">统一资源关系</span>
+            </v-col>
             <!-- <v-col
               :cols="cols"
               align="center"
