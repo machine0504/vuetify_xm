@@ -89,7 +89,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=1'); } "
+              @click=" () => { $router.push('/resourcelist?id=1'); } "
             >
               <v-img
                 width="40"
@@ -105,7 +105,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=2'); } "
+              @click=" () => { $router.push('/resourcelist?id=2'); } "
             >
               <v-img
                 width="40"
@@ -121,7 +121,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=3'); } "
+              @click=" () => { $router.push('/resourcelist?id=3'); } "
             >
               <v-img
                 width="40"
@@ -521,7 +521,7 @@ export default {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
                   for (let sunItem of item.children) {
                     this.typeArray.push({
-                      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
+                      name: sunItem.llywmc + sunItem.hdmc, //业务名称+步骤
                       fn: () => {
                         this.$bit.router.push(sunItem.hddyymxh, true);
                       },

@@ -4,7 +4,7 @@
 			<v-row align="center">
 				<v-col v-for="(item1,index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1">
 					<v-img
-						:src="jzBase64(item1)"
+						:src="$bit.returnImgUrl(item1)"
 						v-if="item1 && (item1.suffix=='jpg'|| item1.suffix=='png')"
 						v-model="zyModel"
 						width="100"
@@ -119,6 +119,11 @@
 			    }
 			},
 		},
+		watch:{
+			zyid(n,o){
+				this.initWJ()
+			},
+		},
 		mounted() {
 		},
 		created(){
@@ -128,6 +133,11 @@
 				this.platform = false;
 			}
 			if(this.zyid){
+				this.initWJ()
+			}
+		},
+		methods: {
+			initWJ(){
 				let pData={
 					zyid:this.zyid,
 					zylx:this.zylx,
@@ -152,9 +162,7 @@
 						}
 					}
 				})
-			}
-		},
-		methods: {
+			},
 			//展示图片
 			jzBase64(item1){
 				let info = 'data:image/png;base64,'+item1.base64
@@ -238,17 +246,10 @@
 						}
 					}
 				}
-				// newarray=this.uoloadList.map(v=>{
-				// 		return this.$bit.returnImgUrl(v)
-				// })
 				this.$imagePreview({
 					images: newarray,
 					index: index
 				});
-				// console.log('打印下previewImg中_halfZjlj',_halfZjlj)
-				// console.log('打印下previewImg中this.uoloadList',this.uoloadList)
-				// console.log('打印下previewImg中newarray',newarray)
-				// console.log('打印下previewImg中index',index)
 			},
 			//文件转base64
 			getBase64(file) {

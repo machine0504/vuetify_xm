@@ -42,7 +42,7 @@
 	export default {
 		data: () => ({
 			is_btn_hb: false,
-			dw: null, //合并后单位
+			dw: {}, //合并后单位
 			oldItems: [], //合并前
 			valid: true, //form表单校验结果
 			ywxh: null,//步骤序号
