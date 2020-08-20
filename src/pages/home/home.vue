@@ -72,6 +72,22 @@
               align="center"
               justify="center"
               md="2"
+              v-if="listshow&&wfqtest===1218703"
+              @click=" () => { $router.push('/apitest'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">API测试</span>
+            </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
               v-if="listshow"
               @click=" () => { $router.push('/resource/list?id=1'); } "
             >
@@ -247,6 +263,7 @@ export default {
       isdwadmin: false, //是否单位管理员：true是，false否
       isfrdb: false, //是否法定代表人
       dwxh: null,
+      wfqtest:JSON.parse(localStorage.getItem('_userinfo')).grxh
     };
   },
   async created() {
