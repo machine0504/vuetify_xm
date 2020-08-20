@@ -35,8 +35,8 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl" >安卓app下载</a>
-        <a style="text-decoration: none;display: flex;align-items: center;" v-if="cordovash" @click="showOverlayCity">切换城市</a>
+        <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl&&!hasCordova" >安卓app下载</a>
+        <a style="text-decoration: none;display: flex;align-items: center;" v-if="hasCordova" @click="showOverlayCity">切换城市</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row class="mt-6" justify="center">
@@ -84,6 +84,7 @@ export default {
 	inject:['showOverlayCity','hideOverlayCity'],
   data() {
     return {
+			hasCordova:false,
       dialog: false,
       valid: true,
       username: "",
@@ -98,6 +99,9 @@ export default {
     };
   },
   created() {
+		if(window.cordova){
+			this.hasCordova = true;
+		}
 		if(window.baseConfig.versionUrl){
 			this.$http.get(window.baseConfig.versionUrl).then(res=>{
 			  this.downUrl=res.downUrl
