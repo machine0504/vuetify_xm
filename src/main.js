@@ -42,6 +42,10 @@ Vue.use(confirm)
 import Message from './components/Message'
 Vue.use(Message)
 
+//引入Signature组件
+import Signature from '@/components/qianming/index.js'
+Vue.use(Signature)
+
 //业务日志组件
 import ywrz from '@/components/ywrz'
 Vue.use(ywrz)

@@ -1,5 +1,5 @@
 <template>
-  <v-container fluid>
+  <div class="bit-signature">
     <h3>请输入签名</h3>
     <div class="canvasWrap">
       <canvas
@@ -14,18 +14,21 @@
     </div>
     <v-row>
       <v-col>
-        <v-btn @click="overwrite" color="error" style="margin:0 20px">清除签名</v-btn>
-        <v-btn @click="saveImg" color="success">保存签名</v-btn>
+        <v-btn large @click="closeFn" style="margin-right: 20px;background-color: #82b1ff;color: #fff;">返回</v-btn>
+        <v-btn large @click="overwrite" style="margin-right: 20px;background-color: #ff5252;color: #fff;">重签</v-btn>
+				<v-btn large @click="saveImg" style="margin-right: 20px;background-color: #1976d2;color: #fff;">确认</v-btn>
       </v-col>
     </v-row>
-    <h3>签名预览</h3>
-    <img :src="src" alt width="100%" height="200" />
-  </v-container>
+<!--    <h3>签名预览</h3>
+    <img :src="src" alt width="100%" height="200" /> -->
+  </div>
 </template>
 <script>
 export default {
+	name:'signature',
   data() {
     return {
+			isShow:false,
       points: [],
       canvasTxt: null,
       startX: 0,
@@ -43,7 +46,7 @@ export default {
       src: "",
     };
   },
-  mounted() {
+  async mounted() {
     let canvas = this.$refs.canvasF;
     canvas.height = 400;
     canvas.width = document.body.clientWidth;
@@ -110,7 +113,6 @@ export default {
       let canvas = this.$refs.canvasF;
       var l = canvas.offsetLeft;
       var t = canvas.offsetTop;
-      console.log(t);
       ev.preventDefault();
       if (ev.touches.length == 1) {
         this.isDraw = true; //签名标记
@@ -118,7 +120,6 @@ export default {
           x: ev.targetTouches[0].clientX - l,
           y: ev.targetTouches[0].clientY - 2 * t,
         };
-        console.log(obj);
         this.startX = obj.x;
         this.startY = obj.y;
         this.canvasTxt.beginPath(); //开始作画
@@ -177,12 +178,34 @@ export default {
     //保存
     saveImg() {
       this.src = this.$refs.canvasF.toDataURL("image/png");
+			this.closeFn(null,this.src)
     },
+		//返回
+		closeFn(e,res){
+			// 创建自定义事件
+			var event = document.createEvent("HTMLEvents");
+			// 初始化testEvent事件
+			event.initEvent("signatureBack", false, true);
+			event.data = {"imgdata":res};
+			document.querySelector('.bit-signature').remove();
+			// 触发自定义事件
+			window.dispatchEvent(event);
+		}
   },
 };
 </script>
 <style scoped>
-.canvasWrap {
-  border: 1px solid #000;
-}
+	.bit-signature{
+		position: fixed;
+		top: 48PX;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: #fff;
+		z-index: 1;
+		padding:24px 12px;
+	}
+	.canvasWrap {
+		border: 1px solid #000;
+	}
 </style>
