@@ -75,6 +75,9 @@
 						<v-btn x-large color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
+						<v-btn v-if="res==='zh1'" x-large color="primary" @click="lpb(item)">
+							楼盘表
+						</v-btn>
 					</v-card-actions>
 				</v-card>
 				<v-card v-if="ziyuanItems.length == 0">
@@ -246,6 +249,13 @@
 				}else{
 					this.$bit.router.push('/ctt/res/'+this.res+'/'+this.endInfo, pData, true)
 				}
+			},
+			lpb(_item){
+				let pData = {item:_item}
+				if(this.ywdy==='zx'){
+					pData.ywxh = this.ywxh
+				}
+				this.$bit.router.push('/ctt/res/lpb/lpb', pData, true)
 			},
 		}
 	}

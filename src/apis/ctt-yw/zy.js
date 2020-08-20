@@ -261,3 +261,13 @@ export const zy_get_photo = (data) => http.post('businesszy/getPhoto',{
 export const zy_del_photo = (data) => http.post('businesszy/delPhoto',{
 	...data
 })
+
+//楼盘表查询接口
+export const zy_querylpb = (data) => http.post('QueryBusinesslpb/getlpb',{
+	...data
+})
+
+//楼盘表lpb上户序号查询业务历史
+export const zy_queryAllywByHxh = (data) => http.post('v1/business/getAllywByHxh/page', {
+	query: { ...data}
+});
