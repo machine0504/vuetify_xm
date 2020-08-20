@@ -6,6 +6,51 @@ const session = window.sessionStorage || sessionStorage;
 const storage = window.localStorage || localStorage;
 		
 
+
+const storageClear = (notClearNames) => {
+	if(!notClearNames){
+		notClearNames = [];
+	}
+	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
+		let arr = [];
+		arr.push(notClearNames);
+		notClearNames = arr;
+	}	
+	let notClearKeyValues = [];
+	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
+		let keyValue = {};
+		keyValue.key = notClearNames[i];
+		keyValue.value = storage.getItem(notClearNames[i]);
+		notClearKeyValues.push(keyValue);
+	} 
+	storage.clear();
+	for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
+		storage.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+	}
+}
+
+const sessionClear = (notClearNames) => {
+	if(!notClearNames){
+		notClearNames = [];
+	}
+	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
+		let arr = [];
+		arr.push(notClearNames);
+		notClearNames = arr;
+	}
+	let notClearKeyValues = [];
+	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
+		let keyValue = {};
+		keyValue.key = notClearNames[i];
+		keyValue.value = session.getItem(notClearNames[i]);
+		notClearKeyValues.push(keyValue);
+	} 
+	session.clear();
+	for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
+		session.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+	}
+}
+
 //PC还是移动端
 let userAgentInfo = navigator.userAgent;
 let Agents = ["Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod"];
@@ -240,6 +285,8 @@ const plugins = {...BitPlugin};
 export default {
 	session,
 	storage,
+	storageClear,
+	sessionClear,
 	deviceType,
 	geolocation,
 	returnImgUrl,

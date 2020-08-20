@@ -74,7 +74,6 @@
 		data: () => ({
 			ywbh: "",
 			zl: "",
-			more_status: "",
 			llywmc: "",
 			yewuItems: [],
 			dialog: false,

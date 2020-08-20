@@ -2,7 +2,7 @@
 <template>
 	<div class="page-list pa-4" v-if="!isLoad">
 		<!-- 查询 -->
-		<template>
+		<template v-if="grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='住建/房管'||grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='法院'">
 			<div class="search-div">
 				<div class="l" v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='住建/房管'||grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='法院')">
 					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
