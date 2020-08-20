@@ -8,10 +8,15 @@ const storage = window.localStorage || localStorage;
 
 
 const storageClear = (notClearNames) => {
-	let notClearKeyValues = [];
 	if(!notClearNames){
 		notClearNames = [];
 	}
+	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
+		let arr = [];
+		arr.push(notClearNames);
+		notClearNames = arr;
+	}	
+	let notClearKeyValues = [];
 	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
 		let keyValue = {};
 		keyValue.key = notClearNames[i];
@@ -25,10 +30,15 @@ const storageClear = (notClearNames) => {
 }
 
 const sessionClear = (notClearNames) => {
-	let notClearKeyValues = [];
 	if(!notClearNames){
 		notClearNames = [];
 	}
+	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
+		let arr = [];
+		arr.push(notClearNames);
+		notClearNames = arr;
+	}
+	let notClearKeyValues = [];
 	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
 		let keyValue = {};
 		keyValue.key = notClearNames[i];
