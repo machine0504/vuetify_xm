@@ -170,12 +170,12 @@ export default {
 					"sshport": "8443",
 					"testenv": {
 						"type": "bj-test",
-						"h5apiurl": "",
+						"h5apiurl": "http://113.200.250.16/ii-ui/",
 						"androidversion": ""
 					},
 					"prodenv": {
 						"type": "bj-prod",
-						"h5apiurl": "",
+						"h5apiurl": "http://113.200.250.16/ii-ui/",
 						"androidversion": ""
 					}
 				},{
