@@ -181,11 +181,11 @@
 			<div class="modules-div">
 				<div class="modules-content">
 					<div class="zj-title"><span>地籍子区矢量图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1626" :wjmc="jfcslt" :zyid="djzq.djzqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="djzq.jfcslt" :display="false" :ywbh="ywbh" :wjxh="1626" :wjmc="jfcslt" :zyid="djzq.djzqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 				<div class="modules-content">
 					<div class="zj-title"><span>地籍子区影像图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1627" :wjmc="jfcyxt" :zyid="djzq.djzqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="djzq.jfcyxt" :display="false" :ywbh="ywbh" :wjxh="1627" :wjmc="jfcyxt" :zyid="djzq.djzqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 			</div>
 		</div>

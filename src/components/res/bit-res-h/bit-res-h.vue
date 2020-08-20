@@ -131,7 +131,7 @@
 			<div class="modules-div">
 				<div class="modules-content">
 					<div class="zj-title"><span>房产分户图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1630" :wjmc="fcfht" :zyid="h.hxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="h.fcfht" :display="false" :ywbh="ywbh" :wjxh="1630" :wjmc="fcfht" :zyid="h.hxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 			</div>
 		</div>
