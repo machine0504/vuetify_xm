@@ -108,6 +108,9 @@
 
 <script>
 	import Vue from 'vue'
+	import {
+		zy_querylpb
+	} from '@/apis/ctt-yw/zy.js'
 	//VueTouch鼠標滑動
 	import VueTouch from 'vue-touch'
 	Vue.use(VueTouch, {name: 'v-touch'})
@@ -170,47 +173,30 @@
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至楼盘表的参数',this.paramObj)
-			// Vue.prototype.$loading.show();
 			this.lhName = decodeURIComponent(this.paramObj.item.lh);
-			this.queryData = {
-//调用别人的参数,先注释,放开时要改的
-				"grqch":"亿科房地产",
-				"zjhm":"91340700MA2N56X13M",
-				"djywzmzsh":"",
-				"zl":"",
-				"zhdjdydm":"110117106001GB00059F00100000",
-				"lh":"10%E5%8F%B7%E6%A5%BC",
-				"zxh":182,
-				"kfdwmc":"undefined",
-				"ywxh":"15791",
-				"dwxh":123457679
-				
-//现在应该是		
-				// zxh: this.paramObj.item.zxh,
-			};
-			this.getlpb();
+			this.querylpb();
 		},
 		methods: {
 			chooseWu(_item){
 				console.log('打印房屋信息',_item)
-				this.$bit.router.push('/ctt/res/h/detail',{
-					type: 'lpb',
-					// ywxh:this.ywxh,
+				this.$bit.router.push('/ctt/res/lpb/fwywdetail',{
 					hxh:_item.hxh
 				},true)
 				// this.$message.error("无效房或无权利房！");
 			},
-			getlpb(){
-//先用老接口,后续要改下
-				this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
-				// console.log("getlpb=====");
-				// console.log(res);
-				this.listData = res.dy;
-				// console.log("listData=====");
-				// console.log(this.listData);
-				this.danYuanHao = this.listData[this.danyuanIndex].dy;
-				// Vue.prototype.$loading.hide();
-				});
+			querylpb(){
+				let postData = {
+					zxh: this.paramObj.item.zxh
+				}
+				if(this.paramObj.ywxh){
+					postData.ywxh = this.paramObj.ywxh
+				}
+				zy_querylpb(postData).then(res => {
+					console.log(res);
+					this.listData = res.dy;
+					console.log(this.listData);
+					this.danYuanHao = this.listData[this.danyuanIndex].dy;
+				})
 			},
 			moveLeft(){
 				this.$refs.listScrollRef[this.danyuanIndex].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex].scrollLeft - 88;
