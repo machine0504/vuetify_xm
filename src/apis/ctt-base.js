@@ -18,7 +18,8 @@ const $APPCONSTANT = {
 	TITLE_YWCL: "业务处理",
 	TITLE_YWFK: "业务反馈",
 	PAGESIZI_YEWU: 99999,
-	HU_SHOW_CARD: false
+	HU_SHOW_CARD: false,
+	xzqhItem:[]
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;

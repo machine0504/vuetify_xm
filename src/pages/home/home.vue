@@ -89,7 +89,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=1'); } "
+              @click=" () => { $router.push('/resourcelist?id=1'); } "
             >
               <v-img
                 width="40"
@@ -105,7 +105,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=2'); } "
+              @click=" () => { $router.push('/resourcelist?id=2'); } "
             >
               <v-img
                 width="40"
@@ -121,7 +121,7 @@
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=3'); } "
+              @click=" () => { $router.push('/resourcelist?id=3'); } "
             >
               <v-img
                 width="40"

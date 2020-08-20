@@ -4,15 +4,15 @@
     <v-card outlined v-for="(item,i) in item" :key="i" style="margin-bottom:16px">
       <v-card-actions>
         <v-spacer>关系{{i+1}}</v-spacer>
-        <v-btn dark color="error" fab x-small @click="deleteNum(i)" v-if="show">
+        <!-- <v-btn dark color="error" fab x-small @click="deleteNum(i)" v-if="show">
           <v-icon size="24">mdi-minus</v-icon>
-        </v-btn>
-        <v-btn dark color="info" fab x-small @click="noShow(i)" v-if="show">
+        </v-btn> -->
+        <!-- <v-btn dark color="info" fab x-small @click="noShow(i)" v-if="show">
           <v-icon size="24">mdi-menu-down</v-icon>
         </v-btn>
         <v-btn dark color="info" fab x-small @click="openShow()" v-else>
           <v-icon size="24">mdi-menu-up</v-icon>
-        </v-btn>
+        </v-btn> -->
       </v-card-actions>
       <v-card-text v-if="i!==num||show">
         <v-row>
@@ -24,7 +24,6 @@
               :search-input.sync="search"
               color="#9575cd"
               hide-no-data
-              hide-selected
               item-text="Description"
               item-value="API"
               label="统一资源标识名称"
@@ -46,7 +45,6 @@
               :search-input.sync="search1"
               color="#9575cd"
               hide-no-data
-              hide-selected
               item-text="Description"
               item-value="API"
               label="服务器名称"
@@ -87,7 +85,7 @@
     </v-card>
     <v-container fluid>
       <v-row justify="end">
-        <v-btn color="error" @click="addNum" large style="margin-right:16px">添加</v-btn>
+        <!-- <v-btn color="error" @click="addNum" large style="margin-right:16px">添加</v-btn> -->
         <v-btn color="success" @click="saveData" large>保存</v-btn>
       </v-row>
     </v-container>
@@ -104,23 +102,25 @@ export default {
       search1: null,
       isLoading: false,
       isLoading1: false,
-      name: "111",
+      name: "",
       name1: "",
       show: true,
       num: 0,
       tyzybsxh: "",
       fwqxh: "",
+      listShow: true,
     };
   },
   created() {
     if (sessionStorage.getItem("resource")) {
       let data = JSON.parse(sessionStorage.getItem("resource"));
-      this.name=data.tyzybsmc
-      this.name1=data.yfwqmc
-      console.log(this.name1,this.name)
+      // this.name = data.tyzybsmc;
+      // this.name1 = data.yfwqmc;
       this.item.push(data);
     } else {
       this.item.push({
+        // tyzybsmc:"",
+        // yfwqmc:"",
         zssxsj: "",
         zssxsj2: "",
         zsdj: "",
@@ -143,14 +143,13 @@ export default {
     selectUnit(v) {
       this.$http
         .post("/bms/tyzybs/page", {
-          qc: v,
+          lb: v,
         })
         .then((res) => {
-          console.log(res);
           this.items = [];
           if (res.rows.length > 0) {
             res.rows.forEach((v) => {
-              this.items.push(v.mc+'/'+v.bm);
+              this.items.push(v.lb + "/" + v.mc);
             });
           }
           this.isLoading = false;
@@ -159,14 +158,14 @@ export default {
     selectUnit1(v) {
       this.$http
         .post("/bms/yfwq/page", {
-          qc: v,
+          lb: v,
         })
         .then((res) => {
-          console.log(res);
           this.items1 = [];
+          console.log(112,res)
           if (res.rows.length > 0) {
             res.rows.forEach((v) => {
-              this.items1.push(v.mc+'/'+v.bm);
+              this.items1.push(v.lb + "/" + v.mc);
             });
           }
           this.isLoading1 = false;
@@ -175,19 +174,23 @@ export default {
     sureData(e) {
       this.$http
         .post("/bms/tyzybs/page", {
-          qc: this.name,
+          lb: this.name.split("/")[0],
+          mc: this.name.split("/")[1],
         })
         .then((res) => {
-          this.item[e].tyzybsxh=res.rows[0].xh
+          console.log(this.name.split("/")[0], this.name.split("/")[1]);
+          console.log(res);
+          this.item[e].tyzybsxh = res.rows[0].xh;
         });
     },
     sureData1(e) {
       this.$http
         .post("/bms/yfwq/page", {
-          qc: this.name1,
+          lb: this.name1.split("/")[0],
+          mc: this.name1.split("/")[1],
         })
         .then((res) => {
-          this.item[e].fwqxh=res.rows[0].xh
+          this.item[e].fwqxh = res.rows[0].xh;
         });
     },
     saveData() {
@@ -198,7 +201,7 @@ export default {
         .then((res) => {
           if (res) {
             this.$message.success("保存成功");
-            this.$router.replace(`/resource/list?id=${this.$route.query.id}`);
+            this.$router.replace(`/resourcelist?id=${this.$route.query.id}`);
           }
         });
     },

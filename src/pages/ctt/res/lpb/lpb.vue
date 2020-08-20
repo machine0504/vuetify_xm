@@ -172,13 +172,13 @@
 		},
 		created() {
 			this.paramObj = this.$bit.router.get(this)
-			console.log('列表至楼盘表的参数',this.paramObj)
+			// console.log('列表至楼盘表的参数',this.paramObj)
 			this.lhName = decodeURIComponent(this.paramObj.item.lh);
 			this.querylpb();
 		},
 		methods: {
 			chooseWu(_item){
-				console.log('打印房屋信息',_item)
+				// console.log('打印房屋信息',_item)
 				this.$bit.router.push('/ctt/res/lpb/fwywdetail',{
 					hxh:_item.hxh
 				},true)
@@ -192,10 +192,12 @@
 					postData.ywxh = this.paramObj.ywxh
 				}
 				zy_querylpb(postData).then(res => {
-					console.log(res);
-					this.listData = res.dy;
-					console.log(this.listData);
-					this.danYuanHao = this.listData[this.danyuanIndex].dy;
+					// console.log(res);
+					if(res.dy&&res.dy.length>0){
+						this.listData = res.dy;
+						// console.log(this.listData);
+						this.danYuanHao = this.listData[this.danyuanIndex].dy;
+					}
 				})
 			},
 			moveLeft(){

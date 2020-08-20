@@ -130,7 +130,7 @@ export default {
         .then((res) => {
           if (res) {
             this.$message.success("保存成功");
-            this.$router.replace(`/resource/list?id=${this.$route.query.id}`);
+            this.$router.replace(`/resourcelist?id=${this.$route.query.id}`);
           }
         });
     },
