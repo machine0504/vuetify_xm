@@ -13,15 +13,7 @@
         <v-spacer></v-spacer>
         <v-tooltip top v-if="textshow">
           <template v-slot:activator="{ on, attrs }">
-            <v-btn
-              dark
-              color="info"
-              fab
-              x-small
-              v-bind="attrs"
-              v-on="on"
-              @click="downText"
-            >
+            <v-btn dark color="info" fab x-small v-bind="attrs" v-on="on" @click="downText">
               <v-icon size="24">mdi-menu-down</v-icon>
             </v-btn>
           </template>
@@ -74,7 +66,7 @@ export default {
     return {
       name: "",
       items: [],
-      textshow:true
+      textshow: true,
     };
   },
   components: {
@@ -143,15 +135,23 @@ export default {
   methods: {
     downText() {
       this.items = this.items.sort((a, b) => {
-        return a.yfwqmc.localeCompare(b.yfwqmc, "zh-CN");
+        if (a.yfwqmc) {
+          return a.yfwqmc.localeCompare(b.yfwqmc, "zh-CN");
+        } else {
+          return a.mc.localeCompare(b.mc, "zh-CN");
+        }
       });
-      this.textshow=false
+      this.textshow = false;
     },
     upText() {
       this.items = this.items.sort((a, b) => {
-        return b.yfwqmc.localeCompare(a.yfwqmc, "zh-CN");
+        if (b.yfwqmc) {
+          return b.yfwqmc.localeCompare(a.yfwqmc, "zh-CN");
+        } else {
+          return b.mc.localeCompare(a.mc, "zh-CN");
+        }
       });
-      this.textshow=true
+      this.textshow = true;
     },
     sureData() {
       if (this.$route.query.id === "1") {
