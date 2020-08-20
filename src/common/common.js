@@ -258,6 +258,7 @@ const digitUppercase = (num)=>{
 const modulesData = async (data) => {
 	let returnModulesData = {};
 	returnModulesData.businessinfo = data.businessinfo?data.businessinfo:{};
+	returnModulesData.xgr = data.xgr?data.xgr:{};
 	returnModulesData.ldgh=data.ldgh?data.ldgh:[]
 	returnModulesData.hd = data.hd?data.hd:{};
 	returnModulesData.jd_gr = data.jd_gr?data.jd_gr:[];

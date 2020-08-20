@@ -4,15 +4,17 @@
 			<bit-input label="序号" v-model="obj.xh" disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="文档类别" v-model="obj.wdlb" auto-grow :disabled="!ifEdit" clearable></bit-input>
+			<bit-input label="文档类别" v-model="obj.wdlb" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
+			 clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="文档名称" v-model="obj.wdmc" auto-grow :disabled="!ifEdit" clearable></bit-input>
+			<bit-input label="文档名称" v-model="obj.wdmc" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
+			 clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="文档编码" v-model="obj.wdbm" auto-grow :disabled="!ifEdit" clearable></bit-input>
+			<bit-input label="文档编码" v-model="obj.wdbm" auto-grow disabled clearable></bit-input>
 		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="key类别" v-model="obj.keylb" auto-grow :disabled="!ifEdit" clearable></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -29,9 +31,12 @@
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="value值" v-model="obj.value" auto-grow :disabled="!ifEdit" clearable></bit-input>
-		</v-col>
-		<v-col :class="class_in" cols="12" sm="6" lg="4">
+		</v-col> -->
+		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="obj.sm" auto-grow :disabled="!ifEdit" clearable></bit-input>
+		</v-col> -->
+		<v-col v-if="obj.xh" :class="class_in" cols="12" sm="6" lg="4">
+			<v-btn x-large color="primary" @click="detail(obj)">{{ifEdit?'编辑':'查看'}}</v-btn>
 		</v-col>
 	</v-row>
 </template>
@@ -41,6 +46,10 @@
 	export default {
 		props: {
 			obj: {
+				type: Object,
+				default: () => ({})
+			},
+			fthis: {
 				type: Object,
 				default: () => ({})
 			},
@@ -56,6 +65,10 @@
 				type: String,
 				default: "py-0"
 			},
+			// keyvalue: {
+			// 	type: Array,
+			// 	default:() => ([{}]) 
+			// }
 		},
 		data() {
 			return {
@@ -69,6 +82,11 @@
 			console.log("公共文档组件", this.obj)
 		},
 		methods: {
+			detail(item) {
+				this.$bit.router.push('/ctt', {
+					wdbm: this.obj.wdbm,
+				}, true)
+			}
 		}
 
 	}
