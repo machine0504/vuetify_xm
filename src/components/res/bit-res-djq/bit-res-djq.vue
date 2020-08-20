@@ -1,9 +1,9 @@
 <template>
 	<div>
 		<v-row>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="行政区划" v-model="djq.xzqhxh" :disabled="!isAdd"
-							:items="xzqhItems"  :rules="validateRules.NOEmpty"></bit-select>
+			<v-col :class="class_in" cols="12" sm="6" lg="4"  @click="dia.text = !dia.text">
+				<bit-select required label="行政区划" v-model="djq.xzqhxh" :disabled="!isAdd"
+				:items="xzqhItems" readonly :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="地籍区名称" v-model="djq.djqmc" :rules="validateRules.NOEmpty"
@@ -69,6 +69,7 @@
 				</div>
 			</div>
 		</div>
+		<bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
 	</div>
 </template>
 
@@ -107,7 +108,15 @@
                     xzqhItems: [],
 					djqslt:'地籍区矢量图',
 					djqyxt:'地籍区影像图',
-					zylx:'djq'
+					zylx:'djq',
+					dia:{
+						text:false
+					},
+					obj: {
+						lxs:"",
+						lxshi:"",
+						lxqx:"",
+					},
 				}
 			},
 			created() {
@@ -130,6 +139,11 @@
                     }
                     this.xzqhItems = result
 				})
+			},
+			methods: {
+				getXzqhM(xzqh) {
+				    this.djq.xzqhxh = xzqh.xzqhxh;
+				},
 			}
 		}
 </script>
