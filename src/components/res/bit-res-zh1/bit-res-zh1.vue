@@ -1,7 +1,7 @@
 <template>
 	<div>
 		<v-row>
-			<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4">
+			<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			    <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="xzqhItems"  :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -207,6 +207,7 @@
 				</div>
 			</div>
 		</div>
+		<bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
 	</div>
 	
 </template>
@@ -279,7 +280,10 @@
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				zslt:'幢矢量图',
 				zyxt:'幢影像图',
-				zylx:'zh'
+				zylx:'zh',
+				dia:{
+					text:false
+				},
 			}
 		},
 		created() {
@@ -327,6 +331,9 @@
 					dwlb: '测绘机构',
 					dwqch: v
 				})
+			},
+			getXzqhM(xzqh) {
+			    this.zh1.xzqhxh = xzqh.xzqhxh;
 			},
 		}
 	}
