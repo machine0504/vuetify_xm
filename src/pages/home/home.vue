@@ -67,13 +67,13 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
               md="2"
               v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=1'); } "
+              @click=" () => { $router.push('/resource/list'); } "
             >
               <v-img
                 width="40"
@@ -81,40 +81,8 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">统一资源标识</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=2'); } "
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sendmoney.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">云服务器</span>
-            </v-col>
-            <v-col
-              :cols="cols"
-              align="center"
-              justify="center"
-              md="2"
-              v-if="listshow"
-              @click=" () => { $router.push('/resource/list?id=3'); } "
-            >
-              <v-img
-                width="40"
-                height="40"
-                src="../../assets/sendmoney.svg"
-                lazy-src="../../assets/loading.gif"
-              ></v-img>
-              <span class="icon-text">统一资源关系</span>
-            </v-col>
+              <span class="icon-text">资源办理</span>
+            </v-col> -->
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -146,7 +114,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">资源管理</span>
-            </v-col>-->
+            </v-col> -->
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -358,7 +326,7 @@ export default {
     // }
   },
   methods: {
-    async test() {
+    async test(){
       // alert(111)
       // await this.$bit.plugins.bitKyc({
       //   grqch: "黄祖江",//姓名
@@ -368,21 +336,24 @@ export default {
       //   alert(JSON.parse(res))
       //   // res = JSON.parse(res);//字符串转对象
       //   if(res.msg == "活体核验成功"){
+
       //   }else{
       //     this.$message.error(res.msg);
       //   }
       // }).catch(err=>{
       //   alert(333)
-      // 	if(err.data){
-      // 		if(err.data.resultStatus){
-      // 			if(err.data.resultStatus == '6001'){
-      // 				this.$bit.plugins.goBackLyg().then(res3=>{
-      // 				})
-      // 			}
-      // 		}
-      // 	}
+			// 	if(err.data){
+			// 		if(err.data.resultStatus){
+			// 			if(err.data.resultStatus == '6001'){
+			// 				this.$bit.plugins.goBackLyg().then(res3=>{
+			// 				})
+			// 			}
+			// 		}
+			// 	}
       // })
+
       // this.$router.replace("/test");
+
       // if(window.baseConfig.versionType.indexOf('lyg')!=-1){
       //   alert(111);
       //   this.$bit.plugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
@@ -391,21 +362,26 @@ export default {
       //   window.location.href = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       // }
       // window.location.href = "http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1";
-      // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
-      // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
-      //   credentials: 'include',
-      // }).then(res => res.blob().then(blob => {
-      //     let url = window.URL.createObjectURL(blob);
-      //     let link = document.createElement('a');
-      //     link.style.display = 'none';
-      //     link.href = url;
-      //     link.setAttribute('download','download.pdf');
-      //     document.body.appendChild(link);
-      //     link.click()
-      //     alert("aaa");
-      // }))
+
+        // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
+
+        // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
+        //   credentials: 'include',
+        // }).then(res => res.blob().then(blob => {
+        //     let url = window.URL.createObjectURL(blob);
+        //     let link = document.createElement('a');
+        //     link.style.display = 'none';
+        //     link.href = url;
+        //     link.setAttribute('download','download.pdf');
+        //     document.body.appendChild(link);
+        //     link.click()
+        //     alert("aaa");
+        // }))
+
       // window.open('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004');
+
       // this.$router.replace("/pdfView2");
+
       // let _this = this
       // let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
       // alert(platform);
@@ -417,60 +393,49 @@ export default {
       // }
     },
     onFileSystemSuccess(fileSystem) {
-      let _this = this;
-      let entry = "";
-      let platform = device.platform.toLowerCase();
-      if (platform === "android") {
-        entry = fileSystem;
-      } else {
-        entry = fileSystem.root;
-      }
-      entry.getDirectory(
-        "Cordova",
-        {
-          create: true,
-          exclusive: false,
-        },
-        _this.onGetDirectorySuccess,
-        _this.onGetDirectoryFail
-      );
+        let _this = this
+        let entry = "";
+        let platform = device.platform.toLowerCase()
+        if (platform === "android") {
+            entry = fileSystem;
+        } else {
+            entry = fileSystem.root;
+        }
+        entry.getDirectory("Cordova", {
+            create: true,
+            exclusive: false
+        }, _this.onGetDirectorySuccess, _this.onGetDirectoryFail);
     },
     onGetDirectorySuccess(dir) {
-      let _this = this;
-      this.cdr = dir;
-      dir.getFile(
-        _this.fileName,
-        {
-          create: true,
-          exclusive: false,
-        },
-        _this.downloadFile,
-        _this.errorHandler
-      );
+        let _this = this
+        this.cdr = dir;
+        dir.getFile(_this.fileName, {
+            create: true,
+            exclusive: false
+        }, _this.downloadFile, _this.errorHandler);
     },
     downloadFile(fileEntry) {
-      this.$toast("正在下载...");
-      let fileTransfer = new FileTransfer();
-      let _this = this;
-      fileTransfer.download(
-        encodeURI(
-          "http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004"
-        ), //uri网络下载路径
-        fileEntry.toURL(), //文件本地存储路径
-        function (entry) {
-          _this.$toast("下载成功");
-        },
-        function (error) {
-          _this.$toast("下载失败");
-        },
-        false,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("CFA0")}`,
-          },
-        }
-      );
+        this.$toast('正在下载...');
+        let fileTransfer = new FileTransfer();
+        let _this = this
+        fileTransfer.download(
+            encodeURI('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004'), //uri网络下载路径
+            fileEntry.toURL(), //文件本地存储路径
+            function (entry) {
+                _this.$toast('下载成功');
+            },
+            function (error) {
+                _this.$toast('下载失败');
+            },
+            false, {
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('CFA0')}`
+                },
+            }
+        );
     },
+
+
 
     //角色菜单
     async rolesData(e) {
@@ -507,7 +472,7 @@ export default {
                   //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
                   for (let sunItem of item.children) {
                     this.typeArray.push({
-                      name: sunItem.llywmc + sunItem.hdmc, //业务名称+步骤
+                      name: sunItem.llywmc + "-" + sunItem.hdmc, //业务名称+步骤
                       fn: () => {
                         this.$bit.router.push(sunItem.hddyymxh, true);
                       },
