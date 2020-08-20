@@ -73,9 +73,9 @@
 						<v-btn v-if="'xj_tx' == ywdy" x-large color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
-						<!-- <v-btn x-large color="primary" @click="lpb(item)">
+						<v-btn x-large color="primary" @click="lpb(item)">
 							楼盘表
-						</v-btn> -->
+						</v-btn>
 					</v-card-actions>
 				</v-card>
 				<v-card v-if="ziyuanItems.length == 0">

@@ -215,7 +215,8 @@ if(window.baseConfig.versionType.indexOf('lyg')!=-1){
 							resolve(res)
 						}else{
 							res.msg = '活体核验失败';
-							reject(res)
+							// reject(res)
+							resolve(res)
 						}
 					}else{
 						reject(`${res.msg}`);

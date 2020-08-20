@@ -103,6 +103,10 @@ Vue.use(BitResZh1)
 import BitResC1 from '@/components/res/bit-res-c1/index.js'
 Vue.use(BitResC1)
 
+//资源-文档组件：bit-res-word
+import BitResWord from '@/components/res/bit-res-word/index.js'
+Vue.use(BitResWord)
+
 //资源-户组件：bit-res-h
 import BitResH from '@/components/res/bit-res-h/index.js'
 Vue.use(BitResH)

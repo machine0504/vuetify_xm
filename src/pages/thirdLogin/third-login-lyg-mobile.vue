@@ -24,20 +24,21 @@ export default {
 					if(res2.msg == "活体核验成功"){
 						this.goLogin(res,queObj);
 					}else{
+						if(res2.data){//返回
+							if(res2.data.resultStatus){
+								if(res2.data.resultStatus == '6001'){
+									await this.$bit.plugins.goBackLyg().then(async res3=>{
+										// alert(res3);
+									})
+								}
+							}
+						}
 						this.$message.error(res2.msg);
 					}
 				})
 			}).catch(async err=>{
-				if(err.data){
-					if(err.data.resultStatus){
-						if(err.data.resultStatus == '6001'){
-							await this.$bit.plugins.goBackLyg().then(async res3=>{
-							})
-						}
-					}
-				}
-				// await this.$loading.hide();
-				// await this.$confirm(err,[{text:'知道了'}])
+				await this.$loading.hide();
+				await this.$confirm(err,[{text:'知道了'}])
 			})
 		},
 		async goLogin(res,queObj){
