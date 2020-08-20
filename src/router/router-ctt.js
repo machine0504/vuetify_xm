@@ -2,6 +2,7 @@ import  ht from './ctt/ht'
 import djq from './ctt/djq'
 import zy from './ctt/zy'
 import res from './ctt/res'
+import word from './ctt/word'
 // ctt路由
 export default [
     {
@@ -12,6 +13,7 @@ export default [
             ...djq,
 			...zy,
 			...res,
+			...word,
 			{
 				path: 'xzqh/add',
 				name: 'ctt-xzqh-add',

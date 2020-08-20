@@ -199,11 +199,11 @@
 			<div class="modules-div">
 				<div class="modules-content">
 					<div class="zj-title"><span>幢矢量图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1628" :wjmc="zslt" :zyid="zh1.zxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="zh1.zslt" :display="false" :ywbh="ywbh" :wjxh="1628" :wjmc="zslt" :zyid="zh1.zxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 				<div class="modules-content">
 					<div class="zj-title"><span>幢影像图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1629" :wjmc="zyxt" :zyid="zh1.zxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="zh1.zyxt" :display="false" :ywbh="ywbh" :wjxh="1629" :wjmc="zyxt" :zyid="zh1.zxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 			</div>
 		</div>
@@ -279,7 +279,7 @@
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				zslt:'幢矢量图',
 				zyxt:'幢影像图',
-				zylx:'zh1'
+				zylx:'zh'
 			}
 		},
 		created() {

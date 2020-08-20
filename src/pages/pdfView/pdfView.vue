@@ -96,9 +96,14 @@ export default {
         //   this.$bit.plugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
         //   })
         // }else{
-        //   window.location.href = this.allurl;
+        //   // window.location.href = this.allurl;
         // }
+        // setTimeout(()=>{
+        //     alert("111");
+        //     window.location.href = this.allurl;
+        // },0);
         this.dialog = true;
+
         // fetch(this.allurl ,{
         //   credentials: 'include',
         // }).then(res => res.blob().then(blob => {
