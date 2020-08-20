@@ -6,6 +6,7 @@
              <p>【本人】:
                 <ht-auto-complete v-model="zrf.zrfqch"
                                   read-only />
+             </p><p>
                  国籍:
                  <ht-auto-complete v-model="zrf.zrfgj"
                                    :history="['中国']"
@@ -23,6 +24,7 @@
              <p>邮政编码：
                 <ht-auto-complete v-model="zrf.zrfyzbm"
                                   read-only />
+                 </p><p>
                  联系电话：
                 <ht-auto-complete v-model="zrf.zrflxdh"
                                   read-only />
@@ -32,6 +34,7 @@
                  <p>委托代理人：
                     <ht-auto-complete v-model="dlr.dlrqch"
                                       read-only />
+                     </p><p>
                      国籍：
                     <ht-auto-complete v-model="dlr.dlrgj"
                                       :history="['中国']"
@@ -45,6 +48,7 @@
                   <p>邮政编码：
                      <ht-auto-complete v-model="dlr.dlryzbm"
                                        read-only />
+                      </p><p>
                        联系电话：
                      <ht-auto-complete v-model="dlr.dlrlxdh"
                                        read-only />
@@ -58,6 +62,7 @@
              <p>【本人】:
                 <ht-auto-complete v-model="srf.srfqch"
                                   read-only />
+                 </p><p>
                  国籍:
                  <ht-auto-complete v-model="srf.srfgj"
                                    :history="['中国']"
@@ -75,6 +80,7 @@
              <p>邮政编码：
                 <ht-auto-complete v-model="srf.srfyzbm"
                                   read-only />
+                 </p><p>
                  联系电话：
                 <ht-auto-complete v-model="srf.srflxdh"
                                   read-only />
@@ -84,6 +90,7 @@
                  <p>委托代理人：
                     <ht-auto-complete v-model="dlr.dlrqch"
                                       read-only />
+                     </p><p>
                      国籍：
                     <ht-auto-complete v-model="dlr.dlrgj"
                                       read-only
@@ -97,6 +104,7 @@
                    <p>邮政编码：
                      <ht-auto-complete v-model="dlr.dlryzbm"
                                        read-only />
+                       </p><p>
                        联系电话：
                      <ht-auto-complete v-model="dlr.dlrlxdh"
                                        read-only />
@@ -109,6 +117,7 @@
         </p>
         <p>法定代表人：
             <ht-auto-complete v-model="ywInfo.jjjg.jjjgfrdb" />
+        </p><p>
             邮政编码：
             <ht-auto-complete v-model="ywInfo.jjjg.jjjgyzbm" />
         </p>
@@ -118,6 +127,7 @@
         </p>
         <p>营业执照注册号：
             <ht-auto-complete v-model="ywInfo.jjjg.jjjgzjhm" />
+        </p><p>
             联系电话：
             <ht-auto-complete v-model="ywInfo.jjjg.jjjglxdh" />
         </p>
@@ -127,6 +137,7 @@
         <p>经纪人：
             <ht-auto-complete v-model="htnr.jjjgjjr"
                               :history.sync="history.jjjgjjr" />
+        </p><p>
             资格证书号：
             <ht-auto-complete v-model="htnr.jjjgjjrzgzsh"
                               :history.sync="history.jjjgjjrzgzsh" />
