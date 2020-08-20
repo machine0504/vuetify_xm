@@ -34,7 +34,7 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<!-- <v-btn large color="primary" @click="detail(item)">详细</v-btn> -->
+					<v-btn large color="primary" @click="detail(item)">详细</v-btn>
 					<!-- <v-btn large color="primary" @click="goYwjd(item)">进度</v-btn> -->
 				</v-card-actions>
 			</v-card>
@@ -50,7 +50,8 @@
 	import {
 		zy_query,
 		zy_querybycjrdwmc_all,
-		zy_queryAllywByHxh
+		zy_queryAllywByHxh,
+		zy_queryFkxx
 	} from '@/apis/ctt-yw/zy.js'
 
 	export default {
@@ -89,7 +90,7 @@
 				let postData = {
 					hxh: this.paramObj.hxh
 				}
-				zy_query("h", postData).then(resp => {
+				zy_queryFkxx("h",'', postData).then(resp => {
 					if (resp && resp.rows && resp.rows.length > 0) {
 						this.bussinfoItems = resp.rows
 					}
@@ -102,17 +103,44 @@
 			},
 			// 详情
 			detail(item) {
-				if (item.llywmc.indexOf("许可") > -1) {
-					this.$bit.router.push('/detailYuShou', {
-						ywxh: item.ywxh,
-						ywbh: item.ywbh
-					})
-				} else {
-					this.$bit.router.push('/detail', {
-						ywxh: item.ywxh,
-						ywbh: item.ywbh
-					})
+				let _llywmc = item.llywmc
+				if(item.xtmc === '公共'){
+					if(_llywmc.indexOf("期转现") > -1){
+						this.$bit.router.push('/ctt/res/qzx/qzxDetail', {
+							ywbh:item.ywbh,
+							ifEdit: false
+						}, true)
+					}else if(_llywmc.indexOf("户合并") > -1){
+						this.$bit.router.push('/ctt/res/h/merge',{
+							ywbh:item.ywbh,
+						},true)
+					}else if(_llywmc.indexOf("户拆分") > -1){
+						this.$bit.router.push('/ctt/res/h/split',{
+							ywbh:item.ywbh,
+						},true)
+					}else if(_llywmc.indexOf("户变更") > -1){
+						this.$bit.router.push('/ctt/res/h/change',{
+							ywbh:item.ywbh,
+						},true)
+					}else{
+						this.$bit.router.push('/ctt/res/h/yw/detail',{
+							ywbh:item.ywbh,
+						},true)
+					}
+				}else{
+					if (_llywmc.indexOf("许可") > -1) {
+						this.$bit.router.push('/detailYuShou', {
+							ywxh: item.ywxh,
+							ywbh: item.ywbh
+						})
+					} else {
+						this.$bit.router.push('/detail', {
+							ywxh: item.ywxh,
+							ywbh: item.ywbh
+						})
+					}
 				}
+				
 			},
 			//业务进度
 			goYwjd(item) {
