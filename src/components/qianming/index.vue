@@ -50,6 +50,12 @@ export default {
     this.canvasTxt = canvas.getContext("2d");
     this.canvasTxt.strokeStyle = this.color;
     this.canvasTxt.lineWidth = this.linewidth;
+    /*禁止页面拖动*/
+    // document.body.addEventListener("touchmove",e=> {
+    //     e.preventDefault();
+    //   },
+    //   { passive: false }
+    // );
   },
   methods: {
     //电脑设备事件
@@ -101,12 +107,16 @@ export default {
     //移动设备事件
     touchStart(ev) {
       ev = ev || event;
+      let canvas = this.$refs.canvasF;
+      var l = canvas.offsetLeft;
+      var t = canvas.offsetTop;
+      console.log(t);
       ev.preventDefault();
       if (ev.touches.length == 1) {
         this.isDraw = true; //签名标记
         let obj = {
-          x: ev.targetTouches[0].clientX,
-          y: ev.targetTouches[0].clientY,
+          x: ev.targetTouches[0].clientX - l,
+          y: ev.targetTouches[0].clientY - 2 * t,
         };
         console.log(obj);
         this.startX = obj.x;
@@ -117,11 +127,14 @@ export default {
     },
     touchMove(ev) {
       ev = ev || event;
+      let canvas = this.$refs.canvasF;
+      var l = canvas.offsetLeft;
+      var t = canvas.offsetTop;
       ev.preventDefault();
       if (ev.touches.length == 1) {
         let obj = {
-          x: ev.targetTouches[0].clientX,
-          y: ev.targetTouches[0].clientY,
+          x: ev.targetTouches[0].clientX - l,
+          y: ev.targetTouches[0].clientY - 2 * t,
         };
         this.moveY = obj.y;
         this.moveX = obj.x;
@@ -135,11 +148,14 @@ export default {
     },
     touchEnd(ev) {
       ev = ev || event;
+      let canvas = this.$refs.canvasF;
+      var l = canvas.offsetLeft;
+      var t = canvas.offsetTop;
       ev.preventDefault();
       if (ev.touches.length == 1) {
         let obj = {
-          x: ev.targetTouches[0].clientX,
-          y: ev.targetTouches[0].clientY,
+          x: ev.targetTouches[0].clientX - l,
+          y: ev.targetTouches[0].clientY - 2 * t,
         };
         this.canvasTxt.closePath(); //收笔
         this.points.push(obj); //记录点

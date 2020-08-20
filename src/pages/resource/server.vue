@@ -28,7 +28,7 @@
             <v-text-field prepend-icon="mdi-book-open-page-variant" label="名称" color="#9575cd" v-model="item.mc"></v-text-field>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-map-marker" label="编码" color="#9575cd" v-model="item.bm"></v-text-field>
+            <v-text-field prepend-icon="mdi-format-list-numbered" label="编码" color="#9575cd" v-model="item.bm"></v-text-field>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-select
@@ -64,7 +64,7 @@
             ></v-select>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-clipboard-list-outline" label="IP" color="#9575cd" v-model="item.ip"></v-text-field>
+            <v-text-field prepend-icon="mdi-microsoft-internet-explorer" label="IP" color="#9575cd" v-model="item.ip"></v-text-field>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field prepend-icon="mdi-account" label="别名" color="#9575cd" v-model="item.bm2"></v-text-field>

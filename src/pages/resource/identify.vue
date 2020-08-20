@@ -34,7 +34,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-map-marker"
+              prepend-icon="mdi-format-list-numbered"
               label="编码"
               color="#9575cd"
               v-model="item.bm"
@@ -75,7 +75,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-clipboard-list-outline"
+              prepend-icon="mdi-map-marker"
               label="乡镇街道办"
               color="#9575cd"
               v-model="item.xzjdb"
@@ -83,7 +83,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-account"
+              prepend-icon="mdi-map-marker"
               label="社区村组"
               color="#9575cd"
               v-model="item.sqcz"
@@ -91,7 +91,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-book-open-outline"
+              prepend-icon="mdi-alpha-s-circle"
               label="scheme"
               color="#9575cd"
               v-model="item.scheme"
@@ -115,7 +115,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-card-account-details-star-outline"
+              prepend-icon="mdi-microsoft-internet-explorer"
               label="host"
               color="#9575cd"
               v-model="item.host"
@@ -123,7 +123,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-cellphone-iphone"
+              prepend-icon="mdi-passport"
               label="port"
               color="#9575cd"
               v-model="item.port"
@@ -131,7 +131,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-cellphone-iphone"
+              prepend-icon="mdi-map-marker-path"
               label="path"
               color="#9575cd"
               v-model="item.path"
