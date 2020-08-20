@@ -2,10 +2,10 @@
   <v-container>
     <v-text-field label="姓名" v-model="grqch"></v-text-field>
     <v-text-field label="身份证号码" v-model="Idcard"></v-text-field>
-    <v-btn color="info" style="margin-right:16px" @click="test1">人脸测试</v-btn>
-    <v-btn color="info" style="margin-right:16px" @click="test2">二维码测试</v-btn>
-    <v-btn color="info" style="margin-right:16px" @click="test3">分享测试</v-btn>
-    <v-btn color="info" style="margin-right:16px" @click="test4">定位测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test1">人脸测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test2">二维码测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">定位测试</v-btn>
   </v-container>
 </template>
 <script>
