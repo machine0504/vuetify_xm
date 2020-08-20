@@ -1,119 +1,231 @@
 <template>
   <v-container fluid>
-    <v-card outlined>
-      <v-card-text>
-        <p class="display-1 text--primary">统一资源关系</p>
+    <p class="display-1 text--primary">统一资源关系</p>
+    <v-card outlined v-for="(item,i) in item" :key="i" style="margin-bottom:16px">
+      <v-card-actions>
+        <v-spacer>关系{{i+1}}</v-spacer>
+        <v-btn dark color="error" fab x-small @click="deleteNum(i)" v-if="show">
+          <v-icon size="24">mdi-minus</v-icon>
+        </v-btn>
+        <v-btn dark color="info" fab x-small @click="noShow(i)" v-if="show">
+          <v-icon size="24">mdi-menu-down</v-icon>
+        </v-btn>
+        <v-btn dark color="info" fab x-small @click="openShow()" v-else>
+          <v-icon size="24">mdi-menu-up</v-icon>
+        </v-btn>
+      </v-card-actions>
+      <v-card-text v-if="i!==num||show">
         <v-row>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-domain" label="关系序号" color="#9575cd"></v-text-field>
+            <v-autocomplete
+              v-model="name"
+              :items="items"
+              :loading="isLoading"
+              :search-input.sync="search"
+              color="#9575cd"
+              hide-no-data
+              hide-selected
+              item-text="Description"
+              item-value="API"
+              label="统一资源标识名称"
+              prepend-icon="mdi-cog"
+              dense
+              flat
+              cache-items
+              solo-inverted
+              filled
+              item-color
+              @change="sureData(i)"
+            ></v-autocomplete>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-badge-account-horizontal-outline" label="业务编号" color="#9575cd"></v-text-field>
+            <v-autocomplete
+              v-model="name1"
+              :items="items1"
+              :loading="isLoading1"
+              :search-input.sync="search1"
+              color="#9575cd"
+              hide-no-data
+              hide-selected
+              item-text="Description"
+              item-value="API"
+              label="服务器名称"
+              prepend-icon="mdi-database"
+              dense
+              flat
+              cache-items
+              solo-inverted
+              filled
+              item-color
+              @change="sureData1(i)"
+            ></v-autocomplete>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-book-open-page-variant" label="上手业务编号" color="#9575cd"></v-text-field>
+            <bit-date auto-grow date label="知识生效时间" v-model="item.zssxsj"></bit-date>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-map-marker" label="业务名称序号" color="#9575cd"></v-text-field>
+            <bit-date auto-grow date label="知识失效时间" v-model="item.zssxsj2"></bit-date>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-map-marker" label="理论业务名称" color="#9575cd"></v-text-field>
+            <v-text-field
+              prepend-icon="mdi-book-open-page-variant"
+              label="知识单价"
+              color="#9575cd"
+              v-model="item.zsdj"
+            ></v-text-field>
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-map-marker" label="实际业务名称" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-select
-              prepend-icon="mdi-map-marker"
-              item-text="dickey"
-              item-value="dicvalue"
-              :items="$ctt_computed_lxs(lxObj)"
-              v-model="lxObj.lxs"
-              label="行政区划-省"
-              clearable
-            ></v-select>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-select
-              prepend-icon="mdi-map-marker"
-              item-text="dickey"
-              item-value="dicvalue"
-              :items="$ctt_computed_lxshi(lxObj)"
-              v-model="lxObj.lxshi"
-              label="行政区划-市"
-              clearable
-            ></v-select>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-select
-              prepend-icon="mdi-map-marker"
-              item-text="dickey"
-              item-value="dicvalue"
-              :items="$ctt_computed_lxqx(lxObj)"
-              v-model="lxObj.lxqx"
-              label="行政区划-区县"
-              clearable
-            ></v-select>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-clipboard-list-outline" label="乡镇街道办" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-account" label="社区村组" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-book-open-outline" label="单位序号" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-smart-card-outline" label="个人序号" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-account-check" label="修改人" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-card-account-details-star-outline" label="服务器序号" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-cellphone-iphone" label="知识序号" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-date auto-grow date label="知识生效时间"></bit-date>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-date auto-grow date label="知识失效时间"></bit-date>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-date auto-grow date label="服务器生效时间"></bit-date>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <bit-date auto-grow date label="服务器失效时间"></bit-date>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-cellphone-iphone" label="知识单价" color="#9575cd"></v-text-field>
-          </v-col>
-          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-            <v-text-field prepend-icon="mdi-cellphone-iphone" label="知识单位" color="#9575cd"></v-text-field>
+            <v-text-field
+              prepend-icon="mdi-alpha-s-circle"
+              label="知识金额"
+              color="#9575cd"
+              v-model="item.zsje"
+            ></v-text-field>
           </v-col>
         </v-row>
       </v-card-text>
-      <v-card-actions>
-        <v-spacer></v-spacer>
-        <v-btn color="error">添加</v-btn>
-        <v-btn color="success">保存</v-btn>
-      </v-card-actions>
     </v-card>
+    <v-container fluid>
+      <v-row justify="end">
+        <v-btn color="error" @click="addNum" large style="margin-right:16px">添加</v-btn>
+        <v-btn color="success" @click="saveData" large>保存</v-btn>
+      </v-row>
+    </v-container>
   </v-container>
 </template>
 <script>
 export default {
   data() {
     return {
-      lxObj: {
-        lxs: "",
-        lxshi: "",
-        lxqx: "",
-      },
+      item: [],
+      items: [],
+      items1: [],
+      search: null,
+      search1: null,
+      isLoading: false,
+      isLoading1: false,
+      name: "111",
+      name1: "",
+      show: true,
+      num: 0,
+      tyzybsxh: "",
+      fwqxh: "",
     };
+  },
+  created() {
+    if (sessionStorage.getItem("resource")) {
+      let data = JSON.parse(sessionStorage.getItem("resource"));
+      this.name=data.tyzybsmc
+      this.name1=data.yfwqmc
+      console.log(this.name1,this.name)
+      this.item.push(data);
+    } else {
+      this.item.push({
+        zssxsj: "",
+        zssxsj2: "",
+        zsdj: "",
+        zsje: "",
+      });
+    }
+  },
+  destroyed() {
+    sessionStorage.removeItem("resource");
+  },
+  watch: {
+    search(val) {
+      val && val !== this.name && this.selectUnit(val);
+    },
+    search1(val) {
+      val && val !== this.name1 && this.selectUnit1(val);
+    },
+  },
+  methods: {
+    selectUnit(v) {
+      this.$http
+        .post("/bms/tyzybs/page", {
+          qc: v,
+        })
+        .then((res) => {
+          console.log(res);
+          this.items = [];
+          if (res.rows.length > 0) {
+            res.rows.forEach((v) => {
+              this.items.push(v.mc+'/'+v.bm);
+            });
+          }
+          this.isLoading = false;
+        });
+    },
+    selectUnit1(v) {
+      this.$http
+        .post("/bms/yfwq/page", {
+          qc: v,
+        })
+        .then((res) => {
+          console.log(res);
+          this.items1 = [];
+          if (res.rows.length > 0) {
+            res.rows.forEach((v) => {
+              this.items1.push(v.mc+'/'+v.bm);
+            });
+          }
+          this.isLoading1 = false;
+        });
+    },
+    sureData(e) {
+      this.$http
+        .post("/bms/tyzybs/page", {
+          qc: this.name,
+        })
+        .then((res) => {
+          this.item[e].tyzybsxh=res.rows[0].xh
+        });
+    },
+    sureData1(e) {
+      this.$http
+        .post("/bms/yfwq/page", {
+          qc: this.name1,
+        })
+        .then((res) => {
+          this.item[e].fwqxh=res.rows[0].xh
+        });
+    },
+    saveData() {
+      this.$http
+        .post("/bms/tyzygx/save", {
+          data: this.item,
+        })
+        .then((res) => {
+          if (res) {
+            this.$message.success("保存成功");
+            this.$router.replace(`/resource/list?id=${this.$route.query.id}`);
+          }
+        });
+    },
+    addNum() {
+      this.item.push({
+        zssxsj: "",
+        zssxsj2: "",
+        zsdj: "",
+        zsje: "",
+      });
+    },
+    noShow(e) {
+      this.show = false;
+      this.num = e;
+    },
+    deleteNum(e) {
+      let array = [];
+      this.item.forEach((v, i) => {
+        if (i !== e) {
+          array.push(v);
+        }
+      });
+      this.item = array;
+    },
+    openShow() {
+      this.show = true;
+    },
   },
 };
 </script>
