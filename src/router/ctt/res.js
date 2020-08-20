@@ -68,6 +68,11 @@ export default [
 		component: () => import('@/pages/ctt/res/lpb/lpb'),
 		meta:{ title: '楼盘表',cttBar: true}
 	},
+	{
+		path: 'res/lpb/fwywdetail',
+		component: () => import('@/pages/ctt/res/lpb/fwywdetail'),
+		meta:{ title: '房屋及其业务历史',cttBar: true}
+	},
     {
 	 	path: 'res/c1/list',
 	 	component: () => import('@/pages/ctt/res/c1/list'),

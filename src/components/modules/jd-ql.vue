@@ -274,28 +274,72 @@ export default {
 				if(item.qllb=='所有权'&&item.grlb=='受让方'){
 					return item;
 				}
-			})
+			});
+			this.syqrOpts.forEach(val=>{
+				let syqrExist = false;
+				this.qlData.syq.forEach(val1=>{
+					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+						syqrExist = true;
+					}
+				});
+				if(!syqrExist){
+					this.addQlFn('syq',false)
+				}
+			});
 		}
 		if(this.config.qllb=='抵押权'){
 			this.dyqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
 					return item;
 				}
-			})
+			});
+			this.dyqrOpts.forEach(val=>{
+				let dyqrExist = false;
+				this.qlData.dyq.forEach(val1=>{
+					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+						dyqrExist = true;
+					}
+				});
+				if(!dyqrExist){
+					this.addQlFn('dyq',false)
+				}
+			});
 		}
 		if(this.config.qllb=='用益权'){
 			this.yyqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='用益权'&&item.grlb=='承租方'){
 					return item;
 				}
-			})
+			});
+			this.yyqrOpts.forEach(val=>{
+				let yyqrExist = false;
+				this.qlData.yyq.forEach(val1=>{
+					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+						yyqrExist = true;
+					}
+				});
+				if(!yyqrExist){
+					this.addQlFn('yyq',false)
+				}
+			});
 		}
 		if(this.config.qllb=='限制权'){
 			this.xzqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='限制权'&&item.grlb=='被限制方'){
 					return item;
 				}
-			})
+			});
+			this.xzqrOpts.forEach(val=>{
+				let xzqrExist = false;
+				this.qlData.xzq.forEach(val1=>{
+					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+						xzqrExist = true;
+					}
+				});
+				if(!xzqrExist){
+					this.addQlFn('xzq',false)
+				}
+			});
 		}
 		
 	},
@@ -393,7 +437,10 @@ export default {
 	},
 	methods:{
 		//添加权利
-		addQlFn(type){
+		addQlFn(type,isTip){
+			if(isTip==void 0){
+				isTip = true
+			}
 			if(type=='syq'){
 				let canAddSyq = true;
 				this.syqrOpts.forEach(val=>{
@@ -412,7 +459,9 @@ export default {
 						qljsrq:this.qlDefaultData.syq.qljsrq
 					});
 				}else{
-					this.$message.warning('请先完善已添加人信息!');
+					if(isTip){
+						this.$message.warning('请先完善已添加人信息!');
+					}
 				}
 				
 			}else if(type=='dyq'){
@@ -425,12 +474,38 @@ export default {
 				if(canAddDyq){
 					this.qlData.dyq.unshift({});
 				}else{
-					this.$message.warning('请先完善已添加人信息!');
+					if(isTip){
+						this.$message.warning('请先完善已添加人信息!');
+					}
 				}
 			}else if(type=='yyq'){
-				this.qlData.yyq.unshift({});
+				let canAddYyq = true;
+				this.yyqrOpts.forEach(val=>{
+					if(!val.grqch||!val.zjhm||!val.zjlb){
+						canAddYyq = false;
+					}
+				})
+				if(canAddYyq){
+					this.qlData.yyq.unshift({});
+				}else{
+					if(isTip){
+						this.$message.warning('请先完善已添加人信息!');
+					}
+				}
 			}else if(type=='xzq'){
-				this.qlData.xzq.unshift({});
+				let canAddXzq = true;
+				this.xzqrOpts.forEach(val=>{
+					if(!val.grqch||!val.zjhm||!val.zjlb){
+						canAddXzq = false;
+					}
+				})
+				if(canAddXzq){
+					this.qlData.xzq.unshift({});
+				}else{
+					if(isTip){
+						this.$message.warning('请先完善已添加人信息!');
+					}
+				}
 			}
 		},
 		//删除权利
