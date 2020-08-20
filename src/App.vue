@@ -150,7 +150,7 @@ export default {
 						"h5apiurl": "",
 						"androidversion": ""
 					}
-				}, {
+				},{
 					"name": "南京市",
 					"sship": "117.60.146.227",
 					"sshport": "8443",
@@ -164,7 +164,7 @@ export default {
 						"h5apiurl": "",
 						"androidversion": ""
 					}
-				}, {
+				},{
 					"name": "宝鸡市",
 					"sship": "117.60.146.227",
 					"sshport": "8443",
@@ -178,7 +178,7 @@ export default {
 						"h5apiurl": "http://172.16.104.152:30780/ii-ui",
 						"androidversion": ""
 					}
-				}, {
+				},{
 					"name": "盐城市",
 					"sship": "117.60.146.227",
 					"sshport": "8443",
@@ -192,7 +192,7 @@ export default {
 						"h5apiurl": "",
 						"androidversion": ""
 					}
-				}, {
+				},{
 					"name": "连云港市",
 					"sship": "117.60.146.227",
 					"sshport": "8443",
@@ -206,7 +206,7 @@ export default {
 						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
 						"androidversion": ""
 					}
-				}, {
+				},{
 					"name": "北海市",
 					"sship": "180.142.131.11",
 					"sshport": "8443",
@@ -220,8 +220,7 @@ export default {
 						"h5apiurl": "http://180.142.131.11:30888/ii-ui",
 						"androidversion": ""
 					}
-				},
-				{
+				},{
 					"name": "铜陵市",
 					"sship": "111.38.12.221",
 					"sshport": "8084",
@@ -235,8 +234,7 @@ export default {
 						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
 						"androidversion": ""
 					}
-				}
-				,  {
+				},{
 					"name": "aws",
 					"sship": "172.31.3.230",
 					"sshport": "22022",
