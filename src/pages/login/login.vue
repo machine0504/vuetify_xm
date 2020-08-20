@@ -99,9 +99,6 @@ export default {
     };
   },
   created() {
-		if(window.cordova){
-			this.hasCordova = true;
-		}
 		if(window.baseConfig.versionUrl){
 			this.$http.get(window.baseConfig.versionUrl).then(res=>{
 			  this.downUrl=res.downUrl
@@ -113,7 +110,11 @@ export default {
 		this.ifLogined();
     this.cordovash=this.$app()
   },
-	
+	mounted() {
+		if(window.cordova){
+			this.hasCordova = true;
+		}
+	},
   methods: {
     async ifLogined() {
       let Cordova = window.cordova;
