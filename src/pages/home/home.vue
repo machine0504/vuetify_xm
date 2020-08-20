@@ -67,13 +67,13 @@
               ></v-img>
               <span class="icon-text">交款</span>
             </v-col>
-            <!-- <v-col
+            <v-col
               :cols="cols"
               align="center"
               justify="center"
               md="2"
-              v-if="listshow"
-              @click=" () => { $router.push('/resource/list'); } "
+              v-if="listshow&&wfqtest===1218703"
+              @click=" () => { $router.push('/apitest'); } "
             >
               <v-img
                 width="40"
@@ -81,8 +81,56 @@
                 src="../../assets/sendmoney.svg"
                 lazy-src="../../assets/loading.gif"
               ></v-img>
-              <span class="icon-text">资源办理</span>
-            </v-col> -->
+              <span class="icon-text">API测试</span>
+            </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click=" () => { $router.push('/resource/list?id=1'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">统一资源标识</span>
+            </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click=" () => { $router.push('/resource/list?id=2'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">云服务器</span>
+            </v-col>
+            <v-col
+              :cols="cols"
+              align="center"
+              justify="center"
+              md="2"
+              v-if="listshow"
+              @click=" () => { $router.push('/resource/list?id=3'); } "
+            >
+              <v-img
+                width="40"
+                height="40"
+                src="../../assets/sendmoney.svg"
+                lazy-src="../../assets/loading.gif"
+              ></v-img>
+              <span class="icon-text">统一资源关系</span>
+            </v-col>
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -215,6 +263,7 @@ export default {
       isdwadmin: false, //是否单位管理员：true是，false否
       isfrdb: false, //是否法定代表人
       dwxh: null,
+      wfqtest:JSON.parse(localStorage.getItem('_userinfo')).grxh
     };
   },
   async created() {

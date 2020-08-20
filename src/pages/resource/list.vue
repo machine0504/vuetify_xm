@@ -40,6 +40,7 @@
   </v-container>
 </template>
 <script>
+// import {selectPage} from './func.js'
 export default {
   data() {
     return {
@@ -66,13 +67,13 @@ export default {
             ]);
           }
         });
+      //this.items=selectPage('/bms/tyzybs/page',this.items,'/resource/identify?id=1')
     } else if (this.$route.query.id === "2") {
       this.$http
         .post("/bms/yfwq/page", {
           mc: "",
         })
         .then((res) => {
-          console.log(res);
           this.items = res.rows;
           if (this.items.length === 0) {
             this.$confirm("搜索不到数据", [
@@ -85,13 +86,13 @@ export default {
             ]);
           }
         });
+      //this.items=selectPage('/bms/yfwq/page',this.items,'/resource/server?id=2')
     } else if (this.$route.query.id === "3") {
       this.$http
         .post("/bms/tyzygx/page", {
           mc: "",
         })
         .then((res) => {
-          console.log(res);
           this.items = res.rows;
           if (this.items.length === 0) {
             this.$confirm("搜索不到数据", [
@@ -104,6 +105,7 @@ export default {
             ]);
           }
         });
+      //this.items=selectPage('/bms/tyzygx/page',this.items,'/resource/relation?id=3')
     }
   },
   methods: {
