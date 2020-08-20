@@ -176,7 +176,6 @@ export default {
 				zjlbLoadStr: '',
 				htwh:null,
 				htyl:null,
-				canEdit:'否',
 				roleTypeData:{},
 				confirmData:{},
 				btnType:{
@@ -239,7 +238,6 @@ export default {
 			this.zjlbLoadStr = '';
 			this.htwh = null;
 			this.htyl = null;
-			this.canEdit = '否';
 			this.roleTypeData = {};
 			this.confirmData = {};
 			this.btnType = {
@@ -337,11 +335,6 @@ export default {
 		},
 		//角色判断 用于按钮显示 首活动
 		async roleType(){
-			if(this.ywdy.hddy.hdwzh=='首活动'){
-				this.canEdit = '是';
-			}else{
-				this.canEdit = '否';
-			}
 			if(this.modulesData.hd.cjrxh+'' == this.grInfo.grxh+''){
 				this.roleTypeData.isCjr = '是';
 			}
@@ -376,6 +369,15 @@ export default {
 					}
 				}
 			})
+			//将登修改人
+			if(this.modulesData.xgr&&this.modulesData.xgr.jd_xgr&&this.grInfo.grxh==this.modulesData.xgr.jd_xgr.grxh){
+				this.roleTypeData.isJdXgr = '是';
+			}
+			//已登修改人
+			console.log(this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh)
+			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr&&this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
+				this.roleTypeData.isYdXgr = '是';
+			}
 			console.log(this.roleTypeData)
 		},
 		//根据ywbh获取合同
