@@ -22,7 +22,7 @@
             clearable
             color="#9575cd"
             :rules="Idrules"
-            @blur="IdcardTest"
+            @change="IdcardTest"
             v-model="Idcard"
           ></v-text-field>
         </v-col>
@@ -281,7 +281,6 @@ export default {
         )
         .then(res => {
           console.log(res);
-          this.errMsg = res;
         })
     },
     //发生验证码

@@ -122,7 +122,6 @@
 		},
 		data: () => ({
 			ywbh: "",
-			more_status: "",
 			zt: 0,
 			llywmc: "",
 			yewuItems: [],
