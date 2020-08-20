@@ -27,8 +27,8 @@
               hide-selected
               item-text="Description"
               item-value="API"
-              label="标识名称"
-              prepend-icon="mdi-domain"
+              label="统一资源标识名称"
+              prepend-icon="mdi-cog"
               dense
               flat
               cache-items
@@ -50,7 +50,7 @@
               item-text="Description"
               item-value="API"
               label="服务器名称"
-              prepend-icon="mdi-domain"
+              prepend-icon="mdi-database"
               dense
               flat
               cache-items
@@ -76,7 +76,7 @@
           </v-col>
           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
             <v-text-field
-              prepend-icon="mdi-map-marker"
+              prepend-icon="mdi-alpha-s-circle"
               label="知识金额"
               color="#9575cd"
               v-model="item.zsje"
@@ -104,7 +104,7 @@ export default {
       search1: null,
       isLoading: false,
       isLoading1: false,
-      name: "",
+      name: "111",
       name1: "",
       show: true,
       num: 0,
@@ -114,8 +114,10 @@ export default {
   },
   created() {
     if (sessionStorage.getItem("resource")) {
-      console.log(this.item);
       let data = JSON.parse(sessionStorage.getItem("resource"));
+      this.name=data.tyzybsmc
+      this.name1=data.yfwqmc
+      console.log(this.name1,this.name)
       this.item.push(data);
     } else {
       this.item.push({

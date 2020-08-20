@@ -13,10 +13,7 @@
         <v-subheader>搜索结果</v-subheader>
         <v-list-item-group color="primary">
           <v-list-item v-for="(item, i) in items" :key="i">
-            <v-list-item-icon>
-              <!-- <v-icon>mdi-clock</v-icon> -->
-              {{i+1}}
-            </v-list-item-icon>
+            <v-list-item-icon>{{i+1}}</v-list-item-icon>
             <div>
               <template v-if="$route.query.id!=='3'">
                 <span class="text">类别:{{item.lb}}</span>
@@ -30,8 +27,11 @@
                 <span class="text">云服务器名称:{{item.yfwqmc}}</span>
                 <span class="text">云服务器IP:{{item.yfwqip}}</span>
               </template>
-              <v-btn color="error" @click="deletedata(item,item.xh)" style="margin-right:12px;">删除</v-btn>
-              <v-btn color="info" @click="gopage(item)">编辑</v-btn>
+              <div>
+                <v-btn color="error" @click="deletedata(item,item.xh)" style="margin-right:12px;">删除</v-btn>
+                <v-btn color="success" @click="adddata" style="margin-right:12px;">添加</v-btn>
+                <v-btn color="info" @click="gopage(item)">编辑</v-btn>
+              </div>
             </div>
           </v-list-item>
         </v-list-item-group>
@@ -115,6 +115,16 @@ export default {
           })
           .then((res) => {
             this.items = res.rows;
+            if (this.items.length === 0) {
+              this.$confirm("搜索不到数据", [
+                {
+                  text: "好的,去添加",
+                  onPress: () => {
+                    this.$router.push(`/resource/identify?id=1`);
+                  },
+                },
+              ]);
+            }
           });
       } else if (this.$route.query.id === "2") {
         this.$http
@@ -123,6 +133,16 @@ export default {
           })
           .then((res) => {
             this.items = res.rows;
+            if (this.items.length === 0) {
+              this.$confirm("搜索不到数据", [
+                {
+                  text: "好的,去添加",
+                  onPress: () => {
+                    this.$router.push(`/resource/server?id=2`);
+                  },
+                },
+              ]);
+            }
           });
       } else if (this.$route.query.id === "3") {
         this.$http
@@ -131,6 +151,16 @@ export default {
           })
           .then((res) => {
             this.items = res.rows;
+            if (this.items.length === 0) {
+              this.$confirm("搜索不到数据", [
+                {
+                  text: "好的,去添加",
+                  onPress: () => {
+                    this.$router.push(`/resource/relation?id=3`);
+                  },
+                },
+              ]);
+            }
           });
       }
     },
@@ -163,6 +193,15 @@ export default {
             window.location.reload();
           }
         });
+      }
+    },
+    adddata() {
+      if (this.$route.query.id === "1") {
+        this.$router.replace("/resource/identify?id=1");
+      } else if (this.$route.query.id === "2") {
+        this.$router.replace("/resource/server?id=2");
+      } else if (this.$route.query.id === "3") {
+        this.$router.replace("/resource/relation?id=3");
       }
     },
   },
