@@ -99,6 +99,7 @@ export default {
         //   // window.location.href = this.allurl;
         // }
         // setTimeout(()=>{
+        //     alert("111");
         //     window.location.href = this.allurl;
         // },0);
         this.dialog = true;
