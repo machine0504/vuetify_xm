@@ -23,7 +23,7 @@ export default [{
 },
 //资源管理
 {
-    path: '/resource/identify/:data',
+    path: '/resource/identify',
     name: 'identify',
     component: () => import('../pages/resource/identify'), 
 },
@@ -38,8 +38,13 @@ export default [{
     component: () => import('../pages/resource/server'), 
 },
 {
-    path: '/resource/list',
+    path: '/resourcelist',
     name: 'list',
     component: () => import('../pages/resource/list'), 
 },
+{
+    path: '/apitest',
+    name: 'apiname',
+    component: () => import('../pages/home/apitest'), 
+}
 ]

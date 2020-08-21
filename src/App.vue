@@ -170,12 +170,12 @@ export default {
 					"sshport": "8443",
 					"testenv": {
 						"type": "bj-test",
-						"h5apiurl": "http://172.16.104.152:30780/ii-ui",
+						"h5apiurl": "http://113.200.250.16/ii-ui/",
 						"androidversion": ""
 					},
 					"prodenv": {
 						"type": "bj-prod",
-						"h5apiurl": "http://172.16.104.152:30780/ii-ui",
+						"h5apiurl": "http://113.200.250.16/ii-ui/",
 						"androidversion": ""
 					}
 				},{
@@ -217,7 +217,7 @@ export default {
 					},
 					"prodenv": {
 						"type": "bh-prod",
-						"h5apiurl": "http://180.142.131.11:30888/ii-ui",
+						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
 						"androidversion": ""
 					}
 				},{

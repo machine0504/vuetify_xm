@@ -35,6 +35,8 @@ const storage = window.localStorage || localStorage;
 
 //路由拦截
 router.beforeEach(async (to, from, next)=>{
+	//删除自定义事件
+	window.removeEventListener('signatureBack',()=>{},false);
 	//index 一级页面 其他二级
 	if(to.path.indexOf('/index') ==0){
 		await store.commit('appBar/set', {

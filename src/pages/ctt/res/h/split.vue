@@ -141,6 +141,7 @@
 					newHu1.hdjdydm = null;
 					newHu1.fbm = null;
 					newHu1.zl = null;
+					newHu1.fcfht = null;
 					this.newItems.push(newHu1);
 				}
 			},

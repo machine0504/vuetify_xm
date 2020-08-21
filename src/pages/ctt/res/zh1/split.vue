@@ -157,6 +157,8 @@
 					newZh1.zhdjdydm = null;
 					newZh1.zhbm = null;
 					newZh1.zl = null;
+					newZh1.zslt = null;
+					newZh1.zyxt = null;
 					this.newItems.push(newZh1);
 				}
 			},

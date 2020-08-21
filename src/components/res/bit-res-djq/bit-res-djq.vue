@@ -1,9 +1,9 @@
 <template>
 	<div>
 		<v-row>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select label="行政区划" v-model="djq.xzqhxh" :disabled="!isAdd"
-							:items="xzqhItems"  :rules="validateRules.NOEmpty"></bit-select>
+			<v-col :class="class_in" cols="12" sm="6" lg="4"  @click="dia.text = !dia.text">
+				<bit-select required label="行政区划" v-model="djq.xzqhxh" :disabled="!isAdd" :items="$CT.xzqhItems"
+				item-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="地籍区名称" v-model="djq.djqmc" :rules="validateRules.NOEmpty"
@@ -61,14 +61,15 @@
 			<div class="modules-div">
 				<div class="modules-content">
 					<div class="zj-title"><span>地籍区矢量图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1624" :wjmc="djqslt" :zyid="djq.djqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="djq.djqslt" :display="false" :ywbh="ywbh" :wjxh="1624" :wjmc="djqslt" :zyid="djq.djqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 				<div class="modules-content">
 					<div class="zj-title"><span>地籍区影像图:</span></div>
-					<bit-res-upload :display="false" :ywbh="ywbh" :wjxh="1625" :wjmc="djqyxt" :zyid="djq.djqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
+					<bit-res-upload v-model="djq.djqyxt" :display="false" :ywbh="ywbh" :wjxh="1625" :wjmc="djqyxt" :zyid="djq.djqxh" :zylx="zylx" :uploadUnable="ifEdit"></bit-res-upload>
 				</div>
 			</div>
 		</div>
+		<bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
 	</div>
 </template>
 
@@ -104,32 +105,20 @@
 					validateRules: {
 						...validateRules
 					},
-                    xzqhItems: [],
 					djqslt:'地籍区矢量图',
 					djqyxt:'地籍区影像图',
-					zylx:'djq'
+					zylx:'djq',
+					dia:{
+						text:false
+					},
 				}
 			},
 			created() {
-				//初始化地籍子区数据
-                zy_query('xzqh').then(res => {
-                    console.log('查询行政区区划', res)
-                    let result = []
-                    for (let item of res.rows) {
-                        let text = item.qxmc
-                        if (item.sh2mc) {
-                            text = item.sh2mc + '-' + text
-                        }
-                        if (item.sh1mc) {
-                            text = item.sh1mc + '-' + text
-                        }
-                        result.push({
-                            value: item.xzqhxh,
-                            text: text
-                        })
-                    }
-                    this.xzqhItems = result
-				})
+			},
+			methods: {
+				getXzqhM(xzqh) {
+				    this.djq.xzqhxh = xzqh.xzqhxh;
+				},
 			}
 		}
 </script>

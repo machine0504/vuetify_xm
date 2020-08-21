@@ -290,6 +290,7 @@ export default {
 				//自动添加当前人
 				await this.autoFillFn(()=>{
 					console.log(4444,this.modulesData)
+					this.getRightHolderConfirmData();
 					this.isLoad = false;
 				});
 				await this.$loading.hide();
@@ -297,6 +298,7 @@ export default {
 				await this.$loading.hide();
 			})
 		},
+		
 		//自动添加当前人
 		async autoFillFn(callback){
 			let autofill = this.$route.query.autofill?this.$route.query.autofill:'';
@@ -438,6 +440,14 @@ export default {
 				if(callback){callback()}
 			}
 		},
+		
+		//根据业务编号获取是否同意
+		async getRightHolderConfirmData(callback){
+			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
+				console.log(8855588,res)
+			})
+		},
+		
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
 			let dqwqlb = '';
@@ -479,37 +489,53 @@ export default {
 		},
 		//保存业务
 		async saveFn() {
-			this.$loading.hide();
-			console.log('保存的数据:',this.modulesData)
-			// await document.activeElement.blur();
-			// await this.$loading.show();
-			// if (this.$refs.form.validate()) {
-			// 	//组装数据
-			// 	this.modulesData.ywxh = this.ywxh;
-			// 	this.modulesData.ywbh = this.ywbh;
-			// 	//验证数据
-			// 	let canSave = true;
-			// 	//保存数据
-			// 	if(canSave){
-			// 		await this.$api.saveData(this.modulesData).then(async res=>{
-			// 			this.ywbh = res;
-			// 			await this.$loading.hide();
-			// 			this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
-			// 				await this.$bit.router.replace('/list');
-			// 			}}]);
-						
-			// 		}).catch(async err=>{
-			// 			await this.$loading.hide();
-			// 		})
-			// 	}else{
-			// 		await this.$loading.hide();
-			// 		await this.$confirm(`将登缺少角色!`,[{text:'知道了'}]);
-			// 	}
+			await document.activeElement.blur();
+			if (this.$refs.form.validate()) {
+				//组装数据
+				this.modulesData.ywxh = this.ywxh;
+				this.modulesData.ywbh = this.ywbh;
+				//验证数据
+				let canSave = true;
+				//保存数据
+				if(canSave){
+					//电子签名
+					await this.$signature().then(async res1=>{
+						await this.$http.post("/file/upload", {
+							zjxh: 15,
+							ywbh: this.ywbh,
+							zjmc: '电子签名',
+							ywmcxh:-1,
+							czzt:this.grInfo.grqch,
+							czztdm:this.grInfo.zjhm,
+							imgdata: res1.split(',')[1],
+							suffix:'png'
+						}).then(async res2=>{
+							await this.$loading.show();	
+							await this.$api.saveData(this.modulesData).then(async res=>{
+								this.ywbh = res;
+								await this.$loading.hide();
+								this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
+									await this.$bit.router.replace('/list');
+								}}]);
+								
+							}).catch(async err=>{
+								await this.$loading.hide();
+							})
+						}).catch(async err=>{
+							await this.$loading.hide();
+						})
+					}).catch(async err=>{
+							await this.$loading.hide();
+						})
+				}else{
+					await this.$loading.hide();
+					await this.$confirm(`将登缺少角色!`,[{text:'知道了'}]);
+				}
 				
-			// }else{
-			// 	await this.$loading.hide();
-			// 	await this.$bit.scrollToErr();
-			// }
+			}else{
+				await this.$loading.hide();
+				await this.$bit.scrollToErr();
+			}
 		}
 	}
 };

@@ -177,14 +177,17 @@
 						}]
 					}
 					zyChange('zh1', postData).then(resp => {
-						this.yw_obj = resp
-						// if (resp) {
+						if (resp && resp.zh1s && resp.zh1s.length>0) {
+							this.yw_obj = resp
+							let zh1s = resp.zh1s[0]
+							if(zh1s.zh1){
+								this.newItems[0].zxh = resp.zh1s[0].zh1[0].zxh
+							}
+						}	
 						// 	this.ywbh = resp.ywbh
-						// 	this.newItems[0].zxh = resp.zh1s[0].zh1[0].zxh
 						// 	this.newItems[0].zhdjdydm = resp.zh1s[0].zh1[0].zhdjdydm
 						// 	this.newItems[0].zhbm = resp.zh1s[0].zh1[0].zhbm
 						// 	this.newItems[0].zl = resp.zh1s[0].zh1[0].zl
-						// }
 						// this.$router.back();
 						this.$message.success("操作成功");
 					})

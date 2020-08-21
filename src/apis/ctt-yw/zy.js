@@ -271,3 +271,93 @@ export const zy_querylpb = (data) => http.post('QueryBusinesslpb/getlpb',{
 export const zy_queryAllywByHxh = (data) => http.post('v1/business/getAllywByHxh/page', {
 	query: { ...data}
 });
+
+//行政区划省处理
+export const ctt_xzqh_lxs = (_lx) => {
+	let newItems = [];
+	for (let item of Vue.prototype.$CT.xzqhItem) {
+		if (item.dicvalue && item.dicvalue.indexOf("0000") > 0) {
+			newItems.push(item)
+		}
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_xzqh_lxs = ctt_xzqh_lxs;
+
+//行政区划市处理
+export const ctt_xzqh_lxshi = (_lx) => {
+	let newItems = [];
+	if (_lx.lxs) {
+		let lxs = (_lx.lxs + "").substr(0, 2);
+		for (let item of Vue.prototype.$CT.xzqhItem) {
+			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
+					4, 2) == "00") {
+				newItems.push(item);
+			}
+		}
+		let old_lxs = (_lx.lxshi + "").substr(0, 2);
+		if (lxs != old_lxs) { //省改变了，判断子孙是否与新省在同一个省份
+			_lx.lxshi = null;
+			_lx.lxqx = null;
+		}
+	} else { //省改变为null,其他都变null
+		_lx.lxshi = null;
+		_lx.lxqx = null;
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_xzqh_lxshi = ctt_xzqh_lxshi;
+
+//行政区划区县处理
+export const ctt_xzqh_lxqx = (_lx) => {
+	let newItems = [];
+	if (_lx.lxshi) {
+		let lxs = (_lx.lxs + "").substr(0, 2);
+		let	lxshi = (_lx.lxshi + "").substr(0, 4);
+		for (let item of Vue.prototype.$CT.xzqhItem) {
+			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(0, 4) == lxshi && item.dicvalue.substr(
+					4, 2) != "00") {
+				newItems.push(item)
+			}
+		}
+		let old_lxshi = (_lx.lxqx + "").substr(0, 4);
+		if (lxshi != old_lxshi) { //判断子孙是否与新市在同一个市区
+			_lx.lxqx = null;
+		}
+	} else { //市改变为null,区县变null
+		_lx.lxqx = null;
+	}
+	return newItems;
+};
+Vue.prototype.$ctt_xzqh_lxqx = ctt_xzqh_lxqx;
+
+//初始化行政区划
+export const ctt_getXzqh = () => {
+	http.post("/queryBusinesszy/getAllXzqh", {}).then(res =>{
+		for(let i = 0; i < res.length; i++){
+			res[i].dicvalue += ''
+		}
+		Vue.prototype.$CT.xzqhItem = res
+	})
+	//行政区划实体类对象
+	zy_query('xzqh').then(res => {
+		console.log('查询行政区区划', res)
+		let result = []
+		for (let item of res.rows) {
+			let text = item.qxmc
+			if (item.sh2mc) {
+				text = item.sh2mc + '-' + text
+			}
+			if (item.sh1mc) {
+				text = item.sh1mc + '-' + text
+			}
+			result.push({
+				value: item.xzqhxh,
+				text: text,
+				dm: item.qxdm
+			})
+		}
+		Vue.prototype.$CT.xzqhItems = result
+	})
+};
+Vue.prototype.$ctt_getXzqh = ctt_getXzqh;

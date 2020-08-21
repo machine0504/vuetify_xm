@@ -4,8 +4,9 @@
 			<v-row align="center">
 				<v-col v-for="(item1,index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1">
 					<v-img
-						:src="jzBase64(item1)"
+						:src="$bit.returnImgUrl(item1)"
 						v-if="item1 && (item1.suffix=='jpg'|| item1.suffix=='png')"
+						v-model="zyModel"
 						width="100"
 						height="100"
 						:lazy-src="imgload"
@@ -27,6 +28,7 @@
 					<v-img
 						src="@/assets/imgerr.jpg"
 						v-else
+						v-model="zyModel"
 						width="100"
 						height="100"
 						class="content"
@@ -77,6 +79,7 @@
 			};
 		},
 		props: {
+			value: String,
 			ywbh: {
 				type: String | Number,
 				required: true
@@ -106,6 +109,23 @@
 				required: true
 			}
 		},
+		computed:{
+			zyModel: {
+			    get() {
+			        return this.value
+			    },
+			    set(val) {
+			        this.$emit('input', val)
+			    }
+			},
+		},
+		watch:{
+			zyid(n,o){
+				this.initWJ()
+			},
+		},
+		mounted() {
+		},
 		created(){
 			if (/iphone/i.test(navigator.userAgent)) {
 				this.platform = true;
@@ -113,6 +133,11 @@
 				this.platform = false;
 			}
 			if(this.zyid){
+				this.initWJ()
+			}
+		},
+		methods: {
+			initWJ(){
 				let pData={
 					zyid:this.zyid,
 					zylx:this.zylx,
@@ -137,9 +162,7 @@
 						}
 					}
 				})
-			}
-		},
-		methods: {
+			},
 			//展示图片
 			jzBase64(item1){
 				let info = 'data:image/png;base64,'+item1.base64
@@ -162,35 +185,35 @@
 						zjmc: that.wjmc,
 					}
 					zy_save_photo(pdata).then(res => {
-						if(res.fileBase64){
-							let arr = []
-							for(let j=0;j<this.uoloadList.length;j++){
-								arr.push(this.uoloadList[j].halfZjlj)
-							}
-							// console.log('打印下早的数字:',arr)
-							for (let i in res.fileBase64){
-								if(arr.indexOf(i)==-1){
-									let _item = {
-										zjmc: res.zjmc,
-										zjxh: res.zjxh,
-										zyid: res.zyid,
-										zylx: res.zylx,
-										suffix:i.substring(i.lastIndexOf('.')+1),
-										zjlj:res.urlPrefix+i,
-										halfZjlj:i,
-										base64:res.fileBase64[i],
-									}
-									this.uoloadList.push(_item)
-								}
-							}
+						let info = ""
+						let arr = []
+						for(let j=0;j<this.uoloadList.length;j++){
+							arr.push(this.uoloadList[j].halfZjlj)
 						}
+						for (let i in res.fileBase64){
+							if(arr.indexOf(i)==-1){
+								let _item = {
+									zjmc: res.zjmc,
+									zjxh: res.zjxh,
+									zyid: that.zyid,
+									zylx: res.zylx,
+									suffix:i.substring(i.lastIndexOf('.')+1),
+									zjlj:res.urlPrefix+i,
+									halfZjlj:i,
+									base64:res.fileBase64[i],
+								}
+								this.uoloadList.push(_item)
+							}
+							info+=('['+i+']');
+						}
+						this.zyModel=info
+						e.target.value=''
 					})
 				})
 			},
 			//删除文件
 			deleteImg(e, item) {
 				const that = this;
-				// console.log('打印deleteImg',item)
 				//阻止冒泡
 				e.stopPropagation();
 				let pData={
@@ -204,6 +227,11 @@
 					this.uoloadList=this.uoloadList.filter(v=>{
 						return v.halfZjlj!==item.halfZjlj
 					})
+					let info = ""
+					for (let i in res.fileBase64){
+						info+=('['+i+']');
+					}
+					this.zyModel=info
 				})
 			},
 			//预览图片
@@ -218,17 +246,10 @@
 						}
 					}
 				}
-				// newarray=this.uoloadList.map(v=>{
-				// 		return this.$bit.returnImgUrl(v)
-				// })
 				this.$imagePreview({
 					images: newarray,
 					index: index
 				});
-				// console.log('打印下previewImg中_halfZjlj',_halfZjlj)
-				// console.log('打印下previewImg中this.uoloadList',this.uoloadList)
-				// console.log('打印下previewImg中newarray',newarray)
-				// console.log('打印下previewImg中index',index)
 			},
 			//文件转base64
 			getBase64(file) {
