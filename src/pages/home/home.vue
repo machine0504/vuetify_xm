@@ -83,7 +83,7 @@
               ></v-img>
               <span class="icon-text">API测试</span>
             </v-col>
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -130,7 +130,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">统一资源关系</span>
-            </v-col>
+            </v-col> -->
             <!-- <v-col
               :cols="cols"
               align="center"
