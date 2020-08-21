@@ -323,7 +323,6 @@ export default {
 				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
 				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
 				this.qlDefaultData.jd.syq.qljsrq = this.qlDefaultData.jd.syq.qljsrq?this.qlDefaultData.jd.syq.qljsrq:this.modulesData.yd_ql.syq[0].qljsrq;
-				
 				//角色判断
 				await this.roleType();
 				await this.btnTypeFn();
@@ -374,7 +373,6 @@ export default {
 				this.roleTypeData.isJdXgr = '是';
 			}
 			//已登修改人
-			console.log(this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh)
 			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr&&this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
 				this.roleTypeData.isYdXgr = '是';
 			}

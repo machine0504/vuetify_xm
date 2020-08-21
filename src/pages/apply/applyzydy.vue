@@ -299,22 +299,7 @@ export default {
 					this.confirmData = res;
 					let hasCoowner = false;
 					let brsfty = false;
-					//str:'',path:'',param:''
-					// if(res.yd_qlrsfty+''=='1'){
-					// 	this.btnType.type = 'share';
-					// 	console.log(this.pageConfig)
-					// 	this.btnType.str = '转入方';
-					// 	this.btnType.path = '/validatecode';
-					// 	this.btnType.param = 'autofill=jd_syq';
-					// }else{
-					// 	this.btnType.type = 'share';
-					// 	console.log(this.pageConfig)
-					// 	this.btnType.str = '共有人';
-					// 	this.btnType.path = '/detail';
-					// 	this.btnType.param = '';
-					// }
 					this.btnType.type = 'share';
-					console.log(this.pageConfig)
 					this.btnType.str = '转入方';
 					this.btnType.path = '/validatecode';
 					this.btnType.param = 'autofill=jd_syq';
@@ -412,23 +397,39 @@ export default {
 		},
 		//分享二维码
 		async shareFn(str,path,param) {
-			await this.$loading.show();
-			//保存
-			await this.saveFn(async()=>{
-				let shareConfig = {
-					config1: '坐落:',
-					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-					config11: '业务编号:',
-					config22: this.ywbh,
-					config3: `请${str}使用APP应用扫描此二维码`
-				};
-				let sessionId = 'shareConfig_' + this.$bit.uuid();
-				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-				await this.$loading.hide();
-				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
-					shareType: sessionId
-				});
+			//签名确认
+			await this.$signature().then(async res=>{
+				await this.$http.post("/file/upload", {
+					zjxh: 15,
+					ywbh: this.ywbh,
+					zjmc: '电子签名',
+					ywmcxh:-1,
+					czzt:this.grInfo.grqch,
+					czztdm:this.grInfo.zjhm,
+					imgdata: res.split(',')[1],
+					suffix:'png'
+				}).then(async res1=>{
+					await this.$loading.show();	
+					//保存
+					await this.saveFn(async()=>{
+						let shareConfig = {
+							config1: '坐落:',
+							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+							config11: '业务编号:',
+							config22: this.ywbh,
+							config3: `请${str}使用APP应用扫描此二维码`
+						};
+						let sessionId = 'shareConfig_' + this.$bit.uuid();
+						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+						await this.$loading.hide();
+						this.$bit.router.replace('/share', {
+							share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
+							shareType: sessionId
+						});
+					})
+				}).catch(async err=>{
+					await this.$loading.hide();
+				})
 			})
 		}
 		
