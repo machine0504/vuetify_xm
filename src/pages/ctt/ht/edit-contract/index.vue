@@ -70,8 +70,11 @@ import {
 import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {
     queryContractBaseData,
+    queryContractDataByYwbh,
     queryContractHistoryData,
-    queryWdkeyandvalueByWdbm, saveContractData, saveContractHistoryData,
+    queryWdkeyandvalueByWdbm,
+    saveContractData,
+    saveContractHistoryData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 
@@ -268,9 +271,13 @@ export default {
          *  保存按钮
          */
         saveBtnClick() {
-            this.ywInfo.htnr = this.getEditDom().innerHTML
-            this.ywInfo.inputCfg = this.inputCfgInfo
-            saveContractData(this.ywInfo).then(() => {
+            // this.ywInfo.htnr = this.getEditDom().innerHTML
+            // this.ywInfo.inputCfg = this.inputCfgInfo
+            let request = {
+                htnr: this.getEditDom().innerHTML,
+                inputCfg: this.inputCfgInfo
+            }
+            saveContractData(request).then(() => {
                 this.$message.success('保存成功')
             })
             saveContractHistoryData(this.htlx, this.history)
@@ -290,19 +297,17 @@ export default {
         //绑定click事件
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         //路由获取参数信息
-        this.htlx = this.$route.query.htlx
+        this.htlx = this.$route.query.wdlb
         this.ywbh = this.$route.query.ywbh
         this.templateId = this.$route.query.wdbm
-        if(this.templateId){
+
+        if(this.templateId && this.htlx && this.ywbh){
+            //查业务以保存的信息
+            let ywInfo = await queryContractDataByYwbh({
+                ywbh: this.ywbh,
+                htlx: this.htlx,
+            })
             let history = await queryContractHistoryData(this.htlx)
-            // let ywInfo = await queryContractDataByYwbh({
-            //     ywbh: this.ywbh,
-            //     htlx: this.htlx,
-            // })
-            let ywInfo =  await queryContractBaseData(this.htlx,this.ywbh)
-            console.log('baseData',ywInfo)
-            ywInfo = ywInfoTranslate(this.htlx,ywInfo)
-            console.log(ywInfo)
 
             this.ywInfo = ywInfo
             this.history = history.ycnr
@@ -315,10 +320,17 @@ export default {
 
             } else {
                 console.log('首次初始化')
-                let resp = await queryWdkeyandvalueByWdbm(this.templateId);
+                let resp = await queryWdkeyandvalueByWdbm(this.templateId)
+                let applyInfo = await  queryContractBaseData(this.htlx,this.ywbh)
+                console.log('baseData',applyInfo)
+                applyInfo = ywInfoTranslate(this.htlx,applyInfo)
+                console.log(applyInfo)
+                this.ywInfo = applyInfo
 
                 resp = resp || {}
+                this.htlx = resp.wdlb
                 resp.keyvalue = resp.kevalue || []
+
                 let editContentHtml = ''
                 let editInputCfg = {}
                 for (let keyValueObj of resp.keyvalue) {
@@ -336,7 +348,7 @@ export default {
                 this.initHtContentInputText(editContentHtml, ywInfo)
             }
         }else{
-            this.$message.error('未传文档ID')
+            this.$message.error('参数错误')
         }
     },
 }

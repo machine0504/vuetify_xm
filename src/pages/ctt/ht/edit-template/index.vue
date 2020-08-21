@@ -18,6 +18,21 @@
                      style="flex-wrap: wrap;display: flex"
                      elevation="0"
                      light>
+                <v-select v-model="selectionParagraphFontFamily"
+                          :items="fontFamilyItems"
+                          style="width: 70px"
+                          hide-details
+                          dense
+                          flat
+                          @change="onFontFamilySelectChange"></v-select>
+                <v-select v-model="selectionParagraphFontSize"
+                          :items="fontSizeItems"
+                          style="width: 70px"
+                          hide-details
+                          dense
+                          flat
+                          @change="onFontSizeSelectChange"></v-select>
+                <v-divider vertical ></v-divider>
                 <v-btn icon
                        @click="toolbarHandler.h1.click"
                        :disabled="!isEditable">
@@ -97,11 +112,11 @@
                        :disabled="!isEditable">
                     <v-icon color="primary">mdi-form-textbox</v-icon>
                 </v-btn>
-<!--                <v-btn icon-->
-<!--                       @click="insertSignAreaInParagraph"-->
-<!--                       :disabled="!isEditable">-->
-<!--                    <v-icon color="primary">mdi-fingerprint</v-icon>-->
-<!--                </v-btn>-->
+                <!--                <v-btn icon-->
+                <!--                       @click="insertSignAreaInParagraph"-->
+                <!--                       :disabled="!isEditable">-->
+                <!--                    <v-icon color="primary">mdi-fingerprint</v-icon>-->
+                <!--                </v-btn>-->
                 <v-divider vertical></v-divider>
                 <v-btn icon
                        @click="getEditorHtml"
@@ -120,6 +135,7 @@
             <div ref="pageContent"
                  class="page-content"
                  :contenteditable="isEditable ? 'true' : 'false'"
+                 @click="onContentDivSelect"
                  @input="onInputToParagraph">
             </div>
         </v-sheet>
@@ -175,7 +191,8 @@
             </v-card>
         </v-dialog>
 
-        <v-btn @click="saveBtnClick"
+        <v-btn v-if="isEditable"
+               @click="saveBtnClick"
                fixed
                fab
                bottom
@@ -197,7 +214,11 @@ import {
     WD_KEY_MC_CONTENT,
     WD_KEY_LB_CONTENT,
     WD_KEY_LB_INPUT,
-    keyValue2InputConfig, inputConfig2KeyValue, defaultContentWdKeyValue
+    keyValue2InputConfig,
+    inputConfig2KeyValue,
+    defaultContentWdKeyValue,
+    fontFamilyItems,
+    fontSizeItems,
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
     colorFreeInput,
@@ -225,7 +246,13 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 16,
+            toolbarBtnNumber: 20,
+            //toolbar上显示字体及大小
+            selectionParagraphFontFamily: 'SimSun',
+            selectionParagraphFontSize: '16px',
+            fontFamilyItems,
+            fontSizeItems,
+            tmpSelectionParagraphNode: null,
             //模版ID对应wdbm
             templateId: '',
             //合同类型对应 wjlx
@@ -253,9 +280,39 @@ export default {
         getEditorHtml() {
             console.log(this.html)
         },
+        //监听编辑区域select时间，实时获取字体样式信息
+        onContentDivSelect(){
+            console.log('select')
+            let pNode = this.getSelectionParagraph()
+            console.log(pNode)
+            if(pNode){
+                this.tmpSelectionParagraphNode = pNode
+                let fontFamily = this.getDomStyle(pNode,'fontFamily')
+                let fontSize = this.getDomStyle(pNode,'fontSize')
+                this.selectionParagraphFontSize = fontSize
+                this.selectionParagraphFontFamily = fontFamily
+
+                console.log('style',fontFamily,fontSize)
+            }
+        },
+        //设置字体大小
+        onFontSizeSelectChange(){
+            let pNode = this.getSelectionParagraph()
+            pNode = pNode || this.tmpSelectionParagraphNode
+            if(pNode){
+                pNode.style.fontSize = this.selectionParagraphFontSize
+            }
+        },
+        //设置字体
+        onFontFamilySelectChange(){
+            let pNode = this.getSelectionParagraph()
+            pNode = pNode || this.tmpSelectionParagraphNode
+            if(pNode){
+                pNode.style.fontFamily = this.selectionParagraphFontFamily
+            }
+        },
         //缩进
         onIndentDecreaseBtnClick() {
-            console.log('indent')
             let pNode = this.getParentParagraphNode(window.getSelection().anchorNode)
             console.log(pNode)
             if (pNode) {
@@ -268,15 +325,34 @@ export default {
                 pNode.classList.add('text-indent')
             }
         },
+        /**
+         * 获取dom的内联样式
+         */
+        getDomStyle(dom,name){
+            return window.getComputedStyle?getComputedStyle(dom , null)[name]:dom.currentStyle[name];
+        },
+        /**
+         * 获取光标所在的段落dom对象
+         */
+        getSelectionParagraph(){
+            if(window.getSelection() && window.getSelection().anchorNode){
+                return this.getParentParagraphNode(window.getSelection().anchorNode)
+            }
+            return null
+        },
         getParentParagraphNode(node) {
             let parent = node.parentElement
-            if (parent.nodeName === 'P') {
-                return parent
-            } else if (parent.nodeName === 'DIV') {
-                return null
-            } else {
-                return this.getParentParagraphNode(parent)
+            if(parent){
+                if (parent.nodeName === 'P') {
+                    return parent
+                } else if (parent.nodeName === 'DIV') {
+                    return null
+                } else {
+                    return this.getParentParagraphNode(parent)
+                }
             }
+            return  null
+
         },
         /**
          * 在编辑内容中插入分页符
@@ -287,7 +363,7 @@ export default {
             }
             //获取父节点的名称
             let parentElementName = window.getSelection().anchorNode.parentElement.nodeName
-            let targetHtml = `<p class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span></p>`
+            let targetHtml = `<div class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span><</div><p><br></p>`
             if (parentElementName !== 'DIV') {
                 targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
             }
@@ -306,7 +382,7 @@ export default {
         },
 
         /**
-         * 在编辑内容中插入分页符
+         * 插入图片
          */
         insertSignAreaInParagraph() {
             if (!this.isEditable) {
