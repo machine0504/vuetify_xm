@@ -1,11 +1,9 @@
 <template>
-    <v-sheet class="container">
-        <v-sheet color="editor"
-                 elevation="1">
+    <v-sheet >
+        <v-sheet color="editor">
             <!--内容编辑区域-->
             <div ref="pageContent"
-                 class="page-content"
-                 contenteditable="true">
+                 class="page-content">
             </div>
         </v-sheet>
 
@@ -37,7 +35,7 @@
 
         </v-dialog>
 
-
+        <!--保存按钮-->
         <v-btn @click="saveBtnClick"
                fixed
                fab
@@ -70,8 +68,11 @@ import {
 import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {
     queryContractBaseData,
+    queryContractDataByYwbh,
     queryContractHistoryData,
-    queryWdkeyandvalueByWdbm, saveContractData, saveContractHistoryData,
+    queryWdkeyandvalueByWdbm,
+    saveContractData,
+    saveContractHistoryData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 
@@ -268,9 +269,13 @@ export default {
          *  保存按钮
          */
         saveBtnClick() {
-            this.ywInfo.htnr = this.getEditDom().innerHTML
-            this.ywInfo.inputCfg = this.inputCfgInfo
-            saveContractData(this.ywInfo).then(() => {
+            // this.ywInfo.htnr = this.getEditDom().innerHTML
+            // this.ywInfo.inputCfg = this.inputCfgInfo
+            let request = {
+                htnr: this.getEditDom().innerHTML,
+                inputCfg: this.inputCfgInfo
+            }
+            saveContractData(request).then(() => {
                 this.$message.success('保存成功')
             })
             saveContractHistoryData(this.htlx, this.history)
@@ -290,23 +295,23 @@ export default {
         //绑定click事件
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         //路由获取参数信息
-        this.htlx = this.$route.query.htlx
+        this.htlx = this.$route.query.wdlb
         this.ywbh = this.$route.query.ywbh
         this.templateId = this.$route.query.wdbm
-        if(this.templateId){
+
+        if(this.templateId && this.htlx && this.ywbh){
+            //查业务以保存的信息
+            let ywInfo = await queryContractDataByYwbh({
+                ywbh: this.ywbh,
+                htlx: this.htlx,
+            })
             let history = await queryContractHistoryData(this.htlx)
-            // let ywInfo = await queryContractDataByYwbh({
-            //     ywbh: this.ywbh,
-            //     htlx: this.htlx,
-            // })
-            let ywInfo =  await queryContractBaseData(this.htlx,this.ywbh)
-            console.log('baseData',ywInfo)
-            ywInfo = ywInfoTranslate(this.htlx,ywInfo)
-            console.log(ywInfo)
 
             this.ywInfo = ywInfo
             this.history = history.ycnr
 
+            console.log('ywInfo',ywInfo)
+            console.log('history',history.ycnr)
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
             if (ywInfo.htnr && ywInfo.inputCfg) {
                 console.log('已经保存过，不再初始化')
@@ -315,10 +320,16 @@ export default {
 
             } else {
                 console.log('首次初始化')
-                let resp = await queryWdkeyandvalueByWdbm(this.templateId);
+                let resp = await queryWdkeyandvalueByWdbm(this.templateId)
+                let applyInfo = await  queryContractBaseData(this.htlx,this.ywbh)
+                console.log('baseData',applyInfo)
+                applyInfo = ywInfoTranslate(this.htlx,applyInfo)
+                console.log(applyInfo)
+                this.ywInfo = applyInfo
 
                 resp = resp || {}
-                resp.keyvalue = resp.kevalue || []
+                resp.keyvalue = resp.keyvalue || []
+
                 let editContentHtml = ''
                 let editInputCfg = {}
                 for (let keyValueObj of resp.keyvalue) {
@@ -336,46 +347,65 @@ export default {
                 this.initHtContentInputText(editContentHtml, ywInfo)
             }
         }else{
-            this.$message.error('未传文档ID')
+            this.$message.error('参数错误')
         }
     },
 }
 </script>
 
-<style scoped>
-.container {
-    height: 100%;
-}
-.page-content {
-    height: 100%;
-    padding: 20px;
-    outline: none;
-    font-size: 12pt;
-    font-family: SimSun;
-    line-height: 1.5;
-}
+<style lang="scss">
+.editor {
+    .page-content {
+        height: 100%;
+        padding: 20px;
+        margin: 0;
+        outline: none;
+        font-size: 12pt;
+        font-family: SimSun;
+        line-height: 1.5;
+        min-height: 300px;
 
-.page-break {
-    color: #bbbbbb;
-    font-size: 10pt;
-    text-align: center;
-    margin: 30px 0 30px 0;
-}
+        .text-indent {
+            text-indent: 2rem;
+        }
 
-p {
-    font-size: 12pt;
-}
+        .page-break {
+            margin: 0 !important;
+            padding: 0;
+            color: #bbbbbb;
+            font-size: 10pt;
+            text-align: center;
+            margin: 30px 0 30px 0;
+        }
 
-h1 {
-    font-size: 42pt;
-}
+        .fingerprint {
+            width: 100px;
+            height: 100px;
+        }
 
-h2 {
-    font-size: 36pt;
-}
+        p {
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+        }
 
-h3 {
-    font-size: 26pt;
-}
+        h1 {
+            margin: 0;
+            padding: 0;
+            font-size: 42pt;
+        }
 
+        h2 {
+            margin: 0;
+            padding: 0;
+            font-size: 36pt;
+        }
+
+        h3 {
+            margin: 0;
+            padding: 0;
+            font-size: 26pt;
+        }
+    }
+}
 </style>
