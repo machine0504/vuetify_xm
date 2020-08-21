@@ -44,7 +44,7 @@
 		</div>
 
 		<!-- 可操作的资源列表(新建、注销、变更) -->
-		<template v-if="ywdy && ywdy.substring(ywdy.length-2) == 'tx'">
+		<template v-if="ywdy && ywdy.substring(ywdy.length-2) == 'tx' && ywdy !== 'xj_tx' ">
 			<div class="bit-title">
 				<bit-title title="文档列表"></bit-title>
 			</div>
@@ -67,7 +67,7 @@
 						<v-btn v-if="'bg_tx' == ywdy" x-large color="primary" @click="goChange(item)">
 							变更
 						</v-btn>
-						<v-btn x-large color="primary" @click="zyDetail(item)">
+						<v-btn x-large color="primary" @click="detail(item)">
 							详情
 						</v-btn>
 					</v-card-actions>
@@ -77,7 +77,7 @@
 			</div>
 		</template>
 		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom
-		 @click="detail()">
+		 @click="addOne()">
 			新建
 		</v-btn>
 	</v-container>
@@ -130,10 +130,11 @@
 			//业务待处理列表
 			yewuFresh() {
 				this.$http.post("/wd/queryWdList", {
-					pageNo: 1,
+					currPageNo: 1,
 					pageSize: this.$CT.PAGESIZI_YEWU,
 					query: {
-						zt: 0
+						zt: 0,
+						ywxh: this.ywxh,
 					}
 				}).then(resp => {
 					this.yewuItems = resp.rows
@@ -162,33 +163,33 @@
 					this.yewuFresh();
 				})
 			},
-			detail(_item) {
-				if (_item) {
-					if ('bg_tx' == this.ywdy || 'bg_sh' == this.ywdy) { //变更
-						this.$bit.router.push('/ctt/word/change', {
-							ywdy: this.ywdy,
-							ywbh: _item.ywbh,
-							ywdl: this.ywdl,
-							ywxh: this.ywxh,
-							wdbm: _item.wdbm
-						}, true)
-					} else { //新建
-						this.$bit.router.push('/ctt/word/detail', {
-							ywdy: this.ywdy,
-							ywbh: _item.ywbh,
-							ywdl: this.ywdl,
-							ywxh: this.ywxh,
-							wdbm: _item.wdbm
-						}, true)
-					}
-				} else {
-					this.$bit.router.push('/ctt/word/detail', {
-						ywdy: this.ywdy,
-						ywdl: this.ywdl,
-						ywxh: this.ywxh,
-					}, true)
-				}
+			goChange(_item){
+				this.$bit.router.push('/ctt/word/change', {
+					ywdy: this.ywdy,
+					ywbh: _item.ywbh,
+					ywdl: this.ywdl,
+					ywxh: this.ywxh,
+					wdbm: _item.wdbm,
+					oldwdbm:_item.oldwdbm,
+				}, true)
 			},
+			detail(_item) {
+				this.$bit.router.push('/ctt/word/detail', {
+					ywdy: this.ywdy,
+					ywbh: _item.ywbh,
+					ywdl: this.ywdl,
+					ywxh: this.ywxh,
+					wdbm: _item.wdbm
+				}, true)
+			},
+			//新建
+			addOne(){
+				this.$bit.router.push('/ctt/word/detail', {
+					ywdy: this.ywdy,
+					ywdl: this.ywdl,
+					ywxh: this.ywxh,
+				}, true)
+			}
 		}
 	}
 </script>

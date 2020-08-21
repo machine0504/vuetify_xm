@@ -173,10 +173,21 @@
 		created() {
 			this.paramObj = this.$bit.router.get(this)
 			// console.log('列表至楼盘表的参数',this.paramObj)
-			this.lhName = decodeURIComponent(this.paramObj.item.lh);
+			this.fixLh()
 			this.querylpb();
 		},
 		methods: {
+			//处理楼号字段
+			fixLh(){
+				let lh = decodeURIComponent(this.paramObj.item.lh)
+				const numRule= /^[0-9]*$/
+				if(numRule.test(lh)){
+					this.lhName = lh+'号楼'
+				}else{
+					this.lhName = lh
+				}
+			},
+			//跳转至房屋及其业务历史
 			chooseWu(_item){
 				// console.log('打印房屋信息',_item)
 				this.$bit.router.push('/ctt/res/lpb/fwywdetail',{
@@ -184,6 +195,7 @@
 				},true)
 				// this.$message.error("无效房或无权利房！");
 			},
+			//查询楼盘表
 			querylpb(){
 				let postData = {
 					zxh: this.paramObj.item.zxh

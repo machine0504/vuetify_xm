@@ -4,8 +4,10 @@
 			<bit-input label="序号" v-model="obj.xh" disabled></bit-input>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
-			<bit-input label="文档类别" v-model="obj.wdlb" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
-			 clearable></bit-input>
+			<!-- <bit-input label="文档类别" v-model="obj.wdlb" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
+			 clearable></bit-input> -->
+			<bit-select required label="文档类别" v-model="obj.wdlb" :items="$selectList.wdlb" item-text="dickey" item-value="dickey"
+			 :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-select>
 		</v-col>
 		<v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="文档名称" v-model="obj.wdmc" required auto-grow :rules="[...validateRules.NOEmpty]" :disabled="!ifEdit"
@@ -83,9 +85,7 @@
 		},
 		methods: {
 			detail(item) {
-				this.$bit.router.push('/ctt', {
-					wdbm: this.obj.wdbm,
-				}, true)
+				this.$router.push('/ctt/ht/editTemplate?wdbm=' + this.obj.wdbm)
 			}
 		}
 
