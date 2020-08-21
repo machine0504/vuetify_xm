@@ -168,3 +168,39 @@ export const contractWordToHtml = (fileName,base64file) => http.post('/contractW
 //查询合同的基本信息
 export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBaseData',{htlx,ywbh})
 
+
+
+/**
+ * 根据文档编码查询文档内容
+ * @param wdbm
+ * @returns {Promise<AxiosResponse<any>>}
+ * {
+    "type": "success",
+    "data": {
+               "xh": 1229,
+               "wdlb": "存量房合同(自行交易)",
+               "wdmc": "存量房网签自行交易合同",
+               "wdbm": "264601",
+               "ywbh": "2020082000001",
+               "ywxh": "16226",
+               "hdwz": "首活动",
+               "hdmc": "填写",
+               "zt":0,
+               "keyvalue":[{
+                   "xh": 1229,
+                   "keylb": "文本",
+                   "keymc": "存量房网签自行交易合同文本",
+                   "keybm": "264601",
+                   "valuelb": "文本",
+                   "valuely": "业务",
+                   "value": "合同文本内容"
+              }]"
+    }
+  }
+
+ */
+export const queryWdkeyandvalueByWdbm = (wdbm) => http.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
+
+//保存文档key和value
+export const updateWd = (obj) => http.post('/wd/addWd',obj)
+

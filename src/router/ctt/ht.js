@@ -59,18 +59,18 @@ export default [
         component: () => import('@/pages/ctt/ht/clfwqjjht'),
         meta:{ title: '存量房网签居间合同',cttBar: true}
     },
-    {
-        path: 'ht/editTemplate',
-        name: 'ctt-ht-template-edit',
-        component: () => import('@/pages/ctt/ht/custom-template/AdminTemplateEditOnePage'),
-        meta:{ title: '合同模版编辑',cttBar: true}
-    },
-    {
-        path: 'ht/editContract',
-        name: 'ctt-ht-contract-edit',
-        component: () => import('@/pages/ctt/ht/custom-template/ContractEditOnePage'),
-        meta:{ title: '合同编辑',cttBar: true}
-    },
+    // {
+    //     path: 'ht/editTemplate',
+    //     name: 'ctt-ht-template-edit',
+    //     component: () => import('@/pages/ctt/ht/custom-template/AdminTemplateEditOnePage'),
+    //     meta:{ title: '合同模版编辑',cttBar: true}
+    // },
+    // {
+    //     path: 'ht/editContract',
+    //     name: 'ctt-ht-contract-edit',
+    //     component: () => import('@/pages/ctt/ht/custom-template/ContractEditOnePage'),
+    //     meta:{ title: '合同编辑',cttBar: true}
+    // },
     {
         path: 'ht/clfmm',
         name: 'ctt-ht-clfmm',
@@ -82,5 +82,17 @@ export default [
         name: 'ctt-ht-tlbdcmm',
         component: () => import('@/pages/ctt/ht/tlbdcmm'),
         meta:{ title: '存量房买卖合同',cttBar: true}
+    },
+    {
+        path: 'ht/editTemplate',
+        name: 'ctt-ht-template',
+        component: () => import('@/pages/ctt/ht/edit-template'),
+        meta:{ title: '模版编辑',cttBar: true}
+    },
+    {
+        path: 'ht/editContract',
+        name: 'ctt-ht-contract',
+        component: () => import('@/pages/ctt/ht/edit-contract'),
+        meta:{ title: '合同编辑',cttBar: true}
     },
 ]
