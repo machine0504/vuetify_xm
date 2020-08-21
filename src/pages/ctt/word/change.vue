@@ -1,0 +1,100 @@
+<template>
+	<div class="page-detail pa-3">
+		<!-- 业务基本信息 -->
+		<bit-hd :data="yw_obj"></bit-hd>
+		<template>
+			<div class="bit-title">
+				<bit-title title="文档信息"></bit-title>
+			</div>
+			<v-form ref="form" v-model="valid">
+				<v-card class="mb-5 blue lighten-5">
+					<v-card-text>
+						<bit-res-word :obj="wordObj" :fthis="this" :ifEdit="isAdd" :isAdd="isAdd"></bit-res-word>
+					</v-card-text>
+				</v-card>
+			</v-form>
+		</template>
+		<!-- 按钮区 -->
+		<v-col class="d-flex justify-space-around" cols="12">
+			<v-btn v-if="isAdd" x-large color="primary" @click="save()">
+				保存
+			</v-btn>
+		</v-col>
+	</div>
+</template>
+<script>
+	import Vue from 'vue'
+	export default {
+		data() {
+			return {
+				isAdd: false, //是否新建
+				//form表单校验结果
+				valid: false,
+				ywxh: null,
+				paramObj: null,
+				yw_obj: {},
+				wordObj: {},
+			}
+		},
+		created() {
+			this.$getTop();
+			this.paramObj = this.$bit.router.get(this)
+			console.log('列表至详细的参数', this.paramObj)
+			this.ywdl = this.paramObj.ywdl
+			this.ywxh = this.paramObj.ywxh
+			this.ywdy = this.paramObj.ywdy;
+			this.oldwdbm =  this.paramObj.oldwdbm;
+			if ('bg_tx' == this.ywdy) {
+				this.isAdd = true;
+			}
+			this.ywbh = this.paramObj.ywbh
+			Vue.prototype.if_entered_detail = true;
+			if (this.paramObj.wdbm) { //查询文档key-vakue
+				this.$http.post('/wd/queryWdkeyandvalueByWdbm', {
+					wdbm: this.paramObj.wdbm,
+				}).then(res => {
+					this.yw_obj = res;
+					this.wordObj = res;
+					// //重替换当前界面，加入业务编号参数入参
+					// this.$bit.router.replace('/ctt/word/detail', {
+					// 	ywdy: this.ywdy,
+					// 	ywdl: this.ywdl,
+					// 	ywxh: this.ywxh,
+					// 	ywbh: res.ywbh
+					// }, true)
+				})
+			}
+		},
+		methods: {
+			save() {
+				this.$refs.form.validate()
+				if (this.valid) {
+					this.$http.post('/wd/changeWd', {
+						ywbh: this.ywbh ? this.ywbh : '',
+						ywxh: this.ywxh,
+						oldwdbm: this.
+						...this.wordObj,
+					}).then(res => {
+						this.yw_obj = res;
+						this.wordObj = res;
+						if (!this.paramObj.wdbm) { //首次新建时，需要进行替换
+							//重替换当前界面，加入业务编号参数入参
+							this.$bit.router.replace('/ctt/word/detail', {
+								ywdy: this.ywdy,
+								ywdl: this.ywdl,
+								ywxh: this.ywxh,
+								wdbm: res.wdbm
+							}, true)
+						}
+						this.$message.success("操作成功");
+					})
+				} else {
+					this.$message.error('输入校验不合格!')
+				}
+			}
+		}
+	};
+</script>
+<style>
+
+</style>

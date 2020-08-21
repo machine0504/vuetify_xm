@@ -48,19 +48,13 @@
 			}
 			this.ywbh = this.paramObj.ywbh
 			Vue.prototype.if_entered_detail = true;
-			if (this.paramObj.wdbm) { //查询文档key-vakue
+			//存在文档编码时，通过文档编码查询数据
+			if (this.paramObj.wdbm) {
 				this.$http.post('/wd/queryWdkeyandvalueByWdbm', {
 					wdbm: this.paramObj.wdbm,
 				}).then(res => {
 					this.yw_obj = res;
-					this.wordObj = res;
-					// //重替换当前界面，加入业务编号参数入参
-					// this.$bit.router.replace('/ctt/word/detail', {
-					// 	ywdy: this.ywdy,
-					// 	ywdl: this.ywdl,
-					// 	ywxh: this.ywxh,
-					// 	ywbh: res.ywbh
-					// }, true)
+					this.wordObj = res; //业务信息+文档对象实体信息
 				})
 			}
 		},
@@ -75,8 +69,7 @@
 					}).then(res => {
 						this.yw_obj = res;
 						this.wordObj = res;
-						if (!this.paramObj.wdbm) { //首次新建时，需要进行替换
-							//重替换当前界面，加入业务编号参数入参
+						if (!this.paramObj.wdbm) { //首次新建，保存成功后，需要进行路由替换，加入wdbm参数
 							this.$bit.router.replace('/ctt/word/detail', {
 								ywdy: this.ywdy,
 								ywdl: this.ywdl,
