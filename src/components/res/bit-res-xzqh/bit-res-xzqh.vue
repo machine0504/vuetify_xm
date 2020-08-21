@@ -12,15 +12,15 @@
 								<v-row>
 									<v-col cols="12" sm="6" class="py-0">
 										<bit-select required label="省名称" v-model="obj.lxs" :items="$ctt_xzqh_lxs(obj)" 
-										 item-text="dickey" item-value="dickey"  :rules="validateRules.NOEmpty"></bit-select>
+										 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col cols="12" sm="6" class="py-0">
 										<bit-select required label="市名称" v-model="obj.lxshi" :items="$ctt_xzqh_lxshi(obj)"
-										 item-text="dickey" item-value="dickey"  :rules="validateRules.NOEmpty"></bit-select>
+										 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 									<v-col cols="12" sm="6" class="py-0">
 										<bit-select required label="区县名称" v-model="obj.lxqx" :items="$ctt_xzqh_lxqx(obj)"
-										 item-text="dickey" item-value="dickey"  :rules="validateRules.NOEmpty"></bit-select>
+										 item-text="dickey" item-value="dicvalue"  :rules="validateRules.NOEmpty"></bit-select>
 									</v-col>
 								</v-row>
 							</v-card-text>
@@ -39,7 +39,7 @@
 
 <script>
 	import validateRules from '@/common/validate-rules'
-	import { zy_querybycjrdwmc_all,zy_query } from '@/apis/ctt-yw/zy.js'
+	import { zy_query } from '@/apis/ctt-yw/zy.js'
 	export default {
 			props: {
 				ifEdit: {
@@ -79,10 +79,7 @@
 				 */
 				sureSelect() {
 					this.dialog.text = false
-					let sh1mc = this.obj.lxs
-					let sh2mc = this.obj.lxshi
-					let qxmc = this.obj.lxqx
-					zy_query("xzqh", {sh1mc : sh1mc, sh2mc : sh2mc ,qxmc : qxmc}).then(resp => {
+					zy_query("xzqh", {sh1dm : this.obj.lxs, sh2dm : this.obj.lxshi ,qxdm : this.obj.lxqx}).then(resp => {
 						if(resp && resp.rows && resp.rows.length>0){
 							this.$emit('getXzqh', resp.rows[0]);
 						}

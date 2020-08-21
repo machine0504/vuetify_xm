@@ -10,8 +10,8 @@
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
 			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
 			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
-			 <bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit"
-			 :items="xzqhItems" readonly :rules="validateRules.NOEmpty"></bit-select>
+			<bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItems"
+			tem-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
@@ -136,7 +136,6 @@
 					...validateRules
 				},
 				ywxh: null,
-				xzqhItems: [],
 				dia:{
 					text:false
 				},
@@ -144,25 +143,6 @@
 		},
 		created() {
 			console.log("公共户组件", this.dw)
-			//初始化地籍子区数据
-			zy_query('xzqh').then(res => {
-				console.log('查询行政区区划', res)
-				let result = []
-				for (let item of res.rows) {
-					let text = item.qxmc
-					if (item.sh2mc) {
-						text = item.sh2mc + '-' + text
-					}
-					if (item.sh1mc) {
-						text = item.sh1mc + '-' + text
-					}
-					result.push({
-						value: item.xzqhxh,
-						text: text
-					})
-				}
-				this.xzqhItems = result
-			})
 		},
 		methods: {
 			autocompleteQuery(v){
