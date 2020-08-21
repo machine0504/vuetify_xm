@@ -5,7 +5,7 @@
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test1">人脸测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test2">二维码测试</v-btn>
     <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test3">分享测试</v-btn>
-    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">定位测试</v-btn>
+    <v-btn color="info" style="margin-right:16px;margin-bottom:12px" @click="test4">app更新及定位测试</v-btn>
   </v-container>
 </template>
 <script>
@@ -16,15 +16,8 @@ export default {
       Idcard: "",
       appShow: true,
       dqCity: "",
+      cityOpts: [],
     };
-  },
-  async mounted() {
-    await this.getConfigJson(async () => {
-      if (window.cordova) {
-        this.appShow = false;
-        await this.updateAppFn();
-      }
-    });
   },
   methods: {
     async getConfigJson(callback) {
@@ -169,10 +162,10 @@ export default {
           }
         }
       });
-      console.log("cityOpts", this.cityOpts);
       this.cityOpts.forEach((val) => {
         if (val.versionType == window.baseConfig.versionType) {
           this.dqCity = val.name;
+          alert(this.dqCity);
         }
       });
       await this.$loading.hide();
@@ -189,7 +182,7 @@ export default {
           this.appShow = true;
           return;
         }
-        console.log("进入cordova");
+        alert("进入cordova");
         document.addEventListener(
           "deviceready",
           () => {
@@ -358,92 +351,13 @@ export default {
       };
       this.$bit.plugins.bitShare(shareObj);
     },
-    async test4(callback) {
-      await this.$loading.hide();
-      if (window.AmapLocation) {
-        console.log("开始定位...");
-        // 进行定位
-        let config = {
-          // ios配置
-          locationTimeout: 10, // 定位Timeout(s)
-          reGeocodeTimeout: 10, // 地址信息Timeout(s)
-          iosAccuracy: 1000, // 精确度(m)
-          distanceFilter: 10, // 连续定位最小位移(m)
-          watchWithReGeocode: false, // 连续定位是否返回地址信息
-          iosBackground: true, // 后台定位
-          // android配置
-          interval: 2000, // 连续定位时间间隔（ms）
-          androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
-          needAddress: true, // 是否返回地址信息
-        };
-        window.AmapLocation.getCurrentPosition(
-          config,
-          (res) => {
-            alert("定位成功");
-            let hasDQ = false;
-            let geolocationUrl = "";
-            this.cityOpts.forEach((val) => {
-              if (
-                val.name == res.city ||
-                val.name == (res.city + "").replace("市", "")
-              ) {
-                hasDQ = true;
-                geolocationUrl = val.baseUrl;
-              }
-            });
-            if (geolocationUrl != window.baseConfig.baseUrl) {
-              this.$confirm(`定位显示您在:${res.city}!`, [
-                {
-                  text: "不切换",
-                  onPress: () => {
-                    if (callback) {
-                      callback();
-                    }
-                  },
-                },
-                {
-                  text: `切换到${res.city}`,
-                  onPress: () => {
-                    this.dqCity = res.city;
-                    console.log("切换前:", window.baseConfig.baseUrl);
-                    window.baseConfig.baseUrl = geolocationUrl
-                      ? geolocationUrl
-                      : window.baseConfig.baseUrl;
-                    this.routerShow = false;
-                    this.$message.success(`切换到${this.dqCity}成功`);
-                    let timer = setTimeout(() => {
-                      clearTimeout(timer);
-                      this.routerShow = true;
-                      console.log("切换后:", window.baseConfig.baseUrl);
-                      this.$loading.hide();
-                      if (callback) {
-                        callback();
-                      }
-                    }, 0);
-                  },
-                },
-              ]);
-            } else {
-              this.$loading.hide();
-              if (callback) {
-                callback();
-              }
-            }
-          },
-          (e) => {
-            console.log("定位失败====", JSON.stringify(e));
-            this.$loading.hide();
-            if (callback) {
-              callback();
-            }
-          }
-        );
-      } else {
-        this.$loading.hide();
-        if (callback) {
-          callback();
+    async test4() {
+      await this.getConfigJson(async () => {
+        if (window.cordova) {
+          this.appShow = false;
+          await this.updateAppFn();
         }
-      }
+      });
     },
   },
 };

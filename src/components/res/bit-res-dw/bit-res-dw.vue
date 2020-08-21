@@ -1,4 +1,5 @@
 <template>
+	<div>
 	<v-row class="pa-0 ma-0">
 		<!-- 单位信息 -->
 		<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -6,9 +7,11 @@
 							 item-text="dwqch" item-value="dwxh" clearable  auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="父级单位名称" v-model="dw.fjdwqch" disabled auto-grow></bit-input>				 
 		</v-col> -->
-		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
-			 maxlength="6" :counter="6" clearable auto-grow ></bit-input>
+		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
+			<!-- <bit-input label="行政区划代码" :disabled="!ifEdit" v-model="dw.xzqhxh" 
+			 maxlength="6" :counter="6" clearable auto-grow ></bit-input> -->
+			<bit-select required label="行政区划" v-model="dw.xzqhxh" :disabled="!ifEdit" :items="$CT.xzqhItems"
+			tem-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-select required label="单位类别" :disabled="!ifEdit" v-model="dw.dwlb"   item-text="dickey"
@@ -98,10 +101,14 @@
 				<bit-input required auto-grow v-model="lxObj.yzbm" :disabled="!ifEdit" maxlength="6" :counter="6" label="邮政编码" clearable :rules="validateRules.postcodeRules"></bit-input>
 			</v-col>
 		</v-row>
+		
 	</v-row>
+	<bit-res-xzqh :ifEdit="ifEdit" @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
+	</div>
 </template>
 <script>
 	import validateRules from '@/common/validate-rules'
+	import { zy_query } from '@/apis/ctt-yw/zy.js'
 	export default {
 		props: {
 			dw: {
@@ -129,6 +136,9 @@
 					...validateRules
 				},
 				ywxh: null,
+				dia:{
+					text:false
+				},
 			}
 		},
 		created() {
@@ -139,6 +149,9 @@
 			    return this.$http.post("/organization/query", {
 			            dwqch: v
 			        })
+			},
+			getXzqhM(xzqh) {
+				this.dw.xzqhxh = xzqh.xzqhxh;
 			},
 		}
 	}

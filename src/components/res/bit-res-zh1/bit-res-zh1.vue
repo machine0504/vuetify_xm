@@ -1,8 +1,9 @@
 <template>
 	<div>
 		<v-row>
-			<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4">
-			    <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="xzqhItems"  :rules="validateRules.NOEmpty"></bit-select>
+			<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
+			    <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="$CT.xzqhItems"
+				tem-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select v-show="isAdd" label="宗地坐落" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
@@ -207,6 +208,7 @@
 				</div>
 			</div>
 		</div>
+		<bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
 	</div>
 	
 </template>
@@ -257,7 +259,6 @@
 				validateRules: {
 					...validateRules
 				},
-				xzqhItems: [],
 				dtItems: [{
 						text: '有',
 						value: 1,
@@ -279,7 +280,10 @@
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				zslt:'幢矢量图',
 				zyxt:'幢影像图',
-				zylx:'zh'
+				zylx:'zh',
+				dia:{
+					text:false
+				},
 			}
 		},
 		created() {
@@ -291,24 +295,6 @@
 			if (this.grInfo.dqdwlb == '测绘企业' && this.isAdd) { //测绘企业时，默认测绘机构为自己
 				this.zh1.chdwmc = this.grInfo.dwinfo.dwqch;
 			}
-			//查询行政区划
-			zy_query('xzqh').then(res => {
-			    let result = []
-			    for (let item of res.rows) {
-			        let text = item.qxmc
-			        if (item.sh2mc) {
-			            text = item.sh2mc + '-' + text
-			        }
-			        if (item.sh1mc) {
-			            text = item.sh1mc + '-' + text
-			        }
-			        result.push({
-			            value: item.xzqhxh,
-			            text: text
-			        })
-			    }
-			    this.xzqhItems = result
-			})
 		},
 		methods: {
 			dwQuery(v) {
@@ -327,6 +313,9 @@
 					dwlb: '测绘机构',
 					dwqch: v
 				})
+			},
+			getXzqhM(xzqh) {
+			    this.zh1.xzqhxh = xzqh.xzqhxh;
 			},
 		}
 	}

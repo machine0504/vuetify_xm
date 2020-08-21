@@ -42,6 +42,10 @@ Vue.use(confirm)
 import Message from './components/Message'
 Vue.use(Message)
 
+//引入Signature组件
+import Signature from '@/components/qianming/index.js'
+Vue.use(Signature)
+
 //业务日志组件
 import ywrz from '@/components/ywrz'
 Vue.use(ywrz)
@@ -98,6 +102,10 @@ Vue.use(BitResZd)
 //资源-幢组件：bit-res-zh1
 import BitResZh1 from '@/components/res/bit-res-zh1/index.js'
 Vue.use(BitResZh1)
+
+//资源-行政区划：bit-res-xzqh
+import BitResXZQH from '@/components/res/bit-res-xzqh/index.js'
+Vue.use(BitResXZQH)
 
 //资源-层组件：bit-res-c1
 import BitResC1 from '@/components/res/bit-res-c1/index.js'

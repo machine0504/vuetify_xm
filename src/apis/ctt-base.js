@@ -18,7 +18,11 @@ const $APPCONSTANT = {
 	TITLE_YWCL: "业务处理",
 	TITLE_YWFK: "业务反馈",
 	PAGESIZI_YEWU: 99999,
-	HU_SHOW_CARD: false
+	HU_SHOW_CARD: false,
+	//行政区划名称+代码
+	xzqhItem:[],
+	//行政区划实体类对象
+	xzqhItems:[],
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
