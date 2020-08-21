@@ -7,11 +7,13 @@ export const WD_KEY_LB_CONTENT = '文本'
 export const WD_KEY_LB_INPUT = '输入项'
 
 export const WD_VALUE_LB = '文本'
-export const WD_KEY_MC_CONTENT = 'content'
+export const WD_KEY_MC_CONTENT = 'ht-content'
+export const WD_KEY_BM_CONTENT = 'ht-content'
 
+export const WD_VALUE_LY_CONTENT= '固定文本'
 export const WD_VALUE_LY_FREE_INPUT = '自由输入'
-export const WD_VALUE_LY_FREE_INPUT_WIDTH_HISTORY = '自由输入并使用历史信息'
-export const WD_VALUE_LY_YWINFO = '使用申请项'
+export const WD_VALUE_LY_FREE_INPUT_WIDTH_HISTORY = '历史信息'
+export const WD_VALUE_LY_YWINFO = '申请项'
 
 
 //模版编辑时颜色
@@ -40,9 +42,9 @@ export const defaultContentWdKeyValue = {
     xh: undefined,
     keylb: WD_KEY_LB_CONTENT,
     keymc: WD_KEY_MC_CONTENT,
-    keybm: '',
+    keybm: WD_KEY_BM_CONTENT,
     valuelb: WD_VALUE_LB,
-    valuely: '',
+    valuely: WD_VALUE_LY_CONTENT,
     value: '',
 
 }
@@ -61,14 +63,17 @@ export const inputConfig2KeyValue = (cfg) => {
     }
 
     let value = ''
+    let keymc = cfg.id
     if (cfg.inputType === INPUT_TYPE_USE_YW_INFO && cfg.valueKey) {
         value = cfg.valueKey.key
+        keymc = cfg.valueKey.key
     }
+
 
     return {
         xh: cfg.xh,
         keylb: WD_KEY_LB_INPUT,
-        keymc: cfg.id,
+        keymc,
         keybm: cfg.id,
         valuelb: WD_VALUE_LB,
         valuely,
@@ -316,3 +321,26 @@ export const pagePrint = (printCss, printHtml) => {
 }
 
 
+export const fontFamilyItems = [
+    {text: '宋体',value:'SimSun'},
+    {text: '仿宋',value:'FangSong'},
+    {text: '黑体',value:'SimHei'},
+    {text: '楷体',value:'KaiTi'},
+    {text: '隶书',value:'LiSu'},
+]
+
+export const fontSizeItems = [
+    {text: '五号',value: '14px'},
+    {text: '小四',value: '16px'},
+    {text: '四号',value: '18.7px'},
+    {text: '小三',value: '20px'},
+    {text: '三号',value: '21.3px'},
+    {text: '小二',value: '24px'},
+    {text: '二号',value: '29.3px'},
+    {text: '小一',value: '32px'},
+    {text: '一号',value: '34.7px'},
+    {text: '小初',value: '48px'},
+    {text: '初号',value: '56px'},
+    {text: '特号',value: '71.7px'},
+    {text: '大特号',value: '83.7px'},
+]
