@@ -135,6 +135,7 @@
             <div ref="pageContent"
                  class="page-content"
                  :contenteditable="isEditable ? 'true' : 'false'"
+                 @keydown="onContentDivSelect"
                  @click="onContentDivSelect"
                  @input="onInputToParagraph">
             </div>
@@ -282,9 +283,9 @@ export default {
         },
         //监听编辑区域select时间，实时获取字体样式信息
         onContentDivSelect(){
-            console.log('select')
+            // console.log('select')
             let pNode = this.getSelectionParagraph()
-            console.log(pNode)
+            // console.log(pNode)
             if(pNode){
                 this.tmpSelectionParagraphNode = pNode
                 let fontFamily = this.getDomStyle(pNode,'fontFamily')
@@ -363,7 +364,7 @@ export default {
             }
             //获取父节点的名称
             let parentElementName = window.getSelection().anchorNode.parentElement.nodeName
-            let targetHtml = `<div class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span><</div><p><br></p>`
+            let targetHtml = `<div class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span></div><p><br></p>`
             if (parentElementName !== 'DIV') {
                 targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
             }
@@ -712,7 +713,7 @@ export default {
         }
 
         .page-break {
-            margin: 0;
+            margin: 0 !important;
             padding: 0;
             color: #bbbbbb;
             font-size: 10pt;
@@ -750,6 +751,4 @@ export default {
         }
     }
 }
-
-
 </style>

@@ -1,11 +1,9 @@
 <template>
-    <v-sheet class="container">
-        <v-sheet color="editor"
-                 elevation="1">
+    <v-sheet >
+        <v-sheet color="editor">
             <!--内容编辑区域-->
             <div ref="pageContent"
-                 class="page-content"
-                 contenteditable="true">
+                 class="page-content">
             </div>
         </v-sheet>
 
@@ -37,7 +35,7 @@
 
         </v-dialog>
 
-
+        <!--保存按钮-->
         <v-btn @click="saveBtnClick"
                fixed
                fab
@@ -312,6 +310,8 @@ export default {
             this.ywInfo = ywInfo
             this.history = history.ycnr
 
+            console.log('ywInfo',ywInfo)
+            console.log('history',history.ycnr)
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
             if (ywInfo.htnr && ywInfo.inputCfg) {
                 console.log('已经保存过，不再初始化')
@@ -328,8 +328,7 @@ export default {
                 this.ywInfo = applyInfo
 
                 resp = resp || {}
-                this.htlx = resp.wdlb
-                resp.keyvalue = resp.kevalue || []
+                resp.keyvalue = resp.keyvalue || []
 
                 let editContentHtml = ''
                 let editInputCfg = {}
@@ -354,40 +353,59 @@ export default {
 }
 </script>
 
-<style scoped>
-.container {
-    height: 100%;
-}
-.page-content {
-    height: 100%;
-    padding: 20px;
-    outline: none;
-    font-size: 12pt;
-    font-family: SimSun;
-    line-height: 1.5;
-}
+<style lang="scss">
+.editor {
+    .page-content {
+        height: 100%;
+        padding: 20px;
+        margin: 0;
+        outline: none;
+        font-size: 12pt;
+        font-family: SimSun;
+        line-height: 1.5;
+        min-height: 300px;
 
-.page-break {
-    color: #bbbbbb;
-    font-size: 10pt;
-    text-align: center;
-    margin: 30px 0 30px 0;
-}
+        .text-indent {
+            text-indent: 2rem;
+        }
 
-p {
-    font-size: 12pt;
-}
+        .page-break {
+            margin: 0 !important;
+            padding: 0;
+            color: #bbbbbb;
+            font-size: 10pt;
+            text-align: center;
+            margin: 30px 0 30px 0;
+        }
 
-h1 {
-    font-size: 42pt;
-}
+        .fingerprint {
+            width: 100px;
+            height: 100px;
+        }
 
-h2 {
-    font-size: 36pt;
-}
+        p {
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+        }
 
-h3 {
-    font-size: 26pt;
-}
+        h1 {
+            margin: 0;
+            padding: 0;
+            font-size: 42pt;
+        }
 
+        h2 {
+            margin: 0;
+            padding: 0;
+            font-size: 36pt;
+        }
+
+        h3 {
+            margin: 0;
+            padding: 0;
+            font-size: 26pt;
+        }
+    }
+}
 </style>
