@@ -67,6 +67,7 @@ Vue.prototype.p_loadMore = (_this, listNameStr, otherUrl, paramData, ifRefresh, 
 	if (!paramData) {
 		paramData = {};
 	}
+	paramData.pageNo = Vue.prototype.pageNo;
 	paramData.currPageNo = Vue.prototype.pageNo;
 	paramData.pageSize = Vue.prototype.$CT.ITEMSPERPAGE;
 	//发送请求
