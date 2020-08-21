@@ -20,7 +20,7 @@ const getHouseDetail = async (data) => http.post('businesslpb/getHouseDetail',da
 const saveData = async (data) => http.post('/v2/business/saveData',data,{bitload:false});
 
 //申请确认
-const ywConfirm = async (data) => http.post('/v1/business/rightHolder/confirm',data,{bitload:false});
+const ywConfirm = async (data) => http.post('/v2/business/rightHolderConfirm',data,{bitload:false});
 
 //获取证件列表
 const getZjList = async (data) => http.get('/file/getYwZjLb/upload',{params:data,bitload:false});

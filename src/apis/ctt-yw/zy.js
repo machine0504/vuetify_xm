@@ -288,20 +288,14 @@ Vue.prototype.$ctt_xzqh_lxs = ctt_xzqh_lxs;
 export const ctt_xzqh_lxshi = (_lx) => {
 	let newItems = [];
 	if (_lx.lxs) {
-		let lxs = (Vue.prototype.$getDicvalue(_lx.lxs) + "").substr(0, 2);
+		let lxs = (_lx.lxs + "").substr(0, 2);
 		for (let item of Vue.prototype.$CT.xzqhItem) {
 			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(2, 2) != "00" && item.dicvalue.substr(
 					4, 2) == "00") {
 				newItems.push(item);
 			}
 		}
-		let old_lxs = null;
-		if(_lx.lxs != _lx.lxshi){
-			old_lxs = (Vue.prototype.$getDicvalue(_lx.lxshi) + "").substr(0, 2);
-		}else{
-			old_lxs = (Vue.prototype.$getDicvalue2(_lx.lxshi) + "").substr(0, 2);
-		}
-		
+		let old_lxs = (_lx.lxshi + "").substr(0, 2);
 		if (lxs != old_lxs) { //省改变了，判断子孙是否与新省在同一个省份
 			_lx.lxshi = null;
 			_lx.lxqx = null;
@@ -318,21 +312,15 @@ Vue.prototype.$ctt_xzqh_lxshi = ctt_xzqh_lxshi;
 export const ctt_xzqh_lxqx = (_lx) => {
 	let newItems = [];
 	if (_lx.lxshi) {
-		let lxs = (Vue.prototype.$getDicvalue(_lx.lxs) + "").substr(0, 2);
-		// let lxshi = (Vue.prototype.$getDicvalue(_lx.lxshi) + "").substr(0, 4);
-		let lxshi = null;
-		if(_lx.lxs != _lx.lxshi){
-			lxshi = (Vue.prototype.$getDicvalue(_lx.lxshi) + "").substr(0, 4);
-		}else{
-			lxshi = (Vue.prototype.$getDicvalue2(_lx.lxshi) + "").substr(0, 4);
-		}
+		let lxs = (_lx.lxs + "").substr(0, 2);
+		let	lxshi = (_lx.lxshi + "").substr(0, 4);
 		for (let item of Vue.prototype.$CT.xzqhItem) {
 			if (item.dicvalue && item.dicvalue.substr(0, 2) == lxs && item.dicvalue.substr(0, 4) == lxshi && item.dicvalue.substr(
 					4, 2) != "00") {
 				newItems.push(item)
 			}
 		}
-		let old_lxshi = (Vue.prototype.$getDicvalue(_lx.lxqx) + "").substr(0, 4);
+		let old_lxshi = (_lx.lxqx + "").substr(0, 4);
 		if (lxshi != old_lxshi) { //判断子孙是否与新市在同一个市区
 			_lx.lxqx = null;
 		}
@@ -343,29 +331,6 @@ export const ctt_xzqh_lxqx = (_lx) => {
 };
 Vue.prototype.$ctt_xzqh_lxqx = ctt_xzqh_lxqx;
 
-export const getDicvalue = (dickey) => {
-	for (let item of Vue.prototype.$CT.xzqhItem) {
-		if (dickey == item.dickey) {
-			return item.dicvalue
-		}
-	}
-};
-Vue.prototype.$getDicvalue = getDicvalue;
-
-export const getDicvalue2 = (dickey) => {
-	let count = 0;
-	for (let item of Vue.prototype.$CT.xzqhItem) {
-		if (dickey == item.dickey) {
-			count++;
-			if(count == 1){
-				continue;
-			}
-			return item.dicvalue
-		}
-	}
-};
-Vue.prototype.$getDicvalue2 = getDicvalue2;
-
 //初始化行政区划
 export const ctt_getXzqh = () => {
 	http.post("/queryBusinesszy/getAllXzqh", {}).then(res =>{
@@ -373,6 +338,26 @@ export const ctt_getXzqh = () => {
 			res[i].dicvalue += ''
 		}
 		Vue.prototype.$CT.xzqhItem = res
+	})
+	//行政区划实体类对象
+	zy_query('xzqh').then(res => {
+		console.log('查询行政区区划', res)
+		let result = []
+		for (let item of res.rows) {
+			let text = item.qxmc
+			if (item.sh2mc) {
+				text = item.sh2mc + '-' + text
+			}
+			if (item.sh1mc) {
+				text = item.sh1mc + '-' + text
+			}
+			result.push({
+				value: item.xzqhxh,
+				text: text,
+				dm: item.qxdm
+			})
+		}
+		Vue.prototype.$CT.xzqhItems = result
 	})
 };
 Vue.prototype.$ctt_getXzqh = ctt_getXzqh;
