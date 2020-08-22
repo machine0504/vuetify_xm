@@ -150,7 +150,7 @@ let toolbarFun = {
     },
     removeFormatBtnClick() {
         document.execCommand('removeFormat', false, null)
-        document.execCommand('formatBlock', false, '<div>')
+        document.execCommand('formatBlock', false, 'p')
     },
     justifyCenterBtnClick() {
         document.execCommand('justifyCenter', false, null)
