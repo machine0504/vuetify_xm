@@ -249,8 +249,19 @@
                bottom
                right
                dark
+               class="btn_fab_b_2"
                color="primary">
-            保存
+                保存
+        </v-btn>
+        <!--保存按钮-->
+        <v-btn @click="$router.back()"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               color="red">
+            返回
         </v-btn>
     </v-sheet>
 </template>

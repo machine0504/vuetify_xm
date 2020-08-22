@@ -42,7 +42,7 @@
                bottom
                right
                dark
-               class="btn_fab_b_2 "
+               class="btn_fab_b_3 "
                color="green">
             预览
         </v-btn>
@@ -53,8 +53,18 @@
                bottom
                right
                dark
+               class="btn_fab_b_2 "
                color="primary">
             保存
+        </v-btn>
+        <v-btn @click="$router.back()"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               color="red">
+            返回
         </v-btn>
     </v-sheet>
 </template>
