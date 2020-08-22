@@ -393,19 +393,40 @@ export default {
         h1 {
             margin: 0;
             padding: 0;
-            font-size: 42pt;
+            //初号
+            font-size: 56px;
         }
 
         h2 {
             margin: 0;
             padding: 0;
-            font-size: 36pt;
+            //小初
+            font-size: 48px;
         }
 
         h3 {
             margin: 0;
             padding: 0;
-            font-size: 26pt;
+            //一号
+            font-size: 34.7px;
+        }
+        h4 {
+            margin: 0;
+            padding: 0;
+            //二号
+            font-size: 29.3px;
+        }
+        h5 {
+            margin: 0;
+            padding: 0;
+            //小二
+            font-size: 24px;
+        }
+        h6 {
+            margin: 0;
+            padding: 0;
+            //三号
+            font-size: 21.3px;
         }
     }
 }
