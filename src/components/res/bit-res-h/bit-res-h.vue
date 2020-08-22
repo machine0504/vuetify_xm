@@ -29,7 +29,7 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('mylc') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="名义层" v-model="h.mylc"  :rules="validateRules.floorRules" maxlength="3" :counter="3"
+				<bit-input required auto-grow label="名义层" v-model="h.mylc"  :rules="validateRules.NOEmpty" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('dy') == -1" class="py-0" cols="12" sm="6" lg="4">
