@@ -9,8 +9,11 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select v-model="selectYwxl" label="业务细类" disabled :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col>
+									<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select v-model="selectYwxl" label="业务细类" disabled :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col> -->
+
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :placeholder="'保存业务后获取'" v-model="ywbh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="实际业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -35,6 +38,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :disabled="!canEdit" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" :disabled="!canEdit" v-model="gr.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" :disabled="!canEdit" v-model="gr.wxno"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -79,15 +83,17 @@
 			<template v-if="listData.jd_ql.syq">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="物权"></bit-title></div>
-					<div class="modules-content">
+					<div class="modules-content" v-for="(syq, index) in listData.jd_ql.syq" :key="'index3_' + index">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :disabled="!canEdit" :items="gyqkArr" v-model="listData.jd_ql.syq.gyqk"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :disabled="!canEdit" :items="qlxzData" v-model="listData.jd_ql.syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :disabled="!canEdit" :items="qllxData" v-model="listData.jd_ql.syq.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit" label="起始日期" v-model="listData.jd_ql.syq.qlqsrq" :max="listData.jd_ql.syq.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit" label="结束日期" :min="listData.jd_ql.syq.qlqsrq" :rules="formRules.NOEmpty" v-model="listData.jd_ql.syq.qljsrq" ></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled v-model="syq.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled v-model="syq.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :disabled="!canEdit" :items="gyqkArr" v-model="syq.gyqk"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :disabled="!canEdit" :items="qlxzData" v-model="syq.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :disabled="!canEdit" :items="qllxData" v-model="syq.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit" label="起始日期" v-model="syq.qlqsrq" :max="syq.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date :disabled="!canEdit" label="结束日期" :min="syq.qlqsrq" :rules="formRules.NOEmpty" v-model="syq.qljsrq" ></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
