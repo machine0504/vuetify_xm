@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<div class="bit-title">
 			<bit-title :title="title">
-				<template slot="btn">
+				<template slot="btn" v-if="canEdit">
 					<v-btn class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
@@ -14,7 +14,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn class="del-btn" v-if="gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
+					<v-btn class="del-btn" v-if="canEdit && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
@@ -96,6 +96,10 @@ export default {
 		jtinfo: {
 			type: Number,
 			default: 1
+		},
+		canEdit:{
+			type:Boolean,
+			default:false
 		}
 	},
 	components: {
@@ -116,6 +120,7 @@ export default {
 		await this.getGrlbDicFn(this.config);
 		//判断当前登录人
 		let zjhm = JSON.parse(localStorage.getItem('_userinfo')).zjhm;
+		console.log('是否可以修改:',this.canEdit)
 	},
 	watch: {
 		data(nVal, oVal) {

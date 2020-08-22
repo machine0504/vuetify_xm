@@ -15,9 +15,52 @@
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
-									<v-row class="pa-0 ma-0">
+									<!-- 限制权 -->
+									<v-row class="pa-0 ma-0" v-if="config.hdczqllb=='限制权'">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="将登所有权号" ></bit-input>
+											<bit-input auto-grow label="权证号" ></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="房屋代码" v-model="ql.fwdm"></bit-input>
+										</v-col>
+									</v-row>
+									<v-row class="pa-0 ma-0" v-else>
+										<!-- hdczqllb：所有权 -->
+										<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
+											<!-- 更人 -->
+											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="将登所有权号" ></bit-input>
+												</v-col>
+											</template>
+											<!-- 其他 -->
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="权证号" ></bit-input>
+												</v-col>
+											</template>
+										</template>
+										<!-- hdczqllb：用益权 -->
+										<template v-else-if="config.hdczqllb.indexOf('用益权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
@@ -29,7 +72,7 @@
 											<bit-input required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%" :rules="formRules.gyfeRules"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-date>
+											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
@@ -64,8 +107,27 @@
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
+										<!-- hdczqllb：抵押权 -->
+										<template v-if="config.hdczqllb.indexOf('抵押权')!=-1">
+											<!-- 更人 并案 -->
+											<template v-if="config.hdczqllb=='所有权抵押权'&&config.hdbgdnr.indexOf('转移')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow label="将登抵押权号"></bit-input>
+												</v-col>
+											</template>
+											<!-- 其他 -->
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+													<bit-input auto-grow label="权证号"></bit-input>
+												</v-col>
+											</template>
+										</template>
+										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="权证号"></bit-input>
+											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
@@ -122,16 +184,10 @@
 											<bit-input disabled auto-grow label="权证号"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="贷款类别" v-model="ql.dklb" :items="[{text:'商业贷款',value:'商业贷款'},{text:'公积金贷款',value:'公积金贷款'}]"></bit-select>
+											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'yyq',ql)" :items="yyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="合同终止日期" v-model="ql.htzzrq" :max="ql.htsxrq" :rules="formRules.NOEmpty"></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
@@ -140,13 +196,7 @@
 											<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
+											<bit-input required auto-grow uppercase label="出租价格" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -176,28 +226,13 @@
 											<bit-input disabled auto-grow label="权证号"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="贷款类别" v-model="ql.dklb" :items="[{text:'商业贷款',value:'商业贷款'},{text:'公积金贷款',value:'公积金贷款'}]"></bit-select>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="合同终止日期" v-model="ql.htzzrq" :max="ql.htsxrq" :rules="formRules.NOEmpty"></bit-date>
+											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'xzq',ql)" :items="xzqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
@@ -268,6 +303,10 @@ export default {
 		}
 	},
 	async created() {
+		if(JSON.stringify(this.config)=='{}'){
+			this.$confirm('config错误!');
+			return false;
+		}
 		this.qlData = this.data;
 		if(this.config.qllb=='所有权'){
 			this.syqrOpts = this.grData.filter(item=>{

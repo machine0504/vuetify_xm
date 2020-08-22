@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<div class="bit-title">
 			<bit-title :title="title">
-				<template slot="btn">
+				<template slot="btn" v-if="canEdit">
 					<v-btn class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
@@ -14,7 +14,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+					<v-btn class="del-btn" depressed text color="error" v-if="canEdit" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
@@ -73,6 +73,10 @@ export default {
 		jtinfo: {
 			type: Number,
 			default: 1
+		},
+		canEdit:{
+			type:Boolean,
+			default:false
 		}
 	},
 	components: {
