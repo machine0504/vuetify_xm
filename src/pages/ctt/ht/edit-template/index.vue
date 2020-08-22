@@ -32,102 +32,93 @@
                           dense
                           flat
                           @change="onFontSizeSelectChange"></v-select>
-                <v-divider vertical ></v-divider>
-                <v-btn icon
-                       @click="toolbarHandler.h1.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.h1.icon }}</v-icon>
-                </v-btn>
-
-                <v-btn icon
-                       @click="toolbarHandler.h2.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.h2.icon }}</v-icon>
-                </v-btn>
-                <v-btn icon
-                       @click="toolbarHandler.h3.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.h3.icon }}</v-icon>
-                </v-btn>
                 <v-divider vertical></v-divider>
-                <v-btn icon
-                       @click="toolbarHandler.p.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.p.icon }}</v-icon>
-                </v-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.h1.tip"
+                             :icon="toolbarHandler.h1.icon"
+                             :active="selectionNodeName === 'H2'"
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h2.click)"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.h2.tip"
+                             :icon="toolbarHandler.h2.icon"
+                             :active="selectionNodeName === 'H4'"
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h4.click)"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.h3.tip"
+                             :icon="toolbarHandler.h3.icon"
+                             :active="selectionNodeName === 'H5'"
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h5.click)"></toolbar-btn>
                 <v-divider vertical></v-divider>
-                <v-btn icon
-                       @click="toolbarHandler.bold.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.bold.icon }}</v-icon>
-                </v-btn>
-                <v-btn icon
-                       @click="toolbarHandler.italic.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.italic.icon }}</v-icon>
-                </v-btn>
-                <v-btn icon
-                       @click="toolbarHandler.clear.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.clear.icon }}</v-icon>
-                </v-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.p.tip"
+                             :icon="toolbarHandler.p.icon"
+                             :active="selectionNodeName === 'P'"
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.p.click)"></toolbar-btn>
                 <v-divider vertical></v-divider>
-
-                <v-btn icon
-                       @click="toolbarHandler.alignLeft.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.alignLeft.icon }}</v-icon>
-                </v-btn>
-
-                <v-btn icon
-                       @click="toolbarHandler.alignCenter.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.alignCenter.icon }}</v-icon>
-                </v-btn>
-
-                <v-btn icon
-                       @click="toolbarHandler.alignRight.click"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">{{ toolbarHandler.alignRight.icon }}</v-icon>
-                </v-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.bold.tip"
+                             :icon="toolbarHandler.bold.icon"
+                             @click="toolbarHandler.bold.click"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.italic.tip"
+                             :icon="toolbarHandler.italic.icon"
+                             @click="toolbarHandler.italic.click"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.clear.tip"
+                             :icon="toolbarHandler.clear.icon"
+                             @click="toolbarHandler.clear.click"></toolbar-btn>
                 <v-divider vertical></v-divider>
-                <v-btn icon
-                       @click="onIndentIncreaseBtnClick"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">mdi-format-indent-increase</v-icon>
-                </v-btn>
-                <v-btn icon
-                       @click="onIndentDecreaseBtnClick"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">mdi-format-indent-decrease</v-icon>
-                </v-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.alignLeft.tip"
+                             :icon="toolbarHandler.alignLeft.icon"
+                             :active="selectionAlign === 'left' || selectionAlign === 'start' "
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.alignLeft.click)"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.alignCenter.tip"
+                             :icon="toolbarHandler.alignCenter.icon"
+                             :active="selectionAlign === 'center'"
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.alignCenter.click)"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.alignRight.tip"
+                             :icon="toolbarHandler.alignRight.icon"
+                             :active="selectionAlign === 'right'  || selectionAlign === 'end'"
+                             @click="toolbarBtnClickWithFreshSelection(toolbarHandler.alignRight.click)"></toolbar-btn>
                 <v-divider vertical></v-divider>
-                <v-btn icon
-                       @click="insertPageBreakInParagraph"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">mdi-format-page-break</v-icon>
-                </v-btn>
-                <v-btn icon
-                       @click="insertHtInputIntoParagraph"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">mdi-form-textbox</v-icon>
-                </v-btn>
-                <!--                <v-btn icon-->
-                <!--                       @click="insertSignAreaInParagraph"-->
-                <!--                       :disabled="!isEditable">-->
-                <!--                    <v-icon color="primary">mdi-fingerprint</v-icon>-->
-                <!--                </v-btn>-->
+                <toolbar-btn :disabled="!isEditable"
+                             tip="缩进"
+                             icon="mdi-format-indent-increase"
+                             @click="onIndentIncreaseBtnClick"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             tip="取消缩进"
+                             icon="mdi-format-indent-decrease"
+                             @click="onIndentDecreaseBtnClick"></toolbar-btn>
                 <v-divider vertical></v-divider>
-                <v-btn icon
-                       @click="getEditorHtml"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">mdi-file-pdf-outline</v-icon>
-                </v-btn>
-                <v-btn icon
-                       @click="printBtnClick"
-                       :disabled="!isEditable">
-                    <v-icon color="primary">mdi-printer</v-icon>
-                </v-btn>
+                <toolbar-btn icon="mdi-format-page-break"
+                             tip="分页"
+                             @click="insertPageBreakInParagraph"
+                             :disabled="!isEditable">
+                </toolbar-btn>
+                <toolbar-btn icon="mdi-form-textbox"
+                             tip="输入框"
+                             @click="insertHtInputIntoParagraph"
+                             :disabled="!isEditable">
+                </toolbar-btn>
+                <!--                <toolbar-btn icon="mdi-fingerprint"-->
+                <!--                             tip="签名区域"-->
+                <!--                             @click="insertSignAreaInParagraph"-->
+                <!--                             :disabled="!isEditable">-->
+                <!--                </toolbar-btn>-->
+                <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-file-pdf-outline"
+                             tip="PDF预览"
+                             @click="getEditorHtml"
+                             :disabled="!isEditable">
+                </toolbar-btn>
+                <toolbar-btn icon="mdi-printer"
+                             tip="打印"
+                             @click="printBtnClick"
+                             :disabled="!isEditable">
+                </toolbar-btn>
 
             </v-sheet>
 
@@ -231,11 +222,13 @@ import {
 import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {updateWd, queryWdkeyandvalueByWdbm} from '@/apis/ctt-ht'
 import DataSourceConfig from '@/pages/ctt/ht/edit-template/components/DataSourceConfig'
+import ToolbarBtn from '@/pages/ctt/ht/edit-template/components/ToolbarBtn'
 
 
 export default {
     name: "editTemplate",
     components: {
+        ToolbarBtn,
         DataSourceConfig
     },
     data() {
@@ -249,6 +242,9 @@ export default {
             //toolbar按钮数量
             toolbarBtnNumber: 20,
             //toolbar上显示字体及大小
+            selectionNodeName: '',
+            selectionAlign: '',
+            selectionIndent:'',
             selectionParagraphFontFamily: 'SimSun',
             selectionParagraphFontSize: '16px',
             fontFamilyItems,
@@ -281,34 +277,49 @@ export default {
         getEditorHtml() {
             console.log(this.html)
         },
+        /**
+         * 按钮触发，并刷新选中对象
+         */
+        toolbarBtnClickWithFreshSelection(click){
+            click()
+            this.onContentDivSelect()
+        },
         //监听编辑区域select时间，实时获取字体样式信息
-        onContentDivSelect(){
+        onContentDivSelect() {
+            if(!this.isEditable){
+                return
+            }
             // console.log('select')
             let pNode = this.getSelectionParagraph()
             // console.log(pNode)
-            if(pNode){
+            if (pNode) {
                 this.tmpSelectionParagraphNode = pNode
-                let fontFamily = this.getDomStyle(pNode,'fontFamily')
-                let fontSize = this.getDomStyle(pNode,'fontSize')
+                const fontFamily = this.getDomStyle(pNode, 'fontFamily')
+                const fontSize = this.getDomStyle(pNode, 'fontSize')
+                const nodeName = pNode.nodeName
+                const textAlign = this.getDomStyle(pNode,'textAlign')
+                // const indent = this.getDomStyle(pNode,'textIndent')
                 this.selectionParagraphFontSize = fontSize
                 this.selectionParagraphFontFamily = fontFamily
+                this.selectionNodeName = nodeName
+                this.selectionAlign = textAlign
 
-                console.log('style',fontFamily,fontSize)
+                console.log('style', fontFamily, fontSize,nodeName,textAlign)
             }
         },
         //设置字体大小
-        onFontSizeSelectChange(){
+        onFontSizeSelectChange() {
             let pNode = this.getSelectionParagraph()
             pNode = pNode || this.tmpSelectionParagraphNode
-            if(pNode){
+            if (pNode) {
                 pNode.style.fontSize = this.selectionParagraphFontSize
             }
         },
         //设置字体
-        onFontFamilySelectChange(){
+        onFontFamilySelectChange() {
             let pNode = this.getSelectionParagraph()
             pNode = pNode || this.tmpSelectionParagraphNode
-            if(pNode){
+            if (pNode) {
                 pNode.style.fontFamily = this.selectionParagraphFontFamily
             }
         },
@@ -329,22 +340,28 @@ export default {
         /**
          * 获取dom的内联样式
          */
-        getDomStyle(dom,name){
-            return window.getComputedStyle?getComputedStyle(dom , null)[name]:dom.currentStyle[name];
+        getDomStyle(dom, name) {
+            return window.getComputedStyle ? getComputedStyle(dom, null)[name] : dom.currentStyle[name];
         },
         /**
          * 获取光标所在的段落dom对象
          */
-        getSelectionParagraph(){
-            if(window.getSelection() && window.getSelection().anchorNode){
+        getSelectionParagraph() {
+            if (window.getSelection() && window.getSelection().anchorNode) {
                 return this.getParentParagraphNode(window.getSelection().anchorNode)
             }
             return null
         },
         getParentParagraphNode(node) {
             let parent = node.parentElement
-            if(parent){
-                if (parent.nodeName === 'P') {
+            if (parent) {
+                if (parent.nodeName === 'P'
+                    || parent.nodeName === 'H1'
+                    || parent.nodeName === 'H2'
+                    || parent.nodeName === 'H3'
+                    || parent.nodeName === 'H4'
+                    || parent.nodeName === 'H5'
+                    || parent.nodeName === 'H6') {
                     return parent
                 } else if (parent.nodeName === 'DIV') {
                     return null
@@ -352,7 +369,7 @@ export default {
                     return this.getParentParagraphNode(parent)
                 }
             }
-            return  null
+            return null
 
         },
         /**
@@ -362,9 +379,11 @@ export default {
             if (!this.isEditable) {
                 return
             }
+            console.log('selectionNode', window.getSelection(), window.getSelection().baseNode)
             //获取父节点的名称
             let parentElementName = window.getSelection().anchorNode.parentElement.nodeName
-            let targetHtml = `<div class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span></div><p><br></p>`
+            let targetHtml = `<div class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span></div>`
+            // if(window.getSelection().anchorNode)
             if (parentElementName !== 'DIV') {
                 targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
             }
@@ -378,8 +397,13 @@ export default {
 
             //替换元素
             let content = this.getEditDom()
-            console.log(content.innerHTML.replace(placeholder, targetHtml))
-            content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
+            let html = content.innerHTML.replace(placeholder, targetHtml)
+            content.innerHTML = this.cleanUpHtml(html)
+            if(content.lastChild.nodeName === 'DIV'){
+                let pNode = document.createElement('p')
+                pNode.innerHTML = '<br>'
+                content.appendChild(pNode)
+            }
         },
 
         /**
@@ -547,15 +571,30 @@ export default {
             pagePrint(printCss, this.getEditDom().innerHTML)
         },
         /**
+         *
+         */
+        cleanUpHtml(html) {
+            return html.replace(/<p><\/p>/gi, '')
+                .replace(/<h1><\/h1>/gi, '')
+                .replace(/<h2><\/h2>/gi, '')
+                .replace(/<h3><\/h3>/gi, '')
+                .replace(/<h4><\/h4>/gi, '')
+                .replace(/<h5><\/h5>/gi, '')
+                .replace(/<h6><\/h6>/gi, '')
+        },
+        /**
          *  保存按钮
          */
         saveBtnClick() {
             if (this.templateId) {
-                console.log('update', this.getEditDom().innerHTML)
+                let innerHtml = this.getEditDom().innerHTML
+                //过滤多余标签对
+                innerHtml = this.cleanUpHtml(innerHtml)
+                // console.log('update', innerHtml)
 
                 let keyValueList = []
                 //添加html
-                keyValueList.push({...this.contentKeyValueObj, value: this.getEditDom().innerHTML})
+                keyValueList.push({...this.contentKeyValueObj, value: innerHtml})
 
                 //添加inputCfg
                 for (let key in this.inputCfgInfo) {
@@ -644,7 +683,7 @@ export default {
                     //缓存
                     this.contentKeyValueObj = keyValueObj
                 } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
-                    editInputCfg[keyValueObj.keymc] = keyValue2InputConfig(this.htlx, keyValueObj)
+                    editInputCfg[keyValueObj.keybm] = keyValue2InputConfig( keyValueObj)
                 }
             }
 
@@ -735,19 +774,40 @@ export default {
         h1 {
             margin: 0;
             padding: 0;
-            font-size: 42pt;
+            //初号
+            font-size: 56px;
         }
 
         h2 {
             margin: 0;
             padding: 0;
-            font-size: 36pt;
+            //小初
+            font-size: 48px;
         }
 
         h3 {
             margin: 0;
             padding: 0;
-            font-size: 26pt;
+            //一号
+            font-size: 34.7px;
+        }
+        h4 {
+            margin: 0;
+            padding: 0;
+            //二号
+            font-size: 29.3px;
+        }
+        h5 {
+            margin: 0;
+            padding: 0;
+            //小二
+            font-size: 24px;
+        }
+        h6 {
+            margin: 0;
+            padding: 0;
+            //三号
+            font-size: 21.3px;
         }
     }
 }

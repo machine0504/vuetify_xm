@@ -21,7 +21,7 @@
 					v-model="inputVal"
 					v-bind="attrs"
 					v-on="on"
-					:placeholder="!disabled?placeholder:''"
+					:placeholder="!disabled?(placeholder?placeholder:'请选择'+label):''"
 					@click:append="menu = true"
 					@input="inputFn"
 					@change="changeFn"
@@ -59,7 +59,7 @@ export default {
 		},
 		placeholder: {
 			type: String,
-			default: '请选择日期'
+			default: ''
 		},
 		disabled: {
 			type: Boolean,

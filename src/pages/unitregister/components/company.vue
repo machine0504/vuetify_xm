@@ -199,10 +199,10 @@ export default {
     }
   },
   created() {
-    if (window.baseConfig.versionType.indexOf('tl')!=-1) {
+    if (window.baseConfig.versionType=='铜陵') {
       this.istls = true;
       this.islyg=false
-    } else if(window.baseConfig.versionType.indexOf('lyg')!=-1) {
+    } else if(window.baseConfig.versionType=='连云港') {
       this.istls = false;
       this.islyg=true
     }else{

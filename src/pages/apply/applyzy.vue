@@ -40,32 +40,32 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<!-- <jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></jd-gr> -->
+							<!-- <jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr> -->
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc}"></yd-gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<!-- <jd-f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-f> -->
+							<!-- <jd-f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-f> -->
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<yd-f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-f>
+							<yd-f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<!-- <jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></jd-ql> -->
+							<!-- <jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-ql> -->
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr}"></yd-ql>
+							<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
 						</template>
 						
 				</div>
@@ -77,14 +77,6 @@
 			<!-- 收件信息 -->
 			<template>
 				<express :title="express" v-if="modulesData.jd_gr.length > 0"></express>
-			</template>
-			<!-- 收款信息 -->
-			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
-			</template>
-			<!-- 水电气有线电视过户 -->
-			<template>
-				<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
 			</template>
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">
@@ -111,6 +103,14 @@
 						</v-btn>
 					</div>
 				</div>
+				<!-- 收款信息 -->
+				<template>
+					<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
+				</template>
+				<!-- 水电气有线电视过户 -->
+				<template>
+					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
+				</template>
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt != 'success'">
@@ -283,7 +283,7 @@ export default {
 					}
 					//判断当前业务是否适用本页面
 					if (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdczqllb != '所有权抵押权') {
-						console.log('当前业务:并案');
+						console.log('当前业务:转移');
 						if (callback) {
 							callback();
 						}

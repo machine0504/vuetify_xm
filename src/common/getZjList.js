@@ -3,7 +3,7 @@ import http from '@/common/http';
 import Vue from 'vue';
 async function getZjList(userinfo, zjlbData, ywbh) {
     let listData = zjlbData
-    if (window.baseConfig.versionType.indexOf('tl')!=-1) {
+    if (window.baseConfig.versionType=='铜陵') {
         //获取token
         await http.post('/electronicPhotoLib/ahtl/getToken', {
               grqch: userinfo.grqch,
@@ -50,7 +50,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                 });
             }
         })
-    } else if (window.baseConfig.versionType.indexOf('aws')!=-1) {
+    } else if (window.baseConfig.versionType=='必特思维') {
         return listData
         //获取token
     } else {

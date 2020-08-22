@@ -175,7 +175,7 @@ export default {
     }
   },
   created() {
-    if (window.baseConfig.versionType.indexOf('tl')!=-1) {
+    if (window.baseConfig.versionType=='铜陵') {
       this.istls = true;
     } else {
       this.istls = false;

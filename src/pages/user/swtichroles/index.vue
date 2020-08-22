@@ -79,7 +79,7 @@ export default {
             {
               text: "知道了",
               onPress: async () => {
-                if (window.baseConfig.versionType.indexOf("aws") != -1) {
+                if (window.baseConfig.versionType=='必特思维') {
                   await this.$router.replace("/login");
                 }
               },

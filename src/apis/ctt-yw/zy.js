@@ -333,31 +333,35 @@ Vue.prototype.$ctt_xzqh_lxqx = ctt_xzqh_lxqx;
 
 //初始化行政区划
 export const ctt_getXzqh = () => {
-	http.post("/queryBusinesszy/getAllXzqh", {}).then(res =>{
-		for(let i = 0; i < res.length; i++){
-			res[i].dicvalue += ''
-		}
-		Vue.prototype.$CT.xzqhItem = res
-	})
+	if(Vue.prototype.$CT.xzqhItem.length == 0){
+		http.post("/queryBusinesszy/getAllXzqh", {}).then(res =>{
+			for(let i = 0; i < res.length; i++){
+				res[i].dicvalue += ''
+			}
+			Vue.prototype.$CT.xzqhItem = res
+		})
+	}
+	
 	//行政区划实体类对象
-	zy_query('xzqh').then(res => {
-		console.log('查询行政区区划', res)
-		let result = []
-		for (let item of res.rows) {
-			let text = item.qxmc
-			if (item.sh2mc) {
-				text = item.sh2mc + '-' + text
+	if(Vue.prototype.$CT.xzqhItems.length == 0){
+		zy_query('xzqh').then(res => {
+			let result = []
+			for (let item of res.rows) {
+				let text = item.qxmc
+				if (item.sh2mc) {
+					text = item.sh2mc + '-' + text
+				}
+				if (item.sh1mc) {
+					text = item.sh1mc + '-' + text
+				}
+				result.push({
+					value: item.xzqhxh,
+					text: text,
+					dm: item.qxdm
+				})
 			}
-			if (item.sh1mc) {
-				text = item.sh1mc + '-' + text
-			}
-			result.push({
-				value: item.xzqhxh,
-				text: text,
-				dm: item.qxdm
-			})
-		}
-		Vue.prototype.$CT.xzqhItems = result
-	})
+			Vue.prototype.$CT.xzqhItems = result
+		})
+	}
 };
 Vue.prototype.$ctt_getXzqh = ctt_getXzqh;

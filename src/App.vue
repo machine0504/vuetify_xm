@@ -67,7 +67,7 @@
 					<v-card light class="mx-auto pa-4 py-2" width="280">
 						<div>
 							<v-radio-group v-model="dqCity" @change="changeBaseUrl" :mandatory="false">
-								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.name" :value="city.name"></v-radio>
+								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.versionType" :value="city.versionType"></v-radio>
 							</v-radio-group>
 						</div>
 					</v-card>
@@ -121,160 +121,59 @@ export default {
 	},
 	async created() {
 		await this.load();
-		await this.getTempSelectList();
 	},
 	async mounted() {
-		await this.getConfigJson(async ()=>{
+		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;
 				await this.updateAppFn();
 			}
+			await this.getTempSelectList();
 		});
 	},
 	methods: {
 		//获取config.json
-		async getConfigJson(callback) {
-			this.dqCity = window.baseConfig.name;
-			let res = [
-				{
-					"name": "北京市",
-					"sship": "117.60.146.227",
-					"sshport": "8443",
-					"testenv": {
-						"type": "bj-test",
-						"h5apiurl": "",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "bj-prod",
-						"h5apiurl": "",
-						"androidversion": ""
+		async getConfigFn(callback) {
+			this.dqCity = window.baseConfig.versionType;
+			await this.$loading.show();
+			await this.$http.post('/bms/tyzygx/listMainTyzybs',{},{bitload:false}).then(async res=>{
+				this.cityOpts = [];
+				let lastCity = this.$bit.storage.getItem('lastCity');
+				let isLastCityExist = false;
+				res.forEach(val=>{
+					let configObj = {
+						versionType:'',
+						baseUrl:'',
+						versionUrl:''
 					}
-				},{
-					"name": "南京市",
-					"sship": "117.60.146.227",
-					"sshport": "8443",
-					"testenv": {
-						"type": "nj-test",
-						"h5apiurl": "",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "nj-prod",
-						"h5apiurl": "",
-						"androidversion": ""
-					}
-				},{
-					"name": "宝鸡市",
-					"sship": "117.60.146.227",
-					"sshport": "8443",
-					"testenv": {
-						"type": "bj-test",
-						"h5apiurl": "http://113.200.250.16/ii-ui/",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "bj-prod",
-						"h5apiurl": "http://113.200.250.16/ii-ui/",
-						"androidversion": ""
-					}
-				},{
-					"name": "盐城市",
-					"sship": "117.60.146.227",
-					"sshport": "8443",
-					"testenv": {
-						"type": "yc-test",
-						"h5apiurl": "",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "yc-prod",
-						"h5apiurl": "",
-						"androidversion": ""
-					}
-				},{
-					"name": "连云港市",
-					"sship": "117.60.146.227",
-					"sshport": "8443",
-					"testenv": {
-						"type": "lyg-test",
-						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "lyg-prod",
-						"h5apiurl": "http://bdc.mylyg.cn/ii-ui",
-						"androidversion": ""
-					}
-				},{
-					"name": "北海市",
-					"sship": "180.142.131.11",
-					"sshport": "8443",
-					"testenv": {
-						"type": "bh-test",
-						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "bh-prod",
-						"h5apiurl": "http://180.142.131.11:8080/ii-ui",
-						"androidversion": ""
-					}
-				},{
-					"name": "铜陵市",
-					"sship": "111.38.12.221",
-					"sshport": "8084",
-					"testenv": {
-						"type": "tl-test",
-						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
-						"androidversion": ""
-					},
-					"prodenv": {
-						"type": "tl-prod",
-						"h5apiurl": "http://ythtest.tlsbdc.cn:8080/ii-ui",
-						"androidversion": ""
-					}
-				},{
-					"name": "aws",
-					"sship": "172.31.3.230",
-					"sshport": "22022",
-					"devenv": {
-						"type": "aws-test",
-						"h5apiurl": "http://yth.bit-service.com:30999/ii-ui",
-						"androidversion": "http://yth.bit-service.com:30987/download/apk/version.json"
-					},
-					"testenv": {
-						"type": "aws-prod",
-						"h5apiurl": "http://yth.bit-service.com:30997/ii-ui",
-						"androidversion": "http://yth.bit-service.com:30988/download/apk/version.json"
-					}
-				}
-			]
-			res.forEach(val=>{
-				for(let obj in val){
-					if(val[obj]&&val[obj].type){
-						if(val[obj].type.split('-')[1] == window.baseConfig.versionType.split('-')[1]){
-							this.cityOpts.push({
-								name:val.name,
-								baseUrl:val[obj].h5apiurl,
-								versionType:val[obj].type
-							})
+					if(val.tyzybs&&val.tyzybs.yfwq){
+						configObj.versionType = val.tyzybs.mc;
+						if(configObj.versionType==lastCity){
+							isLastCityExist = true;
 						}
+						val.tyzybs.yfwq.forEach(val1=>{
+							if(val1.bm=='APIURL'){
+								configObj.baseUrl = val1.ip;
+							}
+							if(val1.bm=='androidversion'){
+								configObj.versionUrl = val1.ip;
+							}
+						})
+						this.cityOpts.push(configObj);
 					}
+				})
+				await this.$loading.hide();
+				if(isLastCityExist&&this.dqCity!=lastCity&&!window.cordova){
+					this.changeBaseUrl(lastCity)
+				}else{
+					if(callback){callback()}
 				}
-				
+			}).catch(async err=>{
+				await this.$loading.hide();
 			})
-			console.log('cityOpts',this.cityOpts);
-			this.cityOpts.forEach(val=>{
-				if(val.versionType==window.baseConfig.versionType){
-					this.dqCity = val.name;
-				}
-			})
-			await this.$loading.hide();
-			if(callback){callback()}
 		},
 		//获取定位
-		async geolocationFn(callback) {
+		async geolocationFn() {
 			await this.$loading.hide();
 			if(window.AmapLocation){
 				console.log('开始定位...');
@@ -295,45 +194,32 @@ export default {
 				window.AmapLocation.getCurrentPosition(config,res=>{
 						console.log('定位成功====',res.city)
 				    let hasDQ = false;
-				    let geolocationUrl = '';
+				    let geolocationVersionType = '';
 				    this.cityOpts.forEach(val => {
-				    	if (val.name == res.city || val.name == (res.city + '').replace('市', '')) {
+				    	if (val.versionType == res.city || val.versionType == (res.city + '').replace('市', '')) {
 				    		hasDQ = true;
-				    		geolocationUrl = val.baseUrl;
+				    		geolocationVersionType = val.versionType;
 				    	}
 				    });
-				    if (geolocationUrl != window.baseConfig.baseUrl) {
+				    if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
-									if(callback){callback()}
+									this.$bit.storage.setItem('lastCity',this.dqCity);
 								}},
 				    		{
 				    			text: `切换到${res.city}`,
 				    			onPress: () => {
-				    				this.dqCity = res.city;
-				    				console.log('切换前:', window.baseConfig.baseUrl);
-				    				window.baseConfig.baseUrl = geolocationUrl ? geolocationUrl : window.baseConfig.baseUrl;
-				    				this.routerShow = false;
-										this.$message.success(`切换到${this.dqCity}成功`);
-				    				let timer = setTimeout(() => {
-				    					clearTimeout(timer);
-				    					this.routerShow = true;
-				    					console.log('切换后:', window.baseConfig.baseUrl);
-											this.$loading.hide();
-											if(callback){callback()}
-				    				}, 0);
+				    				this.changeBaseUrl(res.city)
 				    			}
 				    		}
 				    	]);
 				    }else{
 							this.$loading.hide();
-							if(callback){callback()}
 						}
 				  },
 				  e => {
 						console.log('定位失败====',JSON.stringify(e));
 						this.$loading.hide();
-						if(callback){callback()}
 				});
 			}else{
 				this.$loading.hide();
@@ -344,14 +230,18 @@ export default {
 		async changeBaseUrl(e){
 			console.log(e)
 			this.cityOpts.forEach(val=>{
-				if(val.name==e){
-					window.baseConfig.baseUrl = val.baseUrl?val.baseUrl:window.baseConfig.baseUrl;
+				if(val.versionType==e){
+					window.baseConfig = val;
+					this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
+					this.dqCity = window.baseConfig.versionType;
 					this.overlay_city = false;
 					this.routerShow = false;
 					this.$message.success(`切换到${this.dqCity}成功`);
+					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
 						this.routerShow = true;
+						
 					}, 0);
 					return false;
 				}
@@ -368,7 +258,8 @@ export default {
 		
 		//扫描二维码
 		fnScan() {
-			this.$bit.plugins.bitScan().then(url => {
+			console.log(window.bitPlugins)
+			window.bitPlugins.bitScan().then(url => {
 					if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
 							this.$bit.router.replace(url.result.split('bitscan')[1]);
