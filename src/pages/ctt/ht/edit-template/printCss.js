@@ -100,5 +100,18 @@ h6 {
      text-indent: 0;
      font-weight: bold;
 }
+.table {
+     margin: 10px 0 10px 0;
+}
 
+.row {
+    display: flex;
+    padding: 0 20px 0 20px;
+}
+
+.cell {
+    padding: 10px;
+    flex: 1;
+    border: black solid 1px;
+}
 `;

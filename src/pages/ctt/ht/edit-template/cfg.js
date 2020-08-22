@@ -81,8 +81,6 @@ export const inputConfig2KeyValue = (cfg) => {
     }
 }
 
-import {applyItems} from './ywinfoCfg'
-
 export const keyValue2InputConfig = ( kv) => {
     let inputType,valueKey,valueFinished
     switch (kv.valuely) {
