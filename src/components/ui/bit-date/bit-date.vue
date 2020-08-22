@@ -21,7 +21,7 @@
 					v-model="inputVal"
 					v-bind="attrs"
 					v-on="on"
-					:placeholder="!disabled?placeholder:'未获取到值'"
+					:placeholder="!disabled?placeholder:''"
 					@click:append="menu = true"
 					@input="inputFn"
 					@change="changeFn"
