@@ -10,6 +10,28 @@
 							<v-card class="pt-6" outlined>
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
+										<!-- hdczqllb：所有权 -->
+										<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
+											<!-- 更人 -->
+											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="已登所有权证号" ></bit-input>
+												</v-col>
+											</template>
+											<!-- 其他 -->
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="原权证号" ></bit-input>
+												</v-col>
+											</template>
+										</template>
+										<!-- hdczqllb：限制权 -->
+										<template v-if="config.hdczqllb=='限制权'">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
 										</v-col>
@@ -49,9 +71,37 @@
 							<v-card class="pt-6" outlined>
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="原权证号"></bit-input>
-										</v-col>
+										<!-- hdczqllb：所有权 -->
+										<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
+											<!-- 更人 -->
+											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="已登抵押权号" ></bit-input>
+												</v-col>
+											</template>
+											<!-- 其他 -->
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="原权证号" ></bit-input>
+												</v-col>
+											</template>
+										</template>
+										<!-- hdczqllb：抵押权 -->
+										<template v-if="config.hdczqllb.indexOf('抵押权')!=-1">
+											<!-- 更人 并案-->
+											<template v-if="config.hdbgdnr.indexOf('转移')!=-1&&config.hdczqllb=='所有权抵押权'">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="已登抵押权号" ></bit-input>
+												</v-col>
+											</template>
+											<!-- 其他 -->
+											<template v-else>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input disabled auto-grow label="原权证号" ></bit-input>
+												</v-col>
+											</template>
+										</template>
+										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
 										</v-col>
@@ -62,16 +112,22 @@
 											<bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk=='按份共有'">
-											<bit-input required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%"></bit-input>
+											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input disabled uppercase auto-grow label="债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input disabled uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input disabled auto-grow label="物权情况" v-model="ql.wqqk"></bit-input>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -91,20 +147,23 @@
 							<v-card class="pt-6" outlined>
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
+										<!-- hdczqllb：所有权 -->
+										<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+										<!-- hdczqllb：用益权 -->
+										<template v-if="config.hdczqllb.indexOf('用益权')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk=='按份共有'">
-											<bit-input required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow date label="合同终止日期" v-model="ql.htzzrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
@@ -113,13 +172,7 @@
 											<bit-input disabled auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow uppercase label="评估价格" v-model="qlData.yyq.pgjg" suffix="元"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled uppercase auto-grow label="出租价格" v-model="qlData.yyq.cjjg" suffix="元"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="物权情况" v-model="qlData.yyq.wqqk"></bit-input>
+											<bit-input disabled uppercase auto-grow label="出租价格" v-model="ql.cjjg" suffix="元"></bit-input>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -139,32 +192,39 @@
 							<v-card class="pt-6" outlined>
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
+										<!-- hdczqllb：所有权 -->
+										<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+										<!-- hdczqllb：抵押权 -->
+										<template v-if="config.hdczqllb.indexOf('抵押权')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+										<!-- hdczqllb：用益权 -->
+										<template v-if="config.hdczqllb.indexOf('用益权')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+										<!-- hdczqllb：限制权 -->
+										<template v-if="config.hdczqllb.indexOf('限制权')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="原权证号" ></bit-input>
+											</v-col>
+										</template>
+										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk=='按份共有'">
-											<bit-input disabled auto-grow label="共有份额" v-model="ql.qlfe" suffix="%"></bit-input>
+											<bit-input disabled auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow date label="合同终止日期" v-model="ql.htzzrq"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.qlqsrq"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.qljsrq"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow uppercase label="评估价格" v-model="ql.pgjg" suffix="元"></bit-input>
-										</v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow uppercase label="成交价格" v-model="ql.cjjg" suffix="元"></bit-input>
+											<bit-input disabled auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow label="物权情况" v-model="ql.wqqk"></bit-input>

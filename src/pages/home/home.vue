@@ -83,7 +83,7 @@
               ></v-img>
               <span class="icon-text">API测试</span>
             </v-col>
-            <v-col
+            <!-- <v-col
               :cols="cols"
               align="center"
               justify="center"
@@ -130,7 +130,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">统一资源关系</span>
-            </v-col>
+            </v-col> -->
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -263,7 +263,7 @@ export default {
       isdwadmin: false, //是否单位管理员：true是，false否
       isfrdb: false, //是否法定代表人
       dwxh: null,
-      wfqtest:JSON.parse(localStorage.getItem('_userinfo')).grxh
+      wfqtest:""
     };
   },
   async created() {
@@ -283,10 +283,7 @@ export default {
       this.height = 150;
     }
     //判断是否登录没有登录跳往登录页
-    if (
-      this.$bit.storage.getItem("isToken") &&
-      this.$bit.storage.getItem("isLogin")
-    ) {
+    if (this.$bit.storage.getItem("isToken") &&this.$bit.storage.getItem("isLogin")) {
       await this.$loading.show();
       await this.$api
         .getGrInfo()
@@ -335,7 +332,7 @@ export default {
         ]);
       }
     }
-
+    this.wfqtest=JSON.parse(localStorage.getItem('_userinfo')).grxh
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
