@@ -1,7 +1,7 @@
 export default `
 @page {
     size: a4;
-    margin: 2.5cm 3cm 2.5cm 3cm;
+    margin: 1.5cm 1.5cm 1.5cm 1.5cm;
 }
 
 @page rotated {
@@ -22,10 +22,8 @@ p {
     margin: 0;
     font-size: 12pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
-    text-indent: 2rem;
 }
 .text-indent {
     text-indent: 2rem;
@@ -36,8 +34,7 @@ h1 {
     margin: 0;
     font-size: 42pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
 }
 
@@ -46,8 +43,7 @@ h2 {
     margin: 0;
     font-size: 36pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
 }
 
@@ -56,8 +52,7 @@ h3 {
     margin: 0;
     font-size: 26pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
 }  
 
@@ -66,8 +61,7 @@ h4 {
     margin: 0;
     font-size: 22pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
 } 
 
@@ -76,8 +70,7 @@ h5 {
     margin: 0;
     font-size: 18pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
 } 
 
@@ -86,8 +79,7 @@ h6 {
     margin: 0;
     font-size: 14pt;
     font-family: SimSun;
-    line-height: 2.25;
-    min-height: 1.25rem;
+    line-height: 1.5;
     outline: none;
 } 
 
