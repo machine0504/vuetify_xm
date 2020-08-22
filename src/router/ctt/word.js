@@ -9,4 +9,9 @@ export default [
         component: () => import('@/pages/ctt/word/detail'),
         meta:{ title: '文档详情'}
     },
+	{
+	    path: 'word/fklist',
+	    component: () => import('@/pages/ctt/word/fklist'),
+	    meta:{ title: '文档反馈'}
+	},
 ]
