@@ -61,7 +61,7 @@
 			</v-dialog>
 		</template>
 		<!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
-		<template>
+		<template v-if="cityOpts.length>0">
 			<v-dialog v-model="overlay_city" width="280" >
 				<div>
 					<v-card light class="mx-auto pa-4 py-2" width="280">
@@ -163,13 +163,10 @@ export default {
 					}
 				})
 				await this.$loading.hide();
-				if(isLastCityExist&&this.dqCity!=lastCity&&!window.cordova){
-					this.changeBaseUrl(lastCity)
-				}else{
-					if(callback){callback()}
-				}
+				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
+				if(callback){callback()}
 			})
 		},
 		//获取定位
@@ -195,16 +192,22 @@ export default {
 						console.log('定位成功====',res.city)
 				    let hasDQ = false;
 				    let geolocationVersionType = '';
+						let hasLast = false;
+						let lastCity = this.$bit.storage.getItem('lastCity');
 				    this.cityOpts.forEach(val => {
 				    	if (val.versionType == res.city || val.versionType == (res.city + '').replace('市', '')) {
 				    		hasDQ = true;
 				    		geolocationVersionType = val.versionType;
 				    	}
+							if (val.versionType == lastCity || val.versionType == (lastCity + '').replace('市', '')) {
+								hasLast = true;
+							}
 				    });
 				    if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
-									this.$bit.storage.setItem('lastCity',this.dqCity);
+									this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
+									this.$loading.hide();
 								}},
 				    		{
 				    			text: `切换到${res.city}`,
@@ -213,7 +216,20 @@ export default {
 				    			}
 				    		}
 				    	]);
-				    }else{
+				    }else if(hasLast&&lastCity!=geolocationVersionType){
+							this.$confirm(`您上次选择的城市:${lastCity}!`, [
+								{ text: '不切换' ,onPress:()=>{
+									this.$bit.storage.setItem('lastCity',geolocationVersionType);
+									this.$loading.hide();
+								}},
+								{
+									text: `切换到${lastCity}`,
+									onPress: () => {
+										this.changeBaseUrl(lastCity)
+									}
+								}
+							]);
+						}else{
 							this.$loading.hide();
 						}
 				  },
@@ -228,9 +244,8 @@ export default {
 		},
 		//APP环境切换
 		async changeBaseUrl(e){
-			console.log(e)
 			this.cityOpts.forEach(val=>{
-				if(val.versionType==e){
+				if(val.versionType == e || val.versionType == (e + '').replace('市', '')){
 					window.baseConfig = val;
 					this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
 					this.dqCity = window.baseConfig.versionType;
@@ -240,8 +255,7 @@ export default {
 					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
-						this.routerShow = true;
-						
+						this.routerShow = true;	
 					}, 0);
 					return false;
 				}
@@ -258,7 +272,6 @@ export default {
 		
 		//扫描二维码
 		fnScan() {
-			console.log(window.bitPlugins)
 			window.bitPlugins.bitScan().then(url => {
 					if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {

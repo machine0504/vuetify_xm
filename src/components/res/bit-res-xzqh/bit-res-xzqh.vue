@@ -26,6 +26,7 @@
 							</v-card-text>
 							<v-card-actions>
 								<v-col class="pt-0 d-flex justify-space-around" cols="12">
+									<v-btn x-large color="primary" @click="dialog.text = false">关闭</v-btn>
 									<v-btn x-large color="primary" @click="sureSelect()">确认</v-btn>
 								</v-col>
 							</v-card-actions>
