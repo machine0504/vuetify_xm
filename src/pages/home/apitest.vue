@@ -307,7 +307,7 @@ export default {
       }
     },
     test1() {
-      this.$bit.plugins
+      window.bitPlugins
         .bitKyc({
           grqch: this.grqch, //姓名
           zjhm: this.Idcard, //身份证号
@@ -324,7 +324,7 @@ export default {
         });
     },
     test2() {
-      this.$bit.plugins
+      window.bitPlugins
         .bitScan()
         .then((url) => {
           if (url.result.indexOf("bitscan") != -1) {
@@ -349,7 +349,7 @@ export default {
       let shareObj = {
         imageUrl: `bit-service/test`,
       };
-      this.$bit.plugins.bitShare(shareObj);
+      window.bitPlugins.bitShare(shareObj);
     },
     async test4() {
       await this.getConfigJson(async () => {

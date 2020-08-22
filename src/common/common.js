@@ -1,7 +1,7 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-//import BitPlugin from '@/common/bitPlugin.js';
+import pluginsFn from '@/common/bitPlugin.js';
 const session = window.sessionStorage || sessionStorage;
 const storage = window.localStorage || localStorage;
 		
@@ -279,7 +279,14 @@ const modulesData = async (data) => {
 }
 
 //调用原生方法
-const plugins = {};
+const pluginsInit = ()=>{
+	if(window.cordova){
+		pluginsFn('必特思维')
+	}else if(!window.cordova){
+		pluginsFn(window.baseConfig.versionType)
+	}
+};
+pluginsInit();
 
 
 export default {
@@ -297,5 +304,5 @@ export default {
 	transformObjToUrl,
 	digitUppercase,
 	modulesData,
-	plugins
+	pluginsInit
 }

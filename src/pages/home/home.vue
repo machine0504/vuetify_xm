@@ -374,7 +374,7 @@ export default {
   methods: {
     async test(){
       // alert(111)
-      // await this.$bit.plugins.bitKyc({
+      // await window.bitPlugins.bitKyc({
       //   grqch: "黄祖江",//姓名
       //   zjhm: "510121199602046718"//身份证号
       // }).then(async res=>{
@@ -391,7 +391,7 @@ export default {
 			// 	if(err.data){
 			// 		if(err.data.resultStatus){
 			// 			if(err.data.resultStatus == '6001'){
-			// 				this.$bit.plugins.goBackLyg().then(res3=>{
+			// 				window.bitPlugins.goBackLyg().then(res3=>{
 			// 				})
 			// 			}
 			// 		}
@@ -402,7 +402,7 @@ export default {
 
       // if(window.baseConfig.versionType.indexOf('lyg')!=-1){
       //   alert(111);
-      //   this.$bit.plugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
+      //   window.bitPlugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
       //   })
       // }else{
       //   window.location.href = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
