@@ -2,52 +2,65 @@
 import Router from '@/router/router.js';
 import Vue from 'vue'
 import pluginsFn from '@/common/bitPlugin.js';
-const session = window.sessionStorage || sessionStorage;
-const storage = window.localStorage || localStorage;
+const sessionVar = window.sessionStorage || sessionStorage;
+const storageVar = window.localStorage || localStorage;
 		
 
-
-const storageClear = (notClearNames) => {
-	if(!notClearNames){
-		notClearNames = [];
-	}
-	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
-		let arr = [];
-		arr.push(notClearNames);
-		notClearNames = arr;
-	}	
-	let notClearKeyValues = [];
-	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
-		let keyValue = {};
-		keyValue.key = notClearNames[i];
-		keyValue.value = storage.getItem(notClearNames[i]);
-		notClearKeyValues.push(keyValue);
-	} 
-	storage.clear();
-	for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
-		storage.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+const session = {
+	clear:()=>{
+		let notClearNames = ['lastCity'];
+		let notClearKeyValues = [];
+		for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
+			let keyValue = {};
+			keyValue.key = notClearNames[i];
+			keyValue.value = sessionVar.getItem(notClearNames[i]);
+			notClearKeyValues.push(keyValue);
+		} 
+		sessionVar.clear();
+		for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
+			sessionVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+		}
+	},
+	clearAll:()=>{
+		sessionVar.clear();
+	},
+	setItem:(key,val)=>{
+	 sessionVar.setItem(key,val);
+	},
+	getItem:(key)=>{
+		return sessionVar.getItem(key);
+	},
+	removeItem:(key)=>{
+		sessionVar.removeItem(key);
 	}
 }
 
-const sessionClear = (notClearNames) => {
-	if(!notClearNames){
-		notClearNames = [];
-	}
-	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
-		let arr = [];
-		arr.push(notClearNames);
-		notClearNames = arr;
-	}
-	let notClearKeyValues = [];
-	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
-		let keyValue = {};
-		keyValue.key = notClearNames[i];
-		keyValue.value = session.getItem(notClearNames[i]);
-		notClearKeyValues.push(keyValue);
-	} 
-	session.clear();
-	for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
-		session.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+const storage = {
+	clear:()=>{
+		let notClearNames = ['lastCity'];
+		let notClearKeyValues = [];
+		for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
+			let keyValue = {};
+			keyValue.key = notClearNames[i];
+			keyValue.value = storageVar.getItem(notClearNames[i]);
+			notClearKeyValues.push(keyValue);
+		}
+		storageVar.clear();
+		for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
+			storageVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+		}
+	},
+	clearAll:()=>{
+		storageVar.clear();
+	},
+	setItem:(key,val)=>{
+		storageVar.setItem(key,val);
+	},
+	getItem:(key)=>{
+		return storageVar.getItem(key);
+	},
+	removeItem:(key)=>{
+		storageVar.removeItem(key);
 	}
 }
 
@@ -292,8 +305,6 @@ pluginsInit();
 export default {
 	session,
 	storage,
-	storageClear,
-	sessionClear,
 	deviceType,
 	geolocation,
 	returnImgUrl,
