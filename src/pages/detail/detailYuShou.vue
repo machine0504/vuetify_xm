@@ -154,7 +154,7 @@
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-									<v-btn class="px-3" large color="primary" @click="submitFn">确认并提交管理部门</v-btn>
+									<v-btn class="px-3" large color="primary" @click="submitFn">提交管理部门</v-btn>
 									<v-btn class="px-3" large color="primary" @click="saveFn">保存</v-btn>
 									<v-btn class="px-3" large color="primary" @click="$bit.router.back()">返回</v-btn>
 								</div>
