@@ -341,7 +341,7 @@ export default {
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
                 let applyInfo = await  queryContractBaseData(this.htlx,this.ywbh)
                 console.log('baseData',applyInfo)
-                applyInfo = ywInfoTranslate(this.htlx,applyInfo)
+                applyInfo = ywInfoTranslate(resp.wdlb,applyInfo)
                 console.log(applyInfo)
                 this.ywInfo = {...this.ywInfo,...applyInfo}
 
