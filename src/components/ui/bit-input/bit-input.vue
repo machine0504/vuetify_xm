@@ -137,7 +137,12 @@ export default {
 		uppercase: {
 			type: Boolean,
 			default: false
-		}
+		},
+		// 数字转大写
+		uppercasenum: {
+			type: Boolean,
+			default: false
+		},
 	},
 	data() {
 		return {
@@ -149,6 +154,10 @@ export default {
 		if(this.uppercase&&this.inputVal){
 			this.tip = this.$bit.digitUppercase(this.inputVal)
 		}
+		if(this.uppercasenum&&this.inputVal){
+			this.tip = this.$bit.numUppercase(this.inputVal)
+		}
+		
 	},
 	watch: {
 		value(nVal, oVal) {
@@ -156,6 +165,9 @@ export default {
 			this.$emit('input', this.inputVal);
 			if(this.uppercase){
 				this.tip = this.$bit.digitUppercase(this.inputVal)
+			}
+			if(this.uppercasenum){
+				this.tip = this.$bit.numUppercase(this.inputVal)
 			}
 		}
 	},
