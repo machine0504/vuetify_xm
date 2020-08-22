@@ -11,10 +11,10 @@
 				<bit-input required auto-grow v-show="!isFristSave" label="幢坐落" v-model="h.zhzl"  disabled></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('hdjdydm') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input label="户登记单元代码" v-model="h.hdjdydm" auto-grow disabled></bit-input>
+				<bit-input label="户登记单元代码" hint="保存后自动回显" v-model="h.hdjdydm" auto-grow disabled></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('fbm') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input label="房编码" v-model="h.fbm" auto-grow disabled></bit-input>
+				<bit-input label="房编码" hint="保存后自动回显" v-model="h.fbm" auto-grow disabled></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('hh') == -1" class="py-0" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="户号" v-model="h.hh"  :rules="validateRules.intMaxLength(4)" maxlength="4" :counter="4"
@@ -29,7 +29,7 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('mylc') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="名义层" v-model="h.mylc"  :rules="validateRules.floorRules" maxlength="3" :counter="3"
+				<bit-input required auto-grow label="名义层" v-model="h.mylc"  :rules="validateRules.NOEmpty" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('dy') == -1" class="py-0" cols="12" sm="6" lg="4">
@@ -41,7 +41,7 @@
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf(',zl') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-input label="坐落" v-model="h.zl" auto-grow disabled></bit-input>
+				<bit-input label="坐落" hint="保存后自动回显" v-model="h.zl" auto-grow disabled></bit-input>
 			</v-col>
 			<!-- <v-col v-if="hideCols.indexOf('qxfmc') == -1" class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input label="建筑物状态" v-model="h.qxfmc" disabled></bit-input>

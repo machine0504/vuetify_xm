@@ -121,6 +121,7 @@
 			<v-btn v-if="is_btn_zx" x-large color="primary" @click="cancel()">
 				注销
 			</v-btn>
+			<v-btn x-large color="primary" @click="goBack">返回</v-btn>
 		</v-col>
 	</div>
 </template>
@@ -410,6 +411,9 @@
 					// this.$message.error(err)
 				})
 			},
+			goBack(){
+				this.$router.back();
+			}
 		}
 	}
 </script>
