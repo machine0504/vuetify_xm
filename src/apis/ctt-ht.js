@@ -204,3 +204,35 @@ export const queryWdkeyandvalueByWdbm = (wdbm) => http.post('/wd/queryWdkeyandva
 //保存文档key和value
 export const updateWd = (obj) => http.post('/wd/addWd',obj)
 
+
+//查询文档实例
+/*{
+               "xh": 1,
+               "wdbm": "264601",
+               "ywbh": "2020082000001",
+               "ywxh": "7867",
+               "hdwz": "首活动",
+               "hdmc": "申请",
+               "zt":0,
+               "keyvalue":[{
+                   "xh": 1229,
+                   "keybm": "26460101",
+                   "value": "合同内容"
+              }]"
+    }
+*/
+export const queryWdslByYwbhAndWdbm = (wdbm,ywbh) => http.post('/wd/queryWdslByYwbhAndWdbm',{wdbm,ywbh})
+
+//保存文档实例
+/*{
+              "ywbh": "20200822000001",
+              "wdbm": "264601",
+              "xh":null,
+              "keyvalue":[{
+                 "xh":null,
+                 "keybm": "26460101",
+                 "value": "合同内容",
+              }]
+}
+*/
+export const saveWdsl = (data) => http.post('/wd/saveWdsl',data)
