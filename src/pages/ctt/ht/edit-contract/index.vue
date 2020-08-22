@@ -75,11 +75,12 @@ import {
     saveContractHistoryData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
+import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 
 
 export default {
-    name: "editTemplate",
-    components: {},
+    name: "editContract",
+    components: {ShowInput},
     data() {
         return {
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -336,7 +337,7 @@ export default {
                     if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
-                        editInputCfg[keyValueObj.keymc] = keyValue2InputConfig(this.htlx, keyValueObj)
+                        editInputCfg[keyValueObj.keybm] = keyValue2InputConfig( keyValueObj)
                     }
                 }
 
@@ -392,19 +393,40 @@ export default {
         h1 {
             margin: 0;
             padding: 0;
-            font-size: 42pt;
+            //初号
+            font-size: 56px;
         }
 
         h2 {
             margin: 0;
             padding: 0;
-            font-size: 36pt;
+            //小初
+            font-size: 48px;
         }
 
         h3 {
             margin: 0;
             padding: 0;
-            font-size: 26pt;
+            //一号
+            font-size: 34.7px;
+        }
+        h4 {
+            margin: 0;
+            padding: 0;
+            //二号
+            font-size: 29.3px;
+        }
+        h5 {
+            margin: 0;
+            padding: 0;
+            //小二
+            font-size: 24px;
+        }
+        h6 {
+            margin: 0;
+            padding: 0;
+            //三号
+            font-size: 21.3px;
         }
     }
 }

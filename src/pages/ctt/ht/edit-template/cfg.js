@@ -83,7 +83,7 @@ export const inputConfig2KeyValue = (cfg) => {
 
 import {applyItems} from './ywinfoCfg'
 
-export const keyValue2InputConfig = (htlx, kv) => {
+export const keyValue2InputConfig = ( kv) => {
     let inputType,valueKey,valueFinished
     switch (kv.valuely) {
         case WD_VALUE_LY_FREE_INPUT:
@@ -98,16 +98,12 @@ export const keyValue2InputConfig = (htlx, kv) => {
             inputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY;
     }
 
-
-
-    let valueText = ''//todo 根据kv.valuely 获取预存数据中对应的中文
-
     return {
         xh: kv.xh,
-        id: kv.keymc,
+        id: kv.keybm,
         value: kv.vlaue,
         inputType,
-        valueText,
+        valueText: '',
         valueKey: {
             key: valueKey || '',
             finished: !!valueFinished
@@ -150,7 +146,7 @@ let toolbarFun = {
     },
     removeFormatBtnClick() {
         document.execCommand('removeFormat', false, null)
-        document.execCommand('formatBlock', false, '<div>')
+        document.execCommand('formatBlock', false, 'p')
     },
     justifyCenterBtnClick() {
         document.execCommand('justifyCenter', false, null)

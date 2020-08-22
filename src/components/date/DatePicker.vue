@@ -54,7 +54,7 @@
 			},
 			placeholder: {
 				type: String,
-				default: '未获取到值'
+				default: ''
 			},
 			disabled: {
 				type: Boolean,

@@ -19,7 +19,7 @@
 			:clearable="clearable"
 			:uppercase = "uppercase"
 			v-model="inputVal"
-			:placeholder="!disabled?placeholder:'未获取到值'"
+			:placeholder="!disabled?(placeholder?placeholder:'请输入'+label):''"
 			@input="inputFn"
 			@change="changeFn"
 			@click:append="$emit('click:append',$event)"
@@ -44,7 +44,7 @@
 			:append-icon="appendIcon"
 			:uppercase = "uppercase"
 			v-model="inputVal"
-			:placeholder="!disabled?placeholder:'未获取到值'"
+			:placeholder="!disabled?(placeholder?placeholder:'请输入'+label):''"
 			@input="inputFn"
 			@change="changeFn"
 			@click:append="$emit('click:append',$event)"
@@ -77,7 +77,7 @@ export default {
 		},
 		placeholder: {
 			type: String,
-			default: '请输入'
+			default: ''
 		},
 		readonly: {
 			type: Boolean,

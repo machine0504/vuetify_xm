@@ -50,11 +50,11 @@
 			 auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date label="资质生效日期" placeholder="未获取到值" v-model="dw.zzsx1rq" 
+			<bit-date label="资质生效日期" placeholder="" v-model="dw.zzsx1rq" 
 			 :disabled="true"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-date label="资质失效日期" placeholder="未获取到值" v-model="dw.zzsx2rq" 
+			<bit-date label="资质失效日期" placeholder="" v-model="dw.zzsx2rq" 
 			 :disabled="true"></bit-date>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
