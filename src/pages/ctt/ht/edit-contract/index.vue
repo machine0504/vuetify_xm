@@ -35,6 +35,17 @@
 
         </v-dialog>
 
+        <!--pdf预览-->
+        <v-btn @click="pdfBtnClick"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               class="btn_fab_b_2 "
+               color="green">
+            预览
+        </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
                fixed
@@ -129,7 +140,7 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+            if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history[inputId] || []
@@ -263,6 +274,16 @@ export default {
         /**
          *  打印按钮
          */
+        pdfBtnClick() {
+            let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
+            const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+            console.log(allUrl)
+            this.$router.push(allUrl)
+        },
+
+        /**
+         *  打印按钮
+         */
         printBtnClick() {
             pagePrint(printCss, this.getEditDom().innerHTML)
         },
@@ -320,7 +341,7 @@ export default {
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
                 let applyInfo = await  queryContractBaseData(this.htlx,this.ywbh)
                 console.log('baseData',applyInfo)
-                applyInfo = ywInfoTranslate(this.htlx,applyInfo)
+                applyInfo = ywInfoTranslate(resp.wdlb,applyInfo)
                 console.log(applyInfo)
                 this.ywInfo = {...this.ywInfo,...applyInfo}
 
