@@ -76,7 +76,7 @@ export default {
 			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
 			//字符串
 			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-			if(window.baseConfig.versionType.indexOf('tl')!=-1){
+			if(window.baseConfig.versionType=='铜陵'){
 				this.shareUrl = codeUrl;
 			}else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
@@ -86,7 +86,7 @@ export default {
 			await this.$loading.hide();
 		},
 		shareFn() {	
-			this.$bit.plugins.bitShare({ imageUrl: this.shareUrl });
+			window.bitPlugins.bitShare({ imageUrl: this.shareUrl });
 		}
 	}
 };

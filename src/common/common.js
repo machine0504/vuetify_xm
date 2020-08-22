@@ -1,53 +1,66 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-//import BitPlugin from '@/common/bitPlugin.js';
-const session = window.sessionStorage || sessionStorage;
-const storage = window.localStorage || localStorage;
+import pluginsFn from '@/common/bitPlugin.js';
+const sessionVar = window.sessionStorage || sessionStorage;
+const storageVar = window.localStorage || localStorage;
 		
 
-
-const storageClear = (notClearNames) => {
-	if(!notClearNames){
-		notClearNames = [];
-	}
-	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
-		let arr = [];
-		arr.push(notClearNames);
-		notClearNames = arr;
-	}	
-	let notClearKeyValues = [];
-	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
-		let keyValue = {};
-		keyValue.key = notClearNames[i];
-		keyValue.value = storage.getItem(notClearNames[i]);
-		notClearKeyValues.push(keyValue);
-	} 
-	storage.clear();
-	for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
-		storage.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+const session = {
+	clear:()=>{
+		let notClearNames = ['lastCity'];
+		let notClearKeyValues = [];
+		for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
+			let keyValue = {};
+			keyValue.key = notClearNames[i];
+			keyValue.value = sessionVar.getItem(notClearNames[i]);
+			notClearKeyValues.push(keyValue);
+		} 
+		sessionVar.clear();
+		for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
+			sessionVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+		}
+	},
+	clearAll:()=>{
+		sessionVar.clear();
+	},
+	setItem:(key,val)=>{
+	 sessionVar.setItem(key,val);
+	},
+	getItem:(key)=>{
+		return sessionVar.getItem(key);
+	},
+	removeItem:(key)=>{
+		sessionVar.removeItem(key);
 	}
 }
 
-const sessionClear = (notClearNames) => {
-	if(!notClearNames){
-		notClearNames = [];
-	}
-	if((typeof notClearNames=='string')&&(notClearNames.constructor==String)){//若传的是一个字符串
-		let arr = [];
-		arr.push(notClearNames);
-		notClearNames = arr;
-	}
-	let notClearKeyValues = [];
-	for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
-		let keyValue = {};
-		keyValue.key = notClearNames[i];
-		keyValue.value = session.getItem(notClearNames[i]);
-		notClearKeyValues.push(keyValue);
-	} 
-	session.clear();
-	for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
-		session.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+const storage = {
+	clear:()=>{
+		let notClearNames = ['lastCity'];
+		let notClearKeyValues = [];
+		for(let i = 0; notClearNames.length > i; i++){//取出不清空的对象名和值
+			let keyValue = {};
+			keyValue.key = notClearNames[i];
+			keyValue.value = storageVar.getItem(notClearNames[i]);
+			notClearKeyValues.push(keyValue);
+		}
+		storageVar.clear();
+		for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
+			storageVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
+		}
+	},
+	clearAll:()=>{
+		storageVar.clear();
+	},
+	setItem:(key,val)=>{
+		storageVar.setItem(key,val);
+	},
+	getItem:(key)=>{
+		return storageVar.getItem(key);
+	},
+	removeItem:(key)=>{
+		storageVar.removeItem(key);
 	}
 }
 
@@ -254,6 +267,43 @@ const digitUppercase = (num)=>{
 				.replace(/^整$/, '零元整');
 }
 
+//数字转大写（非金额的。还在开发中）
+const numUppercase = (num)=>{
+		if(!num||num==null||num==undefined){
+				return ''
+		}
+		let n = (num+'').split(',').join('');
+		let fraction = ['角', '分'];
+		let digit = [
+				'零', '壹', '贰', '叁', '肆',
+				'伍', '陆', '柒', '捌', '玖'
+		];
+		let unit = [
+				['元', '万', '亿'],
+				['', '拾', '佰', '仟']
+		];
+		let head = n < 0 ? '欠' : '';
+		n = Math.abs(n);
+		let s = '';
+		let i = 0;
+		for (; i < fraction.length; i++) {
+				s += (digit[Math.floor(n * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');
+		}
+		s = s || '整';
+		n = Math.floor(n);
+		for (i = 0; i < unit[0].length && n > 0; i++) {
+				var p = '';
+				for (var j = 0; j < unit[1].length && n > 0; j++) {
+						p = digit[n % 10] + unit[1][j] + p;
+						n = Math.floor(n / 10);
+				}
+				s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
+		}
+		return head + s.replace(/(零.)*零元/, '元')
+				.replace(/(零.)+/g, '零')
+				.replace(/^整$/, '零元整');
+}
+
 //7 大块
 const modulesData = async (data) => {
 	let returnModulesData = {};
@@ -279,14 +329,19 @@ const modulesData = async (data) => {
 }
 
 //调用原生方法
-const plugins = {};
+const pluginsInit = ()=>{
+	if(window.cordova){
+		pluginsFn('必特思维')
+	}else if(!window.cordova){
+		pluginsFn(window.baseConfig.versionType)
+	}
+};
+pluginsInit();
 
 
 export default {
 	session,
 	storage,
-	storageClear,
-	sessionClear,
 	deviceType,
 	geolocation,
 	returnImgUrl,
@@ -296,6 +351,7 @@ export default {
 	scrollToErr,
 	transformObjToUrl,
 	digitUppercase,
+	numUppercase,
 	modulesData,
-	plugins
+	pluginsInit
 }

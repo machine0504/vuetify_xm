@@ -50,7 +50,7 @@ export default {
       let shareObj={
         imageUrl:`${window.baseConfig.baseUrl}/common/QRCode?content=${encodeURIComponent(this.content)}`
       }
-      this.$bit.plugins.bitShare(shareObj)
+      window.bitPlugins.bitShare(shareObj)
     }
   }
 };

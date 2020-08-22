@@ -1,285 +1,287 @@
 /* eslint-disable */
-let plugins = {};
 
-//亚马逊 cordova
-if(window.baseConfig.versionType.indexOf('aws')!=-1){
-	//人脸识别 
-	plugins.bitKyc = async (kycObj)=>{
-		let kycObjData = {url: window.baseConfig.baseUrl,...kycObj}
-		return new Promise((resolve, reject) => {
-			if(window.cordova){
-				window.cordova.plugins.KYCPlugin.kyc(kycObjData, function(res) {
-					resolve(JSON.parse(res))
-				}, function(err) {
-					reject(err);
-				})
-			}else{
-				reject('cordova 不存在');
-			}
-		})
-	};
-	//扫描
-	plugins.bitScan = async ()=>{
-		return new Promise((resolve, reject) => {
-			if (window.cordova) {
-				window.cordova.plugins.gizscanqrcode.scan({
-						//全部参数
-						baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
-						//bar
-						// "title": "我是标题",              //(标题文字)
-						barColor: "4e8dec", //(导航栏颜色)
-						statusBarColor: "white", //(状态栏字体颜色 white为白，不填为默认)
-						//describe string
-						// "describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
-						describeFontSize: "15", //(字体大小)
-						describeLineSpacing: "8", //(行间距)
-						describeColor: "ffffff", //(文字颜色)
-						//scan border
-						borderColor: "4e8dec", //(扫描框颜色)
-						borderScale: "0.6", //(边框大小，0.1 ~ 1)
-						//oose photo button
-						choosePhotoEnable: "true", //(支持相册选取, 默认false)
-						choosePhotoBtnTitle: "相册", //(选取按钮文字)
-						choosePhotoBtnColor: "4e8dec", //(选取按钮颜色)
-						//flashlight
-						flashlightEnable: "true" //(支持手电筒, 默认false)
-					},res => {
-						let url = JSON.parse(res);
-						resolve(url)
-					},error => {
-						let url = JSON.parse(error);
-						if (url.result === "cancel") {
-							return;
-						} else {
-							reject('扫描调取失败,请重试!')
+const pluginsFn = (versionType)=>{
+	let plugins = {};
+	//亚马逊 cordova
+	if(versionType=='必特思维'){
+		//人脸识别 
+		plugins.bitKyc = async (kycObj)=>{
+			let kycObjData = {url: window.baseConfig.baseUrl,...kycObj}
+			return new Promise((resolve, reject) => {
+				if(window.cordova){
+					window.cordova.plugins.KYCPlugin.kyc(kycObjData, function(res) {
+						resolve(JSON.parse(res))
+					}, function(err) {
+						reject(err);
+					})
+				}else{
+					reject('cordova 不存在');
+				}
+			})
+		};
+		//扫描
+		plugins.bitScan = async ()=>{
+			return new Promise((resolve, reject) => {
+				if (window.cordova) {
+					window.cordova.plugins.gizscanqrcode.scan({
+							//全部参数
+							baseColor: "#4e8dec", //(边框、按钮、导航栏等背景颜色，优先级最低，单独设置可覆盖)
+							//bar
+							// "title": "我是标题",              //(标题文字)
+							barColor: "4e8dec", //(导航栏颜色)
+							statusBarColor: "white", //(状态栏字体颜色 white为白，不填为默认)
+							//describe string
+							// "describe": "我是提示语",            //(提示用户文字，支持 \n 换行，多行文字需注意小屏幕设备适配问题)
+							describeFontSize: "15", //(字体大小)
+							describeLineSpacing: "8", //(行间距)
+							describeColor: "ffffff", //(文字颜色)
+							//scan border
+							borderColor: "4e8dec", //(扫描框颜色)
+							borderScale: "0.6", //(边框大小，0.1 ~ 1)
+							//oose photo button
+							choosePhotoEnable: "true", //(支持相册选取, 默认false)
+							choosePhotoBtnTitle: "相册", //(选取按钮文字)
+							choosePhotoBtnColor: "4e8dec", //(选取按钮颜色)
+							//flashlight
+							flashlightEnable: "true" //(支持手电筒, 默认false)
+						},res => {
+							let url = JSON.parse(res);
+							resolve(url)
+						},error => {
+							let url = JSON.parse(error);
+							if (url.result === "cancel") {
+								return;
+							} else {
+								reject('扫描调取失败,请重试!')
+							}
 						}
-					}
-				);
+					);
+				} else {
+					reject('此设备暂不支持')
+				}
+			})
+		};
+		//分享
+		plugins.bitShare = async (shareObj)=>{
+			if (window.cordova) {
+				window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
 			} else {
-				reject('此设备暂不支持')
+				Vue.prototype.$message.error('请在app中分享')
 			}
-		})
-	};
-	//分享
-	plugins.bitShare = async (shareObj)=>{
-		if (window.cordova) {
-			window.plugins.socialsharing.share(null, null, shareObj.imageUrl, null)
-		} else {
-			Vue.prototype.$message.error('请在app中分享')
 		}
+		
 	}
 	
-}
-
-
-//铜陵市 皖事通
-if(window.baseConfig.versionType.indexOf('tl')!=-1){
-	//人脸识别
-	plugins.bitKyc = async (kycObj)=>{
-		return new Promise((resolve, reject) => {
+	//铜陵市 皖事通
+	if(versionType=='铜陵'){
+		//人脸识别
+		plugins.bitKyc = async (kycObj)=>{
+			return new Promise((resolve, reject) => {
+				if (window.croods) {
+					window.croods.customPlugin({
+						action: 'ALIFacePlugin.faceConfirmParam',
+						params: { name: kycObj.grqch, code: kycObj.zjhm },
+						success: function (res) {
+							if (res.flag == true) {
+								res.msg = '活体核验成功';
+								resolve(res)
+							} else {
+								res.msg = '活体核验失败';
+								reject(res)
+							}
+						},
+						fail: function (msg) {
+							reject(msg)
+						}
+					});
+				} else {
+					reject('croods 不存在')
+				}
+			})
+		};
+		//扫描
+		plugins.bitScan = async ()=>{
+			return new Promise((resolve, reject) => {
+				console.log(1)
+				if (window.croods) {
+					console.log(2)
+					window.croods.scanQRCode({
+						success: function (res) {
+							res.text = res.result;
+							resolve(res);
+						},
+						fail: function (msg) {
+							reject(msg)
+						}
+					});
+				} else {
+					reject('croods 不存在')
+				}
+			})
+		};
+		//退出
+		plugins.bitExit = async ()=>{
+			if (window.croods) {
+				window.croods.exit();
+			}
+		};
+		//分享
+		plugins.bitShare = async (shareObj)=>{
 			if (window.croods) {
 				window.croods.customPlugin({
-					action: 'ALIFacePlugin.faceConfirmParam',
-					params: { name: kycObj.grqch, code: kycObj.zjhm },
-					success: function (res) {
-						if (res.flag == true) {
-							res.msg = '活体核验成功';
-							resolve(res)
-						} else {
-							res.msg = '活体核验失败';
-							reject(res)
-						}
-					},
-					fail: function (msg) {
-						reject(msg)
-					}
+					action: 'AppSharePlugin.singlePictureShare',
+					params: { imageUrl: shareObj.imageUrl, platformType: '1' },
+					success: function (res) {},
+					fail: function (err) {}
 				});
 			} else {
-				reject('croods 不存在')
+				Vue.prototype.$message.error('分享失败!')
 			}
-		})
-	};
-	//扫描
-	plugins.bitScan = async ()=>{
-		return new Promise((resolve, reject) => {
-			console.log(1)
-			if (window.croods) {
-				console.log(2)
-				window.croods.scanQRCode({
-					success: function (res) {
-						res.text = res.result;
-						resolve(res);
-					},
-					fail: function (msg) {
-						reject(msg)
-					}
-				});
-			} else {
-				reject('croods 不存在')
-			}
-		})
-	};
-	//退出
-	plugins.bitExit = async ()=>{
-		if (window.croods) {
-			window.croods.exit();
 		}
-	};
-	//分享
-	plugins.bitShare = async (shareObj)=>{
-		if (window.croods) {
-			window.croods.customPlugin({
-				action: 'AppSharePlugin.singlePictureShare',
-				params: { imageUrl: shareObj.imageUrl, platformType: '1' },
-				success: function (res) {},
-				fail: function (err) {}
+		
+	}
+	
+	//连云港市 我的连云港
+	if(versionType=='连云港'){
+		let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
+		//获取登录信息
+		plugins.getUserInfo = async ()=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					window.bridge.call('BusinessApi.getUserInfo',js_sdk_lyg_config,(response)=>{
+						let res = JSON.parse(response);
+						if(res.code=='0000'){
+							resolve(res.data);
+						}else{
+							reject('获取个人信息失败!')
+						}
+					});
+				}else{
+					reject('dsbridge 不存在')
+				}	
 			});
-		} else {
-			Vue.prototype.$message.error('分享失败!')
+		};
+		// 打开外部浏览器
+		plugins.openInBrowseLyg = async (URL)=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					let data=Object.assign(js_sdk_lyg_config,{data:{
+						url:URL
+					}});
+					window.bridge.call('UIApi.openInBrowser',data,(response)=>{
+						let res = JSON.parse(response);
+						if(res.code=='0000'){
+							reject("跳转成功")
+						}else{
+							reject(`${res.msg}`);
+						}
+					});
+				}else{
+					reject('dsbridge 不存在')
+				}	
+			});
+		};
+		// 返回上一级地 (页面层级返回，若是没有上层 URL 则关闭 webvie)
+		plugins.goBackLyg = async ()=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					window.bridge.call('UIApi.goBack',js_sdk_lyg_config,(response)=>{
+						let res = JSON.parse(response);
+						if(res.code=='0000'){
+							resolve("返回成功");
+						}else{
+							reject(`${res.msg}`);
+						}
+					});
+				}else{
+					reject('dsbridge 不存在')
+				}	
+			});
+		};
+		//人脸识别
+		plugins.bitKyc = async (kycObj)=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					let data=Object.assign(js_sdk_lyg_config,{data:{
+						actualName:kycObj.grqch,
+						cardId:kycObj.zjhm
+					}});
+					window.bridge.call('BusinessApi.doSocialLiving',data,(response)=>{
+						let res = JSON.parse(response);
+						if(res.code=='0000'){
+							if(res.data.resultStatus == "9000"){
+								res.msg = '活体核验成功';
+								resolve(res)
+							}else{
+								res.msg = '活体核验失败';
+								reject(res)
+							}
+						}else{
+							reject(`${res.msg}`);
+						}
+					});
+				}else{
+					reject('dsbridge 不存在')
+				}	
+			});
+		};
+		//扫描
+		plugins.bitScan = async ()=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					window.bridge.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
+						let res = JSON.parse(response);
+						if(res.code=='0000'){
+							resolve({text:res.data.qrContent,result:res.data.qrContent});
+						}else{
+							reject(`${res.msg}`);
+						}
+					});
+				}else{
+					reject('dsbridge 不存在')
+				}	
+			});
+		};
+		//分享
+		plugins.bitShare = async (shareObj)=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					let shareData=Object.assign(js_sdk_lyg_config,{data:{
+						title:shareObj.title?shareObj.title:'',
+						text:shareObj.text?shareObj.text:'',
+						imgUrl:shareObj.imageUrl,
+						siteUrl:shareObj.siteUrl?shareObj.siteUrl:''
+					}});
+					window.bridge.call('FunctionApi.startShare',shareData,(response)=>{});
+				}else{
+					reject('dsbridge 不存在')
+				}	
+			});
+		};
+		//打开web view
+		plugins.bitWebView = async (toUrl)=>{
+			return new Promise(async(resolve, reject)=>{
+				if(window.bridge){
+					let webViewData=Object.assign(js_sdk_lyg_config,{data:{
+						url:toUrl
+					}});
+					window.bridge.call('UIApi.newWebview',webViewData,(response)=>{
+						let res = JSON.parse(response);
+						if(res.code=='0000'){
+							resolve(res.msg);
+						}else{
+							alerts.alert(`${res.msg}`);
+						}
+					});
+				}else{
+					reject('dsbridge 不存在')
+				}	
+			});
 		}
 	}
 	
-}
+	
+	window.bitPlugins = plugins
+};
 
-
-//连云港市 我的连云港
-if(window.baseConfig.versionType.indexOf('lyg')!=-1){
-	let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
-	//获取登录信息
-	plugins.getUserInfo = async ()=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				window.bridge.call('BusinessApi.getUserInfo',js_sdk_lyg_config,(response)=>{
-					let res = JSON.parse(response);
-					if(res.code=='0000'){
-						resolve(res.data);
-					}else{
-						reject('获取个人信息失败!')
-					}
-				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	// 打开外部浏览器
-	plugins.openInBrowseLyg = async (URL)=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				let data=Object.assign(js_sdk_lyg_config,{data:{
-					url:URL
-				}});
-				window.bridge.call('UIApi.openInBrowser',data,(response)=>{
-					let res = JSON.parse(response);
-					if(res.code=='0000'){
-						reject("跳转成功")
-					}else{
-						reject(`${res.msg}`);
-					}
-				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	// 返回上一级地 (页面层级返回，若是没有上层 URL 则关闭 webvie)
-	plugins.goBackLyg = async ()=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				window.bridge.call('UIApi.goBack',js_sdk_lyg_config,(response)=>{
-					let res = JSON.parse(response);
-					if(res.code=='0000'){
-						resolve("返回成功");
-					}else{
-						reject(`${res.msg}`);
-					}
-				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	//人脸识别
-	plugins.bitKyc = async (kycObj)=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				let data=Object.assign(js_sdk_lyg_config,{data:{
-					actualName:kycObj.grqch,
-					cardId:kycObj.zjhm
-				}});
-				window.bridge.call('BusinessApi.doSocialLiving',data,(response)=>{
-					let res = JSON.parse(response);
-					if(res.code=='0000'){
-						if(res.data.resultStatus == "9000"){
-							res.msg = '活体核验成功';
-							resolve(res)
-						}else{
-							res.msg = '活体核验失败';
-							reject(res)
-						}
-					}else{
-						reject(`${res.msg}`);
-					}
-				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	//扫描
-	plugins.bitScan = async ()=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				window.bridge.call('FunctionApi.scan',js_sdk_lyg_config,(response)=>{
-					let res = JSON.parse(response);
-					if(res.code=='0000'){
-						resolve({text:res.data.qrContent,result:res.data.qrContent});
-					}else{
-						reject(`${res.msg}`);
-					}
-				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	//分享
-	plugins.bitShare = async (shareObj)=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				let shareData=Object.assign(js_sdk_lyg_config,{data:{
-					title:shareObj.title?shareObj.title:'',
-					text:shareObj.text?shareObj.text:'',
-					imgUrl:shareObj.imageUrl,
-					siteUrl:shareObj.siteUrl?shareObj.siteUrl:''
-				}});
-				window.bridge.call('FunctionApi.startShare',shareData,(response)=>{});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	};
-	//打开web view
-	plugins.bitWebView = async (toUrl)=>{
-		return new Promise(async(resolve, reject)=>{
-			if(window.bridge){
-				let webViewData=Object.assign(js_sdk_lyg_config,{data:{
-					url:toUrl
-				}});
-				window.bridge.call('UIApi.newWebview',webViewData,(response)=>{
-					let res = JSON.parse(response);
-					if(res.code=='0000'){
-						resolve(res.msg);
-					}else{
-						alerts.alert(`${res.msg}`);
-					}
-				});
-			}else{
-				reject('dsbridge 不存在')
-			}	
-		});
-	}
-}
-
-
-export default plugins;
+export default pluginsFn;

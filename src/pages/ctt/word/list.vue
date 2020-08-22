@@ -98,14 +98,16 @@
 			this.ywdy = this.$route.query.ywdy;
 			console.log("文档管理");
 			this.setTitle();
-			if ('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true) { //没有进入过详情界面
-				this.detail();
-			} else {
-				//进入过了，这里再次重置
-				Vue.prototype.if_entered_detail = false;
-				this.yewuFresh()
-				this.loadMore(true);
-			}
+			// if ('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true) { //没有进入过详情界面
+			// 	this.addOne();
+			// } else {
+			// 	//进入过了，这里再次重置
+			// 	Vue.prototype.if_entered_detail = false;
+			// 	this.yewuFresh()
+			// 	this.loadMore(true);
+			// }
+			this.yewuFresh()
+			this.loadMore(true);
 
 		},
 		computed: {},

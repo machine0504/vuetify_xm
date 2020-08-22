@@ -270,13 +270,9 @@ export default {
          *  保存按钮
          */
         saveBtnClick() {
-            // this.ywInfo.htnr = this.getEditDom().innerHTML
-            // this.ywInfo.inputCfg = this.inputCfgInfo
-            let request = {
-                htnr: this.getEditDom().innerHTML,
-                inputCfg: this.inputCfgInfo
-            }
-            saveContractData(request).then(() => {
+            this.ywInfo.htnr = this.getEditDom().innerHTML
+            this.ywInfo.inputCfg = this.inputCfgInfo
+            saveContractData(this.ywInfo).then(() => {
                 this.$message.success('保存成功')
             })
             saveContractHistoryData(this.htlx, this.history)
@@ -296,7 +292,7 @@ export default {
         //绑定click事件
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         //路由获取参数信息
-        this.htlx = this.$route.query.wdlb
+        this.htlx = this.$route.query.wdbm
         this.ywbh = this.$route.query.ywbh
         this.templateId = this.$route.query.wdbm
 
@@ -326,7 +322,7 @@ export default {
                 console.log('baseData',applyInfo)
                 applyInfo = ywInfoTranslate(this.htlx,applyInfo)
                 console.log(applyInfo)
-                this.ywInfo = applyInfo
+                this.ywInfo = {...this.ywInfo,...applyInfo}
 
                 resp = resp || {}
                 resp.keyvalue = resp.keyvalue || []
@@ -427,6 +423,20 @@ export default {
             padding: 0;
             //三号
             font-size: 21.3px;
+        }
+        .table {
+            margin: 10px 0 10px 0;
+        }
+
+        .row {
+            display: flex;
+            padding: 0 20px 0 20px;
+        }
+
+        .cell {
+            flex: 1;
+            padding: 10px;
+            border: black solid 1px;
         }
     }
 }

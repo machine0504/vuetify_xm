@@ -397,7 +397,7 @@ export default {
             console.log("parm");
             console.log(parm);
             let p =  encodeURIComponent(`${parm}`);
-            this.$bit.plugins.bitWebView(`${url+p}`)
+            window.bitPlugins.bitWebView(`${url+p}`)
         }
         if(type == "fei"){
             this.zhiFuJinEr = 0;
