@@ -196,7 +196,7 @@
 											<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow uppercase label="出租价格" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											<bit-input required  auto-grow uppercase label="出租价格" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 										</v-col>
 									</v-row>
 								</v-card-text>

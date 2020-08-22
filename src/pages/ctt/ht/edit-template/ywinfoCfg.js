@@ -1,5 +1,3 @@
-import {htlx} from '@/apis/ctt-ht'
-
 let syq = [
     {
         name: '买方',
@@ -403,9 +401,9 @@ export const applyItems = (keyword) =>{
         }
 
     }
-    //todo
+    //todo 测试返回所有权配置
     return syq
-    return []
+    // return []
 }
 
 
@@ -480,24 +478,16 @@ let dyqTranslate = (data) => {
 }
 
 export const ywInfoTranslate = (lx, data) => {
-    switch (+lx) {
-        case htlx.spqfht:
-            return syqTranslate(data);
-            break;
-        case htlx.clfjyht_zxjy:
-            return syqClfTranslate(data);
-            break;
-        case htlx.spxfht:
-            return syqTranslate(data);
-            break;
-        case htlx.zlht:
-            return yyqTranslate(data);
-            break;
-        case htlx.dyjkht:
-            return dyqTranslate(data);
-            break;
-        case htlx.dydbht:
-            return dyqTranslate(data);
-            break;
+    if(lx.indexOf('买卖')){
+        return  syqTranslate(data);
     }
+    if(lx.indexOf('抵押')){
+        return dyqTranslate(data)
+    }
+    if(lx.indexOf('租赁')){
+        return yyqTranslate(data)
+    }
+    //todo 测试默认返回所有权
+    return syqTranslate(data)
+
 }
