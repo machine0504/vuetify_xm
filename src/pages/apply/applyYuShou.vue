@@ -10,7 +10,7 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :placeholder="'保存业务后获取'" v-model="ywbh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="实际业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -86,7 +86,8 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="物权"></bit-title></div>
 					<div class="modules-content" v-for="(jdr, index) in jdrData" :key="'index3_' + index">
-						<v-card outlined>
+						<!-- 该个人是受让方才添加权利 -->
+						<v-card outlined v-if="jdr.grlb == '受让方'">
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled v-model="jdr.grqch"></bit-input></v-col>
@@ -368,21 +369,23 @@ export default {
 					data.jd_gr.push(aaa);
 				}
 
-					//将登权利
+					//将登权利（从将登人里面取得）
 				data.jd_ql = {};
 				data.jd_ql.syq = [];
 				for(let i = 0; this.jdrData.length > i; i++){
-					let syq = {};
-					syq.grqch = this.jdrData[i].grqch;
-					syq.zjhm = this.jdrData[i].zjhm;
-					syq.qllx = this.jdrData[i].qllx;
-					syq.qlxz = this.jdrData[i].qlxz;
-					syq.qllb = "所有权";
-					syq.qljsrq = this.jdrData[i].qljsrq;
-					syq.qlqsrq = this.jdrData[i].qlqsrq;
-					syq.gyqk = "单独所有";
+					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
+						let syq = {};
+						syq.grqch = this.jdrData[i].grqch;
+						syq.zjhm = this.jdrData[i].zjhm;
+						syq.qllx = this.jdrData[i].qllx;
+						syq.qlxz = this.jdrData[i].qlxz;
+						syq.qllb = "所有权";
+						syq.qljsrq = this.jdrData[i].qljsrq;
+						syq.qlqsrq = this.jdrData[i].qlqsrq;
+						syq.gyqk = "单独所有";
 
-					data.jd_ql.syq.push(syq);
+						data.jd_ql.syq.push(syq);
+					}
 				}
 
 
@@ -391,6 +394,7 @@ export default {
 				data.jd_f.zhlist = this.zhlist;
 				console.log("data----")
 				console.log(data)
+				return;
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						callback();
