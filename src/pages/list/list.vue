@@ -34,6 +34,7 @@
 					hide-default-footer
 					fixed-header
 				>
+					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 幢 -->
 						<template v-if="listType == 'YWBLZH'">
@@ -65,16 +66,32 @@
 							</v-btn>
 						</template>
 					</template>
-		
-					<!-- 未获取到或匹配到数据 start -->
+					
+					<!-- 是否查封 -->
+					<template v-slot:item.sfcf="{ item }">
+						<!-- 业务办理 房 -->
+						<template v-if="listType == 'YWBLF'">
+							<span style="color: #ff5252;font-weight: 700;">{{item.sfcf}}</span>
+						</template>
+					</template>
+					
+					<!-- 是否抵押 -->
+					<template v-slot:item.sfdy="{ item }">
+						<!-- 业务办理 房 -->
+						<template v-if="listType == 'YWBLF'">
+							<span style="color: #ff5252;font-weight: 700;">{{item.sfdy}}</span>
+						</template>
+					</template>
+					
+					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
 					</template>
 					<template v-slot:no-results>
 						<bit-empty tip=""></bit-empty>
 					</template>
-					<!-- 未获取到或匹配到数据 end -->
 				</v-data-table>
+				
 				<!-- <v-pagination
 					v-if="+pageTotal > 1 && listType != 'KFQY'"
 					class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10"
@@ -272,6 +289,8 @@ export default {
 						this.headers = [
 							{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
 							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+							{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfcf' },
+							{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfdy' },
 							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 						];
 						this.listData = res;

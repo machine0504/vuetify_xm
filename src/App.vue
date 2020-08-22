@@ -203,7 +203,9 @@ export default {
 								hasLast = true;
 							}
 				    });
-				    if (geolocationVersionType != window.baseConfig.versionType) {
+						if(hasLast&&lastCity==geolocationVersionType){
+							this.changeBaseUrl(lastCity)
+						}else if (geolocationVersionType != window.baseConfig.versionType) {
 				    	this.$confirm(`定位显示您在:${res.city}!`, [
 				    		{ text: '不切换' ,onPress:()=>{
 									this.$bit.storage.setItem('lastCity',window.baseConfig.versionType);
@@ -216,20 +218,7 @@ export default {
 				    			}
 				    		}
 				    	]);
-				    }else if(hasLast&&lastCity!=geolocationVersionType){
-							this.$confirm(`您上次选择的城市:${lastCity}!`, [
-								{ text: '不切换' ,onPress:()=>{
-									this.$bit.storage.setItem('lastCity',geolocationVersionType);
-									this.$loading.hide();
-								}},
-								{
-									text: `切换到${lastCity}`,
-									onPress: () => {
-										this.changeBaseUrl(lastCity)
-									}
-								}
-							]);
-						}else{
+				    }else{
 							this.$loading.hide();
 						}
 				  },
