@@ -42,7 +42,7 @@
                bottom
                right
                dark
-               class="btn_fab_b_2 "
+               class="btn_fab_b_3 "
                color="green">
             预览
         </v-btn>
@@ -53,8 +53,18 @@
                bottom
                right
                dark
+               class="btn_fab_b_2 "
                color="primary">
             保存
+        </v-btn>
+        <v-btn @click="routerBack"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               color="red">
+            返回
         </v-btn>
     </v-sheet>
 </template>
@@ -275,10 +285,19 @@ export default {
          *  打印按钮
          */
         pdfBtnClick() {
+            //自动保存
+            this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
             this.$router.push(allUrl)
+        },
+        /**
+         * 返回
+         */
+        routerBack(){
+            this.saveBtnClick()
+            this.$router.back()
         },
 
         /**

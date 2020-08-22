@@ -249,8 +249,19 @@
                bottom
                right
                dark
+               class="btn_fab_b_2"
                color="primary">
-            保存
+                保存
+        </v-btn>
+        <!--返回按钮-->
+        <v-btn @click="routerBack"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               color="red">
+            返回
         </v-btn>
     </v-sheet>
 </template>
@@ -727,6 +738,13 @@ export default {
                     this.$message.success('保存成功')
                 })
             }
+        },
+        /**
+         * 返回
+         */
+        routerBack(){
+            this.saveBtnClick()
+            this.$router.back()
         },
         /**
          *  获取编辑区域的dom
