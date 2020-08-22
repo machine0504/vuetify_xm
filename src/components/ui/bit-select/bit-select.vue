@@ -15,7 +15,7 @@
 			:error-messages="errorMessages"
 			:prefix="label+' '"
 			v-model="selectVal"
-			:placeholder="!disabled?placeholder:''"
+			:placeholder="!disabled?(placeholder?placeholder:'请选择'+label):''"
 			:items="items"
 			:item-text="itemText"
 			:item-value="itemValue"
@@ -53,7 +53,7 @@ export default {
 		},
 		placeholder:{
 			type: String,
-			default: '请选择'
+			default: ''
 		},
 		readonly:{
 			type: Boolean,
