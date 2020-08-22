@@ -253,8 +253,8 @@
                color="primary">
                 保存
         </v-btn>
-        <!--保存按钮-->
-        <v-btn @click="$router.back()"
+        <!--返回按钮-->
+        <v-btn @click="routerBack"
                fixed
                fab
                bottom
@@ -738,6 +738,13 @@ export default {
                     this.$message.success('保存成功')
                 })
             }
+        },
+        /**
+         * 返回
+         */
+        routerBack(){
+            this.saveBtnClick()
+            this.$router.back()
         },
         /**
          *  获取编辑区域的dom

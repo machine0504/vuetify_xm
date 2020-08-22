@@ -57,7 +57,7 @@
                color="primary">
             保存
         </v-btn>
-        <v-btn @click="$router.back()"
+        <v-btn @click="routerBack"
                fixed
                fab
                bottom
@@ -285,10 +285,19 @@ export default {
          *  打印按钮
          */
         pdfBtnClick() {
+            //自动保存
+            this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
             this.$router.push(allUrl)
+        },
+        /**
+         * 返回
+         */
+        routerBack(){
+            this.saveBtnClick()
+            this.$router.back()
         },
 
         /**
