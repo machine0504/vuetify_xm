@@ -16,6 +16,7 @@ if(baseObj){
 		versionUrl:versionUrl
 	}
 	window.baseConfig = baseConfig;
+	window.bitPlugins = {};
 	console.log('当前配置:',window.baseConfig);
 }else{
 	console.error('配置文件不存在或错误!');

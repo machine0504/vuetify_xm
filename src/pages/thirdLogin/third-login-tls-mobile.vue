@@ -51,7 +51,7 @@ export default {
 				} else {
 					//未登录
 					await this.$confirm('未获取到token,请重试!',[{text:'知道了',onPress:()=>{
-						this.$bit.plugins.bitExit();
+						window.bitPlugins.bitExit();
 					}}])
 				}
 			}

@@ -359,7 +359,7 @@ export default {
 		goToPay(){
 			//人脸识别----
 			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// this.$bit.plugins.bitKyc({
+			// window.bitPlugins.bitKyc({
 			// grqch: grInfo.grqch,//姓名
 			// zjhm: grInfo.zjhm//身份证号
 			// }).then(res=>{

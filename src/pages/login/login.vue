@@ -1,5 +1,5 @@
 <template>
-  <v-container id="content" fluid>
+  <v-container id="content" class="page-login" fluid>
     <v-container>
       <v-row class="applogo1" justify="center">
         <v-img src="@/assets/applogo1.gif"></v-img>
@@ -35,8 +35,7 @@
       </v-form>
       <v-row justify="space-between">
         <v-btn text @click="goPage">注册账号</v-btn>
-        <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl&&!hasCordova" >安卓app下载</a>
-        <a style="text-decoration: none;display: flex;align-items: center;" v-if="hasCordova" @click="showOverlayCity">切换城市</a>
+        <a :href="downUrl" download style="text-decoration: none;display: flex;align-items: center;" v-if="!cordovash &&downUrl" >安卓app下载</a>
         <v-btn text @click="forgetPassworld">忘记密码</v-btn>
       </v-row>
       <v-row class="mt-6" justify="center">
@@ -75,6 +74,12 @@
         </v-card>
       </v-dialog>
     </v-container>
+		<v-container v-if="dqCity">
+			<div class="city-div">
+				<span>当前城市:</span>
+				<a style="text-decoration: none;display: flex;align-items: center;" @click="showOverlayCity">{{dqCity}}</a>
+			</div>
+		</v-container>
   </v-container>
 </template>
 <script>
@@ -110,6 +115,11 @@ export default {
 		this.ifLogined();
     this.cordovash=this.$app()
   },
+	computed:{
+		dqCity(){
+			return window.baseConfig.versionType
+		}
+	},
 	mounted() {
 		if(window.cordova){
 			this.hasCordova = true;
@@ -196,5 +206,19 @@ export default {
 #content {
   /* background: linear-gradient(to top, #64b5f6 10%, #b2ebf2 100%); */
   height: 100%;
+}
+.page-login{
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: nowrap;
+}
+.city-div{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: nowrap;
+	margin-bottom: 10vh;
 }
 </style>

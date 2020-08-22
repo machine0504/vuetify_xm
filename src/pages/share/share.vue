@@ -86,7 +86,7 @@ export default {
 			await this.$loading.hide();
 		},
 		shareFn() {	
-			this.$bit.plugins.bitShare({ imageUrl: this.shareUrl });
+			window.bitPlugins.bitShare({ imageUrl: this.shareUrl });
 		}
 	}
 };

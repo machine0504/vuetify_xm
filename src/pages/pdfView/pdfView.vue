@@ -93,7 +93,7 @@ export default {
     downloadPDf() {//下载文件
         //连云港市 我的连云港
         // if(window.baseConfig.versionType.indexOf('lyg')!=-1){
-        //   this.$bit.plugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
+        //   window.bitPlugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
         //   })
         // }else{
         //   // window.location.href = this.allurl;
