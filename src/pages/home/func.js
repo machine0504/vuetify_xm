@@ -205,7 +205,7 @@ function menuRouter2(res, typeArray) {
                     src: require('../../assets/icon.png')
                 });
             }
-        }else{
+        } else {
             typeArray.push({
                 name: item.llywmc + "-" + item.hdmc,//业务名称+步骤
                 fn: () => {
@@ -432,40 +432,50 @@ function userRouter(res, grlb, typeArray) {
                     }
                 );
             } else {
-                typeArray.push({
-                    name:
-                        item.hdmc.indexOf("/") === -1
+                if (item.children.length > 1) {
+                    for (let sunItem of item.children) {
+                        typeArray.push({
+                            name: sunItem.llywmc,//业务名称
+                            fn: () => {
+                                Vue.prototype.$bit.router.push(sunItem.hddyymxh, true);
+                            },
+                            show: true,
+                            src: require('../../assets/icon.png')
+                        });
+                    }
+                } else {
+                    typeArray.push({
+                        name: item.hdmc.indexOf("/") === -1
                             ? item.hdmc
                             : item.hdmc.split("/")[1],
-                    fn: () => {
-                        Vue.prototype.$bit.router.push(
-                            item.children.length <= 1
-                                ? item.hddyymxh.indexOf("[") !== -1
-                                    ? JSON.parse(item.hddyymxh).some((v) => {
-                                        if (v.role.indexOf(grlb) !== -1) {
-                                            url =
-                                                v.url.split("~")[0] +
-                                                item.children[0].ywdyxh;
-                                            return url;
-                                        }
-                                    }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
-                            {
-                                data: item.children.length <= 1 ? "" : item.children,
-                            },
-                            true
-                        );
-                    },
-                    show: true,
-                    src: (function () {
-                        try {
-                            return item.hdtb.indexOf("/") == -1
-                                ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
-                        } catch (e) {
-                            return require("../../assets/icon.png")
-                        }
-                    }())
-                });
+                        fn: () => {
+                            Vue.prototype.$bit.router.push(
+                                item.children.length <= 1 ? item.hddyymxh.indexOf("[") !== -1 ? JSON.parse(item.hddyymxh).some((v) => {
+                                    if (v.role.indexOf(grlb) !== -1) {
+                                        url =
+                                            v.url.split("~")[0] +
+                                            item.children[0].ywdyxh;
+                                        return url;
+                                    }
+                                }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+                                {
+                                    data: item.children.length <= 1 ? "" : item.children,
+                                },
+                                true
+                            );
+                        },
+                        show: true,
+                        src: (function () {
+                            try {
+                                return item.hdtb.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                                    : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                            } catch (e) {
+                                return require("../../assets/icon.png")
+                            }
+                        }())
+                    });
+                }
             }
         }
     });

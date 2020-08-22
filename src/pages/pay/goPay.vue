@@ -124,9 +124,10 @@
             <v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{zjeCN}}</v-col>
         </v-row>
 
-        <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
-            <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="250" outlined color="#3198df">税款申报</v-btn>
-            <v-btn v-else-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
+        <v-col style="margin-top:20px;" class="pa-8" cols="12" align="center" justify="center">
+            <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
+            <v-btn v-else-if="keZhiFu" @click="submit1" width="160" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
+            <v-btn @click="$bit.router.back()" style="margin-left:20px;" width="70" outlined color="#3198df">返回</v-btn>
         </v-col>
     </v-card>
 
