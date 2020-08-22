@@ -194,7 +194,7 @@ export default {
 			// 	this.$message.error("请用手机交款!");
 			// }
 			
-			if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+			if(window.baseConfig.versionType=='连云港'){
 				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
 			}else{
 				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
