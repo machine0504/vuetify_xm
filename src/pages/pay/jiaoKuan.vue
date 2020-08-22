@@ -76,6 +76,9 @@
 				</div>
 			</template>
 		</template>
+		<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+			<v-btn class="px-3" x-large color="primary" @click="$bit.router.back()">返回</v-btn>
+		</div>
 	</div>
 </template>
 
