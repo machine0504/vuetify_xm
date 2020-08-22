@@ -75,11 +75,12 @@ import {
     saveContractHistoryData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
+import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 
 
 export default {
-    name: "editTemplate",
-    components: {},
+    name: "editContract",
+    components: {ShowInput},
     data() {
         return {
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -336,7 +337,7 @@ export default {
                     if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
-                        editInputCfg[keyValueObj.keymc] = keyValue2InputConfig(this.htlx, keyValueObj)
+                        editInputCfg[keyValueObj.keybm] = keyValue2InputConfig( keyValueObj)
                     }
                 }
 

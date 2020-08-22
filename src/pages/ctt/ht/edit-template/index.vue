@@ -683,7 +683,7 @@ export default {
                     //缓存
                     this.contentKeyValueObj = keyValueObj
                 } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
-                    editInputCfg[keyValueObj.keymc] = keyValue2InputConfig(this.htlx, keyValueObj)
+                    editInputCfg[keyValueObj.keybm] = keyValue2InputConfig( keyValueObj)
                 }
             }
 
