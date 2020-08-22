@@ -1,7 +1,7 @@
 //公共的方法 挂载VUE $bit
 import Router from '@/router/router.js';
 import Vue from 'vue'
-import BitPlugin from '@/common/bitPlugin.js';
+//import BitPlugin from '@/common/bitPlugin.js';
 const session = window.sessionStorage || sessionStorage;
 const storage = window.localStorage || localStorage;
 		
@@ -279,8 +279,7 @@ const modulesData = async (data) => {
 }
 
 //调用原生方法
-console.log(window.baseConfig.versionType)
-const plugins = {...BitPlugin};
+const plugins = {};
 
 
 export default {
