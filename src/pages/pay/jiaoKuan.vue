@@ -182,7 +182,7 @@ export default {
             // if(Cordova){
 			// 	//人脸识别----
 			// 	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// 	this.$bit.plugins.bitKyc({
+			// 	window.bitPlugins.bitKyc({
 			// 	grqch: grInfo.grqch,//姓名
 			// 	zjhm: grInfo.zjhm//身份证号
 			// 	}).then(res=>{
@@ -194,7 +194,7 @@ export default {
 			// 	this.$message.error("请用手机交款!");
 			// }
 			
-			if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+			if(window.baseConfig.versionType=='连云港'){
 				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
 			}else{
 				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});

@@ -237,9 +237,11 @@ export default {
 					this.overlay_city = false;
 					this.routerShow = false;
 					this.$message.success(`切换到${this.dqCity}成功`);
+					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
 						this.routerShow = true;
+						
 					}, 0);
 					return false;
 				}
@@ -256,7 +258,8 @@ export default {
 		
 		//扫描二维码
 		fnScan() {
-			this.$bit.plugins.bitScan().then(url => {
+			console.log(window.bitPlugins)
+			window.bitPlugins.bitScan().then(url => {
 					if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
 							this.$bit.router.replace(url.result.split('bitscan')[1]);
