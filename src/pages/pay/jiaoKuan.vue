@@ -3,7 +3,7 @@
 		<template>
 			<!-- 查询 -->
 			<template>
-				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
+				<div v-if="listData.length > 0" class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
 					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
 						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
 							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" :placeholder="placeholder"></v-text-field>
@@ -52,17 +52,17 @@
 
 						<!-- 未获取到或匹配到数据 start -->
 						<template v-slot:no-data>
-							<bit-empty tip="未获取到数据">
-								<template v-slot:btn>
+							<bit-empty tip="">
+								<!-- <template v-slot:btn>
 									<v-btn depressed small color="primary" @click="init">
 										<v-icon size="18">mdi-refresh</v-icon>
 										<span style="line-height: 20px;">刷新</span>
 									</v-btn>
-								</template>
+								</template> -->
 							</bit-empty>
 						</template>
 						<template v-slot:no-results>
-							<bit-empty tip="未匹配到数据"></bit-empty>
+							<bit-empty tip=""></bit-empty>
 						</template>
 						<!-- 未获取到或匹配到数据 end -->
 					</v-data-table>
