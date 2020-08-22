@@ -15,7 +15,7 @@
 			:error-messages="errorMessages"
 			:prefix="label+' '"
 			v-model="selectVal"
-			:placeholder="placeholder"
+			:placeholder="!disabled?placeholder:''"
 			:items="items"
 			:item-text="itemText"
 			:item-value="itemValue"
