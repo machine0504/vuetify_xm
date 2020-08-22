@@ -115,25 +115,6 @@
             xzqhItems:[]
 		}),
 		created() {
-            zy_query('xzqh').then(res => {
-                     console.log('查询行政区区划', res)
-                let result = []
-                for (let item of res.rows) {
-                    let text = item.qxmc
-                    if (item.sh2mc) {
-                        text = item.sh2mc + '-' + text
-                    }
-                    if (item.sh1mc) {
-                        text = item.sh1mc + '-' + text
-                    }
-                    result.push({
-                        value: item.xzqhxh,
-                        text: text
-                    })
-                }
-                this.xzqhItems = result
-            })
-
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.setTitle()

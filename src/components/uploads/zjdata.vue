@@ -51,7 +51,7 @@ export default {
   },
   created() {
     //是否拉取电子证件照
-    if (window.baseConfig.versionType.indexOf('tl')!=-1) {
+    if (window.baseConfig.versionType=='铜陵') {
       this.isgetList = true;
     } else {
       this.isgetList = false;

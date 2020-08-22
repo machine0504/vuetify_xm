@@ -51,7 +51,7 @@
 				 :disabled="!ifEdit" auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="幢编码" v-model="zh1.zhbm" disabled auto-grow></bit-input>
+				<bit-input label="幢编码" hint="保存后自动回显" v-model="zh1.zhbm" disabled auto-grow></bit-input>
 			</v-col>
 			<!-- 序号等字段，暂时不对外显示 -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -86,12 +86,12 @@
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="坐落" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
+				<bit-input label="坐落" hint="保存后自动回显" v-model="zh1.zl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select required label="面积单位" v-model="zh1.mjdw" :items="$selectList.mjdw" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 				 disabled></bit-select>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="总层数" v-model="zh1.zcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
 				 :disabled="!ifEdit"></bit-input>
@@ -140,8 +140,10 @@
 				 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select required label="规划用途" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-				 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select>
+				<!-- <bit-select required label="规划用途" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+				 :items="$selectList.ghyt" :disabled="!ifEdit"></bit-select> -->
+				<bit-input required auto-grow label="规划用途" v-model="zh1.ghyt1" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
+				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="总套数" v-model="zh1.zts" :rules="validateRules.intRules" maxlength="6" :counter="6" clearable

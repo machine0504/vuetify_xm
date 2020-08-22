@@ -119,7 +119,10 @@
             <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
             <v-col cols="6" align="end">{{zje}}元</v-col>
         </v-row>
-
+        <v-row cols="12">
+            <v-spacer></v-spacer>
+            <v-col cols="6" align="end" style="color: #F0AD4E;font-size: 14px;margin-top:-20px;">{{zjeCN}}</v-col>
+        </v-row>
 
         <v-col style="margin-top:20px;" class="pa-10" cols="12" align="center" justify="center">
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="250" outlined color="#3198df">税款申报</v-btn>
@@ -191,6 +194,7 @@ export default {
   },
   data() {
     return {
+        zjeCN:'',
         sheet: false,
         checkbox1:false,
         checkbox1_2:false,
@@ -248,6 +252,11 @@ export default {
           return "核实中";
       }
   },
+watch: {
+    zje(nVal, oVal) {
+        this.zjeCN = this.$bit.digitUppercase(this.zje)
+    }
+},
   created() {
       if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
           this.zfyhData = JSON.parse(window.localStorage.getItem('tempSelectList')).zfyh;
@@ -255,7 +264,7 @@ export default {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(window.baseConfig.versionType.indexOf('aws')!=-1){//是亚马逊就不需要申报，也不需要拉取建行
+    if(window.baseConfig.versionType=='必特思维'){//是亚马逊就不需要申报，也不需要拉取建行
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;

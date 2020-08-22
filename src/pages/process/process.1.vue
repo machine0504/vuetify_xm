@@ -359,7 +359,7 @@ export default {
 		goToPay(){
 			//人脸识别----
 			// let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// this.$bit.plugins.bitKyc({
+			// window.bitPlugins.bitKyc({
 			// grqch: grInfo.grqch,//姓名
 			// zjhm: grInfo.zjhm//身份证号
 			// }).then(res=>{
@@ -400,7 +400,7 @@ export default {
             //     });
 			// }
 
-			if(window.baseConfig.versionType.indexOf('lyg')!=-1){//连云港
+			if(window.baseConfig.versionType=='连云港'){//连云港
 				this.$router.push({
 				path: "/goPay_lyg",
 				query: {

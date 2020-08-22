@@ -3,7 +3,7 @@
 		<template>
 			<!-- 查询 -->
 			<template>
-				<div class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
+				<div v-if="listData.length > 0" class="search-div  mt-md-4 mt-lg-6" style="display: flex;justify-content: space-between;align-items: center;">
 					<v-row style="display: flex;flex-wrap: wrap;justify-content: center;align-items: center;">
 						<v-col class="py-0 px-4" cols="12" xs="12" sm="10" md="8" lg="6" style="display: flex;justify-content:space-between;align-items: center;">
 							<v-text-field class="pt-0 mt-0" type="number" outlined hide-details v-model="keyword" :placeholder="placeholder"></v-text-field>
@@ -52,17 +52,17 @@
 
 						<!-- 未获取到或匹配到数据 start -->
 						<template v-slot:no-data>
-							<bit-empty tip="未获取到数据">
-								<template v-slot:btn>
+							<bit-empty tip="">
+								<!-- <template v-slot:btn>
 									<v-btn depressed small color="primary" @click="init">
 										<v-icon size="18">mdi-refresh</v-icon>
 										<span style="line-height: 20px;">刷新</span>
 									</v-btn>
-								</template>
+								</template> -->
 							</bit-empty>
 						</template>
 						<template v-slot:no-results>
-							<bit-empty tip="未匹配到数据"></bit-empty>
+							<bit-empty tip=""></bit-empty>
 						</template>
 						<!-- 未获取到或匹配到数据 end -->
 					</v-data-table>
@@ -182,7 +182,7 @@ export default {
             // if(Cordova){
 			// 	//人脸识别----
 			// 	let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			// 	this.$bit.plugins.bitKyc({
+			// 	window.bitPlugins.bitKyc({
 			// 	grqch: grInfo.grqch,//姓名
 			// 	zjhm: grInfo.zjhm//身份证号
 			// 	}).then(res=>{
@@ -194,10 +194,10 @@ export default {
 			// 	this.$message.error("请用手机交款!");
 			// }
 			
-			if(window.baseConfig.versionType.indexOf('lyg')!=-1){
+			if(window.baseConfig.versionType=='连云港'){
 				this.$bit.router.push('/goPay_lyg', { ywbh: item.ywbh, ywxh: item.ywmcxh});//连云港
 			}else{
-				// this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
+				this.$bit.router.push('/goPay', { ywbh: item.ywbh, ywxh: item.ywmcxh});
 			}
 		},
 		//详情
