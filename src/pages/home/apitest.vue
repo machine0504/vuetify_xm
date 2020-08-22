@@ -21,7 +21,7 @@ export default {
   },
   methods: {
     async getConfigJson(callback) {
-      this.dqCity = window.baseConfig.name;
+      this.dqCity = window.baseConfig.versionType;
       let res = [
         {
           name: "北京市",
