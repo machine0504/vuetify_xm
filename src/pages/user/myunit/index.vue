@@ -1,7 +1,6 @@
 <template>
   <v-container>
     <v-card elevation="12">
-      <go-back></go-back>
       <v-card-title>
         <span class="headline">单位信息管理</span>
       </v-card-title>
