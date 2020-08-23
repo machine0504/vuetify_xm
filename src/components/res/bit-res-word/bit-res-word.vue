@@ -37,8 +37,8 @@
 		<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 			<bit-input label="说明" v-model="obj.sm" auto-grow :disabled="!ifEdit" clearable></bit-input>
 		</v-col> -->
-		<v-col v-if="obj.xh" :class="class_in" class="d-flex justify-space-around" cols="12" sm="6" lg="4">
-			<v-btn x-large color="primary" @click="detail(obj)">{{ifEdit?'编辑':'查看'}}</v-btn>
+		<v-col v-if="obj.xh" class="d-flex justify-space-around" cols="12" sm="6" lg="4">
+			<v-btn color="primary" @click="detail(obj)">{{ifEdit?'编辑文档':'查看文档'}}</v-btn>
 		</v-col>
 	</v-row>
 </template>

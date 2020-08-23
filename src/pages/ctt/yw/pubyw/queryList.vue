@@ -12,10 +12,10 @@
 				<bit-input label="坐落" v-model="zl" placeholder="模糊查询" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
-				<v-btn x-large color="primary" @click="resetFn">
+				<v-btn color="primary" @click="resetFn">
 					重置
 				</v-btn>
-				<v-btn x-large color="primary" @click="doFresh">
+				<v-btn color="primary" @click="doFresh">
 					查询
 				</v-btn>
 			</v-card-actions>
@@ -54,8 +54,8 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn large color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn large color="primary" @click="goYwjd(item)">进度</v-btn>
+					<v-btn color="primary" @click="detail(item)">详细</v-btn>
+					<v-btn color="primary" @click="goYwjd(item)">进度</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
@@ -103,7 +103,7 @@
 				this.ywbh = "";
 				this.zl = "";
 			},
-			
+
 			/**
 			 * 业务查询列表
 			 */
