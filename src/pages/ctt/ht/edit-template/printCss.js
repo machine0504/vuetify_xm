@@ -8,6 +8,7 @@ export default `
     size: landscape;
 }
 body{
+    zoom: 0.8;
     font-size: 12pt;
 }
 .page-break {
