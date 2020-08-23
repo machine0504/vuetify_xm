@@ -35,10 +35,10 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item)">回退</v-btn>
-					<v-btn  v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">清除</v-btn>
-					<v-btn  v-if="item.zt == 0" color="primary" @click="shenpi(item)">提交</v-btn>
-					<v-btn  color="primary" @click="detail(item)">详情</v-btn>
+					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">{{$CT.BACK}}</v-btn>
+					<v-btn  v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn  v-if="item.zt == 0" color="primary" @click="tijiao(item)">{{$CT.SUBMIT}}</v-btn>
+					<v-btn  color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
@@ -62,7 +62,7 @@
 						<v-checkbox v-if="ywxh==7803" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
                             <v-col cols="12" sm="12" md="6" lg="4">
-                                <bit-select auto-grow label="行政区划" v-model="item.xzqhxh" :items="xzqhItems" disabled></bit-select>
+                                <bit-select auto-grow label="行政区划" v-model="item.xzqhxh" :items="$CT.xzqhItems" disabled></bit-select>
                             </v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="地籍区名称" v-model="item.djqmc" disabled></bit-input>
@@ -96,7 +96,9 @@
 				</v-card>
 			</div>
 		</template>
-		<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog"></bit-res-txyj>
+		<div v-if="dialog.flag">
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
+		</div>
 	</v-container>
 </template>
 
@@ -117,7 +119,8 @@
 			click_item:{},
 			dialog:{
 				flag:false
-			}
+			},
+			handle: ""
 		}),
 		created() {
 			this.ywdl = this.$route.query.ywdl
@@ -195,10 +198,16 @@
 			},
 			//打开审批对话框，数据预处理
 			shenpi(item) {
-				console.log(item)
 				this.click_item = item;
 				this.dialog.flag = true;
-				console.log(this.click_item)
+			},
+			huitui(item){
+				this.handle = "back"
+				this.shenpi(item)
+			},
+			tijiao(item){
+				this.handle = "submit"
+				this.shenpi(item)
 			},
 			//业务删除
 			shanchu(item){

@@ -1,13 +1,17 @@
 <template>
-    <v-tooltip bottom>
+    <v-tooltip bottom >
         <template v-slot:activator="{ on, attrs }">
-            <v-btn icon
+            <v-btn :icon="!!icon"
+                   :text="!icon"
                    :style="isActive ? 'background-color:#BDBDBD': ''"
+                   class="pa-0"
+                   color="primary"
                    v-bind="attrs"
                    v-on="on"
                    @click="$emit('click')"
                    :disabled="disabled">
-                <v-icon color="primary">{{icon}}</v-icon>
+                <v-icon color="primary" v-if="!!icon">{{icon}}</v-icon>
+                {{!icon ? text : ''}}
             </v-btn>
         </template>
         <span>{{tip}}</span>
@@ -20,6 +24,7 @@ export default {
     name: "toolbarBtn",
     props:{
         icon:String,
+        text:String,
         tip:String,
         disabled:Boolean,
         active:Boolean,

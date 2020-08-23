@@ -36,15 +36,26 @@
         </v-dialog>
 
         <!--pdf预览-->
+        <v-btn @click="printBtnClick"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               class="btn_fab_r_4 "
+               color="indigo">
+            打印
+        </v-btn>
+        <!--pdf预览-->
         <v-btn @click="pdfBtnClick"
                fixed
                fab
                bottom
                right
                dark
-               class="btn_fab_b_3 "
+               class="btn_fab_r_3 "
                color="green">
-            预览
+            pdf<br>预览
         </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
@@ -53,19 +64,19 @@
                bottom
                right
                dark
-               class="btn_fab_b_2 "
+               class="btn_fab_r_2 "
                color="primary">
             保存
         </v-btn>
-        <v-btn @click="routerBack"
-               fixed
-               fab
-               bottom
-               right
-               dark
-               color="red">
-            返回
-        </v-btn>
+<!--        <v-btn @click="routerBack"-->
+<!--               fixed-->
+<!--               fab-->
+<!--               bottom-->
+<!--               right-->
+<!--               dark-->
+<!--               color="red">-->
+<!--            返回-->
+<!--        </v-btn>-->
     </v-sheet>
 </template>
 
@@ -209,7 +220,7 @@ export default {
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        initHtContentInputText(htnrHtml, ywInfo) {
+        initHtContentInputText(htnrHtml, ywInfo,onlyYwInfo = false) {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -250,7 +261,7 @@ export default {
                             }
                         }
                         if (isFindValue) {
-                            inputDomCfg.value = targetValue
+                            inputDomCfg.value = inputDomCfg.value || targetValue
                             this.setInputDomInnerText(inputDom, targetValue)
                         } else {
                             inputDomCfg.value = undefined
@@ -258,6 +269,9 @@ export default {
                         }
 
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+                        if(onlyYwInfo){
+                            continue
+                        }
                         if (this.history && this.history[inputId]) {
                             let text = this.history[inputId]
                             if (text instanceof Array) {
@@ -269,6 +283,9 @@ export default {
                             this.setInputDomInnerText(inputDom)
                         }
                     } else {
+                        if(onlyYwInfo){
+                            continue
+                        }
                         this.setInputDomInnerText(inputDom)
                     }
                 }
@@ -284,9 +301,9 @@ export default {
         /**
          *  打印按钮
          */
-        pdfBtnClick() {
+       async pdfBtnClick() {
             //自动保存
-            this.saveBtnClick()
+           await this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -295,8 +312,8 @@ export default {
         /**
          * 返回
          */
-        routerBack(){
-            this.saveBtnClick()
+        async routerBack(){
+            await this.saveBtnClick()
             this.$router.back()
         },
 
@@ -309,13 +326,14 @@ export default {
         /**
          *  保存按钮
          */
-        saveBtnClick() {
+        async saveBtnClick() {
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
-            saveContractData(this.ywInfo).then(() => {
+           let resp =await saveContractData(this.ywInfo)
+            if(resp){
                 this.$message.success('保存成功')
-            })
-            saveContractHistoryData(this.htlx, this.history)
+            }
+            await saveContractHistoryData(this.htlx, this.history)
         },
         /**
          *  获取编辑区域的dom
@@ -355,6 +373,8 @@ export default {
                 this.inputCfgInfo = ywInfo.inputCfg
                 this.getEditDom().innerHTML = ywInfo.htnr
 
+                //保存后依然带入申请数据
+                this.initHtContentInputText(ywInfo.htnr, this.ywInfo,true)
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
@@ -387,6 +407,10 @@ export default {
             this.$message.error('参数错误')
         }
     },
+    async beforeRouteLeave(to,from,next){
+        await this.routerBack()
+        next()
+    }
 }
 </script>
 
@@ -395,7 +419,7 @@ export default {
     .page-content {
         height: 100%;
         padding: 20px;
-        margin: 0;
+        margin: 0 0 100px 0;
         outline: none;
         font-size: 12pt;
         font-family: SimSun;
@@ -474,7 +498,8 @@ export default {
         }
 
         .cell {
-            flex: 1;
+            width: 0;
+            flex: 1 ;
             padding: 10px;
             border: black solid 1px;
         }
