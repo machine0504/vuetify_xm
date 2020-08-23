@@ -299,15 +299,8 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
-				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-					console.log('当前业务:并案')
-					if(callback){callback()}
-				}else{
-					await this.$loading.hide();
-					await this.$confirm('参数错误',[{text:'知道了'}])
-				}
-				
+				console.log('gov申请')
+				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
