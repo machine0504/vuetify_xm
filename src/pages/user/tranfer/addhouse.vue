@@ -1,5 +1,6 @@
 <template>
     <div class="page-add-houses  pa-4">
+		<go-back></go-back>
 			<v-form ref="form" lazy-validation >
 				<!-- 活动 -->
 				<template>

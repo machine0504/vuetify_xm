@@ -1,6 +1,7 @@
 <template>
   <v-container fluid>
   <v-container>
+    <go-back></go-back>
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col cols="12" sm="6">

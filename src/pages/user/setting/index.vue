@@ -1,5 +1,6 @@
 <template>
   <v-container>
+    <go-back></go-back>
     <v-tabs fixed-tabs background-color="purple" dark height="64">
       <v-tab v-for="(item,i) in xtmc" :key="i" @click="selectXtmc(item)">{{item}}</v-tab>
     </v-tabs>

@@ -1,5 +1,6 @@
 <template>
   <v-container>
+    <go-back></go-back>
     <v-row dense>
       <v-col cols="12" v-for="item in index" :key="item">
         <v-card elevation="12">

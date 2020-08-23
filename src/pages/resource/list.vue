@@ -1,5 +1,6 @@
 <template>
   <v-container fluid>
+    <go-back></go-back>
     <v-row>
       <v-col cols="12" sm="6">
         <v-text-field v-model="name" color="#9575cd" label="名称" prepend-icon="mdi-panorama" dense></v-text-field>

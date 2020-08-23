@@ -1,6 +1,7 @@
 <template>
   <v-container>
     <v-card elevation="12">
+      <go-back></go-back>
       <v-card-title>
         <span class="headline">单位信息管理</span>
       </v-card-title>
@@ -211,18 +212,22 @@ export default {
     //邀请成员
     async visitMember() {
       //this.$router.replace("/user/visitmember");
-			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-			let shareConfig = {
-				config4: `${grInfo.grqch}(${grInfo.grlb==='用户'?'单位管理员':'法定代表人'}),邀请你加入${grInfo.dwinfo.dwqch}`,
-				config3: `请使用APP应用扫描此二维码`
-			};
-			let sessionId = 'shareConfig_' + this.$bit.uuid();
-			await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-			await this.$loading.hide();
-			this.$bit.router.replace('/share', {
-				share: encodeURIComponent(`bitscan/user/joinunit?dwid=${grInfo.dwinfo.dwid}&dwqch=${grInfo.dwinfo.dwqch}`),
-				shareType: sessionId
-			});
+      let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
+      let shareConfig = {
+        config4: `${grInfo.grqch}(${
+          grInfo.grlb === "用户" ? "单位管理员" : "法定代表人"
+        }),邀请你加入${grInfo.dwinfo.dwqch}`,
+        config3: `请使用APP应用扫描此二维码`,
+      };
+      let sessionId = "shareConfig_" + this.$bit.uuid();
+      await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      await this.$loading.hide();
+      this.$bit.router.replace("/share", {
+        share: encodeURIComponent(
+          `bitscan/user/joinunit?dwid=${grInfo.dwinfo.dwid}&dwqch=${grInfo.dwinfo.dwqch}`
+        ),
+        shareType: sessionId,
+      });
     },
     //解除绑定
     unbind() {
@@ -271,7 +276,7 @@ export default {
           userids: [this.grxh],
         })
         .then((res) => {
-          this.$message.success(res)
+          this.$message.success(res);
           window.location.reload();
         });
     },
@@ -282,7 +287,7 @@ export default {
           userids: [this.grxh],
         })
         .then((res) => {
-          this.$message.success(res)
+          this.$message.success(res);
           window.location.reload();
         });
     },
