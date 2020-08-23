@@ -70,13 +70,13 @@
 						
 				</div>
 			</template>
-			<!-- 付款信息 -->
+			<!-- 收款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length > 0" :data="modulesData.businessinfo"></jdht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
 			</template>
-			<!-- 收件信息 -->
+			<!-- 水电气有线电视过户 -->
 			<template>
-				<express :title="express" v-if="modulesData.jd_gr.length > 0"></express>
+				<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
 			</template>
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">
@@ -103,14 +103,7 @@
 						</v-btn>
 					</div>
 				</div>
-				<!-- 收款信息 -->
-				<template>
-					<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
-				</template>
-				<!-- 水电气有线电视过户 -->
-				<template>
-					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
-				</template>
+				
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt != 'success'">
@@ -160,7 +153,7 @@ import ydht from '@/components/modules/ydht.vue';
 import jdht from '@/components/modules/jdht.vue';
 import express from '@/components/modules/express.vue';
 export default {
-	components: { ydGr,ydF,ydQl, upLoad, gh, ydht, jdht, express },
+	components: { ydGr,ydF,ydQl, upLoad, gh, ydht },
 	data() {
 		return {
 			formRules,
@@ -218,19 +211,19 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			this.hdjdydm = null,
-			this.pageConfig = null,
-			this.ywbh = '',
-			this.ywxh = '',
-			this.hxh = '',
-			this.ywdy = null,
-			this.modulesData = {},
-			this.zjlbData =  [],
-			this.zjlbLoadSt =  '',
-			this.htwh = null,
-			this.htyl = null,
-			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''},
-			this.confirmData = {},
+			this.hdjdydm = null;
+			this.pageConfig = null;
+			this.ywbh = '';
+			this.ywxh = '';
+			this.hxh = '';
+			this.ywdy = null;
+			this.modulesData = {};
+			this.zjlbData =  [];
+			this.zjlbLoadSt =  '';
+			this.htwh = null;
+			this.htyl = null;
+			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''};
+			this.confirmData = {};
 			this.btnType = {
 				type:'',
 				str:'',
