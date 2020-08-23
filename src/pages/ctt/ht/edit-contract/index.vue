@@ -381,7 +381,7 @@ export default {
                 this.inputCfgInfo = editInputCfg
                 this.getEditDom().innerHTML = editContentHtml
 
-                this.initHtContentInputText(editContentHtml, ywInfo)
+                this.initHtContentInputText(editContentHtml, this.ywInfo)
             }
         }else{
             this.$message.error('参数错误')
