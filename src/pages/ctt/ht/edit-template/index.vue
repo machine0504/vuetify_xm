@@ -37,23 +37,22 @@
                 <v-divider vertical></v-divider>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.h1.tip"
-                             :icon="toolbarHandler.h1.icon"
+                             text="标题1"
                              :active="selectionNodeName === 'H2'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h2.click)"></toolbar-btn>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.h2.tip"
-                             :icon="toolbarHandler.h2.icon"
+                             text="标题2"
                              :active="selectionNodeName === 'H4'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h4.click)"></toolbar-btn>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.h3.tip"
-                             :icon="toolbarHandler.h3.icon"
+                             text="标题3"
                              :active="selectionNodeName === 'H5'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h5.click)"></toolbar-btn>
-                <v-divider vertical></v-divider>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.p.tip"
-                             :icon="toolbarHandler.p.icon"
+                             text="段落"
                              :active="selectionNodeName === 'P'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.p.click)"></toolbar-btn>
                 <v-divider vertical></v-divider>
@@ -310,7 +309,7 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 20,
+            toolbarBtnNumber: 23,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',

@@ -209,7 +209,7 @@ export default {
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        initHtContentInputText(htnrHtml, ywInfo) {
+        initHtContentInputText(htnrHtml, ywInfo,onlyYwInfo = false) {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -250,7 +250,7 @@ export default {
                             }
                         }
                         if (isFindValue) {
-                            inputDomCfg.value = targetValue
+                            inputDomCfg.value = inputDomCfg.value || targetValue
                             this.setInputDomInnerText(inputDom, targetValue)
                         } else {
                             inputDomCfg.value = undefined
@@ -258,6 +258,9 @@ export default {
                         }
 
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+                        if(onlyYwInfo){
+                            continue
+                        }
                         if (this.history && this.history[inputId]) {
                             let text = this.history[inputId]
                             if (text instanceof Array) {
@@ -269,6 +272,9 @@ export default {
                             this.setInputDomInnerText(inputDom)
                         }
                     } else {
+                        if(onlyYwInfo){
+                            continue
+                        }
                         this.setInputDomInnerText(inputDom)
                     }
                 }
@@ -355,6 +361,8 @@ export default {
                 this.inputCfgInfo = ywInfo.inputCfg
                 this.getEditDom().innerHTML = ywInfo.htnr
 
+                //保存后依然带入申请数据
+                this.initHtContentInputText(ywInfo.htnr, this.ywInfo,true)
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
