@@ -52,12 +52,13 @@
 		</template>
 		<!-- 按钮区 -->
 		<v-col class="d-flex justify-space-around" cols="12">
-			<v-btn v-if="ifEdit" x-large color="primary" @click="qzx()">
+			<v-btn v-if="ifEdit" color="primary" @click="qzx()">
 				保存
 			</v-btn>
-			<v-btn v-if="showCancelBtn" x-large color="primary" @click="qzxCancel()">
+			<v-btn v-if="showCancelBtn" color="primary" @click="qzxCancel()">
 				注销
 			</v-btn>
+			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
 		</v-col>
 	</v-container>
 </template>

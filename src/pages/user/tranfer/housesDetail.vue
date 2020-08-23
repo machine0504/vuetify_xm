@@ -1,6 +1,5 @@
 <template>
 	<div class="pa-3">
-		<go-back></go-back>
 		<template>
 			<div class="modules-div">
 				<div class="bit-title"><bit-title title="房屋信息"></bit-title></div>
