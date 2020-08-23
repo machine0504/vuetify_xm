@@ -24,7 +24,7 @@
 											<bit-input auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
@@ -39,7 +39,7 @@
 											<!-- 更人 -->
 											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="将登所有权号" ></bit-input>
+													<bit-input auto-grow label="将登所有权证号" ></bit-input>
 												</v-col>
 											</template>
 											<!-- 其他 -->
@@ -57,7 +57,7 @@
 										</template>
 
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
@@ -124,7 +124,7 @@
 										</template>
 										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
