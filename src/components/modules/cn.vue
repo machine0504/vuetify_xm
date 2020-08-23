@@ -10,7 +10,7 @@
           style="text-indent:20px;"
         >本人承诺：本人填报的家庭住房套数真实无误,如不属实,愿意接受税务部门根据《中华人民共和国税收征收管理法》等有关法律法规的规定给予处理。</div>
         <div style="text-indent:20px;" v-if="grData.grlb==='出让方'">卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次出售的房屋）</div>
-        <div style="text-indent:20px;" v-else>卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次购买的房屋）</div>
+        <div style="text-indent:20px;" v-else>买方家庭住房套数申报（登记在本人、配偶名下的住房,含本次购买的房屋）</div>
       </v-card-text>
       <v-card-actions  v-if="grData.grlb==='出让方'">
         <v-container>
