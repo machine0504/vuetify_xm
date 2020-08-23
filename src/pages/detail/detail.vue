@@ -523,58 +523,56 @@ export default {
 		},
 		//提交审核
 		async submitFn(){
-			await this.saveFn(async ()=>{
-				//验证数据
-				let canSave1 = false;
-				let canSave2 = false;
-				this.modulesData.jd_gr.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
-						canSave2 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
-						canSave1 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
-						canSave1 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
-						canSave1 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
-						canSave1 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
-						canSave1 = true;
-					}
-				});
-				let canSave3 = false;
-				this.modulesData.yd_gr.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
-						canSave3 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
-						canSave3 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
-						canSave3 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
-						canSave3 = true;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
-						canSave3 = true;
-					}
-				});
-				//保存数据
-				if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
-					await this.$api.saveData(this.modulesData).then(async res=>{
-						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-							await this.$loading.hide();
-							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-								await this.$bit.router.back();
-							}}])
-						}).catch(async err=>{
-							await this.$loading.hide();
-						});
+			await this.$loading.show();
+			//验证数据
+			let canSave1 = false;
+			let canSave2 = false;
+			this.modulesData.jd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
+					canSave2 = true;
+				}
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
+					canSave1 = true;
+				}
+			});
+			let canSave3 = false;
+			this.modulesData.yd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
+					canSave3 = true;
+				}
+			});
+			//保存数据
+			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
+				await this.saveFn(async ()=>{
+					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+						await this.$loading.hide();
+						await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+							await this.$bit.router.back();
+						}}])
 					}).catch(async err=>{
 						await this.$loading.hide();
-					})
-				}else{
-					await this.$loading.hide();
-					await this.$confirm(`缺少角色!`,[{text:'知道了'}]);
-				}
-			})
+					});
+				})
+			}else{
+				await this.$loading.hide();
+				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
+			}
 		}
 	}
 	
