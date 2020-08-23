@@ -82,6 +82,12 @@ export const zy_query_fy = (zy, pageno, pagesize, data) => http.post('/businessz
 //资源新建
 export const zy_add = (zy, data) => http.post('/businesszy/' + zy + '/save', data);
 
+//详细页面返回
+export const ctt_goBack = (ly) => {
+	ly.back();
+};
+Vue.prototype.$ctt_goBack = ctt_goBack;
+	
 //资源业务列表查询-按业务序号
 export const zyyw_querylist = (ywxh, zy, pageNo, pageSize, data = {}) => http.post('/v1/business/getAllYwByYwxh/page', {
 	currPageNo: pageNo ? pageNo : '1',

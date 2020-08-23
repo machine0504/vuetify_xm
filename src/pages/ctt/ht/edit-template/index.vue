@@ -24,6 +24,7 @@
                           hide-details
                           dense
                           flat
+                          :disabled="!isEditable"
                           @change="onFontFamilySelectChange"></v-select>
                 <v-select v-model="selectionParagraphFontSize"
                           :items="fontSizeItems"
@@ -31,6 +32,7 @@
                           hide-details
                           dense
                           flat
+                          :disabled="!isEditable"
                           @change="onFontSizeSelectChange"></v-select>
                 <v-divider vertical></v-divider>
                 <toolbar-btn :disabled="!isEditable"
@@ -131,7 +133,7 @@
             <div ref="pageContent"
                  class="page-content"
                  :contenteditable="isEditable ? 'true' : 'false'"
-                 @keydown="onContentDivSelect"
+                 @keyup="onContentDivSelect"
                  @click="onContentDivSelect"
                  @input="onInputToParagraph">
             </div>
@@ -196,20 +198,32 @@
                 <v-card-text>
                     <v-row>
                         <v-col cols="12">
-                            <v-text-field v-model="rowNumInInsertTableDialog"
-                                          prefix="行数："
-                                          hide-details
-                                          dense
-                                          type="number"></v-text-field>
+                            <v-slider
+                                v-model="rowNumInInsertTableDialog"
+                                min="1"
+                                max="20"
+                                :label="'行数 '+ rowNumInInsertTableDialog"
+                            ></v-slider>
+<!--                            <v-text-field v-model="rowNumInInsertTableDialog"-->
+<!--                                          prefix="行数："-->
+<!--                                          hide-details-->
+<!--                                          dense-->
+<!--                                          type="number"></v-text-field>-->
                         </v-col>
                     </v-row>
                     <v-row>
                         <v-col cols="12">
-                            <v-text-field v-model="columnNumInInsertTableDialog"
-                                          prefix="列数："
-                                          hide-details
-                                          dense
-                                          type="number"></v-text-field>
+                            <v-slider
+                                v-model="columnNumInInsertTableDialog"
+                                min="1"
+                                max="10"
+                                :label="'列数 ' + columnNumInInsertTableDialog"
+                            ></v-slider>
+<!--                            <v-text-field v-model="columnNumInInsertTableDialog"-->
+<!--                                          prefix="列数："-->
+<!--                                          hide-details-->
+<!--                                          dense-->
+<!--                                          type="number"></v-text-field>-->
                         </v-col>
                     </v-row>
                 </v-card-text>
@@ -235,8 +249,19 @@
                bottom
                right
                dark
+               class="btn_fab_b_2"
                color="primary">
-            保存
+                保存
+        </v-btn>
+        <!--返回按钮-->
+        <v-btn @click="routerBack"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               color="red">
+            返回
         </v-btn>
     </v-sheet>
 </template>
@@ -336,28 +361,30 @@ export default {
         },
         //监听编辑区域select时间，实时获取字体样式信息
         onContentDivSelect() {
-            if (!this.isEditable) {
-                return
-            }
-            console.log('select',window.getSelection())
-            this.tmpSelection = window.getSelection()
-            // console.log('select')
-            let pNode = this.getSelectionParagraph()
-            // console.log(pNode)
-            if (pNode) {
-                this.tmpSelectionParagraphNode = pNode
-                const fontFamily = this.getDomStyle(pNode, 'fontFamily')
-                const fontSize = this.getDomStyle(pNode, 'fontSize')
-                const nodeName = pNode.nodeName
-                const textAlign = this.getDomStyle(pNode, 'textAlign')
-                // const indent = this.getDomStyle(pNode,'textIndent')
-                this.selectionParagraphFontSize = fontSize
-                this.selectionParagraphFontFamily = fontFamily
-                this.selectionNodeName = nodeName
-                this.selectionAlign = textAlign
+            setTimeout(() => {
+                if (!this.isEditable) {
+                    return
+                }
 
-                console.log('style', fontFamily, fontSize, nodeName, textAlign)
-            }
+                // console.log('select')
+                let pNode = this.getSelectionParagraph()
+                // console.log(pNode)
+                if (pNode) {
+                    this.tmpSelection = window.getSelection()
+                    this.tmpSelectionParagraphNode = pNode
+                    const fontFamily = this.getDomStyle(pNode, 'fontFamily')
+                    const fontSize = this.getDomStyle(pNode, 'fontSize')
+                    const nodeName = pNode.nodeName
+                    const textAlign = this.getDomStyle(pNode, 'textAlign')
+                    // const indent = this.getDomStyle(pNode,'textIndent')
+                    this.selectionParagraphFontSize = fontSize
+                    this.selectionParagraphFontFamily = fontFamily
+                    this.selectionNodeName = nodeName
+                    this.selectionAlign = textAlign
+
+                    console.log('style', fontFamily, fontSize, nodeName, textAlign)
+                }
+            } ,0)
         },
         //设置字体大小
         onFontSizeSelectChange() {
@@ -416,6 +443,9 @@ export default {
                     || parent.nodeName === 'H6') {
                     return parent
                 } else if (parent.nodeName === 'DIV') {
+                    if(parent.classList.contains('page-content')){
+                        return parent
+                    }
                     return null
                 } else {
                     return this.getParentParagraphNode(parent)
@@ -710,6 +740,13 @@ export default {
             }
         },
         /**
+         * 返回
+         */
+        routerBack(){
+            this.saveBtnClick()
+            this.$router.back()
+        },
+        /**
          *  获取编辑区域的dom
          */
         getEditDom() {
@@ -738,7 +775,7 @@ export default {
             if (firstChild && firstChild.nodeType === 3) {
                 document.execCommand('formatBlock', false, `<p>`)
             } else if (dom.innerHTML === '<br>') {
-                dom.innerHTML = ''
+                dom.innerHTML = '<p><br></p>'
             }
         },
         /**
@@ -797,6 +834,7 @@ export default {
             }
 
             //加载已有的内容
+            editContentHtml = editContentHtml || '<p><br></p>'
             content.innerHTML = editContentHtml
 
             //筛选所有输入框的id，重置 id的计数器
@@ -845,6 +883,7 @@ export default {
         height: 100%;
         padding: 20px;
         margin: 0;
+        margin-bottom: 100px;
         outline: none;
         font-size: 16px;
         font-family: SimSun;

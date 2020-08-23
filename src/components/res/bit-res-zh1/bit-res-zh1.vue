@@ -2,7 +2,7 @@
 	<div>
 		<v-row>
 			<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
-			    <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="$CT.xzqhItems"
+			   <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="$CT.xzqhItems"
 				tem-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
