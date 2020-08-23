@@ -26,10 +26,10 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">清除</v-btn>
-					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
-					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
-					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
+					<v-btn  v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item)">{{$CT.BACK}}</v-btn>
+					<v-btn  v-if="item.zt == 0" color="primary" @click="shenpi(item)">{{$CT.SUBMIT}}</v-btn>
+					<v-btn  color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
@@ -61,19 +61,19 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn v-if="'zx_tx' == ywdy" x-large color="primary" @click="goCancel(item)">
+						<v-btn v-if="'zx_tx' == ywdy" color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
-						<v-btn v-if="'bg_tx' == ywdy" x-large color="primary" @click="goChange(item)">
+						<v-btn v-if="'bg_tx' == ywdy" color="primary" @click="goChange(item)">
 							变更
 						</v-btn>
-						<v-btn v-if="'cf_tx' == ywdy" x-large color="primary" @click="goSplit(item)">
+						<v-btn v-if="'cf_tx' == ywdy" color="primary" @click="goSplit(item)">
 							拆分
 						</v-btn>
-						<v-btn v-if="'xj_tx' == ywdy" x-large color="primary" @click="zyDetail(item)">
+						<v-btn v-if="'xj_tx' == ywdy" color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
-						<v-btn x-large color="primary" @click="lpb(item)">
+						<v-btn color="primary" @click="lpb(item)">
 							楼盘表
 						</v-btn>
 					</v-card-actions>
@@ -89,6 +89,9 @@
 		<v-btn v-if="'hb_tx' == ywdy" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
+		<div v-if="dialog.flag">
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog"></bit-res-txyj>
+		</div>
 	</v-container>
 </template>
 
@@ -107,7 +110,11 @@
 			yewuItems: [],
 			ziyuanItems: [],
 			selectedItems: [],
-			ywdy:''
+			ywdy:'',
+			click_item:{},
+			dialog:{
+				flag:false
+			}
 		}),
 		created() {
 			this.$getTop()
@@ -199,19 +206,15 @@
 				}
 				return arr
 			},
-			//提交
-			tijiao(item) {
-				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.yewuFresh();
-				})
+			//打开审批对话框，数据预处理
+			shenpi(item) {
+				this.click_item = item;
+				this.dialog.flag = true;
 			},
-			//回退
-			huitui(item) {
-				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
+			doFresh(flag){
+				if(flag){
 					this.yewuFresh();
-				})
+				}
 			},
 			//业务删除
 			shanchu(item){

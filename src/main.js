@@ -12,6 +12,10 @@ import Loading from './components/Loading'
 Vue.use(Loading)
 Vue.prototype.$loading.show();
 
+//引入返回组件
+import goBack from './components/goback'
+Vue.use(goBack)
+
 //公共方法的JS
 import Bit from '@/common/common.js'
 Vue.prototype.$bit = Bit;

@@ -64,7 +64,7 @@ export default {
 					}
 				},
 				{
-					text: '资规',
+					text: '资规局',
 					icon: 'mdi-garage-variant',
 					fn: () => {
 						this.loginFn({
@@ -115,11 +115,7 @@ export default {
 					this.item=Number(i)
 				}
 			}else{
-				if (res.grxh === 71162) {
-					this.item = 5;
-				} else {
-					this.item = 1;
-				}
+				this.item=1
 			}
 		})
 	},

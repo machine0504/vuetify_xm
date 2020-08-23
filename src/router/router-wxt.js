@@ -1,6 +1,14 @@
 //路由 applclfyzy
 export default [
 	{
+		path: '/apply_gov',
+		name: 'apply_gov',
+		component: () => import('@/pages/apply/apply_gov'),
+		meta: {
+			keepAlive: true,
+			auth:true
+		}
+	},{
 		path: '/applyzydy',
 		name: 'applyzydy',
 		component: () => import('@/pages/apply/applyzydy'),
