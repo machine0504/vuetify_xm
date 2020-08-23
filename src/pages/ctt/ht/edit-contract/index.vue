@@ -36,15 +36,26 @@
         </v-dialog>
 
         <!--pdf预览-->
+        <v-btn @click="printBtnClick"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               class="btn_fab_r_4 "
+               color="indigo">
+            打印
+        </v-btn>
+        <!--pdf预览-->
         <v-btn @click="pdfBtnClick"
                fixed
                fab
                bottom
                right
                dark
-               class="btn_fab_b_3 "
+               class="btn_fab_r_3 "
                color="green">
-            预览
+            pdf<br>预览
         </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
@@ -53,19 +64,19 @@
                bottom
                right
                dark
-               class="btn_fab_b_2 "
+               class="btn_fab_r_2 "
                color="primary">
             保存
         </v-btn>
-        <v-btn @click="routerBack"
-               fixed
-               fab
-               bottom
-               right
-               dark
-               color="red">
-            返回
-        </v-btn>
+<!--        <v-btn @click="routerBack"-->
+<!--               fixed-->
+<!--               fab-->
+<!--               bottom-->
+<!--               right-->
+<!--               dark-->
+<!--               color="red">-->
+<!--            返回-->
+<!--        </v-btn>-->
     </v-sheet>
 </template>
 
@@ -396,6 +407,10 @@ export default {
             this.$message.error('参数错误')
         }
     },
+    async beforeRouteLeave(to,from,next){
+        await this.routerBack()
+        next()
+    }
 }
 </script>
 
@@ -404,7 +419,7 @@ export default {
     .page-content {
         height: 100%;
         padding: 20px;
-        margin: 0;
+        margin: 0 0 100px 0;
         outline: none;
         font-size: 12pt;
         font-family: SimSun;

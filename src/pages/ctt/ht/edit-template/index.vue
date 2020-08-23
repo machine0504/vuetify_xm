@@ -244,15 +244,15 @@
             保存
         </v-btn>
         <!--返回按钮-->
-        <v-btn @click="routerBack"
-               fixed
-               fab
-               bottom
-               right
-               dark
-               color="red">
-            返回
-        </v-btn>
+<!--        <v-btn @click="routerBack"-->
+<!--               fixed-->
+<!--               fab-->
+<!--               bottom-->
+<!--               right-->
+<!--               dark-->
+<!--               color="red">-->
+<!--            返回-->
+<!--        </v-btn>-->
     </v-sheet>
 </template>
 
@@ -882,6 +882,10 @@ export default {
         }
 
     },
+    async beforeRouteLeave(to,from,next){
+        await this.routerBack()
+        next()
+    }
 }
 </script>
 
