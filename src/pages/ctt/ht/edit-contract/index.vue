@@ -35,6 +35,49 @@
 
         </v-dialog>
 
+        <!--模版选择dialog-->
+        <v-dialog v-model="isShowTemplateSelectDialog"
+                  persistent
+                  max-width="500">
+            <v-card>
+                <v-card-title >选择模版</v-card-title>
+                <v-card-text class="pa-0">
+                    <v-divider></v-divider>
+                    <v-radio-group v-if="!errorMsg"
+                                   v-model="radioSelected"
+                                   class="pa-0 ma-0"
+                                   style="max-height: 250px;overflow: auto">
+                        <v-radio
+                            v-for="(item ,index ) in htTemplateList"
+                            :key="index"
+                            :label="item.wdmc"
+                            :value="index"
+                            class="px-8 pt-4"
+                        ></v-radio>
+                    </v-radio-group>
+                    <div class="py-4 px-8"
+                         v-else>
+                        {{ errorMsg }}
+                    </div>
+                    <v-divider></v-divider>
+                </v-card-text>
+                <v-card-actions>
+                    <v-spacer></v-spacer>
+                    <v-btn color="primary"
+                           class="mr-4"
+                           @click="$router.back()">
+                        返回
+                    </v-btn>
+                    <v-btn color="primary"
+                           class="mr-4"
+                           :disabled="errorMsg !== ''"
+                           @click="OkBtnClick">
+                        确认
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
+
         <!--pdf预览-->
         <v-btn @click="printBtnClick"
                fixed
@@ -99,6 +142,7 @@ import {
 } from '@/pages/ctt/ht/edit-template/cfg'
 import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {
+    getWdListByWdlbforYw,
     queryContractBaseData,
     queryContractDataByYwbh,
     queryContractHistoryData,
@@ -144,9 +188,24 @@ export default {
             //填写合同时字段
             ywInfo: {},
             history: {},
+            //模版名称
+            isShowTemplateSelectDialog: false,
+            radioSelected: '',
+            htTemplateList: [],
+            errorMsg: '',
         }
     },
     methods: {
+        /**
+         *  模版选择dialog确定按钮
+         */
+        OkBtnClick() {
+            this.templateId = this.htTemplateList[this.radioSelected].wdbm
+            this.htlx = this.templateId
+            this.isShowTemplateSelectDialog = false
+            //原有合同初始化
+            this.contractInitOnMounted()
+        },
         /**
          * 单击输入框后显示 编辑变量 对话框 或者输入选择对话框
          * @param event
@@ -220,7 +279,7 @@ export default {
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        initHtContentInputText(htnrHtml, ywInfo,onlyYwInfo = false) {
+        async initHtContentInputText(htnrHtml, ywInfo,onlyYwInfo = false) {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -290,6 +349,7 @@ export default {
                     }
                 }
             }
+            await this.saveContractOnInit()
         },
         /**
          * 获取默认的输入框配置参数对象
@@ -335,6 +395,14 @@ export default {
             }
             await saveContractHistoryData(this.htlx, this.history)
         },
+        async saveContractOnInit() {
+            this.ywInfo.htnr = this.getEditDom().innerHTML
+            this.ywInfo.inputCfg = this.inputCfgInfo
+            let resp =await saveContractData(this.ywInfo)
+            if(resp){
+                console.log('保存成功')
+            }
+        },
         /**
          *  获取编辑区域的dom
          */
@@ -345,16 +413,10 @@ export default {
             }
             return content
         },
-    },
-    async mounted() {
-        //绑定click事件
-        window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
-        //路由获取参数信息
-        this.htlx = this.$route.query.wdbm
-        this.ywbh = this.$route.query.ywbh
-        this.templateId = this.$route.query.wdbm
-
-        if(this.templateId && this.htlx && this.ywbh){
+        /**
+         * 合同展示页面初始化
+         */
+        async contractInitOnMounted() {
             //查业务以保存的信息
             let ywInfo = await queryContractDataByYwbh({
                 ywbh: this.ywbh,
@@ -374,7 +436,7 @@ export default {
                 this.getEditDom().innerHTML = ywInfo.htnr
 
                 //保存后依然带入申请数据
-                this.initHtContentInputText(ywInfo.htnr, this.ywInfo,true)
+                await this.initHtContentInputText(ywInfo.htnr, this.ywInfo,true)
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
@@ -401,16 +463,50 @@ export default {
                 this.inputCfgInfo = editInputCfg
                 this.getEditDom().innerHTML = editContentHtml
 
-                this.initHtContentInputText(editContentHtml, this.ywInfo)
+                await this.initHtContentInputText(editContentHtml, this.ywInfo)
             }
+        }
+    },
+    async mounted() {
+        //绑定click事件
+        window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
+        //路由获取参数信息
+        this.htlx = this.$route.query.wdbm
+        this.ywbh = this.$route.query.ywbh
+        this.templateId = this.$route.query.wdbm
+        let wdlb = this.$route.query.wdlb
+
+        if(!this.templateId && this.ywbh && wdlb){
+            //查询合同模版列表
+            getWdListByWdlbforYw(wdlb,this.ywbh).then(data =>{
+                console.log(data)
+                if (!(data instanceof Array) || data.length === 0) {
+                    this.errorMsg = '没有可用的合同模版'
+                    this.isShowTemplateSelectDialog = true
+                } else {
+                    this.htTemplateList = data
+                    if(data.length === 1){
+                        this.templateId = this.htTemplateList[0].wdbm
+                        this.htlx = this.templateId
+                        this.isShowTemplateSelectDialog = false
+
+                        //原有合同初始化
+                        this.contractInitOnMounted()
+                    }else{
+                        this.isShowTemplateSelectDialog = true
+                    }
+                }
+            }).catch(() => {
+                this.errorMsg = '没有可用的合同模版'
+                this.isShowTemplateSelectDialog = true
+            })
+
+        }else if(this.templateId && this.ywbh){
+          await this.contractInitOnMounted()
         }else{
             this.$message.error('参数错误')
         }
     },
-    async beforeRouteLeave(to,from,next){
-        await this.routerBack()
-        next()
-    }
 }
 </script>
 
