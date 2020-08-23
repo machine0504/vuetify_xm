@@ -1,6 +1,7 @@
 <template>
   <v-container>
     <v-card class="mx-auto" elevation="12" max-width="1200">
+      <go-back></go-back>
       <v-list-item>
         <v-list-item-avatar color="grey">
           <v-icon size="36">mdi-home-account</v-icon>

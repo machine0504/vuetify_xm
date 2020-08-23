@@ -1,6 +1,7 @@
 <template>
   <v-container>
     <v-card elevation="12">
+      <go-back></go-back>
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>
         <v-toolbar-title>角色切换</v-toolbar-title>
