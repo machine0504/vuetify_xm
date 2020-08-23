@@ -1,6 +1,5 @@
 <template>
   <v-container>
-    <go-back></go-back>
     <v-card elevation="12">
       <v-toolbar color="primary" dark flat>
         <v-icon>mdi-silverware</v-icon>

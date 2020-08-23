@@ -1,7 +1,6 @@
 <template>
   <v-container>
     <v-card class="mx-auto" max-width="400" elevation="12">
-      <go-back></go-back>
       <v-card-text class="text--primary">
         <div>单位管理员邀请你加入</div>
         <div>{{dwqch}}，是否加入?</div>
