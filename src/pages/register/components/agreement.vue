@@ -4,7 +4,7 @@
       <v-col cols="12">
         <v-card elevation="12">
           <v-card-title class="headline">第一条</v-card-title>
-          <v-card-subtitle>迎您进入不动产登记交易税收一体化平台，我们将为您提供安全、便捷的线上申请服务。为了能顺利使用本系统，请您仔细阅读本须知。</v-card-subtitle>
+          <v-card-subtitle>欢迎您进入不动产登记交易税收一体化平台，我们将为您提供安全、便捷的线上申请服务。为了能顺利使用本系统，请您仔细阅读本须知。</v-card-subtitle>
           <v-card-title class="headline">第二条</v-card-title>
           <v-card-subtitle>
             线上办理房屋买卖转移登记需要满足以下条件：1、房屋没有处于抵押状态，且未被法院查封。
