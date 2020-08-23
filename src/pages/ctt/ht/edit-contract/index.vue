@@ -290,9 +290,9 @@ export default {
         /**
          *  打印按钮
          */
-        pdfBtnClick() {
+       async pdfBtnClick() {
             //自动保存
-            this.saveBtnClick()
+           await this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -301,8 +301,8 @@ export default {
         /**
          * 返回
          */
-        routerBack(){
-            this.saveBtnClick()
+        async routerBack(){
+            await this.saveBtnClick()
             this.$router.back()
         },
 
@@ -315,13 +315,14 @@ export default {
         /**
          *  保存按钮
          */
-        saveBtnClick() {
+        async saveBtnClick() {
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
-            saveContractData(this.ywInfo).then(() => {
+           let resp =await saveContractData(this.ywInfo)
+            if(resp){
                 this.$message.success('保存成功')
-            })
-            saveContractHistoryData(this.htlx, this.history)
+            }
+            await saveContractHistoryData(this.htlx, this.history)
         },
         /**
          *  获取编辑区域的dom
@@ -482,7 +483,8 @@ export default {
         }
 
         .cell {
-            flex: 1;
+            width: 0;
+            flex: 1 ;
             padding: 10px;
             border: black solid 1px;
         }

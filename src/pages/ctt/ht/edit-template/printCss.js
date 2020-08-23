@@ -97,13 +97,24 @@ h6 {
 }
 
 .row {
-    display: flex;
+    display: -webkit-flex;
+    display: flex;         
+    display: -webkit-box;  
+    display: -moz-box;   
+    display: -moz-flex;    
+    display: -ms-flexbox;
     padding: 0 20px 0 20px;
 }
 
 .cell {
+    width: 0;
     padding: 10px;
-    flex: 1;
+    -webkit-flex: 1;       
+    -ms-flex: 1;            
+    flex: 1 ;               
+    -webkit-box-flex: 1;   
+    -moz-box-flex: 1; 
+    -webkit-box-flex: 1.0;
     border: black solid 1px;
 }
 `;
