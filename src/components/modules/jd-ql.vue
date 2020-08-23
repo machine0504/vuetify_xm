@@ -18,7 +18,7 @@
 									<!-- 限制权 -->
 									<v-row class="pa-0 ma-0" v-if="config.hdczqllb=='限制权'">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证号" ></bit-input>
+											<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
@@ -39,28 +39,28 @@
 											<!-- 更人 -->
 											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="将登所有权证号" ></bit-input>
+													<bit-input disabled auto-grow label="将登所有权证号" v-model="ql.djywzmzsh"></bit-input>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="权证号" ></bit-input>
+													<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 												</v-col>
 											</template>
 										</template>
 										<!-- hdczqllb：用益权 -->
 										<template v-else-if="config.hdczqllb.indexOf('用益权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="原权证号" ></bit-input>
+												<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzsh"></bit-input>
 											</v-col>
 										</template>
 
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+											<bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
@@ -112,22 +112,22 @@
 											<!-- 更人 并案 -->
 											<template v-if="config.hdczqllb=='所有权抵押权'&&config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="将登抵押权号"></bit-input>
+													<bit-input disabled auto-grow label="将登抵押权号"></bit-input>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-													<bit-input auto-grow label="权证号"></bit-input>
+													<bit-input disabled auto-grow label="权证号"></bit-input>
 												</v-col>
 											</template>
 										</template>
 										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+											<bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
@@ -515,7 +515,10 @@ export default {
 						htsxrq:this.qlDefaultData.syq.htsxrq,
 						htzzrq:this.qlDefaultData.syq.htzzrq,
 						qlqsrq:this.qlDefaultData.syq.qlqsrq,
-						qljsrq:this.qlDefaultData.syq.qljsrq
+						qljsrq:this.qlDefaultData.syq.qljsrq,
+						djywzmzsh:this.qlDefaultData.syq.djywzmzsh,
+						qllx:this.qlDefaultData.syq.qllx,
+						qlxz:this.qlDefaultData.syq.qlxz
 					});
 				}else{
 					if(isTip){
@@ -531,7 +534,10 @@ export default {
 					}
 				})
 				if(canAddDyq){
-					this.qlData.dyq.unshift({});
+					this.qlData.dyq.unshift({
+						qllx:this.qlDefaultData.dyq.qllx,
+						qlxz:this.qlDefaultData.dyq.qlxz
+					});
 				}else{
 					if(isTip){
 						this.$message.warning('请先完善权利人信息!');

@@ -65,10 +65,19 @@
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
+							<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,ql:sort.ql,...ywdy.hddy}"></yd-ql>
 						</template>
 						
 				</div>
+			</template>
+			
+			<!-- 收款信息 -->
+			<template>
+				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+			</template>
+			<!-- 水电气有线电视过户-卖方 -->
+			<template>
+				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
 			</template>
 			
 			<!-- 下一步 填写合同-->
@@ -98,13 +107,22 @@
 						</v-btn>
 					</div>
 				</div>
-				<!-- 收款信息 -->
-				<template>
-					<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
-				</template>
-				<!-- 水电气有线电视过户-卖方 -->
-				<template>
-					<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
+				<!-- 登记费和工本费 -->
+				<template v-if="ywbh&&fyData.length>0">
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="登记费和工本费"></bit-title></div>
+						<div class="modules-content">
+							<v-card outlined>
+								<v-card-text class="pa-2 pb-3">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-for="(fy,index) in fyData" :key="index">
+											<bit-input required uppercase auto-grow :label="fy.sfzjlb" v-model="fy.xzhbqfs" suffix="元" :rules="formRules.moneyRules"></bit-input>
+										</v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+					</div>
 				</template>
 				<!-- 上传资料-->
 				<div class="modules-div">
@@ -153,7 +171,7 @@ import ydGr from '@/components/modules/yd-gr.vue';
 import jdGr from '@/components/modules/jd-gr.vue';
 import ydF from '@/components/modules/yd-f.vue';
 import jdF from '@/components/modules/jd-f.vue';
-import ydQl from '@/components/modules/yd-ql.vue';
+import ydQl from '@/components/modules/yd-ql-1.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ydht from "@/components/modules/ydht.vue";
 import gh from "@/components/modules/gh.vue";
@@ -197,6 +215,7 @@ export default {
 					xzq:{}
 				}
 			},
+			fyData:[],
 			canEdit:true
 		};
 	},
@@ -227,25 +246,39 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			this.hdjdydm = null,
-			this.pageConfig = null,
-			this.ywbh = '',
-			this.ywxh = '',
-			this.hxh = '',
-			this.ywdy = null,
-			this.modulesData = {},
-			this.zjlbData =  [],
-			this.zjlbLoadSt =  '',
-			this.htwh = null,
-			this.htyl = null,
-			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''},
-			this.confirmData = {},
+			this.hdjdydm = null;
+			this.pageConfig = null;
+			this.ywbh = '';
+			this.ywxh = '';
+			this.hxh = '';
+			this.ywdy = null;
+			this.modulesData = {};
+			this.zjlbData =  [];
+			this.zjlbLoadSt =  '';
+			this.htwh = null;
+			this.htyl = null;
+			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''};
+			this.confirmData = {};
 			this.btnType = {
 				type:'',
 				str:'',
 				path:'',
 				param:''
-			}
+			};
+			this.qlDefaultData={
+				jd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				},
+				yd:{
+					syq:{},
+					dyq:{},
+					yyq:{},
+					xzq:{}
+				}
+			};
 			if(this.$route.query.ywxh){
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
@@ -323,7 +356,15 @@ export default {
 				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
 				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
 				this.qlDefaultData.jd.syq.qljsrq = this.qlDefaultData.jd.syq.qljsrq?this.qlDefaultData.jd.syq.qljsrq:this.modulesData.yd_ql.syq[0].qljsrq;
-						
+				this.qlDefaultData.jd.syq.djywzmzsh = this.qlDefaultData.jd.syq.djywzmzsh?this.qlDefaultData.jd.syq.djywzmzsh:this.modulesData.yd_ql.syq[0].djywzmzsh;
+				this.qlDefaultData.jd.syq.qllx = this.qlDefaultData.jd.syq.qllx?this.qlDefaultData.jd.syq.qllx:this.modulesData.yd_ql.syq[0].qllx;
+				this.qlDefaultData.jd.syq.qlxz = this.qlDefaultData.jd.syq.qlxz?this.qlDefaultData.jd.syq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
+				
+				this.qlDefaultData.jd.dyq.qllx = this.qlDefaultData.jd.dyq.qllx?this.qlDefaultData.jd.dyq.qllx:this.modulesData.yd_ql.syq[0].qllx;
+				this.qlDefaultData.jd.dyq.qlxz = this.qlDefaultData.jd.dyq.qlxz?this.qlDefaultData.jd.dyq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
+				
+				
+					
 				this.isLoad = false;
 				await this.$loading.hide();
 				this.$refs.jdgr.forEach(val=>{
@@ -390,16 +431,35 @@ export default {
 			//保存
 			await this.saveFn(async()=>{
 				await this.getRightHolderConfirmData(async ()=>{
-					//获取合同
-					await this.queryhtpageFn(async()=>{
-						if(this.htwh){
-							await this.$bit.router.push(`${this.htwh[0].lj}`);
-						}else{
-							await this.getZjlbFn();
-						}
-					});
+					await this.getBdcFeiYongFn(async ()=>{
+						//获取合同
+						await this.queryhtpageFn(async()=>{
+							if(this.htwh){
+								await this.$bit.router.push(`${this.htwh[0].lj}`);
+							}else{
+								await this.getZjlbFn();
+							}
+						});
+					})
 				})
 			});
+		},
+		//根据ywbh获取登记费和工本费
+		async getBdcFeiYongFn(callback){
+			await this.$http.post('/sfzj/dealBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
+				this.fyData = res;
+				if(callback){callback()}
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//保存登记费和工本费
+		async saveBdcFeiYongFn(callback){
+			await this.$http.post('/sfzj/saveBdcFeiYong',{data:this.fyData},{bitload:false}).then(async res=>{
+				if(callback){callback()}
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
