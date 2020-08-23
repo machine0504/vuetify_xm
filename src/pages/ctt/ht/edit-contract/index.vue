@@ -209,7 +209,7 @@ export default {
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        initHtContentInputText(htnrHtml, ywInfo) {
+        initHtContentInputText(htnrHtml, ywInfo,onlyYwInfo = false) {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -250,7 +250,7 @@ export default {
                             }
                         }
                         if (isFindValue) {
-                            inputDomCfg.value = targetValue
+                            inputDomCfg.value = inputDomCfg.value || targetValue
                             this.setInputDomInnerText(inputDom, targetValue)
                         } else {
                             inputDomCfg.value = undefined
@@ -258,6 +258,9 @@ export default {
                         }
 
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+                        if(onlyYwInfo){
+                            continue
+                        }
                         if (this.history && this.history[inputId]) {
                             let text = this.history[inputId]
                             if (text instanceof Array) {
@@ -269,6 +272,9 @@ export default {
                             this.setInputDomInnerText(inputDom)
                         }
                     } else {
+                        if(onlyYwInfo){
+                            continue
+                        }
                         this.setInputDomInnerText(inputDom)
                     }
                 }
@@ -284,9 +290,9 @@ export default {
         /**
          *  打印按钮
          */
-        pdfBtnClick() {
+       async pdfBtnClick() {
             //自动保存
-            this.saveBtnClick()
+           await this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -295,8 +301,8 @@ export default {
         /**
          * 返回
          */
-        routerBack(){
-            this.saveBtnClick()
+        async routerBack(){
+            await this.saveBtnClick()
             this.$router.back()
         },
 
@@ -309,13 +315,14 @@ export default {
         /**
          *  保存按钮
          */
-        saveBtnClick() {
+        async saveBtnClick() {
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
-            saveContractData(this.ywInfo).then(() => {
+           let resp =await saveContractData(this.ywInfo)
+            if(resp){
                 this.$message.success('保存成功')
-            })
-            saveContractHistoryData(this.htlx, this.history)
+            }
+            await saveContractHistoryData(this.htlx, this.history)
         },
         /**
          *  获取编辑区域的dom
@@ -355,6 +362,8 @@ export default {
                 this.inputCfgInfo = ywInfo.inputCfg
                 this.getEditDom().innerHTML = ywInfo.htnr
 
+                //保存后依然带入申请数据
+                this.initHtContentInputText(ywInfo.htnr, this.ywInfo,true)
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
@@ -474,7 +483,8 @@ export default {
         }
 
         .cell {
-            flex: 1;
+            width: 0;
+            flex: 1 ;
             padding: 10px;
             border: black solid 1px;
         }
