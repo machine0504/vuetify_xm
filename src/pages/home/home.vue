@@ -130,7 +130,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">统一资源关系</span>
-            </v-col> -->
+            </v-col>-->
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -162,7 +162,7 @@
                 lazy-src="../../assets/loading.gif"
               ></v-img>
               <span class="icon-text">资源管理</span>
-            </v-col> -->
+            </v-col>-->
             <!-- <v-col
               :cols="cols"
               align="center"
@@ -263,7 +263,7 @@ export default {
       isdwadmin: false, //是否单位管理员：true是，false否
       isfrdb: false, //是否法定代表人
       dwxh: null,
-      wfqtest:""
+      wfqtest: "",
     };
   },
   async created() {
@@ -283,7 +283,10 @@ export default {
       this.height = 150;
     }
     //判断是否登录没有登录跳往登录页
-    if (this.$bit.storage.getItem("isToken") &&this.$bit.storage.getItem("isLogin")) {
+    if (
+      this.$bit.storage.getItem("isToken") &&
+      this.$bit.storage.getItem("isLogin")
+    ) {
       await this.$loading.show();
       await this.$api
         .getGrInfo()
@@ -296,7 +299,7 @@ export default {
         })
         .catch((err) => {});
     } else {
-      if (window.baseConfig.versionType=='必特思维') {
+      if (window.baseConfig.versionType == "必特思维") {
         this.$confirm("未登录或登录已过期!code_003", [
           {
             text: "知道了",
@@ -332,7 +335,7 @@ export default {
         ]);
       }
     }
-    this.wfqtest=JSON.parse(localStorage.getItem('_userinfo')).grxh
+    this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).grxh;
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -372,7 +375,7 @@ export default {
     // }
   },
   methods: {
-    async test(){
+    async test() {
       // alert(111)
       // await window.bitPlugins.bitKyc({
       //   grqch: "黄祖江",//姓名
@@ -382,24 +385,21 @@ export default {
       //   alert(JSON.parse(res))
       //   // res = JSON.parse(res);//字符串转对象
       //   if(res.msg == "活体核验成功"){
-
       //   }else{
       //     this.$message.error(res.msg);
       //   }
       // }).catch(err=>{
       //   alert(333)
-			// 	if(err.data){
-			// 		if(err.data.resultStatus){
-			// 			if(err.data.resultStatus == '6001'){
-			// 				window.bitPlugins.goBackLyg().then(res3=>{
-			// 				})
-			// 			}
-			// 		}
-			// 	}
+      // 	if(err.data){
+      // 		if(err.data.resultStatus){
+      // 			if(err.data.resultStatus == '6001'){
+      // 				window.bitPlugins.goBackLyg().then(res3=>{
+      // 				})
+      // 			}
+      // 		}
+      // 	}
       // })
-
       // this.$router.replace("/test");
-
       // if(window.baseConfig.versionType.indexOf('lyg')!=-1){
       //   alert(111);
       //   window.bitPlugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
@@ -408,26 +408,21 @@ export default {
       //   window.location.href = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
       // }
       // window.location.href = "http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1";
-
-        // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
-
-        // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
-        //   credentials: 'include',
-        // }).then(res => res.blob().then(blob => {
-        //     let url = window.URL.createObjectURL(blob);
-        //     let link = document.createElement('a');
-        //     link.style.display = 'none';
-        //     link.href = url;
-        //     link.setAttribute('download','download.pdf');
-        //     document.body.appendChild(link);
-        //     link.click()
-        //     alert("aaa");
-        // }))
-
+      // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
+      // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
+      //   credentials: 'include',
+      // }).then(res => res.blob().then(blob => {
+      //     let url = window.URL.createObjectURL(blob);
+      //     let link = document.createElement('a');
+      //     link.style.display = 'none';
+      //     link.href = url;
+      //     link.setAttribute('download','download.pdf');
+      //     document.body.appendChild(link);
+      //     link.click()
+      //     alert("aaa");
+      // }))
       // window.open('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004');
-
       // this.$router.replace("/pdfView2");
-
       // let _this = this
       // let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
       // alert(platform);
@@ -439,49 +434,60 @@ export default {
       // }
     },
     onFileSystemSuccess(fileSystem) {
-        let _this = this
-        let entry = "";
-        let platform = device.platform.toLowerCase()
-        if (platform === "android") {
-            entry = fileSystem;
-        } else {
-            entry = fileSystem.root;
-        }
-        entry.getDirectory("Cordova", {
-            create: true,
-            exclusive: false
-        }, _this.onGetDirectorySuccess, _this.onGetDirectoryFail);
+      let _this = this;
+      let entry = "";
+      let platform = device.platform.toLowerCase();
+      if (platform === "android") {
+        entry = fileSystem;
+      } else {
+        entry = fileSystem.root;
+      }
+      entry.getDirectory(
+        "Cordova",
+        {
+          create: true,
+          exclusive: false,
+        },
+        _this.onGetDirectorySuccess,
+        _this.onGetDirectoryFail
+      );
     },
     onGetDirectorySuccess(dir) {
-        let _this = this
-        this.cdr = dir;
-        dir.getFile(_this.fileName, {
-            create: true,
-            exclusive: false
-        }, _this.downloadFile, _this.errorHandler);
+      let _this = this;
+      this.cdr = dir;
+      dir.getFile(
+        _this.fileName,
+        {
+          create: true,
+          exclusive: false,
+        },
+        _this.downloadFile,
+        _this.errorHandler
+      );
     },
     downloadFile(fileEntry) {
-        this.$toast('正在下载...');
-        let fileTransfer = new FileTransfer();
-        let _this = this
-        fileTransfer.download(
-            encodeURI('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004'), //uri网络下载路径
-            fileEntry.toURL(), //文件本地存储路径
-            function (entry) {
-                _this.$toast('下载成功');
-            },
-            function (error) {
-                _this.$toast('下载失败');
-            },
-            false, {
-                headers: {
-                    'Authorization': `Bearer ${localStorage.getItem('CFA0')}`
-                },
-            }
-        );
+      this.$toast("正在下载...");
+      let fileTransfer = new FileTransfer();
+      let _this = this;
+      fileTransfer.download(
+        encodeURI(
+          "http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004"
+        ), //uri网络下载路径
+        fileEntry.toURL(), //文件本地存储路径
+        function (entry) {
+          _this.$toast("下载成功");
+        },
+        function (error) {
+          _this.$toast("下载失败");
+        },
+        false,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("CFA0")}`,
+          },
+        }
+      );
     },
-
-
 
     //角色菜单
     async rolesData(e) {
@@ -528,6 +534,9 @@ export default {
                   }
                 }
               });
+              //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              this.expanArray = spellRow(this.expanArray);
               // this.inite();
             });
         } else if (e.dwinfo.dwlb === "开发企业") {
@@ -756,7 +765,7 @@ export default {
       let res = JSON.parse(localStorage.getItem("_userinfo"));
       await this.rolesData(res);
       if (res.dwinfo !== undefined) {
-        if (res.dwinfo.dwlb !== "住建/房管" && res.dwinfo.dwlb !== "资规局") {
+        if (res.dwinfo.dwlb !== "住建/房管") {
           this.listshow = true;
         } else {
           //住建/房管时，显示交易类查询图标
@@ -854,7 +863,7 @@ export default {
             {
               text: "知道了",
               onPress: async () => {
-                if (window.baseConfig.versionType=='必特思维') {
+                if (window.baseConfig.versionType == "必特思维") {
                   await this.$router.replace("/login");
                 }
               },
