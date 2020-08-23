@@ -23,16 +23,16 @@
 								<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
+								<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-select auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+								<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+								<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+								<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>

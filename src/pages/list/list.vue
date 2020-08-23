@@ -71,7 +71,8 @@
 					<template v-slot:item.sfcf="{ item }">
 						<!-- 业务办理 房 -->
 						<template v-if="listType == 'YWBLF'">
-							<span style="color: #ff5252;font-weight: 700;">{{item.sfcf}}</span>
+							<span v-if="item.sfcf=='是'" style="color: #ff5252;font-weight: 700;">{{item.sfcf}}</span>
+							<span v-else style="font-weight: 700;">{{item.sfcf}}</span>
 						</template>
 					</template>
 					
@@ -79,7 +80,8 @@
 					<template v-slot:item.sfdy="{ item }">
 						<!-- 业务办理 房 -->
 						<template v-if="listType == 'YWBLF'">
-							<span style="color: #ff5252;font-weight: 700;">{{item.sfdy}}</span>
+							<span v-if="item.sfdy=='是'" style="color: #ff5252;font-weight: 700;">{{item.sfdy}}</span>
+							<span v-else style="font-weight: 700;">{{item.sfdy}}</span>
 						</template>
 					</template>
 					
