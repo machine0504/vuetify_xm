@@ -28,7 +28,7 @@
 		</template>
 		<!-- 按钮区 -->
 		<v-col v-if="is_show_btn" class="d-flex justify-space-around" cols="12">
-			<v-btn x-large color="primary" @click="change()">
+			<v-btn color="primary" @click="change()">
 				保存
 			</v-btn>
 		</v-col>

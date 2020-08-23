@@ -15,10 +15,10 @@
 		</template>
 		<!-- 按钮区 -->
 		<v-col v-if="is_show_btn" class="d-flex justify-space-around" cols="12">
-			<v-btn v-if="ywxh==7693" x-large color="primary" @click="save()">
+			<v-btn v-if="ywxh==7693" color="primary" @click="save()">
 				保存
 			</v-btn>
-			<v-btn v-if="ywxh==7703" x-large color="primary" @click="cancel()">
+			<v-btn v-if="ywxh==7703" color="primary" @click="cancel()">
 				注销
 			</v-btn>
 		</v-col>

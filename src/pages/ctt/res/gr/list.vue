@@ -32,10 +32,10 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">清除</v-btn>
-					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
-					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
+					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">回退</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">清除</v-btn>
+					<v-btn v-if="item.zt == 0" color="primary" @click="tijiao(item)">提交</v-btn>
+					<v-btn color="primary" @click="detail(item)">详情</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
@@ -72,13 +72,13 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn v-if="ywxh==7703" x-large color="primary" @click="goCancel(item)">
+						<v-btn v-if="ywxh==7703" color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
-						<v-btn v-if="ywxh==7713" x-large color="primary" @click="goChange(item)">
+						<v-btn v-if="ywxh==7713" color="primary" @click="goChange(item)">
 							变更
 						</v-btn>
-						<v-btn v-if="ywxh==7693" x-large color="primary" @click="zyDetail(item)">
+						<v-btn v-if="ywxh==7693" color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
 					</v-card-actions>

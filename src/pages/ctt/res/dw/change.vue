@@ -22,9 +22,9 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<!-- 控制填写阶段可以进行变更 -->
-					<v-btn v-if="ywxh==7663" x-large color="primary" @click="change()">保存</v-btn>
-					<v-btn v-if="yewuMap.hdwzh != '首活动' && yewuMap.ywbh !=null" x-large color="primary" @click="huitui(yewuMap)">回退</v-btn>
-					<v-btn v-if="yewuMap.zt == 0" x-large color="primary" @click="tijiao(yewuMap)">{{yewuMap.hdwzh != '尾活动'?'提交':'办结'}}</v-btn>
+					<v-btn v-if="ywxh==7663" color="primary" @click="change()">保存</v-btn>
+					<v-btn v-if="yewuMap.hdwzh != '首活动' && yewuMap.ywbh !=null" color="primary" @click="huitui(yewuMap)">回退</v-btn>
+					<v-btn v-if="yewuMap.zt == 0" color="primary" @click="tijiao(yewuMap)">{{yewuMap.hdwzh != '尾活动'?'提交':'办结'}}</v-btn>
 				</v-card-actions>
 			</v-card>
 		</template>
