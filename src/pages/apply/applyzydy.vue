@@ -156,6 +156,7 @@
 	</div>
 </template>
 <script>
+import modulesConfig from '@/common/modulesConfig.js';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -245,8 +246,8 @@ export default {
 				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
 				this.ywxh = this.$route.query.ywxh;
 				this.hxh = this.$route.query.hxh?this.$route.query.hxh:'';
-				await this.getPageConfigFn(async()=>{
-					await this.getYwdyFn(async ()=>{
+				await this.getYwdyFn(async()=>{
+					await this.getPageConfigFn(async ()=>{
 						await this.getHouseDetail();
 					})
 				})

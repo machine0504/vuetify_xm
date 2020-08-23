@@ -342,9 +342,17 @@ export default {
 		goApplyFn(item){
 			let path ;
 			if((this.ywdy.hddy.hdczqllb == "所有权抵押权") && (this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1)){
-			    path = "/applyzydy";//并案
+				if(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院'){
+					path = "/apply_gov";
+				}else{
+					path = "/applyzydy";//并案
+				} 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
-			    path = "/applyzy";//转移
+			    if(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院'){
+			    	path = "/apply_gov";
+			    }else{
+			    	path = "/applyzy";//转移
+			    } 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更物") != -1){
