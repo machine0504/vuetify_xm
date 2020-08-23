@@ -17,7 +17,7 @@
 					<v-card-actions>
 						<v-spacer></v-spacer>
 						<v-btn color="red lighten-4" @click="dialog.flag = false" rounded>取消</v-btn>
-						<v-btn v-if="click_item.zt == 0" color="blue lighten-4" rounded @click="shenpi(click_item)">
+						<v-btn color="blue lighten-4" rounded @click="shenpi(click_item)">
 							确认
 						</v-btn>
 					</v-card-actions>
@@ -47,6 +47,9 @@
 					type: String,
 					default: "xzqhxh"
 				},
+				handle: {
+					type: String,
+				}
 			},
 			data() {
 				return {
@@ -83,10 +86,10 @@
 				},
 				//审批
 				shenpi(item){
-					if(this.click_item.hdwzh != '首活动'){
-						this.huitui(item)
-					}else{
+					if(this.handle == 'submit'){
 						this.tijiao(item)
+					}else{
+						this.huitui(item)
 					}
 				},
 				//提交
