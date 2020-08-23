@@ -6,10 +6,10 @@
                    style="box-shadow: none">
             <template v-for="n in steps.length">
                 <v-stepper-step
-                        :key="`${n}-step`"
-                        :step="n"
-                        @click="stepClick(n)">
-                    {{steps[n -1].title}}
+                    :key="`${n}-step`"
+                    :step="n"
+                    @click="stepClick(n)">
+                    {{ steps[n - 1].title }}
                 </v-stepper-step>
 
 
@@ -28,226 +28,262 @@
                 </v-stepper-content>
             </template>
         </v-stepper>
-        <v-btn
-                v-if="zhbm"
-                @click="applyTemplateOnZh"
-                fixed
-                fab
-                bottom
-                right
-                dark
-                color="primary"
-                style="bottom: 76px"
-
+        <v-btn fixed
+               right
+               bottom
+               fab
+               dark
+               class="btn_fab_r_2"
+               color="green"
+               @click="saveHt"
         >
-           加载<br/>模板
+            保存
         </v-btn>
-        <v-speed-dial
-                v-model="operation"
-                bottom
-                right
-                fixed
-                direction="left"
-                @click.stop="operation = !operation"
-                :open-on-hover="$vuetify.breakpoint.mdAndUp"
-                transition="slide-x-reverse-transition"
+        <v-btn fixed
+               right
+               bottom
+               fab
+               dark
+               class="btn_fab_r_3"
+               color="indigo"
+               v-if="stepNow < steps.length"
+               @click="nextStep"
         >
-            <template v-slot:activator>
-                <v-btn
-                        v-model="operation"
-                        color="blue darken-2"
-                        dark
-                        fab
+            下一章
+        </v-btn>
+        <v-btn fixed
+               right
+               bottom
+               fab
+               dark
+               v-if="stepNow !== 1"
+               :class="stepNow < steps.length? 'btn_fab_r_4' : 'btn_fab_r_3'"
+               color="red"
+               @click="previousStep"
+        >
+            上一章
+        </v-btn>
 
-                >
-                    <v-icon v-if="operation">mdi-close</v-icon>
-                    <v-icon v-else>mdi-plus</v-icon>
-                </v-btn>
-            </template>
-            <v-btn
-                    fab
-                    dark
-                    color="green"
-                    @click="saveHt"
-            >
-                保存
-            </v-btn>
-            <v-btn
-                    fab
-                    dark
-                    color="indigo"
-                    v-if="stepNow < steps.length"
-                    @click="nextStep"
-            >
-                下一章
-            </v-btn>
-            <v-btn
-                    fab
-                    dark
-                    v-if="stepNow !== 1"
-                    color="red"
-                    @click="previousStep"
-            >
-                上一章
-            </v-btn>
-        </v-speed-dial>
+        <!--        <v-btn-->
+        <!--                v-if="zhbm"-->
+        <!--                @click="applyTemplateOnZh"-->
+        <!--                fixed-->
+        <!--                fab-->
+        <!--                bottom-->
+        <!--                right-->
+        <!--                dark-->
+        <!--                color="primary"-->
+        <!--                style="bottom: 76px"-->
+
+        <!--        >-->
+        <!--           加载<br/>模板-->
+        <!--        </v-btn>-->
+        <!--        <v-speed-dial-->
+        <!--                v-model="operation"-->
+        <!--                bottom-->
+        <!--                right-->
+        <!--                fixed-->
+        <!--                direction="left"-->
+        <!--                @click.stop="operation = !operation"-->
+        <!--                :open-on-hover="$vuetify.breakpoint.mdAndUp"-->
+        <!--                transition="slide-x-reverse-transition"-->
+        <!--        >-->
+        <!--            <template v-slot:activator>-->
+        <!--                <v-btn-->
+        <!--                        v-model="operation"-->
+        <!--                        color="blue darken-2"-->
+        <!--                        dark-->
+        <!--                        fab-->
+
+        <!--                >-->
+        <!--                    <v-icon v-if="operation">mdi-close</v-icon>-->
+        <!--                    <v-icon v-else>mdi-plus</v-icon>-->
+        <!--                </v-btn>-->
+        <!--            </template>-->
+        <!--            <v-btn-->
+        <!--                    fab-->
+        <!--                    dark-->
+        <!--                    color="green"-->
+        <!--                    @click="saveHt"-->
+        <!--            >-->
+        <!--                保存-->
+        <!--            </v-btn>-->
+        <!--            <v-btn-->
+        <!--                    fab-->
+        <!--                    dark-->
+        <!--                    color="indigo"-->
+        <!--                    v-if="stepNow < steps.length"-->
+        <!--                    @click="nextStep"-->
+        <!--            >-->
+        <!--                下一章-->
+        <!--            </v-btn>-->
+        <!--            <v-btn-->
+        <!--                    fab-->
+        <!--                    dark-->
+        <!--                    v-if="stepNow !== 1"-->
+        <!--                    color="red"-->
+        <!--                    @click="previousStep"-->
+        <!--            >-->
+        <!--                上一章-->
+        <!--            </v-btn>-->
+        <!--        </v-speed-dial>-->
     </div>
 </template>
 
 <script>
-    import {steps, chapters} from './cfg'
-    import {
-        queryContractDataByYwbh,
-        saveContractData,
-        htlx,
-        queryContractHistoryData,
-        saveContractHistoryData,
-		SAVE_SUCCESS_MSG
-    } from '@/apis/ctt-ht'
+import {steps, chapters} from './cfg'
+import {
+    queryContractDataByYwbh,
+    saveContractData,
+    htlx,
+    queryContractHistoryData,
+    saveContractHistoryData,
+    SAVE_SUCCESS_MSG
+} from '@/apis/ctt-ht'
 
-    export default {
-        name: "xfht",
-        components: {
-            ...chapters()
-        },
-        data() {
-            return {
-                operation: true,
-                stepNow: 1,
-                steps,
-                //业务Json数据
-                ywInfo: {
-                    zrf: [{}],
-                    srf: [{
-                        srfdlr: [{}]
-                    }],
-                    jjjg: {},
-                    h: [{}]
-                },
-                htnr: {},
-                ycnr:{},
-                //幢编码用于模板使用
-                zhbm: undefined,
-            }
-        },
-        computed: {},
-        watch: {
-            steps(val) {
-                if (this.stepNow > val.length) {
-                    this.stepNow = val.length
-                }
+export default {
+    name: "xfht",
+    components: {
+        ...chapters()
+    },
+    data() {
+        return {
+            operation: true,
+            stepNow: 1,
+            steps,
+            //业务Json数据
+            ywInfo: {
+                zrf: [{}],
+                srf: [{
+                    srfdlr: [{}]
+                }],
+                jjjg: {},
+                h: [{}]
             },
-        },
-        methods: {
-            previousStep() {
-                if (this.stepNow > 1) {
-                    this.stepNow = this.stepNow - 1
-                }
-            },
-            nextStep() {
-                if (this.stepNow < this.steps.length) {
-                    this.stepNow = this.stepNow + 1
-                }
-            },
-            stepClick(val) {
-                if (val === this.stepNow) {
-                    this.stepNow = 0
-                } else {
-                    this.stepNow = val
-                }
-            },
-            saveHt() {
-                let data = {...this.ywInfo}
-                this.htnr.hasSaved = true
-                data.htnr = this.htnr
-                //发送请求
-                saveContractData(data).then(() => {
-                    this.$message.success(SAVE_SUCCESS_MSG)
-                })
-                saveContractHistoryData(htlx.spxfht,this.ycnr)
-            },
-            applyTemplateOnZh(){
-                let data = {
-                    "ywbh": this.zhbm,
-                    "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
-                }
-                queryContractDataByYwbh(data).then((res) => {
-                    //只替编辑的换合同内容
-                    if(res.htnr){
-                        this.htnr = res.htnr
-                    }else{
-                        this.htnr = {}
-                    }
-                    // this.$message.success('模板应用成功')
-                })
-            }
-        },
-        mounted() {
-            this.zhbm = this.$route.query.zhbm
-            //获取请求数据
-            if (this.$route.query.ywbh) {
-                let data = {
-                    "ywbh": this.$route.query.ywbh,
-                    "htlx": htlx.spxfht
-                }
-                queryContractDataByYwbh(data).then((res) => {
-                    this.ywInfo = res
-                    this.htnr = this.ywInfo.htnr
-					//未保存过当前业务的合同数据，【计价方式，单价币种，单价，总价币种，总价】，取业务返回的数据
-					if(!this.htnr || !this.htnr.hasSaved){
-						console.log("未保存过当前业务的合同数据");
-						this.htnr.t7p1_1 = this.ywInfo.t6p1_1;
-						this.htnr.t7p3_1 = this.ywInfo.t6p3_1;
-						this.htnr.t7p3_2 = this.ywInfo.t6p3_2;
-						this.htnr.t7p3_3 = this.ywInfo.t6p2_3;
-						this.htnr.t7p3_4 = this.ywInfo.t6p3_4;
-						console.log("this.htnr.t7p1_1",this.ywInfo.t6p1_1,this.htnr.t7p1_1)
-					}
-                    //户中层高，阳台数等数据分配其他变量保存
-                    if(!this.htnr.hInfo){
-                        this.htnr.hInfo = []
-                    }
-                    for(let index = 0; index < this.ywInfo.h.length; index++){
-                        if(!this.htnr.hInfo[index]){
-                            this.htnr.hInfo[index] = {}
-                        }
-                        this.htnr.hInfo[index] = {...this.ywInfo.h[index],...this.htnr.hInfo[index]}
-                    }
-                })
-            } else {
-                this.$message.error('未获取到 ywbh的值')
-            }
-            //加载预存数据
-            queryContractHistoryData(htlx.spxfht).then(resp => {
-                this.ycnr = resp.ycnr
-            })
-        },
-        beforeRouteLeave(to,from,next){
-            if(!this.htnr.hasSaved){
-                this.saveHt()
-            }
-						next()
+            htnr: {},
+            ycnr: {},
+            //幢编码用于模板使用
+            zhbm: undefined,
         }
+    },
+    computed: {},
+    watch: {
+        steps(val) {
+            if (this.stepNow > val.length) {
+                this.stepNow = val.length
+            }
+        },
+    },
+    methods: {
+        previousStep() {
+            if (this.stepNow > 1) {
+                this.stepNow = this.stepNow - 1
+            }
+        },
+        nextStep() {
+            if (this.stepNow < this.steps.length) {
+                this.stepNow = this.stepNow + 1
+            }
+        },
+        stepClick(val) {
+            if (val === this.stepNow) {
+                this.stepNow = 0
+            } else {
+                this.stepNow = val
+            }
+        },
+        saveHt() {
+            let data = {...this.ywInfo}
+            this.htnr.hasSaved = true
+            data.htnr = this.htnr
+            //发送请求
+            saveContractData(data).then(() => {
+                this.$message.success(SAVE_SUCCESS_MSG)
+            })
+            saveContractHistoryData(htlx.spxfht, this.ycnr)
+        },
+        applyTemplateOnZh() {
+            let data = {
+                "ywbh": this.zhbm,
+                "ywmcxh": this.$route.query.ywmcxh ? this.$route.query.ywmcxh : 3101
+            }
+            queryContractDataByYwbh(data).then((res) => {
+                //只替编辑的换合同内容
+                if (res.htnr) {
+                    this.htnr = res.htnr
+                } else {
+                    this.htnr = {}
+                }
+                // this.$message.success('模板应用成功')
+            })
+        }
+    },
+    mounted() {
+        this.zhbm = this.$route.query.zhbm
+        //获取请求数据
+        if (this.$route.query.ywbh) {
+            let data = {
+                "ywbh": this.$route.query.ywbh,
+                "htlx": htlx.spxfht
+            }
+            queryContractDataByYwbh(data).then((res) => {
+                this.ywInfo = res
+                this.htnr = this.ywInfo.htnr
+                //未保存过当前业务的合同数据，【计价方式，单价币种，单价，总价币种，总价】，取业务返回的数据
+                if (!this.htnr || !this.htnr.hasSaved) {
+                    console.log("未保存过当前业务的合同数据");
+                    this.htnr.t7p1_1 = this.ywInfo.t6p1_1;
+                    this.htnr.t7p3_1 = this.ywInfo.t6p3_1;
+                    this.htnr.t7p3_2 = this.ywInfo.t6p3_2;
+                    this.htnr.t7p3_3 = this.ywInfo.t6p2_3;
+                    this.htnr.t7p3_4 = this.ywInfo.t6p3_4;
+                    console.log("this.htnr.t7p1_1", this.ywInfo.t6p1_1, this.htnr.t7p1_1)
+                }
+                //户中层高，阳台数等数据分配其他变量保存
+                if (!this.htnr.hInfo) {
+                    this.htnr.hInfo = []
+                }
+                for (let index = 0; index < this.ywInfo.h.length; index++) {
+                    if (!this.htnr.hInfo[index]) {
+                        this.htnr.hInfo[index] = {}
+                    }
+                    this.htnr.hInfo[index] = {...this.ywInfo.h[index], ...this.htnr.hInfo[index]}
+                }
+            })
+        } else {
+            this.$message.error('未获取到 ywbh的值')
+        }
+        //加载预存数据
+        queryContractHistoryData(htlx.spxfht).then(resp => {
+            this.ycnr = resp.ycnr
+        })
+    },
+    beforeRouteLeave(to, from, next) {
+        if (!this.htnr.hasSaved) {
+            this.saveHt()
+        }
+        next()
     }
+}
 </script>
 
 <style>
-    .ht-step p {
-        text-indent: 2em;
-        line-height: 2.5em;
-        margin-bottom: 0;
-    }
+.ht-step p {
+    text-indent: 2em;
+    line-height: 2.5em;
+    margin-bottom: 0;
+}
 
-    .ht-step h3 {
-        margin-bottom: 20px;
-        margin-top: 15px;
-    }
+.ht-step h3 {
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
 
-    .ht-step input {
-        text-align: center;
-    }
+.ht-step input {
+    text-align: center;
+}
 
-    .ht-step label {
-        text-indent: 0;
-    }
+.ht-step label {
+    text-indent: 0;
+}
 </style>
