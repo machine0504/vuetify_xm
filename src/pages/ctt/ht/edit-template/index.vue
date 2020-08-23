@@ -117,7 +117,7 @@
                 <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-file-pdf-outline"
                              tip="PDF预览"
-                             @click="getEditorHtml"
+                             @click="pdfBtnClick"
                              :disabled="!isEditable">
                 </toolbar-btn>
                 <toolbar-btn icon="mdi-printer"
@@ -203,11 +203,6 @@
                                 max="20"
                                 :label="'行数 '+ rowNumInInsertTableDialog"
                             ></v-slider>
-<!--                            <v-text-field v-model="rowNumInInsertTableDialog"-->
-<!--                                          prefix="行数："-->
-<!--                                          hide-details-->
-<!--                                          dense-->
-<!--                                          type="number"></v-text-field>-->
                         </v-col>
                     </v-row>
                     <v-row>
@@ -218,11 +213,6 @@
                                 max="10"
                                 :label="'列数 ' + columnNumInInsertTableDialog"
                             ></v-slider>
-<!--                            <v-text-field v-model="columnNumInInsertTableDialog"-->
-<!--                                          prefix="列数："-->
-<!--                                          hide-details-->
-<!--                                          dense-->
-<!--                                          type="number"></v-text-field>-->
                         </v-col>
                     </v-row>
                 </v-card-text>
@@ -744,6 +734,17 @@ export default {
         routerBack(){
             this.saveBtnClick()
             this.$router.back()
+        },
+        /**
+         *  pdf预览按钮
+         */
+        pdfBtnClick() {
+            //自动保存
+            this.saveBtnClick()
+            let pdfUrl = `${window.baseConfig.baseUrl}/wd/downloadWdByWdbm?wdbm=${this.htlx}`
+            const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+            console.log(allUrl)
+            this.$router.push(allUrl)
         },
         /**
          *  获取编辑区域的dom
