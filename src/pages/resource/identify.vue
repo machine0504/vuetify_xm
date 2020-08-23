@@ -1,6 +1,5 @@
 <template>
   <v-container fluid>
-    <go-back></go-back>
     <p class="display-1 text--primary">统一资源标识</p>
     <v-card outlined v-for="(item,i) in item" :key="i" style="margin-bottom:16px">
       <v-card-actions>

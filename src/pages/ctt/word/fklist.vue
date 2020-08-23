@@ -7,17 +7,6 @@
 			<div>
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
-						<!-- <v-row>
-							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="文档类别" v-model="item.wdlb" disabled></bit-input>
-							</v-col>
-							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="文档名称" v-model="item.wdmc" disabled></bit-input>
-							</v-col>
-							<v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="文档名称" v-model="item.wdmc" disabled></bit-input>
-							</v-col>
-						</v-row> -->
 						<bit-res-word :obj="item" :fthis="this"></bit-res-word>
 					</v-card-text>
 				</v-card>

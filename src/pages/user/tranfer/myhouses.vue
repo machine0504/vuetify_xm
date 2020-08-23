@@ -1,6 +1,5 @@
 <template>
     <div class="page-my-houses  pa-4">
-		<go-back></go-back>
 			<!-- 查询 -->
 			<!-- <template>
 				<div class="search-div">

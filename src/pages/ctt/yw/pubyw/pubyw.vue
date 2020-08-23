@@ -18,10 +18,10 @@
 				<bit-input label="业务编号" v-model="ywbh" placeholder="请输入业务编号" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
-				<v-btn x-large color="primary" @click="ywbh ='' ">
+				<v-btn color="primary" @click="ywbh ='' ">
 					重置
 				</v-btn>
-				<v-btn x-large color="primary" @click="doFresh">
+				<v-btn color="primary" @click="doFresh">
 					查询
 				</v-btn>
 			</v-card-actions>
@@ -61,9 +61,9 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<!-- 反馈界面时，不显示审核菜单 -->
-					<v-btn v-if="zt == 0" large color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
-					<v-btn large color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn large color="primary" @click="goYwjd(item)">进度</v-btn>
+					<v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
+					<v-btn color="primary" @click="detail(item)">详细</v-btn>
+					<v-btn color="primary" @click="goYwjd(item)">进度</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
@@ -153,11 +153,13 @@
 					ywxh
 				}).then(res => {
 					if (res.length > 0) {
-						this.yjnrList = res.map((item) => {return item.yjnr});
-						if(this.yjnrList.length > 5){
-							this.yjnrList = this.yjnrList.slice(0,5)
+						this.yjnrList = res.map((item) => {
+							return item.yjnr
+						});
+						if (this.yjnrList.length > 5) {
+							this.yjnrList = this.yjnrList.slice(0, 5)
 						}
-					}else{
+					} else {
 						this.yjnrList = []
 					}
 				})
