@@ -47,6 +47,9 @@
 			if ('xj_tx' == this.ywdy) {
 				this.isAdd = true;
 			}
+			if(this.paramObj.copy_keyvalue){//拷贝过来，将实际文档值赋予组件对象
+				this.wordObj.keyvalue = this.paramObj.copy_keyvalue;
+			}
 			this.ywbh = this.paramObj.ywbh
 			Vue.prototype.if_entered_detail = true;
 			//存在文档编码时，通过文档编码查询数据
@@ -55,6 +58,9 @@
 					wdbm: this.paramObj.wdbm,
 				}).then(res => {
 					this.yw_obj = res;
+					if(this.yw_obj.zt == 1){//若是完成状态的，则不能编辑
+						this.isAdd = false;
+					}
 					this.wordObj = res; //业务信息+文档对象实体信息
 				})
 			}
