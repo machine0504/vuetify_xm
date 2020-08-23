@@ -40,7 +40,7 @@
 				<router-view v-if="!$route.meta.keepAlive"></router-view>
 			</v-content>
 			<!-- 返回 -->
-			<div v-if="+appBar.logoType > 1">
+			<div v-if="(+appBar.logoType > 1)&&($route.path!=='/login')&&($route.path.indexOf('/third-login')==-1)">
 				 <v-btn color="accent" dark fixed bottom right fab @click.prevent="backFn">
 				 	<v-icon>mdi-undo</v-icon>
 				 </v-btn>
