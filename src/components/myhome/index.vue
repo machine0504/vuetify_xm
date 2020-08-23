@@ -37,7 +37,13 @@
                   ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="电话" :rules="formrules.mobilerules" v-model="item.lxdh" auto-grow required></bit-input>
+                  <bit-input
+                    label="电话"
+                    :rules="formrules.mobilerules"
+                    v-model="item.lxdh"
+                    auto-grow
+                    required
+                  ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-select
@@ -49,7 +55,13 @@
                   ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item.zjhm" auto-grow required></bit-input>
+                  <bit-input
+                    label="证件号码"
+                    :rules="formrules.cardrules"
+                    v-model="item.zjhm"
+                    auto-grow
+                    required
+                  ></bit-input>
                 </v-col>
               </v-row>
             </v-container>
@@ -85,7 +97,8 @@
                     :rules="formrules.namerules"
                     v-model="item1.grqch"
                     @change="selectWcn(i,item1.grqch)"
-                    auto-grow required
+                    auto-grow
+                    required
                   ></bit-input>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -98,7 +111,13 @@
                   ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item1.zjhm" auto-grow required></bit-input>
+                  <bit-input
+                    label="证件号码"
+                    :rules="formrules.cardrules"
+                    v-model="item1.zjhm"
+                    auto-grow
+                    required
+                  ></bit-input>
                 </v-col>
               </v-row>
             </v-container>
@@ -224,9 +243,13 @@ export default {
           }
         });
         this.grData.jtcy = data;
+        if (this.grData.jtcy.length === 0) {
+          this.childshow = true;
+        }
       } else {
         this.childshow = true;
       }
+      this.$forceUpdate();
     },
     //搜索未成年子女
     selectWcn(i, e) {
@@ -241,9 +264,11 @@ export default {
           }
         });
       }
+      this.$forceUpdate();
     },
     //搜索配偶
     selectPo(i, e) {
+      console.log(12);
       if (this.ydgrData.length > 1) {
         this.ydgrData.forEach((v) => {
           if (v.grqch === e) {
@@ -252,6 +277,7 @@ export default {
           }
         });
       }
+      this.$forceUpdate();
     },
   },
 };
