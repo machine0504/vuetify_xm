@@ -16,12 +16,9 @@
 					</v-card-text>
 					<v-card-actions>
 						<v-spacer></v-spacer>
-						<v-btn v-if="click_item.zt == 0 && click_item.hdwzh && click_item.hdwzh != '首活动'" color="red lighten-4" rounded
-						 @click="huitui(click_item)">
-							回退
-						</v-btn>
-						<v-btn v-if="click_item.zt == 0" color="blue lighten-4" rounded @click="tijiao(click_item)">
-							提交
+						<v-btn color="red lighten-4" @click="dialog.flag = false" rounded>取消</v-btn>
+						<v-btn v-if="click_item.zt == 0" color="blue lighten-4" rounded @click="shenpi(click_item)">
+							确认
 						</v-btn>
 					</v-card-actions>
 				</v-card>
@@ -66,7 +63,7 @@
 			},
 			created() {
 				this.yjnr = null;
-				this.getYjnr(this.click_item.ywbh)
+				this.getYjnr(this.click_item.ywxh)
 			},
 			methods: {
 				//动态获取历史意见内容
@@ -83,6 +80,14 @@
 							this.yjnrList = []
 						}
 					})
+				},
+				//审批
+				shenpi(item){
+					if(this.click_item.hdwzh != '首活动'){
+						this.huitui(item)
+					}else{
+						this.tijiao(item)
+					}
 				},
 				//提交
 				tijiao(item) {
@@ -109,17 +114,6 @@
 					} else {
 						this.$message.error(this.$CT.ERR_NULL_SPYJ);
 					}
-				},
-				/**
-				 * 确认选择
-				 */
-				sureSelect() {
-					this.dialog.text = false
-					zy_query("xzqh", {sh1dm : this.obj.lxs, sh2dm : this.obj.lxshi ,qxdm : this.obj.lxqx}).then(resp => {
-						if(resp && resp.rows && resp.rows.length>0){
-							this.$emit('getXzqh', resp.rows[0]);
-						}
-					})
 				},
 			}
 		}
