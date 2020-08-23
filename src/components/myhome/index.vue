@@ -23,18 +23,24 @@
           <v-form ref="form" lazy-validation v-model="valid">
             <v-container>
               <v-row>
-                <v-col cols="12" sm="12" md="6" lg="4">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-input label="关系" :rules="formrules.namerules" v-model="item.grlb" disabled></bit-input>
                 </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="姓名" :rules="formrules.namerules" v-model="item.grqch" @change="selectPo(i,item.grqch)"></bit-input>
-                </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="电话" :rules="formrules.mobilerules" v-model="item.lxdh"></bit-input>
-                </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-select
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input
+                    label="姓名"
+                    :rules="formrules.namerules"
+                    v-model="item.grqch"
+                    @change="selectPo(i,item.grqch)"
                     auto-grow
+                    required
+                  ></bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="电话" :rules="formrules.mobilerules" v-model="item.lxdh" auto-grow required></bit-input>
+                </v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-select
                     label="证件名称"
                     :items="tempSelectList.zjzl_ty"
                     itemValue="dickey"
@@ -42,8 +48,8 @@
                     v-model="item.zjlb"
                   ></bit-select>
                 </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item.zjhm"></bit-input>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item.zjhm" auto-grow required></bit-input>
                 </v-col>
               </v-row>
             </v-container>
@@ -70,15 +76,20 @@
           <v-form ref="cform" lazy-validation v-model="valid">
             <v-container>
               <v-row>
-                <v-col cols="12" sm="12" md="6" lg="4">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-input label="关系" :rules="formrules.namerules" v-model="item1.grlb" disabled></bit-input>
                 </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="姓名" :rules="formrules.namerules" v-model="item1.grqch"></bit-input>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input
+                    label="姓名"
+                    :rules="formrules.namerules"
+                    v-model="item1.grqch"
+                    @change="selectWcn(i,item1.grqch)"
+                    auto-grow required
+                  ></bit-input>
                 </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <bit-select
-                    auto-grow
                     label="证件名称"
                     v-model="item1.zjlb"
                     :items="tempSelectList.zjzl_ty"
@@ -86,8 +97,8 @@
                     itemText="dicvalue"
                   ></bit-select>
                 </v-col>
-                <v-col cols="12" sm="12" md="6" lg="4">
-                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item1.zjhm"></bit-input>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-input label="证件号码" :rules="formrules.cardrules" v-model="item1.zjhm" auto-grow required></bit-input>
                 </v-col>
               </v-row>
             </v-container>
@@ -109,7 +120,7 @@ export default {
   data() {
     return {
       grData: {},
-      ydgrData:[],
+      ydgrData: [],
       tempSelectList: JSON.parse(this.$bit.storage.getItem("tempSelectList")),
       valid: true,
       //添加配偶信息
@@ -141,35 +152,35 @@ export default {
         return {};
       },
     },
-    ydgr:{
-      type:Array,
+    ydgr: {
+      type: Array,
       default: () => {
         return [];
       },
-    }
+    },
   },
   async created() {
     this.grData = this.data;
-    this.ydgrData=this.ydgr
-    console.log(458,this.ydgrData)
-    if(this.grData.jtcy===null||!this.grData.jtcy){
+    this.ydgrData = this.ydgr;
+    console.log(458, this.ydgrData);
+    if (this.grData.jtcy === null || !this.grData.jtcy) {
       this.grData.jtcy = [];
-      console.log(123)
+      console.log(123);
     }
-    console.log(789,this.grData)
+    console.log(789, this.grData);
   },
   watch: {
     data(nVal, oVal) {
       this.grData = nVal;
     },
-    ydgr(nVal, oVal){
-      this.ydgrData=nVal
-    }
+    ydgr(nVal, oVal) {
+      this.ydgrData = nVal;
+    },
   },
   methods: {
     //添加配偶
     addWife() {
-      console.log(426,this.grData)
+      console.log(426, this.grData);
       this.grData.jtcy.push({
         grlb: "配偶",
         grqch: "",
@@ -217,17 +228,31 @@ export default {
         this.childshow = true;
       }
     },
-    //搜索配偶
-    selectPo(i,e){
-      if(this.ydgrData.length>1){
-        this.ydgrData.forEach(v=>{
-          if(v.grqch===e){
-            this.grData.jtcy[i].lxdh=v.lxdh
-            this.grData.jtcy[i].zjhm=v.zjhm
+    //搜索未成年子女
+    selectWcn(i, e) {
+      if (this.ydgrData.length > 1) {
+        this.ydgrData.forEach((v) => {
+          if (v.jtcy.length > 0) {
+            v.jtcy.forEach((m) => {
+              if (m.grqch === e) {
+                this.grData.jtcy[i].zjhm = m.zjhm;
+              }
+            });
           }
-        })
+        });
       }
-    }
+    },
+    //搜索配偶
+    selectPo(i, e) {
+      if (this.ydgrData.length > 1) {
+        this.ydgrData.forEach((v) => {
+          if (v.grqch === e) {
+            this.grData.jtcy[i].lxdh = v.lxdh;
+            this.grData.jtcy[i].zjhm = v.zjhm;
+          }
+        });
+      }
+    },
   },
 };
 </script>
