@@ -27,8 +27,8 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn  v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
-					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item)">{{$CT.BACK}}</v-btn>
-					<v-btn  v-if="item.zt == 0" color="primary" @click="shenpi(item)">{{$CT.SUBMIT}}</v-btn>
+					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">{{$CT.BACK}}</v-btn>
+					<v-btn  v-if="item.zt == 0" color="primary" @click="tijiao(item)">{{$CT.SUBMIT}}</v-btn>
 					<v-btn  color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
 				</v-card-actions>
 			</v-card>
@@ -90,7 +90,7 @@
 			合并
 		</v-btn>
 		<div v-if="dialog.flag">
-			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog"></bit-res-txyj>
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
 		</div>
 	</v-container>
 </template>
@@ -114,7 +114,8 @@
 			click_item:{},
 			dialog:{
 				flag:false
-			}
+			},
+			handle:""
 		}),
 		created() {
 			this.$getTop()
@@ -210,6 +211,14 @@
 			shenpi(item) {
 				this.click_item = item;
 				this.dialog.flag = true;
+			},
+			huitui(item){
+				this.handle = "back"
+				this.shenpi(item)
+			},
+			tijiao(item){
+				this.handle = "submit"
+				this.shenpi(item)
 			},
 			doFresh(flag){
 				if(flag){
