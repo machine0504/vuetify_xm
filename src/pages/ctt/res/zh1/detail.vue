@@ -18,7 +18,7 @@
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn x-large color="primary" v-show="is_show_btn" @click="save()">保存</v-btn>
 							<v-btn x-large color="primary" v-show="is_btn_zx" @click="cancel()">注销</v-btn>
-							<v-btn x-large color="primary" @click="goBack">返回</v-btn>
+							<v-btn x-large color="primary" @click="$ctt_goBack($router)">返回</v-btn>
 						</v-col>
 					</v-row>
 				</div>
@@ -230,9 +230,6 @@ export default {
 				this.$router.back();
 				this.$message.success("操作成功")
 			})
-		},
-		goBack(){
-			this.$router.back();
 		}
 	}
 };
