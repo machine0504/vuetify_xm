@@ -14,13 +14,14 @@
 			</v-form>
 		</template>
 		<!-- 按钮区 -->
-		<v-col v-if="is_show_btn" class="d-flex justify-space-around" cols="12">
-			<v-btn v-if="ywxh==7693" color="primary" @click="save()">
+		<v-col class="d-flex justify-space-around" cols="12">
+			<v-btn v-if="is_show_btn && ywxh==7693" color="primary" @click="save()">
 				保存
 			</v-btn>
-			<v-btn v-if="ywxh==7703" color="primary" @click="cancel()">
+			<v-btn v-if="is_show_btn && ywxh==7703" color="primary" @click="cancel()">
 				注销
 			</v-btn>
+			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
 		</v-col>
 	</div>
 </template>
