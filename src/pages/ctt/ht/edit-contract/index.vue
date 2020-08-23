@@ -35,6 +35,17 @@
 
         </v-dialog>
 
+        <!--pdf预览-->
+        <v-btn @click="pdfBtnClick"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               class="btn_fab_b_3 "
+               color="green">
+            预览
+        </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
                fixed
@@ -42,8 +53,18 @@
                bottom
                right
                dark
+               class="btn_fab_b_2 "
                color="primary">
             保存
+        </v-btn>
+        <v-btn @click="routerBack"
+               fixed
+               fab
+               bottom
+               right
+               dark
+               color="red">
+            返回
         </v-btn>
     </v-sheet>
 </template>
@@ -129,7 +150,7 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+            if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history[inputId] || []
@@ -263,6 +284,25 @@ export default {
         /**
          *  打印按钮
          */
+        pdfBtnClick() {
+            //自动保存
+            this.saveBtnClick()
+            let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
+            const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+            console.log(allUrl)
+            this.$router.push(allUrl)
+        },
+        /**
+         * 返回
+         */
+        routerBack(){
+            this.saveBtnClick()
+            this.$router.back()
+        },
+
+        /**
+         *  打印按钮
+         */
         printBtnClick() {
             pagePrint(printCss, this.getEditDom().innerHTML)
         },
@@ -270,13 +310,9 @@ export default {
          *  保存按钮
          */
         saveBtnClick() {
-            // this.ywInfo.htnr = this.getEditDom().innerHTML
-            // this.ywInfo.inputCfg = this.inputCfgInfo
-            let request = {
-                htnr: this.getEditDom().innerHTML,
-                inputCfg: this.inputCfgInfo
-            }
-            saveContractData(request).then(() => {
+            this.ywInfo.htnr = this.getEditDom().innerHTML
+            this.ywInfo.inputCfg = this.inputCfgInfo
+            saveContractData(this.ywInfo).then(() => {
                 this.$message.success('保存成功')
             })
             saveContractHistoryData(this.htlx, this.history)
@@ -296,7 +332,7 @@ export default {
         //绑定click事件
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         //路由获取参数信息
-        this.htlx = this.$route.query.wdlb
+        this.htlx = this.$route.query.wdbm
         this.ywbh = this.$route.query.ywbh
         this.templateId = this.$route.query.wdbm
 
@@ -324,9 +360,9 @@ export default {
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
                 let applyInfo = await  queryContractBaseData(this.htlx,this.ywbh)
                 console.log('baseData',applyInfo)
-                applyInfo = ywInfoTranslate(this.htlx,applyInfo)
+                applyInfo = ywInfoTranslate(resp.wdlb,applyInfo)
                 console.log(applyInfo)
-                this.ywInfo = applyInfo
+                this.ywInfo = {...this.ywInfo,...applyInfo}
 
                 resp = resp || {}
                 resp.keyvalue = resp.keyvalue || []
@@ -345,7 +381,7 @@ export default {
                 this.inputCfgInfo = editInputCfg
                 this.getEditDom().innerHTML = editContentHtml
 
-                this.initHtContentInputText(editContentHtml, ywInfo)
+                this.initHtContentInputText(editContentHtml, this.ywInfo)
             }
         }else{
             this.$message.error('参数错误')
@@ -427,6 +463,20 @@ export default {
             padding: 0;
             //三号
             font-size: 21.3px;
+        }
+        .table {
+            margin: 10px 0 10px 0;
+        }
+
+        .row {
+            display: flex;
+            padding: 0 20px 0 20px;
+        }
+
+        .cell {
+            flex: 1;
+            padding: 10px;
+            border: black solid 1px;
         }
     }
 }

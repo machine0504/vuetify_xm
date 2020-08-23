@@ -14,6 +14,7 @@
                 <v-textarea
                     ref="input"
                     class="bit-input-com"
+					:class="{'bit-required':required}"
                     v-model="search"
                     :rows="rows"
                     :loading="loading || showLoading"
@@ -129,6 +130,10 @@ export default {
             type: String,
             default: '暂无匹配数据'
         },
+		required: {
+			type: Boolean,
+			default: false
+		}
     },
     data() {
         return {

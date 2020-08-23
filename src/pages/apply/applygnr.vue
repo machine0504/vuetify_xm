@@ -11,20 +11,10 @@
 								<div class="modules-content">
 									<v-card outlined>
 										<v-card-text class="pa-2 pb-3">
-											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
-												</v-col>
-												<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-												</v-col>
-												<v-col  v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-												</v-col>
-											</v-row>
+										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :placeholder="'保存业务后获取'" v-model="ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+										</v-row>
 										</v-card-text>
 									</v-card>
 								</div>
@@ -33,32 +23,32 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'将登'}"></gr>
+							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<gr :title="sort.showName" :data="modulesData.yd_gr"  :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,llywmc:ywdy.hddy.llywmc,type:'已登'}"></gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
 						<template v-if="sort.module=='jd_f'">
-							<f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></f>
+							<jd-f :title="sort.showName" :data="modulesData.jd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-f>
 						</template>
 						
 						<!-- 已登房 -->
 						<template v-if="sort.module=='yd_f'">
-							<f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></f>
+							<yd-f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-f>
 						</template>
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'将登'}"></ql>
+							<jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
-							<ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,hdbgdnr:ywdy.hddy.hdbgdnr,type:'已登'}"></ql>
+							<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
 						</template>
 
 				</div>
@@ -71,7 +61,10 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="5" lg="3">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+								<v-btn class="px-3" x-large color="primary" @click="goNextFn">下一步</v-btn>
+								<v-btn class="px-3" x-large color="primary" @click="$bit.router.back()">返回</v-btn>
+								</div>
 							</v-col>
 						</v-row>
 					</div>
@@ -106,8 +99,9 @@
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-									<v-btn class="px-3" x-large color="primary" @click="submitFn">确认并提交管理部门</v-btn>
-									<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+									<v-btn class="px-3" large color="primary" @click="submitFn">确认并提交管理部门</v-btn>
+									<v-btn class="px-3" large color="primary" @click="saveFn">保存</v-btn>
+									<v-btn class="px-3" large color="primary" @click="$bit.router.back()">返回</v-btn>
 								</div>
 							</v-col>
 						</v-row>
@@ -122,11 +116,16 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
-import gr from '@/components/modules/gr.vue';
-import f from '@/components/modules/f.vue';
-import ql from '@/components/modules/ql.vue';
+import ydGr from '@/components/modules/yd-gr.vue';
+import jdGr from '@/components/modules/jd-gr.vue';
+import ydF from '@/components/modules/yd-f.vue';
+import jdF from '@/components/modules/jd-f.vue';
+import ydQl from '@/components/modules/yd-ql.vue';
+import jdQl from '@/components/modules/jd-ql.vue';
+import ydht from "@/components/modules/ydht.vue";
+import gh from "@/components/modules/gh.vue";
 export default {
-	components: { gr,f,ql,upLoad },
+	components: { ydGr,jdGr,ydF,jdF,jdQl,ydQl,upLoad },
 	data() {
 		return {
 			formRules,
@@ -234,6 +233,12 @@ export default {
 
 				// this.modulesData.jd_gr = this.modulesData.yd_gr.slice();
 				this.modulesData.jd_ql = JSON.parse(JSON.stringify(this.modulesData.yd_ql));
+				this.modulesData.jd_gr = JSON.parse(JSON.stringify(this.modulesData.yd_gr));
+				for(let i = 0; this.modulesData.jd_gr.length > i; i++){
+					if(this.modulesData.jd_gr[i].grlb == "出让方"){
+						this.modulesData.jd_gr[i].grlb = "受让方"
+					}
+				}
 				console.log("modulesData");
 				console.log(this.modulesData);
 				this.isLoad = false;

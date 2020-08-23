@@ -10,7 +10,7 @@
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :placeholder="'保存业务后获取'" v-model="ywbh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="实际业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -111,7 +111,10 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+								<v-btn class="px-3" x-large color="primary" @click="goNextFn">下一步</v-btn>
+								<v-btn class="px-3" x-large color="primary" @click="$bit.router.back()">返回</v-btn>
+								</div>
 							</v-col>
 						</v-row>
 					</div>
@@ -143,8 +146,9 @@
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-									<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
-									<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+									<v-btn class="px-3" large color="primary" @click="submitFn">提交管理部门</v-btn>
+									<v-btn class="px-3" large color="primary" @click="saveFn">保存</v-btn>
+									<v-btn class="px-3" large color="primary" @click="$bit.router.back()">返回</v-btn>
 								</div>
 							</v-col>
 						</v-row>
@@ -394,7 +398,6 @@ export default {
 				data.jd_f.zhlist = this.zhlist;
 				console.log("data----")
 				console.log(data)
-				return;
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
 						callback();
