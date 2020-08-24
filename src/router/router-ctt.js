@@ -53,7 +53,7 @@ export default [
 			{
 			    path: 'yw/pubyw/process',
 			    component: () => import('../pages/ctt/yw/pubyw/processCtt'),
-			    meta:{ title: '业务进度',cttBar: true}
+			    meta:{ title: '业务日志',cttBar: true}
 			},
 			{
 			    path: 'yw/pubyw/queryList',
