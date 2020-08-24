@@ -2,7 +2,7 @@
 	<div>
 		<!-- 查询 -->
 		<template>
-			<div class="search-div">
+			<div class="search-div" v-if="zhuangList && (zhuangList.length > 0)">
 				<!-- <bit-input auto-grow label="全称" v-model="keyword.grqch"></bit-input>
 				<bit-input auto-grow label="证件号码" v-model="keyword.zjhm"></bit-input> -->
 				<!-- <bit-input auto-grow label="产权证号" v-model="keyword.djywzmzsh"></bit-input> -->
@@ -106,32 +106,16 @@
 			</v-speed-dial>
 		</template>
 
-		<template>
-			<v-speed-dial
-				bottom
-				right
-				fixed
-				direction="left"
-				:open-on-hover="$vuetify.breakpoint.mdAndUp"
-				transition="slide-x-reverse-transition"
-			>
-				<template v-slot:activator>
-					<v-btn @click="$bit.router.back()" color="blue darken-2" dark fab>
-						<span>返回</span>
-					</v-btn>
-				</template>
-			</v-speed-dial>
-		</template>
 
 		<!-- 未获取到或匹配到数据 start -->
 		<template v-if="!zhuangList || zhuangList.length==0">
-			<bit-empty tip="未获取到数据">
-				<template v-slot:btn>
+			<bit-empty tip="">
+				<!-- <template v-slot:btn>
 					<v-btn depressed small @click="getZhDataFn" color="primary">
 						<v-icon size="18">mdi-refresh</v-icon>
 						<span style="line-height: 20px;">刷新</span>
 					</v-btn>
-				</template>
+				</template> -->
 			</bit-empty>
 		</template>
 		<!-- 未获取到或匹配到数据 end -->

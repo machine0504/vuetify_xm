@@ -18,7 +18,7 @@
 						<v-col class="py-0 d-flex justify-space-around" cols="12">
 							<v-btn color="primary" v-show="is_show_btn" @click="save()">保存</v-btn>
 							<v-btn color="primary" v-show="is_btn_zx" @click="cancel()">注销</v-btn>
-							<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
+							<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 						</v-col>
 					</v-row>
 				</div>

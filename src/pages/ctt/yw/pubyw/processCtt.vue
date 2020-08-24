@@ -3,7 +3,7 @@
 		<!-- 业务基本信息 -->
 		<template>
 			<div class="bit-title">
-				<bit-title title="业务基本信息"></bit-title>
+				<bit-title title="业务信息"></bit-title>
 			</div>
 			<div class="process-content">
 				<div class="process-div mb-3">
@@ -11,10 +11,10 @@
 						<v-card-text class="py-2 px-0 pb-0" elevation="5">
 							<v-row class="pa-0 ma-0">
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="业务名称" :value="ywmc"></bit-input>
+									<bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input>
+									<bit-input disabled auto-grow label="业务名称" :value="ywmc"></bit-input>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -281,6 +281,8 @@
 
 					this.ywbh = res.jbxx.ywbh;
 					this.ywmc = res.jbxx.llywmc;
+					//业务基本信息
+					this.yw_obj = res.jbxx;
 					this.isLoad = false;
 					await this.$loading.hide();
 				})

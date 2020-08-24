@@ -63,7 +63,7 @@
 					<!-- 反馈界面时，不显示审核菜单 -->
 					<v-btn v-if="zt == 0" color="primary" @click.stop="shenpi(item)">{{item.bzmc}}</v-btn>
 					<v-btn color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn color="primary" @click="goYwjd(item)">进度</v-btn>
+					<v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
@@ -240,17 +240,8 @@
 
 			//业务日志
 			goYwrz(item) {
-				console.log("准备打开业务日志")
-				this.$ywrz(item.ywbh);
-			},
-
-			//业务进度
-			goYwjd(item) {
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
-				this.$bit.router.push('/ctt/yw/pubyw/process', {
-					ywxh: this.ywxh,
-					ywbh: item.ywbh
-				})
+				this.$ctt_goYwrz(this.$router,item)
 			},
 
 			//打开审批对话框，数据预处理

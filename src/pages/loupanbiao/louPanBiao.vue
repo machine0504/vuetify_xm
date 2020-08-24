@@ -243,8 +243,11 @@ export default {
         let Fbm = item.fbm;
         let data = {};
         data.ywxh = this.ywxh;
+        data.hxh = item.hxh;
+        data.fbm = item.fbm;
         data.bdcdyh = [];
         data.bdcdyh.push(Hdjdydm);
+
         let url = "";
         if((this.hddyData.hdczqllb == "所有权抵押权") && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
             url = "/applyzydy";//并案
