@@ -226,7 +226,7 @@
           </v-expansion-panel-content>
         </v-expansion-panel>
       </v-expansion-panels>
-      <back-Top></back-Top>
+      <!-- <back-Top></back-Top> -->
     </v-row>
   </v-container>
 </template>
@@ -244,7 +244,7 @@ import {
 } from "./func";
 export default {
   components: {
-    backTop: () => import("../../components/backtop/index"),
+    //backTop: () => import("../../components/backtop/index"),
   },
   data() {
     return {

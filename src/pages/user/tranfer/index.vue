@@ -217,7 +217,7 @@
           </v-card-actions>
         </v-card>
       </v-col>
-      <back-top></back-top>
+      <!-- <back-top></back-top> -->
     </v-row>
   </v-container>
 </template>
@@ -248,7 +248,7 @@ export default {
     };
   },
   components: {
-    backTop: () => import("../../../components/backtop/index"),
+    //backTop: () => import("../../../components/backtop/index"),
   },
   created() {},
   methods: {
