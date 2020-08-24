@@ -672,7 +672,7 @@
 			</v-speed-dial>
 		</template>
 
-        <back-Top></back-Top>
+        <!-- <back-Top></back-Top> -->
 
     </v-container>
 </template>
@@ -681,7 +681,7 @@
 export default {
 	name:'index',
     components: {
-        backTop: () => import("../../components/backtop/index"),
+        //backTop: () => import("../../components/backtop/index"),
     },
 	data(){
 	    return{

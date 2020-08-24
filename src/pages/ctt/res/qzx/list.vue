@@ -29,11 +29,12 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large color="primary" @click="shanchu(item)">清除</v-btn>
-					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
-					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
-					<v-btn v-if="ywdl==6733" x-large color="primary" @click="ywDetail(item)">详细</v-btn>
-					<v-btn v-if="ywdl==6738" x-large color="primary" @click="ywZxDetail(item)">详细</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
+					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn v-if="ywdl==6733" color="primary" @click="ywDetail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn v-if="ywdl==6738" color="primary" @click="ywZxDetail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
@@ -110,6 +111,9 @@
 					<bit-empty :tip="$CT.LIST_SIZE_0_MSG_RES"></bit-empty>
 				</v-card>
 			</div>
+			<div v-if="dialog.flag">
+				<bit-res-txyj :click_item="click_item" @doFresh="doFreshs" :dialog="dialog"></bit-res-txyj>
+			</div>
 		</template>
 	</v-container>
 </template>
@@ -129,6 +133,10 @@
 			headers: null,
 			ywdl: null,
 			ywxh: null, //业务序号
+			click_item:{},
+			dialog:{
+				flag:false
+			},
 		}),
 		created() {
 			this.ywdl = this.$route.query.ywdl;
@@ -140,15 +148,15 @@
 			//界面刷新
 			doFresh() {
 				if (this.ywdl == 6733 && this.ywxh == 8073) {
-					this.$setAppBar("期转现新建-填写")
+					this.$setAppBar("期转现新建填写")
 					this.ziyuanFresh();
 				} else if (this.ywdl == 6733 && this.ywxh == 8078) {
-					this.$setAppBar("期转现新建-审核")
+					this.$setAppBar("期转现新建审核")
 				} else if (this.ywdl == 6738 && this.ywxh == 8083) {
-					this.$setAppBar("期转现注销-填写")
+					this.$setAppBar("期转现注销填写")
 					this.qzxxjFresh();
 				} else if (this.ywdl == 6738 && this.ywxh == 8088) {
-					this.$setAppBar("期转现注销-审核")
+					this.$setAppBar("期转现注销审核")
 				} else {
 					this.$setAppBar("期转现");
 				}
@@ -207,19 +215,16 @@
 			shanchu(item){
 				this.$ctt_deleteYw("qxz", item.ywbh, ()=>{this.yewuFresh()});
 			},
-			//提交
-			tijiao(item) {
-				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.yewuFresh();
-				})
+			//审批
+			shenpi(item, handle) {
+				this.click_item = item;
+				this.click_item.handle = handle;
+				this.dialog.flag = true;
 			},
-			//回退
-			huitui(item) {
-				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
+			doFreshs(flag){
+				if(flag){
 					this.yewuFresh();
-				})
+				}
 			},
 			/**
 			 * 对某幢进行期转现操作
