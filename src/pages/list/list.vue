@@ -142,7 +142,7 @@ export default {
 			this.listType = 'LSJL';
 		}
 		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
+		if(this.ignoreLb.includes(this.grInfo.dqdwlb)&&this.listType!='LSJL'){
 			this.keyword.grqch = keyword.grqch?keyword.grqch:'';
 			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:'';
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
