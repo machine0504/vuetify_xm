@@ -127,6 +127,10 @@
                              @click="printBtnClick"
                              :disabled="!isEditable">
                 </toolbar-btn>
+                <toolbar-btn icon="mdi-comment-question-outline"
+                             tip="帮助说明"
+                             @click="helperDialogModel = true">
+                </toolbar-btn>
 
             </v-sheet>
 
@@ -139,6 +143,30 @@
                  @input="onInputToParagraph">
             </div>
         </v-sheet>
+
+
+        <!--帮助说明dialog-->
+        <v-dialog v-model="helperDialogModel"
+                  max-width="350" >
+            <v-card>
+                <v-card-title class="headline">
+                    说明
+                </v-card-title>
+                <v-divider></v-divider>
+                <v-card-text class="py-0" style="overflow-y:auto">
+                   <helper-list></helper-list>
+                </v-card-text>
+                <v-divider></v-divider>
+                <v-card-actions>
+                    <v-spacer></v-spacer>
+                    <v-btn color="primary"
+                           class="mr-4"
+                           @click="helperDialogModel = false">关闭
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
+
         <!--输入框编辑dialog-->
         <v-dialog v-model="editInputConfigDialog"
                   max-width="500">
@@ -244,15 +272,15 @@
             保存
         </v-btn>
         <!--返回按钮-->
-<!--        <v-btn @click="routerBack"-->
-<!--               fixed-->
-<!--               fab-->
-<!--               bottom-->
-<!--               right-->
-<!--               dark-->
-<!--               color="red">-->
-<!--            返回-->
-<!--        </v-btn>-->
+        <!--        <v-btn @click="routerBack"-->
+        <!--               fixed-->
+        <!--               fab-->
+        <!--               bottom-->
+        <!--               right-->
+        <!--               dark-->
+        <!--               color="red">-->
+        <!--            返回-->
+        <!--        </v-btn>-->
     </v-sheet>
 </template>
 
@@ -283,11 +311,13 @@ import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {updateWd, queryWdkeyandvalueByWdbm} from '@/apis/ctt-ht'
 import DataSourceConfig from '@/pages/ctt/ht/edit-template/components/DataSourceConfig'
 import ToolbarBtn from '@/pages/ctt/ht/edit-template/components/ToolbarBtn'
+import HelperList from '@/pages/ctt/ht/edit-template/components/HelperList'
 
 
 export default {
     name: "editTemplate",
     components: {
+        HelperList,
         ToolbarBtn,
         DataSourceConfig
     },
@@ -300,7 +330,7 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 23,
+            toolbarBtnNumber: 24,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',
@@ -336,6 +366,8 @@ export default {
             rowNumInInsertTableDialog: 2,
             columnNumInInsertTableDialog: 2,
             insertTableDialogModel: false,
+            //帮助说明dialog控制
+            helperDialogModel: false,
         }
     },
     methods: {
@@ -345,12 +377,12 @@ export default {
         /**
          * 清除选中缓存
          */
-        clearSelectionCache(){
-           // console.log('clear')
+        clearSelectionCache() {
+            // console.log('clear')
             setTimeout(() => {
                 //console.log('clearDone')
                 this.tmpSelection = null
-            },0)
+            }, 0)
         },
 
         /**
@@ -362,9 +394,9 @@ export default {
         },
         //监听编辑区域select时间，实时获取字体样式信息
         onContentDivSelect() {
-           // console.log('select')
+            // console.log('select')
             setTimeout(() => {
-               // console.log('selectDone')
+                // console.log('selectDone')
                 if (!this.isEditable) {
                     return
                 }
@@ -569,9 +601,11 @@ export default {
             content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
         },
 
-
+        /**
+         * 插入输入框
+         */
         insertHtInputIntoParagraph() {
-            if(!this.isEditable || !this.tmpSelection){
+            if (!this.isEditable || !this.tmpSelection) {
                 return
             }
 
@@ -582,7 +616,7 @@ export default {
             let color = this.getColorOnInputInEditMod(defaultInputConfig)
             let inputText = this.getTextOnInputInEditMod(defaultInputConfig)
 
-            let targetHtml = `<u class="page-input " id='${inputIdPrefix + inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')" contenteditable="false" style="color:${color}">${inputText}</u>`
+            let targetHtml = `<u class="page-input ${color}" id='${inputIdPrefix + inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')" contenteditable="false" >${inputText}</u>`
 
             let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
@@ -692,13 +726,13 @@ export default {
             let color = ''
             switch (cfgObj.inputType) {
                 case INPUT_TYPE_FREE_INPUT :
-                    color = colorFreeInput;
+                    color = 'color-red';
                     break;
                 case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
-                    color = colorFreeInputWithHistory;
+                    color = 'color-red';
                     break;
                 case INPUT_TYPE_USE_YW_INFO :
-                    color = colorUseYwInfo;
+                    color = 'color-blue';
                     break;
             }
             return color
@@ -743,7 +777,6 @@ export default {
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
                 let resp = await updateWd(wdObj)
                 if (resp) {
-
                     this.$message.success('保存成功')
                 }
             }
@@ -752,7 +785,7 @@ export default {
          * 返回
          */
         async routerBack() {
-            await  this.saveBtnClick()
+            await this.saveBtnClick()
             this.$router.back()
         },
         /**
@@ -760,7 +793,7 @@ export default {
          */
         async pdfBtnClick() {
             //自动保存
-            await  this.saveBtnClick()
+            await this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/wd/downloadWdByWdbm?wdbm=${this.templateId}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -902,8 +935,7 @@ export default {
     .page-content {
         height: 100%;
         padding: 20px;
-        margin: 0;
-        margin-bottom: 100px;
+        margin: 0 0 100px 0;
         outline: none;
         font-size: 16px;
         font-family: SimSun;
@@ -990,6 +1022,18 @@ export default {
             flex: 1;
             padding: 10px;
             border: black solid 1px;
+        }
+
+        .color-red {
+            color: red;
+        }
+
+        .color-blue {
+            color: blue;
+        }
+
+        .underline {
+            text-decoration: underline;
         }
     }
 }
