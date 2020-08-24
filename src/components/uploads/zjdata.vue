@@ -3,7 +3,7 @@
   <div>
     <div class="bit-title">
       <bit-title title="附件资料">
-				<template slot="btn">
+				<template slot="btn" v-if="!uploadUnable">
 					<v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList">
 						<span style="font-size: 16px;">拉取电子证照</span>
 					</v-btn>

@@ -301,16 +301,15 @@ export default {
                     //设置输入框的可编辑状态
                     // inputDom.contentEditable = 'false'
                     //设置输入框颜色
-
-                    if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
-                        inputDom.classList.remove('color-red')
-                        inputDom.classList.add('color-blue')
-                        // inputDom.style.color = colorNonEditable
-                    } else {
-                        inputDom.classList.remove('color-blue')
-                        inputDom.classList.add('color-red')
-                        // inputDom.style.color = colorEditable
-                    }
+                    // if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                    //     inputDom.classList.remove('color-red')
+                    //     inputDom.classList.add('color-blue')
+                    //     // inputDom.style.color = colorNonEditable
+                    // } else {
+                    //     inputDom.classList.remove('color-blue')
+                    //     inputDom.classList.add('color-red')
+                    //     // inputDom.style.color = colorEditable
+                    // }
 
                     //自动带入业务数据信息
                     if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {

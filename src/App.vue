@@ -614,7 +614,7 @@ export default {
 .silde-tools{
 	position: fixed;
 	right:0;
-	bottom: 50px;
+	bottom: 30px;
 	z-index: 2;
 	display: flex;
 	flex-direction: column;
