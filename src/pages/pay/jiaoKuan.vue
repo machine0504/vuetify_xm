@@ -122,32 +122,58 @@ export default {
 		//获取历史记录（单位/个人）
 		async getGridData() {
 			await this.$loading.show();
-			let gridData = {};
-			if (this.grInfo.dwinfo) {
-				gridData = {
-					zjhm: this.grInfo.dwinfo.zjhm,
-					qc: this.grInfo.dwinfo.dwqch,
-					_code: 202007090001,
-					rows: this.pageSize,
+			//let gridData = {};
+			//if (this.grInfo.dwinfo) {
+			//	gridData = {
+			//		zjhm: this.grInfo.dwinfo.zjhm,
+			//		qc: this.grInfo.dwinfo.dwqch,
+			//		_code: 202007090001,
+			//		rows: this.pageSize,
+			//		page: this.currPageNo,
+			//		query: {
+			//			ywbh: this.keyword
+			//		}
+			//	};
+			//}else{
+			//	gridData = {
+			//		zjhm: this.grInfo.zjhm,
+			//		qc: this.grInfo.grqch,
+			//		_code: 202007090001,
+			//		rows: this.pageSize,
+			//		page: this.currPageNo,
+			//		query: {
+			//			ywbh: this.keyword
+			//		}
+			//	};
+			//}
+		//	await this.$api
+		//		.getGridData(gridData)
+		//		.then(async res => {
+		//			this.listData = res.rows;
+		//			this.pageSize = +res.pageSize;
+		//			this.currPageNo = +res.currPageNo;
+		//			this.pageTotal = +res.pageTotal;
+		//			this.total = +res.total;
+		//			this.headers = [
+		//				{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
+		//				{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
+		//				{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
+		//				{ text: '应交金额', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zje' },
+		//				{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
+		//			];
+		//			this.isLoad = false;
+		//			await this.$loading.hide();
+		//		})
+		//		.catch(err => {
+		//			this.isLoad = false;
+		//		});
+				await this.$http.post('/v2/business/getPayingList',{
+				    rows: this.pageSize,
 					page: this.currPageNo,
 					query: {
 						ywbh: this.keyword
 					}
-				};
-			}else{
-				gridData = {
-					zjhm: this.grInfo.zjhm,
-					qc: this.grInfo.grqch,
-					_code: 202007090001,
-					rows: this.pageSize,
-					page: this.currPageNo,
-					query: {
-						ywbh: this.keyword
-					}
-				};
-			}
-			await this.$api
-				.getGridData(gridData)
+				},{bitload:false})
 				.then(async res => {
 					this.listData = res.rows;
 					this.pageSize = +res.pageSize;

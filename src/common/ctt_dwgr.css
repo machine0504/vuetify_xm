@@ -31,17 +31,32 @@
 
 /*无底部导航栏时，按钮距离底部,向左排列第2个位置,避免和默认的位置冲突*/
 .btn_fab_r_2 {
-    right: calc(72px + 16px) !important;
+    /*right: calc(72px + 16px) !important;*/
+    border-radius: 0 !important;
+    width: 50px !important;
+    height: 50px !important;
+    right: 60px !important;
+    bottom: 30px !important;
 }
 
 /*无底部导航栏时，按钮距离底部,向左排列第2个位置,避免和默认的位置冲突*/
 .btn_fab_r_3 {
-    right: calc(72px + 16px + 72px) !important;
+    /*right: calc(72px + 16px + 72px) !important;*/
+    border-radius: 0 !important;
+    width: 50px !important;
+    height: 50px !important;
+    right: 120px !important;
+    bottom: 30px !important;
 }
 
 /*无底部导航栏时，按钮距离底部,向左排列第2个位置,避免和默认的位置冲突*/
 .btn_fab_r_4 {
-    right: calc(72px + 16px + 72px + 72px) !important;
+    /*right: calc(72px + 16px + 72px + 72px) !important;*/
+    border-radius: 0 !important;
+    width: 50px !important;
+    height: 50px !important;
+    right: 180px !important;
+    bottom: 30px !important;
 }
 
 

@@ -53,6 +53,7 @@ export default {
 		}
 	},
 	created() {
+		this.$getTop()
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)
 		this.ywxh = this.paramObj.ywxh
@@ -79,13 +80,13 @@ export default {
 		//设置标题
 		setTitle(){
 			if(this.paramObj.type && this.paramObj.type == 'zyxx'){
-				this.$setAppBar("层详情")
+				this.$setAppBar("幢下层详情")
 			}else if('xj_tx' == this.ywdy||'xj_sh' == this.ywdy){
-				this.$setAppBar("层新建详情")
+				this.$setAppBar("幢下层新建详情")
 			}else if ('zx_tx' == this.ywdy||'xs_sh' == this.ywdy) {
-				this.$setAppBar("层注销详情")
+				this.$setAppBar("幢下层注销详情")
 			}else{
-				this.$setAppBar("层详情")
+				this.$setAppBar("幢下层详情")
 			}
 		},
 		//查询数据
