@@ -42,7 +42,7 @@
 			<!-- 返回 -->
 			<div class="silde-tools">
 				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
-				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1)"><v-icon>mdi-undo</v-icon></span>
+				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1)"><v-icon>mdi-arrow-left</v-icon></span>
 			</div>
 		</template>
 		<!-- app升级 -->
@@ -627,8 +627,8 @@ export default {
 	align-items: center;
 	background-color: #82b1ff;
 	color: #fff;
-	width: 50px;
-	height: 50px;
+	width: 45px;
+	height: 45px;
 	border-radius: 2px;
 	overflow: hidden;
 	opacity: .8;
@@ -641,6 +641,6 @@ export default {
 }
 .silde-tools .tool>i{
 	color: #fff;
-	font-size: 25px;
+	font-size: 22px;
 }
 </style>
