@@ -55,7 +55,7 @@
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
 					<v-btn color="primary" @click="detail(item)">详细</v-btn>
-					<v-btn color="primary" @click="goYwjd(item)">进度</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<!-- 加载更多区域 -->
