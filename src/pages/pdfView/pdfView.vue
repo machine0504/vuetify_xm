@@ -91,31 +91,71 @@ export default {
       this.$message.success("链接复制成功!");
 		},
     downloadPDf() {//下载文件
-        //连云港市 我的连云港
-        // if(window.baseConfig.versionType.indexOf('lyg')!=-1){
-        //   window.bitPlugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
-        //   })
-        // }else{
-        //   // window.location.href = this.allurl;
-        // }
+
         // setTimeout(()=>{
         //     alert("111");
         //     window.location.href = this.allurl;
         // },0);
-        this.dialog = true;
+        
+        // window.location.href = this.allurl;
 
-        // fetch(this.allurl ,{
-        //   credentials: 'include',
-        // }).then(res => res.blob().then(blob => {
-        //   const a = document.createElement('a');
-        //   const url = window.URL.createObjectURL(blob);
-        //   let fname = 'download.pdf';
-        //   a.href = url;
-        //   a.download = url;
-        //   a.setAttribute('download', fname);
-        //   a.click();
-        //   window.URL.revokeObjectURL(url);
-        // }))
+
+        function checkMobile() {
+            var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+                    "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+                    "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+                    "Opera Mini", "Opera Mobi",
+                    "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+                    "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+                    "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+            var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+            var user_agent = navigator.userAgent.toString();
+            for (let i = 0; i < pda_user_agent_list.length; i++) {
+                if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+                    return true;
+                }
+            }
+            var appName = navigator.appName.toString();
+            for (let i = 0; i < pda_app_name_list.length; i++) {
+                if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if (checkMobile()) {
+            //移动端------
+            let u = navigator.userAgent;
+            let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+            let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+            if(isAndroid){
+                //这个是安卓操作系统
+              if(window.baseConfig.versionType == '连云港'){//连云港市 我的连云港
+                window.bitPlugins.openInBrowseLyg(this.allurl).then(res3=>{//打开外部浏览器
+                })
+              }else{
+                window.location.href = this.allurl;
+              }
+            }
+            if(isIOS){
+              //这个是ios操作系统
+              this.dialog = true;//使用复制链接的方法
+            }
+        }else {
+            //pc端------------
+            fetch(this.allurl ,{
+              credentials: 'include',
+            }).then(res => res.blob().then(blob => {
+              const a = document.createElement('a');
+              const url = window.URL.createObjectURL(blob);
+              let fname = 'download.pdf';
+              a.href = url;
+              a.download = url;
+              a.setAttribute('download', fname);
+              a.click();
+              window.URL.revokeObjectURL(url);
+            }))
+        }
     }
   }
 };
