@@ -299,12 +299,17 @@ export default {
                 let inputDom = document.getElementById(inputId)
                 if (inputDom) {
                     //设置输入框的可编辑状态
-                    inputDom.contentEditable = 'false'
+                    // inputDom.contentEditable = 'false'
                     //设置输入框颜色
+
                     if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
-                        inputDom.style.color = colorNonEditable
+                        inputDom.classList.remove('color-red')
+                        inputDom.classList.add('color-blue')
+                        // inputDom.style.color = colorNonEditable
                     } else {
-                        inputDom.style.color = colorEditable
+                        inputDom.classList.remove('color-blue')
+                        inputDom.classList.add('color-red')
+                        // inputDom.style.color = colorEditable
                     }
 
                     //自动带入业务数据信息
@@ -598,6 +603,16 @@ export default {
             flex: 1 ;
             padding: 10px;
             border: black solid 1px;
+        }
+        .color-red{
+            color: red;
+        }
+
+        .color-blue{
+            color: blue;
+        }
+        .underline {
+            text-decoration: underline;
         }
     }
 }
