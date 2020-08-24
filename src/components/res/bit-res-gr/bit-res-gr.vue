@@ -2,7 +2,7 @@
 	<v-row>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-autocomplete v-show="isAdd" label="所属单位名称" v-model="gr.dwxh" select :items="autocompleteQuery" :text="gr.dwqch"
-			item-text="dwqch" item-value="dwxh" clearable :disabled="!ifEdit"  auto-grow></bit-autocomplete>
+			item-text="dwqch" item-value="dwxh" :disabled="!ifEdit"  auto-grow></bit-autocomplete>
 			<bit-input v-show="!isAdd" label="所属单位名称" v-model="gr.dwqch" disabled auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
@@ -84,15 +84,15 @@
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="联系地址-省"
-				:rules="validateRules.NOEmpty" clearable></bit-select>
+				:rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="联系地址-市"
-				:rules="validateRules.NOEmpty" clearable></bit-select>
+				:rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="联系地址-区县"
-				:rules="validateRules.NOEmpty" clearable></bit-select>
+				:rules="validateRules.NOEmpty"></bit-select>
 			</v-col>
 			<!-- <v-col class="py-0" cols="12" sm="6" lg="4">
 				<bit-input  v-model="lxObj.lxgj" :rules="validateRules.NOEmpty"  label="国家"

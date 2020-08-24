@@ -59,6 +59,7 @@
 			}],
 		}),
 		created() {
+			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywdl = this.paramObj.ywdl
