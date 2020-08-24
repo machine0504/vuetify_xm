@@ -85,10 +85,10 @@
 				</v-card>
 			</div>
 		</template>
-		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btnzIndex nav_btn_fab_b_2" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-btn v-if="ywxh==7673" color="blue darken-3" class="btnzIndex nav_btn_fab_b_2" fab fixed dark right bottom @click="goMerge()">
+		<v-btn v-if="ywxh==7673" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
 		<div v-if="dialog.flag">
@@ -332,7 +332,5 @@
 </script>
 
 <style>
-	.btnzIndex{
-		z-index: 5 !important
-	}
+
 </style>
