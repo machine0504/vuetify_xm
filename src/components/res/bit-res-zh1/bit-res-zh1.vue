@@ -23,7 +23,7 @@
 				</template>
 				<template v-else>
 					<bit-autocomplete required v-show="isAdd || isChange" label="所有权人" v-model="zh1.syqr" select :items="dwQuery" :text="zh1.syqrmc"
-					 item-text="dwqch" item-value="dwxh" clearable :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
+					 item-text="dwqch" item-value="dwxh" :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 					<bit-input required v-show="!(isAdd || isChange)" label="所有权人" v-model="zh1.syqrmc" auto-grow disabled></bit-input>
 				</template>
 			</v-col>
@@ -178,8 +178,8 @@
 				:disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="幢图元序号" v-model="zh1.ztyxh" maxlength="20" :counter="20"
-				 clearable :disabled="!ifEdit"></bit-input>
+				<bit-input label="幢图元序号" v-model="zh1.ztyxh" maxlength="10" :counter="10"
+				:rules="validateRules.intMaxLengthNull(10)" clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="幢图元编码" v-model="zh1.ztybm" maxlength="50" :counter="50" clearable
