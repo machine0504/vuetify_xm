@@ -21,7 +21,7 @@
 			<v-btn v-if="is_btn_zx" color="primary" @click="cancel()">
 				注销
 			</v-btn>
-			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
+			<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 		</v-col>	
 	</div>
 </template>
