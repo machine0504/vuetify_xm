@@ -2,9 +2,9 @@
 <template>
 	<div class="page-list pa-4" v-if="!isLoad">
 		<!-- 查询 -->
-		<template v-if="grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='住建/房管'||grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='法院'">
+		<template>
 			<div class="search-div">
-				<div class="l" v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(grInfo.dqdwlb=='经纪企业'||grInfo.dqdwlb=='住建/房管'||grInfo.dqdwlb=='资规局'||grInfo.dqdwlb=='法院')">
+				<div class="l" v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))">
 					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
 					<bit-input class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
 					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && (ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1)">
@@ -15,7 +15,7 @@
 				</div>
 				<div class="r">
 					<bit-input v-if="listType=='LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
-					<bit-input class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
+					<bit-input v-if="listType!='LSJL'" class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
 					<v-btn class="search-btn mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
 				</div>
 			</div>
@@ -110,14 +110,13 @@
 				></v-pagination> -->
 			</div>
 		</template>
-		<backTop></backTop>
 	</div>
 </template>
 
 <script>
 export default {
 	name: 'list',
-	components: {backTop: () => import("@/components/backtop/index")},
+	components: {},
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -131,6 +130,7 @@ export default {
 			total: 0, //总数
 			headers: [],
 			listData: [],
+			ignoreLb:['经纪企业','住建/房管','资规局','法院','银行']
 		};
 	},
 	async mounted() {
@@ -142,17 +142,19 @@ export default {
 			this.listType = 'LSJL';
 		}
 		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		if(!(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院')){
-			this.keyword.grqch = keyword.grqch?keyword.grqch:(this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch);
-			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:(this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm);
+		if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
+			this.keyword.grqch = keyword.grqch?keyword.grqch:'';
+			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:'';
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
 			this.keyword.zl = keyword.zl?keyword.zl:'';
 		}else{
+			this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
+			this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
 			this.keyword.zl = keyword.zl?keyword.zl:'';
 		}
 		
-		await this.init('否');
+		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
 		if(from.path=='/index'){
@@ -163,12 +165,12 @@ export default {
 	},
 	methods: {
 		//初始化 列表类型:YWBLZH 业务办理  LSJL历史记录
-		async init(fload) {
+		async init() {
 			window.scrollTo(0,0);
 			this.isLoad = true;
 			this.listData = [];
 			if(this.listType == 'YWBL'||this.listType == 'YWBLZH'||this.listType == 'YWBLF'){
-				await this.getYwdyFn(fload);
+				await this.getYwdyFn();
 			}else if(this.listType == 'LSJL'){
 				console.log('列表类型:', this.listType);
 				await this.getGridData();
@@ -177,7 +179,7 @@ export default {
 			}
 		},
 		//根据ywxh获取业务定义
-		async getYwdyFn(fload) {
+		async getYwdyFn() {
 			await this.$loading.show();
 			await this.$api.getYwdy({
 					ywmcxh: this.ywxh
@@ -190,11 +192,12 @@ export default {
 						//房
 						this.listType = 'YWBLF';
 						console.log('列表类型:', this.listType);
-						if(fload&&fload=='否'&&this.grInfo.dqdwlb!='消费者'&&this.grInfo.dqdwlb!='体验师'){
-							console.log('不初始加载');
+						if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
+							console.log('list不初始加载');
 							this.isLoad = false;
 							await this.$loading.hide();
 						}else{
+							console.log('list初始加载');
 							await this.getFDataFn();
 						}
 						
@@ -209,7 +212,7 @@ export default {
 		//获取历史记录（单位/个人）
 		async getGridData() {
 			await this.$loading.show();
-			if(this.keyword.grqch==''||this.keyword.zjhm==''){
+			if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
@@ -252,7 +255,7 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			if(this.keyword.grqch==''||this.keyword.zjhm==''){
+			if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
@@ -280,7 +283,7 @@ export default {
 		},
 		//获取房列表
 		async getFDataFn(){
-			if(this.keyword.grqch==''||this.keyword.zjhm==''){
+			if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
 				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
@@ -325,11 +328,11 @@ export default {
 					return false;
 				}
 			}
-			if(this.keyword.grqch == ''){
+			if(this.keyword.grqch == ''||!this.keyword.grqch){
 				await this.$message.warning('请输入全称!');
 				return false;
 			}
-			if(this.keyword.zjhm == ''){
+			if(this.keyword.zjhm == ''||!this.keyword.zjhm){
 				await this.$message.warning('请输入证件号码!');
 				return false;
 			}
@@ -344,13 +347,13 @@ export default {
 		goApplyFn(item){
 			let path ;
 			if((this.ywdy.hddy.hdczqllb == "所有权抵押权") && (this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1)){
-				if(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院'){
+				if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
 					path = "/apply_gov";
 				}else{
 					path = "/applyzydy";//并案
 				} 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
-			    if(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院'){
+			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
 			    	path = "/apply_gov";
 			    }else{
 			    	path = "/applyzy";//转移
