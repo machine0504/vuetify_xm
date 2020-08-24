@@ -65,6 +65,7 @@
 			yw_obj:{},
 		}),
 		created() {
+			this.$getTop()
 			this.paramObj = this.$bit.router.get(this);
 			console.log(this.paramObj)
 			this.ywxh = this.paramObj.ywxh

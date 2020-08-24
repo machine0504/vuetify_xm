@@ -30,6 +30,7 @@
 		<v-text-field
 			v-if="!autoGrow"
 			class="bit-input-com"
+			:class="{'bit-required':required}"
 			persistent-hint
 			hide-details="auto"
 			:rules="rules"
