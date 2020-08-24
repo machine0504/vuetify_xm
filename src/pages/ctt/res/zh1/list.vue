@@ -26,10 +26,11 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn  v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
-					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">{{$CT.BACK}}</v-btn>
-					<v-btn  v-if="item.zt == 0" color="primary" @click="tijiao(item)">{{$CT.SUBMIT}}</v-btn>
-					<v-btn  color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
+					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
@@ -90,7 +91,7 @@
 			合并
 		</v-btn>
 		<div v-if="dialog.flag">
-			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog"></bit-res-txyj>
 		</div>
 	</v-container>
 </template>
@@ -115,7 +116,6 @@
 			dialog:{
 				flag:false
 			},
-			handle:""
 		}),
 		created() {
 			this.$getTop()
@@ -143,25 +143,25 @@
 			//AppBar
 			setTitle(){
 				if ('bg_tx' == this.ywdy) {
-					this.$setAppBar("幢变更-填写")
+					this.$setAppBar("幢变更填写")
 				} else if ('bg_sh' == this.ywdy) {
-					this.$setAppBar("幢变更-审核")
+					this.$setAppBar("幢变更审核")
 				} else if ('zx_tx' == this.ywdy) {
-					this.$setAppBar("幢注销-填写")
+					this.$setAppBar("幢注销填写")
 				} else if ('zx_sh' == this.ywdy) {
-					this.$setAppBar("幢注销-审核")
+					this.$setAppBar("幢注销审核")
 				} else if ('xj_tx' == this.ywdy) {
-					this.$setAppBar("幢新建-填写")
+					this.$setAppBar("幢新建填写")
 				} else if ('xj_sh' == this.ywdy) {
-					this.$setAppBar("幢新建-审核")
+					this.$setAppBar("幢新建审核")
 				} else if ('cf_tx' == this.ywdy) {
-					this.$setAppBar("幢拆分-填写")
+					this.$setAppBar("幢拆分填写")
 				} else if ('cf_sh' == this.ywdy) {
-					this.$setAppBar("幢拆分-审核")
+					this.$setAppBar("幢拆分审核")
 				} else if ('hb_tx' == this.ywdy) {
-					this.$setAppBar("幢合并-填写")
+					this.$setAppBar("幢合并填写")
 				} else if ('hb_sh' == this.ywdy) {
-					this.$setAppBar("幢合并-审核")
+					this.$setAppBar("幢合并审核")
 				}else {
 					this.$setAppBar("幢")
 				}
@@ -207,18 +207,12 @@
 				}
 				return arr
 			},
-			//打开审批对话框，数据预处理
-			shenpi(item) {
+			//审批
+			shenpi(item, handle) {
 				this.click_item = item;
+				this.click_item.handle = handle;
 				this.dialog.flag = true;
-			},
-			huitui(item){
-				this.handle = "back"
-				this.shenpi(item)
-			},
-			tijiao(item){
-				this.handle = "submit"
-				this.shenpi(item)
+				console.log(this.click_item)
 			},
 			doFresh(flag){
 				if(flag){

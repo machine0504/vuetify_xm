@@ -58,7 +58,7 @@
 			<v-btn v-if="showCancelBtn" color="primary" @click="qzxCancel()">
 				注销
 			</v-btn>
-			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
+			<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 		</v-col>
 	</v-container>
 </template>

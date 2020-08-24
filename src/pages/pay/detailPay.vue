@@ -49,12 +49,6 @@
 					</v-row>
 				</v-alert>
 
-				<v-col cols="12" style="margin-top:25px;" align="center" justify="center">
-					<v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
-						<v-icon dark left>mdi-keyboard-return</v-icon>
-						返回
-					</v-btn>
-				</v-col>
 			</v-card>
 			<!-- <v-card light dense v-if="zhuanRangData.length > 0">
 				<v-card-title class="headline">

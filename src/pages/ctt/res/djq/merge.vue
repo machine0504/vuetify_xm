@@ -29,7 +29,7 @@
 		<!-- 按钮区 -->
 		<v-col class="d-flex justify-space-around" cols="12">
 			<v-btn v-if="is_show_btn" color="primary" @click="mergeSave()">保存</v-btn>
-			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
+			<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 		</v-col>
 	</div>
 </template>
