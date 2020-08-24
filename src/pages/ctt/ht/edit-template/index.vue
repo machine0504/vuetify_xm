@@ -167,6 +167,28 @@
             </v-card>
         </v-dialog>
 
+        <!--删除分页符dialog-->
+        <v-dialog v-model="deletePageBreakDialogModel"
+                  max-width="350" >
+            <v-card>
+                <v-card-title>
+                    确定删除这个分页符？
+                </v-card-title>
+                <v-divider></v-divider>
+                <v-card-actions>
+                    <v-spacer></v-spacer>
+                    <v-btn color="primary"
+                           class="mr-4"
+                           @click="deletePageBreakDialogModel = false">取消
+                    </v-btn>
+                    <v-btn color="primary"
+                           class="mr-4"
+                           @click="deletePageBreakDialogSaveBtn">确定
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
+
         <!--输入框编辑dialog-->
         <v-dialog v-model="editInputConfigDialog"
                   max-width="500">
@@ -205,6 +227,9 @@
                     <v-divider class="mt-2"></v-divider>
                 </v-card-text>
                 <v-card-actions>
+                    <v-btn color="error"
+                           class="ml-4"
+                           @click="deleteHtInput">删除</v-btn>
                     <v-spacer></v-spacer>
                     <v-btn color="primary"
                            class="mr-4"
@@ -368,12 +393,48 @@ export default {
             insertTableDialogModel: false,
             //帮助说明dialog控制
             helperDialogModel: false,
+            //删除分页符dialog控制
+            deletePageBreakDialogModel: false,
+            tmpPageBreakDom:null,
+            //删除table dialog控制
+            deleteTableDialogModel: false,
+            tmpTableDom:null,
         }
     },
     methods: {
         getEditorHtml() {
             console.log(this.html)
         },
+        /**
+         * 分页符点击事件
+         */
+         pageBreakClickHandler(event){
+            console.log(event)
+            this.tmpPageBreakDom = event.target
+            this.deletePageBreakDialogModel = true
+        },
+        /**
+         * 删除分页符dialog确定
+         */
+        deletePageBreakDialogSaveBtn(){
+            this.tmpPageBreakDom.remove()
+            this.tmpPageBreakDom = null
+            this.deletePageBreakDialogModel = false
+        },
+        /**
+         * 删除分页符dialog取消
+         */
+        deletePageBreakDialogCancelBtn(){
+            this.tmpPageBreakDom = null
+            this.deletePageBreakDialogModel = false
+        },
+        /**
+         * 删除table dialog确定
+         */
+        deleteTableDialogSaveBtn(){
+
+        },
+
         /**
          * 清除选中缓存
          */
@@ -572,6 +633,14 @@ export default {
                 pNode.innerHTML = '<br>'
                 content.appendChild(pNode)
             }
+
+            //添加分页的点击事件
+            let domList = document.getElementsByClassName('page-break')
+            for(let dom of domList){
+                dom.removeEventListener('click',this.pageBreakClickHandler,false)
+                dom.addEventListener('click',this.pageBreakClickHandler,false)
+            }
+
         },
 
         /**
@@ -674,6 +743,16 @@ export default {
             this.editInputConfigDialog = true
         },
         /**
+         * 删除输入框按钮回调
+         */
+        deleteHtInput(){
+            let inputDom = document.getElementById(this.tmpInputConfig.id)
+            inputDom.remove()
+            delete this.inputCfgInfo[this.tmpInputConfig.id]
+            this.tmpInputConfig = {}
+            this.editInputConfigDialog = false
+        },
+        /**
          *  配置输入框的对话框确定后的回调
          * */
         editInputTypeDialogSave() {
@@ -694,7 +773,9 @@ export default {
             if (inputDom) {
                 inputDom.contentEditable = 'false'
                 this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod(cfgObj))
-                inputDom.style.color = this.getColorOnInputInEditMod(cfgObj)
+                // inputDom.style.color = this.getColorOnInputInEditMod(cfgObj)
+                inputDom.classList.remove('color-red')
+                inputDom.classList.add('color-blue')
             }
             this.tmpInputConfig = {}
             this.editInputConfigDialog = false
