@@ -43,10 +43,10 @@ export default {
     }
   },
   mounted() {
-    window.addEventListener("scroll", this.showIcon);
+    window.addEventListener("scroll", this.showIcon,false);
   },
   beforeDestroy() {
-    window.removeEventListener("scroll", this.showIcon);
+    window.removeEventListener("scroll", this.showIcon,false);
   }
 };
 </script>
