@@ -409,7 +409,7 @@ export default {
          * 分页符点击事件
          */
          pageBreakClickHandler(event){
-            console.log(event)
+            // console.log(event)
             this.tmpPageBreakDom = event.target
             this.deletePageBreakDialogModel = true
         },
@@ -640,7 +640,6 @@ export default {
                 dom.removeEventListener('click',this.pageBreakClickHandler,false)
                 dom.addEventListener('click',this.pageBreakClickHandler,false)
             }
-
         },
 
         /**
@@ -929,7 +928,6 @@ export default {
         },
     },
     async mounted() {
-        document.execCommand('enableInlineTableEditing', false, 'true')
         //路由获取参数信息
         this.templateId = this.$route.query.wdbm
         console.log(this.templateId)
@@ -991,6 +989,13 @@ export default {
                     this.inputCfgInfo[htId] = editInputCfg[htId]
                 }
             }
+
+            //添加分页的点击事件
+            let domList = document.getElementsByClassName('page-break')
+            for(let dom of domList){
+                dom.addEventListener('click',this.pageBreakClickHandler,false)
+            }
+
         } else {
             this.$message.error('未获取到文档编码')
         }
