@@ -64,10 +64,10 @@
 			</v-col>
 		</v-row>
 		<!-- 按钮区 -->
-		<v-btn v-if="activeBtn == -1" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark left bottom @click.stop="drawer = !drawer">
+		<v-btn v-if="activeBtn == -1" color="blue darken-3" class="nav_btn_fab_b_1" fab fixed dark left bottom @click.stop="drawer = !drawer">
 			筛选
 		</v-btn>
-		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7693" color="blue darken-3" class="nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<v-bottom-navigation v-model="qhbtn" fixed color="blue lighten-1">
@@ -364,7 +364,4 @@
 </script>
 
 <style>
-	.btnzIndex{
-		z-index: 5 !important
-	}
 </style>
