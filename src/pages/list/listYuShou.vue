@@ -106,22 +106,6 @@
 			</v-speed-dial>
 		</template>
 
-		<template>
-			<v-speed-dial
-				bottom
-				right
-				fixed
-				direction="left"
-				:open-on-hover="$vuetify.breakpoint.mdAndUp"
-				transition="slide-x-reverse-transition"
-			>
-				<template v-slot:activator>
-					<v-btn @click="$bit.router.back()" color="blue darken-2" dark fab>
-						<span>返回</span>
-					</v-btn>
-				</template>
-			</v-speed-dial>
-		</template>
 
 		<!-- 未获取到或匹配到数据 start -->
 		<template v-if="!zhuangList || zhuangList.length==0">

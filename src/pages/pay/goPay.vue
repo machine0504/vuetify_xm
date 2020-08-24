@@ -107,12 +107,6 @@
             </v-row>
         </v-alert>
 
-        <!-- <v-col cols="12" style="margin-top:25px;" align="center" justify="center">
-            <v-btn @click="Confirm" width="100%" style="color:#fff" light color="#1976d2">
-                <v-icon dark left>mdi-keyboard-return</v-icon>
-                返回
-            </v-btn>
-        </v-col> -->
 
 
         <v-row cols="12">
@@ -126,8 +120,7 @@
 
         <v-col style="margin-top:20px;" class="pa-8" cols="12" align="center" justify="center">
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
-            <v-btn v-else-if="keZhiFu" @click="submit1" width="160" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
-            <v-btn @click="$bit.router.back()" style="margin-left:20px;" width="70" outlined color="#3198df">返回</v-btn>
+            <v-btn v-else-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
 
