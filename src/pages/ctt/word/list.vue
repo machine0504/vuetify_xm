@@ -44,7 +44,7 @@
 		</div>
 
 		<!-- 可操作的资源列表(新建、注销、变更) -->
-		<template v-if="ywdy && ywdy.substring(ywdy.length-2) == 'tx' && ywdy !== 'xj_tx' ">
+		<template v-if="ywdy && ywdy.substring(ywdy.length-2) == 'tx'">
 			<div class="bit-title">
 				<bit-title title="文档列表"></bit-title>
 			</div>
@@ -61,6 +61,9 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
+						<v-btn v-if="'xj_tx' == ywdy" color="primary" @click="copy(item)">
+							复制
+						</v-btn>
 						<v-btn v-if="'zx_tx' == ywdy" color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
@@ -76,7 +79,7 @@
 				<bit-loadmore :more_status="more_status" @fatherFn="loadMore()" :list="ziyuanItems"></bit-loadmore>
 			</div>
 		</template>
-		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" fab fixed dark right bottom
+		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" fab fixed dark left bottom
 		 @click="addOne()">
 			新建
 		</v-btn>
@@ -190,6 +193,15 @@
 					ywdy: this.ywdy,
 					ywdl: this.ywdl,
 					ywxh: this.ywxh,
+				}, true)
+			},
+			//复制拷贝
+			copy(item) {
+				this.$bit.router.push('/ctt/word/detail', {
+					ywdy: this.ywdy,
+					ywdl: this.ywdl,
+					ywxh: this.ywxh,
+					copy_keyvalue: item.keyvalue
 				}, true)
 			}
 		}

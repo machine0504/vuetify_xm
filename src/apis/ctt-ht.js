@@ -205,6 +205,10 @@ export const queryWdkeyandvalueByWdbm = (wdbm) => http.post('/wd/queryWdkeyandva
 export const updateWd = (obj) => http.post('/wd/addWd',obj)
 
 
+//根据文档类别查询文档列表
+export const getWdListByWdlbforYw = (wdlb,ywbh)=> http.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})
+
+
 //查询文档实例
 /*{
                "xh": 1,

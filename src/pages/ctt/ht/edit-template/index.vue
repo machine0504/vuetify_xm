@@ -882,10 +882,6 @@ export default {
         }
 
     },
-    async beforeRouteLeave(to,from,next){
-        await this.routerBack()
-        next()
-    }
 }
 </script>
 
