@@ -376,62 +376,67 @@ export default {
   },
   methods: {
     async test() {
-      // alert(111)
-      // await window.bitPlugins.bitKyc({
-      //   grqch: "黄祖江",//姓名
-      //   zjhm: "510121199602046718"//身份证号
-      // }).then(async res=>{
-      //   alert(222)
-      //   alert(JSON.parse(res))
-      //   // res = JSON.parse(res);//字符串转对象
-      //   if(res.msg == "活体核验成功"){
-      //   }else{
-      //     this.$message.error(res.msg);
-      //   }
-      // }).catch(err=>{
-      //   alert(333)
-      // 	if(err.data){
-      // 		if(err.data.resultStatus){
-      // 			if(err.data.resultStatus == '6001'){
-      // 				window.bitPlugins.goBackLyg().then(res3=>{
-      // 				})
-      // 			}
-      // 		}
-      // 	}
-      // })
-      // this.$router.replace("/test");
-      // if(window.baseConfig.versionType.indexOf('lyg')!=-1){
-      //   alert(111);
-      //   window.bitPlugins.openInBrowseLyg('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004').then(res3=>{//打开外部浏览器
-      //   })
-      // }else{
-      //   window.location.href = 'http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004';
-      // }
-      // window.location.href = "http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1";
-      // window.location.href= 'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1'
-      // fetch('https://www.gjtool.cn/pdfh5/git.pdf' ,{
-      //   credentials: 'include',
-      // }).then(res => res.blob().then(blob => {
-      //     let url = window.URL.createObjectURL(blob);
-      //     let link = document.createElement('a');
-      //     link.style.display = 'none';
-      //     link.href = url;
-      //     link.setAttribute('download','download.pdf');
-      //     document.body.appendChild(link);
-      //     link.click()
-      //     alert("aaa");
-      // }))
-      // window.open('http://bdc.mylyg.cn/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=2020081200004&id=1057&ywbh=2020081200004');
-      // this.$router.replace("/pdfView2");
-      // let _this = this
-      // let platform = device.platform.toLowerCase() // cordova-plugin-device 获取系统
-      // alert(platform);
-      // if (platform === "android") {
-      //     window.resolveLocalFileSystemURL(cordova.file.externalRootDirectory, _this.onFileSystemSuccess, _this.onError);
-      // } else {
-      //     // for iOS
-      //     window.requestFileSystem(LocalFileSystem.PERSISTENT, 0, _this.onFileSystemSuccess, _this.onError);
-      // }
+        // function checkMobile() {
+        //     var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+        //             "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+        //             "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+        //             "Opera Mini", "Opera Mobi",
+        //             "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+        //             "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+        //             "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+        //     var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+        //     var user_agent = navigator.userAgent.toString();
+        //     for (var i = 0; i < pda_user_agent_list.length; i++) {
+        //         if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+        //             return true;
+        //         }
+        //     }
+        //     var appName = navigator.appName.toString();
+        //     for (var i = 0; i < pda_app_name_list.length; i++) {
+        //         if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+        //             return true;
+        //         }
+        //     }
+        //     return false;
+        // }
+        // if (checkMobile()) {
+        //     //移动端
+        //     //do something
+        //     alert("移动端");
+        // }
+        // else {
+        //     //pc端
+        //     //do something
+        //     alert("pc端");
+        // }
+
+            // let u = navigator.userAgent;
+            // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+            // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+            // if(isAndroid){
+            //     //这个是安卓操作系统
+            //     alert("安卓操作系统");
+            // }
+            // if(isIOS){
+            //   //这个是ios操作系统
+            //   alert("ios操作系统");
+            // }
+
+            // window.location.href = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
+            
+            // let  allurl = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
+            // fetch(allurl ,{
+            //   credentials: 'include',
+            // }).then(res => res.blob().then(blob => {
+            //   const a = document.createElement('a');
+            //   const url = window.URL.createObjectURL(blob);
+            //   let fname = 'download.pdf';
+            //   a.href = url;
+            //   a.download = url;
+            //   a.setAttribute('download', fname);
+            //   a.click();
+            //   window.URL.revokeObjectURL(url);
+            // }))
     },
     onFileSystemSuccess(fileSystem) {
       let _this = this;
