@@ -21,7 +21,7 @@
 			<v-btn v-if="is_show_btn && ywxh==7703" color="primary" @click="cancel()">
 				注销
 			</v-btn>
-			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
+			<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 		</v-col>
 	</div>
 </template>
