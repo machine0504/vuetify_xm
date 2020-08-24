@@ -35,20 +35,21 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">{{$CT.BACK}}</v-btn>
 					<v-btn  v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn  v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">{{$CT.BACK}}</v-btn>
 					<v-btn  v-if="item.zt == 0" color="primary" @click="tijiao(item)">{{$CT.SUBMIT}}</v-btn>
 					<v-btn  color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
 				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
-		<v-btn v-if="ywxh==7773" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7773" color="blue darken-3" class="btnzIndex btn_fab_b_2" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-btn v-if="ywxh==7803" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+		<v-btn v-if="ywxh==7803" color="blue darken-3" class="btnzIndex btn_fab_b_2" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
 		<!-- 可操作的资源列表 -->
@@ -123,6 +124,7 @@
 			handle: ""
 		}),
 		created() {
+			this.$getTop()
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.setTitle()
@@ -154,25 +156,25 @@
 			//设置标题
 			setTitle(){
 				if(this.ywxh == 7773){
-					this.$setAppBar("地籍区新建-填写")
+					this.$setAppBar("地籍区新建填写")
 				}else if(this.ywxh == 7778){
-					this.$setAppBar("地籍区新建-审核")
+					this.$setAppBar("地籍区新建审核")
 				}else if(this.ywxh == 7783){
-					this.$setAppBar("地籍区注销-填写")
+					this.$setAppBar("地籍区注销填写")
 				}else if(this.ywxh == 7788){
-					this.$setAppBar("地籍区注销-审核")
+					this.$setAppBar("地籍区注销审核")
 				}else if (this.ywxh == 7793) {
-					this.$setAppBar("地籍区变更-填写")
+					this.$setAppBar("地籍区变更填写")
 				}else if (this.ywxh == 7798) {
-					this.$setAppBar("地籍区变更-审核")
+					this.$setAppBar("地籍区变更审核")
 				}else if (this.ywxh == 7803) {
-					this.$setAppBar("地籍区合并-填写")
+					this.$setAppBar("地籍区合并填写")
 				}else if (this.ywxh == 7808) {
-					this.$setAppBar("地籍区合并-审核")
+					this.$setAppBar("地籍区合并审核")
 				}else if (this.ywxh == 7813) {
-					this.$setAppBar("地籍区拆分-填写")
+					this.$setAppBar("地籍区拆分填写")
 				}else if (this.ywxh == 7818) {
-					this.$setAppBar("地籍区拆分-审核")
+					this.$setAppBar("地籍区拆分审核")
 				}else {
 					this.$setAppBar("地籍区")
 				}
@@ -211,7 +213,7 @@
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("djq", item.ywbh, ()=>{this.yewuFresh()});
+				this.$ctt_deleteYw("djq", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
 			},
 			doFresh(flag){
 				if(flag){

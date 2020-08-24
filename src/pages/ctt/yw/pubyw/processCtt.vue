@@ -177,7 +177,8 @@
 			await this.$loading.hide();
 		},
 		created() {
-
+			//增加模拟进入详情的标记，防止返回再次进入详情
+			Vue.prototype.if_entered_detail = true;
 		},
 		methods: {
 			directionGet(index) {
@@ -231,6 +232,10 @@
 					for (let i = 0; res.ywlc.length > i; i++) {
 						//删除流程中包含逗号的节点
 						if (res.ywlc[i].hdmc && res.ywlc[i].hdmc.indexOf(",") > -1) {
+							res.ywlc.splice(i, 1);
+						}
+						//删除带反馈的
+						if (res.ywlc[i].hdmc && res.ywlc[i].hdmc.indexOf("反馈") > -1) {
 							res.ywlc.splice(i, 1);
 						}
 					}
