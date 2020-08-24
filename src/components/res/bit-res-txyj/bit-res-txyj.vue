@@ -88,8 +88,10 @@
 				shenpi(item){
 					if(this.handle == 'submit'){
 						this.tijiao(item)
+					}else if(item.handle && item.handle == 'submit'){
+						this.tijiao(item);
 					}else{
-						this.huitui(item)
+						this.huitui(item);
 					}
 				},
 				//提交
