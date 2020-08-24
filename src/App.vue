@@ -40,10 +40,9 @@
 				<router-view v-if="!$route.meta.keepAlive"></router-view>
 			</v-content>
 			<!-- 返回 -->
-			<div v-if="(+appBar.logoType > 1)&&($route.path!=='/login')&&($route.path.indexOf('/third-login')==-1)">
-				 <v-btn color="accent" dark fixed bottom right fab @click.prevent="backFn">
-				 	<v-icon>mdi-undo</v-icon>
-				 </v-btn>
+			<div class="silde-tools">
+				<span class="tool" title="回到顶部"  @click.prevent="scrollToTopFn" v-if="isShowBackTop"><v-icon>mdi-arrow-collapse-up</v-icon></span>
+				<span class="tool" title="返回上一页" @click.prevent="backFn" v-if="(+appBar.logoType > 1)&&($route.path!='/login')&&($route.path.indexOf('/third-login')==-1)"><v-icon>mdi-undo</v-icon></span>
 			</div>
 		</template>
 		<!-- app升级 -->
@@ -108,7 +107,8 @@ export default {
 				await: true
 			},
 			dqCity: '',
-			cityOpts: []
+			cityOpts: [],
+			isShowBackTop:false
 		};
 	},
 	provide () {
@@ -136,6 +136,7 @@ export default {
 			}
 			await this.getTempSelectList();
 		});
+		 window.addEventListener("scroll", this.scrollFn,false);
 	},
 	methods: {
 		//获取config.json
@@ -263,6 +264,26 @@ export default {
 		//hideOverlayCity
 		hideOverlayCity(){
 			this.overlay_city = false;
+		},
+		
+		//滚动
+		scrollFn(){
+			if(document&&document.documentElement.scrollTop>200){
+				this.isShowBackTop = true;
+			}else{
+				this.isShowBackTop = false;
+			}
+		},
+		//回到顶部
+		scrollToTopFn(){
+			let timer = setInterval(() => {
+			  let top = document.documentElement.scrollTop;
+			  let speed = Math.ceil(top / 5);
+			  document.documentElement.scrollTop = top - speed;
+			  if (top == 0) {
+			    clearInterval(timer);
+			  }
+			}, 15);
 		},
 		
 		//扫描二维码
@@ -589,5 +610,37 @@ export default {
 @import url('./common/ctt_dwgr.css');
 #file-upload-button {
 	width: 24px !important;
+}
+.silde-tools{
+	position: fixed;
+	right:0;
+	bottom: 30px;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.silde-tools .tool{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #82b1ff;
+	color: #fff;
+	width: 50px;
+	height: 50px;
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: .8;
+	position: relative;
+	cursor: pointer;
+	margin-top: 1px;
+}
+.silde-tools .tool:hover{
+	background-color: #1976d2;
+}
+.silde-tools .tool>i{
+	color: #fff;
+	font-size: 25px;
 }
 </style>

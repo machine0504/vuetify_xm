@@ -54,7 +54,7 @@
             </div>
           </v-list-item>
         </v-list-item-group>
-        <back-Top></back-Top>
+        <!-- <back-Top></back-Top> -->
       </v-list>
     </v-card>
   </v-container>
@@ -70,7 +70,7 @@ export default {
     };
   },
   components: {
-    backTop: () => import("../../components/backtop/index"),
+    //backTop: () => import("../../components/backtop/index"),
   },
   created() {
     if (this.$route.query.id === "1") {
