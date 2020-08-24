@@ -32,21 +32,31 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="huitui(item)">回退</v-btn>
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">清除</v-btn>
-					<v-btn v-if="item.zt == 0" color="primary" @click="tijiao(item)">提交</v-btn>
-					<v-btn color="primary" @click="detail(item)">详情</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" color="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
+					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
 				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
-		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btnzIndex nav_btn_fab_b_2" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
+		<div v-if="dialog.flag">
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
+		</div>
 		<!-- 可操作的资源列表 -->
 		<template v-if="ywxh==7693 || ywxh==7703 || ywxh==7713">
+			<div class="bit-title">
+				<bit-title title="个人筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="姓名" v-model="grqch" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+			</v-col>
 			<div class="bit-title">
 				<bit-title title="个人列表"></bit-title>
 			</div>
@@ -106,8 +116,16 @@
 			yewuLoadSt: '',
 			ywdl: null,
 			ywxh: null, //业务序号
+			grqch:null,
+			ywdy:'',
+			click_item:{},
+			dialog:{
+				flag:false
+			},
+			handle:""
 		}),
 		created() {
+			this.$getTop()
 			this.ywdl = this.$route.query.ywdl
 			this.ywxh = this.$route.query.ywxh
 			this.setTitle()
@@ -130,17 +148,17 @@
 			//设置标题
 			setTitle(){
 				if(this.ywxh == 7693){
-					this.$setAppBar("个人新建-填写")
+					this.$setAppBar("个人新建填写")
 				}else if(this.ywxh == 7698){
-					this.$setAppBar("个人新建-审核")
+					this.$setAppBar("个人新建审核")
 				}else if(this.ywxh == 7703){
-					this.$setAppBar("个人注销-填写")
+					this.$setAppBar("个人注销填写")
 				}else if(this.ywxh == 7708){
-					this.$setAppBar("个人注销-审核")
+					this.$setAppBar("个人注销审核")
 				}else if (this.ywxh == 7713) {
-					this.$setAppBar("个人变更-填写")
+					this.$setAppBar("个人变更填写")
 				}else if (this.ywxh == 7718) {
-					this.$setAppBar("个人变更-审核")
+					this.$setAppBar("个人变更审核")
 				}else {
 					this.$setAppBar("个人")
 				}
@@ -158,30 +176,28 @@
 			//可操作的资源列表
 			ziyuanFresh() {
 				let postData = {
-					
+					grqch:this.grqch,
+					zjhm:this.zjhm,
 				}
 				zy_querybycjrdwmc_all('gr', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 					this.ziyuanLoadSt = 'success'
 				})
 			},
-			//提交
-			tijiao(item) {
-				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.yewuFresh();
-				})
+			//打开审批对话框，数据预处理
+			shenpi(item, handle) {
+				this.click_item = item;
+				this.click_item.handle = handle;
+				this.dialog.flag = true;
 			},
-			//回退
-			huitui(item) {
-				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
+			doFresh(flag){
+				if(flag){
 					this.yewuFresh();
-				})
+				}
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("gr", item.ywbh, ()=>{this.yewuFresh()});
+				this.$ctt_deleteYw("gr", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
 			},
 			// 详情
 			detail(_item) {

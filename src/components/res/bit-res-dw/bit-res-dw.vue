@@ -34,8 +34,7 @@
 			 :counter="50" clearable auto-grow></bit-input>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
-			<bit-select v-model="dw.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"
-			 clearable></bit-select>
+			<bit-select v-model="dw.sshy" :disabled="!ifEdit" item-text="dickey" item-value="dickey" :items="$selectList.sshy" label="所属行业"></bit-select>
 		</v-col>
 		<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 			<bit-input label="发证机关" :disabled="!ifEdit" v-model="dw.fzjg" maxlength="50" :counter="50"
@@ -75,15 +74,15 @@
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxs" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxs(lxObj)" label="省"
-				 clearable :rules="validateRules.NOEmpty" ></bit-select>
+				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxshi" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxshi(lxObj)" label="市"
-				 clearable :rules="validateRules.NOEmpty" ></bit-select>
+				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
 			<v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-select required v-model="lxObj.lxqx" :disabled="!ifEdit" item-text="dickey" item-value="dicvalue" :items="$ctt_computed_lxqx(lxObj)" label="区县"
-				 clearable :rules="validateRules.NOEmpty" ></bit-select>
+				 :rules="validateRules.NOEmpty" ></bit-select>
 			</v-col>
 			<!-- <v-col class="pa-0 px-2" cols="12" sm="6" lg="4">
 				<bit-input v-model="lxObj.lxgj" :disabled="!ifEdit" maxlength="20" :counter="20" label="国家" clearable :rules="validateRules.NOEmpty" auto-grow></bit-input>
