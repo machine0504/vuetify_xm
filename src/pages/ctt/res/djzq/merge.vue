@@ -64,7 +64,7 @@
 				this.bussinfo.ywbh = null;
 				this.bussinfo.djzqxh = null;
 				this.bussinfo.djzqdjdydm = null;
-				this.bussinfo.djzqdm = null;
+				this.bussinfo.jfcdm = null;
 				this.bussinfo.jfcslt = null
 				this.bussinfo.jfcyxt = null
 				this.checkIfEdit()

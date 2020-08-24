@@ -202,7 +202,7 @@
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("c1", item.ywbh, ()=>{this.yewuFresh()});
+				this.$ctt_deleteYw("c1", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
 			},
 			//审批
 			shenpi(item, handle) {
