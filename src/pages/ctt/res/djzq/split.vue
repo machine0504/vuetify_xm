@@ -72,7 +72,7 @@
 					newdjzq1.ywbh = null;
 					newdjzq1.djzqxh = null;
 					newdjzq1.djzqdjdydm = null;
-					newdjzq1.djzqdm = null;
+					newdjzq1.jfcdm = null;
 					newdjzq1.jfcslt = null
 					newdjzq1.jfcyxt = null
 					this.newItems.push(newdjzq1);
@@ -80,7 +80,7 @@
 					newdjzq2.ywbh = null;
 					newdjzq2.djzqxh = null;
 					newdjzq2.djzqdjdydm = null;
-					newdjzq2.djzqdm = null;
+					newdjzq2.jfcdm = null;
 					newdjzq2.jfcslt = null
 					newdjzq2.jfcyxt = null
 					this.newItems.push(newdjzq2);
@@ -146,7 +146,7 @@
 					newdjzq1.ywbh = null;
 					newdjzq1.djzqxh = null;
 					newdjzq1.djzqdjdydm = null;
-					newdjzq1.djzqdm = null;
+					newdjzq1.jfcdm = null;
 					newdjzq1.jfcslt = null
 					newdjzq1.jfcyxt = null
 					this.newItems.push(newdjzq1);

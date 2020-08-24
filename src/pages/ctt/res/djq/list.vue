@@ -213,7 +213,7 @@
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("djq", item.ywbh, ()=>{this.yewuFresh()});
+				this.$ctt_deleteYw("djq", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
 			},
 			doFresh(flag){
 				if(flag){
