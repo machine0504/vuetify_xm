@@ -1,17 +1,17 @@
 <template>
 	<div>
 		<v-row>
-			<v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
-			    <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="$CT.xzqhItems"
+			<!-- <v-col v-show="isAdd" :class="class_in" cols="12" sm="6" lg="4" @click="dia.text = !dia.text">
+			   <bit-select required label="行政区划" v-model="zh1.xzqhxh" :items="$CT.xzqhItems"
 				tem-text="text" item-value="value" readonly :rules="validateRules.NOEmpty"></bit-select>
-			</v-col>
+			</v-col> -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-select v-show="isAdd" label="宗地坐落" v-model="zh1.zdxh" item-text="zl" item-value="zdxh" :rules="validateRules.NOEmpty"
 				 :items="zdxhItems"></bit-select>
 				<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
+				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(28)]" maxlength="28" :counter="28" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<!-- 所有权人新字段 -->
@@ -46,9 +46,9 @@
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<!-- 示例：990101101102GA00001F00050000 -->
-				<!-- <bit-input label="幢登记单元代码" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input> -->
-				<bit-input required label="幢登记单元代码" v-model="zh1.zhdjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(28)]" maxlength="28" :counter="28" clearable
-				 :disabled="!ifEdit" auto-grow></bit-input>
+				<bit-input label="幢登记单元代码" hint="保存后自动回显" v-model="zh1.zhdjdydm" disabled auto-grow></bit-input>
+				<!-- <bit-input required label="幢登记单元代码" v-model="zh1.zhdjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(28)]" maxlength="28" :counter="28" clearable
+				 :disabled="!ifEdit" auto-grow></bit-input> -->
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input label="幢编码" hint="保存后自动回显" v-model="zh1.zhbm" disabled auto-grow></bit-input>

@@ -13,7 +13,7 @@
 				<bit-input label="坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
-				<v-btn x-large color="primary" @click="submit">
+				<v-btn color="primary" @click="submit">
 					查询
 				</v-btn>
 			</v-card-actions>
@@ -39,7 +39,7 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn x-large color="primary" @click="zyDetail(item)">
+						<v-btn color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
 					</v-card-actions>

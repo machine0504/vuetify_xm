@@ -18,13 +18,13 @@
 									<!-- 限制权 -->
 									<v-row class="pa-0 ma-0" v-if="config.hdczqllb=='限制权'">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证号" ></bit-input>
+											<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
@@ -39,28 +39,28 @@
 											<!-- 更人 -->
 											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="将登所有权号" ></bit-input>
+													<bit-input disabled auto-grow label="将登所有权证号" v-model="ql.djywzmzsh"></bit-input>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="权证号" ></bit-input>
+													<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 												</v-col>
 											</template>
 										</template>
 										<!-- hdczqllb：用益权 -->
 										<template v-else-if="config.hdczqllb.indexOf('用益权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input auto-grow label="原权证号" ></bit-input>
+												<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzsh"></bit-input>
 											</v-col>
 										</template>
 
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+											<bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
@@ -112,22 +112,22 @@
 											<!-- 更人 并案 -->
 											<template v-if="config.hdczqllb=='所有权抵押权'&&config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow label="将登抵押权号"></bit-input>
+													<bit-input disabled auto-grow label="将登抵押权号"></bit-input>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-													<bit-input auto-grow label="权证号"></bit-input>
+													<bit-input disabled auto-grow label="权证号"></bit-input>
 												</v-col>
 											</template>
 										</template>
 										
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权证类型" v-model="ql.qllx"></bit-input>
+											<bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
@@ -289,6 +289,12 @@ export default {
 			default:()=>{
 				return []
 			}
+		},
+		watchhd:{
+			type:Object,
+			default:()=>{
+				return {}
+			}
 		}
 	},
 	data(){
@@ -325,8 +331,7 @@ export default {
 					this.addQlFn('syq',false)
 				}
 			});
-		}
-		if(this.config.qllb=='抵押权'){
+		}else if(this.config.qllb=='抵押权'){
 			this.dyqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
 					return item;
@@ -343,8 +348,7 @@ export default {
 					this.addQlFn('dyq',false)
 				}
 			});
-		}
-		if(this.config.qllb=='用益权'){
+		}else if(this.config.qllb=='用益权'){
 			this.yyqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='用益权'&&item.grlb=='承租方'){
 					return item;
@@ -361,8 +365,7 @@ export default {
 					this.addQlFn('yyq',false)
 				}
 			});
-		}
-		if(this.config.qllb=='限制权'){
+		}else if(this.config.qllb=='限制权'){
 			this.xzqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='限制权'&&item.grlb=='被限制方'){
 					return item;
@@ -380,7 +383,11 @@ export default {
 				}
 			});
 		}
-		
+		//初始赋值
+		if(JSON.stringify(this.watchhd)!=='{}'){
+			this.qlDefaultData.syq.cjjg = this.watchhd.jd_cjjg;
+			this.qlDefaultData.syq.htsxrq = this.watchhd.jd_htsxrq;
+		}	
 	},
 	watch:{
 		data(nVal,oVal){
@@ -412,7 +419,7 @@ export default {
 					}
 				}else if(this.config.qllb=='抵押权'){
 					this.dyqrOpts = this.grData.filter(item=>{
-						if(item.qllb=='抵押权'&&item.grlb=='抵押权人'){
+						if(item.qllb=='抵押权'&&item.grlb=='抵押权人'&&item.zjhm){
 							return item;
 						}
 					});
@@ -432,7 +439,7 @@ export default {
 					}
 				}else if(this.config.qllb=='用益权'){
 					this.yyqrOpts = this.grData.filter(item=>{
-						if(item.qllb=='用益权'&&item.grlb=='承租方'){
+						if(item.qllb=='用益权'&&item.grlb=='承租方'&&item.zjhm){
 							return item;
 						}
 					});
@@ -452,7 +459,7 @@ export default {
 					}
 				}else if(this.config.qllb=='限制权'){
 					this.xzqrOpts = this.grData.filter(item=>{
-						if(item.qllb=='限制权'&&item.grlb=='被限制方'){
+						if(item.qllb=='限制权'&&item.grlb=='被限制方'&&item.zjhm){
 							return item;
 						}
 					});
@@ -472,6 +479,19 @@ export default {
 					}
 				}
 			}
+		},
+		watchhd:{
+			deep:true,
+			handler(nVal,oVal){
+				if(JSON.stringify(nVal)!=='{}'){
+					this.qlDefaultData.syq.cjjg = this.watchhd.jd_cjjg;
+					this.qlDefaultData.syq.htsxrq = this.watchhd.jd_htsxrq;
+					this.qlData.syq.forEach(val=>{
+						val.cjjg = nVal.jd_cjjg;
+						val.htsxrq = nVal.jd_htsxrq;
+					})
+				}
+			}
 		}
 	},
 	methods:{
@@ -481,10 +501,10 @@ export default {
 				isTip = true
 			}
 			if(type=='syq'){
-				let canAddSyq = true;
+				let canAddSyq = false;
 				this.syqrOpts.forEach(val=>{
-					if(!val.grqch||!val.zjhm||!val.zjlb){
-						canAddSyq = false;
+					if(val.grqch&&val.zjhm&&val.zjlb&&val.grlb=='受让方'){
+						canAddSyq = true;
 					}
 				})
 				if(canAddSyq){
@@ -495,54 +515,60 @@ export default {
 						htsxrq:this.qlDefaultData.syq.htsxrq,
 						htzzrq:this.qlDefaultData.syq.htzzrq,
 						qlqsrq:this.qlDefaultData.syq.qlqsrq,
-						qljsrq:this.qlDefaultData.syq.qljsrq
+						qljsrq:this.qlDefaultData.syq.qljsrq,
+						djywzmzsh:this.qlDefaultData.syq.djywzmzsh,
+						qllx:this.qlDefaultData.syq.qllx,
+						qlxz:this.qlDefaultData.syq.qlxz
 					});
 				}else{
 					if(isTip){
-						this.$message.warning('请先完善已添加人信息!');
+						this.$message.warning('请先完善权利人信息!');
 					}
 				}
 				
 			}else if(type=='dyq'){
-				let canAddDyq = true;
+				let canAddDyq = false;
 				this.dyqrOpts.forEach(val=>{
-					if(!val.grqch||!val.zjhm||!val.zjlb){
-						canAddDyq = false;
+					if(val.grqch&&val.zjhm&&val.zjlb&&val.grlb=='抵押权人'){
+						canAddDyq = true;
 					}
 				})
 				if(canAddDyq){
-					this.qlData.dyq.unshift({});
+					this.qlData.dyq.unshift({
+						qllx:this.qlDefaultData.dyq.qllx,
+						qlxz:this.qlDefaultData.dyq.qlxz
+					});
 				}else{
 					if(isTip){
-						this.$message.warning('请先完善已添加人信息!');
+						this.$message.warning('请先完善权利人信息!');
 					}
 				}
 			}else if(type=='yyq'){
-				let canAddYyq = true;
+				let canAddYyq = false;
 				this.yyqrOpts.forEach(val=>{
-					if(!val.grqch||!val.zjhm||!val.zjlb){
-						canAddYyq = false;
+					if(val.grqch&&val.zjhm&&val.zjlb&&val.grlb=='承租方'){
+						canAddYyq = true;
 					}
 				})
 				if(canAddYyq){
 					this.qlData.yyq.unshift({});
 				}else{
 					if(isTip){
-						this.$message.warning('请先完善已添加人信息!');
+						this.$message.warning('请先完善权利人信息!');
 					}
 				}
 			}else if(type=='xzq'){
-				let canAddXzq = true;
+				let canAddXzq = false;
 				this.xzqrOpts.forEach(val=>{
-					if(!val.grqch||!val.zjhm||!val.zjlb){
-						canAddXzq = false;
+					if(val.grqch&&val.zjhm&&val.zjlb&&val.grlb=='被限制方'){
+						canAddXzq = true;
 					}
 				})
 				if(canAddXzq){
 					this.qlData.xzq.unshift({});
 				}else{
 					if(isTip){
-						this.$message.warning('请先完善已添加人信息!');
+						this.$message.warning('请先完善权利人信息!');
 					}
 				}
 			}

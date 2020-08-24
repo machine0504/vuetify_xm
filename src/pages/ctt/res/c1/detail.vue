@@ -15,12 +15,13 @@
 		</template>	
 		<!-- 按钮区 -->
 		<v-col  class="d-flex justify-space-around" cols="12">
-			<v-btn v-if="is_show_btn" x-large color="primary" @click="save()">
+			<v-btn v-if="is_show_btn" color="primary" @click="save()">
 				保存
 			</v-btn>
-			<v-btn v-if="is_btn_zx" x-large color="primary" @click="cancel()">
+			<v-btn v-if="is_btn_zx" color="primary" @click="cancel()">
 				注销
 			</v-btn>
+			<!-- <v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn> -->
 		</v-col>	
 	</div>
 </template>

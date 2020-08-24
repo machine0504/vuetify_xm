@@ -71,6 +71,15 @@
 				</div>
 			</template>
 			
+			<!-- 收款信息 -->
+			<template>
+				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+			</template>
+			<!-- 水电气有线电视过户-卖方 -->
+			<template>
+				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
+			</template>
+			
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">
 				<div class="modules-div">
@@ -98,14 +107,6 @@
 						</v-btn>
 					</div>
 				</div>
-				<!-- 收款信息 -->
-				<template>
-					<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
-				</template>
-				<!-- 水电气有线电视过户-卖方 -->
-				<template>
-					<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
-				</template>
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt != 'success'">
@@ -156,6 +157,7 @@
 	</div>
 </template>
 <script>
+import modulesConfig from '@/common/modulesConfig.js';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -221,19 +223,19 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			this.hdjdydm = null,
-			this.pageConfig = null,
-			this.ywbh = '',
-			this.ywxh = '',
-			this.hxh = '',
-			this.ywdy = null,
-			this.modulesData = {},
-			this.zjlbData =  [],
-			this.zjlbLoadSt =  '',
-			this.htwh = null,
-			this.htyl = null,
-			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''},
-			this.confirmData = {},
+			this.hdjdydm = null;
+			this.pageConfig = null;
+			this.ywbh = '';
+			this.ywxh = '';
+			this.hxh = '';
+			this.ywdy = null;
+			this.modulesData = {};
+			this.zjlbData =  [];
+			this.zjlbLoadSt =  '';
+			this.htwh = null;
+			this.htyl = null;
+			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''};
+			this.confirmData = {};
 			this.btnType = {
 				type:'',
 				str:'',
@@ -245,8 +247,8 @@ export default {
 				this.hdjdydm = this.$route.query.hdjdydm?this.$route.query.hdjdydm:'';
 				this.ywxh = this.$route.query.ywxh;
 				this.hxh = this.$route.query.hxh?this.$route.query.hxh:'';
-				await this.getPageConfigFn(async()=>{
-					await this.getYwdyFn(async ()=>{
+				await this.getYwdyFn(async()=>{
+					await this.getPageConfigFn(async ()=>{
 						await this.getHouseDetail();
 					})
 				})

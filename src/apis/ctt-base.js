@@ -23,6 +23,12 @@ const $APPCONSTANT = {
 	xzqhItem:[],
 	//行政区划实体类对象
 	xzqhItems:[],
+	//资源业务列表操作按钮名称
+	CLEAN: "清除",
+	SUBMIT: "提交",
+	BACK: "回退",
+	DETAIL: "详细",
+	YWRZ: "日志"
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;
@@ -240,3 +246,9 @@ export const getTop = () => {
     },);
 };
 Vue.prototype.$getTop = getTop;
+
+//跳转到业务日志界面
+export const ctt_goYwrz = (_$router, item) => {
+	_$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
+};
+Vue.prototype.$ctt_goYwrz = ctt_goYwrz;

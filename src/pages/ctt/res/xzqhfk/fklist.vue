@@ -17,7 +17,7 @@
 				@change="s()"  item-text="dickey" item-value="dicvalue" clearable></v-autocomplete>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">
-				<v-btn x-large color="primary" @click="submit">
+				<v-btn color="primary" @click="submit">
 					查询
 				</v-btn>
 			</v-card-actions>
@@ -40,7 +40,7 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn x-large color="primary" @click="zyDetail(item)">
+						<v-btn color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
 					</v-card-actions>

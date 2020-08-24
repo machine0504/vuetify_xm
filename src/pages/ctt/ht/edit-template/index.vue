@@ -25,6 +25,7 @@
                           dense
                           flat
                           :disabled="!isEditable"
+                          @click="clearSelectionCache"
                           @change="onFontFamilySelectChange"></v-select>
                 <v-select v-model="selectionParagraphFontSize"
                           :items="fontSizeItems"
@@ -33,27 +34,27 @@
                           dense
                           flat
                           :disabled="!isEditable"
+                          @click="clearSelectionCache"
                           @change="onFontSizeSelectChange"></v-select>
                 <v-divider vertical></v-divider>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.h1.tip"
-                             :icon="toolbarHandler.h1.icon"
+                             text="标题1"
                              :active="selectionNodeName === 'H2'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h2.click)"></toolbar-btn>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.h2.tip"
-                             :icon="toolbarHandler.h2.icon"
+                             text="标题2"
                              :active="selectionNodeName === 'H4'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h4.click)"></toolbar-btn>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.h3.tip"
-                             :icon="toolbarHandler.h3.icon"
+                             text="标题3"
                              :active="selectionNodeName === 'H5'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.h5.click)"></toolbar-btn>
-                <v-divider vertical></v-divider>
                 <toolbar-btn :disabled="!isEditable"
                              :tip="toolbarHandler.p.tip"
-                             :icon="toolbarHandler.p.icon"
+                             text="段落"
                              :active="selectionNodeName === 'P'"
                              @click="toolbarBtnClickWithFreshSelection(toolbarHandler.p.click)"></toolbar-btn>
                 <v-divider vertical></v-divider>
@@ -118,7 +119,7 @@
                 <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-file-pdf-outline"
                              tip="PDF预览"
-                             @click="getEditorHtml"
+                             @click="pdfBtnClick"
                              :disabled="!isEditable">
                 </toolbar-btn>
                 <toolbar-btn icon="mdi-printer"
@@ -140,7 +141,6 @@
         </v-sheet>
         <!--输入框编辑dialog-->
         <v-dialog v-model="editInputConfigDialog"
-                  persistent
                   max-width="500">
             <v-card>
                 <v-card-title class="headline">输入项配置</v-card-title>
@@ -178,10 +178,10 @@
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <!--                    <v-btn color="primary"-->
-                    <!--                           class="mr-4"-->
-                    <!--                           @click="editInputConfigDialog = false">取消-->
-                    <!--                    </v-btn>-->
+                    <v-btn color="primary"
+                           class="mr-4"
+                           @click="editInputConfigDialog = false">取消
+                    </v-btn>
                     <v-btn color="primary"
                            class="mr-4"
                            @click="editInputTypeDialogSave">确认
@@ -204,11 +204,6 @@
                                 max="20"
                                 :label="'行数 '+ rowNumInInsertTableDialog"
                             ></v-slider>
-<!--                            <v-text-field v-model="rowNumInInsertTableDialog"-->
-<!--                                          prefix="行数："-->
-<!--                                          hide-details-->
-<!--                                          dense-->
-<!--                                          type="number"></v-text-field>-->
                         </v-col>
                     </v-row>
                     <v-row>
@@ -219,11 +214,6 @@
                                 max="10"
                                 :label="'列数 ' + columnNumInInsertTableDialog"
                             ></v-slider>
-<!--                            <v-text-field v-model="columnNumInInsertTableDialog"-->
-<!--                                          prefix="列数："-->
-<!--                                          hide-details-->
-<!--                                          dense-->
-<!--                                          type="number"></v-text-field>-->
                         </v-col>
                     </v-row>
                 </v-card-text>
@@ -249,9 +239,20 @@
                bottom
                right
                dark
+               class="btn_fab_b_2"
                color="primary">
             保存
         </v-btn>
+        <!--返回按钮-->
+<!--        <v-btn @click="routerBack"-->
+<!--               fixed-->
+<!--               fab-->
+<!--               bottom-->
+<!--               right-->
+<!--               dark-->
+<!--               color="red">-->
+<!--            返回-->
+<!--        </v-btn>-->
     </v-sheet>
 </template>
 
@@ -299,7 +300,7 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 20,
+            toolbarBtnNumber: 23,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',
@@ -342,6 +343,17 @@ export default {
             console.log(this.html)
         },
         /**
+         * 清除选中缓存
+         */
+        clearSelectionCache(){
+           // console.log('clear')
+            setTimeout(() => {
+                //console.log('clearDone')
+                this.tmpSelection = null
+            },0)
+        },
+
+        /**
          * 按钮触发，并刷新选中对象
          */
         toolbarBtnClickWithFreshSelection(click) {
@@ -350,12 +362,13 @@ export default {
         },
         //监听编辑区域select时间，实时获取字体样式信息
         onContentDivSelect() {
+           // console.log('select')
             setTimeout(() => {
+               // console.log('selectDone')
                 if (!this.isEditable) {
                     return
                 }
 
-                // console.log('select')
                 let pNode = this.getSelectionParagraph()
                 // console.log(pNode)
                 if (pNode) {
@@ -373,7 +386,7 @@ export default {
 
                     console.log('style', fontFamily, fontSize, nodeName, textAlign)
                 }
-            } ,0)
+            }, 0)
         },
         //设置字体大小
         onFontSizeSelectChange() {
@@ -432,7 +445,8 @@ export default {
                     || parent.nodeName === 'H6') {
                     return parent
                 } else if (parent.nodeName === 'DIV') {
-                    if(parent.classList.contains('page-content')){
+                    if (parent.classList.contains('page-content')
+                        || parent.classList.contains('cell')) {
                         return parent
                     }
                     return null
@@ -453,7 +467,7 @@ export default {
             this.rowNumInInsertTableDialog = +this.rowNumInInsertTableDialog
             this.columnNumInInsertTableDialog = +this.columnNumInInsertTableDialog
             console.log(this.rowNumInInsertTableDialog < 1, this.columnNumInInsertTableDialog < 1)
-            if (!this.isEditable || this.rowNumInInsertTableDialog < 1 || this.columnNumInInsertTableDialog < 1) {
+            if (!this.isEditable || !this.tmpSelection || this.rowNumInInsertTableDialog < 1 || this.columnNumInInsertTableDialog < 1) {
                 return
             }
 
@@ -498,18 +512,18 @@ export default {
          * 在编辑内容中插入分页符
          */
         insertPageBreakInParagraph() {
-            if (!this.isEditable) {
+            if (!this.isEditable || !this.tmpSelection) {
                 return
             }
-            console.log('selectionNode', window.getSelection(), window.getSelection().baseNode)
+            // console.log('selectionNode', window.getSelection(), window.getSelection().baseNode)
             //获取父节点的名称
-            let parentElementName = window.getSelection().anchorNode.parentElement.nodeName
+            let parentElementName = this.tmpSelection.anchorNode.parentElement.nodeName
             let targetHtml = `<div class="page-break" contenteditable="false"><span contenteditable="false">--------------- 分 页 ---------------</span></div>`
             // if(window.getSelection().anchorNode)
             if (parentElementName !== 'DIV') {
                 targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
             }
-            let range = window.getSelection().getRangeAt(0);
+            let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
             range.deleteContents();
 
@@ -532,16 +546,16 @@ export default {
          * 插入图片
          */
         insertSignAreaInParagraph() {
-            if (!this.isEditable) {
+            if (!this.isEditable || !this.tmpSelection) {
                 return
             }
             //获取父节点的名称
-            let parentElementName = window.getSelection().anchorNode.parentElement.nodeName
+            let parentElementName = this.tmpSelection.anchorNode.parentElement.nodeName
             let targetHtml = `<img class="fingerprint" src="https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=2774391408,3578926483&fm=26&gp=0.jpg"></img>`
             if (parentElementName !== 'DIV') {
                 targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
             }
-            let range = window.getSelection().getRangeAt(0);
+            let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
             range.deleteContents();
 
@@ -557,6 +571,10 @@ export default {
 
 
         insertHtInputIntoParagraph() {
+            if(!this.isEditable || !this.tmpSelection){
+                return
+            }
+
             ++this.inputId
             let inputId = this.inputId
             let inputIdPrefix = this.inputIdPrefix
@@ -566,7 +584,7 @@ export default {
 
             let targetHtml = `<u class="page-input " id='${inputIdPrefix + inputId}' onclick="${INPUT_CLICK_HANDLER_NAME}('${inputIdPrefix + inputId}')" contenteditable="false" style="color:${color}">${inputText}</u>`
 
-            let range = window.getSelection().getRangeAt(0);
+            let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
             range.deleteContents();
             // document.execCommand('insertHtml',false,targetHtml)
@@ -707,7 +725,7 @@ export default {
         /**
          *  保存按钮
          */
-        saveBtnClick() {
+        async saveBtnClick() {
             if (this.templateId) {
                 let innerHtml = this.getEditDom().innerHTML
                 //过滤多余标签对
@@ -723,10 +741,30 @@ export default {
                     keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
                 }
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
-                updateWd(wdObj).then(resp => {
+                let resp = await updateWd(wdObj)
+                if (resp) {
+
                     this.$message.success('保存成功')
-                })
+                }
             }
+        },
+        /**
+         * 返回
+         */
+        async routerBack() {
+            await  this.saveBtnClick()
+            this.$router.back()
+        },
+        /**
+         *  pdf预览按钮
+         */
+        async pdfBtnClick() {
+            //自动保存
+            await  this.saveBtnClick()
+            let pdfUrl = `${window.baseConfig.baseUrl}/wd/downloadWdByWdbm?wdbm=${this.templateId}`
+            const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+            console.log(allUrl)
+            this.$router.push(allUrl)
         },
         /**
          *  获取编辑区域的dom
@@ -948,6 +986,7 @@ export default {
         }
 
         .cell {
+            width: 0;
             flex: 1;
             padding: 10px;
             border: black solid 1px;

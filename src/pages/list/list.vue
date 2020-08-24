@@ -71,7 +71,8 @@
 					<template v-slot:item.sfcf="{ item }">
 						<!-- 业务办理 房 -->
 						<template v-if="listType == 'YWBLF'">
-							<span style="color: #ff5252;font-weight: 700;">{{item.sfcf}}</span>
+							<span v-if="item.sfcf=='是'" style="color: #ff5252;font-weight: 700;">{{item.sfcf}}</span>
+							<span v-else style="font-weight: 700;">{{item.sfcf}}</span>
 						</template>
 					</template>
 					
@@ -79,7 +80,8 @@
 					<template v-slot:item.sfdy="{ item }">
 						<!-- 业务办理 房 -->
 						<template v-if="listType == 'YWBLF'">
-							<span style="color: #ff5252;font-weight: 700;">{{item.sfdy}}</span>
+							<span v-if="item.sfdy=='是'" style="color: #ff5252;font-weight: 700;">{{item.sfdy}}</span>
+							<span v-else style="font-weight: 700;">{{item.sfdy}}</span>
 						</template>
 					</template>
 					
@@ -336,15 +338,23 @@ export default {
 		},
 		//楼盘表
 		goLPBFn(item) {
-			this.$bit.router.push('/louPanBiao', { ...this.keyword, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
+			this.$bit.router.push('/louPanBiao', { ...this.keyword,hdczqllb:this.ywdy.hddy.hdczqllb, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
 		},
 		//申请
 		goApplyFn(item){
 			let path ;
 			if((this.ywdy.hddy.hdczqllb == "所有权抵押权") && (this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1)){
-			    path = "/applyzydy";//并案
+				if(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院'){
+					path = "/apply_gov";
+				}else{
+					path = "/applyzydy";//并案
+				} 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
-			    path = "/applyzy";//转移
+			    if(this.grInfo.dqdwlb=='经纪企业'||this.grInfo.dqdwlb=='住建/房管'||this.grInfo.dqdwlb=='资规局'||this.grInfo.dqdwlb=='法院'){
+			    	path = "/apply_gov";
+			    }else{
+			    	path = "/applyzy";//转移
+			    } 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更物") != -1){

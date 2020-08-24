@@ -87,7 +87,7 @@ export default [
         path: 'ht/editTemplate',
         name: 'ctt-ht-template',
         component: () => import('@/pages/ctt/ht/edit-template'),
-        meta:{ title: '模版编辑',cttBar: true}
+        meta:{ title: '文档详情',cttBar: true}
     },
     {
         path: 'ht/editContract',

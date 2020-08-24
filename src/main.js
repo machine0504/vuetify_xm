@@ -12,6 +12,10 @@ import Loading from './components/Loading'
 Vue.use(Loading)
 Vue.prototype.$loading.show();
 
+//引入返回组件
+import goBack from './components/goback'
+Vue.use(goBack)
+
 //公共方法的JS
 import Bit from '@/common/common.js'
 Vue.prototype.$bit = Bit;
@@ -106,6 +110,10 @@ Vue.use(BitResZh1)
 //资源-行政区划：bit-res-xzqh
 import BitResXZQH from '@/components/res/bit-res-xzqh/index.js'
 Vue.use(BitResXZQH)
+
+//资源-填写意见：bit-res-txyj
+import BitResTXYJ from '@/components/res/bit-res-txyj/index.js'
+Vue.use(BitResTXYJ)
 
 //资源-层组件：bit-res-c1
 import BitResC1 from '@/components/res/bit-res-c1/index.js'

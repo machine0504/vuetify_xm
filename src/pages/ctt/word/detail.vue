@@ -16,9 +16,10 @@
 		</template>
 		<!-- 按钮区 -->
 		<v-col class="d-flex justify-space-around" cols="12">
-			<v-btn v-if="isAdd" x-large color="primary" @click="save()">
+			<v-btn v-if="isAdd" color="primary" @click="save()">
 				保存
 			</v-btn>
+			<v-btn color="primary" @click="$ctt_goBack($router)">返回</v-btn>
 		</v-col>
 	</div>
 </template>
@@ -46,6 +47,9 @@
 			if ('xj_tx' == this.ywdy) {
 				this.isAdd = true;
 			}
+			if(this.paramObj.copy_keyvalue){//拷贝过来，将实际文档值赋予组件对象
+				this.wordObj.keyvalue = this.paramObj.copy_keyvalue;
+			}
 			this.ywbh = this.paramObj.ywbh
 			Vue.prototype.if_entered_detail = true;
 			//存在文档编码时，通过文档编码查询数据
@@ -54,6 +58,9 @@
 					wdbm: this.paramObj.wdbm,
 				}).then(res => {
 					this.yw_obj = res;
+					if(this.yw_obj.zt == 1){//若是完成状态的，则不能编辑
+						this.isAdd = false;
+					}
 					this.wordObj = res; //业务信息+文档对象实体信息
 				})
 			}
