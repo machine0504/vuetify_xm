@@ -162,56 +162,28 @@ export default {
 			//校验
 			this.$refs.form.validate()
 			if (this.valid) {
-				for (let i=0;i<this.bussinfoItems.length;i++) {
-					let dsmj = parseFloat(this.bussinfoItems[i].dsmj)
-					let jzmj = parseFloat(this.bussinfoItems[i].jzmj)
-					let dxmj = parseFloat(this.bussinfoItems[i].dxmj)
-					let dsdxmj = parseFloat(parseFloat(this.bussinfoItems[i].dsmj) + parseFloat(this.bussinfoItems[i].dxmj)).toFixed(2)
-					let dscs = parseInt(this.bussinfoItems[i].dscs)
-					let zcs = parseInt(this.bussinfoItems[i].zcs)
-					let dxcs = parseInt(this.bussinfoItems[i].dxcs)
-					// console.log(typeof(jzmj))
-					if(dscs > zcs){
-						this.$message.error('序号'+(i+1)+'的幢的地上层数大于总层数，不合理，请确认!')
-						return false
-					}else if(dxcs > zcs){
-						this.$message.error('序号'+(i+1)+'的幢的地下层数大于总层数，不合理，请确认!')
-						return false
-					}else if(zcs != (dscs+dxcs)){
-						this.$message.error('序号'+(i+1)+'的幢的总层数不等于地上层数加地下层数，不合理，请确认!')
-						return false
+				// if(this.$ctt_zh1Check(this.bussinfoItems)){
+					const postData = {
+						ywxh: this.ywxh,
+						ywbh: this.yw_obj.ywbh,
+						zh1: this.bussinfoItems
 					}
-					if(dsmj > jzmj){
-						this.$message.error('序号'+(i+1)+'的幢的地上面积大于建筑面积，不合理，请确认!')
-						return false
-					}else if(dxmj > jzmj){
-						this.$message.error('序号'+(i+1)+'的幢的地下面积大于建筑面积，不合理，请确认!')
-						return false
-					}else if(jzmj != dsdxmj){
-						this.$message.error('序号'+(i+1)+'的幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
-						return false
-					}
-				}
-			   const postData = {
-				   ywxh: this.ywxh,
-				   ywbh: this.yw_obj.ywbh,
-				   zh1: this.bussinfoItems
-			   }
-			   zy_add('zh1',postData).then(resp => {
-				    console.log('保存返回值:',resp)
-					if(resp){
-						this.yw_obj = resp
-						if(resp.zh1 && resp.zh1.length>0){
-							for(let i=0;i<resp.zh1.length;i++){
-								resp.zh1[i].sfydt+=''
+					zy_add('zh1',postData).then(resp => {
+						console.log('保存返回值:',resp)
+						if(resp){
+							this.yw_obj = resp
+							if(resp.zh1 && resp.zh1.length>0){
+								for(let i=0;i<resp.zh1.length;i++){
+									resp.zh1[i].sfydt+=''
+								}
+								this.bussinfoItems=resp.zh1
+								
 							}
-							this.bussinfoItems=resp.zh1
-							
 						}
-					}
-					// this.$router.back();
-					this.$message.success("操作成功")
-			   })
+						// this.$router.back();
+						this.$message.success("操作成功")
+					})
+				// }
 			} else {
 			    this.$message.error('输入校验不合格!')
 			}

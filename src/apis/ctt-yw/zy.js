@@ -371,3 +371,38 @@ export const ctt_getXzqh = () => {
 	}
 };
 Vue.prototype.$ctt_getXzqh = ctt_getXzqh;
+
+//幢资源校验
+export const ctt_zh1Check = (zyList) => {
+	for (let i=0;i<zyList.length;i++) {
+		let dsmj = parseFloat(zyList[i].dsmj)
+		let jzmj = parseFloat(zyList[i].jzmj)
+		let dxmj = parseFloat(zyList[i].dxmj)
+		let dsdxmj = parseFloat(parseFloat(zyList[i].dsmj) + parseFloat(zyList[i].dxmj)).toFixed(2)
+		let dscs = parseInt(zyList[i].dscs)
+		let zcs = parseInt(zyList[i].zcs)
+		let dxcs = parseInt(zyList[i].dxcs)
+		if(dscs > zcs){
+			Vue.prototype.$message.error('序号'+(i+1)+'的幢的地上层数大于总层数，不合理，请确认!')
+			return false
+		}else if(dxcs > zcs){
+			Vue.prototype.$message.error('序号'+(i+1)+'的幢的地下层数大于总层数，不合理，请确认!')
+			return false
+		}else if(zcs != (dscs+dxcs)){
+			Vue.prototype.$message.error('序号'+(i+1)+'的幢的总层数不等于地上层数加地下层数，不合理，请确认!')
+			return false
+		}
+		if(dsmj > jzmj){
+			Vue.prototype.$message.error('序号'+(i+1)+'的幢的地上面积大于建筑面积，不合理，请确认!')
+			return false
+		}else if(dxmj > jzmj){
+			Vue.prototype.$message.error('序号'+(i+1)+'的幢的地下面积大于建筑面积，不合理，请确认!')
+			return false
+		}else if(jzmj != dsdxmj){
+			Vue.prototype.$message.error('序号'+(i+1)+'的幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
+			return false
+		}
+	}
+	return true
+};
+Vue.prototype.$ctt_zh1Check = ctt_zh1Check;
