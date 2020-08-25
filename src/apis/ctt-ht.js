@@ -169,7 +169,6 @@ export const contractWordToHtml = (fileName,base64file) => http.post('/contractW
 export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBaseData',{htlx,ywbh})
 
 
-
 /**
  * 根据文档编码查询文档内容
  * @param wdbm
@@ -208,35 +207,69 @@ export const updateWd = (obj) => http.post('/wd/addWd',obj)
 //根据文档类别查询文档列表
 export const getWdListByWdlbforYw = (wdlb,ywbh)=> http.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})
 
+//新的查询合同历史数据接口
+export const newQueryContractHistoryData = (wdbm) => http.post('/newQueryContractHistoryData', {mbbm:wdbm})
+// export const newQueryContractHistoryData = (wdbm) => {
+//     console.log('queryHistory')
+//     return new Promise( resolve => {
+//         resolve({"privateData": {
+//                 "ht-input-1": [ {
+//                     "value":"记录值1",
+//                     "date":"2020-08-11 12:39:00",
+//                     "frequence": 1
+//                 },{
+//                     "value":"记录值2",
+//                     "date":"2020-08-11 12:39:00",
+//                     "frequence": 2
+//                 },{
+//                     "value":"记录值3",
+//                     "date":"2020-08-11 12:39:00",
+//                     "frequence":3
+//                 },{
+//                     "value":"记录值4",
+//                     "date":"2020-08-14 12:39:00",
+//                     "frequence": 3
+//                 },{
+//                     "value":"记录值5",
+//                     "date":"2020-08-15 12:39:00",
+//                     "frequence": 4
+//                 },{
+//                     "value":"记录值6",
+//                     "date":"2020-08-16 12:39:00",
+//                     "frequence": 4
+//                 },{
+//                     "value":"记录值7",
+//                     "date":"2020-08-17 12:39:00",
+//                     "frequence": 5
+//                 },{
+//                     "value":"记录值8",
+//                     "date":"2020-08-18 12:39:00",
+//                     "frequence": 6
+//                 },{
+//                     "value":"记录值9",
+//                     "date":"2020-08-19 12:39:00",
+//                     "frequence": 7
+//                 },{
+//                     "value":"记录值10",
+//                     "date":"2020-08-20 12:39:00",
+//                     "frequence": 8
+//                 },],
+//             },
+//             "publicData": {
+//                 "ht-input-1": [{
+//                     "value":"记录值1",
+//                     "date":"2020-08-20 12:29:00",
+//                     "frequence": 1
+//                 }],
+//             }
+//         })
+//     })
+// }
 
-//查询文档实例
-/*{
-               "xh": 1,
-               "wdbm": "264601",
-               "ywbh": "2020082000001",
-               "ywxh": "7867",
-               "hdwz": "首活动",
-               "hdmc": "申请",
-               "zt":0,
-               "keyvalue":[{
-                   "xh": 1229,
-                   "keybm": "26460101",
-                   "value": "合同内容"
-              }]"
-    }
-*/
-export const queryWdslByYwbhAndWdbm = (wdbm,ywbh) => http.post('/wd/queryWdslByYwbhAndWdbm',{wdbm,ywbh})
-
-//保存文档实例
-/*{
-              "ywbh": "20200822000001",
-              "wdbm": "264601",
-              "xh":null,
-              "keyvalue":[{
-                 "xh":null,
-                 "keybm": "26460101",
-                 "value": "合同内容",
-              }]
-}
-*/
-export const saveWdsl = (data) => http.post('/wd/saveWdsl',data)
+//新的保存合同历史数据接口
+export const newSaveContractHistoryData = (data) => http.post('/newSaveContractHistoryData', {
+    ...data,
+    mbsl: 10,
+    mbcfsl: 2,
+    mbsjc: 30
+})

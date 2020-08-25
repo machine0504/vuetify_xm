@@ -6,6 +6,7 @@
                         auto-grow
                         single-line
                         clearable
+                        @click:clear="$emit('input','')"
                         hide-details></v-textarea>
             <div class="my-2"
                  v-if="useHistory">历史数据：
