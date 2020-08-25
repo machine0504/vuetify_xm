@@ -433,12 +433,17 @@ export default {
 			console.log("this.choosedArr")
 			console.log(this.choosedArr)
 
-			let data = {};
-			data.ywxh = this.ywxh;
-			data.bdcdyh = [];
+        		let data = {};
+        		data.ywxh = this.ywxh;
+        		data.fwxx = [];
+
 			for(let i = 0; choosedArr2.length > i; i++){
 				for(let j = 0; choosedArr2[i].hlist.length > j; j++){
-					data.bdcdyh.push(choosedArr2[i].hlist[j].hdjdydm);
+					let aaa = {};
+					aaa.hxh = choosedArr2[i].hlist[j].hxh;
+					aaa.fbm = choosedArr2[i].hlist[j].fbm;
+					aaa.bdcdyh = choosedArr2[i].hlist[j].hdjdydm;
+        				data.fwxx.push(aaa);
 				}
 			}	
 			console.log("data")

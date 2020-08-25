@@ -127,6 +127,7 @@
                              @click="printBtnClick"
                              :disabled="!isEditable">
                 </toolbar-btn>
+                <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-comment-question-outline"
                              tip="帮助说明"
                              @click="helperDialogModel = true">
@@ -287,12 +288,13 @@
         <!--保存按钮-->
         <v-btn v-if="isEditable"
                @click="saveBtnClick"
+               style=""
                fixed
                fab
                bottom
                right
                dark
-               class="btn_fab_b_2"
+               class="btn_fab_r_2"
                color="primary">
             保存
         </v-btn>

@@ -39,8 +39,8 @@
 						<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
 							<v-col class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
 								楼层
-								<v-icon v-if="allChoose && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
-								<v-icon v-if="!allChoose && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+								<!-- <v-icon v-if="allChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+								<v-icon v-if="!allChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon> -->
 							</v-col>
 						<!-- 左右滑動事件 -->
 							<v-col>
@@ -83,17 +83,17 @@
 										<v-card class="classCardWu" justify="center"  align="center" @click="chooseWu(items2)">
 											<span class="spanZi">{{items2.fh}}</span>
 										</v-card>
-										<!-- <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center"></v-card> -->
-										<!-- <v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true') && !hasChoose" justify="center"  align="center" @click="chooseWu()">
+										<!-- <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
+										</v-card>
+										<v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu(items2)">
 											<span class="spanZi">{{items2.fh}}</span>
 										</v-card>
-										<v-card color="#66CDAA" class="classCard" v-if="items2.choose && ((items2.syq == 'true')||hasChoose)" justify="center"  align="center" @click="chooseFangHao2(items2,index1,index2)">
+										<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu(items2)">
 											<span class="spanZi">{{items2.fh}}</span>
 											<span v-if="items2.syq != 'true'" class="spanZuoShang"></span>
 											<span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
 											<span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
 											<span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
-											<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
 										</v-card> -->
 									</div>
 								</v-col>

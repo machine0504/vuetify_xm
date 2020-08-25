@@ -455,7 +455,7 @@ export default {
 		},
 		//保存登记费和工本费
 		async saveBdcFeiYongFn(callback){
-			await this.$http.post('/sfzj/saveBdcFeiYong',{data:this.fyData},{bitload:false}).then(async res=>{
+			await this.$http.post('/sfzj/saveBdcFeiYong',{ywbh:this.ywbh,bdcfy:this.fyData},{bitload:false}).then(async res=>{
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -535,14 +535,16 @@ export default {
 			//保存数据
 			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
 				await this.saveFn(async ()=>{
-					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-						await this.$loading.hide();
-						await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-							await this.$bit.router.back();
-						}}])
-					}).catch(async err=>{
-						await this.$loading.hide();
-					});
+					await this.saveBdcFeiYongFn(async ()=>{
+						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.router.back();
+							}}])
+						}).catch(async err=>{
+							await this.$loading.hide();
+						});
+					})
 				})
 			}else{
 				await this.$loading.hide();
