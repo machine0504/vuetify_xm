@@ -114,7 +114,9 @@ export default {
 	provide () {
 	  return {
 	    showOverlayCity: this.showOverlayCity,
-	    hideOverlayCity:this.hideOverlayCity
+	    hideOverlayCity:this.hideOverlayCity,
+			fnScan:this.fnScan,
+			handleFiles:this.handleFiles
 	  }
 	},
 	computed: {
