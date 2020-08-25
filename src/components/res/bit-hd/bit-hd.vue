@@ -1,6 +1,6 @@
 <template>
 	<!-- 活动 -->
-	<div v-if="hdData && hdData.ywbh" class="modules-div">
+	<div v-if="hdData" class="modules-div">
 		<div class="bit-title">
 			<bit-title title="业务信息"></bit-title>
 		</div>
@@ -9,14 +9,14 @@
 				<v-card-text>
 					<v-row>
 						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="业务编号" v-model="hdData.ywbh" disabled></bit-input>
+							<bit-input auto-grow label="业务编号" hint="保存后自动回显" v-model="hdData.ywbh" disabled></bit-input>
+						</v-col>
+						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
+							<bit-input auto-grow label="业务名称" hint="保存后自动回显" v-model="hdData.llywmc" disabled></bit-input>
 						</v-col>
 						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="业务名称" v-model="hdData.llywmc" disabled></bit-input>
-						</v-col>
-						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
-							<bit-input auto-grow label="步骤名称" v-model="hdData.bzmc" disabled></bit-input>
-						</v-col>
+							<bit-input auto-grow label="步骤名称" hint="保存后自动回显" v-model="hdData.bzmc" disabled></bit-input>
+						</v-col> -->
 						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
     						<bit-input auto-grow label="实际业务名称" v-model="hdData.sjywmc" disabled></bit-input>
     					</v-col>

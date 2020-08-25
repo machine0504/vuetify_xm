@@ -129,27 +129,28 @@
 						}
 						let _zrqsc = parseInt(obj.qsc)
 						let _zrzzc = parseInt(obj.zhzhc)
-						let current_dscs = 0
-						let current_dxcs = 0
-						for(let i in this.zh1Items){
-							let zh=this.zh1Items[i]
-							if(obj.zxh==zh.zxh){
-								current_dscs=zh.dscs
-								current_dxcs=zh.dxcs
-								break
-							}
-						}
+						// let current_dscs = 0
+						// let current_dxcs = 0
+						// for(let i in this.zh1Items){
+						// 	let zh=this.zh1Items[i]
+						// 	if(obj.zxh==zh.zxh){
+						// 		current_dscs=zh.dscs
+						// 		current_dxcs=zh.dxcs
+						// 		break
+						// 	}
+						// }
 						
 						if(_zrqsc>_zrzzc){
 							this.$message.error('变更后序号'+(i+1)+'的户起始层('+_zrqsc+')不能大于终止层('+_zrzzc+')，请确认!')
 							return false
-						}else if(_zrzzc>current_dscs){
-							this.$message.error('变更后序号'+(i+1)+'的户终止层('+_zrzzc+')不能大于当前幢的地上层数('+current_dscs+')，请确认!')
-							return false
-						}else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
-							this.$message.error('变更后序号'+(i+1)+'的户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
-							return false
 						}
+						// else if(_zrzzc>current_dscs){
+						// 	this.$message.error('变更后序号'+(i+1)+'的户终止层('+_zrzzc+')不能大于当前幢的地上层数('+current_dscs+')，请确认!')
+						// 	return false
+						// }else if(_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)){
+						// 	this.$message.error('变更后序号'+(i+1)+'的户起始层('+_zrqsc+')不能在当前幢地下层数('+current_dxcs+')之下，请确认!')
+						// 	return false
+						// }
 					}
 					
 					let pData = {
