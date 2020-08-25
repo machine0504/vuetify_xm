@@ -31,7 +31,7 @@
 								<bit-input v-if="res==='djq'" auto-grow label="地籍区名称" v-model="item.djqmc" disabled></bit-input>
 								<bit-input v-if="res==='djzq' || res==='zd'" auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="自然起始层" v-model="item.zrqsc" disabled></bit-input>
-								<bit-input v-if="res==='zh1'||res==='qzx'" auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
+								<!-- <bit-input v-if="res==='zh1'||res==='qzx'" auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input> -->
 								<bit-input v-if="res==='h'" label="户坐落" v-model="item.zl" auto-grow disabled></bit-input>
 								<bit-input v-if="res==='gr' || res==='yhzc'" auto-grow label="姓名" v-model="item.grqch" disabled></bit-input>
 								<bit-input v-if="res==='dw'" auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>

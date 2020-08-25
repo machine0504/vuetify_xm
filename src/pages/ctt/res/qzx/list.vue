@@ -53,9 +53,9 @@
 				<v-card class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-row>
-							<v-col cols="12" sm="12" md="6" lg="4">
+							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
-							</v-col>
+							</v-col> -->
 							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 							</v-col> -->
@@ -111,10 +111,10 @@
 					<bit-empty :tip="$CT.LIST_SIZE_0_MSG_RES"></bit-empty>
 				</v-card>
 			</div>
-			<div v-if="dialog.flag">
-				<bit-res-txyj :click_item="click_item" @doFresh="doFreshs" :dialog="dialog"></bit-res-txyj>
-			</div>
 		</template>
+		<div v-if="dialog.flag">
+			<bit-res-txyj :click_item="click_item" @doFresh="doFreshs" :dialog="dialog"></bit-res-txyj>
+		</div>
 	</v-container>
 </template>
 
@@ -213,7 +213,14 @@
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("qxz", item.ywbh, ()=>{this.yewuFresh()});
+				this.$ctt_deleteYw("qxz", item.ywbh, ()=>{
+					this.yewuFresh();
+					if(this.ywxh == 8073){
+						this.ziyuanFresh()
+					}else if(this.ywxh == 8083){
+						this.qzxxjFresh()
+					}
+				});
 			},
 			//审批
 			shenpi(item, handle) {

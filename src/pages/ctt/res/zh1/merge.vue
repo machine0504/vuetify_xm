@@ -136,34 +136,7 @@
 				//校验
 				this.$refs.form.validate()
 				if (this.valid) {
-					
-					let dsmj = parseFloat(this.zhxx.dsmj)
-					let jzmj = parseFloat(this.zhxx.jzmj)
-					let dxmj = parseFloat(this.zhxx.dxmj)
-					let dsdxmj = parseFloat(parseFloat(this.zhxx.dsmj) + parseFloat(this.zhxx.dxmj)).toFixed(2)
-					let dscs = parseInt(this.zhxx.dscs)
-					let zcs = parseInt(this.zhxx.zcs)
-					let dxcs = parseInt(this.zhxx.dxcs)
-					if(dscs > zcs){
-						this.$message.error('合并后幢的地上层数大于总层数，不合理，请确认!')
-						return false
-					}else if(dxcs > zcs){
-						this.$message.error('合并后幢的地下层数大于总层数，不合理，请确认!')
-						return false
-					}else if(zcs != (dscs+dxcs)){
-						this.$message.error('合并后幢的总层数不等于地上层数加地下层数，不合理，请确认!')
-						return false
-					}
-					if(dsmj > jzmj){
-						this.$message.error('合并后幢的地上面积大于建筑面积，不合理，请确认!')
-						return false
-					}else if(dxmj > jzmj){
-						this.$message.error('合并后幢的地下面积大于建筑面积，不合理，请确认!')
-						return false
-					}else if(jzmj != dsdxmj){
-						this.$message.error('合并后幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
-						return false
-					}
+					// if(this.$ctt_zh1Check([this.zhxx])){
 					let postData = {
 						ywxh: this.ywdl,
 						ywbh: this.yw_obj.ywbh,
@@ -179,6 +152,7 @@
 						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})
+					// }
 				} else {
 					this.$message.error("输入校验不合格!");
 				}
