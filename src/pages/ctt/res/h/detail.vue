@@ -230,16 +230,16 @@
 				if (this.valid_piliang) {
 					let _zrqsc = parseInt(this.plobj.qsc_begin)
 					let _zrzzc = parseInt(this.plobj.qsc_end)
-					let current_dscs = 0
-					let current_dxcs = 0
-					for (let i in this.zh1) {
-						let zh = this.zh1[i]
-						if (this.bussinfoItems[0].zxh == zh.zxh) {
-							current_dscs = zh.dscs
-							current_dxcs = zh.dxcs
-							break
-						}
-					}
+					// let current_dscs = 0
+					// let current_dxcs = 0
+					// for (let i in this.zh1) {
+					// 	let zh = this.zh1[i]
+					// 	if (this.bussinfoItems[0].zxh == zh.zxh) {
+					// 		current_dscs = zh.dscs
+					// 		current_dxcs = zh.dxcs
+					// 		break
+					// 	}
+					// }
 					if (_zrqsc > _zrzzc) {
 						this.$message.error('起始层-开始不能大于起始层-结束,请确认!')
 						return false
@@ -248,13 +248,13 @@
 						this.$message.error('户号-开始不能大于户号-结束,请确认!')
 						return false
 					}
-					if (_zrzzc > current_dscs) {
-						this.$message.error('批量生成的户终止层(' + _zrzzc + ')不能大于当前幢的地上层数(' + current_dscs + ')，请确认!')
-						return false
-					} else if (_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)) {
-						this.$message.error('批量生成的户起始层(' + _zrqsc + ')不能在当前幢地下层数(' + current_dxcs + ')之下，请确认!')
-						return false
-					}
+					// if (_zrzzc > current_dscs) {
+					// 	this.$message.error('批量生成的户终止层(' + _zrzzc + ')不能大于当前幢的地上层数(' + current_dscs + ')，请确认!')
+					// 	return false
+					// } else if (_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)) {
+					// 	this.$message.error('批量生成的户起始层(' + _zrqsc + ')不能在当前幢地下层数(' + current_dxcs + ')之下，请确认!')
+					// 	return false
+					// }
 					const postData = {
 						ywxh: this.ywxh,
 						ywbh: this.yw_obj.ywbh,
@@ -350,26 +350,27 @@
 						}
 						let _zrqsc = parseInt(obj.qsc)
 						let _zrzzc = parseInt(obj.zhzhc)
-						let current_dscs = 0
-						let current_dxcs = 0
-						for (let i in this.zh1) {
-							let zh = this.zh1[i]
-							if (obj.zxh == zh.zxh) {
-								current_dscs = zh.dscs
-								current_dxcs = zh.dxcs
-								break
-							}
-						}
+						// let current_dscs = 0
+						// let current_dxcs = 0
+						// for (let i in this.zh1) {
+						// 	let zh = this.zh1[i]
+						// 	if (obj.zxh == zh.zxh) {
+						// 		current_dscs = zh.dscs
+						// 		current_dxcs = zh.dxcs
+						// 		break
+						// 	}
+						// }
 						if (_zrqsc > _zrzzc) {
 							this.$message.error('序号' + (i + 1) + '的户起始层(' + _zrqsc + ')不能大于终止层(' + _zrzzc + ')，请确认!')
 							return false
-						} else if (_zrzzc > current_dscs) {
-							this.$message.error('序号' + (i + 1) + '的户终止层(' + _zrzzc + ')不能大于当前幢的地上层数(' + current_dscs + ')，请确认!')
-							return false
-						} else if (_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)) {
-							this.$message.error('序号' + (i + 1) + '的户起始层(' + _zrqsc + ')不能在当前幢地下层数(' + current_dxcs + ')之下，请确认!')
-							return false
 						}
+						// else if (_zrzzc > current_dscs) {
+						// 	this.$message.error('序号' + (i + 1) + '的户终止层(' + _zrzzc + ')不能大于当前幢的地上层数(' + current_dscs + ')，请确认!')
+						// 	return false
+						// } else if (_zrqsc < 0 && (Math.abs(_zrqsc) > current_dxcs)) {
+						// 	this.$message.error('序号' + (i + 1) + '的户起始层(' + _zrqsc + ')不能在当前幢地下层数(' + current_dxcs + ')之下，请确认!')
+						// 	return false
+						// }
 					}
 					const postData = {
 						ywxh: this.ywxh,

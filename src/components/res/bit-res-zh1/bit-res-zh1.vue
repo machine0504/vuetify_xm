@@ -10,10 +10,11 @@
 				 :items="zdxhItems"></bit-select>
 				<bit-input v-show="!isAdd" label="宗地坐落" v-model="zh1.zdzl" auto-grow disabled></bit-input>
 			</v-col> -->
-			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- 幢和户登记单元代码生成依赖于宗地登记单元代码 -->
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(28)]" maxlength="28" :counter="28" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
-			</v-col> -->
+			</v-col>
 			<!-- 所有权人新字段 -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<!-- 判断是开发企业的话 -->
@@ -210,7 +211,7 @@
 				</div>
 			</div>
 		</div> -->
-		<bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh>
+		<!-- <bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh> -->
 	</div>
 	
 </template>
