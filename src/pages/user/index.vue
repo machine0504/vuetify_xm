@@ -4,7 +4,7 @@
 			<v-row align="end" class="lightbox white--text pa-2 fill-height">
 				<v-col>
 					<div class="subheading" style="font-size:22px">欢迎您！{{ grqch }}</div>
-					<div style="font-size:16px">当前角色:{{ dqjs }}</div>
+					<div style="font-size:16px">用户类别:{{ dqjs }}</div>
 				</v-col>
 			</v-row>
 		</v-img>
@@ -66,7 +66,7 @@ export default {
 				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
 				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
-				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' },
+				{ text: '切换类别', icon: 'mdi-meditation', to: '/user/swtichroles' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
 		} else {
@@ -77,7 +77,7 @@ export default {
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
 				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
 				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
-				{ text: '切换角色', icon: 'mdi-meditation', to: '/user/swtichroles' },
+				{ text: '切换类别', icon: 'mdi-meditation', to: '/user/swtichroles' },
 				{ text: '退出登录', icon: 'mdi-handball', to: '' }
 			];
 		}
