@@ -48,6 +48,7 @@ export default {
 		}
 	},
 	created() {
+		this.$getTop()
         console.log('进入详细页面')
 		this.paramObj = this.$bit.router.get(this)
 		console.log('列表至详细的参数',this.paramObj)

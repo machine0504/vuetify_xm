@@ -12,7 +12,7 @@
                 bottom
                 right
                 dark
-                class="btn_fab_b_2"
+                class="btn_fab_r_2"
                 color="primary"
 
         >

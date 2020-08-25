@@ -241,7 +241,4 @@
 </script>
 
 <style>
-	.btnzIndex {
-		z-index: 5 !important
-	}
 </style>

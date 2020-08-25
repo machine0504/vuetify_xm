@@ -49,6 +49,7 @@
 			yw_obj:{},
 		}),
 		created() {
+			this.$getTop()
 			this.paramObj = this.$bit.router.get(this)
 			console.log('列表至详细的参数',this.paramObj)
 			this.ywxh = this.paramObj.ywxh
@@ -63,7 +64,7 @@
 				this.bussinfo.ywbh = null;
 				this.bussinfo.djzqxh = null;
 				this.bussinfo.djzqdjdydm = null;
-				this.bussinfo.djzqdm = null;
+				this.bussinfo.jfcdm = null;
 				this.bussinfo.jfcslt = null
 				this.bussinfo.jfcyxt = null
 				this.checkIfEdit()

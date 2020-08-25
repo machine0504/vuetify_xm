@@ -10,7 +10,7 @@
             <div class="my-2"
                  v-if="useHistory">历史数据：
             </div>
-            <v-list v-if="useHistory && history.length"
+            <v-list v-show="useHistory && items.length "
                     style="max-height: 170px;overflow:auto; border: solid 1px rgba(0,0,0,0.2)">
                 <v-list-item
                     v-for="(item, i) in items"
@@ -55,8 +55,11 @@ export default {
             }
         },
         items(){
+            if(this.val){
+                return this.history.filter( item => item.indexOf(this.value) !== -1)
+            }
             return this.history
-        }
+        },
     },
     data() {
         return {}

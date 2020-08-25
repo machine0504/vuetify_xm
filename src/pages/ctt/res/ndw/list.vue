@@ -26,10 +26,11 @@
 					</v-row>
 				</v-card-text>
 				<v-card-actions class="d-flex justify-space-around">
-					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" x-large class="primary" @click="shanchu(item)">清除</v-btn>
-					<v-btn v-if="item.hdwzh != '首活动'" x-large color="primary" @click="huitui(item)">回退</v-btn>
-					<v-btn v-if="item.zt == 0" x-large color="primary" @click="tijiao(item)">提交</v-btn>
-					<v-btn x-large color="primary" @click="detail(item)">详情</v-btn>
+					<v-btn v-if="item.zt == 0 && item.hdwzh == '首活动'" class="primary" @click="shanchu(item)">{{$CT.CLEAN}}</v-btn>
+					<v-btn v-if="item.hdwzh != '首活动'" color="primary" @click="shenpi(item, 'back')">{{$CT.BACK}}</v-btn>
+					<v-btn v-if="item.zt == 0" color="primary" @click="shenpi(item, 'submit')">{{$CT.SUBMIT}}</v-btn>
+					<v-btn color="primary" @click="detail(item)">{{$CT.DETAIL}}</v-btn>
+					<v-btn color="primary" @click="$ctt_goYwrz($router,item)">{{$CT.YWRZ}}</v-btn>
 				</v-card-actions>
 			</v-card>
 			<v-card v-if="yewuItems.length == 0">
@@ -39,6 +40,12 @@
 		
 		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
 		<template v-if="ywxh==7643 || ywxh==7653 || ywxh==7663 || ywxh==7673 || ywxh==7683">
+			<div class="bit-title">
+				<bit-title title="单位筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="单位名称" v-model="dwqch" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+			</v-col>
 			<div class="bit-title">
 				<bit-title title="单位列表"></bit-title>
 			</div>
@@ -59,16 +66,16 @@
 						</v-row>
 					</v-card-text>
 					<v-card-actions class="d-flex justify-space-around">
-						<v-btn v-if="ywxh==7653" x-large color="primary" @click="goCancel(item)">
+						<v-btn v-if="ywxh==7653" color="primary" @click="goCancel(item)">
 							注销
 						</v-btn>
-						<v-btn v-if="ywxh==7663" x-large color="primary" @click="goChange(item)">
+						<v-btn v-if="ywxh==7663" color="primary" @click="goChange(item)">
 							变更
 						</v-btn>
-						<v-btn v-if="ywxh==7683" x-large color="primary" @click="goSplit(item)">
+						<v-btn v-if="ywxh==7683" color="primary" @click="goSplit(item)">
 							拆分
 						</v-btn>
-						<v-btn v-if="ywxh==7643" x-large color="primary" @click="zyDetail(item)">
+						<v-btn v-if="ywxh==7643" color="primary" @click="zyDetail(item)">
 							详情
 						</v-btn>
 					</v-card-actions>
@@ -78,12 +85,15 @@
 				</v-card>
 			</div>
 		</template>
-		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7643" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-btn v-if="ywxh==7673" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+		<v-btn v-if="ywxh==7673" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
+		<div v-if="dialog.flag">
+			<bit-res-txyj :click_item="click_item" @doFresh="doFresh" :dialog="dialog" :handle="handle"></bit-res-txyj>
+		</div>
 	</v-container>
 </template>
 
@@ -98,12 +108,20 @@
 		data: () => ({
 			ywdl: null,
 			ywxh: null,
+			dwqch:null,
 			selectedFjzy: null,
 			yewuItems: [],
 			ziyuanItems: [],
-			selectedItems: []
+			selectedItems: [],
+			ywdy:'',
+			click_item:{},
+			dialog:{
+				flag:false
+			},
+			handle:""
 		}),
 		created() {
+			this.$getTop()
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
@@ -126,25 +144,25 @@
 			//AppBar
 			setTitle(){
 				if (this.ywxh == 7643) {
-					this.$setAppBar("单位新建-填写")
+					this.$setAppBar("单位新建填写")
 				} else if (this.ywxh == 7648) {
-					this.$setAppBar("单位新建-审核")
+					this.$setAppBar("单位新建审核")
 				} else if (this.ywxh == 7663) {
-					this.$setAppBar("单位变更-填写")
+					this.$setAppBar("单位变更填写")
 				} else if (this.ywxh == 7668) {
-					this.$setAppBar("单位变更-审核")
+					this.$setAppBar("单位变更审核")
 				} else if (this.ywxh == 7683) {
-					this.$setAppBar("单位拆分-填写")
+					this.$setAppBar("单位拆分填写")
 				} else if (this.ywxh == 7688) {
-					this.$setAppBar("单位拆分-审核")
+					this.$setAppBar("单位拆分审核")
 				} else if (this.ywxh == 7673) {
-					this.$setAppBar("单位合并-填写")
+					this.$setAppBar("单位合并填写")
 				} else if (this.ywxh == 7678) {
-					this.$setAppBar("单位合并-审核")
+					this.$setAppBar("单位合并审核")
 				} else if (this.ywxh == 7653) {
-					this.$setAppBar("单位注销-填写")
+					this.$setAppBar("单位注销填写")
 				} else if (this.ywxh == 7658) {
-					this.$setAppBar("单位注销-审核")
+					this.$setAppBar("单位注销审核")
 				} else {
 					this.$setAppBar("单位")
 				}
@@ -188,19 +206,16 @@
 				}
 				return arr
 			},
-			//提交
-			tijiao(item) {
-				this.$ctt_workflow_submit(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
-					this.yewuFresh();
-				})
+			//打开审批对话框，数据预处理
+			shenpi(item, handle) {
+				this.click_item = item;
+				this.click_item.handle = handle;
+				this.dialog.flag = true;
 			},
-			//回退
-			huitui(item) {
-				this.$ctt_workflow_back(item.ywxh, item.ywbh).then(resp => {
-					this.$message.success(this.$CT.OPER_SUCCESS)
+			doFresh(flag){
+				if(flag){
 					this.yewuFresh();
-				})
+				}
 			},
 			//业务删除
 			shanchu(item){
@@ -317,7 +332,5 @@
 </script>
 
 <style>
-	.btnzIndex{
-		z-index: 5 !important
-	}
+
 </style>

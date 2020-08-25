@@ -6,7 +6,7 @@
 			<div class="search-div">
 				<div class="l" v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))">
 					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
-					<bit-input class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
+					<bit-input required class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
 					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && (ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1)">
 						<bit-select class="search-input type" label="是否已网签" v-model="keyword.type" :items="[{text:'否',value:'nocontract'},{text:'是',value:'hascontract'}]"></bit-select>
 						<bit-input class="search-input htbh" v-if="keyword.type=='hascontract'" label="合同编号" v-model="keyword.jyywzmzsh"></bit-input>
@@ -130,7 +130,8 @@ export default {
 			total: 0, //总数
 			headers: [],
 			listData: [],
-			ignoreLb:['经纪企业','住建/房管','资规局','法院','银行']
+			ignoreLb:['经纪企业','住建/房管','资规局','法院','银行'],
+			searchedKeyword:{}
 		};
 	},
 	async mounted() {
@@ -142,7 +143,7 @@ export default {
 			this.listType = 'LSJL';
 		}
 		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
+		if(this.ignoreLb.includes(this.grInfo.dqdwlb)&&this.listType!='LSJL'){
 			this.keyword.grqch = keyword.grqch?keyword.grqch:'';
 			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:'';
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
@@ -153,7 +154,7 @@ export default {
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
 			this.keyword.zl = keyword.zl?keyword.zl:'';
 		}
-		
+		this.$bit.session.removeItem('_keyword');
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -192,7 +193,7 @@ export default {
 						//房
 						this.listType = 'YWBLF';
 						console.log('列表类型:', this.listType);
-						if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
+						if(!this.keyword.zjhm||this.keyword.zjhm==''){
 							console.log('list不初始加载');
 							this.isLoad = false;
 							await this.$loading.hide();
@@ -212,10 +213,10 @@ export default {
 		//获取历史记录（单位/个人）
 		async getGridData() {
 			await this.$loading.show();
-			if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
+			if(!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
-				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
+				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
 			}else{
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				let gridData = gridData = {
@@ -228,6 +229,7 @@ export default {
 					};
 				await this.$api.getHandleBussDataList(gridData).then(async res => {
 						if(res.rows.length>0){
+							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 							this.listData = res.rows;
 							this.pageSize = +res.pageSize;
 							this.currPageNo = +res.currPageNo;
@@ -255,14 +257,15 @@ export default {
 		//获取幢列表
 		async getZhDataFn() {
 			await this.$loading.show();
-			if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
+			if(!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
-				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
+				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
 			}else{
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
 						if (res.zh1.length > 0) {
+							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 							this.headers = [
 								{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
 								{ text: '幢号', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'lh' },
@@ -283,14 +286,15 @@ export default {
 		},
 		//获取房列表
 		async getFDataFn(){
-			if(!this.keyword.grqch||this.keyword.grqch==''||!this.keyword.zjhm||this.keyword.zjhm==''){
+			if(!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
-				this.$confirm('全称和证件号码不能为空!',[{text:'知道了'}])
+				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
 			}else{
 				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
 				await this.$http.post('/v2/business/bdc/house/list',{ ...this.keyword,ywxh: this.ywxh,houseType:this.ywdy.hddy.llywmc.indexOf('存量房')!=-1?'存量房':''}).then(async res=>{
 					if(res.length>0){
+						this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 						this.headers = [
 							{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
 							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
@@ -328,10 +332,6 @@ export default {
 					return false;
 				}
 			}
-			if(this.keyword.grqch == ''||!this.keyword.grqch){
-				await this.$message.warning('请输入全称!');
-				return false;
-			}
 			if(this.keyword.zjhm == ''||!this.keyword.zjhm){
 				await this.$message.warning('请输入证件号码!');
 				return false;
@@ -341,7 +341,7 @@ export default {
 		},
 		//楼盘表
 		goLPBFn(item) {
-			this.$bit.router.push('/louPanBiao', { ...this.keyword,hdczqllb:this.ywdy.hddy.hdczqllb, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
+			this.$bit.router.push('/louPanBiao', { ...this.searchedKeyword,hdczqllb:this.ywdy.hddy.hdczqllb, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
 		},
 		//申请
 		goApplyFn(item){
@@ -367,7 +367,7 @@ export default {
 			}
 			console.log(path)
 			if(path){
-				this.$bit.router.push(path,{...this.keyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+				this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 			}
 		},
 		//地图
