@@ -80,8 +80,7 @@
 				<bit-loadmore :more_status="more_status" @fatherFn="loadMore()" :list="ziyuanItems"></bit-loadmore>
 			</div>
 		</template>
-		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btn_fab_b_2" fab fixed dark right bottom
-		 @click="addOne()">
+		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="addOne()">
 			新建
 		</v-btn>
 		<!-- 填写意见 -->
@@ -99,9 +98,9 @@
 			ziyuanItems: [],
 			ywdl: null,
 			ywxh: null, //业务序号
-			click_item:{},
-			dialog:{
-				flag:false
+			click_item: {},
+			dialog: {
+				flag: false
 			},
 		}),
 		created() {
@@ -115,7 +114,7 @@
 		},
 		computed: {},
 		methods: {
-			doFresh(){
+			doFresh() {
 				this.yewuFresh();
 				this.loadMore(true);
 			},

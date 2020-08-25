@@ -80,10 +80,10 @@
 							<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)" cols="9" style="">
 								<v-col id="bbb" align="start" justify="center" v-for="(items1,index1) in listData[danyuanIndex].c" :key="index1" style="border: solid 1px #fff;">
 									<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
-										<!-- <v-card class="classCardWu" justify="center"  align="center" @click="chooseWu(items2)">
+										<v-card class="classCardWu" justify="center"  align="center" @click="chooseWu(items2)">
 											<span class="spanZi">{{items2.fh}}</span>
-										</v-card> -->
-										<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
+										</v-card>
+										<!-- <v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 										</v-card>
 										<v-card class="classCardWu" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseWu(items2)">
 											<span class="spanZi">{{items2.fh}}</span>
@@ -94,8 +94,7 @@
 											<span v-if="items2.xzq != 'true'" class="spanZuoXia"></span>
 											<span v-if="items2.dyq != 'true'" class="spanYouShang"></span>
 											<span v-if="items2.yyq != 'true'" class="spanYouXia"></span>
-											<!-- <span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span> -->
-										</v-card>
+										</v-card> -->
 									</div>
 								</v-col>
 							</v-col>

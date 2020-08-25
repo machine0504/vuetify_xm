@@ -40,16 +40,22 @@
 		<!-- 可操作的资源列表(新建、注销、变更、拆分、合并) -->
 		<template v-if="ywdy.substring(ywdy.length-2) == 'tx'">
 			<div class="bit-title">
+				<bit-title title="幢筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+			</v-col>
+			<div class="bit-title">
 				<bit-title title="幢列表"></bit-title>
 			</div>
 			<div>
-				<v-card v-show="!selectedFjzy||selectedFjzy===item.zdxh" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
+				<v-card v-show="!selectedFjzy||selectedFjzy===item.zddjdydm" class="mb-6 blue lighten-5" v-for="(item,index) in ziyuanItems" :key="index">
 					<v-card-text class="py-0">
 						<v-checkbox v-if="'hb_tx' == ywdy" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
-							<v-col cols="12" sm="12" md="6" lg="4">
+							<!-- <v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
-							</v-col>
+							</v-col> -->
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 							</v-col>
@@ -84,10 +90,10 @@
 				</v-card>
 			</div>
 		</template>
-		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="'xj_tx' == ywdy" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
-		<v-btn v-if="'hb_tx' == ywdy" color="blue darken-3" class="btnzIndex nav_btn_fab_b_1" fab fixed dark right bottom @click="goMerge()">
+		<v-btn v-if="'hb_tx' == ywdy" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="goMerge()">
 			合并
 		</v-btn>
 		<div v-if="dialog.flag">
@@ -116,6 +122,7 @@
 			dialog:{
 				flag:false
 			},
+			zl:''
 		}),
 		created() {
 			this.$getTop()
@@ -190,7 +197,7 @@
 			//过滤资源信息
 			checkboxBt(_item,checkbox){
 				if(checkbox){
-					this.selectedFjzy=_item.zdxh
+					this.selectedFjzy=_item.zddjdydm
 				}else{
 					if(this.checkItemNum().length<1){
 						this.selectedFjzy=null

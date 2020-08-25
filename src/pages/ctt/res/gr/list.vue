@@ -43,7 +43,7 @@
 				<bit-empty :tip="$CT.LIST_SIZE_0_MSG_YEWU"></bit-empty>
 			</v-card>
 		</div>
-		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btnzIndex nav_btn_fab_b_2" fab fixed dark right bottom @click="detail()">
+		<v-btn v-if="ywxh==7693" color="blue darken-3" class="btn_fab_r_2" fab fixed dark right bottom @click="detail()">
 			新建
 		</v-btn>
 		<div v-if="dialog.flag">

@@ -178,36 +178,7 @@
 						this.$message.error("拆分后的幢不应少于2个，请确认")
 						return false
 					}
-					
-					for (let i = 0; i < this.newItems.length; i++) {
-						let dsmj = parseFloat(this.newItems[i].dsmj)
-						let jzmj = parseFloat(this.newItems[i].jzmj)
-						let dxmj = parseFloat(this.newItems[i].dxmj)
-						let dsdxmj = parseFloat(parseFloat(this.newItems[i].dsmj) + parseFloat(this.newItems[i].dxmj)).toFixed(2)
-						let dscs = parseInt(this.newItems[i].dscs)
-						let zcs = parseInt(this.newItems[i].zcs)
-						let dxcs = parseInt(this.newItems[i].dxcs)
-						if (dsmj > jzmj) {
-							this.$message.error('序号' + (i + 1) + '的幢的地上面积大于建筑面积，不合理，请确认!')
-							return false
-						} else if (dxmj > jzmj) {
-							this.$message.error('序号' + (i + 1) + '的幢的地下面积大于建筑面积，不合理，请确认!')
-							return false
-						} else if (jzmj != dsdxmj) {
-							this.$message.error('序号' + (i + 1) + '的幢的建筑面积不等于地上面积加地下面积，不合理，请确认!')
-							return false
-						}
-						if (dscs > zcs) {
-							this.$message.error('序号' + (i + 1) + '的幢的地上层数大于总层数，不合理，请确认!')
-							return false
-						} else if (dxcs > zcs) {
-							this.$message.error('序号' + (i + 1) + '的幢的地下层数大于总层数，不合理，请确认!')
-							return false
-						} else if (zcs != (dscs + dxcs)) {
-							this.$message.error('序号' + (i + 1) + '的幢的总层数不等于地上层数加地下层数，不合理，请确认!')
-							return false
-						}
-					}
+					// if(this.$ctt_zh1Check(this.newItems)){
 					let postData = {
 						ywxh: this.ywdl,
 						ywbh:this.yw_obj.ywbh,
@@ -225,6 +196,7 @@
 						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})
+					// }
 				} else {
 					this.$message.error("输入校验不合格!");
 				}
