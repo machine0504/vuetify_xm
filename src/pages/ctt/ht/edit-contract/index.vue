@@ -293,6 +293,7 @@ export default {
                 let inputDomCfg = this.inputCfgInfo[inputId]
                 if (!inputDomCfg) {
                     inputDomCfg = this.getDefaultInputConfigObj(inputId)
+                    this.inputCfgInfo[inputId] = inputDomCfg
                 }
 
 
