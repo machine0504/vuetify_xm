@@ -11,12 +11,12 @@
 						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务编号" hint="保存后自动回显" v-model="hdData.ywbh" disabled></bit-input>
 						</v-col>
-						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
+						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="业务名称" hint="保存后自动回显" v-model="hdData.llywmc" disabled></bit-input>
 						</v-col>
 						<v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="步骤名称" hint="保存后自动回显" v-model="hdData.bzmc" disabled></bit-input>
-						</v-col>
+						</v-col> -->
 						<!-- <v-col :class="class_in" cols="12" sm="12" md="6" lg="4">
     						<bit-input auto-grow label="实际业务名称" v-model="hdData.sjywmc" disabled></bit-input>
     					</v-col>

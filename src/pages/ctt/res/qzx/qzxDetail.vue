@@ -230,32 +230,34 @@
 					this.$message.error("现幢必填信息不能为空！");
 					return false;
 				}
-				let dsmj = parseFloat(this.zhxx_xf.dsmj)
-				let jzmj = parseFloat(this.zhxx_xf.jzmj)
-				let dxmj = parseFloat(this.zhxx_xf.dxmj)
-				let dscs = parseInt(this.zhxx_xf.dscs)
-				let zcs = parseInt(this.zhxx_xf.zcs)
-				let dxcs = parseInt(this.zhxx_xf.dxcs)
-				if (dsmj > jzmj) {
-					this.$message.error('地上面积大于建筑面积，不合理，请确认!')
-					return false
-				} else if (dxmj > jzmj) {
-					this.$message.error('地下面积大于建筑面积，不合理，请确认!')
-					return false
-				} else if (jzmj != (dsmj + dxmj)) {
-					this.$message.error('建筑面积不等于地上面积加地下面积，不合理，请确认!')
-					return false
-				}
-				if (dscs > zcs) {
-					this.$message.error('地上层数大于总层数，不合理，请确认!')
-					return false
-				} else if (dxcs > zcs) {
-					this.$message.error('地下层数大于总层数，不合理，请确认!')
-					return false
-				} else if (zcs != (dscs + dxcs)) {
-					this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
-					return false
-				}
+				
+				// let dsmj = parseFloat(this.zhxx_xf.dsmj)
+				// let jzmj = parseFloat(this.zhxx_xf.jzmj)
+				// let dxmj = parseFloat(this.zhxx_xf.dxmj)
+				// let dscs = parseInt(this.zhxx_xf.dscs)
+				// let zcs = parseInt(this.zhxx_xf.zcs)
+				// let dxcs = parseInt(this.zhxx_xf.dxcs)
+				// if (dsmj > jzmj) {
+				// 	this.$message.error('地上面积大于建筑面积，不合理，请确认!')
+				// 	return false
+				// } else if (dxmj > jzmj) {
+				// 	this.$message.error('地下面积大于建筑面积，不合理，请确认!')
+				// 	return false
+				// } else if (jzmj != (dsmj + dxmj)) {
+				// 	this.$message.error('建筑面积不等于地上面积加地下面积，不合理，请确认!')
+				// 	return false
+				// }
+				// if (dscs > zcs) {
+				// 	this.$message.error('地上层数大于总层数，不合理，请确认!')
+				// 	return false
+				// } else if (dxcs > zcs) {
+				// 	this.$message.error('地下层数大于总层数，不合理，请确认!')
+				// 	return false
+				// } else if (zcs != (dscs + dxcs)) {
+				// 	this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
+				// 	return false
+				// }
+				
 				this.$refs.form2.validate();
 				if (!this.valid_hu) {
 					this.$message.error("每个现户的可输入信息都不能为空！");
