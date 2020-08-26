@@ -222,7 +222,7 @@ import gh from "@/components/modules/gh.vue";
 
 import provinceList from '@/common/address';
 export default {
-	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,ems,gh },
+	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,gh },
 	data() {
 		return {
 			formRules,
