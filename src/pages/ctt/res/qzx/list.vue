@@ -44,6 +44,12 @@
 		<!-- 可操作的资源列表 -->
 		<template v-if="ywxh==8073">
 			<div class="bit-title">
+				<bit-title title="期幢筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+			</v-col>
+			<div class="bit-title">
 				<bit-title title="期幢列表"></bit-title>
 			</div>
 			<div>
@@ -137,6 +143,7 @@
 			dialog:{
 				flag:false
 			},
+			zl:''
 		}),
 		created() {
 			this.ywdl = this.$route.query.ywdl;
@@ -195,6 +202,7 @@
 				this.$http.post("/businesszy/getQzxZhBytoken", {
 					pageno: 1,
 					pagesize: this.$CT.PAGESIZI_YEWU,
+					query:{zl:this.zl}
 				}).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
