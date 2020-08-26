@@ -187,6 +187,8 @@ export default {
             tmpIsUseHistory: false,
             //缓存原有的输入框信息，用于保存时比对是否有更改
             originInputCfgInfo: {},
+            //缓存原有的html
+            originHtml: '',
             //填写合同时字段
             ywInfo: {},
             history: {},
@@ -267,6 +269,37 @@ export default {
             }
         },
         /**
+         * 用inputCfg初始化html,用于保存时更新html
+         */
+        updateHtmlBeforeSave(){
+            //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
+            this.getEditDom().innerHTML = this.originHtml
+            let htInputIds = []
+            let htnrHtml = this.originHtml
+            if (htnrHtml) {
+                htInputIds = htnrHtml.match(/ht-input-\d+/g);
+                htInputIds = new Set(htInputIds)
+            }
+            console.log(htInputIds)
+
+            //循环所有输入框
+            for (let inputId of htInputIds) {
+                let inputDomCfg = this.inputCfgInfo[inputId]
+                if (!inputDomCfg) {
+                    inputDomCfg = this.getDefaultInputConfigObj(inputId)
+                }
+
+                if(inputDomCfg.value ){
+                    let inputDom = document.getElementById(inputId)
+                    if (inputDom  ) {
+                        this.setInputDomInnerText(inputDom,inputDomCfg.value)
+                    }
+                }
+            }
+        },
+
+
+        /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
         async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false) {
@@ -346,6 +379,7 @@ export default {
             //保存合同信息
             await this.saveContractOnInit()
 
+
             //缓存一份原有的配置信息
             this.originInputCfgInfo = {...this.inputCfgInfo}
         },
@@ -378,6 +412,9 @@ export default {
          *  保存按钮
          */
         async saveBtnClick() {
+            //使用原始html更新dom，防止用户自行修改html
+            this.updateHtmlBeforeSave()
+
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
             let saveContactDataResp = await saveContractData(this.ywInfo)
@@ -473,6 +510,8 @@ export default {
 
                 //保存后依然带入申请数据
                 await this.initHtContentInputText(ywInfo.htnr, this.ywInfo, true)
+                //缓存一份原始的html,保存时使用
+                this.originHtml = ywInfo.htnr
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
@@ -500,6 +539,8 @@ export default {
                 this.getEditDom().innerHTML = editContentHtml
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo)
+                //缓存一份原始的html,保存时使用
+                this.originHtml = ywInfo.htnr
             }
         }
     },
