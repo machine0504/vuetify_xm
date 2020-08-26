@@ -96,19 +96,24 @@
                              icon="mdi-format-indent-decrease"
                              @click="onIndentDecreaseBtnClick"></toolbar-btn>
                 <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-format-list-checks"
+                             tip="复选框"
+                             @click="insertCheckboxIntoContent"
+                             :disabled="!isEditable">
+                </toolbar-btn>
                 <toolbar-btn icon="mdi-table"
                              tip="表格"
                              @click="insertTableDialogModel = true"
                              :disabled="!isEditable">
                 </toolbar-btn>
-                <toolbar-btn icon="mdi-format-page-break"
-                             tip="分页"
-                             @click="insertPageBreakInParagraph"
-                             :disabled="!isEditable">
-                </toolbar-btn>
                 <toolbar-btn icon="mdi-form-textbox"
                              tip="输入框"
                              @click="insertHtInputIntoParagraph"
+                             :disabled="!isEditable">
+                </toolbar-btn>
+                <toolbar-btn icon="mdi-format-page-break"
+                             tip="分页"
+                             @click="insertPageBreakInParagraph"
                              :disabled="!isEditable">
                 </toolbar-btn>
                 <!--                <toolbar-btn icon="mdi-fingerprint"-->
@@ -312,11 +317,13 @@
 </template>
 
 <script>
+import './iconfont.css'
 import {
     INPUT_TYPE_FREE_INPUT,
     INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
     INPUT_TYPE_USE_YW_INFO,
     INPUT_CLICK_HANDLER_NAME,
+    CHECKBOX_CLICK_HANDLER_NAME,
     toolbarHandler,
     WD_KEY_MC_CONTENT,
     WD_KEY_LB_CONTENT,
@@ -325,12 +332,9 @@ import {
     inputConfig2KeyValue,
     defaultContentWdKeyValue,
     fontFamilyItems,
-    fontSizeItems,
+    fontSizeItems, WD_KEY_LB_CHECKBOX, checkboxConfig2KeyValue, keyValue2CheckboxConfig,
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
-    colorFreeInput,
-    colorFreeInputWithHistory,
-    colorUseYwInfo,
     defaultInputConfig,
     pagePrint
 } from '@/pages/ctt/ht/edit-template/cfg'
@@ -357,7 +361,7 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 24,
+            toolbarBtnNumber: 25,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',
@@ -377,8 +381,11 @@ export default {
             //模版中输入框计数ID,自增防止重复
             inputId: 0,
             inputIdPrefix: 'ht-input-',
+            checkboxId: 0,
+            checkboxPrefix: 'ht-checkbox-',
             //存储个输入框的配置信息
             inputCfgInfo: {},
+            checkboxCfgInfo:{},
             //存储当前操作的输入框的配置信息（dialog使用）
             tmpInputConfig: {},
             //控制dialog显示(输入框配置信息)
@@ -551,6 +558,29 @@ export default {
             }
             return null
 
+        },
+        /**
+         * 在文档中插入checkbox
+         */
+        insertCheckboxIntoContent(){
+            if (!this.isEditable || !this.tmpSelection) {
+                return
+            }
+
+            ++this.checkboxId
+            console.log(this.checkboxId)
+            //根据默认输入框配置，获取输入框的 颜色 显示内容
+            let color = this.getColorOnInputInEditMod(defaultInputConfig)
+
+            let targetHtml = `<span class="${color} iconfont icon-checkbox" id='${this.checkboxPrefix + this.checkboxId}' onclick="${CHECKBOX_CLICK_HANDLER_NAME}('${this.checkboxPrefix + this.checkboxId}')" contenteditable="false">&nbsp;</span>&nbsp;`
+
+            let range = this.tmpSelection.getRangeAt(0);
+            // 删除选中文本
+            range.deleteContents();
+            let span = document.createElement('span')
+            span.innerHTML = targetHtml
+            range.insertNode(span.childNodes[0])
+            window.getSelection().empty()
         },
         /**
          *  在文档中插入table
@@ -744,6 +774,30 @@ export default {
             this.editInputConfigDialog = true
         },
         /**
+         * 单击复选框后处理事件
+         * @param event
+         */
+        checkboxClickEventHandler(event) {
+            if (!this.isEditable) {
+                return
+            }
+            let checkboxId = event
+            if (event instanceof Event) {
+                checkboxId = event.target['id']
+            }
+            let dom = document.getElementById(checkboxId)
+            let checkboxConfig = this.checkboxCfgInfo[checkboxId]
+            if(checkboxConfig && checkboxConfig.value){
+                dom.classList.remove('icon-checkbox-fill')
+                dom.classList.add('icon-checkbox')
+                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:false}
+            }else{
+                dom.classList.remove('icon-checkbox')
+                dom.classList.add('icon-checkbox-fill')
+                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:true}
+            }
+        },
+        /**
          * 删除输入框按钮回调
          */
         deleteHtInput(){
@@ -774,9 +828,9 @@ export default {
             if (inputDom) {
                 inputDom.contentEditable = 'false'
                 this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod(cfgObj))
-                // inputDom.style.color = this.getColorOnInputInEditMod(cfgObj)
                 inputDom.classList.remove('color-red')
-                inputDom.classList.add('color-blue')
+                inputDom.classList.remove('color-blue')
+                inputDom.classList.add(this.getColorOnInputInEditMod(cfgObj))
             }
             this.tmpInputConfig = {}
             this.editInputConfigDialog = false
@@ -856,6 +910,12 @@ export default {
                 for (let key in this.inputCfgInfo) {
                     keyValueList.push(inputConfig2KeyValue(this.inputCfgInfo[key]))
                 }
+
+                //添加checkboxCfg
+                for (let key in this.checkboxCfgInfo) {
+                    keyValueList.push(checkboxConfig2KeyValue(this.checkboxCfgInfo[key]))
+                }
+
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
                 let resp = await updateWd(wdObj)
                 if (resp) {
@@ -919,6 +979,7 @@ export default {
         initEditContent() {
             // 定义输入框点击事件
             window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
+            window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
             //设置styleWithCSS
             document.execCommand('styleWithCSS', false, 'true')
             document.execCommand('defaultParagraphSeparator', false, 'p')
@@ -952,6 +1013,7 @@ export default {
             resp.keyvalue = resp.keyvalue || []
             let editContentHtml = ''
             let editInputCfg = {}
+            let editCheckboxCfg = {}
             for (let keyValueObj of resp.keyvalue) {
                 if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                     editContentHtml = keyValueObj.value
@@ -959,6 +1021,8 @@ export default {
                     this.contentKeyValueObj = keyValueObj
                 } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
                     editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
+                }else if(keyValueObj.keylb === WD_KEY_LB_CHECKBOX){
+                    editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
                 }
             }
 
@@ -977,12 +1041,11 @@ export default {
                 htIds = editContentHtml.match(/ht-input-\d+/g);
                 htIds = [...new Set(htIds)]
             }
-            console.log(htIds)
+            console.log('input',htIds)
             if (htIds && htIds.length) {
                 let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
                 this.inputId = Math.max(...idNumbers) + 1
             }
-            console.log(htIds)
             this.inputCfgInfo = {}
             // 根据已有的合同id 删除多余配置信息
             for (let htId of htIds) {
@@ -991,6 +1054,26 @@ export default {
                     this.inputCfgInfo[htId] = editInputCfg[htId]
                 }
             }
+
+            //筛选所有checkbox ，重置checkboxid
+            let checkboxIds = [];
+            if (editContentHtml) {
+                checkboxIds = editContentHtml.match(/ht-checkbox-\d+/g);
+                checkboxIds = [...new Set(checkboxIds)]
+            }
+            console.log('checkbox',checkboxIds)
+            if (checkboxIds && checkboxIds.length) {
+                let idNumbers = htIds.map((id) => +(id.replace('ht-checkbox-', '')))
+                this.checkboxId = Math.max(...idNumbers) + 1
+            }
+            this.checkboxCfgInfo = {}
+            // 根据已有的合同id 删除多余配置信息
+            for (let checkboxId of checkboxIds) {
+                if (editCheckboxCfg[checkboxId]) {
+                    this.checkboxCfgInfo[checkboxId] = editCheckboxCfg[checkboxId]
+                }
+            }
+
 
             //添加分页的点击事件
             let domList = document.getElementsByClassName('page-break')

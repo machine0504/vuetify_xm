@@ -98,6 +98,18 @@ let syq = [
             {name: '权证号', id: 'ydq#qzh'},
             {name: '权利人名称', id: 'ydq#qlrmc'},
         ],
+    },
+    {
+        name: '活动',
+        id: 'hd',
+        children: [
+            {name: '业务编号', id: 'hd#ywbh'},
+            {name: '业务创建人', id: 'hd#cjrmc'},
+            {name: '业务创建单位名称', id: 'hd#cjrdwmc'},
+            {name: '理论业务名称', id: 'hd#llywmc'},
+            {name: '业务细类名称', id: 'hd#ywxlmc'},
+            {name: '创建时间', id: 'hd#cjsj'},
+        ]
     }
 ]
 
@@ -201,7 +213,20 @@ let all = [
             {name: '权证号', id: 'ydq#qzh'},
             {name: '权利人名称', id: 'ydq#qlrmc'},
         ],
+    },
+    {
+        name: '活动',
+        id: 'hd',
+        children: [
+            {name: '业务编号', id: 'hd#ywbh'},
+            {name: '业务创建人', id: 'hd#cjrmc'},
+            {name: '业务创建单位名称', id: 'hd#cjrdwmc'},
+            {name: '理论业务名称', id: 'hd#llywmc'},
+            {name: '业务细类名称', id: 'hd#ywxlmc'},
+            {name: '创建时间', id: 'hd#cjsj'},
+        ]
     }
+
 ]
 
 let dyq = [
@@ -304,6 +329,18 @@ let dyq = [
             {name: '权证号', id: 'ydq#qzh'},
             {name: '权利人名称', id: 'ydq#qlrmc'},
         ],
+    },
+    {
+        name: '活动',
+        id: 'hd',
+        children: [
+            {name: '业务编号', id: 'hd#ywbh'},
+            {name: '业务创建人', id: 'hd#cjrmc'},
+            {name: '业务创建单位名称', id: 'hd#cjrdwmc'},
+            {name: '理论业务名称', id: 'hd#llywmc'},
+            {name: '业务细类名称', id: 'hd#ywxlmc'},
+            {name: '创建时间', id: 'hd#cjsj'},
+        ]
     }
 ]
 
@@ -386,6 +423,18 @@ let yyq = [
             {name: '权利人名称', id: 'jdq#qlrmc'},
         ],
     },
+    {
+        name: '活动',
+        id: 'hd',
+        children: [
+            {name: '业务编号', id: 'hd#ywbh'},
+            {name: '业务创建人', id: 'hd#cjrmc'},
+            {name: '业务创建单位名称', id: 'hd#cjrdwmc'},
+            {name: '理论业务名称', id: 'hd#llywmc'},
+            {name: '业务细类名称', id: 'hd#ywxlmc'},
+            {name: '创建时间', id: 'hd#cjsj'},
+        ]
+    }
 ]
 
 export const applyItems = (keyword) =>{
@@ -461,7 +510,11 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     let jdwResult = data.jdw || []
     jdwResult = jdwResult[0] || {}
 
-    return {jdr: jdrResult, ydr: ydrResult, jdw: jdwResult, jdq: jdqResult}
+    //活动
+    let hdResult = data.hd || []
+    hdResult = hdResult[0] || {}
+
+    return {jdr: jdrResult, ydr: ydrResult, jdw: jdwResult, jdq: jdqResult,hd: hdResult}
 }
 
 let syqTranslate = (data) => {

@@ -1,5 +1,5 @@
 <template>
-    <v-sheet>
+    <v-sheet >
         <v-sheet color="editor">
             <!--内容编辑区域-->
             <div ref="pageContent"
@@ -15,10 +15,9 @@
                 <v-card-title>输入内容</v-card-title>
                 <v-card-text class="pa-0">
                     <v-divider></v-divider>
-                    <new-show-input v-model="tmpInputValue"
-                                    :use-history="tmpIsUseHistory"
-                                    :dw-history="tmpDwInputHistory"
-                                    :gr-history="tmpInputHistory"></new-show-input>
+                    <show-input v-model="tmpInputValue"
+                                :use-history="tmpIsUseHistory"
+                                :history="tmpInputHistory"></show-input>
                     <v-divider></v-divider>
                 </v-card-text>
                 <v-card-actions>
@@ -41,7 +40,7 @@
                   persistent
                   max-width="500">
             <v-card>
-                <v-card-title>选择模版</v-card-title>
+                <v-card-title >选择模版</v-card-title>
                 <v-card-text class="pa-0">
                     <v-divider></v-divider>
                     <v-radio-group v-if="!errorMsg"
@@ -112,15 +111,15 @@
                color="primary">
             保存
         </v-btn>
-        <!--        <v-btn @click="routerBack"-->
-        <!--               fixed-->
-        <!--               fab-->
-        <!--               bottom-->
-        <!--               right-->
-        <!--               dark-->
-        <!--               color="red">-->
-        <!--            返回-->
-        <!--        </v-btn>-->
+<!--        <v-btn @click="routerBack"-->
+<!--               fixed-->
+<!--               fab-->
+<!--               bottom-->
+<!--               right-->
+<!--               dark-->
+<!--               color="red">-->
+<!--            返回-->
+<!--        </v-btn>-->
     </v-sheet>
 </template>
 
@@ -136,26 +135,28 @@ import {
     keyValue2InputConfig
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
+    colorEditable,
+    colorNonEditable,
     defaultInputConfig,
     pagePrint
 } from '@/pages/ctt/ht/edit-template/cfg'
 import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {
     getWdListByWdlbforYw,
-    newQueryContractHistoryData,
-    newSaveContractHistoryData,
     queryContractBaseData,
     queryContractDataByYwbh,
+    queryContractHistoryData,
     queryWdkeyandvalueByWdbm,
     saveContractData,
+    saveContractHistoryData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
-import NewShowInput from '@/pages/ctt/ht/edit-contract/components/NewShowInput'
-import moment from 'moment'
+import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
+
 
 export default {
     name: "editContract",
-    components: {NewShowInput},
+    components: {ShowInput},
     data() {
         return {
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -180,15 +181,10 @@ export default {
             tmpInputConfig: {},
             //控制dialog显示(输入框预存信息)
             editInputValueDialog: false,
-            //非编辑模式下使用dialog输入数据时的临时数
+            //非编辑模式下使用dialog输入数据时的临时数据
             tmpInputValue: '',
-            tmpDwInputHistory: [],
             tmpInputHistory: [],
             tmpIsUseHistory: false,
-            //缓存原有的输入框信息，用于保存时比对是否有更改
-            originInputCfgInfo: {},
-            //缓存原有的html
-            originHtml: '',
             //填写合同时字段
             ywInfo: {},
             history: {},
@@ -227,8 +223,7 @@ export default {
             if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
-                this.tmpInputHistory = this.history.privateData[inputId] || []
-                this.tmpDwInputHistory = this.history.publicData[inputId] || []
+                this.tmpInputHistory = this.history[inputId] || []
                 if (inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
                     this.tmpIsUseHistory = true
                 }
@@ -244,16 +239,29 @@ export default {
             //dom赋值并更新到配置信息中
             let inputDom = document.getElementById(this.tmpInputConfig.id)
             if (inputDom) {
-                this.inputCfgInfo[this.tmpInputConfig.id] = {
-                    ...this.inputCfgInfo[this.tmpInputConfig.id],
-                    value: this.tmpInputValue
-                }
+                this.inputCfgInfo[this.tmpInputConfig.id].value = this.tmpInputValue
                 this.setInputDomInnerText(inputDom, this.tmpInputValue)
+            }
+            //历史数据更新
+            if (this.tmpIsUseHistory && this.tmpInputValue) {
+                let itemIndex = this.tmpInputHistory.indexOf(this.tmpInputValue)
+                if (itemIndex !== 0) {
+                    if (itemIndex !== -1) {
+                        this.tmpInputHistory.splice(itemIndex, 1)
+                    }
+                    this.tmpInputHistory.unshift(this.tmpInputValue)
+
+                    //限制长度
+                    if (this.tmpInputHistory.length > this.historyMaxLength) {
+                        this.tmpInputHistory = this.tmpInputHistory.slice(0, this.historyMaxLength)
+                    }
+                    // console.log('resItems',resItems)
+                    this.history[this.tmpInputConfig.id] = this.tmpInputHistory
+                }
             }
             //还原状态
             this.tmpInputValue = ''
             this.tmpInputHistory = []
-            this.tmpDwInputHistory = []
             this.tmpIsUseHistory = false
             this.tmpInputConfig = {}
             this.editInputValueDialog = false
@@ -269,40 +277,9 @@ export default {
             }
         },
         /**
-         * 用inputCfg初始化html,用于保存时更新html
-         */
-        updateHtmlBeforeSave(){
-            //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
-            this.getEditDom().innerHTML = this.originHtml
-            let htInputIds = []
-            let htnrHtml = this.originHtml
-            if (htnrHtml) {
-                htInputIds = htnrHtml.match(/ht-input-\d+/g);
-                htInputIds = new Set(htInputIds)
-            }
-            console.log(htInputIds)
-
-            //循环所有输入框
-            for (let inputId of htInputIds) {
-                let inputDomCfg = this.inputCfgInfo[inputId]
-                if (!inputDomCfg) {
-                    inputDomCfg = this.getDefaultInputConfigObj(inputId)
-                }
-
-                if(inputDomCfg.value ){
-                    let inputDom = document.getElementById(inputId)
-                    if (inputDom  ) {
-                        this.setInputDomInnerText(inputDom,inputDomCfg.value)
-                    }
-                }
-            }
-        },
-
-
-        /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false) {
+        async initHtContentInputText(htnrHtml, ywInfo,onlyYwInfo = false) {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -316,6 +293,7 @@ export default {
                 let inputDomCfg = this.inputCfgInfo[inputId]
                 if (!inputDomCfg) {
                     inputDomCfg = this.getDefaultInputConfigObj(inputId)
+                    this.inputCfgInfo[inputId] = inputDomCfg
                 }
 
 
@@ -355,7 +333,7 @@ export default {
                         }
 
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-                        if (onlyYwInfo) {
+                        if(onlyYwInfo){
                             continue
                         }
                         if (this.history && this.history[inputId]) {
@@ -369,19 +347,14 @@ export default {
                             this.setInputDomInnerText(inputDom)
                         }
                     } else {
-                        if (onlyYwInfo) {
+                        if(onlyYwInfo){
                             continue
                         }
                         this.setInputDomInnerText(inputDom)
                     }
                 }
             }
-            //保存合同信息
             await this.saveContractOnInit()
-
-
-            //缓存一份原有的配置信息
-            this.originInputCfgInfo = {...this.inputCfgInfo}
         },
         /**
          * 获取默认的输入框配置参数对象
@@ -393,13 +366,20 @@ export default {
         /**
          *  打印按钮
          */
-        async pdfBtnClick() {
+       async pdfBtnClick() {
             //自动保存
-            await this.saveBtnClick()
+           await this.saveBtnClick()
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
             this.$router.push(allUrl)
+        },
+        /**
+         * 返回
+         */
+        async routerBack(){
+            await this.saveBtnClick()
+            this.$router.back()
         },
 
         /**
@@ -412,65 +392,19 @@ export default {
          *  保存按钮
          */
         async saveBtnClick() {
-            //使用原始html更新dom，防止用户自行修改html
-            this.updateHtmlBeforeSave()
-
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
-            let saveContactDataResp = await saveContractData(this.ywInfo)
-
-            //处理历史信息保存
-            let newDwData = {}
-            let newGrData = this.history.privateData
-            //查找有变化的数据,转换位单位历史数据和个人数据
-            for (let inputId in this.originInputCfgInfo) {
-                if (this.inputCfgInfo[inputId].value !== this.originInputCfgInfo[inputId].value
-                    && this.inputCfgInfo[inputId].value) {
-                    let newData = {
-                        value: this.inputCfgInfo[inputId].value,
-                        date: moment().format('YYYY-MM-DD HH:mm:ss'),
-                        frequence: 1,
-                    }
-                    //单位数据
-                    newDwData[inputId] = newData
-
-                    console.log(newData)
-                    //个人数据
-                    let repeatItemIndex = null
-                    newGrData[inputId] = newGrData[inputId] || []
-                    for(let index in newGrData[inputId]){
-                        let item = newGrData[inputId][index]
-                        if(item.value === newData.value){
-                            newData = {
-                                ...newData,
-                                frequence: item.frequence + 1
-                            }
-                            repeatItemIndex = index
-                            break
-                        }
-                    }
-                    if(repeatItemIndex){
-                        newGrData[inputId].splice(repeatItemIndex,1)
-                    }
-                    newGrData[inputId].unshift(newData)
-                }
-            }
-
-            let saveHistoryRes = await newSaveContractHistoryData({
-                mbbm: this.htlx,
-                privateData: newGrData,
-                publicData: newDwData
-            })
-            if (saveContactDataResp && saveHistoryRes) {
+           let resp =await saveContractData(this.ywInfo)
+            if(resp){
                 this.$message.success('保存成功')
             }
-
+            await saveContractHistoryData(this.htlx, this.history)
         },
         async saveContractOnInit() {
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
-            let resp = await saveContractData(this.ywInfo)
-            if (resp) {
+            let resp =await saveContractData(this.ywInfo)
+            if(resp){
                 console.log('保存成功')
             }
         },
@@ -493,15 +427,13 @@ export default {
                 ywbh: this.ywbh,
                 htlx: this.htlx,
             })
-            let history = await newQueryContractHistoryData(this.htlx)
-            history.privateData = history.privateData || {}
-            history.publicData = history.publicData || {}
+            let history = await queryContractHistoryData(this.htlx)
 
             this.ywInfo = ywInfo
-            this.history = history
+            this.history = history.ycnr
 
-            console.log('ywInfo', ywInfo)
-            console.log('history', history)
+            console.log('ywInfo',ywInfo)
+            console.log('history',history.ycnr)
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
             if (ywInfo.htnr && ywInfo.inputCfg) {
                 console.log('已经保存过，不再初始化')
@@ -509,17 +441,15 @@ export default {
                 this.getEditDom().innerHTML = ywInfo.htnr
 
                 //保存后依然带入申请数据
-                await this.initHtContentInputText(ywInfo.htnr, this.ywInfo, true)
-                //缓存一份原始的html,保存时使用
-                this.originHtml = ywInfo.htnr
+                await this.initHtContentInputText(ywInfo.htnr, this.ywInfo,true)
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
-                let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
-                console.log('baseData', applyInfo)
-                applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
+                let applyInfo = await  queryContractBaseData(this.htlx,this.ywbh)
+                console.log('baseData',applyInfo)
+                applyInfo = ywInfoTranslate(resp.wdlb,applyInfo)
                 console.log(applyInfo)
-                this.ywInfo = {...this.ywInfo, ...applyInfo}
+                this.ywInfo = {...this.ywInfo,...applyInfo}
 
                 resp = resp || {}
                 resp.keyvalue = resp.keyvalue || []
@@ -530,7 +460,7 @@ export default {
                     if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
-                        editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
+                        editInputCfg[keyValueObj.keybm] = keyValue2InputConfig( keyValueObj)
                     }
                 }
 
@@ -539,8 +469,6 @@ export default {
                 this.getEditDom().innerHTML = editContentHtml
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo)
-                //缓存一份原始的html,保存时使用
-                this.originHtml = ywInfo.htnr
             }
         }
     },
@@ -553,23 +481,23 @@ export default {
         this.templateId = this.$route.query.wdbm
         let wdlb = this.$route.query.wdlb
 
-        if (!this.templateId && this.ywbh && wdlb) {
+        if(!this.templateId && this.ywbh && wdlb){
             //查询合同模版列表
-            getWdListByWdlbforYw(wdlb, this.ywbh).then(data => {
+            getWdListByWdlbforYw(wdlb,this.ywbh).then(data =>{
                 console.log(data)
                 if (!(data instanceof Array) || data.length === 0) {
                     this.errorMsg = '没有可用的合同模版'
                     this.isShowTemplateSelectDialog = true
                 } else {
                     this.htTemplateList = data
-                    if (data.length === 1) {
+                    if(data.length === 1){
                         this.templateId = this.htTemplateList[0].wdbm
                         this.htlx = this.templateId
                         this.isShowTemplateSelectDialog = false
 
                         //原有合同初始化
                         this.contractInitOnMounted()
-                    } else {
+                    }else{
                         this.isShowTemplateSelectDialog = true
                     }
                 }
@@ -578,9 +506,9 @@ export default {
                 this.isShowTemplateSelectDialog = true
             })
 
-        } else if (this.templateId && this.ywbh) {
-            await this.contractInitOnMounted()
-        } else {
+        }else if(this.templateId && this.ywbh){
+          await this.contractInitOnMounted()
+        }else{
             this.$message.error('参数错误')
         }
     },
@@ -643,28 +571,24 @@ export default {
             //一号
             font-size: 34.7px;
         }
-
         h4 {
             margin: 0;
             padding: 0;
             //二号
             font-size: 29.3px;
         }
-
         h5 {
             margin: 0;
             padding: 0;
             //小二
             font-size: 24px;
         }
-
         h6 {
             margin: 0;
             padding: 0;
             //三号
             font-size: 21.3px;
         }
-
         .table {
             margin: 10px 0 10px 0;
         }
@@ -676,19 +600,17 @@ export default {
 
         .cell {
             width: 0;
-            flex: 1;
+            flex: 1 ;
             padding: 10px;
             border: black solid 1px;
         }
-
-        .color-red {
+        .color-red{
             color: red;
         }
 
-        .color-blue {
+        .color-blue{
             color: blue;
         }
-
         .underline {
             text-decoration: underline;
         }

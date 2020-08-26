@@ -92,7 +92,7 @@ export default [
     {
         path: 'ht/editContract',
         name: 'ctt-ht-contract',
-        component: () => import('@/pages/ctt/ht/edit-contract/index1'),
+        component: () => import('@/pages/ctt/ht/edit-contract'),
         meta:{ title: '文档填写',cttBar: true}
     },
 ]
