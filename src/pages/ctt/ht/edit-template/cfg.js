@@ -138,7 +138,7 @@ export const keyValue2CheckboxConfig = (kv) => {
     return {
         xh: kv.xh,
         id: kv.keybm,
-        value: kv.vlaue,
+        value: kv.value,
     }
 }
 

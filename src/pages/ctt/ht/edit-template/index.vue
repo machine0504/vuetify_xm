@@ -1070,7 +1070,7 @@ export default {
             // 根据已有的合同id 删除多余配置信息
             for (let checkboxId of checkboxIds) {
                 if (editCheckboxCfg[checkboxId]) {
-                    this.checkboxCfgInfo[checkboxId] = editInputCfg[checkboxId]
+                    this.checkboxCfgInfo[checkboxId] = editCheckboxCfg[checkboxId]
                 }
             }
 
