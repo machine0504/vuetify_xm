@@ -4,8 +4,13 @@
     <div class="bit-title">
       <bit-title title="附件资料">
 				<template slot="btn" v-if="!uploadUnable">
-					<v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList">
+					<v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList&&$bit.deviceType=='Mobile'">
 						<span style="font-size: 16px;">获取电子证照</span>
+					</v-btn>
+				</template>
+				<template slot="btn" v-if="!uploadUnable">
+					<v-btn class="add-btn" depressed text color="primary" @click="showFn" v-if="isgetList&&$bit.deviceType=='PC'">
+						<span style="font-size: 16px;">扫描</span>
 					</v-btn>
 				</template>
 			</bit-title>
@@ -22,17 +27,25 @@
         :imgdata="up.uploadList"
       ></up-load>
     </div>
+		<template v-if="captureDeviceTlShow">
+			<capture-device-tl :data="zjlistData" :ywbh="ywbh" @upload="captureUploadFn" @hide="hideFn"></capture-device-tl>
+		</template>
   </div>
 </template>
 <script>
 import { getZjList } from "@/common/getZjList";
 export default {
+	components: {
+		upLoad: () => import("./index"),
+		captureDeviceTl: () => import('@/components/captureDeviceTl/captureDeviceTl')
+	},
   data() {
     return {
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
       isgetList: true,
       zjlistData:this.zjlbData,
-			isDisplay:true
+			isDisplay:true,
+			captureDeviceTlShow:false
     };
   },
   props:{
@@ -45,9 +58,6 @@ export default {
       uploadUnable:{
           type:[Boolean,String]
       }
-  },
-  components: {
-    upLoad: () => import("./index"),
   },
   created() {
     //是否拉取电子证件照
@@ -73,6 +83,22 @@ export default {
         this.zjlistData=res.total
       })
     },
+		//设备上传
+		captureUploadFn(e){
+			console.log('设备上传图片成功')
+			this.zjlistData.forEach(val=>{
+				if(val.wjxh==e.wjxh){
+					console.log(123)
+					val.uploadList.push(e.res)
+				}
+			})
+		},
+		hideFn(){
+			this.captureDeviceTlShow = false;
+		},
+		showFn(){
+			this.captureDeviceTlShow = true;
+		}
   },
 };
 </script>
