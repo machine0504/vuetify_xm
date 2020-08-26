@@ -23,7 +23,8 @@
 							:key="`${n+1}-step`"
 							:step="n+1"
 							@click="stepClick(item,n+1)">
-						{{item.xmmc}}({{item.lh}})
+						{{item.zl}}  
+						<!-- ({{item.lh}}) -->
 					</v-stepper-step>
 
 
@@ -469,7 +470,7 @@ export default {
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
 						this.kfdwmc = this.zhuangList[0].kfdwmc;
-						if(res.zh1.length == 1){
+						if(res.zh1.length == 1){//如果只有一幢默认展开
 							await this.stepClick(this.zhuangList[0],1);
 						}else{
 							await this.$loading.hide();
