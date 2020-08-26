@@ -23,7 +23,8 @@
 							:key="`${n+1}-step`"
 							:step="n+1"
 							@click="stepClick(item,n+1)">
-						{{item.xmmc}}({{item.lh}})
+						{{item.zl}}  
+						<!-- ({{item.lh}}) -->
 					</v-stepper-step>
 
 
