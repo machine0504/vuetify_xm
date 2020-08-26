@@ -119,7 +119,8 @@
         </v-row>
 
         <v-col style="margin-top:20px;" class="pa-8" cols="12" align="center" justify="center">
-            <v-btn if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
+            <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
+            <v-btn v-else-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
 
@@ -148,13 +149,13 @@
           color="red"
           @click="sheet = !sheet"
         >close</v-btn> -->
-        <v-row cols="12" align="center" justify="center">
+
+        <!-- <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
             <v-col cols="6" align="end">
-                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
                 <v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select>
             </v-col>
-        </v-row>
+        </v-row> -->
 
         <v-row cols="12">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
@@ -309,6 +310,7 @@ watch: {
             this.chenShouData = [];
             this.zje = 0;
             this.ids = [];
+            this.ifNeedConfirm = false;
             this.fksfk_sfzzt = null;
             this.ldgh_sfzzt = null;
             this.fei_sfzzt = null;
@@ -316,6 +318,9 @@ watch: {
             this.zhuanRang_sfzzt = null;
             this.chenShou_sfzzt = null;
             for (let i = 0; this.shuiData.length > i; i++) {
+                if (this.shuiData[i].sfzzt == '-1') {
+                    this.ifNeedConfirm = true;
+                }
                 if (this.shuiData[i].sfzjs == '转让方') {
                     this.zhuanRangData.push(this.shuiData[i]);
                     this.zhuanRangZongJi = (this.zhuanRangZongJi*100 + this.shuiData[i].xzhbqfs*100)/100;
@@ -523,7 +528,8 @@ watch: {
             console.log('立即支付');
             console.log(res);
             this.$message.success("支付成功!");
-            this.$bit.router.back();
+            // this.$bit.router.back();
+            this.getPayList();
         });
         // if(window.baseConfig.version == "test"){
         //     //  this.$http2.post('/sfzj/paying', data2).then(res => {

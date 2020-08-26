@@ -1,78 +1,82 @@
 <template>
-  <v-row justify="center">
-    <v-btn
-      color="primary"
-      dark
-      @click.stop="dialog = true"
-    >
-      Open Dialog
-    </v-btn>
-
-    <v-dialog
-      v-model="dialog"
-      max-width="290"
-    >
-      <v-card>
-        <v-card-title class="headline">请复制链接使用浏览器打开下载</v-card-title>
-
-        <v-card-text>
-          {{url}}
-		  <input type="text" value="form_tone" id="form_tone">
-        </v-card-text>
-
-        <v-card-actions>
-          <v-spacer></v-spacer>
-
-          <v-btn
-            color="green darken-1"
-            text
-			class="tag-read"
-            data-clipboard-text="我是可以复制的内容，请点击复制" 
-			@click="copy"
-          >
-            复制
-          </v-btn>
-
-          <v-btn
-            color="green darken-1"
-            text
-            @click="dialog = false"
-          >
-            取消
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
-  </v-row>
+  <div>
+    <bit-select label="省" :items="provinceData" v-model="provinceValue" item-text="name" item-value="name" @change="selectProvince"></bit-select>
+    <bit-select label="市" :items="cityData" v-model="cityVaule" item-text="name" item-value="name" @change="selectCity"></bit-select>
+    <bit-select label="区" :items="areaData" v-model="areaValue"></bit-select>
+    <v-btn class="px-3" x-large block color="primary" @click="test">提交</v-btn>
+  </div>
 </template>
 
 <script>
-import Clipboard from 'clipboard';
+	import provinceList from '@/common/address';
   export default {
     data () {
-      return {
-		dialog: false,
-		url:'http://yth.bit-service.com:30999/ii-ui/agreement/export/download?id=1',
-      }
-	},
-	methods: {
-		// copy(){
-		// 	var oInput = document.createElement("input");
-		// 	oInput.value = "aaaacccc";
-		// 	document.body.appendChild(oInput);
-		// 	oInput.select(); // 选择对象
-		// 	document.execCommand("Copy"); // 执行浏览器复制命令
-		// 	oInput.className = "oInput";
-		// 	oInput.style.display = "none";
-		// 	this.$message.success("链接复制成功!");
-		// },
-		copy() {
-			var copycode = document.getElementById("form_tone");
-			console.log(copycode.value);
-			copycode.value = "aaaacccsdf"
-            copycode.select(); // 选择对象
-            document.execCommand("Copy"); // 执行浏览器复制命令
-		}
-	}
+        return {
+          provinceData:[],
+          provinceValue:null,
+          cityData:[],
+          cityVaule:null,
+          areaData:[],
+          areaValue:null,
+        }
+    },
+    created() {
+      this.initeAddress();
+    },
+    methods: {
+      selectProvince(item){
+        console.log("selectProvince");
+        console.log(item);
+        this.cityData = [];
+        this.cityVaule = null;
+        this.areaData = [];
+        this.areaValue = null;
+        console.log("provinceData3333");
+        console.log(this.provinceData);
+        for(let i = 0; this.provinceData.length > i; i++){
+          if(this.provinceData[i].name == item){
+              this.cityData = this.provinceData[i].cityList;
+          }
+        }
+        this.cityVaule = this.cityData[0].name;
+      },
+      selectCity(item){
+        console.log("selectCity");
+        console.log(item);
+        console.log("this.cityData");
+        console.log(this.cityData);
+        this.areaData = [];
+        for(let i = 0; this.cityData.length > i; i++){
+          if(this.cityData[i].name == item){
+              this.areaData = this.cityData[i].areaList;
+          }
+        }
+        if(!this.areaData[0]){
+          this.areaData[0] = item;
+        }
+        this.areaValue = this.areaData[0];
+      },
+      initeAddress(){
+        this.provinceData = provinceList.provinceList;
+        console.log("provinceData");
+        console.log(this.provinceData);
+        this.cityData = this.provinceData[0].cityList;
+        console.log("cityData");
+        console.log(this.cityData);
+        this.areaData = this.cityData[0].areaList;
+        console.log("areaData");
+        console.log(this.areaData);
+
+      },
+      test(){
+        console.log("test===========");
+        console.log("provinceValue");
+        console.log(this.provinceValue);
+        console.log("cityVaule");
+        console.log(this.cityVaule);
+        console.log("areaValue");
+        console.log(this.areaValue);
+      },
+    }
   }
 </script>

@@ -46,6 +46,12 @@
 		<!-- 可操作的资源列表 -->
 		<template v-if="ywxh==7873 || ywxh==7883 || ywxh==7893 || ywxh==7903 || ywxh==7913">
 			<div class="bit-title">
+				<bit-title title="宗地筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+			</v-col>
+			<div class="bit-title">
 				<bit-title title="宗地列表"></bit-title>
 			</div>
 			<div>
@@ -100,6 +106,7 @@
 	} from '@/apis/ctt-yw/zy.js'
 	export default {
 		data: () => ({
+			zl:null,
 			yewuItems: [],
 			ziyuanItems: [],
 			ywdl: null,
@@ -181,8 +188,7 @@
 			//可操作的资源列表
 			ziyuanFresh() {
 				let postData = {
-					// zl:this.zl,
-					// zdxh:this.zdxh
+					zl:this.zl,
 				}
 				zy_querybycjrdwmc_all('zd', postData).then(resp => {
 					this.ziyuanItems = resp.rows
