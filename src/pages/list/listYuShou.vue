@@ -470,7 +470,7 @@ export default {
 					if (res.zh1.length > 0) {
 						this.zhuangList = res.zh1;
 						this.kfdwmc = this.zhuangList[0].kfdwmc;
-						if(res.zh1.length == 1){
+						if(res.zh1.length == 1){//如果只有一幢默认展开
 							await this.stepClick(this.zhuangList[0],1);
 						}else{
 							await this.$loading.hide();
