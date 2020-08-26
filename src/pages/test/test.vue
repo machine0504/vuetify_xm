@@ -12,7 +12,6 @@
   export default {
     data () {
         return {
-          aaa:'',
           provinceData:[],
           provinceValue:null,
           cityData:[],
