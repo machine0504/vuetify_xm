@@ -1,22 +1,28 @@
 export const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
+export const CHECKBOX_CLICK_HANDLER_NAME = '__ht_template_checkbox_click_handler'
 export const INPUT_TYPE_FREE_INPUT = 'freeInput'
 export const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
 export const INPUT_TYPE_USE_YW_INFO = 'useYwInfo'
+export const INPUT_TYPE_CHECKBOX = 'checkbox'
 
 export const WD_KEY_LB_CONTENT = '文本'
 export const WD_KEY_LB_INPUT = '输入项'
+export const WD_KEY_LB_CHECKBOX = '复选框'
 
 export const WD_VALUE_LB = '文本'
+export const WD_VALUE_LB_CHECKBOX = '布尔值'
 export const WD_KEY_MC_CONTENT = 'ht-content'
 export const WD_KEY_BM_CONTENT = 'ht-content'
 
-export const WD_VALUE_LY_CONTENT= '固定文本'
+export const WD_VALUE_LY_CONTENT = '固定文本'
 export const WD_VALUE_LY_FREE_INPUT = '自由输入'
 export const WD_VALUE_LY_FREE_INPUT_WIDTH_HISTORY = '历史信息'
 export const WD_VALUE_LY_YWINFO = '申请项'
+export const WD_VALUE_LY_CHECKBOX = '复选框'
 
 
 //模版编辑时颜色
+export const colorCheckbox = 'red'
 export const colorFreeInput = 'red'
 export const colorFreeInputWithHistory = 'red'
 export const colorUseYwInfo = 'blue'
@@ -36,6 +42,12 @@ export const defaultInputConfig = {
         key: '',
         finished: false,
     },  //从业务数据获取数据的key
+}
+
+export const defaultCheckboxConfig = {
+    //输入框 id
+    id: '',
+    value: false,
 }
 
 export const defaultContentWdKeyValue = {
@@ -81,8 +93,20 @@ export const inputConfig2KeyValue = (cfg) => {
     }
 }
 
-export const keyValue2InputConfig = ( kv) => {
-    let inputType,valueKey,valueFinished
+export const checkboxConfig2KeyValue = (cfg) => {
+    return {
+        xh: cfg.xh,
+        keylb: WD_KEY_LB_CHECKBOX,
+        keymc: cfg.id,
+        keybm: cfg.id,
+        valuelb: WD_VALUE_LB_CHECKBOX,
+        valuely: WD_VALUE_LY_CHECKBOX,
+        value: cfg.value,
+    }
+}
+
+export const keyValue2InputConfig = (kv) => {
+    let inputType, valueKey, valueFinished
     switch (kv.valuely) {
         case WD_VALUE_LY_FREE_INPUT:
             inputType = INPUT_TYPE_FREE_INPUT;
@@ -109,6 +133,14 @@ export const keyValue2InputConfig = ( kv) => {
     }
 }
 
+
+export const keyValue2CheckboxConfig = (kv) => {
+    return {
+        xh: kv.xh,
+        id: kv.keybm,
+        value: kv.vlaue,
+    }
+}
 
 let toolbarFun = {
     formatBlockBthClick(value) {
@@ -316,25 +348,25 @@ export const pagePrint = (printCss, printHtml) => {
 
 
 export const fontFamilyItems = [
-    {text: '宋体',value:'SimSun'},
-    {text: '仿宋',value:'FangSong'},
-    {text: '黑体',value:'SimHei'},
-    {text: '楷体',value:'KaiTi'},
-    {text: '隶书',value:'LiSu'},
+    {text: '宋体', value: 'SimSun'},
+    {text: '仿宋', value: 'FangSong'},
+    {text: '黑体', value: 'SimHei'},
+    {text: '楷体', value: 'KaiTi'},
+    {text: '隶书', value: 'LiSu'},
 ]
 
 export const fontSizeItems = [
-    {text: '五号',value: '14px'},
-    {text: '小四',value: '16px'},
-    {text: '四号',value: '18.7px'},
-    {text: '小三',value: '20px'},
-    {text: '三号',value: '21.3px'},
-    {text: '小二',value: '24px'},
-    {text: '二号',value: '29.3px'},
-    {text: '小一',value: '32px'},
-    {text: '一号',value: '34.7px'},
-    {text: '小初',value: '48px'},
-    {text: '初号',value: '56px'},
-    {text: '特号',value: '71.7px'},
-    {text: '大特号',value: '83.7px'},
+    {text: '五号', value: '14px'},
+    {text: '小四', value: '16px'},
+    {text: '四号', value: '18.7px'},
+    {text: '小三', value: '20px'},
+    {text: '三号', value: '21.3px'},
+    {text: '小二', value: '24px'},
+    {text: '二号', value: '29.3px'},
+    {text: '小一', value: '32px'},
+    {text: '一号', value: '34.7px'},
+    {text: '小初', value: '48px'},
+    {text: '初号', value: '56px'},
+    {text: '特号', value: '71.7px'},
+    {text: '大特号', value: '83.7px'},
 ]
