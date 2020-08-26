@@ -47,6 +47,12 @@
 		<!-- 可操作的资源列表 -->
 		<template v-if="ywdy.substring(ywdy.length-2) == 'tx'">
 			<div class="bit-title">
+				<bit-title title="层筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable append-icon="mdi-magnify" @click:append="ziyuanFresh"></bit-input>
+			</v-col>
+			<div class="bit-title">
 				<bit-title title="层列表"></bit-title>
 			</div>
 			<div>
@@ -193,8 +199,7 @@
 			//可操作的资源列表
 			ziyuanFresh() {
 				let postData = {
-					// zl: this.zl,
-					// zrzh: this.zrzh,
+					zl: this.zl
 				}
 				zy_querybycjrdwmc_all('c1', postData).then(resp => {
 					this.ziyuanItems = resp.rows
