@@ -346,17 +346,11 @@ export default {
 		//申请
 		goApplyFn(item){
 			let path ;
-			if((this.ywdy.hddy.hdczqllb == "所有权抵押权") && (this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1)){
-				if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-					path = "/apply_gov";
-				}else{
-					path = "/applyzydy";//并案
-				} 
-			}else if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
+			if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
 			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-			    	path = "/apply_gov";
+			    	path = "/applyzy_gov";//转移 政府
 			    }else{
-			    	path = "/applyzy";//转移
+			    	path = "/applyzy_self";//转移 自行成交
 			    } 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名
