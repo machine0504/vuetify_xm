@@ -81,7 +81,7 @@ export default {
 	},
 	components: {
 		myHome: () => import('../../components/myhome/index'),
-		myCn: () => import('../../components/modules/cn')
+		// myCn: () => import('../../components/modules/cn')
 	},
 	data() {
 		return {
