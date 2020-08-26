@@ -101,9 +101,9 @@ let syq = [
     }
 ]
 
-let syq_clf = [
+let all = [
     {
-        name: '转入方',
+        name: '将登人',
         id: 'jdr',
         children: [
             {name: '全称', id: 'jdr#jdrqch'},
@@ -119,7 +119,7 @@ let syq_clf = [
         ],
     },
     {
-        name: '转出方',
+        name: '已登人',
         id: 'ydr',
         children: [
             {name: '全称', id: 'ydr#ydrqch'},
@@ -159,7 +159,7 @@ let syq_clf = [
         ],
     },
     {
-        name: '转入方物权',
+        name: '将登权',
         id: 'jdq',
         children: [
             {name: '登记单元代码', id: 'jdq#djdydm'},
@@ -181,7 +181,7 @@ let syq_clf = [
         ],
     },
     {
-        name: '转出方物权',
+        name: '已登权',
         id: 'ydq',
         children: [
             {name: '登记单元代码', id: 'ydq#djdydm'},
@@ -401,9 +401,8 @@ export const applyItems = (keyword) =>{
         }
 
     }
-    //todo 测试返回所有权配置
-    return syq
-    // return []
+    //返回通用配置
+    return all
 }
 
 
@@ -419,7 +418,9 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     let jdrResult = {}
     let sourceData = data.jdr || []
     //根据角色筛选
-    sourceData = sourceData.filter(jdr => jdr.js === jdrJs)
+    if(jdrJs){
+        sourceData = sourceData.filter(jdr => jdr.js === jdrJs)
+    }
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
@@ -435,7 +436,9 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     let ydrResult = {}
     sourceData = data.ydr || []
     //根据角色筛选
-    sourceData = sourceData.filter(ydr => ydr.js === ydrJs)
+    if(ydrJs){
+        sourceData = sourceData.filter(ydr => ydr.js === ydrJs)
+    }
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
     ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
@@ -449,7 +452,9 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
 
     //权利筛选
     let jdqResult = data.jdq || []
-    jdqResult = jdqResult.filter(item => item.qllb === qllb)
+    if(qllb){
+        jdqResult = jdqResult.filter(item => item.qllb === qllb)
+    }
     jdqResult = jdqResult[0] || {}
 
     //不动产
@@ -487,7 +492,6 @@ export const ywInfoTranslate = (lx, data) => {
     if(lx.indexOf('租赁')){
         return yyqTranslate(data)
     }
-    //todo 测试默认返回所有权
-    return syqTranslate(data)
-
+    //默认返回所有
+    return translateBaseData(data, '', '', '')
 }
