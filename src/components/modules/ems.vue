@@ -72,7 +72,7 @@ export default {
 	async created() {
         this.kdxxData = this.data;
         for(let i = 0; this.kdxxData.length > i; i++){
-            if(this.kdxxData[i].grqch || this.kdxxData[i].yzbm || this.kdxxData[i].yddhhm || this.kdxxData[i].lxs || this.kdxxData[i].lxshi || this.kdxxData[i].lxqx || this.kdxxData[i].lxxxdz){
+            if(this.kdxxData[i].grqch || this.kdxxData[i].lxxxdz || this.kdxxData[i].yddhhm){
                 this.needeRequired = true;//如果有其中一个有值则都必填，否则是非必填
             }
         }
@@ -83,7 +83,25 @@ export default {
 	watch: {
 		data(nVal, oVal) {
 			this.kdxxData = nVal;
+		},
+		// kdxxData(nVal, oVal){
+		// 	console.log("kdxxData---");
+		// 	console.log(nVal);
+		// },
+		kdxxData: {
+			handler: function(nVal, oVal) {
+				console.log("kdxxData---1");
+				console.log(nVal);
+				this.needeRequired = false;
+				for(let i = 0; nVal.length > i; i++){
+					if(nVal[i].grqch || nVal[i].lxxxdz || nVal[i].yddhhm){
+						this.needeRequired = true;//如果有其中一个有值则都必填，否则是非必填
+					}
+				}
+			},
+			deep: true
 		}
+
 	},
 	methods: {
 		//ems-----------
