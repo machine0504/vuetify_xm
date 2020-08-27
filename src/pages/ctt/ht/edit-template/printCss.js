@@ -28,9 +28,18 @@ export default `
     size: landscape;
 }
 
+@-moz-document url-prefix() {
+/*这段区域的样式代码只在firefox起作用*/
+ @page {
+   margin: 1cm 0 1cm 0;
+ }
+}
+
 ${fontCss}
 
 body{
+    -moz-transform:scale(0.8,0.8);
+    -moz-transform-origin:center top;
     zoom: 0.8;
     font-size: 12pt;
 }
