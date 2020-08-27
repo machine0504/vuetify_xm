@@ -5,13 +5,13 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="editable&&canEdit">
-						<v-btn class="add-btn" depressed text color="primary" @click="addQlFn('syq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addQlFn('syq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.syq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.syq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="editable&&canEdit">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -126,13 +126,13 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="editable&&canEdit">
-						<v-btn class="add-btn" depressed text color="primary"  @click="addQlFn('dyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<v-btn title="添加" class="add-btn" depressed text color="primary"  @click="addQlFn('dyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.dyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.dyq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="editable&&canEdit">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -244,13 +244,13 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="editable&&canEdit">
-						<v-btn class="add-btn" depressed text color="primary"  @click="addQlFn('yyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<v-btn title="添加" class="add-btn" depressed text color="primary"  @click="addQlFn('yyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.yyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.yyq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="editable&&canEdit">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -311,13 +311,13 @@
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="editable&&canEdit">
-						<v-btn class="add-btn" depressed text color="primary"  @click="addQlFn('xzq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+						<v-btn title="添加" class="add-btn" depressed text color="primary"  @click="addQlFn('xzq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.xzq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.xzq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="editable&&canEdit">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
