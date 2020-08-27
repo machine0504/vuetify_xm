@@ -143,18 +143,19 @@ export default {
             }
         }else {
             //pc端------------
-            fetch(this.allurl ,{
-              credentials: 'include',
-            }).then(res => res.blob().then(blob => {
-              const a = document.createElement('a');
-              const url = window.URL.createObjectURL(blob);
-              let fname = 'download.pdf';
-              a.href = url;
-              a.download = url;
-              a.setAttribute('download', fname);
-              a.click();
-              window.URL.revokeObjectURL(url);
-            }))
+            window.open(this.allurl);
+            // fetch(this.allurl ,{
+            //   credentials: 'include',
+            // }).then(res => res.blob().then(blob => {
+            //   const a = document.createElement('a');
+            //   const url = window.URL.createObjectURL(blob);
+            //   let fname = 'download.pdf';
+            //   a.href = url;
+            //   a.download = url;
+            //   a.setAttribute('download', fname);
+            //   a.click();
+            //   window.URL.revokeObjectURL(url);
+            // }))
         }
     }
   }

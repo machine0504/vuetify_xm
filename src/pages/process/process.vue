@@ -64,11 +64,12 @@
 											</div>
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
-											<div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
+											<!-- 审批意见 -->
+											<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 												<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
 													<span >{{itemSp}}</span>
 												</div>
-											</div>
+											</div> -->
 										</v-stepper-content>
 									</template>
 									<template v-if="(lc.zt+''=='0')">

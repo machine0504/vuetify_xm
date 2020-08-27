@@ -77,45 +77,9 @@
 			</template>
 
 			<!-- EMS -->
-			<!-- <template>
+			<template>
 				<ems title="EMS" :data="modulesData.kdxx"></ems>
-			</template> -->
-			<div class="modules-div">
-				<div class="bit-title">
-					<bit-title title="EMS"></bit-title>
-				</div>
-				<template>
-					<div class="modules-content" v-for="(kdxx, index) in modulesData.kdxx" :key="'index2_' + index">
-						<v-card class="pt-6" outlined>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required :rules="formRules.NOEmpty" auto-grow label="收件人姓名" v-model="kdxx.grqch"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required :rules="formRules.NOEmpty" auto-grow label="收件人电话" v-model="kdxx.yddhhm"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required :rules="formRules.NOEmpty" label="所在省" :items="provinceData" v-model="provinceValue" item-text="name" item-value="name" @change="selectProvince"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required :rules="formRules.NOEmpty" label="所在市" :items="cityData" v-model="cityVaule" item-text="name" item-value="name" @change="selectCity"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select required :rules="formRules.NOEmpty" label="所在区县" :items="areaData" v-model="areaValue"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input required :rules="formRules.NOEmpty" auto-grow label="详细地址" v-model="kdxx.lxxxdz"></bit-input>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-input auto-grow label="收件人邮编" v-model="kdxx.yzbm"></bit-input>
-									</v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</template>
-			</div>
+			</template>
 
 
 			<!-- 水电气有线电视过户-卖方 -->
@@ -219,10 +183,8 @@ import jdQl from '@/components/modules/jd-ql.vue';
 import ydht from "@/components/modules/ydht.vue";
 import ems from "@/components/modules/ems.vue";
 import gh from "@/components/modules/gh.vue";
-
-import provinceList from '@/common/address';
 export default {
-	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,gh },
+	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,gh,ems },
 	data() {
 		return {
 			formRules,
@@ -263,14 +225,6 @@ export default {
 			},
 			fyData:[],
 			canEdit:true,
-			//ems------
-			provinceData:[],
-			provinceValue:null,
-			cityData:[],
-			cityVaule:null,
-			areaData:[],
-			areaValue:null,
-		  	//ems-------
 		};
 	},
 	async activated() {
@@ -278,9 +232,6 @@ export default {
 		let apply = await this.$bit.session.getItem('apply');
 		if ((apply != 'NoRefresh')||(grInfo.zjhm != this.grInfo.zjhm) || (this.hdjdydm + '' != this.$route.query.hdjdydm + '') || (this.ywxh + '' != this.$route.query.ywxh + '')) {
 			this.grInfo = grInfo;
-			//ems----
-			this.initeAddress();
-			//ems----
 			await this.init();
 		}else{
 			if(this.ywbh!=''&&this.zjlbData.length==0){
@@ -301,52 +252,6 @@ export default {
 		next();
 	},
 	methods: {
-		//ems-----------
-		selectProvince(item){
-			console.log("selectProvince");
-			console.log(item);
-			this.cityData = [];
-			this.cityVaule = null;
-			this.areaData = [];
-			this.areaValue = null;
-			console.log("provinceData3333");
-			console.log(this.provinceData);
-			for(let i = 0; this.provinceData.length > i; i++){
-			if(this.provinceData[i].name == item){
-				this.cityData = this.provinceData[i].cityList;
-			}
-			}
-			this.cityVaule = this.cityData[0].name;
-		},
-		selectCity(item){
-			console.log("selectCity");
-			console.log(item);
-			console.log("this.cityData");
-			console.log(this.cityData);
-			this.areaData = [];
-			for(let i = 0; this.cityData.length > i; i++){
-			if(this.cityData[i].name == item){
-				this.areaData = this.cityData[i].areaList;
-			}
-			}
-			if(!this.areaData[0]){
-			this.areaData[0] = item;
-			}
-			this.areaValue = this.areaData[0];
-		},
-		initeAddress(){
-			this.provinceData = provinceList.provinceList;
-			console.log("provinceData");
-			console.log(this.provinceData);
-			this.cityData = this.provinceData[0].cityList;
-			console.log("cityData");
-			console.log(this.cityData);
-			this.areaData = this.cityData[0].areaList;
-			console.log("areaData");
-			console.log(this.areaData);
-
-		},
-		//ems-----------
 
 		//初始化
 		async init() {
@@ -486,9 +391,9 @@ export default {
 				
 				this.isLoad = false;
 				await this.$loading.hide();
-				this.$refs.jdgr.forEach(val=>{
-					val.addGrFn()
-				})
+				// this.$refs.jdgr.forEach(val=>{
+				// 	val.addGrFn()
+				// })
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
@@ -526,11 +431,6 @@ export default {
 				}
 				//验证数据
 				let canSave = true;
-				// ems--------------
-					this.modulesData.kdxx[0].lxs = this.provinceValue;
-					this.modulesData.kdxx[0].lxshi = this.cityVaule;
-					this.modulesData.kdxx[0].lxqx = this.areaValue;
-				// ems--------------
 
 				//保存数据
 				if(canSave){
@@ -552,6 +452,10 @@ export default {
 		},
 		//下一步填写合同
 		async goNextFn() {
+
+        console.log("this.modulesData=====");
+        console.log(this.modulesData);
+
 			await this.$loading.show();
 			//保存
 			await this.saveFn(async()=>{
