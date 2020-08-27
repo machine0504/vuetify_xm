@@ -5,7 +5,7 @@
 			<bit-title :title="title">
 				<template slot="btn" v-if="editable&&canEdit">
 					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
-					<v-btn class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+					<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
 		</div>
@@ -15,7 +15,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn class="del-btn" depressed text color="error" v-if="editable&&canEdit" @click="delGrFn(gr)">
+					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="editable&&canEdit" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
