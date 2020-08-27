@@ -16,7 +16,8 @@
 				<div class="r" v-if="listData.length>0||ignoreLb.includes(grInfo.dqdwlb)">
 					<bit-input v-if="listType=='LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
 					<bit-input v-if="listType!='LSJL'" class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
-					<v-btn class="search-btn mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+					<v-btn class="search-btn mb-2 ml-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+					<v-btn v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))&&versionType=='铜陵'&&$bit.deviceType=='PC'" class="search-btn mb-2 ml-2" large color="primary"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>识别身份证</v-btn>
 				</div>
 			</div>
 		</template>
@@ -135,6 +136,7 @@ export default {
 		};
 	},
 	async mounted() {
+		this.versionType = window.baseConfig.versionType;
 		//判断类别 有无ywxh
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
