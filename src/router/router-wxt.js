@@ -1,20 +1,27 @@
 //路由 applclfyzy
-export default [
-	{
-		path: '/apply_gov',
-		name: 'apply_gov',
-		component: () => import('@/pages/apply/apply_gov'),
+export default [{
+		path: '/applyzy_self',
+		name: 'applyzy_self',
+		component: () => import('@/pages/apply/applyzy_self'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
-	},{
+	}, {
+		path: '/applyzy_gov',
+		name: 'applyzy_gov',
+		component: () => import('@/pages/apply/applyzy_gov'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	}, {
 		path: '/applyzydy',
 		name: 'applyzydy',
 		component: () => import('@/pages/apply/applyzydy'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	}, {
 		path: '/applyzy',
@@ -22,15 +29,15 @@ export default [
 		component: () => import('@/pages/apply/applyzy'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
-	},{
+	}, {
 		path: '/applytys',
 		name: 'applytys',
 		component: () => import('@/pages/apply/applytys'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	},
 	{
@@ -39,7 +46,7 @@ export default [
 		component: () => import('@/pages/apply/applygrm'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	}, {
 		path: '/applygw',
@@ -47,7 +54,7 @@ export default [
 		component: () => import('@/pages/apply/applygw'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	}, {
 		path: '/applygnr',
@@ -55,7 +62,7 @@ export default [
 		component: () => import('@/pages/apply/applygnr'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	}, {
 		path: '/validatecode',
@@ -117,5 +124,9 @@ export default [
 		path: '/development',
 		name: 'development',
 		component: () => import('@/pages/development/development')
+	}, {
+		path: '/scan',
+		name: 'scan',
+		component: () => import('@/pages/scan/scan')
 	}
 ]

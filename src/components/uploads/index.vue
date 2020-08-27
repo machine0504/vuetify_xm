@@ -29,7 +29,7 @@
           <div class="upload">
             <img src="../../assets/add.png" alt />
             <!-- <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/> -->
-            <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" mutiple="mutiple" :capture="platform?ios:android"/>
+            <input type="file" @change="uploadFile1($event)" title="" class="upload-file" ref="inputer" accept="image/*" mutiple="mutiple" :capture="platform?ios:android"/>
           </div>
         </v-col>
       </v-row>
@@ -118,14 +118,12 @@ export default {
             const that = this;
             reader.onload = function() {
               that.valueUrl = this.result;
-              that.$http
-                .post("/file/upload", {
+              that.$http.post("/file/upload", {
                   zjxh: that.wjxh,
                   ywbh: that.ywbh,
                   zjmc: that.wjmc,
                   imgdata: that.valueUrl.split(",")[1]
-                })
-                .then(res => {
+                }).then(res => {
                   console.log(158,res)
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
@@ -216,6 +214,7 @@ export default {
   padding-top: 0px !important;
   margin-top: 0px !important;
   z-index: 1;
+	cursor: pointer;
 }
 .upload {
   width: 90px;
@@ -225,6 +224,7 @@ export default {
   position: relative;
   display: flex;
   flex-wrap: wrap;
+	cursor: pointer;
 }
 .upload img {
   width: 30px;

@@ -4,14 +4,14 @@
 			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn">
+					<template slot="btn" v-if="editable&&canEdit">
 						<v-btn class="add-btn" depressed text color="primary" @click="addQlFn('syq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.syq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.syq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)">
+								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -21,16 +21,31 @@
 											<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled auto-grow label="权利类别" v-model="ql.qllb"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input auto-grow label="房屋代码" v-model="ql.fwdm"></bit-input>
+											<bit-input disabled auto-grow label="房屋代码" v-model="ql.fwdm"></bit-input>
 										</v-col>
 									</v-row>
 									<v-row class="pa-0 ma-0" v-else>
@@ -63,13 +78,28 @@
 											<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											<template v-if="editable&&canEdit">
+												<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'syq',ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="全称" v-model="ql.grqch"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
+											<template v-if="editable&&canEdit">
+												<bit-select required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk=='按份共有'">
-											<bit-input required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%" :rules="formRules.gyfeRules"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%" :rules="formRules.gyfeRules"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="共有份额" v-model="ql.gyfe" suffix="%"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
@@ -95,14 +125,14 @@
 			<template v-if="config.qllb=='抵押权'&&dyqrOpts.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn">
+					<template slot="btn" v-if="editable&&canEdit">
 						<v-btn class="add-btn" depressed text color="primary"  @click="addQlFn('dyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.dyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.dyq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)">
+								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -130,31 +160,76 @@
 											<bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											<template v-if="editable&&canEdit">
+												<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'dyq',ql)" :items="dyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="全称" v-model="ql.grqch"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select required auto-grow label="贷款类别" v-model="ql.dklb" :items="[{text:'商业贷款',value:'商业贷款'},{text:'公积金贷款',value:'公积金贷款'}]"></bit-select>
+											<template v-if="editable&&canEdit">
+												<bit-select required auto-grow label="贷款类别" v-model="ql.dklb" :items="[{text:'商业贷款',value:'商业贷款'},{text:'公积金贷款',value:'公积金贷款'}]"></bit-select>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="贷款类别" v-model="ql.dklb"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="合同终止日期" v-model="ql.htzzrq" :min="ql.htsxrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="合同终止日期" v-model="ql.htzzrq" :min="ql.htsxrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="合同终止日期" v-model="ql.htzzrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow uppercase label="债权数额" v-model="ql.cjjg" suffix="元"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input required uppercase auto-grow label="评估价格" v-model="ql.pgjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow uppercase label="评估价格" v-model="ql.pgjg" suffix="元"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="物权情况" v-model="ql.wqqk"></bit-input>
+											</template>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -168,14 +243,14 @@
 			<template v-if="config.qllb=='用益权'&&yyqrOpts.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn">
+					<template slot="btn" v-if="editable&&canEdit">
 						<v-btn class="add-btn" depressed text color="primary"  @click="addQlFn('yyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.yyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.yyq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)">
+								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -184,19 +259,44 @@
 											<bit-input disabled auto-grow label="权证号"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'yyq',ql)" :items="yyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											<template v-if="editable&&canEdit">
+												<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'yyq',ql)" :items="yyqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="全称" v-model="ql.grqch"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="合同生效日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required  auto-grow uppercase label="出租价格" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input required  auto-grow uppercase label="出租价格" v-model="ql.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="出租价格" v-model="ql.cjjg" suffix="元"></bit-input>
+											</template>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -210,14 +310,14 @@
 			<template v-if="config.qllb=='限制权'&&xzqrOpts.length>0">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn">
+					<template slot="btn" v-if="editable&&canEdit">
 						<v-btn class="add-btn" depressed text color="primary"  @click="addQlFn('xzq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.xzq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.xzq" :key="index">
 						<div class="modules-content">
 							<v-card class="pt-6" outlined>
-								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)">
+								<v-btn class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="editable&&canEdit">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -226,16 +326,36 @@
 											<bit-input disabled auto-grow label="权证号"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-select auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'xzq',ql)" :items="xzqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											<template v-if="editable&&canEdit">
+												<bit-select required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event,'xzq',ql)" :items="xzqrOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="全称" v-model="ql.grqch"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="权利起始日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="权利起始日期" v-model="ql.qlqsrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+											<template v-if="editable&&canEdit">
+												<bit-date required auto-grow date label="权利结束日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow date label="权利结束日期" v-model="ql.qljsrq"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
+											<template v-if="editable&&canEdit">
+												<bit-input required auto-grow label="物权情况" v-model="ql.wqqk" :rules="formRules.NOEmpty"></bit-input>
+											</template>
+											<template v-else>
+												<bit-input disabled required auto-grow label="物权情况" v-model="ql.wqqk"></bit-input>
+											</template>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -295,6 +415,10 @@ export default {
 			default:()=>{
 				return {}
 			}
+		},
+		canEdit:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data(){
@@ -306,9 +430,13 @@ export default {
 			dyqrOpts:[],
 			yyqrOpts:[],
 			xzqrOpts:[],
+			editable:true
 		}
 	},
 	async created() {
+		if(this.config.hdwzh!='首活动'){
+			this.editable = false;
+		}
 		if(JSON.stringify(this.config)=='{}'){
 			this.$confirm('config错误!');
 			return false;
