@@ -99,7 +99,7 @@
                dark
                class="btn_fab_r_3 "
                color="green">
-            pdf<br>预览
+            预览
         </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
@@ -472,7 +472,7 @@ export default {
          */
         async pdfBtnClick() {
             //自动保存
-            await this.saveBtnClick()
+            await this.saveBtnClick(false)
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -488,7 +488,7 @@ export default {
         /**
          *  保存按钮
          */
-        async saveBtnClick() {
+        async saveBtnClick(isMsg = true) {
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
 
@@ -539,7 +539,7 @@ export default {
                 privateData: newGrData,
                 publicData: newDwData
             })
-            if (saveContactDataResp && saveHistoryRes) {
+            if (saveContactDataResp && saveHistoryRes && isMsg) {
                 this.$message.success('保存成功')
             }
 
