@@ -572,7 +572,7 @@ export default {
             //根据默认输入框配置，获取输入框的 颜色 显示内容
             let color = this.getColorOnInputInEditMod(defaultInputConfig)
 
-            let targetHtml = `<span class="${color} iconfont icon-checkbox" id='${this.checkboxPrefix + this.checkboxId}' onclick="${CHECKBOX_CLICK_HANDLER_NAME}('${this.checkboxPrefix + this.checkboxId}')" contenteditable="false">&nbsp;</span>&nbsp;`
+            let targetHtml = `<span class="${color} iconfont icon-checkbox" id='${this.checkboxPrefix + this.checkboxId}' onclick="${CHECKBOX_CLICK_HANDLER_NAME}('${this.checkboxPrefix + this.checkboxId}')" contenteditable="false"></span>&nbsp;`
 
             let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本

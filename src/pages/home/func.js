@@ -7,35 +7,67 @@ function menuRouter(res, dwlb, typeArray) {
     let url = ''
     res.forEach((item, i) => {
         if (item.xtmc === "一体化") {
-            typeArray.push({
-                name: item.hdmc.indexOf("/") == -1 ? item.hdmc : item.hdmc.split("/")[0],
-                fn: () => {
-                    Vue.prototype.$bit.router.push(
-                        //根据后台返回判断跳转路由
-                        item.children.length <= 1 ? item.hddyymxh.indexOf("[") !== -1
-                            ? JSON.parse(item.hddyymxh).some((v) => {
-                                if (v.role.indexOf(dwlb) !== -1) {
-                                    url = v.url.split("~")[0] + item.children[0].ywdyxh;
-                                    return url;
-                                }
-                            }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
-                        {
-                            data: item.children.length <= 1 ? "" : item.children,
-                        },
-                        true
-                    );
-                },
-                show: true,
-                src: (function () {
-                    try {
-                        return item.hdtb.indexOf("/") == -1
-                            ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                            : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
-                    } catch (e) {
-                        return require("../../assets/icon.png")
-                    }
-                }())
-            });
+            for (let sunItem of item.children) {
+                typeArray.push({
+                    name: item.hdtb.indexOf("/") == -1 ? sunItem.hdtb : sunItem.hdtb.split("/")[0],
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            //根据后台返回判断跳转路由
+                            // item.children.length <= 1 ? item.hddyymxh.indexOf("[") !== -1
+                            //     ? JSON.parse(item.hddyymxh).some((v) => {
+                            //         if (v.role.indexOf(dwlb) !== -1) {
+                            //             url = v.url.split("~")[0] + item.children[0].ywdyxh;
+                            //             return url;
+                            //         }
+                            //     }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+                            // {
+                            //     data: item.children.length <= 1 ? "" : item.children,
+                            // },
+                            sunItem.hddyymxh.indexOf('@@@') == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : (sunItem.hddyymxh.split("@@@")[0]).split('~')[0] + sunItem.ywdyxh,
+                            true
+                        );
+                    },
+                    show: true,
+                    src: (function () {
+                        try {
+                            return item.hdtb.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                        } catch (e) {
+                            return require("../../assets/icon.png")
+                        }
+                    }())
+                });
+            }
+            // typeArray.push({
+            //     name: item.hdmc.indexOf("/") == -1 ? item.hdmc : item.hdmc.split("/")[0],
+            //     fn: () => {
+            //         Vue.prototype.$bit.router.push(
+            //             //根据后台返回判断跳转路由
+            //             item.children.length <= 1 ? item.hddyymxh.indexOf("[") !== -1
+            //                 ? JSON.parse(item.hddyymxh).some((v) => {
+            //                     if (v.role.indexOf(dwlb) !== -1) {
+            //                         url = v.url.split("~")[0] + item.children[0].ywdyxh;
+            //                         return url;
+            //                     }
+            //                 }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+            //             {
+            //                 data: item.children.length <= 1 ? "" : item.children,
+            //             },
+            //             true
+            //         );
+            //     },
+            //     show: true,
+            //     src: (function () {
+            //         try {
+            //             return item.hdtb.indexOf("/") == -1
+            //                 ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
+            //                 : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+            //         } catch (e) {
+            //             return require("../../assets/icon.png")
+            //         }
+            //     }())
+            // });
         } else {
             if (item.xtmc === '交易') {
                 typeArray.push({
@@ -432,50 +464,62 @@ function userRouter(res, grlb, typeArray) {
                     }
                 );
             } else {
-                if (item.children.length > 1) {
-                    for (let sunItem of item.children) {
-                        typeArray.push({
-                            name: sunItem.llywmc,//业务名称
-                            fn: () => {
-                                Vue.prototype.$bit.router.push(sunItem.hddyymxh, true);
-                            },
-                            show: true,
-                            src: require('../../assets/icon.png')
-                        });
-                    }
-                } else {
+                // if (item.children.length > 1) {
+                for (let sunItem of item.children) {
+                    console.log(sunItem)
                     typeArray.push({
-                        name: item.hdmc.indexOf("/") === -1
-                            ? item.hdmc
-                            : item.hdmc.split("/")[1],
+                        // name: sunItem.llywmc,//业务名称
+                        name: sunItem.hdtb.indexOf("/") == -1 ? sunItem.hdtb : sunItem.hdtb.split("/")[1],
                         fn: () => {
-                            Vue.prototype.$bit.router.push(
-                                item.children.length <= 1 ? item.hddyymxh.indexOf("[") !== -1 ? JSON.parse(item.hddyymxh).some((v) => {
-                                    if (v.role.indexOf(grlb) !== -1) {
-                                        url =
-                                            v.url.split("~")[0] +
-                                            item.children[0].ywdyxh;
-                                        return url;
-                                    }
-                                }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
-                                {
-                                    data: item.children.length <= 1 ? "" : item.children,
-                                },
-                                true
-                            );
+                            console.log(sunItem)
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('@@@') == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : (sunItem.hddyymxh.split("@@@")[0]).split('~')[0] + sunItem.ywdyxh, true);
                         },
                         show: true,
                         src: (function () {
                             try {
-                                return item.hdtb.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
-                                    : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                                return sunItem.hdtb.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${sunItem.hdtb}${grlb}.svg`)
+                                    : require(`../../assets/icon/${sunItem.hdtb.split("/")[1]}${grlb}.svg`)
                             } catch (e) {
                                 return require("../../assets/icon.png")
                             }
                         }())
                     });
                 }
+                // } 
+                // else {
+                //     typeArray.push({
+                //         name: item.hdmc.indexOf("/") === -1
+                //             ? item.hdmc
+                //             : item.hdmc.split("/")[1],
+                //         fn: () => {
+                //             Vue.prototype.$bit.router.push(
+                //                 item.children.length <= 1 ? item.hddyymxh.indexOf("[") !== -1 ? JSON.parse(item.hddyymxh).some((v) => {
+                //                     if (v.role.indexOf(grlb) !== -1) {
+                //                         url =
+                //                             v.url.split("~")[0] +
+                //                             item.children[0].ywdyxh;
+                //                         return url;
+                //                     }
+                //                 }) ? url : "" : item.hddyymxh.split("~")[0] + item.children[0].ywdyxh : "filecard",
+                //                 {
+                //                     data: item.children.length <= 1 ? "" : item.children,
+                //                 },
+                //                 true
+                //             );
+                //         },
+                //         show: true,
+                //         src: (function () {
+                //             try {
+                //                 return item.hdtb.indexOf("/") == -1
+                //                     ? require(`../../assets/icon/${item.hdtb}${grlb}.svg`)
+                //                     : require(`../../assets/icon/${item.hdtb.split("/")[1]}${grlb}.svg`)
+                //             } catch (e) {
+                //                 return require("../../assets/icon.png")
+                //             }
+                //         }())
+                //     });
+                // }
             }
         }
     });
