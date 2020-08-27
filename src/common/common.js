@@ -307,6 +307,7 @@ const numUppercase = (num)=>{
 //7 大块
 const modulesData = async (data) => {
 	let returnModulesData = {};
+	returnModulesData.kdxx = data.kdxx?data.kdxx:[];
 	returnModulesData.businessinfo = data.businessinfo?data.businessinfo:{};
 	returnModulesData.xgr = data.xgr?data.xgr:{};
 	returnModulesData.ldgh=data.ldgh?data.ldgh:[]
