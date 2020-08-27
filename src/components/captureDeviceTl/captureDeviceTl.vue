@@ -169,10 +169,10 @@ export default {
 		},
 		//退出
 		quitFn(){
-			if(window.CmCaptureOcx){
+			if(window.CmCaptureOcx&&window.CmCaptureOcx.EndVideo){
 				window.CmCaptureOcx.EndVideo();
 			}
-			if(window.CmCaptureOcx){
+			if(window.CmCaptureOcx&&window.CmCaptureOcx.Destory){
 				window.CmCaptureOcx.Destory();
 			}
 			 window.Webcam.reset()
@@ -181,10 +181,10 @@ export default {
 		//切换
 		changeDeviceFn(){
 			if(this.gpyShow){
-				if(window.CmCaptureOcx){
+				if(window.CmCaptureOcx&&window.CmCaptureOcx.EndVideo){
 					window.CmCaptureOcx.EndVideo();
 				}
-				if(window.CmCaptureOcx){
+				if(window.CmCaptureOcx&&window.CmCaptureOcx.Destory){
 					window.CmCaptureOcx.Destory();
 				}
 				this.gpyShow = false;
