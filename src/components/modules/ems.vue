@@ -10,25 +10,25 @@
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required :rules="formRules.NOEmpty" auto-grow label="收件人姓名" v-model="kdxx.grqch"></bit-input>
+								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人姓名" v-model="kdxx.grqch"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required :rules="formRules.NOEmpty" auto-grow label="收件人电话" v-model="kdxx.yddhhm"></bit-input>
+								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人电话" v-model="kdxx.yddhhm"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required :rules="formRules.NOEmpty" auto-grow label="所在省" v-model="kdxx.lxs"></bit-input>
+                                <bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在省" :items="provinceData" v-model="kdxx.lxs" item-text="name" item-value="name" @change="selectProvince(kdxx.lxs,index)"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required :rules="formRules.NOEmpty" auto-grow label="所在市" v-model="kdxx.lxshi"></bit-input>
+                                <bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在市" :items="cityData" v-model="kdxx.lxshi" item-text="name" item-value="name" @change="selectCity(kdxx.lxshi,index)"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required :rules="formRules.NOEmpty" auto-grow label="所在区县" v-model="kdxx.lxqx"></bit-input>
+                                <bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在区县" :items="areaData" v-model="kdxx.lxqx"></bit-select>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required :rules="formRules.NOEmpty" auto-grow label="详细地址" v-model="kdxx.lxxxdz"></bit-input>
+								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="详细地址" v-model="kdxx.lxxxdz"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="收件人邮编" v-model="kdxx.yzbm"></bit-input>
+								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人邮编" v-model="kdxx.yzbm"></bit-input>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -39,6 +39,7 @@
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
+import provinceList from '@/common/address';
 export default {
 	name: 'ems',
 	props: {
@@ -60,25 +61,24 @@ export default {
 		return {
             kdxxData:[],
             formRules,
+			//ems------
+			provinceData:[],
+			cityData:[],
+            areaData:[],
+            needeRequired:false,
+		  	//ems-------
 		};
 	},
 	async created() {
-		this.kdxxData = this.data;
-        if(!this.kdxxData || this.kdxxData.length == 0){
-            let kdxx = {};
-            kdxx.grqch = '';
-            kdxx.yzbm = '';
-            kdxx.yddhhm = '';
-            kdxx.lxs = '';
-            kdxx.lxshi = '';
-            kdxx.lxqx = '';
-            kdxx.lxxxdz = '';
-            this.kdxxData.push(kdxx);
+        this.kdxxData = this.data;
+        for(let i = 0; this.kdxxData.length > i; i++){
+            if(this.kdxxData[i].grqch || this.kdxxData[i].yzbm || this.kdxxData[i].yddhhm || this.kdxxData[i].lxs || this.kdxxData[i].lxshi || this.kdxxData[i].lxqx || this.kdxxData[i].lxxxdz){
+                this.needeRequired = true;//如果有其中一个有值则都必填，否则是非必填
+            }
         }
-        console.log("kdxxData");
-        console.log(this.kdxxData);
-        console.log("data");
-        console.log(this.data);
+        //ems----
+        this.initeAddress();
+        //ems----
 	},
 	watch: {
 		data(nVal, oVal) {
@@ -86,7 +86,38 @@ export default {
 		}
 	},
 	methods: {
+		//ems-----------
+		selectProvince(provinceValue,index){
+			this.cityData = [];
+            this.kdxxData[index].lxshi = null;
+			this.areaData = [];
+            this.kdxxData[index].lxqx = null;
+			for(let i = 0; this.provinceData.length > i; i++){
+			if(this.provinceData[i].name == provinceValue){
+				this.cityData = this.provinceData[i].cityList;
+			}
+			}
+			this.kdxxData[index].lxshi = this.cityData[0].name;
+		},
+		selectCity(cityVaule,index){
+			this.areaData = [];
+			for(let i = 0; this.cityData.length > i; i++){
+			if(this.cityData[i].name == cityVaule){
+				this.areaData = this.cityData[i].areaList;
+			}
+			}
+			if(!this.areaData[0]){
+			this.areaData[0] = cityVaule;
+			}
+			this.kdxxData[index].lxqx = this.areaData[0];
+		},
+		initeAddress(){
+			this.provinceData = provinceList.provinceList;
+			this.cityData = this.provinceData[0].cityList;
+			this.areaData = this.cityData[0].areaList;
 
+		},
+		//ems-----------
 	}
 };
 </script>

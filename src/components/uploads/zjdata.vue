@@ -9,8 +9,8 @@
 					</v-btn>
 				</template>
 				<template slot="btn" v-if="!uploadUnable">
-					<v-btn class="add-btn" depressed text color="primary" @click="showFn" v-if="isgetList&&$bit.deviceType=='PC'">
-						<span style="font-size: 16px;">扫描</span>
+					<v-btn class="add-btn" depressed color="primary" @click="showFn" v-if="isgetList&&$bit.deviceType=='PC'">
+						<span style="font-size: 16px;"><v-icon size="18" style="width: 10px;margin-top: 0px;margin-right: 4px;">mdi-file-video-outline</v-icon>扫描</span>
 					</v-btn>
 				</template>
 			</bit-title>

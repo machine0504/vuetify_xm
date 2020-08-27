@@ -4,7 +4,8 @@
 		<div class="bit-title">
 			<bit-title :title="title">
 				<template slot="btn" v-if="editable&&canAddQlr">
-					<v-btn class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
+					<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
 		</div>
@@ -14,7 +15,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn class="del-btn" v-if="editable && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
+					<v-btn  title="移除" class="del-btn" v-if="editable && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
@@ -147,6 +148,7 @@ export default {
 		}
 	},
 	components: {
+		idCardReadTl:()=>import('@/components/idCardReadTl/idCardReadTl'),
 		myHome: () => import('../../components/myhome/index'),
 		myCn: () => import('../../components/modules/cn')
 	},
@@ -173,6 +175,28 @@ export default {
 		}
 	},
 	methods: {
+		//读卡器
+		async idCardReadTlFn(res){
+			await this.$loading.show();
+			let rObj = {
+				qllb: this.config.qllb,
+				grlb: '',
+				grqch: res.partyName,
+				zjlb: '居民身份证',
+				zjhm: res.certNumber,
+				lxdh: '',
+				hj: '',
+				wxno: '',
+				dz: res.certAddress,
+				mz: res.nation,
+				gj: '',
+				sshy: '',
+				fzjg: res.certOrg,
+				sfyx: '1'
+			};
+			this.grData.unshift(rObj);
+			await this.$loading.hide();
+		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
 			data.sfyd = '已登';

@@ -339,7 +339,7 @@ export const toolbarHandler = toolbarOptions
 
 export const pagePrint = (printCss, printHtml) => {
     const newWin = window.open('', 'newWindow');
-    let html = `<html><head><meta charset="utf-8"><title>合同</title><style>${printCss}</style></head><body>${printHtml}</body></html>`
+    let html = `<html><head><meta charset="utf-8"><title>文档</title><style>${printCss}</style></head><body>${printHtml}</body></html>`
     console.log(html)
     newWin.document.write(html);
     newWin.print();
