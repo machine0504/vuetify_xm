@@ -60,7 +60,8 @@ export default {
 			},
 			gpyShow:true,
 			sxtShow:false,
-			initData:[]
+			initData:[],
+			opentIndex:null
     };
   },
   props: {
@@ -97,7 +98,20 @@ export default {
 			let res1 = window.CmCaptureOcx.Initial();
 			console.log('初始化1:',res1)
 			
-			let res2 = window.CmCaptureOcx.StartRun(0);
+			this.opentIndex = null;
+			let total = window.CmCaptureOcx.GetDevCount();
+			for( let i = 0 ; i < total ; i++ ){
+			    var DevEle = window.CmCaptureOcx.GetDevFriendName(i);
+			    if(DevEle=="Document Camera"){
+			        this.opentIndex=i;
+			    }
+			}
+			if(this.opentIndex == null){
+				alert('未检测到高拍仪设备,请确认设备连接正常!');
+				return false;
+			}
+			
+			let res2 = window.CmCaptureOcx.StartRun(this.opentIndex);
 			console.log('初始化2:',res2)
 			
 			let res3 = window.CmCaptureOcx.SetResolution(4);

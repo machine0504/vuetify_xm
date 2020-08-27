@@ -13,10 +13,11 @@
 					</template>
 					<bit-input class="search-input cqzh" label="产权证号" v-if="ywdy && ywdy.hddy.llywmc.indexOf('存量房')!=-1" v-model="keyword.djywzmzsh"></bit-input>
 				</div>
-				<div class="r">
+				<div class="r" v-if="listData.length>0||ignoreLb.includes(grInfo.dqdwlb)">
 					<bit-input v-if="listType=='LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
 					<bit-input v-if="listType!='LSJL'" class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
-					<v-btn class="search-btn mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+					<v-btn class="search-btn mb-2 ml-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
+					<id-card-read-tl v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))&&versionType=='铜陵'&&$bit.deviceType=='PC'" @read="idCardReadTlFn"></id-card-read-tl>
 				</div>
 			</div>
 		</template>
@@ -116,7 +117,9 @@
 <script>
 export default {
 	name: 'list',
-	components: {},
+	components: {
+		idCardReadTl: () => import('@/components/idCardReadTl/idCardReadTl'),
+	},
 	data() {
 		return {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -135,6 +138,7 @@ export default {
 		};
 	},
 	async mounted() {
+		this.versionType = window.baseConfig.versionType;
 		//判断类别 有无ywxh
 		if (this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
@@ -165,6 +169,12 @@ export default {
 		next();
 	},
 	methods: {
+		//读取身份证
+		idCardReadTlFn(res){
+			this.keyword.grqch = res.partyName;
+			this.keyword.zjhm = res.certNumber;
+			this.searchFn();
+		},
 		//初始化 列表类型:YWBLZH 业务办理  LSJL历史记录
 		async init() {
 			window.scrollTo(0,0);

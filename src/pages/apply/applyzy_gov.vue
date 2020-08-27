@@ -391,9 +391,9 @@ export default {
 				
 				this.isLoad = false;
 				await this.$loading.hide();
-				this.$refs.jdgr.forEach(val=>{
-					val.addGrFn()
-				})
+				// this.$refs.jdgr.forEach(val=>{
+				// 	val.addGrFn()
+				// })
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})

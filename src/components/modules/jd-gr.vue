@@ -4,6 +4,7 @@
 		<div class="bit-title">
 			<bit-title :title="title">
 				<template slot="btn" v-if="editable&&canEdit">
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
 					<v-btn class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
@@ -110,6 +111,7 @@ export default {
 		}
 	},
 	components: {
+		idCardReadTl:()=>import('@/components/idCardReadTl/idCardReadTl'),
 		myHome: () => import('../../components/myhome/index'),
 		// myCn: () => import('../../components/modules/cn')
 	},
@@ -136,6 +138,28 @@ export default {
 		}
 	},
 	methods: {
+		//读卡器
+		async idCardReadTlFn(res){
+			await this.$loading.show();
+			let rObj = {
+				qllb: this.config.qllb,
+				grlb: '',
+				grqch: res.partyName,
+				zjlb: '居民身份证',
+				zjhm: res.certNumber,
+				lxdh: '',
+				hj: '',
+				wxno: '',
+				dz: res.certAddress,
+				mz: res.nation,
+				gj: '',
+				sshy: '',
+				fzjg: res.certOrg,
+				sfyx: '1'
+			};
+			this.grData.unshift(rObj);
+			await this.$loading.hide();
+		},
 		//获取getGrlbDic
 		async getGrlbDicFn(data) {
 			data.sfyd = '将登';

@@ -731,7 +731,6 @@ export default {
             xtmc: this.$xtmc,
           })
           .then((res) => {
-            console.log(res);
             //菜单+路由
             this.typeArray = userRouter(res, e.grlb, this.typeArray);
             //去除重复名称

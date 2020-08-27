@@ -473,7 +473,7 @@ export default {
          */
         async saveBtnClick() {
             //使用原始html更新dom，防止用户自行修改html
-            this.updateHtmlBeforeSave()
+            // this.updateHtmlBeforeSave()
 
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
@@ -606,7 +606,7 @@ export default {
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo)
                 //缓存一份原始的html,保存时使用
-                this.originHtml = ywInfo.htnr
+                this.originHtml = editContentHtml
             }
         }
     },
