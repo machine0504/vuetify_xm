@@ -267,8 +267,8 @@ export default {
 						if (res.zh1.length > 0) {
 							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
 							this.headers = [
-								{ text: '小区名称', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xmmc' },
-								{ text: '幢号', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'lh' },
+								{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xqyh' },
+								// { text: '幢号', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'lh' },
 								{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
 								{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 							];
@@ -346,17 +346,11 @@ export default {
 		//申请
 		goApplyFn(item){
 			let path ;
-			if((this.ywdy.hddy.hdczqllb == "所有权抵押权") && (this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1)){
-				if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-					path = "/apply_gov";
-				}else{
-					path = "/applyzydy";//并案
-				} 
-			}else if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
+			if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
 			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-			    	path = "/apply_gov";
+			    	path = "/applyzy_gov";//转移 政府
 			    }else{
-			    	path = "/applyzy";//转移
+			    	path = "/applyzy_self";//转移 自行成交
 			    } 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名

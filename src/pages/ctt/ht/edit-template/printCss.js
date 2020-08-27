@@ -1,3 +1,23 @@
+let fontCss = "@font-face {\n" +
+    "    font-family: \"iconfont\";\n" +
+    "    src: url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAL8AAsAAAAABvwAAAKwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHEIGVgCDBgqBWIFDATYCJAMMCwgABCAFhG0HQhsVBsiemjwpEVjYNQpAASQmYPHwud/nuUleFsEhSVY8fhVhQZEFtFWtE/VVoh5Q2P+/a/pLI7QUO0JSxeR6xy/NSCEJRUJOsdAMco4hAQKk48SIw2kTKJD5luUyxzgf09IEAxpjWBRQoAWSBsIN0xuRPOLqOoFO46LpDkurm8FDAeYF4gnPWcHDCipKlmkX6sTWIj5Doz191G8C+MQ/H38gMQ+SJgNLjx6XOCD/e8fNpKH/v98lJUCIEO5ukLEKFOJ6MnnKIDKaQafSuFxYFSFdFfn/hwtbdf3oHy8RFSjvBothKvG9A3MIvk/+UAIZVBRsA0cXvDZJqkMBAVxzS3erAwe4+0fvl92QOr+XMrB6EJ69Xi/vhZa53eTelf2wZvEg7bnf4WGz8eioxf/kpM10fBz6s6b646O65vx0vbC6LSkRu3e+bj3/d934jg1Fwl9aknume5KWGQzJGMm06Pr6dJZMxGM9Fp01G/IBWrP5KVOv/Y4XY+mxZv/s13bvAr5JbR18Rqu/QP4AtP/YFXikaGNbaSXAlEstxMLenU0etCdCfu7RAuAddH1cPbI5Tmi3RBmSNmPI2s0SC3UVjS5rqNrtoNOKst1dhlAGUTqwbCRA6LeEpNdXZP22iIV6hcaoW1T9GdDpOIKP7DIf71VEsZVhB7L1It6uKgRZmJeobMRcp2SlpoTTWzF18RGUEBvvZsqwgukVK1xdXCJjBBGqyqg0uA1Lkoo0qgrYzmKdjGmZcXFk6kmxdlUGLwcozIrBHBCbXgjPTqUgtD/jNXh/I4zTSWJFF6o23K0wyoUfHEkQK34DsUypbKr6lUdcunASMQyBEJRKhpQGkzCJRIVo05MEmB0Ty3kgrskUB7uRrcrY59WyBwqyOsC9OVLkKHoeOLFdtKk9MYSXJA/LAAA=') format('woff2');\n" +
+    "}\n" +
+    "\n" +
+    ".iconfont {\n" +
+    "    font-family: \"iconfont\" !important;\n" +
+    "    font-style: normal;\n" +
+    "    -webkit-font-smoothing: antialiased;\n" +
+    "    -moz-osx-font-smoothing: grayscale;\n" +
+    "}\n" +
+    "\n" +
+    ".icon-checkbox-fill:before {\n" +
+    "    content: \"\\e659\";\n" +
+    "}\n" +
+    "\n" +
+    ".icon-checkbox:before {\n" +
+    "    content: \"\\e68a\";\n" +
+    "}"
+
 export default `
 @page {
     size: a4;
@@ -7,7 +27,19 @@ export default `
 @page rotated {
     size: landscape;
 }
+
+@-moz-document url-prefix() {
+/*这段区域的样式代码只在firefox起作用*/
+ @page {
+   margin: 1cm 0 1cm 0;
+ }
+}
+
+${fontCss}
+
 body{
+    -moz-transform:scale(0.8,0.8);
+    -moz-transform-origin:center top;
     zoom: 0.8;
     font-size: 12pt;
 }
@@ -98,24 +130,22 @@ h6 {
 }
 
 .row {
-    display: -webkit-flex;
-    display: flex;         
-    display: -webkit-box;  
-    display: -moz-box;   
-    display: -moz-flex;    
-    display: -ms-flexbox;
+    display: -webkit-box; /* 老版本语法: Safari, iOS, Android browser, older WebKit browsers. */
+    display: -moz-box; /* 老版本语法: Firefox (buggy) */
+    display: -ms-flexbox; /* 混合版本语法: IE 10 */
+    display: -webkit-flex; /* 新版本语法: Chrome 21+ */
+    display: flex; /* 新版本语法: Opera 12.1, Firefox 22+ */
     padding: 0 20px 0 20px;
 }
 
 .cell {
     width: 0;
     padding: 10px;
-    -webkit-flex: 1;       
+   -webkit-flex: 1;       
     -ms-flex: 1;            
-    flex: 1 ;               
+    flex: 1;               
     -webkit-box-flex: 1;   
-    -moz-box-flex: 1; 
-    -webkit-box-flex: 1.0;
+    -moz-box-flex: 1;          
     border: black solid 1px;
 }
 .underline {

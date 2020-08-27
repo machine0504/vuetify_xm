@@ -11,8 +11,9 @@
 				<bit-input v-if="res==='djq'" label="地籍区名称" v-model="djqmc" placeholder="请输入地籍区名称" clearable></bit-input>
 				<bit-input v-if="res==='djzq'" label="地籍子区名称" v-model="djzqmc" placeholder="请输入地籍子区名称" clearable></bit-input>
 				<bit-select v-if="res==='h'" label="幢坐落" v-model="zxh" :items="zxhItems" @change="zxhQuery()" item-text="zl" item-value="zxh"></bit-select>
+				<bit-input v-if="res==='c1'" label="幢坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
 			</v-col>
-			<v-col v-if="res==='zd'||res==='zh1'||res==='c1'||res==='h'||res==='qzx'" cols="12" class="py-2">
+			<v-col v-if="res==='zd'||res==='zh1'||res==='h'||res==='qzx'" cols="12" class="py-2">
 				<bit-input label="坐落" v-model="zl" placeholder="支持模糊查询" clearable></bit-input>
 			</v-col>
 			<v-card-actions class="d-flex justify-space-around">

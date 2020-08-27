@@ -125,10 +125,9 @@
 						<v-row justify="center">
 							<template v-if="btnType.type=='share'">
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
+									<bit-tip tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 										<v-btn class="px-3" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
-										<v-btn class="px-3" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 									</div>
 								</v-col>
 							</template>
@@ -181,7 +180,7 @@ export default {
 			ghinfo: '水、电、气、有线电视联动过户',
 			ydht: '收款信息',
 			jdht: '付款信息',
-			express: 'EMS快递',
+			express: 'EMS快递'
 		};
 	},
 	async activated() {
@@ -313,14 +312,61 @@ export default {
 			if(this.ywbh){
 				await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
 					this.confirmData = res;
-					let hasCoowner = false;
-					let brsfty = false;
-					this.btnType.type = 'share';
-					console.log(this.pageConfig)
-					this.btnType.str = '转入方';
-					this.btnType.path = '/validatecode';
-					this.btnType.param = 'autofill=jd_syq';
-					console.log('confirmData',this.confirmData)
+					let jd_gr,yd_gr;
+					this.pageConfig.sort.forEach(val=>{
+						if(val.qllb=='所有权'&&val.module=='jd_gr'){
+							jd_gr = val.showName;
+						}
+						if(val.qllb=='所有权'&&val.module=='yd_gr'){
+							yd_gr = val.showName;
+						}
+					})
+					let qlrLen = 0,isQlr,isDlr;
+					this.modulesData.yd_gr.forEach(val=>{
+						if(val.grlb=='出让方'){
+							qlrLen++;
+							if(this.grInfo.dwinfo){
+								if(val.zjhm==this.grInfo.dwinfo.zjhm&&val.zjlb==this.grInfo.dwinfo.zjlb&&val.grqch==this.grInfo.dwinfo.dwqch){
+									isQlr = '是'
+								}
+							}else{
+								if(val.zjhm==this.grInfo.zjhm&&val.zjlb==this.grInfo.zjlb&&val.grqch==this.grInfo.grqch){
+									isQlr = '是'
+								}
+							}		
+						}
+						if(val.grlb.indexOf('代理')!=-1){
+							if(this.grInfo.dwinfo){
+								if(val.zjhm==this.grInfo.dwinfo.zjhm&&val.zjlb==this.grInfo.dwinfo.zjlb&&val.grqch==this.grInfo.dwinfo.dwqch){
+									isDlr = '是'
+								}
+							}else{
+								if(val.zjhm==this.grInfo.zjhm&&val.zjlb==this.grInfo.zjlb&&val.grqch==this.grInfo.grqch){
+									isDlr = '是'
+								}
+							}
+						}
+					})
+					if(qlrLen==1){
+						if(isQlr=='是'){
+							this.btnType.type = 'share';
+							this.btnType.str = jd_gr;
+							this.btnType.path = '/validatecode';
+							this.btnType.param = 'autofill=jd_syq';
+						}
+					}else if(qlrLen>1){
+						if(isQlr=='是'){
+							this.btnType.type = 'share';
+							this.btnType.str = '共有人';
+							this.btnType.path = '/detail';
+							this.btnType.param = '';
+						}else if(isDlr=='是'){
+							this.btnType.type = 'share';
+							this.btnType.str = yd_gr;
+							this.btnType.path = '/detail';
+							this.btnType.param = '';
+						}	
+					}
 					if(callback){callback()}
 				}).catch(async err=>{
 					await this.$loading.hide();
@@ -442,20 +488,25 @@ export default {
 					await this.$loading.show();	
 					//保存
 					await this.saveFn(async()=>{
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: `请${str}使用APP应用扫描此二维码`
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
-							shareType: sessionId
-						});
+						//确认
+						await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async ()=>{
+							let shareConfig = {
+								config1: '坐落:',
+								config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+								config11: '业务编号:',
+								config22: this.ywbh,
+								config3: `请${str}使用APP应用扫描此二维码`
+							};
+							let sessionId = 'shareConfig_' + this.$bit.uuid();
+							await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+							await this.$loading.hide();
+							this.$bit.router.replace('/share', {
+								share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
+								shareType: sessionId
+							});
+						}).catch(async err=>{
+							await this.$loading.hide();
+						})	
 					})
 				}).catch(async err=>{
 					await this.$loading.hide();

@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<div class="bit-title">
 			<bit-title :title="title">
-				<template slot="btn" v-if="canEdit">
+				<template slot="btn" v-if="editable&&canEdit">
 					<v-btn class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
@@ -14,34 +14,64 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn class="del-btn" depressed text color="error" v-if="canEdit" @click="delGrFn(gr)">
+					<v-btn class="del-btn" depressed text color="error" v-if="editable&&canEdit" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+								<template v-if="editable&&canEdit">
+									<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+								</template>
+								<template v-else>
+									<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
+								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
+								<template v-if="editable&&canEdit">
+									<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
+								</template>
+								<template v-else>
+									<bit-input disabled required auto-grow label="全称" v-model="gr.grqch"></bit-input>
+								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+								<template v-if="editable&&canEdit">
+									<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+								</template>
+								<template v-else>
+									<bit-input disabled required auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
+								<template v-if="editable&&canEdit">
+									<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
+								</template>
+								<template v-else>
+									<bit-input disabled required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+								<template v-if="editable&&canEdit">
+									<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+								</template>
+								<template v-else>
+									<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+								<template v-if="editable&&canEdit">
+									<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+								</template>
+								<template v-else>
+									<bit-input disabled required auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+								</template>
 							</v-col>
 
 							<!-- 家庭信息 -->
 							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1" :ydgr="grData"></my-home>
 							<!-- 承诺书 -->
-							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-cn>
+							<!-- <my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-cn> -->
 						</v-row>
 					</v-card-text>
 				</v-card>
@@ -81,7 +111,7 @@ export default {
 	},
 	components: {
 		myHome: () => import('../../components/myhome/index'),
-		myCn: () => import('../../components/modules/cn')
+		// myCn: () => import('../../components/modules/cn')
 	},
 	data() {
 		return {
@@ -89,14 +119,16 @@ export default {
 			formRules,
 			grData: [],
 			grlbOpts: [],
-			isshow: true
+			isshow: true,
+			editable:true
 		};
 	},
 	async created() {
 		this.grData = this.data;
 		await this.getGrlbDicFn(this.config);
-		//判断当前登录人
-		let zjhm = JSON.parse(localStorage.getItem('_userinfo')).zjhm;
+		if(this.config.hdwzh!='首活动'){
+			this.editable = false;
+		}
 	},
 	watch: {
 		data(nVal, oVal) {
