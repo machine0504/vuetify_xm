@@ -1,4 +1,8 @@
 import moment from 'moment'
+//无校验
+export const ok = [
+
+]
 //不可为空
 export const NOEmpty = [
   v => !!(v + '') || '不能为空',
