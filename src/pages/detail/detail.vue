@@ -426,8 +426,6 @@ export default {
 				this.qlDefaultData.jd.dyq.qlxz = this.qlDefaultData.jd.dyq.qlxz?this.qlDefaultData.jd.dyq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
 
 				//ems-----------
-				console.log("11111111111111");
-				console.log(this.modulesData);
 				if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
 					this.modulesData.kdxx = [];
 					let kdxx = {};
@@ -439,7 +437,6 @@ export default {
 					kdxx.lxqx = '';
 					kdxx.lxxxdz = '';
 					this.modulesData.kdxx.push(kdxx);
-					console.log("222222222222");
 				}
 				//ems-----------
 
