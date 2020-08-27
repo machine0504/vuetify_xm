@@ -121,24 +121,22 @@ h6 {
 }
 
 .row {
-    display: -webkit-flex;
-    display: flex;         
-    display: -webkit-box;  
-    display: -moz-box;   
-    display: -moz-flex;    
-    display: -ms-flexbox;
+    display: -webkit-box; /* 老版本语法: Safari, iOS, Android browser, older WebKit browsers. */
+    display: -moz-box; /* 老版本语法: Firefox (buggy) */
+    display: -ms-flexbox; /* 混合版本语法: IE 10 */
+    display: -webkit-flex; /* 新版本语法: Chrome 21+ */
+    display: flex; /* 新版本语法: Opera 12.1, Firefox 22+ */
     padding: 0 20px 0 20px;
 }
 
 .cell {
     width: 0;
     padding: 10px;
-    -webkit-flex: 1;       
+   -webkit-flex: 1;       
     -ms-flex: 1;            
-    flex: 1 ;               
+    flex: 1;               
     -webkit-box-flex: 1;   
-    -moz-box-flex: 1; 
-    -webkit-box-flex: 1.0;
+    -moz-box-flex: 1;          
     border: black solid 1px;
 }
 .underline {
