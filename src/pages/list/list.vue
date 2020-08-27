@@ -13,7 +13,7 @@
 					</template>
 					<bit-input class="search-input cqzh" label="产权证号" v-if="ywdy && ywdy.hddy.llywmc.indexOf('存量房')!=-1" v-model="keyword.djywzmzsh"></bit-input>
 				</div>
-				<div class="r" v-if="listData.length>0">
+				<div class="r" v-if="listData.length>0||ignoreLb.includes(grInfo.dqdwlb)">
 					<bit-input v-if="listType=='LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
 					<bit-input v-if="listType!='LSJL'" class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
 					<v-btn class="search-btn mb-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
