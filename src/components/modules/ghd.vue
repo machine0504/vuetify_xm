@@ -10,19 +10,19 @@
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="自来水用户号" @change="selectWaterData" v-model="water.account" disabled></bit-input>
+                <bit-input auto-grow label="自来水用户号" v-model="water.account" disabled></bit-input>
                 <bit-input auto-grow label="自来水用户余额" suffix="元" disabled v-model="water.ye"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="供电用户号" @change="selectElectricityData" v-model="electricity.account" disabled></bit-input>
+                <bit-input auto-grow label="供电用户号" v-model="electricity.account" disabled></bit-input>
                 <bit-input auto-grow label="供电用户余额" suffix="元" disabled v-model="electricity.ye"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="燃气用户号" @change="selectGasData" v-model="gas.account" disabled></bit-input>
+                <bit-input auto-grow label="燃气用户号" v-model="gas.account" disabled></bit-input>
                 <bit-input auto-grow label="燃气用户余额" suffix="元" disabled v-model="gas.ye"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="有线电视用户号" @change="selectTvData" v-model="tv.account" disabled></bit-input>
+                <bit-input auto-grow label="有线电视用户号" v-model="tv.account" disabled></bit-input>
                 <bit-input auto-grow label="有线电视用户余额" suffix="元" disabled v-model="tv.ye"></bit-input>
               </v-col>
             </v-row>
@@ -60,7 +60,7 @@ export default {
       type: String,
       default: "",
     },
-    data: {
+    ldgh: {
       type: Array,
       default: () => {
         return [];
@@ -68,104 +68,25 @@ export default {
     },
   },
   created() {
-    this.grData = this.data;
-  },
-  watch: {
-    data(nVal, oVal) {
-      this.grData = nVal;
-    },
+    this.grData = this.ldgh;
+    this.grData.forEach((v,i)=>{
+      if(v.type==='water'){
+        this.water.account=v.accountNo
+        this.water.ye=v.ye
+      }else if(v.type==='electricity'){
+        this.electricity.account=v.accountNo
+        this.electricity.ye=v.ye
+      }else if(v.type==='gas'){
+        this.gas.account=v.accountNo
+        this.gas.ye=v.ye
+      }else{
+        this.tv.account=v.accountNo
+        this.tv.ye=v.ye
+      }
+    })
   },
   methods: {
-    selectWaterData() {
-      this.$http
-        .post("/form/validate/water", {
-          account: this.water.account,
-        },{errorHandle:false})
-        .then((res) => {
-          console.log(res);
-          this.grData.push({
-            type: "water",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-          });
-          this.water.ye = res.fy.YSFZHYE;
-        }).catch(err=>{
-          this.$confirm('账号错误',[{
-					  text: '知道了'
-				  }])
-        });
-    },
-    selectElectricityData() {
-      this.$http
-        .post("/form/validate/electricity", {
-          account: this.electricity.account,
-        },{errorHandle:false})
-        .then((res) => {
-          console.log(res);
-          this.grData.push({
-            type: "electricity",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-          });
-          this.electricity.ye = res.fy.YSFZHYE;
-        }).catch(err=>{
-          this.$confirm('账号错误',[{
-					  text: '知道了'
-				  }])
-        });
-    },
-    selectGasData() {
-      this.$http
-        .post("/form/validate/gas", {
-          account: this.gas.account,
-        },{errorHandle:false})
-        .then((res) => {
-          this.grData.push({
-            type: "gas",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-          });
-          this.gas.ye = res.fy.YSFZHYE;
-        }).catch(err=>{
-          this.$confirm('账号错误',[{
-					  text: '知道了'
-				  }])
-        });
-    },
-    selectTvData() {
-      this.$http
-        .post("/form/validate/tv", {
-          account: this.tv.account,
-        },{errorHandle:false})
-        .then((res) => {
-          this.grData.push({
-            type: "tv",
-            grqch: res.fy.JKFQC,
-            zjhm: res.fy.JKFZJHM,
-            dwqch: res.fy.SKFQC,
-            accountNo: res.fy.YSFZH,
-            zl: res.h.ZL,
-            ye: res.fy.YSFZHYE,
-          });
-          this.tv.ye = res.fy.YSFZHYE;
-        }).catch(err=>{
-          this.$confirm('账号错误',[{
-					  text: '知道了'
-				  }])
-        });
-    },
+
   },
 };
 </script>

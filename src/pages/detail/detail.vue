@@ -139,7 +139,7 @@
 			</template> -->
 			<!-- 水电气有线电视过户-买卖方 -->
 			<template>
-				<ghd :title="ghinfo" v-if="ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></ghd>
+				<ghd :title="ghinfo" v-if="ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :ldgh="modulesData.ldgh"></ghd>
 			</template>
 			<!-- 登记费和工本费 -->
 			<template v-if="ywbh&&fyData.length>0">
