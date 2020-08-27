@@ -671,7 +671,7 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				await this.$api.saveData(this.modulesData).then(async res=>{
-					this.ywxh =res;
+					this.ywbh =res;
 					await this.ywConfirm(async ()=>{
 						if(callback){
 							callback()
