@@ -1,8 +1,8 @@
 <template>
   <div class="div-idcard-reard-tl">
 		<object id="CertCtl" type="application/cert-reader" height="0" width="0"></object>
-		<v-btn  v-if="isSupport&&btnType+''=='0'" class="search-btn mb-2 ml-2" large color="primary" @click="idCardReadFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
-		<v-btn  v-if="isSupport&&btnType+''=='1'" class="add-btn" depressed text color="primary" @click="idCardReadFn"><v-icon size="32">mdi-smart-card-reader</v-icon></v-btn>
+		<v-btn  v-if="isSupport&&btnType+''=='0'" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="idCardReadFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
+		<v-btn  v-if="isSupport&&btnType+''=='1'" title="读取身份证" class="add-btn" depressed text color="primary" @click="idCardReadFn"><v-icon size="32">mdi-smart-card-reader</v-icon></v-btn>
 	</div>
 </template>
 <script>
