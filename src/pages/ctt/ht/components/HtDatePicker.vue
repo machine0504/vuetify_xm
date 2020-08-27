@@ -131,7 +131,7 @@
                     return this.xxlNum + 'px'
                 }
                 if(this.zh){
-                    return '210px'
+                    return '250px'
                 }
                 return this.default + 'px'
 

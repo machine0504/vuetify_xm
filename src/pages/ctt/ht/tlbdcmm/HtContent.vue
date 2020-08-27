@@ -204,7 +204,7 @@
             <ht-select :items="['1','2']"
                        v-model="htnr.t2d3"
                        :history.sync="history.t2d3"
-                       sm />
+                       ssm />
             方式:
         </p>
         <p>1、甲、乙双方择一次性付款方式的</p>
@@ -277,7 +277,7 @@
             <ht-select v-model="htnr.t4d1"
                        :history.sync="history.t4d1"
                        :items="['1','2','3','4']"
-                       sm />
+                       ssm />
             定:
         </p>
         <p>1、各自承担国家规定应缴纳的税、费。</p>
