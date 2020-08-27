@@ -126,9 +126,17 @@
 				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
 			</template> -->
 			<!-- 收款信息 -->
+
+
 			<template>
 				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
 			</template>
+
+			<!-- EMS -->
+			<template>
+				<ems :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
+			</template>
+
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
@@ -234,9 +242,10 @@ import jdQl from '@/components/modules/jd-ql.vue';
 import ghd from "@/components/modules/ghd.vue";
 import ydht from "@/components/modules/ydht.vue";
 import jdht from "@/components/modules/jdht.vue";
+import ems from "@/components/modules/ems.vue";
 // import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,hd,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ydht,jdht,ghd},
+  components:{upLoad,hd,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ydht,jdht,ghd,ems},
 	data(){
 	    return{
 				formRules,
@@ -416,7 +425,21 @@ export default {
 				this.qlDefaultData.jd.dyq.qllx = this.qlDefaultData.jd.dyq.qllx?this.qlDefaultData.jd.dyq.qllx:this.modulesData.yd_ql.syq[0].qllx;
 				this.qlDefaultData.jd.dyq.qlxz = this.qlDefaultData.jd.dyq.qlxz?this.qlDefaultData.jd.dyq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
 
-				
+				//ems-----------
+				if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
+					this.modulesData.kdxx = [];
+					let kdxx = {};
+					kdxx.grqch = '';
+					kdxx.yzbm = '';
+					kdxx.yddhhm = '';
+					kdxx.lxs = '';
+					kdxx.lxshi = '';
+					kdxx.lxqx = '';
+					kdxx.lxxxdz = '';
+					this.modulesData.kdxx.push(kdxx);
+				}
+				//ems-----------
+
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();

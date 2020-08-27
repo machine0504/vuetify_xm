@@ -99,7 +99,7 @@
                dark
                class="btn_fab_r_3 "
                color="green">
-            pdf<br>预览
+            预览
         </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
@@ -411,12 +411,17 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (this.history && this.history[inputId]) {
-                            let text = this.history[inputId]
+                        if (this.history && this.history.privateData && this.history.privateData[inputId]) {
+                            let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
-                                text = text[0]
+                                //按照时间排序
+                                text = text.sort(this.sortedByDate)
+                                text = text[0] || {}
+                                text = text.value
+                            }else{
+                                text = ''
                             }
-                            inputDomCfg.value = text
+                            inputDomCfg.value = inputDomCfg.value || text
                             this.setInputDomInnerText(inputDom, text)
                         } else {
                             this.setInputDomInnerText(inputDom)
@@ -436,6 +441,17 @@ export default {
             //缓存一份原有的配置信息
             this.originInputCfgInfo = {...this.inputCfgInfo}
         },
+        sortedByDate(a, b) {
+            let res = a.date.localeCompare(b.date)
+            if (res > 0) {
+                return -1
+            } else if (res < 0) {
+                return 1
+            } else {
+                return b.frequence - a.frequence
+            }
+        },
+
         /**
          * 获取默认的输入框配置参数对象
          *
@@ -456,7 +472,7 @@ export default {
          */
         async pdfBtnClick() {
             //自动保存
-            await this.saveBtnClick()
+            await this.saveBtnClick(false)
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -472,7 +488,7 @@ export default {
         /**
          *  保存按钮
          */
-        async saveBtnClick() {
+        async saveBtnClick(isMsg = true) {
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
 
@@ -523,7 +539,7 @@ export default {
                 privateData: newGrData,
                 publicData: newDwData
             })
-            if (saveContactDataResp && saveHistoryRes) {
+            if (saveContactDataResp && saveHistoryRes && isMsg) {
                 this.$message.success('保存成功')
             }
 

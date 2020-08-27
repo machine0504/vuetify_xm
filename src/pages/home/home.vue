@@ -236,6 +236,7 @@ import {
   menuRouter,
   menuRouter1,
   menuRouter2,
+  menuRouter3,
   deleteName,
   spellRow,
   userRouter,
@@ -376,67 +377,64 @@ export default {
   },
   methods: {
     async test() {
-        // function checkMobile() {
-        //     var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
-        //             "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
-        //             "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
-        //             "Opera Mini", "Opera Mobi",
-        //             "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
-        //             "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
-        //             "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
-        //     var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
-        //     var user_agent = navigator.userAgent.toString();
-        //     for (var i = 0; i < pda_user_agent_list.length; i++) {
-        //         if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
-        //             return true;
-        //         }
-        //     }
-        //     var appName = navigator.appName.toString();
-        //     for (var i = 0; i < pda_app_name_list.length; i++) {
-        //         if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-        // if (checkMobile()) {
-        //     //移动端
-        //     //do something
-        //     alert("移动端");
-        // }
-        // else {
-        //     //pc端
-        //     //do something
-        //     alert("pc端");
-        // }
-
-            // let u = navigator.userAgent;
-            // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-            // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-            // if(isAndroid){
-            //     //这个是安卓操作系统
-            //     alert("安卓操作系统");
-            // }
-            // if(isIOS){
-            //   //这个是ios操作系统
-            //   alert("ios操作系统");
-            // }
-
-            // window.location.href = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
-            
-            // let  allurl = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
-            // fetch(allurl ,{
-            //   credentials: 'include',
-            // }).then(res => res.blob().then(blob => {
-            //   const a = document.createElement('a');
-            //   const url = window.URL.createObjectURL(blob);
-            //   let fname = 'download.pdf';
-            //   a.href = url;
-            //   a.download = url;
-            //   a.setAttribute('download', fname);
-            //   a.click();
-            //   window.URL.revokeObjectURL(url);
-            // }))
+      // function checkMobile() {
+      //     var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+      //             "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+      //             "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+      //             "Opera Mini", "Opera Mobi",
+      //             "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+      //             "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+      //             "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+      //     var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+      //     var user_agent = navigator.userAgent.toString();
+      //     for (var i = 0; i < pda_user_agent_list.length; i++) {
+      //         if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+      //             return true;
+      //         }
+      //     }
+      //     var appName = navigator.appName.toString();
+      //     for (var i = 0; i < pda_app_name_list.length; i++) {
+      //         if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+      //             return true;
+      //         }
+      //     }
+      //     return false;
+      // }
+      // if (checkMobile()) {
+      //     //移动端
+      //     //do something
+      //     alert("移动端");
+      // }
+      // else {
+      //     //pc端
+      //     //do something
+      //     alert("pc端");
+      // }
+      // let u = navigator.userAgent;
+      // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+      // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+      // if(isAndroid){
+      //     //这个是安卓操作系统
+      //     alert("安卓操作系统");
+      // }
+      // if(isIOS){
+      //   //这个是ios操作系统
+      //   alert("ios操作系统");
+      // }
+      // window.location.href = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
+      // let  allurl = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
+      // fetch(allurl ,{
+      //   credentials: 'include',
+      // }).then(res => res.blob().then(blob => {
+      //   const a = document.createElement('a');
+      //   const url = window.URL.createObjectURL(blob);
+      //   let fname = 'download.pdf';
+      //   a.href = url;
+      //   a.download = url;
+      //   a.setAttribute('download', fname);
+      //   a.click();
+      //   window.URL.revokeObjectURL(url);
+      // }))
     },
     onFileSystemSuccess(fileSystem) {
       let _this = this;
@@ -504,41 +502,7 @@ export default {
             })
             .then((res) => {
               console.log(res);
-              res.forEach((item, i) => {
-                //交易系统的菜单，有父级直接跳转配置的父级路由，不再进入filecard界面。
-                if (item.xtmc === "交易") {
-                  this.typeArray.push({
-                    name: item.llywmc,
-                    fn: () => {
-                      this.$bit.router.push(item.hddyymxh, true);
-                    },
-                    show: true,
-                    src: (function () {
-                      try {
-                        return require(`../../assets/zjfg1/${item.llywmc
-                          .replace(new RegExp(/(：)/g), "")
-                          .replace("|", "")
-                          .replace("+", "")
-                          .replace("/", "")}.svg`);
-                      } catch (e) {
-                        return require("../../assets/icon.png");
-                      }
-                    })(),
-                  });
-                } else {
-                  //公共资源的菜单，按拥有的子级菜单个数，在首页直接展示子菜单并跳转，也不再进入filecard界面
-                  for (let sunItem of item.children) {
-                    this.typeArray.push({
-                      name: sunItem.llywmc + sunItem.hdmc, //业务名称+步骤
-                      fn: () => {
-                        this.$bit.router.push(sunItem.hddyymxh, true);
-                      },
-                      show: true,
-                      src: require("../../assets/icon.png"),
-                    });
-                  }
-                }
-              });
+              this.typeArray = menuRouter3(res, this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               this.expanArray = spellRow(this.expanArray);

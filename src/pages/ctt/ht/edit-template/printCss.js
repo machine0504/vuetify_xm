@@ -31,7 +31,7 @@ export default `
 @-moz-document url-prefix() {
 /*这段区域的样式代码只在firefox起作用*/
  @page {
-   margin: 1cm 0 1cm 0;
+   margin: 0 0 0 0;
  }
 }
 
