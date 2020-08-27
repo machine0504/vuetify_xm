@@ -222,7 +222,7 @@ import gh from "@/components/modules/gh.vue";
 
 import provinceList from '@/common/address';
 export default {
-	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,ems,gh },
+	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,gh },
 	data() {
 		return {
 			formRules,
@@ -448,6 +448,7 @@ export default {
 			let data = {...this.$route.query,...{ywxh:this.ywxh,hdjdydm:this.hdjdydm,hxh:this.hxh}};
 			await this.$api.getHouseDetail(data).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
+				
 				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
 				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
 				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
