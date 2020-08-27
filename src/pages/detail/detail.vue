@@ -141,14 +141,30 @@
 			<template>
 				<ghd :title="ghinfo" v-if="ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></ghd>
 			</template>
-
+			<!-- 登记费和工本费 -->
+			<template v-if="ywbh&&fyData.length>0">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="登记费和工本费"></bit-title></div>
+					<div class="modules-content">
+						<v-card outlined>
+							<v-card-text class="pa-2 pb-3">
+								<v-row class="pa-0 ma-0">
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-for="(fy,index) in fyData" :key="index">
+										<bit-input :disabled="!ignoreLb.includes(grInfo.dqdwlb)||ywdy.hddy.hdwzh!='首活动'" required uppercase auto-grow :label="fy.sfzjlb" v-model="fy.xzhbqfs" suffix="元" :rules="formRules.moneyRules"></bit-input>
+									</v-col>
+								</v-row>
+							</v-card-text>
+						</v-card>
+					</div>
+				</div>
+			</template>
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length>0">
 				<up-load :uploadUnable="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
 			
 			<!-- 按钮 -->
-			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'">
+			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'&&!ignoreLb.includes(grInfo.dqdwlb)">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -183,7 +199,22 @@
 					</div>
 				</div>
 			</template>
-			
+			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'&&ignoreLb.includes(grInfo.dqdwlb)">
+				<div class="modules-div">
+					<div class="btn-div">
+						<v-row justify="center">
+							<template>
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+										<v-btn class="px-3 mx-2" x-large color="primary" @click="submitFn1()">提交管理部门</v-btn>
+									</div>
+								</v-col>
+							</template>
+						</v-row>
+					</div>
+				</div>
+			</template>
 		</v-form>
 		
 	</div>
@@ -242,11 +273,13 @@ export default {
 						xzq:{}
 					}
 				},
+				fyData:[],
 				ghinfo: "水、电、气、有线电视联动过户",
 				ydht: "收款信息",
 				jdht: "付款信息",
 				express: "EMS快递",
-				jtinfo:0
+				jtinfo:0,
+				ignoreLb:['经纪企业','住建/房管','资规局','法院','银行'],
 	    }
 	},
 	async activated(){
@@ -304,6 +337,7 @@ export default {
 					xzq:{}
 				}
 			}
+			this.fyData = [];
 			if(this.$route.query.ywbh && this.$route.query.ywxh){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
@@ -313,11 +347,13 @@ export default {
 						await this.queryhtpageFn(async()=>{
 							await this.getZjlbFn(async()=>{
 								await this.getDetailDataFn(async ()=>{
-									await this.getRightHolderConfirmData(async ()=>{
-										await this.roleType(async ()=>{
-											await this.btnTypeFn();
-										});	
-									});
+									await this.getBdcFeiYongFn(async ()=>{
+										await this.getRightHolderConfirmData(async ()=>{
+											await this.roleType(async ()=>{
+												await this.btnTypeFn();
+											});	
+										});
+									})
 								})
 							})
 						})
@@ -722,8 +758,80 @@ export default {
 					});
 				}else{
 					await this.$loading.hide();
-					await this.$confirm(`权利人为全部确认!`,[{text:'知道了'}]);
+					await this.$confirm(`权利人未全部确认!`,[{text:'知道了'}]);
 				}
+			}else{
+				await this.$loading.hide();
+				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
+			}
+		},
+		//根据ywbh获取登记费和工本费
+		async getBdcFeiYongFn(callback){
+			await this.$http.post('/sfzj/dealBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
+				this.fyData = res;
+				if(callback){callback()}
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//保存登记费和工本费
+		async saveBdcFeiYongFn(callback){
+			await this.$http.post('/sfzj/saveBdcFeiYong',{ywbh:this.ywbh,bdcfy:this.fyData},{bitload:false}).then(async res=>{
+				if(callback){callback()}
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
+		},
+		//gov提交审核
+		async submitFn1(){
+			await this.$loading.show();
+			//验证数据
+			let canSave1 = false;
+			let canSave2 = false;
+			this.modulesData.jd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
+					canSave2 = true;
+				}
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
+					canSave1 = true;
+				}
+			});
+			let canSave3 = false;
+			this.modulesData.yd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
+					canSave3 = true;
+				}
+			});
+			//保存数据
+			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
+				await this.saveFn(async ()=>{
+					await this.saveBdcFeiYongFn(async ()=>{
+						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.router.back();
+							}}])
+						}).catch(async err=>{
+							await this.$loading.hide();
+						});
+					})
+				})
 			}else{
 				await this.$loading.hide();
 				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
