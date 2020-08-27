@@ -606,7 +606,7 @@ export default {
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo)
                 //缓存一份原始的html,保存时使用
-                this.originHtml = ywInfo.htnr
+                this.originHtml = editContentHtml
             }
         }
     },
