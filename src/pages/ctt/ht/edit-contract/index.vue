@@ -411,12 +411,17 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (this.history && this.history[inputId]) {
-                            let text = this.history[inputId]
+                        if (this.history && this.history.privateData && this.history.privateData[inputId]) {
+                            let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
-                                text = text[0]
+                                //按照时间排序
+                                text = text.sort(this.sortedByDate)
+                                text = text[0] || {}
+                                text = text.value
+                            }else{
+                                text = ''
                             }
-                            inputDomCfg.value = text
+                            inputDomCfg.value = inputDomCfg.value || text
                             this.setInputDomInnerText(inputDom, text)
                         } else {
                             this.setInputDomInnerText(inputDom)
@@ -436,6 +441,17 @@ export default {
             //缓存一份原有的配置信息
             this.originInputCfgInfo = {...this.inputCfgInfo}
         },
+        sortedByDate(a, b) {
+            let res = a.date.localeCompare(b.date)
+            if (res > 0) {
+                return -1
+            } else if (res < 0) {
+                return 1
+            } else {
+                return b.frequence - a.frequence
+            }
+        },
+
         /**
          * 获取默认的输入框配置参数对象
          *
