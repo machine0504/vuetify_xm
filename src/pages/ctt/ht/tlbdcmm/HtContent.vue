@@ -205,15 +205,15 @@
                        v-model="htnr.t2d3"
                        :history.sync="history.t2d3"
                        ssm />
-            方式:
+            种方式:
         </p>
-        <p>1、甲、乙双方择一次性付款方式的</p>
+        <p>1、甲、乙双方选择一次性付款方式的</p>
         <p>乙方于
             <ht-date-picker v-model="htnr.t2d4"
                             :history.sync="history.t2d4"
                             :disabled="htnr.t2d3 !== '1'"
                             zh />
-            前向甲方一次性付清房价。
+            前向甲方一次性付清房价款。
         </p>
         <p>2、甲、乙双方选择分期付款方式的</p>
         <p>(1)乙方于
@@ -273,12 +273,12 @@
                                         :history.sync="history.t3d1" />
         </p>
 
-        <p><strong>第四条</strong>甲、乙双方就不动产买卖过程涉及的有关税费，按
+        <p><strong>第四条</strong>甲、乙双方就不动产买卖过程涉及的有关税费，按第
             <ht-select v-model="htnr.t4d1"
                        :history.sync="history.t4d1"
                        :items="['1','2','3','4']"
                        ssm />
-            定:
+            种方式:
         </p>
         <p>1、各自承担国家规定应缴纳的税、费。</p>
         <p>2、所有税、费由甲方承担。</p>
@@ -373,7 +373,7 @@
         <p><strong>第十五条</strong> 不动产面积以不动产登记机构登记面积为准。如因国家规范变化或政府政策原因引起的面积差异，不动产总价不作调整，另有约定的除外。</p>
 
         <h3>相关事宜说明</h3>
-        <p><strong>第十六条</strong> 本合同未尽事宜，各方可易行签订补充协议。</p>
+        <p><strong>第十六条</strong> 本合同未尽事宜，各方可自行签订补充协议。</p>
         <p><strong>第十七条</strong> 其他约事项:
             <ht-text-area-auto-complete v-model="htnr.t17d1"
                                         :history.sync="history.t17d1" />
