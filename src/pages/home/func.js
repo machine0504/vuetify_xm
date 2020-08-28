@@ -4,7 +4,6 @@ import Vue from 'vue'
 /*开发企业，银行，法院*/
 function menuRouter(res, dwlb, typeArray) {
     console.log(res)
-    let url = ''
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
             try {
@@ -180,6 +179,35 @@ function menuRouter2(res, typeArray) {
     return typeArray
 }
 //添加菜单+路由 
+/*住建-资规*/
+function menuRouter3(res, typeArray) {
+    res.forEach((item, i) => {
+        for (let sunItem of item.children) {
+            typeArray.push({
+                name: sunItem.llywmc + '-' + sunItem.hdmc, //业务名称+步骤
+                fn: () => {
+                    Vue.prototype.$bit.router.push(
+                        sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                    );
+                },
+                show: true,
+                src: (function () {
+                    try {
+                        return require(`../../assets/zjfg1/${sunItem.llywmc
+                            .replace(new RegExp(/(：)/g), "")
+                            .replace("|", "")
+                            .replace("+", "")
+                            .replace("/", "")}.svg`);
+                    } catch (e) {
+                        return require("../../assets/icon.png");
+                    }
+                })(),
+            });
+        }
+    });
+    return typeArray
+}
+//添加菜单+路由 
 /*消费者*/
 function userRouter(res, grlb, typeArray) {
     console.log(res);
@@ -246,35 +274,6 @@ function userRouter(res, grlb, typeArray) {
     return typeArray
 
 
-}
-//添加菜单+路由 
-/*住建-资规*/
-function menuRouter3(res, typeArray) {
-    res.forEach((item, i) => {
-        for (let sunItem of item.children) {
-            typeArray.push({
-                name: sunItem.llywmc + '-' + sunItem.hdmc, //业务名称+步骤
-                fn: () => {
-                    Vue.prototype.$bit.router.push(
-                        sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                    );
-                },
-                show: true,
-                src: (function () {
-                    try {
-                        return require(`../../assets/zjfg1/${sunItem.llywmc
-                            .replace(new RegExp(/(：)/g), "")
-                            .replace("|", "")
-                            .replace("+", "")
-                            .replace("/", "")}.svg`);
-                    } catch (e) {
-                        return require("../../assets/icon.png");
-                    }
-                })(),
-            });
-        }
-    });
-    return typeArray
 }
 //去除重复名称
 function deleteName(typeArray) {
