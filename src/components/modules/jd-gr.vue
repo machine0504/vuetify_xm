@@ -65,7 +65,7 @@
 									<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 								</template>
 								<template v-else>
-									<bit-input disabled required auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 								</template>
 							</v-col>
 
