@@ -19,14 +19,7 @@ export default {
 			//获取当前登录人
 			await this.$loading.show();
 			await window.bitPlugins.getUserInfo().then(async res=>{
-				// await this.goLogin(res,queObj);
-				await window.bitPlugins.bitKyc({grqch: res.userRealName,zjhm: res.idCardNo}).then(async res2=>{
-					if(res2.msg == "活体核验成功"){
-						this.goLogin(res,queObj);
-					}else{
-						this.$message.error(res2.msg);
-					}
-				})
+				await this.goLogin(res,queObj);
 			}).catch(async err=>{
 				if(err.data){
 					if(err.data.resultStatus){
