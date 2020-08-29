@@ -48,22 +48,22 @@
 						<template v-if="ywdy.hddy.hdczqllb=='所有权抵押权'">
 							
 							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr=='是'">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr!='是'&&sort.qllb!='抵押权'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 						</template>
 						<template v-if="ywdy.hddy.hdczqllb!='所有权抵押权'">
 							<template v-if="sort.module=='jd_gr'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
+								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 						</template>
 						
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="roleTypeData.isJd==='是'?jtinfo:1"></yd-gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?jtinfo:1"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
