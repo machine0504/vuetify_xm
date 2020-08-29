@@ -126,8 +126,6 @@
 				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
 			</template> -->
 			<!-- 收款信息 -->
-
-
 			<template>
 				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
 			</template>
@@ -149,10 +147,10 @@
 			<template>
 				<ghd :title="ghinfo" v-if="ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :ldgh="modulesData.ldgh"></ghd>
 			</template>
-			<!-- 登记费和工本费 -->
+			<!-- 缴费项目名称 -->
 			<template v-if="ywbh&&fyData.length>0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title title="登记费和工本费"></bit-title></div>
+					<div class="bit-title"><bit-title title="缴费项目名称"></bit-title></div>
 					<div class="modules-content">
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
@@ -504,6 +502,7 @@ export default {
 		//判断按钮
 		async btnTypeFn(callback){
 			let jdStr1='';
+			let jdQl1='';
 			let jdStr='';
 			let jdQl='';
 			let ydStr='';
@@ -511,7 +510,7 @@ export default {
 			this.pageConfig.sort.forEach(val=>{
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='抵押权'&&val.module=='jd_gr'){
 					jdStr1=val.showName;
-					jdQl="jd_dyq";
+					jdQl1="jd_dyq";
 				}
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 					jdStr=val.showName;
@@ -614,7 +613,7 @@ export default {
 									this.btnType.type = 'share';
 									this.btnType.str = jdStr1;
 									this.btnType.path = '/validatecode';
-									this.btnType.param = 'autofill=jd_dyq';
+									this.btnType.param = 'autofill='+jdQl1;
 								}
 							}else{
 								if(this.roleTypeData.isCjr=='是'){
@@ -800,12 +799,13 @@ export default {
 		},
 		//根据ywbh获取登记费和工本费
 		async getBdcFeiYongFn(callback){
-			await this.$http.post('/sfzj/dealBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
-				this.fyData = res;
-				if(callback){callback()}
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})
+			if(callback){callback()}
+			// await this.$http.post('/sfzj/getBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
+			// 	this.fyData = res;
+			// 	if(callback){callback()}
+			// }).catch(async err=>{
+			// 	await this.$loading.hide();
+			// })
 		},
 		//保存登记费和工本费
 		async saveBdcFeiYongFn(callback){

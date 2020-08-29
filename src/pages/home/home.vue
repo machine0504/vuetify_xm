@@ -72,7 +72,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow&&wfqtest===1218703"
+              v-if="listshow&&wfqtest==='511022198203255536'"
               @click=" () => { $router.push('/apitest'); } "
             >
               <v-img
@@ -336,7 +336,7 @@ export default {
         ]);
       }
     }
-    this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).grxh;
+    this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -517,24 +517,18 @@ export default {
             .then((res) => {
               //菜单+路由
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
-              this.typeArray.forEach((item, i) => {
-                if (item.name === "卖抵期房") {
-                  this.newarr = this.typeArray.splice(i, 1);
-                }
-              });
-              this.typeArray.unshift(this.newarr[0]);
               //去除重复名称
               this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "卖抵期房",
-                "预售许可新建",
-                "卖期房",
-                "卖抵现房",
-                "卖现房",
-                "现售许可新建",
-                "首次登记",
-                "在建工程抵押",
+                "卖抵期房-申请",
+                "预售许可新建-申请",
+                "卖期房-申请",
+                "卖抵现房-申请",
+                "卖现房-申请",
+                "现售许可新建-申请",
+                "首次登记-申请",
+                "在建工程抵押-申请",
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -563,10 +557,10 @@ export default {
               this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "现房抵押",
-                "存量房抵押",
-                "存量房最高额抵押",
-                "在建工程抵押",
+                "现房抵押-申请",
+                "存量房抵押-申请",
+                "存量房最高额抵押-申请",
+                "在建工程抵押-申请",
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -611,10 +605,10 @@ export default {
               this.typeArray = deleteName(this.typeArray);
               //临时添加
               let menuarr = [
-                "转出抵存量房",
-                "转出存量房",
-                "存量房抵押",
-                "现房抵押",
+                "转出抵存量房-申请",
+                "转出存量房-申请",
+                "存量房抵押-申请",
+                "现房抵押-申请",
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -701,10 +695,10 @@ export default {
             this.typeArray = deleteName(this.typeArray);
             //临时添加
             let menuarr = [
-              "转出抵存量房",
-              "转出存量房",
-              "存量房抵押",
-              "现房抵押",
+              "转出抵存量房-申请",
+              "转出存量房-申请",
+              "存量房抵押-申请",
+              "现房抵押-申请",
             ];
             this.typeArray = showMenu(
               menuarr,
