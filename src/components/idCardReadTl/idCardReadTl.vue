@@ -30,7 +30,7 @@ export default {
 		statusFn(){
 			if(window.CertCtl&&window.CertCtl.getStatus){
 				var ret = eval('(' +window.CertCtl.getStatus()+ ')');
-				if(ret.resultFlag==0){
+				if(ret.resultFlag==0&&this.$bit.deviceType=='PC'){
 					this.isSupport = true;
 				}else{
 					this.isSupport = false;

@@ -7,6 +7,10 @@ import store from './store/index';
 import VueImageSwipe from 'vue-image-swipe';
 import 'vue-image-swipe/dist/vue-image-swipe.css';
 
+//引入滑动验证组件
+import SlideVerify from 'vue-monoplasty-slide-verify';
+Vue.use(SlideVerify);
+
 //引入loading组件
 import Loading from './components/Loading'
 Vue.use(Loading)
