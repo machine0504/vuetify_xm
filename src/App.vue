@@ -290,10 +290,22 @@ export default {
 		
 		//扫描二维码
 		fnScan() {
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
 					if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
-							this.$bit.router.replace(url.result.split('bitscan')[1]);
+							// 扫码人脸识别
+							if(this.$bit.deviceType=='Mobile'){
+								window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
+									if(res2.msg == "活体核验成功"){
+										this.$bit.router.replace(url.result.split('bitscan')[1]);
+									}else{
+										this.$message.error(res2.msg);
+									}
+								}).catch(err=>{})
+							}else{
+								this.$bit.router.replace(url.result.split('bitscan')[1]);
+							}	
 						} else {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
 							this.$bit.router.replace('/index');
@@ -357,7 +369,19 @@ export default {
 			//识别结果
 			if (html.indexOf('bitscan') == 0) {
 				if (this.$route.path == '/index') {
-					this.$bit.router.replace(html.split('bitscan')[1]);
+					// 扫码人脸识别
+					if(this.$bit.deviceType=='Mobile'){
+						window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
+							if(res2.msg == "活体核验成功"){
+								this.$bit.router.replace(html.split('bitscan')[1]);
+							}else{
+								this.$message.error(res2.msg);
+							}
+						}).catch(err=>{})
+					}else{
+						this.$bit.router.replace(html.split('bitscan')[1]);
+					}	
+					
 				} else {
 					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
 					this.$bit.router.replace('/index');
