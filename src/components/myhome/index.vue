@@ -129,9 +129,13 @@
       <v-card-actions v-if="!childshow">
         <span style="margin-left:8px">{{cgrqch}}</span>
         <v-spacer></v-spacer>
-        <v-btn dark color="primary" fab x-small @click="addchild">
-          <v-icon size="24">mdi-plus</v-icon>
-        </v-btn>
+				<template>
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn2"></id-card-read-tl>
+					<v-btn dark color="primary" fab x-small @click="addchild">
+					  <v-icon size="24">mdi-plus</v-icon>
+					</v-btn>
+				</template>
+        
       </v-card-actions>
     </v-card>
   </v-container>
