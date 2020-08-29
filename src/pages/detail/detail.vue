@@ -119,7 +119,7 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:0"></jdht>
 			</template>
 			<!-- 收件信息 -->
 			<!-- <template>
@@ -127,7 +127,7 @@
 			</template> -->
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?0:1"></ydht>
 			</template>
 
 			<!-- EMS -->
@@ -176,28 +176,31 @@
 						<v-row justify="center">
 							<template v-if="btnType.type=='sure'">
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<bit-tip v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<bit-tip v-else tip="确认以上信息如实有效" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+										<v-btn v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 										<v-btn class="px-2 mx-2" x-large color="primary" @click="ywConfirm(null)">确认并同意</v-btn>
 									</div>
 								</v-col>
 							</template>
 							<template v-if="btnType.type=='share'">
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<bit-tip v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<bit-tip v-else tip="确认以上信息如实有效" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+										<v-btn v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
 										<v-btn class="px-3 mx-2" x-large color="primary" @click="shareFn(null)">分享二维码给{{btnType.str}}</v-btn>
 									</div>
 								</v-col>
 							</template>
 							<template v-if="btnType.type=='submit'">
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<bit-tip v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
+									<bit-tip v-else tip="确认以上信息如实有效" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
-										<v-btn class="px-3 mx-2" x-large color="primary" @click="submitFn(null)">提交管理部门</v-btn>
+										<v-btn v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
+										<v-btn v-if="roleTypeData.isCjr=='是'" class="px-3 mx-2" x-large color="primary" @click="submitFn(null)">提交管理部门</v-btn>
 									</div>
 								</v-col>
 							</template>
@@ -286,7 +289,7 @@ export default {
 				jdht: "付款信息",
 				express: "EMS快递",
 				jtinfo:0,
-				ignoreLb:['经纪企业','住建/房管','资规局','法院','银行'],
+				ignoreLb:['经纪企业','住建/房管','资规局','法院'],
 	    }
 	},
 	async activated(){
@@ -595,7 +598,7 @@ export default {
 							if(+this.confirmData.brsfty==1){
 								//本人已确认
 								this.btnType.type = 'share';
-								this.btnType.str = '共有人';
+								this.btnType.str = this.roleTypeData.roleJd=='抵押权人'?jdStr:'共有人';
 								this.btnType.path = '/detail';
 								this.btnType.param = '';
 							}else{
@@ -633,21 +636,40 @@ export default {
 			this.isLoad = false;
 			await this.$loading.hide();
 		},
+		//签名确认
+		async signature(callback){
+			if(this.$bit.deviceType=='Mobile'){
+				await this.$signature().then(async base64=>{
+					await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+						if (callback) {callback();}
+					})   
+				}).catch(async err=>{
+					await this.$loading.hide();
+				})	
+			}else{
+				if (callback) {callback();}
+			}
+			
+		},
 		//确认
 		async ywConfirm(callback){
-			await this.$loading.show();
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
-				if (callback) {
-					callback();
-				}else{
+			//签名
+			await this.signature(async ()=>{
+				await this.$loading.show();
+				await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
+					if (callback) {
+						callback();
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('确认成功',[{text:'知道了',onPress:async()=>{
+							await this.init();
+						}}])
+					}
+				}).catch(async err=>{
 					await this.$loading.hide();
-					await this.$confirm('确认成功',[{text:'知道了',onPress:async()=>{
-						await this.init();
-					}}])
-				}
-			}).catch(async err=>{
-				await this.$loading.hide();
+				})
 			})
+			
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
