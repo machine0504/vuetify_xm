@@ -434,6 +434,18 @@ export default {
 
 				//保存数据
 				if(canSave){
+
+					//ems-----------
+						//输出确认修改未选择EMS，数据保存不带默认的省、市、区(县)
+					for(let i = 0; this.modulesData.kdxx.length > i; i++){
+						if(!this.modulesData.kdxx[i].grqch && !this.modulesData.kdxx[i].lxxxdz && !this.modulesData.kdxx[i].yddhhm){
+							this.modulesData.kdxx[i].lxs = '';
+							this.modulesData.kdxx[i].lxshi = '';
+							this.modulesData.kdxx[i].lxqx = '';
+						}
+					}
+					//ems-----------
+
 					await this.$api.saveData(this.modulesData).then(async res=>{
 						this.ywbh = res;
 						if(callback){callback()}

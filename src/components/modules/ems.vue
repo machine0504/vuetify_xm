@@ -5,35 +5,42 @@
 			<bit-title :title="title"></bit-title>
 		</div>
 		<template>
-			<div class="modules-content" v-for="(kdxx, index) in kdxxData" :key="'index2_' + index">
-				<v-card class="pt-6" outlined>
-					<v-card-text class="pa-2 pb-3">
-						<v-row class="pa-0 ma-0">
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人姓名" v-model="kdxx.grqch"></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人电话" v-model="kdxx.yddhhm"></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在省" :items="provinceData" v-model="kdxx.lxs" item-text="name" item-value="name" @change="selectProvince(kdxx.lxs,index)"></bit-select>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在市" :items="cityData" v-model="kdxx.lxshi" item-text="name" item-value="name" @change="selectCity(kdxx.lxshi,index)"></bit-select>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在区县" :items="areaData" v-model="kdxx.lxqx"></bit-select>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="详细地址" v-model="kdxx.lxxxdz"></bit-input>
-							</v-col>
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人邮编" v-model="kdxx.yzbm"></bit-input>
-							</v-col>
-						</v-row>
-					</v-card-text>
-				</v-card>
-			</div>
+			<v-expansion-panels focusable v-model="panel" multiple :readonly="needeRequired">
+				<v-expansion-panel v-for="(item, i) in 1" :key="i">
+					<v-expansion-panel-header>收件信息</v-expansion-panel-header>
+					<v-expansion-panel-content class="expan">
+						<div class="modules-content" v-for="(kdxx, index) in kdxxData" :key="'index2_' + index">
+							<v-card class="pt-6" outlined>
+								<v-card-text class="pa-2 pb-3">
+									<v-row class="pa-0 ma-0">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人姓名" v-model="kdxx.grqch"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人电话" v-model="kdxx.yddhhm"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在省" :items="provinceData" v-model="kdxx.lxs" item-text="name" item-value="name" @change="selectProvince(kdxx.lxs,index)"></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在市" :items="cityData" v-model="kdxx.lxshi" item-text="name" item-value="name" @change="selectCity(kdxx.lxshi,index)"></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-select :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" label="所在区县" :items="areaData" v-model="kdxx.lxqx"></bit-select>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="详细地址" v-model="kdxx.lxxxdz"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<bit-input :required="needeRequired ? true:false" :rules="needeRequired ? formRules.NOEmpty:formRules.ok" auto-grow label="收件人邮编" v-model="kdxx.yzbm"></bit-input>
+										</v-col>
+									</v-row>
+								</v-card-text>
+							</v-card>
+						</div>
+					</v-expansion-panel-content>
+				</v-expansion-panel>
+			</v-expansion-panels>
 		</template>
 	</div>
 </template>
@@ -59,6 +66,7 @@ export default {
 	},
 	data() {
 		return {
+			panel: [],//展开项
             kdxxData:[],
             formRules,
 			//ems------
@@ -73,7 +81,8 @@ export default {
         this.kdxxData = this.data;
         for(let i = 0; this.kdxxData.length > i; i++){
             if(this.kdxxData[i].grqch || this.kdxxData[i].lxxxdz || this.kdxxData[i].yddhhm){
-                this.needeRequired = true;//如果有其中一个有值则都必填，否则是非必填
+				this.needeRequired = true;//如果有其中一个有值则都必填，否则是非必填
+				this.panel = [0];//如果是必填则默认展开
             }
         }
         //ems----

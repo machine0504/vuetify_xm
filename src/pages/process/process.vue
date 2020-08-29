@@ -383,17 +383,22 @@ export default {
 						this.processData[i].yongShi = (dateB - dateA)/1000;
 						this.zongYongShi = this.zongYongShi + this.processData[i].yongShi;
 
-						this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
-						// if(this.processData[i].yongShi > 59){
-						// 	this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
-						// }else{
-						// 	this.processData[i].yongShi = this.processData[i].yongShi + "秒";
-						// }
+						// this.processData[i].yongShi = (this.processData[i].yongShi/60).toFixed(2) + "分钟";
+						if(this.processData[i].yongShi > 60){
+							this.processData[i].yongShi = parseInt(this.processData[i].yongShi/60) + "分钟" + this.processData[i].yongShi%60 + "秒";
+						}else{
+							this.processData[i].yongShi = this.processData[i].yongShi + "秒";
+						}
 					}else{
 						this.processData[i].yongShi = null;
 					}
 				}
-				this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
+				// this.zongYongShi = (this.zongYongShi/60).toFixed(2) + "分钟";
+				if(this.zongYongShi > 60){
+					this.zongYongShi = parseInt(this.zongYongShi/60) + "分钟" + this.zongYongShi%60 + "秒";
+				}else{
+					this.zongYongShi = this.zongYongShi + "秒";
+				}
 				this.spyjData = [];
 				if(this.processData[3].zt){
 					if((this.processData[3].zt == 1) && this.processData[3].yjnr){

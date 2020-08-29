@@ -114,7 +114,7 @@ export default {
 			let res2 = window.CmCaptureOcx.StartRun(this.opentIndex);
 			console.log('初始化2:',res2)
 			
-			let res3 = window.CmCaptureOcx.SetResolution(4);
+			let res3 = window.CmCaptureOcx.SetResolution(5);
 			console.log('初始化3:',res3)
 			
 			let res4 = window.CmCaptureOcx.SetFileType(1);
