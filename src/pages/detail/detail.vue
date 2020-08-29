@@ -126,8 +126,6 @@
 				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
 			</template> -->
 			<!-- 收款信息 -->
-
-
 			<template>
 				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
 			</template>
