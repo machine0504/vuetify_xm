@@ -781,10 +781,22 @@ export default {
     //有目标页跳转目标页
     async topathFn() {
       let _topath_ = await this.$bit.storage.getItem("_topath");
-      await this.$bit.storage.removeItem("_topath");
+			await this.$bit.storage.removeItem("_topath");
       //console.log('获取跳转目标:', decodeURIComponent(_topath_));
       if (_topath_ && _topath_ != null && _topath_ != "null") {
-        await this.$bit.router.push(decodeURIComponent(_topath_));
+				//买方 扫码是要人脸识别
+				if(this.$bit.deviceType=='Mobile'){
+					await window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
+						if(res2.msg == "活体核验成功"){
+							await this.$bit.router.push(decodeURIComponent(_topath_));
+						}else{
+							this.$message.error(res2.msg);
+						}
+					}).catch(err=>{})
+				}else{
+					await this.$bit.router.push(decodeURIComponent(_topath_));
+				}
+        
       }
     },
     //切换体验师
