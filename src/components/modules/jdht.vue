@@ -16,13 +16,24 @@
                   v-model="busiDaTa.zjjg_fkfqc"
                   itemValue="grqch"
                   itemText="grqch"
+                  :disabled="dis===1?false:true"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="付款方银行卡号" v-model="busiDaTa.zjjg_fkfyhkh"></bit-input>
+                <bit-input
+                  auto-grow
+                  label="付款方银行卡号"
+                  v-model="busiDaTa.zjjg_fkfyhkh"
+                  :disabled="dis===1?false:true"
+                ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="付款方开户银行" v-model="busiDaTa.zjjg_fkfkhyh"></bit-input>
+                <bit-input
+                  auto-grow
+                  label="付款方开户银行"
+                  v-model="busiDaTa.zjjg_fkfkhyh"
+                  :disabled="dis===1?false:true"
+                ></bit-input>
               </v-col>
             </v-row>
           </v-card-text>
@@ -56,12 +67,17 @@ export default {
         return {};
       },
     },
+    dis: {
+      type: Number,
+      default: 1,
+    },
   },
   created() {
     this.grData = this.item;
     console.log(898, this.grData);
     this.busiDaTa = this.data;
-    this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
+    console.log(991,this.data)
+    // this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
   },
   watch: {
     data(nVal, oVal) {
