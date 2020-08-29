@@ -1,7 +1,12 @@
 <template>
   <v-container fluid>
     <v-card outlined>
-      <bit-title title="如实申报家庭住房套数承诺书" style="margin-left:16px"></bit-title>
+      <div class="l">
+        <span class="stripe"></span>
+        <span class="title-text">
+          <span>如实申报家庭住房套数承诺书</span>
+        </span>
+      </div>
       <v-card-text class="text--primary" style="padding-bottom:0">
         <div
           style="text-indent:20px;"
@@ -12,7 +17,7 @@
         <div style="text-indent:20px;" v-if="grData.grlb==='出让方'">卖方家庭住房套数申报（登记在本人、配偶名下的住房,含本次出售的房屋）</div>
         <div style="text-indent:20px;" v-else>买方家庭住房套数申报（登记在本人、配偶名下的住房,含本次购买的房屋）</div>
       </v-card-text>
-      <v-card-actions  v-if="grData.grlb==='出让方'">
+      <v-card-actions v-if="grData.grlb==='出让方'">
         <v-container>
           <v-row>
             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -45,7 +50,7 @@ export default {
   data() {
     return {
       radioGroup: 0,
-      radioGroup1:0,
+      radioGroup1: 0,
       grData: {},
     };
   },
@@ -76,3 +81,25 @@ export default {
   },
 };
 </script>
+<style lang="scss" scoped>
+.l {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+  margin-left: 16px;
+  .title-text {
+    font-size: 18px;
+    letter-spacing: 1px;
+    line-height: 44px;
+  }
+  .stripe {
+    display: inline-block;
+    width: 6px;
+    min-width: 6px;
+    height: 22px;
+    background-color: #f0ad4e;
+    margin-right: 8px;
+  }
+}
+</style>

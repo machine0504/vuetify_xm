@@ -1,7 +1,12 @@
 <template>
   <v-container fluid>
     <v-card outlined>
-      <bit-title title="据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写" style="margin-left:16px"></bit-title>
+      <div class="l">
+        <span class="stripe"></span>
+        <span class="title-text">
+          <span>据税务要求,不动产交易需统计买卖双方的配偶及未满18周岁子女信息,请如实填写</span>
+        </span>
+      </div>
       <!-- 配偶信息/监护人 -->
       <v-card-actions>
         <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
@@ -81,7 +86,7 @@
       <div v-for="(item1,i) in grData.jtcy" :key="'index'+i">
         <div v-if="item1.grlb==='未成年子女'">
           <v-card-actions>
-            <span style="margin-left:8px">{{cgrqch}}</span>
+            <span style="margin-left:8px">{{cgrqch1}}</span>
             <v-spacer></v-spacer>
             <v-btn dark color="error" fab x-small @click="cdelete(i)" v-if="!childshow">
               <v-icon size="24">mdi-minus</v-icon>
@@ -157,6 +162,7 @@ export default {
       //添加未成年子女信息
       childshow: true,
       cgrqch: "添加未成年子女信息",
+      cgrqch1: "未成年子女信息",
       formrules: {
         namerules: [(v) => !!v || "姓名不能为空"],
         mobilerules: [
@@ -189,13 +195,21 @@ export default {
   },
   async created() {
     this.grData = this.data;
+    console.log(456,this.grData)
     this.ydgrData = this.ydgr;
-    console.log(458, this.ydgrData);
     if (this.grData.jtcy === null || !this.grData.jtcy) {
       this.grData.jtcy = [];
-      console.log(123);
     }
-    console.log(789, this.grData);
+    if(this.grData.jtcy.length>0){
+      this.grData.jtcy.forEach(v=>{
+        if(v.grlb==='配偶'){
+          this.wifeshow=false
+          this.wgrqch='配偶信息'
+        }else{
+          this.childshow=false
+        }
+      })
+    }
   },
   watch: {
     data(nVal, oVal) {
