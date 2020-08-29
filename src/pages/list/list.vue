@@ -354,7 +354,7 @@ export default {
 			this.$bit.router.push('/louPanBiao', { ...this.searchedKeyword,hdczqllb:this.ywdy.hddy.hdczqllb, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
 		},
 		//申请
-		goApplyFn(item){
+		async goApplyFn(item){
 			let path ;
 			if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
 			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
@@ -372,6 +372,19 @@ export default {
 			console.log(path)
 			if(path){
 				this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+				
+				//人脸识别
+				// if(this.$bit.deviceType=='Mobile'){
+				// 	await window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
+				// 		if(res2.msg == "活体核验成功"){
+				// 			this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+				// 		}else{
+				// 			this.$message.error(res2.msg);
+				// 		}
+				// 	}).catch(err=>{})
+				// }else{
+				// 	this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+				// }
 			}
 		},
 		//地图
