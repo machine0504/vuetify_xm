@@ -273,8 +273,6 @@ function userRouter(res, grlb, typeArray) {
         }
     });
     return typeArray
-
-
 }
 //去除重复名称
 function deleteName(typeArray) {
