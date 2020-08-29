@@ -163,7 +163,6 @@
 					</div>
 				</div>
 			</template>
-			
 		</v-form>
 		
 	</div>
