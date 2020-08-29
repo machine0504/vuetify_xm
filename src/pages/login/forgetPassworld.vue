@@ -136,7 +136,7 @@ export default {
               //获取用户信息
               this.$api.getGrInfo().then(async (res3) => {
                 //存到vuex
-                res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+                res3.userinfo.dqdwlb = res3.dqdwlb[0].dwlb;
                 await this.$store.commit("userInfo/set", res3);
                 await this.$router.replace("/index");
               });
