@@ -54,7 +54,7 @@
 
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="jtinfo"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
