@@ -15,6 +15,7 @@
                   suffix="元"
                   uppercase
                   v-model="busiDaTa.zjjg_jgje"
+                  :disabled="dis===1?false:true"
                 ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -25,6 +26,7 @@
                   :items="items"
                   item-text="dicvalue"
                   item-value="dicvalue"
+                  :disabled="dis===1?false:true"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -35,13 +37,14 @@
                   v-model="busiDaTa.zjjg_skfqc"
                   itemValue="grqch"
                   itemText="grqch"
+                  :disabled="dis===1?false:true"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="收款方银行卡号" v-model="busiDaTa.zjjg_skfyhkh"></bit-input>
+                <bit-input auto-grow label="收款方银行卡号" v-model="busiDaTa.zjjg_skfyhkh" :disabled="dis===1?false:true"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="收款方开户银行" v-model="busiDaTa.zjjg_skfkhyh"></bit-input>
+                <bit-input auto-grow label="收款方开户银行" v-model="busiDaTa.zjjg_skfkhyh" :disabled="dis===1?false:true"></bit-input>
               </v-col>
             </v-row>
           </v-card-text>
@@ -102,8 +105,13 @@ export default {
         return {};
       },
     },
+    dis:{
+      type:Number,
+      default:1
+    }
   },
   async created() {
+    console.log(this.dis)
     await this.$http.get('/dictionary/getDic/zjjgyhmc').then(res=>{
       this.items=res
     })
