@@ -114,10 +114,10 @@
 						</v-btn>
 					</div>
 				</div>
-				<!-- 登记费和工本费 -->
+				<!-- 缴费项目名称 -->
 				<template v-if="ywbh&&fyData.length>0">
 					<div class="modules-div">
-						<div class="bit-title"><bit-title title="登记费和工本费"></bit-title></div>
+						<div class="bit-title"><bit-title title="缴费项目名称"></bit-title></div>
 						<div class="modules-content">
 							<v-card outlined>
 								<v-card-text class="pa-2 pb-3">
@@ -472,7 +472,7 @@ export default {
 			//保存
 			await this.saveFn(async()=>{
 				await this.getRightHolderConfirmData(async ()=>{
-					await this.getBdcFeiYongFn(async ()=>{
+					await this.dealBdcFeiYongFn(async ()=>{
 						//获取合同
 						await this.queryhtpageFn(async()=>{
 							if(this.htwh){
@@ -485,8 +485,8 @@ export default {
 				})
 			});
 		},
-		//根据ywbh获取登记费和工本费
-		async getBdcFeiYongFn(callback){
+		//根据ywbh计算登记费和工本费
+		async dealBdcFeiYongFn(callback){
 			await this.$http.post('/sfzj/dealBdcFeiYong',{ywbh:this.ywbh},{bitload:false}).then(async res=>{
 				this.fyData = res;
 				if(callback){callback()}

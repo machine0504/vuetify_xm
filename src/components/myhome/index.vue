@@ -11,9 +11,13 @@
       <v-card-actions>
         <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
         <v-spacer></v-spacer>
-        <v-btn dark color="primary" fab x-small @click="addWife" v-if="wifeshow">
-          <v-icon size="24">mdi-plus</v-icon>
-        </v-btn>
+				<template v-if="wifeshow">
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn1"></id-card-read-tl>
+					<v-btn dark color="primary" fab x-small @click="addWife" >
+					  <v-icon size="24">mdi-plus</v-icon>
+					</v-btn>
+				</template>
+        
         <v-btn dark color="error" fab x-small @click="wdelete" v-if="!wifeshow">
           <v-icon size="24">mdi-minus</v-icon>
         </v-btn>
@@ -72,9 +76,12 @@
       <v-card-actions v-if="childshow">
         <span style="margin-left:8px">{{cgrqch}}</span>
         <v-spacer></v-spacer>
-        <v-btn dark color="primary" fab x-small @click="addchild">
-          <v-icon size="24">mdi-plus</v-icon>
-        </v-btn>
+				<template>
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn2"></id-card-read-tl>
+					<v-btn dark color="primary" fab x-small @click="addchild">
+					  <v-icon size="24">mdi-plus</v-icon>
+					</v-btn>
+				</template>
       </v-card-actions>
       <div v-for="(item1,i) in grData.jtcy" :key="'index'+i">
         <div v-if="item1.grlb==='未成年子女'">
@@ -127,15 +134,22 @@
       <v-card-actions v-if="!childshow">
         <span style="margin-left:8px">{{cgrqch}}</span>
         <v-spacer></v-spacer>
-        <v-btn dark color="primary" fab x-small @click="addchild">
-          <v-icon size="24">mdi-plus</v-icon>
-        </v-btn>
+				<template>
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn2"></id-card-read-tl>
+					<v-btn dark color="primary" fab x-small @click="addchild">
+					  <v-icon size="24">mdi-plus</v-icon>
+					</v-btn>
+				</template>
+        
       </v-card-actions>
     </v-card>
   </v-container>
 </template>
 <script>
 export default {
+	components:{
+		idCardReadTl:()=>import('@/components/idCardReadTl/idCardReadTl'),
+	},
   data() {
     return {
       grData: {},
@@ -206,6 +220,18 @@ export default {
     },
   },
   methods: {
+		//身份证读卡器 1
+		idCardReadTlFn1(res){
+			this.grData.jtcy.push({
+			  grlb: "配偶",
+			  grqch: res.partyName,
+			  lxdh: "",
+			  zjlb: "居民身份证",
+			  zjhm: res.certNumber,
+			});
+			this.wifeshow = false;
+			this.$forceUpdate();
+		},
     //添加配偶
     addWife() {
       console.log(426, this.grData);
@@ -230,6 +256,18 @@ export default {
       this.grData.jtcy = data;
       this.wifeshow = true;
     },
+		//身份证读卡器 2
+		idCardReadTlFn2(res){
+			this.grData.jtcy.push({
+			  grlb: "未成年子女",
+			  grqch: res.partyName,
+			  lxdh: "",
+			  zjlb: "居民身份证",
+			  zjhm: res.certNumber,
+			});
+			this.childshow = false;
+			this.$forceUpdate();
+		},
     //添加未成年子女信息
     addchild() {
       this.grData.jtcy.push({
