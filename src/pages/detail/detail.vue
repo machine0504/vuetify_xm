@@ -607,7 +607,7 @@ export default {
 							}
 						}
 					}else if(+this.confirmData.jd_qlrsfty==1){
-						if(this.ywdy.hddy.hdczqllb=='所有权抵押'){
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 							if(this.roleTypeData.hasDyqr!='是'){
 								if(this.roleTypeData.isJd=='是'){
 									this.btnType.type = 'share';
