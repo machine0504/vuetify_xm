@@ -784,9 +784,10 @@ export default {
 			await this.$bit.storage.removeItem("_topath");
       //console.log('获取跳转目标:', decodeURIComponent(_topath_));
       if (_topath_ && _topath_ != null && _topath_ != "null") {
-				//买方 扫码是要人脸识别
+				let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+				// 扫码人脸识别
 				if(this.$bit.deviceType=='Mobile'){
-					await window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
+					await window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
 						if(res2.msg == "活体核验成功"){
 							await this.$bit.router.push(decodeURIComponent(_topath_));
 						}else{
