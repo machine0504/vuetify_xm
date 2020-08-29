@@ -23,6 +23,7 @@
     "qs": "^6.9.4",
     "url-search-params-polyfill": "^8.1.0",
     "vue": "^2.6.11",
+    "vue-monoplasty-slide-verify": "^1.1.3",
     "vue-router": "^3.0.3",
     "vue-touch": "^2.0.0-beta.4",
     "vuetify": "~2.2.11",
