@@ -504,6 +504,7 @@ export default {
 		//判断按钮
 		async btnTypeFn(callback){
 			let jdStr1='';
+			let jdQl1='';
 			let jdStr='';
 			let jdQl='';
 			let ydStr='';
@@ -511,7 +512,7 @@ export default {
 			this.pageConfig.sort.forEach(val=>{
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='抵押权'&&val.module=='jd_gr'){
 					jdStr1=val.showName;
-					jdQl="jd_dyq";
+					jdQl1="jd_dyq";
 				}
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 					jdStr=val.showName;
@@ -614,7 +615,7 @@ export default {
 									this.btnType.type = 'share';
 									this.btnType.str = jdStr1;
 									this.btnType.path = '/validatecode';
-									this.btnType.param = 'autofill=jd_dyq';
+									this.btnType.param = 'autofill='+jdQl1;
 								}
 							}else{
 								if(this.roleTypeData.isCjr=='是'){

@@ -72,7 +72,7 @@
               align="center"
               justify="center"
               md="2"
-              v-if="listshow&&wfqtest===1218703"
+              v-if="listshow&&wfqtest==='511022198203255536'"
               @click=" () => { $router.push('/apitest'); } "
             >
               <v-img
@@ -336,7 +336,7 @@ export default {
         ]);
       }
     }
-    this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).grxh;
+    this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
