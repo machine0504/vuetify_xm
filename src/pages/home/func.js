@@ -8,19 +8,19 @@ function menuRouter(res, dwlb, typeArray) {
         for (let sunItem of item.children) {
             try {
                 typeArray.push({
-                    name: sunItem.hdtb.indexOf("/") == -1 ? sunItem.hdtb : sunItem.hdtb.split("/")[0],
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
                     fn: () => {
                         Vue.prototype.$bit.router.push(
-                            sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
                             true
                         );
                     },
                     show: true,
                     src: (function () {
                         try {
-                            return item.hdtb.indexOf("/") == -1
-                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            return item.sjywmc.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                         } catch (e) {
                             return require("../../assets/icon.png")
                         }
@@ -29,6 +29,7 @@ function menuRouter(res, dwlb, typeArray) {
             } catch (e) {
                 console.log(e)
             }
+
         }
     });
     return typeArray
@@ -63,9 +64,9 @@ function menuRouter1(res, dwlb, typeArray) {
                         show: true,
                         src: (function () {
                             try {
-                                return item.hdtb.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                                    : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                                return item.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                             } catch (e) {
                                 return require("../../assets/icon.png")
                             }
@@ -95,9 +96,9 @@ function menuRouter1(res, dwlb, typeArray) {
                         show: true,
                         src: (function () {
                             try {
-                                return item.hdtb.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                                    : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                                return item.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                             } catch (e) {
                                 return require("../../assets/icon.png")
                             }
@@ -126,9 +127,9 @@ function menuRouter1(res, dwlb, typeArray) {
                     show: true,
                     src: (function () {
                         try {
-                            return item.hdtb.indexOf("/") == -1
-                                ? require(`../../assets/icon/${item.hdtb}${dwlb}.svg`)
-                                : require(`../../assets/icon/${item.hdtb.split("/")[0]}${dwlb}.svg`)
+                            return item.sjywmc.indexOf("/") == -1
+                                ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
                         } catch (e) {
                             return require("../../assets/icon.png")
                         }
@@ -187,7 +188,7 @@ function menuRouter3(res, typeArray) {
                 name: sunItem.llywmc + '-' + sunItem.hdmc, //业务名称+步骤
                 fn: () => {
                     Vue.prototype.$bit.router.push(
-                        sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                        sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                     );
                 },
                 show: true,
@@ -214,37 +215,37 @@ function userRouter(res, grlb, typeArray) {
     res.forEach((item, i) => {
         //消费者
         for (let sunItem of item.children) {
-            if (sunItem.hdtb === "转出抵存量房/转入抵存量房" || sunItem.hdtb === "转出存量房/转入存量房") {
+            if (sunItem.sjywmc === "转出抵存量房/转入抵存量房" || sunItem.sjywmc === "转出存量房/转入存量房") {
                 typeArray.push(
                     {
-                        name: sunItem.hdtb.split("/")[1],
+                        name: sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
                         fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
                         },
                         show: true,
                         src: (function () {
                             try {
-                                return sunItem.hdtb.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.hdtb}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.hdtb.split("/")[1]}${grlb}.svg`)
+                                return sunItem.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
+                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                             } catch (e) {
                                 return require("../../assets/icon.png")
                             }
                         }())
                     },
                     {
-                        name: sunItem.hdtb.split("/")[0],
+                        name: sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
                         fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
                         },
                         show: true,
                         src: (function () {
                             try {
-                                return sunItem.hdtb.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.hdtb}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.hdtb.split("/")[1]}${grlb}.svg`)
+                                return sunItem.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
+                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                             } catch (e) {
                                 return require("../../assets/icon.png")
                             }
@@ -253,16 +254,16 @@ function userRouter(res, grlb, typeArray) {
                 );
             } else {
                 typeArray.push({
-                    name: sunItem.hdtb.indexOf("/") == -1 ? sunItem.hdtb : sunItem.hdtb.split("/")[1],
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
                     fn: () => {
-                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~')==-1?sunItem.hddyymxh:sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
                     show: true,
                     src: (function () {
                         try {
-                            return sunItem.hdtb.indexOf("/") == -1
-                                ? require(`../../assets/icon/${sunItem.hdtb}${grlb}.svg`)
-                                : require(`../../assets/icon/${sunItem.hdtb.split("/")[1]}${grlb}.svg`)
+                            return sunItem.sjywmc.indexOf("/") == -1
+                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
+                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
                         } catch (e) {
                             return require("../../assets/icon.png")
                         }
