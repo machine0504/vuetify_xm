@@ -77,6 +77,9 @@ export default {
     console.log(898, this.grData);
     this.busiDaTa = this.data;
     console.log(991,this.data)
+    if(!this.busiDaTa.zjjg_fkfqc||this.busiDaTa.zjjg_fkfqc===''){
+       this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
+    }
     // this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
   },
   watch: {
