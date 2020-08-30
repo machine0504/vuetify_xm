@@ -298,7 +298,7 @@ export default {
 					  alert("res")
 					  alert(JSON.stringify(res))
 					})
-				},0)
+				},500)
 				
 			})
 			
@@ -320,7 +320,7 @@ export default {
 											this.$message.error(res2.msg);
 										}
 									}).catch(err=>{})
-								},300)
+								},1000)
 							}else{
 								this.$bit.router.replace(url.result.split('bitscan')[1]);
 							}	
