@@ -597,8 +597,14 @@ export default {
 							}
 							if(+this.confirmData.brsfty==1){
 								//本人已确认
+								if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+									if(this.roleTypeData.hasDyqr=='是'){
+										
+									}
+								}
 								this.btnType.type = 'share';
-								this.btnType.str = this.roleTypeData.roleJd=='抵押权人'?jdStr:'共有人';
+								
+								this.btnType.str = this.roleTypeData.roleJd=='抵押权人'?jdStr:'其他将登人';
 								this.btnType.path = '/detail';
 								this.btnType.param = '';
 							}else{

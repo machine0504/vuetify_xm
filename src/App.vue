@@ -4,7 +4,7 @@
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<v-img @click="cs" width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
@@ -287,22 +287,6 @@ export default {
 			  }
 			}, 15);
 		},
-		cs(){
-			window.bitPlugins.bitScan().then(async res=>{
-				let timer = setTimeout(async ()=>{
-					clearTimeout(timer);
-					window.bitPlugins.bitKyc({
-					  grqch: "王小天",//姓名
-					  zjhm: "513021198907262174"//身份证号
-					}).then(res=>{
-					  alert("res123")
-					  alert(JSON.stringify(res))
-					})
-				},1000)
-				
-			})
-			
-		},
 		//扫描二维码
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -315,14 +299,15 @@ export default {
 									clearTimeout(timer);
 									window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
 										if(res2.msg == "活体核验成功"){
-											this.$bit.router.replace(url.result.split('bitscan')[1]);
+											alert(url.result.split('bitscan')[1])
+											this.$bit.router.push(url.result.split('bitscan')[1]);
 										}else{
 											this.$message.error(res2.msg);
 										}
 									}).catch(err=>{})
 								},1000)
 							}else{
-								this.$bit.router.replace(url.result.split('bitscan')[1]);
+								this.$bit.router.push(url.result.split('bitscan')[1]);
 							}	
 						} else {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
