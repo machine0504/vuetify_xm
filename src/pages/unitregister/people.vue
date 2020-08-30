@@ -86,7 +86,7 @@ export default {
     other,
   },
   created() {
-    if (window.baseConfig.versionType=='铜陵') {
+    if (window.baseConfig.versionType == "铜陵") {
       this.istls = true;
     }
   },
@@ -457,6 +457,33 @@ export default {
                     },
                   ]);
                 }
+              });
+          }
+        } else {
+          if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
+            this.$http
+              .post("/v1/user/account/bindOrg", {
+                dwxh: this.dwlb === "研发人员" ? 520 : 521,
+                grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
+              })
+              .then((res) => {
+                this.$confirm("注册成功,请重新登录", [
+                  {
+                    text: "知道了",
+                    onPress: () => {
+                      //清除后台token
+                      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+                      this.$http.get("/sys/login/logout").then((res) => {
+                        this.$bit.storage.clear();
+                        this.$bit.session.clear();
+                        if (tempSelectList) {
+                          this.$bit.storage.setItem("tempSelectList",tempSelectList);
+                        }
+                        this.$router.push("/login");
+                      });
+                    },
+                  },
+                ]);
               });
           }
         }
