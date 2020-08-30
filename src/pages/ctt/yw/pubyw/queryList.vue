@@ -74,7 +74,6 @@
 		data: () => ({
 			ywbh: "",
 			zl: "",
-			llywmc: "",
 			yewuItems: [],
 			dialog: false,
 			click_item: {}, //选中某行进行处理
@@ -89,7 +88,6 @@
 		created() {
 			this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			this.ywxh = this.$route.query.ywxh;
-			this.llywmc = this.$route.query.llywmc ? this.$route.query.llywmc : "";
 			//console.log("this.grInfo",this.grInfo)
 			this.doFresh();
 		},
@@ -123,7 +121,7 @@
 			// 详情
 			detail(item) {
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
-				if (this.llywmc.indexOf("许可") > -1) {
+				if (item.llywmc.indexOf("许可") > -1) {
 					this.$bit.router.push('/detailYuShou', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
