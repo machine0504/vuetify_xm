@@ -4,7 +4,7 @@
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<v-img @click="cs" width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
@@ -287,7 +287,21 @@ export default {
 			  }
 			}, 15);
 		},
-		
+		cs(){
+			window.bitPlugins.bitKyc({
+			  grqch: "黄祖江",//姓名
+			  zjhm: "510121199602046718"//身份证号
+			}).then(res=>{
+			  alert("res")
+			  alert(JSON.stringify(res))
+			
+			}).catch(err=>{
+			  alert("err")
+			  alert(err)
+			  // this.$message.error(res);
+			  
+			})
+		},
 		//扫描二维码
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
