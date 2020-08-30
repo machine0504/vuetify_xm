@@ -151,4 +151,13 @@ h6 {
 .underline {
     text-decoration: underline;
 }
+.sign-img{
+    display: inline;
+    width: 300px;
+    height: 100px;
+}
+.sign-tip{
+    display: none;
+}
+
 `;
