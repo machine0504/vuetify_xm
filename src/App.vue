@@ -4,7 +4,7 @@
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<v-img @click="cs" width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
@@ -287,7 +287,17 @@ export default {
 			  }
 			}, 15);
 		},
-		
+		cs(){
+			alert(this.$route.path);
+			alert(this.$bit.deviceType);
+			window.bitPlugins.bitKyc({grqch: '王小天',zjhm: '513021198907262174'}).then(async res2=>{
+				if(res2.msg == "活体核验成功"){
+					alert(123)
+				}else{
+					this.$message.error(res2.msg);
+				}
+			}).catch(err=>{})
+		},
 		//扫描二维码
 		fnScan() {
 			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
