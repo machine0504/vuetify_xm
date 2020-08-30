@@ -299,13 +299,15 @@ export default {
 									clearTimeout(timer);
 									window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
 										if(res2.msg == "活体核验成功"){
-											alert(url.result.split('bitscan')[1])
-											this.$bit.router.push(url.result.split('bitscan')[1]);
+											let timer1 = setTimeout(()=>{
+												clearTimeout(timer1);
+												this.$bit.router.push(url.result.split('bitscan')[1]);
+											},800)
 										}else{
 											this.$message.error(res2.msg);
 										}
 									}).catch(err=>{})
-								},1000)
+								},800)
 							}else{
 								this.$bit.router.push(url.result.split('bitscan')[1]);
 							}	
