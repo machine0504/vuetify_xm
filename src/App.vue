@@ -295,10 +295,10 @@ export default {
 					  grqch: "王小天",//姓名
 					  zjhm: "513021198907262174"//身份证号
 					}).then(res=>{
-					  alert("res")
+					  alert("res123")
 					  alert(JSON.stringify(res))
 					})
-				},500)
+				},1000)
 				
 			})
 			
