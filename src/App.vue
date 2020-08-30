@@ -288,13 +288,20 @@ export default {
 			}, 15);
 		},
 		cs(){
-			window.bitPlugins.bitKyc({
-			  grqch: "王小天",//姓名
-			  zjhm: "513021198907262174"//身份证号
-			}).then(res=>{
-			  alert("res")
-			  alert(JSON.stringify(res))
+			window.bitPlugins.bitScan().then(async res=>{
+				let timer = setTimeout(async ()=>{
+					clearTimeout(timer);
+					window.bitPlugins.bitKyc({
+					  grqch: "王小天",//姓名
+					  zjhm: "513021198907262174"//身份证号
+					}).then(res=>{
+					  alert("res")
+					  alert(JSON.stringify(res))
+					})
+				},0)
+				
 			})
+			
 		},
 		//扫描二维码
 		fnScan() {
