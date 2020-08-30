@@ -377,19 +377,19 @@ export default {
   },
   methods: {
     async test() {
-        window.bitPlugins.bitKyc({
-          grqch: "黄祖江",//姓名
-          zjhm: "510121199602046718"//身份证号
-        }).then(res=>{
-          alert("res")
-          alert(JSON.stringify(res))
+        // window.bitPlugins.bitKyc({
+        //   grqch: "黄祖江",//姓名
+        //   zjhm: "510121199602046718"//身份证号
+        // }).then(res=>{
+        //   alert("res")
+        //   alert(JSON.stringify(res))
 
-        }).catch(err=>{
-          alert("err")
-          alert(err)
-          // this.$message.error(res);
+        // }).catch(err=>{
+        //   alert("err")
+        //   alert(err)
+        //   // this.$message.error(res);
           
-        })
+        // })
     },
     onFileSystemSuccess(fileSystem) {
       let _this = this;
