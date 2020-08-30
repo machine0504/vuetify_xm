@@ -377,64 +377,19 @@ export default {
   },
   methods: {
     async test() {
-      // function checkMobile() {
-      //     var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
-      //             "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
-      //             "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
-      //             "Opera Mini", "Opera Mobi",
-      //             "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
-      //             "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
-      //             "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
-      //     var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
-      //     var user_agent = navigator.userAgent.toString();
-      //     for (var i = 0; i < pda_user_agent_list.length; i++) {
-      //         if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
-      //             return true;
-      //         }
-      //     }
-      //     var appName = navigator.appName.toString();
-      //     for (var i = 0; i < pda_app_name_list.length; i++) {
-      //         if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
-      //             return true;
-      //         }
-      //     }
-      //     return false;
-      // }
-      // if (checkMobile()) {
-      //     //移动端
-      //     //do something
-      //     alert("移动端");
-      // }
-      // else {
-      //     //pc端
-      //     //do something
-      //     alert("pc端");
-      // }
-      // let u = navigator.userAgent;
-      // let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-      // let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-      // if(isAndroid){
-      //     //这个是安卓操作系统
-      //     alert("安卓操作系统");
-      // }
-      // if(isIOS){
-      //   //这个是ios操作系统
-      //   alert("ios操作系统");
-      // }
-      // window.location.href = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
-      // let  allurl = "http://yth.bit-service.com:30997/ii-ui/export/file/download?isup=1&wjxh=50&wjbm=YS2020082400013&id=1005&ywbh=2020082400013";
-      // fetch(allurl ,{
-      //   credentials: 'include',
-      // }).then(res => res.blob().then(blob => {
-      //   const a = document.createElement('a');
-      //   const url = window.URL.createObjectURL(blob);
-      //   let fname = 'download.pdf';
-      //   a.href = url;
-      //   a.download = url;
-      //   a.setAttribute('download', fname);
-      //   a.click();
-      //   window.URL.revokeObjectURL(url);
-      // }))
+        window.bitPlugins.bitKyc({
+          grqch: "黄祖江",//姓名
+          zjhm: "510121199602046718"//身份证号
+        }).then(res=>{
+          alert("res")
+          alert(JSON.stringify(res))
+
+        }).catch(err=>{
+          alert("err")
+          alert(err)
+          // this.$message.error(res);
+          
+        })
     },
     onFileSystemSuccess(fileSystem) {
       let _this = this;
