@@ -170,7 +170,9 @@ function menuRouter2(res, typeArray) {
             typeArray.push({
                 name: sunItem.llywmc + '-' + sunItem.hdmc,//业务名称+步骤
                 fn: () => {
-                    Vue.prototype.$bit.router.push(sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh, true);
+                    Vue.prototype.$bit.router.push(
+                        sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                    );
                 },
                 show: true,
                 src: require('../../assets/icon.png')
