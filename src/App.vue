@@ -375,18 +375,7 @@ export default {
 			if (html.indexOf('bitscan') == 0) {
 				if (this.$route.path == '/index') {
 					// 扫码人脸识别
-					if(this.$bit.deviceType=='Mobile'){
-						window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
-							if(res2.msg == "活体核验成功"){
-								this.$bit.router.replace(html.split('bitscan')[1]);
-							}else{
-								this.$message.error(res2.msg);
-							}
-						}).catch(err=>{})
-					}else{
-						this.$bit.router.replace(html.split('bitscan')[1]);
-					}	
-					
+					this.$bit.router.replace(html.split('bitscan')[1]);	
 				} else {
 					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
 					this.$bit.router.replace('/index');
@@ -646,7 +635,7 @@ export default {
 	position: fixed;
 	right:0;
 	bottom: 30px;
-	z-index: 2;
+	z-index: 5;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
