@@ -288,18 +288,15 @@ export default {
 			}, 15);
 		},
 		cs(){
-			window.bitPlugins.bitKyc({
-			  grqch: "黄祖江",//姓名
-			  zjhm: "510121199602046718"//身份证号
-			}).then(res=>{
-			  alert("res")
-			  alert(JSON.stringify(res))
-			
-			}).catch(err=>{
-			  alert("err")
-			  alert(err)
-			  // this.$message.error(res);
-			  
+			window.bitPlugins.bitScan().then(res=>{
+				window.bitPlugins.bitKyc({
+				  grqch: "王小天",//姓名
+				  zjhm: "513021198907262174"//身份证号
+				}).then(res=>{
+				  alert("res")
+				  alert(JSON.stringify(res))
+				
+				})
 			})
 		},
 		//扫描二维码
@@ -310,13 +307,16 @@ export default {
 						if (this.$route.path == '/index') {
 							// 扫码人脸识别
 							if(this.$bit.deviceType=='Mobile'){
-								window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
-									if(res2.msg == "活体核验成功"){
-										this.$bit.router.replace(url.result.split('bitscan')[1]);
-									}else{
-										this.$message.error(res2.msg);
-									}
-								}).catch(err=>{})
+								let timer = setTimeout(()=>{
+									clearTimeout(timer);
+									window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
+										if(res2.msg == "活体核验成功"){
+											this.$bit.router.replace(url.result.split('bitscan')[1]);
+										}else{
+											this.$message.error(res2.msg);
+										}
+									}).catch(err=>{})
+								},0)
 							}else{
 								this.$bit.router.replace(url.result.split('bitscan')[1]);
 							}	
