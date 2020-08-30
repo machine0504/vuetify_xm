@@ -589,21 +589,21 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
               // //去除重复名称
-              // this.typeArray = deleteName(this.typeArray);
+              this.typeArray = deleteName(this.typeArray);
               // //临时显示图标
               let menuarr = [
-                "卖抵期房",
-                "买抵期房",
-                "卖期房",
-                "买期房",
-                "卖抵现房",
-                "买抵现房",
-                "卖现房",
-                "买现房",
-                "转出抵存量房",
-                "转入抵存量房",
-                "转出存量房",
-                "转入存量房",
+                "卖抵期房-申请",
+                "买抵期房-申请",
+                "卖期房-申请",
+                "买期房-申请",
+                "卖抵现房-申请",
+                "买抵现房-申请",
+                "卖现房-申请",
+                "买现房-申请",
+                "转出抵存量房-申请",
+                "转入抵存量房-申请",
+                "转出存量房-申请",
+                "转入存量房-申请",
               ];
               this.typeArray = showMenu(
                 menuarr,
