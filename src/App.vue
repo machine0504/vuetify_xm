@@ -288,16 +288,19 @@ export default {
 			}, 15);
 		},
 		cs(){
-			if(this.$route.path == '/index'&&this.$bit.deviceType=='Mobile'){
-				alert(1111)
-			}
-			window.bitPlugins.bitKyc({grqch: '黄祖江',zjhm: '510121199602046718'}).then(async res2=>{
-				if(res2.msg == "活体核验成功"){
-					alert(222)
-				}else{
-					this.$message.error(res2.msg);
-				}
-			}).catch(err=>{})
+			window.bitPlugins.bitKyc({
+			  grqch: "黄祖江",//姓名
+			  zjhm: "510121199602046718"//身份证号
+			}).then(res=>{
+			  alert("res")
+			  alert(JSON.stringify(res))
+			
+			}).catch(err=>{
+			  alert("err")
+			  alert(err)
+			  // this.$message.error(res);
+			  
+			})
 		},
 		//扫描二维码
 		fnScan() {
