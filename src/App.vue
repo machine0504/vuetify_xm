@@ -288,11 +288,12 @@ export default {
 			}, 15);
 		},
 		cs(){
-			alert(this.$route.path);
-			alert(this.$bit.deviceType);
-			window.bitPlugins.bitKyc({grqch: '王小天',zjhm: '513021198907262174'}).then(async res2=>{
+			if(this.$route.path == '/index'&&this.$bit.deviceType=='Mobile'){
+				alert(1111)
+			}
+			window.bitPlugins.bitKyc({grqch: '黄祖江',zjhm: '510121199602046718'}).then(async res2=>{
 				if(res2.msg == "活体核验成功"){
-					alert(123)
+					alert(222)
 				}else{
 					this.$message.error(res2.msg);
 				}
