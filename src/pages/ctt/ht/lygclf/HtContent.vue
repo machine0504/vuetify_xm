@@ -40,16 +40,16 @@
         </p>
         <p>甲方自愿将所有的房屋及土地使用权转让给乙方。乙方已对甲方所要转让的不动产作了充分了解，愿意购买该不动产。</p>
         <p>不动产权证号：
-            <ht-auto-complete v-model="htnr.bdcqzh"
-                              :history.sync="history.bdcqzh"
+            <ht-auto-complete v-model="ywInfo.bdcqzh"
+                              read-only
                               xxl />
             房屋所有权证证号为:
-            <ht-auto-complete v-model="htnr.syqzzh"
-                              :history.sync="history.syqzzh"
+            <ht-auto-complete v-model="ywInfo.syqzzh"
+                              read-only
                               xxl />
             土地使用证号：
-            <ht-auto-complete v-model="htnr.tdsyzh"
-                              :history.sync="history.tdsyzh"
+            <ht-auto-complete v-model="ywInfo.tdsyzh"
+                              read-only
                               xxl />
         </p>
         <span v-for="(h,index) in ywInfo.h"
@@ -60,8 +60,8 @@
                                   read-only
                                   xxxl />
                 不动产单元号：
-                <ht-auto-complete v-model="htnr.bdcdyh"
-                                  :history.sync="history.bdcdyh"
+                <ht-auto-complete v-model="h.bdcdyh"
+                                  read-only
                                   xxl />
                 ,房屋建筑面积:
                 <ht-auto-complete v-model="h.jzmj"
@@ -76,34 +76,34 @@
         <p>
             土地性质：
             <ht-select :items="['国有','集体所有']"
-                       v-model="htnr.tdxz"
-                       :history.sync="history.tdxz" />
+                       v-model="ywInfo.jjjg.zdqllx"
+                       read-only />
             ，土地使用权取得方式：
             <ht-select :items="['出让','划拨']"
-                       v-model="htnr.tdhqfs"
-                       :history.sync="history.tdhqfs" />
+                       v-model="ywInfo.jjjg.zdqlxz"
+                       read-only />
             ，
             土地用途：
-            <ht-auto-complete v-model="htnr.tdyt"
-                              :history.sync="history.tdyt" />
+            <ht-auto-complete v-model="ywInfo.jjjg.tdyt"
+                              read-only />
             ，宗地面积：
-            <ht-auto-complete v-model="htnr.zdmj"
-                              :history.sync="history.zdmj"
+            <ht-auto-complete v-model="ywInfo.jjjg.zdmj"
+                              read-only
                               number
                               sm />
             平方米，土地分摊面积：
-            <ht-auto-complete v-model="htnr.tdftmj"
-                              :history.sync="history.tdftmj"
+            <ht-auto-complete v-model="ywInfo.jjjg.zdftmj"
+                              read-only
                               number
                               sm />
             平方米，
             土地使用权起止日期：
-            <ht-date-picker v-model="htnr.syqksrq"
-                            :history.sync="history.syqksrq"
+            <ht-date-picker v-model="ywInfo.jjjg.zdsyqqsrq"
+                            read-only
                             zh />
             至
-            <ht-date-picker v-model="htnr.syqjsrq"
-                            :history.sync="history.syqjsrq"
+            <ht-date-picker v-model="ywInfo.jjjg.zdsyqzzrq"
+                            read-only
                             zh />
             。
         </p>
@@ -118,8 +118,8 @@
 
         <p class="mt-3 mb-1"><strong>第三条</strong> 转让价款</p>
         <p>上述不动产交易转让价款总价为人民币
-            <ht-auto-complete v-model="htnr.t3d1"
-                              :history.sync="history.t3d1"
+            <ht-auto-complete v-model="ywInfo.t6p3_4"
+                              read-only
                               number
                               sm />
             元，（大写）
