@@ -113,7 +113,7 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :editAble="autofill=='jd_dyq'"></jdht>
 			</template>
 			<!-- 收件信息 -->
 			<!-- <template>
@@ -390,13 +390,13 @@ export default {
 					if(this.grInfo.dwinfo){
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
 									isExist = true;
 								}
 							});
@@ -405,13 +405,13 @@ export default {
 						//代表个人
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
 									isExist = true;
 								}
 							});
@@ -664,16 +664,22 @@ export default {
 		},
 		//确认保存
 		async saveAndConfirm(){
-			await this.signature(async ()=>{
-				await this.saveFn(async ()=>{
-					await this.ywConfirm(async ()=>{
-						await this.$loading.hide();
-						await this.$confirm('保存成功',[{text:'知道了',onPress:async()=>{
-							await this.$bit.router.replace('/list');
-						}}])
+			if (this.$refs.form.validate()) {
+				await this.signature(async ()=>{
+					await this.saveFn(async ()=>{
+						await this.ywConfirm(async ()=>{
+							await this.$loading.hide();
+							await this.$confirm('保存成功',[{text:'知道了',onPress:async()=>{
+								await this.$bit.router.replace('/list');
+							}}])
+						})
 					})
 				})
-			})
+			}else{
+				await this.$loading.hide();
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//提交审核
 		async submitFn(){
