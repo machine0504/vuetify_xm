@@ -1,6 +1,6 @@
 <template>
   <v-container fluid>
-    <v-card outlined>
+    <v-card outlined :disabled="!editAble">
       <div class="l">
         <span class="stripe"></span>
         <span class="title-text">
@@ -60,6 +60,10 @@ export default {
       default: () => {
         return {};
       },
+    },
+    editAble: {
+      type: Boolean,
+      default: true,
     },
   },
   async created() {
