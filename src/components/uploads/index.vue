@@ -148,15 +148,24 @@ export default {
         navigator.camera.getPicture(takeSuccess, onFail, {
           quality: 50, //像素质量[0,100]
           destinationType: Camera.DestinationType.DATA_URL,
-          sourceType: Camera.PictureSourceType.PHOTOLIBRARY,
         });
         //成功回调
         function takeSuccess(imageData) {
-          alert(imageData);
+        //   alert(imageData);
+          that.$http
+            .post("/file/upload", {
+              zjxh: this.wjxh,
+              ywbh: this.ywbh,
+              zjmc: this.wjmc,
+              imgdata: imageData,
+            })
+            .then((res) => {
+              this.uoloadList.push(res);
+            });
         }
         //失败回调
         function onFail(message) {
-          alert("Failed because: " + message);
+          this.$message.error("拍照失败");
         }
       } else {
         this.$message.error("请在app中进行操作");
