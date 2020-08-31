@@ -18,7 +18,7 @@
 			<!-- 所有权人新字段 -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<!-- 判断是开发企业的话 -->
-				<template v-if="grInfo.dqdwlb == '开发企业' ">
+				<template v-if="grInfo.dqdwlb == '开发企业' || grInfo.dqdwlb == '研发人员' || grInfo.dqdwlb == '体验用户'">
 					<bit-input required label="所有权人序号" v-model="zh1.syqr" v-show="false" auto-grow disabled></bit-input>
 					<bit-input required label="所有权人" v-model="zh1.syqrmc" auto-grow disabled></bit-input>
 				</template>
@@ -291,7 +291,7 @@
 		},
 		created() {
 			console.log("公共幢组件", this.zh1)
-			if (this.grInfo.dqdwlb == '开发企业' && this.isAdd) { //开发企业时，默认所有权人为自己
+			if ((this.grInfo.dqdwlb == '开发企业' || this.grInfo.dqdwlb == '体验用户' || this.grInfo.dqdwlb == '研发人员') && this.isAdd) { //开发企业时，默认所有权人为自己
 				this.zh1.syqr = this.grInfo.dwinfo.dwxh;
 				this.zh1.syqrmc = this.grInfo.dwinfo.dwqch;
 			}
