@@ -118,7 +118,7 @@
 
 				<!-- 上传资料 -->
 				<template v-if="zjlbData && zjlbData.length>0">
-					<up-load :uploadUnable="canEdit == false" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					<up-load :uploadAble="canEdit" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 				</template>
 
 				<!-- 按钮 -->
@@ -137,7 +137,7 @@
 
 
 				<!-- 按钮 -->
-				<div class="modules-div" v-else>
+				<div class="modules-div" v-if="canEdit">
 					<div class="btn-div">
 						<v-row justify="center">
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
