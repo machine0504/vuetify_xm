@@ -174,36 +174,12 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<template v-if="btnType.type=='sure'">
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
-									<bit-tip v-else tip="确认以上信息如实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
-										<v-btn class="px-2 mx-2" x-large color="primary" @click="ywConfirm(null)">确认并同意</v-btn>
-									</div>
-								</v-col>
-							</template>
-							<template v-if="btnType.type=='share'">
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
-									<bit-tip v-else tip="确认以上信息如实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
-										<v-btn class="px-3 mx-2" x-large color="primary" @click="shareFn(null)">分享二维码给{{btnType.str}}</v-btn>
-									</div>
-								</v-col>
-							</template>
-							<template v-if="btnType.type=='submit'">
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
-									<bit-tip v-else tip="确认以上信息如实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn v-if="roleTypeData.isYdXgr=='是'||roleTypeData.isJdXgr=='是'" class="px-2 mx-2" x-large color="primary" @click="saveFn(null)">保存</v-btn>
-										<v-btn v-if="roleTypeData.isCjr=='是'" class="px-3 mx-2" x-large color="primary" @click="submitFn(null)">提交管理部门</v-btn>
-									</div>
-								</v-col>
-							</template>
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
+								</div>
+							</v-col>
 						</v-row>
 					</div>
 				</div>
@@ -216,7 +192,7 @@
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 									<bit-tip tip="确认以上信息如实有效,修改后请保存" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-3 mx-2" x-large color="primary" @click="submitFn1()">提交管理部门</v-btn>
+										<v-btn class="px-3 mx-2" x-large min-width="100" color="primary" @click="submitFn1()">提交管理部门</v-btn>
 									</div>
 								</v-col>
 							</template>
@@ -264,10 +240,8 @@ export default {
 				roleTypeData:{},
 				confirmData:{},
 				btnType:{
-					type:'',
-					str:'',
-					path:'',
-					param:''
+					btns:[],
+					tip:''
 				},
 				qlDefaultData:{
 					jd:{
@@ -328,10 +302,8 @@ export default {
 			this.roleTypeData = {};
 			this.confirmData = {};
 			this.btnType = {
-				type:'',
-				str:'',
-				path:'',
-				param:''
+				btns:[],
+				tip:''
 			}
 			this.qlDefaultData = {
 				jd:{
@@ -491,6 +463,18 @@ export default {
 					}
 				}
 			})
+			if(this.modulesData.yd_gr.length>0){
+				this.roleTypeData.hasYd = '是';
+				this.roleTypeData.ydLen = this.modulesData.yd_gr.length;
+			}else{
+				this.roleTypeData.ydLen = 0;
+			}
+			if(this.modulesData.jd_gr.length>0){
+				this.roleTypeData.hasJd = '是';
+				this.roleTypeData.jdLen = this.modulesData.jd_gr.length;
+			}else{
+				this.roleTypeData.jdLen = 0;
+			}
 			//将登修改人
 			if(this.modulesData.xgr&&this.modulesData.xgr.jd_xgr&&this.grInfo.grxh==this.modulesData.xgr.jd_xgr.grxh){
 				this.roleTypeData.isJdXgr = '是';
@@ -499,7 +483,6 @@ export default {
 			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr&&this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
 				this.roleTypeData.isYdXgr = '是';
 			}
-			console.log(this.roleTypeData)
 			if(callback){callback()}
 		},
 		//判断按钮
@@ -543,100 +526,326 @@ export default {
 				}
 			})
 			
-			if(+this.confirmData.yd_qlrsfty==0){
-				//本人是否确认
-				if(this.grInfo.dwinfo){
-					this.confirmData.items.forEach(val=>{
-						if(val.sfyd.indexOf('已登')!=-1&&val.grqch==this.grInfo.dwinfo.dwqch&&val.zjhm==this.grInfo.dwinfo.zjhm){
-							this.confirmData.brsfty = val.qlrsfty;
-						}
-					})
-				}else{
-					this.confirmData.items.forEach(val=>{
-						if(val.sfyd.indexOf('已登')!=-1&&val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
-							this.confirmData.brsfty = val.qlrsfty;
-						}
-					})
-				}
-				if(+this.confirmData.brsfty==1){
-					//本人已确认
-					this.btnType.type = 'share';
-					this.btnType.str = '共有人';
-					this.btnType.path = '/detail';
-					this.btnType.param = '';
-				}else{
-					//本人未确认
-					this.btnType.type = 'sure';
-					this.btnType.str = '';
-					this.btnType.path = '';
-					this.btnType.param = '';
-				}
-			}else if(+this.confirmData.yd_qlrsfty==1){
-				if(this.modulesData.jd_gr.length==0){
-					//所有已登可分享
-					this.btnType.type = 'share';
-					this.btnType.str = jdStr;
-					this.btnType.path = '/validatecode';
-					this.btnType.param = 'autofill='+jdQl;
-				}else{
-					if(+this.confirmData.jd_qlrsfty==0){
-						if(this.roleTypeData.isJd=='是'){
-							//本人是否确认
-							if(this.grInfo.dwinfo){
-								this.confirmData.items.forEach(val=>{
-									if(val.sfyd.indexOf('将登')!=-1&&val.grqch==this.grInfo.dwinfo.dwqch&&val.zjhm==this.grInfo.dwinfo.zjhm){
-										this.confirmData.brsfty = val.qlrsfty;
-									}
-								})
-							}else{
-								this.confirmData.items.forEach(val=>{
-									if(val.sfyd.indexOf('将登')!=-1&&val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
-										this.confirmData.brsfty = val.qlrsfty;
-									}
-								})
-							}
-							if(+this.confirmData.brsfty==1){
-								//本人已确认
-								if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-									if(this.roleTypeData.hasDyqr=='是'){
-										
-									}
-								}
-								this.btnType.type = 'share';
-								
-								this.btnType.str = this.roleTypeData.roleJd=='抵押权人'?jdStr:'其他将登人';
-								this.btnType.path = '/detail';
-								this.btnType.param = '';
-							}else{
-								//本人未确认
-								this.btnType.type = 'sure';
-								this.btnType.str = '';
-								this.btnType.path = '';
-								this.btnType.param = '';
-							}
-						}
-					}else if(+this.confirmData.jd_qlrsfty==1){
+			//已登 本人是否确认
+			if(this.grInfo.dwinfo){
+				this.confirmData.items.forEach(val=>{
+					if(val.sfyd.indexOf('已登')!=-1&&val.grqch==this.grInfo.dwinfo.dwqch&&val.zjhm==this.grInfo.dwinfo.zjhm){
+						this.roleTypeData.yd_brsfty = val.qlrsfty;
+					}
+				})
+			}else{
+				this.confirmData.items.forEach(val=>{
+					if(val.sfyd.indexOf('已登')!=-1&&val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+						this.roleTypeData.yd_brsfty = val.qlrsfty;
+					}
+				})
+			}
+			//将登 本人是否确认
+			if(this.grInfo.dwinfo){
+				this.confirmData.items.forEach(val=>{
+					if(val.sfyd.indexOf('将登')!=-1&&val.grqch==this.grInfo.dwinfo.dwqch&&val.zjhm==this.grInfo.dwinfo.zjhm){
+						this.roleTypeData.jd_brsfty = val.qlrsfty;
+					}
+				})
+			}else{
+				this.confirmData.items.forEach(val=>{
+					if(val.sfyd.indexOf('将登')!=-1&&val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+						this.roleTypeData.jd_brsfty = val.qlrsfty;
+					}
+				})
+			}
+			
+			//电梯流 目前无中介 已登发起
+			
+			if(this.roleTypeData.isYd=='是'){
+				if(+this.confirmData.yd_qlrsfty==1){
+					if(+this.confirmData.jd_qlrsfty==1){
 						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 							if(this.roleTypeData.hasDyqr!='是'){
-								if(this.roleTypeData.isJd=='是'){
-									this.btnType.type = 'share';
-									this.btnType.str = jdStr1;
-									this.btnType.path = '/validatecode';
-									this.btnType.param = 'autofill='+jdQl1;
+								if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+									this.btnType = {
+										tip:`确认所有${jdStr}扫码完成后,再分享!`,
+										btns:[
+											{
+												str:'分享二维码给'+jdStr1,
+												color:'primary',
+												fn:async ()=>{
+													await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+												}
+											}
+										]
+									}
+								}
+							}
+						}
+					}else {
+						if(this.roleTypeData.jdLen==0){
+							this.btnType = {
+								tip:'确认以上信息如实有效',
+								btns:[
+									{
+										str:'分享二维码给'+jdStr,
+										color:'primary',
+										fn:async ()=>{
+											await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl);
+											//await this.ywDisagree();
+										}
+									}
+								]
+							}
+						}
+					}
+				}else {
+					if(this.roleTypeData.isYdXgr=='是'){
+						if(+this.roleTypeData.yd_brsfty==1){
+							this.btnType = {
+								btns:[
+									{
+										str:`已同意,待其他${ydStr}同意`,
+										color:'primary',
+										fn:async ()=>{}
+									}
+								]
+							}
+						}else {
+							if(this.roleTypeData.ydLen==1){
+								this.btnType={
+									tip:'确认以上信息如实有效!',
+									btns:[
+										{
+											str:`分享二维码给${jdStr}同意`,
+											color:'primary',
+											fn:async ()=>{
+												await this.saveFn(async ()=>{
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+													})
+												})
+											}
+										}
+									]
 								}
 							}else{
-								if(this.roleTypeData.isCjr=='是'){
-									this.btnType.type = 'submit';
+								this.btnType={
+									tip:'确认以上信息如实有效!',
+									btns:[
+										{
+											str:`分享二维码给其他${ydStr}同意`,
+											color:'primary',
+											fn:async ()=>{
+												await this.saveFn(async ()=>{
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(ydStr,'/detail','');
+													})
+												})
+											}
+										}
+									]
+								}
+							}
+						}
+					}else{
+						if(+this.roleTypeData.yd_brsfty==0){
+							this.btnType = {
+								tip:'确认以上信息如实有效!',
+								btns:[
+									{
+										str:'不同意',
+										color:'error',
+										fn:async ()=>{
+											await this.ywDisagree();
+										}
+									},
+									{
+										str:'同意',
+										color:'primary',
+										fn:async ()=>{
+											await this.ywConfirm();
+										}
+									}
+								]
+							}
+						}else if(+this.roleTypeData.yd_brsfty==1){
+							this.btnType = {
+								btns:[
+									{
+										str:`已同意,待其他${ydStr}同意`,
+										color:'primary',
+										fn:async ()=>{}
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+			if(this.roleTypeData.isJd=='是'){
+				if(+this.confirmData.yd_qlrsfty==1){
+					if(+this.confirmData.jd_qlrsfty==1){
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+							if(this.roleTypeData.hasDyqr!='是'){
+								if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+									this.btnType = {
+										tip:`确认所有${jdStr}扫码完成后,再分享!`,
+										btns:[
+											{
+												str:'分享二维码给'+jdStr1,
+												color:'primary',
+												fn:async ()=>{
+													await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+												}
+											}
+										]
+									}
 								}
 							}
 						}else{
-							if(this.roleTypeData.isCjr=='是'){
-								this.btnType.type = 'submit';
+							this.btnType = {
+								tip:`确认所有${jdStr}扫码完成后,再提交!`,
+								btns:[
+									{
+										str:'提交给管理部门',
+										color:'primary',
+										fn:async ()=>{
+											await this.submitFn();
+										}
+									}
+								]
 							}
 						}
-					}	
-				}	
+					}else{
+						if(this.roleTypeData.isJdXgr=='是'){
+							if(+this.roleTypeData.jd_brsfty==1){
+								this.btnType = {
+									btns:[
+										{
+											str:`已同意,待其他${ydStr}同意`,
+											color:'primary',
+											fn:async ()=>{}
+										}
+									]
+								}
+							}else {
+								if(this.roleTypeData.jdLen==1){
+									this.btnType = {
+										tip:'确认以上信息如实有效!',
+										btns:[
+											{
+												str:'不同意',
+												color:'error',
+												fn:async ()=>{
+													await this.ywDisagree();
+												}
+											},
+											{
+												str:'同意',
+												color:'primary',
+												fn:async ()=>{
+													await this.saveFn(async ()=>{
+														await this.ywConfirm();
+													})
+												}
+											}
+										]
+									}
+								}else {
+									this.btnType = {
+										tip:`点击保存后,其他${jdStr}需重新同意!`,
+										btns:[
+											{
+												str:`保存`,
+												color:'error',
+												fn:async ()=>{
+													await this.saveFn(async ()=>{
+														await this.ywConfirm(async ()=>{
+															await this.init();
+														})
+													})
+												}
+											},
+											{
+												str:`同意`,
+												color:'primary',
+												fn:async ()=>{
+													await this.ywConfirm(async ()=>{
+														await this.init();
+													});
+												}
+											}
+										]
+									}
+								}	
+							}
+						}else{
+							if(+this.roleTypeData.jd_brsfty==0){
+								this.btnType = {
+									tip:'确认以上信息如实有效!',
+									btns:[
+										{
+											str:'不同意',
+											color:'error',
+											fn:async ()=>{
+												await this.ywDisagree();
+											}
+										},
+										{
+											str:'同意',
+											color:'primary',
+											fn:async ()=>{
+												await this.ywConfirm();
+											}
+										}
+									]
+								}
+							}else if(+this.roleTypeData.jd_brsfty==1){
+								this.btnType = {
+									btns:[
+										{
+											str:`已同意,待其他${jdStr}同意`,
+											color:'primary',
+											fn:async ()=>{}
+										}
+									]
+								}
+							}
+						}
+					}
+				}else{
+					this.btnType = {
+						btns:[
+							{
+								str:`待${ydStr}同意`,
+								color:'primary',
+								fn:async ()=>{}
+							}
+						]
+					}
+				}
 			}
+			if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'&&this.ywdy.hddy.hdczqllb=='所有权抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				this.btnType = {
+					tip:`确认以上信息如实有效!`,
+					btns:[
+						{
+							str:'提交给管理部门',
+							color:'primary',
+							fn:async ()=>{
+								await this.$loading.show();
+								await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+									await this.$loading.hide();
+									await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+										await this.init();
+									}}])
+								}).catch(async err=>{
+									await this.$loading.hide();
+								});
+							}
+						}
+					]
+				}
+			}
+
+			console.log(this.roleTypeData)
 			console.log(this.btnType)
 			if(callback){callback()}
 			this.isLoad = false;
@@ -676,6 +885,22 @@ export default {
 				})
 			})
 			
+		},
+		//不同意
+		async ywDisagree(callback){
+			await this.$loading.show();
+			await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
+				if (callback) {
+					callback();
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
+						await this.init();
+					}}])
+				}
+			}).catch(async err=>{
+					await this.$loading.hide();
+				})
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
@@ -751,20 +976,20 @@ export default {
 			}
 		},
 		//分享二维码
-		async shareFn() {
-			if(this.btnType.str&&this.btnType.path){
+		async shareFn(str,path,param) {
+			if(str&&path){
 				let shareConfig = {
 					config1: '坐落:',
 					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 					config11: '业务编号:',
 					config22: this.ywbh,
-					config3: `请${this.btnType.str}使用APP应用扫描此二维码`
+					config3: `请${str}使用APP应用扫描此二维码`
 				};
 				let sessionId = 'shareConfig_' + this.$bit.uuid();
 				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
 				await this.$loading.hide();
 				this.$bit.router.replace('/share', {
-					share: encodeURIComponent(`bitscan${this.btnType.path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${this.btnType.param}`),
+					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
 					shareType: sessionId
 				});
 			}
