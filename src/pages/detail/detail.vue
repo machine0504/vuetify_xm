@@ -571,6 +571,16 @@ export default {
 									]
 								}
 							}
+						}else{
+							this.btnType = {
+								btns:[
+									{
+										str:`待${jdStr}提交管理部门`,
+										color:'bitwait',
+										fn:async ()=>{}
+									}
+								]
+							}
 						}
 					}else {
 						if(this.roleTypeData.jdLen==0){

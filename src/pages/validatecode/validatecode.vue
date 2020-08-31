@@ -664,16 +664,22 @@ export default {
 		},
 		//确认保存
 		async saveAndConfirm(){
-			await this.signature(async ()=>{
-				await this.saveFn(async ()=>{
-					await this.ywConfirm(async ()=>{
-						await this.$loading.hide();
-						await this.$confirm('保存成功',[{text:'知道了',onPress:async()=>{
-							await this.$bit.router.replace('/list');
-						}}])
+			if (this.$refs.form.validate()) {
+				await this.signature(async ()=>{
+					await this.saveFn(async ()=>{
+						await this.ywConfirm(async ()=>{
+							await this.$loading.hide();
+							await this.$confirm('保存成功',[{text:'知道了',onPress:async()=>{
+								await this.$bit.router.replace('/list');
+							}}])
+						})
 					})
 				})
-			})
+			}else{
+				await this.$loading.hide();
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//提交审核
 		async submitFn(){
