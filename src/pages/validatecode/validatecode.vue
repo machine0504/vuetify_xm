@@ -715,14 +715,16 @@ export default {
 			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
 				if(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1){
 					await this.saveFn(async ()=>{
-						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-							await this.$loading.hide();
-							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-								await this.$bit.router.back();
-							}}])
-						}).catch(async err=>{
-							await this.$loading.hide();
-						});
+						await this.ywConfirm(async ()=>{
+							await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+								await this.$loading.hide();
+								await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+									await this.$bit.router.back();
+								}}])
+							}).catch(async err=>{
+								await this.$loading.hide();
+							});
+						})
 					})
 					
 				}else{

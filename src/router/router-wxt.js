@@ -16,22 +16,6 @@ export default [{
 			auth: true
 		}
 	}, {
-		path: '/applyzydy',
-		name: 'applyzydy',
-		component: () => import('@/pages/apply/applyzydy'),
-		meta: {
-			keepAlive: true,
-			auth: true
-		}
-	}, {
-		path: '/applyzy',
-		name: 'applyzy',
-		component: () => import('@/pages/apply/applyzy'),
-		meta: {
-			keepAlive: true,
-			auth: true
-		}
-	}, {
 		path: '/applytys',
 		name: 'applytys',
 		component: () => import('@/pages/apply/applytys'),

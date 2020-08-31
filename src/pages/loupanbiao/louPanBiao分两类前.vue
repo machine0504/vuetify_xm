@@ -270,9 +270,6 @@ export default {
         data.bdcdyh = [];
         data.bdcdyh.push(Hdjdydm);
         let url = "";
-        // if((this.hddyData.hdczqllb == "所有权抵押权") && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
-        //     url = "/applyzydy";//并案
-        // }
         if((this.hddyData.hdczqllb.indexOf("所有权") != -1) && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
             url = "/applyzy_self";//转移 自行成交
         }
