@@ -155,7 +155,7 @@
 			}else {
 				this.$setAppBar("幢下层")
 			}
-			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
 				this.$bit.router.push('/ctt/res/c1/yw/detail',{
 					ywdy:this.ywdy,
 					type:'zyxj',//区分资源列表中详细和注销与变更的
@@ -164,7 +164,6 @@
 			}else{
 				//进入过了，这里再次重置
 				Vue.prototype.if_entered_detail = false;
-				console.log()
 				this.yewuFresh()
 				if(this.ywdy.substring(this.ywdy.length-2) == 'tx'){
 					this.ziyuanFresh()
