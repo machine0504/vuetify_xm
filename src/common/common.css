@@ -274,7 +274,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	width: 100%;
 	justify-content: space-between;
 	align-items: center;
-	background-image: linear-gradient(to right, #fff, #f5f6fa,#fff);
+	/* background-image: linear-gradient(to right, #fff, #f5f6fa,#fff); */
 	padding: 6px 0;
 }
 
