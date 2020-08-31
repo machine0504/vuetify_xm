@@ -101,9 +101,9 @@
 								</v-col>
 							</template>
 							<!-- 家庭信息 -->
-							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData"></my-home>
+							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="editAble"></my-home>
 							<!-- 承诺书 -->
-							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1"></my-cn>
+							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="editAble"></my-cn>
 						</v-row>
 					</v-card-text>
 				</v-card>

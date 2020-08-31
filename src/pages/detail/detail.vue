@@ -118,22 +118,16 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:0"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?1:0" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht>
 			</template>
-			<!-- 收件信息 -->
-			<!-- <template>
-				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
-			</template> -->
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?0:1"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></ydht>
 			</template>
-
 			<!-- EMS -->
 			<template>
 				<ems :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
 			</template>
-
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
