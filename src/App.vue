@@ -412,7 +412,7 @@ export default {
 				Vue.prototype.$selectList = tempSelectList;
 			}).catch(async err => {
 				console.log('数据字典错误!');
-				await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
+				// await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
 			});
 		},
 
