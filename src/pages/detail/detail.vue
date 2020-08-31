@@ -23,18 +23,18 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isCjr!='是'" required uppercase auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required uppercase auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isCjr!='是'" required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isCjr!='是'" required uppercase auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required uppercase auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isCjr!='是'" required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 											</v-row>
@@ -46,24 +46,23 @@
 						
 						<!-- 将登人 -->
 						<template v-if="ywdy.hddy.hdczqllb=='所有权抵押权'">
-							
 							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr=='是'">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
+								<jd-gr :title="sort.showName" :editAble="false" :canAddQlr="false" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 							<template v-if="sort.module=='jd_gr'&&roleTypeData.hasDyqr!='是'&&sort.qllb!='抵押权'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
+								<jd-gr :title="sort.showName" :editAble="false" :canAddQlr="false" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 						</template>
 						<template v-if="ywdy.hddy.hdczqllb!='所有权抵押权'">
 							<template v-if="sort.module=='jd_gr'&&modulesData.jd_gr.length>0">
-								<jd-gr :title="sort.showName" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
+								<jd-gr :title="sort.showName" :editAble="false" :canAddQlr="false" :data="modulesData.jd_gr"  :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:jtinfo"></jd-gr>
 							</template>
 						</template>
 						
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?jtinfo:1"></yd-gr>
+							<yd-gr :title="sort.showName" :editAble="roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?jtinfo:1"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -78,7 +77,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -104,7 +103,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty==1">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -378,15 +377,6 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				//初始赋值
 				
-				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
-				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
-				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
-				this.qlDefaultData.jd.xzq = this.modulesData.jd_ql.xzq[0]?this.modulesData.jd_ql.xzq[0]:{};
-				this.qlDefaultData.yd.syq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0]:{};
-				this.qlDefaultData.yd.dyq = this.modulesData.yd_ql.dyq[0]?this.modulesData.yd_ql.dyq[0]:{};
-				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
-				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
-				
 				this.qlDefaultData.jd.syq.cjjg = this.qlDefaultData.jd.syq.cjjg?this.qlDefaultData.jd.syq.cjjg:this.modulesData.hd.jd_cjjg;
 				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
 				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
@@ -584,10 +574,10 @@ export default {
 								tip:'确认以上信息如实有效',
 								btns:[
 									{
-										str:'分享二维码给'+jdStr,
+										str:`分享二维码给${jdStr}`,
 										color:'primary',
 										fn:async ()=>{
-											await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl);
+											await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
 											//await this.ywDisagree();
 										}
 									}
@@ -613,7 +603,7 @@ export default {
 									tip:'确认以上信息如实有效!',
 									btns:[
 										{
-											str:`分享二维码给${jdStr}同意`,
+											str:`分享二维码给${jdStr}`,
 											color:'primary',
 											fn:async ()=>{
 												await this.saveFn(async ()=>{
@@ -719,7 +709,7 @@ export default {
 								this.btnType = {
 									btns:[
 										{
-											str:`已同意,待其他${ydStr}同意`,
+											str:`已同意,待其他${jdStr}同意`,
 											color:'primary',
 											fn:async ()=>{}
 										}
@@ -956,7 +946,7 @@ export default {
 				}
 				//ems-----------
 				await this.$api.saveData(this.modulesData).then(async res=>{
-					this.ywbh =res;
+					this.ywbh = res;
 					await this.ywConfirm(async ()=>{
 						if(callback){
 							callback()

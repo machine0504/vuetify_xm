@@ -3,12 +3,12 @@
   <div>
     <div class="bit-title">
       <bit-title title="附件资料">
-				<template slot="btn" v-if="!uploadUnable">
+				<template slot="btn" v-if="uploadAble">
 					<v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList&&$bit.deviceType=='Mobile'">
 						<span style="font-size: 16px;">获取电子证照</span>
 					</v-btn>
 				</template>
-				<template slot="btn" v-if="!uploadUnable">
+				<template slot="btn" v-if="uploadAble">
 					<v-btn class="add-btn" depressed color="primary" @click="showFn" v-if="isgetList&&$bit.deviceType=='PC'">
 						<span style="font-size: 16px;"><v-icon size="18" style="width: 10px;margin-top: 0px;margin-right: 4px;">mdi-file-video-outline</v-icon>扫描</span>
 					</v-btn>
@@ -20,7 +20,7 @@
         <span>{{up.wjmc}}:</span>
       </div>
       <up-load
-        :uploadUnable="uploadUnable"
+        :uploadAble="uploadAble"
         :ywbh="ywbh"
         :wjxh="up.wjxh"
         :wjmc="up.wjmc"
@@ -55,8 +55,9 @@ export default {
       ywbh:{
           type:[String,Number]
       },
-      uploadUnable:{
-          type:[Boolean,String]
+      uploadAble:{
+          type:[Boolean,String],
+					default:true
       }
   },
   created() {
