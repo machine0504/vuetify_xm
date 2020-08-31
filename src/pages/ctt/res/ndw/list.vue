@@ -125,7 +125,7 @@
 			this.ywdl = this.$route.query.ywdl;
 			this.ywxh = this.$route.query.ywxh;
 			this.setTitle()
-			if(this.ywxh==7643&&Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+			if(this.ywxh==7643&&Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
 				this.$bit.router.push('/ctt/res/ndw/yw/detail',{
 					ywdl:this.ywdl,
 					ywxh:this.ywxh,

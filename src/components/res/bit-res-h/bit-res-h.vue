@@ -51,8 +51,10 @@
 				 :disabled="!ifEdit"></bit-select>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('ghyt') == -1" class="py-0" cols="12" sm="6" lg="4">
-				<bit-select required label="规划用途" v-model="h.ghyt"  :items="$selectList.ghyt" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
-				 :disabled="!ifEdit"></bit-select>
+				<!-- <bit-select required label="规划用途" v-model="h.ghyt"  :items="$selectList.ghyt" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
+				 :disabled="!ifEdit"></bit-select> -->
+				 <bit-input required auto-grow label="规划用途" v-model="h.ghyt" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
+				  :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col v-if="hideCols.indexOf('fwlx') == -1" class="py-0" cols="12" sm="6" lg="4">
 				<bit-select required label="房屋类型" v-model="h.fwlx"  :items="$selectList.fwlx" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
