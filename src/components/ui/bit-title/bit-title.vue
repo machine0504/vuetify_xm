@@ -40,9 +40,9 @@ export default {
 	flex-wrap: nowrap;
 	align-items: center;
 	line-height: 44px;
-	background-image: linear-gradient(to right, #fff, #4c9ed9, #fff);
+	//background-image: linear-gradient(to right, #fff, #4c9ed9, #fff);
 	&.b{
-		background:#d3e7f5
+		//background:#d3e7f5
 	}
 	.l {
 		display: flex;

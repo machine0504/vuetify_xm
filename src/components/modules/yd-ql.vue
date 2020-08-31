@@ -9,7 +9,7 @@
 							<!-- 所有权 -->
 							<template v-if="qlData.syq.length>0">
 								<div class="bit-title"><bit-title type="b" title="所有权"></bit-title></div>
-								<div class="modules-content" v-for="(ql,index) in qlData.syq" :key="index">
+								<div class="modules-content" v-for="(ql,index) in qlData.syq" :key="'index1_'+index">
 									<v-card class="pt-6" outlined>
 										<v-card-text class="pa-2 pb-3">
 											<v-row class="pa-0 ma-0">
@@ -64,7 +64,7 @@
 							<!-- 抵押权 -->
 							<template v-if="qlData.dyq.length>0">
 								<div class="bit-title"><bit-title type="b" title="抵押权"></bit-title></div>
-								<div class="modules-content" v-for="(ql,index) in qlData.dyq" :key="index">
+								<div class="modules-content" v-for="(ql,index) in qlData.dyq" :key="'index2_'+index">
 									<v-card class="pt-6" outlined>
 										<v-card-text class="pa-2 pb-3">
 											<v-row class="pa-0 ma-0">
@@ -128,7 +128,7 @@
 							<!-- 用益权 -->
 							<template v-if="qlData.yyq.length>0">
 								<div class="bit-title"><bit-title type="b" title="用益权"></bit-title></div>
-								<div class="modules-content" v-for="(ql,index) in qlData.yyq" :key="index">
+								<div class="modules-content" v-for="(ql,index) in qlData.yyq" :key="'index3_'+index">
 									<v-card class="pt-6" outlined>
 										<v-card-text class="pa-2 pb-3">
 											<v-row class="pa-0 ma-0">
@@ -167,7 +167,7 @@
 							<!-- 限制权 -->
 							<template v-if="qlData.xzq.length>0">
 								<div class="bit-title"><bit-title  type="b" title="限制权"></bit-title></div>
-								<div class="modules-content" v-for="(ql,index) in qlData.xzq" :key="index">
+								<div class="modules-content" v-for="(ql,index) in qlData.xzq" :key="'index4_'+index">
 									<v-card class="pt-6" outlined>
 										<v-card-text class="pa-2 pb-3">
 											<v-row class="pa-0 ma-0">
