@@ -118,22 +118,16 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?1:0"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?1:0" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht>
 			</template>
-			<!-- 收件信息 -->
-			<!-- <template>
-				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
-			</template> -->
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建房管'?1:roleTypeData.isJd==='是'?0:1"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></ydht>
 			</template>
-
 			<!-- EMS -->
 			<template>
 				<ems :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
 			</template>
-
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
@@ -566,6 +560,16 @@ export default {
 										]
 									}
 								}
+							}else{
+								this.btnType = {
+									btns:[
+										{
+											str:`待${jdStr1}提交管理部门`,
+											color:'bitwait',
+											fn:async ()=>{}
+										}
+									]
+								}
 							}
 						}
 					}else {
@@ -592,7 +596,7 @@ export default {
 								btns:[
 									{
 										str:`已同意,待其他${ydStr}同意`,
-										color:'primary',
+										color:'bitwait',
 										fn:async ()=>{}
 									}
 								]
@@ -660,7 +664,7 @@ export default {
 								btns:[
 									{
 										str:`已同意,待其他${ydStr}同意`,
-										color:'primary',
+										color:'bitwait',
 										fn:async ()=>{}
 									}
 								]
@@ -688,13 +692,23 @@ export default {
 										]
 									}
 								}
+							}else{
+								this.btnType = {
+									btns:[
+										{
+											str:`待${jdStr1}提交管理部门`,
+											color:'bitwait',
+											fn:async ()=>{}
+										}
+									]
+								}
 							}
 						}else{
 							this.btnType = {
 								tip:`确认所有${jdStr}扫码完成后,再提交!`,
 								btns:[
 									{
-										str:'提交给管理部门',
+										str:'提交管理部门',
 										color:'primary',
 										fn:async ()=>{
 											await this.submitFn();
@@ -709,8 +723,8 @@ export default {
 								this.btnType = {
 									btns:[
 										{
-											str:`已同意,待其他${ydStr}同意`,
-											color:'primary',
+											str:`已同意,待其他${jdStr}同意`,
+											color:'bitwait',
 											fn:async ()=>{}
 										}
 									]
@@ -792,7 +806,7 @@ export default {
 									btns:[
 										{
 											str:`已同意,待其他${jdStr}同意`,
-											color:'primary',
+											color:'bitwait',
 											fn:async ()=>{}
 										}
 									]
@@ -805,7 +819,7 @@ export default {
 						btns:[
 							{
 								str:`待${ydStr}同意`,
-								color:'primary',
+								color:'bitwait',
 								fn:async ()=>{}
 							}
 						]
@@ -817,7 +831,7 @@ export default {
 					tip:`确认以上信息如实有效!`,
 					btns:[
 						{
-							str:'提交给管理部门',
+							str:'提交管理部门',
 							color:'primary',
 							fn:async ()=>{
 								await this.$loading.show();

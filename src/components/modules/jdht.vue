@@ -5,7 +5,7 @@
     </div>
     <template>
       <div class="modules-content">
-        <v-card class="pt-6" outlined>
+        <v-card class="pt-6" outlined :disabled="!editAble">
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -71,14 +71,16 @@ export default {
       type: Number,
       default: 1,
     },
+    editAble: {
+      type: Boolean,
+      default: true,
+    },
   },
   created() {
     this.grData = this.item;
-    console.log(898, this.grData);
     this.busiDaTa = this.data;
-    console.log(991,this.data)
-    if(!this.busiDaTa.zjjg_fkfqc||this.busiDaTa.zjjg_fkfqc===''){
-       this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
+    if (!this.busiDaTa.zjjg_fkfqc || this.busiDaTa.zjjg_fkfqc === "") {
+      this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
     }
     // this.busiDaTa.zjjg_fkfqc = this.grData[0].grqch;
   },

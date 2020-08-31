@@ -1,7 +1,14 @@
 @charset "utf-8";
 /*stylelint-disable*/
 
-/* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252', */
+/* primary: '#1976d2',secondary: '#424242',accent: '#82b1ff',error: '#ff5252',bitwait:'#4c9ed9' */
+
+.v-application .bitwait{
+	background-color: #f5f5f5 !important;
+	border-color: #f5f5f5 !important;
+	color: #ACA899 !important;
+	cursor:not-allowed ;
+}
 
 /* placeholder */
 input::-webkit-input-placeholder,textarea::-webkit-input-placeholder,select::-webkit-input-placeholder{
