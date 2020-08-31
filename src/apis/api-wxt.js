@@ -22,6 +22,9 @@ const saveData = async (data) => http.post('/v2/business/saveData',data,{bitload
 //申请确认
 const ywConfirm = async (data) => http.post('/v2/business/rightHolderConfirm',data,{bitload:false});
 
+//申请不同意
+const ywDisagree = async (data) => http.post('/v2/business/rightHolderConfirm',data,{bitload:false});
+
 //获取证件列表
 const getZjList = async (data) => http.get('/file/getYwZjLb/upload',{params:data,bitload:false});
 
@@ -68,6 +71,7 @@ export default {
 	getHouseDetail,
 	saveData,
 	ywConfirm,
+	ywDisagree,
 	getZjList,
 	qRCode,
 	queryDetailData,

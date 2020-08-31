@@ -94,8 +94,8 @@
 				</div>
 			</template>
 			
-			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'">
+			<!-- 合同维护 银行可维护-->
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill=='jd_dyq'">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -143,22 +143,12 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<template v-if="shareStr">
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="请确认以上信息如实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-4 mx-2" x-large color="primary" @click="shareFn()">确认并通知{{shareStr}}</v-btn>
-									</div>
-								</v-col>
-							</template>
-							<template v-else>
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="请确认以上信息如实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-5 mx-2" x-large color="primary" @click="saveAndConfirm()">保存并确认</v-btn>
-									</div>
-								</v-col>
-							</template>
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-2 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
+								</div>
+							</v-col>
 						</v-row>
 					</div>
 				</div>
@@ -214,7 +204,10 @@ export default {
 					xzq:{}
 				}
 			},
-			shareStr:'',
+			btnType:{
+				btns:[],
+				tip:''
+			},
 			ghinfo: "水、电、气、有线电视联动过户",
 			ydht: "收款信息",
 			jdht: "付款信息",
@@ -270,7 +263,10 @@ export default {
 					xzq:{}
 				}
 			};
-			this.shareStr = '';
+			this.btnType = {
+				btns:[],
+				tip:''
+			};
 			if(this.$route.query.ywbh && this.$route.query.ywxh && this.$route.query.autofill){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
@@ -289,7 +285,7 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
+				await this.$confirm('二维码已无效!',[{text:'知道了',onPress:()=>{
 					this.$bit.router.back();
 				}}])
 			}
@@ -360,7 +356,7 @@ export default {
 				this.confirmData = res;
 				console.log('确认状态:',this.confirmData)
 				//判断当前业务是否适用本页面
-				if(+this.confirmData.yd_qlrsfty==1&&this.ywdy.hddy.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&((+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq')||(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1&&this.autofill=='jd_dyq'))){
 					console.log('当前业务:扫码')
 					this.btnTypeFn(async ()=>{
 						//自动添加当前人
@@ -522,20 +518,40 @@ export default {
 		},
 		//判断按钮
 		async btnTypeFn(callback){
-			this.pageConfig.sort.forEach(val=>{
-				if(this.modulesData.jd_gr>1){
-					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
-						this.shareStr=val.showName;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
-						this.shareStr=val.showName;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
-						this.shareStr=val.showName;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
-						this.shareStr=val.showName;
-					}
-				}	
-			})
-			console.log(this.shareStr)
+			if(this.autofill=='jd_syq'){
+				this.btnType = {
+					tip:'确认以上信息如实有效!',
+					btns:[
+						{
+							str:'不同意',
+							color:'error',
+							fn:async ()=>{
+								await this.ywDisagree();
+							}
+						},
+						{
+							str:'同意',
+							color:'primary',
+							fn:async ()=>{
+								await this.saveAndConfirm();
+							}
+						}
+					]
+				}
+			}else if(this.autofill=='jd_dyq'){
+				this.btnType = {
+					tip:'确认以上信息如实有效!',
+					btns:[
+						{
+							str:'提交给管理部门',
+							color:'primary',
+							fn:async ()=>{
+								await this.submitFn();
+							}
+						}
+					]
+				}
+			}
 			if(callback){callback()}
 		},
 		//确认
@@ -554,10 +570,30 @@ export default {
 				await this.$loading.hide();
 			})
 		},
+		//不同意
+		async ywDisagree(callback){
+			await this.$loading.show();
+			await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
+				if (callback) {
+					callback();
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
+						await this.$bit.router.replace('/index');
+					}}])
+				}
+			}).catch(async err=>{
+					await this.$loading.hide();
+				})
+		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
 			let dqwqlb = '';
-			dqwqlb = this.ywdy.hddy.hdczqllb;
+			if(this.autofill=='jd_syq'){
+				dqwqlb = '所有权';
+			}else{
+				dqwqlb = this.ywdy.hddy.hdczqllb;
+			}
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
@@ -591,13 +627,18 @@ export default {
 		},
 		//签名确认
 		async signature(callback){
-			await this.$signature().then(async base64=>{
-				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
-					if (callback) {callback();}
-				})   
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})	
+			if(this.$bit.deviceType=='Mobile'){
+				await this.$signature().then(async base64=>{
+					await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+						if (callback) {callback();}
+					})   
+				}).catch(async err=>{
+					await this.$loading.hide();
+				})	
+			}else{
+				if (callback) {callback();}
+			}
+			
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -631,29 +672,84 @@ export default {
 				})
 			})
 		},
-		//分享二维码
-		async shareFn() {
-			await this.signature(async ()=>{
-				await this.saveFn(async ()=>{
-					await this.ywConfirm(async ()=>{
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: `请${this.shareStr}使用APP应用扫描此二维码`
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`bitscan/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`),
-							shareType: sessionId
+		//提交审核
+		async submitFn(){
+			await this.$loading.show();
+			//验证数据
+			let canSave1 = false;
+			let canSave2 = false;
+			this.modulesData.jd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
+					canSave2 = true;
+				}
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
+					canSave1 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
+					canSave1 = true;
+				}
+			});
+			let canSave3 = false;
+			this.modulesData.yd_gr.forEach(val=>{
+				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
+					canSave3 = true;
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
+					canSave3 = true;
+				}
+			});
+			//提交审核
+			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
+				if(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1){
+					await this.saveFn(async ()=>{
+						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
+							await this.$loading.hide();
+							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.router.back();
+							}}])
+						}).catch(async err=>{
+							await this.$loading.hide();
 						});
 					})
-				})
-			})
+					
+				}else{
+					await this.$loading.hide();
+					await this.$confirm(`权利人未全部确认!`,[{text:'知道了'}]);
+				}
+			}else{
+				await this.$loading.hide();
+				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
+			}
 		},
+		//分享二维码
+		async shareFn(str,path,param) {
+			if(str&&path){
+				let shareConfig = {
+					config1: '坐落:',
+					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11: '业务编号:',
+					config22: this.ywbh,
+					config3: `请${str}使用APP应用扫描此二维码`
+				};
+				let sessionId = 'shareConfig_' + this.$bit.uuid();
+				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+				await this.$loading.hide();
+				this.$bit.router.replace('/share', {
+					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
+					shareType: sessionId
+				});
+			}
+		}
 	}
 	
 }

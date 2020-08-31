@@ -371,7 +371,17 @@ export default {
 			}
 			console.log(path)
 			if(path){
-				this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+				//判断能否出售
+				let yzData = {};
+				yzData.ywxh = this.ywxh;
+				yzData.fwxx = [{
+					hxh:item.hxh?item.hxh:'',
+					fbm:item.fbm,
+					bdcdyh:item.hdjdydm
+				}];
+				await this.$http.post("/v2/business/validateCanDone", yzData).then(async res=>{
+					this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+				})
 				
 				//人脸识别
 				// if(this.$bit.deviceType=='Mobile'){
