@@ -4,12 +4,12 @@
 			<v-row align="center">
 				<v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1">
 					<v-img :src="$bit.returnImgUrl(item1)" v-if="item1" width="100" height="100" :lazy-src="imgload" @click="previewImg(index1)" class="content" @error="imgError(item1)">
-						<v-row justify="center" v-if="!uploadUnable">
+						<v-row justify="center" v-if="uploadAble">
 							<v-col><v-img style="cursor: pointer;" src="../../assets/deleteerr.png" width="25" height="25" @click="deleteImg($event, item1.wjxh)"></v-img></v-col>
 						</v-row>
 					</v-img>
 				</v-col>
-				<v-col cols="4" lg="2" xl="1" v-if="!uploadUnable">
+				<v-col cols="4" lg="2" xl="1" v-if="uploadAble">
 					<div class="upload">
 						<img src="../../assets/add.png" alt />
 						<!-- <input type="file" @change="uploadFile1($event)" class="upload-file" ref="inputer" accept="image/*" :multiple="false"/> -->
@@ -50,9 +50,9 @@ export default {
 			type: Array,
 			required: true
 		},
-		uploadUnable: {
+		uploadAble: {
 			type: Boolean,
-			default: false
+			default: true
 		},
 		errimgsrc: {
 			type: String,

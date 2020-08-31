@@ -45,16 +45,16 @@
 						</template >
 						
 						<!-- 将登人 -->
-						<template v-if="sort.module=='jd_gr'&&autofill=='jd_syq'&&sort.qllb!='抵押权'">
-							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+						<template v-if="sort.module=='jd_gr'&&sort.qllb!='抵押权'">
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
-						<template v-if="sort.module=='jd_gr'&&autofill=='jd_dyq'">
-							<jd-gr :title="sort.showName" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+						<template v-if="sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="jtinfo"></yd-gr>
+							<yd-gr :title="sort.showName" :editAble="false" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}" :jtinfo="jtinfo"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -68,8 +68,11 @@
 						</template>
 						
 						<!-- 将登权 -->
-						<template v-if="sort.module=='jd_ql'">
-							<jd-ql :title="sort.showName" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+						<template v-if="sort.module=='jd_ql'&&sort.qllb=='所有权'">
+							<jd-ql :title="sort.showName" :editAble="autofill=='jd_syq'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+						</template>
+						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
+							<jd-ql :title="sort.showName" :editAble="autofill=='jd_dyq'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -649,7 +652,7 @@ export default {
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
 				await this.$api.saveData(this.modulesData).then(async res=>{
-					this.ywxh =res;
+					this.ywbh = res;
 					if(callback){callback()}
 				}).catch(async err=>{
 					await this.$loading.hide();
