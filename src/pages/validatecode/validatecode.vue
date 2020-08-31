@@ -390,13 +390,13 @@ export default {
 					if(this.grInfo.dwinfo){
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.zjlb == this.grInfo.dwinfo.zjlb)){
+								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
 									isExist = true;
 								}
 							});
@@ -405,13 +405,13 @@ export default {
 						//代表个人
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.zjlb == this.grInfo.zjlb)){
+								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
 									isExist = true;
 								}
 							});

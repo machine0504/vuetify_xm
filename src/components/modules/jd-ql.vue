@@ -451,7 +451,7 @@ export default {
 			this.syqrOpts.forEach(val=>{
 				let syqrExist = false;
 				this.qlData.syq.forEach(val1=>{
-					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+					if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 						syqrExist = true;
 					}
 				});
@@ -468,7 +468,7 @@ export default {
 			this.dyqrOpts.forEach(val=>{
 				let dyqrExist = false;
 				this.qlData.dyq.forEach(val1=>{
-					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+					if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 						dyqrExist = true;
 					}
 				});
@@ -485,7 +485,7 @@ export default {
 			this.yyqrOpts.forEach(val=>{
 				let yyqrExist = false;
 				this.qlData.yyq.forEach(val1=>{
-					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+					if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 						yyqrExist = true;
 					}
 				});
@@ -502,7 +502,7 @@ export default {
 			this.xzqrOpts.forEach(val=>{
 				let xzqrExist = false;
 				this.qlData.xzq.forEach(val1=>{
-					if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+					if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 						xzqrExist = true;
 					}
 				});
@@ -538,7 +538,7 @@ export default {
 						this.qlData.syq.forEach(val=>{
 							let syqrExist = false;
 							this.syqrOpts.forEach(val1=>{
-								if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+								if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 									lsData.push(val);
 								}
 							})
@@ -558,7 +558,7 @@ export default {
 						this.qlData.dyq.forEach(val=>{
 							let dyqrExist = false;
 							this.dyqrOpts.forEach(val1=>{
-								if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+								if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 									lsData.push(val);
 								}
 							})
@@ -578,7 +578,7 @@ export default {
 						this.qlData.yyq.forEach(val=>{
 							let dyqrExist = false;
 							this.yyqrOpts.forEach(val1=>{
-								if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+								if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 									lsData.push(val);
 								}
 							})
@@ -598,7 +598,7 @@ export default {
 						this.qlData.xzq.forEach(val=>{
 							let dyqrExist = false;
 							this.xzqrOpts.forEach(val1=>{
-								if(val.zjhm==val1.zjhm&&val.zjlb==val1.zjlb&&val.grqch==val1.grqch){
+								if(val.zjhm==val1.zjhm&&val.grqch==val1.grqch){
 									lsData.push(val);
 								}
 							})

@@ -419,12 +419,12 @@ export default {
 			//将登
 			this.modulesData.jd_gr.forEach(val=>{
 				if(this.grInfo.dwinfo){
-					if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
+					if(val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm){
 						this.roleTypeData.isJd = '是';
 						this.roleTypeData.roleJd = val.grlb;
 					}
 				}else{
-					if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
+					if(val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm){
 						this.roleTypeData.isJd = '是';
 						this.roleTypeData.roleJd = val.grlb;
 					}
@@ -436,12 +436,12 @@ export default {
 			//已登
 			this.modulesData.yd_gr.forEach(val=>{
 				if(this.grInfo.dwinfo){
-					if(val.zjlb == this.grInfo.dwinfo.zjlb && val.zjhm == this.grInfo.dwinfo.zjhm){
+					if(val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm){
 						this.roleTypeData.isYd = '是';
 						this.roleTypeData.roleYd = val.grlb;
 					}
 				}else{
-					if(val.zjlb == this.grInfo.zjlb && val.zjhm == this.grInfo.zjhm){
+					if(val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm){
 						this.roleTypeData.isYd = '是';
 						this.roleTypeData.roleYd = val.grlb;
 					}
