@@ -3,6 +3,7 @@ let syq = [
         name: '买方',
         id: 'jdr',
         children: [
+            {name: '签名', id: 'jdr#qm'},
             {name: '全称', id: 'jdr#jdrqch'},
             {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
@@ -12,6 +13,7 @@ let syq = [
             {name: '法人', id: 'jdr#fr'},
             {name: '法人联系电话', id: 'jdr#frlxdh'},
             {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人签名', id: 'jdr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
         ],
     },
@@ -19,6 +21,7 @@ let syq = [
         name: '卖方',
         id: 'ydr',
         children: [
+            {name: '签名', id: 'ydr#qm'},
             {name: '全称', id: 'ydr#ydrqch'},
             {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
@@ -28,6 +31,7 @@ let syq = [
             {name: '法人', id: 'ydr#fr'},
             {name: '法人联系电话', id: 'ydr#frlxdh'},
             {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人签名', id: 'ydr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
         ],
     },
@@ -118,6 +122,7 @@ let all = [
         name: '将登人',
         id: 'jdr',
         children: [
+            {name: '签名', id: 'jdr#qm'},
             {name: '全称', id: 'jdr#jdrqch'},
             {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
@@ -127,6 +132,7 @@ let all = [
             {name: '法人', id: 'jdr#fr'},
             {name: '法人联系电话', id: 'jdr#frlxdh'},
             {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人签名', id: 'jdr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
         ],
     },
@@ -134,6 +140,7 @@ let all = [
         name: '已登人',
         id: 'ydr',
         children: [
+            {name: '签名', id: 'ydr#qm'},
             {name: '全称', id: 'ydr#ydrqch'},
             {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
@@ -143,6 +150,7 @@ let all = [
             {name: '法人', id: 'ydr#fr'},
             {name: '法人联系电话', id: 'ydr#frlxdh'},
             {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人签名', id: 'ydr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
         ],
     },
@@ -234,6 +242,7 @@ let dyq = [
         name: '抵押权人',
         id: 'jdr',
         children: [
+            {name: '签名', id: 'jdr#签名'},
             {name: '全称', id: 'jdr#jdrqch'},
             {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
@@ -243,6 +252,7 @@ let dyq = [
             {name: '法人', id: 'jdr#fr'},
             {name: '法人联系电话', id: 'jdr#frlxdh'},
             {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人签名', id: 'jdr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
         ],
     },
@@ -250,6 +260,7 @@ let dyq = [
         name: '抵押人',
         id: 'ydr',
         children: [
+            {name: '签名', id: 'ydr#qm'},
             {name: '全称', id: 'ydr#ydrqch'},
             {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
@@ -259,6 +270,7 @@ let dyq = [
             {name: '法人', id: 'ydr#fr'},
             {name: '法人联系电话', id: 'ydr#frlxdh'},
             {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人签名', id: 'ydr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
         ],
     },
@@ -349,6 +361,7 @@ let yyq = [
         name: '承租人',
         id: 'jdr',
         children: [
+            {name: '签名', id: 'jdr#qm'},
             {name: '全称', id: 'jdr#jdrqch'},
             {name: '证件名称', id: 'jdr#zjlb'},
             {name: '证件号码', id: 'jdr#zjhm'},
@@ -358,6 +371,7 @@ let yyq = [
             {name: '法人', id: 'jdr#fr'},
             {name: '法人联系电话', id: 'jdr#frlxdh'},
             {name: '委托代理人', id: 'jdr#wtdlr'},
+            {name: '委托代理人签名', id: 'jdr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'jdr#wtdlrlxdh'},
         ],
     },
@@ -365,6 +379,7 @@ let yyq = [
         name: '出租人',
         id: 'ydr',
         children: [
+            {name: '签名', id: 'ydr#qm'},
             {name: '全称', id: 'ydr#ydrqch'},
             {name: '证件名称', id: 'ydr#zjlb'},
             {name: '证件号码', id: 'ydr#zjhm'},
@@ -374,6 +389,7 @@ let yyq = [
             {name: '法人', id: 'ydr#fr'},
             {name: '法人联系电话', id: 'ydr#frlxdh'},
             {name: '委托代理人', id: 'ydr#wtdlr'},
+            {name: '委托代理人签名', id: 'ydr#wtdlrqm'},
             {name: '委托代理人联系电话', id: 'ydr#wtdlrlxdh'},
         ],
     },
@@ -470,6 +486,8 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     if(jdrJs){
         sourceData = sourceData.filter(jdr => jdr.js === jdrJs)
     }
+    // jdrResult.qm = '请点击签名'
+    // jdrResult.wtdlrqm = '请点击签名'
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
@@ -488,6 +506,8 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     if(ydrJs){
         sourceData = sourceData.filter(ydr => ydr.js === ydrJs)
     }
+    // ydrResult.qm = '请点击签名'
+    // ydrResult.wtdlrqm = '请点击签名'
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
     ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')

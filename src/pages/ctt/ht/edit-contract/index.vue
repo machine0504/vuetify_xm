@@ -230,7 +230,17 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+            if (this.isSignInput(inputConfig)) {
+                this.$signature().then(base64 => {
+                    inputConfig.value = base64
+                    let dom = document.getElementById(inputId)
+                    dom.innerHTML = `<img class="sign-img" src="${base64}" />`
+                }).catch(err => {
+                    console.log(err)
+                    this.$message.error('签名失败')
+                })
+
+            } else if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history.privateData[inputId] || []
@@ -244,6 +254,16 @@ export default {
             }
         },
         /**
+         * 判断是签名输入框
+         */
+        isSignInput(inputConfig) {
+            if (inputConfig.valueKey.key === 'jdr#qm' || inputConfig.valueKey.key === 'ydr#qm'
+                || inputConfig.valueKey.key === 'jdr#wtdlrqm' || inputConfig.valueKey.key === 'ydr#wtdlrqm') {
+                return true
+            }
+            return false
+        },
+        /**
          * 单击复选框后处理事件
          * @param event
          */
@@ -254,14 +274,14 @@ export default {
             }
             let dom = document.getElementById(checkboxId)
             let checkboxConfig = this.checkboxCfgInfo[checkboxId]
-            if(checkboxConfig && checkboxConfig.value){
+            if (checkboxConfig && checkboxConfig.value) {
                 dom.classList.remove('icon-checkbox-fill')
                 dom.classList.add('icon-checkbox')
-                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:false}
-            }else{
+                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+            } else {
                 dom.classList.remove('icon-checkbox')
                 dom.classList.add('icon-checkbox-fill')
-                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:true}
+                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
             }
         },
 
@@ -299,7 +319,7 @@ export default {
         /**
          * 用inputCfg初始化html,用于保存时更新html
          */
-        updateHtmlBeforeSave(){
+        updateHtmlBeforeSave() {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             this.getEditDom().innerHTML = this.originHtml
             let htInputIds = []
@@ -317,10 +337,10 @@ export default {
                     inputDomCfg = this.getDefaultInputConfigObj(inputId)
                 }
 
-                if(inputDomCfg.value ){
+                if (inputDomCfg.value) {
                     let inputDom = document.getElementById(inputId)
-                    if (inputDom  ) {
-                        this.setInputDomInnerText(inputDom,inputDomCfg.value)
+                    if (inputDom) {
+                        this.setInputDomInnerText(inputDom, inputDomCfg.value)
                     }
                 }
             }
@@ -339,10 +359,10 @@ export default {
 
                 let inputDom = document.getElementById(checkboxId)
                 if (inputDom) {
-                    if(inputDomCfg.value ){
+                    if (inputDomCfg.value) {
                         inputDom.classList.remove('icon-checkbox')
                         inputDom.classList.add('icon-checkbox-fill')
-                    }else{
+                    } else {
                         inputDom.classList.remove('icon-checkbox-fill')
                         inputDom.classList.add('icon-checkbox')
                     }
@@ -388,7 +408,13 @@ export default {
                     // }
 
                     //自动带入业务数据信息
-                    if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
+                    if (this.isSignInput(inputDomCfg)) {
+                        if (inputDomCfg.value) {
+                            inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
+                        } else {
+                            inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                        }
+                    } else if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
                         let keys = inputDomCfg.valueKey.key.split("#")
                         let targetValue = ywInfo
                         let isFindValue = true
@@ -418,7 +444,7 @@ export default {
                                 text = text.sort(this.sortedByDate)
                                 text = text[0] || {}
                                 text = text.value
-                            }else{
+                            } else {
                                 text = ''
                             }
                             inputDomCfg.value = inputDomCfg.value || text
@@ -516,9 +542,9 @@ export default {
                     //个人数据
                     let repeatItemIndex = null
                     newGrData[inputId] = newGrData[inputId] || []
-                    for(let index in newGrData[inputId]){
+                    for (let index in newGrData[inputId]) {
                         let item = newGrData[inputId][index]
-                        if(item.value === newData.value){
+                        if (item.value === newData.value) {
                             newData = {
                                 ...newData,
                                 frequence: item.frequence + 1
@@ -527,8 +553,8 @@ export default {
                             break
                         }
                     }
-                    if(repeatItemIndex){
-                        newGrData[inputId].splice(repeatItemIndex,1)
+                    if (repeatItemIndex) {
+                        newGrData[inputId].splice(repeatItemIndex, 1)
                     }
                     newGrData[inputId].unshift(newData)
                 }
@@ -611,7 +637,7 @@ export default {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
                         editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
-                    }else if(keyValueObj.keylb === WD_KEY_LB_CHECKBOX){
+                    } else if (keyValueObj.keylb === WD_KEY_LB_CHECKBOX) {
                         editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
                     }
                 }
@@ -775,6 +801,12 @@ export default {
 
         .underline {
             text-decoration: underline;
+        }
+
+        .sign-img {
+            display: inline;
+            width: 300px;
+            height: 100px;
         }
     }
 }
