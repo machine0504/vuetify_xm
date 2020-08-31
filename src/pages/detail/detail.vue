@@ -709,7 +709,7 @@ export default {
 								this.btnType = {
 									btns:[
 										{
-											str:`已同意,待其他${ydStr}同意`,
+											str:`已同意,待其他${jdStr}同意`,
 											color:'primary',
 											fn:async ()=>{}
 										}
