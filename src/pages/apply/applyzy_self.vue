@@ -109,18 +109,18 @@
 
 				<!-- 按钮 -->
 				<div class="modules-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<template v-if="btnType.type=='share'">
+					<template v-if="btnType.btns.length>0">
+						<div class="btn-div">
+							<v-row justify="center">
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="确认以上信息如实有效" center nowrap></bit-tip>
+									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-5 mx-2" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
+										<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
 									</div>
 								</v-col>
-							</template>
-						</v-row>
-					</div>
+							</v-row>
+						</div>
+					</template>
 				</div>
 			</template>
 		</v-form>
@@ -160,10 +160,8 @@ export default {
 			ldgh: { shh: '', dhh: '', qhh: '', yxdshh: '' },
 			confirmData:{},
 			btnType:{
-				type:'',
-				str:'',
-				path:'',
-				param:''
+				btns:[],
+				tip:''
 			},
 			ghinfo: '水、电、气、有线电视联动过户',
 			ydht: '收款信息',
@@ -212,10 +210,8 @@ export default {
 			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''};
 			this.confirmData = {};
 			this.btnType = {
-				type:'',
-				str:'',
-				path:'',
-				param:''
+				btns:[],
+				tip:''
 			}
 			if (this.$route.query.ywxh) {
 				this.isLoad = true;
@@ -303,15 +299,39 @@ export default {
 					})
 					//已登只有一个人
 					if(this.modulesData.yd_gr.length==1){
-						this.btnType.type = 'share';
-						this.btnType.str = jd_gr;
-						this.btnType.path = '/validatecode';
-						this.btnType.param = 'autofill=jd_syq';
+						this.btnType={
+							tip:'确认以上信息如实有效!',
+							btns:[
+								{
+									str:`分享二维码给${jd_gr}`,
+									color:'primary',
+									fn:async ()=>{
+										await this.saveFn(async ()=>{
+											await this.ywConfirm(async ()=>{
+												await this.shareFn(jd_gr,'/validatecode','autofill=jd_syq');
+											})
+										})
+									}
+								}
+							]
+						}
 					}else if(this.modulesData.yd_gr.length>1){
-						this.btnType.type = 'share';
-						this.btnType.str = '共有人';
-						this.btnType.path = '/detail';
-						this.btnType.param = '';
+						this.btnType={
+							tip:'确认以上信息如实有效!',
+							btns:[
+								{
+									str:`分享二维码给其他${yd_gr}同意`,
+									color:'primary',
+									fn:async ()=>{
+										await this.saveFn(async ()=>{
+											await this.ywConfirm(async ()=>{
+												await this.shareFn(yd_gr,'/detail','');
+											})
+										})
+									}
+								}
+							]
+						}
 					}
 					if(callback){callback()}
 				}).catch(async err=>{
@@ -389,13 +409,17 @@ export default {
 		},
 		//签名确认
 		async signature(callback){
-			await this.$signature().then(async base64=>{
-				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
-					if (callback) {callback();}
-				})   
-			}).catch(async err=>{
-				await this.$loading.hide();
-			})	
+			if(this.$bit.deviceType=='Mobile'){
+				await this.$signature().then(async base64=>{
+					await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+						if (callback) {callback();}
+					})   
+				}).catch(async err=>{
+					await this.$loading.hide();
+				})	
+			}else{
+				if (callback) {callback();}
+			}
 		},
 		//下一步填写合同
 		async goNextFn() {
@@ -414,27 +438,22 @@ export default {
 		},
 		//分享二维码
 		async shareFn(str,path,param) {
-			await this.signature(async ()=>{
-				await this.$loading.show();
-				await this.saveFn(async()=>{
-					await this.ywConfirm(async ()=>{
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: `请${str}使用APP应用扫描此二维码`
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
-							shareType: sessionId
-						});
-					})
-				})
-			})
+			if(str&&path){
+				let shareConfig = {
+					config1: '坐落:',
+					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11: '业务编号:',
+					config22: this.ywbh,
+					config3: `请${str}使用APP应用扫描此二维码`
+				};
+				let sessionId = 'shareConfig_' + this.$bit.uuid();
+				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+				await this.$loading.hide();
+				this.$bit.router.replace('/share', {
+					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
+					shareType: sessionId
+				});
+			}
 		}
 	}
 };
