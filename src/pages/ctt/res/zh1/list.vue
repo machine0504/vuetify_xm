@@ -130,7 +130,7 @@
 			this.ywxh = this.$route.query.ywxh;
 			this.ywdy = this.$route.query.ywdy;
 			this.setTitle()
-			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
 				this.$bit.router.push('/ctt/res/zh1/yw/detail',{
 					ywdy:this.ywdy,
 					ywdl:this.ywdl,

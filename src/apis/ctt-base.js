@@ -28,7 +28,9 @@ const $APPCONSTANT = {
 	SUBMIT: "提交",
 	BACK: "回退",
 	DETAIL: "详细",
-	YWRZ: "日志"
+	YWRZ: "日志",
+	//资源新建是否直接跳转新建详细界面
+	ADD_GO_DETAIL:false
 }
 console.log("cttbase加载初始");
 Vue.prototype.$CT = $APPCONSTANT;

@@ -645,7 +645,7 @@ export default {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background-color: #82b1ff;
+	background-color: #4c9ed9;
 	color: #fff;
 	width: 45px;
 	height: 45px;

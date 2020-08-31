@@ -560,6 +560,16 @@ export default {
 										]
 									}
 								}
+							}else{
+								this.btnType = {
+									btns:[
+										{
+											str:`待${jdStr1}提交管理部门`,
+											color:'bitwait',
+											fn:async ()=>{}
+										}
+									]
+								}
 							}
 						}
 					}else {
@@ -586,7 +596,7 @@ export default {
 								btns:[
 									{
 										str:`已同意,待其他${ydStr}同意`,
-										color:'primary',
+										color:'bitwait',
 										fn:async ()=>{}
 									}
 								]
@@ -654,7 +664,7 @@ export default {
 								btns:[
 									{
 										str:`已同意,待其他${ydStr}同意`,
-										color:'primary',
+										color:'bitwait',
 										fn:async ()=>{}
 									}
 								]
@@ -682,13 +692,23 @@ export default {
 										]
 									}
 								}
+							}else{
+								this.btnType = {
+									btns:[
+										{
+											str:`待${jdStr1}提交管理部门`,
+											color:'bitwait',
+											fn:async ()=>{}
+										}
+									]
+								}
 							}
 						}else{
 							this.btnType = {
 								tip:`确认所有${jdStr}扫码完成后,再提交!`,
 								btns:[
 									{
-										str:'提交给管理部门',
+										str:'提交管理部门',
 										color:'primary',
 										fn:async ()=>{
 											await this.submitFn();
@@ -704,7 +724,7 @@ export default {
 									btns:[
 										{
 											str:`已同意,待其他${jdStr}同意`,
-											color:'primary',
+											color:'bitwait',
 											fn:async ()=>{}
 										}
 									]
@@ -786,7 +806,7 @@ export default {
 									btns:[
 										{
 											str:`已同意,待其他${jdStr}同意`,
-											color:'primary',
+											color:'bitwait',
 											fn:async ()=>{}
 										}
 									]
@@ -799,7 +819,7 @@ export default {
 						btns:[
 							{
 								str:`待${ydStr}同意`,
-								color:'primary',
+								color:'bitwait',
 								fn:async ()=>{}
 							}
 						]
@@ -811,7 +831,7 @@ export default {
 					tip:`确认以上信息如实有效!`,
 					btns:[
 						{
-							str:'提交给管理部门',
+							str:'提交管理部门',
 							color:'primary',
 							fn:async ()=>{
 								await this.$loading.show();

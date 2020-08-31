@@ -273,6 +273,14 @@ export default {
 			};
 			await this.$api.getHouseDetail(data).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
+					//判断房屋是否存在
+					if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){
+						await this.$loading.hide();
+						await this.$confirm('无房屋信息!',[{text:'知道了',onPress:()=>{
+							this.$bit.router.back();
+						}}]);
+						return false;
+					}
 					//数据初始赋值
 					this.modulesData.jd_ql.syq.qlqsrq = this.modulesData.yd_ql.syq.qlqsrq;
 					this.modulesData.jd_ql.syq.qljsrq = this.modulesData.yd_ql.syq.qljsrq;
