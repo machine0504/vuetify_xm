@@ -101,9 +101,9 @@
 								</v-col>
 							</template>
 							<!-- 家庭信息 -->
-							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1" :ydgr="grData"></my-home>
+							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData"></my-home>
 							<!-- 承诺书 -->
-							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-cn>
+							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1"></my-cn>
 						</v-row>
 					</v-card-text>
 				</v-card>
@@ -163,6 +163,7 @@ export default {
 	async created() {
 		this.grData = this.data;
 		await this.getGrlbDicFn(this.config);
+		console.log(546,this.config)
 		if(this.config.hdwzh!='首活动'){
 			this.editable = false;
 		}
