@@ -177,7 +177,7 @@
 							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-2 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
+									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
 								</div>
 							</v-col>
 						</v-row>
