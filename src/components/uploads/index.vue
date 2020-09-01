@@ -144,6 +144,7 @@ export default {
     //拍照上传
     carmerFold() {
 	  this.dialog = false;
+	  alert(123)
       let cordova = window.cordova;
       if (cordova) {
         navigator.camera.getPicture(takeSuccess, onFail, {
