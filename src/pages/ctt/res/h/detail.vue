@@ -8,7 +8,9 @@
 			</div>
 		</template>
 		<!-- 业务基本信息 -->
-		<bit-hd :data="yw_obj"></bit-hd>
+		<div v-if="!paramObj.hxh">
+			<bit-hd :data="yw_obj"></bit-hd>
+		</div>
 		<!-- 户信息 -->
 		<template>
 			<div class="bit-title">

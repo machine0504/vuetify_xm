@@ -34,7 +34,7 @@
 						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input label="室号/部位" v-model="item.fh" disabled></bit-input>
 						</v-col> -->
-						<v-col cols="12">
+						<v-col cols="12" sm="12" md="6" lg="4">
 							<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 						</v-col>
 					</v-row>
@@ -89,7 +89,7 @@
 							<!-- <v-col cols="12">
 								<bit-input label="幢坐落" v-model="item.zhzl" auto-grow disabled></bit-input>
 							</v-col> -->
-							<v-col cols="12">
+							<v-col cols="12"  sm="12" md="6" lg="4">
 								<bit-input label="户坐落" v-model="item.zl" auto-grow disabled></bit-input>
 							</v-col>
 						</v-row>
