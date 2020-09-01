@@ -159,7 +159,6 @@ export default {
               zjmc: that.wjmc,
               imgdata: imageData,
             }).then((res) => {
-			  alert(res)
               that.uoloadList.push(res);
             });
         }
