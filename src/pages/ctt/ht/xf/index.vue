@@ -249,6 +249,12 @@ export default {
                     }
                     this.htnr.hInfo[index] = {...this.ywInfo.h[index], ...this.htnr.hInfo[index]}
                 }
+
+                //合同总价设置为从业务信息读取，只读
+                this.htnr.t7p2_4 = this.ywInfo.t6p3_4;
+                this.htnr.t7p3_4 = this.ywInfo.t6p3_4;
+                this.htnr.t7p4_2 = this.ywInfo.t6p3_4;
+                this.htnr.t7p5_3 = this.ywInfo.t6p3_4;
             })
         } else {
             this.$message.error('未获取到 ywbh的值')
