@@ -76,8 +76,8 @@
     </v-container>
 		<v-container v-if="dqCity">
 			<div class="city-div">
-				<span>当前城市:</span>
-				<a style="text-decoration: none;display: flex;align-items: center;" @click="showOverlayCity">{{dqCity}}</a>
+				<span>当前城市：</span>
+				<a style="text-decoration: none;display: flex;align-items: center;color: #1976d2;" @click="showOverlayCity"> {{dqCity}} <v-icon size="24" style="color: #1976d2;">mdi-chevron-down</v-icon></a>
 			</div>
 		</v-container>
   </v-container>
@@ -188,7 +188,9 @@ export default {
       }
     },
     goPage() {
-      this.$router.replace("/register");
+			this.showOverlayCity('/register');
+      //this.$router.replace("/register");
+			
     },
     forgetPassworld() {
       this.$router.replace("/forgetPassworld");
