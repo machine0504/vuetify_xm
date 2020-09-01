@@ -69,6 +69,9 @@
 								<bit-input auto-grow label="总层数" v-model="item.zcs" disabled></bit-input>
 							</v-col> -->
 							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="小区/院号" v-model="item.xqyh" disabled></bit-input>
+							</v-col>
+							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="坐落" v-model="item.zl" disabled></bit-input>
 							</v-col>
 						</v-row>
