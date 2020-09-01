@@ -143,16 +143,18 @@ export default {
     },
     //拍照上传
     carmerFold() {
+	  this.dialog = false;
+	  alert(123)
       let cordova = window.cordova;
       if (cordova) {
         navigator.camera.getPicture(takeSuccess, onFail, {
           quality: 50, //像素质量[0,100]
-          destinationType: Camera.DestinationType.DATA_URL,
+          destinationType: Camera.DestinationType.DATA_URL
         });
         //成功回调
         function takeSuccess(imageData) {
-        //   alert(imageData);
-          that.$http
+          alert(imageData);
+          this.$http
             .post("/file/upload", {
               zjxh: this.wjxh,
               ywbh: this.ywbh,
@@ -160,6 +162,7 @@ export default {
               imgdata: imageData,
             })
             .then((res) => {
+			  alert(res)
               this.uoloadList.push(res);
             });
         }

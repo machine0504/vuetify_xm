@@ -1,7 +1,9 @@
 <template>
 	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
-		<bit-hd :data="yw_obj"></bit-hd>
+		<div v-if="!paramObj.zrzh">
+			<bit-hd :data="yw_obj"></bit-hd>
+		</div>
 		<!-- 层信息 -->
 		<template>
 			<div class="bit-title"><bit-title title="层信息"></bit-title></div>
