@@ -222,6 +222,12 @@ export default {
                     }
                     this.htnr.hInfo[index] = {...this.ywInfo.h[index], ...this.htnr.hInfo[index]}
                 }
+
+                //总价使用业务信息，并不可更改
+                this.htnr.t6p2_4 = this.ywInfo.t6p3_4;
+                this.htnr.t6p3_4 = this.ywInfo.t6p3_4;
+                this.htnr.t6p4_2 = this.ywInfo.t6p3_4;
+                this.htnr.t6p5_3 = this.ywInfo.t6p3_4;
             })
         } else {
             this.$message.error('未获取到 ywbh的值')
