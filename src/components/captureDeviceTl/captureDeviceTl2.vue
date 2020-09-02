@@ -51,37 +51,55 @@ export default {
 	name:'captureDeviceTl',
   data() {
     return {
-			mediaDevices:null,
-			thisVideo:null,
-			index:0,
-      indexData:{
-				wjmc:'',
-				wjxh:''
-			},
-			gpyShow:true,
-			sxtShow:false,
-			initData:[],
-			opentIndex:null
+		mediaDevices:null,
+		thisVideo:null,
+		index:0,
+		indexData:{
+			wjmc:'',
+			wjxh:''
+		},
+		gpyShow:true,
+		sxtShow:false,
+		opentIndex:null
     };
   },
   props: {
-    data:{
+		data:{
 			type: Array,
 			default: ()=>{
 				return []
 			}
 		},
-		ywbh:{
-			type:String||Number,
+		ywxh:{
+			type:String,
 			default:''
-		}
+		},
+		ywbh:{
+			type:String,
+			default:''
+		},
+		zjhm:{
+			type:String,
+			default:''
+		},
+		grqch:{
+			type:String,
+			default:''
+		},
   },
 	created() {
-		this.initData = JSON.parse(JSON.stringify(this.data));
-		if(this.initData.length>0){
+        // this.$http.get(`/file/getUploadListByYwxh?ywxh=15991`).then(res => {
+		// 	console.log("getUploadListByYwxh");
+        //   	console.log(res);
+		// 	this.data = res;
+		// 	if(this.data.length>0){
+		// 		this.indexData.wjmc = this.data[this.index].wjmc;
+		// 		this.indexData.wjxh = this.data[this.index].wjxh;
+		// 	}
+		// });
+		if(this.data.length>0){
 			this.indexData.wjmc = this.data[this.index].wjmc;
 			this.indexData.wjxh = this.data[this.index].wjxh;
-			console.log('当前附件:',JSON.stringify(this.indexData))
 		}
 	},
 	mounted() {
@@ -134,14 +152,20 @@ export default {
 			});
 			window.Webcam.attach('#my_camera');
 		},
+
 		//拍照
 		CaptureFn(){
 			let base64 = window.CmCaptureOcx.CaptureToBase64();
 			if(base64){
 				this.$http.post("/file/upload", {
+					ywxh: this.ywxh,
 					zjxh: this.indexData.wjxh,
 					ywbh: this.ywbh,
 					zjmc: this.indexData.wjmc,
+					suffix:"jpg",
+					czzt: this.grqch,
+					czztdm: this.zjhm,
+					sm:"预收材料",
 					imgdata: base64
 				}).then(res => {
 					this.$emit('upload',{wjxh:this.indexData.wjxh,res:res})
