@@ -153,8 +153,8 @@ export default {
 				this.isAdd = false
 			}else if(this.ywxh == 7923 && this.paramObj.type && this.paramObj.type == 'zyxj'){//新建first
 				let obj = {}
-				// if(this.$bit.storage && this.$bit.storage.getItem("_dwinfo") && JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch){
-				// 	obj.kfdwmc = JSON.parse(this.$bit.storage.getItem("_dwinfo")).dwqch
+				// if(this.$bit.storage && (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo && (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo.dwqch){
+				// 	obj.kfdwmc = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo.dwqch
 				// }
 				this.bussinfoItems.push(obj)
 				this.is_success = false
