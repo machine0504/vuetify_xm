@@ -66,9 +66,9 @@
             <v-btn text color="primary" @click="finger">指纹登录</v-btn>
             <v-spacer></v-spacer>
           </v-card-actions> -->
-          <v-card-actions>
+          <v-card-actions @click="yanzhen">
             <v-spacer></v-spacer>
-            <v-btn text color="primary" @click="yanzhen">短信登录</v-btn>
+            <v-btn text color="primary">短信登录</v-btn>
             <v-spacer></v-spacer>
           </v-card-actions>
         </v-card>
