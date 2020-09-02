@@ -1,6 +1,18 @@
 <template>
   <v-container>
     <v-card class="pa-3">
+        <!-- <v-alert text color="info">
+            <h4 style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-animation</v-icon>业务类别</h4>
+            <template>
+                <v-row class="pa-0 ma-0">
+                  <v-radio-group v-model="ywxh" row>
+                    <v-radio label="存量房转移(不含抵押)" value="15991"></v-radio>
+                    <v-radio label="存量房转移(含抵押)" value="16181"></v-radio>
+                  </v-radio-group>
+                </v-row>
+            </template>
+        </v-alert> -->
+
         <v-alert text color="info">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-account-search</v-icon>申请人</h4>
             <id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
@@ -44,7 +56,7 @@
                                     src="./deleteerr.png"
                                     width="25"
                                     height="25"
-                                    @click="deleteImg($event, item1,index1)"
+                                    @click="deleteImg($event, item1,index)"
                                   ></v-img>
                                 </v-col>
                               </v-row>
@@ -88,15 +100,23 @@ import Vue from 'vue';
         }
       }
     },
+    ywxh(nVal, oVal) {
+      if(this.zjhm.length == 18){
+        if(this.grqch){
+          this.ywbh = this.getYwbh();
+          this.getUploadListByYwxh();
+        }
+      }
+    },
   },
   methods: {
-    deleteImg(e, item,index1) {
+    deleteImg(e, item,index) {
       //阻止冒泡
       e.stopPropagation();
       this.$http.get(`/file/delete?id=${item.wjxh}`).then((res) => {
         // this.getUploadListByYwxh();
-        this.zjlistData[index1].uploadList.splice(
-          this.zjlistData[index1].uploadList.findIndex((val) => val.wjxh && val.wjxh === item.wjxh),
+        this.zjlistData[index].uploadList.splice(
+          this.zjlistData[index].uploadList.findIndex((val) => val.wjxh && val.wjxh === item.wjxh),
           1
         );
       });
