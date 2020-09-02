@@ -70,9 +70,11 @@
 			<v-dialog v-model="overlay_city" width="280" >
 				<div>
 					<v-card light class="mx-auto pa-4 py-2" width="280">
-						<div>
-							<v-radio-group v-model="dqCity" @change="changeBaseUrl" :mandatory="false">
-								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.versionType" :value="city.versionType"></v-radio>
+						<div >
+							<v-radio-group v-model="dqCity">
+								<span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
+									<v-radio :label="city.versionType" :value="city.versionType"></v-radio>
+								</span>
 							</v-radio-group>
 						</div>
 					</v-card>
@@ -108,7 +110,8 @@ export default {
 			},
 			dqCity: '',
 			cityOpts: [],
-			isShowBackTop:false
+			isShowBackTop:false,
+			changeCityToPath:null
 		};
 	},
 	provide () {
@@ -241,7 +244,7 @@ export default {
 			}
 		},
 		//APP环境切换
-		async changeBaseUrl(e){
+		async changeBaseUrl(ev,e){
 			this.cityOpts.forEach(val=>{
 				if(val.versionType == e || val.versionType == (e + '').replace('市', '')){
 					window.baseConfig = val;
@@ -253,21 +256,34 @@ export default {
 					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
-						this.routerShow = true;	
+						this.routerShow = true;
+						if(this.changeCityToPath){
+							let changeCityToPath = this.changeCityToPath;
+							this.changeCityToPath = null;
+							this.$bit.router.push(changeCityToPath)
+						}
 					}, 0);
 					return false;
 				}
 			})
 		},
 		//showOverlayCity
-		showOverlayCity(){
-			this.overlay_city = true;
+		showOverlayCity(topath){
+			if(this.cityOpts.length>0){
+				this.overlay_city = true;
+				if(topath&&(topath+'').indexOf('/')==0){
+					this.changeCityToPath = topath;
+				}
+			}else{
+				if(topath&&(topath+'').indexOf('/')==0){
+					this.$bit.router.push(topath)
+				}	
+			}
 		},
 		//hideOverlayCity
 		hideOverlayCity(){
 			this.overlay_city = false;
 		},
-		
 		//滚动
 		scrollFn(){
 			if(document&&document.documentElement.scrollTop>200){
@@ -412,7 +428,7 @@ export default {
 				Vue.prototype.$selectList = tempSelectList;
 			}).catch(async err => {
 				console.log('数据字典错误!');
-				await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
+				// await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
 			});
 		},
 

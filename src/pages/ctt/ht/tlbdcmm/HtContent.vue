@@ -163,7 +163,7 @@
         </p>
         <p>不动产权证号:
             <ht-auto-complete v-model="htnr.bdcqzh"
-                              :history.sync="history.bdcqzh" />
+                             read-only/>
         </p>
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
@@ -191,7 +191,7 @@
         <p><strong>第二条</strong> 不动产价款</p>
         <p>总计人民币(小写)
             <ht-auto-complete v-model="htnr.cjjg"
-                              :history.sync="history.cjjg"
+                                read-only
                               number />
             元，(大写)
             <ht-money-uppercase :value="htnr.cjjg" />

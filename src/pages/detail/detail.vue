@@ -126,7 +126,7 @@
 			</template>
 			<!-- EMS -->
 			<template>
-				<ems :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
+				<ems :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
 			</template>
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
@@ -371,16 +371,27 @@ export default {
 				this.modulesData = await this.$bit.modulesData(res);
 				//初始赋值
 				
-				this.qlDefaultData.jd.syq.cjjg = this.qlDefaultData.jd.syq.cjjg?this.qlDefaultData.jd.syq.cjjg:this.modulesData.hd.jd_cjjg;
-				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
-				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
-				this.qlDefaultData.jd.syq.qljsrq = this.qlDefaultData.jd.syq.qljsrq?this.qlDefaultData.jd.syq.qljsrq:this.modulesData.yd_ql.syq[0].qljsrq;
-				this.qlDefaultData.jd.syq.djywzmzsh = this.qlDefaultData.jd.syq.djywzmzsh?this.qlDefaultData.jd.syq.djywzmzsh:this.modulesData.yd_ql.syq[0].djywzmzsh;
-				this.qlDefaultData.jd.syq.qllx = this.qlDefaultData.jd.syq.qllx?this.qlDefaultData.jd.syq.qllx:this.modulesData.yd_ql.syq[0].qllx;
-				this.qlDefaultData.jd.syq.qlxz = this.qlDefaultData.jd.syq.qlxz?this.qlDefaultData.jd.syq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
+				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
+				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
+				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
+				this.qlDefaultData.jd.xzq = this.modulesData.jd_ql.xzq[0]?this.modulesData.jd_ql.xzq[0]:{};
+				this.qlDefaultData.yd.syq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0]:{};
+				this.qlDefaultData.yd.dyq = this.modulesData.yd_ql.dyq[0]?this.modulesData.yd_ql.dyq[0]:{};
+				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
+				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.dyq.qllx = this.qlDefaultData.jd.dyq.qllx?this.qlDefaultData.jd.dyq.qllx:this.modulesData.yd_ql.syq[0].qllx;
-				this.qlDefaultData.jd.dyq.qlxz = this.qlDefaultData.jd.dyq.qlxz?this.qlDefaultData.jd.dyq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
+				this.qlDefaultData.jd.syq.cjjg = this.modulesData.hd.jd_cjjg?this.modulesData.hd.jd_cjjg:'';
+				this.qlDefaultData.jd.syq.htsxrq = this.modulesData.hd.jd_htsxrq?this.modulesData.hd.jd_htsxrq:'';
+				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
+				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
+				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
+				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
+				
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					this.qlDefaultData.jd.syq.djywzmzsh = (this.modulesData.jd_ql&&this.modulesData.jd_ql.syq.length>0)?this.modulesData.jd_ql.syq[0].djywzmzsh:'';
+				}else{
+					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
+				}
 
 				//ems-----------
 				if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
@@ -539,11 +550,15 @@ export default {
 				})
 			}
 			
-			//电梯流 目前无中介 已登发起
+			//申请流程 无中介 转移
+			//抵押权 银行-消费者/开发-政府
+			//并案转移 开发/存量房主-消费者-银行-消费者-政府
+			//其他转移 开发/存量房主/租主-消费者-政府
 			
 			if(this.roleTypeData.isYd=='是'){
 				if(+this.confirmData.yd_qlrsfty==1){
 					if(+this.confirmData.jd_qlrsfty==1){
+						//
 						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 							if(this.roleTypeData.hasDyqr!='是'){
 								if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){

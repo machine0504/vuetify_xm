@@ -37,6 +37,10 @@ const storage = window.localStorage || localStorage;
 router.beforeEach(async (to, from, next)=>{
 	//删除自定义事件
 	window.removeEventListener('signatureBack',()=>{},false);
+	//删除签名UI
+	if(document.querySelector('.bit-signature')&&document.querySelector('.bit-signature').remove){
+		document.querySelector('.bit-signature').remove();
+	}
 	//index 一级页面 其他二级
 	if(to.path.indexOf('/index') ==0){
 		await store.commit('appBar/set', {
@@ -71,7 +75,7 @@ router.beforeEach(async (to, from, next)=>{
 			next();
 		}else{
 			await store.commit('barShow', false);
-			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage'){
+			if(to.path.indexOf('/third-login') !=-1||to.path=='/login'|| to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/registerFace' || to.path == '/checking' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance'){
 				next();
 			}else{
 				if(storage.getItem('_fromLogin')){

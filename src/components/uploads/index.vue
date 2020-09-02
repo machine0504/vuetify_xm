@@ -143,32 +143,31 @@ export default {
     },
     //拍照上传
     carmerFold() {
-      let cordova = window.cordova;
+	  this.dialog = false;
+	  let cordova = window.cordova;
+	  const that = this;
       if (cordova) {
         navigator.camera.getPicture(takeSuccess, onFail, {
           quality: 50, //像素质量[0,100]
-          destinationType: Camera.DestinationType.DATA_URL,
+          destinationType: Camera.DestinationType.DATA_URL
         });
         //成功回调
-        function takeSuccess(imageData) {
-        //   alert(imageData);
-          that.$http
-            .post("/file/upload", {
-              zjxh: this.wjxh,
-              ywbh: this.ywbh,
-              zjmc: this.wjmc,
+         function takeSuccess(imageData) {
+           that.$http.post("/file/upload", {
+              zjxh: that.wjxh,
+              ywbh: that.ywbh,
+              zjmc: that.wjmc,
               imgdata: imageData,
-            })
-            .then((res) => {
-              this.uoloadList.push(res);
+            }).then((res) => {
+              that.uoloadList.push(res);
             });
         }
         //失败回调
         function onFail(message) {
-          this.$message.error("拍照失败");
+          that.$message.error("拍照失败");
         }
       } else {
-        this.$message.error("请在app中进行操作");
+        that.$message.error("请在app中进行操作");
       }
     },
     uploadFile1(e) {

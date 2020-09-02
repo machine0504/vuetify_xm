@@ -1,7 +1,10 @@
 <template>
 	<div class="page-detail pa-3">
 		<!-- 业务基本信息 -->
-		<bit-hd :data="yw_obj"></bit-hd>
+		<div v-if="!paramObj.zxh">
+			<bit-hd :data="yw_obj"></bit-hd>
+		</div>
+		
 		<!-- 幢信息 -->
 		<template>
 			<div class="bit-title"><bit-title title="幢信息"></bit-title></div>
@@ -75,6 +78,7 @@ export default {
 		}else{
 			this.checkIfEdit()
 		}
+		console.log(this.yw_obj)
 	},
 	watch: {
 	},
