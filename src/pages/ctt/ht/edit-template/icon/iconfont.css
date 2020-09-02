@@ -1,0 +1,33 @@
+@font-face {font-family: "iconfont";
+  src: url('iconfont.eot?t=1599030870209'); /* IE9 */
+  src: url('iconfont.eot?t=1599030870209#iefix') format('embedded-opentype'), /* IE6-IE8 */
+  url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAOkAAsAAAAACCwAAANYAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHEIGVgCDKgqDQIMrATYCJAMUCwwABCAFhG0HWxtCB8gOJQUUhgQDjlhFPMCv+/9fe2bPXCI9AEyQkkKD4wtV6vhs8Jmcy/SJhdld1MZPboDkSkm/fUgvnwGg+puxUyw0g3Cs8OLSNKWNV6xrZ3EptVmtVIsFEw5QgErp/CAP/A/yov7D2AUt8T4BpZrJxY2paeoCNpG5LCBsURUB2DJGsSE3KBbkFXvjoHBZpjg5kxzhUvD74Se9QjGJLGWunbGuWgZlX/t/SE8PF6Yt8VBE09nBDpGiCyASNlU61zBG4S6MStXHTAYAihVL+Lrw6+oP7QoFiGkrPoqy2PqHRyoKEkLOzC4HI5AiXpnIQUj5ehYh8kNbhMAP7SISPNMhSlGME3iL8E1UiUVqqEnM66qr0yMfTLrTfe4dafot3eE6+14/cq5EPhPKV1X5dHnbGC3rqhnVJOq3UOZ0D/XIyGetCpVPXjbJb7/qW/P8snlaum/nVdN462Wfymevm2V33/Tf7nn7tiu+e9dd9eFDb/b+/fSkgUvCisVBk/cmubqVfEqVksiT9iaPC894LNzsb2nJiw7aPL8/6h/KeED9zP7S9t1S4w0dHvFYhD5J+z51yvef7dtPaX64OxiV5x23ZZ396rZU/PrSEhw43Cb0+m+9t3VQUe8dBWBM/kLBCu7QFLeiwOb5PTyXcQGdOSVeS94g3gyyCpvpV7rrB/+NlffGPVxeNeS34rIIvuxd3wPzCtNxK53mL4k6i35nSbxK4T/e5BLTkEVFfdXBESruTLsJgglKLb6uAaa31ss06obO2QTFGhJIFGkKqWJt0BHfBTJl+kCu2HAo1Vnt4TJ1KKMQS9DJAoCg2jYkKr2AVLVjdMQ/Q6bRK+SqQwql5oW6M8u0CxsdoykSGJKhOAJViSSwbWGOMLcDKQMxgaYlAaMH0aTqg6FuPfKxWpRAdIoNyUElzBiGmJI4rAGPoViMQJ0SDUnMH2FMLwh0X1f1RX6JxIHDaBQiYBAZJBoBqSREAvYGM47Cz3dAFANiBLShqsrdA6GS1NGhEL9gB3StMtGp6lYmJw1ShDEMxoswioiDaqAdiVlhAtKrZ2kQCeMXGRDUFQigbrir0r+8Ov4CBawO89ksJCENMWQhV7J7SGVSJI8kHJENY7e/FElRkQznYTUWs2UMAAA=') format('woff2'),
+  url('iconfont.woff?t=1599030870209') format('woff'),
+  url('iconfont.ttf?t=1599030870209') format('truetype'), /* chrome, firefox, opera, Safari, Android, iOS 4.2+ */
+  url('iconfont.svg?t=1599030870209#iconfont') format('svg'); /* iOS 4.1- */
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-switch-on:before {
+  content: "\e925";
+}
+
+.icon-switch-off:before {
+  content: "\e926";
+}
+
+.icon-checkbox-fill:before {
+  content: "\e659";
+}
+
+.icon-checkbox:before {
+  content: "\e68a";
+}
+

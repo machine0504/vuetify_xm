@@ -101,6 +101,12 @@
                              @click="insertCheckboxIntoContent"
                              :disabled="!isEditable">
                 </toolbar-btn>
+                <toolbar-btn icon="mdi-toggle-switch"
+                             tip="是/否"
+                             @click="insertSwitchIntoContent"
+                             :disabled="!isEditable">
+                </toolbar-btn>
+                <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-table"
                              tip="表格"
                              @click="insertTableDialogModel = true"
@@ -317,7 +323,7 @@
 </template>
 
 <script>
-import './iconfont.css'
+import './icon/iconfont.css'
 import {
     INPUT_TYPE_FREE_INPUT,
     INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -332,7 +338,14 @@ import {
     inputConfig2KeyValue,
     defaultContentWdKeyValue,
     fontFamilyItems,
-    fontSizeItems, WD_KEY_LB_CHECKBOX, checkboxConfig2KeyValue, keyValue2CheckboxConfig,
+    fontSizeItems,
+    WD_KEY_LB_CHECKBOX,
+    checkboxConfig2KeyValue,
+    switchConfig2KeyValue,
+    keyValue2CheckboxConfig,
+    keyValue2SwitchConfig,
+    SWITCH_CLICK_HANDLER_NAME,
+    WD_KEY_LB_SWITCH,
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
     defaultInputConfig,
@@ -361,7 +374,7 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 25,
+            toolbarBtnNumber: 27,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',
@@ -383,9 +396,12 @@ export default {
             inputIdPrefix: 'ht-input-',
             checkboxId: 0,
             checkboxPrefix: 'ht-checkbox-',
+            switchId: 0,
+            switchPrefix: 'ht-switch-',
             //存储个输入框的配置信息
             inputCfgInfo: {},
             checkboxCfgInfo:{},
+            switchCfgInfo: {},
             //存储当前操作的输入框的配置信息（dialog使用）
             tmpInputConfig: {},
             //控制dialog显示(输入框配置信息)
@@ -573,6 +589,29 @@ export default {
             let color = this.getColorOnInputInEditMod(defaultInputConfig)
 
             let targetHtml = `<span class="${color} iconfont icon-checkbox" id='${this.checkboxPrefix + this.checkboxId}' onclick="${CHECKBOX_CLICK_HANDLER_NAME}('${this.checkboxPrefix + this.checkboxId}')" contenteditable="false"></span>&nbsp;`
+
+            let range = this.tmpSelection.getRangeAt(0);
+            // 删除选中文本
+            range.deleteContents();
+            let span = document.createElement('span')
+            span.innerHTML = targetHtml
+            range.insertNode(span.childNodes[0])
+            window.getSelection().empty()
+        },
+        /**
+         * 在文档中插入 switch
+         */
+        insertSwitchIntoContent(){
+            if (!this.isEditable || !this.tmpSelection) {
+                return
+            }
+
+            ++this.switchId
+            console.log(this.switchId)
+            //根据默认输入框配置，获取输入框的 颜色 显示内容
+            let color = this.getColorOnInputInEditMod(defaultInputConfig)
+
+            let targetHtml = `<span id='${this.switchPrefix + this.switchId}' onclick="${SWITCH_CLICK_HANDLER_NAME}('${this.switchPrefix + this.switchId}')" contenteditable="false"><span class="print-display-none ${color} iconfont icon-switch-off"></span><span>&nbsp;否&nbsp;</span></span>&nbsp;`
 
             let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
@@ -798,6 +837,34 @@ export default {
             }
         },
         /**
+         * 单击复选框后处理事件
+         * @param event
+         */
+        switchClickEventHandler(event) {
+            if (!this.isEditable) {
+                return
+            }
+            let switchId = event
+            if (event instanceof Event) {
+                switchId = event.target['id']
+            }
+            let dom = document.getElementById(switchId).getElementsByTagName('span')
+            if(dom[0] && dom[1]){
+                let switchConfig = this.switchCfgInfo[switchId]
+                if(switchConfig &&switchConfig.value){
+                    dom[0].classList.remove('icon-switch-on')
+                    dom[0].classList.add('icon-switch-off')
+                    dom[1].innerHTML = '&nbsp;否&nbsp;'
+                    this.switchCfgInfo[switchId] = {id:switchId,value:false}
+                }else{
+                    dom[0].classList.remove('icon-switch-off')
+                    dom[0].classList.add('icon-switch-on')
+                    dom[1].innerHTML = '&nbsp;是&nbsp;'
+                    this.switchCfgInfo[switchId] = {id:switchId,value:true}
+                }
+            }
+        },
+        /**
          * 删除输入框按钮回调
          */
         deleteHtInput(){
@@ -916,6 +983,11 @@ export default {
                     keyValueList.push(checkboxConfig2KeyValue(this.checkboxCfgInfo[key]))
                 }
 
+                //添加switchCfg
+                for (let key in this.switchCfgInfo) {
+                    keyValueList.push(switchConfig2KeyValue(this.switchCfgInfo[key]))
+                }
+
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
                 let resp = await updateWd(wdObj)
                 if (resp) {
@@ -980,6 +1052,7 @@ export default {
             // 定义输入框点击事件
             window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
             window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
+            window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
             //设置styleWithCSS
             document.execCommand('styleWithCSS', false, 'true')
             document.execCommand('defaultParagraphSeparator', false, 'p')
@@ -1014,6 +1087,7 @@ export default {
             let editContentHtml = ''
             let editInputCfg = {}
             let editCheckboxCfg = {}
+            let editSwitchCfg = {}
             for (let keyValueObj of resp.keyvalue) {
                 if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                     editContentHtml = keyValueObj.value
@@ -1023,6 +1097,8 @@ export default {
                     editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
                 }else if(keyValueObj.keylb === WD_KEY_LB_CHECKBOX){
                     editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
+                }else if(keyValueObj.keylb === WD_KEY_LB_SWITCH){
+                    editSwitchCfg[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
                 }
             }
 
@@ -1063,7 +1139,7 @@ export default {
             }
             console.log('checkbox',checkboxIds)
             if (checkboxIds && checkboxIds.length) {
-                let idNumbers = htIds.map((id) => +(id.replace('ht-checkbox-', '')))
+                let idNumbers = checkboxIds.map((id) => +(id.replace('ht-checkbox-', '')))
                 this.checkboxId = Math.max(...idNumbers) + 1
             }
             this.checkboxCfgInfo = {}
@@ -1071,6 +1147,25 @@ export default {
             for (let checkboxId of checkboxIds) {
                 if (editCheckboxCfg[checkboxId]) {
                     this.checkboxCfgInfo[checkboxId] = editCheckboxCfg[checkboxId]
+                }
+            }
+
+            //筛选所有 switch ，重置switchId
+            let switchIds = [];
+            if (editContentHtml) {
+                switchIds = editContentHtml.match(/ht-switch-\d+/g);
+                switchIds = [...new Set(switchIds)]
+            }
+            console.log('switch',switchIds)
+            if (switchIds && switchIds.length) {
+                let idNumbers = switchIds.map((id) => +(id.replace('ht-switch-', '')))
+                this.switchId = Math.max(...idNumbers) + 1
+            }
+            this.switchCfgInfo = {}
+            // 根据已有的合同id 删除多余配置信息
+            for (let switchId of switchIds) {
+                if (editSwitchCfg[switchId]) {
+                    this.switchCfgInfo[switchId] = editSwitchCfg[switchId]
                 }
             }
 

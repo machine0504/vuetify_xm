@@ -125,7 +125,7 @@
 </template>
 
 <script>
-import '../edit-template/iconfont.css'
+import '../edit-template/icon/iconfont.css'
 import {
     INPUT_TYPE_FREE_INPUT,
     INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -136,9 +136,13 @@ import {
     WD_KEY_LB_INPUT,
     keyValue2InputConfig,
     keyValue2CheckboxConfig,
+    keyValue2SwitchConfig,
     WD_KEY_LB_CHECKBOX,
+    WD_KEY_LB_SWITCH,
     CHECKBOX_CLICK_HANDLER_NAME,
-    defaultCheckboxConfig
+    SWITCH_CLICK_HANDLER_NAME,
+    defaultCheckboxConfig,
+    defaultSwitchConfig
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
     defaultInputConfig,
@@ -182,6 +186,7 @@ export default {
             //存储个输入框的配置信息
             inputCfgInfo: {},
             checkboxCfgInfo: {},
+            switchCfgInfo: {},
             //存储当前操作的输入框的配置信息（dialog使用）
             tmpInputConfig: {},
             //控制dialog显示(输入框预存信息)
@@ -282,6 +287,32 @@ export default {
                 dom.classList.remove('icon-checkbox')
                 dom.classList.add('icon-checkbox-fill')
                 this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+            }
+        },
+
+        /**
+         * 单击switch后处理事件
+         * @param event
+         */
+        switchClickEventHandler(event) {
+            let switchId = event
+            if (event instanceof Event) {
+                switchId = event.target['id']
+            }
+            let dom = document.getElementById(switchId).getElementsByTagName('span')
+            if(dom[0] && dom[1]){
+                let switchConfig = this.switchCfgInfo[switchId]
+                if(switchConfig &&switchConfig.value){
+                    dom[0].classList.remove('icon-switch-on')
+                    dom[0].classList.add('icon-switch-off')
+                    dom[1].innerHTML = '&nbsp;否&nbsp;'
+                    this.switchCfgInfo[switchId] = {id:switchId,value:false}
+                }else{
+                    dom[0].classList.remove('icon-switch-off')
+                    dom[0].classList.add('icon-switch-on')
+                    dom[1].innerHTML = '&nbsp;是&nbsp;'
+                    this.switchCfgInfo[switchId] = {id:switchId,value:true}
+                }
             }
         },
 
@@ -486,11 +517,18 @@ export default {
             return {...defaultInputConfig, valueKey: {...defaultInputConfig.valueKey}, id: inputId}
         },
         /**
-         * 获取默认的输入框配置参数对象
+         * 获取默认的checkbox配置参数对象
          *
          * */
         getDefaultCheckboxConfigObj(checkboxId) {
             return {...defaultCheckboxConfig, id: checkboxId}
+        },
+        /**
+         * 获取默认的switch配置参数对象
+         *
+         * */
+        getDefaultSwitchConfigObj(switchId) {
+            return {...defaultSwitchConfig, id: switchId}
         },
 
         /**
@@ -521,6 +559,7 @@ export default {
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
             this.ywInfo.checkboxCfgInfo = this.checkboxCfgInfo
+            this.ywInfo.switchCfgInfo = this.switchCfgInfo
             let saveContactDataResp = await saveContractData(this.ywInfo)
 
             //处理历史信息保存
@@ -607,10 +646,11 @@ export default {
             console.log('ywInfo', ywInfo)
             console.log('history', history)
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
-            if (ywInfo.htnr && (ywInfo.inputCfg || ywInfo.checkboxCfgInfo)) {
+            if (ywInfo.htnr && (ywInfo.inputCfg || ywInfo.checkboxCfgInfo || ywInfo.switchCfgInfo)) {
                 console.log('已经保存过，不再初始化')
                 this.inputCfgInfo = ywInfo.inputCfg || {}
                 this.checkboxCfgInfo = ywInfo.checkboxCfgInfo || {}
+                this.switchCfgInfo = ywInfo.switchCfgInfo || {}
                 this.getEditDom().innerHTML = ywInfo.htnr
 
                 //保存后依然带入申请数据
@@ -632,6 +672,7 @@ export default {
                 let editContentHtml = ''
                 let editInputCfg = {}
                 let editCheckboxCfg = {}
+                let editSwitchCfg = {}
                 for (let keyValueObj of resp.keyvalue) {
                     if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                         editContentHtml = keyValueObj.value
@@ -639,12 +680,15 @@ export default {
                         editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
                     } else if (keyValueObj.keylb === WD_KEY_LB_CHECKBOX) {
                         editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
+                    } else if (keyValueObj.keylb === WD_KEY_LB_SWITCH) {
+                        editSwitchCfg[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
                     }
                 }
 
                 //加载已有的内容
                 this.inputCfgInfo = editInputCfg
                 this.checkboxCfgInfo = editCheckboxCfg
+                this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo)
@@ -657,6 +701,7 @@ export default {
         //绑定click事件
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
+        window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
         //路由获取参数信息
         this.htlx = this.$route.query.wdbm
         this.ywbh = this.$route.query.ywbh
