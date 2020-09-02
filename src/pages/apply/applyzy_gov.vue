@@ -593,6 +593,7 @@ export default {
 						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 							await this.$loading.hide();
 							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.session.removeItem('_keyword');
 								await this.$bit.router.back();
 							}}])
 						}).catch(async err=>{
