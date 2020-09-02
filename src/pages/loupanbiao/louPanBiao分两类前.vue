@@ -201,7 +201,7 @@ export default {
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
     this.queryData = this.$route.query;
-    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
     console.log("dwInfo=====");
     console.log(dwInfo);
     if(dwInfo){
@@ -283,7 +283,7 @@ export default {
             url = "/applygnr";//更内容
         }
 
-        let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+        let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
         if(dwInfo){
           if(dwInfo.dwlb == "体验师"){
             url = "/applytys";//更内容
