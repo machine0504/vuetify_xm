@@ -5,7 +5,7 @@
 				<bit-title :title="resmc+'筛选'"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
-				<bit-input v-if="res==='zh1'" label="项目全称" v-model="xmmc" placeholder="请输入项目全称" clearable></bit-input>
+				<bit-input v-if="res==='zh1'" label="小区/院号" v-model="xqyh" placeholder="请输入小区/院号" clearable></bit-input>
 				<bit-input v-if="res==='dw'" label="单位名称" v-model="dwqch" placeholder="支持模糊查询" clearable></bit-input>
 				<bit-input v-if="res==='gr' || res==='yhzc'" label="姓名" v-model="grqch" placeholder="支持模糊查询" clearable></bit-input>
 				<bit-input v-if="res==='djq'" label="地籍区名称" v-model="djqmc" placeholder="请输入地籍区名称" clearable></bit-input>
@@ -32,7 +32,7 @@
 								<bit-input v-if="res==='djq'" auto-grow label="地籍区名称" v-model="item.djqmc" disabled></bit-input>
 								<bit-input v-if="res==='djzq' || res==='zd'" auto-grow label="地籍子区名称" v-model="item.djzqmc" disabled></bit-input>
 								<bit-input v-if="res==='c1'" auto-grow label="自然起始层" v-model="item.zrqsc" disabled></bit-input>
-								<!-- <bit-input v-if="res==='zh1'||res==='qzx'" auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input> -->
+								<bit-input v-if="res==='zh1'||res==='qzx'" auto-grow label="小区/院号" v-model="item.xqyh" disabled></bit-input>
 								<bit-input v-if="res==='h'" label="户坐落" v-model="item.zl" auto-grow disabled></bit-input>
 								<bit-input v-if="res==='gr' || res==='yhzc'" auto-grow label="姓名" v-model="item.grqch" disabled></bit-input>
 								<bit-input v-if="res==='dw'" auto-grow label="单位全称" v-model="item.dwqch" disabled></bit-input>
@@ -100,7 +100,7 @@
 			// 筛选区域条件
 			djqmc:null,
 			djzqmc:null,
-			xmmc:null,
+			xqyh:null,
 			dwqch:null,
 			grqch:null,
 			zl:null,
@@ -195,7 +195,7 @@
 				let postData = {
 					djqmc:this.djqmc,
 					djzqmc:this.djzqmc,
-					xmmc: this.xmmc,
+					xqyh: this.xqyh,
 					dwqch:this.dwqch,
 					grqch:this.grqch,
 					zl: this.zl,

@@ -126,7 +126,7 @@
 			</template>
 			<!-- EMS -->
 			<template>
-				<ems :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
+				<ems :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
 			</template>
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>

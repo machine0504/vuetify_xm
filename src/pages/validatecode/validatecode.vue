@@ -113,7 +113,7 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :editAble="autofill=='jd_dyq'"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :editAble="autofill=='jd_syq'"></jdht>
 			</template>
 			<!-- 收件信息 -->
 			<!-- <template>

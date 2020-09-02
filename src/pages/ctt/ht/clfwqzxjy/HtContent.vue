@@ -67,7 +67,7 @@
 
         <h3>第一条 房屋基本情况</h3>
         <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-            <ht-auto-complete v-model="htnr.syqzzh"  accent/>。
+            <ht-auto-complete v-model="htnr.syqzzh"  accent read-only/>。
         </p>
         <!--   t2p1      -->
         <span v-for="(h,index) in ywInfo.h"
@@ -91,8 +91,7 @@
             <ht-auto-complete sm
                               accent
                               number
-                              :history.sync="history.t2p1_1"
-                              v-model="htnr.t2p1_1" />
+                              v-model="htnr.t2p1_1" read-only/>
             (大写:
             <ht-money-uppercase :value="htnr.t2p1_1" />
             )元。
@@ -150,7 +149,7 @@
                               number
                               :disabled="htnr.t2p8_1 !== '1'"
                               v-model="htnr.t2p9_1"
-                              :history.sync="history.t2p9_1" />
+                                read-only/>
             (大写：
             <ht-money-uppercase :value="htnr.t2p9_1" />
             )元,存入监管账户。该房产转移登记完成后，甲方向监管机构申请划转交易监管资金。
