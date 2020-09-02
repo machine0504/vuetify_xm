@@ -223,7 +223,7 @@ export default {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
 				//判断当前业务是否适用本页面
-				let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+				let dwInfo = (JSON.parse(this.$bit.storage.getItem('_userinfo'))).dwinfo;
 				if(dwInfo){
 					if(dwInfo.dwlb == "体验师"){
 						if(callback){callback()}

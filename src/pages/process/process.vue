@@ -139,7 +139,7 @@
 	</div>
 </template>
 <script>
-import {timeTypeChange} from '@/common/access'
+
 import Vue from 'vue'
 export default {
 	components: {},
