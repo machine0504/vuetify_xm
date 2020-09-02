@@ -305,12 +305,12 @@ export default {
                 if(switchConfig &&switchConfig.value){
                     dom[0].classList.remove('icon-switch-on')
                     dom[0].classList.add('icon-switch-off')
-                    dom[1].innerHTML = '&nbsp;否&nbsp;'
+                    dom[1].innerHTML = '否'
                     this.switchCfgInfo[switchId] = {id:switchId,value:false}
                 }else{
                     dom[0].classList.remove('icon-switch-off')
                     dom[0].classList.add('icon-switch-on')
-                    dom[1].innerHTML = '&nbsp;是&nbsp;'
+                    dom[1].innerHTML = '是'
                     this.switchCfgInfo[switchId] = {id:switchId,value:true}
                 }
             }

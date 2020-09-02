@@ -611,7 +611,7 @@ export default {
             //根据默认输入框配置，获取输入框的 颜色 显示内容
             let color = this.getColorOnInputInEditMod(defaultInputConfig)
 
-            let targetHtml = `<span id='${this.switchPrefix + this.switchId}' onclick="${SWITCH_CLICK_HANDLER_NAME}('${this.switchPrefix + this.switchId}')" contenteditable="false"><span class="print-display-none ${color} iconfont icon-switch-off"></span><span>&nbsp;否&nbsp;</span></span>&nbsp;`
+            let targetHtml = `<span id='${this.switchPrefix + this.switchId}' onclick="${SWITCH_CLICK_HANDLER_NAME}('${this.switchPrefix + this.switchId}')" contenteditable="false"><span class="print-display-none iconfont icon-switch-off"></span><span>否</span></span>&nbsp;`
 
             let range = this.tmpSelection.getRangeAt(0);
             // 删除选中文本
@@ -854,12 +854,12 @@ export default {
                 if(switchConfig &&switchConfig.value){
                     dom[0].classList.remove('icon-switch-on')
                     dom[0].classList.add('icon-switch-off')
-                    dom[1].innerHTML = '&nbsp;否&nbsp;'
+                    dom[1].innerHTML = '否'
                     this.switchCfgInfo[switchId] = {id:switchId,value:false}
                 }else{
                     dom[0].classList.remove('icon-switch-off')
                     dom[0].classList.add('icon-switch-on')
-                    dom[1].innerHTML = '&nbsp;是&nbsp;'
+                    dom[1].innerHTML = '是'
                     this.switchCfgInfo[switchId] = {id:switchId,value:true}
                 }
             }

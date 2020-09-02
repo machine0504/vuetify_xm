@@ -17,10 +17,14 @@
 
 .icon-switch-on:before {
   content: "\e925";
+    margin-right: 5px;
+    color: blue;
 }
 
 .icon-switch-off:before {
   content: "\e926";
+    margin-right: 5px;
+    color: red;
 }
 
 .icon-checkbox-fill:before {
