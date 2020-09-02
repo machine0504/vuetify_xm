@@ -16,6 +16,8 @@
                   uppercase
                   v-model="busiDaTa.zjjg_jgje"
                   :disabled="dis===1?false:true"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -27,6 +29,8 @@
                   item-text="dicvalue"
                   item-value="dicvalue"
                   :disabled="dis===1?false:true"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -38,6 +42,8 @@
                   itemValue="grqch"
                   itemText="grqch"
                   :disabled="dis===1?false:true"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -46,6 +52,8 @@
                   label="收款方银行卡号"
                   v-model="busiDaTa.zjjg_skfyhkh"
                   :disabled="dis===1?false:true"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -54,6 +62,8 @@
                   label="收款方开户银行"
                   v-model="busiDaTa.zjjg_skfkhyh"
                   :disabled="dis===1?false:true"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-input>
               </v-col>
             </v-row>
@@ -64,6 +74,7 @@
   </div>
 </template>
 <script>
+import { formRules } from "@/common/validate-rules.js";
 export default {
   data() {
     return {
@@ -90,6 +101,8 @@ export default {
       grData: [],
       busiDaTa: {},
       hdjgdata: {},
+      needeRequired: false,
+      formRules,
     };
   },
   props: {
@@ -125,7 +138,6 @@ export default {
     },
   },
   async created() {
-    console.log(this.dis);
     await this.$http.get("/dictionary/getDic/zjjgyhmc").then((res) => {
       this.items = res;
     });
@@ -152,6 +164,14 @@ export default {
         this.$set(this.busiDaTa, "zjjg_jgje", this.hdjgdata.jd_cjjg);
       },
     },
+    busiDaTa:{
+      handler(nVal, oVal){
+        if(nVal.zjjg_skfyhkh||nVal.zjjg_skfkhyh){
+          this.needeRequired=true
+        }
+      },
+      deep:true
+    }
   },
 };
 </script>
