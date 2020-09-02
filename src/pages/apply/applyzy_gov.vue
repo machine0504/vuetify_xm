@@ -73,7 +73,7 @@
 			
 			<!-- 收款信息 -->
 			<template>
-				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
 			</template>
 
 			<!-- EMS -->
@@ -84,7 +84,7 @@
 
 			<!-- 水电气有线电视过户-卖方 -->
 			<template>
-				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
+				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
 			</template>
 			
 			<!-- 下一步 填写合同-->
@@ -593,6 +593,7 @@ export default {
 						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 							await this.$loading.hide();
 							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.session.removeItem('_keyword');
 								await this.$bit.router.back();
 							}}])
 						}).catch(async err=>{
