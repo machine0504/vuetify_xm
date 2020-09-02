@@ -266,7 +266,7 @@ export default {
     console.log("dwInfo=====");
     console.log(dwInfo);
     let data = this.$route.query;
-    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
     if(dwInfo){
       data.dwxh = dwInfo.dwxh;
     }else{
