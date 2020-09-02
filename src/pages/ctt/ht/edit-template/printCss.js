@@ -159,5 +159,7 @@ h6 {
 .sign-tip{
     display: none;
 }
-
+.print-display-none{
+    display: none;
+}
 `;

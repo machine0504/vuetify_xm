@@ -1,16 +1,20 @@
 export const INPUT_CLICK_HANDLER_NAME = '__ht_template_input_click_handler__'
 export const CHECKBOX_CLICK_HANDLER_NAME = '__ht_template_checkbox_click_handler'
+export const SWITCH_CLICK_HANDLER_NAME = '__ht_template_switch_click_handler'
 export const INPUT_TYPE_FREE_INPUT = 'freeInput'
 export const INPUT_TYPE_FREE_INPUT_WITH_HISTORY = 'freeInputWithHistory'
 export const INPUT_TYPE_USE_YW_INFO = 'useYwInfo'
 export const INPUT_TYPE_CHECKBOX = 'checkbox'
+export const INPUT_TYPE_SWITCH = 'switch'
 
 export const WD_KEY_LB_CONTENT = '文本'
 export const WD_KEY_LB_INPUT = '输入项'
 export const WD_KEY_LB_CHECKBOX = '复选框'
+export const WD_KEY_LB_SWITCH = '是/否'
 
 export const WD_VALUE_LB = '文本'
 export const WD_VALUE_LB_CHECKBOX = '布尔值'
+export const WD_VALUE_LB_SWITCH = '布尔值'
 export const WD_KEY_MC_CONTENT = 'ht-content'
 export const WD_KEY_BM_CONTENT = 'ht-content'
 
@@ -19,16 +23,17 @@ export const WD_VALUE_LY_FREE_INPUT = '自由输入'
 export const WD_VALUE_LY_FREE_INPUT_WIDTH_HISTORY = '历史信息'
 export const WD_VALUE_LY_YWINFO = '申请项'
 export const WD_VALUE_LY_CHECKBOX = '复选框'
+export const WD_VALUE_LY_SWITCH = '是/否'
 
 
-//模版编辑时颜色
-export const colorCheckbox = 'red'
-export const colorFreeInput = 'red'
-export const colorFreeInputWithHistory = 'red'
-export const colorUseYwInfo = 'blue'
-//合同填写时颜色
-export const colorEditable = 'red'
-export const colorNonEditable = 'blue'
+// //模版编辑时颜色
+// export const colorCheckbox = 'red'
+// export const colorFreeInput = 'red'
+// export const colorFreeInputWithHistory = 'red'
+// export const colorUseYwInfo = 'blue'
+// //合同填写时颜色
+// export const colorEditable = 'red'
+// export const colorNonEditable = 'blue'
 
 
 export const defaultInputConfig = {
@@ -45,6 +50,12 @@ export const defaultInputConfig = {
 }
 
 export const defaultCheckboxConfig = {
+    //输入框 id
+    id: '',
+    value: false,
+}
+
+export const defaultSwitchConfig = {
     //输入框 id
     id: '',
     value: false,
@@ -104,6 +115,17 @@ export const checkboxConfig2KeyValue = (cfg) => {
         value: cfg.value,
     }
 }
+export const switchConfig2KeyValue = (cfg) => {
+    return {
+        xh: cfg.xh,
+        keylb: WD_KEY_LB_SWITCH,
+        keymc: cfg.id,
+        keybm: cfg.id,
+        valuelb: WD_VALUE_LB_SWITCH,
+        valuely: WD_VALUE_LY_SWITCH,
+        value: cfg.value,
+    }
+}
 
 export const keyValue2InputConfig = (kv) => {
     let inputType, valueKey, valueFinished
@@ -135,6 +157,14 @@ export const keyValue2InputConfig = (kv) => {
 
 
 export const keyValue2CheckboxConfig = (kv) => {
+    return {
+        xh: kv.xh,
+        id: kv.keybm,
+        value: kv.value,
+    }
+}
+
+export const keyValue2SwitchConfig = (kv) => {
     return {
         xh: kv.xh,
         id: kv.keybm,
