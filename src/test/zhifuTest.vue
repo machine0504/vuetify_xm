@@ -42,6 +42,7 @@ export default {
 <style scoped>
 .aaa{
   color:#007ae1;
+  float: left;
 }
 </style>
  
