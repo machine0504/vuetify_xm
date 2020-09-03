@@ -182,6 +182,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
+		console.log(123)
 		if (to.path.indexOf('/ctt/ht') != -1 || to.path.indexOf('/pdf-view') != -1) {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
@@ -417,17 +418,13 @@ export default {
 		},
 		//签名确认
 		async signature(callback){
-			if(this.$bit.deviceType=='Mobile'){
-				await this.$signature().then(async base64=>{
-					await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
-						if (callback) {callback();}
-					})   
-				}).catch(async err=>{
-					await this.$loading.hide();
-				})	
-			}else{
-				if (callback) {callback();}
-			}
+			await this.$signature().then(async base64=>{
+				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+					if (callback) {callback();}
+				})   
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
 		//下一步填写合同
 		async goNextFn() {

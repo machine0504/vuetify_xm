@@ -693,18 +693,13 @@ export default {
 		},
 		//签名确认
 		async signature(callback){
-			if(this.$bit.deviceType=='Mobile'){
-				await this.$signature().then(async base64=>{
-					await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
-						if (callback) {callback();}
-					})   
-				}).catch(async err=>{
-					await this.$loading.hide();
-				})	
-			}else{
-				if (callback) {callback();}
-			}
-			
+			await this.$signature().then(async base64=>{
+				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+					if (callback) {callback();}
+				})   
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})	
 		},
 		//保存业务
 		async saveFn(callback) {
