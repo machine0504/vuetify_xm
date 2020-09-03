@@ -282,7 +282,7 @@
         </p>
         <p>1、各自承担国家规定应缴纳的税、费。</p>
         <p>2、所有税、费由甲方承担。</p>
-        <p>2、所有税、费由乙方承担。</p>
+        <p>3、所有税、费由乙方承担。</p>
         <p>4、其他：
             <ht-text-area-auto-complete v-model="htnr.t4d2"
                                         :history.sync="history.t4d2"
