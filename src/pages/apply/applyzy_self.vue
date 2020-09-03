@@ -20,18 +20,18 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq.htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq.htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 											</v-row>
@@ -364,6 +364,12 @@ export default {
 				this.modulesData.ywbh = this.ywbh;
 				if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
 					this.modulesData.ldgh = this.ldgh;
+				}
+				if(this.modulesData.yd_gr>0){
+					this.modulesData.yd_gr.forEach(val=>{
+						val.cjjg = this.modulesData.yd_gr[0].cjjg;
+						val.htsxrq = this.modulesData.yd_gr[0].htsxrq;
+					})
 				}
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
