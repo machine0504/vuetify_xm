@@ -182,6 +182,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
+		console.log(123)
 		if (to.path.indexOf('/ctt/ht') != -1 || to.path.indexOf('/pdf-view') != -1) {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {

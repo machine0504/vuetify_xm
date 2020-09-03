@@ -103,7 +103,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty==1">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -627,7 +627,7 @@ export default {
 						if(+this.roleTypeData.ydxgr_sfty==1){
 							this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 						}else{
-							this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+							this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 						}
 					}else{
 						//本人未同意
@@ -637,7 +637,7 @@ export default {
 							if(+this.roleTypeData.ydxgr_sfty==1){
 								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 							}else{
-								this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 							}
 						}
 						
@@ -657,7 +657,7 @@ export default {
 								if(+this.roleTypeData.ydxgr_sfty==1){
 									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 								}else{
-									this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+									this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 								}
 							}
 						}
@@ -669,12 +669,16 @@ export default {
 						}else{
 							//本人未同意
 							if(this.roleTypeData.isYdXgr=='是'){
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								if(this.roleTypeData.ydLen==1){
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给${jdStr}`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);});}}]}
+								}else{
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给其他${ydStr}同意`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(ydStr,'/detail','');});}}]}
+								}
 							}else{
 								if(+this.roleTypeData.ydxgr_sfty==1){
 									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 								}else{
-									this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+									this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 								}
 							}
 						}
