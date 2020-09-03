@@ -15,7 +15,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble" @click="delGrFn(gr)">
+					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
