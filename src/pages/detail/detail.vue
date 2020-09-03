@@ -103,7 +103,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty==1">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -122,7 +122,7 @@
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht>
 			</template>
 			<!-- EMS -->
 			<template>
@@ -159,7 +159,7 @@
 			</template>
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length>0">
-				<up-load :uploadUnable="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				<up-load :uploadAble="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
 			
 			<!-- 按钮 -->
@@ -497,13 +497,19 @@ export default {
 				this.roleTypeData.jdLen = 0;
 			}
 			//将登修改人
-			if(this.modulesData.xgr&&this.modulesData.xgr.jd_xgr&&this.grInfo.grxh==this.modulesData.xgr.jd_xgr.grxh){
-				this.roleTypeData.isJdXgr = '是';
+			if(this.modulesData.xgr&&this.modulesData.xgr.jd_xgr){
+				if(this.grInfo.grxh==this.modulesData.xgr.jd_xgr.grxh){
+					this.roleTypeData.isJdXgr = '是';
+				}
 			}
+			
 			//已登修改人
-			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr&&this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
-				this.roleTypeData.isYdXgr = '是';
+			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
+				if(this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
+					this.roleTypeData.isYdXgr = '是';
+				}
 			}
+			
 			if(callback){callback()}
 		},
 		//判断按钮
@@ -577,11 +583,14 @@ export default {
 			}
 			
 			//已登修改人是否确认
-			this.confirmData.items.forEach(val=>{
-				if(val.grqch==this.modulesData.xgr.yd_xgr.grqch&&val.zjhm==this.modulesData.xgr.yd_xgr.zjhm){
-					this.roleTypeData.ydxgr_sfty = val.qlrsfty;
-				}
-			})
+			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
+				this.confirmData.items.forEach(val=>{
+					if(val.grqch==this.modulesData.xgr.yd_xgr.grqch&&val.zjhm==this.modulesData.xgr.yd_xgr.zjhm){
+						this.roleTypeData.ydxgr_sfty = val.qlrsfty;
+					}
+				})
+			}
+			
 			
 			//申请流程 无中介 转移
 			//期房并案：开发-消费者-开发-银行-消费者-政府。
@@ -627,17 +636,17 @@ export default {
 						if(+this.roleTypeData.ydxgr_sfty==1){
 							this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 						}else{
-							this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+							this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 						}
 					}else{
 						//本人未同意
 						if(this.roleTypeData.isYdXgr=='是'){
-							this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+							this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();}) }}]}
 						}else{
 							if(+this.roleTypeData.ydxgr_sfty==1){
 								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 							}else{
-								this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 							}
 						}
 						
@@ -652,12 +661,12 @@ export default {
 						}else{
 							//本人未同意
 							if(this.roleTypeData.isYdXgr=='是'){
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();})}}]}
 							}else{
 								if(+this.roleTypeData.ydxgr_sfty==1){
 									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 								}else{
-									this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+									this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 								}
 							}
 						}
@@ -669,12 +678,16 @@ export default {
 						}else{
 							//本人未同意
 							if(this.roleTypeData.isYdXgr=='是'){
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								if(this.roleTypeData.ydLen==1){
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给${jdStr}`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);});}}]}
+								}else{
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给其他${ydStr}同意`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(ydStr,'/detail','');});}}]}
+								}
 							}else{
 								if(+this.roleTypeData.ydxgr_sfty==1){
 									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 								}else{
-									this.btnType = {btns:[{str:`待发起人重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+									this.btnType = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
 								}
 							}
 						}
@@ -742,18 +755,13 @@ export default {
 		},
 		//签名确认
 		async signature(callback){
-			if(this.$bit.deviceType=='Mobile'){
-				await this.$signature().then(async base64=>{
-					await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
-						if (callback) {callback();}
-					})   
-				}).catch(async err=>{
-					await this.$loading.hide();
-				})	
-			}else{
-				if (callback) {callback();}
-			}
-			
+			await this.$signature().then(async base64=>{
+				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+					if (callback) {callback();}
+				})   
+			}).catch(async err=>{
+				await this.$loading.hide();
+			})
 		},
 		//确认
 		async ywConfirm(callback){
