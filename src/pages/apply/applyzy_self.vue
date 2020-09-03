@@ -315,9 +315,11 @@ export default {
 									str:`分享二维码给${jd_gr}`,
 									color:'primary',
 									fn:async ()=>{
-										await this.saveFn(async ()=>{
-											await this.ywConfirm(async ()=>{
-												await this.shareFn(jd_gr,'/validatecode','autofill=jd_syq');
+										await this.signature(async ()=>{
+											await this.saveFn(async ()=>{
+												await this.ywConfirm(async ()=>{
+													await this.shareFn(jd_gr,'/validatecode','autofill=jd_syq');
+												})
 											})
 										})
 									}
@@ -332,9 +334,11 @@ export default {
 									str:`分享二维码给其他${yd_gr}同意`,
 									color:'primary',
 									fn:async ()=>{
-										await this.saveFn(async ()=>{
-											await this.ywConfirm(async ()=>{
-												await this.shareFn(yd_gr,'/detail','');
+										await this.signature(async ()=>{
+											await this.saveFn(async ()=>{
+												await this.ywConfirm(async ()=>{
+													await this.shareFn(yd_gr,'/detail','');
+												})
 											})
 										})
 									}
