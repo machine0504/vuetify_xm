@@ -893,6 +893,15 @@ export default {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
+				//修改过 所有权
+				if(this.roleTypeData.hasJd=='是'&&this.modulesData.jd_ql.syq.length>0){
+					if(this.roleTypeData.isYdXgr=='是'&&this.roleTypeData.yd_brsfty!=1){
+						this.modulesData.jd_ql.syq.forEach(val=>{
+							val.cjjg = this.modulesData.yd_ql.syq[0].cjjg;
+							val.htsxrq = this.modulesData.yd_ql.syq[0].htsxrq;
+						})
+					}
+				}
 				//ems-----------
 					//输出确认修改未选择EMS，数据保存不带默认的省、市、区(县)
 				for(let i = 0; this.modulesData.kdxx.length > i; i++){
