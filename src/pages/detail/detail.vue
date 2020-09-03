@@ -1,13 +1,18 @@
 <template>
     <div class="page-detail pa-4" v-if="!isLoad">
+		<template v-if="roleTypeData.btyList&&roleTypeData.btyList.length>0">
+			<div v-for="(bty,index) in roleTypeData.btyList" :key="index" style="display: flex;justify-content: center;align-items: center; width: 100%;color: #ff5252;">
+				<span >{{bty.grqch}},不同意! 原因 ：  {{ bty.yjnr}}</span>
+			</div>
+		</template>
 		<v-form ref="form" lazy-validation>
 			<!-- 模块-->
 			<template v-if="pageConfig &&pageConfig.sort.length>0">
 				<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 						<!-- 活动 -->
-						<template v-if="sort.module=='hd'&&modulesData.jd_gr.length>0">
+						<!-- <template v-if="sort.module=='hd'&&modulesData.jd_gr.length>0">
 							<hd :title="sort.showName" :data="modulesData.hd" ></hd>
-						</template >
+						</template > -->
 						<template v-if="sort.module=='hd'&&modulesData.jd_gr.length==0">
 							<div class="modules-div">
 								<div class="bit-title"><bit-title :title="sort.showName"></bit-title></div>
@@ -23,18 +28,18 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required uppercase auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="成交价格" v-model="qlDefaultData.jd.syq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow date label="合同生效日期" v-model="qlDefaultData.jd.syq.htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required uppercase auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="出租价格" v-model="qlDefaultData.jd.yyq.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.yd_brsfty==1" required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow date label="合同生效日期" v-model="qlDefaultData.jd.yyq.htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 											</v-row>
@@ -167,7 +172,7 @@
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
-							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">	
 								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
 									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
@@ -233,7 +238,7 @@ import jdht from "@/components/modules/jdht.vue";
 import ems from "@/components/modules/ems.vue";
 // import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,hd,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ydht,jdht,ghd,ems},
+  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ydht,jdht,ghd,ems},
 	data(){
 	    return{
 				formRules,
@@ -345,16 +350,16 @@ export default {
 				this.ywxh = this.$route.query.ywxh;
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
-						await this.queryhtpageFn(async()=>{
-							await this.getZjlbFn(async()=>{
-								await this.getDetailDataFn(async ()=>{
-									await this.getBdcFeiYongFn(async ()=>{
-										await this.getRightHolderConfirmData(async ()=>{
-											await this.roleType(async ()=>{
-												await this.btnTypeFn();
-											});	
-										});
-									})
+						await this.getZjlbFn(async()=>{
+							await this.getDetailDataFn(async ()=>{
+								await this.getBdcFeiYongFn(async ()=>{
+									await this.getRightHolderConfirmData(async ()=>{
+										await this.roleType(async ()=>{
+											await this.btnTypeFn(async ()=>{
+												await this.queryhtpageFn();
+											});
+										});	
+									});
 								})
 							})
 						})
@@ -406,12 +411,18 @@ export default {
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.syq.cjjg = this.modulesData.hd.jd_cjjg?this.modulesData.hd.jd_cjjg:'';
-				this.qlDefaultData.jd.syq.htsxrq = this.modulesData.hd.jd_htsxrq?this.modulesData.hd.jd_htsxrq:'';
 				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
 				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
 				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
 				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
+				
+				if(this.modulesData.jd_gr==0){
+					this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].cjjg:'';
+					this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].htsxrq:'';
+				}else{
+					this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
+					this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
+				}
 				
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					this.qlDefaultData.jd.syq.djywzmzsh = (this.modulesData.jd_ql&&this.modulesData.jd_ql.syq.length>0)?this.modulesData.jd_ql.syq[0].djywzmzsh:'';
@@ -552,7 +563,7 @@ export default {
 					ydQl="yd_xzq";
 				}
 			})
-			
+			this.roleTypeData.btyList = [];
 			//已登 本人是否确认
 			if(this.grInfo.dwinfo){
 				this.confirmData.items.forEach(val=>{
@@ -581,7 +592,13 @@ export default {
 					}
 				})
 			}
+			//不同意
 			
+			this.confirmData.items.forEach(val=>{
+				if(+val.qlrsfty==-1){
+					this.roleTypeData.btyList.push(val)
+				}
+			})
 			//已登修改人是否确认123
 			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
 				this.confirmData.items.forEach(val=>{
@@ -750,8 +767,6 @@ export default {
 			console.log(this.roleTypeData)
 			console.log(this.btnType)
 			if(callback){callback()}
-			this.isLoad = false;
-			await this.$loading.hide();
 		},
 		//签名确认
 		async signature(callback){
@@ -820,7 +835,13 @@ export default {
 		async queryhtpageFn(callback){
 			let dqwqlb = '';
 			dqwqlb = this.ywdy.hddy.hdczqllb;
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
+			let ydjd='';
+			ydjd = this.roleTypeData.isJd=='是'?'将登':(this.roleTypeData.isYd=='是'?'已登':'');
+			let sfkbj = 0;
+			if(this.roleTypeData.isYdXgr=='是'&&+this.roleTypeData.yd_brsfty==0){
+				sfkbj = 1
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
 				}
@@ -828,6 +849,8 @@ export default {
 					this.htyl = res.htyl?res.htyl:null;
 				}
 				if(callback){callback()}
+				this.isLoad = false;
+				await this.$loading.hide();
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
@@ -1034,6 +1057,10 @@ export default {
 				await this.$loading.hide();
 				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
 			}
+		},
+		//活动价格监听
+		inputFn(e,ql,zd){
+			console.log(e,ql,zd)
 		}
 	}
 	
