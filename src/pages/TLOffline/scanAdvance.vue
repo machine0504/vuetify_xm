@@ -1,17 +1,17 @@
 <template>
   <v-container>
     <v-card class="pa-3">
-        <!-- <v-alert text color="info">
+        <v-alert text color="info">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-animation</v-icon>业务类别</h4>
             <template>
                 <v-row class="pa-0 ma-0">
                   <v-radio-group v-model="ywxh" row>
                     <v-radio label="存量房转移(不含抵押)" value="15991"></v-radio>
-                    <v-radio label="存量房转移(含抵押)" value="16181"></v-radio>
+                    <!-- <v-radio label="存量房转移(含抵押)" value="16181"></v-radio> -->
                   </v-radio-group>
                 </v-row>
             </template>
-        </v-alert> -->
+        </v-alert>
 
         <v-alert text color="info">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon large color="info">mdi-account-search</v-icon>申请人</h4>
@@ -86,6 +86,11 @@ import Vue from 'vue';
           captureDeviceTlShow:false
       }
     },
+  created() {
+      this.$http.get('/preHandleMaterial/getUploadList?ywxh='+this.ywxh).then(res => {
+        this.zjlistData = res;
+      });
+  },
 	components: {
       // upLoad: () => import("./index"),
       idCardReadTl: () => import('@/components/idCardReadTl/idCardReadTl'),
