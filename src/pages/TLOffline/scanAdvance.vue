@@ -100,6 +100,14 @@ import Vue from 'vue';
         }
       }
     },
+    grqch(nVal, oVal) {
+      if(this.zjhm.length == 18){
+        if(this.grqch){
+          this.ywbh = this.getYwbh();
+          this.getUploadListByYwxh();
+        }
+      }
+    },
     ywxh(nVal, oVal) {
       if(this.zjhm.length == 18){
         if(this.grqch){
