@@ -159,7 +159,7 @@
 			</template>
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length>0">
-				<up-load :uploadUnable="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				<up-load :uploadAble="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
 			
 			<!-- 按钮 -->
@@ -497,13 +497,19 @@ export default {
 				this.roleTypeData.jdLen = 0;
 			}
 			//将登修改人
-			if(this.modulesData.xgr&&this.modulesData.xgr.jd_xgr&&this.grInfo.grxh==this.modulesData.xgr.jd_xgr.grxh){
-				this.roleTypeData.isJdXgr = '是';
+			if(this.modulesData.xgr&&this.modulesData.xgr.jd_xgr){
+				if(this.grInfo.grxh==this.modulesData.xgr.jd_xgr.grxh){
+					this.roleTypeData.isJdXgr = '是';
+				}
 			}
+			
 			//已登修改人
-			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr&&this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
-				this.roleTypeData.isYdXgr = '是';
+			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
+				if(this.grInfo.grxh==this.modulesData.xgr.yd_xgr.grxh){
+					this.roleTypeData.isYdXgr = '是';
+				}
 			}
+			
 			if(callback){callback()}
 		},
 		//判断按钮
@@ -577,11 +583,14 @@ export default {
 			}
 			
 			//已登修改人是否确认
-			this.confirmData.items.forEach(val=>{
-				if(val.grqch==this.modulesData.xgr.yd_xgr.grqch&&val.zjhm==this.modulesData.xgr.yd_xgr.zjhm){
-					this.roleTypeData.ydxgr_sfty = val.qlrsfty;
-				}
-			})
+			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
+				this.confirmData.items.forEach(val=>{
+					if(val.grqch==this.modulesData.xgr.yd_xgr.grqch&&val.zjhm==this.modulesData.xgr.yd_xgr.zjhm){
+						this.roleTypeData.ydxgr_sfty = val.qlrsfty;
+					}
+				})
+			}
+			
 			
 			//申请流程 无中介 转移
 			//期房并案：开发-消费者-开发-银行-消费者-政府。
