@@ -158,6 +158,25 @@
 			</template>
 		</v-form>
 		
+		<!-- 意见内容 -->
+		<template>
+			<v-dialog v-model="yjData.show">
+				<v-card outlined>
+					<v-card-text class="pa-2">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2 pt-2" cols="12" sm="12" md="12" lg="12">
+								<v-textarea  class="mb-1" auto-grow  hide-details outlined  rows="5" placeholder="请输入不同意的原因!" v-model="yjData.yjnr"></v-textarea>
+							</v-col>
+							<v-col class="pa-0 px-0 pt-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: center;align-items: center;">
+								<v-btn class="px-5 mx-2" large min-width="100" color="error" @click="yjData.show = false">取消</v-btn>
+								<v-btn class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree">提交意见</v-btn>
+							</v-col>
+						</v-row>
+					</v-card-text>
+				</v-card>
+			</v-dialog>
+		</template>
+		
 	</div>
 </template>
 <script>
@@ -216,7 +235,12 @@ export default {
 			jdht: "付款信息",
 			express: "EMS快递",
 			//不显示家庭信息
-			jtinfo:0
+			jtinfo:0,
+			jdStr:'',
+			yjData:{
+				show:false,
+				yjnr:''
+			}
 		}
 	},
 	async activated() {
@@ -270,6 +294,11 @@ export default {
 				btns:[],
 				tip:''
 			};
+			this.jdStr = '';
+			this.yjData = {
+				show:false,
+				yjnr:''
+			}
 			if(this.$route.query.ywbh && this.$route.query.ywxh && this.$route.query.autofill){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
@@ -316,6 +345,19 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
+				this.pageConfig.sort.forEach(val=>{
+					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
+						this.jdStr=val.showName;
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
+						this.jdStr=val.showName;
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
+						this.jdStr=val.showName;
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
+						this.jdStr=val.showName;
+					}
+					if(this.jdStr==''){this.jdStr='将登'}
+				})
+				console.log('jdStr：',this.jdStr)
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -372,7 +414,7 @@ export default {
 					})	
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
+					await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
 						this.$bit.router.back();
 					}}])
 				}
@@ -521,7 +563,7 @@ export default {
 				if(callback){callback()}
 			}
 		},
-		//判断按钮
+		//判断按钮 shareFn
 		async btnTypeFn(callback){
 			if(this.autofill=='jd_syq'){
 				this.btnType = {
@@ -531,7 +573,7 @@ export default {
 							str:'不同意',
 							color:'error',
 							fn:async ()=>{
-								await this.ywDisagree();
+								await this.disagreeDialogShow();
 							}
 						},
 						{
@@ -548,10 +590,10 @@ export default {
 					tip:'确认以上信息如实有效!',
 					btns:[
 						{
-							str:'提交给管理部门',
+							str:`分享二维码给${this.jdStr}同意`,
 							color:'primary',
 							fn:async ()=>{
-								await this.submitFn();
+								await this.saveAndConfirm();
 							}
 						}
 					]
@@ -576,26 +618,45 @@ export default {
 			})
 		},
 		//不同意
-		async ywDisagree(callback){
-			await this.$loading.show();
-			await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
-				if (callback) {
-					callback();
-				}else{
-					await this.$loading.hide();
-					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-						await this.$bit.router.replace('/index');
-					}}])
-				}
-			}).catch(async err=>{
-					await this.$loading.hide();
+		async ywDisagree(){
+			await document.activeElement.blur();
+			if(this.yjData.yjnr!=''&&this.yjData.yjnr!=' '&&this.yjData.yjnr!=null&&this.yjData.yjnr!=undefined){
+				await this.$loading.show();
+				this.yjData.show = false;
+				await this.saveFn(async ()=>{
+					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
+						await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr}).then(async res=>{
+							await this.$loading.hide();
+							await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
+								await this.$bit.router.replace('/list');
+							}}])
+						}).catch(async err=>{
+							await this.$loading.hide();
+						})	
+					}).catch(async err=>{
+						await this.$loading.hide();
+					})
 				})
+			}else{
+				await this.$message.warning('请输入不同意的原因!')
+			}
+		},
+		//不同意弹框
+		async disagreeDialogShow(){
+			await document.activeElement.blur();
+			if(this.$refs.form.validate()){
+				this.yjData.show = true;
+			}else{
+				await this.$bit.scrollToErr();
+			}
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
 			let dqwqlb = '';
 			if(this.autofill=='jd_syq'){
 				dqwqlb = '所有权';
+			}else if(this.autofill=='jd_dyq'){
+				dqwqlb = '抵押权';
 			}else{
 				dqwqlb = this.ywdy.hddy.hdczqllb;
 			}
@@ -665,15 +726,13 @@ export default {
 			}
 		},
 		//确认保存
-		async saveAndConfirm(){
+		async saveAndConfirm(callback){
 			if (this.$refs.form.validate()) {
 				await this.signature(async ()=>{
 					await this.saveFn(async ()=>{
 						await this.ywConfirm(async ()=>{
 							await this.$loading.hide();
-							await this.$confirm('保存成功',[{text:'知道了',onPress:async()=>{
-								await this.$bit.router.replace('/list');
-							}}])
+							await this.$bit.router.replace(`/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)
 						})
 					})
 				})
