@@ -582,7 +582,7 @@ export default {
 				})
 			}
 			
-			//已登修改人是否确认
+			//已登修改人是否确认123
 			if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
 				this.confirmData.items.forEach(val=>{
 					if(val.grqch==this.modulesData.xgr.yd_xgr.grqch&&val.zjhm==this.modulesData.xgr.yd_xgr.zjhm){
