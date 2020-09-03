@@ -668,7 +668,7 @@ export default {
 					}else{
 						//本人未同意
 						if(this.roleTypeData.isYdXgr=='是'){
-							this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();}) }}]}
+							this.btnType = {tip:'修改的数据,重新发起后生效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();}) }}]}
 						}else{
 							if(+this.roleTypeData.ydxgr_sfty==1){
 								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
@@ -688,7 +688,7 @@ export default {
 						}else{
 							//本人未同意
 							if(this.roleTypeData.isYdXgr=='是'){
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();})}}]}
+								this.btnType = {tip:'修改的数据,重新发起后生效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();})}}]}
 							}else{
 								if(+this.roleTypeData.ydxgr_sfty==1){
 									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
