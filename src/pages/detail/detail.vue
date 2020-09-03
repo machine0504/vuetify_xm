@@ -13,7 +13,7 @@
 						<!-- <template v-if="sort.module=='hd'&&modulesData.jd_gr.length>0">
 							<hd :title="sort.showName" :data="modulesData.hd" ></hd>
 						</template > -->
-						<template v-if="sort.module=='hd'&&modulesData.jd_gr.length==0">
+						<template v-if="sort.module=='hd'">
 							<div class="modules-div">
 								<div class="bit-title"><bit-title :title="sort.showName"></bit-title></div>
 								<div class="modules-content">
