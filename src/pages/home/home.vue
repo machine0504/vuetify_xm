@@ -460,6 +460,8 @@ export default {
             .then((res) => {
               console.log(res);
               this.typeArray = menuRouter3(res, this.typeArray);
+              //去除重复名称
+              // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               this.expanArray = spellRow(this.expanArray);
@@ -475,7 +477,7 @@ export default {
               //菜单+路由
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
               //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
+              // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
                 "卖抵期房-申请",
@@ -511,7 +513,7 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
               //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
+              // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
                 "现房抵押-申请",
@@ -543,7 +545,7 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
               //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
+              // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.typeArray = spellRow(this.typeArray);
@@ -559,7 +561,7 @@ export default {
               //菜单+路由
               this.typeArray = userRouter(res, e.grlb, this.typeArray);
               //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
+              // this.typeArray = deleteName(this.typeArray);
               //临时添加
               let menuarr = [
                 "转出抵存量房-申请",
@@ -591,7 +593,7 @@ export default {
             .then((res) => {
               this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
               // //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
+              // this.typeArray = deleteName(this.typeArray);
               // //临时显示图标
               let menuarr = [
                 "卖抵期房-申请",
@@ -632,7 +634,7 @@ export default {
               //菜单+路由
               this.typeArray = menuRouter2(res, this.typeArray);
               //去除重复名称
-              this.typeArray = deleteName(this.typeArray);
+              // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               this.expanArray = spellRow(this.expanArray);
@@ -649,7 +651,7 @@ export default {
             //菜单+路由
             this.typeArray = userRouter(res, e.grlb, this.typeArray);
             //去除重复名称
-            this.typeArray = deleteName(this.typeArray);
+            // this.typeArray = deleteName(this.typeArray);
             //临时添加
             let menuarr = [
               "转出抵存量房-申请",
