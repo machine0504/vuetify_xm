@@ -70,7 +70,7 @@ service.interceptors.request.use(async config => {
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,
-		timeout: 60000
+		timeout: 120000
 	}, config);
 	config.headers = { ...config.headers,
 		...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '' }
