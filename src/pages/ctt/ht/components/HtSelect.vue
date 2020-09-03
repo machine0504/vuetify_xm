@@ -54,28 +54,33 @@
                 }
             },
             width() {
+                let extendNum = 0
+                if(navigator.userAgent.indexOf("Firefox") > 0){
+                    extendNum = 50
+                }
                 if (this.size) {
                     return this.size + 'px'
                 }
                 if (this.ssm) {
-                    return this.ssmNum + 'px'
+
+                    return (this.ssmNum + extendNum) + 'px'
                 }
                 if (this.sm) {
-                    return this.smNum + 'px'
+                    return (this.smNum + extendNum) + 'px'
                 }
                 if (this.md) {
-                    return this.mdNum + 'px'
+                    return (this.mdNum + extendNum) + 'px'
                 }
                 if (this.lg) {
-                    return this.lgNum + 'px'
+                    return (this.lgNum + extendNum) + 'px'
                 }
                 if (this.xl) {
-                    return this.xlNum + 'px'
+                    return (this.xlNum + extendNum) + 'px'
                 }
                 if(this.fullWidth){
                     return '100%'
                 }
-                return this.default + 'px'
+                return (this.default + extendNum) + 'px'
 
             },
             backgroundColor() {
