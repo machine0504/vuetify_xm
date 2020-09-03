@@ -757,7 +757,7 @@ export default {
 		},
 		//确认
 		async ywConfirm(callback){
-			//签名
+			//签名 
 			await this.signature(async ()=>{
 				await this.$loading.show();
 				await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
