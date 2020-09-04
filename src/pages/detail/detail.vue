@@ -1,8 +1,8 @@
 <template>
     <div class="page-detail pa-4" v-if="!isLoad">
-		<template v-if="roleTypeData.btyList&&roleTypeData.btyList.length>0">
-			<div v-for="(bty,index) in roleTypeData.btyList" :key="index" style="display: flex;justify-content: center;align-items: center; width: 100%;color: #ff5252;">
-				<span >{{bty.grqch}},不同意! 原因 ：  {{ bty.yjnr}}</span>
+		<template v-if="roleTypeData.btyData">
+			<div  style="display: flex;justify-content: center;align-items: center; width: 100%;color: #ff5252;">
+				<span>{{roleTypeData.btyData.grqch}},不同意!原因：{{ roleTypeData.btyData.yjnr}}</span>
 			</div>
 		</template>
 		<v-form ref="form" lazy-validation>
@@ -81,16 +81,11 @@
 						</template>
 						
 						<!-- 将登权 -->
-						<template v-if="sort.module=='jd_ql'">
-							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
-						</template>
-						
-						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'&&sort.qllb=='所有权'">
-							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd!='抵押权人'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'">
-							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd=='抵押权人'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd=='抵押权人'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -131,11 +126,13 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?1:0" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht>
+				<!-- <jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?1:0" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht> -->
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht>
+				<!-- <ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht> -->
 			</template>
 			<!-- EMS -->
 			<template>
@@ -217,8 +214,8 @@
 								</v-col>
 								<v-col class="pa-0 px-0 pt-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: center;align-items: center;">
 									<v-btn class="px-5 mx-2" large min-width="100" color="error" @click="yjData.show = false">取消</v-btn>
-									<v-btn v-if="roleTypeData.hasDyqr=='是'" class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree">提交意见</v-btn>
-									<v-btn v-else class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree1">提交意见1</v-btn>
+									<v-btn v-if="roleTypeData.hasDyqr=='是'" class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree1">提交意见</v-btn>
+									<v-btn v-else class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree">提交意见1</v-btn>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -583,7 +580,7 @@ export default {
 					ydQl="yd_xzq";
 				}
 			})
-			this.roleTypeData.btyList = [];
+			this.roleTypeData.btyData = null;
 			//已登 本人是否确认
 			if(this.grInfo.dwinfo){
 				this.confirmData.items.forEach(val=>{
@@ -612,11 +609,11 @@ export default {
 					}
 				})
 			}
-			//不同意
 			
+			//不同意	
 			this.confirmData.items.forEach(val=>{
 				if(+val.qlrsfty==-1){
-					this.roleTypeData.btyList.push(val)
+					this.roleTypeData.btyData = val;
 				}
 			})
 			//已登修改人是否确认
@@ -795,7 +792,6 @@ export default {
 			
 			//并案时 有抵押权人
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.roleTypeData.hasDyqr=='是'){
-				
 				//当前登录人 已登
 				if(this.roleTypeData.isYd=='是'){
 					if(+this.confirmData.yd_qlrsfty==1){
@@ -816,8 +812,7 @@ export default {
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
 							//将登都同意
-							this.btnType = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
-							
+							this.btnType = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};	
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){

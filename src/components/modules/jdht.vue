@@ -5,7 +5,7 @@
     </div>
     <template>
       <div class="modules-content">
-        <v-card class="pt-6" outlined :disabled="!editAble">
+        <v-card class="pt-6" outlined>
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -16,7 +16,7 @@
                   v-model="busiDaTa.zjjg_fkfqc"
                   itemValue="grqch"
                   itemText="grqch"
-                  :disabled="dis===1?false:true"
+                  :disabled="!editAble"
                   :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
                   :required="needeRequired"
                 ></bit-select>
@@ -26,7 +26,7 @@
                   auto-grow
                   label="付款方银行卡号"
                   v-model="busiDaTa.zjjg_fkfyhkh"
-                  :disabled="dis===1?false:true"
+                  :disabled="!editAble"
                   :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
                   :required="needeRequired"
                 ></bit-input>
@@ -36,7 +36,7 @@
                   auto-grow
                   label="付款方开户银行"
                   v-model="busiDaTa.zjjg_fkfkhyh"
-                  :disabled="dis===1?false:true"
+                  :disabled="!editAble"
                   :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
                   :required="needeRequired"
                 ></bit-input>
