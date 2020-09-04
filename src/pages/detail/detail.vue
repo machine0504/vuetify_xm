@@ -131,11 +131,13 @@
 			
 			<!-- 付款信息 -->
 			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?1:0" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht>
+				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht>
+				<!-- <jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?1:0" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1"></jdht> -->
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht>
+				<!-- <ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht> -->
 			</template>
 			<!-- EMS -->
 			<template>
