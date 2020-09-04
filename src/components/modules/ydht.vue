@@ -100,7 +100,7 @@ export default {
       ],
       grData: [],
       busiDaTa: {},
-      hdjgdata: {},
+      hdjgdata: [],
       needeRequired: false,
       formRules,
     };
@@ -123,9 +123,9 @@ export default {
       default: "",
     },
     hdjg: {
-      type: Object,
+      type: Array,
       default: () => {
-        return {};
+        return [];
       },
     },
     dis: {
@@ -161,7 +161,7 @@ export default {
       deep: true,
       handler(nVal, oVal) {
         this.hdjgdata = nVal;
-        this.$set(this.busiDaTa, "zjjg_jgje", this.hdjgdata.jd_cjjg);
+        this.$set(this.busiDaTa, "zjjg_jgje", this.hdjgdata[0].cjjg);
       },
     },
     busiDaTa:{
