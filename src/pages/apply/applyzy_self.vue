@@ -60,7 +60,7 @@
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.yd_ql.syq"></ydht>
 			</template>
 			<!-- 水电气有线电视过户 -->
 			<template>
@@ -382,6 +382,7 @@ export default {
 				await this.$loading.hide();
 				await this.$bit.scrollToErr();
 			}
+			//console.log(this.modulesData)
 		},
 		//确认
 		async ywConfirm(callback){
