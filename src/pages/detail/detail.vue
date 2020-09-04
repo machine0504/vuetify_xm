@@ -801,8 +801,13 @@ export default {
 							//将登都同意
 							this.btnType = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 						}else{
-							//将登有不同意
-							this.btnType = {btns:[{str:`待${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]};	
+							//将登有不同意或未同意
+							if(this.roleTypeData.jddyqr_sfty==1){
+								this.btnType = {btns:[{str:`待${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]};	
+							}else{
+								this.btnType = {btns:[{str:`待${jdStr1}重新发起同意`,color:'bitwait',fn:async ()=>{}}]};	
+							}
+							
 						}
 					}else{
 						console.log('判断有误!')
