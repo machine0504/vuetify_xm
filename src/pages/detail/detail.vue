@@ -987,7 +987,6 @@ export default {
 				sfkbj = 1
 			}
 			if(this.roleTypeData.roleJd=='抵押权人'&&+this.confirmData.jd_qlrsfty==-1){
-				alert(123123)
 				dqwqlb = '抵押权';
 				ydjd=  '将登';
 				sfkbj = 1
