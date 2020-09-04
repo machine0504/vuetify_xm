@@ -5,6 +5,19 @@
                 <HtContent v-model="htnr" :yw-info="ywInfo" :ycnr.sync="ycnr" v-if="showContent"/>
             </v-col>
         </v-row>
+        <v-btn
+            @click="printHt"
+            fixed
+            fab
+            bottom
+            right
+            dark
+            class="btn_fab_r_3"
+            color="green"
+
+        >
+            预览
+        </v-btn>
 		<v-btn
                 @click="saveHt"
                 fixed
@@ -55,6 +68,7 @@
                 ywInfoIsOk:false,
                 ycnrIsOk:false,
                 showContent:false,
+                ywbh:'',
             }
         },
         computed: {},
@@ -70,7 +84,20 @@
                     this.ywInfo.hasSaved = true
                 })
                 saveContractHistoryData(htlx.clf_lyg,this.ycnr)
-            }
+            },
+            printHt(){
+                let data = {...this.ywInfo,}
+                this.htnr.hasSaved = true
+                data.htnr = this.htnr
+                //发送请求
+                saveContractData(data).then((res) => {
+                    this.ywInfo.hasSaved = true
+                    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1057&ywbh=${this.ywbh}`
+                    const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+                    console.log(allUrl)
+                    this.$router.push(allUrl)
+                })
+            },
         },
         watch:{
             ywInfoIsOk(val){
@@ -86,6 +113,7 @@
         },
         created() {
             if(this.$route.query.ywbh ) {
+                this.ywbh = this.$route.query.ywbh
                 let data = {
                     ywbh: this.$route.query.ywbh,
                     htlx: htlx.clf_lyg
