@@ -6,6 +6,19 @@
             </v-col>
         </v-row>
         <v-btn
+            @click="printHt"
+            fixed
+            fab
+            bottom
+            right
+            dark
+            class="btn_fab_r_3"
+            color="green"
+
+        >
+            预览
+        </v-btn>
+        <v-btn
                 @click="saveHt"
                 fixed
                 fab
@@ -54,6 +67,7 @@
                 ywInfoIsOk:false,
                 ycnrIsOk:false,
                 showContent:false,
+                ywbh:'',
             }
         },
         computed: {},
@@ -68,10 +82,25 @@
                     this.$message.success(SAVE_SUCCESS_MSG)
                 })
                 saveContractHistoryData(htlx.zlht,this.ycnr)
-            }
+            },
+            printHt(){
+                let data = {...this.ywInfo,}
+                this.htnr.hasSaved = true
+                data.htnr = this.htnr
+                //发送请求
+                saveContractData(data).then((res) => {
+                    //todo 保存成功后操作
+                    // this.$message.success(SAVE_SUCCESS_MSG)
+                    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1015&ywbh=${this.ywbh}`
+                    const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+                    console.log(allUrl)
+                    this.$router.push(allUrl)
+                })
+            },
         },
         created() {
             if(this.$route.query.ywbh ) {
+                this.ywbh = this.$route.query.ywbh
                 let data = {
                     "ywbh": this.$route.query.ywbh,
                     "htlx": htlx.zlht

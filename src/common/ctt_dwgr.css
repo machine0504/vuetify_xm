@@ -39,7 +39,7 @@
     bottom: 30px !important;
 }
 
-/*无底部导航栏时，按钮距离底部,向左排列第2个位置,避免和默认的位置冲突*/
+/*无底部导航栏时，按钮距离底部,向左排列第3个位置,避免和默认的位置冲突*/
 .btn_fab_r_3 {
     /*right: calc(72px + 16px + 72px) !important;*/
     border-radius: 0 !important;
@@ -49,13 +49,23 @@
     bottom: 30px !important;
 }
 
-/*无底部导航栏时，按钮距离底部,向左排列第2个位置,避免和默认的位置冲突*/
+/*无底部导航栏时，按钮距离底部,向左排列第4个位置,避免和默认的位置冲突*/
 .btn_fab_r_4 {
     /*right: calc(72px + 16px + 72px + 72px) !important;*/
     border-radius: 0 !important;
     width: 50px !important;
     height: 50px !important;
     right: 180px !important;
+    bottom: 30px !important;
+}
+
+/*无底部导航栏时，按钮距离底部,向左排列第5个位置,避免和默认的位置冲突*/
+.btn_fab_r_5 {
+    /*right: calc(72px + 16px + 72px + 72px) !important;*/
+    border-radius: 0 !important;
+    width: 50px !important;
+    height: 50px !important;
+    right: 240px !important;
     bottom: 30px !important;
 }
 
