@@ -136,7 +136,7 @@
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1" :hdjg="modulesData.yd_ql.syq"></ydht>
 				<!-- <ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :dis="grInfo.dqdwlb==='资规局'||grInfo.dqdwlb==='住建/房管'?1:roleTypeData.isJd==='是'?0:1" :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1"></ydht> -->
 			</template>
 			<!-- EMS -->
