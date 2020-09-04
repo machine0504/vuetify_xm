@@ -34,15 +34,6 @@
             <v-col cols="12" sm="6" v-if="memberShow">
               <v-text-field label="单位序号" dense prepend-icon="mdi-matrix" v-model="dwxh" disabled></v-text-field>
             </v-col>
-            <v-col cols="12" sm="6" v-if="memberShow">
-              <v-text-field
-                label="发证机关"
-                dense
-                prepend-icon="mdi-account-tie"
-                v-model="fzjg"
-                disabled
-              ></v-text-field>
-            </v-col>
           </v-row>
         </v-container>
       </v-card-text>
@@ -157,7 +148,6 @@ export default {
       dwlb: "",
       sshy: "",
       dwxh: "",
-      fzjg: "",
       shm: "",
       //邀请成员
       memberData: [],
@@ -185,7 +175,6 @@ export default {
           this.dwlb = res.dwinfo.dwlb;
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
-          this.fzjg = res.dwinfo.fzjg;
           this.grlb = res.userinfo.grlb;
           this.isadmin = res.dqdwlb[0].isadmin;
           this.$http
