@@ -5,10 +5,10 @@
 			<template v-if="pageConfig &&pageConfig.sort.length>0">
 				<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 						<!-- 活动 -->
-						<template v-if="sort.module=='hd'&&modulesData.jd_gr.length>1">
+						<!-- <template v-if="sort.module=='hd'&&modulesData.jd_gr.length>1">
 							<hd :title="sort.showName" :data="modulesData.hd" ></hd>
-						</template >
-						<template v-if="sort.module=='hd'&&modulesData.jd_gr.length<=1">
+						</template > -->
+						<template v-if="sort.module=='hd'">
 							<div class="modules-div">
 								<div class="bit-title"><bit-title :title="sort.showName"></bit-title></div>
 								<div class="modules-content">
@@ -23,18 +23,18 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required uppercase auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input disabled required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required uppercase auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input disabled required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 											</v-row>
@@ -196,7 +196,7 @@ import ydht from "@/components/modules/ydht.vue";
 import jdht from "@/components/modules/jdht.vue";
 // import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,hd,ydGr,jdGr,ydF,jdF,ydQl,jdQl,jdht,ghd},
+  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,jdht,ghd},
 	data(){
 		return{
 			formRules,
@@ -306,11 +306,11 @@ export default {
 				this.autofill = this.$route.query.autofill;
 				await this.getPageConfigFn(async()=>{
 					await this.getYwdyFn(async ()=>{
-						await this.queryhtpageFn(async()=>{
-							await this.getZjlbFn(async()=>{
-								await this.getDetailDataFn(async ()=>{
-									await this.getRightHolderConfirmData();
-								})
+						await this.getZjlbFn(async()=>{
+							await this.getDetailDataFn(async ()=>{
+								await this.getRightHolderConfirmData(async ()=>{
+									await this.queryhtpageFn();
+								});
 							})
 						})
 					})
@@ -378,17 +378,35 @@ export default {
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.syq.cjjg = this.modulesData.hd.jd_cjjg?this.modulesData.hd.jd_cjjg:'';
-				this.qlDefaultData.jd.syq.htsxrq = this.modulesData.hd.jd_htsxrq?this.modulesData.hd.jd_htsxrq:'';
 				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
 				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
 				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
 				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
 				
+				//所有权
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-					this.qlDefaultData.jd.syq.djywzmzsh = (this.modulesData.jd_ql&&this.modulesData.jd_ql.syq.length>0)?this.modulesData.jd_ql.syq[0].djywzmzsh:'';
+					
+					if(this.modulesData.jd_gr.length==0){
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].htsxrq:'';
+					}else{
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
+						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
+					}
 				}else{
 					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
+				}
+				
+				//用益权
+				if(this.ywdy.hddy.hdczqllb.indexOf('用益权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					if(this.modulesData.jd_gr.length==0){
+						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.yd_ql.yyq?this.modulesData.yd_ql.yyq[0].cjjg:'';
+						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.yd_ql.yyq?this.modulesData.yd_ql.yyq[0].htsxrq:'';
+					}else{
+						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].cjjg:'';
+						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].htsxrq:'';
+					}
 				}
 				
 				
@@ -398,20 +416,14 @@ export default {
 			})
 		},
 		//根据业务编号获取是否同意
-		async getRightHolderConfirmData(){
+		async getRightHolderConfirmData(callback){
 			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
 				this.confirmData = res;
 				console.log('确认状态:',this.confirmData)
 				//判断当前业务是否适用本页面
 				if(this.ywdy.hddy.hdwzh=='首活动'&&((+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq')||(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1&&this.autofill=='jd_dyq'))){
 					console.log('当前业务:扫码')
-					this.btnTypeFn(async ()=>{
-						//自动添加当前人
-						this.autoFillFn(async ()=>{
-							this.isLoad = false;
-							await this.$loading.hide();
-						})
-					})	
+					if(callback){callback()}	
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
@@ -651,7 +663,7 @@ export default {
 			}
 		},
 		//根据ywbh获取合同
-		async queryhtpageFn(callback){
+		async queryhtpageFn(){
 			let dqwqlb = '';
 			if(this.autofill=='jd_syq'){
 				dqwqlb = '所有权';
@@ -660,14 +672,29 @@ export default {
 			}else{
 				dqwqlb = this.ywdy.hddy.hdczqllb;
 			}
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
+			let ydjd='将登';
+			let sfkbj = 0;
+			if(this.autofill=='jd_syq'){
+				sfkbj = 0
+			}else if(this.autofill=='jd_dyq'){
+				sfkbj = 1
+			}else{
+				sfkbj = 0
+			}
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
 				}
 				if(res.htyl){
 					this.htyl = res.htyl?res.htyl:null;
 				}
-				if(callback){callback()}
+				this.btnTypeFn(async ()=>{
+					//自动添加当前人
+					this.autoFillFn(async ()=>{
+						this.isLoad = false;
+						await this.$loading.hide();
+					})
+				})
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
