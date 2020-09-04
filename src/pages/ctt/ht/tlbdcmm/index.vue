@@ -47,7 +47,7 @@
 
 
     export default {
-        name: "jujian",
+        name: "tongling",
         components: {
             HtContent
         },

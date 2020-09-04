@@ -81,7 +81,7 @@
             第一条 房屋基本情况
         </h3>
         <p>甲方所售房屋（以下简称该房屋）该房屋所有权证证号为:
-            <ht-auto-complete v-model="htnr.syqzzh" />
+            <ht-auto-complete v-model="htnr.syqzzh" read-only />
         </p>
         <span v-for="(h,index) in ywInfo.h"
               :key="'h'+index">
@@ -150,7 +150,7 @@
         </p>
         <p>1、乙方于合同签订后三日内将全部房款人民币：
             <ht-auto-complete v-model="htnr.t2d14"
-                              :history.sync="history.t2d14"
+                                read-only
                               :disabled="htnr.t2d9 !== '1'" />
             (大写：
             <ht-money-uppercase v-model="htnr.t2d14" />

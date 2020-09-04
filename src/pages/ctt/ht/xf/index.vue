@@ -39,12 +39,25 @@
         >
             保存
         </v-btn>
+        <v-btn
+            @click="printHt"
+            fixed
+            fab
+            bottom
+            right
+            dark
+            class="btn_fab_r_3"
+            color="green"
+
+        >
+            预览
+        </v-btn>
         <v-btn fixed
                right
                bottom
                fab
                dark
-               class="btn_fab_r_3"
+               class="btn_fab_r_4"
                color="indigo"
                v-if="stepNow < steps.length"
                @click="nextStep"
@@ -57,7 +70,7 @@
                fab
                dark
                v-if="stepNow !== 1"
-               :class="stepNow < steps.length? 'btn_fab_r_4' : 'btn_fab_r_3'"
+               :class="stepNow < steps.length? 'btn_fab_r_5' : 'btn_fab_r_4'"
                color="red"
                @click="previousStep"
         >
@@ -164,6 +177,7 @@ export default {
             ycnr: {},
             //幢编码用于模板使用
             zhbm: undefined,
+            ywbh:'',
         }
     },
     computed: {},
@@ -198,9 +212,24 @@ export default {
             data.htnr = this.htnr
             //发送请求
             saveContractData(data).then(() => {
+                this.ywInfo.hasSaved = true
                 this.$message.success(SAVE_SUCCESS_MSG)
             })
             saveContractHistoryData(htlx.spxfht, this.ycnr)
+        },
+        printHt(){
+            let data = {...this.ywInfo,}
+            this.htnr.hasSaved = true
+            data.htnr = this.htnr
+            //发送请求
+            saveContractData(data).then((res) => {
+                //todo 保存成功后操作
+                // this.$message.success(SAVE_SUCCESS_MSG)
+                let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1001&ywbh=${this.ywbh}`
+                const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+                console.log(allUrl)
+                this.$router.push(allUrl)
+            })
         },
         applyTemplateOnZh() {
             let data = {
@@ -222,6 +251,7 @@ export default {
         this.zhbm = this.$route.query.zhbm
         //获取请求数据
         if (this.$route.query.ywbh) {
+            this.ywbh = this.$route.query.ywbh
             let data = {
                 "ywbh": this.$route.query.ywbh,
                 "htlx": htlx.spxfht
