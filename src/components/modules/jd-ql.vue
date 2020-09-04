@@ -429,14 +429,10 @@ export default {
 			syqrOpts:[],
 			dyqrOpts:[],
 			yyqrOpts:[],
-			xzqrOpts:[],
-			editable:true
+			xzqrOpts:[]
 		}
 	},
 	async created() {
-		if(this.config.hdwzh!='首活动'){
-			this.editable = false;
-		}
 		if(JSON.stringify(this.config)=='{}'){
 			this.$confirm('config错误!');
 			return false;
