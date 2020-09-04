@@ -83,20 +83,6 @@
 				</div>
 			</template>
 			
-			<!-- 合同预览 -->
-			<template v-if="htyl && htyl.length>0">
-				<div class="modules-div">
-					<div class="bit-title">
-						<bit-title title="合同预览"></bit-title>
-					</div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
-						</v-btn>
-					</div>
-				</div>
-			</template>
-			
 			<!-- 合同维护 银行可维护-->
 			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill=='jd_dyq'">
 				<div class="modules-div">
@@ -105,6 +91,20 @@
 					</div>
 					<div class="modules-content pa-2">
 						<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn1(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
+						</v-btn>
+					</div>
+				</div>
+			</template>
+			
+			<!-- 合同预览 -->
+			<template v-if="htyl && htyl.length>0">
+				<div class="modules-div">
+					<div class="bit-title">
+						<bit-title title="合同预览"></bit-title>
+					</div>
+					<div class="modules-content pa-2">
+						<v-btn class="px-0 pr-3" v-for="(ht,index) in htyl" :key="index"  depressed text color="primary" @click="goContractFn(ht)">
 							<span style="line-height: 20px;font-size: 16px;">{{ht.mc}}</span>
 						</v-btn>
 					</div>
@@ -138,7 +138,7 @@
 
 			<!-- 上传资料 -->
 			<template v-if="zjlbData && zjlbData.length>0">
-				<up-load :uploadAble="ywdy.hddy.hdwzh!='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				<up-load :uploadAble="ywdy.hddy.hdwzh=='首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
 			
 			<!-- 按钮 -->
