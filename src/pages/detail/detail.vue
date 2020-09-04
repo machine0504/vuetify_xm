@@ -1,8 +1,8 @@
 <template>
     <div class="page-detail pa-4" v-if="!isLoad">
-		<template v-if="roleTypeData.btyList&&roleTypeData.btyList.length>0">
-			<div v-for="(bty,index) in roleTypeData.btyList" :key="index" style="display: flex;justify-content: center;align-items: center; width: 100%;color: #ff5252;">
-				<span >{{bty.grqch}},不同意! 原因 ：  {{ bty.yjnr}}</span>
+		<template v-if="roleTypeData.btyData">
+			<div  style="display: flex;justify-content: center;align-items: center; width: 100%;color: #ff5252;">
+				<span>{{roleTypeData.btyData.grqch}},不同意!原因：{{ roleTypeData.btyData.yjnr}}</span>
 			</div>
 		</template>
 		<v-form ref="form" lazy-validation>
@@ -81,16 +81,11 @@
 						</template>
 						
 						<!-- 将登权 -->
-						<template v-if="sort.module=='jd_ql'">
-							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
-						</template>
-						
-						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'&&sort.qllb=='所有权'">
-							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd!='抵押权人'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'">
-							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd=='抵押权人'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd=='抵押权人'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -102,7 +97,7 @@
 			</template>
 			
 			<!-- 合同维护 -->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&&((roleTypeData.isYdXgr=='是'&&+roleTypeData.yd_brsfty!=1)||(roleTypeData.roleJd=='抵押权人'&&+confirmData.jd_qlrsfty==-1))">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -219,8 +214,8 @@
 								</v-col>
 								<v-col class="pa-0 px-0 pt-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: center;align-items: center;">
 									<v-btn class="px-5 mx-2" large min-width="100" color="error" @click="yjData.show = false">取消</v-btn>
-									<v-btn v-if="roleTypeData.hasDyqr=='是'" class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree">提交意见</v-btn>
-									<v-btn v-else class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree1">提交意见1</v-btn>
+									<v-btn v-if="roleTypeData.hasDyqr=='是'" class="px-5 mx-2 notall" large min-width="100" color="primary" @click="ywDisagree1">提交意见</v-btn>
+									<v-btn v-else class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree">提交意见</v-btn>
 								</v-col>
 							</v-row>
 						</v-card-text>
@@ -585,7 +580,7 @@ export default {
 					ydQl="yd_xzq";
 				}
 			})
-			this.roleTypeData.btyList = [];
+			this.roleTypeData.btyData = null;
 			//已登 本人是否确认
 			if(this.grInfo.dwinfo){
 				this.confirmData.items.forEach(val=>{
@@ -614,11 +609,11 @@ export default {
 					}
 				})
 			}
-			//不同意
 			
+			//不同意	
 			this.confirmData.items.forEach(val=>{
 				if(+val.qlrsfty==-1){
-					this.roleTypeData.btyList.push(val)
+					this.roleTypeData.btyData = val;
 				}
 			})
 			//已登修改人是否确认
@@ -630,8 +625,12 @@ export default {
 				})
 			}
 			//抵押权人状态
-			if(this.roleTypeData.roleJd=='抵押权人'){
-				
+			if(this.roleTypeData.hasDyqr=='是'){
+				this.confirmData.items.forEach(val=>{
+					if(val.qllb=='抵押权'&&val.sfyd=='将登代理人'){
+						this.roleTypeData.jddyqr_sfty = val.qlrsfty;
+					}
+				})
 			}
 			
 			//申请流程 无中介 转移
@@ -793,11 +792,8 @@ export default {
 			}
 
 			
-
-			
 			//并案时 有抵押权人
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.roleTypeData.hasDyqr=='是'){
-				
 				//当前登录人 已登
 				if(this.roleTypeData.isYd=='是'){
 					if(+this.confirmData.yd_qlrsfty==1){
@@ -818,8 +814,7 @@ export default {
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
 							//将登都同意
-							this.btnType = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
-							
+							this.btnType = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};	
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){
@@ -827,10 +822,18 @@ export default {
 								this.btnType = {btns:[{str:`已同意,待其他${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]}
 							}else if(+this.roleTypeData.jd_brsfty== -1){
 								//本人不同意
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								if(+this.roleTypeData.jddyqr_sfty==1){
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								}else{
+									this.btnType = {btns:[{str:`待${jdStr1}重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								}
 							}else{
 								//本人未同意
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								if(+this.roleTypeData.jddyqr_sfty==1){
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								}else{
+									this.btnType = {btns:[{str:`待${jdStr1}重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								}
 							}		
 						}else{
 							//将登未同意
@@ -839,13 +842,18 @@ export default {
 								this.btnType = {btns:[{str:`已同意,待其他${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]}
 							}else{
 								//本人未同意
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								if(+this.roleTypeData.jddyqr_sfty==1){
+									this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								}else{
+									this.btnType = {btns:[{str:`待${jdStr1}重新发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								}
 							}	
 						}
 					}else{
 						console.log('判断有误!')
 					}
 				}
+				
 				//当前登录人 将登抵押权
 				if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 					if(+this.confirmData.yd_qlrsfty==1){
@@ -857,12 +865,9 @@ export default {
 							if(+this.roleTypeData.jd_brsfty==1){
 								//本人同意
 								this.btnType = {btns:[{str:`已同意,待其他${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]}
-							}else if(+this.roleTypeData.jd_brsfty== -1){
-								//本人不同意
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
 							}else{
 								//本人未同意
-								this.btnType = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								this.btnType = {tip:'修改的数据,重新发起后生效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();}) }}]}
 							}		
 						}else{
 							//将登未同意
@@ -979,6 +984,12 @@ export default {
 			ydjd = this.roleTypeData.isJd=='是'?'将登':(this.roleTypeData.isYd=='是'?'已登':'');
 			let sfkbj = 0;
 			if(this.roleTypeData.isYdXgr=='是'&&+this.roleTypeData.yd_brsfty==0){
+				sfkbj = 1
+			}
+			if(this.roleTypeData.roleJd=='抵押权人'&&+this.confirmData.jd_qlrsfty==-1){
+				alert(123123)
+				dqwqlb = '抵押权';
+				ydjd=  '将登';
 				sfkbj = 1
 			}
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj }).then(async res=>{
