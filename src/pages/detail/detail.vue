@@ -85,6 +85,14 @@
 							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
+						<!-- 将登权 -->
+						<template v-if="sort.module=='jd_ql'&&sort.qllb=='所有权'">
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+						</template>
+						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'">
+							<jd-ql :title="sort.showName" :editAble="roleTypeData.roleJd=='抵押权人'&&+roleTypeData.jd_brsfty!=1" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :canEdit="true" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+						</template>
+						
 						<!-- 已登权 -->
 						<template v-if="sort.module=='yd_ql'">
 							<yd-ql :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
