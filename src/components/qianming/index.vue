@@ -14,21 +14,33 @@
     </div>
     <v-row>
       <v-col>
-        <v-btn large @click="closeFn" style="margin-right: 20px;background-color: #82b1ff;color: #fff;">返回</v-btn>
-        <v-btn large @click="overwrite" style="margin-right: 20px;background-color: #ff5252;color: #fff;">重签</v-btn>
-				<v-btn large @click="saveImg" style="margin-right: 20px;background-color: #1976d2;color: #fff;">确认</v-btn>
+        <v-btn
+          large
+          @click="closeFn"
+          style="margin-right: 20px;background-color: #82b1ff;color: #fff;"
+        >返回</v-btn>
+        <v-btn
+          large
+          @click="overwrite"
+          style="margin-right: 20px;background-color: #ff5252;color: #fff;"
+        >重签</v-btn>
+        <v-btn
+          large
+          @click="saveImg"
+          style="margin-right: 20px;background-color: #1976d2;color: #fff;"
+        >确认</v-btn>
       </v-col>
     </v-row>
-<!--    <h3>签名预览</h3>
-    <img :src="src" alt width="100%" height="200" /> -->
+    <!--    <h3>签名预览</h3>
+    <img :src="src" alt width="100%" height="200" />-->
   </div>
 </template>
 <script>
 export default {
-	name:'signature',
+  name: "signature",
   data() {
     return {
-			isShow:false,
+      isShow: false,
       points: [],
       canvasTxt: null,
       startX: 0,
@@ -178,34 +190,34 @@ export default {
     //保存
     saveImg() {
       this.src = this.$refs.canvasF.toDataURL("image/png");
-			this.closeFn(null,this.src)
+      this.closeFn(null, this.src);
     },
-		//返回
-		closeFn(e,res){
-			// 创建自定义事件
-			var event = document.createEvent("HTMLEvents");
-			// 初始化testEvent事件
-			event.initEvent("signatureBack", false, true);
-			event.data = {"imgdata":res};
-			document.querySelector('.bit-signature').remove();
-			// 触发自定义事件
-			window.dispatchEvent(event);
-		}
+    //返回
+    closeFn(e, res) {
+      // 创建自定义事件
+      var event = document.createEvent("HTMLEvents");
+      // 初始化testEvent事件
+      event.initEvent("signatureBack", false, true);
+      event.data = { imgdata: res };
+      document.querySelector(".bit-signature").remove();
+      // 触发自定义事件
+      window.dispatchEvent(event);
+    },
   },
 };
 </script>
 <style scoped>
-	.bit-signature{
-		position: fixed;
-		top: 48PX;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		background: #fff;
-		z-index: 1;
-		padding:24px 12px;
-	}
-	.canvasWrap {
-		border: 1px solid #000;
-	}
+.bit-signature {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  z-index: 1;
+  padding: 24px 12px;
+}
+.canvasWrap {
+  border: 1px solid #000;
+}
 </style>
