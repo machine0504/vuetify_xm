@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-card elevation="12" style="margin-bottom:16px">
+    <v-card elevation="12" style="margin-bottom:16px" v-if="nousershow">
       <v-card-title>
         <span class="headline">单位信息管理</span>
       </v-card-title>
@@ -130,7 +130,7 @@
       <v-list shaped rounded>
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
-            <v-list-item-content @click="loginFn(item.grxh)">
+            <v-list-item-content @click="loginFn(item.grxh,item.dwlb)">
               <v-list-item-title v-text="item.dwlb==='消费者'?'消费者':item.dwlb+'-'+item.dwqch"></v-list-item-title>
             </v-list-item-content>
           </v-list-item>
@@ -163,6 +163,8 @@ export default {
       //角色切换
       item: 0,
       items: [],
+      //不是消费者
+      nousershow:true
     };
   },
   async created() {
@@ -184,6 +186,7 @@ export default {
               this.memberData = res.rows;
             });
         } else {
+          this.nousershow=false
           this.$confirm("消费者角色下,可注册/绑定新单位!", [
             {
               text: "前往注册",
@@ -334,7 +337,12 @@ export default {
       ]);
     },
     //角色切换
-    async loginFn(logData) {
+    async loginFn(logData,dwlb) {
+      if(dwlb==='消费者'){
+        this.nousershow=false
+      }else{
+        this.nousershow=true
+      }
       await this.$loading.show();
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
       await this.$http
