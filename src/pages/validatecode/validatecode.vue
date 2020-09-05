@@ -433,8 +433,8 @@ export default {
 				}
 				//判断当前业务是否适用本页面
 				if(this.ywdy.hddy.hdwzh=='首活动'){
-					//转移
 					if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+						//转移
 						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 							//并案
 							if(+this.confirmData.yd_qlrsfty==1&&hasDyqr=='否'&&this.autofill=='jd_syq'){
