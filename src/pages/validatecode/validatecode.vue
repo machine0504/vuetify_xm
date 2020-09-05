@@ -431,7 +431,7 @@ export default {
 				}else{
 					hasDyqr = '否';
 				}
-				//判断当前业务是否适用本页面
+				//判断当前业务是否可以扫码
 				if(this.ywdy.hddy.hdwzh=='首活动'){
 					if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 						//转移
