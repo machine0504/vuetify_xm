@@ -317,7 +317,7 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('二维码已无效!',[{text:'知道了',onPress:()=>{
+				await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
 					this.$bit.router.back();
 				}}])
 			}
@@ -420,13 +420,56 @@ export default {
 			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
 				this.confirmData = res;
 				console.log('确认状态:',this.confirmData)
+				let hasDyqr = '否';
+				
+				if(this.modulesData.jd_gr.length>0){
+					this.modulesData.jd_gr.forEach(val=>{
+						if(val.qllb=='抵押权'){
+							hasDyqr = '是';
+						}
+					})
+				}else{
+					hasDyqr = '否';
+				}
 				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdwzh=='首活动'&&((+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq')||(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1&&this.autofill=='jd_dyq'))){
-					console.log('当前业务:扫码')
-					if(callback){callback()}	
+				if(this.ywdy.hddy.hdwzh=='首活动'){
+					//转移
+					if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+							//并案
+							if(+this.confirmData.yd_qlrsfty==1&&hasDyqr=='否'&&this.autofill=='jd_syq'){
+								console.log('当前业务:并案syq扫码')
+								if(callback){callback()}	
+							}else if(+this.confirmData.yd_qlrsfty==1&&this.modulesData.jd_gr.length>0&&this.autofill=='jd_dyq'){
+								console.log('当前业务:并案dyq扫码')
+								if(callback){callback()}
+							}else{
+								await this.$loading.hide();
+								await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
+									this.$bit.router.back();
+								}}])
+							}
+						}else{
+							//纯转移
+							if(+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq'){
+								console.log('当前业务:转移扫码')
+								if(callback){callback()}	
+							}else{
+								await this.$loading.hide();
+								await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
+									this.$bit.router.back();
+								}}])
+							}
+						}
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
+							this.$bit.router.back();
+						}}])
+					}	
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
+					await this.$confirm('该业务已提交,二维码失效!',[{text:'知道了',onPress:()=>{
 						this.$bit.router.back();
 					}}])
 				}
