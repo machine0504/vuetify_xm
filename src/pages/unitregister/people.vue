@@ -23,6 +23,7 @@
       <government v-else-if="government" ref="government"></government>
       <resouce v-else-if="resouce" ref="resouce"></resouce>
       <other v-else-if="other" ref="other"></other>
+      <myhome v-else-if="myhome" ref="myhome"></myhome>
       <v-row justify="center" align="center">
         <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
           <template v-slot:label>
@@ -49,6 +50,7 @@ import money from "./components/money";
 import government from "./components/government";
 import other from "./components/other";
 import resouce from "./components/resouce";
+import myhome from "./components/myhome";
 export default {
   data() {
     const defaultForm = Object.freeze({
@@ -76,6 +78,8 @@ export default {
       resouce: false,
       //非开发企业
       other: false,
+      //购房家庭
+      myhome: false,
     };
   },
   components: {
@@ -84,6 +88,7 @@ export default {
     government,
     resouce,
     other,
+    myhome,
   },
   created() {
     if (window.baseConfig.versionType == "铜陵") {
@@ -459,6 +464,26 @@ export default {
                 }
               });
           }
+        } else if (this.myhome) {
+          let poxx = null;
+          let wcnzn = [];
+          console.log(this.$refs.myhome.grData.jtcy)
+          if (this.$refs.myhome.grData.jtcy.length > 0) {
+            this.$refs.myhome.grData.jtcy.forEach((v) => {
+              if (v.grlb === "配偶") {
+                poxx = v;
+              } else {
+                wcnzn.push(v)
+              }
+            });
+          }
+          this.$http.post("/family/saveFamilyMembers", {
+            poxx: poxx,
+            wcnzn: wcnzn,
+          }).then(res=>{
+            this.$message.success('注册成功')
+            this.$router.replace('/index')
+          })
         } else {
           if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
             this.$http
@@ -507,6 +532,7 @@ export default {
           this.government = false;
           this.resouce = false;
           this.other = false;
+          this.myhome = false;
           break;
         case "银行":
           this.money = true;
@@ -514,6 +540,7 @@ export default {
           this.government = false;
           this.resouce = false;
           this.other = false;
+          this.myhome = false;
           break;
         case "住建/房管":
         case "资规局":
@@ -524,6 +551,7 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = false;
+          this.myhome = false;
           break;
         case "经纪企业":
           this.government = false;
@@ -531,6 +559,7 @@ export default {
           this.money = false;
           this.resouce = true;
           this.other = false;
+          this.myhome = false;
           break;
         case "权籍调查企业":
         case "测绘企业":
@@ -541,6 +570,15 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = true;
+          this.myhome = false;
+          break;
+        case "购房家庭":
+          this.myhome = true;
+          this.government = false;
+          this.company = false;
+          this.money = false;
+          this.resouce = false;
+          this.other = false;
           break;
         default:
           this.government = false;
@@ -548,6 +586,7 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = false;
+          this.myhome = false;
       }
     },
     async func(data) {
