@@ -57,10 +57,10 @@
 						</template>
 						<!-- 历史记录 单位/个人 -->
 						<template v-if="listType == 'LSJL'">
-							<!-- <v-btn v-if="item.hdmc=='申请'" class="ml-1 l0" color="error" @click="revokeFn(item)">
-								撤销
+							<v-btn v-if="item.hdmc=='申请'&&item.cjrxh==grInfo.grxh" class="ml-1 l0" color="error" @click="revokeFn(item)">
+								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn> -->
+							</v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -388,9 +388,8 @@ export default {
 						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 					})
 				}else{
-					await this.$confirm(`${this.infoCompleteTips}`,[{text:'知道了'}])
+					await this.$confirm(`${item.infoCompleteTips}`,[{text:'知道了'}])
 				}
-				
 			}
 		},
 		//地图
