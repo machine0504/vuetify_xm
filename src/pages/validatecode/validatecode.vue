@@ -483,19 +483,22 @@ export default {
 			if(autofill&&autofill.indexOf('_')!=-1){
 				let fillGR = autofill.split('_')[0];
 				let fillQL = autofill.split('_')[1];
+				let fillQLStr;
+				if(fillQL=='syq'){fillQLStr='所有权'}
+				if(fillQL=='dyq'){fillQLStr='抵押权'}
 				let isExist = false;
 				if(!isExist){
 					//代表单位
 					if(this.grInfo.dwinfo){
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
+								if(val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
+								if(val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
@@ -504,13 +507,13 @@ export default {
 						//代表个人
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
+								if(val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
+								if(val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
