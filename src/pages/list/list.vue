@@ -388,7 +388,7 @@ export default {
 						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
 					})
 				}else{
-					await this.$confirm(`${this.infoCompleteTips}`,[{text:'知道了'}])
+					await this.$confirm(`${item.infoCompleteTips}`,[{text:'知道了'}])
 				}
 			}
 		},
