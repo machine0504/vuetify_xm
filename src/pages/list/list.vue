@@ -383,22 +383,14 @@ export default {
 					fbm:item.fbm,
 					bdcdyh:item.hdjdydm
 				}];
-				await this.$http.post("/v2/business/validateCanDone", yzData).then(async res=>{
-					this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-				})
+				if(item.infoComplete&&item.infoComplete==true){
+					await this.$http.post("/v2/business/validateCanDone", yzData).then(async res=>{
+						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+					})
+				}else{
+					await this.$confirm(`${this.infoCompleteTips}`,[{text:'知道了'}])
+				}
 				
-				//人脸识别
-				// if(this.$bit.deviceType=='Mobile'){
-				// 	await window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
-				// 		if(res2.msg == "活体核验成功"){
-				// 			this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-				// 		}else{
-				// 			this.$message.error(res2.msg);
-				// 		}
-				// 	}).catch(err=>{})
-				// }else{
-				// 	this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-				// }
 			}
 		},
 		//地图
