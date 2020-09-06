@@ -387,6 +387,7 @@ export default {
 		//确认
 		async ywConfirm(callback){
 			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
+				await this.$loading.hide();
 				if (callback) {callback();}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -432,6 +433,7 @@ export default {
 		//签名确认
 		async signature(callback){
 			await this.$signature().then(async base64=>{
+				await this.$loading.show();
 				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
 					if (callback) {callback();}
 				})   
