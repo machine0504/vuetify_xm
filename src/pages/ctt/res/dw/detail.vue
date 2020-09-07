@@ -7,7 +7,9 @@
 
 		<template v-if="isShowZyxx">
 			<!-- 业务基本信息 -->
-			<bit-hd :data="yewuMap"></bit-hd>
+			<div v-if="!paramObj.dwxh">
+				<bit-hd :data="yewuMap"></bit-hd>
+			</div>
 				
 			<div class="bit-title">
 				<bit-title title="单位注销信息"></bit-title>

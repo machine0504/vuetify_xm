@@ -57,6 +57,10 @@
 						</template>
 						<!-- 历史记录 单位/个人 -->
 						<template v-if="listType == 'LSJL'">
+							<v-btn v-if="item.hdmc=='申请'&&item.cjrxh==grInfo.grxh" class="ml-1 l0" color="error" @click="revokeFn(item)">
+								取消
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -371,20 +375,21 @@ export default {
 			}
 			console.log(path)
 			if(path){
-				this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-				
-				//人脸识别
-				// if(this.$bit.deviceType=='Mobile'){
-				// 	await window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res2=>{
-				// 		if(res2.msg == "活体核验成功"){
-				// 			this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-				// 		}else{
-				// 			this.$message.error(res2.msg);
-				// 		}
-				// 	}).catch(err=>{})
-				// }else{
-				// 	this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-				// }
+				//判断能否出售
+				let yzData = {};
+				yzData.ywxh = this.ywxh;
+				yzData.fwxx = [{
+					hxh:item.hxh?item.hxh:'',
+					fbm:item.fbm,
+					bdcdyh:item.hdjdydm
+				}];
+				if(item.infoComplete&&item.infoComplete==true){
+					await this.$http.post("/v2/business/validateCanDone", yzData).then(async res=>{
+						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
+					})
+				}else{
+					await this.$confirm(`${item.infoCompleteTips}`,[{text:'知道了'}])
+				}
 			}
 		},
 		//地图
@@ -408,6 +413,14 @@ export default {
 			}else{
 				this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			}
+		},
+		//撤销
+		async revokeFn(item){
+			await this.$loading.show();
+			await this.$api.ywCancel(item).then(async res=>{
+				await this.$loading.hide();
+				await this.init();
+			})
 		}
 	}
 };

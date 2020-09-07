@@ -20,18 +20,18 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="出租价格" v-model="modulesData.hd.jd_cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.hd.jd_htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template>
 											</v-row>
@@ -60,7 +60,7 @@
 			</template>
 			<!-- 收款信息 -->
 			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
+				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.yd_ql.syq"></ydht>
 			</template>
 			<!-- 水电气有线电视过户 -->
 			<template>
@@ -109,18 +109,18 @@
 
 				<!-- 按钮 -->
 				<div class="modules-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<template v-if="btnType.type=='share'">
+					<template v-if="btnType.btns.length>0">
+						<div class="btn-div">
+							<v-row justify="center">
 								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip tip="确认以上信息如实有效" center nowrap></bit-tip>
+									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
 									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn class="px-5 mx-2" x-large color="primary" @click="shareFn(btnType.str,btnType.path,btnType.param)">分享二维码给{{btnType.str}}</v-btn>
+										<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" :color="btn.color?btn.color:'primary'" @click="btn.fn">{{btn.str}}</v-btn>
 									</div>
 								</v-col>
-							</template>
-						</v-row>
-					</div>
+							</v-row>
+						</div>
+					</template>
 				</div>
 			</template>
 		</v-form>
@@ -160,10 +160,8 @@ export default {
 			ldgh: { shh: '', dhh: '', qhh: '', yxdshh: '' },
 			confirmData:{},
 			btnType:{
-				type:'',
-				str:'',
-				path:'',
-				param:''
+				btns:[],
+				tip:''
 			},
 			ghinfo: '水、电、气、有线电视联动过户',
 			ydht: '收款信息',
@@ -184,6 +182,7 @@ export default {
 		}
 	},
 	async beforeRouteLeave(to, from, next) {
+		console.log(123)
 		if (to.path.indexOf('/ctt/ht') != -1 || to.path.indexOf('/pdf-view') != -1) {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
@@ -212,10 +211,8 @@ export default {
 			this.ldgh = {shh:'',dhh:'',qhh:'',yxdshh:''};
 			this.confirmData = {};
 			this.btnType = {
-				type:'',
-				str:'',
-				path:'',
-				param:''
+				btns:[],
+				tip:''
 			}
 			if (this.$route.query.ywxh) {
 				this.isLoad = true;
@@ -277,6 +274,14 @@ export default {
 			};
 			await this.$api.getHouseDetail(data).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
+					//判断房屋是否存在
+					if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){
+						await this.$loading.hide();
+						await this.$confirm('无房屋信息!',[{text:'知道了',onPress:()=>{
+							this.$bit.router.back();
+						}}]);
+						return false;
+					}
 					//数据初始赋值
 					this.modulesData.jd_ql.syq.qlqsrq = this.modulesData.yd_ql.syq.qlqsrq;
 					this.modulesData.jd_ql.syq.qljsrq = this.modulesData.yd_ql.syq.qljsrq;
@@ -303,15 +308,43 @@ export default {
 					})
 					//已登只有一个人
 					if(this.modulesData.yd_gr.length==1){
-						this.btnType.type = 'share';
-						this.btnType.str = jd_gr;
-						this.btnType.path = '/validatecode';
-						this.btnType.param = 'autofill=jd_syq';
+						this.btnType={
+							tip:'确认以上信息如实有效!',
+							btns:[
+								{
+									str:`分享二维码给${jd_gr}`,
+									color:'primary',
+									fn:async ()=>{
+										await this.signature(async ()=>{
+											await this.saveFn(async ()=>{
+												await this.ywConfirm(async ()=>{
+													await this.shareFn(jd_gr,'/validatecode','autofill=jd_syq');
+												})
+											})
+										})
+									}
+								}
+							]
+						}
 					}else if(this.modulesData.yd_gr.length>1){
-						this.btnType.type = 'share';
-						this.btnType.str = '共有人';
-						this.btnType.path = '/detail';
-						this.btnType.param = '';
+						this.btnType={
+							tip:'确认以上信息如实有效!',
+							btns:[
+								{
+									str:`分享二维码给其他${yd_gr}同意`,
+									color:'primary',
+									fn:async ()=>{
+										await this.signature(async ()=>{
+											await this.saveFn(async ()=>{
+												await this.ywConfirm(async ()=>{
+													await this.shareFn(yd_gr,'/detail','');
+												})
+											})
+										})
+									}
+								}
+							]
+						}
 					}
 					if(callback){callback()}
 				}).catch(async err=>{
@@ -332,6 +365,12 @@ export default {
 				if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
 					this.modulesData.ldgh = this.ldgh;
 				}
+				if(this.modulesData.yd_gr>0){
+					this.modulesData.yd_gr.forEach(val=>{
+						val.cjjg = this.modulesData.yd_gr[0].cjjg;
+						val.htsxrq = this.modulesData.yd_gr[0].htsxrq;
+					})
+				}
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
@@ -343,10 +382,12 @@ export default {
 				await this.$loading.hide();
 				await this.$bit.scrollToErr();
 			}
+			//console.log(this.modulesData)
 		},
 		//确认
 		async ywConfirm(callback){
 			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
+				await this.$loading.hide();
 				if (callback) {callback();}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -360,7 +401,9 @@ export default {
 			} else {
 				dqwqlb = this.ywdy.hddy.hdczqllb;
 			}
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb }).then(async res => {
+			let ydjd='已登';
+			let sfkbj = 1;
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb,ydjd,sfkbj }).then(async res => {
 					if (res.htwh) {
 						this.htwh = res.htwh ? res.htwh : null;
 					}
@@ -390,12 +433,13 @@ export default {
 		//签名确认
 		async signature(callback){
 			await this.$signature().then(async base64=>{
-				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
+				await this.$loading.show();
+				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'},{bitload:false}).then(async res=>{
 					if (callback) {callback();}
 				})   
 			}).catch(async err=>{
 				await this.$loading.hide();
-			})	
+			})
 		},
 		//下一步填写合同
 		async goNextFn() {
@@ -414,27 +458,22 @@ export default {
 		},
 		//分享二维码
 		async shareFn(str,path,param) {
-			await this.signature(async ()=>{
-				await this.$loading.show();
-				await this.saveFn(async()=>{
-					await this.ywConfirm(async ()=>{
-						let shareConfig = {
-							config1: '坐落:',
-							config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
-							config11: '业务编号:',
-							config22: this.ywbh,
-							config3: `请${str}使用APP应用扫描此二维码`
-						};
-						let sessionId = 'shareConfig_' + this.$bit.uuid();
-						await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
-						await this.$loading.hide();
-						this.$bit.router.replace('/share', {
-							share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
-							shareType: sessionId
-						});
-					})
-				})
-			})
+			if(str&&path){
+				let shareConfig = {
+					config1: '坐落:',
+					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config11: '业务编号:',
+					config22: this.ywbh,
+					config3: `请${str}使用APP应用扫描此二维码`
+				};
+				let sessionId = 'shareConfig_' + this.$bit.uuid();
+				await this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+				await this.$loading.hide();
+				this.$bit.router.replace('/share', {
+					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
+					shareType: sessionId
+				});
+			}
 		}
 	}
 };

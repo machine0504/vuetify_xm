@@ -3,7 +3,7 @@
 	<div class="modules-div">
 		<div class="bit-title">
 			<bit-title :title="title">
-				<template slot="btn" v-if="editable&&canEdit">
+				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
 					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
 					<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
@@ -15,13 +15,13 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="editable&&canEdit" @click="delGrFn(gr)">
+					<v-btn title="移除" class="del-btn" depressed text color="error" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="editable&&canEdit">
+								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
 								</template>
 								<template v-else>
@@ -29,7 +29,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="editable&&canEdit">
+								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
 								</template>
 								<template v-else>
@@ -37,7 +37,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="editable&&canEdit">
+								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
 								</template>
 								<template v-else>
@@ -45,7 +45,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="editable&&canEdit">
+								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
 								</template>
 								<template v-else>
@@ -53,7 +53,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="editable&&canEdit">
+								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
 								</template>
 								<template v-else>
@@ -61,7 +61,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="editable&&canEdit">
+								<template v-if="config.hdwzh=='首活动'&&editAble">
 									<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
 								</template>
 								<template v-else>
@@ -70,9 +70,9 @@
 							</v-col>
 
 							<!-- 家庭信息 -->
-							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1" :ydgr="grData"></my-home>
+							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="editAble"></my-home>
 							<!-- 承诺书 -->
-							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.hdbgdnr.indexOf('转移') !== -1"></my-cn>
+							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="editAble"></my-cn>
 						</v-row>
 					</v-card-text>
 				</v-card>
@@ -105,9 +105,13 @@ export default {
 			type: Number,
 			default: 1
 		},
-		canEdit:{
+		editAble:{
 			type:Boolean,
-			default:false
+			default:true
+		},
+		canAddQlr:{
+			type:Boolean,
+			default:true
 		}
 	},
 	components: {

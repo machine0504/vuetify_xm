@@ -34,7 +34,7 @@
                               sm
                               accent
                               :disabled="htnr.t7p1_1 !== '1'"
-                              :history.sync="history.t7p2_4" />
+                              read-only/>
             元（大写
             <ht-money-uppercase :value="htnr.t7p2_4" />
             ）。
@@ -64,7 +64,7 @@
                               sm
                               accent
                               :disabled="htnr.t7p1_1 !== '2'"
-                              :history.sync="history.t7p3_4" />
+                              read-only/>
             元（大写
             <ht-money-uppercase :value="htnr.t7p3_4" />
             ）。
@@ -81,7 +81,7 @@
                               sm
                               accent
                               :disabled="htnr.t7p1_1 !== '3'"
-                              :history.sync="history.t7p4_2" />
+                              read-only />
             元（大写
             <ht-money-uppercase :value="htnr.t7p4_2" />
             ）。
@@ -103,7 +103,7 @@
                               sm
                               accent
                               :disabled="htnr.t7p1_1 !== '4'"
-                              :history.sync="history.t7p5_3" />
+                              read-only />
             元（大写
             <ht-money-uppercase :value="htnr.t7p5_3" />
             ）。

@@ -39,12 +39,25 @@
         >
             保存
         </v-btn>
+        <v-btn
+            @click="printHt"
+            fixed
+            fab
+            bottom
+            right
+            dark
+            class="btn_fab_r_3"
+            color="green"
+
+        >
+            预览
+        </v-btn>
         <v-btn fixed
                fab
                bottom
                right
                dark
-               class="btn_fab_r_3"
+               class="btn_fab_r_4"
                color="indigo"
                v-if="stepNow < steps.length"
                @click="nextStep"
@@ -56,7 +69,7 @@
                right
                fab
                dark
-               :class="stepNow < steps.length? 'btn_fab_r_4' : 'btn_fab_r_3'"
+               :class="stepNow < steps.length? 'btn_fab_r_5' : 'btn_fab_r_4'"
                color="red"
                v-if="stepNow !== 1"
                @click="previousStep"
@@ -152,6 +165,7 @@ export default {
             ycnr: {},
             //幢编码用于模板使用
             zhbm: undefined,
+            ywbh:'',
         }
     },
     computed: {},
@@ -190,12 +204,26 @@ export default {
             })
             saveContractHistoryData(htlx.spqfht, this.ycnr)
         },
+        printHt(){
+            let data = {...this.ywInfo,}
+            this.htnr.hasSaved = true
+            data.htnr = this.htnr
+            //发送请求
+            saveContractData(data).then((res) => {
+                this.ywInfo.hasSaved = true
+                let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1005&ywbh=${this.ywbh}`
+                const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+                console.log(allUrl)
+                this.$router.push(allUrl)
+            })
+        },
     },
     mounted() {
         this.zhbm = this.$route.query.zhbm
         this.ifShow = this.$route.query.ifshow ? false : true;
         //获取请求数据
         if (this.$route.query.ywbh) {
+            this.ywbh = this.$route.query.ywbh
             let data = {
                 "ywbh": this.$route.query.ywbh,
                 "htlx": htlx.spqfht
@@ -222,6 +250,12 @@ export default {
                     }
                     this.htnr.hInfo[index] = {...this.ywInfo.h[index], ...this.htnr.hInfo[index]}
                 }
+
+                //总价使用业务信息，并不可更改
+                this.htnr.t6p2_4 = this.ywInfo.t6p3_4;
+                this.htnr.t6p3_4 = this.ywInfo.t6p3_4;
+                this.htnr.t6p4_2 = this.ywInfo.t6p3_4;
+                this.htnr.t6p5_3 = this.ywInfo.t6p3_4;
             })
         } else {
             this.$message.error('未获取到 ywbh的值')

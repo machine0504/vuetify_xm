@@ -125,7 +125,7 @@
 </template>
 
 <script>
-import '../edit-template/iconfont.css'
+import '../edit-template/icon/iconfont.css'
 import {
     INPUT_TYPE_FREE_INPUT,
     INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -136,9 +136,13 @@ import {
     WD_KEY_LB_INPUT,
     keyValue2InputConfig,
     keyValue2CheckboxConfig,
+    keyValue2SwitchConfig,
     WD_KEY_LB_CHECKBOX,
+    WD_KEY_LB_SWITCH,
     CHECKBOX_CLICK_HANDLER_NAME,
-    defaultCheckboxConfig
+    SWITCH_CLICK_HANDLER_NAME,
+    defaultCheckboxConfig,
+    defaultSwitchConfig
 } from '@/pages/ctt/ht/edit-template/cfg'
 import {
     defaultInputConfig,
@@ -166,12 +170,18 @@ export default {
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
             INPUT_TYPE_FREE_INPUT,
             INPUT_TYPE_USE_YW_INFO,
+            //控制合同是否可编辑，是否是可签名，是否使用业务数据替换
+            isEditable: true,
+            isSignImage: true,
+            isReplaceByApplyInfo: true,
             //模版ID
             templateId: '',
             //合同类型
             htlx: '',
             //业务编号
             ywbh: '',
+            //文档类别
+            wdlb: '',
             //控制每个记录的历史数据最大数量
             historyMaxLength: 10,
             //无值时占位符
@@ -182,6 +192,7 @@ export default {
             //存储个输入框的配置信息
             inputCfgInfo: {},
             checkboxCfgInfo: {},
+            switchCfgInfo: {},
             //存储当前操作的输入框的配置信息（dialog使用）
             tmpInputConfig: {},
             //控制dialog显示(输入框预存信息)
@@ -221,6 +232,9 @@ export default {
          * @param event
          */
         inputClickEventHandler(event) {
+            if (!this.isEditable) {
+                return
+            }
             let inputId = event
             if (event instanceof Event) {
                 inputId = event.target['id']
@@ -230,7 +244,79 @@ export default {
                 inputConfig = this.getDefaultInputConfigObj(inputId)
                 this.inputCfgInfo[inputId] = inputConfig
             }
-            if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+            if (this.isSignInput(inputConfig)) {
+                //签名后直接上传后台
+                const userInfo = JSON.parse(localStorage.getItem('_userinfo'))
+                this.$signature().then(base64 => {
+                    console.log(base64)
+
+                    // this.$http.post("/file/upload", {
+                    //     zjxh: 15,
+                    //     ywbh: this.ywbh,
+                    //     zjmc: '电子签名',
+                    //     ywmcxh: -1,
+                    //     czzt: userInfo.grqch,
+                    //     czztdm: userInfo.zjhm,
+                    //     imgdata: base64.split(',')[1],
+                    //     suffix: 'png'
+                    // }).then(res => {
+                    //     //查询后台数据接口，更新签名区域图片
+                    //
+                    //     queryContractBaseData(this.htlx, this.ywbh).then(applyInfo => {
+                    //         console.log('baseData', applyInfo)
+                    //         this.wdlb = this.ywInfo.wdlb
+                    //         applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
+                    //         console.log(applyInfo)
+                    //
+                    //         //查找所有签名输入框，全部更新
+                    //         for (let inputId in this.inputCfgInfo) {
+                    //             let oneCfg = this.inputCfgInfo[inputId]
+                    //             if (this.isSignInput(oneCfg)) {
+                    //                 //重置变量
+                    //                 let inputConfig = oneCfg
+                    //
+                    //                 let keys = inputConfig.valueKey.key.split("#")
+                    //                 let targetValue = applyInfo
+                    //                 let isFindValue = true
+                    //                 for (let oneKey of keys) {
+                    //                     targetValue = targetValue[oneKey]
+                    //                     if (!targetValue) {
+                    //                         isFindValue = false
+                    //                         break
+                    //                     }
+                    //                 }
+                    //                 let inputDom = document.getElementById(inputId)
+                    //                 inputConfig.value = targetValue || inputConfig.value
+                    //                 if (inputConfig.value) {
+                    //                     if (inputConfig.value instanceof Array) {
+                    //                         if (inputConfig.value.length > 0) {
+                    //                             let html = ''
+                    //                             for (let base64 of inputConfig.value) {
+                    //                                 html += `<img class="sign-img" src="${base64}"  onclick="${INPUT_CLICK_HANDLER_NAME}('${inputId}')"/>`
+                    //                             }
+                    //                             inputDom.innerHTML = html
+                    //                         } else {
+                    //                             inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                    //                         }
+                    //                     } else {
+                    //                         inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
+                    //                     }
+                    //                 } else {
+                    //                     //签名都从后台操作
+                    //                     inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                    //                 }
+                    //
+                    //             }
+                    //         }
+                    //     })
+                    // })
+
+                }).catch(err => {
+                    console.log(err)
+                    this.$message.error('签名失败')
+                })
+
+            } else if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history.privateData[inputId] || []
@@ -244,24 +330,66 @@ export default {
             }
         },
         /**
+         * 判断是签名输入框
+         */
+        isSignInput(inputConfig) {
+            if (inputConfig.valueKey.key === 'jdr#qm' || inputConfig.valueKey.key === 'ydr#qm'
+                || inputConfig.valueKey.key === 'jdr#wtdlrqm' || inputConfig.valueKey.key === 'ydr#wtdlrqm') {
+                return true
+            }
+            return false
+        },
+        /**
          * 单击复选框后处理事件
          * @param event
          */
         checkboxClickEventHandler(event) {
+            if (!this.isEditable) {
+                return
+            }
             let checkboxId = event
             if (event instanceof Event) {
                 checkboxId = event.target['id']
             }
             let dom = document.getElementById(checkboxId)
             let checkboxConfig = this.checkboxCfgInfo[checkboxId]
-            if(checkboxConfig && checkboxConfig.value){
+            if (checkboxConfig && checkboxConfig.value) {
                 dom.classList.remove('icon-checkbox-fill')
                 dom.classList.add('icon-checkbox')
-                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:false}
-            }else{
+                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+            } else {
                 dom.classList.remove('icon-checkbox')
                 dom.classList.add('icon-checkbox-fill')
-                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:true}
+                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+            }
+        },
+
+        /**
+         * 单击switch后处理事件
+         * @param event
+         */
+        switchClickEventHandler(event) {
+            if (!this.isEditable) {
+                return
+            }
+            let switchId = event
+            if (event instanceof Event) {
+                switchId = event.target['id']
+            }
+            let dom = document.getElementById(switchId).getElementsByTagName('span')
+            if (dom[0] && dom[1]) {
+                let switchConfig = this.switchCfgInfo[switchId]
+                if (switchConfig && switchConfig.value) {
+                    dom[0].classList.remove('icon-switch-on')
+                    dom[0].classList.add('icon-switch-off')
+                    dom[1].innerHTML = '否'
+                    this.switchCfgInfo[switchId] = {id: switchId, value: false}
+                } else {
+                    dom[0].classList.remove('icon-switch-off')
+                    dom[0].classList.add('icon-switch-on')
+                    dom[1].innerHTML = '是'
+                    this.switchCfgInfo[switchId] = {id: switchId, value: true}
+                }
             }
         },
 
@@ -299,7 +427,7 @@ export default {
         /**
          * 用inputCfg初始化html,用于保存时更新html
          */
-        updateHtmlBeforeSave(){
+        updateHtmlBeforeSave() {
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             this.getEditDom().innerHTML = this.originHtml
             let htInputIds = []
@@ -317,10 +445,10 @@ export default {
                     inputDomCfg = this.getDefaultInputConfigObj(inputId)
                 }
 
-                if(inputDomCfg.value ){
+                if (inputDomCfg.value) {
                     let inputDom = document.getElementById(inputId)
-                    if (inputDom  ) {
-                        this.setInputDomInnerText(inputDom,inputDomCfg.value)
+                    if (inputDom) {
+                        this.setInputDomInnerText(inputDom, inputDomCfg.value)
                     }
                 }
             }
@@ -339,12 +467,37 @@ export default {
 
                 let inputDom = document.getElementById(checkboxId)
                 if (inputDom) {
-                    if(inputDomCfg.value ){
+                    if (inputDomCfg.value) {
                         inputDom.classList.remove('icon-checkbox')
                         inputDom.classList.add('icon-checkbox-fill')
-                    }else{
+                    } else {
                         inputDom.classList.remove('icon-checkbox-fill')
                         inputDom.classList.add('icon-checkbox')
+                    }
+                }
+            }
+
+            let htSwitchIds = []
+            if (htnrHtml) {
+                htSwitchIds = htnrHtml.match(/ht-checkbox-\d+/g);
+                htSwitchIds = new Set(htSwitchIds)
+            }
+            console.log(htSwitchIds)
+            //循环所有 switch
+            for (let switchId of htSwitchIds) {
+                let inputDomCfg = this.switchCfgInfo[switchId]
+                if (!inputDomCfg) {
+                    inputDomCfg = this.getDefaultSwitchConfigObj(switchId)
+                }
+
+                let inputDom = document.getElementById(switchId)
+                if (inputDom) {
+                    if (inputDomCfg.value) {
+                        inputDom.classList.remove('icon-switch-off')
+                        inputDom.classList.add('icon-switch-on')
+                    } else {
+                        inputDom.classList.remove('icon-switch-on')
+                        inputDom.classList.add('icon-switch-off')
                     }
                 }
             }
@@ -355,6 +508,9 @@ export default {
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
         async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false) {
+            if (!this.isReplaceByApplyInfo) {
+                return
+            }
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -399,14 +555,36 @@ export default {
                                 break
                             }
                         }
-                        if (isFindValue) {
-                            inputDomCfg.value = inputDomCfg.value || targetValue
-                            this.setInputDomInnerText(inputDom, targetValue)
+                        if (this.isSignInput(inputDomCfg)) {
+                            //签名字段特殊处理
+                            inputDomCfg.value = targetValue || inputDomCfg.value
+                            if (inputDomCfg.value) {
+                                if (inputDomCfg.value instanceof Array) {
+                                    if (inputDomCfg.value.length > 0) {
+                                        let html = ''
+                                        for (let base64 of inputDomCfg.value) {
+                                            html += `<img class="sign-img" src="${base64}"  onclick="${INPUT_CLICK_HANDLER_NAME}('${inputId}')"/>`
+                                        }
+                                        inputDom.innerHTML = html
+                                    } else {
+                                        inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                    }
+                                } else {
+                                    inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
+                                }
+                            } else {
+                                //签名都从后台操作
+                                inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                            }
                         } else {
-                            inputDomCfg.value = undefined
-                            this.setInputDomInnerText(inputDom)
+                            if (isFindValue) {
+                                inputDomCfg.value = targetValue
+                                this.setInputDomInnerText(inputDom, targetValue)
+                            } else {
+                                inputDomCfg.value = inputDomCfg.value || undefined //todo
+                                this.setInputDomInnerText(inputDom)
+                            }
                         }
-
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
                         if (onlyYwInfo) {
                             continue
@@ -418,7 +596,7 @@ export default {
                                 text = text.sort(this.sortedByDate)
                                 text = text[0] || {}
                                 text = text.value
-                            }else{
+                            } else {
                                 text = ''
                             }
                             inputDomCfg.value = inputDomCfg.value || text
@@ -460,11 +638,18 @@ export default {
             return {...defaultInputConfig, valueKey: {...defaultInputConfig.valueKey}, id: inputId}
         },
         /**
-         * 获取默认的输入框配置参数对象
+         * 获取默认的checkbox配置参数对象
          *
          * */
         getDefaultCheckboxConfigObj(checkboxId) {
             return {...defaultCheckboxConfig, id: checkboxId}
+        },
+        /**
+         * 获取默认的switch配置参数对象
+         *
+         * */
+        getDefaultSwitchConfigObj(switchId) {
+            return {...defaultSwitchConfig, id: switchId}
         },
 
         /**
@@ -472,7 +657,9 @@ export default {
          */
         async pdfBtnClick() {
             //自动保存
-            await this.saveBtnClick(false)
+            if (this.isReplaceByApplyInfo) {
+                await this.saveBtnClick(false)
+            }
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
             const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
             console.log(allUrl)
@@ -489,12 +676,22 @@ export default {
          *  保存按钮
          */
         async saveBtnClick(isMsg = true) {
+            if (!this.isReplaceByApplyInfo) {
+                return
+            }
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
 
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
             this.ywInfo.checkboxCfgInfo = this.checkboxCfgInfo
+            this.ywInfo.switchCfgInfo = this.switchCfgInfo
+            this.ywInfo.wdlb = this.wdlb
+            //去除签名信息
+            delete this.ywInfo.jdr.qm
+            delete this.ywInfo.jdr.wtdlrqm
+            delete this.ywInfo.ydr.qm
+            delete this.ywInfo.ydr.wtdlrqm
             let saveContactDataResp = await saveContractData(this.ywInfo)
 
             //处理历史信息保存
@@ -516,9 +713,9 @@ export default {
                     //个人数据
                     let repeatItemIndex = null
                     newGrData[inputId] = newGrData[inputId] || []
-                    for(let index in newGrData[inputId]){
+                    for (let index in newGrData[inputId]) {
                         let item = newGrData[inputId][index]
-                        if(item.value === newData.value){
+                        if (item.value === newData.value) {
                             newData = {
                                 ...newData,
                                 frequence: item.frequence + 1
@@ -527,8 +724,8 @@ export default {
                             break
                         }
                     }
-                    if(repeatItemIndex){
-                        newGrData[inputId].splice(repeatItemIndex,1)
+                    if (repeatItemIndex) {
+                        newGrData[inputId].splice(repeatItemIndex, 1)
                     }
                     newGrData[inputId].unshift(newData)
                 }
@@ -547,6 +744,12 @@ export default {
         async saveContractOnInit() {
             this.ywInfo.htnr = this.getEditDom().innerHTML
             this.ywInfo.inputCfg = this.inputCfgInfo
+            this.ywInfo.wdlb = this.wdlb
+            //去除签名信息
+            delete this.ywInfo.jdr.qm
+            delete this.ywInfo.jdr.wtdlrqm
+            delete this.ywInfo.ydr.qm
+            delete this.ywInfo.ydr.wtdlrqm
             let resp = await saveContractData(this.ywInfo)
             if (resp) {
                 console.log('保存成功')
@@ -581,11 +784,21 @@ export default {
             console.log('ywInfo', ywInfo)
             console.log('history', history)
             //如果已经有保存信息，直接加载，否则查询模版信息后初始化
-            if (ywInfo.htnr && (ywInfo.inputCfg || ywInfo.checkboxCfgInfo)) {
+            if (ywInfo.htnr && (ywInfo.inputCfg || ywInfo.checkboxCfgInfo || ywInfo.switchCfgInfo)) {
                 console.log('已经保存过，不再初始化')
                 this.inputCfgInfo = ywInfo.inputCfg || {}
                 this.checkboxCfgInfo = ywInfo.checkboxCfgInfo || {}
+                this.switchCfgInfo = ywInfo.switchCfgInfo || {}
                 this.getEditDom().innerHTML = ywInfo.htnr
+                this.wdlb = this.ywInfo.wdlb
+
+
+                let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
+                console.log('baseData', applyInfo)
+                this.wdlb = this.ywInfo.wdlb
+                applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
+                console.log(applyInfo)
+                this.ywInfo = {...this.ywInfo, ...applyInfo}
 
                 //保存后依然带入申请数据
                 await this.initHtContentInputText(ywInfo.htnr, this.ywInfo, true)
@@ -594,31 +807,40 @@ export default {
             } else {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
+                console.log(resp)
+                if (!resp) {
+                    this.$message.error(`未找到${this.templateId}相对应的文档数据`)
+                    return
+                }
+                resp.keyvalue = resp.keyvalue || []
+
                 let applyInfo = await queryContractBaseData(this.htlx, this.ywbh)
                 console.log('baseData', applyInfo)
+                this.wdlb = resp.wdlb
                 applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
                 console.log(applyInfo)
                 this.ywInfo = {...this.ywInfo, ...applyInfo}
 
-                resp = resp || {}
-                resp.keyvalue = resp.keyvalue || []
-
                 let editContentHtml = ''
                 let editInputCfg = {}
                 let editCheckboxCfg = {}
+                let editSwitchCfg = {}
                 for (let keyValueObj of resp.keyvalue) {
                     if (keyValueObj.keymc === WD_KEY_MC_CONTENT && keyValueObj.keylb === WD_KEY_LB_CONTENT) {
                         editContentHtml = keyValueObj.value
                     } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
                         editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
-                    }else if(keyValueObj.keylb === WD_KEY_LB_CHECKBOX){
+                    } else if (keyValueObj.keylb === WD_KEY_LB_CHECKBOX) {
                         editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
+                    } else if (keyValueObj.keylb === WD_KEY_LB_SWITCH) {
+                        editSwitchCfg[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
                     }
                 }
 
                 //加载已有的内容
                 this.inputCfgInfo = editInputCfg
                 this.checkboxCfgInfo = editCheckboxCfg
+                this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
 
                 await this.initHtContentInputText(editContentHtml, this.ywInfo)
@@ -631,15 +853,16 @@ export default {
         //绑定click事件
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
+        window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
         //路由获取参数信息
         this.htlx = this.$route.query.wdbm
         this.ywbh = this.$route.query.ywbh
         this.templateId = this.$route.query.wdbm
-        let wdlb = this.$route.query.wdlb
+        this.wdlb = this.$route.query.wdlb
 
-        if (!this.templateId && this.ywbh && wdlb) {
+        if (!this.templateId && this.ywbh && this.wdlb) {
             //查询合同模版列表
-            getWdListByWdlbforYw(wdlb, this.ywbh).then(data => {
+            getWdListByWdlbforYw(this.wdlb, this.ywbh).then(data => {
                 console.log(data)
                 if (!(data instanceof Array) || data.length === 0) {
                     this.errorMsg = '没有可用的合同模版'
@@ -775,6 +998,12 @@ export default {
 
         .underline {
             text-decoration: underline;
+        }
+
+        .sign-img {
+            display: inline;
+            width: 300px;
+            height: 100px;
         }
     }
 }

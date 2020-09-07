@@ -73,7 +73,7 @@
 			
 			<!-- 收款信息 -->
 			<template>
-				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht>
+				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
 			</template>
 
 			<!-- EMS -->
@@ -84,7 +84,7 @@
 
 			<!-- 水电气有线电视过户-卖方 -->
 			<template>
-				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
+				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
 			</template>
 			
 			<!-- 下一步 填写合同-->
@@ -354,6 +354,16 @@ export default {
 			await this.$api.getHouseDetail(data).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				
+				//判断房屋是否存在
+				if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){
+					await this.$loading.hide();
+					await this.$confirm('无房屋信息!',[{text:'知道了',onPress:()=>{
+						this.$bit.router.back();
+					}}]);
+					return false;
+				}
+				//初始赋值
+				
 				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
 				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
 				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
@@ -363,16 +373,19 @@ export default {
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.syq.cjjg = this.qlDefaultData.jd.syq.cjjg?this.qlDefaultData.jd.syq.cjjg:this.modulesData.hd.jd_cjjg;
-				this.qlDefaultData.jd.syq.htsxrq = this.qlDefaultData.jd.syq.htsxrq?this.qlDefaultData.jd.syq.htsxrq:this.modulesData.hd.jd_htsxrq;
-				this.qlDefaultData.jd.syq.qlqsrq = this.qlDefaultData.jd.syq.qlqsrq?this.qlDefaultData.jd.syq.qlqsrq:this.modulesData.yd_ql.syq[0].qlqsrq;
-				this.qlDefaultData.jd.syq.qljsrq = this.qlDefaultData.jd.syq.qljsrq?this.qlDefaultData.jd.syq.qljsrq:this.modulesData.yd_ql.syq[0].qljsrq;
-				this.qlDefaultData.jd.syq.djywzmzsh = this.qlDefaultData.jd.syq.djywzmzsh?this.qlDefaultData.jd.syq.djywzmzsh:this.modulesData.yd_ql.syq[0].djywzmzsh;
-				this.qlDefaultData.jd.syq.qllx = this.qlDefaultData.jd.syq.qllx?this.qlDefaultData.jd.syq.qllx:this.modulesData.yd_ql.syq[0].qllx;
-				this.qlDefaultData.jd.syq.qlxz = this.qlDefaultData.jd.syq.qlxz?this.qlDefaultData.jd.syq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
+				this.qlDefaultData.jd.syq.cjjg = this.modulesData.hd.jd_cjjg?this.modulesData.hd.jd_cjjg:'';
+				this.qlDefaultData.jd.syq.htsxrq = this.modulesData.hd.jd_htsxrq?this.modulesData.hd.jd_htsxrq:'';
+				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
+				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
+				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
+				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
 				
-				this.qlDefaultData.jd.dyq.qllx = this.qlDefaultData.jd.dyq.qllx?this.qlDefaultData.jd.dyq.qllx:this.modulesData.yd_ql.syq[0].qllx;
-				this.qlDefaultData.jd.dyq.qlxz = this.qlDefaultData.jd.dyq.qlxz?this.qlDefaultData.jd.dyq.qlxz:this.modulesData.yd_ql.syq[0].qlxz;
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					this.qlDefaultData.jd.syq.djywzmzsh = (this.modulesData.jd_ql&&this.modulesData.jd_ql.syq.length>0)?this.modulesData.jd_ql.syq[0].djywzmzsh:'';
+				}else{
+					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
+				}
+				
 				
 				//ems-----------
 				if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
@@ -505,12 +518,14 @@ export default {
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
 			let dqwqlb = '';
-			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+			if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
 				dqwqlb = '所有权';
-			}else{
+			} else {
 				dqwqlb = this.ywdy.hddy.hdczqllb;
 			}
-			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
+			let ydjd='已登将登';
+			let sfkbj = 1;
+			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb,sfkbj }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
 				}
@@ -580,6 +595,7 @@ export default {
 						await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 							await this.$loading.hide();
 							await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.session.removeItem('_keyword');
 								await this.$bit.router.back();
 							}}])
 						}).catch(async err=>{

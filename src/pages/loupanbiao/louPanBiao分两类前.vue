@@ -201,7 +201,7 @@ export default {
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
     this.queryData = this.$route.query;
-    let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+    let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
     console.log("dwInfo=====");
     console.log(dwInfo);
     if(dwInfo){
@@ -270,9 +270,6 @@ export default {
         data.bdcdyh = [];
         data.bdcdyh.push(Hdjdydm);
         let url = "";
-        // if((this.hddyData.hdczqllb == "所有权抵押权") && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
-        //     url = "/applyzydy";//并案
-        // }
         if((this.hddyData.hdczqllb.indexOf("所有权") != -1) && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
             url = "/applyzy_self";//转移 自行成交
         }
@@ -286,7 +283,7 @@ export default {
             url = "/applygnr";//更内容
         }
 
-        let dwInfo = JSON.parse(this.$bit.storage.getItem('_dwinfo'));
+        let dwInfo = (JSON.parse(this.$bit.storage.getItem("_userinfo"))).dwinfo;
         if(dwInfo){
           if(dwInfo.dwlb == "体验师"){
             url = "/applytys";//更内容

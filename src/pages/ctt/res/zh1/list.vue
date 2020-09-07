@@ -53,9 +53,9 @@
 					<v-card-text class="py-0">
 						<v-checkbox v-if="'hb_tx' == ywdy" v-model="item.checked" class="ctt_zy_checkbox" @change="checkboxBt(item,$event)"></v-checkbox>
 						<v-row>
-							<!-- <v-col cols="12" sm="12" md="6" lg="4">
-								<bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
-							</v-col> -->
+							<v-col cols="12" sm="12" md="6" lg="4">
+								<bit-input auto-grow label="小区/院号" v-model="item.xqyh" disabled></bit-input>
+							</v-col>
 							<v-col cols="12" sm="12" md="6" lg="4">
 								<bit-input auto-grow label="建筑物状态" v-model="item.qxfmc" disabled></bit-input>
 							</v-col>
@@ -130,7 +130,7 @@
 			this.ywxh = this.$route.query.ywxh;
 			this.ywdy = this.$route.query.ywdy;
 			this.setTitle()
-			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true){//没有进入过详情界面
+			if('xj_tx' == this.ywdy && Vue.prototype.if_entered_detail != true && this.$CT.ADD_GO_DETAIL){//没有进入过详情界面
 				this.$bit.router.push('/ctt/res/zh1/yw/detail',{
 					ywdy:this.ywdy,
 					ywdl:this.ywdl,

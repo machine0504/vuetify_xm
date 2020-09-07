@@ -70,9 +70,11 @@
 			<v-dialog v-model="overlay_city" width="280" >
 				<div>
 					<v-card light class="mx-auto pa-4 py-2" width="280">
-						<div>
-							<v-radio-group v-model="dqCity" @change="changeBaseUrl" :mandatory="false">
-								<v-radio v-for="(city,index) in cityOpts" :key="index" :label="city.versionType" :value="city.versionType"></v-radio>
+						<div >
+							<v-radio-group v-model="dqCity">
+								<span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
+									<v-radio :label="city.versionType" :value="city.versionType"></v-radio>
+								</span>
 							</v-radio-group>
 						</div>
 					</v-card>
@@ -108,7 +110,8 @@ export default {
 			},
 			dqCity: '',
 			cityOpts: [],
-			isShowBackTop:false
+			isShowBackTop:false,
+			changeCityToPath:null
 		};
 	},
 	provide () {
@@ -241,7 +244,7 @@ export default {
 			}
 		},
 		//APP环境切换
-		async changeBaseUrl(e){
+		async changeBaseUrl(ev,e){
 			this.cityOpts.forEach(val=>{
 				if(val.versionType == e || val.versionType == (e + '').replace('市', '')){
 					window.baseConfig = val;
@@ -253,21 +256,34 @@ export default {
 					this.$bit.pluginsInit();
 					let timer = setTimeout(() => {
 						clearTimeout(timer);
-						this.routerShow = true;	
+						this.routerShow = true;
+						if(this.changeCityToPath){
+							let changeCityToPath = this.changeCityToPath;
+							this.changeCityToPath = null;
+							this.$bit.router.push(changeCityToPath)
+						}
 					}, 0);
 					return false;
 				}
 			})
 		},
 		//showOverlayCity
-		showOverlayCity(){
-			this.overlay_city = true;
+		showOverlayCity(topath){
+			if(this.cityOpts.length>0){
+				this.overlay_city = true;
+				if(topath&&(topath+'').indexOf('/')==0){
+					this.changeCityToPath = topath;
+				}
+			}else{
+				if(topath&&(topath+'').indexOf('/')==0){
+					this.$bit.router.push(topath)
+				}	
+			}
 		},
 		//hideOverlayCity
 		hideOverlayCity(){
 			this.overlay_city = false;
 		},
-		
 		//滚动
 		scrollFn(){
 			if(document&&document.documentElement.scrollTop>200){
@@ -287,13 +303,30 @@ export default {
 			  }
 			}, 15);
 		},
-		
 		//扫描二维码
 		fnScan() {
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitScan().then(url => {
 					if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
-							this.$bit.router.replace(url.result.split('bitscan')[1]);
+							// 扫码人脸识别
+							if(this.$bit.deviceType=='Mobile'){
+								let timer = setTimeout(()=>{
+									clearTimeout(timer);
+									window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
+										if(res2.msg == "活体核验成功"){
+											let timer1 = setTimeout(()=>{
+												clearTimeout(timer1);
+												this.$bit.router.push(url.result.split('bitscan')[1]);
+											},800)
+										}else{
+											this.$message.error(res2.msg);
+										}
+									}).catch(err=>{})
+								},800)
+							}else{
+								this.$bit.router.push(url.result.split('bitscan')[1]);
+							}	
 						} else {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
 							this.$bit.router.replace('/index');
@@ -357,7 +390,8 @@ export default {
 			//识别结果
 			if (html.indexOf('bitscan') == 0) {
 				if (this.$route.path == '/index') {
-					this.$bit.router.replace(html.split('bitscan')[1]);
+					// 扫码人脸识别
+					this.$bit.router.replace(html.split('bitscan')[1]);	
 				} else {
 					this.$bit.storage.setItem('_topath', html.split('bitscan')[1]);
 					this.$bit.router.replace('/index');
@@ -394,7 +428,7 @@ export default {
 				Vue.prototype.$selectList = tempSelectList;
 			}).catch(async err => {
 				console.log('数据字典错误!');
-				await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
+				// await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
 			});
 		},
 
@@ -617,7 +651,7 @@ export default {
 	position: fixed;
 	right:0;
 	bottom: 30px;
-	z-index: 2;
+	z-index: 5;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -627,7 +661,7 @@ export default {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background-color: #82b1ff;
+	background-color: #4c9ed9;
 	color: #fff;
 	width: 45px;
 	height: 45px;

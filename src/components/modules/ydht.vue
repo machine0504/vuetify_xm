@@ -15,6 +15,9 @@
                   suffix="元"
                   uppercase
                   v-model="busiDaTa.zjjg_jgje"
+                  :disabled="!editAble"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -25,6 +28,9 @@
                   :items="items"
                   item-text="dicvalue"
                   item-value="dicvalue"
+                  :disabled="!editAble"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -35,13 +41,30 @@
                   v-model="busiDaTa.zjjg_skfqc"
                   itemValue="grqch"
                   itemText="grqch"
+                  :disabled="!editAble"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
                 ></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="收款方银行卡号" v-model="busiDaTa.zjjg_skfyhkh"></bit-input>
+                <bit-input
+                  auto-grow
+                  label="收款方银行卡号"
+                  v-model="busiDaTa.zjjg_skfyhkh"
+                  :disabled="!editAble"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
+                ></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input auto-grow label="收款方开户银行" v-model="busiDaTa.zjjg_skfkhyh"></bit-input>
+                <bit-input
+                  auto-grow
+                  label="收款方开户银行"
+                  v-model="busiDaTa.zjjg_skfkhyh"
+                  :disabled="!editAble"
+                  :rules="needeRequired ? formRules.NOEmpty:formRules.ok"
+                  :required="needeRequired"
+                ></bit-input>
               </v-col>
             </v-row>
           </v-card-text>
@@ -51,6 +74,7 @@
   </div>
 </template>
 <script>
+import { formRules } from "@/common/validate-rules.js";
 export default {
   data() {
     return {
@@ -76,7 +100,9 @@ export default {
       ],
       grData: [],
       busiDaTa: {},
-      hdjgdata: {},
+      hdjgdata: [],
+      needeRequired: false,
+      formRules,
     };
   },
   props: {
@@ -97,16 +123,24 @@ export default {
       default: "",
     },
     hdjg: {
-      type: Object,
+      type: Array,
       default: () => {
-        return {};
+        return [];
       },
+    },
+    dis: {
+      type: Number,
+      default: 1,
+    },
+    editAble: {
+      type: Boolean,
+      default: true,
     },
   },
   async created() {
-    await this.$http.get('/dictionary/getDic/zjjgyhmc').then(res=>{
-      this.items=res
-    })
+    await this.$http.get("/dictionary/getDic/zjjgyhmc").then((res) => {
+      this.items = res;
+    });
     this.grData = this.item;
     this.busiDaTa = this.data;
     this.hdjgdata = this.hdjg;
@@ -127,9 +161,17 @@ export default {
       deep: true,
       handler(nVal, oVal) {
         this.hdjgdata = nVal;
-        this.$set(this.busiDaTa, "zjjg_jgje", this.hdjgdata.jd_cjjg);
+        this.$set(this.busiDaTa, "zjjg_jgje", this.hdjgdata[0].cjjg);
       },
     },
+    busiDaTa:{
+      handler(nVal, oVal){
+        if(nVal.zjjg_skfyhkh||nVal.zjjg_skfkhyh){
+          this.needeRequired=true
+        }
+      },
+      deep:true
+    }
   },
 };
 </script>

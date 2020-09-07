@@ -33,10 +33,10 @@
             />
             （币种）
             <ht-auto-complete v-model="htnr.t6p2_4"
-                              :history.sync="history.t6p2_4"
                               number
                               sm
                               accent
+                              read-only
                               :disabled="htnr.t6p1_1 !== '1'" />
             元（大写
             <ht-money-uppercase :value="htnr.t6p2_4" />
@@ -65,10 +65,10 @@
             />
             （币种）
             <ht-auto-complete v-model="htnr.t6p3_4"
-                              :history.sync="history.t6p3_4"
                               number
                               sm
                               :disabled="htnr.t6p1_1 !== '2'"
+                              read-only
                               accent />
             元（大写
             <ht-money-uppercase :value="htnr.t6p3_4" />
@@ -83,10 +83,10 @@
             />
             （币种）
             <ht-auto-complete v-model="htnr.t6p4_2"
-                              :history.sync="history.t6p4_2"
                               number
                               sm
                               :disabled="htnr.t6p1_1 !== '3'"
+                              read-only
                               accent />
             元（大写
             <ht-money-uppercase :value="htnr.t6p4_2" />
@@ -105,7 +105,7 @@
             />
             （币种）
             <ht-auto-complete v-model="htnr.t6p5_3"
-                              :history.sync="history.t6p5_3"
+                              read-only
                               number
                               sm
                               :disabled="htnr.t6p1_1 !== '4'"

@@ -1,7 +1,9 @@
 <template>
 	<v-container fluid>
 		<!-- 业务基本信息 -->
-		<bit-hd :data="yewuMap"></bit-hd>
+		<div v-if="paramObj.type!='zyfk'">
+			<bit-hd :data="yewuMap"></bit-hd>
+		</div>
 		<!-- 现幢 -->
 		<template>
 			<div class="bit-title">

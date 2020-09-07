@@ -41,6 +41,11 @@ export default [
 		component: () => import('@/pages/pay/goPayOffline')
 	},
 	{
+		path: '/scanAdvance',
+		name: 'scanAdvance',
+		component: () => import('@/pages/TLOffline/scanAdvance')
+	},
+	{
 		path: '/jiaoKuan',
 		name: 'jiaoKuan',
 		component: () => import('@/pages/pay/jiaoKuan')
