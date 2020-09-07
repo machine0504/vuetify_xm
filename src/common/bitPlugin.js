@@ -82,6 +82,8 @@ const pluginsFn = (versionType)=>{
 						action: 'ALIFacePlugin.faceConfirmParam',
 						params: { name: kycObj.grqch, code: kycObj.zjhm },
 						success: function (res) {
+							alert('人脸识别1:'+JSON.stringify(res))
+							alert('人脸识别1:'+res)
 							if (res.flag == true) {
 								res.msg = '活体核验成功';
 								alert('人脸识别:'+JSON.stringify(res))

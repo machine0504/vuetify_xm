@@ -146,9 +146,9 @@ export default {
 	methods: {
 		cs(){
 			alert(1111)
-			window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(res=>{
-				alert(JSON.stringify(res))
-			})
+			window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
+				alert('返回的res22:'+JSON.stringify(res2))
+			}).catch(err=>{})
 		},
 		//获取config.json
 		async getConfigFn(callback) {
