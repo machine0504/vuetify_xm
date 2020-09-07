@@ -82,6 +82,7 @@ const pluginsFn = (versionType)=>{
 						action: 'ALIFacePlugin.faceConfirmParam',
 						params: { name: kycObj.grqch, code: kycObj.zjhm },
 						success: function (res) {
+							alert(JSON.stringify(res))
 							if (res.flag == true) {
 								res.msg = '活体核验成功';
 								resolve(res)
@@ -102,9 +103,7 @@ const pluginsFn = (versionType)=>{
 		//扫描
 		plugins.bitScan = async ()=>{
 			return new Promise((resolve, reject) => {
-				console.log(1)
 				if (window.croods) {
-					console.log(2)
 					window.croods.scanQRCode({
 						success: function (res) {
 							res.text = res.result;
