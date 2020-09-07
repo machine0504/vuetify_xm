@@ -76,7 +76,7 @@ export default {
 			let codeContent = encodeURIComponent(`${sharePageURL}?scheme_param=${encodeURIComponent(this.shareContent)}`);
 			//字符串
 			let codeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(this.shareContent)}`;
-			if(window.baseConfig.versionType=='铜陵'){
+			if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
 				this.shareUrl = codeUrl;
 			}else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
