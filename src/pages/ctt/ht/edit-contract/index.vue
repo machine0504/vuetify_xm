@@ -248,68 +248,66 @@ export default {
                 //签名后直接上传后台
                 const userInfo = JSON.parse(localStorage.getItem('_userinfo'))
                 this.$signature().then(base64 => {
-                    console.log(base64)
+                    this.$http.post("/file/upload", {
+                        zjxh: 15,
+                        ywbh: this.ywbh,
+                        zjmc: '电子签名',
+                        ywmcxh: -1,
+                        czzt: userInfo.grqch,
+                        czztdm: userInfo.zjhm,
+                        imgdata: base64.split(',')[1],
+                        suffix: 'png'
+                    }).then(res => {
+                        //查询后台数据接口，更新签名区域图片
 
-                    // this.$http.post("/file/upload", {
-                    //     zjxh: 15,
-                    //     ywbh: this.ywbh,
-                    //     zjmc: '电子签名',
-                    //     ywmcxh: -1,
-                    //     czzt: userInfo.grqch,
-                    //     czztdm: userInfo.zjhm,
-                    //     imgdata: base64.split(',')[1],
-                    //     suffix: 'png'
-                    // }).then(res => {
-                    //     //查询后台数据接口，更新签名区域图片
-                    //
-                    //     queryContractBaseData(this.htlx, this.ywbh).then(applyInfo => {
-                    //         console.log('baseData', applyInfo)
-                    //         this.wdlb = this.ywInfo.wdlb
-                    //         applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
-                    //         console.log(applyInfo)
-                    //
-                    //         //查找所有签名输入框，全部更新
-                    //         for (let inputId in this.inputCfgInfo) {
-                    //             let oneCfg = this.inputCfgInfo[inputId]
-                    //             if (this.isSignInput(oneCfg)) {
-                    //                 //重置变量
-                    //                 let inputConfig = oneCfg
-                    //
-                    //                 let keys = inputConfig.valueKey.key.split("#")
-                    //                 let targetValue = applyInfo
-                    //                 let isFindValue = true
-                    //                 for (let oneKey of keys) {
-                    //                     targetValue = targetValue[oneKey]
-                    //                     if (!targetValue) {
-                    //                         isFindValue = false
-                    //                         break
-                    //                     }
-                    //                 }
-                    //                 let inputDom = document.getElementById(inputId)
-                    //                 inputConfig.value = targetValue || inputConfig.value
-                    //                 if (inputConfig.value) {
-                    //                     if (inputConfig.value instanceof Array) {
-                    //                         if (inputConfig.value.length > 0) {
-                    //                             let html = ''
-                    //                             for (let base64 of inputConfig.value) {
-                    //                                 html += `<img class="sign-img" src="${base64}"  onclick="${INPUT_CLICK_HANDLER_NAME}('${inputId}')"/>`
-                    //                             }
-                    //                             inputDom.innerHTML = html
-                    //                         } else {
-                    //                             inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
-                    //                         }
-                    //                     } else {
-                    //                         inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
-                    //                     }
-                    //                 } else {
-                    //                     //签名都从后台操作
-                    //                     inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
-                    //                 }
-                    //
-                    //             }
-                    //         }
-                    //     })
-                    // })
+                        queryContractBaseData(this.htlx, this.ywbh).then(applyInfo => {
+                            console.log('baseData', applyInfo)
+                            this.wdlb = this.ywInfo.wdlb
+                            applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
+                            console.log(applyInfo)
+
+                            //查找所有签名输入框，全部更新
+                            for (let inputId in this.inputCfgInfo) {
+                                let oneCfg = this.inputCfgInfo[inputId]
+                                if (this.isSignInput(oneCfg)) {
+                                    //重置变量
+                                    let inputConfig = oneCfg
+
+                                    let keys = inputConfig.valueKey.key.split("#")
+                                    let targetValue = applyInfo
+                                    let isFindValue = true
+                                    for (let oneKey of keys) {
+                                        targetValue = targetValue[oneKey]
+                                        if (!targetValue) {
+                                            isFindValue = false
+                                            break
+                                        }
+                                    }
+                                    let inputDom = document.getElementById(inputId)
+                                    inputConfig.value = targetValue || inputConfig.value
+                                    if (inputConfig.value) {
+                                        if (inputConfig.value instanceof Array) {
+                                            if (inputConfig.value.length > 0) {
+                                                let html = ''
+                                                for (let base64 of inputConfig.value) {
+                                                    html += `<img class="sign-img" src="${base64}"/>`
+                                                }
+                                                inputDom.innerHTML = html
+                                            } else {
+                                                inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                            }
+                                        } else {
+                                            inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
+                                        }
+                                    } else {
+                                        //签名都从后台操作
+                                        inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                    }
+
+                                }
+                            }
+                        })
+                    })
 
                 }).catch(err => {
                     console.log(err)
@@ -563,7 +561,7 @@ export default {
                                     if (inputDomCfg.value.length > 0) {
                                         let html = ''
                                         for (let base64 of inputDomCfg.value) {
-                                            html += `<img class="sign-img" src="${base64}"  onclick="${INPUT_CLICK_HANDLER_NAME}('${inputId}')"/>`
+                                            html += `<img class="sign-img" src="${base64}"/>`
                                         }
                                         inputDom.innerHTML = html
                                     } else {
