@@ -145,7 +145,7 @@ export default {
 	},
 	methods: {
 		cs(){
-			alert(1111)
+			let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 			window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
 				alert('返回的res22:'+JSON.stringify(res2))
 			}).catch(err=>{})
