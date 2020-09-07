@@ -95,8 +95,8 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :items="jdr.gyqkArr" v-model="jdr.gyqk"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="jdr.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="jdr.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用起始日期" v-model="jdr.qlqsrq" :max="jdr.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用结束日期" :min="jdr.qlqsrq" :rules="formRules.NOEmpty" v-model="jdr.qljsrq" ></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用起始日期" v-model="jdr.qlqsrq" :max="jdr.qljsrq" :rules="formRules.NOEmpty" :required="true"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用结束日期" :min="jdr.qlqsrq" :rules="formRules.NOEmpty" :required="true" v-model="jdr.qljsrq" ></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
