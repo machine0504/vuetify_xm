@@ -24,6 +24,7 @@
       <resouce v-else-if="resouce" ref="resouce"></resouce>
       <other v-else-if="other" ref="other"></other>
       <myhome v-else-if="myhome" ref="myhome"></myhome>
+      <bz v-else-if="bz" ref="bz"></bz>
       <v-row justify="center" align="center">
         <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
           <template v-slot:label>
@@ -51,6 +52,7 @@ import government from "./components/government";
 import other from "./components/other";
 import resouce from "./components/resouce";
 import myhome from "./components/myhome";
+import bz from "./components/bz";
 export default {
   data() {
     const defaultForm = Object.freeze({
@@ -80,6 +82,8 @@ export default {
       other: false,
       //购房家庭
       myhome: false,
+      //保证企业
+      bz: false,
     };
   },
   components: {
@@ -89,6 +93,7 @@ export default {
     resouce,
     other,
     myhome,
+    bz,
   },
   created() {
     if (window.baseConfig.versionType == "铜陵") {
@@ -101,8 +106,7 @@ export default {
         //开发企业
         if (this.company) {
           if (this.istls) {
-            await this.$http
-              .post("/organization/register", {
+            await this.$http.post("/organization/register", {
                 dwlb: this.dwlb,
                 dwqch: this.$refs.company.name,
                 zjlb: this.$refs.company.zjlb,
@@ -116,8 +120,7 @@ export default {
                 fzrqch: this.$refs.company.wtdlrqc,
                 fzrzjhm: this.$refs.company.wtdlrzjhm,
                 fzrlxdh: this.$refs.company.wtdlrlxdh,
-              })
-              .then((res) => {
+              }).then((res) => {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
@@ -129,15 +132,12 @@ export default {
                 }
               });
           } else {
-            await this.$http
-              .post("/publicSecurity/identityVerification", {
+            await this.$http.post("/publicSecurity/identityVerification", {
                 grqch: this.$refs.company.person,
                 zjhm: this.$refs.company.frdbzjhm,
-              })
-              .then(async (res) => {
+              }).then(async (res) => {
                 if (res.sfpp === "1") {
-                  await this.$http
-                    .post("/organization/register", {
+                  await this.$http.post("/organization/register", {
                       dwlb: this.dwlb,
                       dwqch: this.$refs.company.name,
                       zjlb: this.$refs.company.zjlb,
@@ -151,8 +151,7 @@ export default {
                       fzrqch: this.$refs.company.wtdlrqc,
                       fzrzjhm: this.$refs.company.wtdlrzjhm,
                       fzrlxdh: this.$refs.company.wtdlrlxdh,
-                    })
-                    .then((res) => {
+                    }).then((res) => {
                       if (res.newUserID) {
                         this.func(res.newUserID);
                       } else {
@@ -176,8 +175,7 @@ export default {
         //银行
         else if (this.money) {
           if (this.istls) {
-            await this.$http
-              .post("/organization/register", {
+            await this.$http.post("/organization/register", {
                 dwlb: this.dwlb,
                 dwqch: this.$refs.money.name,
                 zjlb: this.$refs.money.zjlb,
@@ -190,8 +188,7 @@ export default {
                 fzrqch: this.$refs.money.wtdlrqc,
                 fzrzjhm: this.$refs.money.wtdlrzjhm,
                 fzrlxdh: this.$refs.money.wtdlrlxdh,
-              })
-              .then((res) => {
+              }).then((res) => {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
@@ -203,15 +200,12 @@ export default {
                 }
               });
           } else {
-            await this.$http
-              .post("/publicSecurity/identityVerification", {
+            await this.$http.post("/publicSecurity/identityVerification", {
                 grqch: this.$refs.money.person,
                 zjhm: this.$refs.money.frdbzjhm,
-              })
-              .then(async (res) => {
+              }).then(async (res) => {
                 if (res.sfpp === "1") {
-                  await this.$http
-                    .post("/organization/register", {
+                  await this.$http.post("/organization/register", {
                       dwlb: this.dwlb,
                       dwqch: this.$refs.money.name,
                       zjlb: this.$refs.money.zjlb,
@@ -224,8 +218,7 @@ export default {
                       fzrqch: this.$refs.money.wtdlrqc,
                       fzrzjhm: this.$refs.money.wtdlrzjhm,
                       fzrlxdh: this.$refs.money.wtdlrlxdh,
-                    })
-                    .then((res) => {
+                    }).then((res) => {
                       if (res.newUserID) {
                         this.func(res.newUserID);
                       } else {
@@ -245,11 +238,11 @@ export default {
                 }
               });
           }
-          //政府单位
-        } else if (this.government) {
+        } 
+        //政府单位
+        else if (this.government) {
           if (this.istls) {
-            await this.$http
-              .post("/organization/register", {
+            await this.$http.post("/organization/register", {
                 dwlb: this.dwlb,
                 dwqch: this.$refs.government.name,
                 zjlb: this.$refs.government.zjlb,
@@ -262,8 +255,7 @@ export default {
                 fzrqch: this.$refs.government.wtdlrqc,
                 fzrzjhm: this.$refs.government.wtdlrzjhm,
                 fzrlxdh: this.$refs.government.wtdlrlxdh,
-              })
-              .then((res) => {
+              }).then((res) => {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
@@ -275,15 +267,12 @@ export default {
                 }
               });
           } else {
-            await this.$http
-              .post("/publicSecurity/identityVerification", {
+            await this.$http.post("/publicSecurity/identityVerification", {
                 grqch: this.$refs.government.person,
                 zjhm: this.$refs.government.frdbzjhm,
-              })
-              .then(async (res) => {
+              }).then(async (res) => {
                 if (res.sfpp === "1") {
-                  await this.$http
-                    .post("/organization/register", {
+                  await this.$http.post("/organization/register", {
                       dwlb: this.dwlb,
                       dwqch: this.$refs.government.name,
                       zjlb: this.$refs.government.zjlb,
@@ -296,8 +285,7 @@ export default {
                       fzrqch: this.$refs.government.wtdlrqc,
                       fzrzjhm: this.$refs.government.wtdlrzjhm,
                       fzrlxdh: this.$refs.government.wtdlrlxdh,
-                    })
-                    .then((res) => {
+                    }).then((res) => {
                       if (res.newUserID) {
                         this.func(res.newUserID);
                       } else {
@@ -317,11 +305,11 @@ export default {
                 }
               });
           }
-          //中介机构
-        } else if (this.resouce) {
+        } 
+        //中介机构
+        else if (this.resouce) {
           if (this.istls) {
-            await this.$http
-              .post("/organization/register", {
+            await this.$http.post("/organization/register", {
                 dwlb: this.dwlb,
                 dwqch: this.$refs.resouce.name,
                 zjlb: this.$refs.resouce.zjlb,
@@ -335,8 +323,7 @@ export default {
                 fzrqch: this.$refs.resouce.wtdlrqc,
                 fzrzjhm: this.$refs.resouce.wtdlrzjhm,
                 fzrlxdh: this.$refs.resouce.wtdlrlxdh,
-              })
-              .then((res) => {
+              }).then((res) => {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
@@ -348,15 +335,12 @@ export default {
                 }
               });
           } else {
-            await this.$http
-              .post("/publicSecurity/identityVerification", {
+            await this.$http.post("/publicSecurity/identityVerification", {
                 grqch: this.$refs.resouce.person,
                 zjhm: this.$refs.resouce.frdbzjhm,
-              })
-              .then(async (res) => {
+              }).then(async (res) => {
                 if (res.sfpp === "1") {
-                  await this.$http
-                    .post("/organization/register", {
+                  await this.$http.post("/organization/register", {
                       dwlb: this.dwlb,
                       dwqch: this.$refs.resouce.name,
                       zjlb: this.$refs.resouce.zjlb,
@@ -370,8 +354,7 @@ export default {
                       fzrqch: this.$refs.resouce.wtdlrqc,
                       fzrzjhm: this.$refs.resouce.wtdlrzjhm,
                       fzrlxdh: this.$refs.resouce.wtdlrlxdh,
-                    })
-                    .then((res) => {
+                    }).then((res) => {
                       if (res.newUserID) {
                         this.func(res.newUserID);
                       } else {
@@ -395,8 +378,7 @@ export default {
         //非开发企业
         else if (this.other) {
           if (this.istls) {
-            await this.$http
-              .post("/organization/register", {
+            await this.$http.post("/organization/register", {
                 dwlb: this.dwlb,
                 dwqch: this.$refs.other.name,
                 zjlb: this.$refs.other.zjlb,
@@ -409,8 +391,7 @@ export default {
                 fzrqch: this.$refs.other.wtdlrqc,
                 fzrzjhm: this.$refs.other.wtdlrzjhm,
                 fzrlxdh: this.$refs.other.wtdlrlxdh,
-              })
-              .then((res) => {
+              }).then((res) => {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
@@ -421,16 +402,14 @@ export default {
                   ]);
                 }
               });
-          } else {
-            await this.$http
-              .post("/publicSecurity/identityVerification", {
+          } 
+          else {
+            await this.$http.post("/publicSecurity/identityVerification", {
                 grqch: this.$refs.other.person,
                 zjhm: this.$refs.other.frdbzjhm,
-              })
-              .then(async (res) => {
+              }).then(async (res) => {
                 if (res.sfpp === "1") {
-                  await this.$http
-                    .post("/organization/register", {
+                  await this.$http.post("/organization/register", {
                       dwlb: this.dwlb,
                       dwqch: this.$refs.other.name,
                       zjlb: this.$refs.other.zjlb,
@@ -443,8 +422,7 @@ export default {
                       fzrqch: this.$refs.other.wtdlrqc,
                       fzrzjhm: this.$refs.other.wtdlrzjhm,
                       fzrlxdh: this.$refs.other.wtdlrlxdh,
-                    })
-                    .then((res) => {
+                    }).then((res) => {
                       if (res.newUserID) {
                         this.func(res.newUserID);
                       } else {
@@ -464,34 +442,108 @@ export default {
                 }
               });
           }
-        } else if (this.myhome) {
+        } 
+        //购房家庭
+        else if (this.myhome) {
           let poxx = null;
           let wcnzn = [];
-          console.log(this.$refs.myhome.grData.jtcy)
           if (this.$refs.myhome.grData.jtcy.length > 0) {
             this.$refs.myhome.grData.jtcy.forEach((v) => {
               if (v.grlb === "配偶") {
                 poxx = v;
               } else {
-                wcnzn.push(v)
+                wcnzn.push(v);
               }
             });
           }
           this.$http.post("/family/saveFamilyMembers", {
-            poxx: poxx,
-            wcnzn: wcnzn,
-          }).then(res=>{
-            this.$message.success('注册成功')
-            this.$router.replace('/index')
-          })
+              poxx: poxx,
+              wcnzn: wcnzn,
+            }).then((res) => {
+              this.$message.success("注册成功");
+              this.$router.replace("/index");
+            });
+        }
+        //保证企业
+        else if (this.bz) {
+          if (this.istls) {
+            await this.$http.post("/organization/register", {
+                dwlb: this.dwlb,
+                dwqch: this.$refs.bz.name,
+                zjlb: this.$refs.bz.zjlb,
+                zjhm: this.$refs.bz.card,
+                sshy: this.$refs.bz.sshy,
+                zhlb: this.$refs.bz.zhlb,
+                khyh: this.$refs.bz.khyh,
+                yhzh: this.$refs.bz.yhzh,
+                fddbrqc: this.$refs.bz.person,
+                fddbrzjlb: this.$refs.bz.frdbzjmc,
+                fddbrzjhm: this.$refs.bz.frdbzjhm,
+                txdz: this.$refs.bz.txdz,
+                qyzzzsh: this.$refs.bz.qyzzzsh,
+                fzrqch: this.$refs.bz.wtdlrqc,
+                fzrzjhm: this.$refs.bz.wtdlrzjhm,
+                fzrlxdh: this.$refs.bz.wtdlrlxdh,
+              }).then((res) => {
+                if (res.newUserID) {
+                  this.func(res.newUserID);
+                } else {
+                  this.$confirm("注册成功！请使用管理员账号登录", [
+                    {
+                      text: "知道了",
+                    },
+                  ]);
+                }
+              });
+          } else {
+            await this.$http.post("/publicSecurity/identityVerification", {
+                grqch: this.$refs.bz.person,
+                zjhm: this.$refs.bz.frdbzjhm,
+              }).then(async (res) => {
+                if (res.sfpp === "1") {
+                  await this.$http.post("/organization/register", {
+                      dwlb: this.dwlb,
+                      dwqch: this.$refs.bz.name,
+                      zjlb: this.$refs.bz.zjlb,
+                      zjhm: this.$refs.bz.card,
+                      sshy: this.$refs.bz.sshy,
+                      zhlb: this.$refs.bz.zhlb,
+                      khyh: this.$refs.bz.khyh,
+                      yhzh: this.$refs.bz.yhzh,
+                      fddbrqc: this.$refs.bz.person,
+                      fddbrzjlb: this.$refs.bz.frdbzjmc,
+                      fddbrzjhm: this.$refs.bz.frdbzjhm,
+                      txdz: this.$refs.bz.txdz,
+                      qyzzzsh: this.$refs.bz.qyzzzsh,
+                      fzrqch: this.$refs.bz.wtdlrqc,
+                      fzrzjhm: this.$refs.bz.wtdlrzjhm,
+                      fzrlxdh: this.$refs.bz.wtdlrlxdh,
+                    }).then((res) => {
+                      if (res.newUserID) {
+                        this.func(res.newUserID);
+                      } else {
+                        this.$confirm("注册成功！请使用管理员账号登录", [
+                          {
+                            text: "知道了",
+                          },
+                        ]);
+                      }
+                    });
+                } else {
+                  await this.$confirm("法人名称与证件号码不相符", [
+                    {
+                      text: "知道了",
+                    },
+                  ]);
+                }
+              });
+          }
         } else {
           if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
-            this.$http
-              .post("/v1/user/account/bindOrg", {
+            this.$http.post("/v1/user/account/bindOrg", {
                 dwxh: this.dwlb === "研发人员" ? 520 : 521,
                 grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
-              })
-              .then((res) => {
+              }).then((res) => {
                 this.$confirm("注册成功,请重新登录", [
                   {
                     text: "知道了",
@@ -504,10 +556,7 @@ export default {
                         this.$bit.storage.clear();
                         this.$bit.session.clear();
                         if (tempSelectList) {
-                          this.$bit.storage.setItem(
-                            "tempSelectList",
-                            tempSelectList
-                          );
+                          this.$bit.storage.setItem("tempSelectList",tempSelectList);
                         }
                         this.$router.push("/login");
                       });
@@ -523,7 +572,6 @@ export default {
       this.$router.replace("/agreement?id=2");
     },
     selectType(e) {
-      console.log(e);
       this.dwlb = e;
       switch (e) {
         case "开发企业":
@@ -533,6 +581,7 @@ export default {
           this.resouce = false;
           this.other = false;
           this.myhome = false;
+          this.bz = false;
           break;
         case "银行":
           this.money = true;
@@ -541,6 +590,7 @@ export default {
           this.resouce = false;
           this.other = false;
           this.myhome = false;
+          this.bz = false;
           break;
         case "住建/房管":
         case "资规局":
@@ -552,6 +602,7 @@ export default {
           this.resouce = false;
           this.other = false;
           this.myhome = false;
+          this.bz = false;
           break;
         case "经纪企业":
           this.government = false;
@@ -560,6 +611,7 @@ export default {
           this.resouce = true;
           this.other = false;
           this.myhome = false;
+          this.bz = false;
           break;
         case "权籍调查企业":
         case "测绘企业":
@@ -571,6 +623,7 @@ export default {
           this.resouce = false;
           this.other = true;
           this.myhome = false;
+          this.bz = false;
           break;
         case "购房家庭":
           this.myhome = true;
@@ -579,6 +632,16 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = false;
+          this.bz = false;
+          break;
+        case "保证企业":
+          this.government = false;
+          this.company = false;
+          this.money = false;
+          this.resouce = false;
+          this.other = false;
+          this.myhome = false;
+          this.bz = true;
           break;
         default:
           this.government = false;
@@ -587,14 +650,13 @@ export default {
           this.resouce = false;
           this.other = false;
           this.myhome = false;
+          this.bz = false;
       }
     },
     async func(data) {
       await this.$loading.show();
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
-      await this.$http
-        .get(`/sys/login/changeRoleType?grxh=${data}`, { bitload: false })
-        .then(async (res1) => {
+      await this.$http.get(`/sys/login/changeRoleType?grxh=${data}`, { bitload: false }).then(async (res1) => {
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
           await this.$bit.storage.setItem("isLogin", true);
@@ -615,9 +677,7 @@ export default {
               await this.$router.replace("/user/myunit");
             });
           }, 1000);
-        })
-        .catch(async (err) => {
-          console.log(err);
+        }).catch(async (err) => {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
