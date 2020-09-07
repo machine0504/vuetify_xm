@@ -332,7 +332,7 @@ const modulesData = async (data) => {
 //调用原生方法
 const pluginsInit = ()=>{
 	if(window.cordova){
-		pluginsFn('必特思维')
+		pluginsFn('体验区')
 	}else if(!window.cordova){
 		pluginsFn(window.baseConfig.versionType)
 	}
