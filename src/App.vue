@@ -314,8 +314,8 @@ export default {
 								let timer = setTimeout(()=>{
 									clearTimeout(timer);
 									window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
+										alert(JSON.stringify(res2))
 										if(res2.msg == "活体核验成功"){
-											alert("活体核验成功")
 											let timer1 = setTimeout(()=>{
 												clearTimeout(timer1);
 												this.$bit.router.push(url.result.split('bitscan')[1]);
