@@ -4,7 +4,7 @@
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
-					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" @click="cs" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
@@ -144,6 +144,11 @@ export default {
 		 window.addEventListener("scroll", this.scrollFn,false);
 	},
 	methods: {
+		cs(){
+			window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(res=>{
+				alert(JSON.stringify(res))
+			})
+		},
 		//获取config.json
 		async getConfigFn(callback) {
 			this.dqCity = window.baseConfig.versionType;
