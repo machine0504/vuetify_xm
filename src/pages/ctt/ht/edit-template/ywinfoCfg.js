@@ -37,26 +37,26 @@ let syq = [
     },
     {
         name: '不动产',
-        id: 'jdw',
+        id: 'ydw',
         children: [
-            {name: '宗地坐落', id: 'jdw#zdzl'},
-            {name: '宗地面积', id: 'jdw#zdmj'},
-            {name: '宗地用途', id: 'jdw#zdyt'},
-            {name: '土地等级', id: 'jdw#tddj'},
-            {name: '总层数', id: 'jdw#zcs'},
-            {name: '是否有电梯', id: 'jdw#sfydt'},
-            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
-            {name: '起始层', id: 'jdw#qsc'},
-            {name: '终止层', id: 'jdw#zhzhc'},
-            {name: '户坐落', id: 'jdw#hzl'},
-            {name: '建筑结构', id: 'jdw#jzjg'},
-            {name: '规划用途', id: 'jdw#ghyt'},
-            {name: '房屋类型', id: 'jdw#fwlx'},
-            {name: '房屋性质', id: 'jdw#fwxz'},
-            {name: '户型居室', id: 'jdw#hx'},
-            {name: '户型结构', id: 'jdw#hxjg'},
-            {name: '建筑面积', id: 'jdw#jzmj'},
-            {name: '套内建筑面积', id: 'jdw#tnmj'},
+            {name: '宗地坐落', id: 'ydw#zdzl'},
+            {name: '宗地面积', id: 'ydw#zdmj'},
+            {name: '宗地用途', id: 'ydw#zdyt'},
+            {name: '土地等级', id: 'ydw#tddj'},
+            {name: '总层数', id: 'ydw#zcs'},
+            {name: '是否有电梯', id: 'ydw#sfydt'},
+            {name: '不动产权单元代码', id: 'ydw#hdjdydm'},
+            {name: '起始层', id: 'ydw#qsc'},
+            {name: '终止层', id: 'ydw#zhzhc'},
+            {name: '户坐落', id: 'ydw#hzl'},
+            {name: '建筑结构', id: 'ydw#jzjg'},
+            {name: '规划用途', id: 'ydw#ghyt'},
+            {name: '房屋类型', id: 'ydw#fwlx'},
+            {name: '房屋性质', id: 'ydw#fwxz'},
+            {name: '户型居室', id: 'ydw#hx'},
+            {name: '户型结构', id: 'ydw#hxjg'},
+            {name: '建筑面积', id: 'ydw#jzmj'},
+            {name: '套内建筑面积', id: 'ydw#tnmj'},
         ],
     },
     {
@@ -156,26 +156,26 @@ let all = [
     },
     {
         name: '不动产',
-        id: 'jdw',
+        id: 'ydw',
         children: [
-            {name: '宗地坐落', id: 'jdw#zdzl'},
-            {name: '宗地面积', id: 'jdw#zdmj'},
-            {name: '宗地用途', id: 'jdw#zdyt'},
-            {name: '土地等级', id: 'jdw#tddj'},
-            {name: '总层数', id: 'jdw#zcs'},
-            {name: '是否有电梯', id: 'jdw#sfydt'},
-            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
-            {name: '起始层', id: 'jdw#qsc'},
-            {name: '终止层', id: 'jdw#zhzhc'},
-            {name: '户坐落', id: 'jdw#hzl'},
-            {name: '建筑结构', id: 'jdw#jzjg'},
-            {name: '规划用途', id: 'jdw#ghyt'},
-            {name: '房屋类型', id: 'jdw#fwlx'},
-            {name: '房屋性质', id: 'jdw#fwxz'},
-            {name: '户型居室', id: 'jdw#hx'},
-            {name: '户型结构', id: 'jdw#hxjg'},
-            {name: '建筑面积', id: 'jdw#jzmj'},
-            {name: '套内建筑面积', id: 'jdw#tnmj'},
+            {name: '宗地坐落', id: 'ydw#zdzl'},
+            {name: '宗地面积', id: 'ydw#zdmj'},
+            {name: '宗地用途', id: 'ydw#zdyt'},
+            {name: '土地等级', id: 'ydw#tddj'},
+            {name: '总层数', id: 'ydw#zcs'},
+            {name: '是否有电梯', id: 'ydw#sfydt'},
+            {name: '不动产权单元代码', id: 'ydw#hdjdydm'},
+            {name: '起始层', id: 'ydw#qsc'},
+            {name: '终止层', id: 'ydw#zhzhc'},
+            {name: '户坐落', id: 'ydw#hzl'},
+            {name: '建筑结构', id: 'ydw#jzjg'},
+            {name: '规划用途', id: 'ydw#ghyt'},
+            {name: '房屋类型', id: 'ydw#fwlx'},
+            {name: '房屋性质', id: 'ydw#fwxz'},
+            {name: '户型居室', id: 'ydw#hx'},
+            {name: '户型结构', id: 'ydw#hxjg'},
+            {name: '建筑面积', id: 'ydw#jzmj'},
+            {name: '套内建筑面积', id: 'ydw#tnmj'},
         ],
     },
     {
@@ -276,26 +276,26 @@ let dyq = [
     },
     {
         name: '不动产',
-        id: 'jdw',
+        id: 'ydw',
         children: [
-            {name: '宗地坐落', id: 'jdw#zdzl'},
-            {name: '宗地面积', id: 'jdw#zdmj'},
-            {name: '宗地用途', id: 'jdw#zdyt'},
-            {name: '土地等级', id: 'jdw#tddj'},
-            {name: '总层数', id: 'jdw#zcs'},
-            {name: '是否有电梯', id: 'jdw#sfydt'},
-            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
-            {name: '起始层', id: 'jdw#qsc'},
-            {name: '终止层', id: 'jdw#zhzhc'},
-            {name: '户坐落', id: 'jdw#hzl'},
-            {name: '建筑结构', id: 'jdw#jzjg'},
-            {name: '规划用途', id: 'jdw#ghyt'},
-            {name: '房屋类型', id: 'jdw#fwlx'},
-            {name: '房屋性质', id: 'jdw#fwxz'},
-            {name: '户型居室', id: 'jdw#hx'},
-            {name: '户型结构', id: 'jdw#hxjg'},
-            {name: '建筑面积', id: 'jdw#jzmj'},
-            {name: '套内建筑面积', id: 'jdw#tnmj'},
+            {name: '宗地坐落', id: 'ydw#zdzl'},
+            {name: '宗地面积', id: 'ydw#zdmj'},
+            {name: '宗地用途', id: 'ydw#zdyt'},
+            {name: '土地等级', id: 'ydw#tddj'},
+            {name: '总层数', id: 'ydw#zcs'},
+            {name: '是否有电梯', id: 'ydw#sfydt'},
+            {name: '不动产权单元代码', id: 'ydw#hdjdydm'},
+            {name: '起始层', id: 'ydw#qsc'},
+            {name: '终止层', id: 'ydw#zhzhc'},
+            {name: '户坐落', id: 'ydw#hzl'},
+            {name: '建筑结构', id: 'ydw#jzjg'},
+            {name: '规划用途', id: 'ydw#ghyt'},
+            {name: '房屋类型', id: 'ydw#fwlx'},
+            {name: '房屋性质', id: 'ydw#fwxz'},
+            {name: '户型居室', id: 'ydw#hx'},
+            {name: '户型结构', id: 'ydw#hxjg'},
+            {name: '建筑面积', id: 'ydw#jzmj'},
+            {name: '套内建筑面积', id: 'ydw#tnmj'},
         ],
     },
     {
@@ -395,26 +395,26 @@ let yyq = [
     },
     {
         name: '不动产',
-        id: 'jdw',
+        id: 'ydw',
         children: [
-            {name: '宗地坐落', id: 'jdw#zdzl'},
-            {name: '宗地面积', id: 'jdw#zdmj'},
-            {name: '宗地用途', id: 'jdw#zdyt'},
-            {name: '土地等级', id: 'jdw#tddj'},
-            {name: '总层数', id: 'jdw#zcs'},
-            {name: '是否有电梯', id: 'jdw#sfydt'},
-            {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
-            {name: '起始层', id: 'jdw#qsc'},
-            {name: '终止层', id: 'jdw#zhzhc'},
-            {name: '户坐落', id: 'jdw#hzl'},
-            {name: '建筑结构', id: 'jdw#jzjg'},
-            {name: '规划用途', id: 'jdw#ghyt'},
-            {name: '房屋类型', id: 'jdw#fwlx'},
-            {name: '房屋性质', id: 'jdw#fwxz'},
-            {name: '户型居室', id: 'jdw#hx'},
-            {name: '户型结构', id: 'jdw#hxjg'},
-            {name: '建筑面积', id: 'jdw#jzmj'},
-            {name: '套内建筑面积', id: 'jdw#tnmj'},
+            {name: '宗地坐落', id: 'ydw#zdzl'},
+            {name: '宗地面积', id: 'ydw#zdmj'},
+            {name: '宗地用途', id: 'ydw#zdyt'},
+            {name: '土地等级', id: 'ydw#tddj'},
+            {name: '总层数', id: 'ydw#zcs'},
+            {name: '是否有电梯', id: 'ydw#sfydt'},
+            {name: '不动产权单元代码', id: 'ydw#hdjdydm'},
+            {name: '起始层', id: 'ydw#qsc'},
+            {name: '终止层', id: 'ydw#zhzhc'},
+            {name: '户坐落', id: 'ydw#hzl'},
+            {name: '建筑结构', id: 'ydw#jzjg'},
+            {name: '规划用途', id: 'ydw#ghyt'},
+            {name: '房屋类型', id: 'ydw#fwlx'},
+            {name: '房屋性质', id: 'ydw#fwxz'},
+            {name: '户型居室', id: 'ydw#hx'},
+            {name: '户型结构', id: 'ydw#hxjg'},
+            {name: '建筑面积', id: 'ydw#jzmj'},
+            {name: '套内建筑面积', id: 'ydw#tnmj'},
         ],
     },
     {
@@ -476,6 +476,11 @@ let joinArrayObjProp = (arr, prop) => {
     return arr.filter((item, index) => arr.indexOf(item, 0) === index).join(',')
 }
 
+let arrayObjProp = (arr, prop) => {
+    arr = arr.map(one => one[prop]).filter(data => data)
+    return arr.filter((item, index) => arr.indexOf(item, 0) === index)
+}
+
 
 let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     console.log('translate', data, jdrJs, ydrJs, qllb)
@@ -483,11 +488,11 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     let jdrResult = {}
     let sourceData = data.jdr || []
     //根据角色筛选
-    if(jdrJs){
-        sourceData = sourceData.filter(jdr => jdr.js === jdrJs)
+    if(jdrJs ){
+        sourceData = sourceData.filter(jdr => jdr.js === jdrJs || !jdr.js)
     }
-    // jdrResult.qm = '请点击签名'
-    // jdrResult.wtdlrqm = '请点击签名'
+    jdrResult.qm = arrayObjProp(sourceData,'qm')
+    jdrResult.wtdlrqm = arrayObjProp(sourceData,'wtdlrqm')
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
@@ -504,10 +509,11 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     sourceData = data.ydr || []
     //根据角色筛选
     if(ydrJs){
-        sourceData = sourceData.filter(ydr => ydr.js === ydrJs)
+        sourceData = sourceData.filter(ydr => ydr.js === ydrJs || !ydr.js)
     }
-    // ydrResult.qm = '请点击签名'
-    // ydrResult.wtdlrqm = '请点击签名'
+    ydrResult.qm = arrayObjProp(sourceData,'qm')
+    console.log('qm',ydrResult.qm)
+    ydrResult.wtdlrqm = arrayObjProp(sourceData,'wtdlrqm')
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
     ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
@@ -522,19 +528,27 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     //权利筛选
     let jdqResult = data.jdq || []
     if(qllb){
-        jdqResult = jdqResult.filter(item => item.qllb === qllb)
+        jdqResult = jdqResult.filter(item => item.qllb === qllb || !item.qllb)
     }
     jdqResult = jdqResult[0] || {}
 
+    let ydqResult = data.jdq || []
+    if(qllb){
+        ydqResult = ydqResult.filter(item => item.qllb === qllb || !item.qllb)
+    }
+    ydqResult = ydqResult[0] || {}
+
     //不动产
-    let jdwResult = data.jdw || []
-    jdwResult = jdwResult[0] || {}
+    let ydwResult = data.jdw || []
+    ydwResult = ydwResult[0] || {}
+
+    let jdwResult = ydwResult
 
     //活动
     let hdResult = data.hd || []
     hdResult = hdResult[0] || {}
 
-    return {jdr: jdrResult, ydr: ydrResult, jdw: jdwResult, jdq: jdqResult,hd: hdResult}
+    return {jdr: jdrResult, ydr: ydrResult, jdw: jdwResult, ydw: ydwResult, jdq: jdqResult,ydq: ydqResult,hd: hdResult}
 }
 
 let syqTranslate = (data) => {
@@ -556,13 +570,13 @@ let dyqTranslate = (data) => {
 }
 
 export const ywInfoTranslate = (lx, data) => {
-    if(lx.indexOf('买卖')){
+    if(lx && lx.indexOf('买卖')){
         return  syqTranslate(data);
     }
-    if(lx.indexOf('抵押')){
+    if(lx && lx.indexOf('抵押')){
         return dyqTranslate(data)
     }
-    if(lx.indexOf('租赁')){
+    if(lx && lx.indexOf('租赁')){
         return yyqTranslate(data)
     }
     //默认返回所有
