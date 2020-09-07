@@ -145,6 +145,7 @@ export default {
 	},
 	methods: {
 		cs(){
+			alert(1111)
 			window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(res=>{
 				alert(JSON.stringify(res))
 			})
