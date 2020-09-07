@@ -317,7 +317,7 @@ export default {
 				})
 			}else{
 				await this.$loading.hide();
-				await this.$confirm('二维码已无效!',[{text:'知道了',onPress:()=>{
+				await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
 					this.$bit.router.back();
 				}}])
 			}
@@ -420,13 +420,56 @@ export default {
 			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
 				this.confirmData = res;
 				console.log('确认状态:',this.confirmData)
-				//判断当前业务是否适用本页面
-				if(this.ywdy.hddy.hdwzh=='首活动'&&((+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq')||(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1&&this.autofill=='jd_dyq'))){
-					console.log('当前业务:扫码')
-					if(callback){callback()}	
+				let hasDyqr = '否';
+				
+				if(this.modulesData.jd_gr.length>0){
+					this.modulesData.jd_gr.forEach(val=>{
+						if(val.qllb=='抵押权'){
+							hasDyqr = '是';
+						}
+					})
+				}else{
+					hasDyqr = '否';
+				}
+				//判断当前业务是否可以扫码
+				if(this.ywdy.hddy.hdwzh=='首活动'){
+					if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+						//转移
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+							//并案
+							if(+this.confirmData.yd_qlrsfty==1&&hasDyqr=='否'&&this.autofill=='jd_syq'){
+								console.log('当前业务:并案syq扫码')
+								if(callback){callback()}	
+							}else if(+this.confirmData.yd_qlrsfty==1&&this.modulesData.jd_gr.length>0&&this.autofill=='jd_dyq'){
+								console.log('当前业务:并案dyq扫码')
+								if(callback){callback()}
+							}else{
+								await this.$loading.hide();
+								await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
+									this.$bit.router.back();
+								}}])
+							}
+						}else{
+							//纯转移
+							if(+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq'){
+								console.log('当前业务:转移扫码')
+								if(callback){callback()}	
+							}else{
+								await this.$loading.hide();
+								await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
+									this.$bit.router.back();
+								}}])
+							}
+						}
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
+							this.$bit.router.back();
+						}}])
+					}	
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
+					await this.$confirm('该业务已提交,二维码失效!',[{text:'知道了',onPress:()=>{
 						this.$bit.router.back();
 					}}])
 				}
@@ -440,19 +483,22 @@ export default {
 			if(autofill&&autofill.indexOf('_')!=-1){
 				let fillGR = autofill.split('_')[0];
 				let fillQL = autofill.split('_')[1];
+				let fillQLStr;
+				if(fillQL=='syq'){fillQLStr='所有权'}
+				if(fillQL=='dyq'){fillQLStr='抵押权'}
 				let isExist = false;
 				if(!isExist){
 					//代表单位
 					if(this.grInfo.dwinfo){
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
+								if(val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch)){
+								if(val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
@@ -461,13 +507,13 @@ export default {
 						//代表个人
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
+								if(val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if((val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch)){
+								if(val.zjhm == this.grInfo.zjhm &&val.grqch == this.grInfo.grqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});

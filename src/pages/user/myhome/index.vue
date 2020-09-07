@@ -58,7 +58,7 @@
         </v-container>
       </v-form>
       <!-- 未成年子女信息 -->
-      <div v-if="childata.length>0">
+      <div v-if="childata.length>0&&childata[0]!==null">
         <div v-for="(item,i) in childata" :key="i">
           <v-card-actions>
             <span style="margin-left:8px">{{cgrqch}}</span>
@@ -175,6 +175,7 @@
 export default {
   data() {
     return {
+      iscan: false,
       //state
       state: false,
       addstate: true,
@@ -214,22 +215,22 @@ export default {
       cgrqch1: "添加未成年子女信息",
       children: [],
       formrules: {
-        namerules: [v => !!v || "姓名不能为空"],
+        namerules: [(v) => !!v || "姓名不能为空"],
         mobilerules: [
-          v => !!v || "手机号不能为空",
-          v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+          (v) => !!v || "手机号不能为空",
+          (v) => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确",
         ],
         cardrules: [
-          v => !!v || "居民身份证不能为空",
-          v =>
+          (v) => !!v || "居民身份证不能为空",
+          (v) =>
             /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-            "居民身份证格式不正确"
-        ]
-      }
+            "居民身份证格式不正确",
+        ],
+      },
     };
   },
   async created() {
-    await this.$http.get("/v1/user/getSession").then(res => {
+    await this.$http.get("/v1/user/getSession").then((res) => {
       this.grqch = res.userinfo.grqch;
       this.zjlb = res.userinfo.zjlb;
       this.zjhm = res.userinfo.zjhm;
@@ -238,7 +239,7 @@ export default {
   },
   methods: {
     getMyfamily() {
-      this.$http.get("/family/getMyFamily").then(res => {
+      this.$http.get("/family/getMyFamily").then((res) => {
         console.log(res);
         let date = this.zjhm.substring(6, 10);
         let newdate = new Date().getFullYear();
@@ -297,6 +298,7 @@ export default {
     addWife() {
       this.wifeshow = false;
       this.weditshow = true;
+      this.iscan = true;
     },
     //保存配偶信息
     async wsure() {
@@ -312,13 +314,14 @@ export default {
               grqch: this.wname,
               zjlb: this.wzjlb,
               lxdh: this.wlxdh,
-              zjhm: this.wzjhm
+              zjhm: this.wzjhm,
             },
-            wcnzn: this.childata
+            wcnzn: this.childata,
           })
-          .then(res => {
+          .then((res) => {
             console.log(res);
             this.getMyfamily();
+            this.iscan=false
           });
       }
     },
@@ -331,21 +334,56 @@ export default {
       await this.$http
         .post("/family/saveFamilyMembers", {
           poxx: null,
-          wcnzn: this.childata
+          wcnzn: this.childata,
         })
-        .then(res => {
+        .then((res) => {
           console.log(res);
           this.getMyfamily();
         });
     },
     //添加未成年子女信息
     addchild() {
-      this.childshow = false;
-      this.ceditshow = true;
+        console.log(this.iscan)
+      if (this.iscan) {
+        this.$confirm("请先保存配偶信息!", [
+          {
+            text: "取消",
+          },
+          {
+            text: "保存",
+            onPress: () => {
+              if (this.$refs.form.validate()) {
+                this.wifeshow = false;
+                this.weditshow = false;
+                this.wsaveshow = true;
+                this.wdisable = true;
+                this.wgrqch = "配偶信息";
+                this.$http
+                  .post("/family/saveFamilyMembers", {
+                    poxx: {
+                      grqch: this.wname,
+                      zjlb: this.wzjlb,
+                      lxdh: this.wlxdh,
+                      zjhm: this.wzjhm,
+                    },
+                    wcnzn: this.childata,
+                  })
+                  .then((res) => {
+                    console.log(res);
+                    this.getMyfamily();
+                    this.iscan=false
+                  });
+              }
+            },
+          },
+        ]);
+      } else {
+        this.childshow = false;
+        this.ceditshow = true;
+      }
     },
     //保存未成年子女信息
     async csure() {
-      console.log("uu", this.wifedata);
       if (this.$refs.cform.validate()) {
         this.childshow = false;
         this.ceditshow = false;
@@ -359,11 +397,11 @@ export default {
               {
                 grqch: this.cname,
                 zjlb: this.czjlb,
-                zjhm: this.czjhm
-              }
-            ]
+                zjhm: this.czjhm,
+              },
+            ],
           })
-          .then(res => {
+          .then((res) => {
             this.getMyfamily();
           });
       }
@@ -375,19 +413,17 @@ export default {
     //删除未成年信息
     async cdelete(i) {
       let newarr = [];
-      for (let k in this.childata) {
-        console.log(typeof k);
+      this.childata.forEach((v, k) => {
         if (Number(k) !== i) {
-          console.log(567);
           newarr.push(this.childata[k]);
         }
-      }
+      });
       await this.$http
         .post("/family/saveFamilyMembers", {
           poxx: this.wifedata,
-          wcnzn: newarr
+          wcnzn: newarr,
         })
-        .then(res => {
+        .then((res) => {
           this.addstate = false;
           this.getMyfamily();
         });
@@ -409,17 +445,17 @@ export default {
           {
             grqch: this.cname1,
             zjlb: this.czjlb1,
-            zjhm: this.czjhm1
-          }
+            zjhm: this.czjhm1,
+          },
         ];
         this.childata.push.apply(this.childata, newarr);
         console.log(this.childata);
         await this.$http
           .post("/family/saveFamilyMembers", {
             poxx: this.wifedata,
-            wcnzn: this.childata
+            wcnzn: this.childata,
           })
-          .then(res => {
+          .then((res) => {
             this.addstate = false;
             console.log(res);
             this.getMyfamily();
@@ -433,7 +469,7 @@ export default {
     cdelete1(i) {
       console.log(i);
       console.log("555");
-    }
-  }
+    },
+  },
 };
 </script>
