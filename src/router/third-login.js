@@ -16,5 +16,11 @@ export default [
 		path: '/third-login-lyg-mobile',
 		name: 'third-login-lyg-mobile',
 		component: () => import('@/pages/thirdLogin/third-login-lyg-mobile')
+	},
+	//盐城市
+	{
+		path: '/third-login-ycs-mobile',
+		name: 'third-login-ycs-mobile',
+		component: () => import('@/pages/thirdLogin/third-login-ycs-mobile')
 	}
 ]
