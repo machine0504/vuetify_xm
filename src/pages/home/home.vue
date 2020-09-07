@@ -300,7 +300,7 @@ export default {
         })
         .catch((err) => {});
     } else {
-      if (window.baseConfig.versionType == "必特思维") {
+      if (window.baseConfig.versionType == "体验区") {
         this.$confirm("未登录或登录已过期!code_003", [
           {
             text: "知道了",
@@ -797,7 +797,7 @@ export default {
             {
               text: "知道了",
               onPress: async () => {
-                if (window.baseConfig.versionType == "必特思维") {
+                if (window.baseConfig.versionType == "体验区") {
                   await this.$router.replace("/login");
                 }
               },
