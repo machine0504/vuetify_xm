@@ -77,7 +77,7 @@ let initHtContentInputText = async (htnrHtml, ywInfo, onlyYwInfo = false) => {
                         if (inputDomCfg.value instanceof Array) {
                             let html = ''
                             for (let base64 of inputDomCfg.value) {
-                                html += `<img class="sign-img" src="${base64}"  onclick="${INPUT_CLICK_HANDLER_NAME}('${inputId}')"/>`
+                                html += `<img class="sign-img" src="${base64}" />`
                             }
                             inputDom.innerHTML = html
                         } else {
