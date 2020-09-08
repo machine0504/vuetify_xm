@@ -39,6 +39,7 @@
     "eslint-plugin-vue": "^6.2.2",
     "sass": "^1.19.0",
     "sass-loader": "^8.0.0",
+    "video.js": "^7.8.4",
     "vue-cli-plugin-vuetify": "~2.0.5",
     "vue-image-swipe": "^1.0.5",
     "vue-template-compiler": "^2.6.11",

@@ -439,6 +439,7 @@ export default {
 				//苹果不更新
 				if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
 					this.appShow = true;
+					_this.geolocationFn();
 					return;
 				}
 				console.log('进入cordova');
