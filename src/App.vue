@@ -439,6 +439,7 @@ export default {
 				//苹果不更新
 				if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent)) {
 					this.appShow = true;
+					_this.geolocationFn();
 					return;
 				}
 				console.log('进入cordova');
@@ -651,7 +652,7 @@ export default {
 	position: fixed;
 	right:0;
 	bottom: 30px;
-	z-index: 5;
+	z-index: 4;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -663,8 +664,8 @@ export default {
 	align-items: center;
 	background-color: #4c9ed9;
 	color: #fff;
-	width: 45px;
-	height: 45px;
+	width: 50px;
+	height: 50px;
 	border-radius: 2px;
 	overflow: hidden;
 	opacity: .8;
