@@ -174,8 +174,8 @@
                     <v-btn color="green"
                            text
                            class="ml-4" @click="$router.push('/help/wd')">
-                        <v-icon>mdi-video</v-icon>
                         更多视频教程
+                        <v-icon>mdi-video</v-icon>
                     </v-btn>
                     <v-spacer></v-spacer>
                     <v-btn color="primary"

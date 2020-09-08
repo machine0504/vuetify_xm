@@ -27,6 +27,7 @@ export default {
         VideoPlayer
     },
     data() {
+        const baseUrl = window.location.href.split('#')[0]
         return {
             currentPlayIndex: '',
             videoStatus: {},
@@ -39,8 +40,8 @@ export default {
                         '2、点击工具栏 <sapn class="v-icon mdi mdi-form-textbox primary--text" ></sapn> 【输入框】按钮，在光标处插入输入框。',
                         '3、点击新插入的输入框配置输入类型。',
                     ],
-                    poster: '/help/wd/insert-input.jpg',
-                    video: '/help/wd/insert-input.mp4'
+                    poster: `${baseUrl}/help/wd/insert-input.jpg`,
+                    video: `${baseUrl}/help/wd/insert-input.mp4`
                 },
                 {
                     title: '删除输入框',
@@ -49,8 +50,8 @@ export default {
                         '1、点击要删除的输入框，在弹窗内点击【删除】按钮。',
                         '2、点击输入框后方位置，出现光标后，使用键盘删除键直接删除。',
                     ],
-                    poster: '/help/wd/delete-input.jpg',
-                    video: '/help/wd/delete-input.mp4'
+                    poster: `${baseUrl}/help/wd/delete-input.jpg`,
+                    video: `${baseUrl}/help/wd/delete-input.mp4`
                 },
                 {
                     title: '插入分页符',
@@ -59,8 +60,8 @@ export default {
                         '1、点击插入位置,出现光标。',
                         '2、点击工具栏 <sapn class="v-icon mdi mdi-format-page-break primary--text" ></sapn> 【分页符】按钮，在光标处插入分页符。',
                     ],
-                    poster: '/help/wd/insert-page-break.jpg',
-                    video: '/help/wd/insert-page-break.mp4'
+                    poster: `${baseUrl}/help/wd/insert-page-break.jpg`,
+                    video: `${baseUrl}/help/wd/insert-page-break.mp4`
                 },
                 {
                     title: '删除分页符',
@@ -68,8 +69,8 @@ export default {
                     text: [
                         '1、点击要删除的分页符，在弹窗内点击【确定】按钮。',
                     ],
-                    poster: '/help/wd/delete-page-break.jpg',
-                    video: '/help/wd/delete-page-break.mp4'
+                    poster: `${baseUrl}/help/wd/delete-page-break.jpg`,
+                    video: `${baseUrl}/help/wd/delete-page-break.mp4`
                 },
                 {
                     title: '表格的使用',
@@ -80,8 +81,8 @@ export default {
                         '3、调整【行数】【列数】后，点击【确定】，在光标处插入表格。',
                         '4、如果需要合并单元格，删除多余单元格即可。',
                     ],
-                    poster: '/help/wd/table.jpg',
-                    video: '/help/wd/table.mp4'
+                    poster: `${baseUrl}/help/wd/table.jpg`,
+                    video: `${baseUrl}/help/wd/table.mp4`
                 },
             ]
         };
