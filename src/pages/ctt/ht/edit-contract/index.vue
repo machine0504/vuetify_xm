@@ -15,10 +15,11 @@
                 <v-card-title>输入内容</v-card-title>
                 <v-card-text class="pa-0">
                     <v-divider></v-divider>
-                    <new-show-input v-model="tmpInputValue"
+                    <show-input v-model="tmpInputValue"
+                                v-if="editInputValueDialog"
                                     :use-history="tmpIsUseHistory"
                                     :dw-history="tmpDwInputHistory"
-                                    :gr-history="tmpInputHistory"></new-show-input>
+                                    :gr-history="tmpInputHistory"></show-input>
                     <v-divider></v-divider>
                 </v-card-text>
                 <v-card-actions>
@@ -159,12 +160,12 @@ import {
     saveContractData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
-import NewShowInput from '@/pages/ctt/ht/edit-contract/components/NewShowInput'
+import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
 
 export default {
     name: "editContract",
-    components: {NewShowInput},
+    components: {ShowInput},
     data() {
         return {
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
