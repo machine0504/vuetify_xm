@@ -80,7 +80,7 @@
             </v-card>
         </v-dialog>
 
-        <!--pdf预览-->
+        <!--打印预览-->
         <v-btn @click="printBtnClick"
                fixed
                fab
@@ -173,7 +173,6 @@ export default {
             INPUT_TYPE_USE_YW_INFO,
             //控制合同是否可编辑，是否是可签名，是否使用业务数据替换
             isEditable: true,
-            isSignImage: true,
             isReplaceByApplyInfo: true,
             //模版ID
             templateId: '',
@@ -246,6 +245,9 @@ export default {
                 this.inputCfgInfo[inputId] = inputConfig
             }
             if (this.isSignInput(inputConfig)) {
+                //去掉合同内的签名签名，只显示已有签名
+                return
+
                 //签名后直接上传后台
                 const userInfo = JSON.parse(localStorage.getItem('_userinfo'))
                 this.$signature().then(base64 => {
@@ -510,6 +512,9 @@ export default {
             if (!this.isReplaceByApplyInfo) {
                 return
             }
+            if(!this.isEditable){
+                onlyYwInfo = true
+            }
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -588,7 +593,7 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (this.history && this.history.privateData && this.history.privateData[inputId]) {
+                        if (!inputDomCfg.value &&this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -598,7 +603,7 @@ export default {
                             } else {
                                 text = ''
                             }
-                            inputDomCfg.value = inputDomCfg.value || text
+                            inputDomCfg.value = text
                             this.setInputDomInnerText(inputDom, text)
                         } else {
                             this.setInputDomInnerText(inputDom)
@@ -858,6 +863,21 @@ export default {
         this.ywbh = this.$route.query.ywbh
         this.templateId = this.$route.query.wdbm
         this.wdlb = this.$route.query.wdlb
+
+
+
+        if(this.$route.query.canbasedata === 'false'){
+            this.isReplaceByApplyInfo = false
+            this.isEditable = false
+        }else  if(this.$route.query.canedit === 'true'){
+            this.isEditable = true
+        }else if(this.$route.query.canedit === 'false'){
+            this.isEditable = false
+            if(this.$route.query.canbasedata === 'false'){
+                this.isReplaceByApplyInfo = false
+            }
+        }
+
 
         if (!this.templateId && this.ywbh && this.wdlb) {
             //查询合同模版列表
