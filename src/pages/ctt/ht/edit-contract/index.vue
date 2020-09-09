@@ -295,14 +295,14 @@ export default {
                                                 }
                                                 inputDom.innerHTML = html
                                             } else {
-                                                inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                             }
                                         } else {
                                             inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
                                         }
                                     } else {
                                         //签名都从后台操作
-                                        inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                     }
 
                                 }
@@ -315,7 +315,7 @@ export default {
                     this.$message.error('签名失败')
                 })
 
-            } else if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+            } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history.privateData[inputId] || []
@@ -566,14 +566,14 @@ export default {
                                         }
                                         inputDom.innerHTML = html
                                     } else {
-                                        inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                     }
                                 } else {
                                     inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
                                 }
                             } else {
                                 //签名都从后台操作
-                                inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
                             }
                         } else {
                             if (isFindValue) {
@@ -1003,6 +1003,7 @@ export default {
             display: inline;
             width: 300px;
             height: 100px;
+            vertical-align: top;
         }
     }
 }

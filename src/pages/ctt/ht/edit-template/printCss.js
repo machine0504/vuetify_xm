@@ -155,6 +155,7 @@ h6 {
     display: inline;
     width: 300px;
     height: 100px;
+    vertical-align: top;
 }
 .sign-tip{
     display: none;
