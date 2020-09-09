@@ -713,7 +713,7 @@ export default {
       ).initeTypeArray;
     },
     mylist() {
-      this.$router.push("list");
+      this.$router.push("list1");
     },
 
     //交易类业务查询

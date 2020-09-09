@@ -178,7 +178,7 @@
 													</v-col>
 												</template>
 												<!-- hdczqllb：抵押权 -->
-												<template v-if="config.hdczqllb.indexOf('抵押权')!=-1">
+												<template v-if="config.hdczqllb=='抵押权'">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input disabled auto-grow label="原权证号" ></bit-input>
 													</v-col>

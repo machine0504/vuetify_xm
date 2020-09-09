@@ -20,20 +20,41 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-select required auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm"  @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input required auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"  :rules="formRules.NOEmpty"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-select required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input required uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 												</template>
-												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
+												<!-- <template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-date required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
-												</template>
+												</template> -->
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -57,10 +78,6 @@
 						</template>
 						
 				</div>
-			</template>
-			<!-- 收款信息 -->
-			<template>
-				<ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length > 0" :data="modulesData.businessinfo" :hdjg="modulesData.yd_ql.syq"></ydht>
 			</template>
 			<!-- 水电气有线电视过户 -->
 			<template>
@@ -136,11 +153,9 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import ydht from '@/components/modules/ydht.vue';
-import jdht from '@/components/modules/jdht.vue';
 import express from '@/components/modules/express.vue';
 export default {
-	components: { ydGr,ydF,ydQl, upLoad, gh, ydht },
+	components: { ydGr,ydF,ydQl, upLoad, gh },
 	data() {
 		return {
 			formRules,
@@ -166,7 +181,14 @@ export default {
 			ghinfo: '水、电、气、有线电视联动过户',
 			ydht: '收款信息',
 			jdht: '付款信息',
-			express: 'EMS快递'
+			express: 'EMS快递',
+			jdStr:'',
+			ydStr:'',
+			bzjgList:[],
+			bzjgListChild:[],
+			bzjgData:{},
+			skfOpts:[],
+			skfData:{}
 		};
 	},
 	async activated() {
@@ -213,30 +235,97 @@ export default {
 			this.btnType = {
 				btns:[],
 				tip:''
-			}
+			};
+			this.jdStr = '';
+			this.ydStr = '';
+			this.bzjgList = [];
+			this.bzjgListChild = [];
+			this.bzjgData = {};
+			this.skfOpts = [];
+			this.skfData = {};
 			if (this.$route.query.ywxh) {
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm ? this.$route.query.hdjdydm : '';
 				this.ywxh = this.$route.query.ywxh;
 				this.hxh = this.$route.query.hxh ? this.$route.query.hxh : '';
-				await this.getPageConfigFn(async () => {
-					await this.getYwdyFn(async () => {
-						await this.getHouseDetail();
-					});
-				});
+				await this.getBzjgList(async ()=>{
+					await this.getYwdyFn(async ()=>{
+						await this.getPageConfigFn(async ()=>{
+							await this.getHouseDetail();
+						})
+					})
+				})
 			} else {
 				await this.$loading.hide();
 				await this.$confirm('参数错误,缺少ywxh!', [{ text: '知道了' }]);
 			}
+		},
+		//获取保证企业
+		async getBzjgList(callback){
+			await this.$api.getZjjgjgList().then(async res=>{
+				this.bzjgList = res;
+				if(callback){callback()}
+			})
+		},
+		//保证企业change
+		async bzjgChangeFn(e){
+			this.bzjgList.forEach(val=>{
+				if(val.dwqch==e){
+					this.bzjgListChild = val.list
+				}
+			})
+		},
+		//保证企业listchange
+		async bzjgListChangeFn(e){
+			this.bzjgListChild.forEach(val=>{
+				if(val.khyh==e){
+					this.bzjgData.xh = val.dwxh;
+					this.bzjgData.qc = val.dwqch;
+					this.bzjgData.zjlb = val.zjlb;
+					this.bzjgData.zjhm = val.zjhm;
+					this.bzjgData.khyh = val.khyh;
+					this.bzjgData.yhzh = val.yhzh;
+					this.bzjgData.zjrlb = val.zhlb;
+				}
+			})
+		},
+		//skf change
+		async skfChangeFn(e){
+			this.skfOpts.forEach(val=>{
+				if(val.zjhm==e){
+					this.skfData.grqch = val.grqch;
+				}
+			})
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
 			await this.$api.getPageConfig({ ywxh: `${this.ywxh}` }).then(async res => {
 					if (res.length > 0) {
 						this.pageConfig = JSON.parse(res[0].px);
-						if (callback) {
-							callback();
-						}
+						this.pageConfig.sort.forEach(val=>{
+							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
+								this.jdStr=val.showName;
+							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
+								this.jdStr=val.showName;
+							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
+								this.jdStr=val.showName;
+							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
+								this.jdStr=val.showName;
+							}
+							if(this.jdStr==''){this.jdStr='将登'}
+							
+							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
+								this.ydStr = val.showName;
+							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
+								this.ydStr=val.showName;
+							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
+								this.ydStr=val.showName;
+							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
+								this.ydStr=val.showName;
+							}
+							if(this.jdStr==''){this.jdStr='已登'}
+						})
+						if (callback) {callback();}
 					} else {
 						await this.$loading.hide();
 						await this.$confirm('未获取到页面配置信息', [{ text: '知道了' }]);
@@ -285,6 +374,12 @@ export default {
 					//数据初始赋值
 					this.modulesData.jd_ql.syq.qlqsrq = this.modulesData.yd_ql.syq.qlqsrq;
 					this.modulesData.jd_ql.syq.qljsrq = this.modulesData.yd_ql.syq.qljsrq;
+					//付款方选项
+					this.modulesData.yd_gr.forEach(val=>{
+						if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='承租方'||val.grlb=='被限制方'){
+							this.skfOpts.push(val);
+						}
+					})
 					this.isLoad = false;
 					await this.$loading.hide();
 					if(callback){callback()}
@@ -297,28 +392,26 @@ export default {
 			if(this.ywbh){
 				await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
 					this.confirmData = res;
-					let jd_gr,yd_gr;
-					this.pageConfig.sort.forEach(val=>{
-						if(val.qllb=='所有权'&&val.module=='jd_gr'){
-							jd_gr = val.showName;
-						}
-						if(val.qllb=='所有权'&&val.module=='yd_gr'){
-							yd_gr = val.showName;
+					//已登去重
+					let yd_gr_arr = [];
+					this.modulesData.yd_gr.forEach(val=>{
+						if(!yd_gr_arr.includes(val.zjhm)){
+							yd_gr_arr.push(val.zjhm);
 						}
 					})
 					//已登只有一个人
-					if(this.modulesData.yd_gr.length==1){
+					if(yd_gr_arr.length==1){
 						this.btnType={
 							tip:'确认以上信息如实有效!',
 							btns:[
 								{
-									str:`分享二维码给${jd_gr}`,
+									str:`分享二维码给${this.jdStr}`,
 									color:'primary',
 									fn:async ()=>{
 										await this.signature(async ()=>{
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
-													await this.shareFn(jd_gr,'/validatecode','autofill=jd_syq');
+													await this.shareFn(this.jdStr,'/validatecode','autofill=jd_syq');
 												})
 											})
 										})
@@ -326,18 +419,18 @@ export default {
 								}
 							]
 						}
-					}else if(this.modulesData.yd_gr.length>1){
+					}else if(yd_gr_arr.length>1){
 						this.btnType={
 							tip:'确认以上信息如实有效!',
 							btns:[
 								{
-									str:`分享二维码给其他${yd_gr}同意`,
+									str:`分享二维码给其他${this.ydStr}同意`,
 									color:'primary',
 									fn:async ()=>{
 										await this.signature(async ()=>{
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
-													await this.shareFn(yd_gr,'/detail','');
+													await this.shareFn(this.ydStr,'/detail','');
 												})
 											})
 										})
@@ -365,12 +458,19 @@ export default {
 				if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
 					this.modulesData.ldgh = this.ldgh;
 				}
-				if(this.modulesData.yd_gr>0){
+				if(this.modulesData.yd_gr.length>0){
 					this.modulesData.yd_gr.forEach(val=>{
-						val.cjjg = this.modulesData.yd_gr[0].cjjg;
-						val.htsxrq = this.modulesData.yd_gr[0].htsxrq;
+						if(val.zjhm==this.skfData.zjhm){
+							val.khyh = this.skfData.khyh;
+							val.yhzh = this.skfData.yhzh;
+						}else{
+							delete val.khyh;
+							delete val.yhzh;
+						}
 					})
 				}
+				this.modulesData.zjr = [];
+				this.modulesData.zjr.push(this.bzjgData);
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;

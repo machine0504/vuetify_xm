@@ -61,6 +61,8 @@ const getRightHolderConfirmData =  async (data) => http.post('/v2/business/getRi
 //根据ywbh获取是否维护/预览合同
 const queryhtpage = async (data) => http.post('/v1/business/queryhtpage',data,{bitload:false});
 
+//获取资金监管企业 
+const getZjjgjgList = async (data) => http.get('/organization/getZjjgjgList',{params:data,bitload:false});
 
 
 export default {
@@ -83,5 +85,6 @@ export default {
 	submitData,
 	getYwdy,
 	getRightHolderConfirmData,
-	queryhtpage
+	queryhtpage,
+	getZjjgjgList
 }
