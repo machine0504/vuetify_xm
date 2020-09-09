@@ -68,6 +68,8 @@ export default [{
 		name: 'list',
 		component: () => import('@/pages/list/list'),
 		meta: {
+			// //新加
+			// keepAlive:true,
 			auth: true
 		}
 	}, {
@@ -75,6 +77,8 @@ export default [{
 		name: 'list1',
 		component: () => import('@/pages/list/list1'),
 		meta: {
+			// //新加
+			// keepAlive:true,
 			auth: true
 		}
 	}, {
