@@ -11,14 +11,14 @@
       <v-card-actions>
         <span style="margin-left:8px;font-size:16px">{{wgrqch}}</span>
         <v-spacer></v-spacer>
-        <template v-if="wifeshow">
+        <template v-if="wifeshow&&editAble">
           <id-card-read-tl btnType="1" @read="idCardReadTlFn1"></id-card-read-tl>
           <v-btn dark color="primary" fab x-small @click="addWife">
             <v-icon size="24">mdi-plus</v-icon>
           </v-btn>
         </template>
 
-        <v-btn dark color="error" fab x-small @click="wdelete" v-if="!wifeshow">
+        <v-btn dark color="error" fab x-small @click="wdelete" v-if="!wifeshow&&editAble">
           <v-icon size="24">mdi-minus</v-icon>
         </v-btn>
       </v-card-actions>
@@ -78,7 +78,7 @@
         <v-spacer></v-spacer>
         <template>
           <id-card-read-tl btnType="1" @read="idCardReadTlFn2"></id-card-read-tl>
-          <v-btn dark color="primary" fab x-small @click="addchild">
+          <v-btn dark color="primary" fab x-small @click="addchild" v-if="editAble">
             <v-icon size="24">mdi-plus</v-icon>
           </v-btn>
         </template>
@@ -88,7 +88,7 @@
           <v-card-actions>
             <span style="margin-left:8px">{{cgrqch1}}</span>
             <v-spacer></v-spacer>
-            <v-btn dark color="error" fab x-small @click="cdelete(i)" v-if="!childshow">
+            <v-btn dark color="error" fab x-small @click="cdelete(i)" v-if="!childshow&&editAble">
               <v-icon size="24">mdi-minus</v-icon>
             </v-btn>
           </v-card-actions>
@@ -136,7 +136,7 @@
         <v-spacer></v-spacer>
         <template>
           <id-card-read-tl btnType="1" @read="idCardReadTlFn2"></id-card-read-tl>
-          <v-btn dark color="primary" fab x-small @click="addchild">
+          <v-btn dark color="primary" fab x-small @click="addchild" v-if="editAble">
             <v-icon size="24">mdi-plus</v-icon>
           </v-btn>
         </template>
