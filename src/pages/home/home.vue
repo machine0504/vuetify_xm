@@ -391,7 +391,21 @@ export default {
           
         // })
 
-
+        // sc.share(
+        //   {
+        //     image: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq',
+        //     title: 'title111',
+        //     content: 'content222',
+        //     shareUrl: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq'
+        //   },
+        //   function(res) {
+        //     if (res.code === 0) {
+        //       // 成功
+        //     } else {
+        //       // 失败
+        //     }
+        //   }
+        // );
     },
     onFileSystemSuccess(fileSystem) {
       let _this = this;
