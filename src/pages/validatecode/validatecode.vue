@@ -29,25 +29,25 @@
 														<bit-input disabled required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
+														<bit-input disabled auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"  :rules="formRules.NOEmpty"></bit-input>
+														<bit-input disabled auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+														<bit-input disabled auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+														<bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow label="保证企业开户行" v-model="bzjgData.khyh"  :rules="formRules.NOEmpty"></bit-input>
+														<bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+														<bit-input disabled auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input disabled uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 													</v-col>
 												</template>
 												<!-- <template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">

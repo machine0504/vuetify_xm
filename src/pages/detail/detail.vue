@@ -36,43 +36,43 @@
 													<template v-if="!ignoreLb.includes(grInfo.dqdwlb)">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
-																<bit-input disabled required auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
+																<bit-input disabled auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
 															</template>
 															<template v-else>
-																<bit-select required auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm" @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+																<bit-select auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm" @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
 															</template>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"  :rules="formRules.NOEmpty"></bit-input>
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
-																<bit-input disabled required auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+																<bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
 															</template>
 															<template v-else>
-																<bit-input required auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-																<!-- <bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select  required auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select> -->
+																<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+																<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+																<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select> -->
 															</template>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
-																<bit-input disabled required auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+																<bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
 															</template>
 															<template v-else>
-																<bit-input required auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-																<!-- <bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
-																<!-- <bit-select  required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select> -->
+																<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+																<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+																<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select> -->
 															</template>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 														</v-col>
 													</template>
 													
