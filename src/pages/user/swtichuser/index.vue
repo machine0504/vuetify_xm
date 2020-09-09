@@ -152,7 +152,7 @@ export default {
 					this.$bit.storage.setItem('tempSelectList', tempSelectList);
 				}
 				await this.$confirm('账号切换失败,请重新登录!', [{text: '知道了',onPress: async () => {
-							if (window.baseConfig.versionType=='必特思维') {
+							if (window.baseConfig.versionType=='体验区') {
 								await this.$router.replace('/login');
 							}
 						}}

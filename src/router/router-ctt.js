@@ -61,5 +61,11 @@ export default [
 			    meta:{ title: '查询'}
 			},
         ]
+    },
+    {
+        path: '/help/wd',
+        name: 'ctt-ht-template-helper',
+        component: () => import('@/pages/ctt/ht/wd-helper'),
+        meta:{ title: '模版操作说明',cttBar: true}
     }
 ]

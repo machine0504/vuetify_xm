@@ -68,6 +68,17 @@ export default [{
 		name: 'list',
 		component: () => import('@/pages/list/list'),
 		meta: {
+			// //新加
+			// keepAlive:true,
+			auth: true
+		}
+	}, {
+		path: '/list1',
+		name: 'list1',
+		component: () => import('@/pages/list/list1'),
+		meta: {
+			// //新加
+			// keepAlive:true,
 			auth: true
 		}
 	}, {
@@ -112,5 +123,9 @@ export default [{
 		path: '/scan',
 		name: 'scan',
 		component: () => import('@/pages/scan/scan')
+	}, {
+		path: '/search',
+		name: 'search',
+		component: () => import('@/pages/search/search')
 	}
 ]

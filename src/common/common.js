@@ -308,6 +308,7 @@ const numUppercase = (num)=>{
 const modulesData = async (data) => {
 	let returnModulesData = {};
 	returnModulesData.kdxx = data.kdxx?data.kdxx:[];
+	returnModulesData.zjr = data.zjr?data.zjr:[];
 	returnModulesData.businessinfo = data.businessinfo?data.businessinfo:{};
 	returnModulesData.xgr = data.xgr?data.xgr:{};
 	returnModulesData.ldgh=data.ldgh?data.ldgh:[]
@@ -332,7 +333,7 @@ const modulesData = async (data) => {
 //调用原生方法
 const pluginsInit = ()=>{
 	if(window.cordova){
-		pluginsFn('必特思维')
+		pluginsFn('体验区')
 	}else if(!window.cordova){
 		pluginsFn(window.baseConfig.versionType)
 	}

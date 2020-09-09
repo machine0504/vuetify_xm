@@ -15,10 +15,11 @@
                 <v-card-title>输入内容</v-card-title>
                 <v-card-text class="pa-0">
                     <v-divider></v-divider>
-                    <new-show-input v-model="tmpInputValue"
+                    <show-input v-model="tmpInputValue"
+                                v-if="editInputValueDialog"
                                     :use-history="tmpIsUseHistory"
                                     :dw-history="tmpDwInputHistory"
-                                    :gr-history="tmpInputHistory"></new-show-input>
+                                    :gr-history="tmpInputHistory"></show-input>
                     <v-divider></v-divider>
                 </v-card-text>
                 <v-card-actions>
@@ -79,7 +80,7 @@
             </v-card>
         </v-dialog>
 
-        <!--pdf预览-->
+        <!--打印预览-->
         <v-btn @click="printBtnClick"
                fixed
                fab
@@ -159,12 +160,12 @@ import {
     saveContractData,
 } from '@/apis/ctt-ht'
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
-import NewShowInput from '@/pages/ctt/ht/edit-contract/components/NewShowInput'
+import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
 
 export default {
     name: "editContract",
-    components: {NewShowInput},
+    components: {ShowInput},
     data() {
         return {
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
@@ -172,7 +173,6 @@ export default {
             INPUT_TYPE_USE_YW_INFO,
             //控制合同是否可编辑，是否是可签名，是否使用业务数据替换
             isEditable: true,
-            isSignImage: true,
             isReplaceByApplyInfo: true,
             //模版ID
             templateId: '',
@@ -245,6 +245,9 @@ export default {
                 this.inputCfgInfo[inputId] = inputConfig
             }
             if (this.isSignInput(inputConfig)) {
+                //去掉合同内的签名签名，只显示已有签名
+                return
+
                 //签名后直接上传后台
                 const userInfo = JSON.parse(localStorage.getItem('_userinfo'))
                 this.$signature().then(base64 => {
@@ -294,14 +297,14 @@ export default {
                                                 }
                                                 inputDom.innerHTML = html
                                             } else {
-                                                inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                             }
                                         } else {
                                             inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
                                         }
                                     } else {
                                         //签名都从后台操作
-                                        inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                     }
 
                                 }
@@ -314,7 +317,7 @@ export default {
                     this.$message.error('签名失败')
                 })
 
-            } else if (true || inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
+            } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history.privateData[inputId] || []
@@ -509,6 +512,9 @@ export default {
             if (!this.isReplaceByApplyInfo) {
                 return
             }
+            if(!this.isEditable){
+                onlyYwInfo = true
+            }
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
             let htInputIds = []
             if (htnrHtml) {
@@ -565,14 +571,14 @@ export default {
                                         }
                                         inputDom.innerHTML = html
                                     } else {
-                                        inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                     }
                                 } else {
                                     inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
                                 }
                             } else {
                                 //签名都从后台操作
-                                inputDom.innerHTML = `<span class="sign-tip" >点击进行签名</span>`
+                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
                             }
                         } else {
                             if (isFindValue) {
@@ -587,7 +593,7 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (this.history && this.history.privateData && this.history.privateData[inputId]) {
+                        if (!inputDomCfg.value &&this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -597,7 +603,7 @@ export default {
                             } else {
                                 text = ''
                             }
-                            inputDomCfg.value = inputDomCfg.value || text
+                            inputDomCfg.value = text
                             this.setInputDomInnerText(inputDom, text)
                         } else {
                             this.setInputDomInnerText(inputDom)
@@ -858,6 +864,21 @@ export default {
         this.templateId = this.$route.query.wdbm
         this.wdlb = this.$route.query.wdlb
 
+
+
+        if(this.$route.query.canbasedata === 'false'){
+            this.isReplaceByApplyInfo = false
+            this.isEditable = false
+        }else  if(this.$route.query.canedit === 'true'){
+            this.isEditable = true
+        }else if(this.$route.query.canedit === 'false'){
+            this.isEditable = false
+            if(this.$route.query.canbasedata === 'false'){
+                this.isReplaceByApplyInfo = false
+            }
+        }
+
+
         if (!this.templateId && this.ywbh && this.wdlb) {
             //查询合同模版列表
             getWdListByWdlbforYw(this.wdlb, this.ywbh).then(data => {
@@ -1002,6 +1023,7 @@ export default {
             display: inline;
             width: 300px;
             height: 100px;
+            vertical-align: top;
         }
     }
 }

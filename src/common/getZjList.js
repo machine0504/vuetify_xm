@@ -50,7 +50,7 @@ async function getZjList(userinfo, zjlbData, ywbh) {
                 });
             }
         })
-    } else if (window.baseConfig.versionType=='必特思维') {
+    } else if (window.baseConfig.versionType=='体验区') {
         return listData
         //获取token
     } else {

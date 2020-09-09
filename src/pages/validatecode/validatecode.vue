@@ -23,20 +23,41 @@
 												</v-col>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input disabled required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.syq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-input disabled auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 													</v-col>
 												</template>
-												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
+												<!-- <template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input disabled required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-date disabled required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
-												</template>
+												</template> -->
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -111,18 +132,10 @@
 				</div>
 			</template>
 			
-			<!-- 付款信息 -->
-			<template>
-				<jdht :title="jdht" :item="modulesData.jd_gr" v-if="modulesData.jd_gr.length>0" :data="modulesData.businessinfo" :editAble="autofill=='jd_syq'"></jdht>
-			</template>
 			<!-- 收件信息 -->
 			<!-- <template>
 				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
 			</template> -->
-			<!-- 收款信息 -->
-			<template>
-				<!-- <ydht :title="ydht" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo"></ydht> -->
-			</template>
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
@@ -192,11 +205,10 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import gh from "@/components/modules/gh.vue";
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from "@/components/modules/ghd.vue";
-import ydht from "@/components/modules/ydht.vue";
-import jdht from "@/components/modules/jdht.vue";
+
 // import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,jdht,ghd},
+  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ghd},
 	data(){
 		return{
 			formRules,
@@ -236,11 +248,14 @@ export default {
 			express: "EMS快递",
 			//不显示家庭信息
 			jtinfo:0,
-			jdStr:'',
 			yjData:{
 				show:false,
 				yjnr:''
-			}
+			},
+			jdStr:'',
+			ydStr:'',
+			bzjgData:{},
+			skfData:{}
 		}
 	},
 	async activated() {
@@ -294,27 +309,32 @@ export default {
 				btns:[],
 				tip:''
 			};
-			this.jdStr = '';
 			this.yjData = {
 				show:false,
 				yjnr:''
 			}
+			this.jdStr = '';
+			this.ydStr = '';
+			this.bzjgData = {};
+			this.skfData = {};
 			if(this.$route.query.ywbh && this.$route.query.ywxh && this.$route.query.autofill){
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
 				this.ywxh = this.$route.query.ywxh;
 				this.autofill = this.$route.query.autofill;
-				await this.getPageConfigFn(async()=>{
+				await this.getBzjgList(async ()=>{
 					await this.getYwdyFn(async ()=>{
-						await this.getZjlbFn(async()=>{
-							await this.getDetailDataFn(async ()=>{
-								await this.getRightHolderConfirmData(async ()=>{
-									await this.queryhtpageFn();
+						await this.getPageConfigFn(async()=>{
+							await this.getZjlbFn(async()=>{
+								await this.getDetailDataFn(async ()=>{
+									await this.getRightHolderConfirmData(async ()=>{
+										await this.queryhtpageFn();
+									});
 								});
-							})
-						})
-					})
-				})
+							});
+						});
+					});
+				});
 			}else{
 				await this.$loading.hide();
 				await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
@@ -327,6 +347,29 @@ export default {
 			await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
 				if(res.length>0){
 					this.pageConfig = JSON.parse(res[0].px);
+					this.pageConfig.sort.forEach(val=>{
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}
+						if(this.jdStr==''){this.jdStr='将登'}
+						
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
+							this.ydStr = val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
+							this.ydStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
+							this.ydStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
+							this.ydStr=val.showName;
+						}
+						if(this.jdStr==''){this.jdStr='已登'}
+					})
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
@@ -338,6 +381,27 @@ export default {
 				await this.$loading.hide();
 			})
 		},
+		//获取保证企业
+		async getBzjgList(callback){
+			await this.$api.getZjjgjgList().then(async res=>{
+				this.bzjgList = res;
+				if(callback){callback()}
+			})
+		},
+		//保证企业change
+		async bzjgChangeFn(e){
+			this.bzjgList.forEach(val=>{
+				if(val.zjhm==e){
+					this.bzjgData.xh = val.dwxh;
+					this.bzjgData.qc = val.dwqch;
+					this.bzjgData.zjlb = val.zjlb;
+					this.bzjgData.zjhm = val.zjhm;
+					this.bzjgData.khyh = val.khyh;
+					this.bzjgData.yhzh = val.yhzh;
+					this.bzjgData.zjrlb = val.zhlb;
+				}
+			})
+		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -345,19 +409,6 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
-				this.pageConfig.sort.forEach(val=>{
-					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
-						this.jdStr=val.showName;
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
-						this.jdStr=val.showName;
-					}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
-						this.jdStr=val.showName;
-					}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
-						this.jdStr=val.showName;
-					}
-					if(this.jdStr==''){this.jdStr='将登'}
-				})
-				console.log('jdStr：',this.jdStr)
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -409,6 +460,23 @@ export default {
 					}
 				}
 				
+				//付款方选项
+				this.modulesData.yd_gr.forEach(val=>{
+					if((val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='承租方'||val.grlb=='被限制方')&&val.khyh&&val.yhzh){
+						this.skfData = {
+							grqch:val.grqch,
+							zjhm:val.zjhm,
+							khyh:val.khyh,
+							yhzh:val.yhzh
+						}
+					}
+				})
+				//zjr
+				this.modulesData.zjr.forEach(val=>{
+					if(val.zjrlb=='资金托管'){
+						this.bzjgData = val;
+					}
+				})
 				
 				if(callback){callback()}
 			}).catch(async err=>{
@@ -686,7 +754,7 @@ export default {
 						await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr}).then(async res=>{
 							await this.$loading.hide();
 							await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-								await this.$bit.router.replace('/list');
+								await this.$bit.router.replace('/list',{ywxh:this.ywxh});
 							}}])
 						}).catch(async err=>{
 							await this.$loading.hide();

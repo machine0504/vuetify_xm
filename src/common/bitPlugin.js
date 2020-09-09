@@ -3,7 +3,7 @@
 const pluginsFn = (versionType)=>{
 	let plugins = {};
 	//亚马逊 cordova
-	if(versionType=='必特思维'){
+	if(versionType.indexOf('体验区')!=-1){
 		//人脸识别 
 		plugins.bitKyc = async (kycObj)=>{
 			let kycObjData = {url: window.baseConfig.baseUrl,...kycObj}
@@ -73,7 +73,7 @@ const pluginsFn = (versionType)=>{
 	}
 	
 	//铜陵市 皖事通
-	if(versionType=='铜陵'){
+	if(versionType.indexOf('铜陵')!=-1){
 		//人脸识别
 		plugins.bitKyc = async (kycObj)=>{
 			return new Promise((resolve, reject) => {
@@ -82,7 +82,7 @@ const pluginsFn = (versionType)=>{
 						action: 'ALIFacePlugin.faceConfirmParam',
 						params: { name: kycObj.grqch, code: kycObj.zjhm },
 						success: function (res) {
-							if (res.flag == true) {
+							if (res.flag+'' == 'true') {
 								res.msg = '活体核验成功';
 								resolve(res)
 							} else {
@@ -102,9 +102,7 @@ const pluginsFn = (versionType)=>{
 		//扫描
 		plugins.bitScan = async ()=>{
 			return new Promise((resolve, reject) => {
-				console.log(1)
 				if (window.croods) {
-					console.log(2)
 					window.croods.scanQRCode({
 						success: function (res) {
 							res.text = res.result;
@@ -142,7 +140,7 @@ const pluginsFn = (versionType)=>{
 	}
 	
 	//连云港市 我的连云港
-	if(versionType=='连云港'){
+	if(versionType.indexOf('连云港')!=-1){
 		let js_sdk_lyg_config = {app_key:'WDLYG_BDCDJJYSSYTHPT',version:'V2.0.1'};
 		//获取登录信息
 		plugins.getUserInfo = async ()=>{
