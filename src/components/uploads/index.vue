@@ -45,30 +45,30 @@
         <v-dialog v-model="dialog" max-width="290">
           <v-list>
             <v-list-item-group color="primary">
-              <v-list-item>
-                <v-list-item-icon>
-                  <v-icon>mdi-folder-image</v-icon>
-                </v-list-item-icon>
-                <v-list-item-content>
-                  <v-list-item-title style="position:relative">
-                    <div style="position:absolute">相册上传</div>
-                    <input
-                      type="file"
-                      @change="uploadFile1($event)"
-                      title
-                      class="upload-file"
-                      ref="inputer"
-                      accept="image/*"
-                      mutiple="mutiple"
-                      :capture="platform ? ios : android"
-                    />
-                  </v-list-item-title>
-                </v-list-item-content>
+              <v-list-item style="relative">
+                <input
+                  type="file"
+                  @change="uploadFile1($event)"
+                  title
+                  class="upload-file"
+                  ref="inputer"
+                  accept="image/*"
+                  mutiple="mutiple"
+                  :capture="platform ? ios : android"
+                />
+                  <!-- <v-list-item-icon>
+                    <v-icon>mdi-folder-image</v-icon>
+                  </v-list-item-icon> -->
+                  <v-list-item-content>
+                    <v-list-item-title>
+                      <v-list-item-title>相册上传</v-list-item-title>
+                    </v-list-item-title>
+                  </v-list-item-content>
               </v-list-item>
               <v-list-item @click="carmerFold" v-if="cordovash">
-                <v-list-item-icon>
+                <!-- <v-list-item-icon>
                   <v-icon>mdi-smoke-detector</v-icon>
-                </v-list-item-icon>
+                </v-list-item-icon> -->
                 <v-list-item-content>
                   <v-list-item-title>拍照上传</v-list-item-title>
                 </v-list-item-content>
@@ -143,22 +143,24 @@ export default {
     },
     //拍照上传
     carmerFold() {
-	  this.dialog = false;
-	  let cordova = window.cordova;
-	  const that = this;
+      this.dialog = false;
+      let cordova = window.cordova;
+      const that = this;
       if (cordova) {
         navigator.camera.getPicture(takeSuccess, onFail, {
           quality: 50, //像素质量[0,100]
-          destinationType: Camera.DestinationType.DATA_URL
+          destinationType: Camera.DestinationType.DATA_URL,
         });
         //成功回调
-         function takeSuccess(imageData) {
-           that.$http.post("/file/upload", {
+        function takeSuccess(imageData) {
+          that.$http
+            .post("/file/upload", {
               zjxh: that.wjxh,
               ywbh: that.ywbh,
               zjmc: that.wjmc,
               imgdata: imageData,
-            }).then((res) => {
+            })
+            .then((res) => {
               that.uoloadList.push(res);
             });
         }
@@ -291,13 +293,14 @@ export default {
 </script>
 <style scoped>
 .upload-file {
-  width: 202px !important;
-  height: 20px !important;
+  width: 258px !important;
+  height: 56px !important;
   opacity: 0;
   padding-top: 0px !important;
   margin-top: 0px !important;
   z-index: 1;
   cursor: pointer;
+  position: absolute;
 }
 .upload {
   width: 90px;

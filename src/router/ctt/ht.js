@@ -59,18 +59,6 @@ export default [
         component: () => import('@/pages/ctt/ht/clfwqjjht'),
         meta:{ title: '存量房网签居间合同',cttBar: true}
     },
-    // {
-    //     path: 'ht/editTemplate',
-    //     name: 'ctt-ht-template-edit',
-    //     component: () => import('@/pages/ctt/ht/custom-template/AdminTemplateEditOnePage'),
-    //     meta:{ title: '合同模版编辑',cttBar: true}
-    // },
-    // {
-    //     path: 'ht/editContract',
-    //     name: 'ctt-ht-contract-edit',
-    //     component: () => import('@/pages/ctt/ht/custom-template/ContractEditOnePage'),
-    //     meta:{ title: '合同编辑',cttBar: true}
-    // },
     {
         path: 'ht/clfmm',
         name: 'ctt-ht-clfmm',
