@@ -473,7 +473,9 @@ export const applyItems = (keyword) =>{
 
 let joinArrayObjProp = (arr, prop) => {
     arr = arr.map(one => one[prop]).filter(data => data)
-    return arr.filter((item, index) => arr.indexOf(item, 0) === index).join(',')
+    // return arr.filter((item, index) => arr.indexOf(item, 0) === index).join('/')
+    //去掉去重
+    return arr.join('/')
 }
 
 let arrayObjProp = (arr, prop) => {
@@ -539,7 +541,7 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     ydqResult = ydqResult[0] || {}
 
     //不动产
-    let ydwResult = data.jdw || []
+    let ydwResult = data.ydw || []
     ydwResult = ydwResult[0] || {}
 
     let jdwResult = ydwResult
