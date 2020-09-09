@@ -35,13 +35,15 @@
 														<bit-input required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select>
+														<bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete>
+														<!-- <bit-select required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select>
+														<bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete>
+														<!-- <bit-select required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+														<bit-input required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input required uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
@@ -288,6 +290,8 @@ export default {
 					this.bzjgData.zjrlb = val.zhlb;
 				}
 			})
+			this.$forceUpdate()
+			console.log(77555,this.bzjgData)
 		},
 		//skf change
 		async skfChangeFn(e){

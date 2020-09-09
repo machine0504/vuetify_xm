@@ -52,7 +52,8 @@
 															<bit-input disabled required auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
 														</template>
 														<template v-else>
-															<bit-select  required auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select>
+															<bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete>
+															<!-- <bit-select  required auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select> -->
 														</template>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -60,7 +61,8 @@
 															<bit-input disabled required auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
 														</template>
 														<template v-else>
-															<bit-select  required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select>
+															<bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete>
+															<!-- <bit-select  required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select> -->
 														</template>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -507,7 +509,7 @@ export default {
 					this.bzjgData.zjrlb = val.zhlb;
 				}
 			})
-			console.log(99988,this.bzjgListChild)
+			this.$forceUpdate();
 		},
 		//skf change
 		async skfChangeFn(e){
