@@ -1,401 +1,103 @@
-
 <template>
 	<div class="page-list pa-4" v-if="!isLoad">
-		<!-- 查询 -->
-		<template>
-			<div class="search-div">
-				<div class="l" v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))">
-					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
-					<bit-input required class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
-					<template v-if="ywdy && ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && (ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1)">
-						<bit-select class="search-input type" label="是否已网签" v-model="keyword.type" :items="[{text:'否',value:'nocontract'},{text:'是',value:'hascontract'}]"></bit-select>
-						<bit-input class="search-input htbh" v-if="keyword.type=='hascontract'" label="合同编号" v-model="keyword.jyywzmzsh"></bit-input>
-					</template>
-					<bit-input class="search-input cqzh" label="产权证号" v-if="ywdy && ywdy.hddy.llywmc.indexOf('存量房')!=-1" v-model="keyword.djywzmzsh"></bit-input>
-				</div>
-				<div class="r" v-if="ignoreLb.includes(grInfo.dqdwlb)">
-					<bit-input v-if="listType=='LSJL'" class="search-input ywbh" label="业务编号" v-model="keyword.ywbh"></bit-input>
-					<bit-input v-if="listType!='LSJL'" class="search-input zl" label="坐落" v-model="keyword.zl"></bit-input>
-					<v-btn class="search-btn mb-2 ml-2" large color="primary" @click="searchFn"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-magnify</v-icon>搜索</v-btn>
-					<id-card-read-tl v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))&&versionType=='铜陵'&&$bit.deviceType=='PC'" @read="idCardReadTlFn"></id-card-read-tl>
-				</div>
-			</div>
-		</template>
-		<!-- 查询结果 -->
-		<template>
-			<div class="result-div mt-4 mt-md-8 mt-lg-10">
-				<v-data-table
-					class="bit-table"
-					:headers="headers"
-					:items="listData"
-					item-key="listitem"
-					:page="+currPageNo"
-					:items-per-page="+pageSize"
-					mobile-breakpoint="960"
-					hide-default-footer
-					fixed-header
-				>
-					<!-- 按钮 -->
-					<template v-slot:item.btns="{ item }">
-						<!-- 业务办理 幢 -->
-						<template v-if="listType == 'YWBLZH'">
-							<v-btn class="ml-1 l0" color="primary" @click="goLPBFn(item)">
-								楼盘表
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" @click="goMapFn(item)">
-								地图
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-						</template>
-						<!-- 业务办理 房 -->
-						<template v-if="listType == 'YWBLF'">
-							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
-								申请
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-						</template>
-						<!-- 历史记录 单位/个人 -->
-						<template v-if="listType == 'LSJL'">
-							<v-btn v-if="item.hdmc=='申请'&&item.cjrxh==grInfo.grxh" class="ml-1 l0" color="error" @click="revokeFn(item)">
-								取消
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
-								进度
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" @click="goDetailFn(item)">
-								详情
-								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn>
-						</template>
-					</template>
-					
-					<!-- 是否查封 -->
-					<template v-slot:item.sfcf="{ item }">
-						<!-- 业务办理 房 -->
-						<template v-if="listType == 'YWBLF'">
-							<span v-if="item.sfcf=='是'" style="color: #ff5252;font-weight: 700;">{{item.sfcf}}</span>
-							<span v-else style="font-weight: 700;">{{item.sfcf}}</span>
-						</template>
-					</template>
-					
-					<!-- 是否抵押 -->
-					<template v-slot:item.sfdy="{ item }">
-						<!-- 业务办理 房 -->
-						<template v-if="listType == 'YWBLF'">
-							<span v-if="item.sfdy=='是'" style="color: #ff5252;font-weight: 700;">{{item.sfdy}}</span>
-							<span v-else style="font-weight: 700;">{{item.sfdy}}</span>
-						</template>
-					</template>
-					
-					<!-- 未获取到或匹配到数据 -->
-					<template v-slot:no-data>
-						<bit-empty tip=""></bit-empty>
-					</template>
-					<template v-slot:no-results>
-						<bit-empty tip=""></bit-empty>
-					</template>
-				</v-data-table>
-				
-				<!-- <v-pagination
-					v-if="+pageTotal > 1 && listType != 'KFQY'"
-					class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10"
-					style="justify-content: flex-end;"
-					v-model="currPageNo"
-					:length="+pageTotal"
-				></v-pagination>
-				<v-pagination
-					v-if="listType == 'KFQY' && +listData.length > 0"
-					class="mt-4 mt-md-8 mt-lg-10 px-4 px-md-8 px-lg-10"
-					style="justify-content: flex-end;"
-					v-model="currPageNo"
-					:length="Math.ceil(+listData.length / +pageSize)"
-				></v-pagination> -->
-			</div>
-		</template>
+		<div class="record-div">
+			<template v-if="recordList.length>0">
+				<v-card class="mb-5" v-for="(record,index) in recordList" :key="index">
+					<v-card-text class="pa-2 pb-3">
+						<v-row class="pa-0 ma-0">
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="业务编号" v-model="record.ywbh"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="当前步骤" v-model="record.hdmc"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="业务名称" v-model="record.sjywmc"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<bit-input disabled auto-grow label="创建时间" v-model="record.cjsj"></bit-input>
+							</v-col>
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
+								<bit-input disabled auto-grow label="坐落" v-model="record.zl"></bit-input>
+							</v-col>
+						</v-row>
+						<div class="btn-div mt-2" style="display: flex;justify-content: space-around;align-items: center;flex-wrap: nowrap;">
+							<v-btn class="ml-1" color="error" v-if="record.hdmc=='申请'&&record.cjrxh==grInfo.grxh" @click="revokeFn(record)">取消申请</v-btn>
+							<v-btn class="ml-1" color="primary" @click="goProcessFn(record)">查看进度</v-btn>
+							<v-btn class="ml-1" color="primary" @click="goDetailFn(record)">详情</v-btn>
+						</div>
+					</v-card-text>
+				</v-card>
+			</template>
+			<template v-if="recordList.length==0">
+				<bit-empty tip=""></bit-empty>
+			</template>
+		</div>
+		<div class="create-btn-div">
+			<span class="create-btn" title="新建" @click.prevent="createFn">新建</span>
+		</div>
 	</div>
 </template>
 
 <script>
 export default {
 	name: 'list',
-	components: {
-		idCardReadTl: () => import('@/components/idCardReadTl/idCardReadTl'),
-	},
+	components: {},
 	data() {
 		return {
+			isLoad:true,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-			ywdy: null,
-			ywxh: '',
-			isLoad: true,
-			keyword:{},
+			ywxh:null,
 			currPageNo: 1, //当前页
 			pageSize: 10000, //每页显示多少
 			pageTotal: 0, //总页数
 			total: 0, //总数
-			headers: [],
-			listData: [],
-			ignoreLb:['经纪企业','住建/房管','资规局','法院','银行'],
-			searchedKeyword:{}
+			recordList:[]
 		};
 	},
 	async mounted() {
-		this.versionType = window.baseConfig.versionType;
-		//判断类别 有无ywxh
-		if (this.$route.query.ywxh) {
-			this.ywxh = this.$route.query.ywxh;
-			this.listType = 'YWBL';
-		}else{
-			this.listType = 'LSJL';
-		}
-		let keyword = this.$bit.session.getItem('_keyword')?JSON.parse(this.$bit.session.getItem('_keyword')):{};
-		if(this.ignoreLb.includes(this.grInfo.dqdwlb)&&this.listType!='LSJL'){
-			this.keyword.grqch = keyword.grqch?keyword.grqch:'';
-			this.keyword.zjhm = keyword.zjhm?keyword.zjhm:'';
-			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
-			this.keyword.zl = keyword.zl?keyword.zl:'';
-		}else{
-			this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
-			this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
-			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
-			this.keyword.zl = keyword.zl?keyword.zl:'';
-		}
-		this.$bit.session.removeItem('_keyword');
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
-		if(from.path=='/index'){
-			let session = sessionStorage || window.sessionStorage;
-			session.removeItem('_keyword');
-		}
 		next();
 	},
 	methods: {
-		//读取身份证
-		idCardReadTlFn(res){
-			this.keyword.grqch = res.partyName;
-			this.keyword.zjhm = res.certNumber;
-			this.searchFn();
-		},
-		//初始化 列表类型:YWBLZH 业务办理  LSJL历史记录
-		async init() {
-			window.scrollTo(0,0);
-			this.isLoad = true;
-			this.listData = [];
-			if(this.listType == 'YWBL'||this.listType == 'YWBLZH'||this.listType == 'YWBLF'){
-				await this.getYwdyFn();
-			}else if(this.listType == 'LSJL'){
-				console.log('列表类型:', this.listType);
-				await this.getGridData();
+		//初始化
+		async init(){
+			this.recordList = [];
+			if (this.$route.query.ywxh){
+				this.ywxh = this.$route.query.ywxh;
+				await this.getRecordListFn()
 			}else{
-				this.$confirm('类型错误!',[{text:'知道了'}])
+				await this.$confirm('ywxh不存在!',[{text:'知道了'}])
 			}
 		},
-		//根据ywxh获取业务定义
-		async getYwdyFn() {
+		//获取历史记录
+		async getRecordListFn(){
 			await this.$loading.show();
-			await this.$api.getYwdy({
-					ywmcxh: this.ywxh
-				}).then(async res => {
-					this.ywdy = res;
-					if (this.ywdy.ywxl.length == 0) {
-						this.ywdy.ywxl.push(this.ywdy.hddy);
-					}
-					if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-						//房
-						this.listType = 'YWBLF';
-						console.log('列表类型:', this.listType);
-						if(!this.keyword.zjhm||this.keyword.zjhm==''){
-							console.log('list不初始加载');
-							this.isLoad = false;
-							await this.$loading.hide();
-						}else{
-							console.log('list初始加载');
-							await this.getFDataFn();
-						}
-						
-					}else{
-						//幢
-						this.listType = 'YWBLZH';
-						console.log('列表类型:', this.listType);
-						await this.getZhDataFn();
-					}
-				});
-		},
-		//获取历史记录（单位/个人）
-		async getGridData() {
-			await this.$loading.show();
-			if(!this.keyword.zjhm||this.keyword.zjhm==''){
-				await this.$loading.hide();
-				this.isLoad = false;
-				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
-			}else{
-				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
-				let gridData = gridData = {
-						rows: this.pageSize,
-						page: this.currPageNo,
-						type: this.grInfo.dwinfo?'company':'',
-						query:{
-							...this.keyword
-						}
-					};
-				await this.$api.getHandleBussDataList(gridData).then(async res => {
-						if(res.rows.length>0){
-							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
-							this.listData = res.rows;
-							this.pageSize = +res.pageSize;
-							this.currPageNo = +res.currPageNo;
-							this.pageTotal = +res.pageTotal;
-							this.total = +res.total;
-							this.headers = [
-								{ text: '创建时间', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'cjsj' },
-								{ text: '业务编号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'ywbh' },
-								{ text: '业务名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'sjywmc' },
-								{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zl' },
-								{ text: '当前步骤', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'hdmc' },
-								{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '25%', value: 'btns' }
-							];
-							this.isLoad = false;
-							await this.$loading.hide();
-						}else{
-							this.isLoad = false;
-							await this.$loading.hide();
-						}
-					}).catch(err => {
-						this.isLoad = false;
-					});
-			}
-		},
-		//获取幢列表
-		async getZhDataFn() {
-			await this.$loading.show();
-			if(!this.keyword.zjhm||this.keyword.zjhm==''){
-				await this.$loading.hide();
-				this.isLoad = false;
-				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
-			}else{
-				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
-				await this.$api.getLpbZh1({ ...this.keyword,ywxh: this.ywxh}).then(async res => {
-						if (res.zh1.length > 0) {
-							this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
-							this.headers = [
-								{ text: '小区/院号', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'xqyh' },
-								// { text: '幢号', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'lh' },
-								{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', width: '30%', value: 'zl' },
-								{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
-							];
-							this.listData = res.zh1;
-							this.isLoad = false;
-							await this.$loading.hide();
-						} else {
-							await this.$loading.hide();
-							this.isLoad = false;
-						}
-					}).catch(err => {
-						this.isLoad = false;
-					});
-			}
-		},
-		//获取房列表
-		async getFDataFn(){
-			if(!this.keyword.zjhm||this.keyword.zjhm==''){
-				await this.$loading.hide();
-				this.isLoad = false;
-				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
-			}else{
-				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
-				await this.$http.post('/v2/business/bdc/house/list',{ ...this.keyword,ywxh: this.ywxh,houseType:this.ywdy.hddy.llywmc.indexOf('存量房')!=-1?'存量房':''}).then(async res=>{
-					if(res.length>0){
-						this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
-						this.headers = [
-							{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
-							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
-							{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfcf' },
-							{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfdy' },
-							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
-						];
-						this.listData = res;
-						this.isLoad = false;
-						await this.$loading.hide();
-					}else{
-						await this.$loading.hide();
-						this.isLoad = false;
-					}
-				}).catch(err => {
-						this.isLoad = false;
-					});
-			}
-		},
-		//键盘
-		keydownFn(e){
-			if(e.keyCode==13){
-				this.searchFn();
-			}
-		},
-		//搜索
-		async searchFn() {
-			await document.activeElement.blur();
-			let canSearch = false;
-			if(this.keyword.type == 'hascontract'){
-				if(this.keyword.jyywzmzsh && this.keyword.jyywzmzsh!=''){
-					canSearch = true;
-				}else{
-					await this.$message.warning('请输入合同编号!');
-					return false;
+			let gridData = gridData = {
+				rows: this.pageSize,
+				page: this.currPageNo,
+				query:{
+					ywxh:this.ywxh,
+					type: 1,
 				}
-			}
-			if(this.keyword.zjhm == ''||!this.keyword.zjhm){
-				await this.$message.warning('请输入证件号码!');
-				return false;
-			}
-			this.currPageNo = 1;
-			this.init();
+			};
+			await this.$api.getHandleBussDataList(gridData).then(async res=>{
+				this.recordList = res.rows;
+				this.isLoad = false;
+				await this.$loading.hide();
+				console.log('历史记录:',res)
+			}).catch(async err=>{
+				this.isLoad = false;
+				await this.$loading.hide();
+			})
 		},
-		//楼盘表
-		goLPBFn(item) {
-			this.$bit.router.push('/louPanBiao', { ...this.searchedKeyword,hdczqllb:this.ywdy.hddy.hdczqllb, zhdjdydm: item.zhdjdydm, lh: encodeURIComponent(item.lh), zxh: item.zxh, kfdwmc:encodeURIComponent(item.kfdwmc), ywxh: this.ywxh });
-		},
-		//申请
-		async goApplyFn(item){
-			let path ;
-			if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
-			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-			    	path = "/applyzy_gov";//转移 政府
-			    }else{
-			    	path = "/applyzy_self";//转移 自行成交
-			    } 
-			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
-			    path = "/applygrm";//更名
-			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更物") != -1){
-			    path = "/applygw";//更物
-			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更内容") != -1){
-			    path = "/applygnr";//更内容
+		//新建业务
+		createFn(){
+			if(this.ywxh){
+				this.$bit.router.push('/list1',{ywxh:this.ywxh});
 			}
-			console.log(path)
-			if(path){
-				//判断能否出售
-				let yzData = {};
-				yzData.ywxh = this.ywxh;
-				yzData.fwxx = [{
-					hxh:item.hxh?item.hxh:'',
-					fbm:item.fbm,
-					bdcdyh:item.hdjdydm
-				}];
-				if(item.infoComplete&&item.infoComplete==true){
-					await this.$http.post("/v2/business/validateCanDone", yzData).then(async res=>{
-						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
-					})
-				}else{
-					await this.$confirm(`${item.infoCompleteTips}`,[{text:'知道了'}])
-				}
-			}
-		},
-		//地图
-		goMapFn(item){
-			console.log(item)
-			this.$bit.router.push('/mymap',{searchkey:item.zhdjdydm?item.zhdjdydm:(item.hdjdydm?item.hdjdydm:'')})
 		},
 		//流程进度
 		goProcessFn(item) {
@@ -403,8 +105,7 @@ export default {
 				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			}else{
 				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywmcxh });
-			}
-			
+			}	
 		},
 		//详情
 		async goDetailFn(item) {
@@ -421,68 +122,36 @@ export default {
 				await this.$loading.hide();
 				await this.init();
 			})
-		}
+		}	
 	}
 };
 </script>
 
 <style lang="scss" scoped>
-.btn-div {
-	margin-bottom: 5px;
+.create-btn-div{
+	position: fixed;
+	right:60px;
+	bottom: 30px;
+	z-index: 4;
 	display: flex;
-	justify-content: flex-end;
+	flex-direction: column;
+	justify-content: center;
 	align-items: center;
 }
-
-.l0 {
-	letter-spacing: 0 !important;
+.create-btn{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #1976d2;
+	color: #fff;
+	width: 50px;
+	height: 50px;
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: 1;
+	position: relative;
+	cursor: pointer;
+	margin-top: 1px;
+	font-size: 15px;
 }
-
-@media screen and (min-width: 960px) {
-	.search-div{
-		width: 100%;
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		flex-wrap: nowrap;
-		flex-direction: column;
-		.l{
-			width: 100%;
-			display: flex;
-			justify-content: flex-start;
-			align-items: center;
-			flex-wrap: nowrap;
-			padding: 0 8px;
-			.search-input{
-				flex: 2;
-				margin-right:10px;
-				&.type{
-					flex: 1;
-				}
-			}
-		}
-		.r{
-			width: 100%;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			flex-wrap: nowrap;
-			padding: 0 8px;
-			margin-bottom: 10px;
-			.search-input{
-				flex: 2;
-				margin-right:20px;
-			}
-		}
-	}
-}
-@media screen and (max-width: 959px) {
-	.search-div{
-		.r{
-			text-align: right;
-		}
-	}
-}
-
-
 </style>

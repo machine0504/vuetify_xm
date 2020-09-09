@@ -119,5 +119,9 @@ export default [{
 		path: '/scan',
 		name: 'scan',
 		component: () => import('@/pages/scan/scan')
+	}, {
+		path: '/search',
+		name: 'search',
+		component: () => import('@/pages/search/search')
 	}
 ]
