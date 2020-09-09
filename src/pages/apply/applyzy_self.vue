@@ -35,11 +35,13 @@
 														<bit-input required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete>
+														<bit-input required auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+														<!-- <bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
 														<!-- <bit-select required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete>
+														<bit-input required auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+														<!-- <bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
 														<!-- <bit-select required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -475,6 +477,7 @@ export default {
 				}
 				this.modulesData.zjr = [];
 				this.modulesData.zjr.push(this.bzjgData);
+				this.bzjgData.zjrlb='资金托管';
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
