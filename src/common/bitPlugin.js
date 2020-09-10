@@ -280,11 +280,12 @@ const pluginsFn = (versionType)=>{
 	
 	//盐城市 我的盐城
 	if(versionType=='盐城'){
-		if (sc.isYCSMT()) {//我的盐城平台
-			let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
-			//人脸识别
-			plugins.bitKyc = async (kycObj)=>{
-				return new Promise(async(resolve, reject)=>{
+		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
+		//人脸识别
+		plugins.bitKyc = async (kycObj)=>{
+			return new Promise(async(resolve, reject)=>{
+
+				if (sc.isYCSMT()) {//我的盐城平台
 					sc.faceCheck(
 						{
 							appId: APPID // 政企号appid
@@ -317,31 +318,40 @@ const pluginsFn = (versionType)=>{
 							// alert(JSON.stringify(res))
 						}
 					)
-	
-				});
-			};
-	
-			//扫描
-			plugins.bitScan = async ()=>{
-				return new Promise(async(resolve, reject)=>{
+				}else {
+					//其他平台
+					reject("请从'我的盐城APP'进入")
+				}
+
+			});
+		};
+
+
+		plugins.bitScan = async ()=>{
+			return new Promise(async(resolve, reject)=>{
+				if (sc.isYCSMT()) {//我的盐城平台
 					sc.qrCode(function(res) {
 						if (res.code === 0) {
-						  // 成功
+						// 成功
 						//   console.log(res.data.scanString);
-						  resolve({text:res.data.scanString,result:res.data.scanString});
+						resolve({text:res.data.scanString,result:res.data.scanString});
 						} else {
-						  // 失败
-						  reject(`${res.data}`);
+						// 失败
+						reject(`${res.data}`);
 						}
-					  });
-	
-				});
-			};
-	
-	
-			//分享
-			plugins.bitShare = async (shareObj)=>{
-				return new Promise(async(resolve, reject)=>{
+					});
+				}else {
+					//其他平台
+					reject("请从'我的盐城APP'进入")
+				}
+			});
+		};
+
+
+		//分享
+		plugins.bitShare = async (shareObj)=>{
+			return new Promise(async(resolve, reject)=>{
+				if (sc.isYCSMT()) {//我的盐城平台
 					sc.share(
 						{
 							image: shareObj.imageUrl,
@@ -350,23 +360,20 @@ const pluginsFn = (versionType)=>{
 							shareUrl: shareObj.imageUrl
 						},
 						function(res) {
-						  if (res.code === 0) {
+						if (res.code === 0) {
 							// 成功
-						  } else {
+						} else {
 							reject(res.data);
-						  }
 						}
-					  );
-				});
-			};
-		}
-		else {
-			//其他平台
-			this.$confirm("请从'我的盐城APP'进入",[{text:'知道了',onPress:()=>{
-				reject("请从'我的盐城APP'进入")
-			}}])
-		}
+						}
+					);
+				}else {
+					//其他平台
+					reject("请从'我的盐城APP'进入")
+				}
 
+			});
+		};
 
 	}
 	window.bitPlugins = plugins
