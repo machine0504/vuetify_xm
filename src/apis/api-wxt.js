@@ -7,6 +7,9 @@ const getGrInfo = () => http.get('/v1/user/getSession',{bitload:false});
 //获取幢列表
 const getLpbZh1 = async (data) => http.post('/businesslpb/getLpbZh1',data,{bitload:false});
 
+//获取房列表
+const getClfList = async (data) => http.post('/v2/business/bdc/house/list',data,{bitload:false});
+
 //获取pageConf
 const getPageConfig = async (data) => http.get('/restGridController/getAllGridData',{params:{_code:'202007300001',...data},bitload:false});
 
@@ -68,6 +71,7 @@ const getZjjgjgList = async (data) => http.get('/organization/getZjjgjgList',{pa
 export default {
 	getGrInfo,
 	getLpbZh1,
+	getClfList,
 	getPageConfig,
 	getGrlbDic,
 	getHouseDetail,

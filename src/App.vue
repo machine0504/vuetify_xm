@@ -226,7 +226,7 @@ export default {
 				    		{
 				    			text: `切换到${res.city}`,
 				    			onPress: () => {
-				    				this.changeBaseUrl(res.city)
+				    				this.changeBaseUrl(null,res.city)
 				    			}
 				    		}
 				    	]);
@@ -413,7 +413,7 @@ export default {
 		//字典获取
 		async getTempSelectList() {
 			//数据字典
-			await this.$http.get('/dictionary/all', { bitload: false }).then(async res => {
+			await this.$http.get('/dictionary/all', { bitload: false ,errorHandle:false}).then(async res => {
 				let tempSelectList = {};
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
