@@ -108,6 +108,7 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	text-align-last: justify;
 	color: #666;
 }
+
 .bit-select-com.v-text-field .v-text-field__prefix::after{
 	content: ':';
 	position: absolute;
@@ -238,6 +239,10 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	justify-content: center;
 	align-items: center;
 	padding-top: 5px;
+}
+.bit-input-com.v-input.color-red textarea{
+	color: #ff5252 !important;
+	font-weight: 700;
 }
 .bit-input-com.v-input.bit-required .v-text-field__prefix,.bit-input-com.v-input.bit-required .v-text-field__prefix::after{
 	color: #ff5252 !important;
