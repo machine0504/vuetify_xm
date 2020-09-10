@@ -2,6 +2,7 @@
 	<span></span>
 </template>
 <script>
+/*eslint-disable*/
 export default {
 	components: {},
 	data() {
