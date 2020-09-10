@@ -26,27 +26,29 @@
 														<bit-input required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select required auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm"  @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+														<bit-select auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm"  @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"  :rules="formRules.NOEmpty"></bit-input>
+														<bit-input auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+														<bit-input auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete>
-														<!-- <bit-select required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
+														<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+														<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+														<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-select> -->
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete>
-														<!-- <bit-select required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
+														<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+														<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+														<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-select> -->
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
+														<bit-input auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input required uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
 													</v-col>
 												</template>
 												<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
@@ -475,6 +477,7 @@ export default {
 				}
 				this.modulesData.zjr = [];
 				this.modulesData.zjr.push(this.bzjgData);
+				this.bzjgData.zjrlb='资金托管';
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;

@@ -33,44 +33,49 @@
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="成交价格" v-model="modulesData.yd_ql.syq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
-															<bit-input disabled required auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
-														</template>
-														<template v-else>
-															<bit-select required auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm" @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
-														</template>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"  :rules="formRules.NOEmpty"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh" :rules="formRules.NOEmpty"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
-															<bit-input disabled required auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
-														</template>
-														<template v-else>
-															<bit-autocomplete required auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete>
-															<!-- <bit-select  required auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select> -->
-														</template>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
-															<bit-input disabled required auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
-														</template>
-														<template v-else>
-															<bit-autocomplete required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete>
-															<!-- <bit-select  required auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select> -->
-														</template>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh" :rules="formRules.NOEmpty"></bit-input>
-													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
-													</v-col>
+													<template v-if="!ignoreLb.includes(grInfo.dqdwlb)">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
+																<bit-input disabled auto-grow :label="ydStr+'开户名称'" v-model="skfData.grqch"></bit-input>
+															</template>
+															<template v-else>
+																<bit-select auto-grow :label="ydStr+'开户名称'" v-model="skfData.zjhm" @change="skfChangeFn" :items="skfOpts" itemValue="zjhm" itemText="grqch"></bit-select>
+															</template>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" auto-grow :label="ydStr+'开户行'" v-model="skfData.khyh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" auto-grow :label="ydStr+'银行账号'" v-model="skfData.yhzh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
+																<bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+															</template>
+															<template v-else>
+																<bit-input auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
+																<!-- <bit-autocomplete auto-grow label="保证企业全称" v-model="bzjgData.qc" @change="bzjgChangeFn" :items="bzjgList" itemValue="dwqch" itemText="dwqch" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+																<!-- <bit-select auto-grow label="保证企业全称" v-model="bzjgData.qc" :items="bzjgList" itemValue="dwqch" itemText="dwqch"></bit-select> -->
+															</template>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<template v-if="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1">
+																<bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+															</template>
+															<template v-else>
+																<bit-input auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
+																<!-- <bit-autocomplete auto-grow label="保证企业开户行" v-model="bzjgData.khyh" @change="bzjgListChangeFn" :items="bzjgListChild" itemValue="khyh" itemText="khyh" :rules="formRules.NOEmpty"></bit-autocomplete> -->
+																<!-- <bit-select auto-grow label="保证企业开户行" v-model="bzjgData.khyh" :items="bzjgListChild" itemValue="khyh" itemText="khyh"></bit-select> -->
+															</template>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" auto-grow label="保证企业银行账号" v-model="bzjgData.yhzh"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" uppercase auto-grow label="托管金额" v-model="bzjgData.cjjg" suffix="元"></bit-input>
+														</v-col>
+													</template>
+													
 												</template>
 												<!-- <template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -890,7 +895,7 @@ export default {
 								//本人未同意
 								if(this.roleTypeData.isYdXgr=='是'){
 									if(this.roleTypeData.ydLen==1){
-										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给${jdStr}`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);});}}]}
+										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给${jdStr}`,color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);});});}}]}
 									}else{
 										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给其他${ydStr}同意`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(ydStr,'/detail','');});}}]}
 									}
@@ -1108,7 +1113,9 @@ export default {
 		},
 		//签名确认
 		async signature(callback){
+			await this.$loading.hide();
 			await this.$signature().then(async base64=>{
+				await this.$loading.show();
 				await this.$http.post("/file/upload", {zjxh: 15,ywbh: this.ywbh,zjmc: '电子签名',ywmcxh:-1,czzt:this.grInfo.grqch,czztdm:this.grInfo.zjhm,imgdata: base64.split(',')[1],suffix:'png'}).then(async res=>{
 					if (callback) {callback();}
 				})   
@@ -1266,7 +1273,6 @@ export default {
 					}
 				}
 				//ems-----------
-
 				if(this.modulesData.yd_gr.length>0){
 					this.modulesData.yd_gr.forEach(val=>{
 						if(val.zjhm==this.skfData.zjhm){
