@@ -812,7 +812,7 @@ export default {
                 console.log('首次初始化')
                 let resp = await queryWdkeyandvalueByWdbm(this.templateId)
                 console.log(resp)
-                if (!resp) {
+                if (!resp || !resp.wdbm || !resp.wdlb) {
                     this.$message.error(`未找到${this.templateId}相对应的文档数据`)
                     return
                 }
