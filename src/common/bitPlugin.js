@@ -284,7 +284,7 @@ const pluginsFn = (versionType)=>{
 		//人脸识别
 		plugins.bitKyc = async (kycObj)=>{
 			return new Promise(async(resolve, reject)=>{
-
+				// 人脸识别
 				if (sc.isYCSMT()) {//我的盐城平台
 					sc.faceCheck(
 						{
@@ -326,7 +326,7 @@ const pluginsFn = (versionType)=>{
 			});
 		};
 
-
+		//扫描
 		plugins.bitScan = async ()=>{
 			return new Promise(async(resolve, reject)=>{
 				if (sc.isYCSMT()) {//我的盐城平台
@@ -337,7 +337,7 @@ const pluginsFn = (versionType)=>{
 						resolve({text:res.data.scanString,result:res.data.scanString});
 						} else {
 						// 失败
-						reject(`${res.data}`);
+						// reject(`${res.data}`);
 						}
 					});
 				}else {
