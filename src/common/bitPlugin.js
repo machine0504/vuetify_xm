@@ -278,7 +278,104 @@ const pluginsFn = (versionType)=>{
 		}
 	}
 	
-	
+	//盐城市 我的盐城
+	if(versionType=='盐城'){
+		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
+		//人脸识别
+		plugins.bitKyc = async (kycObj)=>{
+			return new Promise(async(resolve, reject)=>{
+				// 人脸识别
+				if (sc.isYCSMT()) {//我的盐城平台
+					sc.faceCheck(
+						{
+							appId: APPID // 政企号appid
+						}, (res) => {
+							const CODE = {
+								// 有效期内，⽆需拉起
+								VALID_TIME: 1,
+								// 成功调起⼈脸核验
+								SUCCESS: 0,
+								// 调起⼈脸核验失败
+								FAILED: -1,
+								// API不⽀持
+								NOT_SUPPORT: -2
+							}
+							if (res.code === CODE.SUCCESS) {
+								// ⼈脸核验成功
+								res.msg = '活体核验成功';
+								resolve(res)
+							} else if (res.code === CODE.VALID_TIME) {
+								// 已⼈脸核验，且在有效期内
+								// alert("已⼈脸核验，且在有效期内")
+								res.msg = '活体核验成功';
+								resolve(res)
+							} else {
+								// 其他情况
+								res.msg = '活体核验失败';
+								reject(res)
+							}
+							// alert("res11")
+							// alert(JSON.stringify(res))
+						}
+					)
+				}else {
+					//其他平台
+					reject("请从'我的盐城APP'进入")
+				}
+
+			});
+		};
+
+		//扫描
+		plugins.bitScan = async ()=>{
+			return new Promise(async(resolve, reject)=>{
+				if (sc.isYCSMT()) {//我的盐城平台
+					sc.qrCode(function(res) {
+						if (res.code === 0) {
+						// 成功
+						//   console.log(res.data.scanString);
+						resolve({text:res.data.scanString,result:res.data.scanString});
+						} else {
+						// 失败
+						// reject(`${res.data}`);
+						}
+					});
+				}else {
+					//其他平台
+					reject("请从'我的盐城APP'进入")
+				}
+			});
+		};
+
+
+		//分享
+		plugins.bitShare = async (shareObj)=>{
+			return new Promise(async(resolve, reject)=>{
+				if (sc.isYCSMT()) {//我的盐城平台
+					sc.share(
+						{
+							image: shareObj.imageUrl,
+							title: '二维码分享',
+							content: "请登录 不动产服务系统 扫描此二维码!",
+							shareUrl: shareObj.imageUrl
+						},
+						function(res) {
+						if (res.code === 0) {
+							// 成功
+						} else {
+							reject(res.data);
+						}
+						}
+					);
+				}else {
+					//其他平台
+					reject("请从'我的盐城APP'进入")
+				}
+
+			});
+		};
+
+	}
 	window.bitPlugins = plugins
 };
 
