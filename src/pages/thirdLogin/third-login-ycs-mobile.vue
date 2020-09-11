@@ -2,6 +2,7 @@
 	<span></span>
 </template>
 <script>
+// 忽略代码语法检查
 /*eslint-disable*/
 export default {
 	components: {},
