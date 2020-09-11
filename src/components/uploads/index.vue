@@ -208,7 +208,7 @@ export default {
                   imgdata: that.valueUrl.split(",")[1],
                 })
                 .then((res) => {
-                  console.log(158, res);
+                  //console.log(158, res);
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
                 });
@@ -244,7 +244,7 @@ export default {
           imgdata: dataURL.split(",")[1],
         })
         .then((res) => {
-          console.log(res);
+          //console.log(res);
           this.uoloadList.push(res);
           this.loading.uploadIsLoading = false;
         });
