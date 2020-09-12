@@ -401,10 +401,18 @@ export default {
 					//已登去重
 					let yd_gr_arr = [];
 					this.modulesData.yd_gr.forEach(val=>{
-						if(!yd_gr_arr.includes(val.zjhm)){
-							yd_gr_arr.push(val.zjhm);
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb=='所有权'){
+								yd_gr_arr.push(val.zjhm);
+							}
+						}else{
+							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb==this.ywdy.hddy.hdczqllb){
+								yd_gr_arr.push(val.zjhm);
+							}
 						}
+						
 					})
+					console.log('已登权利人长度:',yd_gr_arr.length)
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
 						this.btnType={

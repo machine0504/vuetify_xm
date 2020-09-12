@@ -663,16 +663,34 @@ export default {
 				if(this.grInfo.dwinfo){
 					if(val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm){
 						this.roleTypeData.isYd = '是';
-						this.roleTypeData.roleYd = val.grlb;
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+							if(val.qllb=='所有权'){
+								this.roleTypeData.roleYd = val.grlb;
+							}
+						}else{
+							this.roleTypeData.roleYd = val.grlb;
+						}	
 					}
 				}else{
 					if(val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm){
 						this.roleTypeData.isYd = '是';
-						this.roleTypeData.roleYd = val.grlb;
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+							if(val.qllb=='所有权'){
+								this.roleTypeData.roleYd = val.grlb;
+							}
+						}else{
+							this.roleTypeData.roleYd = val.grlb;
+						}
 					}
 				}
-				if(!yd_gr_arr.includes(val.zjhm)){
-					yd_gr_arr.push(val.zjhm);
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+					if(!yd_gr_arr.includes(val.zjhm)&&val.qllb=='所有权'){
+						yd_gr_arr.push(val.zjhm);
+					}
+				}else{
+					if(!yd_gr_arr.includes(val.zjhm)){
+						yd_gr_arr.push(val.zjhm);
+					}
 				}
 			})
 			if(this.modulesData.yd_gr.length>0){
@@ -803,10 +821,33 @@ export default {
 			//存量房并案：存量房主-消费者-存量房主-银行-消费者-政府。
 			//抵押权转移: 银行-消费者/开发-政府 暂无判断。
 			//其他转移：开发/存量房主-消费者-政府。
-						
 			
+			//所有权转移时 已登只需要所有权权利人同意
+			let confirmData = {items:[],yd_qlrsfty:1};
+			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				this.confirmData.items.forEach((val,index)=>{
+					if(val.sfyd.indexOf('已登')!=-1&&val.qllb=='所有权'){
+						confirmData.items.push(val)
+					}
+				})
+				confirmData.items.forEach(val=>{
+					confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+				})
+			}else{
+				this.confirmData.items.forEach((val,index)=>{
+					if(val.sfyd.indexOf('已登')!=-1&&val.qllb==this.ywdy.hddy.hdczqllb){
+						confirmData.items.push(val)
+					}
+				})
+				confirmData.items.forEach(val=>{
+					confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+				})
+			}
+			this.confirmData = {...this.confirmData,...confirmData};
+			console.log('确认的状态：',JSON.stringify(this.confirmData))
 			//所有权转移时 无抵押权人
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.roleTypeData.hasDyqr!='是'){
+				
 				//登录人 已登
 				if(this.roleTypeData.isYd=='是'){
 					if(+this.confirmData.yd_qlrsfty==1){

@@ -1,0 +1,119 @@
+<template>
+  <div class="modules-div">
+    <div class="bit-title">
+      <bit-title :title="title"></bit-title>
+    </div>
+    <template>
+      <div class="modules-content">
+        <v-card class="pt-6" outlined>
+          <span style="margin-left:20px;color:#ccc">线上过户时需填写,如果不需要线上过户请勿填写</span>
+          <v-card-text class="pa-2 pb-3">
+            <v-row class="pa-0 ma-0">
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input auto-grow label="自来水用户号" v-model="water.account" disabled></bit-input>
+                <bit-input auto-grow label="自来水用户余额" suffix="元" disabled v-model="water.ye"></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input auto-grow label="供电用户号" v-model="electricity.account" disabled></bit-input>
+                <bit-input auto-grow label="供电用户余额" suffix="元" disabled v-model="electricity.ye"></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input auto-grow label="燃气用户号" v-model="gas.account" disabled></bit-input>
+                <bit-input auto-grow label="燃气用户余额" suffix="元" disabled v-model="gas.ye"></bit-input>
+              </v-col>
+              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input auto-grow label="有线电视用户号" v-model="tv.account" disabled></bit-input>
+                <bit-input auto-grow label="有线电视用户余额" suffix="元" disabled v-model="tv.ye"></bit-input>
+              </v-col>
+            </v-row>
+          </v-card-text>
+        </v-card>
+      </div>
+    </template>
+  </div>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      water: {
+        ye: "",
+        account:""
+      },
+      electricity: {
+        ye: "",
+        account:""
+      },
+      gas: {
+        ye: "",
+        account:""
+      },
+      tv: {
+        ye: "",
+        account:""
+      },
+      grData: [],
+    };
+  },
+  props: {
+    title: {
+      type: String,
+      default: "",
+    },
+    ldgh: {
+      type: Array,
+      default: () => {
+        return [];
+      },
+    },
+  },
+  created() {
+    this.grData = this.ldgh;
+    this.grData.forEach((v,i)=>{
+      if(v.type==='water'){
+        this.water.account=v.accountNo
+        this.water.ye=v.ye
+      }else if(v.type==='electricity'){
+        this.electricity.account=v.accountNo
+        this.electricity.ye=v.ye
+      }else if(v.type==='gas'){
+        this.gas.account=v.accountNo
+        this.gas.ye=v.ye
+      }else{
+        this.tv.account=v.accountNo
+        this.tv.ye=v.ye
+      }
+    })
+  },
+  methods: {
+
+  },
+};
+</script>
+<style lang="scss" scoped>
+.modules-content {
+  margin: 8px auto;
+}
+.zj-title {
+  padding: 0 10px;
+  color: #999;
+}
+.add-btn {
+  min-width: initial !important;
+  padding: 0 !important;
+}
+.del-btn {
+  position: absolute;
+  right: 5px;
+  top: 2px;
+  z-index: 1;
+  min-width: initial !important;
+  padding: 0 !important;
+}
+</style>
+<style lang="scss" scoped>
+.modules-content {
+  margin: 8px auto;
+}
+</style>
+

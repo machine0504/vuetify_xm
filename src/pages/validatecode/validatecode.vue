@@ -487,7 +487,30 @@ export default {
 		async getRightHolderConfirmData(callback){
 			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
 				this.confirmData = res;
-				console.log('确认状态:',this.confirmData)
+				//所有权转移时 已登只需要所有权权利人同意
+				let confirmData = {items:[],yd_qlrsfty:1};
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+					this.confirmData.items.forEach((val,index)=>{
+						if(val.sfyd.indexOf('已登')!=-1&&val.qllb=='所有权'){
+							confirmData.items.push(val)
+						}
+					})
+					confirmData.items.forEach(val=>{
+						confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+					})
+				}else{
+					this.confirmData.items.forEach((val,index)=>{
+						if(val.sfyd.indexOf('已登')!=-1&&val.qllb==this.ywdy.hddy.hdczqllb){
+							confirmData.items.push(val)
+						}
+					})
+					confirmData.items.forEach(val=>{
+						confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+					})
+				}
+				this.confirmData = {...this.confirmData,...confirmData};
+				console.log('确认的状态：',JSON.stringify(this.confirmData))
+				
 				let hasDyqr = '否';
 				
 				if(this.modulesData.jd_gr.length>0){
