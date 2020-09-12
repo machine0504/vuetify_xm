@@ -40,6 +40,19 @@
                     <v-card outlined>
                       <v-card-text class="pa-2 pb-3">
                         <v-row class="pa-0 ma-0">
+                          <v-col style="display:inline-block;" cols="3" lg="2" xl="1">
+                            <div class="upload" @click="uploadA(index)">
+                              <img src="./add.png" alt />
+                            </div>
+                            <input
+                              type="file"
+                              id="upload"
+                              ref="upload"
+                              @change="changeimg"
+                              accept="image/*"
+                              capture="user"
+                            />
+                          </v-col>
                           <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in up.uploadList" :key="index1">
                               <v-img
                                 :src="item1.zjlj"
@@ -74,6 +87,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import Vue from 'vue';
   export default {
     data () {
@@ -83,7 +97,10 @@ import Vue from 'vue';
           zjlistData:[],
           ywbh:'',
           ywxh:'15991',
-          captureDeviceTlShow:false
+          index:0,
+          canUpload:false,
+          captureDeviceTlShow:false,
+          imgBase64:'',
       }
     },
   created() {
@@ -100,6 +117,7 @@ import Vue from 'vue';
     zjhm(nVal, oVal) {
       if(nVal.length == 18){
         if(this.grqch){
+          this.canUpload = true;
           this.ywbh = this.getYwbh();
           this.getUploadListByYwxh();
         }
@@ -108,6 +126,7 @@ import Vue from 'vue';
     grqch(nVal, oVal) {
       if(this.zjhm.length == 18){
         if(this.grqch){
+          this.canUpload = true;
           this.ywbh = this.getYwbh();
           this.getUploadListByYwxh();
         }
@@ -132,21 +151,6 @@ import Vue from 'vue';
           this.zjlistData[index].uploadList.findIndex((val) => val.wjxh && val.wjxh === item.wjxh),
           1
         );
-      });
-    },
-    clickOne(item,index){
-      console.log("item");
-      console.log(item);
-      this.$http.post("/preHandleMaterial/material/list", {
-        grqch: this.grqch,
-        zjhm: this.zjhm,
-        ywxh: this.ywxh,
-        zjxh: item.wjxh
-      }).then((res) => {
-        console.log("material/list");
-        console.log(res);
-        // this.zjlistData[index].uploadList = res;
-        Vue.set(this.zjlistData[index],'uploadList',res);
       });
     },
     async getUploadListByYwxh(){
@@ -219,12 +223,8 @@ import Vue from 'vue';
       this.captureDeviceTlShow = false;
     },
     async showFn(){
-      if(!this.zjhm){
-        await this.$message.warning('请输入身份证号或扫描身份证!');
-        return;
-      }
-      if(!this.grqch){
-        await this.$message.warning('请输入姓名或扫描身份证!');
+      if(!this.canUpload){
+        this.$message.warning('请先输入18位身份证号或扫描身份证!');
         return;
       }
       this.captureDeviceTlShow = true;
@@ -236,6 +236,99 @@ import Vue from 'vue';
       this.grqch = res.partyName;
       this.zjhm = res.certNumber;
     },
+    uploadA(index) {
+      if(!this.canUpload){
+        this.$message.warning('请先输入18位身份证号或扫描身份证!');
+        return;
+      }
+      this.index = index;
+      let uploadbtn = this.$refs.upload;
+      uploadbtn[index].click();
+    },
+    async changeimg(e) {
+        let file = e.target.files[0];
+        this.imgBase64 = "aaaa";
+        //声明js的文件流
+        var reader = new FileReader();
+        if(file){
+            //通过文件流将文件转换成Base64字符串
+            reader.readAsDataURL(file);
+            //转换成功后
+            reader.onloadend  = () =>  
+            {
+                //输出结果    
+                let imgBase64 = reader.result.split(",")[1];
+                this.$http.post("/file/upload", {
+                  ywxh: this.ywxh,
+                  zjxh: this.zjlistData[this.index].wjxh,
+                  ywbh: this.ywbh,
+                  zjmc: this.zjlistData[this.index].wjmc,
+                  suffix:"jpg",
+                  czzt: this.grqch,
+                  czztdm: this.zjhm,
+                  sm:"预收材料",
+                  imgdata: imgBase64
+                }).then(res => {
+                  console.log("======");
+                  console.log(res);
+                  this.captureUploadFn({wjxh:this.zjlistData[this.index].wjxh,res:res})
+                });
+            }
+        }
+                console.log("zjlistData");
+                console.log(this.zjlistData[this.index]);
+				// this.$http.post("/file/upload", {
+				// 	ywxh: this.ywxh,
+				// 	zjxh: this.zjlistData[this.index].wjxh,
+				// 	ywbh: this.ywbh,
+				// 	zjmc: this.zjlistData[this.index].wjmc,
+				// 	suffix:"jpg",
+				// 	czzt: this.grqch,
+				// 	czztdm: this.zjhm,
+				// 	sm:"预收材料",
+				// 	imgdata: imgBase64
+				// }).then(res => {
+        //   console.log("======");
+        //   console.log(res);
+        // });
+        
+    },
   },
   }
 </script>
+<style scoped>
+.upload-file {
+  width: 258px !important;
+  height: 56px !important;
+  opacity: 0;
+  padding-top: 0px !important;
+  margin-top: 0px !important;
+  z-index: 1;
+  cursor: pointer;
+  position: absolute;
+}
+.upload {
+  width: 90px;
+  height: 100px;
+  border: 1px dashed #8a8a8a;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.upload img {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 20px;
+}
+#upload {
+  height: 0;
+  width: 0;
+  visibility: hidden;
+}
+</style>
