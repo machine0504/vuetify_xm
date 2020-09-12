@@ -198,7 +198,7 @@ export default {
   },
   async created() {
     this.grData = this.data;
-    console.log(456, this.grData);
+    //console.log(456, this.grData);
     this.ydgrData = this.ydgr;
     if (this.grData.jtcy === null || !this.grData.jtcy) {
       this.grData.jtcy = [];
