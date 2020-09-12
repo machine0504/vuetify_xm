@@ -56,6 +56,7 @@
                           <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in up.uploadList" :key="index1">
                               <v-img
                                 :src="item1.zjlj"
+                                @click="previewImg(up.uploadList,index1)"
                                 v-if="item1.zjlj"
                                 width="120"
                                 height="120"
@@ -142,6 +143,17 @@ import Vue from 'vue';
     },
   },
   methods: {
+    //预览图片
+    previewImg(uploadList,index) {
+      let newarray = [];
+      newarray = uploadList.map((v) => {
+        return this.$bit.returnImgUrl(v);
+      });
+      this.$imagePreview({
+        images: newarray,
+        index: index,
+      });
+    },
     deleteImg(e, item,index) {
       //阻止冒泡
       e.stopPropagation();
