@@ -835,7 +835,7 @@ export default {
 				})
 			}else{
 				this.confirmData.items.forEach((val,index)=>{
-					if(val.sfyd.indexOf('已登')!=-1){
+					if(val.sfyd.indexOf('已登')!=-1&&val.qllb==this.ywdy.hddy.hdczqllb){
 						confirmData.items.push(val)
 					}
 				})

@@ -406,7 +406,7 @@ export default {
 								yd_gr_arr.push(val.zjhm);
 							}
 						}else{
-							if(!yd_gr_arr.includes(val.zjhm)){
+							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb==this.ywdy.hddy.hdczqllb){
 								yd_gr_arr.push(val.zjhm);
 							}
 						}
