@@ -72,9 +72,9 @@
 			</template>
 			
 			<!-- 收款信息 -->
-			<template>
+			<!-- <template>
 				<ydht title="收款信息" :item="modulesData.yd_gr" v-if="modulesData.yd_gr.length>0" :data="modulesData.businessinfo" :hdjg="modulesData.hd"></ydht>
-			</template>
+			</template> -->
 
 			<!-- EMS -->
 			<template>
@@ -83,9 +83,9 @@
 
 
 			<!-- 水电气有线电视过户-卖方 -->
-			<template>
+			<!-- <template>
 				<gh title="水、电、气、有线电视联动过户" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
-			</template>
+			</template> -->
 			
 			<!-- 下一步 填写合同-->
 			<template v-if="this.ywbh == ''">
@@ -180,11 +180,11 @@ import ydF from './components/yd-f.vue';
 import jdF from './components/jd-f.vue';
 import ydQl from './components/yd-ql-1.vue';
 import jdQl from './components/jd-ql.vue';
-import ydht from "./components/ydht.vue";
+// import ydht from "./components/ydht.vue";
 import ems from "./components/ems.vue";
-import gh from "./components/gh.vue";
+// import gh from "./components/gh.vue";
 export default {
-	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ydht,gh,ems },
+	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems },
 	data() {
 		return {
 			formRules,
