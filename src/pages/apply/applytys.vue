@@ -191,8 +191,8 @@ export default {
 				// 		}
 				// 	}])
 				// })
-				await this.getPageConfigFn(async()=>{
-					await this.getYwdyFn(async ()=>{
+				await this.getYwdyFn(async()=>{
+					await this.getPageConfigFn(async ()=>{
 						await this.getHouseDetail();
 					})
 				})
@@ -203,16 +203,16 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-				if(res.length>0){
-					this.pageConfig = JSON.parse(res[0].px);
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if(res.sort.length>0){
+					this.pageConfig = res;
+					console.log("pageConfig");
+					console.log(this.pageConfig);
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
 				}
-			}).catch(async err=>{
-				await this.$loading.hide();
 			})
 		},
 		//根据ywxh获取ywdy

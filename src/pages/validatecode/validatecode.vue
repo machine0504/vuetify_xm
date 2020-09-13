@@ -67,10 +67,10 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'&&sort.qllb!='抵押权'">
-							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 						<template v-if="sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
-							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
 						<!-- 已登人 -->
@@ -344,9 +344,9 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-				if(res.length>0){
-					this.pageConfig = JSON.parse(res[0].px);
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if(res.sort.length>0){
+					this.pageConfig = res;
 					this.pageConfig.sort.forEach(val=>{
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 							this.jdStr=val.showName;
@@ -377,8 +377,6 @@ export default {
 						this.$bit.router.back();
 					}}])
 				}
-			}).catch(async err=>{
-				await this.$loading.hide();
 			})
 		},
 		//获取保证企业
@@ -687,22 +685,41 @@ export default {
 					if(fillGR=='jd'){
 						console.log('自动添加jd',grObj_grlb,grObj_qllb);
 						this.modulesData.jd_gr.unshift(grObj);
-						if(grObj_qllb=='抵押权'&&this.grInfo.dwinfo){
-							this.modulesData.jd_gr.unshift({
-								grlb:'抵押权人受托代理',
-								qllb:grObj_qllb,
-								grqch:this.grInfo.grqch,
-								zjlb:this.grInfo.zjlb,
-								zjhm:this.grInfo.zjhm,
-								lxdh:this.grInfo.lxdh,
-								hj:this.grInfo.hj,
-								wxno:this.grInfo.wxno,
-								dz:this.grInfo.dz,
-								mz:this.grInfo.mz,
-								gj:this.grInfo.gj,
-								sshy:this.grInfo.sshy,
-								fzjg:this.grInfo.fzjg
-							});
+						if(this.grInfo.dwinfo){
+							let grlbStr = '',qllbStr = '';
+								if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+									if(this.autofill=='jd_syq'){
+										grlbStr = '受让方';
+										qllbStr = '所有权';
+									}else if(this.autofill=='jd_dyq'){
+										grlbStr = '抵押权人';
+										qllbStr = '抵押权';
+									}
+								}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.autofill=='jd_dyq'){
+									grlbStr = '抵押权人';
+									qllbStr = '抵押权';
+								}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.autofill=='jd_yyq'){
+									grlbStr = '承租方';
+									qllbStr = '用益权';
+								}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.autofill=='jd_xzq'){
+									grlbStr = '限制方';
+									qllbStr = '限制权';
+								}
+								this.modulesData.jd_gr.unshift({
+									grlb:grlbStr+'受托代理',
+									qllb:qllbStr,
+									grqch:this.grInfo.grqch,
+									zjlb:this.grInfo.zjlb,
+									zjhm:this.grInfo.zjhm,
+									lxdh:this.grInfo.lxdh,
+									hj:this.grInfo.hj,
+									wxno:this.grInfo.wxno,
+									dz:this.grInfo.dz,
+									mz:this.grInfo.mz,
+									gj:this.grInfo.gj,
+									sshy:this.grInfo.sshy,
+									fzjg:this.grInfo.fzjg
+								});
 						}
 					}else if(fillGR=='yd'){
 						console.log('自动添加yd',grObj_grlb,grObj_qllb);
