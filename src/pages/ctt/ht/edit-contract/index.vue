@@ -17,9 +17,9 @@
                     <v-divider></v-divider>
                     <show-input v-model="tmpInputValue"
                                 v-if="editInputValueDialog"
-                                    :use-history="tmpIsUseHistory"
-                                    :dw-history="tmpDwInputHistory"
-                                    :gr-history="tmpInputHistory"></show-input>
+                                :use-history="tmpIsUseHistory"
+                                :dw-history="tmpDwInputHistory"
+                                :gr-history="tmpInputHistory"></show-input>
                     <v-divider></v-divider>
                 </v-card-text>
                 <v-card-actions>
@@ -162,6 +162,7 @@ import {
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
+import {http_no_response} from '@/common/http'
 
 export default {
     name: "editContract",
@@ -512,7 +513,7 @@ export default {
             if (!this.isReplaceByApplyInfo) {
                 return
             }
-            if(!this.isEditable){
+            if (!this.isEditable) {
                 onlyYwInfo = true
             }
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
@@ -593,7 +594,7 @@ export default {
                         if (onlyYwInfo) {
                             continue
                         }
-                        if (!inputDomCfg.value &&this.history && this.history.privateData && this.history.privateData[inputId]) {
+                        if (!inputDomCfg.value && this.history && this.history.privateData && this.history.privateData[inputId]) {
                             let text = this.history.privateData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
@@ -669,7 +670,10 @@ export default {
             console.log(allUrl)
             this.$router.push(allUrl)
         },
-
+        ywPdfPushTrigger() {
+            let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
+            http_no_response.post(pdfUrl)
+        },
         /**
          *  打印按钮
          */
@@ -865,15 +869,14 @@ export default {
         this.wdlb = this.$route.query.wdlb
 
 
-
-        if(this.$route.query.canbasedata === 'false'){
+        if (this.$route.query.canbasedata === 'false') {
             this.isReplaceByApplyInfo = false
             this.isEditable = false
-        }else  if(this.$route.query.canedit === 'true'){
+        } else if (this.$route.query.canedit === 'true') {
             this.isEditable = true
-        }else if(this.$route.query.canedit === 'false'){
+        } else if (this.$route.query.canedit === 'false') {
             this.isEditable = false
-            if(this.$route.query.canbasedata === 'false'){
+            if (this.$route.query.canbasedata === 'false') {
                 this.isReplaceByApplyInfo = false
             }
         }
@@ -910,6 +913,10 @@ export default {
             this.$message.error('参数错误')
         }
     },
+    beforeRouteLeave(to, from, next) {
+        this.ywPdfPushTrigger()
+        next()
+    }
 }
 </script>
 
