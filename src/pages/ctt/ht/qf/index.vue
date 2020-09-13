@@ -131,6 +131,7 @@
 </template>
 
 <script>
+import http from '@/common/http'
 import {steps, chapters} from './cfg'
 import {
     queryContractDataByYwbh,
@@ -165,7 +166,7 @@ export default {
             ycnr: {},
             //幢编码用于模板使用
             zhbm: undefined,
-            ywbh:'',
+            ywbh: '',
         }
     },
     computed: {},
@@ -201,10 +202,11 @@ export default {
             //发送请求
             saveContractData(data).then(() => {
                 this.$message.success(SAVE_SUCCESS_MSG)
+                this.ywPdfPushTrigger()
             })
             saveContractHistoryData(htlx.spqfht, this.ycnr)
         },
-        printHt(){
+        printHt() {
             let data = {...this.ywInfo,}
             this.htnr.hasSaved = true
             data.htnr = this.htnr
@@ -217,6 +219,10 @@ export default {
                 this.$router.push(allUrl)
             })
         },
+        ywPdfPushTrigger() {
+            let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1005&ywbh=${this.ywbh}&isup=1&wjxh=50`
+            http.post(pdfUrl)
+        }
     },
     mounted() {
         this.zhbm = this.$route.query.zhbm
@@ -270,6 +276,8 @@ export default {
     beforeRouteLeave(to, from, next) {
         if (!this.htnr.hasSaved) {
             this.saveHt()
+        }else{
+            this.ywPdfPushTrigger()
         }
         next()
     }

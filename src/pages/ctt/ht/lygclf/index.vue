@@ -44,6 +44,7 @@
         queryContractHistoryData,
 		SAVE_SUCCESS_MSG
     } from '../../../../apis/ctt-ht'
+    import http from '@/common/http'
 
 
     export default {
@@ -82,6 +83,7 @@
                     //保存成功后操作
                     this.$message.success(SAVE_SUCCESS_MSG)
                     this.ywInfo.hasSaved = true
+                    this.ywPdfPushTrigger()
                 })
                 saveContractHistoryData(htlx.clf_lyg,this.ycnr)
             },
@@ -98,6 +100,10 @@
                     this.$router.push(allUrl)
                 })
             },
+            ywPdfPushTrigger() {
+                let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1057&ywbh=${this.ywbh}&isup=1&wjxh=50`
+                http.post(pdfUrl)
+            }
         },
         watch:{
             ywInfoIsOk(val){
@@ -142,8 +148,10 @@
         beforeRouteLeave(to,from,next){
             if(!this.htnr.hasSaved){
                 this.saveHt()
+            }else{
+                this.ywPdfPushTrigger()
             }
-						next()
+            next()
         }
     }
 </script>
