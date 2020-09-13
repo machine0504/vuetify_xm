@@ -162,7 +162,7 @@ import {
 import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
-import http from '@/common/http'
+import {http_no_response} from '@/common/http'
 
 export default {
     name: "editContract",
@@ -672,7 +672,7 @@ export default {
         },
         ywPdfPushTrigger() {
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
-            http.post(pdfUrl)
+            http_no_response.post(pdfUrl)
         },
         /**
          *  打印按钮

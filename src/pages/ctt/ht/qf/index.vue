@@ -131,7 +131,7 @@
 </template>
 
 <script>
-import http from '@/common/http'
+import {http_no_response} from '@/common/http'
 import {steps, chapters} from './cfg'
 import {
     queryContractDataByYwbh,
@@ -221,7 +221,7 @@ export default {
         },
         ywPdfPushTrigger() {
             let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1005&ywbh=${this.ywbh}&isup=1&wjxh=50`
-            http.post(pdfUrl)
+            http_no_response.get(pdfUrl)
         }
     },
     mounted() {

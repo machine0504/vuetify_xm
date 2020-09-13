@@ -44,7 +44,7 @@
         saveContractHistoryData,
 		SAVE_SUCCESS_MSG
     } from '@/apis/ctt-ht'
-    import http from '@/common/http'
+    import http_no_response from '@/common/http'
 
 
     export default {
@@ -101,7 +101,7 @@
             },
             ywPdfPushTrigger() {
                 let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1015&ywbh=${this.ywbh}&isup=1&wjxh=60`
-                http.post(pdfUrl)
+                http_no_response.post(pdfUrl)
             }
         },
         created() {
