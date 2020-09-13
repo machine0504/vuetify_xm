@@ -207,6 +207,9 @@ export default {
 			}
 		}
 	},
+	created(){
+
+	},
 	async beforeRouteLeave(to, from, next) {
 		console.log(123)
 		if (to.path.indexOf('/ctt/ht') != -1 || to.path.indexOf('/pdf-view') != -1) {
@@ -367,6 +370,7 @@ export default {
 				...this.$route.query,
 				...{ ywxh: this.ywxh, hdjdydm: this.hdjdydm, hxh: this.hxh }
 			};
+						console.log(520,data)
 			await this.$api.getHouseDetail(data).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					//判断房屋是否存在

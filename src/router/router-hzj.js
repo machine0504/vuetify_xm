@@ -61,7 +61,7 @@ export default [
 		component: () => import('@/pages/apply/applyYuShou'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	},
 	{
@@ -70,7 +70,7 @@ export default [
 		component: () => import('@/pages/detail/detailYuShou'),
 		meta: {
 			keepAlive: true,
-			auth:true
+			auth: true
 		}
 	},
 	{
@@ -81,7 +81,11 @@ export default [
 	{
 		path: '/housesDetail',
 		name: 'housesDetail',
-		component: () => import('../pages/user/tranfer/housesDetail')
+		component: () => import('../pages/user/tranfer/housesDetail'),
+		// meta: {
+		// 	keepAlive: true,
+		// 	auth: true
+		// }
 	},
 	{
 		path: '/maintain_btsw',
