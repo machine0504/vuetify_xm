@@ -336,27 +336,39 @@ const modulesData = async (data) => {
 const returnModulesConfigFn = async (ywdy,ywxh)=>{
 	return new Promise((resolve,reject)=>{
 		if(ywdy.hddy.xtmc=='一体化'){
-			if(ywxh){
-				let returnConfig;
-				for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
-					if(modulesConfig.modulesConfig[i].ywxh+''==ywxh+''){
-						returnConfig = modulesConfig.modulesConfig[i];
-						break;
-					}
+			// if(ywxh){
+			// 	let returnConfig;
+			// 	for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
+			// 		if(modulesConfig.modulesConfig[i].ywxh+''==ywxh+''){
+			// 			returnConfig = modulesConfig.modulesConfig[i];
+			// 			break;
+			// 		}
+			// 	}
+			// 	if(returnConfig){
+			// 		resolve(returnConfig)
+			// 	}else{
+			// 		Vue.prototype.$loading.hide();
+			// 		Vue.prototype.$confirm('_f:配置信息不存在!',[{text:'知道了'}]);
+			// 	}
+			// }else{
+			// 	Vue.prototype.$loading.hide();
+			// 	Vue.prototype.$confirm('_f:ywxh不存在!',[{text:'知道了'}]);sjywmc
+			// }
+			let returnConfig;
+			for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
+				if(modulesConfig.modulesConfig[i].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig[i].sjywmc==ywdy.hddy.sjywmc){
+					returnConfig = modulesConfig.modulesConfig[i];
+					break;
 				}
-				if(returnConfig){
-					resolve(returnConfig)
-				}else{
-					Vue.prototype.$loading.hide();
-					Vue.prototype.$confirm('_f:配置信息不存在!',[{text:'知道了'}]);
-				}
+			}
+			if(returnConfig){
+				resolve(returnConfig)
 			}else{
 				Vue.prototype.$loading.hide();
-				Vue.prototype.$confirm('_f:ywxh不存在!',[{text:'知道了'}]);
+				Vue.prototype.$confirm('_f:配置信息不存在111!',[{text:'知道了'}]);
 			}
 		}else if(ywdy.hddy.xtmc=='交易'){
 			let returnConfig;
-			console.log(774441,ywdy)
 			for(var j = 0;j<modulesConfig.modulesConfig_jy.length;j++){
 				if(modulesConfig.modulesConfig_jy[j].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig_jy[j].sjywmc==ywdy.hddy.sjywmc){
 					returnConfig = modulesConfig.modulesConfig_jy[j];

@@ -3,8 +3,10 @@
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(买方)</h4>
-            <v-checkbox  v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label="">
-            </v-checkbox>
+            <!-- <v-checkbox  v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label="">
+            </v-checkbox> -->
+            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{chenShou_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -22,8 +24,10 @@
 
         <v-alert text color="info" v-if="zhuanRangData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(卖方)</h4>
-            <v-checkbox v-if="(zhuanRang_sfzzt=='-1') || ifAmazon || (zhuanRang_sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
-            </v-checkbox>
+            <!-- <v-checkbox v-if="(zhuanRang_sfzzt=='-1') || ifAmazon || (zhuanRang_sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
+            </v-checkbox> -->
+            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{zhuanRang_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -41,8 +45,10 @@
 
         <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
-            <v-checkbox v-if="(ldgh_sfzzt=='-1') || ifAmazon || (ldgh_sfzzt=='0')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label="">
-            </v-checkbox>
+            <!-- <v-checkbox v-if="(ldgh_sfzzt=='-1') || ifAmazon || (ldgh_sfzzt=='0')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label="">
+            </v-checkbox> -->
+            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="deep-orange">{{ldgh_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -56,10 +62,12 @@
             </v-row>
         </v-alert>
 
-        <v-alert text color="green" v-if="allList.fei.length > 0">
+        <!-- <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
             <v-checkbox v-if="(fei_sfzzt=='-1') || ifAmazon || (fei_sfzzt=='0')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label="">
             </v-checkbox>
+            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -71,12 +79,14 @@
                 {{ item.xzhbqfs }}元
                 </v-col>
             </v-row>
-        </v-alert>
+        </v-alert> -->
             
         <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
-            <v-checkbox v-if="(fksfk_sfzzt=='-1') || ifAmazon || (fksfk_sfzzt=='0')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label="">
-            </v-checkbox>
+            <!-- <v-checkbox v-if="(fksfk_sfzzt=='-1') || ifAmazon || (fksfk_sfzzt=='0')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label="">
+            </v-checkbox> -->
+            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="blue-grey">{{fksfk_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -92,8 +102,10 @@
  
         <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
-            <v-checkbox v-if="(wxzj_sfzzt=='-1') || ifAmazon || (wxzj_sfzzt=='0')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label="">
-            </v-checkbox>
+            <!-- <v-checkbox v-if="(wxzj_sfzzt=='-1') || ifAmazon || (wxzj_sfzzt=='0')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label="">
+            </v-checkbox> -->
+            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="orange">{{wxzj_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -190,12 +202,12 @@ export default {
     return {
         zjeCN:'',
         sheet: false,
-        checkbox1:false,
-        checkbox1_2:false,
-        checkbox2:false,
-        checkbox3:false,
-        checkbox4:false,
-        checkbox5:false,
+        checkbox1:true,
+        checkbox1_2:true,
+        checkbox2:true,
+        checkbox3:true,
+        checkbox4:true,
+        checkbox5:true,
         shuiData: [],
         allList:[],
         zhuanRangZongJi: 0,
@@ -335,6 +347,7 @@ watch: {
             }
             //sfzzt获取状态zhuanRang
             if(this.zhuanRangData.length > 0){
+                this.checkboxBt(this.zhuanRangData,this.checkbox1_2);
                 this.zhuanRang_sfzzt = this.zhuanRangData[0].sfzzt;
             }
             for(let i = 0; this.zhuanRangData.length > i; i++){
@@ -344,6 +357,7 @@ watch: {
             }
             //sfzzt获取状态chenShou
             if(this.chenShouData.length > 0){
+                this.checkboxBt(this.chenShouData,this.checkbox1);
                 this.chenShou_sfzzt = this.chenShouData[0].sfzzt;
             }
             for(let i = 0; this.chenShouData.length > i; i++){
@@ -354,23 +368,24 @@ watch: {
             //总金额-------
             this.keZhiFu = false;
                 //sfzzt获取状态fei
-            if(this.allList.fei.length > 0){
-                this.fei_sfzzt = this.allList.fei[0].sfzzt;
-            }
+            // if(this.allList.fei.length > 0){
+            //     this.fei_sfzzt = this.allList.fei[0].sfzzt;
+            // }
 
-            for(let i = 0; this.allList.fei.length > i; i++){
-                this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
-                if(this.allList.fei[i].sfzzt == "-1" || this.allList.fei[i].sfzzt == "0"){
-                    this.keZhiFu = true;
-                }
-                //sfzzt获取状态fei
-                if(this.allList.fei[i].xzhbqfs != 0){
-                    this.fei_sfzzt = this.allList.fei[i].sfzzt;
-                }
-            }
+            // for(let i = 0; this.allList.fei.length > i; i++){
+            //     this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
+            //     if(this.allList.fei[i].sfzzt == "-1" || this.allList.fei[i].sfzzt == "0"){
+            //         this.keZhiFu = true;
+            //     }
+            //     //sfzzt获取状态fei
+            //     if(this.allList.fei[i].xzhbqfs != 0){
+            //         this.fei_sfzzt = this.allList.fei[i].sfzzt;
+            //     }
+            // }
 
                 //sfzzt获取状态fksfk
             if(this.allList.fksfk.length > 0){
+                this.checkboxBt(this.allList.fksfk,this.checkbox4);
                 this.fksfk_sfzzt = this.allList.fksfk[0].sfzzt;
             }
             for(let i = 0; this.allList.fksfk.length > i; i++){
@@ -386,6 +401,7 @@ watch: {
 
                 //sfzzt获取状态ldgh
             if(this.allList.ldgh.length > 0){
+                this.checkboxBt(this.allList.ldgh,this.checkbox2);
                 this.ldgh_sfzzt = this.allList.ldgh[0].sfzzt;
             }
             for(let i = 0; this.allList.ldgh.length > i; i++){
@@ -408,6 +424,7 @@ watch: {
 
                 //sfzzt获取状态wxzj
             if(this.allList.wxzj.length > 0){
+                this.checkboxBt(this.allList.wxzj,this.checkbox5);
                 this.wxzj_sfzzt = this.allList.wxzj[0].sfzzt;
             }
             for(let i = 0; this.allList.wxzj.length > i; i++){
@@ -468,13 +485,13 @@ watch: {
                 }
             }
         }
-        if(this.checkbox3 == true){
-            for(let i = 0; this.allList.fei.length > i; i++){
-                if(this.allList.fei[i].sfzzt != "1"){
-                    data.payItems.push(this.allList.fei[i].sfzjxh);
-                }
-            }
-        }
+        // if(this.checkbox3 == true){
+        //     for(let i = 0; this.allList.fei.length > i; i++){
+        //         if(this.allList.fei[i].sfzzt != "1"){
+        //             data.payItems.push(this.allList.fei[i].sfzjxh);
+        //         }
+        //     }
+        // }
         if(this.checkbox4 == true){
             for(let i = 0; this.allList.fksfk.length > i; i++){
                 if(this.allList.fksfk[i].sfzzt != "1"){
