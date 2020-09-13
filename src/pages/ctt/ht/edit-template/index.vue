@@ -109,7 +109,7 @@
                 <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-table"
                              tip="表格"
-                             @click="insertTableDialogModel = true"
+                             @click="openTableInsertDialog"
                              :disabled="!isEditable">
                 </toolbar-btn>
                 <toolbar-btn icon="mdi-form-textbox"
@@ -267,13 +267,15 @@
                   max-width="300">
             <v-card>
                 <v-card-title class="headline">输入项配置</v-card-title>
-                <v-card-text>
+                <v-card-text class="ma-0 py-0">
                     <v-row>
                         <v-col cols="12">
                             <v-slider
                                 v-model="rowNumInInsertTableDialog"
                                 min="1"
                                 max="20"
+                                dense
+                                hide-details
                                 :label="'行数 '+ rowNumInInsertTableDialog"
                             ></v-slider>
                         </v-col>
@@ -284,8 +286,21 @@
                                 v-model="columnNumInInsertTableDialog"
                                 min="1"
                                 max="10"
+                                dense
+                                hide-details
                                 :label="'列数 ' + columnNumInInsertTableDialog"
                             ></v-slider>
+                        </v-col>
+                    </v-row>
+                    <v-row>
+                        <v-col cols="12">
+                            <v-switch
+                                v-model="isShowTableBorderInInsertTableDialog"
+                                dense
+                                hide-details
+                                :label="isShowTableBorderInInsertTableDialog ? '显示边框' : '隐藏边框' "
+                                class="mt-0"
+                            ></v-switch>
                         </v-col>
                     </v-row>
                 </v-card-text>
@@ -293,7 +308,7 @@
                     <v-spacer></v-spacer>
                     <v-btn color="primary"
                            class="mr-4"
-                           @click="insertTableDialogModel = false">取消
+                           @click="cancelTableInsert">取消
                     </v-btn>
                     <v-btn color="primary"
                            class="mr-4"
@@ -422,6 +437,7 @@ export default {
             //添加表格时 行数和列数
             rowNumInInsertTableDialog: 2,
             columnNumInInsertTableDialog: 2,
+            isShowTableBorderInInsertTableDialog: true,
             insertTableDialogModel: false,
             //帮助说明dialog控制
             helperDialogModel: false,
@@ -586,7 +602,11 @@ export default {
          * 在文档中插入checkbox
          */
         insertCheckboxIntoContent(){
-            if (!this.isEditable || !this.tmpSelection) {
+            if (!this.isEditable ) {
+                return
+            }
+            if (!this.tmpSelection) {
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
                 return
             }
 
@@ -609,7 +629,11 @@ export default {
          * 在文档中插入 switch
          */
         insertSwitchIntoContent(){
-            if (!this.isEditable || !this.tmpSelection) {
+            if (!this.isEditable ) {
+                return
+            }
+            if (!this.tmpSelection) {
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
                 return
             }
 
@@ -631,20 +655,44 @@ export default {
         /**
          *  在文档中插入table
          */
+        openTableInsertDialog(){
+            if (!this.isEditable){
+                return
+            }
+            if (!this.tmpSelection) {
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
+                return
+            }
+            this.insertTableDialogModel = true
+        },
+        cancelTableInsert(){
+            this.rowNumInInsertTableDialog = 2
+            this.columnNumInInsertTableDialog = 2
+            this.isShowTableBorderInInsertTableDialog = true
+            this.insertTableDialogModel = false
+        },
         insertTableIntoContent() {
             //关闭dialog
             this.insertTableDialogModel = false
 
             this.rowNumInInsertTableDialog = +this.rowNumInInsertTableDialog
             this.columnNumInInsertTableDialog = +this.columnNumInInsertTableDialog
-            console.log(this.rowNumInInsertTableDialog < 1, this.columnNumInInsertTableDialog < 1)
+            // console.log(this.rowNumInInsertTableDialog < 1, this.columnNumInInsertTableDialog < 1)
             if (!this.isEditable || !this.tmpSelection || this.rowNumInInsertTableDialog < 1 || this.columnNumInInsertTableDialog < 1) {
+                this.rowNumInInsertTableDialog = 2
+                this.columnNumInInsertTableDialog = 2
+                this.isShowTableBorderInInsertTableDialog = true
                 return
+            }
+
+            let cellBorder = ''
+            if(!this.isShowTableBorderInInsertTableDialog){
+                cellBorder = 'no-border'
             }
 
             //获取父节点的名称
             let parentElementName = this.tmpSelection.anchorNode.parentElement.nodeName
-            const oneCell = '<div class="cell"><p><br></p></div>'
+            const oneCell = `<div class="cell ${cellBorder}"><p><br></p></div>`
             let oneRow = ''
             for (let i = 0; i < this.columnNumInInsertTableDialog; i++) {
                 oneRow += oneCell
@@ -678,12 +726,21 @@ export default {
                 pNode.innerHTML = '<br>'
                 content.appendChild(pNode)
             }
+
+            //恢复默认值
+            this.rowNumInInsertTableDialog = 2
+            this.columnNumInInsertTableDialog = 2
+            this.isShowTableBorderInInsertTableDialog = true
         },
         /**
          * 在编辑内容中插入分页符
          */
         insertPageBreakInParagraph() {
-            if (!this.isEditable || !this.tmpSelection) {
+            if (!this.isEditable ) {
+                return
+            }
+            if (!this.tmpSelection) {
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
                 return
             }
             // console.log('selectionNode', window.getSelection(), window.getSelection().baseNode)
@@ -723,35 +780,39 @@ export default {
         /**
          * 插入图片
          */
-        insertSignAreaInParagraph() {
-            if (!this.isEditable || !this.tmpSelection) {
-                return
-            }
-            //获取父节点的名称
-            let parentElementName = this.tmpSelection.anchorNode.parentElement.nodeName
-            let targetHtml = `<img class="fingerprint" src="https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=2774391408,3578926483&fm=26&gp=0.jpg"></img>`
-            if (parentElementName !== 'DIV') {
-                targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
-            }
-            let range = this.tmpSelection.getRangeAt(0);
-            // 删除选中文本
-            range.deleteContents();
-
-            // 插入文本
-            let placeholder = '@$@'
-            range.insertNode(document.createTextNode(placeholder));
-
-            //替换元素
-            let content = this.getEditDom()
-            console.log(content.innerHTML.replace(placeholder, targetHtml))
-            content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
-        },
+        // insertSignAreaInParagraph() {
+        //     if (!this.isEditable || !this.tmpSelection) {
+        //         return
+        //     }
+        //     //获取父节点的名称
+        //     let parentElementName = this.tmpSelection.anchorNode.parentElement.nodeName
+        //     let targetHtml = `<img class="fingerprint" src="https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=2774391408,3578926483&fm=26&gp=0.jpg"></img>`
+        //     if (parentElementName !== 'DIV') {
+        //         targetHtml = `</${parentElementName}>${targetHtml}<${parentElementName}>`
+        //     }
+        //     let range = this.tmpSelection.getRangeAt(0);
+        //     // 删除选中文本
+        //     range.deleteContents();
+        //
+        //     // 插入文本
+        //     let placeholder = '@$@'
+        //     range.insertNode(document.createTextNode(placeholder));
+        //
+        //     //替换元素
+        //     let content = this.getEditDom()
+        //     console.log(content.innerHTML.replace(placeholder, targetHtml))
+        //     content.innerHTML = content.innerHTML.replace(placeholder, targetHtml)
+        // },
 
         /**
          * 插入输入框
          */
         insertHtInputIntoParagraph() {
-            if (!this.isEditable || !this.tmpSelection) {
+            if (!this.isEditable ) {
+                return
+            }
+            if (!this.tmpSelection) {
+                this.$message.warning('请点击插入位置出现光标后，再点击此按钮')
                 return
             }
 
@@ -1295,6 +1356,10 @@ export default {
             flex: 1;
             padding: 10px;
             border: black solid 1px;
+        }
+
+        .cell.no-border{
+           border: black dashed 1px;
         }
 
         .color-red {
