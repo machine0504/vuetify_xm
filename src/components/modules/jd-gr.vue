@@ -21,7 +21,7 @@
 					<v-card-text class="pa-2 pb-3">
 						<v-row class="pa-0 ma-0">
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
+								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 									<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
 								</template>
 								<template v-else>
@@ -29,7 +29,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
+								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 									<bit-input required auto-grow label="全称" v-model="gr.grqch" :rules="formRules.NOEmpty"></bit-input>
 								</template>
 								<template v-else>
@@ -37,7 +37,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
+								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 									<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
 								</template>
 								<template v-else>
@@ -45,7 +45,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
+								<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 									<bit-input required auto-grow label="证件号码" v-model="gr.zjhm" :rules="formRules.NOEmpty"></bit-input>
 								</template>
 								<template v-else>
@@ -110,6 +110,10 @@ export default {
 			default:true
 		},
 		canAddQlr:{
+			type:Boolean,
+			default:true
+		},
+		canDelQlr:{
 			type:Boolean,
 			default:true
 		}

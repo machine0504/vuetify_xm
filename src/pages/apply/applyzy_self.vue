@@ -68,7 +68,7 @@
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+							<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 						</template>
 							
 						<!-- 已登房 -->
@@ -305,40 +305,38 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
-			await this.$api.getPageConfig({ ywxh: `${this.ywxh}` }).then(async res => {
-					if (res.length > 0) {
-						this.pageConfig = JSON.parse(res[0].px);
-						this.pageConfig.sort.forEach(val=>{
-							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
-								this.jdStr=val.showName;
-							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
-								this.jdStr=val.showName;
-							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
-								this.jdStr=val.showName;
-							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
-								this.jdStr=val.showName;
-							}
-							if(this.jdStr==''){this.jdStr='将登'}
-							
-							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
-								this.ydStr = val.showName;
-							}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
-								this.ydStr=val.showName;
-							}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
-								this.ydStr=val.showName;
-							}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
-								this.ydStr=val.showName;
-							}
-							if(this.jdStr==''){this.jdStr='已登'}
-						})
-						if (callback) {callback();}
-					} else {
-						await this.$loading.hide();
-						await this.$confirm('未获取到页面配置信息', [{ text: '知道了' }]);
-					}
-				}).catch(async err => {
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if (res.sort.length>0) {
+					this.pageConfig = res;
+					this.pageConfig.sort.forEach(val=>{
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
+							this.jdStr=val.showName;
+						}
+						if(this.jdStr==''){this.jdStr='将登'}
+						
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
+							this.ydStr = val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
+							this.ydStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
+							this.ydStr=val.showName;
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
+							this.ydStr=val.showName;
+						}
+						if(this.jdStr==''){this.jdStr='已登'}
+					})
+					if (callback) {callback();}
+				} else {
 					await this.$loading.hide();
-				});
+					await this.$confirm('未获取到页面配置信息', [{ text: '知道了' }]);
+				}
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
@@ -380,18 +378,54 @@ export default {
 					//数据初始赋值
 					this.modulesData.jd_ql.syq.qlqsrq = this.modulesData.yd_ql.syq.qlqsrq;
 					this.modulesData.jd_ql.syq.qljsrq = this.modulesData.yd_ql.syq.qljsrq;
-					//付款方选项
+					//收款方选项
 					this.modulesData.yd_gr.forEach(val=>{
-						if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='承租方'||val.grlb=='被限制方'){
+						if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方'){
 							this.skfOpts.push(val);
 						}
 					})
+					//如果是单位添加代理人
+					await this.addAgentFn();
 					this.isLoad = false;
 					await this.$loading.hide();
 					if(callback){callback()}
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
+		},
+		//如果是单位添加代理人
+		async addAgentFn(){
+			if(this.grInfo.dwinfo){
+				let grlbStr = '',qllbStr = '';
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+					grlbStr = '出让方';
+					qllbStr = '所有权';
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					grlbStr = '抵押人';
+					qllbStr = '抵押权';
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+					grlbStr = '出租方';
+					qllbStr = '用益权';
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+					grlbStr = '被限制方';
+					qllbStr = '限制权';
+				}
+				this.modulesData.yd_gr.unshift({
+					grlb:grlbStr+'受托代理',
+					qllb:qllbStr,
+					grqch:this.grInfo.grqch,
+					zjlb:this.grInfo.zjlb,
+					zjhm:this.grInfo.zjhm,
+					lxdh:this.grInfo.lxdh,
+					hj:this.grInfo.hj,
+					wxno:this.grInfo.wxno,
+					dz:this.grInfo.dz,
+					mz:this.grInfo.mz,
+					gj:this.grInfo.gj,
+					sshy:this.grInfo.sshy,
+					fzjg:this.grInfo.fzjg
+				});
+			}
 		},
 		//根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback){
@@ -402,11 +436,11 @@ export default {
 					let yd_gr_arr = [];
 					this.modulesData.yd_gr.forEach(val=>{
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb=='所有权'){
+							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb=='所有权'&&val.grlb.indexOf('代理')==-1){
 								yd_gr_arr.push(val.zjhm);
 							}
 						}else{
-							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb==this.ywdy.hddy.hdczqllb){
+							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb==this.ywdy.hddy.hdczqllb&&val.grlb.indexOf('代理')==-1){
 								yd_gr_arr.push(val.zjhm);
 							}
 						}
@@ -484,8 +518,8 @@ export default {
 					})
 				}
 				this.modulesData.zjr = [];
-				this.modulesData.zjr.push(this.bzjgData);
 				this.bzjgData.zjrlb='资金托管';
+				this.modulesData.zjr.push(this.bzjgData);
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;

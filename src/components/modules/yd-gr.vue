@@ -15,7 +15,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
-					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
+					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
 					<v-card-text class="pa-2 pb-3">
@@ -61,7 +61,7 @@
 									</template>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<template v-if="config.hdwzh=='首活动'&&editAble">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 										<bit-input required auto-grow label="全称" v-model="gr.grqch"></bit-input>
 									</template>
 									<template v-else>
@@ -69,7 +69,7 @@
 									</template>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<template v-if="config.hdwzh=='首活动'&&editAble">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 										<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
 									</template>
 									<template v-else>
@@ -77,7 +77,7 @@
 									</template>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<template v-if="config.hdwzh=='首活动'&&editAble">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
 										<bit-input required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 									</template>
 									<template v-else>
@@ -142,6 +142,10 @@ export default {
 			default:true
 		},
 		canAddQlr:{
+			type:Boolean,
+			default:true
+		},
+		canDelQlr:{
 			type:Boolean,
 			default:true
 		}
