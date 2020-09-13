@@ -492,8 +492,8 @@ watch: {
         await this.$http.post('/pay/createOrder', data).then(res => {
             // console.log('发起下单');
             // console.log(res);
-            // window.open(res.payUrl, '_blank');
-            this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
+            window.open(res.payUrl, '_blank');
+            // this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
             this.getPayList();
             // this.$bit.router.back();
         });
