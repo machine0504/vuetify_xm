@@ -495,7 +495,8 @@ export default {
                   ]);
                 }
               });
-          } else {
+          } 
+          else {
             await this.$http.post("/publicSecurity/identityVerification", {
                 grqch: this.$refs.bz.person,
                 zjhm: this.$refs.bz.frdbzjhm,
@@ -538,34 +539,35 @@ export default {
                 }
               });
           }
-        } else {
-          if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
-            this.$http.post("/v1/user/account/bindOrg", {
-                dwxh: this.dwlb === "研发人员" ? 520 : 521,
-                grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
-              }).then((res) => {
-                this.$confirm("注册成功,请重新登录", [
-                  {
-                    text: "知道了",
-                    onPress: () => {
-                      //清除后台token
-                      let tempSelectList = this.$bit.storage.getItem(
-                        "tempSelectList"
-                      );
-                      this.$http.get("/sys/login/logout").then((res) => {
-                        this.$bit.storage.clear();
-                        this.$bit.session.clear();
-                        if (tempSelectList) {
-                          this.$bit.storage.setItem("tempSelectList",tempSelectList);
-                        }
-                        this.$router.push("/login");
-                      });
-                    },
-                  },
-                ]);
-              });
-          }
         }
+        // else {
+        //   if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
+        //     this.$http.post("/v1/user/account/bindOrg", {
+        //         dwxh: this.dwlb === "研发人员" ? 520 : 521,
+        //         grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
+        //       }).then((res) => {
+        //         this.$confirm("注册成功,请重新登录", [
+        //           {
+        //             text: "知道了",
+        //             onPress: () => {
+        //               //清除后台token
+        //               let tempSelectList = this.$bit.storage.getItem(
+        //                 "tempSelectList"
+        //               );
+        //               this.$http.get("/sys/login/logout").then((res) => {
+        //                 this.$bit.storage.clear();
+        //                 this.$bit.session.clear();
+        //                 if (tempSelectList) {
+        //                   this.$bit.storage.setItem("tempSelectList",tempSelectList);
+        //                 }
+        //                 this.$router.push("/login");
+        //               });
+        //             },
+        //           },
+        //         ]);
+        //       });
+        //   }
+        // }
       }
     },
     seeAgreement() {
@@ -575,6 +577,8 @@ export default {
       this.dwlb = e;
       switch (e) {
         case "开发企业":
+          case "研发人员":
+            case "体验用户":
           this.company = true;
           this.money = false;
           this.government = false;
