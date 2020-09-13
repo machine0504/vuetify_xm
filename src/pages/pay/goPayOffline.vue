@@ -3,7 +3,7 @@
     <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="chenShouData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(买方)</h4>
-            <v-checkbox  v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label="">
+            <v-checkbox  v-if="(chenShou_sfzzt=='-1') || (chenShou_sfzzt=='0')" color="info" @change="checkboxBt(chenShouData,checkbox1)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{chenShou_sfzzt | getSfzztName}}</v-chip>
@@ -22,7 +22,7 @@
 
         <v-alert text color="info" v-if="zhuanRangData.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(卖方)</h4>
-            <v-checkbox v-if="(zhuanRang_sfzzt=='-1') || ifAmazon || (zhuanRang_sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
+            <v-checkbox v-if="(zhuanRang_sfzzt=='-1') || (zhuanRang_sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{zhuanRang_sfzzt | getSfzztName}}</v-chip>
@@ -41,7 +41,7 @@
 
         <v-alert text color="deep-orange" v-if="allList.ldgh.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
-            <v-checkbox v-if="(ldgh_sfzzt=='-1') || ifAmazon || (ldgh_sfzzt=='0')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label="">
+            <v-checkbox v-if="(ldgh_sfzzt=='-1') || (ldgh_sfzzt=='0')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="deep-orange">{{ldgh_sfzzt | getSfzztName}}</v-chip>
@@ -58,7 +58,7 @@
 
         <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
-            <v-checkbox v-if="(fei_sfzzt=='-1') || ifAmazon || (fei_sfzzt=='0')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label="">
+            <v-checkbox v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
@@ -75,7 +75,7 @@
             
         <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
-            <v-checkbox v-if="(fksfk_sfzzt=='-1') || ifAmazon || (fksfk_sfzzt=='0')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label="">
+            <v-checkbox v-if="(fksfk_sfzzt=='-1') || (fksfk_sfzzt=='0')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="blue-grey">{{fksfk_sfzzt | getSfzztName}}</v-chip>
@@ -92,7 +92,7 @@
  
         <v-alert text color="orange" v-if="allList.wxzj.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
-            <v-checkbox v-if="(wxzj_sfzzt=='-1') || ifAmazon || (wxzj_sfzzt=='0')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label="">
+            <v-checkbox v-if="(wxzj_sfzzt=='-1') || (wxzj_sfzzt=='0')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label="">
             </v-checkbox>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="orange">{{wxzj_sfzzt | getSfzztName}}</v-chip>
@@ -119,7 +119,7 @@
         </v-row>
 
         <v-col style="margin-top:20px;" class="pa-8" cols="12" align="center" justify="center">
-            <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
+            <v-btn v-if="ifNeedConfirm" @click="goTaxDeclaration" width="160" outlined color="#3198df">税款申报</v-btn>
             <v-btn v-else-if="keZhiFu" @click="submit1" width="250" outlined color="#3198df">支付{{zhiFuJinEr}}元</v-btn>
         </v-col>
     </v-card>
@@ -258,11 +258,6 @@ watch: {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(window.baseConfig.versionType=='体验区'){//是亚马逊就不需要申报，也不需要拉取建行
-        this.ifAmazon = true;
-    }else{
-        this.ifAmazon = false;
-    }
     this.ywxh = this.$route.query.ywxh;
     this.ywbh = this.$route.query.ywbh;
     this.getPayList();
