@@ -1038,6 +1038,7 @@ export default {
 							}	
 						}
 					}else{
+						await this.$loading.hide();
 						console.log('判断有误!')
 					}
 				}
@@ -1083,6 +1084,7 @@ export default {
 							}	
 						}
 					}else{
+						await this.$loading.hide();
 						console.log('判断有误!')
 					}
 				}
@@ -1113,6 +1115,7 @@ export default {
 							}	
 						}
 					}else{
+						await this.$loading.hide();
 						console.log('判断有误!')
 					}
 				}
