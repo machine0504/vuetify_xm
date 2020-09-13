@@ -548,9 +548,16 @@ export default {
 						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
 						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
 					}
-					this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
-					this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
-					
+					if(!this.modulesData.yd_ql.syq[0].cjjg){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq[0].cjjg;
+						}
+					}
+					if(!this.modulesData.yd_ql.syq[0].htsxrq){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq[0].htsxrq;
+						}
+					}
 				}else{
 					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
 				}
