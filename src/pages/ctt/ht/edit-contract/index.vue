@@ -1013,6 +1013,9 @@ export default {
             padding: 10px;
             border: black solid 1px;
         }
+        .cell.no-border{
+            border: black dashed 1px;
+        }
 
         .color-red {
             color: red;
