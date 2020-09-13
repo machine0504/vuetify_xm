@@ -182,7 +182,7 @@ export default {
               return "已支付";
           }
           if(sfzzt == 2){//已支付、待确认
-              return "已支付";
+              return "待确认";
           }
           if(sfzzt == 3){//支付失败
               return "支付失败";

@@ -10,7 +10,9 @@ export default [{
 }, {
 	path: '/applyzy_gov',
 	name: 'applyzy_gov',
-	component: () => import('@/pages/apply/applyzy_gov'),
+	// component: () => import('@/pages/apply/applyzy_gov'),
+	//铜陵线下
+	component: () => import('@/pages/tlxx/apply_tlxx'),
 	meta: {
 		keepAlive: true,
 		auth: true
