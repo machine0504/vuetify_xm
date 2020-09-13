@@ -26,7 +26,7 @@
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款(卖方)</h4>
             <!-- <v-checkbox v-if="(zhuanRang_sfzzt=='-1') || ifAmazon || (zhuanRang_sfzzt=='0')" color="info" @change="checkboxBt(zhuanRangData,checkbox1_2)" style="position:absolute;top:0px;right:0px;" v-model="checkbox1_2" label="">
             </v-checkbox> -->
-            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            <div v-if="(zhuanRang_sfzzt=='-1') || ifAmazon || (zhuanRang_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
             </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="info">{{zhuanRang_sfzzt | getSfzztName}}</v-chip>
@@ -47,7 +47,7 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="deep-orange">mdi-lightbulb-multiple-outline</v-icon>水电气</h4>
             <!-- <v-checkbox v-if="(ldgh_sfzzt=='-1') || ifAmazon || (ldgh_sfzzt=='0')" @change="checkboxBt(allList.ldgh,checkbox2)" color="deep-orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox2" label="">
             </v-checkbox> -->
-            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            <div v-if="(ldgh_sfzzt=='-1') || ifAmazon || (ldgh_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
             </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="deep-orange">{{ldgh_sfzzt | getSfzztName}}</v-chip>
@@ -66,8 +66,6 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
             <v-checkbox v-if="(fei_sfzzt=='-1') || ifAmazon || (fei_sfzzt=='0')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label="">
             </v-checkbox>
-            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
-            </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
             </div>
@@ -85,7 +83,7 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
             <!-- <v-checkbox v-if="(fksfk_sfzzt=='-1') || ifAmazon || (fksfk_sfzzt=='0')" @change="checkboxBt(allList.fksfk,checkbox4)" color="blue-grey" style="position:absolute;top:0px;right:0px;" v-model="checkbox4" label="">
             </v-checkbox> -->
-            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            <div v-if="(fksfk_sfzzt=='-1') || ifAmazon || (fksfk_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
             </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="blue-grey">{{fksfk_sfzzt | getSfzztName}}</v-chip>
@@ -104,7 +102,7 @@
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="orange">mdi-tools</v-icon>维修资金</h4>
             <!-- <v-checkbox v-if="(wxzj_sfzzt=='-1') || ifAmazon || (wxzj_sfzzt=='0')" @change="checkboxBt(allList.wxzj,checkbox5)" color="orange" style="position:absolute;top:0px;right:0px;" v-model="checkbox5" label="">
             </v-checkbox> -->
-            <div v-if="(chenShou_sfzzt=='-1') || ifAmazon || (chenShou_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
+            <div v-if="(wxzj_sfzzt=='-1') || ifAmazon || (wxzj_sfzzt=='0')" style="position:absolute;top:20px;right:10px;">
             </div>
             <div v-else style="position:absolute;top:20px;right:10px;">
                 <v-chip dark small color="orange">{{wxzj_sfzzt | getSfzztName}}</v-chip>
