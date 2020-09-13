@@ -306,34 +306,17 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			console.log(this.ywdy.hddy.llywmc)
-			let res;
-			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-				modulesConfig.clfConfig.forEach(val=>{
-					if(this.ywxh==val.ywxh){
-						res = val.sort;
-					}
-				})
-			}
-			console.log(res)
-			if(res.length>0){
-				this.pageConfig = res;
-				if(callback){callback()}
-			}else{
-				await this.$loading.hide();
-				await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-			}
-			// await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-			// 	if(res.length>0){
-			// 		this.pageConfig = JSON.parse(res[0].px);
-			// 		if(callback){callback()}
-			// 	}else{
-			// 		await this.$loading.hide();
-			// 		await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
-			// 	}
-			// }).catch(async err=>{
-			// 	await this.$loading.hide();
-			// })
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if(res.sort.length>0){
+					this.pageConfig = res;
+					console.log("pageConfig");
+					console.log(this.pageConfig);
+					if(callback){callback()}
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
+				}
+			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback){
