@@ -56,7 +56,7 @@
             </v-row>
         </v-alert>
 
-        <v-alert text color="green" v-if="allList.fei.length > 0">
+        <!-- <v-alert text color="green" v-if="allList.fei.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
             <v-checkbox v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" @change="checkboxBt(allList.fei,checkbox3)" color="green" style="position:absolute;top:0px;right:0px;" v-model="checkbox3" label="">
             </v-checkbox>
@@ -71,7 +71,7 @@
                 {{ item.xzhbqfs }}元
                 </v-col>
             </v-row>
-        </v-alert>
+        </v-alert> -->
             
         <v-alert text color="blue-grey" v-if="allList.fksfk.length > 0">
             <h4 style="margin-bottom:15px;" class="headline"><v-icon color="blue-grey">mdi-currency-usd-circle-outline</v-icon>房款/首付款</h4>
@@ -349,20 +349,20 @@ watch: {
             //总金额-------
             this.keZhiFu = false;
                 //sfzzt获取状态fei
-            if(this.allList.fei.length > 0){
-                this.fei_sfzzt = this.allList.fei[0].sfzzt;
-            }
+            // if(this.allList.fei.length > 0){
+            //     this.fei_sfzzt = this.allList.fei[0].sfzzt;
+            // }
 
-            for(let i = 0; this.allList.fei.length > i; i++){
-                this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
-                if(this.allList.fei[i].sfzzt == "-1" || this.allList.fei[i].sfzzt == "0"){
-                    this.keZhiFu = true;
-                }
-                //sfzzt获取状态fei
-                if(this.allList.fei[i].xzhbqfs != 0){
-                    this.fei_sfzzt = this.allList.fei[i].sfzzt;
-                }
-            }
+            // for(let i = 0; this.allList.fei.length > i; i++){
+            //     this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
+            //     if(this.allList.fei[i].sfzzt == "-1" || this.allList.fei[i].sfzzt == "0"){
+            //         this.keZhiFu = true;
+            //     }
+            //     //sfzzt获取状态fei
+            //     if(this.allList.fei[i].xzhbqfs != 0){
+            //         this.fei_sfzzt = this.allList.fei[i].sfzzt;
+            //     }
+            // }
 
                 //sfzzt获取状态fksfk
             if(this.allList.fksfk.length > 0){
@@ -463,13 +463,13 @@ watch: {
                 }
             }
         }
-        if(this.checkbox3 == true){
-            for(let i = 0; this.allList.fei.length > i; i++){
-                if(this.allList.fei[i].sfzzt != "1"){
-                    data.payItems.push(this.allList.fei[i].sfzjxh);
-                }
-            }
-        }
+        // if(this.checkbox3 == true){
+        //     for(let i = 0; this.allList.fei.length > i; i++){
+        //         if(this.allList.fei[i].sfzzt != "1"){
+        //             data.payItems.push(this.allList.fei[i].sfzjxh);
+        //         }
+        //     }
+        // }
         if(this.checkbox4 == true){
             for(let i = 0; this.allList.fksfk.length > i; i++){
                 if(this.allList.fksfk[i].sfzzt != "1"){
