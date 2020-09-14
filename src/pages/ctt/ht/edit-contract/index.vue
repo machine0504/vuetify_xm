@@ -163,12 +163,15 @@ import {ywInfoTranslate} from '@/pages/ctt/ht/edit-template/ywinfoCfg'
 import ShowInput from '@/pages/ctt/ht/edit-contract/components/ShowInput'
 import moment from 'moment'
 import {http_no_response} from '@/common/http'
+import baseurl from '@/common/baseurl'
 
 export default {
     name: "editContract",
     components: {ShowInput},
     data() {
+        const baseUrl = window.location.href.split('#')[0]
         return {
+            baseUrl,
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
             INPUT_TYPE_FREE_INPUT,
             INPUT_TYPE_USE_YW_INFO,
@@ -298,14 +301,17 @@ export default {
                                                 }
                                                 inputDom.innerHTML = html
                                             } else {
-                                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                                // inputDom.innerHTML = `<!--<span class="sign-tip" ></span>-->`
+                                                inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                                             }
                                         } else {
                                             inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
                                         }
                                     } else {
                                         //签名都从后台操作
-                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                        // inputDom.innerHTML = `<span class="sign-tip" ></span>`
+
+                                        inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                                     }
 
                                 }
@@ -335,8 +341,17 @@ export default {
          * 判断是签名输入框
          */
         isSignInput(inputConfig) {
-            if (inputConfig.valueKey.key === 'jdr#qm' || inputConfig.valueKey.key === 'ydr#qm'
-                || inputConfig.valueKey.key === 'jdr#wtdlrqm' || inputConfig.valueKey.key === 'ydr#wtdlrqm') {
+            if (inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO && (inputConfig.valueKey.key === 'jdr#qm' || inputConfig.valueKey.key === 'ydr#qm'
+                || inputConfig.valueKey.key === 'jdr#wtdlrqm' || inputConfig.valueKey.key === 'ydr#wtdlrqm')) {
+                return true
+            }
+            return false
+        },
+        /**
+         * 判断是签名输入框
+         */
+        isQRCodeInput(inputConfig) {
+            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO && inputConfig.valueKey.key === 'hd#mmhtewm') {
                 return true
             }
             return false
@@ -572,14 +587,21 @@ export default {
                                         }
                                         inputDom.innerHTML = html
                                     } else {
-                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                        // inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                        inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                                     }
                                 } else {
                                     inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
                                 }
                             } else {
                                 //签名都从后台操作
-                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                            }
+                        }else if(this.isQRCodeInput(inputDomCfg)){
+                            if(inputDomCfg.value){
+                                inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
+                            }else{
+                                inputDom.innerHTML = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
                             }
                         } else {
                             if (isFindValue) {
@@ -1034,6 +1056,12 @@ export default {
             width: 300px;
             height: 100px;
             vertical-align: top;
+        }
+        .qrcode-img {
+            display: inline;
+            width: 150px;
+            height: 150px;
+            vertical-align: middle;
         }
     }
 }

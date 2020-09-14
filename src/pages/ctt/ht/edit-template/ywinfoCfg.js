@@ -486,29 +486,44 @@ export const applyItems = (keyword) =>{
     return all
 }
 
-
+/**
+ * 根据字段名查询数据，返回一个字符串
+ * @param arr
+ * @param prop
+ * @returns {string}
+ */
 let joinArrayObjProp = (arr, prop) => {
     arr = arr.map(one => one[prop]).filter(data => data)
     // return arr.filter((item, index) => arr.indexOf(item, 0) === index).join('/')
     //去掉去重
     return arr.join('/')
 }
-
+/**
+ * 根据字段名查询数据，去重后返回一个字符串
+ * @param arr
+ * @param prop
+ * @returns {string}
+ */
+let joinArrayObjPropNoRepeat = (arr, prop) => {
+    arr = arr.map(one => one[prop]).filter(data => data)
+    return arr.filter((item, index) => arr.indexOf(item, 0) === index).join('/')
+}
+/**
+ * 查询数据中字段，已数组返回
+ * @param arr
+ * @param prop
+ * @returns {*}
+ */
 let arrayObjProp = (arr, prop) => {
     arr = arr.map(one => one[prop]).filter(data => data)
     return arr.filter((item, index) => arr.indexOf(item, 0) === index)
 }
 
 
-let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
-    console.log('translate', data, jdrJs, ydrJs, qllb)
+let translateBaseData = (data) => {
     //将登人
     let jdrResult = {}
     let sourceData = data.jdr || []
-    //根据角色筛选
-    if(jdrJs ){
-        sourceData = sourceData.filter(jdr => jdr.js === jdrJs || !jdr.js)
-    }
     jdrResult.qm = arrayObjProp(sourceData,'qm')
     jdrResult.wtdlrqm = arrayObjProp(sourceData,'wtdlrqm')
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
@@ -517,18 +532,14 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     jdrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
-    jdrResult.fr = joinArrayObjProp(sourceData, 'fr')
-    jdrResult.frlxdh = joinArrayObjProp(sourceData, 'frlxdh')
-    jdrResult.wtdlr = joinArrayObjProp(sourceData, 'wtdlr')
-    jdrResult.wtdlrlxdh = joinArrayObjProp(sourceData, 'wtdlrlxdh')
+    jdrResult.fr = joinArrayObjPropNoRepeat(sourceData, 'fr')
+    jdrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
+    jdrResult.wtdlr = joinArrayObjPropNoRepeat(sourceData, 'wtdlr')
+    jdrResult.wtdlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'wtdlrlxdh')
 
     //已登人
     let ydrResult = {}
     sourceData = data.ydr || []
-    //根据角色筛选
-    if(ydrJs){
-        sourceData = sourceData.filter(ydr => ydr.js === ydrJs || !ydr.js)
-    }
     ydrResult.qm = arrayObjProp(sourceData,'qm')
     console.log('qm',ydrResult.qm)
     ydrResult.wtdlrqm = arrayObjProp(sourceData,'wtdlrqm')
@@ -538,22 +549,16 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     ydrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     ydrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     ydrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
-    ydrResult.fr = joinArrayObjProp(sourceData, 'fr')
-    ydrResult.frlxdh = joinArrayObjProp(sourceData, 'frlxdh')
-    ydrResult.wtdlr = joinArrayObjProp(sourceData, 'wtdlr')
-    ydrResult.wtdlrlxdh = joinArrayObjProp(sourceData, 'wtdlrlxdh')
+    ydrResult.fr = joinArrayObjPropNoRepeat(sourceData, 'fr')
+    ydrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
+    ydrResult.wtdlr = joinArrayObjPropNoRepeat(sourceData, 'wtdlr')
+    ydrResult.wtdlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'wtdlrlxdh')
 
     //权利筛选
     let jdqResult = data.jdq || []
-    if(qllb){
-        jdqResult = jdqResult.filter(item => item.qllb === qllb || !item.qllb)
-    }
     jdqResult = jdqResult[0] || {}
 
     let ydqResult = data.jdq || []
-    if(qllb){
-        ydqResult = ydqResult.filter(item => item.qllb === qllb || !item.qllb)
-    }
     ydqResult = ydqResult[0] || {}
 
     //不动产
@@ -569,34 +574,8 @@ let translateBaseData = (data, jdrJs, ydrJs, qllb) => {
     return {jdr: jdrResult, ydr: ydrResult, jdw: jdwResult, ydw: ydwResult, jdq: jdqResult,ydq: ydqResult,hd: hdResult}
 }
 
-let syqTranslate = (data) => {
-    console.log('qf')
-    return translateBaseData(data, '受让方', '出让方', '所有权')
-}
-
-
-let syqClfTranslate = (data) => {
-    return translateBaseData(data, '转入方', '转出方', '所有权')
-}
-
-let yyqTranslate = (data) => {
-    return translateBaseData(data, '承租方', '出租方', '用益权')
-}
-
-let dyqTranslate = (data) => {
-    return translateBaseData(data, '抵押权方', '抵押方', '抵押权')
-}
 
 export const ywInfoTranslate = (lx, data) => {
-    if(lx && lx.indexOf('买卖')){
-        return  syqTranslate(data);
-    }
-    if(lx && lx.indexOf('抵押')){
-        return dyqTranslate(data)
-    }
-    if(lx && lx.indexOf('租赁')){
-        return yyqTranslate(data)
-    }
     //默认返回所有
-    return translateBaseData(data, '', '', '')
+    return translateBaseData(data)
 }
