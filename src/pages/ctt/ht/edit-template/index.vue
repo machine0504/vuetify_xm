@@ -241,9 +241,10 @@
                                         :text.sync="tmpInputConfig.valueText"
                                         :htlx="htlx"></data-source-config>
                     <v-row v-if="tmpInputConfig.inputType !== INPUT_TYPE_USE_YW_INFO "
-                        class="mx-8">
-                        <v-col>
+                           class="mx-8">
+                        <v-col class="px-0">
                             <v-text-field v-model="tmpInputConfig.value"
+                                          outlined
                                           dense
                                           hide-details
                                           prefix="默认值："></v-text-field>
@@ -647,9 +648,7 @@ export default {
             }
 
             ++this.switchId
-            console.log(this.switchId)
-            //根据默认输入框配置，获取输入框的 颜色 显示内容
-            let color = this.getColorOnInputInEditMod(defaultInputConfig)
+            // console.log(this.switchId)
 
             let targetHtml = `<span id='${this.switchPrefix + this.switchId}' onclick="${SWITCH_CLICK_HANDLER_NAME}('${this.switchPrefix + this.switchId}')" contenteditable="false"><span class="print-display-none iconfont icon-switch-off"></span><span>否</span></span>&nbsp;`
 
@@ -1010,29 +1009,24 @@ export default {
          * 判断是签名输入框
          */
         isSignInput(inputConfig) {
-            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
                 (inputConfig.valueKey.key === 'jdr#qm'
                     || inputConfig.valueKey.key === 'ydr#qm'
                     || inputConfig.valueKey.key === 'jdr#dlrqm'
-                    || inputConfig.valueKey.key === 'ydr#dlrqm')) {
-                return true
-            }
-            return false
+                    || inputConfig.valueKey.key === 'ydr#dlrqm');
+
         },
         /**
          * 判断是签名输入框
          */
         isQRCodeInput(inputConfig) {
-            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
-                inputConfig.valueKey.key === 'hd#mmhtewm'
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                (inputConfig.valueKey.key === 'hd#mmhtewm'
                 || inputConfig.valueKey.key === 'hd#dyhtewm'
                 || inputConfig.valueKey.key === 'hd#jkhtewm'
                 || inputConfig.valueKey.key === 'hd#zlhtewm'
                 || inputConfig.valueKey.key === 'hd#dbhtewm'
-                || inputConfig.valueKey.key === 'hd#tghtewm') {
-                return true
-            }
-            return false
+                || inputConfig.valueKey.key === 'hd#tghtewm')
         },
 
         /**
@@ -1326,7 +1320,6 @@ export default {
         }
 
         .page-break {
-            margin: 0 !important;
             padding: 0;
             color: #bbbbbb;
             font-size: 10pt;
