@@ -17,7 +17,6 @@ let jdrItems = [
     {name: '代理人证件证件名称', id: 'jdr#dlrzjlb'},
 ]
 let ydrItems = [
-    {name: '签名', id: 'ydr#qm'},
     {name: '全称', id: 'ydr#ydrqch'},
     {name: '证件名称', id: 'ydr#zjlb'},
     {name: '证件号码', id: 'ydr#zjhm'},
@@ -25,6 +24,7 @@ let ydrItems = [
     {name: '联系电话', id: 'ydr#lxdh'},
     {name: '微信号', id: 'ydr#wxh'},
     {name: '联系地址', id: 'ydr#lxdz'},
+    {name: '签名', id: 'ydr#qm'},
     {name: '法人', id: 'ydr#fr'},
     {name: '法人联系电话', id: 'ydr#frlxdh'},
     {name: '代理人', id: 'ydr#dlrmc'},

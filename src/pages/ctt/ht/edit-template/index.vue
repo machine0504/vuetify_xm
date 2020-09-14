@@ -1010,8 +1010,11 @@ export default {
          * 判断是签名输入框
          */
         isSignInput(inputConfig) {
-            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO && (inputConfig.valueKey.key === 'jdr#qm' || inputConfig.valueKey.key === 'ydr#qm'
-                || inputConfig.valueKey.key === 'jdr#wtdlrqm' || inputConfig.valueKey.key === 'ydr#wtdlrqm')) {
+            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                (inputConfig.valueKey.key === 'jdr#qm'
+                    || inputConfig.valueKey.key === 'ydr#qm'
+                    || inputConfig.valueKey.key === 'jdr#dlrqm'
+                    || inputConfig.valueKey.key === 'ydr#dlrqm')) {
                 return true
             }
             return false
@@ -1020,7 +1023,13 @@ export default {
          * 判断是签名输入框
          */
         isQRCodeInput(inputConfig) {
-            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO && inputConfig.valueKey.key === 'hd#mmhtewm') {
+            if (inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                inputConfig.valueKey.key === 'hd#mmhtewm'
+                || inputConfig.valueKey.key === 'hd#dyhtewm'
+                || inputConfig.valueKey.key === 'hd#jkhtewm'
+                || inputConfig.valueKey.key === 'hd#zlhtewm'
+                || inputConfig.valueKey.key === 'hd#dbhtewm'
+                || inputConfig.valueKey.key === 'hd#tghtewm') {
                 return true
             }
             return false
