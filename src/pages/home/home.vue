@@ -242,7 +242,9 @@ import {
   userRouter,
   showMenu,
   expandArr,
-  indexdata
+  indexdata,
+  showMenu1,
+  showMenu2
 } from "./func";
 export default {
   components: {
@@ -475,6 +477,7 @@ export default {
               let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
+              this.typeArray = showMenu1(this.typeArray)
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.expanArray = spellRow(this.expanArray);
@@ -616,6 +619,7 @@ export default {
               console.log(res);
               this.typeArray = menuRouter3(res, this.typeArray);
               let arrdata=this.typeArray
+              this.typeArray = showMenu2(this.typeArray)
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
@@ -750,14 +754,11 @@ export default {
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "期房买卖抵-申请",
-                "预售许可新建-申请",
-                "期房买卖-申请",
-                "现房买卖-申请",
-                "现房买卖抵-申请",
-                "现售许可新建-申请",
-                "首次登记-申请",
-                "在建工程抵押-申请",
+                "期房买卖抵",
+                "期房买卖",
+                "在建工程抵押",
+                "文档新建-填写",
+                "文档新建-审核"
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -777,33 +778,33 @@ export default {
               //页面分组
               arrdata.forEach((v) => {
                 if (
-                  v.name === "预售许可新建-申请" ||
-                  v.name === "预售许可注销-申请" ||
-                  v.name === "期房买卖-申请" ||
-                  v.name === "期房买卖抵-申请" ||
-                  v.name === "期房开发企业更名-申请" ||
-                  v.name === "期房开发企业更物-申请" ||
-                  v.name === "期房开发企业更内容-申请" ||
-                  v.name === "在建工程抵押-申请" ||
-                  v.name === "期房租赁-申请" ||
-                  v.name === "期房解抵买卖-申请" ||
-                  v.name === "期房解抵买卖抵-申请"
+                  v.name === "预售许可新建" ||
+                  v.name === "预售许可注销" ||
+                  v.name === "期房买卖" ||
+                  v.name === "期房买卖抵" ||
+                  v.name === "期房开发企业更名" ||
+                  v.name === "期房开发企业更物" ||
+                  v.name === "期房开发企业更内容" ||
+                  v.name === "在建工程抵押" ||
+                  v.name === "期房租赁" ||
+                  v.name === "期房解抵买卖" ||
+                  v.name === "期房解抵买卖抵"
                 ) {
                   homedata[0].data.push(v);
                 } else if (
-                  v.name === "现售许可新建-申请" ||
-                  v.name === "现售许可注销-申请" ||
-                  v.name === "现房买卖-申请" ||
-                  v.name === "现房买卖抵-申请" ||
-                  v.name === "首次登记-申请" ||
-                  v.name === "注销登记-申请" ||
-                  v.name === "现房开发企业更名-申请" ||
-                  v.name === "现房开发企业更物-申请" ||
-                  v.name === "现房开发企业更内容-申请" ||
-                  v.name === "现房抵押-申请" ||
-                  v.name === "现房租赁-申请" ||
-                  v.name === "现房解抵买卖-申请" ||
-                  v.name === "现房解抵买卖抵-申请"
+                  v.name === "现售许可新建" ||
+                  v.name === "现售许可注销" ||
+                  v.name === "现房买卖" ||
+                  v.name === "现房买卖抵" ||
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" ||
+                  v.name === "现房开发企业更名" ||
+                  v.name === "现房开发企业更物" ||
+                  v.name === "现房开发企业更内容" ||
+                  v.name === "现房抵押" ||
+                  v.name === "现房租赁" ||
+                  v.name === "现房解抵买卖" ||
+                  v.name === "现房解抵买卖抵"
                 ) {
                   homedata[1].data.push(v);
                 } else {
@@ -834,10 +835,13 @@ export default {
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "现房抵押-申请",
-                "存量房抵押-申请",
-                "存量房最高额抵押-申请",
-                "在建工程抵押-申请",
+                "期房按揭",
+                "期房买卖抵",
+                "存量房抵押",
+                "存量房买卖抵",
+                "在建工程抵押",
+                "文档新建-填写",
+                "文档新建-审核"
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -856,32 +860,32 @@ export default {
               let homedata=indexdata().yh
               arrdata.forEach((v) => {
                 if (
-                  v.name === "在建工程抵押-申请" ||
-                  v.name === "期房按揭-申请" ||
-                  v.name === "期房银行更名-申请" ||
-                  v.name === "期房银行更内容-申请" ||
-                  v.name === "期房买卖抵-申请" ||
-                  v.name === "期房解抵买卖-申请" ||
-                  v.name === "期房解抵买卖抵-申请" 
+                  v.name === "在建工程抵押" ||
+                  v.name === "期房按揭" ||
+                  v.name === "期房银行更名" ||
+                  v.name === "期房银行更内容" ||
+                  v.name === "期房买卖抵" ||
+                  v.name === "期房解抵买卖" ||
+                  v.name === "期房解抵买卖抵" 
                 ) {
                   homedata[0].data.push(v);
                 } else if (
-                  v.name === "现房抵押-申请" ||
-                  v.name === "现房银行更名-申请" ||
-                  v.name === "现房银行更内容-申请" ||
-                  v.name === "现房买卖抵-申请" ||
-                  v.name === "现房解抵买卖-申请" ||
-                  v.name === "现房解抵买卖抵-申请" 
+                  v.name === "现房抵押" ||
+                  v.name === "现房银行更名" ||
+                  v.name === "现房银行更内容" ||
+                  v.name === "现房买卖抵" ||
+                  v.name === "现房解抵买卖" ||
+                  v.name === "现房解抵买卖抵" 
                 ) {
                   homedata[1].data.push(v);
                 } else if(
-                  //v.name === "存量房最高额抵押-申请"||
-                  v.name === "存量房抵押-申请" ||
-                  v.name === "存量房银行更名-申请" ||
-                  v.name === "存量房银行更内容-申请" ||
-                  v.name === "存量房买卖抵-申请" ||
-                  v.name === "存量房解抵买卖-申请" ||
-                  v.name === "存量房解抵买卖抵-申请" 
+                  //v.name === "存量房最高额抵押"||
+                  v.name === "存量房抵押" ||
+                  v.name === "存量房银行更名" ||
+                  v.name === "存量房银行更内容" ||
+                  v.name === "存量房买卖抵" ||
+                  v.name === "存量房解抵买卖" ||
+                  v.name === "存量房解抵买卖抵" 
                 ){
                   homedata[2].data.push(v);
                 }
@@ -918,8 +922,8 @@ export default {
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
                 if (
-                  v.name === "首次登记-申请" ||
-                  v.name === "注销登记-申请" 
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
                 ) {
                   homedata[0].data.push(v);
                 }else {
@@ -951,10 +955,10 @@ export default {
               // this.typeArray = deleteName(this.typeArray);
               //临时添加
               let menuarr = [
-              "存量房买卖抵-申请",
-              "存量房转移（买卖）-申请",
-              "存量房抵押-申请",
-              "现房抵押-申请",
+              "存量房买卖抵",
+              "存量房转移（买卖）",
+              "存量房抵押",
+              "现房抵押",
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -973,8 +977,8 @@ export default {
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
                 if (
-                  v.name === "首次登记-申请" ||
-                  v.name === "注销登记-申请" 
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
                 ) {
                   homedata[0].data.push(v);
                 }else {
@@ -1005,18 +1009,18 @@ export default {
               // this.typeArray = deleteName(this.typeArray);
               // //临时显示图标
               let menuarr = [
-                "卖抵期房-申请",
-                "买抵期房-申请",
-                "卖期房-申请",
-                "买期房-申请",
-                "卖抵现房-申请",
-                "买抵现房-申请",
-                "卖现房-申请",
-                "买现房-申请",
-                "转出抵存量房-申请",
-                "转入抵存量房-申请",
-                "转出存量房-申请",
-                "转入存量房-申请",
+                "卖抵期房",
+                "买抵期房",
+                "卖期房",
+                "买期房",
+                "卖抵现房",
+                "买抵现房",
+                "卖现房",
+                "买现房",
+                "转出抵存量房",
+                "转入抵存量房",
+                "转出存量房",
+                "转入存量房",
               ];
               this.typeArray = showMenu(
                 menuarr,
@@ -1035,8 +1039,8 @@ export default {
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
                 if (
-                  v.name === "首次登记-申请" ||
-                  v.name === "注销登记-申请" 
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
                 ) {
                   homedata[0].data.push(v);
                 }else {
@@ -1073,8 +1077,8 @@ export default {
               let homedata=indexdata().fkfqy
               arrdata.forEach((v) => {
                 if (
-                  v.name === "首次登记-申请" ||
-                  v.name === "注销登记-申请" 
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
                 ) {
                   homedata[0].data.push(v);
                 }else {
@@ -1108,10 +1112,9 @@ export default {
             // this.typeArray = deleteName(this.typeArray);
             //临时添加
             let menuarr = [
-              "存量房买卖抵-申请",
-              "存量房转移（买卖）-申请",
-              "存量房抵押-申请",
-              "现房抵押-申请",
+              "存量房买卖抵",
+              "存量房转移（买卖）",
+              "存量房抵押",
             ];
             this.typeArray = showMenu(
               menuarr,
@@ -1131,18 +1134,18 @@ export default {
             //页面分组
             arrdata.forEach((v) => {
               if (
-                v.name === "现房抵押-申请" ||
-                v.name === "存量房抵押-申请" 
+                v.name === "现房抵押" ||
+                v.name === "存量房抵押" 
               ) {
                 homedata[0].data.push(v);
               } else if (
-                v.name === "存量房转移（买卖）-申请" ||
-                v.name === "存量房主更名-申请" ||
-                v.name === "存量房主更物-申请" ||
-                v.name === "存量房主更内容-申请" ||
-                v.name === "存量房买卖抵-申请" ||
-                v.name === "存量房解抵买卖-申请" ||
-                v.name === "存量房解抵买卖抵-申请" 
+                v.name === "存量房转移（买卖）" ||
+                v.name === "存量房主更名" ||
+                v.name === "存量房主更物" ||
+                v.name === "存量房主更内容" ||
+                v.name === "存量房买卖抵" ||
+                v.name === "存量房解抵买卖" ||
+                v.name === "存量房解抵买卖抵" 
               ) {
                 homedata[1].data.push(v);
               } else {

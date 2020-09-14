@@ -6,30 +6,56 @@ function menuRouter(res, dwlb, typeArray) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            try {
-                typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
-                    fn: () => {
-                        Vue.prototype.$bit.router.push(
-                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
-                            true
-                        );
-                    },
-                    show: true,
-                    src: (function () {
-                        try {
-                            return item.sjywmc.indexOf("/") == -1
-                                ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
-                                : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
-                        } catch (e) {
-                            return require("../../assets/icon.png")
-                        }
-                    }())
-                });
-            } catch (e) {
-                console.log(e)
+            if (sunItem.xtmc === '一体化') {
+                try {
+                    typeArray.push({
+                        name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
+                        fn: () => {
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                true
+                            );
+                        },
+                        show: true,
+                        src: (function () {
+                            try {
+                                return item.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
+                            } catch (e) {
+                                return require("../../assets/icon.png")
+                            }
+                        }())
+                    });
+                } catch (e) {
+                    console.log(e)
+                }
             }
-
+            else {
+                try {
+                    typeArray.push({
+                        name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
+                        fn: () => {
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                true
+                            );
+                        },
+                        show: true,
+                        src: (function () {
+                            try {
+                                return item.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
+                            } catch (e) {
+                                return require("../../assets/icon.png")
+                            }
+                        }())
+                    });
+                } catch (e) {
+                    console.log(e)
+                }
+            }
         }
     });
     return typeArray
@@ -152,44 +178,25 @@ function userRouter(res, grlb, typeArray) {
     res.forEach((item, i) => {
         //消费者
         for (let sunItem of item.children) {
-            if (sunItem.sjywmc === "转出抵存量房/转入抵存量房" || sunItem.sjywmc === "转出存量房/转入存量房") {
-                typeArray.push(
-                    {
-                        name: sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
-                        fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                            );
-                        },
-                        show: true,
-                        src: (function () {
-                            try {
-                                return sunItem.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                            } catch (e) {
-                                return require("../../assets/icon.png")
-                            }
-                        }())
+            if (sunItem.xtmc === '一体化') {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
-                    {
-                        name: sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
-                        fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                            );
-                        },
-                        show: true,
-                        src: (function () {
-                            try {
-                                return sunItem.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                            } catch (e) {
-                                return require("../../assets/icon.png")
-                            }
-                        }())
-                    }
-                );
-            } else {
+                    show: true,
+                    src: (function () {
+                        try {
+                            return sunItem.sjywmc.indexOf("/") == -1
+                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
+                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
+                        } catch (e) {
+                            return require("../../assets/icon.png")
+                        }
+                    }())
+                });
+            }
+            else {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                     fn: () => {
@@ -249,6 +256,26 @@ function showMenu(menuarr, typeArray, expanArray) {
         typeArray: typeArray,
         expanArray: expanArray
     }
+}
+//住建临时显示图标
+function showMenu1(typeArray) {
+    let liarr = [];
+    typeArray.forEach((v) => {
+        if (v.name.indexOf('期房买卖') !== -1||v.name.indexOf('在建工程抵押') !== -1||v.name.indexOf('存量房抵押') !== -1||v.name.indexOf('存量房租赁') !== -1||v.name.indexOf('存量房转移') !== -1||v.name.indexOf('存量房买卖抵') !== -1) {
+            liarr.push(v);
+        }
+    });
+    return liarr
+}
+//资规临时显示图标
+function showMenu2(typeArray) {
+    let liarr = [];
+    typeArray.forEach((v) => {
+        if (v.name.indexOf('期房买卖') !== -1||v.name.indexOf('在建工程抵押') !== -1||v.name.indexOf('存量房抵押') !== -1||v.name.indexOf('存量房转移') !== -1||v.name.indexOf('存量房买卖抵') !== -1) {
+            liarr.push(v);
+        }
+    });
+    return liarr
 }
 //加载多少图标 然后换行到扩展面板
 function expandArr(typeArray, expanArray, initeTypeArray) {
@@ -500,7 +527,7 @@ function indexdata() {
                 data: [],
             },
         ],
-        xfz:[
+        xfz: [
             {
                 name: "现房",
                 data: [],
@@ -514,7 +541,7 @@ function indexdata() {
                 data: [],
             },
         ],
-        fkfqy:[
+        fkfqy: [
             {
                 name: "现房",
                 data: [],
@@ -528,5 +555,5 @@ function indexdata() {
     return homedata
 }
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata,showMenu1,showMenu2
 }
