@@ -287,7 +287,7 @@ function indexdata() {
                 data: [],
             },
             {
-                name: "四大权利",
+                name: "全部权利",
                 data: [
                     {
                         name: '期房',
@@ -387,7 +387,7 @@ function indexdata() {
                 data: [],
             },
             {
-                name: "四大权利",
+                name: "全部权利",
                 data: [
                     {
                         name: '现房',
