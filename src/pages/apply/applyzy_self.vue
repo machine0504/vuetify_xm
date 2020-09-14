@@ -94,7 +94,9 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="5" lg="3">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+									<v-btn class="px-5 mx-2" x-large min-width="100" color="primary" @click="goNextFn">下一步</v-btn>
+								</div>
 							</v-col>
 						</v-row>
 					</div>
@@ -379,9 +381,6 @@ export default {
 						}}]);
 						return false;
 					}
-					//数据初始赋值
-					this.modulesData.jd_ql.syq.qlqsrq = this.modulesData.yd_ql.syq.qlqsrq;
-					this.modulesData.jd_ql.syq.qljsrq = this.modulesData.yd_ql.syq.qljsrq;
 					//收款方选项
 					this.modulesData.yd_gr.forEach(val=>{
 						if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方'){
