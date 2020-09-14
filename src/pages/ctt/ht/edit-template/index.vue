@@ -122,11 +122,6 @@
                              @click="insertPageBreakInParagraph"
                              :disabled="!isEditable">
                 </toolbar-btn>
-                <!--                <toolbar-btn icon="mdi-fingerprint"-->
-                <!--                             tip="签名区域"-->
-                <!--                             @click="insertSignAreaInParagraph"-->
-                <!--                             :disabled="!isEditable">-->
-                <!--                </toolbar-btn>-->
                 <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-file-pdf-outline"
                              tip="PDF预览"
@@ -245,6 +240,15 @@
                                         v-model="tmpInputConfig.valueKey"
                                         :text.sync="tmpInputConfig.valueText"
                                         :htlx="htlx"></data-source-config>
+                    <v-row v-if="tmpInputConfig.inputType !== INPUT_TYPE_USE_YW_INFO "
+                        class="mx-8">
+                        <v-col>
+                            <v-text-field v-model="tmpInputConfig.value"
+                                          dense
+                                          hide-details
+                                          prefix="默认值："></v-text-field>
+                        </v-col>
+                    </v-row>
                     <v-divider class="mt-2"></v-divider>
                 </v-card-text>
                 <v-card-actions>
@@ -982,11 +986,11 @@ export default {
         getTextOnInputInEditMod(cfgObj) {
             console.log(cfgObj)
             let text = ''
-            if(this.isSignInput(cfgObj)){
-               text = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
-            }else if(this.isQRCodeInput(cfgObj)){
+            if (this.isSignInput(cfgObj)) {
+                text = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+            } else if (this.isQRCodeInput(cfgObj)) {
                 text = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
-            }else{
+            } else {
                 switch (cfgObj.inputType) {
                     case INPUT_TYPE_FREE_INPUT :
                         text = '【自由输入】';
@@ -1412,6 +1416,7 @@ export default {
             height: 100px;
             vertical-align: top;
         }
+
         .qrcode-img {
             display: inline;
             width: 150px;

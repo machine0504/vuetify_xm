@@ -331,6 +331,8 @@ export default {
                 this.tmpDwInputHistory = this.history.publicData[inputId] || []
                 if (inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
                     this.tmpIsUseHistory = true
+                }else{
+                    this.tmpIsUseHistory = false
                 }
 
                 this.tmpInputConfig = inputConfig
@@ -608,7 +610,7 @@ export default {
                                 inputDomCfg.value = targetValue
                                 this.setInputDomInnerText(inputDom, targetValue)
                             } else {
-                                inputDomCfg.value = inputDomCfg.value || undefined //todo
+                                inputDomCfg.value = inputDomCfg.value || ''
                                 this.setInputDomInnerText(inputDom)
                             }
                         }
@@ -629,13 +631,13 @@ export default {
                             inputDomCfg.value = text
                             this.setInputDomInnerText(inputDom, text)
                         } else {
-                            this.setInputDomInnerText(inputDom)
+                            this.setInputDomInnerText(inputDom,inputDomCfg.value)
                         }
                     } else {
                         if (onlyYwInfo) {
                             continue
                         }
-                        this.setInputDomInnerText(inputDom)
+                        this.setInputDomInnerText(inputDom,inputDomCfg.value)
                     }
                 }
             }
