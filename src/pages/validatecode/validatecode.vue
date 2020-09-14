@@ -67,10 +67,10 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'&&sort.qllb!='抵押权'">
-							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 						<template v-if="sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
-							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
 						<!-- 已登人 -->
@@ -344,9 +344,9 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-				if(res.length>0){
-					this.pageConfig = JSON.parse(res[0].px);
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if(res.sort.length>0){
+					this.pageConfig = res;
 					this.pageConfig.sort.forEach(val=>{
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 							this.jdStr=val.showName;
@@ -377,8 +377,6 @@ export default {
 						this.$bit.router.back();
 					}}])
 				}
-			}).catch(async err=>{
-				await this.$loading.hide();
 			})
 		},
 		//获取保证企业
@@ -429,34 +427,45 @@ export default {
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
-				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
-				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
-				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
+				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qlqsrq:'';
+				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qljsrq:'';
+				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qllx:'';
+				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qlxz:'';
 				
 				//所有权
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					
+					if(!this.modulesData.yd_ql.syq[0].cjjg){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq[0].cjjg;
+						}
+					}
+					if(!this.modulesData.yd_ql.syq[0].htsxrq){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq[0].htsxrq;
+						}
+					}
 					if(this.modulesData.jd_gr.length==0){
-						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].cjjg:'';
-						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].htsxrq:'';
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].htsxrq:'';
 					}else{
-						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
-						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0].htsxrq:'';
 						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
 					}
+
 				}else{
-					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
+					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
 				}
 				
 				//用益权
 				if(this.ywdy.hddy.hdczqllb.indexOf('用益权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					if(this.modulesData.jd_gr.length==0){
-						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.yd_ql.yyq?this.modulesData.yd_ql.yyq[0].cjjg:'';
-						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.yd_ql.yyq?this.modulesData.yd_ql.yyq[0].htsxrq:'';
+						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0].cjjg:'';
+						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0].htsxrq:'';
 					}else{
-						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].cjjg:'';
-						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].htsxrq:'';
+						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0].cjjg:'';
+						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0].htsxrq:'';
 					}
 				}
 				
@@ -542,7 +551,7 @@ export default {
 							}
 						}else{
 							//纯转移
-							if(+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq'){
+							if(+this.confirmData.yd_qlrsfty==1&&(this.autofill=='jd_syq'||this.autofill=='jd_dyq')){
 								console.log('当前业务:转移扫码')
 								if(callback){callback()}	
 							}else{
@@ -687,22 +696,41 @@ export default {
 					if(fillGR=='jd'){
 						console.log('自动添加jd',grObj_grlb,grObj_qllb);
 						this.modulesData.jd_gr.unshift(grObj);
-						if(grObj_qllb=='抵押权'&&this.grInfo.dwinfo){
-							this.modulesData.jd_gr.unshift({
-								grlb:'抵押权人受托代理',
-								qllb:grObj_qllb,
-								grqch:this.grInfo.grqch,
-								zjlb:this.grInfo.zjlb,
-								zjhm:this.grInfo.zjhm,
-								lxdh:this.grInfo.lxdh,
-								hj:this.grInfo.hj,
-								wxno:this.grInfo.wxno,
-								dz:this.grInfo.dz,
-								mz:this.grInfo.mz,
-								gj:this.grInfo.gj,
-								sshy:this.grInfo.sshy,
-								fzjg:this.grInfo.fzjg
-							});
+						if(this.grInfo.dwinfo){
+							let grlbStr = '',qllbStr = '';
+								if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+									if(this.autofill=='jd_syq'){
+										grlbStr = '受让方';
+										qllbStr = '所有权';
+									}else if(this.autofill=='jd_dyq'){
+										grlbStr = '抵押权人';
+										qllbStr = '抵押权';
+									}
+								}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.autofill=='jd_dyq'){
+									grlbStr = '抵押权人';
+									qllbStr = '抵押权';
+								}else if(this.ywdy.hddy.hdczqllb=='用益权'&&this.autofill=='jd_yyq'){
+									grlbStr = '承租方';
+									qllbStr = '用益权';
+								}else if(this.ywdy.hddy.hdczqllb=='限制权'&&this.autofill=='jd_xzq'){
+									grlbStr = '限制方';
+									qllbStr = '限制权';
+								}
+								this.modulesData.jd_gr.unshift({
+									grlb:grlbStr+'受托代理',
+									qllb:qllbStr,
+									grqch:this.grInfo.grqch,
+									zjlb:this.grInfo.zjlb,
+									zjhm:this.grInfo.zjhm,
+									lxdh:this.grInfo.lxdh,
+									hj:this.grInfo.hj,
+									wxno:this.grInfo.wxno,
+									dz:this.grInfo.dz,
+									mz:this.grInfo.mz,
+									gj:this.grInfo.gj,
+									sshy:this.grInfo.sshy,
+									fzjg:this.grInfo.fzjg
+								});
 						}
 					}else if(fillGR=='yd'){
 						console.log('自动添加yd',grObj_grlb,grObj_qllb);
@@ -714,40 +742,65 @@ export default {
 		},
 		//判断按钮 shareFn
 		async btnTypeFn(callback){
-			if(this.autofill=='jd_syq'){
-				this.btnType = {
-					tip:'确认以上信息如实有效!',
-					btns:[
-						{
-							str:'不同意',
-							color:'error',
-							fn:async ()=>{
-								await this.disagreeDialogShow();
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				if(this.autofill=='jd_syq'){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:'不同意',
+								color:'error',
+								fn:async ()=>{
+									await this.disagreeDialogShow();
+								}
+							},
+							{
+								str:'同意',
+								color:'primary',
+								fn:async ()=>{
+									await this.saveAndConfirm();
+								}
 							}
-						},
-						{
-							str:'同意',
-							color:'primary',
-							fn:async ()=>{
-								await this.saveAndConfirm();
+						]
+					}
+				}else if(this.autofill=='jd_dyq'){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:`分享二维码给${this.jdStr}同意`,
+								color:'primary',
+								fn:async ()=>{
+									await this.saveAndConfirm();
+								}
 							}
-						}
-					]
+						]
+					}
 				}
-			}else if(this.autofill=='jd_dyq'){
-				this.btnType = {
-					tip:'确认以上信息如实有效!',
-					btns:[
-						{
-							str:`分享二维码给${this.jdStr}同意`,
-							color:'primary',
-							fn:async ()=>{
-								await this.saveAndConfirm();
+			}else{
+				if(this.autofill){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:'不同意',
+								color:'error',
+								fn:async ()=>{
+									await this.disagreeDialogShow();
+								}
+							},
+							{
+								str:'同意',
+								color:'primary',
+								fn:async ()=>{
+									await this.saveAndConfirm();
+								}
 							}
-						}
-					]
+						]
+					}
 				}
 			}
+			
 			if(callback){callback()}
 		},
 		//确认
@@ -849,7 +902,11 @@ export default {
 		},
 		//预览合同
 		async goContractFn(ht){
-			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
+			if(ht.lj.indexOf('editContract')!=-1){
+				await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)).replace('?','&')}`);
+			}else{
+				await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
+			}	
 		},
 		//维护合同
 		async goContractFn1(ht){

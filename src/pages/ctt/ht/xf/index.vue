@@ -153,6 +153,7 @@ import {
     saveContractHistoryData,
     SAVE_SUCCESS_MSG
 } from '@/apis/ctt-ht'
+import {http_no_response} from '@/common/http'
 
 export default {
     name: "xfht",
@@ -214,6 +215,7 @@ export default {
             saveContractData(data).then(() => {
                 this.ywInfo.hasSaved = true
                 this.$message.success(SAVE_SUCCESS_MSG)
+                this.ywPdfPushTrigger()
             })
             saveContractHistoryData(htlx.spxfht, this.ycnr)
         },
@@ -231,6 +233,10 @@ export default {
                 this.$router.push(allUrl)
             })
         },
+        ywPdfPushTrigger() {
+            let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1001&ywbh=${this.ywbh}&isup=1&wjxh=50`
+            http_no_response.post(pdfUrl)
+        },
         applyTemplateOnZh() {
             let data = {
                 "ywbh": this.zhbm,
@@ -245,7 +251,7 @@ export default {
                 }
                 // this.$message.success('模板应用成功')
             })
-        }
+        },
     },
     mounted() {
         this.zhbm = this.$route.query.zhbm
@@ -297,6 +303,8 @@ export default {
     beforeRouteLeave(to, from, next) {
         if (!this.htnr.hasSaved) {
             this.saveHt()
+        }else{
+            this.ywPdfPushTrigger()
         }
         next()
     }

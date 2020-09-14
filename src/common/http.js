@@ -4,7 +4,7 @@ import Vue from 'vue';
 import Router from '@/router/router.js';
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
-		
+
 
 const session = {
 	clear:()=>{
@@ -15,7 +15,7 @@ const session = {
 			keyValue.key = notClearNames[i];
 			keyValue.value = sessionVar.getItem(notClearNames[i]);
 			notClearKeyValues.push(keyValue);
-		} 
+		}
 		sessionVar.clear();
 		for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
 			sessionVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
@@ -44,7 +44,7 @@ const storage = {
 			keyValue.key = notClearNames[i];
 			keyValue.value = storageVar.getItem(notClearNames[i]);
 			notClearKeyValues.push(keyValue);
-		} 
+		}
 		storageVar.clear();
 		for(let i = 0; notClearKeyValues.length > i; i++){//存入不清空的对象名和值
 			storageVar.setItem(notClearKeyValues[i].key, notClearKeyValues[i].value);
@@ -207,3 +207,18 @@ service.interceptors.response.use(async response => {
 })
 
 export default service
+
+//定义一个没有返回值拦截器的axios实例，用于发送不关心返回值的的请求
+let  no_response_instance = axios.create();
+no_response_instance.interceptors.request.use( config => {
+    config = Object.assign({
+        bitload: true,
+        baseURL: window.baseConfig.baseUrl,
+        timeout: 120000
+    }, config);
+    config.headers = { ...config.headers,
+        ...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '' }
+    }
+    return config;
+});
+export const http_no_response = no_response_instance

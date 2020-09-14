@@ -251,7 +251,7 @@ export default {
         data.fwxx.push(aaa);
 
         let url = "";
-        if((this.hddyData.hdczqllb.indexOf("所有权") != -1) && (this.hddyData.hdbgdnr.indexOf("转移") != -1)){
+        if(this.hddyData.hdbgdnr.indexOf("转移") != -1){
             url = "/applyzy_self";//转移 自行成交
         }
         if(this.hddyData.hdbgdnr.indexOf("更名") != -1){

@@ -100,7 +100,19 @@ export default [{
 		keepAlive: true,
 		auth: true
 	}
-}, {
+}, 
+{
+	path: '/detail_tlxx',
+	name: 'detail_tlxx',
+	// component: () => import('@/pages/apply/applyzy_gov'),
+	//铜陵线下
+	component: () => import('@/pages/tlxx/detail_tlxx'),
+	meta: {
+		keepAlive: true,
+		auth: true
+	}
+}, 
+{
 	path: '/process',
 	name: 'process',
 	component: () => import('@/pages/process/process'),

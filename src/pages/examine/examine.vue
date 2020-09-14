@@ -174,8 +174,8 @@ export default {
 				this.isLoad = true;
 				this.ywbh = this.$route.query.ywbh;
 				this.ywxh = this.$route.query.ywxh;
-				await this.getPageConfigFn(async()=>{
-					await this.getYwdyFn(async ()=>{
+				await this.getYwdyFn(async()=>{
+					await this.getPageConfigFn(async ()=>{
 						await this.queryhtpageFn(async()=>{
 							await this.getZjlbFn(async()=>{
 								await this.getDetailDataFn();
@@ -190,16 +190,16 @@ export default {
 		},
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback){
-			await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-				if(res.length>0){
-					this.pageConfig = JSON.parse(res[0].px);
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if(res.sort.length>0){
+					this.pageConfig = res;
+					console.log("pageConfig");
+					console.log(this.pageConfig);
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
 				}
-			}).catch(async err=>{
-				await this.$loading.hide();
 			})
 		},
 		//根据ywxh获取ywdy
@@ -291,7 +291,11 @@ export default {
 		},
 		//预览合同
 		async goContractFn(ht){
-			await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
+			if(ht.lj.indexOf('editContract')!=-1){
+				await this.$bit.router.push(`${ht.lj}${(this.$bit.transformObjToUrl(this.modulesData.jd_ql.dyq)).replace('?','&')}`);
+			}else{
+				await this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + ht.lj)});
+			}	
 		},
 		//维护合同
 		async goContractFn1(ht){

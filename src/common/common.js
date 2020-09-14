@@ -2,9 +2,11 @@
 import Router from '@/router/router.js';
 import Vue from 'vue'
 import pluginsFn from '@/common/bitPlugin.js';
+
+import modulesConfig from '@/common/modulesConfig.js';
+
 const sessionVar = window.sessionStorage || sessionStorage;
-const storageVar = window.localStorage || localStorage;
-		
+const storageVar = window.localStorage || localStorage;	
 
 const session = {
 	clear:()=>{
@@ -330,6 +332,63 @@ const modulesData = async (data) => {
 	return returnModulesData;
 }
 
+//返回modulesConfig 
+const returnModulesConfigFn = async (ywdy,ywxh)=>{
+	return new Promise((resolve,reject)=>{
+		if(ywdy.hddy.xtmc=='一体化'){
+			// if(ywxh){
+			// 	let returnConfig;
+			// 	for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
+			// 		if(modulesConfig.modulesConfig[i].ywxh+''==ywxh+''){
+			// 			returnConfig = modulesConfig.modulesConfig[i];
+			// 			break;
+			// 		}
+			// 	}
+			// 	if(returnConfig){
+			// 		resolve(returnConfig)
+			// 	}else{
+			// 		Vue.prototype.$loading.hide();
+			// 		Vue.prototype.$confirm('_f:配置信息不存在!',[{text:'知道了'}]);
+			// 	}
+			// }else{
+			// 	Vue.prototype.$loading.hide();
+			// 	Vue.prototype.$confirm('_f:ywxh不存在!',[{text:'知道了'}]);sjywmc
+			// }
+			let returnConfig;
+			for(var i = 0;i<modulesConfig.modulesConfig.length;i++){
+				if(modulesConfig.modulesConfig[i].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig[i].sjywmc==ywdy.hddy.sjywmc){
+					returnConfig = modulesConfig.modulesConfig[i];
+					break;
+				}
+			}
+			if(returnConfig){
+				resolve(returnConfig)
+			}else{
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm('_f:配置信息不存在111!',[{text:'知道了'}]);
+			}
+		}else if(ywdy.hddy.xtmc=='交易'){
+			let returnConfig;
+			for(var j = 0;j<modulesConfig.modulesConfig_jy.length;j++){
+				if(modulesConfig.modulesConfig_jy[j].llywmc==ywdy.hddy.llywmc&&modulesConfig.modulesConfig_jy[j].sjywmc==ywdy.hddy.sjywmc){
+					returnConfig = modulesConfig.modulesConfig_jy[j];
+					break;
+				}
+			}
+			if(returnConfig){
+				resolve(returnConfig)
+			}else{
+				Vue.prototype.$loading.hide();
+				Vue.prototype.$confirm('_f:配置信息不存在!',[{text:'知道了'}]);
+			}
+		}else{
+			Vue.prototype.$loading.hide();
+			Vue.prototype.$confirm('_f:无相关配置信息!',[{text:'知道了'}]);
+		}
+		
+	})
+}
+
 //调用原生方法
 const pluginsInit = ()=>{
 	if(window.cordova){
@@ -355,5 +414,6 @@ export default {
 	digitUppercase,
 	numUppercase,
 	modulesData,
+	returnModulesConfigFn,
 	pluginsInit
 }
