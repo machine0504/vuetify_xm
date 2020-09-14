@@ -163,4 +163,7 @@ h6 {
 .print-display-none{
     display: none;
 }
+.no-border{
+      border: none;
+}
 `;

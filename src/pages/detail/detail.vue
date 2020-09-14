@@ -167,10 +167,6 @@
 				</div>
 			</template>
 		
-			<!-- EMS -->
-			<template>
-				<ems :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
-			</template>
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
@@ -253,13 +249,9 @@ import ydF from '@/components/modules/yd-f.vue';
 import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
-// import gh from "@/components/modules/gh.vue";
-// import ghm from "@/components/modules/ghm.vue";
 import ghd from "@/components/modules/ghd.vue";
-import ems from "@/components/modules/ems.vue";
-// import express from "@/components/modules/express.vue";
 export default {
-  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ghd,ems},
+  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ghd},
 	data(){
 	    return{
 				formRules,
@@ -532,11 +524,10 @@ export default {
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
-				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
-				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
-				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
-	
+				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qlqsrq:'';
+				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qljsrq:'';
+				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qllx:'';
+				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qlxz:'';
 				//所有权
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					
@@ -548,11 +539,18 @@ export default {
 						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
 						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
 					}
-					this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
-					this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
-					
+					if(!this.modulesData.yd_ql.syq[0].cjjg){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq[0].cjjg;
+						}
+					}
+					if(!this.modulesData.yd_ql.syq[0].htsxrq){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq[0].htsxrq;
+						}
+					}
 				}else{
-					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
+					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
 				}
 				
 				//用益权
@@ -565,21 +563,6 @@ export default {
 						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].htsxrq:'';
 					}
 				}
-				
-				//ems-----------
-				if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
-					this.modulesData.kdxx = [];
-					let kdxx = {};
-					kdxx.grqch = '';
-					kdxx.yzbm = '';
-					kdxx.yddhhm = '';
-					kdxx.lxs = '';
-					kdxx.lxshi = '';
-					kdxx.lxqx = '';
-					kdxx.lxxxdz = '';
-					this.modulesData.kdxx.push(kdxx);
-				}
-				//ems-----------
 				//付款方选项
 				this.modulesData.yd_gr.forEach(val=>{
 					if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='承租方'||val.grlb=='被限制方'){
@@ -812,7 +795,7 @@ export default {
 			//抵押权转移: 银行-消费者/开发-政府 暂无判断。
 			//其他转移：开发/存量房主-消费者-政府。
 			
-			//所有权转移时 已登只需要所有权权利人同意
+			//所有权转移时 已登只需要所有权权利人同意 其他单权利 对应权利人同意
 			let confirmData = {items:[],yd_qlrsfty:1};
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 				this.confirmData.items.forEach((val,index)=>{
@@ -835,6 +818,8 @@ export default {
 			}
 			this.confirmData = {...this.confirmData,...confirmData};
 			console.log('确认的状态：',JSON.stringify(this.confirmData))
+			
+			
 			//所有权转移时 无抵押权人
 			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.roleTypeData.hasDyqr!='是'){
 				
@@ -1031,6 +1016,7 @@ export default {
 							}	
 						}
 					}else{
+						await this.$loading.hide();
 						console.log('判断有误!')
 					}
 				}
@@ -1076,6 +1062,7 @@ export default {
 							}	
 						}
 					}else{
+						await this.$loading.hide();
 						console.log('判断有误!')
 					}
 				}
@@ -1106,11 +1093,13 @@ export default {
 							}	
 						}
 					}else{
+						await this.$loading.hide();
 						console.log('判断有误!')
 					}
 				}
 				
 				//按钮判断
+				console.log('按钮判断2:',this.btnType1,this.btnType2,this.btnType3)
 				if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 					if(this.btnType1.btns[0].color!='bitwait'){
 						this.btnType = this.btnType1;
@@ -1133,6 +1122,156 @@ export default {
 					this.btnType = this.btnType2;
 				}else if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 					this.btnType = this.btnType3;
+				}
+				
+			}
+			
+			
+			//其他单权利转移
+			if(this.ywdy.hddy.hdczqllb.indexOf('所有权')==-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				
+				//登录人 已登
+				if(this.roleTypeData.isYd=='是'){
+					if(+this.confirmData.yd_qlrsfty==1){
+						//已登同意
+						if(+this.confirmData.jd_qlrsfty==1){
+							//将登同意
+							this.btnType1 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+						}else if(+this.confirmData.jd_qlrsfty==-1){
+							//将登不同意
+							this.btnType1 = {btns:[{str:`待${jdStr}重新同意`,color:'bitwait',fn:async ()=>{}}]};
+						}else{
+							//将登未同意
+							if(this.roleTypeData.hasJd=='是'){
+								this.btnType1 = {btns:[{str:`待${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]};
+							}else{
+								this.btnType1 = {tip:'确认以上信息如实有效',btns:[{str:`分享二维码给${jdStr}`,color:'primary',fn:async ()=>{await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);}}]};
+							}
+						}
+					}else if(+this.confirmData.yd_qlrsfty==-1){
+						//已登有不同意
+						if(+this.roleTypeData.yd_brsfty==1){
+							//本人同意
+							this.btnType1 = {btns:[{str:`已同意,待其他${ydStr}同意`,color:'bitwait',fn:async ()=>{}}]}
+						}else if(+this.roleTypeData.yd_brsfty== -1){
+							//本人不同意
+							if(this.roleTypeData.isYdXgr=='是'){
+								this.btnType1 = {tip:'修改的数据,重新发起后生效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();}) }}]}
+							}else{
+								if(+this.roleTypeData.ydxgr_sfty==1){
+									this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								}else{
+									this.btnType1 = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								}
+							}
+						}else{
+							//本人未同意
+							if(this.roleTypeData.isYdXgr=='是'){
+								this.btnType1 = {tip:'修改的数据,重新发起后生效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();}) }}]}
+							}else{
+								if(+this.roleTypeData.ydxgr_sfty==1){
+									this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+								}else{
+									this.btnType1 = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
+								}
+							}
+							
+						}	
+					} else {
+						//已登未同意
+						if(this.roleTypeData.hasJd=='是'){
+							//有将登
+							if(+this.roleTypeData.yd_brsfty==1){
+								//本人同意
+								this.btnType1 = {btns:[{str:`已同意,待其他${ydStr}同意`,color:'bitwait',fn:async ()=>{}}]}
+							}else{
+								//本人未同意
+								if(this.roleTypeData.isYdXgr=='是'){
+									this.btnType1 = {tip:'修改的数据,重新发起后生效!',btns:[{str:'重新发起同意',color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.$loading.hide();await this.ywConfirm();})}}]}
+								}else{
+									if(+this.roleTypeData.ydxgr_sfty==1){
+										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+									}else{
+										this.btnType1 = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
+									}
+								}
+							}
+						}else{
+							//无将登
+							if(+this.roleTypeData.yd_brsfty==1){
+								//本人同意
+								this.btnType1 = {btns:[{str:`已同意,待其他${ydStr}同意`,color:'bitwait',fn:async ()=>{}}]}
+							}else{
+								//本人未同意
+								if(this.roleTypeData.isYdXgr=='是'){
+									if(this.roleTypeData.ydLen==1){
+										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给${jdStr}`,color:'primary',fn:async ()=>{await this.saveFn(async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);});});}}]}
+									}else{
+										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:`分享二维码给其他${ydStr}同意`,color:'primary',fn:async ()=>{await this.ywConfirm(async ()=>{await this.shareFn(ydStr,'/detail','');});}}]}
+									}
+								}else{
+									if(+this.roleTypeData.ydxgr_sfty==1){
+										this.btnType1 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+									}else{
+										this.btnType1 = {btns:[{str:`待发起人发起同意`,color:'bitwait',fn:async ()=>{}}]}
+									}
+								}
+							}
+						}
+						
+					}
+				}
+							
+				//登录人 将登
+				if(this.roleTypeData.isJd=='是'){
+					if(+this.confirmData.yd_qlrsfty==1){
+						//已登同意
+						if(+this.confirmData.jd_qlrsfty==1){
+							//将登同意
+							this.btnType2 = {tip:`确认所有${jdStr}扫码完成后,再提交!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+						}else if(+this.confirmData.jd_qlrsfty==-1){
+							//将登有不同意
+							if(+this.roleTypeData.jd_brsfty==1){
+								//本人同意
+								this.btnType2 = {btns:[{str:`已同意,待其他${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]}
+							}else if(+this.roleTypeData.jd_brsfty== -1){
+								//本人不同意
+								this.btnType2 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+							}else{
+								//本人未同意
+								this.btnType2 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+							}	
+						}else{
+							//将登未同意
+							if(+this.roleTypeData.jd_brsfty==1){
+								//本人同意
+								this.btnType2 = {btns:[{str:`已同意,待其他${jdStr}同意`,color:'bitwait',fn:async ()=>{}}]}
+							}else{
+								//本人未同意
+								this.btnType2 = {tip:'确认以上信息如实有效!',btns:[{str:'不同意',color:'error',fn:async ()=>{await this.disagreeDialogShow();}},{str:'同意',color:'primary',fn:async ()=>{await this.ywConfirm();}}]}
+							}	
+						}
+					}else if(+this.confirmData.yd_qlrsfty==-1){
+						//已登有不同意
+						this.btnType2 = {btns:[{str:`待${ydStr}重新发起同意`,color:'bitwait',fn:async ()=>{}}]}	
+					}else {
+						//已登未同意
+						this.btnType2 = {btns:[{str:`待${ydStr}重新同意`,color:'bitwait',fn:async ()=>{}}]}
+					}
+				}
+				
+				//按钮判断
+				console.log('按钮判断3:',this.btnType1,this.btnType2)
+				if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'){
+					if(this.btnType1.btns[0].color!='bitwait'){
+						this.btnType = this.btnType1;
+					}else{
+						this.btnType = this.btnType2;
+					}
+				}else if(this.roleTypeData.isYd=='是'){
+					this.btnType = this.btnType1;
+				}else if(this.roleTypeData.isJd=='是'){
+					this.btnType = this.btnType2;
 				}
 				
 			}
