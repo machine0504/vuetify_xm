@@ -435,6 +435,16 @@ export default {
 				//所有权
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					
+					if(!this.modulesData.yd_ql.syq[0].cjjg){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq[0].cjjg;
+						}
+					}
+					if(!this.modulesData.yd_ql.syq[0].htsxrq){
+						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
+							this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq[0].htsxrq;
+						}
+					}
 					if(this.modulesData.jd_gr.length==0){
 						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].cjjg:'';
 						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].htsxrq:'';
@@ -443,6 +453,7 @@ export default {
 						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0].htsxrq:'';
 						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
 					}
+
 				}else{
 					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
 				}
