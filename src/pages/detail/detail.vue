@@ -531,14 +531,6 @@ export default {
 				//所有权
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					
-					if(this.modulesData.jd_gr.length==0){
-						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].cjjg:'';
-						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].htsxrq:'';
-					}else{
-						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
-						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
-						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
-					}
 					if(!this.modulesData.yd_ql.syq[0].cjjg){
 						if(this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq[0]){
 							this.modulesData.yd_ql.syq[0].cjjg = this.modulesData.jd_ql.syq[0].cjjg;
@@ -549,6 +541,15 @@ export default {
 							this.modulesData.yd_ql.syq[0].htsxrq = this.modulesData.jd_ql.syq[0].htsxrq;
 						}
 					}
+					if(this.modulesData.jd_gr.length==0){
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].htsxrq:'';
+					}else{
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
+						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
+					}
+					
 				}else{
 					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
 				}
@@ -609,18 +610,25 @@ export default {
 				if(this.grInfo.dwinfo){
 					if(val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm){
 						this.roleTypeData.isJd = '是';
-						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 							if(val.qllb=='所有权'){
+								this.roleTypeData.roleJd = this.roleTypeData.roleJd=='抵押权人'?'抵押权人':val.grlb;
+							}
+							if(val.qllb=='抵押权'){
 								this.roleTypeData.roleJd = val.grlb;
 							}
 						}else{
-							this.roleTypeData.roleJd = val.grlb;
+							if(val.qllb==this.ywdy.hddy.hdczqllb){
+								this.roleTypeData.roleJd = val.grlb;
+							}
 						}	
 					}
 				}else{
 					if(val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm){
 						this.roleTypeData.isJd = '是';
-						this.roleTypeData.roleJd = val.grlb;
+						if(val.qllb==this.ywdy.hddy.hdczqllb){
+							this.roleTypeData.roleJd = val.grlb;
+						}
 					}
 				}
 				if(val.grlb=='抵押权人'){
@@ -838,10 +846,12 @@ export default {
 										this.btnType1 = {btns:[{str:`待${jdStr}分享二维码给${jdStr1}`,color:'bitwait',fn:async ()=>{}}]};
 									}
 								}else{
-									this.btnType1 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+									//提交 并案  银行提交
+									this.btnType1 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 								}
 							}else{
-								this.btnType1 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+								//提交 所有权纯转移 开发商/存量房主提交
+								this.btnType1 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
 							}
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登不同意
@@ -943,14 +953,16 @@ export default {
 										this.btnType2 = {btns:[{str:`待${ydStr}分享二维码给${jdStr1}`,color:'bitwait',fn:async ()=>{}}]};
 									}
 								}else{
-									if(this.roleTypeData.roleJd!='抵押权人'){
+									//并案 银行提交
+									if(this.roleTypeData.roleJd=='抵押权人'){
 										this.btnType2 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
 									}else{
-										this.btnType2 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+										this.btnType2 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 									}
 								}
 							}else{
-								this.btnType2 = {tip:`确认所有${jdStr}扫码完成后,再提交!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+								//所有权纯转移 开发商/存量房住提交
+								this.btnType2 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 							}
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
@@ -986,7 +998,7 @@ export default {
 				//按钮判断
 				console.log('按钮判断1:',this.btnType1,this.btnType2)
 				if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'){
-					if(this.btnType1.btns[0].color!='bitwait'){
+					if(this.btnType1.btns[0]&&this.btnType1.btns[0].color!='bitwait'){
 						this.btnType = this.btnType1;
 					}else{
 						this.btnType = this.btnType2;
@@ -1005,8 +1017,8 @@ export default {
 				if(this.roleTypeData.isYd=='是'){
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
-							//将登都同意
-							this.btnType1 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							//将登都同意 银行提交
+							this.btnType1 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 						}else{
 							//将登有不同意或未同意
 							if(this.roleTypeData.jddyqr_sfty==1){
@@ -1022,11 +1034,11 @@ export default {
 				}
 				
 				//登录人 将登所有权
-				if(this.roleTypeData.isJd=='是'){
+				if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd!='抵押权人'){
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
-							//将登都同意
-							this.btnType2 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};	
+							//将登都同意 银行提交
+							this.btnType2 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){
@@ -1071,8 +1083,8 @@ export default {
 				if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
-							//将登都同意
-							this.btnType3 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							//将登都同意 银行提交
+							this.btnType3 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){
@@ -1101,17 +1113,17 @@ export default {
 				//按钮判断
 				console.log('按钮判断2:',this.btnType1,this.btnType2,this.btnType3)
 				if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'){
-					if(this.btnType1.btns[0].color!='bitwait'){
+					if(this.btnType1.btns[0]&&this.btnType1.btns[0].color!='bitwait'){
 						this.btnType = this.btnType1;
-					}else if(this.btnType2.btns[0].color!='bitwait'){
+					}else if(this.btnType2.btns[0]&&this.btnType2.btns[0].color!='bitwait'){
 						this.btnType = this.btnType2;
-					}else if(this.btnType3.btns[0].color!='bitwait'){
+					}else if(this.btnType3.btns[0]&&this.btnType3.btns[0].color!='bitwait'){
 						this.btnType = this.btnType3;
 					}
 				}else if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'){
-					if(this.btnType1.btns[0].color!='bitwait'){
+					if(this.btnType1.btns[0]&&this.btnType1.btns[0].color!='bitwait'){
 						this.btnType = this.btnType1;
-					}else if(this.btnType2.btns[0].color!='bitwait'){
+					}else if(this.btnType2.btns[0]&&this.btnType2.btns[0].color!='bitwait'){
 						this.btnType = this.btnType2;
 					}else{
 						this.btnType = this.btnType2;
@@ -1135,8 +1147,12 @@ export default {
 					if(+this.confirmData.yd_qlrsfty==1){
 						//已登同意
 						if(+this.confirmData.jd_qlrsfty==1){
-							//将登同意
-							this.btnType1 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							//将登同意 抵押银行提交
+							if(this.ywdy.hddy.hdczqllb=='抵押权'){
+								this.btnType1 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							}else{
+								this.btnType1 = {tip:`确认所有${jdStr}扫码完成后,再提交!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+							}
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登不同意
 							this.btnType1 = {btns:[{str:`待${jdStr}重新同意`,color:'bitwait',fn:async ()=>{}}]};
@@ -1228,7 +1244,12 @@ export default {
 						//已登同意
 						if(+this.confirmData.jd_qlrsfty==1){
 							//将登同意
-							this.btnType2 = {tip:`确认所有${jdStr}扫码完成后,再提交!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+							//将登同意 抵押银行提交
+							if(this.ywdy.hddy.hdczqllb=='抵押权'){
+								this.btnType2 = {tip:`确认所有${jdStr}扫码完成后,再提交!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+							}else{
+								this.btnType2 = {btns:[{str:`待${ydStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							}
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){
@@ -1263,7 +1284,7 @@ export default {
 				//按钮判断
 				console.log('按钮判断3:',this.btnType1,this.btnType2)
 				if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'){
-					if(this.btnType1.btns[0].color!='bitwait'){
+					if(this.btnType1.btns[0]&&this.btnType1.btns[0].color!='bitwait'){
 						this.btnType = this.btnType1;
 					}else{
 						this.btnType = this.btnType2;
