@@ -8,7 +8,7 @@ function menuRouter(res, dwlb, typeArray) {
         for (let sunItem of item.children) {
             try {
                 typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                     fn: () => {
                         Vue.prototype.$bit.router.push(
                             sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
@@ -41,7 +41,7 @@ function menuRouter1(res, grlb, typeArray) {
             if (sunItem.sjywmc === '卖抵期房/买抵期房' || sunItem.sjywmc === '卖期房/买期房' || sunItem.sjywmc === '卖抵现房/买抵现房' || sunItem.sjywmc === '卖现房/买现房' || sunItem.sjywmc === '转出抵存量房/转入抵存量房' || sunItem.sjywmc === '转出存量房/转入存量房') {
                 typeArray.push(
                     {
-                        name: sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
+                        name: sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                         fn: () => {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -58,7 +58,7 @@ function menuRouter1(res, grlb, typeArray) {
                         }())
                     },
                     {
-                        name: sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
+                        name: sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                         fn: () => {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -75,9 +75,9 @@ function menuRouter1(res, grlb, typeArray) {
                         }())
                     }
                 );
-            } else{
+            } else {
                 typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                     fn: () => {
                         Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
@@ -155,7 +155,7 @@ function userRouter(res, grlb, typeArray) {
             if (sunItem.sjywmc === "转出抵存量房/转入抵存量房" || sunItem.sjywmc === "转出存量房/转入存量房") {
                 typeArray.push(
                     {
-                        name: sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
+                        name: sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                         fn: () => {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -172,7 +172,7 @@ function userRouter(res, grlb, typeArray) {
                         }())
                     },
                     {
-                        name: sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
+                        name: sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                         fn: () => {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -191,7 +191,7 @@ function userRouter(res, grlb, typeArray) {
                 );
             } else {
                 typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                     fn: () => {
                         Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
@@ -278,6 +278,255 @@ function expandArr(typeArray, expanArray, initeTypeArray) {
         initeTypeArray: initeTypeArray
     }
 }
+//住建-资规-开发企业等
+function indexdata() {
+    let homedata = {
+        zj: [
+            {
+                name: "无权利",
+                data: [],
+            },
+            {
+                name: "全部权利",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权+抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "用益权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "限制权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        zg: [
+            {
+                name: "无权利",
+                data: [],
+            },
+            {
+                name: "全部权利",
+                data: [
+                    {
+                        name: '现房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权+抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "限制权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        kfqy: [
+            {
+                name: "期房",
+                data: [],
+            },
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        yh: [
+            {
+                name: "期房",
+                data: [],
+            },
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "存量房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        xfz:[
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "存量房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        fkfqy:[
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+    }
+    return homedata
+}
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata
 }

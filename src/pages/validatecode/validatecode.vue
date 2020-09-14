@@ -427,34 +427,34 @@ export default {
 				this.qlDefaultData.yd.yyq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0]:{};
 				this.qlDefaultData.yd.xzq = this.modulesData.yd_ql.xzq[0]?this.modulesData.yd_ql.xzq[0]:{};
 				
-				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlqsrq:'';
-				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qljsrq:'';
-				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qllx:'';
-				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].qlxz:'';
+				this.qlDefaultData.jd.syq.qlqsrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qlqsrq:'';
+				this.qlDefaultData.jd.syq.qljsrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qljsrq:'';
+				this.qlDefaultData.jd.syq.qllx = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qllx:'';
+				this.qlDefaultData.jd.syq.qlxz = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].qlxz:'';
 				
 				//所有权
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					
 					if(this.modulesData.jd_gr.length==0){
-						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].cjjg:'';
-						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].htsxrq:'';
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].htsxrq:'';
 					}else{
-						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].cjjg:'';
-						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq?this.modulesData.jd_ql.syq[0].htsxrq:'';
+						this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0].cjjg:'';
+						this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0].htsxrq:'';
 						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
 					}
 				}else{
-					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
+					this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0]?this.modulesData.yd_ql.syq[0].djywzmzsh:'';
 				}
 				
 				//用益权
 				if(this.ywdy.hddy.hdczqllb.indexOf('用益权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
 					if(this.modulesData.jd_gr.length==0){
-						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.yd_ql.yyq?this.modulesData.yd_ql.yyq[0].cjjg:'';
-						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.yd_ql.yyq?this.modulesData.yd_ql.yyq[0].htsxrq:'';
+						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0].cjjg:'';
+						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.yd_ql.yyq[0]?this.modulesData.yd_ql.yyq[0].htsxrq:'';
 					}else{
-						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].cjjg:'';
-						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq?this.modulesData.jd_ql.yyq[0].htsxrq:'';
+						this.qlDefaultData.jd.yyq.cjjg = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0].cjjg:'';
+						this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0].htsxrq:'';
 					}
 				}
 				
@@ -540,7 +540,7 @@ export default {
 							}
 						}else{
 							//纯转移
-							if(+this.confirmData.yd_qlrsfty==1&&this.autofill=='jd_syq'){
+							if(+this.confirmData.yd_qlrsfty==1&&(this.autofill=='jd_syq'||this.autofill=='jd_dyq')){
 								console.log('当前业务:转移扫码')
 								if(callback){callback()}	
 							}else{
@@ -731,40 +731,65 @@ export default {
 		},
 		//判断按钮 shareFn
 		async btnTypeFn(callback){
-			if(this.autofill=='jd_syq'){
-				this.btnType = {
-					tip:'确认以上信息如实有效!',
-					btns:[
-						{
-							str:'不同意',
-							color:'error',
-							fn:async ()=>{
-								await this.disagreeDialogShow();
+			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+				if(this.autofill=='jd_syq'){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:'不同意',
+								color:'error',
+								fn:async ()=>{
+									await this.disagreeDialogShow();
+								}
+							},
+							{
+								str:'同意',
+								color:'primary',
+								fn:async ()=>{
+									await this.saveAndConfirm();
+								}
 							}
-						},
-						{
-							str:'同意',
-							color:'primary',
-							fn:async ()=>{
-								await this.saveAndConfirm();
+						]
+					}
+				}else if(this.autofill=='jd_dyq'){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:`分享二维码给${this.jdStr}同意`,
+								color:'primary',
+								fn:async ()=>{
+									await this.saveAndConfirm();
+								}
 							}
-						}
-					]
+						]
+					}
 				}
-			}else if(this.autofill=='jd_dyq'){
-				this.btnType = {
-					tip:'确认以上信息如实有效!',
-					btns:[
-						{
-							str:`分享二维码给${this.jdStr}同意`,
-							color:'primary',
-							fn:async ()=>{
-								await this.saveAndConfirm();
+			}else{
+				if(this.autofill){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:'不同意',
+								color:'error',
+								fn:async ()=>{
+									await this.disagreeDialogShow();
+								}
+							},
+							{
+								str:'同意',
+								color:'primary',
+								fn:async ()=>{
+									await this.saveAndConfirm();
+								}
 							}
-						}
-					]
+						]
+					}
 				}
 			}
+			
 			if(callback){callback()}
 		},
 		//确认
