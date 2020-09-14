@@ -253,11 +253,8 @@ import ydF from '@/components/modules/yd-f.vue';
 import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
-// import gh from "@/components/modules/gh.vue";
-// import ghm from "@/components/modules/ghm.vue";
 import ghd from "@/components/modules/ghd.vue";
 import ems from "@/components/modules/ems.vue";
-// import express from "@/components/modules/express.vue";
 export default {
   components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ghd,ems},
 	data(){
