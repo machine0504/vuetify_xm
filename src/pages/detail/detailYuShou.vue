@@ -59,7 +59,7 @@
 								<v-expansion-panel-header>
 									<v-row>
 										<v-col class="pa-1 px-2" cols="12">
-											{{item.xmmc}}({{item.lh}})
+											{{item.zl}}
 										</v-col>
 									</v-row>
 								</v-expansion-panel-header>
