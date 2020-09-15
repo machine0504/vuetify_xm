@@ -1,0 +1,268 @@
+<template>
+	<!-- 人 -->
+	<div class="modules-div">
+		<div class="bit-title">
+			<bit-title :title="title">
+				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
+					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
+					<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+				</template>
+			</bit-title>
+		</div>
+		<template v-if="grData.length == 0">
+			<div class="modules-content"></div>
+		</template>
+		<template v-if="grData.length > 0">
+			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
+				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
+					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
+						<v-icon size="36">mdi-minus-circle</v-icon>
+					</v-btn>
+					<v-card-text class="pa-2 pb-3">
+						<v-row class="pa-0 ma-0">
+							<template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled  auto-grow label="角色" v-model="gr.grlb" ></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+									<!-- <bit-select disabled auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select> -->
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+								</v-col>
+							</template>
+							<template v-else>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-select required auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" @change="grlbChangeFn($event, gr)" itemValue="dicKey" itemText="dicValue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="角色" v-model="gr.grlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-input required auto-grow label="全称" v-model="gr.grqch"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="全称" v-model="gr.grqch"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-select required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr">
+										<bit-input required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+									</template>
+								</v-col>
+							</template>
+							<!-- 家庭信息 -->
+							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
+							<!-- 承诺书 -->
+							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="config.hdwzh=='首活动'&&editAble"></my-cn>
+						</v-row>
+					</v-card-text>
+				</v-card>
+			</div>
+		</template>
+	</div>
+</template>
+<script>
+import { formRules } from '@/common/validate-rules.js';
+export default {
+	name: 'yd-gr',
+	props: {
+		config: {
+			type: Object,
+			default: () => {
+				return {};
+			}
+		},
+		data: {
+			type: Array,
+			default: () => {
+				return [];
+			}
+		},
+		title: {
+			type: String,
+			default: ''
+		},
+		jtinfo: {
+			type: Number,
+			default: 1
+		},
+		editAble:{
+			type:Boolean,
+			default:true
+		},
+		canAddQlr:{
+			type:Boolean,
+			default:true
+		},
+		canDelQlr:{
+			type:Boolean,
+			default:true
+		}
+	},
+	components: {
+		idCardReadTl:()=>import('@/components/idCardReadTl/idCardReadTl'),
+		myHome: () => import('../../components/myhome/index'),
+		myCn: () => import('../../components/modules/cn')
+	},
+	data() {
+		return {
+			tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
+			formRules,
+			grData: [],
+			grlbOpts: [],
+			isshow: true
+		};
+	},
+	async created() {
+		this.grData = this.data;
+		await this.getGrlbDicFn(this.config);
+	},
+	watch: {
+		data(nVal, oVal) {
+			this.grData = nVal;
+		}
+	},
+	methods: {
+		//读卡器
+		async idCardReadTlFn(res){
+			await this.$loading.show();
+			let rObj = {
+				qllb: this.config.qllb,
+				grlb: '',
+				grqch: res.partyName,
+				zjlb: '居民身份证',
+				zjhm: res.certNumber,
+				lxdh: '',
+				hj: '',
+				wxno: '',
+				dz: res.certAddress,
+				mz: res.nation,
+				gj: '',
+				sshy: '',
+				fzjg: res.certOrg,
+				sfyx: '1'
+			};
+			this.grData.unshift(rObj);
+			await this.$loading.hide();
+		},
+		//获取getGrlbDic
+		async getGrlbDicFn(data) {
+			data.sfyd = '已登';
+			await this.$api.getGrlbDic(data).then(res => {
+				this.grlbOpts = res.filter(item => {
+					if (item.dicKey != '出让方' && item.dicKey != '抵押人' && item.dicKey != '出租方' && item.dicKey != '被限制方') {
+						return item;
+					}
+				});
+			});
+		},
+		//添加人
+		async addGrFn() {
+			await this.$loading.show();
+			let rObj = {
+				qllb: this.config.qllb,
+				grlb: '',
+				grqch: '',
+				zjlb: '',
+				zjhm: '',
+				lxdh: '',
+				hj: '',
+				wxno: '',
+				dz: '',
+				mz: '',
+				gj: '',
+				sshy: '',
+				fzjg: '',
+				sfyx: '1'
+			};
+			this.grData.unshift(rObj);
+			await this.$loading.hide();
+		},
+		//删除人
+		async delGrFn(gr) {
+			await this.$loading.show();
+			gr.sfyx = '0';
+			this.grData.splice(this.grData.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
+			await this.$loading.hide();
+		},
+		//权力改变
+		async grlbChangeFn(e, gr) {
+			gr.qllb = this.config.qllb;
+			gr.grlb = e;
+		}
+	}
+};
+</script>
+<style lang="scss" scoped>
+.modules-content {
+	margin: 8px auto;
+}
+.zj-title {
+	padding: 0 10px;
+	color: #999;
+}
+.add-btn {
+	min-width: initial !important;
+	padding: 0 !important;
+	margin-right: 4px;
+}
+.del-btn {
+	position: absolute;
+	right: 9px;
+	top: 2px;
+	z-index: 1;
+	min-width: initial !important;
+	padding: 0 !important;
+}
+</style>

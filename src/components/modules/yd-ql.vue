@@ -1,9 +1,10 @@
 <template>    
 		<div class="modules-div">
+			<v-card flat>
 			<div class="bit-title"><bit-title :title="title"></bit-title></div>
 			<div class="modules-content" v-if="qlData.syq.length==0&&qlData.dyq.length==0&&qlData.yyq.length==0&&qlData.xzq.length==0"></div>
 			<div class="modules-content" v-else>
-				<v-card outlined>
+				<div outlined>
 					<v-card-text class="pa-2 pb-3">
 						<div class="modules-div">
 							<!-- 所有权 -->
@@ -215,8 +216,9 @@
 							</template>
 						</div>
 					</v-card-text>
-				</v-card>
+				</div>
 			</div>
+			</v-card>
 		</div>
 </template>
 <script>

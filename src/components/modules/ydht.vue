@@ -1,11 +1,12 @@
 <template>
   <div class="modules-div">
+    <v-card flat>
     <div class="bit-title">
       <bit-title :title="title"></bit-title>
     </div>
     <template>
       <div class="modules-content">
-        <v-card class="pt-6" outlined>
+        <div outlined>
           <v-card-text class="pa-2 pb-3">
             <v-row class="pa-0 ma-0">
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -68,9 +69,10 @@
               </v-col>
             </v-row>
           </v-card-text>
-        </v-card>
+        </div>
       </div>
     </template>
+    </v-card>
   </div>
 </template>
 <script>
