@@ -3,7 +3,7 @@
 		<template v-if="appShow">
 			<!-- appbar -->
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
-				<v-app-bar-nav-icon v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
+				<v-app-bar-nav-icon style="color: #fff;" v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
 					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="color:#fff;width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
@@ -14,24 +14,24 @@
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
-				<div style="color: rgba(0, 0, 0, 0.4);position:absolute;top:40px;left:24px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div>
-				<div style="color: rgba(0, 0, 0, 0.4);position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div>
+				<div style="color: #fff;position:absolute;top:40px;left:24px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div>
+				<div style="color: #fff;position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div>
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
-						<v-btn icon style="letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity">
-							<v-icon size="20">mdi-database-marker</v-icon>
+						<v-btn icon style="color: #fff;letter-spacing: 0;width: auto;padding-right: 5px;margin: 0 1px;" @click="showOverlayCity">
+							<v-icon style="color: #fff;" size="20">mdi-database-marker</v-icon>
 							{{ dqCity }}
 						</v-btn>
-						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon>mdi-credit-card-scan-outline</v-icon></v-btn>
+						<v-btn icon v-if="$bit.deviceType == 'Mobile'" style="margin: 0 1px;" @click="fnScan"><v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon></v-btn>
 						<v-btn icon v-if="$bit.deviceType == 'PC'" style="margin: 0 1px;position: relative;z-index: 1;">
 							<input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;"
 								capture="camera"
 								accept=".png, .jpg, .jpeg"
 							/>
-							<v-icon>mdi-credit-card-scan-outline</v-icon>
+							<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
-						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon>mdi-account</v-icon></v-btn>
+						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-account</v-icon></v-btn>
 					</template>
 					<template v-if="+appBar.logoType > 1">
 						<v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img>
@@ -41,7 +41,7 @@
 					<v-card>
 						<v-toolbar dark color="primary">
 						<v-btn icon dark @click="drawer = false">
-							<v-icon>mdi-close</v-icon>
+							<v-icon style="color: #fff;">mdi-close</v-icon>
 						</v-btn>
 						</v-toolbar>
 						<v-expansion-panels accordion focusable>
