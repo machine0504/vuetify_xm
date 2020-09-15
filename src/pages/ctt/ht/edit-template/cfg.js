@@ -85,7 +85,7 @@ export const inputConfig2KeyValue = (cfg) => {
             valuely = WD_VALUE_LY_FREE_INPUT_WIDTH_HISTORY;
     }
 
-    let value = ''
+    let value = cfg.value || ''
     let keymc = cfg.id
     if (cfg.inputType === INPUT_TYPE_USE_YW_INFO && cfg.valueKey) {
         value = cfg.valueKey.key
@@ -145,7 +145,7 @@ export const keyValue2InputConfig = (kv) => {
     return {
         xh: kv.xh,
         id: kv.keybm,
-        value: kv.vlaue,
+        value: kv.value,
         inputType,
         valueText: '',
         valueKey: {
