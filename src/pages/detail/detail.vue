@@ -631,7 +631,7 @@ export default {
 						}
 					}
 				}
-				if(val.grlb=='抵押权人'){
+				if(val.grlb=='抵押权人'&&this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1){
 					this.roleTypeData.hasDyqr = '是';
 				}
 				if(!jd_gr_arr.includes(val.zjhm)&&val.grlb.indexOf('代理')==-1){
