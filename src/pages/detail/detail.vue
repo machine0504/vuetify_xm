@@ -202,7 +202,7 @@
 			</template>
 			
 			<!-- 按钮 -->
-			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'">
+			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'&&modulesData.hd.hdwzh=='首活动'">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -1561,7 +1561,7 @@ export default {
 					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 						await this.$loading.hide();
 						await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-							await this.$bit.router.back();
+							await this.$bit.router.replace('/list1')
 						}}])
 					}).catch(async err=>{
 						await this.$loading.hide();
