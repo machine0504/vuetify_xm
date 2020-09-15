@@ -458,7 +458,8 @@ export default {
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 						jdQl = 'jd_yyq'
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
-						jdQl = 'jd_xzq'
+						//限制权暂无
+						jdQl = null;
 					}
 					if(this.index)
 					//已登只有一个人
