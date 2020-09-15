@@ -202,7 +202,7 @@
 			</template>
 			
 			<!-- 按钮 -->
-			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'">
+			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'&&modulesData.hd.hdwzh=='首活动'">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
