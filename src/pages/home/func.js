@@ -6,30 +6,56 @@ function menuRouter(res, dwlb, typeArray) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            try {
-                typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
-                    fn: () => {
-                        Vue.prototype.$bit.router.push(
-                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
-                            true
-                        );
-                    },
-                    show: true,
-                    src: (function () {
-                        try {
-                            return item.sjywmc.indexOf("/") == -1
-                                ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
-                                : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
-                        } catch (e) {
-                            return require("../../assets/icon.png")
-                        }
-                    }())
-                });
-            } catch (e) {
-                console.log(e)
+            if (sunItem.xtmc === '一体化') {
+                try {
+                    typeArray.push({
+                        name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
+                        fn: () => {
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                true
+                            );
+                        },
+                        show: true,
+                        src: (function () {
+                            try {
+                                return item.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
+                            } catch (e) {
+                                return require("../../assets/icon.png")
+                            }
+                        }())
+                    });
+                } catch (e) {
+                    console.log(e)
+                }
             }
-
+            else {
+                try {
+                    typeArray.push({
+                        name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
+                        fn: () => {
+                            Vue.prototype.$bit.router.push(
+                                sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh,
+                                true
+                            );
+                        },
+                        show: true,
+                        src: (function () {
+                            try {
+                                return item.sjywmc.indexOf("/") == -1
+                                    ? require(`../../assets/icon/${item.sjywmc}${dwlb}.svg`)
+                                    : require(`../../assets/icon/${item.sjywmc.split("/")[0]}${dwlb}.svg`)
+                            } catch (e) {
+                                return require("../../assets/icon.png")
+                            }
+                        }())
+                    });
+                } catch (e) {
+                    console.log(e)
+                }
+            }
         }
     });
     return typeArray
@@ -41,7 +67,7 @@ function menuRouter1(res, grlb, typeArray) {
             if (sunItem.sjywmc === '卖抵期房/买抵期房' || sunItem.sjywmc === '卖期房/买期房' || sunItem.sjywmc === '卖抵现房/买抵现房' || sunItem.sjywmc === '卖现房/买现房' || sunItem.sjywmc === '转出抵存量房/转入抵存量房' || sunItem.sjywmc === '转出存量房/转入存量房') {
                 typeArray.push(
                     {
-                        name: sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
+                        name: sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                         fn: () => {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -58,7 +84,7 @@ function menuRouter1(res, grlb, typeArray) {
                         }())
                     },
                     {
-                        name: sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
+                        name: sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                         fn: () => {
                             Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
                             );
@@ -75,9 +101,9 @@ function menuRouter1(res, grlb, typeArray) {
                         }())
                     }
                 );
-            } else{
+            } else {
                 typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                     fn: () => {
                         Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
@@ -102,16 +128,29 @@ function menuRouter2(res, typeArray) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            typeArray.push({
-                name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
-                fn: () => {
-                    Vue.prototype.$bit.router.push(
-                        sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                    );
-                },
-                show: true,
-                src: require('../../assets/icon.png')
-            });
+            if(sunItem.xtmc === '一体化'){
+                typeArray.push({
+                    name: sunItem.sjywmc,
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                        );
+                    },
+                    show: true,
+                    src: require('../../assets/icon.png')
+                });
+            }else{
+                typeArray.push({
+                    name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                        );
+                    },
+                    show: true,
+                    src: require('../../assets/icon.png')
+                });
+            }
         }
     });
     return typeArray
@@ -152,46 +191,27 @@ function userRouter(res, grlb, typeArray) {
     res.forEach((item, i) => {
         //消费者
         for (let sunItem of item.children) {
-            if (sunItem.sjywmc === "转出抵存量房/转入抵存量房" || sunItem.sjywmc === "转出存量房/转入存量房") {
-                typeArray.push(
-                    {
-                        name: sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
-                        fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                            );
-                        },
-                        show: true,
-                        src: (function () {
-                            try {
-                                return sunItem.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                            } catch (e) {
-                                return require("../../assets/icon.png")
-                            }
-                        }())
-                    },
-                    {
-                        name: sunItem.sjywmc.split("/")[0]+'-'+sunItem.hdmc,
-                        fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                            );
-                        },
-                        show: true,
-                        src: (function () {
-                            try {
-                                return sunItem.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                            } catch (e) {
-                                return require("../../assets/icon.png")
-                            }
-                        }())
-                    }
-                );
-            } else {
+            if (sunItem.xtmc === '一体化') {
                 typeArray.push({
-                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc+'-'+sunItem.hdmc : sunItem.sjywmc.split("/")[1]+'-'+sunItem.hdmc,
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[1],
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
+                    },
+                    show: true,
+                    src: (function () {
+                        try {
+                            return sunItem.sjywmc.indexOf("/") == -1
+                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
+                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
+                        } catch (e) {
+                            return require("../../assets/icon.png")
+                        }
+                    }())
+                });
+            }
+            else {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
                     fn: () => {
                         Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
@@ -250,6 +270,26 @@ function showMenu(menuarr, typeArray, expanArray) {
         expanArray: expanArray
     }
 }
+//住建临时显示图标
+function showMenu1(typeArray) {
+    let liarr = [];
+    typeArray.forEach((v) => {
+        if (v.name.indexOf('期房买卖') !== -1||v.name.indexOf('在建工程抵押') !== -1||v.name.indexOf('存量房抵押') !== -1||v.name.indexOf('存量房租赁') !== -1||v.name.indexOf('存量房转移') !== -1||v.name.indexOf('存量房买卖抵') !== -1) {
+            liarr.push(v);
+        }
+    });
+    return liarr
+}
+//资规临时显示图标
+function showMenu2(typeArray) {
+    let liarr = [];
+    typeArray.forEach((v) => {
+        if (v.name.indexOf('期房买卖') !== -1||v.name.indexOf('在建工程抵押') !== -1||v.name.indexOf('存量房抵押') !== -1||v.name.indexOf('存量房转移') !== -1||v.name.indexOf('存量房买卖抵') !== -1) {
+            liarr.push(v);
+        }
+    });
+    return liarr
+}
 //加载多少图标 然后换行到扩展面板
 function expandArr(typeArray, expanArray, initeTypeArray) {
     typeArray.forEach((v, i) => {
@@ -278,6 +318,255 @@ function expandArr(typeArray, expanArray, initeTypeArray) {
         initeTypeArray: initeTypeArray
     }
 }
+//住建-资规-开发企业等
+function indexdata() {
+    let homedata = {
+        zj: [
+            {
+                name: "无权利",
+                data: [],
+            },
+            {
+                name: "全部权利",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权+抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "用益权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "限制权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        zg: [
+            {
+                name: "无权利",
+                data: [],
+            },
+            {
+                name: "全部权利",
+                data: [
+                    {
+                        name: '现房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "所有权+抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "抵押权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "限制权",
+                data: [
+                    {
+                        name: '期房',
+                        data: []
+                    },
+                    {
+                        name: '现房',
+                        data: []
+                    },
+                    {
+                        name: '存量房',
+                        data: []
+                    }
+                ],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        kfqy: [
+            {
+                name: "期房",
+                data: [],
+            },
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        yh: [
+            {
+                name: "期房",
+                data: [],
+            },
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "存量房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        xfz: [
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "存量房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        fkfqy: [
+            {
+                name: "现房",
+                data: [],
+            },
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+    }
+    return homedata
+}
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata,showMenu1,showMenu2
 }

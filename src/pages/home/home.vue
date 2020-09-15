@@ -182,12 +182,12 @@
         </v-form>
       </v-col>
     </v-row>
-    <v-row justify="center" v-if="expanArray.length > 0">
+    <!-- <v-row justify="center" v-if="expanArray.length > 0">
       <v-expansion-panels focusable>
         <v-expansion-panel v-for="(item, i) in 1" :key="i">
           <v-expansion-panel-header>展开更多选项</v-expansion-panel-header>
           <v-expansion-panel-content class="expan">
-            <v-row>
+            <v-row> -->
               <!-- 若是单位管理员登录，可以进行单位变更-->
               <!-- <v-col v-if="isdwadmin == 'true'" :cols="cols" align="center" justify="center" md="2" @click="orgDeal(6528, 7663)">
 								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
@@ -205,7 +205,7 @@
 								<v-img width="40" height="40" src="../../assets/icon.png" lazy-src="../../assets/loading.gif"></v-img>
 								<span class="icon-text">单位注销-审核</span>
               </v-col>-->
-              <v-col
+              <!-- <v-col
                 :cols="cols"
                 align="center"
                 justify="center"
@@ -226,8 +226,8 @@
           </v-expansion-panel-content>
         </v-expansion-panel>
       </v-expansion-panels>
-      <!-- <back-Top></back-Top> -->
-    </v-row>
+    </v-row> -->
+
   </v-container>
 </template>
 <script>
@@ -242,6 +242,9 @@ import {
   userRouter,
   showMenu,
   expandArr,
+  indexdata,
+  showMenu1,
+  showMenu2
 } from "./func";
 export default {
   components: {
@@ -337,6 +340,9 @@ export default {
       }
     }
     this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
+    let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
+    let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
+    this.$emit('dqdata',dqjs,dqgr)
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -377,35 +383,32 @@ export default {
   },
   methods: {
     async test() {
-        // window.bitPlugins.bitKyc({
-        //   grqch: "黄祖江",//姓名
-        //   zjhm: "510121199602046718"//身份证号
-        // }).then(res=>{
-        //   alert("res")
-        //   alert(JSON.stringify(res))
-
-        // }).catch(err=>{
-        //   alert("err")
-        //   alert(err)
-        //   // this.$message.error(res);
-          
-        // })
-
-        // sc.share(
-        //   {
-        //     image: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq',
-        //     title: 'title111',
-        //     content: 'content222',
-        //     shareUrl: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq'
-        //   },
-        //   function(res) {
-        //     if (res.code === 0) {
-        //       // 成功
-        //     } else {
-        //       // 失败
-        //     }
-        //   }
-        // );
+      // window.bitPlugins.bitKyc({
+      //   grqch: "黄祖江",//姓名
+      //   zjhm: "510121199602046718"//身份证号
+      // }).then(res=>{
+      //   alert("res")
+      //   alert(JSON.stringify(res))
+      // }).catch(err=>{
+      //   alert("err")
+      //   alert(err)
+      //   // this.$message.error(res);
+      // })
+      // sc.share(
+      //   {
+      //     image: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq',
+      //     title: 'title111',
+      //     content: 'content222',
+      //     shareUrl: 'http://yth.bit-service.com:30780/ii-ui/common/QRCode?content=http%3A%2F%2Fyth.bit-service.com%3A30988%2Fdownload%2Fhtml%2Findex.html%3Fscheme_param%3Dbitscan%252Fvalidatecode%253Fywbh%253D2020090200001%2526ywxh%253D15911%2526autofill%253Djd_dyq'
+      //   },
+      //   function(res) {
+      //     if (res.code === 0) {
+      //       // 成功
+      //     } else {
+      //       // 失败
+      //     }
+      //   }
+      // );
     },
     onFileSystemSuccess(fileSystem) {
       let _this = this;
@@ -466,7 +469,7 @@ export default {
     //角色菜单
     async rolesData(e) {
       if (e.dwinfo !== undefined) {
-        if (e.dwinfo.dwlb === "住建/房管" || e.dwinfo.dwlb === "资规局") {
+        if (e.dwinfo.dwlb === "住建/房管") {
           await this.$http
             .post("/qx/tree/getGrantMenus", {
               xtmc: this.$xtmc,
@@ -474,14 +477,273 @@ export default {
             .then((res) => {
               console.log(res);
               this.typeArray = menuRouter3(res, this.typeArray);
+              let arrdata=this.typeArray
+              //去除重复名称
+              // this.typeArray = deleteName(this.typeArray);
+              this.typeArray = showMenu1(this.typeArray)
+              //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              // this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().zj
+              console.log(homedata)
+              arrdata.forEach((v) => {
+                if (
+                  v.name.indexOf("测绘成果备案新建")!==-1||
+                  v.name.indexOf("测绘成果备案注销")!==-1 
+                ) {
+                  homedata[0].data.push(v);
+                } else if (
+                  v.name.indexOf("预售许可新建")!==-1||
+                  v.name.indexOf("预售许可注销")!==-1
+                ) {
+                  homedata[1].data[0].data.push(v);
+                } else if(
+                  v.name.indexOf("现售许可新建")!==-1||
+                  v.name.indexOf("现售许可注销")!==-1 
+                ){
+                  homedata[1].data[1].data.push(v);
+                }
+                 else if(
+                  v.name.indexOf("期房买卖")!==-1||
+                  v.name.indexOf("期房开发企业更名")!==-1||
+                  v.name.indexOf("期房开发企业更物")!==-1||
+                  v.name.indexOf("期房开发企业更内容")!==-1
+                ){
+                  homedata[2].data[0].data.push(v);
+                }
+                  else if(
+                  v.name.indexOf("现房买卖")!==-1||
+                  v.name.indexOf("现房开发企业更名")!==-1||
+                  v.name.indexOf("现房开发企业更物")!==-1||
+                  v.name.indexOf("现房开发企业更内容")!==-1
+                ){
+                  homedata[2].data[1].data.push(v);
+                }
+                  else if(
+                  v.name.indexOf("存量房转移")!==-1||
+                  v.name.indexOf("存量房主更名")!==-1||
+                  v.name.indexOf("存量房主更物")!==-1||
+                  v.name.indexOf("存量房主更内容")!==-1
+                ){
+                  homedata[2].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("期房买卖抵")!==-1||
+                  v.name.indexOf("期房解抵买卖")!==-1||
+                  v.name.indexOf("期房解抵买卖抵")!==-1
+                ) {
+                  homedata[3].data[0].data.push(v);
+                }
+                  else if(
+
+                  v.name.indexOf("现房买卖抵")!==-1||
+                  v.name.indexOf("现房解抵买卖")!==-1||
+                  v.name.indexOf("现房解抵买卖抵")!==-1
+                ) {
+                  homedata[3].data[1].data.push(v);
+                }
+                  else if(
+                  v.name.indexOf("存量房买卖抵")!==-1||
+                  v.name.indexOf("存量房解抵买卖")!==-1||
+                  v.name.indexOf("存量房解抵买卖抵")!==-1
+                ) {
+                  homedata[3].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("在建工程抵押")!==-1||
+                  v.name.indexOf("期房按揭")!==-1||
+                  v.name.indexOf("期房银行更名")!==-1||
+                  v.name.indexOf("期房银行更内容")!==-1
+                ){
+                  homedata[4].data[0].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("现房抵押")!==-1||
+                  v.name.indexOf("现房银行更名")!==-1||
+                  v.name.indexOf("现房银行更内容")!==-1
+                ){
+                  homedata[4].data[1].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("存量房抵押")!==-1||
+                  v.name.indexOf("存量房银行更名")!==-1||
+                  v.name.indexOf("存量房银行更内容")!==-1
+                ){
+                  homedata[4].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("期房租赁")!==-1||
+                  v.name.indexOf("期房出租人更名")!==-1||
+                  v.name.indexOf("期房出租人更内容")!==-1
+                ){
+                  homedata[5].data[0].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("现房租赁")!==-1||
+                  v.name.indexOf("现房出租人更名")!==-1||
+                  v.name.indexOf("现房出租人更内容")!==-1
+                ){
+                  homedata[5].data[1].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("存量房租赁")!==-1||
+                  v.name.indexOf("存量房出租人更名")!==-1||
+                  v.name.indexOf("存量房出租人更内容")!==-1
+                ){
+                  homedata[5].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("期房限制备案新建")!==-1||
+                  v.name.indexOf("期房限制备案注销")!==-1
+                ){
+                  homedata[6].data[0].data.push(v);
+                }else{
+                  homedata[7].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(homedata);
+              this.$emit("homedata", testdata);
+              // this.inite();
+            });
+        } 
+        else if(e.dwinfo.dwlb==='资规局'){
+            await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              console.log(res);
+              this.typeArray = menuRouter3(res, this.typeArray);
+              let arrdata=this.typeArray
+              this.typeArray = showMenu2(this.typeArray)
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              this.expanArray = spellRow(this.expanArray);
+              // this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().zg
+              console.log(homedata)
+              arrdata.forEach((v) => {
+                if (
+                  v.name.indexOf("权调成果备案新建")!==-1||
+                  v.name.indexOf("权调成果备案注销")!==-1 
+                ) {
+                  homedata[0].data.push(v);
+                } else if (
+                  v.name.indexOf("首次登记")!==-1||
+                  v.name.indexOf("注销登记")!==-1
+                ) {
+                  homedata[1].data[0].data.push(v);
+                }
+                 else if(
+                  v.name.indexOf("期房买卖")!==-1||
+                  v.name.indexOf("期房开发企业更名")!==-1||
+                  v.name.indexOf("期房开发企业更物")!==-1||
+                  v.name.indexOf("期房开发企业更内容")!==-1
+                ){
+                  homedata[2].data[0].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("现房买卖")!==-1||
+                  v.name.indexOf("现房开发企业更名")!==-1||
+                  v.name.indexOf("现房开发企业更物")!==-1||
+                  v.name.indexOf("现房开发企业更内容")!==-1
+                ){
+                  homedata[2].data[1].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("存量房转移")!==-1||
+                  v.name.indexOf("存量房主更名")!==-1||
+                  v.name.indexOf("存量房主更物")!==-1||
+                  v.name.indexOf("存量房主更内容")!==-1
+                ){
+                  homedata[2].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("期房买卖抵")!==-1||
+                  v.name.indexOf("期房解抵买卖")!==-1||
+                  v.name.indexOf("期房解抵买卖抵")!==-1
+                ) {
+                  homedata[3].data[0].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("现房买卖抵")!==-1||
+                  v.name.indexOf("现房解抵买卖")!==-1||
+                  v.name.indexOf("现房解抵买卖抵")!==-1
+                ) {
+                  homedata[3].data[1].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("存量房买卖抵")!==-1||
+                  v.name.indexOf("存量房解抵买卖")!==-1||
+                  v.name.indexOf("存量房解抵买卖抵")!==-1
+                ) {
+                  homedata[3].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("在建工程抵押")!==-1||
+                  v.name.indexOf("期房按揭")!==-1||
+                  v.name.indexOf("期房银行更名")!==-1||
+                  v.name.indexOf("期房银行更内容")!==-1
+                ){
+                  homedata[4].data[0].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("现房抵押")!==-1||
+                  v.name.indexOf("现房银行更名")!==-1||
+                  v.name.indexOf("现房银行更内容")!==-1
+                ){
+                  homedata[4].data[1].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("存量房抵押")!==-1||
+                  v.name.indexOf("存量房银行更名")!==-1||
+                  v.name.indexOf("存量房银行更内容")!==-1
+                ){
+                  homedata[4].data[2].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("期房限制登记新建")!==-1||
+                  v.name.indexOf("期房限制登记注销")!==-1
+                ){
+                  homedata[5].data[0].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("现房限制登记新建")!==-1||
+                  v.name.indexOf("现房限制登记注销")!==-1
+                ){
+                  homedata[5].data[1].data.push(v);
+                }
+                else if(
+                  v.name.indexOf("存量房限登记制新建")!==-1||
+                  v.name.indexOf("存量房限登记制注销")!==-1
+                ){
+                  homedata[5].data[2].data.push(v);
+                }
+                else{
+                  homedata[6].data.push(v);
+                }
+              });
+              //console.log(homedata);
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              this.$emit("homedata", testdata);
               // this.inite();
             });
-        } else if (e.dwinfo.dwlb === "开发企业") {
+        }
+        else if (e.dwinfo.dwlb === "开发企业") {
           //开发企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -490,35 +752,80 @@ export default {
             .then((res) => {
               //菜单+路由
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "卖抵期房-申请",
-                "预售许可新建-申请",
-                "卖期房-申请",
-                "卖抵现房-申请",
-                "卖现房-申请",
-                "现售许可新建-申请",
-                "首次登记-申请",
-                "在建工程抵押-申请",
+                "期房买卖抵",
+                "期房买卖",
+                "在建工程抵押",
+                "文档新建-填写",
+                "文档新建-审核"
               ];
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
                 this.expanArray
               ).typeArray;
-              this.expanArray = showMenu(
-                menuarr,
-                this.typeArray,
-                this.expanArray
-              ).expanArray;
+              // this.expanArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              this.expanArray = spellRow(this.expanArray);
+              //this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().kfqy
+              //页面分组
+              arrdata.forEach((v) => {
+                if (
+                  v.name === "预售许可新建" ||
+                  v.name === "预售许可注销" ||
+                  v.name === "期房买卖" ||
+                  v.name === "期房买卖抵" ||
+                  v.name === "期房开发企业更名" ||
+                  v.name === "期房开发企业更物" ||
+                  v.name === "期房开发企业更内容" ||
+                  v.name === "在建工程抵押" ||
+                  v.name === "期房租赁" ||
+                  v.name === "期房解抵买卖" ||
+                  v.name === "期房解抵买卖抵"
+                ) {
+                  homedata[0].data.push(v);
+                } else if (
+                  v.name === "现售许可新建" ||
+                  v.name === "现售许可注销" ||
+                  v.name === "现房买卖" ||
+                  v.name === "现房买卖抵" ||
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" ||
+                  v.name === "现房开发企业更名" ||
+                  v.name === "现房开发企业更物" ||
+                  v.name === "现房开发企业更内容" ||
+                  v.name === "现房抵押" ||
+                  v.name === "现房租赁" ||
+                  v.name === "现房解抵买卖" ||
+                  v.name === "现房解抵买卖抵"
+                ) {
+                  homedata[1].data.push(v);
+                } else {
+                  homedata[2].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(homedata);
+              this.$emit("homedata", testdata);
               //this.inite();
             });
-        } else if (e.dwinfo.dwlb === "银行") {
+        } 
+        else if (e.dwinfo.dwlb === "银行") {
           //银行
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -526,31 +833,81 @@ export default {
             })
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "现房抵押-申请",
-                "存量房抵押-申请",
-                "存量房最高额抵押-申请",
-                "在建工程抵押-申请",
+                "期房按揭",
+                "期房买卖抵",
+                "存量房抵押",
+                "存量房买卖抵",
+                "在建工程抵押",
+                "文档新建-填写",
+                "文档新建-审核"
               ];
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
                 this.expanArray
               ).typeArray;
-              this.expanArray = showMenu(
-                menuarr,
-                this.typeArray,
-                this.expanArray
-              ).expanArray;
+              // this.expanArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              this.expanArray = spellRow(this.expanArray);
+              // this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().yh
+              arrdata.forEach((v) => {
+                if (
+                  v.name === "在建工程抵押" ||
+                  v.name === "期房按揭" ||
+                  v.name === "期房银行更名" ||
+                  v.name === "期房银行更内容" ||
+                  v.name === "期房买卖抵" ||
+                  v.name === "期房解抵买卖" ||
+                  v.name === "期房解抵买卖抵" 
+                ) {
+                  homedata[0].data.push(v);
+                } else if (
+                  v.name === "现房抵押" ||
+                  v.name === "现房银行更名" ||
+                  v.name === "现房银行更内容" ||
+                  v.name === "现房买卖抵" ||
+                  v.name === "现房解抵买卖" ||
+                  v.name === "现房解抵买卖抵" 
+                ) {
+                  homedata[1].data.push(v);
+                } else if(
+                  //v.name === "存量房最高额抵押"||
+                  v.name === "存量房抵押" ||
+                  v.name === "存量房银行更名" ||
+                  v.name === "存量房银行更内容" ||
+                  v.name === "存量房买卖抵" ||
+                  v.name === "存量房解抵买卖" ||
+                  v.name === "存量房解抵买卖抵" 
+                ){
+                  homedata[2].data.push(v);
+                }
+                else {
+                  homedata[3].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
               //this.inite();
             });
-        } else if (e.dwinfo.dwlb === "法院") {
+        } 
+        else if (e.dwinfo.dwlb === "法院") {
           //法院
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -558,14 +915,36 @@ export default {
             })
             .then((res) => {
               this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.typeArray = spellRow(this.typeArray);
-              this.inite();
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().fkfqy
+              arrdata.forEach((v) => {
+                if (
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
+                ) {
+                  homedata[0].data.push(v);
+                }else {
+                  homedata[1].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
+              //this.inite();
             });
-        } else if (e.dwinfo.dwlb === "经纪企业") {
+        }
+         else if (e.dwinfo.dwlb === "经纪企业") {
           //经纪企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -574,31 +953,53 @@ export default {
             .then((res) => {
               //菜单+路由
               this.typeArray = userRouter(res, e.grlb, this.typeArray);
+              let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //临时添加
               let menuarr = [
-                "转出抵存量房-申请",
-                "转出存量房-申请",
-                "存量房抵押-申请",
-                "现房抵押-申请",
+              "存量房买卖抵",
+              "存量房转移（买卖）",
+              "存量房抵押",
+              "现房抵押",
               ];
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
                 this.expanArray
               ).typeArray;
-              this.expanArray = showMenu(
-                menuarr,
-                this.typeArray,
-                this.expanArray
-              ).expanArray;
+              // this.expanArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).expanArray;
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              this.expanArray = spellRow(this.expanArray);
+              // this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().fkfqy
+              arrdata.forEach((v) => {
+                if (
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
+                ) {
+                  homedata[0].data.push(v);
+                }else {
+                  homedata[1].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
               //this.inite();
             });
-        } else if (e.dwinfo.dwlb === "体验师") {
+        } 
+        else if (e.dwinfo.dwlb === "体验师") {
           //体验师
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -606,39 +1007,61 @@ export default {
             })
             .then((res) => {
               this.typeArray = menuRouter1(res, e.dwinfo.dwlb, this.typeArray);
+              let arrdata=this.typeArray
               // //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               // //临时显示图标
               let menuarr = [
-                "卖抵期房-申请",
-                "买抵期房-申请",
-                "卖期房-申请",
-                "买期房-申请",
-                "卖抵现房-申请",
-                "买抵现房-申请",
-                "卖现房-申请",
-                "买现房-申请",
-                "转出抵存量房-申请",
-                "转入抵存量房-申请",
-                "转出存量房-申请",
-                "转入存量房-申请",
+                "卖抵期房",
+                "买抵期房",
+                "卖期房",
+                "买期房",
+                "卖抵现房",
+                "买抵现房",
+                "卖现房",
+                "买现房",
+                "转出抵存量房",
+                "转入抵存量房",
+                "转出存量房",
+                "转入存量房",
               ];
               this.typeArray = showMenu(
                 menuarr,
                 this.typeArray,
                 this.expanArray
               ).typeArray;
-              this.expanArray = showMenu(
-                menuarr,
-                this.typeArray,
-                this.expanArray
-              ).expanArray;
+              // this.expanArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).expanArray;
               // //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              this.expanArray = spellRow(this.expanArray);
+              // this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().fkfqy
+              arrdata.forEach((v) => {
+                if (
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
+                ) {
+                  homedata[0].data.push(v);
+                }else {
+                  homedata[1].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
               //this.inite();
             });
-        } else {
+        } 
+        else {
           //其它
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -647,15 +1070,38 @@ export default {
             .then((res) => {
               //菜单+路由
               this.typeArray = menuRouter2(res, this.typeArray);
+              let arrdata=this.typeArray
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
-              this.expanArray = spellRow(this.expanArray);
+              // this.expanArray = spellRow(this.expanArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().fkfqy
+              arrdata.forEach((v) => {
+                if (
+                  v.name === "首次登记" ||
+                  v.name === "注销登记" 
+                ) {
+                  homedata[0].data.push(v);
+                }else {
+                  homedata[1].data.push(v);
+                }
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
+              // this.expanArray = spellRow(this.expanArray);
               //this.inite();
             });
         }
-      } else {
+      }
+       else {
         //消费者
         await this.$http
           .post("/qx/tree/getGrantMenus", {
@@ -664,28 +1110,59 @@ export default {
           .then((res) => {
             //菜单+路由
             this.typeArray = userRouter(res, e.grlb, this.typeArray);
+            let arrdata=this.typeArray
             //去除重复名称
             // this.typeArray = deleteName(this.typeArray);
             //临时添加
             let menuarr = [
-              "转出抵存量房-申请",
-              "转出存量房-申请",
-              "存量房抵押-申请",
-              "现房抵押-申请",
+              "存量房买卖抵",
+              "存量房转移（买卖）",
+              "存量房抵押",
             ];
             this.typeArray = showMenu(
               menuarr,
               this.typeArray,
               this.expanArray
             ).typeArray;
-            this.expanArray = showMenu(
-              menuarr,
-              this.typeArray,
-              this.expanArray
-            ).expanArray;
+            // this.expanArray = showMenu(
+            //   menuarr,
+            //   this.typeArray,
+            //   this.expanArray
+            // ).expanArray;
             //中文拼音排序
             this.typeArray = spellRow(this.typeArray);
             this.expanArray = spellRow(this.expanArray);
+            arrdata=spellRow(arrdata)
+            let homedata=indexdata().xfz
+            //页面分组
+            arrdata.forEach((v) => {
+              if (
+                v.name === "现房抵押" ||
+                v.name === "存量房抵押" 
+              ) {
+                homedata[0].data.push(v);
+              } else if (
+                v.name === "存量房转移（买卖）" ||
+                v.name === "存量房主更名" ||
+                v.name === "存量房主更物" ||
+                v.name === "存量房主更内容" ||
+                v.name === "存量房买卖抵" ||
+                v.name === "存量房解抵买卖" ||
+                v.name === "存量房解抵买卖抵" 
+              ) {
+                homedata[1].data.push(v);
+              } else {
+                homedata[2].data.push(v);
+              }
+            });
+            let testdata=[]
+            homedata.forEach(v=>{
+              if(v.data.length>0){
+                testdata.push(v)
+              }
+            })
+            console.log(homedata);
+            this.$emit("homedata", testdata);
             //this.inite();
           });
       }
@@ -754,23 +1231,25 @@ export default {
     //有目标页跳转目标页
     async topathFn() {
       let _topath_ = await this.$bit.storage.getItem("_topath");
-			await this.$bit.storage.removeItem("_topath");
+      await this.$bit.storage.removeItem("_topath");
       //console.log('获取跳转目标:', decodeURIComponent(_topath_));
       if (_topath_ && _topath_ != null && _topath_ != "null") {
-				let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-				// 扫码人脸识别
-				if(this.$bit.deviceType=='Mobile'){
-					await window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
-						if(res2.msg == "活体核验成功"){
-							await this.$bit.router.push(decodeURIComponent(_topath_));
-						}else{
-							this.$message.error(res2.msg);
-						}
-					}).catch(err=>{})
-				}else{
-					await this.$bit.router.push(decodeURIComponent(_topath_));
-				}
-        
+        let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
+        // 扫码人脸识别
+        if (this.$bit.deviceType == "Mobile") {
+          await window.bitPlugins
+            .bitKyc({ grqch: grInfo.grqch, zjhm: grInfo.zjhm })
+            .then(async (res2) => {
+              if (res2.msg == "活体核验成功") {
+                await this.$bit.router.push(decodeURIComponent(_topath_));
+              } else {
+                this.$message.error(res2.msg);
+              }
+            })
+            .catch((err) => {});
+        } else {
+          await this.$bit.router.push(decodeURIComponent(_topath_));
+        }
       }
     },
     //切换体验师
