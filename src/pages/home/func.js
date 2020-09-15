@@ -128,16 +128,29 @@ function menuRouter2(res, typeArray) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            typeArray.push({
-                name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
-                fn: () => {
-                    Vue.prototype.$bit.router.push(
-                        sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                    );
-                },
-                show: true,
-                src: require('../../assets/icon.png')
-            });
+            if(sunItem.xtmc === '一体化'){
+                typeArray.push({
+                    name: sunItem.sjywmc,
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                        );
+                    },
+                    show: true,
+                    src: require('../../assets/icon.png')
+                });
+            }else{
+                typeArray.push({
+                    name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(
+                            sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
+                        );
+                    },
+                    show: true,
+                    src: require('../../assets/icon.png')
+                });
+            }
         }
     });
     return typeArray

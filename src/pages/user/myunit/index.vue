@@ -185,7 +185,8 @@ export default {
               console.log(res);
               this.memberData = res.rows;
             });
-        } else {
+        } 
+        else {
           this.nousershow=false
           this.$confirm("消费者角色下,可注册/绑定新单位!", [
             {
@@ -213,6 +214,9 @@ export default {
           this.memberShow = false;
         }
       });
+          let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
+          let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
+          this.$emit('dqdata',dqjs,dqgr)
     } else {
       this.$router.push("login");
     }

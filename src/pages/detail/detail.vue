@@ -202,7 +202,7 @@
 			</template>
 			
 			<!-- 按钮 -->
-			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'">
+			<template v-if="ywdy.hddy.xtmc=='一体化' && ywdy.hddy.hdwzh=='首活动'&&modulesData.hd.hdwzh=='首活动'">
 				<div class="modules-div">
 					<div class="btn-div">
 						<v-row justify="center">
@@ -631,7 +631,7 @@ export default {
 						}
 					}
 				}
-				if(val.grlb=='抵押权人'){
+				if(val.grlb=='抵押权人'&&this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1){
 					this.roleTypeData.hasDyqr = '是';
 				}
 				if(!jd_gr_arr.includes(val.zjhm)&&val.grlb.indexOf('代理')==-1){
@@ -838,16 +838,11 @@ export default {
 						if(+this.confirmData.jd_qlrsfty==1){
 							//将登同意
 							if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-								if(this.roleTypeData.hasDyqr!='是'){
-									//商品房 房主分享给抵押权人
-									if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-										this.btnType1 = {tip:`确认所有${jdStr}扫码完成后,再分享!`,btns:[{str:`分享二维码给${jdStr1}`,color:'primary',fn:async ()=>{await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);}}]};
-									}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-										this.btnType1 = {btns:[{str:`待${jdStr}分享二维码给${jdStr1}`,color:'bitwait',fn:async ()=>{}}]};
-									}
-								}else{
-									//提交 并案  银行提交
-									this.btnType1 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+								//商品房 房主分享给抵押权人 存量房消费者分享二维码给银行
+								if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+									this.btnType1 = {tip:`确认所有${jdStr}扫码完成后,再分享!`,btns:[{str:`分享二维码给${jdStr1}`,color:'primary',fn:async ()=>{await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);}}]};
+								}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+									this.btnType1 = {btns:[{str:`待${jdStr}分享二维码给${jdStr1}`,color:'bitwait',fn:async ()=>{}}]};
 								}
 							}else{
 								//提交 所有权纯转移 开发商/存量房主提交
@@ -945,24 +940,15 @@ export default {
 						if(+this.confirmData.jd_qlrsfty==1){
 							//将登同意
 							if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-								if(this.roleTypeData.hasDyqr!='是'){
-									//存量房 消费者分享给抵押权人
-									if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
-										this.btnType2 = {tip:`确认所有${jdStr}扫码完成后,再分享!`,btns:[{str:`分享二维码给${jdStr1}`,color:'primary',fn:async ()=>{await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);}}]};
-									}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
-										this.btnType2 = {btns:[{str:`待${ydStr}分享二维码给${jdStr1}`,color:'bitwait',fn:async ()=>{}}]};
-									}
-								}else{
-									//并案 银行提交
-									if(this.roleTypeData.roleJd=='抵押权人'){
-										this.btnType2 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
-									}else{
-										this.btnType2 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
-									}
+								//存量房 消费者分享给抵押权人 期房现房 开发商分享给银行
+								if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+									this.btnType2 = {tip:`确认所有${jdStr}扫码完成后,再分享!`,btns:[{str:`分享二维码给${jdStr1}`,color:'primary',fn:async ()=>{await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);}}]};
+								}else if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+									this.btnType2 = {btns:[{str:`待${ydStr}分享二维码给${jdStr1}`,color:'bitwait',fn:async ()=>{}}]};
 								}
 							}else{
 								//所有权纯转移 开发商/存量房住提交
-								this.btnType2 = {btns:[{str:`待${jdStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+								this.btnType2 = {btns:[{str:`待${ydStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
 							}
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
@@ -1017,8 +1003,12 @@ export default {
 				if(this.roleTypeData.isYd=='是'){
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
-							//将登都同意 银行提交
-							this.btnType1 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							//商品房 开发商提交 存量房银行提交
+							if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+								this.btnType1 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+							}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){	
+								this.btnType1 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							}
 						}else{
 							//将登有不同意或未同意
 							if(this.roleTypeData.jddyqr_sfty==1){
@@ -1038,7 +1028,12 @@ export default {
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
 							//将登都同意 银行提交
-							this.btnType2 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							//商品房 开发商提交 存量房银行提交
+							if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+								this.btnType2 = {btns:[{str:`待${ydStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){	
+								this.btnType2 = {btns:[{str:`待${jdStr1}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							}
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){
@@ -1083,8 +1078,14 @@ export default {
 				if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 					if(+this.confirmData.yd_qlrsfty==1){
 						if(+this.confirmData.jd_qlrsfty==1){
-							//将登都同意 银行提交
-							this.btnType3 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+							//将登都同意 
+							//商品房 开发商提交 存量房银行提交
+							if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+								this.btnType3 = {btns:[{str:`待${ydStr}提交管理部门`,color:'bitwait',fn:async ()=>{}}]};
+							}else if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){	
+								this.btnType3 = {tip:`确认以上信息如实有效!`,btns:[{str:`提交管理部门`,color:'primary',fn:async ()=>{await this.submitFn();}}]};
+							}
+							
 						}else if(+this.confirmData.jd_qlrsfty==-1){
 							//将登有不同意
 							if(+this.roleTypeData.jd_brsfty==1){
@@ -1560,7 +1561,7 @@ export default {
 					await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
 						await this.$loading.hide();
 						await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-							await this.$bit.router.back();
+							await this.$bit.router.replace('/list1')
 						}}])
 					}).catch(async err=>{
 						await this.$loading.hide();
