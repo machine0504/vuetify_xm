@@ -168,7 +168,9 @@ export default {
     name: "editContract",
     components: {ShowInput},
     data() {
+        const baseUrl = window.location.href.split('#')[0]
         return {
+            baseUrl,
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
             INPUT_TYPE_FREE_INPUT,
             INPUT_TYPE_USE_YW_INFO,
@@ -247,85 +249,86 @@ export default {
             }
             if (this.isSignInput(inputConfig)) {
                 //去掉合同内的签名签名，只显示已有签名
-                return
+                // return
 
                 //签名后直接上传后台
-                const userInfo = JSON.parse(localStorage.getItem('_userinfo'))
-                this.$signature().then(base64 => {
-                    this.$http.post("/file/upload", {
-                        zjxh: 15,
-                        ywbh: this.ywbh,
-                        zjmc: '电子签名',
-                        ywmcxh: -1,
-                        czzt: userInfo.grqch,
-                        czztdm: userInfo.zjhm,
-                        imgdata: base64.split(',')[1],
-                        suffix: 'png'
-                    }).then(res => {
-                        //查询后台数据接口，更新签名区域图片
-
-                        queryContractBaseData(this.htlx, this.ywbh).then(applyInfo => {
-                            console.log('baseData', applyInfo)
-                            this.wdlb = this.ywInfo.wdlb
-                            applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
-                            console.log(applyInfo)
-
-                            //查找所有签名输入框，全部更新
-                            for (let inputId in this.inputCfgInfo) {
-                                let oneCfg = this.inputCfgInfo[inputId]
-                                if (this.isSignInput(oneCfg)) {
-                                    //重置变量
-                                    let inputConfig = oneCfg
-
-                                    let keys = inputConfig.valueKey.key.split("#")
-                                    let targetValue = applyInfo
-                                    let isFindValue = true
-                                    for (let oneKey of keys) {
-                                        targetValue = targetValue[oneKey]
-                                        if (!targetValue) {
-                                            isFindValue = false
-                                            break
-                                        }
-                                    }
-                                    let inputDom = document.getElementById(inputId)
-                                    inputConfig.value = targetValue || inputConfig.value
-                                    if (inputConfig.value) {
-                                        if (inputConfig.value instanceof Array) {
-                                            if (inputConfig.value.length > 0) {
-                                                let html = ''
-                                                for (let base64 of inputConfig.value) {
-                                                    html += `<img class="sign-img" src="${base64}"/>`
-                                                }
-                                                inputDom.innerHTML = html
-                                            } else {
-                                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
-                                            }
-                                        } else {
-                                            inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
-                                        }
-                                    } else {
-                                        //签名都从后台操作
-                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
-                                    }
-
-                                }
-                            }
-                        })
-                    })
-
-                }).catch(err => {
-                    console.log(err)
-                    this.$message.error('签名失败')
-                })
+                // const userInfo = JSON.parse(localStorage.getItem('_userinfo'))
+                // this.$signature().then(base64 => {
+                //     this.$http.post("/file/upload", {
+                //         zjxh: 15,
+                //         ywbh: this.ywbh,
+                //         zjmc: '电子签名',
+                //         ywmcxh: -1,
+                //         czzt: userInfo.grqch,
+                //         czztdm: userInfo.zjhm,
+                //         imgdata: base64.split(',')[1],
+                //         suffix: 'png'
+                //     }).then(res => {
+                //         //查询后台数据接口，更新签名区域图片
+                //
+                //         queryContractBaseData(this.htlx, this.ywbh).then(applyInfo => {
+                //             console.log('baseData', applyInfo)
+                //             this.wdlb = this.ywInfo.wdlb
+                //             applyInfo = ywInfoTranslate(this.ywInfo.wdlb, applyInfo)
+                //             console.log(applyInfo)
+                //
+                //             //查找所有签名输入框，全部更新
+                //             for (let inputId in this.inputCfgInfo) {
+                //                 let oneCfg = this.inputCfgInfo[inputId]
+                //                 if (this.isSignInput(oneCfg)) {
+                //                     //重置变量
+                //                     let inputConfig = oneCfg
+                //
+                //                     let keys = inputConfig.valueKey.key.split("#")
+                //                     let targetValue = applyInfo
+                //                     let isFindValue = true
+                //                     for (let oneKey of keys) {
+                //                         targetValue = targetValue[oneKey]
+                //                         if (!targetValue) {
+                //                             isFindValue = false
+                //                             break
+                //                         }
+                //                     }
+                //                     let inputDom = document.getElementById(inputId)
+                //                     inputConfig.value = targetValue || inputConfig.value
+                //                     if (inputConfig.value) {
+                //                         if (inputConfig.value instanceof Array) {
+                //                             if (inputConfig.value.length > 0) {
+                //                                 let html = ''
+                //                                 for (let base64 of inputConfig.value) {
+                //                                     html += `<img class="sign-img" src="${base64}"/>`
+                //                                 }
+                //                                 inputDom.innerHTML = html
+                //                             } else {
+                //                                 // inputDom.innerHTML = `<!--<span class="sign-tip" ></span>-->`
+                //                                 inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                //                             }
+                //                         } else {
+                //                             inputDom.innerHTML = `<img class="sign-img" src="${inputConfig.value}" />`
+                //                         }
+                //                     } else {
+                //                         //签名都从后台操作
+                //                         // inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                //
+                //                         inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                //                     }
+                //
+                //                 }
+                //             }
+                //         })
+                //     })
+                //
+                // }).catch(err => {
+                //     console.log(err)
+                //     this.$message.error('签名失败')
+                // })
 
             } else if (inputConfig.inputType !== INPUT_TYPE_USE_YW_INFO) {
                 this.tmpInputConfig = inputConfig
                 this.tmpInputValue = this.tmpInputConfig.value
                 this.tmpInputHistory = this.history.privateData[inputId] || []
                 this.tmpDwInputHistory = this.history.publicData[inputId] || []
-                if (inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-                    this.tmpIsUseHistory = true
-                }
+                this.tmpIsUseHistory = inputConfig.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY;
 
                 this.tmpInputConfig = inputConfig
                 this.editInputValueDialog = true
@@ -335,11 +338,24 @@ export default {
          * 判断是签名输入框
          */
         isSignInput(inputConfig) {
-            if (inputConfig.valueKey.key === 'jdr#qm' || inputConfig.valueKey.key === 'ydr#qm'
-                || inputConfig.valueKey.key === 'jdr#wtdlrqm' || inputConfig.valueKey.key === 'ydr#wtdlrqm') {
-                return true
-            }
-            return false
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                (inputConfig.valueKey.key === 'jdr#qm'
+                    || inputConfig.valueKey.key === 'ydr#qm'
+                    || inputConfig.valueKey.key === 'jdr#dlrqm'
+                    || inputConfig.valueKey.key === 'ydr#dlrqm');
+
+        },
+        /**
+         * 判断是签名输入框
+         */
+        isQRCodeInput(inputConfig) {
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                (inputConfig.valueKey.key === 'hd#mmhtewm'
+                    || inputConfig.valueKey.key === 'hd#dyhtewm'
+                    || inputConfig.valueKey.key === 'hd#jkhtewm'
+                    || inputConfig.valueKey.key === 'hd#zlhtewm'
+                    || inputConfig.valueKey.key === 'hd#dbhtewm'
+                    || inputConfig.valueKey.key === 'hd#tghtewm')
         },
         /**
          * 单击复选框后处理事件
@@ -572,21 +588,29 @@ export default {
                                         }
                                         inputDom.innerHTML = html
                                     } else {
-                                        inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                        // inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                        inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                                     }
                                 } else {
                                     inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
                                 }
                             } else {
                                 //签名都从后台操作
-                                inputDom.innerHTML = `<span class="sign-tip" ></span>`
+                                inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                            }
+                        }else if(this.isQRCodeInput(inputDomCfg)){
+                            inputDomCfg.value = targetValue || inputDomCfg.value
+                            if(inputDomCfg.value){
+                                inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
+                            }else{
+                                inputDom.innerHTML = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
                             }
                         } else {
                             if (isFindValue) {
                                 inputDomCfg.value = targetValue
                                 this.setInputDomInnerText(inputDom, targetValue)
                             } else {
-                                inputDomCfg.value = inputDomCfg.value || undefined //todo
+                                inputDomCfg.value = inputDomCfg.value || ''
                                 this.setInputDomInnerText(inputDom)
                             }
                         }
@@ -607,13 +631,13 @@ export default {
                             inputDomCfg.value = text
                             this.setInputDomInnerText(inputDom, text)
                         } else {
-                            this.setInputDomInnerText(inputDom)
+                            this.setInputDomInnerText(inputDom,inputDomCfg.value)
                         }
                     } else {
                         if (onlyYwInfo) {
                             continue
                         }
-                        this.setInputDomInnerText(inputDom)
+                        this.setInputDomInnerText(inputDom,inputDomCfg.value)
                     }
                 }
             }
@@ -937,7 +961,6 @@ export default {
         }
 
         .page-break {
-            margin: 0 !important;
             padding: 0;
             color: #bbbbbb;
             font-size: 10pt;
@@ -1034,6 +1057,13 @@ export default {
             width: 300px;
             height: 100px;
             vertical-align: top;
+        }
+        .qrcode-img {
+            display: inline;
+            width: 130px;
+            height: 130px;
+            margin: 0 10px 0 10px;
+            vertical-align: bottom;
         }
     }
 }

@@ -524,6 +524,17 @@ export default {
 						
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
+					let jdQl;
+					if(this.ywdy.hddy.hdczqllb.indexOf('所有权抵押权')!=-1){
+						jdQl = 'jd_syq'
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						jdQl = 'jd_dyq'
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+						jdQl = 'jd_yyq'
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+						//限制权暂无
+						jdQl = null;
+					}
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
 						this.btnType={
@@ -536,7 +547,7 @@ export default {
 										await this.signature(async ()=>{
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
-													await this.shareFn(this.jdStr,'/validatecode','autofill=jd_syq');
+													await this.shareFn(this.jdStr,'/validatecode','autofill='+jdQl);
 												})
 											})
 										})

@@ -8,7 +8,7 @@
 					<v-card-text class="pa-2 pb-3">
 						<div class="modules-div">
 							<!-- 所有权 -->
-							<template v-if="qlData.syq.length>0">
+							<template v-if="qlData.syq.length>0&&config.hdczqllb.indexOf('所有权')!=-1">
 								<div class="bit-title"><bit-title type="b" title="所有权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.syq" :key="'index1_'+index">
 									<v-card class="pt-6" outlined>
@@ -63,7 +63,7 @@
 								</div>
 							</template>
 							<!-- 抵押权 -->
-							<template v-if="qlData.dyq.length>0">
+							<template v-if="qlData.dyq.length>0&&config.hdczqllb=='抵押权'">
 								<div class="bit-title"><bit-title type="b" title="抵押权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.dyq" :key="'index2_'+index">
 									<v-card class="pt-6" outlined>
@@ -127,7 +127,7 @@
 								</div>
 							</template>
 							<!-- 用益权 -->
-							<template v-if="qlData.yyq.length>0">
+							<template v-if="qlData.yyq.length>0&&config.hdczqllb=='用益权'">
 								<div class="bit-title"><bit-title type="b" title="用益权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.yyq" :key="'index3_'+index">
 									<v-card class="pt-6" outlined>
@@ -166,7 +166,7 @@
 								</div>
 							</template>
 							<!-- 限制权 -->
-							<template v-if="qlData.xzq.length>0">
+							<template v-if="qlData.xzq.length>0&&config.hdczqllb=='限制权'">
 								<div class="bit-title"><bit-title  type="b" title="限制权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.xzq" :key="'index4_'+index">
 									<v-card class="pt-6" outlined>
@@ -263,6 +263,7 @@ export default {
 	},
 	async created() {
 		this.qlData = this.data;
+		console.log(774,this.config)
 	},
 	watch:{
 		data(nVal,oVal){
