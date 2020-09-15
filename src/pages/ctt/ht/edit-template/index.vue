@@ -122,11 +122,6 @@
                              @click="insertPageBreakInParagraph"
                              :disabled="!isEditable">
                 </toolbar-btn>
-                <!--                <toolbar-btn icon="mdi-fingerprint"-->
-                <!--                             tip="签名区域"-->
-                <!--                             @click="insertSignAreaInParagraph"-->
-                <!--                             :disabled="!isEditable">-->
-                <!--                </toolbar-btn>-->
                 <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-file-pdf-outline"
                              tip="PDF预览"
@@ -159,21 +154,23 @@
 
         <!--帮助说明dialog-->
         <v-dialog v-model="helperDialogModel"
-                  max-width="350" >
+                  max-width="350">
             <v-card>
                 <v-card-title class="headline">
                     说明
                 </v-card-title>
                 <v-divider></v-divider>
-                <v-card-text class="py-0" style="overflow-y:auto">
-                   <helper-list></helper-list>
+                <v-card-text class="py-0"
+                             style="overflow-y:auto">
+                    <helper-list></helper-list>
                 </v-card-text>
                 <v-divider></v-divider>
                 <v-card-actions>
 
                     <v-btn color="green"
                            text
-                           class="ml-4" @click="$router.push('/help/wd')">
+                           class="ml-4"
+                           @click="$router.push('/help/wd')">
                         更多视频教程
                         <v-icon>mdi-video</v-icon>
                     </v-btn>
@@ -188,7 +185,7 @@
 
         <!--删除分页符dialog-->
         <v-dialog v-model="deletePageBreakDialogModel"
-                  max-width="350" >
+                  max-width="350">
             <v-card>
                 <v-card-title>
                     确定删除这个分页符？
@@ -243,12 +240,23 @@
                                         v-model="tmpInputConfig.valueKey"
                                         :text.sync="tmpInputConfig.valueText"
                                         :htlx="htlx"></data-source-config>
+                    <v-row v-if="tmpInputConfig.inputType !== INPUT_TYPE_USE_YW_INFO "
+                           class="mx-8">
+                        <v-col class="px-0">
+                            <v-text-field v-model="tmpInputConfig.value"
+                                          outlined
+                                          dense
+                                          hide-details
+                                          prefix="默认值："></v-text-field>
+                        </v-col>
+                    </v-row>
                     <v-divider class="mt-2"></v-divider>
                 </v-card-text>
                 <v-card-actions>
                     <v-btn color="error"
                            class="ml-4"
-                           @click="deleteHtInput">删除</v-btn>
+                           @click="deleteHtInput">删除
+                    </v-btn>
                     <v-spacer></v-spacer>
                     <v-btn color="primary"
                            class="mr-4"
@@ -388,7 +396,9 @@ export default {
         DataSourceConfig
     },
     data() {
+        const baseUrl = window.location.href.split('#')[0]
         return {
+            baseUrl,
             toolbarHandler,
             INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
             INPUT_TYPE_FREE_INPUT,
@@ -422,7 +432,7 @@ export default {
             switchPrefix: 'ht-switch-',
             //存储个输入框的配置信息
             inputCfgInfo: {},
-            checkboxCfgInfo:{},
+            checkboxCfgInfo: {},
             switchCfgInfo: {},
             //存储当前操作的输入框的配置信息（dialog使用）
             tmpInputConfig: {},
@@ -443,10 +453,10 @@ export default {
             helperDialogModel: false,
             //删除分页符dialog控制
             deletePageBreakDialogModel: false,
-            tmpPageBreakDom:null,
+            tmpPageBreakDom: null,
             //删除table dialog控制
             deleteTableDialogModel: false,
-            tmpTableDom:null,
+            tmpTableDom: null,
         }
     },
     methods: {
@@ -456,7 +466,7 @@ export default {
         /**
          * 分页符点击事件
          */
-         pageBreakClickHandler(event){
+        pageBreakClickHandler(event) {
             // console.log(event)
             this.tmpPageBreakDom = event.target
             this.deletePageBreakDialogModel = true
@@ -464,7 +474,7 @@ export default {
         /**
          * 删除分页符dialog确定
          */
-        deletePageBreakDialogSaveBtn(){
+        deletePageBreakDialogSaveBtn() {
             this.tmpPageBreakDom.remove()
             this.tmpPageBreakDom = null
             this.deletePageBreakDialogModel = false
@@ -472,14 +482,14 @@ export default {
         /**
          * 删除分页符dialog取消
          */
-        deletePageBreakDialogCancelBtn(){
+        deletePageBreakDialogCancelBtn() {
             this.tmpPageBreakDom = null
             this.deletePageBreakDialogModel = false
         },
         /**
          * 删除table dialog确定
          */
-        deleteTableDialogSaveBtn(){
+        deleteTableDialogSaveBtn() {
 
         },
 
@@ -601,8 +611,8 @@ export default {
         /**
          * 在文档中插入checkbox
          */
-        insertCheckboxIntoContent(){
-            if (!this.isEditable ) {
+        insertCheckboxIntoContent() {
+            if (!this.isEditable) {
                 return
             }
             if (!this.tmpSelection) {
@@ -628,8 +638,8 @@ export default {
         /**
          * 在文档中插入 switch
          */
-        insertSwitchIntoContent(){
-            if (!this.isEditable ) {
+        insertSwitchIntoContent() {
+            if (!this.isEditable) {
                 return
             }
             if (!this.tmpSelection) {
@@ -638,9 +648,7 @@ export default {
             }
 
             ++this.switchId
-            console.log(this.switchId)
-            //根据默认输入框配置，获取输入框的 颜色 显示内容
-            let color = this.getColorOnInputInEditMod(defaultInputConfig)
+            // console.log(this.switchId)
 
             let targetHtml = `<span id='${this.switchPrefix + this.switchId}' onclick="${SWITCH_CLICK_HANDLER_NAME}('${this.switchPrefix + this.switchId}')" contenteditable="false"><span class="print-display-none iconfont icon-switch-off"></span><span>否</span></span>&nbsp;`
 
@@ -655,8 +663,8 @@ export default {
         /**
          *  在文档中插入table
          */
-        openTableInsertDialog(){
-            if (!this.isEditable){
+        openTableInsertDialog() {
+            if (!this.isEditable) {
                 return
             }
             if (!this.tmpSelection) {
@@ -665,7 +673,7 @@ export default {
             }
             this.insertTableDialogModel = true
         },
-        cancelTableInsert(){
+        cancelTableInsert() {
             this.rowNumInInsertTableDialog = 2
             this.columnNumInInsertTableDialog = 2
             this.isShowTableBorderInInsertTableDialog = true
@@ -686,7 +694,7 @@ export default {
             }
 
             let cellBorder = ''
-            if(!this.isShowTableBorderInInsertTableDialog){
+            if (!this.isShowTableBorderInInsertTableDialog) {
                 cellBorder = 'no-border'
             }
 
@@ -736,7 +744,7 @@ export default {
          * 在编辑内容中插入分页符
          */
         insertPageBreakInParagraph() {
-            if (!this.isEditable ) {
+            if (!this.isEditable) {
                 return
             }
             if (!this.tmpSelection) {
@@ -771,9 +779,9 @@ export default {
 
             //添加分页的点击事件
             let domList = document.getElementsByClassName('page-break')
-            for(let dom of domList){
-                dom.removeEventListener('click',this.pageBreakClickHandler,false)
-                dom.addEventListener('click',this.pageBreakClickHandler,false)
+            for (let dom of domList) {
+                dom.removeEventListener('click', this.pageBreakClickHandler, false)
+                dom.addEventListener('click', this.pageBreakClickHandler, false)
             }
         },
 
@@ -808,7 +816,7 @@ export default {
          * 插入输入框
          */
         insertHtInputIntoParagraph() {
-            if (!this.isEditable ) {
+            if (!this.isEditable) {
                 return
             }
             if (!this.tmpSelection) {
@@ -894,14 +902,14 @@ export default {
             }
             let dom = document.getElementById(checkboxId)
             let checkboxConfig = this.checkboxCfgInfo[checkboxId]
-            if(checkboxConfig && checkboxConfig.value){
+            if (checkboxConfig && checkboxConfig.value) {
                 dom.classList.remove('icon-checkbox-fill')
                 dom.classList.add('icon-checkbox')
-                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:false}
-            }else{
+                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+            } else {
                 dom.classList.remove('icon-checkbox')
                 dom.classList.add('icon-checkbox-fill')
-                this.checkboxCfgInfo[checkboxId] = {id:checkboxId,value:true}
+                this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
             }
         },
         /**
@@ -917,25 +925,25 @@ export default {
                 switchId = event.target['id']
             }
             let dom = document.getElementById(switchId).getElementsByTagName('span')
-            if(dom[0] && dom[1]){
+            if (dom[0] && dom[1]) {
                 let switchConfig = this.switchCfgInfo[switchId]
-                if(switchConfig &&switchConfig.value){
+                if (switchConfig && switchConfig.value) {
                     dom[0].classList.remove('icon-switch-on')
                     dom[0].classList.add('icon-switch-off')
                     dom[1].innerHTML = '否'
-                    this.switchCfgInfo[switchId] = {id:switchId,value:false}
-                }else{
+                    this.switchCfgInfo[switchId] = {id: switchId, value: false}
+                } else {
                     dom[0].classList.remove('icon-switch-off')
                     dom[0].classList.add('icon-switch-on')
                     dom[1].innerHTML = '是'
-                    this.switchCfgInfo[switchId] = {id:switchId,value:true}
+                    this.switchCfgInfo[switchId] = {id: switchId, value: true}
                 }
             }
         },
         /**
          * 删除输入框按钮回调
          */
-        deleteHtInput(){
+        deleteHtInput() {
             let inputDom = document.getElementById(this.tmpInputConfig.id)
             inputDom.remove()
             delete this.inputCfgInfo[this.tmpInputConfig.id]
@@ -977,19 +985,50 @@ export default {
         getTextOnInputInEditMod(cfgObj) {
             console.log(cfgObj)
             let text = ''
-            switch (cfgObj.inputType) {
-                case INPUT_TYPE_FREE_INPUT :
-                    text = '【自由输入】';
-                    break;
-                case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
-                    text = '【读取历史数据】';
-                    break;
-                case INPUT_TYPE_USE_YW_INFO :
-                    text = `【${cfgObj.valueText}】`;
-                    break;
+            if (this.isSignInput(cfgObj)) {
+                text = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+            } else if (this.isQRCodeInput(cfgObj)) {
+                text = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
+            } else {
+                switch (cfgObj.inputType) {
+                    case INPUT_TYPE_FREE_INPUT :
+                        text = '【自由输入】';
+                        break;
+                    case INPUT_TYPE_FREE_INPUT_WITH_HISTORY :
+                        text = '【读取历史数据】';
+                        break;
+                    case INPUT_TYPE_USE_YW_INFO :
+                        text = `【${cfgObj.valueText}】`;
+                        break;
+                }
+
             }
             return text
         },
+        /**
+         * 判断是签名输入框
+         */
+        isSignInput(inputConfig) {
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                (inputConfig.valueKey.key === 'jdr#qm'
+                    || inputConfig.valueKey.key === 'ydr#qm'
+                    || inputConfig.valueKey.key === 'jdr#dlrqm'
+                    || inputConfig.valueKey.key === 'ydr#dlrqm');
+
+        },
+        /**
+         * 判断是签名输入框
+         */
+        isQRCodeInput(inputConfig) {
+            return inputConfig && inputConfig && inputConfig.inputType === INPUT_TYPE_USE_YW_INFO &&
+                (inputConfig.valueKey.key === 'hd#mmhtewm'
+                || inputConfig.valueKey.key === 'hd#dyhtewm'
+                || inputConfig.valueKey.key === 'hd#jkhtewm'
+                || inputConfig.valueKey.key === 'hd#zlhtewm'
+                || inputConfig.valueKey.key === 'hd#dbhtewm'
+                || inputConfig.valueKey.key === 'hd#tghtewm')
+        },
+
         /**
          *  获取编辑模式下输入框颜色
          */
@@ -1163,9 +1202,9 @@ export default {
                     this.contentKeyValueObj = keyValueObj
                 } else if (keyValueObj.keylb === WD_KEY_LB_INPUT) {
                     editInputCfg[keyValueObj.keybm] = keyValue2InputConfig(keyValueObj)
-                }else if(keyValueObj.keylb === WD_KEY_LB_CHECKBOX){
+                } else if (keyValueObj.keylb === WD_KEY_LB_CHECKBOX) {
                     editCheckboxCfg[keyValueObj.keybm] = keyValue2CheckboxConfig(keyValueObj)
-                }else if(keyValueObj.keylb === WD_KEY_LB_SWITCH){
+                } else if (keyValueObj.keylb === WD_KEY_LB_SWITCH) {
                     editSwitchCfg[keyValueObj.keybm] = keyValue2SwitchConfig(keyValueObj)
                 }
             }
@@ -1185,7 +1224,7 @@ export default {
                 htIds = editContentHtml.match(/ht-input-\d+/g);
                 htIds = [...new Set(htIds)]
             }
-            console.log('input',htIds)
+            console.log('input', htIds)
             if (htIds && htIds.length) {
                 let idNumbers = htIds.map((id) => +(id.replace('ht-input-', '')))
                 this.inputId = Math.max(...idNumbers) + 1
@@ -1205,7 +1244,7 @@ export default {
                 checkboxIds = editContentHtml.match(/ht-checkbox-\d+/g);
                 checkboxIds = [...new Set(checkboxIds)]
             }
-            console.log('checkbox',checkboxIds)
+            console.log('checkbox', checkboxIds)
             if (checkboxIds && checkboxIds.length) {
                 let idNumbers = checkboxIds.map((id) => +(id.replace('ht-checkbox-', '')))
                 this.checkboxId = Math.max(...idNumbers) + 1
@@ -1224,7 +1263,7 @@ export default {
                 switchIds = editContentHtml.match(/ht-switch-\d+/g);
                 switchIds = [...new Set(switchIds)]
             }
-            console.log('switch',switchIds)
+            console.log('switch', switchIds)
             if (switchIds && switchIds.length) {
                 let idNumbers = switchIds.map((id) => +(id.replace('ht-switch-', '')))
                 this.switchId = Math.max(...idNumbers) + 1
@@ -1240,8 +1279,8 @@ export default {
 
             //添加分页的点击事件
             let domList = document.getElementsByClassName('page-break')
-            for(let dom of domList){
-                dom.addEventListener('click',this.pageBreakClickHandler,false)
+            for (let dom of domList) {
+                dom.addEventListener('click', this.pageBreakClickHandler, false)
             }
 
         } else {
@@ -1281,7 +1320,6 @@ export default {
         }
 
         .page-break {
-            margin: 0 !important;
             padding: 0;
             color: #bbbbbb;
             font-size: 10pt;
@@ -1358,8 +1396,8 @@ export default {
             border: black solid 1px;
         }
 
-        .cell.no-border{
-           border: black dashed 1px;
+        .cell.no-border {
+            border: black dashed 1px;
         }
 
         .color-red {
@@ -1372,6 +1410,21 @@ export default {
 
         .underline {
             text-decoration: underline;
+        }
+
+        .sign-img {
+            display: inline;
+            width: 300px;
+            height: 100px;
+            vertical-align: top;
+        }
+
+        .qrcode-img {
+            display: inline;
+            width: 130px;
+            height: 130px;
+            margin: 0 10px 0 10px;
+            vertical-align: bottom;
         }
     }
 }

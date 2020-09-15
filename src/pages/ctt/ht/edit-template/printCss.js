@@ -157,6 +157,13 @@ h6 {
     height: 100px;
     vertical-align: top;
 }
+.qrcode-img {
+    display: inline;
+    width: 130px;
+    height: 130px;
+    margin: 0 10px 0 10px;
+    vertical-align: bottom;
+}
 .sign-tip{
     display: none;
 }
