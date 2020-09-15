@@ -1421,9 +1421,10 @@ export default {
 
         .qrcode-img {
             display: inline;
-            width: 150px;
-            height: 150px;
-            vertical-align: middle;
+            width: 130px;
+            height: 130px;
+            margin: 0 10px 0 10px;
+            vertical-align: bottom;
         }
     }
 }
