@@ -771,7 +771,9 @@ export default {
 								str:`分享二维码给${this.jdStr}同意`,
 								color:'primary',
 								fn:async ()=>{
-									await this.saveAndConfirm();
+									await this.saveAndConfirm(async ()=>{
+										await this.shareFn(this.jdStr,'/detail','')
+									});
 								}
 							}
 						]
@@ -948,7 +950,11 @@ export default {
 					await this.saveFn(async ()=>{
 						await this.ywConfirm(async ()=>{
 							await this.$loading.hide();
-							await this.$bit.router.replace(`/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)
+							if(callback){
+								callback();
+							}else{
+								await this.$bit.router.replace(`/detail?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)
+							}
 						})
 					})
 				})
