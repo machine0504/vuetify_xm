@@ -2,17 +2,20 @@
 	<v-app>
 		<template v-if="appShow">
 			<!-- appbar -->
-			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show">
+			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
 				<v-app-bar-nav-icon v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
-				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
+				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
 					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
+					<!-- <div style="font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div> -->
 					<span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
 						{{ appBar.title }}
 					</span>
 				</v-toolbar-title>
+				<div style="color: rgba(0, 0, 0, 0.87);position:absolute;top:40px;left:24px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div>
+				<div style="color: rgba(0, 0, 0, 0.87);position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div>
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
@@ -34,68 +37,68 @@
 						<v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img>
 					</template>
 				</v-toolbar-items>
-				    <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
-						<v-card>
-							<v-toolbar dark color="primary">
-							<v-btn icon dark @click="drawer = false">
-								<v-icon>mdi-close</v-icon>
-							</v-btn>
-							</v-toolbar>
-							<v-expansion-panels accordion focusable>
-								<v-expansion-panel
-									v-for="(item,i) in homedata" :key="i">
-									<v-expansion-panel-header>{{item.name}}
-										<template v-slot:actions>
-											<v-icon color="primary">$expand</v-icon>
-										</template>
-									</v-expansion-panel-header>
-									<v-expansion-panel-content>
-										<v-expansion-panels focusable accordion v-if="item.data[0].data">
-										<v-expansion-panel
-											v-for="(item1,i) in item.data" :key="i">
-											<v-expansion-panel-header>{{item1.name}}
-												<template v-slot:actions>
-													<v-icon color="primary">$expand</v-icon>
-												</template>
-											</v-expansion-panel-header>
-											<v-expansion-panel-content>
-												<v-list rounded dense>
-												<v-list-item-group  color="primary">
-													<v-list-item v-for="(item2, i) in item1.data" :key="i" @click="()=>{drawer=false;item2.fn()}">
-													<v-list-item-icon>
-														<v-icon color="primary">mdi-home</v-icon>
-													</v-list-item-icon>
-													<v-list-item-content>
-														<v-list-item-title v-text="item2.name"></v-list-item-title>
-													</v-list-item-content>
-													</v-list-item>
-												</v-list-item-group>
-												</v-list>
-											</v-expansion-panel-content>
-										</v-expansion-panel>
-										</v-expansion-panels>
-										<v-list rounded dense v-else>
-										<v-list-item-group  color="primary">
-											<v-list-item v-for="(item1, i) in item.data" :key="i" @click="()=>{drawer=false;item1.fn()}">
-											<v-list-item-icon>
-												<v-icon color="primary">mdi-home</v-icon>
-											</v-list-item-icon>
-											<v-list-item-content>
-												<v-list-item-title v-text="item1.name"></v-list-item-title>
-											</v-list-item-content>
-											</v-list-item>
-										</v-list-item-group>
-										</v-list>
-									</v-expansion-panel-content>
-								</v-expansion-panel>
-							</v-expansion-panels>
-						</v-card>
-    				</v-dialog>
+				<v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
+					<v-card>
+						<v-toolbar dark color="primary">
+						<v-btn icon dark @click="drawer = false">
+							<v-icon>mdi-close</v-icon>
+						</v-btn>
+						</v-toolbar>
+						<v-expansion-panels accordion focusable>
+							<v-expansion-panel
+								v-for="(item,i) in homedata" :key="i">
+								<v-expansion-panel-header>{{item.name}}
+									<template v-slot:actions>
+										<v-icon color="primary">$expand</v-icon>
+									</template>
+								</v-expansion-panel-header>
+								<v-expansion-panel-content>
+									<v-expansion-panels focusable accordion v-if="item.data[0].data">
+									<v-expansion-panel
+										v-for="(item1,i) in item.data" :key="i">
+										<v-expansion-panel-header>{{item1.name}}
+											<template v-slot:actions>
+												<v-icon color="primary">$expand</v-icon>
+											</template>
+										</v-expansion-panel-header>
+										<v-expansion-panel-content>
+											<v-list rounded dense>
+											<v-list-item-group  color="primary">
+												<v-list-item v-for="(item2, i) in item1.data" :key="i" @click="()=>{drawer=false;item2.fn()}">
+												<v-list-item-icon>
+													<v-icon color="primary">mdi-home</v-icon>
+												</v-list-item-icon>
+												<v-list-item-content>
+													<v-list-item-title v-text="item2.name"></v-list-item-title>
+												</v-list-item-content>
+												</v-list-item>
+											</v-list-item-group>
+											</v-list>
+										</v-expansion-panel-content>
+									</v-expansion-panel>
+									</v-expansion-panels>
+									<v-list rounded dense v-else>
+									<v-list-item-group  color="primary">
+										<v-list-item v-for="(item1, i) in item.data" :key="i" @click="()=>{drawer=false;item1.fn()}">
+										<v-list-item-icon>
+											<v-icon color="primary">mdi-home</v-icon>
+										</v-list-item-icon>
+										<v-list-item-content>
+											<v-list-item-title v-text="item1.name"></v-list-item-title>
+										</v-list-item-content>
+										</v-list-item>
+									</v-list-item-group>
+									</v-list>
+								</v-expansion-panel-content>
+							</v-expansion-panel>
+						</v-expansion-panels>
+					</v-card>
+				</v-dialog>
 			</v-app-bar>
 			<!-- 路由 -->
 			<v-content v-if="routerShow">
 				<keep-alive><router-view v-if="$route.meta.keepAlive"></router-view></keep-alive>
-				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect"></router-view>
+				<router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect"></router-view>
 			</v-content>
 			<!-- 返回 -->
 			<div class="silde-tools">
@@ -149,12 +152,9 @@ export default {
 	data() {
 		return {
 			//导航抽屉
-			drawer:false,
-			      items: [
-        { text: 'Real-Time', icon: 'mdi-clock' },
-        { text: 'Audience', icon: 'mdi-account' },
-        { text: 'Conversions', icon: 'mdi-flag' },
-	  ],
+	  drawer:false,
+	  dqjs:'',
+	  grqch:'',
 	  homedata:[],
 			overlay_city:false,
 			routerShow: true,
@@ -214,6 +214,10 @@ export default {
 		homeselect(data){
 			this.homedata=data
 			console.log(this.homedata)
+		},
+		dqselect(data,data1){
+			this.dqjs=data
+			this.grqch=data1
 		},
 		appshowdata(){
 			this.$router.replace('/user')
