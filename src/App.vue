@@ -6,7 +6,7 @@
 				<v-app-bar-nav-icon v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items: center;">
 					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
-					<v-icon ripple="false" size="40" style="width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
+					<v-icon ripple="false" size="40" style="color:#fff;width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
 					</v-icon>
 					<span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
@@ -722,6 +722,9 @@ export default {
 @import url('./common/ctt_dwgr.css');
 #file-upload-button {
 	width: 24px !important;
+}
+* {
+	font-family: 'PingFangSC';
 }
 .silde-tools{
 	position: fixed;
