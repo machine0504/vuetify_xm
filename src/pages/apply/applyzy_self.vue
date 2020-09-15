@@ -461,7 +461,6 @@ export default {
 						//限制权暂无
 						jdQl = null;
 					}
-					if(this.index)
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
 						this.btnType={
