@@ -1059,8 +1059,8 @@ export default {
         }
         .qrcode-img {
             display: inline;
-            width: 130px;
-            height: 130px;
+            width: 150px;
+            height: 150px;
             margin: 0 10px 0 10px;
             vertical-align: bottom;
         }
