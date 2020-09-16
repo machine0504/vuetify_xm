@@ -478,6 +478,7 @@ export default {
 			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
 				if(res.sort.length>0){
 					this.pageConfig = res;
+					console.log(this.pageConfig)
 					this.pageConfig.sort.forEach(val=>{
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 							this.jdStr=val.showName;
