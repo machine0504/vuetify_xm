@@ -9,8 +9,8 @@
 						<v-card outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select v-model="selectYwxl" label="业务细类" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -42,6 +42,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="gr.lxdh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="gr.wxno"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -60,7 +61,7 @@
 								<v-expansion-panel-header>
 									<v-row>
 										<v-col class="pa-1 px-2" cols="12">
-											{{item.xmmc}}({{item.lh}})
+											{{item.zl}}
 										</v-col>
 									</v-row>
 								</v-expansion-panel-header>
@@ -84,15 +85,18 @@
 			<template>
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="物权"></bit-title></div>
-					<div class="modules-content">
-						<v-card outlined>
+					<div class="modules-content" v-for="(jdr, index) in jdrData" :key="'index3_' + index">
+						<!-- 该个人是受让方才添加权利 -->
+						<v-card outlined v-if="jdr.grlb == '受让方'">
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :items="jdqlData.gyqkArr" v-model="jdqlData.gyqk"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="qlxzValue" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="qllxValue" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="起始日期" v-model="jdqlData.qlqsrq" :max="jdqlData.qljsrq" :rules="formRules.NOEmpty"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="结束日期" :min="jdqlData.qlqsrq" :rules="formRules.NOEmpty" v-model="jdqlData.qljsrq" ></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled v-model="jdr.grqch"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled v-model="jdr.zjhm"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :items="jdr.gyqkArr" v-model="jdr.gyqk"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="jdr.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="jdr.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用起始日期" v-model="jdr.qlqsrq" :max="jdr.qljsrq" :rules="formRules.NOEmpty" :required="true"></bit-date></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用结束日期" :min="jdr.qlqsrq" :rules="formRules.NOEmpty" :required="true" v-model="jdr.qljsrq" ></bit-date></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -107,7 +111,9 @@
 						<v-row justify="center">
 							<v-col cols="12" sm="8" md="4" lg="2">
 								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<v-btn class="mt-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+								<v-btn class="px-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+								</div>
 							</v-col>
 						</v-row>
 					</div>
@@ -178,12 +184,7 @@ export default {
 			zhlist: JSON.parse(this.$bit.storage.getItem('_choosedArr')),
 			qllxValue:"",
 			qlxzValue:"",
-			jdqlData:{
-				"gyqkArr":["单独所有"],
-				"gyqk":"单独所有",
-				"qlqsrq":null,
-				"qljsrq":null,
-			},
+			jdqlData:[],
 			jdrData:[],
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			formRules,
@@ -236,12 +237,7 @@ export default {
 			this.ywbh = '';
 			this.jdrData = [];
 			this.zjlbData = [];
-			this.jdqlData = {
-				"gyqkArr":["单独所有"],
-				"gyqk":"单独所有",
-				"qlqsrq":null,
-				"qljsrq":null,
-			};
+			this.jdqlData = [];
 
 			if(JSON.parse(window.localStorage.getItem('tempSelectList'))){
 				this.qllxData = JSON.parse(window.localStorage.getItem('tempSelectList')).qllx;
@@ -263,7 +259,9 @@ export default {
 				if(res.jd_gr && res.jd_gr.length > 0){
 					this.jdrData = res.jd_gr;
 				}
-			})
+			}).catch(err=>{
+				console.log(err);
+			});
 
 			//获取将登人从getSession
 			if(this.jdrData.length == 0){
@@ -277,17 +275,29 @@ export default {
 						aaa.zjhm = res.dwinfo.zjhm;
 						aaa.zjlb = res.dwinfo.zjlb;
 						aaa.lxdh = res.dwinfo.lxdh;
+						aaa.wxno = res.userinfo.wxno;
 					}else{
 						aaa.grlb = "受让方";
 						aaa.grqch = res.userinfo.grqch;
 						aaa.zjhm = res.userinfo.zjhm;
 						aaa.zjlb = res.userinfo.zjlb;
 						aaa.lxdh = res.userinfo.lxdh;
+						aaa.wxno = res.userinfo.wxno;
 					}
 					this.jdrData.push(aaa);
 				}).catch(err=>{
 					console.log(err);
 				});
+			}
+			//根据将登人来添加物权(物权放到将登人里面)
+			// this.jdqlData = [];
+			for(let i = 0; this.jdrData.length > i; i++){
+				this.jdrData[i].gyqkArr = ["单独所有"];
+				this.jdrData[i].gyqk = "单独所有";
+				this.jdrData[i].qlqsrq = null;
+				this.jdrData[i].qljsrq = null;
+				this.jdrData[i].qllx = '';
+				this.jdrData[i].qlxz = '';
 			}
 			await this.init();
 		},
@@ -342,6 +352,7 @@ export default {
 					aaa.zjlb = this.jdrData[i].zjlb;//证件类别
 					aaa.zjhm = this.jdrData[i].zjhm;//证件号码
 					aaa.lxdh = this.jdrData[i].lxdh;//联系电话
+					aaa.wxno = this.jdrData[i].wxno;
 					// if(this.grInfo.dwinfo){
 					// 	aaa.grlb = "受让方";//单位类别
 					// 	// aaa.grlb = this.grInfo.dwinfo.dwlb;//单位类别
@@ -360,15 +371,25 @@ export default {
 					data.jd_gr.push(aaa);
 				}
 
-					//将登权利
+					//将登权利（从将登人里面取得）
 				data.jd_ql = {};
-				data.jd_ql.syq = {};
-				data.jd_ql.syq.qllx = this.qllxValue;
-				data.jd_ql.syq.qlxz = this.qlxzValue;
-				data.jd_ql.syq.qllb = "所有权";
-				data.jd_ql.syq.qljsrq = this.jdqlData.qljsrq;
-				data.jd_ql.syq.qlqsrq = this.jdqlData.qlqsrq;
-				data.jd_ql.syq.gyqk = "单独所有";
+				data.jd_ql.syq = [];
+				for(let i = 0; this.jdrData.length > i; i++){
+					if(this.jdrData[i].grlb == "受让方"){//该个人是受让方才添加权利
+						let syq = {};
+						syq.grqch = this.jdrData[i].grqch;
+						syq.zjhm = this.jdrData[i].zjhm;
+						syq.qllx = this.jdrData[i].qllx;
+						syq.qlxz = this.jdrData[i].qlxz;
+						syq.qllb = "所有权";
+						syq.qljsrq = this.jdrData[i].qljsrq;
+						syq.qlqsrq = this.jdrData[i].qlqsrq;
+						syq.gyqk = "单独所有";
+
+						data.jd_ql.syq.push(syq);
+					}
+				}
+
 
 					//将登房
 				data.jd_f = {};
@@ -458,7 +479,15 @@ export default {
 				zjlb:'',
 				zjhm:'',
 				lxdh:'',
-				sfyx:'1'
+				wxno:'',
+				sfyx:'1',
+
+				gyqkArr:["单独所有"],
+				gyqk:"单独所有",
+				qlqsrq:null,
+				qljsrq:null,
+				qllx:'',
+				qlxz:'',
 			}
 			this.jdrData.unshift(rObj);
 			await this.$loading.hide();

@@ -1,165 +1,220 @@
 <template>
-	<div class="page-apply pa-4">
-		<v-form v-if="ifShow" ref="form" lazy-validation>
-			<!-- 活动 -->
-			<template v-if="ywdy">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="活动"></bit-title></div>
-					<div class="modules-content">
-						<v-card outlined>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</div>
-			</template>
+	<div class="page-apply">
+		<!-- 上一步、下一步 -->
+		<div class="step-tools">
+			<span class="tool" title="上一步" v-if="Step != 1" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
+			<span class="tool_none" title="上一步" v-else></span>
+			<span class="tool" title="下一步" v-if="Step != 4" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool_none" title="上一步" v-else></span>
+		</div>
+		<div class="step">
+			<div class="title1">步骤：</div>
+			<div class="step_1">
+				<div :class="Step==1?'valuePre':'value'">1</div>
+				<div class="title_1" v-if="Step == 1">开发企业</div>
+			</div>
+			<div class="step_1">
+				<div :class="Step==2?'valuePre':'value'">2</div>
+				<div class="title_1" v-if="Step == 2">活动</div>
+			</div>
+			<div class="step_1">
+				<div :class="Step==3?'valuePre':'value'">3</div>
+				<div class="title_1" v-if="Step == 3">不动产</div>
+			</div>
 
-			<!-- 将登人 -->
-			<template v-if="jdrData.length > 0">
-				<div class="modules-div">
-					<div class="bit-title">
-						<bit-title title="开发企业">
-							<template slot="btn">
-								<v-btn class="add-btn" depressed text color="primary" @click="addGrFn">
-									<v-icon size="36">mdi-plus-circle</v-icon>
-								</v-btn>
-							</template>
-						</bit-title>
-					</div>
-					<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
-						<v-card outlined>
-							<v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
-									</v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" :rules="formRules.NOEmpty" v-model="gr.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="gr.lxdh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="gr.wxno"></bit-input></v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</div>
-			</template>
+			<div class="step_1">
+				<div :class="Step==4?'valuePre':'value'">4</div>
+				<div class="title_1" v-if="Step == 4">物权</div>
+			</div>
+		</div>
 
-			<!-- 将登房 -->
-			<template v-if="zhlist && zhlist.length > 0">
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="不动产"></bit-title></div>
-					<div class="modules-content">
-						<v-row class="pa-0 ma-0">
-							<v-expansion-panels>
-								<v-expansion-panel v-for="(item,i) in zhlist" :key="i">
-								<v-expansion-panel-header>
-									<v-row>
-										<v-col class="pa-1 px-2" cols="12">
-											{{item.zl}}
-										</v-col>
-									</v-row>
-								</v-expansion-panel-header>
-								<v-expansion-panel-content class="panel-content">
-									<!-- <div v-for="(item2,j) in item.hlist" :key="j">{{item2.fh}}</div> -->
-									<v-row align="start" justify="center">
-										<v-chip class="ma-2" dark color="#f0ad4e" v-for="(item2,j) in item.hlist" :key="j">
-										<v-icon left>mdi-home</v-icon>
-										{{item2.fh}}
-										</v-chip>
-									</v-row>
-								</v-expansion-panel-content>
-								</v-expansion-panel>
-							</v-expansion-panels>
-						</v-row>
-					</div>
-				</div>
-			</template>	
-
-			<!-- 将登权利 -->
-			<template>
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="物权"></bit-title></div>
-					<div class="modules-content" v-for="(jdr, index) in jdrData" :key="'index3_' + index">
-						<!-- 该个人是受让方才添加权利 -->
-						<v-card outlined v-if="jdr.grlb == '受让方'">
-							<v-card-text class="pa-2 pb-3">
-								<v-row class="pa-0 ma-0">
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled v-model="jdr.grqch"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled v-model="jdr.zjhm"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :items="jdr.gyqkArr" v-model="jdr.gyqk"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="jdr.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="jdr.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用起始日期" v-model="jdr.qlqsrq" :max="jdr.qljsrq" :rules="formRules.NOEmpty" :required="true"></bit-date></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用结束日期" :min="jdr.qlqsrq" :rules="formRules.NOEmpty" :required="true" v-model="jdr.qljsrq" ></bit-date></v-col>
-								</v-row>
-							</v-card-text>
-						</v-card>
-					</div>
-				</div>
-			</template>	
-
-			<!-- 下一步 填写合同-->
-			<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
-				<div class="modules-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col cols="12" sm="8" md="4" lg="2">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-								<v-btn class="px-3" x-large block color="primary" @click="goNextFn">下一步</v-btn>
+		<div v-if="ifShow">
+			<div class="pa-2" v-if="Step == 1">
+				<v-form ref="form" lazy-validation>
+					<!-- 将登人 -->
+					<template v-if="jdrData.length > 0">
+						<div class="modules-div">
+							<v-card flat>
+							<div class="bit-title">
+								<bit-title title="开发企业">
+									<template slot="btn">
+										<v-btn class="add-btn" depressed text color="primary" @click="addGrFn">
+											<v-icon size="36">mdi-plus-circle</v-icon>
+										</v-btn>
+									</template>
+								</bit-title>
+							</div>
+							<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
+								<div outlined>
+									<v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+									<v-card-text class="pa-2 pb-3">
+										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" :rules="formRules.NOEmpty" v-model="gr.grqch"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件名称" :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="gr.lxdh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="gr.wxno"></bit-input></v-col>
+										</v-row>
+									</v-card-text>
 								</div>
-							</v-col>
-						</v-row>
-					</div>
-				</div>
-			</template>
-
-			<!-- 从填写合同后返回 -->
-			<template v-if="this.ywbh != ''">
-				<!-- 维护合同 -->
-				<div class="modules-div" v-if="htwh">
-					<div class="bit-title">
-						<bit-title title="填写合同"></bit-title>
-						<div class="modules-content">
-							<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text color="primary" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+							</div>
+							</v-card>
 						</div>
-					</div>
-				</div>
-				<!-- 上传资料 拉取-->
-				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
-					<template v-if="zjlbData && zjlbData.length>0">
-						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 					</template>
-				</div>
+				</v-form>
+			</div>
 
-				<!-- 按钮 -->
-				<div class="modules-div" v-if="zjlbLoadSt == 'success'">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-								<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-									<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
-									<v-btn class="px-3" x-large color="primary" @click="saveFn">保存</v-btn>
+
+			<div class="pa-2" v-if="Step == 2">
+				<v-form ref="form" lazy-validation>
+					<!-- 活动 -->
+					<template v-if="ywdy">
+						<div class="modules-div">
+							<v-card flat>
+							<div class="bit-title"><bit-title title="活动"></bit-title></div>
+							<div class="modules-content">
+								<div outlined>
+									<v-card-text class="pa-2 pb-3">
+										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+										</v-row>
+									</v-card-text>
 								</div>
-							</v-col>
-						</v-row>
-					</div>
-				</div>
-			</template>
-		</v-form>
+							</div>
+							</v-card>
+						</div>
+					</template>
+				</v-form>
+			</div>
+
+
+			<div class="pa-2" v-if="Step == 3">
+				<v-form ref="form" lazy-validation>
+					<!-- 将登房 -->
+					<template v-if="zhlist && zhlist.length > 0">
+						<div class="modules-div">
+							<v-card flat>
+							<div class="bit-title"><bit-title title="不动产"></bit-title></div>
+							<div class="modules-content">
+								<v-row class="pa-0 ma-0">
+									<v-expansion-panels>
+										<v-expansion-panel v-for="(item,i) in zhlist" :key="i">
+										<v-expansion-panel-header>
+											<v-row>
+												<v-col class="pa-1 px-2" cols="12">
+													{{item.zl}}
+												</v-col>
+											</v-row>
+										</v-expansion-panel-header>
+										<v-expansion-panel-content class="panel-content">
+											<!-- <div v-for="(item2,j) in item.hlist" :key="j">{{item2.fh}}</div> -->
+											<v-row align="start" justify="center">
+												<v-chip class="ma-2" dark color="#f0ad4e" v-for="(item2,j) in item.hlist" :key="j">
+												<v-icon left>mdi-home</v-icon>
+												{{item2.fh}}
+												</v-chip>
+											</v-row>
+										</v-expansion-panel-content>
+										</v-expansion-panel>
+									</v-expansion-panels>
+								</v-row>
+							</div>
+							</v-card>
+						</div>
+					</template>	
+				</v-form>
+			</div>
+
+			<div class="pa-2" v-if="Step == 4">
+				<v-form ref="form" lazy-validation>
+					<!-- 将登权利 -->
+					<template>
+						<div class="modules-div">
+							<v-card flat>
+							<div class="bit-title"><bit-title title="物权"></bit-title></div>
+							<div class="modules-content" v-for="(jdr, index) in jdrData" :key="'index3_' + index">
+								<!-- 该个人是受让方才添加权利 -->
+								<div outlined v-if="jdr.grlb == '受让方'">
+									<v-card-text class="pa-2 pb-3">
+										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="全称" disabled v-model="jdr.grqch"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" disabled v-model="jdr.zjhm"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="共有情况" :items="jdr.gyqkArr" v-model="jdr.gyqk"></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利性质" :items="qlxzData" v-model="jdr.qlxz" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="jdr.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用起始日期" v-model="jdr.qlqsrq" :max="jdr.qljsrq" :rules="formRules.NOEmpty" :required="true"></bit-date></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用结束日期" :min="jdr.qlqsrq" :rules="formRules.NOEmpty" :required="true" v-model="jdr.qljsrq" ></bit-date></v-col>
+										</v-row>
+									</v-card-text>
+								</div>
+							</div>
+							</v-card>
+						</div>
+					</template>	
+
+					<!-- 下一步 填写合同-->
+					<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
+						<div class="modules-div">
+							<div class="btn-div">
+								<v-row justify="center">
+									<v-col cols="12" sm="8" md="4" lg="2">
+										<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+										<v-btn class="px-3" x-large block dark color="#FF9652" @click="goNextFn">下一步</v-btn>
+										</div>
+									</v-col>
+								</v-row>
+							</div>
+						</div>
+					</template>
+
+					<!-- 从填写合同后返回 -->
+					<template v-if="this.ywbh != ''">
+						<!-- 维护合同 -->
+						<div class="modules-div" v-if="htwh">
+							<div class="bit-title">
+								<bit-title title="填写合同"></bit-title>
+								<div class="modules-content">
+									<v-btn class="px-0 pr-3" v-for="(ht,index) in htwh" :key="index"  depressed text dark color="#FF9652" @click="goContractFn(ht)"><span style="line-height: 20px;">{{ht.mc}}</span></v-btn>
+								</div>
+							</div>
+						</div>
+						<!-- 上传资料 拉取-->
+						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
+							<template v-if="zjlbData && zjlbData.length>0">
+								<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+							</template>
+						</div>
+
+						<!-- 按钮 -->
+						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
+							<div class="btn-div">
+								<v-row justify="center">
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+											<v-btn class="px-3" x-large cdark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
+											<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
+										</div>
+									</v-col>
+								</v-row>
+							</div>
+						</div>
+					</template>
+				</v-form>
+			</div>
+		</div>
+
 
 		<!-- 未获取到或匹配到数据 start -->
 		<template v-else>
 			<bit-empty tip="未获取到数据">
 				<template v-slot:btn>
-					<v-btn depressed small @click="init1" color="primary">
+					<v-btn depressed small @click="init1" dark color="#FF9652">
 						<v-icon size="18">mdi-refresh</v-icon>
 						<span style="line-height: 20px;">刷新</span>
 					</v-btn>
@@ -176,6 +231,7 @@ export default {
 	components: { upLoad },
 	data() {
 		return {
+			Step:1,
 			grlbOpts:[],
 			ifShow:false,
 			selectYwxl:null,
@@ -229,8 +285,17 @@ export default {
 		next();
 	},
 	methods: {
+		stepBack(){
+			window.scrollTo(0, 0);
+			this.Step --;
+		},
+		stepNext(){
+			window.scrollTo(0, 0);
+			this.Step ++;
+		},
 		//初始化
 		async init1() {
+			this.Step = 1;
 			this.ywxh = this.$route.query.ywxh;
 			this.zjlbLoadSt= '';
 			this.htwh = null;
@@ -521,5 +586,106 @@ export default {
 	z-index: 1;
 	min-width: initial !important;
 	padding: 0 !important;
+}
+
+
+
+.page-apply{
+	background-color: #F8F6F5;
+	font-size: 14px;
+	.step-tools{
+		position: fixed;
+		right:16px;
+		bottom: 140px;
+		z-index: 4;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		.tool{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background-image: linear-gradient(to left, #FFC35E, #FFA15B, #FB8633);
+			color: #fff;
+			width: 50px;
+			height: 50px;
+			border-radius: 50px;
+			overflow: hidden;
+			opacity: .8;
+			position: relative;
+			cursor: pointer;
+			margin-top: 1px;
+		}
+		.tool_none{
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 50px;
+			height: 50px;
+			border-radius: 50px;
+			overflow: hidden;
+			opacity: .8;
+			position: relative;
+			cursor: pointer;
+			margin-top: 1px;
+		}
+		.tool:hover{
+			background-image: linear-gradient(to left, #FB8633, #FB8633, #FB8633);
+		}
+		.tool>i{
+			color: #fff;
+			font-size: 22px;
+		}
+	}
+
+
+
+	.step{
+		width: 100%;
+		height: 70px;
+		background-color: #ffffff;
+		padding-top: 9px;
+		padding-left: 8px;
+		.title1{
+			color: #545454;
+			float: left;
+			margin-right: 20px;
+			margin-top: 5px;
+		}
+		.step_1{
+			float: left;
+			width: 80px;
+			margin-left: -40px;
+		}
+		.value{
+			margin-left: auto;
+			margin-right: auto;
+			width: 30px;
+			height: 30px;
+			border-radius: 30px;
+			border: solid 1px #BEBEBE;
+			text-align: center;
+			padding-top: 3px;
+			color: #BEBEBE;
+		}
+		.valuePre{
+			margin-left: auto;
+			margin-right: auto;
+			width: 30px;
+			height: 30px;
+			border-radius: 30px;
+			text-align: center;
+			padding-top: 1px;
+			background-color: #FFA95B;
+			font-size: 18px;
+			color: #ffffff;
+		}
+		.title_1{
+			color: #FFA95B;
+			text-align: center;
+			margin-top: 4px;
+		}
+	}
 }
 </style>
