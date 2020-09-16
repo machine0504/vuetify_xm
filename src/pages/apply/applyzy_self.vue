@@ -11,20 +11,20 @@
 			<div class="title1">步骤：</div>
 			<div class="step_1">
 				<div :class="Step==1?'valuePre':'value'">1</div>
-				<div class="title_1" v-if="Step == 1">卖方</div>
+				<div class="title_1" v-if="Step == 1">{{yd_gr_name}}</div>
 			</div>
 			<div class="step_1">
 				<div :class="Step==2?'valuePre':'value'">2</div>
-				<div class="title_1" v-if="Step == 2">活动</div>
+				<div class="title_1" v-if="Step == 2">{{hd_name}}</div>
 			</div>
 			<div class="step_1">
 				<div :class="Step==3?'valuePre':'value'">3</div>
-				<div class="title_1" v-if="Step == 3">不动产</div>
+				<div class="title_1" v-if="Step == 3">{{yd_f_name}}</div>
 			</div>
 
 			<div class="step_1">
 				<div :class="Step==4?'valuePre':'value'">4</div>
-				<div class="title_1" v-if="Step == 4">卖方物权</div>
+				<div class="title_1" v-if="Step == 4">{{yd_ql_name}}</div>
 			</div>
 		</div>
 
@@ -229,6 +229,10 @@ export default {
 	components: { ydGr,ydF,ydQl, upLoad, gh },
 	data() {
 		return {
+			yd_gr_name:'',
+			hd_name:'',
+			yd_f_name :'',
+			yd_ql_name:'',
 			Step:1,
 			formRules,
 			hdjdydm: null,
@@ -390,6 +394,20 @@ export default {
 					this.pageConfig = res;
 					console.log("pageConfig");
 					console.log(this.pageConfig);
+					for(let i = 0;this.pageConfig.sort.length > i; i++){
+						if(this.pageConfig.sort[i].module=='yd_gr'){
+							this.yd_gr_name = this.pageConfig.sort[i].showName;
+						}
+						if(this.pageConfig.sort[i].module=='hd'){
+							this.hd_name = this.pageConfig.sort[i].showName;
+						}
+						if(this.pageConfig.sort[i].module=='yd_f'){
+							this.yd_f_name = this.pageConfig.sort[i].showName;
+						}
+						if(this.pageConfig.sort[i].module=='yd_ql'){
+							this.yd_ql_name = this.pageConfig.sort[i].showName;
+						}
+					}
 					this.pageConfig.sort.forEach(val=>{
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 							this.jdStr=val.showName;
@@ -529,11 +547,11 @@ export default {
 					console.log('已登权利人长度:',yd_gr_arr.length)
 					let jdQl;
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-						jdQl = 'jd_syq'
+						jdQl = 'jd_syq';
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-						jdQl = 'jd_dyq'
+						jdQl = 'jd_dyq';
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
-						jdQl = 'jd_yyq'
+						jdQl = 'jd_yyq';
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 						//限制权暂无
 						jdQl = null;

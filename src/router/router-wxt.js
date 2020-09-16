@@ -84,6 +84,15 @@ export default [{
 		auth: true
 	}
 }, {
+	path: '/list_clf',
+	name: 'list_clf',
+	component: () => import('@/pages/list/list_clf'),
+	meta: {
+		// //新加
+		// keepAlive:true,
+		auth: true
+	}
+}, {
 	path: '/listYuShou',
 	name: 'listYuShou',
 	component: () => import('@/pages/list/listYuShou'),
