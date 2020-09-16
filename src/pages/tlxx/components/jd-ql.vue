@@ -102,7 +102,7 @@
 											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow date label="合同生效日期" v-model="ql.htsxrq"></bit-input>
+											<bit-input disabled auto-grow date label="合同生效日期" v-model="htsxrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<bit-input disabled auto-grow date label="土地使用起始日期" v-model="ql.qlqsrq"></bit-input>
@@ -111,7 +111,7 @@
 											<bit-input disabled auto-grow date label="土地使用结束日期" v-model="ql.qljsrq"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled uppercase auto-grow label="成交价格" v-model="ql.cjjg" suffix="元"></bit-input>
+											<bit-input disabled uppercase auto-grow label="成交价格" v-model="cjjg" suffix="元"></bit-input>
 										</v-col>
 									</v-row>
 								</v-card-text>
@@ -389,6 +389,14 @@ export default {
 				}
 			}
 		},
+		htsxrq:{
+			type:String,
+			default:''
+		},
+		cjjg:{
+			type:String,
+			default:''
+		},
 		qlDefaultData:{
 			type:Object,
 			default:()=>{
@@ -493,6 +501,7 @@ export default {
 			return false;
 		}
 		this.qlData = this.data;
+		console.log(this.qlData)
 		if(this.config.qllb=='所有权'){
 			this.syqrOpts = this.grData.filter(item=>{
 				if(item.qllb=='所有权'&&item.grlb=='受让方'){

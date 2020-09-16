@@ -60,7 +60,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<jd-ql :title="sort.showName" :canEdit="canEdit" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd" :watchhd="modulesData.hd"></jd-ql>
+							<jd-ql :title="sort.showName" :canEdit="canEdit" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd" :watchhd="modulesData.hd" :htsxrq="modulesData.yd_ql.syq[0].htsxrq" :cjjg="modulesData.yd_ql.syq[0].cjjg"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
