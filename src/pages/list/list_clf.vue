@@ -230,18 +230,18 @@ export default {
 		},
 		//流程进度
 		goProcessFn(item) {
-			if(this.ywdy.hddy.xtmc=='一体化'){
-				this.$bit.router.push('/process', { ywbh: item.ywbh?item.ywbh:item.ywbm, ywxh: this.ywxh });
+			if(item.xtmc=='一体化'){
+				this.$bit.router.push('/process', { ywbh: item.ywbh, ywxh: item.ywxh });
 			}else{
-				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh?item.ywbh:item.ywbm, ywxh: this.ywxh });
+				this.$bit.router.push('/ctt/yw/pubyw/process', { ywbh: item.ywbh, ywxh: item.ywxh });
 			}	
 		},
 		//详情
 		async goDetailFn(item) {
-			if(this.ywdy.hddy.llywmc.indexOf('许可')!=-1){
-				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh?item.ywbh:item.ywbm, ywxh: this.ywxh });
+			if(item.llywmc.indexOf('许可')!=-1){
+				this.$bit.router.push('/detailYuShou', { ywbh: item.ywbh, ywxh: item.ywxh });
 			}else{
-				this.$bit.router.push('/detail', { ywbh: item.ywbh?item.ywbh:item.ywbm, ywxh: this.ywxh });
+				this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywxh });
 			}
 		},
 		//撤销
