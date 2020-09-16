@@ -525,7 +525,7 @@ export default {
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
 					let jdQl;
-					if(this.ywdy.hddy.hdczqllb.indexOf('所有权抵押权')!=-1){
+					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						jdQl = 'jd_syq'
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 						jdQl = 'jd_dyq'
