@@ -418,6 +418,18 @@ function indexdata() {
                 ],
             },
             {
+                name: "填写",
+                data: [],
+            },
+            {
+                name: "审核",
+                data: [],
+            },
+            {
+                name: "反馈",
+                data: [],
+            },
+            {
                 name: "其它",
                 data: [],
             },
@@ -516,6 +528,18 @@ function indexdata() {
             },
             {
                 name: "现房",
+                data: [],
+            },
+            {
+                name: "填写",
+                data: [],
+            },
+            {
+                name: "审核",
+                data: [],
+            },
+            {
+                name: "反馈",
                 data: [],
             },
             {
