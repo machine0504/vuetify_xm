@@ -372,8 +372,10 @@ export const pagePrint = (printCss, printHtml) => {
     let html = `<html><head><meta charset="utf-8"><title>文档</title><style>${printCss}</style></head><body>${printHtml}</body></html>`
     console.log(html)
     newWin.document.write(html);
-    newWin.print();
-    newWin.close(); // 打印完成后关闭
+    setTimeout(() => {
+        newWin.print();
+        newWin.close(); // 打印完成后关闭
+    },250)
 }
 
 
