@@ -554,6 +554,7 @@ export default {
                 }
                 else if(
                   v.name.indexOf("在建工程抵押")!==-1||
+                  v.name.indexOf("在建工程最高额抵押")!==-1||
                   v.name.indexOf("期房按揭")!==-1||
                   v.name.indexOf("期房银行更名")!==-1||
                   v.name.indexOf("期房银行更内容")!==-1
@@ -562,6 +563,7 @@ export default {
                 }
                 else if(
                   v.name.indexOf("现房抵押")!==-1||
+                  v.name.indexOf("现房最高额抵押")!==-1||
                   v.name.indexOf("现房银行更名")!==-1||
                   v.name.indexOf("现房银行更内容")!==-1
                 ){
@@ -569,6 +571,7 @@ export default {
                 }
                 else if(
                   v.name.indexOf("存量房抵押")!==-1||
+                  v.name.indexOf("存量房最高额抵押")!==-1||
                   v.name.indexOf("存量房银行更名")!==-1||
                   v.name.indexOf("存量房银行更内容")!==-1
                 ){
@@ -600,8 +603,18 @@ export default {
                   v.name.indexOf("期房限制备案注销")!==-1
                 ){
                   homedata[6].data[0].data.push(v);
-                }else{
+                }
+                else if(v.name.indexOf('填写')!==-1){
                   homedata[7].data.push(v);
+                }
+                else if(v.name.indexOf('审核')!==-1){
+                  homedata[8].data.push(v);
+                }
+                else if(v.name.indexOf('反馈')!==-1){
+                  homedata[9].data.push(v);
+                }
+                else{
+                  homedata[10].data.push(v);
                 }
               });
               let testdata=[]
@@ -692,6 +705,7 @@ export default {
                 }
                 else if(
                   v.name.indexOf("在建工程抵押")!==-1||
+                  v.name.indexOf("在建工程最高额抵押")!==-1||
                   v.name.indexOf("期房按揭")!==-1||
                   v.name.indexOf("期房银行更名")!==-1||
                   v.name.indexOf("期房银行更内容")!==-1
@@ -700,6 +714,7 @@ export default {
                 }
                 else if(
                   v.name.indexOf("现房抵押")!==-1||
+                  v.name.indexOf("现房最高额抵押")!==-1||
                   v.name.indexOf("现房银行更名")!==-1||
                   v.name.indexOf("现房银行更内容")!==-1
                 ){
@@ -707,6 +722,7 @@ export default {
                 }
                 else if(
                   v.name.indexOf("存量房抵押")!==-1||
+                  v.name.indexOf("存量房最高额抵押")!==-1||
                   v.name.indexOf("存量房银行更名")!==-1||
                   v.name.indexOf("存量房银行更内容")!==-1
                 ){
@@ -793,7 +809,8 @@ export default {
                   v.name === "在建工程抵押" ||
                   v.name === "期房租赁" ||
                   v.name === "期房解抵买卖" ||
-                  v.name === "期房解抵买卖抵"
+                  v.name === "期房解抵买卖抵"||
+                  v.name === "在建工程最高额抵押"
                 ) {
                   homedata[0].data.push(v);
                 } else if (
@@ -807,13 +824,24 @@ export default {
                   v.name === "现房开发企业更物" ||
                   v.name === "现房开发企业更内容" ||
                   v.name === "现房抵押" ||
+                  v.name === "现房最高额抵押" ||
                   v.name === "现房租赁" ||
                   v.name === "现房解抵买卖" ||
                   v.name === "现房解抵买卖抵"
                 ) {
                   homedata[1].data.push(v);
-                } else {
+                }
+                else if(v.name.indexOf('填写')!==-1){
                   homedata[2].data.push(v);
+                }
+                else if(v.name.indexOf('审核')!==-1){
+                  homedata[3].data.push(v);
+                }
+                else if(v.name.indexOf('反馈')!==-1){
+                  homedata[4].data.push(v);
+                }
+                else{
+                  homedata[5].data.push(v);
                 }
               });
               let testdata=[]
@@ -871,7 +899,8 @@ export default {
                   v.name === "期房银行更内容" ||
                   v.name === "期房买卖抵" ||
                   v.name === "期房解抵买卖" ||
-                  v.name === "期房解抵买卖抵" 
+                  v.name === "期房解抵买卖抵" ||
+                  v.name === "在建工程最高额抵押" 
                 ) {
                   homedata[0].data.push(v);
                 } else if (
@@ -880,7 +909,8 @@ export default {
                   v.name === "现房银行更内容" ||
                   v.name === "现房买卖抵" ||
                   v.name === "现房解抵买卖" ||
-                  v.name === "现房解抵买卖抵" 
+                  v.name === "现房解抵买卖抵" ||
+                  v.name === "现房最高额抵押" 
                 ) {
                   homedata[1].data.push(v);
                 } else if(
@@ -890,7 +920,8 @@ export default {
                   v.name === "存量房银行更内容" ||
                   v.name === "存量房买卖抵" ||
                   v.name === "存量房解抵买卖" ||
-                  v.name === "存量房解抵买卖抵" 
+                  v.name === "存量房解抵买卖抵" ||
+                  v.name === "存量房最高额抵押" 
                 ){
                   homedata[2].data.push(v);
                 }
