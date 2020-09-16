@@ -547,11 +547,11 @@ export default {
 					console.log('已登权利人长度:',yd_gr_arr.length)
 					let jdQl;
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-						jdQl = 'jd_syq'
+						jdQl = 'jd_syq';
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-						jdQl = 'jd_dyq'
+						jdQl = 'jd_dyq';
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
-						jdQl = 'jd_yyq'
+						jdQl = 'jd_yyq';
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 						//限制权暂无
 						jdQl = null;
