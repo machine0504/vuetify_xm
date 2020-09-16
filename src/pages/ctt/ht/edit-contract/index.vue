@@ -713,18 +713,17 @@ export default {
             }
             //使用原始html更新dom，防止用户自行修改html
             // this.updateHtmlBeforeSave()
+            let tmpYwInfo = {}
+            tmpYwInfo.htnr = this.getEditDom().innerHTML
+            tmpYwInfo.inputCfg = this.inputCfgInfo
+            tmpYwInfo.checkboxCfgInfo = this.checkboxCfgInfo
+            tmpYwInfo.switchCfgInfo = this.switchCfgInfo
+            tmpYwInfo.wdlb = this.wdlb
+            tmpYwInfo.ywbh = this.ywbh
+            tmpYwInfo.htlx = this.templateId
+            this.ywInfo = {...this.ywInfo,...tmpYwInfo}
 
-            this.ywInfo.htnr = this.getEditDom().innerHTML
-            this.ywInfo.inputCfg = this.inputCfgInfo
-            this.ywInfo.checkboxCfgInfo = this.checkboxCfgInfo
-            this.ywInfo.switchCfgInfo = this.switchCfgInfo
-            this.ywInfo.wdlb = this.wdlb
-            //去除签名信息
-            delete this.ywInfo.jdr.qm
-            delete this.ywInfo.jdr.wtdlrqm
-            delete this.ywInfo.ydr.qm
-            delete this.ywInfo.ydr.wtdlrqm
-            let saveContactDataResp = await saveContractData(this.ywInfo)
+            let saveContactDataResp = await saveContractData(tmpYwInfo)
 
             //处理历史信息保存
             let newDwData = {}
@@ -774,15 +773,15 @@ export default {
 
         },
         async saveContractOnInit() {
-            this.ywInfo.htnr = this.getEditDom().innerHTML
-            this.ywInfo.inputCfg = this.inputCfgInfo
-            this.ywInfo.wdlb = this.wdlb
-            //去除签名信息
-            delete this.ywInfo.jdr.qm
-            delete this.ywInfo.jdr.wtdlrqm
-            delete this.ywInfo.ydr.qm
-            delete this.ywInfo.ydr.wtdlrqm
-            let resp = await saveContractData(this.ywInfo)
+            let tmpYwInfo = {}
+            tmpYwInfo.htnr = this.getEditDom().innerHTML
+            tmpYwInfo.inputCfg = this.inputCfgInfo
+            tmpYwInfo.wdlb = this.wdlb
+            tmpYwInfo.ywbh = this.ywbh
+            tmpYwInfo.htlx = this.templateId
+            this.ywInfo = {...this.ywInfo,...tmpYwInfo}
+
+            let resp = await saveContractData(tmpYwInfo)
             if (resp) {
                 console.log('保存成功')
             }
