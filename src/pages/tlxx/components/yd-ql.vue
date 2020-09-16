@@ -7,7 +7,7 @@
 					<v-card-text class="pa-2 pb-3">
 						<div class="modules-div">
 							<!-- 所有权 -->
-							<template v-if="qlData.syq.length>0">
+							<template v-if="qlData.syq.length>0&&(syq||sydyq||allq)">
 								<div class="bit-title"><bit-title type="b" title="所有权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.syq" :key="'index1_'+index">
 									<v-card class="pt-6" outlined>
@@ -62,7 +62,7 @@
 								</div>
 							</template>
 							<!-- 抵押权 -->
-							<template v-if="qlData.dyq.length>0">
+							<template v-if="qlData.dyq.length>0&&(dyq||sydyq||allq)">
 								<div class="bit-title"><bit-title type="b" title="抵押权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.dyq" :key="'index2_'+index">
 									<v-card class="pt-6" outlined>
@@ -126,7 +126,7 @@
 								</div>
 							</template>
 							<!-- 用益权 -->
-							<template v-if="qlData.yyq.length>0">
+							<template v-if="qlData.yyq.length>0&&(yyq||allq)">
 								<div class="bit-title"><bit-title type="b" title="用益权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.yyq" :key="'index3_'+index">
 									<v-card class="pt-6" outlined>
@@ -165,7 +165,7 @@
 								</div>
 							</template>
 							<!-- 限制权 -->
-							<template v-if="qlData.xzq.length>0">
+							<template v-if="qlData.xzq.length>0&&(xzq||allq)">
 								<div class="bit-title"><bit-title  type="b" title="限制权"></bit-title></div>
 								<div class="modules-content" v-for="(ql,index) in qlData.xzq" :key="'index4_'+index">
 									<v-card class="pt-6" outlined>
@@ -256,11 +256,66 @@ export default {
 		return{
 			tempSelectList:JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			formRules,
-			qlData:{}
+			qlData:{},
+			syq:false,
+			dyq:false,
+			xzq:false,
+			yyq:false,
+			sydyq:false,
+			allq:false
 		}
 	},
 	async created() {
 		this.qlData = this.data;
+		console.log(this.config.qllb)
+		if(this.config.qllb==='所有权'){
+			this.syq=true
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+			this.sydyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='所有权抵押权'){
+			this.sydyq=true
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='抵押权'){
+			this.sydyq=false
+			this.syq=false
+			this.dyq=true
+			this.xzq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='用益权'){
+			this.yyq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='限制权'){
+			this.xzq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else{
+			this.allq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+		}
 	},
 	watch:{
 		data(nVal,oVal){

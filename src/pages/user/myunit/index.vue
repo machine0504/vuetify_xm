@@ -89,7 +89,7 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-card-text>
-      <v-card-actions>
+      <v-card-actions style="display:flex;flex-wrap: wrap;">
         <v-spacer></v-spacer>
         <v-btn
           color="primary"
@@ -105,6 +105,9 @@
           :dark="!disabled"
           v-if="memberShow"
         >移除成员</v-btn>
+      </v-card-actions>
+      <v-card-actions style="display:flex;flex-wrap: wrap;">
+        <v-spacer></v-spacer>
         <v-btn
           color="primary"
           :disabled="disabled"
