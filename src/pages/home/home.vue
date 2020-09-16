@@ -244,7 +244,9 @@ import {
   expandArr,
   indexdata,
   showMenu1,
-  showMenu2
+  showMenu2,
+  showMenu3,
+  showMenu4
 } from "./func";
 export default {
   components: {
@@ -905,6 +907,59 @@ export default {
               console.log(testdata);
               this.$emit("homedata", testdata);
               //this.inite();
+            });
+        }
+        else if (e.dwinfo.dwlb === "权籍调查企业") {
+          //银行
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              let arrdata=this.typeArray
+              this.typeArray = showMenu3(this.typeArray)
+              //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().qjdc
+              arrdata.forEach((v) => {
+                homedata[0].data.push(v)
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
+            });
+        } 
+        else if (e.dwinfo.dwlb === "测绘企业") {
+          await this.$http
+            .post("/qx/tree/getGrantMenus", {
+              xtmc: this.$xtmc,
+            })
+            .then((res) => {
+              this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+              let arrdata=this.typeArray
+              this.typeArray = showMenu4(this.typeArray)
+              //中文拼音排序
+              this.typeArray = spellRow(this.typeArray);
+              arrdata=spellRow(arrdata)
+              let homedata=indexdata().ch
+              arrdata.forEach((v) => {
+                homedata[0].data.push(v)
+              });
+              let testdata=[]
+              homedata.forEach(v=>{
+                if(v.data.length>0){
+                  testdata.push(v)
+                }
+              })
+              console.log(testdata);
+              this.$emit("homedata", testdata);
             });
         } 
         else if (e.dwinfo.dwlb === "法院") {

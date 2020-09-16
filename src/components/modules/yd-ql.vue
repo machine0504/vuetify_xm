@@ -271,7 +271,6 @@ export default {
 	},
 	async created() {
 		this.qlData = this.data;
-		console.log(774,this.config)
 	},
 	watch:{
 		data(nVal,oVal){
