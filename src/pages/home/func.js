@@ -64,44 +64,25 @@ function menuRouter(res, dwlb, typeArray) {
 function menuRouter1(res, grlb, typeArray) {
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            if (sunItem.sjywmc === '卖抵期房/买抵期房' || sunItem.sjywmc === '卖期房/买期房' || sunItem.sjywmc === '卖抵现房/买抵现房' || sunItem.sjywmc === '卖现房/买现房' || sunItem.sjywmc === '转出抵存量房/转入抵存量房' || sunItem.sjywmc === '转出存量房/转入存量房') {
-                typeArray.push(
-                    {
-                        name: sunItem.sjywmc.split("/")[1] + '-' + sunItem.hdmc,
-                        fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                            );
-                        },
-                        show: true,
-                        src: (function () {
-                            try {
-                                return sunItem.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                            } catch (e) {
-                                return require("../../assets/icon.png")
-                            }
-                        }())
+            if (sunItem.xtmc === '一体化') {
+                typeArray.push({
+                    name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc : sunItem.sjywmc.split("/")[0],
+                    fn: () => {
+                        Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true);
                     },
-                    {
-                        name: sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
-                        fn: () => {
-                            Vue.prototype.$bit.router.push(sunItem.hddyymxh.indexOf('~') == -1 ? sunItem.hddyymxh : sunItem.hddyymxh.indexOf("@@@") == -1 ? sunItem.hddyymxh.split("~")[0] + sunItem.ywdyxh : sunItem.hddyymxh.split("@@@")[0].split("~")[0] + sunItem.ywdyxh, true
-                            );
-                        },
-                        show: true,
-                        src: (function () {
-                            try {
-                                return sunItem.sjywmc.indexOf("/") == -1
-                                    ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
-                                    : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
-                            } catch (e) {
-                                return require("../../assets/icon.png")
-                            }
-                        }())
-                    }
-                );
-            } else {
+                    show: true,
+                    src: (function () {
+                        try {
+                            return sunItem.sjywmc.indexOf("/") == -1
+                                ? require(`../../assets/icon/${sunItem.sjywmc}${grlb}.svg`)
+                                : require(`../../assets/icon/${sunItem.sjywmc.split("/")[1]}${grlb}.svg`)
+                        } catch (e) {
+                            return require("../../assets/icon.png")
+                        }
+                    }())
+                });
+            }
+            else {
                 typeArray.push({
                     name: sunItem.sjywmc.indexOf("/") == -1 ? sunItem.sjywmc + '-' + sunItem.hdmc : sunItem.sjywmc.split("/")[0] + '-' + sunItem.hdmc,
                     fn: () => {
@@ -128,7 +109,7 @@ function menuRouter2(res, typeArray) {
     console.log(res)
     res.forEach((item, i) => {
         for (let sunItem of item.children) {
-            if(sunItem.xtmc === '一体化'){
+            if (sunItem.xtmc === '一体化') {
                 typeArray.push({
                     name: sunItem.sjywmc,
                     fn: () => {
@@ -139,7 +120,7 @@ function menuRouter2(res, typeArray) {
                     show: true,
                     src: require('../../assets/icon.png')
                 });
-            }else{
+            } else {
                 typeArray.push({
                     name: sunItem.sjywmc + '-' + sunItem.hdmc,//业务名称+步骤
                     fn: () => {
@@ -274,7 +255,7 @@ function showMenu(menuarr, typeArray, expanArray) {
 function showMenu1(typeArray) {
     let liarr = [];
     typeArray.forEach((v) => {
-        if (v.name.indexOf('期房买卖') !== -1||v.name.indexOf('在建工程抵押') !== -1||v.name.indexOf('存量房抵押') !== -1||v.name.indexOf('存量房租赁') !== -1||v.name.indexOf('存量房转移') !== -1||v.name.indexOf('存量房买卖抵') !== -1) {
+        if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('在建工程抵押') !== -1 || v.name.indexOf('存量房抵押') !== -1 || v.name.indexOf('存量房租赁') !== -1 || v.name.indexOf('存量房转移') !== -1 || v.name.indexOf('存量房买卖抵') !== -1) {
             liarr.push(v);
         }
     });
@@ -284,7 +265,27 @@ function showMenu1(typeArray) {
 function showMenu2(typeArray) {
     let liarr = [];
     typeArray.forEach((v) => {
-        if (v.name.indexOf('期房买卖') !== -1||v.name.indexOf('在建工程抵押') !== -1||v.name.indexOf('存量房抵押') !== -1||v.name.indexOf('存量房转移') !== -1||v.name.indexOf('存量房买卖抵') !== -1) {
+        if (v.name.indexOf('期房买卖') !== -1 || v.name.indexOf('在建工程抵押') !== -1 || v.name.indexOf('存量房抵押') !== -1 || v.name.indexOf('存量房转移') !== -1 || v.name.indexOf('存量房买卖抵') !== -1) {
+            liarr.push(v);
+        }
+    });
+    return liarr
+}
+//权籍调查临时显示图标
+function showMenu3(typeArray) {
+    let liarr = [];
+    typeArray.forEach((v) => {
+        if (v.name.indexOf('权调成果备案新建') !== -1 || v.name.indexOf('权调成果备案注销') !== -1 || v.name.indexOf('地籍区新建') !== -1 || v.name.indexOf('地籍子区新建') !== -1 || v.name.indexOf('宗地新建') !== -1) {
+            liarr.push(v);
+        }
+    });
+    return liarr
+}
+//测绘临时显示图标
+function showMenu4(typeArray) {
+    let liarr = [];
+    typeArray.forEach((v) => {
+        if (v.name.indexOf('测绘成果备案新建') !== -1 || v.name.indexOf('测绘成果备案注销') !== -1 || v.name.indexOf('幢新建') !== -1 || v.name.indexOf('户新建') !== -1 || v.name.indexOf('期转现新建') !== -1) {
             liarr.push(v);
         }
     });
@@ -564,9 +565,21 @@ function indexdata() {
                 data: [],
             },
         ],
+        qjdc: [
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
+        ch: [
+            {
+                name: "其它",
+                data: [],
+            },
+        ],
     }
     return homedata
 }
 export {
-    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata,showMenu1,showMenu2
+    menuRouter, menuRouter1, menuRouter2, menuRouter3, deleteName, spellRow, userRouter, showMenu, expandArr, indexdata, showMenu1, showMenu2, showMenu3, showMenu4
 }
