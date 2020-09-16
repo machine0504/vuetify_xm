@@ -217,7 +217,8 @@
                         <v-col cols="12">
                             <v-radio-group v-model="tmpInputConfig.inputType"
                                            hide-details
-                                           class="my-0 pt-0 mx-4">
+                                           class="my-0 pt-0 mx-4"
+                                            @change="tmpInputConfigRadioChange">
                                 <v-radio :value="INPUT_TYPE_FREE_INPUT"
                                          label="自由输入"
                                          color="red"
@@ -236,11 +237,11 @@
                             </v-radio-group>
                         </v-col>
                     </v-row>
-                    <data-source-config v-if="tmpInputConfig.inputType === INPUT_TYPE_USE_YW_INFO  "
+                    <data-source-config v-if="tmpInputConfigInputType === INPUT_TYPE_USE_YW_INFO  "
                                         v-model="tmpInputConfig.valueKey"
                                         :text.sync="tmpInputConfig.valueText"
                                         :htlx="htlx"></data-source-config>
-                    <v-row v-if="tmpInputConfig.inputType !== INPUT_TYPE_USE_YW_INFO "
+                    <v-row v-if="tmpInputConfigInputType !== INPUT_TYPE_USE_YW_INFO "
                            class="mx-8">
                         <v-col class="px-0">
                             <v-text-field v-model="tmpInputConfig.value"
@@ -436,6 +437,7 @@ export default {
             switchCfgInfo: {},
             //存储当前操作的输入框的配置信息（dialog使用）
             tmpInputConfig: {},
+            tmpInputConfigInputType: INPUT_TYPE_FREE_INPUT_WITH_HISTORY,
             //控制dialog显示(输入框配置信息)
             editInputConfigDialog: false,
             //控制dialog显示(输入框预存信息)
@@ -460,6 +462,10 @@ export default {
         }
     },
     methods: {
+        tmpInputConfigRadioChange(){
+            this.tmpInputConfig.value = ''
+            this.tmpInputConfigInputType = this.tmpInputConfig.inputType
+        },
         getEditorHtml() {
             console.log(this.html)
         },
@@ -885,7 +891,8 @@ export default {
                 this.inputCfgInfo[inputId] = inputConfig
             }
 
-            this.tmpInputConfig = inputConfig
+            this.tmpInputConfig = {...inputConfig,valueKey: {...inputConfig.valueKey}}
+            this.tmpInputConfigInputType = inputConfig.inputType
             this.editInputConfigDialog = true
         },
         /**
@@ -948,6 +955,7 @@ export default {
             inputDom.remove()
             delete this.inputCfgInfo[this.tmpInputConfig.id]
             this.tmpInputConfig = {}
+            this.tmpInputConfigInputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY
             this.editInputConfigDialog = false
         },
         /**
@@ -962,20 +970,24 @@ export default {
                 }
             }
 
-            //重新复制防止关闭后被覆盖
-            let cfgObj = {...this.tmpInputConfig}
-            this.inputCfgInfo[this.tmpInputConfig.id] = cfgObj
-            let inputDom = document.getElementById(cfgObj.id)
-            console.log(cfgObj)
+
+            this.inputCfgInfo[this.tmpInputConfig.id] =  this.tmpInputConfig
+            let inputDom = document.getElementById( this.tmpInputConfig.id)
             //在编辑默认模式下，所有输入框不可编辑
             if (inputDom) {
                 inputDom.contentEditable = 'false'
-                this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod(cfgObj))
+                this.setInputDomInnerText(inputDom, this.getTextOnInputInEditMod( this.tmpInputConfig))
                 inputDom.classList.remove('color-red')
                 inputDom.classList.remove('color-blue')
-                inputDom.classList.add(this.getColorOnInputInEditMod(cfgObj))
+                inputDom.classList.add(this.getColorOnInputInEditMod(this.tmpInputConfig))
             }
             this.tmpInputConfig = {}
+            this.tmpInputConfigInputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+            this.editInputConfigDialog = false
+        },
+        editInputTypeDialogCancel(){
+            this.tmpInputConfig = {}
+            this.tmpInputConfigInputType = INPUT_TYPE_FREE_INPUT_WITH_HISTORY
             this.editInputConfigDialog = false
         },
 
@@ -986,9 +998,9 @@ export default {
             console.log(cfgObj)
             let text = ''
             if (this.isSignInput(cfgObj)) {
-                text = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
+                text = `<img class="sign-img " src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
             } else if (this.isQRCodeInput(cfgObj)) {
-                text = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
+                text = `<img class="qrcode-img " src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
             } else {
                 switch (cfgObj.inputType) {
                     case INPUT_TYPE_FREE_INPUT :
