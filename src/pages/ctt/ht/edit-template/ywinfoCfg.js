@@ -37,6 +37,33 @@ let ydrItems = [
 ]
 
 let jdwItems = [
+    {name: '区县代码', id: 'jdw#qxdm'},
+    {name: '宗地坐落', id: 'jdw#zdzl'},
+    {name: '宗地面积', id: 'jdw#zdmj'},
+    {name: '宗地用途', id: 'jdw#zdyt'},
+    {name: '土地等级', id: 'jdw#tddj'},
+    {name: '总层数', id: 'jdw#zcs'},
+    {name: '地上层数', id: 'jdw#dscs'},
+    {name: '地下层数', id: 'jdw#dxcs'},
+    {name: '建成年份', id: 'jdw#jcnd'},
+    {name: '是否有电梯', id: 'jdw#sfydt'},
+    {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
+    {name: '起始层', id: 'jdw#qsc'},
+    {name: '终止层', id: 'jdw#zhzhc'},
+    {name: '名义层', id: 'jdw#mylc'},
+    {name: '户坐落', id: 'jdw#hzl'},
+    {name: '建筑结构', id: 'jdw#jzjg'},
+    {name: '规划用途', id: 'jdw#ghyt'},
+    {name: '房屋类型', id: 'jdw#fwlx'},
+    {name: '房屋性质', id: 'jdw#fwxz'},
+    {name: '户型居室', id: 'jdw#hx'},
+    {name: '户型结构', id: 'jdw#hxjg'},
+    {name: '建筑面积', id: 'jdw#jzmj'},
+    {name: '套内建筑面积', id: 'jdw#tnjzmj'},
+    {name: '分摊建筑面积', id: 'jdw#ftjzmj'},
+]
+
+let ydwItems = [
     {name: '区县代码', id: 'ydw#qxdm'},
     {name: '宗地坐落', id: 'ydw#zdzl'},
     {name: '宗地面积', id: 'ydw#zdmj'},
@@ -62,8 +89,6 @@ let jdwItems = [
     {name: '套内建筑面积', id: 'ydw#tnjzmj'},
     {name: '分摊建筑面积', id: 'ydw#ftjzmj'},
 ]
-
-let ydwItems = []
 
 let jdqItems = [
     {name: '权利性质', id: 'jdq#qlxz'},
