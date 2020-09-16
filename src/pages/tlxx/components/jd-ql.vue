@@ -1,7 +1,7 @@
 <template>
 		<div>
 			<!-- 所有权 -->
-			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0">
+			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0&&(syq||sydyq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -122,7 +122,7 @@
 			</template>
 			
 			<!-- 抵押权 -->
-			<template v-if="config.qllb=='抵押权'&&dyqrOpts.length>0">
+			<template v-if="config.qllb=='抵押权'&&dyqrOpts.length>0&&(dyq||sydyq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -240,7 +240,7 @@
 			</template>
 			
 			<!-- 用益权 -->
-			<template v-if="config.qllb=='用益权'&&yyqrOpts.length>0">
+			<template v-if="config.qllb=='用益权'&&yyqrOpts.length>0&&(yyq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -307,7 +307,7 @@
 			</template>
 			
 			<!-- 限制权 -->
-			<template v-if="config.qllb=='限制权'&&xzqrOpts.length>0">
+			<template v-if="config.qllb=='限制权'&&xzqrOpts.length>0&&(xzq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -429,10 +429,65 @@ export default {
 			syqrOpts:[],
 			dyqrOpts:[],
 			yyqrOpts:[],
-			xzqrOpts:[]
+			xzqrOpts:[],
+			syq:false,
+			dyq:false,
+			xzq:false,
+			yyq:false,
+			sydyq:false,
+			allq:false
 		}
 	},
 	async created() {
+		console.log(this.config.qllb)
+		if(this.config.qllb==='所有权'){
+			this.syq=true
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+			this.sydyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='所有权抵押权'){
+			this.sydyq=true
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='抵押权'){
+			this.sydyq=false
+			this.syq=false
+			this.dyq=true
+			this.xzq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='用益权'){
+			this.yyq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='限制权'){
+			this.xzq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else{
+			this.allq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+		}
 		if(JSON.stringify(this.config)=='{}'){
 			this.$confirm('config错误!');
 			return false;
