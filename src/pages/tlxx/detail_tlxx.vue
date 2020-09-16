@@ -437,10 +437,47 @@ export default {
 			}
 		},
 		//根据ywxh获取pageConfig
+		// async getPageConfigFn(callback){
+		// 	await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
+		// 		if(res.length>0){
+		// 			this.pageConfig = JSON.parse(res[0].px);
+		// 			this.pageConfig.sort.forEach(val=>{
+		// 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
+		// 					this.jdStr=val.showName;
+		// 				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='jd_gr'){
+		// 					this.jdStr=val.showName;
+		// 				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='jd_gr'){
+		// 					this.jdStr=val.showName;
+		// 				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='jd_gr'){
+		// 					this.jdStr=val.showName;
+		// 				}
+		// 				if(this.jdStr==''){this.jdStr='将登'}
+						
+		// 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='yd_gr'){
+		// 					this.ydStr = val.showName;
+		// 				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.qllb=='抵押权'&&val.module=='yd_gr'){
+		// 					this.ydStr=val.showName;
+		// 				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.qllb=='用益权'&&val.module=='yd_gr'){
+		// 					this.ydStr=val.showName;
+		// 				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.qllb=='限制权'&&val.module=='yd_gr'){
+		// 					this.ydStr=val.showName;
+		// 				}
+		// 				if(this.jdStr==''){this.jdStr='已登'}
+		// 			})
+		// 			console.log(123123)
+		// 			if(callback){callback()}
+		// 		}else{
+		// 			await this.$loading.hide();
+		// 			await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
+		// 		}
+		// 	}).catch(async err=>{
+		// 		await this.$loading.hide();
+		// 	})
+		// },
 		async getPageConfigFn(callback){
-			await this.$api.getPageConfig({ywxh:`${this.ywxh}`}).then(async res=>{
-				if(res.length>0){
-					this.pageConfig = JSON.parse(res[0].px);
+			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				if(res.sort.length>0){
+					this.pageConfig = res;
 					this.pageConfig.sort.forEach(val=>{
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&val.qllb=='所有权'&&val.module=='jd_gr'){
 							this.jdStr=val.showName;
@@ -464,14 +501,11 @@ export default {
 						}
 						if(this.jdStr==''){this.jdStr='已登'}
 					})
-					console.log(123123)
 					if(callback){callback()}
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('未获取到页面配置信息',[{text:'知道了'}])
 				}
-			}).catch(async err=>{
-				await this.$loading.hide();
 			})
 		},
 		//获取保证企业
