@@ -1,5 +1,6 @@
 <template>
 		<div>
+			<v-card flat>
 			<!-- 所有权 -->
 			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0">
 				<div class="modules-div">
@@ -10,7 +11,7 @@
 					<div class="modules-content" v-if="qlData.syq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.syq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -115,7 +116,7 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -131,7 +132,7 @@
 					<div class="modules-content" v-if="qlData.dyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.dyq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -233,7 +234,7 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -249,7 +250,7 @@
 					<div class="modules-content" v-if="qlData.yyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.yyq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -300,7 +301,7 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -316,7 +317,7 @@
 					<div class="modules-content" v-if="qlData.xzq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.xzq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -359,12 +360,12 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
 			</template>
-			
+			</v-card>
 		</div>
 </template>
 <script>

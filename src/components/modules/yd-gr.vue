@@ -1,6 +1,7 @@
 <template>
 	<!-- 人 -->
 	<div class="modules-div">
+		<v-card flat>
 		<div class="bit-title">
 			<bit-title :title="title">
 				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
@@ -13,8 +14,8 @@
 			<div class="modules-content"></div>
 		</template>
 		<template v-if="grData.length > 0">
-			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
-				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
+			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index" style="margin-top:-10px;">
+				<div outlined v-if="gr.qllb == config.qllb">
 					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
@@ -107,9 +108,10 @@
 							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="config.hdwzh=='首活动'&&editAble"></my-cn>
 						</v-row>
 					</v-card-text>
-				</v-card>
+				</div>
 			</div>
 		</template>
+		</v-card>
 	</div>
 </template>
 <script>

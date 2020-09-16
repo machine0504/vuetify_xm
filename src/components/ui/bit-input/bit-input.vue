@@ -192,6 +192,6 @@ export default {
 .input-container {
 	position: relative;
 	padding: 0;
-	margin-bottom: 8px;
+	margin-bottom: 2px;
 }
 </style>

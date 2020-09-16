@@ -1,5 +1,6 @@
 <template>
-	<div class="bit-title-com" :class="{ b: type == 'b' }">
+	<div class="bit-title-com pa-3" :class="{ b: type == 'b' }">
+		<div class="line">
 		<div class="l">
 			<span class="stripe"></span>
 			<span class="title-text">
@@ -8,6 +9,7 @@
 			</span>
 		</div>
 		<div class="r"><slot name="btn"></slot></div>
+		</div>
 	</div>
 </template>
 <script>
@@ -41,6 +43,10 @@ export default {
 	align-items: center;
 	line-height: 44px;
 	//background-image: linear-gradient(to right, #fff, #4c9ed9, #fff);
+	.line{
+		border-bottom: solid 1px #ECEEEF;
+		width: 100%;
+	}
 	&.b{
 		//background:#d3e7f5
 	}
@@ -50,7 +56,7 @@ export default {
 		align-items: center;
 		flex: 1;
 		.title-text {
-			font-size: 18px;
+			font-size: 17px;
 			letter-spacing: 1px;
 			line-height: 44px;
 			white-space: nowrap;
@@ -65,8 +71,8 @@ export default {
 			display: inline-block;
 			width: 6px;
 			min-width: 6px;
-			height: 22px;
-			background-color: #f0ad4e;
+			height: 13px;
+			background-color: #FFB25A;
 			margin-right: 8px;
 		}
 	}

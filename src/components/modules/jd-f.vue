@@ -1,6 +1,7 @@
 <template>
 		<!-- 房屋 -->
     <div class="modules-div">
+		<v-card flat>
     	<div class="bit-title"><bit-title :title="title"></bit-title></div>
     	<!-- 地 -->
 			<div class="modules-content">
@@ -22,7 +23,7 @@
 				<div :key="'index_zh'+index">
 					<!-- 房 -->
 					<div class="modules-content" v-for="(f,index) in zh.hlist" :key="'index_f'+index">
-						<v-card outlined>
+						<div outlined>
 							<v-card-text class="pa-2 pb-3">
 								<v-row class="pa-0 ma-0">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -51,10 +52,11 @@
 									</v-col>
 								</v-row>
 							</v-card-text>
-						</v-card>
+						</div>
 					</div>
 				</div>
 			</template>
+		</v-card>
     </div>
 </template>
 <script>
