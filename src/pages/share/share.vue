@@ -81,11 +81,12 @@ export default {
 			}else{
 				this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeContent}`;
 			}
-			console.log('shareUrl',this.shareUrl)
+			console.log('shareUrl1',this.shareUrl)
 			this.isLoad = false;
 			await this.$loading.hide();
 		},
 		shareFn() {	
+			console.log('shareUrl2',this.shareUrl)
 			window.bitPlugins.bitShare({ imageUrl: this.shareUrl });
 		}
 	}
