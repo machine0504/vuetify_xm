@@ -3,7 +3,9 @@
 		<!-- 上一步、下一步 -->
 		<div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 1" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
+			<span class="tool_none" title="上一步" v-else></span>
 			<span class="tool" title="下一步" v-if="Step != 4" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
 			<div class="title1">步骤：</div>
@@ -300,6 +302,7 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
+			this.Step = 1;
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -525,7 +528,7 @@ export default {
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
 					let jdQl;
-					if(this.ywdy.hddy.hdczqllb.indexOf('所有权抵押权')!=-1){
+					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						jdQl = 'jd_syq'
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 						jdQl = 'jd_dyq'
@@ -738,6 +741,19 @@ export default {
 			align-items: center;
 			background-image: linear-gradient(to left, #FFC35E, #FFA15B, #FB8633);
 			color: #fff;
+			width: 50px;
+			height: 50px;
+			border-radius: 50px;
+			overflow: hidden;
+			opacity: .8;
+			position: relative;
+			cursor: pointer;
+			margin-top: 1px;
+		}
+		.tool_none{
+			display: flex;
+			justify-content: center;
+			align-items: center;
 			width: 50px;
 			height: 50px;
 			border-radius: 50px;
