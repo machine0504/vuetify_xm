@@ -779,6 +779,25 @@ export default {
 						]
 					}
 				}
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				if(this.autofill=='jd_dyq'){
+					this.btnType = {
+						tip:'确认以上信息如实有效!',
+						btns:[
+							{
+								str:`分享二维码给${this.ydStr}同意`,
+								color:'primary',
+								fn:async ()=>{
+									await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
+										await this.saveAndConfirm(async ()=>{
+											await this.shareFn(this.ydStr,'/detail','')
+										});
+									})
+								}
+							}
+						]
+					}
+				}
 			}else{
 				if(this.autofill){
 					this.btnType = {

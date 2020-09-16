@@ -137,7 +137,7 @@ export default {
 			total: 0, //总数
 			headers: [],
 			listData: [],
-			ignoreLb:['经纪企业','住建/房管','资规局','法院','银行'],
+			ignoreLb:['经纪企业','住建/房管','资规局','法院'],
 			searchedKeyword:{}
 		};
 	},
