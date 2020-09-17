@@ -60,7 +60,7 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'">
-							<jd-ql :title="sort.showName" :canEdit="canEdit" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd" :watchhd="modulesData.hd"></jd-ql>
+							<jd-ql :title="sort.showName" :canEdit="canEdit" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd" :watchhd="modulesData.hd" :htsxrq="modulesData.yd_ql.syq[0].htsxrq" :cjjg="modulesData.yd_ql.syq[0].cjjg"></jd-ql>
 						</template>
 						
 						<!-- 已登权 -->
@@ -178,7 +178,7 @@ import ydGr from './components/yd-gr.vue';
 import jdGr from './components/jd-gr.vue';
 import ydF from './components/yd-f.vue';
 import jdF from './components/jd-f.vue';
-import ydQl from './components/yd-ql-1.vue';
+import ydQl from './components/yd-ql.vue';
 import jdQl from './components/jd-ql.vue';
 // import ydht from "./components/ydht.vue";
 import ems from "./components/ems.vue";
