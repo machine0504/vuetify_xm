@@ -2,7 +2,7 @@
 		<!-- 房屋 -->
     <div class="modules-div">
 		<v-card flat>
-    	<div class="bit-title"><bit-title :title="title"></bit-title></div>
+    	<div class="bit-title" v-if="title"><bit-title :title="title"></bit-title></div>
     	<!-- 地 -->
 			<div class="modules-content">
 				<v-card outlined>
