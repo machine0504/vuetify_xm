@@ -16,7 +16,7 @@ export default {
   props: {
     btnType:{
 			type:String||Number,
-			default:0
+			default:'0'
 		}
   },
 	created() {
