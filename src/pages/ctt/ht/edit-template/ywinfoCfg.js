@@ -447,7 +447,7 @@ let translateBaseData = (data) => {
     let jdqResult = data.jdq || []
     jdqResult = jdqResult[0] || {}
 
-    let ydqResult = data.jdq || []
+    let ydqResult = data.ydq || []
     ydqResult = ydqResult[0] || {}
 
     //不动产

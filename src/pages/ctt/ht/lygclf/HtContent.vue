@@ -42,7 +42,7 @@
         <p>不动产权证号：
             <ht-auto-complete v-model="ywInfo.bdcqzh"
                               read-only
-                              xxl />
+                              xxxl />
             房屋所有权证证号为:
             <ht-auto-complete v-model="ywInfo.syqzzh"
                               read-only
@@ -75,11 +75,11 @@
         </span>
         <p>
             土地性质：
-            <ht-select :items="['国有','集体所有']"
+            <ht-auto-complete
                        v-model="ywInfo.jjjg.zdqllx"
                        read-only />
             ，土地使用权取得方式：
-            <ht-select :items="['出让','划拨']"
+            <ht-auto-complete
                        v-model="ywInfo.jjjg.zdqlxz"
                        read-only />
             ，

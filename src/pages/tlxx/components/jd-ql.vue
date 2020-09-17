@@ -717,6 +717,7 @@ export default {
 						canAddSyq = true;
 					}
 				})
+				console.log(this.syqrOpts)
 				if(canAddSyq){
 					this.qlData.syq.unshift({
 						fwdm:this.qlDefaultData.syq.fwdm,
