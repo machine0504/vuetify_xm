@@ -4,7 +4,7 @@
 		<div class="bit-title">
 			<bit-title :title="title">
 				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
-					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
+					<id-card-read-tl btnType="1" @read="idCardReadTlFn"></id-card-read-tl>
 					<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 				</template>
 			</bit-title>
