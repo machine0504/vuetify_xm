@@ -1,12 +1,12 @@
 <template>    
 		<div class="modules-div">
 			<v-card flat>
-			<div class="bit-title"><bit-title :title="title"></bit-title></div>
+			<div class="bit-title" v-if="title"><bit-title :title="title"></bit-title></div>
 			<div class="modules-content" v-if="qlData.syq.length==0&&qlData.dyq.length==0&&qlData.yyq.length==0&&qlData.xzq.length==0"></div>
 			<div class="modules-content" v-else>
 				<div outlined>
 					<v-card-text class="pa-2 pb-3">
-						<div class="modules-div" style="margin-top:-30px;">
+						<div class="modules-div" style="margin-top:-10px;">
 							<!-- 所有权 -->
 							<template v-if="qlData.syq.length>0&&config.hdczqllb.indexOf('所有权')!=-1">
 								<v-card flat>

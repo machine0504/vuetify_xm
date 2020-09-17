@@ -2,7 +2,7 @@
 	<!-- 人 -->
 	<div class="modules-div">
 		<v-card flat>
-		<div class="bit-title">
+		<div class="bit-title" v-if="title">
 			<bit-title :title="title">
 				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
 					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
@@ -14,7 +14,7 @@
 			<div class="modules-content"></div>
 		</template>
 		<template v-if="grData.length > 0">
-			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index" style="margin-top:-10px;">
+			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<div outlined v-if="gr.qllb == config.qllb">
 					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble&&canDelQlr && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
