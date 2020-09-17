@@ -591,8 +591,10 @@ export default {
                                         // inputDom.innerHTML = `<span class="sign-tip" ></span>`
                                         inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                                     }
-                                } else {
+                                } else if(inputDomCfg.value.indexOf('#') === -1){
                                     inputDom.innerHTML = `<img class="sign-img" src="${inputDomCfg.value}" />`
+                                } else {
+                                    inputDom.innerHTML = `<img class="sign-img print-display-none" src="${this.baseUrl + '/img/signArea-holder.png'}"/>`
                                 }
                             } else {
                                 //签名都从后台操作
@@ -600,7 +602,7 @@ export default {
                             }
                         }else if(this.isQRCodeInput(inputDomCfg)){
                             inputDomCfg.value = targetValue || inputDomCfg.value
-                            if(inputDomCfg.value){
+                            if(inputDomCfg.value && inputDomCfg.value.indexOf('#') === -1){
                                 inputDom.innerHTML =  `<img class="qrcode-img" src="${inputDomCfg.value}" />`
                             }else{
                                 inputDom.innerHTML = `<img class="qrcode-img print-display-none" src="${this.baseUrl + '/img/QRCode-holder.png'}"/>`
