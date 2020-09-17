@@ -1,14 +1,23 @@
 <template>
-	<div class="page-apply" v-if="!isLoad">
+	<div class="page-apply-self" v-if="!isLoad">
 		<!-- 上一步、下一步 -->
 		<div class="step-tools">
-			<span class="tool" title="上一步" v-if="Step != 1" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
+			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="Step != 4" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool" title="下一步" v-if="Step != 3" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
-			<div class="title1">步骤：</div>
+			<div>
+				<v-tabs v-model="Step" center-active left @change="test">
+					<v-tabs-slider color="#F6844A"></v-tabs-slider>
+					<v-tab :value="0">1.{{yd_gr_name}}</v-tab>
+					<v-tab :value="1">2.{{hd_name}}</v-tab>
+					<v-tab :value="2">3.{{yd_f_name}}</v-tab>
+					<v-tab :value="3">4.{{yd_ql_name}}</v-tab>
+				</v-tabs>
+			</div>
+			<!-- <div class="title1">步骤：</div>
 			<div class="step_1">
 				<div :class="Step==1?'valuePre':'value'">1</div>
 				<div class="title_1" v-if="Step == 1">{{yd_gr_name}}</div>
@@ -25,10 +34,12 @@
 			<div class="step_1">
 				<div :class="Step==4?'valuePre':'value'">4</div>
 				<div class="title_1" v-if="Step == 4">{{yd_ql_name}}</div>
-			</div>
+			</div> -->
 		</div>
 
-		<div class="pa-2" v-if="Step == 1">
+
+
+		<div class="pa-2" v-if="Step == 0">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
@@ -36,7 +47,8 @@
 							
 							<!-- 已登人 -->
 							<template v-if="sort.module=='yd_gr'">
-								<yd-gr :title="sort.showName" :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+								<!-- :title="sort.showName" -->
+								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 							</template>
 							
 					</div>
@@ -45,7 +57,7 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="Step == 2">
+		<div class="pa-2" v-if="Step == 1">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
@@ -54,7 +66,7 @@
 							<template v-if="sort.module=='hd'">
 								<div class="modules-div">
 									<v-card flat>
-									<div class="bit-title"><bit-title :title="sort.showName"></bit-title></div>
+									<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
 									<div class="modules-content">
 										<div outlined>
 											<v-card-text class="pa-2 pb-3">
@@ -118,7 +130,7 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="Step == 3">
+		<div class="pa-2" v-if="Step == 2">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
@@ -126,7 +138,7 @@
 							
 							<!-- 已登房 -->
 							<template v-if="sort.module=='yd_f'">
-								<yd-f :title="sort.showName" :data="modulesData.yd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-f>
+								<yd-f :data="modulesData.yd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-f>
 							</template>
 							
 					</div>
@@ -135,14 +147,14 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="Step == 4">
+		<div class="pa-2" v-if="Step == 3">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							<!-- 已登权 -->
 							<template v-if="sort.module=='yd_ql'">
-								<yd-ql  :title="sort.showName" :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
+								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
 							</template>
 					</div>
 				</template>
@@ -233,7 +245,7 @@ export default {
 			hd_name:'',
 			yd_f_name :'',
 			yd_ql_name:'',
-			Step:1,
+			Step:0,
 			formRules,
 			hdjdydm: null,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -295,6 +307,10 @@ export default {
 		next();
 	},
 	methods: {
+		test(item){
+			console.log("item");
+			console.log(item);
+		},
 		stepBack(){
 			window.scrollTo(0, 0);
 			this.Step --;
@@ -306,7 +322,7 @@ export default {
 		//初始化
 		async init() {
 			await this.$loading.show();
-			this.Step = 1;
+			this.Step = 0;
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -736,14 +752,14 @@ export default {
 	}
 };
 </script>
-<style lang="scss" scoped>
-.modules-content {
-	margin: 8px auto;
-}
-
-.page-apply{
+<style lang="scss">
+.page-apply-self{
+	margin-top: 50px;
 	background-color: #F8F6F5;
 	font-size: 14px;
+	.modules-content {
+		margin: 8px auto;
+	}
 	.step-tools{
 		position: fixed;
 		right:16px;
@@ -793,11 +809,15 @@ export default {
 
 
 	.step{
+		position: fixed;
+		right:0px;
+		top: 60px;
+		z-index: 4;
 		width: 100%;
-		height: 70px;
+		// height: 60px;
 		background-color: #ffffff;
-		padding-top: 9px;
-		padding-left: 8px;
+		// padding-top: 9px;
+		// padding-left: 8px;
 		.title1{
 			color: #545454;
 			float: left;
@@ -836,6 +856,13 @@ export default {
 			color: #FFA95B;
 			text-align: center;
 			margin-top: 4px;
+		}
+		.v-slide-group__prev{
+			display: none!important;
+		}
+		.v-tab--active{
+			background-color: #FFF2E8!important;
+			color:#F6844A!important;
 		}
 	}
 }

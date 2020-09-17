@@ -163,6 +163,7 @@ let zjtgItems = [
     {name: '付款方账户名', id: 'zjtg#fkfzhm'},
     {name: '付款方账号', id: 'zjtg#fkfzh'},
     {name: '托管金额', id: 'zjtg#jgje'},
+    {name: '托管金额大写', id: 'zjtg#jgjedx'},
 ]
 
 let jjjgItems = [
@@ -446,7 +447,7 @@ let translateBaseData = (data) => {
     let jdqResult = data.jdq || []
     jdqResult = jdqResult[0] || {}
 
-    let ydqResult = data.jdq || []
+    let ydqResult = data.ydq || []
     ydqResult = ydqResult[0] || {}
 
     //不动产

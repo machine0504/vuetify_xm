@@ -1,14 +1,23 @@
 <template>
-	<div class="page-apply">
+	<div class="page-apply-yuShou">
 		<!-- 上一步、下一步 -->
 		<div class="step-tools">
-			<span class="tool" title="上一步" v-if="Step != 1" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
+			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="Step != 4" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool" title="下一步" v-if="Step != 3" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
-			<div class="title1">步骤：</div>
+			<div>
+				<v-tabs v-model="Step" center-active left>
+					<v-tabs-slider color="#F6844A"></v-tabs-slider>
+					<v-tab :value="0">1.开发企业</v-tab>
+					<v-tab :value="1">2.活动</v-tab>
+					<v-tab :value="2">3.不动产</v-tab>
+					<v-tab :value="3">4.物权</v-tab>
+				</v-tabs>
+			</div>
+			<!-- <div class="title1">步骤：</div>
 			<div class="step_1">
 				<div :class="Step==1?'valuePre':'value'">1</div>
 				<div class="title_1" v-if="Step == 1">开发企业</div>
@@ -25,17 +34,17 @@
 			<div class="step_1">
 				<div :class="Step==4?'valuePre':'value'">4</div>
 				<div class="title_1" v-if="Step == 4">物权</div>
-			</div>
+			</div> -->
 		</div>
 
 		<div v-if="ifShow">
-			<div class="pa-2" v-if="Step == 1">
+			<div class="pa-2" v-if="Step == 0">
 				<v-form ref="form" lazy-validation>
 					<!-- 将登人 -->
 					<template v-if="jdrData.length > 0">
 						<div class="modules-div">
 							<v-card flat>
-							<div class="bit-title">
+							<!-- <div class="bit-title">
 								<bit-title title="开发企业">
 									<template slot="btn">
 										<v-btn class="add-btn" depressed text color="primary" @click="addGrFn">
@@ -43,7 +52,7 @@
 										</v-btn>
 									</template>
 								</bit-title>
-							</div>
+							</div> -->
 							<div class="modules-content" v-for="(gr, index) in jdrData" :key="'index2_' + index">
 								<div outlined>
 									<v-btn v-if="jdrData.length > 1" class="del-btn" depressed text color="error" @click="delGrFn(gr)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
@@ -68,13 +77,13 @@
 			</div>
 
 
-			<div class="pa-2" v-if="Step == 2">
+			<div class="pa-2" v-if="Step == 1">
 				<v-form ref="form" lazy-validation>
 					<!-- 活动 -->
 					<template v-if="ywdy">
 						<div class="modules-div">
 							<v-card flat>
-							<div class="bit-title"><bit-title title="活动"></bit-title></div>
+							<!-- <div class="bit-title"><bit-title title="活动"></bit-title></div> -->
 							<div class="modules-content">
 								<div outlined>
 									<v-card-text class="pa-2 pb-3">
@@ -92,13 +101,13 @@
 			</div>
 
 
-			<div class="pa-2" v-if="Step == 3">
+			<div class="pa-2" v-if="Step == 2">
 				<v-form ref="form" lazy-validation>
 					<!-- 将登房 -->
 					<template v-if="zhlist && zhlist.length > 0">
 						<div class="modules-div">
 							<v-card flat>
-							<div class="bit-title"><bit-title title="不动产"></bit-title></div>
+							<!-- <div class="bit-title"><bit-title title="不动产"></bit-title></div> -->
 							<div class="modules-content">
 								<v-row class="pa-0 ma-0">
 									<v-expansion-panels>
@@ -129,13 +138,13 @@
 				</v-form>
 			</div>
 
-			<div class="pa-2" v-if="Step == 4">
+			<div class="pa-2" v-if="Step == 3">
 				<v-form ref="form" lazy-validation>
 					<!-- 将登权利 -->
 					<template>
 						<div class="modules-div">
 							<v-card flat>
-							<div class="bit-title"><bit-title title="物权"></bit-title></div>
+							<!-- <div class="bit-title"><bit-title title="物权"></bit-title></div> -->
 							<div class="modules-content" v-for="(jdr, index) in jdrData" :key="'index3_' + index">
 								<!-- 该个人是受让方才添加权利 -->
 								<div outlined v-if="jdr.grlb == '受让方'">
@@ -197,7 +206,7 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<v-btn class="px-3" x-large cdark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
+											<v-btn class="px-3" x-large dark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
 											<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
 										</div>
 									</v-col>
@@ -231,7 +240,7 @@ export default {
 	components: { upLoad },
 	data() {
 		return {
-			Step:1,
+			Step:0,
 			grlbOpts:[],
 			ifShow:false,
 			selectYwxl:null,
@@ -295,7 +304,7 @@ export default {
 		},
 		//初始化
 		async init1() {
-			this.Step = 1;
+			this.Step = 0;
 			this.ywxh = this.$route.query.ywxh;
 			this.zjlbLoadSt= '';
 			this.htwh = null;
@@ -567,32 +576,14 @@ export default {
 	}
 };
 </script>
-<style lang="scss" scoped>
-.modules-content {
-	margin: 8px auto;
-}
-.zj-title {
-	padding: 0 10px;
-	color: #999;
-}
-.add-btn{
-	min-width: initial !important;
-	padding: 0 !important;
-}
-.del-btn{
-	position: absolute;
-	right: 0;
-	top: 0;
-	z-index: 1;
-	min-width: initial !important;
-	padding: 0 !important;
-}
-
-
-
-.page-apply{
+<style lang="scss">
+.page-apply-yuShou{
+	margin-top: 50px;
 	background-color: #F8F6F5;
 	font-size: 14px;
+	.modules-content {
+		margin: 8px auto;
+	}
 	.step-tools{
 		position: fixed;
 		right:16px;
@@ -642,11 +633,15 @@ export default {
 
 
 	.step{
+		position: fixed;
+		right:0px;
+		top: 60px;
+		z-index: 4;
 		width: 100%;
-		height: 70px;
+		// height: 60px;
 		background-color: #ffffff;
-		padding-top: 9px;
-		padding-left: 8px;
+		// padding-top: 9px;
+		// padding-left: 8px;
 		.title1{
 			color: #545454;
 			float: left;
@@ -685,6 +680,13 @@ export default {
 			color: #FFA95B;
 			text-align: center;
 			margin-top: 4px;
+		}
+		.v-slide-group__prev{
+			display: none!important;
+		}
+		.v-tab--active{
+			background-color: #FFF2E8!important;
+			color:#F6844A!important;
 		}
 	}
 }
