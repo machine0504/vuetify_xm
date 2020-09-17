@@ -1,7 +1,7 @@
 let jdrItems = [
     {name: '签名', id: 'jdr#qm'},
     {name: '全称', id: 'jdr#jdrqch'},
-    {name: '证件名称', id: 'jdr#zjmc'},
+    {name: '证件名称', id: 'jdr#zjlb'},
     {name: '证件号码', id: 'jdr#zjhm'},
     {name: '共有份额', id: 'jdr#gyfe'},
     {name: '联系电话', id: 'jdr#lxdh'},
@@ -24,6 +24,7 @@ let ydrItems = [
     {name: '联系电话', id: 'ydr#lxdh'},
     {name: '微信号', id: 'ydr#wxh'},
     {name: '联系地址', id: 'ydr#lxdz'},
+    {name: '企业资质证书号', id: 'ydr#zzzjhm'},
     {name: '签名', id: 'ydr#qm'},
     {name: '法人', id: 'ydr#fr'},
     {name: '法人联系电话', id: 'ydr#frlxdh'},
@@ -37,6 +38,33 @@ let ydrItems = [
 ]
 
 let jdwItems = [
+    {name: '区县代码', id: 'jdw#qxdm'},
+    {name: '宗地坐落', id: 'jdw#zdzl'},
+    {name: '宗地面积', id: 'jdw#zdmj'},
+    {name: '宗地用途', id: 'jdw#zdyt'},
+    {name: '土地等级', id: 'jdw#tddj'},
+    {name: '总层数', id: 'jdw#zcs'},
+    {name: '地上层数', id: 'jdw#dscs'},
+    {name: '地下层数', id: 'jdw#dxcs'},
+    {name: '建成年份', id: 'jdw#jcnd'},
+    {name: '是否有电梯', id: 'jdw#sfydt'},
+    {name: '不动产权单元代码', id: 'jdw#hdjdydm'},
+    {name: '起始层', id: 'jdw#qsc'},
+    {name: '终止层', id: 'jdw#zhzhc'},
+    {name: '名义层', id: 'jdw#mylc'},
+    {name: '户坐落', id: 'jdw#hzl'},
+    {name: '建筑结构', id: 'jdw#jzjg'},
+    {name: '规划用途', id: 'jdw#ghyt'},
+    {name: '房屋类型', id: 'jdw#fwlx'},
+    {name: '房屋性质', id: 'jdw#fwxz'},
+    {name: '户型居室', id: 'jdw#hx'},
+    {name: '户型结构', id: 'jdw#hxjg'},
+    {name: '建筑面积', id: 'jdw#jzmj'},
+    {name: '套内建筑面积', id: 'jdw#tnjzmj'},
+    {name: '分摊建筑面积', id: 'jdw#ftjzmj'},
+]
+
+let ydwItems = [
     {name: '区县代码', id: 'ydw#qxdm'},
     {name: '宗地坐落', id: 'ydw#zdzl'},
     {name: '宗地面积', id: 'ydw#zdmj'},
@@ -62,8 +90,6 @@ let jdwItems = [
     {name: '套内建筑面积', id: 'ydw#tnjzmj'},
     {name: '分摊建筑面积', id: 'ydw#ftjzmj'},
 ]
-
-let ydwItems = []
 
 let jdqItems = [
     {name: '权利性质', id: 'jdq#qlxz'},
@@ -137,22 +163,23 @@ let zjtgItems = [
     {name: '付款方账户名', id: 'zjtg#fkfzhm'},
     {name: '付款方账号', id: 'zjtg#fkfzh'},
     {name: '托管金额', id: 'zjtg#jgje'},
+    {name: '托管金额大写', id: 'zjtg#jgjedx'},
 ]
 
 let jjjgItems = [
-    {name: '经纪机构全称', id: 'jgjg#jjjgmc'},
-    {name: '证件类别', id: 'jgjg#zjlb'},
-    {name: '证件号码', id: 'jgjg#zjhm'},
-    {name: '经纪机构备案号', id: 'jgjg#zzzjhm'},
-    {name: '联系电话', id: 'jgjg#lxdh'},
-    {name: '联系地址', id: 'jgjg#lxdz'},
-    {name: '法人', id: 'jgjg#fr'},
-    {name: '法人联系电话', id: 'jgjg#frlxdh'},
-    {name: '代理人全称', id: 'jgjg#dlrmc'},
-    {name: '代理人证件名称', id: 'jgjg#dlrzjlb'},
-    {name: '代理人证件号码', id: 'jgjg#dlrzjhm'},
-    {name: '代理人联系电话', id: 'jgjg#dlrlxdh'},
-    {name: '代理人联系地址', id: 'jgjg#dlrlxdz'},
+    {name: '经纪机构全称', id: 'jjjg#jjjgmc'},
+    {name: '证件类别', id: 'jjjg#zjlb'},
+    {name: '证件号码', id: 'jjjg#zjhm'},
+    {name: '经纪机构备案号', id: 'jjjg#zzzjhm'},
+    {name: '联系电话', id: 'jjjg#lxdh'},
+    {name: '联系地址', id: 'jjjg#lxdz'},
+    {name: '法人', id: 'jjjg#fr'},
+    {name: '法人联系电话', id: 'jjjg#frlxdh'},
+    {name: '代理人全称', id: 'jjjg#dlrmc'},
+    {name: '代理人证件名称', id: 'jjjg#dlrzjlb'},
+    {name: '代理人证件号码', id: 'jjjg#dlrzjhm'},
+    {name: '代理人联系电话', id: 'jjjg#dlrlxdh'},
+    {name: '代理人联系地址', id: 'jjjg#dlrlxdz'},
 ]
 
 let all = [
@@ -193,7 +220,7 @@ let all = [
     },
     {
         name: '经济机构',
-        id: 'zjtg',
+        id: 'jjjg',
         children: jjjgItems,
     },
 
@@ -238,7 +265,7 @@ let syq = [
     },
     {
         name: '经济机构',
-        id: 'zjtg',
+        id: 'jjjg',
         children: jjjgItems,
     },
 ]
@@ -282,7 +309,7 @@ let dyq = [
     },
     {
         name: '经济机构',
-        id: 'zjtg',
+        id: 'jjjg',
         children: jjjgItems,
     },
 ]
@@ -320,7 +347,7 @@ let yyq = [
     },
     {
         name: '经济机构',
-        id: 'zjtg',
+        id: 'jjjg',
         children: jjjgItems,
     },
 ]
@@ -379,34 +406,42 @@ let translateBaseData = (data) => {
     let jdrResult = {}
     let sourceData = data.jdr || []
     jdrResult.qm = arrayObjProp(sourceData, 'qm')
-    jdrResult.wtdlrqm = arrayObjProp(sourceData, 'wtdlrqm')
+    jdrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
     jdrResult.jdrqch = joinArrayObjProp(sourceData, 'jdrqch')
     jdrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     jdrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
+    jdrResult.gyfe = joinArrayObjProp(sourceData, 'gyfe')
     jdrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     jdrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     jdrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
     jdrResult.fr = joinArrayObjPropNoRepeat(sourceData, 'fr')
     jdrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
-    jdrResult.wtdlr = joinArrayObjPropNoRepeat(sourceData, 'wtdlr')
-    jdrResult.wtdlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'wtdlrlxdh')
+    jdrResult.dlrmc = joinArrayObjPropNoRepeat(sourceData, 'dlrmc')
+    jdrResult.dlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdh')
+    jdrResult.dlrlxdz = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdz')
+    jdrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
+    jdrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
 
     //已登人
     let ydrResult = {}
     sourceData = data.ydr || []
     ydrResult.qm = arrayObjProp(sourceData, 'qm')
-    console.log('qm', ydrResult.qm)
-    ydrResult.wtdlrqm = arrayObjProp(sourceData, 'wtdlrqm')
+    ydrResult.dlrqm = joinArrayObjPropNoRepeat(sourceData, 'dlrqm')
     ydrResult.ydrqch = joinArrayObjProp(sourceData, 'ydrqch')
     ydrResult.zjlb = joinArrayObjProp(sourceData, 'zjlb')
     ydrResult.zjhm = joinArrayObjProp(sourceData, 'zjhm')
+    ydrResult.gyfe = joinArrayObjProp(sourceData, 'gyfe')
     ydrResult.lxdh = joinArrayObjProp(sourceData, 'lxdh')
     ydrResult.wxh = joinArrayObjProp(sourceData, 'wxh')
     ydrResult.lxdz = joinArrayObjProp(sourceData, 'lxdz')
     ydrResult.fr = joinArrayObjPropNoRepeat(sourceData, 'fr')
     ydrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
-    ydrResult.wtdlr = joinArrayObjPropNoRepeat(sourceData, 'wtdlr')
-    ydrResult.wtdlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'wtdlrlxdh')
+    ydrResult.dlrmc = joinArrayObjPropNoRepeat(sourceData, 'dlrmc')
+    ydrResult.dlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdh')
+    ydrResult.dlrlxdz = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdz')
+    ydrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
+    ydrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
+    ydrResult.zzzjhm = joinArrayObjProp(sourceData,'zzzjhm')
 
     //权利筛选
     let jdqResult = data.jdq || []
@@ -425,6 +460,13 @@ let translateBaseData = (data) => {
     let hdResult = data.hd || []
     hdResult = hdResult[0] || {}
 
+    //资金托管
+    let zjtgResult = data.zjtg || []
+    zjtgResult = zjtgResult[0] || {}
+
+    //经济机构
+    let jjjgResult = data.jjjg || []
+    jjjgResult = jjjgResult[0] || {}
     return {
         jdr: jdrResult,
         ydr: ydrResult,
@@ -432,7 +474,9 @@ let translateBaseData = (data) => {
         ydw: ydwResult,
         jdq: jdqResult,
         ydq: ydqResult,
-        hd: hdResult
+        hd: hdResult,
+        zjtg: zjtgResult,
+        jjjg: jjjgResult,
     }
 }
 

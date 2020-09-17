@@ -1,7 +1,8 @@
 <template>
 		<div>
+			<v-card flat>
 			<!-- 所有权 -->
-			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0">
+			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0&&(syq||sydyq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -10,7 +11,7 @@
 					<div class="modules-content" v-if="qlData.syq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.syq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -115,14 +116,14 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
 			</template>
 			
 			<!-- 抵押权 -->
-			<template v-if="config.qllb=='抵押权'&&dyqrOpts.length>0">
+			<template v-if="config.qllb=='抵押权'&&dyqrOpts.length>0&&(dyq||sydyq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -131,7 +132,7 @@
 					<div class="modules-content" v-if="qlData.dyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.dyq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -233,14 +234,14 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
 			</template>
 			
 			<!-- 用益权 -->
-			<template v-if="config.qllb=='用益权'&&yyqrOpts.length>0">
+			<template v-if="config.qllb=='用益权'&&yyqrOpts.length>0(yyq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -249,7 +250,7 @@
 					<div class="modules-content" v-if="qlData.yyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.yyq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -300,14 +301,14 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
 			</template>
 			
 			<!-- 限制权 -->
-			<template v-if="config.qllb=='限制权'&&xzqrOpts.length>0">
+			<template v-if="config.qllb=='限制权'&&xzqrOpts.length>0(xzq||allq)">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title :title="title">
 					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
@@ -316,7 +317,7 @@
 					<div class="modules-content" v-if="qlData.xzq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.xzq" :key="index">
 						<div class="modules-content">
-							<v-card class="pt-6" outlined>
+							<div outlined>
 								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
@@ -359,12 +360,12 @@
 										</v-col>
 									</v-row>
 								</v-card-text>
-							</v-card>
+							</div>
 						</div>
 					</div>
 				</div>
 			</template>
-			
+			</v-card>
 		</div>
 </template>
 <script>
@@ -419,7 +420,16 @@ export default {
 		editAble:{
 			type:Boolean,
 			default:true
-		}
+		},
+		
+		htsxrq:{
+			type:String,
+			default:''
+		},
+		cjjg:{
+			type:String,
+			default:''
+		},
 	},
 	data(){
 		return{
@@ -429,10 +439,20 @@ export default {
 			syqrOpts:[],
 			dyqrOpts:[],
 			yyqrOpts:[],
-			xzqrOpts:[]
+			xzqrOpts:[],
+			syq:false,
+			dyq:false,
+			xzq:false,
+			yyq:false,
+			sydyq:false,
+			allq:false,
+			xz_htsrrq:'',
+			xz_cjjg:''
 		}
 	},
 	async created() {
+		this.xz_htsrrq=this.htsxrq
+		this.xz_cjjg=this.cjjg
 		if(JSON.stringify(this.config)=='{}'){
 			this.$confirm('config错误!');
 			return false;
@@ -512,10 +532,76 @@ export default {
 			this.qlDefaultData.syq.cjjg = this.watchhd.jd_cjjg;
 			this.qlDefaultData.syq.htsxrq = this.watchhd.jd_htsxrq;
 		}	
+		if(this.config.qllb==='所有权'){
+			this.syq=true
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+			this.sydyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='所有权抵押权'){
+			this.sydyq=true
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='抵押权'){
+			this.sydyq=false
+			this.syq=false
+			this.dyq=true
+			this.xzq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='用益权'){
+			this.yyq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.allq=false
+		}
+		else if(this.config.qllb==='限制权'){
+			this.xzq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.yyq=false
+			this.allq=false
+		}
+		else{
+			this.allq=true
+			this.sydyq=false
+			this.syq=false
+			this.dyq=false
+			this.xzq=false
+			this.yyq=false
+		}
 	},
 	watch:{
 		data(nVal,oVal){
 			this.qlData = nVal;
+		},
+		htsxrq:{
+			deep:true,
+			handler(nVal,oVal){
+				this.xz_htsrrq=nVal
+				this.qlData.syq.forEach(v=>{
+					v.htsxrq=nVal
+				})
+			}
+		},
+		cjjg:{
+			deep:true,
+			handler(nVal,oVal){
+				this.xz_cjjg=nVal
+				this.qlData.syq.forEach(v=>{
+					v.cjjg=nVal
+				})
+			}
 		},
 		grData:{
 			deep:true,
@@ -635,8 +721,8 @@ export default {
 					this.qlData.syq.unshift({
 						fwdm:this.qlDefaultData.syq.fwdm,
 						djdydm:this.qlDefaultData.syq.djdydm,
-						cjjg:this.qlDefaultData.syq.cjjg,
-						htsxrq:this.qlDefaultData.syq.htsxrq,
+						cjjg:this.xz_cjjg,
+						htsxrq:this.xz_htsrrq,
 						htzzrq:this.qlDefaultData.syq.htzzrq,
 						qlqsrq:this.qlDefaultData.syq.qlqsrq,
 						qljsrq:this.qlDefaultData.syq.qljsrq,
