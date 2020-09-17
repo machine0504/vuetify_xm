@@ -338,7 +338,7 @@ watch: {
             this.zhuanRang_je = 0;
             this.chenShou_je = 0;
             for (let i = 0; this.shuiData.length > i; i++) {
-                if (this.shuiData[i].sfzzt == '-1' && this.shuiData[i].sm == '税务系统') {
+                if ((this.shuiData[i].sfzzt == '-1') && (this.shuiData[i].sm == '税务系统')) {
                     this.ifNeedConfirm = true;
                 }
                 if (this.shuiData[i].sfzjs == '转让方') {
