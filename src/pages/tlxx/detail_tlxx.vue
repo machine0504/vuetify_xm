@@ -172,9 +172,9 @@
 				<ems :editAble="ywdy.hddy.hdwzh=='首活动'&&roleTypeData.isJdXgr=='是'&&+roleTypeData.jd_brsfty!=1" :title="express" :data="modulesData.kdxx" v-if="modulesData.jd_gr.length>0"></ems>
 			</template>
 			<!-- 水电气有线电视过户-买卖方 -->
-			<template>
+			<!-- <template>
 				<ghd :title="ghinfo" v-if="ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :ldgh="modulesData.ldgh"></ghd>
-			</template>
+			</template> -->
 			<!-- 缴费项目名称 -->
 			<template v-if="ywbh&&fyData.length>0">
 				<div class="modules-div">
@@ -261,10 +261,10 @@ import ydF from './components/yd-f.vue';
 import jdF from './components/jd-f.vue';
 import ydQl from './components/yd-ql.vue';
 import jdQl from './components/jd-ql.vue';
-import ghd from "./components/ghd.vue";
+// import ghd from "./components/ghd.vue";
 import ems from "./components/ems.vue";
 export default {
-  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ghd,ems},
+  components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ems},
 	data(){
 	    return{
 				formRules,
