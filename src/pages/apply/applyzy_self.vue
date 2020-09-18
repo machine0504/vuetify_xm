@@ -4,17 +4,20 @@
 		<div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="Step != 3" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 6)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1) || (Step != 5)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)&&(this.ywbh != '')" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
 			<div>
 				<v-tabs v-model="Step" center-active left @change="test">
 					<v-tabs-slider color="#F6844A"></v-tabs-slider>
-					<v-tab :value="0">1.{{yd_gr_name}}</v-tab>
-					<v-tab :value="1">2.{{hd_name}}</v-tab>
+					<v-tab :value="0">1.{{hd_name}}</v-tab>
+					<v-tab :value="1">2.{{yd_gr_name}}</v-tab>
 					<v-tab :value="2">3.{{yd_f_name}}</v-tab>
 					<v-tab :value="3">4.{{yd_ql_name}}</v-tab>
+					<v-tab :value="4" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1">5.水电气</v-tab>
+					<v-tab :value="(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)? 5:4" v-if="this.ywbh != ''">{{(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)?6:5}}.合同</v-tab>
+					<v-tab :value="(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)? 6:5" v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">{{(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)?7:6}}.资料</v-tab>
 				</v-tabs>
 			</div>
 			<!-- <div class="title1">步骤：</div>
@@ -40,24 +43,6 @@
 
 
 		<div class="pa-2" v-if="Step == 0">
-			<v-form ref="form" lazy-validation>
-				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
-				<template v-if="pageConfig &&pageConfig.sort.length>0">
-					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
-							
-							<!-- 已登人 -->
-							<template v-if="sort.module=='yd_gr'">
-								<!-- :title="sort.showName" -->
-								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
-							</template>
-							
-					</div>
-				</template>
-
-			</v-form>
-		</div>
-
-		<div class="pa-2" v-if="Step == 1">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
@@ -130,6 +115,25 @@
 			</v-form>
 		</div>
 
+
+		<div class="pa-2" v-if="Step == 1">
+			<v-form ref="form" lazy-validation>
+				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
+				<template v-if="pageConfig &&pageConfig.sort.length>0">
+					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
+							
+							<!-- 已登人 -->
+							<template v-if="sort.module=='yd_gr'">
+								<!-- :title="sort.showName" -->
+								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+							</template>
+							
+					</div>
+				</template>
+
+			</v-form>
+		</div>
+
 		<div class="pa-2" v-if="Step == 2">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
@@ -158,10 +162,7 @@
 							</template>
 					</div>
 				</template>
-				<!-- 水电气有线电视过户 -->
-				<template>
-					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
-				</template>
+
 				<!-- 下一步 填写合同-->
 				<template v-if="this.ywbh == ''">
 					<div class="modules-div">
@@ -178,52 +179,64 @@
 					</div>
 				</template>
 
-				<!-- 从维护合同返回后 -->
-				<template v-if="this.ywbh != ''">
-					<!-- 维护合同 -->
-					<div class="modules-div">
-						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-						<div class="modules-content pa-2">
-							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text dark color="#FF9652" @click="goContractFn(ht)">
-								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-							</v-btn>
-						</div>
-					</div>
-					
-					<!-- 上传资料-->
-					<div class="modules-div">
-						<template v-if="zjlbLoadSt != 'success'">
-							<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-							<!-- 骨架加载 -->
-							<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-							<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-							<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-							<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-						</template>
-						<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
-							<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
-						</template>
-					</div>
-
-					<!-- 按钮 -->
-					<div class="modules-div">
-						<template v-if="btnType.btns.length>0">
-							<div class="btn-div">
-								<v-row justify="center">
-									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-										<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-										<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-											<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color?btn.color:'#FF9652'" @click="btn.fn">{{btn.str}}</v-btn>
-										</div>
-									</v-col>
-								</v-row>
-							</div>
-						</template>
-					</div>
-				</template>
 			</v-form>
 		</div>
 
+		<div class="pa-2" v-if="(Step == 4)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)">
+			<!-- 水电气有线电视过户 -->
+			<template>
+				<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
+			</template>
+		</div>
+
+		<div class="pa-2" v-if="((Step == 5)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 4)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
+			<!-- 从维护合同返回后 -->
+			<template v-if="this.ywbh != ''">
+				<!-- 维护合同 -->
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
+					<div class="modules-content pa-2">
+						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text dark color="#FF9652" @click="goContractFn(ht)">
+							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+						</v-btn>
+					</div>
+				</div>
+
+			</template>
+		</div>
+
+		<div class="pa-2" v-if="((Step == 6)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 5)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
+			<!-- 上传资料-->
+			<div class="modules-div">
+				<template v-if="zjlbLoadSt != 'success'">
+					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
+					<!-- 骨架加载 -->
+					<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
+					<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
+					<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
+					<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
+				</template>
+				<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
+					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+				</template>
+			</div>
+
+			<!-- 按钮 -->
+			<div class="modules-div">
+				<template v-if="btnType.btns.length>0">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color?btn.color:'#FF9652'" @click="btn.fn">{{btn.str}}</v-btn>
+								</div>
+							</v-col>
+						</v-row>
+					</div>
+				</template>
+			</div>
+		</div>
 	</div>
 </template>
 <script>
