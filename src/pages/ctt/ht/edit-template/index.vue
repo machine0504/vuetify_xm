@@ -1348,6 +1348,8 @@ export default {
             margin: 0;
             padding: 0;
             font-size: 16px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h1 {
@@ -1355,6 +1357,8 @@ export default {
             padding: 0;
             //初号
             font-size: 56px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h2 {
@@ -1362,6 +1366,8 @@ export default {
             padding: 0;
             //小初
             font-size: 48px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h3 {
@@ -1369,6 +1375,8 @@ export default {
             padding: 0;
             //一号
             font-size: 34.7px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h4 {
@@ -1376,6 +1384,8 @@ export default {
             padding: 0;
             //二号
             font-size: 29.3px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h5 {
@@ -1383,6 +1393,8 @@ export default {
             padding: 0;
             //小二
             font-size: 24px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h6 {
@@ -1390,6 +1402,8 @@ export default {
             padding: 0;
             //三号
             font-size: 21.3px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         .table {
