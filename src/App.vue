@@ -339,6 +339,10 @@ export default {
 							let changeCityToPath = this.changeCityToPath;
 							this.changeCityToPath = null;
 							this.$bit.router.push(changeCityToPath)
+						}else{
+							this.$bit.storage.clear();
+							this.$bit.session.clear();
+							this.$router.push('/login');
 						}
 					}, 0);
 					return false;

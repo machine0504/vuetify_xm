@@ -48,7 +48,7 @@
 							<!-- 已登人 -->
 							<template v-if="sort.module=='yd_gr'">
 								<!-- :title="sort.showName" -->
-								<yd-gr :data="modulesData.yd_ql" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+								<yd-gr-2 :data="modulesData.yd_ql" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr-2>
 							</template>
 							
 					</div>
@@ -229,7 +229,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
-import ydGr from '@/components/modules/yd-gr.vue';
+import ydGr2 from '@/components/modules/yd-gr-2.vue';
 import jdGr from '@/components/modules/jd-gr.vue';
 import ydF from '@/components/modules/yd-f.vue';
 import jdF from '@/components/modules/jd-f.vue';
@@ -238,7 +238,7 @@ import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
 import express from '@/components/modules/express.vue';
 export default {
-	components: { ydGr,ydF,ydQl, upLoad, gh },
+	components: { ydGr2,ydF,ydQl, upLoad, gh },
 	data() {
 		return {
 			yd_gr_name:'',

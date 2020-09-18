@@ -2,14 +2,15 @@
 	<!-- 人 -->
 	<div class="modules-div" v-if="isshow">
 		<v-card flat>
-			<div class="bit-title">
+			<div class="bit-title" v-if="title">
+				<bit-title :title="title"></bit-title>
 			</div>
 			<template v-if="qlData.length == 0">
 				<div class="modules-content"></div>
 			</template>
 			<template v-if="qlData.length > 0">
 				<div class="modules-content" v-for="(ql, index) in qlData" :key="'index1_' + index">
-					<v-card>
+					<v-card outlined>
 						<v-card-text class="pa-2 pb-3">
 							<!-- 个人 -->
 							<template v-if="ql.zjlb!='统一社会信用代码'">
@@ -45,16 +46,16 @@
 									</v-col>
 									<template v-if="ql.dlr">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="委托代理人" v-model="ql.dlr.grqch"></bit-input>
+											<bit-input disabled auto-grow label="代理人全称" v-model="ql.dlr[0].grqch"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="证件号码" v-model="ql.dlr.zjhm"></bit-input>
+											<bit-input disabled auto-grow label="证件号码" v-model="ql.dlr[0].zjhm"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="手机号码" v-model="ql.dlr.lxdh"></bit-input>
+											<bit-input disabled auto-grow label="手机号码" v-model="ql.dlr[0].lxdh"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="微信号" v-model="ql.dlr.wxno"></bit-input>
+											<bit-input disabled auto-grow label="微信号" v-model="ql.dlr[0].wxno"></bit-input>
 										</v-col>
 									</template>
 								</v-row>
@@ -132,7 +133,9 @@ export default {
 		if(this.grInfo.dwinfo){
 			this.qlData.forEach(val=>{
 				if(val.zjlb=='统一社会信用代码'&&val.grqch==this.grInfo.dwinfo.dwqch){
-					val.dlr = this.grInfo;
+					if(!val.dlr){
+						val.dlr = [this.grInfo];
+					}
 				}
 			})
 		}
