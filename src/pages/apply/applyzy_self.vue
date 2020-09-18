@@ -183,59 +183,65 @@
 		</div>
 
 		<div class="pa-2" v-if="(Step == 4)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)">
-			<!-- 水电气有线电视过户 -->
-			<template>
-				<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
-			</template>
+			<v-form ref="form" lazy-validation>
+				<!-- 水电气有线电视过户 -->
+				<template>
+					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
+				</template>
+			</v-form>
 		</div>
 
 		<div class="pa-2" v-if="((Step == 5)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 4)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
-			<!-- 从维护合同返回后 -->
-			<template v-if="this.ywbh != ''">
-				<!-- 维护合同 -->
-				<div class="modules-div">
-					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-					<div class="modules-content pa-2">
-						<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text dark color="#FF9652" @click="goContractFn(ht)">
-							<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
-						</v-btn>
+			<v-form ref="form" lazy-validation>
+				<!-- 从维护合同返回后 -->
+				<template v-if="this.ywbh != ''">
+					<!-- 维护合同 -->
+					<div class="modules-div">
+						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
+						<div class="modules-content pa-2">
+							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text dark color="#FF9652" @click="goContractFn(ht)">
+								<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+							</v-btn>
+						</div>
 					</div>
-				</div>
 
-			</template>
+				</template>
+			</v-form>
 		</div>
 
 		<div class="pa-2" v-if="((Step == 6)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 5)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
-			<!-- 上传资料-->
-			<div class="modules-div">
-				<template v-if="zjlbLoadSt != 'success'">
-					<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-					<!-- 骨架加载 -->
-					<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-					<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-					<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-					<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-				</template>
-				<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
-					<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
-				</template>
-			</div>
+			<v-form ref="form" lazy-validation>
+				<!-- 上传资料-->
+				<div class="modules-div">
+					<template v-if="zjlbLoadSt != 'success'">
+						<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
+						<!-- 骨架加载 -->
+						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
+						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
+					</template>
+					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					</template>
+				</div>
 
-			<!-- 按钮 -->
-			<div class="modules-div">
-				<template v-if="btnType.btns.length>0">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-									<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color?btn.color:'#FF9652'" @click="btn.fn">{{btn.str}}</v-btn>
-								</div>
-							</v-col>
-						</v-row>
-					</div>
-				</template>
-			</div>
+				<!-- 按钮 -->
+				<div class="modules-div">
+					<template v-if="btnType.btns.length>0">
+						<div class="btn-div">
+							<v-row justify="center">
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+										<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color?btn.color:'#FF9652'" @click="btn.fn">{{btn.str}}</v-btn>
+									</div>
+								</v-col>
+							</v-row>
+						</div>
+					</template>
+				</div>
+			</v-form>
 		</div>
 	</div>
 </template>
@@ -328,9 +334,13 @@ export default {
 			window.scrollTo(0, 0);
 			this.Step --;
 		},
-		stepNext(){
-			window.scrollTo(0, 0);
-			this.Step ++;
+		async stepNext(){
+			if (this.$refs.form.validate()) {
+				window.scrollTo(0, 0);
+				this.Step ++;
+			} else {
+				await this.$bit.scrollToErr();
+			}
 		},
 		//初始化
 		async init() {

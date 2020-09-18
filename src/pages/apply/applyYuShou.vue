@@ -4,41 +4,49 @@
 		<div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="Step != 3" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 5)&&(htwh&&(this.ywbh != '')&&(zjlbLoadSt == 'success')) || (Step != 4)&&(!htwh&&(this.ywbh != '')&&(zjlbLoadSt == 'success'))" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
 			<div>
 				<v-tabs v-model="Step" center-active left>
 					<v-tabs-slider color="#F6844A"></v-tabs-slider>
-					<v-tab :value="0">1.开发企业</v-tab>
-					<v-tab :value="1">2.活动</v-tab>
+					<v-tab :value="0">1.活动</v-tab>
+					<v-tab :value="1">2.开发企业</v-tab>
 					<v-tab :value="2">3.不动产</v-tab>
 					<v-tab :value="3">4.物权</v-tab>
+					<v-tab :value="4" v-if="htwh&&(this.ywbh != '')">5.合同</v-tab>
+					<v-tab :value="htwh&&(this.ywbh != '')? 5:4" v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">{{htwh&&(this.ywbh != '')?6:5}}.资料</v-tab>
 				</v-tabs>
 			</div>
-			<!-- <div class="title1">步骤：</div>
-			<div class="step_1">
-				<div :class="Step==1?'valuePre':'value'">1</div>
-				<div class="title_1" v-if="Step == 1">开发企业</div>
-			</div>
-			<div class="step_1">
-				<div :class="Step==2?'valuePre':'value'">2</div>
-				<div class="title_1" v-if="Step == 2">活动</div>
-			</div>
-			<div class="step_1">
-				<div :class="Step==3?'valuePre':'value'">3</div>
-				<div class="title_1" v-if="Step == 3">不动产</div>
-			</div>
-
-			<div class="step_1">
-				<div :class="Step==4?'valuePre':'value'">4</div>
-				<div class="title_1" v-if="Step == 4">物权</div>
-			</div> -->
 		</div>
 
 		<div v-if="ifShow">
 			<div class="pa-2" v-if="Step == 0">
+				<v-form ref="form" lazy-validation>
+					<!-- 活动 -->
+					<template v-if="ywdy">
+						<div class="modules-div">
+							<v-card flat>
+							<!-- <div class="bit-title"><bit-title title="活动"></bit-title></div> -->
+							<div class="modules-content">
+								<div outlined>
+									<v-card-text class="pa-2 pb-3">
+										<v-row class="pa-0 ma-0">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+										</v-row>
+									</v-card-text>
+								</div>
+							</div>
+							</v-card>
+						</div>
+					</template>
+				</v-form>
+			</div>
+
+
+			<div class="pa-2" v-if="Step == 1">
 				<v-form ref="form" lazy-validation>
 					<!-- 将登人 -->
 					<template v-if="jdrData.length > 0">
@@ -66,30 +74,6 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="gr.lxdh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="gr.wxno"></bit-input></v-col>
-										</v-row>
-									</v-card-text>
-								</div>
-							</div>
-							</v-card>
-						</div>
-					</template>
-				</v-form>
-			</div>
-
-
-			<div class="pa-2" v-if="Step == 1">
-				<v-form ref="form" lazy-validation>
-					<!-- 活动 -->
-					<template v-if="ywdy">
-						<div class="modules-div">
-							<v-card flat>
-							<!-- <div class="bit-title"><bit-title title="活动"></bit-title></div> -->
-							<div class="modules-content">
-								<div outlined>
-									<v-card-text class="pa-2 pb-3">
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</div>
@@ -165,7 +149,6 @@
 						</div>
 					</template>	
 
-					<!-- 下一步 填写合同-->
 					<template v-if="this.ywbh == '' || zjlbLoadSt != 'success'">
 						<div class="modules-div">
 							<div class="btn-div">
@@ -180,7 +163,11 @@
 							</div>
 						</div>
 					</template>
+				</v-form>
+			</div>
 
+			<div class="pa-2" v-if="(Step == 4)&&htwh&&(this.ywbh != '')">
+				<v-form ref="form" lazy-validation>
 					<!-- 从填写合同后返回 -->
 					<template v-if="this.ywbh != ''">
 						<!-- 维护合同 -->
@@ -192,6 +179,13 @@
 								</div>
 							</div>
 						</div>
+					</template>
+				</v-form>
+			</div>
+
+			<div class="pa-2" v-if="((Step == 4)&&!htwh&&(zjlbLoadSt == 'success'))||((Step == 5)&&htwh&&(zjlbLoadSt == 'success'))">
+				<v-form ref="form" lazy-validation>
+					<template v-if="this.ywbh != ''">
 						<!-- 上传资料 拉取-->
 						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
 							<template v-if="zjlbData && zjlbData.length>0">
@@ -298,9 +292,13 @@ export default {
 			window.scrollTo(0, 0);
 			this.Step --;
 		},
-		stepNext(){
-			window.scrollTo(0, 0);
-			this.Step ++;
+		async stepNext(){
+			if (this.$refs.form.validate()) {
+				window.scrollTo(0, 0);
+				this.Step ++;
+			} else {
+				await this.$bit.scrollToErr();
+			}
 		},
 		//初始化
 		async init1() {
