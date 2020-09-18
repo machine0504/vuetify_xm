@@ -306,39 +306,25 @@ export default {
         .catch((err) => {});
     } else {
       if (window.baseConfig.versionType == "体验区") {
-        this.$confirm("未登录或登录已过期!code_003", [
-          {
-            text: "知道了",
-            onPress: () => {
-              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
-              this.$bit.storage.clear();
-              this.$bit.session.clear();
-              if (tempSelectList) {
-                this.$bit.storage.setItem("tempSelectList", tempSelectList);
-              }
-              this.$bit.router.replace("/login");
-            },
-          },
-        ]);
+        let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+        this.$bit.storage.clear();
+        this.$bit.session.clear();
+        if (tempSelectList) {
+          this.$bit.storage.setItem("tempSelectList", tempSelectList);
+        }
+        this.$bit.router.replace("/login");
       } else {
-        this.$confirm("未登录或登录已过期!code_004", [
-          {
-            text: "知道了",
-            onPress: () => {
-              let tempSelectList = this.$bit.storage.getItem("tempSelectList");
-              this.$bit.storage.clear();
-              this.$bit.session.clear();
-              if (tempSelectList) {
-                this.$bit.storage.setItem("tempSelectList", tempSelectList);
-              }
-              if (this.$bit.storage.getItem("_fromLogin")) {
-                this.$bit.router.replace(
-                  `${this.$bit.storage.getItem("_fromLogin")}`
-                );
-              }
-            },
-          },
-        ]);
+        let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+        this.$bit.storage.clear();
+        this.$bit.session.clear();
+        if (tempSelectList) {
+          this.$bit.storage.setItem("tempSelectList", tempSelectList);
+        }
+        if (this.$bit.storage.getItem("_fromLogin")) {
+          this.$bit.router.replace(
+            `${this.$bit.storage.getItem("_fromLogin")}`
+          );
+        }
       }
     }
     this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
