@@ -87,7 +87,7 @@
                bottom
                right
                dark
-               class="btn_fab_r_4 "
+               :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_3' "
                color="indigo">
             打印
         </v-btn>
@@ -98,12 +98,13 @@
                bottom
                right
                dark
-               class="btn_fab_r_3 "
+               :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_2'"
                color="green">
             预览
         </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
+               v-show="isEditable"
                fixed
                fab
                bottom
@@ -688,7 +689,7 @@ export default {
          */
         async pdfBtnClick() {
             //自动保存
-            if (this.isReplaceByApplyInfo) {
+            if (this.isEditable) {
                 await this.saveBtnClick(false)
             }
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
@@ -710,7 +711,7 @@ export default {
          *  保存按钮
          */
         async saveBtnClick(isMsg = true) {
-            if (!this.isReplaceByApplyInfo) {
+            if (!this.isEditable) {
                 return
             }
             //使用原始html更新dom，防止用户自行修改html
