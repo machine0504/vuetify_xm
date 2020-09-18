@@ -1,5 +1,4 @@
 let jdrItems = [
-    {name: '签名', id: 'jdr#qm'},
     {name: '全称', id: 'jdr#jdrqch'},
     {name: '证件名称', id: 'jdr#zjlb'},
     {name: '证件号码', id: 'jdr#zjhm'},
@@ -7,6 +6,7 @@ let jdrItems = [
     {name: '联系电话', id: 'jdr#lxdh'},
     {name: '微信号', id: 'jdr#wxh'},
     {name: '联系地址', id: 'jdr#lxdz'},
+    {name: '签名', id: 'jdr#qm'},
     {name: '法人', id: 'jdr#fr'},
     {name: '法人联系电话', id: 'jdr#frlxdh'},
     {name: '代理人', id: 'jdr#dlrmc'},
