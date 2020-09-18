@@ -220,6 +220,12 @@ let toolbarFun = {
     justifyFullBtnClick() {
         document.execCommand('justifyFull', false, null)
     },
+    undoBtnClick() {
+        document.execCommand('undo', false, null)
+    },
+    redoBtnClick() {
+        document.execCommand('redo', false, null)
+    },
 }
 
 let toolbarOptions = {
@@ -349,20 +355,20 @@ let toolbarOptions = {
             toolbarFun.justifyFullBtnClick()
         }
     },
-    filedInput: {
-        tip: '文本域',
-        icon: 'mdi-form-textbox',
-        click($vue) {
-            $vue.insertInputInParagraph()
+    undo: {
+        tip: '撤销',
+        icon: 'mdi-undo-variant',
+        click() {
+            toolbarFun.undoBtnClick()
         }
     },
-    pageBreak: {
-        tip: '分页',
-        icon: 'mdi-format-page-break',
-        click($vue) {
-            $vue.insertPageBreakInParagraph()
+    redo: {
+        tip: '重做',
+        icon: 'mdi-redo-variant',
+        click() {
+            toolbarFun.redoBtnClick()
         }
-    },
+    }
 }
 
 export const toolbarHandler = toolbarOptions

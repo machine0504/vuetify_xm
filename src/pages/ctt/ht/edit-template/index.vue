@@ -96,6 +96,15 @@
                              icon="mdi-format-indent-decrease"
                              @click="onIndentDecreaseBtnClick"></toolbar-btn>
                 <v-divider vertical></v-divider>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.undo.tip"
+                             :icon="toolbarHandler.undo.icon"
+                             @click="toolbarHandler.undo.click"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.redo.tip"
+                             :icon="toolbarHandler.redo.icon"
+                             @click="toolbarHandler.redo.click"></toolbar-btn>
+                <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-format-list-checks"
                              tip="复选框"
                              @click="insertCheckboxIntoContent"
@@ -407,7 +416,7 @@ export default {
             //控制是否可编辑
             isEditable: false,
             //toolbar按钮数量
-            toolbarBtnNumber: 27,
+            toolbarBtnNumber: 29,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',
