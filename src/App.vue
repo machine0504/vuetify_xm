@@ -340,9 +340,13 @@ export default {
 							this.changeCityToPath = null;
 							this.$bit.router.push(changeCityToPath)
 						}else{
+							let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 							this.$bit.storage.clear();
 							this.$bit.session.clear();
 							this.$router.push('/login');
+							if (tempSelectList) {
+									this.$bit.storage.setItem('tempSelectList', tempSelectList);
+								}
 						}
 					}, 0);
 					return false;
