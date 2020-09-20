@@ -504,7 +504,6 @@ export default {
 				...this.$route.query,
 				...{ ywxh: this.ywxh, hdjdydm: this.hdjdydm, hxh: this.hxh }
 			};
-						console.log(520,data)
 			await this.$api.getHouseDetail(data).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					//判断房屋是否存在
@@ -512,6 +511,55 @@ export default {
 						await this.$loading.hide();
 						await this.$confirm('无房屋信息!',[{text:'知道了',onPress:()=>{
 							this.$bit.router.back();
+						}}]);
+						return false;
+					}
+					//四大权利及权利人是否一致
+					if(this.modulesData.yd_gr.length>=4){
+						let qlr_syq = this.modulesData.yd_gr.filter(item=>{return item.grlb=='出让方';})[0];
+						let qlr_syq_str = `${qlr_syq.grqch}_${qlr_syq.zjhm}_${qlr_syq.zjlb}`;
+						let canNext = true;
+						let hasSyqr = false;
+						let hasDyqr = false;
+						let hasYyqr = false;
+						let hasXzqr = false;
+						this.modulesData.yd_gr.forEach(val=>{
+							if(val.grlb=='出让方'){
+								hasSyqr = true;
+								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+									canNext = false;
+								}
+							}
+							if(val.grlb=='抵押人'){
+								hasDyqr = true;
+								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+									canNext = false;
+								}
+							}
+							if(val.grlb=='出租方'){
+								hasYyqr = true;
+								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+									canNext = false;
+								}
+							}
+							if(val.grlb=='被限制方'){
+								hasXzqr = true;
+								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+									canNext = false;
+								}
+							}
+						});
+						if(!(canNext&&hasSyqr&&hasDyqr&&hasYyqr&&hasXzqr)){
+							await this.$loading.hide();
+							await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
+								await this.$bit.router.back();
+							}}]);
+							return false;
+						}
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
+							await this.$bit.router.back();
 						}}]);
 						return false;
 					}
