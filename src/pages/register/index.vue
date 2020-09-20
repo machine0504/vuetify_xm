@@ -63,6 +63,7 @@ export default {
   width: 55%;
   max-width: 250px;
   margin: 0 auto;
+  padding-top: 24px;
 }
 .v-input--selection-controls {
   margin-top: 0px !important;
