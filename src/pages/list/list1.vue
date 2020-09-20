@@ -361,11 +361,17 @@ export default {
 		async goApplyFn(item){
 			let path ;
 			if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
-			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-			    	path = "/applyzy_gov";//转移 政府
-			    }else{
-			    	path = "/applyzy_self";//转移 自行成交
-			    } 
+				if(item.sfdy=='否'&&item.sfcf=='否'){
+					if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
+						path = "/applyzy_gov";//转移 政府
+					}else{
+						path = "/applyzy_self";//转移 自行成交
+					} 
+				}else{
+					await this.$loading.hide();
+					await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了'}]);
+				}
+			    
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更物") != -1){
