@@ -1,4 +1,5 @@
 import http from '../common/http'
+import {http_noLoadingAndErrorMsg} from '../common/http'
 
 //保存合同成功，提示信息
 export const SAVE_SUCCESS_MSG = "保存合同成功！";
@@ -87,9 +88,78 @@ export const queryContractDataByYwbh = (data) => {
 
 }
 
+export const queryContractDataByYwbh_noLoadingAndErrorMsg = (data) => {
+    return new Promise((resolve,reject) => {
+        http_noLoadingAndErrorMsg.post('/queryContractDataByYwbh', data).then((result) => {
+
+            console.log('result', result)
+            //处理结果防止null
+            if (!result.ywbh) {
+                result.ywbh = data.ywbh
+            }
+            if (!result.ywmcxh) {
+                result.ywmcxh = data.ywmcxh
+            }
+            if (!result.jjjg) {
+                result.jjjg = {}
+            }
+            if (!result.htnr) {
+                result.htnr = {}
+            }
+            if (!result.ysxx) {
+                result.ysxx = {}
+            }
+            if (!result.zrf || result.zrf.length === 0) {
+                result.zrf = [{
+                    zrfdlr: [{}]
+                }]
+            } else {
+                for (let i = 0; i < result.zrf.length; i++) {
+                    if (!result.zrf[i].zrfdlr) {
+                        result.zrf[i].zrfdlr = [{}]
+                    }
+                }
+            }
+            if (!result.srf || result.srf.length === 0) {
+                result.srf = [{
+                    srfdlr: [{}]
+                }]
+            } else {
+                for (let i = 0; i < result.srf.length; i++) {
+                    if (!result.srf[i].srfdlr) {
+                        result.srf[i].srfdlr = [{}]
+                    }
+                }
+            }
+
+            if (!result.zwr || result.zwr.length === 0) {
+                result.zwr = [{
+                    zwrdlr: [{}]
+                }]
+            } else {
+                for (let i = 0; i < result.zwr.length; i++) {
+                    if (!result.zwr[i].zwrdlr) {
+                        result.zwr[i].zwrdlr = [{}]
+                    }
+                }
+            }
+
+            if (!result.h || result.h.length === 0) {
+                result.h = [{}]
+            }
+
+            resolve(result)
+        }).catch(error => {
+            reject(error)
+        })
+    })
+
+}
+
 
 //合同保存
 export const saveContractData = (data) => http.post('/saveContractData', data)
+export const saveContractData_noLoadingAndErrorMsg = (data) => http_noLoadingAndErrorMsg.post('/saveContractData', data)
 
 
 //合同预览
@@ -168,6 +238,8 @@ export const contractWordToHtml = (fileName,base64file) => http.post('/contractW
 //查询合同的基本信息
 export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBaseData',{htlx,ywbh})
 
+export const queryContractBaseData_noLoadingAndErrorMsg  = (htlx,ywbh) => http_noLoadingAndErrorMsg.post('/queryContractBaseData',{htlx,ywbh})
+
 
 /**
  * 根据文档编码查询文档内容
@@ -199,6 +271,7 @@ export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBa
 
  */
 export const queryWdkeyandvalueByWdbm = (wdbm) => http.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
+export const queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg = (wdbm) => http_noLoadingAndErrorMsg.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
 
 //保存文档key和value
 export const updateWd = (obj) => http.post('/wd/addWd',obj)
@@ -209,62 +282,9 @@ export const getWdListByWdlbforYw = (wdlb,ywbh)=> http.post('/wd/getWdListByWdlb
 
 //新的查询合同历史数据接口
 export const newQueryContractHistoryData = (wdbm) => http.post('/newQueryContractHistoryData', {mbbm:wdbm})
-// export const newQueryContractHistoryData = (wdbm) => {
-//     console.log('queryHistory')
-//     return new Promise( resolve => {
-//         resolve({"privateData": {
-//                 "ht-input-1": [ {
-//                     "value":"记录值1",
-//                     "date":"2020-08-11 12:39:00",
-//                     "frequence": 1
-//                 },{
-//                     "value":"记录值2",
-//                     "date":"2020-08-11 12:39:00",
-//                     "frequence": 2
-//                 },{
-//                     "value":"记录值3",
-//                     "date":"2020-08-11 12:39:00",
-//                     "frequence":3
-//                 },{
-//                     "value":"记录值4",
-//                     "date":"2020-08-14 12:39:00",
-//                     "frequence": 3
-//                 },{
-//                     "value":"记录值5",
-//                     "date":"2020-08-15 12:39:00",
-//                     "frequence": 4
-//                 },{
-//                     "value":"记录值6",
-//                     "date":"2020-08-16 12:39:00",
-//                     "frequence": 4
-//                 },{
-//                     "value":"记录值7",
-//                     "date":"2020-08-17 12:39:00",
-//                     "frequence": 5
-//                 },{
-//                     "value":"记录值8",
-//                     "date":"2020-08-18 12:39:00",
-//                     "frequence": 6
-//                 },{
-//                     "value":"记录值9",
-//                     "date":"2020-08-19 12:39:00",
-//                     "frequence": 7
-//                 },{
-//                     "value":"记录值10",
-//                     "date":"2020-08-20 12:39:00",
-//                     "frequence": 8
-//                 },],
-//             },
-//             "publicData": {
-//                 "ht-input-1": [{
-//                     "value":"记录值1",
-//                     "date":"2020-08-20 12:29:00",
-//                     "frequence": 1
-//                 }],
-//             }
-//         })
-//     })
-// }
+
+export const newQueryContractHistoryData_noloadingAndErrorMsg = (wdbm) => http_noLoadingAndErrorMsg.post('/newQueryContractHistoryData', {mbbm:wdbm})
+
 
 //新的保存合同历史数据接口
 export const newSaveContractHistoryData = (data) => http.post('/newSaveContractHistoryData', {

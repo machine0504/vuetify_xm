@@ -2,7 +2,8 @@
   <v-container id="content" class="page-login" fluid>
     <v-container>
       <v-row class="applogo1" justify="center">
-				<img src="@/assets/applogo1.gif" style="width: 100%;"/>
+				<!-- <img src="@/assets/applogo1.gif" style="width: 100%;"/> -->
+        <v-img src="@/assets/applogo1.gif"></v-img>
       </v-row>
       <v-form ref="form" lazy-validation v-model="valid">
         <v-row>
@@ -202,7 +203,7 @@ export default {
 .applogo1 {
   width: 55%;
   max-width: 250px;
-  margin: auto;
+  margin: 0 auto;
   padding-top: 24px;
 }
 #content {

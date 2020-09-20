@@ -209,16 +209,66 @@ service.interceptors.response.use(async response => {
 export default service
 
 //定义一个没有返回值拦截器的axios实例，用于发送不关心返回值的的请求
-let  no_response_instance = axios.create();
-no_response_instance.interceptors.request.use( config => {
+let no_response_instance = axios.create();
+no_response_instance.interceptors.request.use(config => {
     config = Object.assign({
         bitload: true,
         baseURL: window.baseConfig.baseUrl,
         timeout: 120000
     }, config);
-    config.headers = { ...config.headers,
-        ...{ 'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : '' }
+    config.headers = {
+        ...config.headers,
+        ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
     return config;
-});
+}, error => Promise.reject(error));
 export const http_no_response = no_response_instance
+
+
+//定义一个没有返回值拦截器的axios实例，不使用全局loading 和 错误弹窗提示
+let noLoadingAndErrorMsg_instance = axios.create();
+noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
+    config = Object.assign({
+        bitload: true,
+        baseURL: window.baseConfig.baseUrl,
+        timeout: 120000
+    }, config);
+    config.headers = {
+        ...config.headers,
+        ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
+    }
+    return config;
+}, error => Promise.reject(error));
+
+
+//响应之后
+noLoadingAndErrorMsg_instance.interceptors.response.use(async response => {
+    if (response.config.url && response.config.url.endsWith('.json')) {
+        return Promise.resolve(response.data);
+    } else {
+        let res = response.data
+        if (res.type == 'success') {
+            if (res.data) {
+                return Promise.resolve(res.data);
+            } else {
+                return Promise.resolve(res);
+            }
+        } else if (res.type == 'nologin' || res.type == 'expire') {
+            return Promise.reject(res.msg)
+        } else {
+            if (response.config['errorHandle'] == false) {
+                return Promise.reject(res);
+            } else {
+                if (res['content']) {
+                    return Promise.reject(res.content)
+                } else if (res['msg']) {
+                    return Promise.reject(res.msg)
+                } else {
+                    return Promise.reject('返回格式不正确!')
+                }
+            }
+        }
+    }
+}, error => Promise.reject(error))
+
+export const http_noLoadingAndErrorMsg = noLoadingAndErrorMsg_instance
