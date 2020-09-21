@@ -308,7 +308,7 @@ let dyq = [
         children: zjtgItems,
     },
     {
-        name: '经济机构',
+        name: '经纪机构',
         id: 'jjjg',
         children: jjjgItems,
     },
@@ -346,7 +346,7 @@ let yyq = [
         children: zjtgItems,
     },
     {
-        name: '经济机构',
+        name: '经纪机构',
         id: 'jjjg',
         children: jjjgItems,
     },
@@ -464,7 +464,7 @@ let translateBaseData = (data) => {
     let zjtgResult = data.zjtg || []
     zjtgResult = zjtgResult[0] || {}
 
-    //经济机构
+    //经纪机构
     let jjjgResult = data.jjjg || []
     jjjgResult = jjjgResult[0] || {}
     return {
