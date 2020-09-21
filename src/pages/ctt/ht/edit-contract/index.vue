@@ -526,11 +526,11 @@ export default {
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false) {
+        async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false,isFirstInit = false) {
             if (!this.isReplaceByApplyInfo) {
                 return
             }
-            if (!this.isEditable) {
+            if (!this.isEditable && !isFirstInit) {
                 onlyYwInfo = true
             }
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
@@ -877,7 +877,7 @@ export default {
                 this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
 
-                await this.initHtContentInputText(editContentHtml, this.ywInfo)
+                await this.initHtContentInputText(editContentHtml, this.ywInfo,false,true)
                 //缓存一份原始的html,保存时使用
                 this.originHtml = editContentHtml
             }
