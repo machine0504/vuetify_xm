@@ -827,25 +827,33 @@ export default {
 		//确认 不保存
 		async ywConfirm(callback){
 			await this.$loading.show();
-			let tyjs;
+			let sfyd,qllb;
 			if(this.autofill=='jd_syq'){
-				tyjs = '将登所有权';
+				sfyd = '将登';
+				qllb = '所有权';
 			}else if(this.autofill=='jd_dyq'){
-				tyjs = '将登抵押权';
+				sfyd = '将登';
+				qllb = '抵押权';
 			}else if(this.autofill=='jd_yyq'){
-				tyjs = '将登用益权';
+				sfyd = '将登';
+				qllb = '用益权';
 			}else if(this.autofill=='jd_xzq'){
-				tyjs = '将登限制权';
+				sfyd = '将登';
+				qllb = '限制权';
 			}else if(this.autofill=='yd_syq'){
-				tyjs = '已登所有权';
+				sfyd = '已登';
+				qllb = '所有权';
 			}else if(this.autofill=='yd_dyq'){
-				tyjs = '已登抵押权';
+				sfyd = '将登';
+				qllb = '抵押权';
 			}else if(this.autofill=='yd_yyq'){
-				tyjs = '已登用益权';
+				sfyd = '将登';
+				qllb = '用益权';
 			}else if(this.autofill=='yd_xzq'){
-				tyjs = '已登限制权';
+				sfyd = '将登';
+				qllb = '限制权';
 			}
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,tyjs}).then(async res=>{
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...{sfyd,qllb}}).then(async res=>{
 				if (callback) {
 					callback();
 				}else{
@@ -865,26 +873,34 @@ export default {
 				await this.$loading.show();
 				this.yjData.type = null;
 				this.yjData.show = false;
-				let tyjs;
+				let sfyd,qllb;
 				if(this.autofill=='jd_syq'){
-					tyjs = '将登所有权';
+					sfyd = '将登';
+					qllb = '所有权';
 				}else if(this.autofill=='jd_dyq'){
-					tyjs = '将登抵押权';
+					sfyd = '将登';
+					qllb = '抵押权';
 				}else if(this.autofill=='jd_yyq'){
-					tyjs = '将登用益权';
+					sfyd = '将登';
+					qllb = '用益权';
 				}else if(this.autofill=='jd_xzq'){
-					tyjs = '将登限制权';
+					sfyd = '将登';
+					qllb = '限制权';
 				}else if(this.autofill=='yd_syq'){
-					tyjs = '已登所有权';
+					sfyd = '已登';
+					qllb = '所有权';
 				}else if(this.autofill=='yd_dyq'){
-					tyjs = '已登抵押权';
+					sfyd = '将登';
+					qllb = '抵押权';
 				}else if(this.autofill=='yd_yyq'){
-					tyjs = '已登用益权';
+					sfyd = '将登';
+					qllb = '用益权';
 				}else if(this.autofill=='yd_xzq'){
-					tyjs = '已登限制权';
+					sfyd = '将登';
+					qllb = '限制权';
 				}
 				await this.saveFn(async ()=>{
-					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,tyjs}).then(async res=>{
+					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb}}).then(async res=>{
 						await this.$loading.hide();
 						await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
 							await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
@@ -904,25 +920,33 @@ export default {
 				await this.$loading.show();
 				this.yjData.type = null;
 				this.yjData.show = false;
-				let tyjs;
+				let sfyd,qllb;
 				if(this.autofill=='jd_syq'){
-					tyjs = '将登所有权';
+					sfyd = '将登';
+					qllb = '所有权';
 				}else if(this.autofill=='jd_dyq'){
-					tyjs = '将登抵押权';
+					sfyd = '将登';
+					qllb = '抵押权';
 				}else if(this.autofill=='jd_yyq'){
-					tyjs = '将登用益权';
+					sfyd = '将登';
+					qllb = '用益权';
 				}else if(this.autofill=='jd_xzq'){
-					tyjs = '将登限制权';
+					sfyd = '将登';
+					qllb = '限制权';
 				}else if(this.autofill=='yd_syq'){
-					tyjs = '已登所有权';
+					sfyd = '已登';
+					qllb = '所有权';
 				}else if(this.autofill=='yd_dyq'){
-					tyjs = '已登抵押权';
+					sfyd = '将登';
+					qllb = '抵押权';
 				}else if(this.autofill=='yd_yyq'){
-					tyjs = '已登用益权';
+					sfyd = '将登';
+					qllb = '用益权';
 				}else if(this.autofill=='yd_xzq'){
-					tyjs = '已登限制权';
+					sfyd = '将登';
+					qllb = '限制权';
 				}
-				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,tyjs}).then(async res=>{
+				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb}}).then(async res=>{
 					await this.$loading.hide();
 					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
 						await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});

@@ -982,15 +982,19 @@ export default {
 				if(this.confirmData.yd_qlrsfty!=1){
 					//已登不同意
 					if(this.roleTypeData.isCjr=='是'){
-						let tyjs;
+						let sfyd,qllb;
 						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-							tyjs = '已登所有权';
+							sfyd = '已登';
+							qllb = '所有权';
 						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-							tyjs = '已登抵押权';
+							sfyd = '已登';
+							qllb = '抵押权';
 						}else if(this.ywdy.hddy.hdczqllb=='用益权'){
-							tyjs = '已登用益权';
+							sfyd = '已登';
+							qllb = '用益权';
 						}else if(this.ywdy.hddy.hdczqllb=='限制权'){
-							tyjs = '已登限制权';
+							sfyd = '已登';
+							qllb = '限制权';
 						}
 						if(this.roleTypeData.ydLen==1){
 							this.btnType = {
@@ -1005,7 +1009,7 @@ export default {
 												await this.saveFn(async ()=>{
 													await this.ywConfirm(async ()=>{
 														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-													},tyjs)													
+													},{sfyd,qllb})													
 												})
 											})	
 										}
@@ -1023,7 +1027,9 @@ export default {
 											await this.signature(async ()=>{
 												await this.$loading.show();
 												await this.saveFn(async ()=>{
-													await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
+													},{sfyd,qllb})	
 												})
 											})	
 										}
@@ -1038,6 +1044,20 @@ export default {
 						//有将登
 						if(this.confirmData.jd_qlrsfty!=1){
 							//将登不同意
+							let sfyd,qllb;
+							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+								sfyd = '已登';
+								qllb = '所有权';
+							}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+								sfyd = '已登';
+								qllb = '抵押权';
+							}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+								sfyd = '已登';
+								qllb = '用益权';
+							}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+								sfyd = '已登';
+								qllb = '限制权';
+							}
 							this.btnType = {
 								tip:``,
 								btns:[
@@ -1048,7 +1068,9 @@ export default {
 											await this.signature(async ()=>{
 												await this.$loading.show();
 												await this.saveFn(async ()=>{
-													await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+													},{sfyd,qllb})	
 												})
 											})	
 										}
@@ -1099,6 +1121,20 @@ export default {
 						}
 					}else{
 						//无将登
+						let sfyd,qllb;
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+							sfyd = '已登';
+							qllb = '所有权';
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+							sfyd = '已登';
+							qllb = '抵押权';
+						}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+							sfyd = '已登';
+							qllb = '用益权';
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+							sfyd = '已登';
+							qllb = '限制权';
+						}
 						this.btnType = {
 							tip:``,
 							btns:[
@@ -1109,7 +1145,9 @@ export default {
 										await this.signature(async ()=>{
 											await this.$loading.show();
 											await this.saveFn(async ()=>{
-												await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+												await this.ywConfirm(async ()=>{
+													await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+												},{sfyd,qllb})	
 											})
 										})	
 									}
@@ -1210,9 +1248,9 @@ export default {
 				});
 		},
 		//确认 20200922
-		async ywConfirm(callback,tyjs) {
+		async ywConfirm(callback,opt) {
 			await this.$loading.show();
-			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true ,tyjs}).then(async res => {
+			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true ,...opt}).then(async res => {
 					if (callback) {
 						callback();
 					} else {
