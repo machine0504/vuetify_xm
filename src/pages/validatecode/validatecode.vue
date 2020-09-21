@@ -887,7 +887,7 @@ export default {
 					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,tyjs}).then(async res=>{
 						await this.$loading.hide();
 						await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-							await this.$bit.router.replace('/list',{ywxh:this.ywxh});
+							await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
 						}}])
 					}).catch(async err=>{
 						await this.$loading.hide();
@@ -925,7 +925,7 @@ export default {
 				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,tyjs}).then(async res=>{
 					await this.$loading.hide();
 					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-						await this.$bit.router.replace('/list',{ywxh:this.ywxh});
+						await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
 					}}])
 				}).catch(async err=>{
 					await this.$loading.hide();

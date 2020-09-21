@@ -632,7 +632,7 @@ export default {
 						
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
-					let jdQl;
+					let jdQl,ydQl;
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						jdQl = 'jd_syq';
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
@@ -642,6 +642,16 @@ export default {
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 						//限制权暂无
 						jdQl = null;
+					}
+					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+						ydQl = 'yd_syq';
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						ydQl = 'yd_dyq';
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+						ydQl = 'yd_yyq';
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+						//限制权暂无
+						ydQl = null;
 					}
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
@@ -674,7 +684,7 @@ export default {
 										await this.signature(async ()=>{
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
-													await this.shareFn(this.ydStr,'/detail','');
+													await this.shareFn(this.ydStr,'/validatecode','autofill='+ydQl);
 												})
 											})
 										})
