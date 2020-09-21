@@ -979,6 +979,10 @@ export default {
 			
 			//登录人已登
 			if(this.roleTypeData.isYd=='是'){
+				this.btnType = {
+					btns: [],
+					tip: ''
+				};
 				if(this.confirmData.yd_qlrsfty!=1){
 					//已登不同意
 					if(this.roleTypeData.isCjr=='是'){
@@ -1160,6 +1164,7 @@ export default {
 			
 			//登录人将登 有将登的前提是已登都已同意
 			if(this.roleTypeData.isJd=='是'){
+				
 				if(this.confirmData.jd_qlrsfty==1){
 					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 						if(this.roleTypeData.hasDyqr=='是'){

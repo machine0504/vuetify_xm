@@ -533,7 +533,7 @@ export default {
 					hasDyqr = '否';
 				}
 				//判断当前业务是否可以扫码
-				if(this.ywdy.hddy.hdwzh=='首活动'&&this.autofill){
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.autofill){
 					if(this.autofill.indexOf('yd')!=-1){
 						this.btnType = {
 							tip:'确认以上信息如实有效!',
@@ -772,7 +772,7 @@ export default {
 								color:'primary',
 								fn:async ()=>{
 									await this.saveAndConfirm(async ()=>{
-										await this.shareFn(this.jdStr,'/detail','')
+										await this.shareFn(this.jdStr,'/validatecode','autofill=jd_syq')
 									});
 								}
 							}
@@ -788,11 +788,9 @@ export default {
 								str:`分享二维码给${this.ydStr}同意`,
 								color:'primary',
 								fn:async ()=>{
-									await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
-										await this.saveAndConfirm(async ()=>{
-											await this.shareFn(this.ydStr,'/detail','')
-										});
-									})
+									await this.saveAndConfirm(async ()=>{
+										await this.shareFn(this.ydStr,'/validatecode','autofill=yd_dyq')
+									});
 								}
 							}
 						]
