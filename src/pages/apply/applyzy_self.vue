@@ -632,32 +632,40 @@ export default {
 						
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
-					let jdQl,ydQl,tyjs;
+					let jdQl,ydQl,sfyd,qllb;
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						jdQl = 'jd_syq';
-						tyjs = '将登所有权';
+						sfyd = '将登';
+						qllb = '所有权';
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 						jdQl = 'jd_dyq';
-						tyjs = '将登抵押权';
+						sfyd = '将登';
+						qllb = '抵押权';
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 						jdQl = 'jd_yyq';
-						tyjs = '将登用益权';
+						sfyd = '将登';
+						qllb = '用益权';
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 						jdQl = 'jd_xzq';
-						tyjs = '将登限制权';
+						sfyd = '将登';
+						qllb = '限制权';
 					}
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						ydQl = 'yd_syq';
-						tyjs = '已登所有权';
+						sfyd = '已登';
+						qllb = '所有权';
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 						ydQl = 'yd_dyq';
-						tyjs = '已登所有权';
+						sfyd = '已登';
+						qllb = '抵押权';
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 						ydQl = 'yd_yyq';
-						tyjs = '已登所有权';
+						sfyd = '已登';
+						qllb = '用益权';
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
 						ydQl = 'yd_xzq';
-						tyjs = '已登所有权';
+						sfyd = '已登';
+						qllb = '限制权';
 					}
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
@@ -672,7 +680,7 @@ export default {
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
 													await this.shareFn(this.jdStr,'/validatecode','autofill='+jdQl);
-												},tyjs)
+												},{sfyd,qllb})
 											})
 										})
 									}
@@ -691,7 +699,7 @@ export default {
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
 													await this.shareFn(this.ydStr,'/validatecode','autofill='+ydQl);
-												},tyjs)
+												},{sfyd,qllb})
 											})
 										})
 									}
@@ -746,8 +754,8 @@ export default {
 			//console.log(this.modulesData)
 		},
 		//确认
-		async ywConfirm(callback,tyjs){
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,tyjs}).then(async res=>{
+		async ywConfirm(callback,opt){
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...opt}).then(async res=>{
 				await this.$loading.hide();
 				if (callback) {callback();}
 			}).catch(async err=>{
