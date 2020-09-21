@@ -45,6 +45,7 @@
 				let postData = {
 					query: {
 						zt: 1,
+						ywxh: this.ywxh,
 					}
 				};
 				this.p_loadMore(this, "ziyuanItems", "/wd/queryWdList", postData, ifRefresh, null)
