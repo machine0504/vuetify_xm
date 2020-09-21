@@ -982,23 +982,55 @@ export default {
 				if(this.confirmData.yd_qlrsfty!=1){
 					//已登不同意
 					if(this.roleTypeData.isCjr=='是'){
-						this.btnType = {
-							tip:``,
-							btns:[
-								{
-									str:`分享二维码给${ydStr}`,
-									color:'primary',
-									fn:async ()=>{
-										await this.signature(async ()=>{
-											await this.$loading.show();
-											await this.saveFn(async ()=>{
-												await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
-											})
-										})	
-									}
-								}
-							]
+						let tyjs;
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+							tyjs = '已登所有权';
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+							tyjs = '已登抵押权';
+						}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+							tyjs = '已登用益权';
+						}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+							tyjs = '已登限制权';
 						}
+						if(this.roleTypeData.ydLen==1){
+							this.btnType = {
+								tip:``,
+								btns:[
+									{
+										str:`分享二维码给${jdStr}`,
+										color:'primary',
+										fn:async ()=>{
+											await this.signature(async ()=>{
+												await this.$loading.show();
+												await this.saveFn(async ()=>{
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+													},tyjs)													
+												})
+											})	
+										}
+									}
+								]
+							}
+						}else if(this.roleTypeData.ydLen>1){
+							this.btnType = {
+								tip:``,
+								btns:[
+									{
+										str:`分享二维码给${ydStr}`,
+										color:'primary',
+										fn:async ()=>{
+											await this.signature(async ()=>{
+												await this.$loading.show();
+												await this.saveFn(async ()=>{
+													await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
+												})
+											})	
+										}
+									}
+								]
+							}
+						}	
 					}				
 				}else{
 					//已登都同意
@@ -1177,32 +1209,26 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//确认
-		async ywConfirm(callback) {
-			//签名
-			await this.signature(async () => {
-				await this.$loading.show();
-				await this.$api
-					.ywConfirm({ ywbh: this.ywbh, sfty: true })
-					.then(async res => {
-						if (callback) {
-							callback();
-						} else {
-							await this.$loading.hide();
-							await this.$confirm('确认成功', [
-								{
-									text: '知道了',
-									onPress: async () => {
-										await this.init();
-									}
-								}
-							]);
-						}
-					})
-					.catch(async err => {
+		//确认 20200922
+		async ywConfirm(callback,tyjs) {
+			await this.$loading.show();
+			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true ,tyjs}).then(async res => {
+					if (callback) {
+						callback();
+					} else {
 						await this.$loading.hide();
-					});
-			});
+						await this.$confirm('确认成功', [
+							{
+								text: '知道了',
+								onPress: async () => {
+									await this.init();
+								}
+							}
+						]);
+					}
+				}).catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//不同意 重置所有
 		async ywDisagree() {
