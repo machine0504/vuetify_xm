@@ -66,10 +66,10 @@
 						</template >
 						
 						<!-- 将登人 -->
-						<template v-if="sort.module=='jd_gr'&&sort.qllb!='抵押权'">
+						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb!='抵押权'">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
-						<template v-if="sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
+						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
@@ -182,7 +182,8 @@
 							</v-col>
 							<v-col class="pa-0 px-0 pt-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: center;align-items: center;">
 								<v-btn class="px-5 mx-2" large min-width="100" color="error" @click="yjData.show = false">取消</v-btn>
-								<v-btn class="px-5 mx-2" large min-width="100" color="primary" @click="ywDisagree">提交意见</v-btn>
+								<v-btn class="px-5 mx-2" large min-width="100" color="primary" v-if="yjData.type == 'yd'" @click="ywDisagree1">提交意见1</v-btn>
+								<v-btn class="px-5 mx-2" large min-width="100" color="primary" v-if="yjData.type == 'jd'" @click="ywDisagree">提交意见</v-btn>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -327,9 +328,9 @@ export default {
 						await this.getPageConfigFn(async()=>{
 							await this.getZjlbFn(async()=>{
 								await this.getDetailDataFn(async ()=>{
-									await this.getRightHolderConfirmData(async ()=>{
-										await this.queryhtpageFn();
-									});
+									await this.queryhtpageFn(async ()=>{
+										await this.getRightHolderConfirmData();
+									})	
 								});
 							});
 						});
@@ -532,44 +533,43 @@ export default {
 					hasDyqr = '否';
 				}
 				//判断当前业务是否可以扫码
-				if(this.ywdy.hddy.hdwzh=='首活动'){
-					if(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-						//转移
-						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-							//并案
-							if(+this.confirmData.yd_qlrsfty==1&&hasDyqr=='否'&&this.autofill=='jd_syq'){
-								console.log('当前业务:并案syq扫码')
-								if(callback){callback()}	
-							}else if(+this.confirmData.yd_qlrsfty==1&&this.modulesData.jd_gr.length>0&&this.autofill=='jd_dyq'){
-								console.log('当前业务:并案dyq扫码')
-								if(callback){callback()}
-							}else{
-								await this.$loading.hide();
-								await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
-									this.$bit.router.back();
-								}}])
-							}
-						}else{
-							//纯转移
-							if(+this.confirmData.yd_qlrsfty==1&&(this.autofill=='jd_syq'||this.autofill=='jd_dyq')){
-								console.log('当前业务:转移扫码')
-								if(callback){callback()}	
-							}else{
-								await this.$loading.hide();
-								await this.$confirm('状态发生变化,二维码已失效!',[{text:'知道了',onPress:()=>{
-									this.$bit.router.back();
-								}}])
-							}
+				if(this.ywdy.hddy.hdwzh=='首活动'&&this.autofill){
+					if(this.autofill.indexOf('yd')!=-1){
+						this.btnType = {
+							tip:'确认以上信息如实有效!',
+							btns:[
+								{
+									str:'不同意',
+									color:'error',
+									fn:async ()=>{
+										await this.disagreeDialogShow('yd');
+									}
+								},
+								{
+									str:'同意',
+									color:'primary',
+									fn:async ()=>{
+										await this.ywConfirm();
+									}
+								}
+							]
 						}
-					}else{
+						this.isLoad = false;
 						await this.$loading.hide();
-						await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
-							this.$bit.router.back();
-						}}])
-					}	
+					}
+					if(this.autofill.indexOf('jd')!=-1){
+						this.btnTypeFn(async ()=>{
+							//自动添加当前人
+							this.autoFillFn(async ()=>{
+								this.isLoad = false;
+								await this.$loading.hide();
+							})
+						})
+					}
+					
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('该业务已提交,二维码失效!',[{text:'知道了',onPress:()=>{
+					await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
 						this.$bit.router.back();
 					}}])
 				}
@@ -751,7 +751,7 @@ export default {
 								str:'不同意',
 								color:'error',
 								fn:async ()=>{
-									await this.disagreeDialogShow();
+									await this.disagreeDialogShow('jd');
 								}
 							},
 							{
@@ -807,7 +807,7 @@ export default {
 								str:'不同意',
 								color:'error',
 								fn:async ()=>{
-									await this.disagreeDialogShow();
+									await this.disagreeDialogShow('jd');
 								}
 							},
 							{
@@ -824,10 +824,28 @@ export default {
 			
 			if(callback){callback()}
 		},
-		//确认
+		//确认 不保存
 		async ywConfirm(callback){
 			await this.$loading.show();
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
+			let tyjs;
+			if(this.autofill=='jd_syq'){
+				tyjs = '将登所有权';
+			}else if(this.autofill=='jd_dyq'){
+				tyjs = '将登抵押权';
+			}else if(this.autofill=='jd_yyq'){
+				tyjs = '将登用益权';
+			}else if(this.autofill=='jd_xzq'){
+				tyjs = '将登限制权';
+			}else if(this.autofill=='yd_syq'){
+				tyjs = '已登所有权';
+			}else if(this.autofill=='yd_dyq'){
+				tyjs = '已登抵押权';
+			}else if(this.autofill=='yd_yyq'){
+				tyjs = '已登用益权';
+			}else if(this.autofill=='yd_xzq'){
+				tyjs = '已登限制权';
+			}
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,tyjs}).then(async res=>{
 				if (callback) {
 					callback();
 				}else{
@@ -840,41 +858,94 @@ export default {
 				await this.$loading.hide();
 			})
 		},
-		//不同意
+		//不同意 保存
 		async ywDisagree(){
 			await document.activeElement.blur();
 			if(this.yjData.yjnr!=''&&this.yjData.yjnr!=' '&&this.yjData.yjnr!=null&&this.yjData.yjnr!=undefined){
 				await this.$loading.show();
+				this.yjData.type = null;
 				this.yjData.show = false;
+				let tyjs;
+				if(this.autofill=='jd_syq'){
+					tyjs = '将登所有权';
+				}else if(this.autofill=='jd_dyq'){
+					tyjs = '将登抵押权';
+				}else if(this.autofill=='jd_yyq'){
+					tyjs = '将登用益权';
+				}else if(this.autofill=='jd_xzq'){
+					tyjs = '将登限制权';
+				}else if(this.autofill=='yd_syq'){
+					tyjs = '已登所有权';
+				}else if(this.autofill=='yd_dyq'){
+					tyjs = '已登抵押权';
+				}else if(this.autofill=='yd_yyq'){
+					tyjs = '已登用益权';
+				}else if(this.autofill=='yd_xzq'){
+					tyjs = '已登限制权';
+				}
 				await this.saveFn(async ()=>{
-					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,optType:'clearAll'}).then(async res=>{
-						await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr}).then(async res=>{
-							await this.$loading.hide();
-							await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-								await this.$bit.router.replace('/list',{ywxh:this.ywxh});
-							}}])
-						}).catch(async err=>{
-							await this.$loading.hide();
-						})	
+					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,tyjs}).then(async res=>{
+						await this.$loading.hide();
+						await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
+							await this.$bit.router.replace('/list',{ywxh:this.ywxh});
+						}}])
 					}).catch(async err=>{
 						await this.$loading.hide();
-					})
+					})	
+				})
+			}else{
+				await this.$message.warning('请输入不同意的原因!')
+			}
+		},
+		//不同意 不保存
+		async ywDisagree1(){
+			await document.activeElement.blur();
+			if(this.yjData.yjnr!=''&&this.yjData.yjnr!=' '&&this.yjData.yjnr!=null&&this.yjData.yjnr!=undefined){
+				await this.$loading.show();
+				this.yjData.type = null;
+				this.yjData.show = false;
+				let tyjs;
+				if(this.autofill=='jd_syq'){
+					tyjs = '将登所有权';
+				}else if(this.autofill=='jd_dyq'){
+					tyjs = '将登抵押权';
+				}else if(this.autofill=='jd_yyq'){
+					tyjs = '将登用益权';
+				}else if(this.autofill=='jd_xzq'){
+					tyjs = '将登限制权';
+				}else if(this.autofill=='yd_syq'){
+					tyjs = '已登所有权';
+				}else if(this.autofill=='yd_dyq'){
+					tyjs = '已登抵押权';
+				}else if(this.autofill=='yd_yyq'){
+					tyjs = '已登用益权';
+				}else if(this.autofill=='yd_xzq'){
+					tyjs = '已登限制权';
+				}
+				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,tyjs}).then(async res=>{
+					await this.$loading.hide();
+					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
+						await this.$bit.router.replace('/list',{ywxh:this.ywxh});
+					}}])
+				}).catch(async err=>{
+					await this.$loading.hide();
 				})
 			}else{
 				await this.$message.warning('请输入不同意的原因!')
 			}
 		},
 		//不同意弹框
-		async disagreeDialogShow(){
+		async disagreeDialogShow(type){
 			await document.activeElement.blur();
 			if(this.$refs.form.validate()){
+				this.yjData.type = type;
 				this.yjData.show = true;
 			}else{
 				await this.$bit.scrollToErr();
 			}
 		},
 		//根据ywbh获取合同
-		async queryhtpageFn(){
+		async queryhtpageFn(callback){
 			let dqwqlb = '';
 			if(this.autofill=='jd_syq'){
 				dqwqlb = '所有权';
@@ -899,13 +970,7 @@ export default {
 				if(res.htyl){
 					this.htyl = res.htyl?res.htyl:null;
 				}
-				this.btnTypeFn(async ()=>{
-					//自动添加当前人
-					this.autoFillFn(async ()=>{
-						this.isLoad = false;
-						await this.$loading.hide();
-					})
-				})
+				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
