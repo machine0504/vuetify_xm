@@ -853,7 +853,14 @@ export default {
 				sfyd = '已登';
 				qllb = '限制权';
 			}
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...{sfyd,qllb}}).then(async res=>{
+			//增加传入grlb 未知问题
+			let grlb;
+			if(this.autofill.indexOf('jd')!=-1){
+				grlb = this.roleTypeData.roleJd;
+			}else if(this.autofill.indexOf('yd')!=-1){
+				grlb = this.roleTypeData.roleYd;
+			}
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...{sfyd,qllb,grlb}}).then(async res=>{
 				if (callback) {
 					callback();
 				}else{
@@ -899,8 +906,15 @@ export default {
 					sfyd = '已登';
 					qllb = '限制权';
 				}
+				//增加传入grlb 未知问题
+				let grlb;
+				if(this.autofill.indexOf('jd')!=-1){
+					grlb = this.roleTypeData.roleJd;
+				}else if(this.autofill.indexOf('yd')!=-1){
+					grlb = this.roleTypeData.roleYd;
+				}
 				await this.saveFn(async ()=>{
-					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb}}).then(async res=>{
+					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
 						await this.$loading.hide();
 						await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
 							await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
@@ -946,7 +960,14 @@ export default {
 					sfyd = '已登';
 					qllb = '限制权';
 				}
-				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb}}).then(async res=>{
+				//增加传入grlb 未知问题
+				let grlb;
+				if(this.autofill.indexOf('jd')!=-1){
+					grlb = this.roleTypeData.roleJd;
+				}else if(this.autofill.indexOf('yd')!=-1){
+					grlb = this.roleTypeData.roleYd;
+				}
+				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
 					await this.$loading.hide();
 					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
 						await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});

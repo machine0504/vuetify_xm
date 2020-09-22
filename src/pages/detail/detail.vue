@@ -1004,6 +1004,8 @@ export default {
 							sfyd = '已登';
 							qllb = '限制权';
 						}
+						//增加传入grlb 未知问题
+						let grlb = this.roleTypeData.roleYd;
 						if(this.roleTypeData.ydLen==1&&this.roleTypeData.isYdXgr=='是'){
 							this.btnType = {
 								tip:``,
@@ -1017,7 +1019,7 @@ export default {
 												await this.saveFn(async ()=>{
 													await this.ywConfirm(async ()=>{
 														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-													},{sfyd,qllb})													
+													},{sfyd,qllb,grlb})													
 												})
 											})	
 										}
@@ -1037,7 +1039,7 @@ export default {
 												await this.saveFn(async ()=>{
 													await this.ywConfirm(async ()=>{
 														await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
-													},{sfyd,qllb})	
+													},{sfyd,qllb,grlb})	
 												})
 											})	
 										}
@@ -1066,6 +1068,8 @@ export default {
 								sfyd = '已登';
 								qllb = '限制权';
 							}
+							//增加传入grlb 未知问题
+							let grlb = this.roleTypeData.roleYd;
 							this.btnType = {
 								tip:``,
 								btns:[
@@ -1078,7 +1082,7 @@ export default {
 												await this.saveFn(async ()=>{
 													await this.ywConfirm(async ()=>{
 														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-													},{sfyd,qllb})	
+													},{sfyd,qllb,grlb})	
 												})
 											})	
 										}
@@ -1148,6 +1152,8 @@ export default {
 							sfyd = '已登';
 							qllb = '限制权';
 						}
+						//增加传入grlb 未知问题
+						let grlb = this.roleTypeData.roleYd;
 						this.btnType = {
 							tip:``,
 							btns:[
@@ -1160,7 +1166,7 @@ export default {
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
 													await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-												},{sfyd,qllb})	
+												},{sfyd,qllb,grlb})	
 											})
 										})	
 									}
@@ -1268,7 +1274,7 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//确认 20200922
+		//确认 20200922 修改
 		async ywConfirm(callback,opt) {
 			await this.$loading.show();
 			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true ,...opt}).then(async res => {

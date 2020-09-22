@@ -632,7 +632,7 @@ export default {
 						
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
-					let jdQl,ydQl,sfyd,qllb;
+					let jdQl,ydQl,sfyd,qllb,grlb;
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						jdQl = 'jd_syq';
 						sfyd = '将登';
@@ -667,6 +667,7 @@ export default {
 						sfyd = '已登';
 						qllb = '限制权';
 					}
+					grlb = this.returnGRLBFn();
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
 						this.btnType={
@@ -680,7 +681,7 @@ export default {
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
 													await this.shareFn(this.jdStr,'/validatecode','autofill='+jdQl);
-												},{sfyd,qllb})
+												},{sfyd,qllb,grlb})
 											})
 										})
 									}
@@ -699,7 +700,7 @@ export default {
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
 													await this.shareFn(this.ydStr,'/validatecode','autofill='+ydQl);
-												},{sfyd,qllb})
+												},{sfyd,qllb,grlb})
 											})
 										})
 									}
@@ -715,6 +716,17 @@ export default {
 				await this.$confirm('缺少业务编号',[{text:'知道了'}]);
 			}
 			
+		},
+		//根据hddy操作类别返回当前的个人类别
+		returnGRLBFn(){
+			this.modulesData.yd_gr.forEach(val=>{
+				if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
+					if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+						console.log(8888,val.grlb)
+						return val.grlb;
+					}
+				}
+			})
 		},
 		//保存业务
 		async saveFn(callback) {
