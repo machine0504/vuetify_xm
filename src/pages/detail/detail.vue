@@ -1096,7 +1096,9 @@ export default {
 													str:`分享二维码给${jdStr1}`,
 													color:'primary',
 													fn:async ()=>{
-														await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+														await this.signature(async ()=>{
+															await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+														})
 													}
 												}
 											]
@@ -1114,7 +1116,10 @@ export default {
 													str:`提交管理部门`,
 													color:'primary',
 													fn:async ()=>{
-														await this.submitFn();
+														await this.signature(async ()=>{
+															await this.submitFn();
+														})
+														
 													}
 												}
 											]
@@ -1177,7 +1182,9 @@ export default {
 											str:`提交管理部门`,
 											color:'primary',
 											fn:async ()=>{
-												await this.submitFn();
+												await this.signature(async ()=>{
+													await this.submitFn();
+												})
 											}
 										}
 									]
@@ -1193,7 +1200,10 @@ export default {
 											str:`分享二维码给${jdStr1}`,
 											color:'primary',
 											fn:async ()=>{
-												await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+												await this.signature(async ()=>{
+													await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+												})
+												
 											}
 										}
 									]
@@ -1209,7 +1219,10 @@ export default {
 									str:`提交管理部门`,
 									color:'primary',
 									fn:async ()=>{
-										await this.submitFn();
+										await this.signature(async ()=>{
+											await this.submitFn();
+										})
+										
 									}
 								}
 							]
