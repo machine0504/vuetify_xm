@@ -549,7 +549,9 @@ export default {
 									str:'同意',
 									color:'primary',
 									fn:async ()=>{
-										await this.ywConfirm();
+										await this.signature(async ()=>{
+											await this.ywConfirm();
+										})
 									}
 								}
 							]
