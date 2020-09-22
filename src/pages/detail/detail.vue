@@ -978,7 +978,7 @@ export default {
 			//目前创建人 是已登发起
 			
 			//登录人已登
-			if(this.roleTypeData.isYd=='是'){
+			if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isYdXgr=='是'){
 				this.btnType = {
 					btns: [],
 					tip: ''
@@ -1163,8 +1163,7 @@ export default {
 			}
 			
 			//登录人将登 有将登的前提是已登都已同意
-			if(this.roleTypeData.isJd=='是'){
-				
+			if(this.roleTypeData.isJd=='是'&&this.roleTypeData.isJdXgr=='是'){	
 				if(this.confirmData.jd_qlrsfty==1){
 					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 						if(this.roleTypeData.hasDyqr=='是'){
