@@ -69,7 +69,7 @@
 						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb!='抵押权'">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
-						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
+						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill.indexOf('dyq')!=-1">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
@@ -844,13 +844,13 @@ export default {
 				sfyd = '已登';
 				qllb = '所有权';
 			}else if(this.autofill=='yd_dyq'){
-				sfyd = '将登';
+				sfyd = '已登';
 				qllb = '抵押权';
 			}else if(this.autofill=='yd_yyq'){
-				sfyd = '将登';
+				sfyd = '已登';
 				qllb = '用益权';
 			}else if(this.autofill=='yd_xzq'){
-				sfyd = '将登';
+				sfyd = '已登';
 				qllb = '限制权';
 			}
 			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...{sfyd,qllb}}).then(async res=>{
@@ -890,13 +890,13 @@ export default {
 					sfyd = '已登';
 					qllb = '所有权';
 				}else if(this.autofill=='yd_dyq'){
-					sfyd = '将登';
+					sfyd = '已登';
 					qllb = '抵押权';
 				}else if(this.autofill=='yd_yyq'){
-					sfyd = '将登';
+					sfyd = '已登';
 					qllb = '用益权';
 				}else if(this.autofill=='yd_xzq'){
-					sfyd = '将登';
+					sfyd = '已登';
 					qllb = '限制权';
 				}
 				await this.saveFn(async ()=>{
@@ -937,13 +937,13 @@ export default {
 					sfyd = '已登';
 					qllb = '所有权';
 				}else if(this.autofill=='yd_dyq'){
-					sfyd = '将登';
+					sfyd = '已登';
 					qllb = '抵押权';
 				}else if(this.autofill=='yd_yyq'){
-					sfyd = '将登';
+					sfyd = '已登';
 					qllb = '用益权';
 				}else if(this.autofill=='yd_xzq'){
-					sfyd = '将登';
+					sfyd = '已登';
 					qllb = '限制权';
 				}
 				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb}}).then(async res=>{

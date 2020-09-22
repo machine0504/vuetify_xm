@@ -739,8 +739,8 @@ export default {
 			this.modulesData.jd_gr.forEach(val => {
 				if (this.grInfo.dwinfo) {
 					if (val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm) {
-						this.roleTypeData.isJd = '是';
 						if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
+							this.roleTypeData.isJd = '是';
 							if (val.qllb == '所有权') {
 								this.roleTypeData.roleJd = this.roleTypeData.roleJd == '抵押权人' ? '抵押权人' : val.grlb;
 							}
@@ -749,14 +749,15 @@ export default {
 							}
 						} else {
 							if (val.qllb == this.ywdy.hddy.hdczqllb) {
+								this.roleTypeData.isJd = '是';
 								this.roleTypeData.roleJd = val.grlb;
 							}
 						}
 					}
 				} else {
 					if (val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
-						this.roleTypeData.isJd = '是';
 						if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
+							this.roleTypeData.isJd = '是';
 							if (val.qllb == '所有权') {
 								this.roleTypeData.roleJd = this.roleTypeData.roleJd == '抵押权人' ? '抵押权人' : val.grlb;
 							}
@@ -765,6 +766,7 @@ export default {
 							}
 						} else {
 							if (val.qllb == this.ywdy.hddy.hdczqllb) {
+								this.roleTypeData.isJd = '是';
 								this.roleTypeData.roleJd = val.grlb;
 							}
 						}
@@ -773,7 +775,7 @@ export default {
 				if (val.grlb == '抵押权人' && this.ywdy.hddy.hdczqllb.indexOf('抵押权') != -1) {
 					this.roleTypeData.hasDyqr = '是';
 				}
-				if (!jd_gr_arr.includes(val.zjhm) && val.grlb.indexOf('代理') == -1) {
+				if (!jd_gr_arr.includes(val.zjhm) &&val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
 					jd_gr_arr.push(val.zjhm);
 				}
 			});
@@ -782,8 +784,8 @@ export default {
 			this.modulesData.yd_gr.forEach(val => {
 				if (this.grInfo.dwinfo) {
 					if (val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm) {
-						this.roleTypeData.isYd = '是';
 						if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
+							this.roleTypeData.isYd = '是';
 							if (val.qllb == '所有权') {
 								this.roleTypeData.roleYd = this.roleTypeData.roleYd == '抵押人' ? '抵押人' : val.grlb;
 							}
@@ -792,14 +794,15 @@ export default {
 							}
 						} else {
 							if (val.qllb == this.ywdy.hddy.hdczqllb) {
+								this.roleTypeData.isYd = '是';
 								this.roleTypeData.roleYd = val.grlb;
 							}
 						}
 					}
 				} else {
 					if (val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
-						this.roleTypeData.isYd = '是';
 						if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
+							this.roleTypeData.isYd = '是';
 							if (val.qllb == '所有权') {
 								this.roleTypeData.roleYd = this.roleTypeData.roleYd == '抵押人' ? '抵押人' : val.grlb;
 							}
@@ -808,6 +811,7 @@ export default {
 							}
 						} else {
 							if (val.qllb == this.ywdy.hddy.hdczqllb) {
+								this.roleTypeData.isYd = '是';
 								this.roleTypeData.roleYd = val.grlb;
 							}
 						}
@@ -978,7 +982,7 @@ export default {
 			//目前创建人 是已登发起
 			
 			//登录人已登
-			if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isYdXgr=='是'){
+			if(this.roleTypeData.isYd=='是'){
 				this.btnType = {
 					btns: [],
 					tip: ''
@@ -1000,7 +1004,7 @@ export default {
 							sfyd = '已登';
 							qllb = '限制权';
 						}
-						if(this.roleTypeData.ydLen==1){
+						if(this.roleTypeData.ydLen==1&&this.roleTypeData.isYdXgr=='是'){
 							this.btnType = {
 								tip:``,
 								btns:[
@@ -1020,7 +1024,7 @@ export default {
 									}
 								]
 							}
-						}else if(this.roleTypeData.ydLen>1){
+						}else if(this.roleTypeData.ydLen>1&&this.roleTypeData.isYdXgr=='是'){
 							this.btnType = {
 								tip:``,
 								btns:[
@@ -1046,7 +1050,7 @@ export default {
 					//已登都同意
 					if(this.roleTypeData.jdLen>0){
 						//有将登
-						if(this.confirmData.jd_qlrsfty!=1){
+						if(this.confirmData.jd_qlrsfty!=1&&this.roleTypeData.isYdXgr=='是'){
 							//将登不同意
 							let sfyd,qllb;
 							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
@@ -1088,7 +1092,7 @@ export default {
 									//提交。。。
 								}else{
 									//商品房 房主分享给抵押权人 存量房消费者分享二维码给银行
-									if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){
+									if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1)&&this.roleTypeData.isYdXgr=='是'){
 										this.btnType = {
 											tip:`确认所有${jdStr}扫码完成后,再分享!`,
 											btns:[
@@ -1131,7 +1135,7 @@ export default {
 					}else{
 						//无将登
 						let sfyd,qllb;
-						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.roleTypeData.isYdXgr=='是'){
 							sfyd = '已登';
 							qllb = '所有权';
 						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
@@ -1168,7 +1172,7 @@ export default {
 			}
 			
 			//登录人将登 有将登的前提是已登都已同意
-			if(this.roleTypeData.isJd=='是'&&this.roleTypeData.isJdXgr=='是'){	
+			if(this.roleTypeData.isJd=='是'){	
 				if(this.confirmData.jd_qlrsfty==1){
 					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
 						if(this.roleTypeData.hasDyqr=='是'){
@@ -1192,7 +1196,7 @@ export default {
 							}
 						}else{
 							//商品房 房主分享给抵押权人 存量房消费者分享二维码给银行
-							if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){
+							if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&this.roleTypeData.isJdXgr=='是'){
 								this.btnType = {
 									tip:`确认所有${jdStr}扫码完成后,再分享!`,
 									btns:[
@@ -1210,7 +1214,7 @@ export default {
 								}
 							}
 						}
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.roleTypeData.roleJd=='抵押权人'){
 						//银行提交
 						this.btnType = {
 							tip:`确认以上信息如实有效`,
