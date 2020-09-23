@@ -111,11 +111,6 @@ export default {
 			// alert(JSON.stringify(this.userInfo));
 			let queObj;
 			queObj = JSON.parse(JSON.stringify(this.$route.query));
-			if(this.userInfo.type != 'success'){
-				await this.$confirm('登录失败,请稍后重试!',[{text:'知道了',onPress:()=>{
-					sc.close();//退出当前 WebView
-				}}])
-			}
 			if(this.userInfo.data.token){
 				await this.$bit.storage.setItem('isLogin', true);
 				await this.$bit.storage.setItem('isToken', this.userInfo.data.token);
@@ -125,13 +120,15 @@ export default {
 				await this.$store.commit('userInfo/set', this.userInfo.data);
 				let replaceUrl = '/index' + this.$bit.transformObjToUrl(queObj);
 				await this.$bit.router.replace(replaceUrl);
-			}else if(this.userInfo.data.number == 0){//未实名
+			}else if(this.userInfo.data.realNameStatus == 0 || this.userInfo.data.data.realNameStatus == 0){//未实名
 				await this.$confirm('未实名,请先进行实名!',[{text:'知道了',onPress:()=>{
 					sc.close();//退出当前 WebView
+					return;
 				}}])
 			}else{
 				await this.$confirm('登录失败,请重新进入!',[{text:'知道了',onPress:()=>{
 					sc.close();//退出当前 WebView
+					return;
 				}}])
 			}
 
