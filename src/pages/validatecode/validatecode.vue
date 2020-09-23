@@ -890,7 +890,7 @@ export default {
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('确认成功',[{text:'知道了',onPress:async()=>{
-						await this.init();
+						await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh})
 					}}])
 				}
 			}).catch(async err=>{
@@ -941,7 +941,7 @@ export default {
 					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:'不同意',yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
 						await this.$loading.hide();
 						await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-							await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
+							await this.$bit.router.back();
 						}}])
 					}).catch(async err=>{
 						await this.$loading.hide();
@@ -994,7 +994,7 @@ export default {
 				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:'不同意',yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
 					await this.$loading.hide();
 					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
-						await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
+						await this.$bit.router.back();
 					}}])
 				}).catch(async err=>{
 					await this.$loading.hide();
