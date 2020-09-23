@@ -515,54 +515,54 @@ export default {
 						return false;
 					}
 					//四大权利及权利人是否一致
-					if(this.modulesData.yd_gr.length>=4){
-						let qlr_syq = this.modulesData.yd_gr.filter(item=>{return item.grlb=='出让方';})[0];
-						let qlr_syq_str = `${qlr_syq.grqch}_${qlr_syq.zjhm}_${qlr_syq.zjlb}`;
-						let canNext = true;
-						let hasSyqr = false;
-						let hasDyqr = false;
-						let hasYyqr = false;
-						let hasXzqr = false;
-						this.modulesData.yd_gr.forEach(val=>{
-							if(val.grlb=='出让方'){
-								hasSyqr = true;
-								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-									canNext = false;
-								}
-							}
-							if(val.grlb=='抵押人'){
-								hasDyqr = true;
-								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-									canNext = false;
-								}
-							}
-							if(val.grlb=='出租方'){
-								hasYyqr = true;
-								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-									canNext = false;
-								}
-							}
-							if(val.grlb=='被限制方'){
-								hasXzqr = true;
-								if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-									canNext = false;
-								}
-							}
-						});
-						if(!(canNext&&hasSyqr&&hasDyqr&&hasYyqr&&hasXzqr)){
-							await this.$loading.hide();
-							await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
-								await this.$bit.router.back();
-							}}]);
-							return false;
-						}
-					}else{
-						await this.$loading.hide();
-						await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
-							await this.$bit.router.back();
-						}}]);
-						return false;
-					}
+					// if(this.modulesData.yd_gr.length>=4){
+					// 	let qlr_syq = this.modulesData.yd_gr.filter(item=>{return item.grlb=='出让方';})[0];
+					// 	let qlr_syq_str = `${qlr_syq.grqch}_${qlr_syq.zjhm}_${qlr_syq.zjlb}`;
+					// 	let canNext = true;
+					// 	let hasSyqr = false;
+					// 	let hasDyqr = false;
+					// 	let hasYyqr = false;
+					// 	let hasXzqr = false;
+					// 	this.modulesData.yd_gr.forEach(val=>{
+					// 		if(val.grlb=='出让方'){
+					// 			hasSyqr = true;
+					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+					// 				canNext = false;
+					// 			}
+					// 		}
+					// 		if(val.grlb=='抵押人'){
+					// 			hasDyqr = true;
+					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+					// 				canNext = false;
+					// 			}
+					// 		}
+					// 		if(val.grlb=='出租方'){
+					// 			hasYyqr = true;
+					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+					// 				canNext = false;
+					// 			}
+					// 		}
+					// 		if(val.grlb=='被限制方'){
+					// 			hasXzqr = true;
+					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
+					// 				canNext = false;
+					// 			}
+					// 		}
+					// 	});
+					// 	if(!(canNext&&hasSyqr&&hasDyqr&&hasYyqr&&hasXzqr)){
+					// 		await this.$loading.hide();
+					// 		await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
+					// 			await this.$bit.router.back();
+					// 		}}]);
+					// 		return false;
+					// 	}
+					// }else{
+					// 	await this.$loading.hide();
+					// 	await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
+					// 		await this.$bit.router.back();
+					// 	}}]);
+					// 	return false;
+					// }
 					//收款方选项
 					this.modulesData.yd_gr.forEach(val=>{
 						if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方'){
@@ -632,17 +632,42 @@ export default {
 						
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
-					let jdQl;
+					let jdQl,ydQl,sfyd,qllb,grlb;
 					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
 						jdQl = 'jd_syq';
+						sfyd = '将登';
+						qllb = '所有权';
 					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
 						jdQl = 'jd_dyq';
+						sfyd = '将登';
+						qllb = '抵押权';
 					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
 						jdQl = 'jd_yyq';
+						sfyd = '将登';
+						qllb = '用益权';
 					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
-						//限制权暂无
-						jdQl = null;
+						jdQl = 'jd_xzq';
+						sfyd = '将登';
+						qllb = '限制权';
 					}
+					if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
+						ydQl = 'yd_syq';
+						sfyd = '已登';
+						qllb = '所有权';
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						ydQl = 'yd_dyq';
+						sfyd = '已登';
+						qllb = '抵押权';
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+						ydQl = 'yd_yyq';
+						sfyd = '已登';
+						qllb = '用益权';
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+						ydQl = 'yd_xzq';
+						sfyd = '已登';
+						qllb = '限制权';
+					}
+					grlb = this.returnGRLBFn();
 					//已登只有一个人
 					if(yd_gr_arr.length==1){
 						this.btnType={
@@ -656,7 +681,7 @@ export default {
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
 													await this.shareFn(this.jdStr,'/validatecode','autofill='+jdQl);
-												})
+												},{sfyd,qllb,grlb})
 											})
 										})
 									}
@@ -674,8 +699,8 @@ export default {
 										await this.signature(async ()=>{
 											await this.saveFn(async ()=>{
 												await this.ywConfirm(async ()=>{
-													await this.shareFn(this.ydStr,'/detail','');
-												})
+													await this.shareFn(this.ydStr,'/validatecode','autofill='+ydQl);
+												},{sfyd,qllb,grlb})
 											})
 										})
 									}
@@ -691,6 +716,17 @@ export default {
 				await this.$confirm('缺少业务编号',[{text:'知道了'}]);
 			}
 			
+		},
+		//根据hddy操作类别返回当前的个人类别
+		returnGRLBFn(){
+			this.modulesData.yd_gr.forEach(val=>{
+				if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
+					if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+						console.log(8888,val.grlb)
+						return val.grlb;
+					}
+				}
+			})
 		},
 		//保存业务
 		async saveFn(callback) {
@@ -730,8 +766,8 @@ export default {
 			//console.log(this.modulesData)
 		},
 		//确认
-		async ywConfirm(callback){
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true}).then(async res=>{
+		async ywConfirm(callback,opt){
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...opt}).then(async res=>{
 				await this.$loading.hide();
 				if (callback) {callback();}
 			}).catch(async err=>{

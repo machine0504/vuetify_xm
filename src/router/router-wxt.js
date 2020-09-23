@@ -118,15 +118,6 @@ export default [{
 		auth: true
 	}
 }, {
-	path: '/detail2',
-	name: 'detail2',
-	component: () => import('@/pages/detail/detail2'),
-	meta: {
-		keepAlive: true,
-		auth: true
-	}
-}, 
-{
 	path: '/detail_tlxx',
 	name: 'detail_tlxx',
 	// component: () => import('@/pages/apply/applyzy_gov'),
