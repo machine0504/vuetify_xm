@@ -69,7 +69,7 @@
 						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb!='抵押权'">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'&&hasDyqr!='是'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
-						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'">
+						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'&&hasDyqr=='是'">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
@@ -92,7 +92,7 @@
 						<template v-if="sort.module=='jd_ql'&&sort.qllb=='所有权'">
 							<jd-ql :title="sort.showName" :editAble="autofill=='jd_syq'&&hasDyqr!='是'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
-						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'">
+						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'&&hasDyqr=='是'">
 							<jd-ql :title="sort.showName" :editAble="autofill=='jd_dyq'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
@@ -521,17 +521,8 @@ export default {
 				// }
 				// this.confirmData = {...this.confirmData,...confirmData};
 
-				if(this.modulesData.jd_gr.length>0){
-					this.modulesData.jd_gr.forEach(val=>{
-						if(val.qllb=='抵押权'){
-							this.hasDyqr = '是';
-						}
-					})
-				}else{
-					this.hasDyqr = '否';
-				}
 				
-				console.log('确认的状态：',this.hasDyqr,JSON.stringify(this.confirmData))
+				console.log('确认的状态：',JSON.stringify(this.confirmData))
 				
 				//判断当前业务是否可以扫码
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.autofill){
@@ -557,6 +548,16 @@ export default {
 								}
 							]
 						}
+						if(this.modulesData.jd_gr.length>0){
+							this.modulesData.jd_gr.forEach(val=>{
+								if(val.qllb=='抵押权'){
+									this.hasDyqr = '是';
+								}
+							})
+						}else{
+							this.hasDyqr = '否';
+						}
+						console.log('是否有抵押权人1',this.hasDyqr)
 						this.isLoad = false;
 						await this.$loading.hide();
 					}
@@ -564,12 +565,21 @@ export default {
 						this.btnTypeFn(async ()=>{
 							//自动添加当前人
 							this.autoFillFn(async ()=>{
+								if(this.modulesData.jd_gr.length>0){
+									this.modulesData.jd_gr.forEach(val=>{
+										if(val.qllb=='抵押权'){
+											this.hasDyqr = '是';
+										}
+									})
+								}else{
+									this.hasDyqr = '否';
+								}
+								console.log('是否有抵押权人2',this.hasDyqr)
 								this.isLoad = false;
 								await this.$loading.hide();
 							})
 						})
 					}
-					
 				}else{
 					await this.$loading.hide();
 					await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
