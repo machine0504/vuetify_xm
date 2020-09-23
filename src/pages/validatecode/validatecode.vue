@@ -67,9 +67,9 @@
 						
 						<!-- 将登人 -->
 						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb!='抵押权'">
-							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :title="sort.showName" :editAble="autofill=='jd_syq'&&hasDyqr!='是'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
-						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'&&autofill.indexOf('dyq')!=-1">
+						<template v-if="modulesData.jd_gr.length>0&&sort.module=='jd_gr'&&sort.qllb=='抵押权'">
 							<jd-gr :title="sort.showName" :editAble="autofill=='jd_dyq'" :canAddQlr="false" :canDelQlr="false" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 
@@ -90,9 +90,9 @@
 						
 						<!-- 将登权 -->
 						<template v-if="sort.module=='jd_ql'&&sort.qllb=='所有权'">
-							<jd-ql :title="sort.showName" :editAble="autofill=='jd_syq'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
+							<jd-ql :title="sort.showName" :editAble="autofill=='jd_syq'&&hasDyqr!='是'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
-						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'&&autofill=='jd_dyq'">
+						<template v-if="sort.module=='jd_ql'&&sort.qllb=='抵押权'">
 							<jd-ql :title="sort.showName" :editAble="autofill=='jd_dyq'" :data="modulesData.jd_ql" :grData="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}" :qlDefaultData="qlDefaultData.jd"></jd-ql>
 						</template>
 						
@@ -182,7 +182,7 @@
 							</v-col>
 							<v-col class="pa-0 px-0 pt-3" cols="12" sm="12" md="12" lg="12" style="display: flex;justify-content: center;align-items: center;">
 								<v-btn class="px-5 mx-2" large min-width="100" color="error" @click="yjData.show = false">取消</v-btn>
-								<v-btn class="px-5 mx-2" large min-width="100" color="primary" v-if="yjData.type == 'yd'" @click="ywDisagree1">提交意见1</v-btn>
+								<v-btn class="px-5 mx-2" large min-width="100" color="primary" v-if="yjData.type == 'yd'" @click="ywDisagree1">提交意见</v-btn>
 								<v-btn class="px-5 mx-2" large min-width="100" color="primary" v-if="yjData.type == 'jd'" @click="ywDisagree">提交意见</v-btn>
 							</v-col>
 						</v-row>
@@ -243,6 +243,7 @@ export default {
 				btns:[],
 				tip:''
 			},
+			hasDyqr:'否',
 			ghinfo: "水、电、气、有线电视联动过户",
 			ydht: "收款信息",
 			jdht: "付款信息",
@@ -498,40 +499,40 @@ export default {
 			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
 				this.confirmData = res;
 				//所有权转移时 已登只需要所有权权利人同意
-				let confirmData = {items:[],yd_qlrsfty:1};
-				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-					this.confirmData.items.forEach((val,index)=>{
-						if(val.sfyd.indexOf('已登')!=-1&&val.qllb=='所有权'){
-							confirmData.items.push(val)
-						}
-					})
-					confirmData.items.forEach(val=>{
-						confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
-					})
-				}else{
-					this.confirmData.items.forEach((val,index)=>{
-						if(val.sfyd.indexOf('已登')!=-1&&val.qllb==this.ywdy.hddy.hdczqllb){
-							confirmData.items.push(val)
-						}
-					})
-					confirmData.items.forEach(val=>{
-						confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
-					})
-				}
-				this.confirmData = {...this.confirmData,...confirmData};
-				console.log('确认的状态：',JSON.stringify(this.confirmData))
-				
-				let hasDyqr = '否';
-				
+				// let confirmData = {items:[],yd_qlrsfty:1};
+				// if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
+				// 	this.confirmData.items.forEach((val,index)=>{
+				// 		if(val.sfyd.indexOf('已登')!=-1&&val.qllb=='所有权'){
+				// 			confirmData.items.push(val)
+				// 		}
+				// 	})
+				// 	confirmData.items.forEach(val=>{
+				// 		confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+				// 	})
+				// }else{
+				// 	this.confirmData.items.forEach((val,index)=>{
+				// 		if(val.sfyd.indexOf('已登')!=-1&&val.qllb==this.ywdy.hddy.hdczqllb){
+				// 			confirmData.items.push(val)
+				// 		}
+				// 	})
+				// 	confirmData.items.forEach(val=>{
+				// 		confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+				// 	})
+				// }
+				// this.confirmData = {...this.confirmData,...confirmData};
+
 				if(this.modulesData.jd_gr.length>0){
 					this.modulesData.jd_gr.forEach(val=>{
 						if(val.qllb=='抵押权'){
-							hasDyqr = '是';
+							this.hasDyqr = '是';
 						}
 					})
 				}else{
-					hasDyqr = '否';
+					this.hasDyqr = '否';
 				}
+				
+				console.log('确认的状态：',this.hasDyqr,JSON.stringify(this.confirmData))
+				
 				//判断当前业务是否可以扫码
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.autofill){
 					if(this.autofill.indexOf('yd')!=-1){
@@ -824,6 +825,29 @@ export default {
 			
 			if(callback){callback()}
 		},
+		//根据hddy操作类别返回当前的个人类别
+		returnGRLBFn(type){
+			if(type=='yd'){
+				this.modulesData.yd_gr.forEach(val=>{
+					if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
+						if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+							console.log(8888,val.grlb)
+							return val.grlb;
+						}
+					}
+				})
+			}
+			if(type=='jd'){
+				this.modulesData.jd_gr.forEach(val=>{
+					if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
+						if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+							console.log(8888,val.grlb)
+							return val.grlb;
+						}
+					}
+				})
+			}
+		},
 		//确认 不保存
 		async ywConfirm(callback){
 			await this.$loading.show();
@@ -856,11 +880,11 @@ export default {
 			//增加传入grlb 未知问题
 			let grlb;
 			if(this.autofill.indexOf('jd')!=-1){
-				grlb = this.roleTypeData.roleJd;
+				grlb = this.returnGRLBFn('jd')
 			}else if(this.autofill.indexOf('yd')!=-1){
-				grlb = this.roleTypeData.roleYd;
+				grlb = this.returnGRLBFn('yd')
 			}
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...{sfyd,qllb,grlb}}).then(async res=>{
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:'同意',...{sfyd,qllb,grlb}}).then(async res=>{
 				if (callback) {
 					callback();
 				}else{
@@ -909,12 +933,12 @@ export default {
 				//增加传入grlb 未知问题
 				let grlb;
 				if(this.autofill.indexOf('jd')!=-1){
-					grlb = this.roleTypeData.roleJd;
+					grlb = this.returnGRLBFn('jd')
 				}else if(this.autofill.indexOf('yd')!=-1){
-					grlb = this.roleTypeData.roleYd;
+					grlb = this.returnGRLBFn('yd')
 				}
 				await this.saveFn(async ()=>{
-					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
+					await this.$api.ywDisagree({ywbh:this.ywbh,sfty:'不同意',yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
 						await this.$loading.hide();
 						await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
 							await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
@@ -963,11 +987,11 @@ export default {
 				//增加传入grlb 未知问题
 				let grlb;
 				if(this.autofill.indexOf('jd')!=-1){
-					grlb = this.roleTypeData.roleJd;
+					grlb = this.returnGRLBFn('jd')
 				}else if(this.autofill.indexOf('yd')!=-1){
-					grlb = this.roleTypeData.roleYd;
+					grlb = this.returnGRLBFn('yd')
 				}
-				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:false,yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
+				await this.$api.ywDisagree({ywbh:this.ywbh,sfty:'不同意',yjnr:this.yjData.yjnr,...{sfyd,qllb,grlb}}).then(async res=>{
 					await this.$loading.hide();
 					await this.$confirm('提交成功',[{text:'知道了',onPress:async()=>{
 						await this.$bit.router.replace('/detail',{ywxh:this.ywxh,ywbh:this.ywbh});
@@ -1131,7 +1155,7 @@ export default {
 			});
 			//提交审核
 			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
-				if(+this.confirmData.yd_qlrsfty==1&&+this.confirmData.jd_qlrsfty==1){
+				if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
 					await this.saveFn(async ()=>{
 						await this.ywConfirm(async ()=>{
 							await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {

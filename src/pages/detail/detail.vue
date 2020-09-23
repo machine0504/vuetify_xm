@@ -25,7 +25,7 @@
 											<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date
-														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1"
+														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 														required
 														auto-grow
 														date
@@ -36,7 +36,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
-														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1"
+														:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 														required
 														uppercase
 														auto-grow
@@ -48,7 +48,7 @@
 												</v-col>
 												<template>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1">
+														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
 															<bit-input disabled auto-grow :label="ydStr + '开户名称'" v-model="skfData.grqch"></bit-input>
 														</template>
 														<template v-else>
@@ -65,7 +65,7 @@
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
-															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1"
+															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 															auto-grow
 															:label="ydStr + '开户行'"
 															v-model="skfData.khyh"
@@ -73,14 +73,14 @@
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
-															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1"
+															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 															auto-grow
 															:label="ydStr + '银行账号'"
 															v-model="skfData.yhzh"
 														></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1">
+														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
 															<bit-input disabled auto-grow label="保证企业全称" v-model="bzjgData.qc"></bit-input>
 														</template>
 														<template v-else>
@@ -90,7 +90,7 @@
 														</template>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1">
+														<template v-if="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'">
 															<bit-input disabled auto-grow label="保证企业开户行" v-model="bzjgData.khyh"></bit-input>
 														</template>
 														<template v-else>
@@ -101,7 +101,7 @@
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
-															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1"
+															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 															auto-grow
 															label="保证企业银行账号"
 															v-model="bzjgData.yhzh"
@@ -109,7 +109,7 @@
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
-															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || +roleTypeData.ydxgr_sfty == 1"
+															:disabled="ywdy.hddy.hdwzh != '首活动' || roleTypeData.isYdXgr != '是' || roleTypeData.ydxgr_sfty == '同意'"
 															uppercase
 															auto-grow
 															label="托管金额"
@@ -121,10 +121,10 @@
 											</template>
 											<!-- <template v-if="ywdy.hddy.hdbgdnr.indexOf('转移')!=-1 && ywdy.hddy.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+														<bit-input :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||roleTypeData.ydxgr_sfty=='同意'" required uppercase auto-grow label="出租价格" v-model="modulesData.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||+roleTypeData.ydxgr_sfty==1" required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
+														<bit-date :disabled="ywdy.hddy.hdwzh!='首活动'||roleTypeData.isYdXgr!='是'||roleTypeData.ydxgr_sfty=='同意'" required auto-grow date label="合同生效日期" v-model="modulesData.yd_ql.yyq[0].htsxrq" :rules="formRules.NOEmpty"></bit-date>
 													</v-col>
 												</template> -->
 										</v-row>
@@ -177,7 +177,7 @@
 					<template v-if="sort.module == 'yd_gr'">
 						<yd-gr
 							:title="sort.showName"
-							:editAble="roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1"
+							:editAble="roleTypeData.isYdXgr == '是' && roleTypeData.yd_brsfty != '同意'"
 							:data="modulesData.yd_gr"
 							:canAddQlr="false"
 							:canDelQlr="false"
@@ -200,7 +200,7 @@
 					<template v-if="sort.module == 'jd_ql' && sort.qllb == '所有权'">
 						<jd-ql
 							:title="sort.showName"
-							:editAble="roleTypeData.roleJd != '抵押权人' && roleTypeData.isJdXgr == '是' && +roleTypeData.jd_brsfty != 1"
+							:editAble="roleTypeData.roleJd != '抵押权人' && roleTypeData.isJdXgr == '是' && roleTypeData.jd_brsfty != '同意'"
 							:data="modulesData.jd_ql"
 							:grData="modulesData.jd_gr"
 							:config="{ qllb: sort.qllb, ...ywdy.hddy }"
@@ -210,7 +210,7 @@
 					<template v-if="sort.module == 'jd_ql' && sort.qllb == '抵押权'">
 						<jd-ql
 							:title="sort.showName"
-							:editAble="roleTypeData.roleJd == '抵押权人' && +roleTypeData.jd_brsfty != 1"
+							:editAble="roleTypeData.roleJd == '抵押权人' && roleTypeData.jd_brsfty != '同意'"
 							:data="modulesData.jd_ql"
 							:grData="modulesData.jd_gr"
 							:config="{ qllb: sort.qllb, ...ywdy.hddy }"
@@ -232,7 +232,7 @@
 						htwh.length > 0 &&
 						ywdy.hddy.hdwzh == '首活动' &&
 						ywdy.hddy.xtmc == '一体化' &&
-						((roleTypeData.isYdXgr == '是' && +roleTypeData.yd_brsfty != 1) || (roleTypeData.roleJd == '抵押权人' && +confirmData.jd_qlrsfty == -1))
+						((roleTypeData.isYdXgr == '是' && roleTypeData.yd_brsfty != '同意') || (roleTypeData.roleJd == '抵押权人' && +confirmData.jd_qlrsfty == '不同意'))
 				"
 			>
 				<div class="modules-div">
@@ -775,7 +775,7 @@ export default {
 				if (val.grlb == '抵押权人' && this.ywdy.hddy.hdczqllb.indexOf('抵押权') != -1) {
 					this.roleTypeData.hasDyqr = '是';
 				}
-				if (!jd_gr_arr.includes(val.zjhm) &&val.qllb == this.ywdy.hddy.hdczqllb && val.grlb.indexOf('代理') == -1) {
+				if (!jd_gr_arr.includes(val.zjhm) &&(val.qllb == this.ywdy.hddy.hdczqllb||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb == '所有权')) && val.grlb.indexOf('代理') == -1) {
 					jd_gr_arr.push(val.zjhm);
 				}
 			});
@@ -786,10 +786,10 @@ export default {
 					if (val.grqch == this.grInfo.dwinfo.dwqch && val.zjhm == this.grInfo.dwinfo.zjhm) {
 						if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
 							this.roleTypeData.isYd = '是';
-							if (val.qllb == '所有权') {
-								this.roleTypeData.roleYd = this.roleTypeData.roleYd == '抵押人' ? '抵押人' : val.grlb;
+							if (val.qllb == '所有权'&&this.roleTypeData.hasDyqr!='是') {
+								this.roleTypeData.roleYd = val.grlb;
 							}
-							if (val.qllb == '抵押权') {
+							if (val.qllb == '抵押权'&&this.roleTypeData.hasDyqr=='是') {
 								this.roleTypeData.roleYd = val.grlb;
 							}
 						} else {
@@ -929,7 +929,7 @@ export default {
 
 			//不同意
 			this.confirmData.items.forEach(val => {
-				if (+val.qlrsfty == -1) {
+				if (+val.qlrsfty == '不同意') {
 					this.roleTypeData.btyData = val;
 				}
 			});
@@ -941,8 +941,8 @@ export default {
 					}
 				});
 			}
-			if (this.confirmData.yd_qlrsfty == 1) {
-				this.roleTypeData.ydxgr_sfty = 1;
+			if (this.confirmData.yd_qlrsfty == '同意') {
+				this.roleTypeData.ydxgr_sfty = '同意';
 			}
 			//抵押权人状态
 			if (this.roleTypeData.hasDyqr == '是') {
@@ -955,27 +955,27 @@ export default {
 
 
 			//所有权转移时 已登只需要所有权权利人同意 其他单权利 对应权利人同意
-			let confirmData = { items: [], yd_qlrsfty: 1 };
-			if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
-				this.confirmData.items.forEach((val, index) => {
-					if (val.sfyd.indexOf('已登') != -1 && val.qllb == '所有权') {
-						confirmData.items.push(val);
-					}
-				});
-				confirmData.items.forEach(val => {
-					confirmData.yd_qlrsfty = +val.qlrsfty < +confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
-				});
-			} else {
-				this.confirmData.items.forEach((val, index) => {
-					if (val.sfyd.indexOf('已登') != -1 && val.qllb == this.ywdy.hddy.hdczqllb) {
-						confirmData.items.push(val);
-					}
-				});
-				confirmData.items.forEach(val => {
-					confirmData.yd_qlrsfty = +val.qlrsfty < +confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
-				});
-			}
-			this.confirmData = { ...this.confirmData, ...confirmData };
+			// let confirmData = { items: [], yd_qlrsfty: '同意' };
+			// if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1) {
+			// 	this.confirmData.items.forEach((val, index) => {
+			// 		if (val.sfyd.indexOf('已登') != -1 && val.qllb == '所有权') {
+			// 			confirmData.items.push(val);
+			// 		}
+			// 	});
+			// 	confirmData.items.forEach(val => {
+			// 		confirmData.yd_qlrsfty = val.qlrsfty < confirmData.yd_qlrsfty ? +val.qlrsfty : confirmData.yd_qlrsfty;
+			// 	});
+			// } else {
+			// 	this.confirmData.items.forEach((val, index) => {
+			// 		if (val.sfyd.indexOf('已登') != -1 && val.qllb == this.ywdy.hddy.hdczqllb) {
+			// 			confirmData.items.push(val);
+			// 		}
+			// 	});
+			// 	confirmData.items.forEach(val => {
+			// 		confirmData.yd_qlrsfty = +val.qlrsfty < +confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
+			// 	});
+			// }
+			// this.confirmData = { ...this.confirmData, ...confirmData };
 			console.log('确认的状态：', JSON.stringify(this.confirmData));
 				
 			//20200921最新需求  已登都同意发将登 将登都同意 发抵押人 有一人不同意都是发
@@ -987,209 +987,68 @@ export default {
 					btns: [],
 					tip: ''
 				};
-				if(this.confirmData.yd_qlrsfty!=1){
-					//已登不同意
-					if(this.roleTypeData.isCjr=='是'){
-						let sfyd,qllb;
-						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-							sfyd = '已登';
-							qllb = '所有权';
-						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-							sfyd = '已登';
-							qllb = '抵押权';
-						}else if(this.ywdy.hddy.hdczqllb=='用益权'){
-							sfyd = '已登';
-							qllb = '用益权';
-						}else if(this.ywdy.hddy.hdczqllb=='限制权'){
-							sfyd = '已登';
-							qllb = '限制权';
-						}
-						//增加传入grlb 未知问题
-						let grlb = this.roleTypeData.roleYd;
-						if(this.roleTypeData.ydLen==1&&this.roleTypeData.isYdXgr=='是'){
-							this.btnType = {
-								tip:``,
-								btns:[
-									{
-										str:`分享二维码给${jdStr}`,
-										color:'primary',
-										fn:async ()=>{
-											await this.signature(async ()=>{
-												await this.$loading.show();
-												await this.saveFn(async ()=>{
-													await this.ywConfirm(async ()=>{
-														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-													},{sfyd,qllb,grlb})													
-												})
-											})	
-										}
-									}
-								]
-							}
-						}else if(this.roleTypeData.ydLen>1&&this.roleTypeData.isYdXgr=='是'){
-							this.btnType = {
-								tip:``,
-								btns:[
-									{
-										str:`分享二维码给${ydStr}`,
-										color:'primary',
-										fn:async ()=>{
-											await this.signature(async ()=>{
-												await this.$loading.show();
-												await this.saveFn(async ()=>{
-													await this.ywConfirm(async ()=>{
-														await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
-													},{sfyd,qllb,grlb})	
-												})
-											})	
-										}
-									}
-								]
-							}
-						}	
-					}				
-				}else{
-					//已登都同意
-					if(this.roleTypeData.jdLen>0){
-						//有将登
-						if(this.confirmData.jd_qlrsfty!=1&&this.roleTypeData.isYdXgr=='是'){
-							//将登不同意
-							let sfyd,qllb;
-							if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-								sfyd = '已登';
-								qllb = '所有权';
-							}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-								sfyd = '已登';
-								qllb = '抵押权';
-							}else if(this.ywdy.hddy.hdczqllb=='用益权'){
-								sfyd = '已登';
-								qllb = '用益权';
-							}else if(this.ywdy.hddy.hdczqllb=='限制权'){
-								sfyd = '已登';
-								qllb = '限制权';
-							}
-							//增加传入grlb 未知问题
-							let grlb = this.roleTypeData.roleYd;
-							this.btnType = {
-								tip:``,
-								btns:[
-									{
-										str:`分享二维码给${jdStr}`,
-										color:'primary',
-										fn:async ()=>{
-											await this.signature(async ()=>{
-												await this.$loading.show();
-												await this.saveFn(async ()=>{
-													await this.ywConfirm(async ()=>{
-														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-													},{sfyd,qllb,grlb})	
-												})
-											})	
-										}
-									}
-								]
-							}
-						}else{
-							//将登都同意
-							if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-								if(this.roleTypeData.hasDyqr=='是'){
-									//提交。。。
-								}else{
-									//商品房 房主分享给抵押权人 存量房消费者分享二维码给银行
-									if((this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1)&&this.roleTypeData.isYdXgr=='是'){
-										this.btnType = {
-											tip:`确认所有${jdStr}扫码完成后,再分享!`,
-											btns:[
-												{
-													str:`分享二维码给${jdStr1}`,
-													color:'primary',
-													fn:async ()=>{
-														await this.signature(async ()=>{
-															await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
-														})
-													}
+				let sfyd,qllb;
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.roleTypeData.isYdXgr=='是'){
+					sfyd = '已登';
+					qllb = '所有权';
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					sfyd = '已登';
+					qllb = '抵押权';
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+					sfyd = '已登';
+					qllb = '用益权';
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+					sfyd = '已登';
+					qllb = '限制权';
+				}
+				//增加传入grlb 未知问题
+				let grlb = this.roleTypeData.roleYd;
+				
+				//目前只有创建人有按钮
+				if(this.roleTypeData.isCjr=='是'){
+					if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){//将登、已登都同意
+						//并案有抵押权人 期房、现房 开发商提交
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){//所有权抵押权
+							if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){//期房现房
+								if(this.roleTypeData.hasDyqr=='是'){//有抵押权人
+									this.btnType = {
+										tip:`确认以上信息如实有效`,
+										btns:[
+											{
+												str:`提交管理部门受理`,
+												color:'primary',
+												fn:async ()=>{
+													await this.signature(async ()=>{
+														await this.submitFn();
+													})
 												}
-											]
-										}
+											}
+										]
 									}
-								}
-							}else{
-								if(this.ywdy.hddy.hdczqllb!='抵押权'){
-									if(this.roleTypeData.isCjr=='是'){
-										//提交。。。。还有判断
-										this.btnType = {
-											tip:`确认以上信息如实有效`,
-											btns:[
-												{
-													str:`提交管理部门`,
-													color:'primary',
-													fn:async ()=>{
-														await this.signature(async ()=>{
-															await this.submitFn();
-														})
-														
-													}
+								}else{//没有抵押权人 分享给抵押权人
+									this.btnType = {
+										tip:`确认所有${jdStr}扫码完成,再分享!`,
+										btns:[
+											{
+												str:`分享二维码给${jdStr1}`,
+												color:'primary',
+												fn:async ()=>{
+													await this.signature(async ()=>{
+														await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+													})
 												}
-											]
-										}
+											}
+										]
 									}
 								}	
 							}
-						}
-					}else{
-						//无将登
-						let sfyd,qllb;
-						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.roleTypeData.isYdXgr=='是'){
-							sfyd = '已登';
-							qllb = '所有权';
-						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-							sfyd = '已登';
-							qllb = '抵押权';
-						}else if(this.ywdy.hddy.hdczqllb=='用益权'){
-							sfyd = '已登';
-							qllb = '用益权';
-						}else if(this.ywdy.hddy.hdczqllb=='限制权'){
-							sfyd = '已登';
-							qllb = '限制权';
-						}
-						//增加传入grlb 未知问题
-						let grlb = this.roleTypeData.roleYd;
-						this.btnType = {
-							tip:``,
-							btns:[
-								{
-									str:`分享二维码给${jdStr}`,
-									color:'primary',
-									fn:async ()=>{
-										await this.signature(async ()=>{
-											await this.$loading.show();
-											await this.saveFn(async ()=>{
-												await this.ywConfirm(async ()=>{
-													await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
-												},{sfyd,qllb,grlb})	
-											})
-										})	
-									}
-								}
-							]
-						}
-					}
-				}
-			}
-			
-			//登录人将登 有将登的前提是已登都已同意
-			if(this.roleTypeData.isJd=='是'){	
-				if(this.confirmData.jd_qlrsfty==1){
-					if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-						if(this.roleTypeData.hasDyqr=='是'){
-							//有抵押权人
-							if(this.roleTypeData.roleJd=='抵押权人'){
-								//是抵押权人 提交
+						}else if(this.ywdy.hddy.hdczqllb!='抵押权'){//不是抵押权 开发商提交
+							if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('现房')!=-1){//期房现房
 								this.btnType = {
 									tip:`确认以上信息如实有效`,
 									btns:[
 										{
-											str:`提交管理部门`,
+											str:`提交管理部门受理`,
 											color:'primary',
 											fn:async ()=>{
 												await this.signature(async ()=>{
@@ -1200,45 +1059,193 @@ export default {
 									]
 								}
 							}
-						}else{
-							//商品房 房主分享给抵押权人 存量房消费者分享二维码给银行
-							if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&this.roleTypeData.isJdXgr=='是'){
+						}	
+					}else if(this.confirmData.yd_qlrsfty=='同意'&&this.roleTypeData.jdLen==0){//已登都同意 没有将登
+						this.btnType = {
+							tip:`确认以上信息如实有效`,
+							btns:[
+								{
+									str:`分享二维码给${jdStr}`,
+									color:'primary',
+									fn:async ()=>{
+										await this.signature(async ()=>{
+											await this.saveFn(async ()=>{
+												await this.ywConfirm(async ()=>{
+													await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+												},{sfyd,qllb,grlb})	
+											})	
+										})
+									}
+								}
+							]
+						}
+					}else if(this.confirmData.yd_qlrsfty!='同意'){//已登不都同意 从头来
+						if(this.roleTypeData.ydLen==1){//已登只有一个人
+							this.btnType = {
+								tip:`确认以上信息如实有效`,
+								btns:[
+									{
+										str:`分享二维码给${jdStr}`,
+										color:'primary',
+										fn:async ()=>{
+											await this.signature(async ()=>{
+												await this.saveFn(async ()=>{
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+													},{sfyd,qllb,grlb})	
+												})	
+											})
+										}
+									}
+								]
+							}
+						}else{//已登有多人
+							this.btnType = {
+								tip:`确认以上信息如实有效`,
+								btns:[
+									{
+										str:`分享二维码给${ydStr}共有人`,
+										color:'primary',
+										fn:async ()=>{
+											await this.signature(async ()=>{
+												await this.saveFn(async ()=>{
+													await this.ywConfirm(async ()=>{
+														await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
+													},{sfyd,qllb,grlb})	
+												})	
+											})
+										}
+									}
+								]
+							}
+						}
+					}
+				}
+				
+			}
+			
+			//登录人将登 有将登的前提是已登都已同意
+			if(this.roleTypeData.isJd=='是'){	
+				let sfyd,qllb;
+				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.roleTypeData.isYdXgr=='是'){
+					sfyd = '将登';
+					qllb = '所有权';
+				}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+					sfyd = '将登';
+					qllb = '抵押权';
+				}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+					sfyd = '将登';
+					qllb = '用益权';
+				}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+					sfyd = '将登';
+					qllb = '限制权';
+				}
+				//增加传入grlb 未知问题
+				let grlb = this.roleTypeData.roleJd;
+				
+				//将登有按钮的前提 已登都同意
+				if(this.confirmData.yd_qlrsfty=='同意'){	
+					if(this.confirmData.jd_qlrsfty=='同意'){//将登同意
+						//并案有抵押权人 存量房 抵押权人提交
+						if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){//所有权抵押权
+							if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1){//存量房
+								if(this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){//抵押权人
+									this.btnType = {
+										tip:`确认以上信息如实有效`,
+										btns:[
+											{
+												str:`提交管理部门受理`,
+												color:'primary',
+												fn:async ()=>{
+													await this.signature(async ()=>{
+														await this.submitFn();
+													})
+												}
+											}
+										]
+									}
+								}else if(this.roleTypeData.hasDyqr!='是'){//没有抵押权人 分享给抵押权人
+									this.btnType = {
+										tip:`确认所有${jdStr}扫码完成,再分享!`,
+										btns:[
+											{
+												str:`分享二维码给${jdStr1}`,
+												color:'primary',
+												fn:async ()=>{
+													await this.signature(async ()=>{
+														await this.saveFn(async ()=>{
+															await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+														})	
+													})
+												}
+											}
+										]
+									}
+								}	
+							}
+						}else if(this.ywdy.hddy.hdczqllb=='抵押权'){//抵押权 抵押权人提交
+							if(this.roleTypeData.roleJd=='抵押权人'){
 								this.btnType = {
-									tip:`确认所有${jdStr}扫码完成后,再分享!`,
+									tip:`确认以上信息如实有效`,
 									btns:[
 										{
-											str:`分享二维码给${jdStr1}`,
+											str:`提交管理部门受理`,
 											color:'primary',
 											fn:async ()=>{
 												await this.signature(async ()=>{
-													await this.shareFn(jdStr1,'/validatecode','autofill='+jdQl1);
+													await this.submitFn();
 												})
-												
 											}
 										}
 									]
 								}
 							}
 						}
-					}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.roleTypeData.roleJd=='抵押权人'){
-						//银行提交
-						this.btnType = {
-							tip:`确认以上信息如实有效`,
-							btns:[
-								{
-									str:`提交管理部门`,
-									color:'primary',
-									fn:async ()=>{
-										await this.signature(async ()=>{
-											await this.submitFn();
-										})
-										
-									}
+					}else{//将登有不同意 只有抵押情况才有 分享二维码给抵押人
+						if(this.roleTypeData.roleJd=='抵押权人'){
+							if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){//所有权抵押权
+								this.btnType = {
+									tip:`确认以上信息如实有效`,
+									btns:[
+										{
+											str:`分享二维码给${jdStr}`,
+											color:'primary',
+											fn:async ()=>{
+												await this.signature(async ()=>{
+													await this.saveFn(async ()=>{
+														await this.ywConfirm(async ()=>{
+															await this.shareFn(jdStr,'/validatecode','autofill='+jdQl);
+														},{sfyd,qllb:'抵押权',grlb})	
+													})	
+												})
+											}
+										}
+									]
 								}
-							]
+							}else{//抵押权
+								this.btnType = {
+									tip:`确认以上信息如实有效`,
+									btns:[
+										{
+											str:`分享二维码给${ydStr}`,
+											color:'primary',
+											fn:async ()=>{
+												await this.signature(async ()=>{
+													await this.saveFn(async ()=>{
+														await this.ywConfirm(async ()=>{
+															await this.shareFn(ydStr,'/validatecode','autofill='+ydQl);
+														},{sfyd,qllb:'抵押权',grlb})	
+													})	
+												})
+											}
+										}
+									]
+								}
+							}
 						}
 					}
 				}
+				
 			}
 
 			console.log(this.roleTypeData);
@@ -1277,7 +1284,7 @@ export default {
 		//确认 20200922 修改
 		async ywConfirm(callback,opt) {
 			await this.$loading.show();
-			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: true ,...opt}).then(async res => {
+			await this.$api.ywConfirm({ ywbh: this.ywbh, sfty: '同意' ,...opt}).then(async res => {
 					if (callback) {
 						callback();
 					} else {
@@ -1295,7 +1302,7 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//不同意 重置所有
+		//不同意 重置所有 无效
 		async ywDisagree() {
 			await document.activeElement.blur();
 			if (this.yjData.yjnr != '' && this.yjData.yjnr != ' ' && this.yjData.yjnr != null && this.yjData.yjnr != undefined) {
@@ -1303,10 +1310,10 @@ export default {
 				this.yjData.show = false;
 				await this.saveFn(async () => {
 					await this.$api
-						.ywDisagree({ ywbh: this.ywbh, sfty: false, optType: 'clearAll' })
+						.ywDisagree({ ywbh: this.ywbh, sfty: '不同意’', optType: 'clearAll' })
 						.then(async res => {
 							await this.$api
-								.ywDisagree({ ywbh: this.ywbh, sfty: false, yjnr: this.yjData.yjnr })
+								.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', yjnr: this.yjData.yjnr })
 								.then(async res1 => {
 									await this.$loading.hide();
 									await this.$confirm('提交成功', [
@@ -1331,7 +1338,7 @@ export default {
 			}
 		},
 
-		//不同意 不重置所有
+		//不同意 不重置所有 无效
 		async ywDisagree1() {
 			await document.activeElement.blur();
 			if (this.yjData.yjnr != '' && this.yjData.yjnr != ' ' && this.yjData.yjnr != null && this.yjData.yjnr != undefined) {
@@ -1339,7 +1346,7 @@ export default {
 				this.yjData.show = false;
 				await this.saveFn(async () => {
 					await this.$api
-						.ywDisagree({ ywbh: this.ywbh, sfty: false, yjnr: this.yjData.yjnr })
+						.ywDisagree({ ywbh: this.ywbh, sfty: '不同意', yjnr: this.yjData.yjnr })
 						.then(async res1 => {
 							await this.$loading.hide();
 							await this.$confirm('提交成功', [
@@ -1380,10 +1387,10 @@ export default {
 			let ydjd = '';
 			ydjd = this.roleTypeData.isJd == '是' ? '将登' : this.roleTypeData.isYd == '是' ? '已登' : '';
 			let sfkbj = 0;
-			if (this.roleTypeData.isYdXgr == '是' && +this.roleTypeData.yd_brsfty == 0) {
+			if (this.roleTypeData.isYdXgr == '是' && !this.roleTypeData.yd_brsfty) {
 				sfkbj = 1;
 			}
-			if (this.roleTypeData.roleJd == '抵押权人' && +this.confirmData.jd_qlrsfty == -1) {
+			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty == '不同意') {
 				dqwqlb = '抵押权';
 				ydjd = '将登';
 				sfkbj = 1;
@@ -1445,7 +1452,7 @@ export default {
 				this.modulesData.ywbh = this.ywbh;
 				//修改过 所有权
 				if (this.roleTypeData.hasJd == '是' && this.modulesData.jd_ql.syq.length > 0) {
-					if (this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty != 1) {
+					if (this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty != '同意') {
 						this.modulesData.jd_ql.syq.forEach(val => {
 							val.cjjg = this.modulesData.yd_ql.syq[0].cjjg;
 							val.htsxrq = this.modulesData.yd_ql.syq[0].htsxrq;
@@ -1558,7 +1565,7 @@ export default {
 			});
 			//提交审核
 			if ((this.ywdy.hddy.hdczqllb == '所有权抵押权' && canSave1 && canSave2 && canSave3) || (this.ywdy.hddy.hdczqllb != '所有权抵押权' && canSave1 && canSave3)) {
-				if (+this.confirmData.yd_qlrsfty == 1 && +this.confirmData.jd_qlrsfty == 1) {
+				if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty =='同意') {
 					await this.$api
 						.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' })
 						.then(async res => {
