@@ -87,7 +87,7 @@
                bottom
                right
                dark
-               class="btn_fab_r_4 "
+               :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_3' "
                color="indigo">
             打印
         </v-btn>
@@ -98,12 +98,13 @@
                bottom
                right
                dark
-               class="btn_fab_r_3 "
+               :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_2'"
                color="green">
             预览
         </v-btn>
         <!--保存按钮-->
         <v-btn @click="saveBtnClick"
+               v-show="isEditable"
                fixed
                fab
                bottom
@@ -525,11 +526,11 @@ export default {
         /**
          *  初始化合同内容中的数据数据（合同第一次填写时使用）
          */
-        async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false) {
+        async initHtContentInputText(htnrHtml, ywInfo, onlyYwInfo = false,isFirstInit = false) {
             if (!this.isReplaceByApplyInfo) {
                 return
             }
-            if (!this.isEditable) {
+            if (!this.isEditable && !isFirstInit) {
                 onlyYwInfo = true
             }
             //在填写合同内容时，查询业务信息初始化各个输入框,带入数据
@@ -688,7 +689,7 @@ export default {
          */
         async pdfBtnClick() {
             //自动保存
-            if (this.isReplaceByApplyInfo) {
+            if (this.isEditable) {
                 await this.saveBtnClick(false)
             }
             let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
@@ -710,7 +711,7 @@ export default {
          *  保存按钮
          */
         async saveBtnClick(isMsg = true) {
-            if (!this.isReplaceByApplyInfo) {
+            if (!this.isEditable) {
                 return
             }
             //使用原始html更新dom，防止用户自行修改html
@@ -876,7 +877,7 @@ export default {
                 this.switchCfgInfo = editSwitchCfg
                 this.getEditDom().innerHTML = editContentHtml
 
-                await this.initHtContentInputText(editContentHtml, this.ywInfo)
+                await this.initHtContentInputText(editContentHtml, this.ywInfo,false,true)
                 //缓存一份原始的html,保存时使用
                 this.originHtml = editContentHtml
             }
@@ -978,6 +979,8 @@ export default {
             margin: 0;
             padding: 0;
             font-size: 12pt;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h1 {
@@ -985,6 +988,8 @@ export default {
             padding: 0;
             //初号
             font-size: 56px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h2 {
@@ -992,6 +997,8 @@ export default {
             padding: 0;
             //小初
             font-size: 48px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h3 {
@@ -999,6 +1006,8 @@ export default {
             padding: 0;
             //一号
             font-size: 34.7px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h4 {
@@ -1006,6 +1015,8 @@ export default {
             padding: 0;
             //二号
             font-size: 29.3px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h5 {
@@ -1013,6 +1024,8 @@ export default {
             padding: 0;
             //小二
             font-size: 24px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h6 {
@@ -1020,6 +1033,8 @@ export default {
             padding: 0;
             //三号
             font-size: 21.3px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         .table {

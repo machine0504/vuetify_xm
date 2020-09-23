@@ -8,11 +8,45 @@
                      color="grey lighten-3"
                      style="visibility: hidden;display: flex;flex-wrap: wrap;margin-top: 6px"
                      light>
-                <v-btn v-for="i in toolbarBtnNumber"
-                       :key="i"
-                       icon>
-                    <v-icon color="primary">{{ toolbarHandler.h1.icon }}</v-icon>
-                </v-btn>
+                <v-select style="max-width: 70px"
+                          hide-details
+                          dense
+                          flat></v-select>
+                <v-select style="max-width: 70px"
+                          hide-details
+                          dense
+                          flat></v-select>
+                <v-divider vertical></v-divider>
+                <toolbar-btn text="标题1"></toolbar-btn>
+                <toolbar-btn text="标题2"></toolbar-btn>
+                <toolbar-btn text="标题3"></toolbar-btn>
+                <toolbar-btn text="段落"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn :icon="toolbarHandler.bold.icon"></toolbar-btn>
+                <toolbar-btn :icon="toolbarHandler.italic.icon"></toolbar-btn>
+                <toolbar-btn :icon="toolbarHandler.clear.icon"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn :icon="toolbarHandler.alignLeft.icon"></toolbar-btn>
+                <toolbar-btn :icon="toolbarHandler.alignCenter.icon"></toolbar-btn>
+                <toolbar-btn :icon="toolbarHandler.alignRight.icon"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-format-indent-increase"></toolbar-btn>
+                <toolbar-btn icon="mdi-format-indent-decrease"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn :icon="toolbarHandler.undo.icon"></toolbar-btn>
+                <toolbar-btn :icon="toolbarHandler.redo.icon"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-format-list-checks"></toolbar-btn>
+                <toolbar-btn icon="mdi-toggle-switch"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-table"></toolbar-btn>
+                <toolbar-btn icon="mdi-form-textbox"></toolbar-btn>
+                <toolbar-btn icon="mdi-format-page-break"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-file-pdf-outline"></toolbar-btn>
+                <toolbar-btn icon="mdi-printer"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn icon="mdi-comment-question-outline"></toolbar-btn>
             </v-sheet>
             <v-sheet class="py-2 px-2 toolbar"
                      style="flex-wrap: wrap;display: flex"
@@ -95,6 +129,15 @@
                              tip="取消缩进"
                              icon="mdi-format-indent-decrease"
                              @click="onIndentDecreaseBtnClick"></toolbar-btn>
+                <v-divider vertical></v-divider>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.undo.tip"
+                             :icon="toolbarHandler.undo.icon"
+                             @click="toolbarHandler.undo.click"></toolbar-btn>
+                <toolbar-btn :disabled="!isEditable"
+                             :tip="toolbarHandler.redo.tip"
+                             :icon="toolbarHandler.redo.icon"
+                             @click="toolbarHandler.redo.click"></toolbar-btn>
                 <v-divider vertical></v-divider>
                 <toolbar-btn icon="mdi-format-list-checks"
                              tip="复选框"
@@ -406,8 +449,6 @@ export default {
             INPUT_TYPE_USE_YW_INFO,
             //控制是否可编辑
             isEditable: false,
-            //toolbar按钮数量
-            toolbarBtnNumber: 27,
             //toolbar上显示字体及大小
             selectionNodeName: '',
             selectionAlign: '',
@@ -1348,6 +1389,8 @@ export default {
             margin: 0;
             padding: 0;
             font-size: 16px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h1 {
@@ -1355,6 +1398,8 @@ export default {
             padding: 0;
             //初号
             font-size: 56px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h2 {
@@ -1362,6 +1407,8 @@ export default {
             padding: 0;
             //小初
             font-size: 48px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h3 {
@@ -1369,6 +1416,8 @@ export default {
             padding: 0;
             //一号
             font-size: 34.7px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h4 {
@@ -1376,6 +1425,8 @@ export default {
             padding: 0;
             //二号
             font-size: 29.3px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h5 {
@@ -1383,6 +1434,8 @@ export default {
             padding: 0;
             //小二
             font-size: 24px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         h6 {
@@ -1390,6 +1443,8 @@ export default {
             padding: 0;
             //三号
             font-size: 21.3px;
+            font-family: SimSun;
+            line-height: 1.5;
         }
 
         .table {

@@ -361,11 +361,11 @@ export default {
 		async goApplyFn(item){
 			let path ;
 			if(this.ywdy.hddy.hdbgdnr.indexOf("转移") != -1){
-			    if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
-			    	path = "/applyzy_gov";//转移 政府
-			    }else{
-			    	path = "/applyzy_self";//转移 自行成交
-			    } 
+				if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
+					path = "/applyzy_gov";//转移 政府
+				}else{
+					path = "/applyzy_self";//转移 自行成交
+				} 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更物") != -1){

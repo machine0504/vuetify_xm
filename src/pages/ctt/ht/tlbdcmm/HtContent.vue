@@ -210,7 +210,6 @@
         <p>1、甲、乙双方选择一次性付款方式的</p>
         <p>乙方于
             <ht-date-picker v-model="htnr.t2d4"
-                            :history.sync="history.t2d4"
                             :disabled="htnr.t2d3 !== '1'"
                             zh />
             前向甲方一次性付清房价款。
@@ -218,7 +217,6 @@
         <p>2、甲、乙双方选择分期付款方式的</p>
         <p>(1)乙方于
             <ht-date-picker v-model="htnr.t2d5"
-                            :history.sync="history.t2d5"
                             :disabled="htnr.t2d3 !== '2'"
                             zh />
             前或本合同生效之日， 向甲方支付定金(小写)
@@ -233,7 +231,6 @@
         </p>
         <p>(2)乙方于
             <ht-date-picker v-model="htnr.t2d7"
-                            :history.sync="history.t2d7"
                             :disabled="htnr.t2d3 !== '2'"
                             zh />
             (遇节假日或双休日顺延)前，向甲方支付房价款(小写)
@@ -257,7 +254,6 @@
                                 :disabled="htnr.t2d3 !== '2'" />
             乙方在
             <ht-date-picker v-model="htnr.t2d10"
-                            :history.sync="history.t2d10"
                             :disabled="htnr.t2d3 !== '2'"
                             zh />
             前支付给甲方。如甲方同意乙方向银行或住房公积金中心申请抵押贷款，则乙方同意授权银行或住房公积金中心将其全部贷款金额存入到甲方银行账户(遇国家或银行政策变动，未能发放银行贷款或未足额发放银行贷款时，由乙方负责足额支付款)。
@@ -291,7 +287,6 @@
 
         <p><strong>第五条</strong> 关于不动产产权转移登记的约定如下:
             <ht-date-picker v-model="htnr.t5d1"
-                            :history.sync="history.t5d1"
                             zh />
             前，甲、乙双方共同向不动产登记机构申请办理不动产转移登记。
         </p>
@@ -300,7 +295,6 @@
         <p><strong>第六条</strong> 上述不动产及附属的交付约定如下:</p>
         <p>1、甲方应当在
             <ht-date-picker v-model="htnr.t6d1"
-                            :history.sync="history.t6d1"
                             zh />
             前，将不动产交付给乙方。
         </p>
@@ -317,7 +311,6 @@
         </p>
         <p>2、甲乙双方应当在
             <ht-date-picker v-model="htnr.t7d2"
-                            :history.sync="history.t7d2"
                             zh />
             前，共同向有关部门申请办理物业管理和相关配套设施(包括水、电、电话、有线电视、
             <ht-auto-complete v-model="htnr.t7d3"
