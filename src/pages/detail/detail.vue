@@ -1068,6 +1068,21 @@ export default {
 										}
 									]
 								};
+							}else{
+								this.btnType = {
+									tip: `确认以上信息如实有效`,
+									btns: [
+										{
+											str: `提交管理部门受理`,
+											color: 'primary',
+											fn: async () => {
+												await this.signature(async () => {
+													await this.submitFn();
+												});
+											}
+										}
+									]
+								};
 							}
 						}
 					} else if (this.confirmData.yd_qlrsfty == '同意' && this.roleTypeData.jdLen == 0) {

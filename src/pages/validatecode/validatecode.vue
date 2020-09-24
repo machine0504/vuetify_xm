@@ -548,7 +548,7 @@ export default {
 								}
 							]
 						}
-						if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+						if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1){
 							this.modulesData.jd_gr.forEach(val=>{
 								if(val.qllb=='抵押权'){
 									this.hasDyqr = '是';
@@ -565,7 +565,7 @@ export default {
 						this.btnTypeFn(async ()=>{
 							//自动添加当前人
 							this.autoFillFn(async ()=>{
-								if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='所有权抵押权'){
+								if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1){
 									this.modulesData.jd_gr.forEach(val=>{
 										if(val.qllb=='抵押权'){
 											this.hasDyqr = '是';
