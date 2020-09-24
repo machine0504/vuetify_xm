@@ -4,7 +4,7 @@
 		<div v-if="!paramObj.zxh">
 			<bit-hd :data="yw_obj"></bit-hd>
 		</div>
-		
+
 		<!-- 幢信息 -->
 		<template>
 			<div class="bit-title"><bit-title title="幢信息"></bit-title></div>
@@ -39,7 +39,7 @@ import {
 	zy_querybycjrdwmc_all,
 	zy_queryFkxx
 } from '@/apis/ctt-yw/zy.js';
-	
+
 export default {
 	data() {
 		return {
@@ -102,6 +102,10 @@ export default {
 						if(resp && resp.rows && resp.rows.length>0){
 							for(let i=0;i<resp.rows.length;i++){
 								resp.rows[i].sfydt+=''
+                                //将幢的不动产单元代码返回的28位截取为19位
+                                if(resp.rows[i].zhdjdydm && resp.rows[i].zhdjdydm.length > 19){
+                                    resp.rows[i].zhdjdydm = resp.rows[i].zhdjdydm.substring(0,19)
+                                }
 							}
 							this.bussinfoItems = resp.rows
 						}
@@ -112,6 +116,10 @@ export default {
 						if(resp && resp.rows && resp.rows.length>0){
 							for(let i=0;i<resp.rows.length;i++){
 								resp.rows[i].sfydt+=''
+                                //将幢的不动产单元代码返回的28位截取为19位
+                                if(resp.rows[i].zhdjdydm && resp.rows[i].zhdjdydm.length > 19){
+                                    resp.rows[i].zhdjdydm = resp.rows[i].zhdjdydm.substring(0,19)
+                                }
 							}
 							this.bussinfoItems = resp.rows
 						}
@@ -126,15 +134,19 @@ export default {
 					this.yw_obj = resp
 					if(resp && resp.zh1 && resp.zh1.length>0){
 						for(let i=0;i<resp.zh1.length;i++){
-								resp.zh1[i].sfydt+=''
-							}
+                            resp.zh1[i].sfydt+=''
+                            //将幢的不动产单元代码返回的28位截取为19位
+                            if(resp.zh1[i].zhdjdydm && resp.zh1[i].zhdjdydm.length > 19){
+                                resp.zh1[i].zhdjdydm = resp.zh1[i].zhdjdydm.substring(0,19)
+                            }
+                        }
 						this.bussinfoItems = resp.zh1
 					}
 					this.checkIfEdit()
 				})
 			}
 		},
-		
+
 		//校验是否编辑
 		checkIfEdit(){
 			Vue.prototype.if_entered_detail = true;
@@ -159,7 +171,7 @@ export default {
 				this.is_show_btn = false
 				this.is_btn_zx = false
 			}
-			
+
 		},
 		//保存
 		save() {
@@ -179,9 +191,13 @@ export default {
 							if(resp.zh1 && resp.zh1.length>0){
 								for(let i=0;i<resp.zh1.length;i++){
 									resp.zh1[i].sfydt+=''
+                                    //将幢的不动产单元代码返回的28位截取为19位
+                                    if(resp.zh1[i].zhdjdydm && resp.zh1[i].zhdjdydm.length > 19){
+                                        resp.zh1[i].zhdjdydm = resp.zh1[i].zhdjdydm.substring(0,19)
+                                    }
 								}
 								this.bussinfoItems=resp.zh1
-								
+
 							}
 						}
 						// this.$router.back();
@@ -211,5 +227,5 @@ export default {
 };
 </script>
 <style>
-    
+
 </style>

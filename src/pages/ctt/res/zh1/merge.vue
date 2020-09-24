@@ -37,7 +37,7 @@
 
 <script>
 	import {zyMerge,zy_queryywdetail,zy_querybycjrdwmc_all} from '@/apis/ctt-yw/zy.js'
-	
+
 	export default {
 		data: () => ({
 			is_btn_hb:false,
@@ -64,12 +64,16 @@
 					this.zdxhItems = res.rows
 				}
 			});
-			
+
 			if(!this.paramObj.ywbh){
 				//vuex获取待合并幢信息
 				this.oldItems = this.$store.state.CTTYw.zy.origins;
 				for(let i=0;i<this.oldItems.length;i++){
 					this.oldItems[i].sfydt+=''
+                    //将幢的不动产单元代码返回的28位截取为19位
+                    if(this.oldItems[i].zhdjdydm && this.oldItems[i].length > 19){
+                        this.oldItems[i].zhdjdydm = this.oldItems[i].zhdjdydm.substring(0,19)
+                    }
 				}
 				//默认将第一个待合并户信息复制到合并后的户
 				this.zhxx = JSON.parse(JSON.stringify(this.oldItems[0]));
@@ -105,12 +109,20 @@
 						if(zh1s.oldzh1){
 							for(let i=0;i<zh1s.oldzh1.length;i++){
 								zh1s.oldzh1[i].sfydt+=''
+                                //将幢的不动产单元代码返回的28位截取为19位
+                                if(zh1s.oldzh1[i].zhdjdydm && zh1s.oldzh1[i].length > 19){
+                                    zh1s.oldzh1[i].zhdjdydm = zh1s.oldzh1[i].zhdjdydm.substring(0,19)
+                                }
 							}
 							this.oldItems=zh1s.oldzh1
 						}
 						if(zh1s.zh1){
 							for(let i=0;i<zh1s.zh1.length;i++){
 								zh1s.zh1[i].sfydt+=''
+                                //将幢的不动产单元代码返回的28位截取为19位
+                                if(zh1s.zh1[i].zhdjdydm && zh1s.zh1[i].length > 19){
+                                    zh1s.zh1[i].zhdjdydm = zh1s.zh1[i].zhdjdydm.substring(0,19)
+                                }
 							}
 							this.zhxx=zh1s.zh1[0]
 						}
@@ -124,10 +136,10 @@
 					this.is_btn_hb = true;
 				}
 			},
-			
-			
-			
-			
+
+
+
+
 			/**
 			 * 合并
 			 */
@@ -145,10 +157,14 @@
 							"zh1": [this.zhxx]
 						}]
 					}
-					
+
 					zyMerge("zh1", postData).then(resp => {
 						this.yw_obj = resp
 						this.zhxx = resp.zh1s[0].zh1[0]
+                        //将幢的不动产单元代码返回的28位截取为19位
+                        if(this.zhxx.zhdjdydm && this.zhxx.length > 19){
+                            this.zhxx.zhdjdydm = this.zhxx.zhdjdydm.substring(0,19)
+                        }
 						// this.$router.back();
 						this.$message.success(this.$CT.OPER_SUCCESS);
 					})
