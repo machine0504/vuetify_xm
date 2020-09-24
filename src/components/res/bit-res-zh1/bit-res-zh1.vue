@@ -12,7 +12,7 @@
 			</v-col> -->
 			<!-- 幢和户登记单元代码生成依赖于宗地登记单元代码 -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.length(28)]" maxlength="28" :counter="28" clearable
+				<bit-input required label="宗地登记单元代码" v-model="zh1.zddjdydm" :rules="[...validateRules.NOEmpty,...validateRules.onlyNumberAndLetters,...validateRules.length(19)]" maxlength="19" :counter="19" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<!-- 所有权人新字段 -->
@@ -175,7 +175,7 @@
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="要素代码" v-model="zh1.ysdm" maxlength="10" :counter="10" clearable 
+				<bit-input label="要素代码" v-model="zh1.ysdm" maxlength="10" :counter="10" clearable
 				:disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -213,7 +213,7 @@
 		</div> -->
 		<!-- <bit-res-xzqh :ifEdit="isAdd"  @getXzqh="getXzqhM" :dialog="dia"></bit-res-xzqh> -->
 	</div>
-	
+
 </template>
 <script>
 	import validateRules from '@/common/validate-rules'

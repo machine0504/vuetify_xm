@@ -73,6 +73,10 @@
 					this.paramObj.item.sfydt+=''
 					//vuex获取待变更层信息
 					if (this.paramObj.item.zxh) {
+                        //将幢的不动产单元代码返回的28位截取为19位
+                        if(this.paramObj.item.zhdjdydm && this.paramObj.item.length > 19){
+                            this.paramObj.item.zhdjdydm = this.paramObj.item.zhdjdydm.substring(0,19)
+                        }
 						this.oldItems.push(this.paramObj.item)
 						//默认将原层信息复制到变更后的幢
 						let newObj = JSON.parse(JSON.stringify(this.paramObj.item))
@@ -112,12 +116,20 @@
 						if (zh1s.oldzh1) {
 							for(let i=0;i<zh1s.oldzh1.length;i++){
 								zh1s.oldzh1[i].sfydt+=''
-							}
+                                //将幢的不动产单元代码返回的28位截取为19位
+                                if(zh1s.oldzh1[i].zhdjdydm && zh1s.oldzh1[i].length > 19){
+                                    zh1s.oldzh1[i].zhdjdydm = zh1s.oldzh1[i].zhdjdydm.substring(0,19)
+                                }
+                            }
 							this.oldItems = zh1s.oldzh1
 						}
 						if (zh1s.zh1) {
 							for(let i=0;i<zh1s.zh1.length;i++){
 								zh1s.zh1[i].sfydt+=''
+                                //将幢的不动产单元代码返回的28位截取为19位
+                                if(zh1s.zh1[i].zhdjdydm && zh1s.zh1[i].length > 19){
+                                    zh1s.zh1[i].zhdjdydm = zh1s.zh1[i].zhdjdydm.substring(0,19)
+                                }
 							}
 							this.newItems = zh1s.zh1
 						}
@@ -154,7 +166,7 @@
 							if(zh1s.zh1){
 								this.newItems[0].zxh = resp.zh1s[0].zh1[0].zxh
 							}
-						}	
+						}
 						// 	this.ywbh = resp.ywbh
 						// 	this.newItems[0].zhdjdydm = resp.zh1s[0].zh1[0].zhdjdydm
 						// 	this.newItems[0].zhbm = resp.zh1s[0].zh1[0].zhbm
