@@ -100,8 +100,8 @@ export const checkIdNumberValid = (tex) => {
             //检验18位身份证的校验码是否正确。
             //校验位按照ISO 7064:1983.MOD 11-2的规定生成，X可以认为是数字10。
             let valnum;
-            let arrInt = new Array(7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2);
-            let arrCh = new Array('1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2');
+            let arrInt = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+            let arrCh = ['1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2'];
             let nTemp = 0,
                 i;
             for (i = 0; i < 17; i++) {
@@ -247,6 +247,12 @@ export const intMaxLengthNull = (len) => {
     ]
 }
 
+//只能位数组和字母
+export const onlyNumberAndLetters = [
+    v => /^[0-9a-zA-Z]*$/.test(v) || '只能输入数字和字母',
+]
+
+
 //只能输入纯数字不带小数点
 export const onlyNum = [
 		v => !!v || '不能为空',
@@ -386,7 +392,8 @@ export const formRules = {
     dateIsBefore,
 	float2Rules,
 	floorRules,
-	emailRules
+	emailRules,
+    onlyNumberAndLetters
 }
 
 export default {
@@ -423,5 +430,6 @@ export default {
 	float2Rules,
 	floorRules,
 	onlyNum,
-	emailRules
+	emailRules,
+    onlyNumberAndLetters
 }
