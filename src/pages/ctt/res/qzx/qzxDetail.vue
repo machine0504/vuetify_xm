@@ -129,6 +129,10 @@
 				zy_queryFkxx("zh1",this.ywxh,{zyxh:this.paramObj.zxh}).then(resp => {
 					if(resp && resp.rows && resp.rows.length>0){
 						this.zhxx_xf = resp.rows[0]
+                        //将幢的宗地不动产单元代码返回的28位截取为19位
+                        if(this.zhxx_xf && this.zhxx_xf.zddjdydm && this.zhxx_xf.zddjdydm.length > 19){
+                            this.zhxx_xf.zddjdydm = this.zhxx_xf.zddjdydm.substring(0,19)
+                        }
 					}
 				})
 				//获取期幢下的户信息
@@ -148,6 +152,10 @@
 				getZh1ByTj(pData).then(resp => {
 					//获取数据并校验数据
 					this.zhxx = resp.rows[0];
+                    //将幢的宗地不动产单元代码返回的28位截取为19位
+                    if(this.zhxx && this.zhxx.zddjdydm && this.zhxx.zddjdydm.length > 19){
+                        this.zhxx.zddjdydm = this.zhxx.zddjdydm.substring(0,19)
+                    }
 					//默认将期幢信息复制给现幢
 					this.zhxx_xf = JSON.parse(JSON.stringify(this.zhxx));
 					//现幢的信息修改
@@ -196,7 +204,15 @@
 					console.log("queryywdetail", res);
 					this.yewuMap = res;
 					this.zhxx = res.oldzh1 ? res.oldzh1[0] : {}; //期幢
+                    //将幢的宗地不动产单元代码返回的28位截取为19位
+                    if(this.zhxx && this.zhxx.zddjdydm && this.zhxx.zddjdydm.length > 19){
+                        this.zhxx.zddjdydm = this.zhxx.zddjdydm.substring(0,19)
+                    }
 					this.zhxx_xf = res.zh1 ? res.zh1[0] : {}; //现幢
+                    //将幢的宗地不动产单元代码返回的28位截取为19位
+                    if(this.zhxx_xf && this.zhxx_xf.zddjdydm && this.zhxx_xf.zddjdydm.length > 19){
+                        this.zhxx_xf.zddjdydm = this.zhxx_xf.zddjdydm.substring(0,19)
+                    }
 					for (let oneOper of res.hs) {
 						//用于注销时反转对象
 						let temp = {
@@ -232,7 +248,7 @@
 					this.$message.error("现幢必填信息不能为空！");
 					return false;
 				}
-				
+
 				// let dsmj = parseFloat(this.zhxx_xf.dsmj)
 				// let jzmj = parseFloat(this.zhxx_xf.jzmj)
 				// let dxmj = parseFloat(this.zhxx_xf.dxmj)
@@ -259,7 +275,7 @@
 				// 	this.$message.error('总层数不等于地上层数加地下层数，不合理，请确认!')
 				// 	return false
 				// }
-				
+
 				this.$refs.form2.validate();
 				if (!this.valid_hu) {
 					this.$message.error("每个现户的可输入信息都不能为空！");
