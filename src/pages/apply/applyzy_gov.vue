@@ -340,7 +340,7 @@ export default {
 				//判断房屋是否存在
 				if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){
 					await this.$loading.hide();
-					await this.$confirm('无房屋信息!',[{text:'知道了',onPress:()=>{
+					await this.$confirm('未获取到房屋信息!',[{text:'知道了',onPress:()=>{
 						this.$bit.router.back();
 					}}]);
 					return false;
