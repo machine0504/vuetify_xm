@@ -102,9 +102,9 @@ export default {
 						if(resp && resp.rows && resp.rows.length>0){
 							for(let i=0;i<resp.rows.length;i++){
 								resp.rows[i].sfydt+=''
-                                //将幢的不动产单元代码返回的28位截取为19位
-                                if(resp.rows[i].zhdjdydm && resp.rows[i].zhdjdydm.length > 19){
-                                    resp.rows[i].zhdjdydm = resp.rows[i].zhdjdydm.substring(0,19)
+                                //将幢的宗地不动产单元代码返回的28位截取为19位
+                                if(resp.rows[i].zddjdydm && resp.rows[i].zddjdydm.length > 19){
+                                    resp.rows[i].zddjdydm = resp.rows[i].zddjdydm.substring(0,19)
                                 }
 							}
 							this.bussinfoItems = resp.rows
@@ -116,9 +116,9 @@ export default {
 						if(resp && resp.rows && resp.rows.length>0){
 							for(let i=0;i<resp.rows.length;i++){
 								resp.rows[i].sfydt+=''
-                                //将幢的不动产单元代码返回的28位截取为19位
-                                if(resp.rows[i].zhdjdydm && resp.rows[i].zhdjdydm.length > 19){
-                                    resp.rows[i].zhdjdydm = resp.rows[i].zhdjdydm.substring(0,19)
+                                //将幢的宗地不动产单元代码返回的28位截取为19位
+                                if(resp.rows[i].zddjdydm && resp.rows[i].zddjdydm.length > 19){
+                                    resp.rows[i].zddjdydm = resp.rows[i].zddjdydm.substring(0,19)
                                 }
 							}
 							this.bussinfoItems = resp.rows
@@ -135,9 +135,9 @@ export default {
 					if(resp && resp.zh1 && resp.zh1.length>0){
 						for(let i=0;i<resp.zh1.length;i++){
                             resp.zh1[i].sfydt+=''
-                            //将幢的不动产单元代码返回的28位截取为19位
-                            if(resp.zh1[i].zhdjdydm && resp.zh1[i].zhdjdydm.length > 19){
-                                resp.zh1[i].zhdjdydm = resp.zh1[i].zhdjdydm.substring(0,19)
+                            //将幢的宗地不动产单元代码返回的28位截取为19位
+                            if(resp.zh1[i].zddjdydm && resp.zh1[i].zddjdydm.length > 19){
+                                resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
                             }
                         }
 						this.bussinfoItems = resp.zh1
@@ -191,12 +191,13 @@ export default {
 							if(resp.zh1 && resp.zh1.length>0){
 								for(let i=0;i<resp.zh1.length;i++){
 									resp.zh1[i].sfydt+=''
-                                    //将幢的不动产单元代码返回的28位截取为19位
-                                    if(resp.zh1[i].zhdjdydm && resp.zh1[i].zhdjdydm.length > 19){
-                                        resp.zh1[i].zhdjdydm = resp.zh1[i].zhdjdydm.substring(0,19)
+                                    //将幢的宗地不动产单元代码返回的28位截取为19位
+                                    if(resp.zh1[i].zddjdydm && resp.zh1[i].zddjdydm.length > 19){
+                                        resp.zh1[i].zddjdydm = resp.zh1[i].zddjdydm.substring(0,19)
                                     }
 								}
 								this.bussinfoItems=resp.zh1
+                                console.log(this.bussinfoItems)
 
 							}
 						}
