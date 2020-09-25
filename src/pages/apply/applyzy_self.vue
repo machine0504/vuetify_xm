@@ -44,7 +44,7 @@
 
 		<div class="pa-2" v-if="Step == 0">
 			<v-form ref="form" lazy-validation>
-				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
+				<!-- 模块  转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							<!-- 活动 -->
@@ -118,7 +118,7 @@
 
 		<div class="pa-2" v-if="Step == 1">
 			<v-form ref="form" lazy-validation>
-				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
+				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							
@@ -136,7 +136,7 @@
 
 		<div class="pa-2" v-if="Step == 2">
 			<v-form ref="form" lazy-validation>
-				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
+				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							
@@ -153,7 +153,7 @@
 
 		<div class="pa-2" v-if="Step == 3">
 			<v-form ref="form" lazy-validation>
-				<!-- 模块 所有权抵押权 所有权 转移 注释将登-->
+				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							<!-- 已登权 -->
@@ -314,7 +314,6 @@ export default {
 
 	},
 	async beforeRouteLeave(to, from, next) {
-		console.log(123)
 		if (to.path.indexOf('/ctt/ht') != -1 || to.path.indexOf('/pdf-view') != -1) {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
@@ -514,55 +513,6 @@ export default {
 						}}]);
 						return false;
 					}
-					//四大权利及权利人是否一致
-					// if(this.modulesData.yd_gr.length>=4){
-					// 	let qlr_syq = this.modulesData.yd_gr.filter(item=>{return item.grlb=='出让方';})[0];
-					// 	let qlr_syq_str = `${qlr_syq.grqch}_${qlr_syq.zjhm}_${qlr_syq.zjlb}`;
-					// 	let canNext = true;
-					// 	let hasSyqr = false;
-					// 	let hasDyqr = false;
-					// 	let hasYyqr = false;
-					// 	let hasXzqr = false;
-					// 	this.modulesData.yd_gr.forEach(val=>{
-					// 		if(val.grlb=='出让方'){
-					// 			hasSyqr = true;
-					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-					// 				canNext = false;
-					// 			}
-					// 		}
-					// 		if(val.grlb=='抵押人'){
-					// 			hasDyqr = true;
-					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-					// 				canNext = false;
-					// 			}
-					// 		}
-					// 		if(val.grlb=='出租方'){
-					// 			hasYyqr = true;
-					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-					// 				canNext = false;
-					// 			}
-					// 		}
-					// 		if(val.grlb=='被限制方'){
-					// 			hasXzqr = true;
-					// 			if(`${val.grqch}_${val.zjhm}_${val.zjlb}`!=qlr_syq_str){
-					// 				canNext = false;
-					// 			}
-					// 		}
-					// 	});
-					// 	if(!(canNext&&hasSyqr&&hasDyqr&&hasYyqr&&hasXzqr)){
-					// 		await this.$loading.hide();
-					// 		await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
-					// 			await this.$bit.router.back();
-					// 		}}]);
-					// 		return false;
-					// 	}
-					// }else{
-					// 	await this.$loading.hide();
-					// 	await this.$confirm('权利人不一致,不能申请,请与交易登记管理部门联系!',[{text:'知道了',onPress:async ()=>{
-					// 		await this.$bit.router.back();
-					// 	}}]);
-					// 	return false;
-					// }
 					//收款方选项
 					this.modulesData.yd_gr.forEach(val=>{
 						if(val.grlb=='出让方'||val.grlb=='抵押人'||val.grlb=='出租方'||val.grlb=='被限制方'){
@@ -617,19 +567,12 @@ export default {
 			if(this.ywbh){
 				await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(res=>{
 					this.confirmData = res;
-					//已登去重
+					//根据当前业务定义确定已登的长度
 					let yd_gr_arr = [];
 					this.modulesData.yd_gr.forEach(val=>{
-						if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
-							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb=='所有权'&&val.grlb.indexOf('代理')==-1){
-								yd_gr_arr.push(val.zjhm);
-							}
-						}else{
-							if(!yd_gr_arr.includes(val.zjhm)&&val.qllb==this.ywdy.hddy.hdczqllb&&val.grlb.indexOf('代理')==-1){
-								yd_gr_arr.push(val.zjhm);
-							}
+						if(!yd_gr_arr.includes(`${val.grqch}_${val.zjhm}`)&&val.qllb==this.ywdy.hddy.hdczqllb&&val.grlb.indexOf('代理')==-1){
+							yd_gr_arr.push(`${val.grqch}_${val.zjhm}`);
 						}
-						
 					})
 					console.log('已登权利人长度:',yd_gr_arr.length)
 					let jdQl,ydQl,sfyd,qllb,grlb;
@@ -708,6 +651,7 @@ export default {
 							]
 						}
 					}
+					console.log('按钮,',JSON.stringify(this.btnType))
 					if(callback){callback()}
 				}).catch(async err=>{
 					await this.$loading.hide();
@@ -720,8 +664,13 @@ export default {
 		//根据hddy操作类别返回当前的个人类别
 		returnGRLBFn(){
 			this.modulesData.yd_gr.forEach(val=>{
-				if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
-					if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+				if(this.grInfo.dwinfo){
+					if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
+						console.log(8888,val.grlb)
+						return val.grlb;
+					}
+				}else{
+					if(this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 						console.log(8888,val.grlb)
 						return val.grlb;
 					}
@@ -776,12 +725,7 @@ export default {
 		},
 		//根据ywbh获取合同
 		async queryhtpageFn(callback) {
-			let dqwqlb = '';
-			if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
-				dqwqlb = '所有权';
-			} else {
-				dqwqlb = this.ywdy.hddy.hdczqllb;
-			}
+			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd='已登';
 			let sfkbj = 1;
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb,ydjd,sfkbj }).then(async res => {

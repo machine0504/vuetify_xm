@@ -991,7 +991,7 @@ export default {
 					tip: ''
 				};
 				let sfyd, qllb;
-				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && this.roleTypeData.isYdXgr == '是') {
+				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
 					sfyd = '已登';
 					qllb = '所有权';
 				} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
@@ -1103,11 +1103,9 @@ export default {
 										fn: async () => {
 											await this.signature(async () => {
 												await this.saveFn(async () => {
-													await this.ywConfirm(
-														async () => {
+													await this.ywConfirm(async () => {
 															await this.shareFn(jdStr, '/validatecode', 'autofill=' + jdQl);
-														},
-														{ sfyd, qllb, grlb }
+														},{ sfyd, qllb, grlb }
 													);
 												});
 											});
@@ -1146,7 +1144,7 @@ export default {
 			//登录人将登 有将登的前提是已登都已同意
 			if (this.roleTypeData.isJd == '是') {
 				let sfyd, qllb;
-				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && this.roleTypeData.isYdXgr == '是') {
+				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
 					sfyd = '将登';
 					qllb = '所有权';
 				} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
