@@ -498,91 +498,98 @@ export default {
 		async getRightHolderConfirmData(callback){
 			await this.$api.getRightHolderConfirmData({ywbh:`${this.ywbh}`}).then(async res=>{
 				this.confirmData = res;
-				//所有权转移时 已登只需要所有权权利人同意
-				// let confirmData = {items:[],yd_qlrsfty:1};
-				// if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1){
-				// 	this.confirmData.items.forEach((val,index)=>{
-				// 		if(val.sfyd.indexOf('已登')!=-1&&val.qllb=='所有权'){
-				// 			confirmData.items.push(val)
-				// 		}
-				// 	})
-				// 	confirmData.items.forEach(val=>{
-				// 		confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
-				// 	})
-				// }else{
-				// 	this.confirmData.items.forEach((val,index)=>{
-				// 		if(val.sfyd.indexOf('已登')!=-1&&val.qllb==this.ywdy.hddy.hdczqllb){
-				// 			confirmData.items.push(val)
-				// 		}
-				// 	})
-				// 	confirmData.items.forEach(val=>{
-				// 		confirmData.yd_qlrsfty = +val.qlrsfty<+confirmData.yd_qlrsfty ? +val.qlrsfty : +confirmData.yd_qlrsfty;
-				// 	})
-				// }
-				// this.confirmData = {...this.confirmData,...confirmData};
-
-				
-				console.log('确认的状态：',JSON.stringify(this.confirmData))
+				console.log('确认的状态：',this.confirmData)
 				
 				//判断当前业务是否可以扫码
+				//20200925 改成一个业务一个权利了 所有权抵押权分成2个业务编号一次一个
 				if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&&this.autofill){
-					if(this.autofill.indexOf('yd')!=-1){
-						this.btnType = {
-							tip:'确认以上信息如实有效!',
-							btns:[
-								{
-									str:'不同意',
-									color:'error',
-									fn:async ()=>{
-										await this.disagreeDialogShow('yd');
-									}
-								},
-								{
-									str:'同意',
-									color:'primary',
-									fn:async ()=>{
-										await this.signature(async ()=>{
-											await this.ywConfirm();
-										})
-									}
-								}
-							]
+					let canValidateCode = false;
+					if(this.ywdy.hddy.hdczqllb=='所有权'){
+						if(this.autofill.indexOf('syq')!=-1){
+							canValidateCode = true;
 						}
-						if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1){
-							this.modulesData.jd_gr.forEach(val=>{
-								if(val.qllb=='抵押权'){
-									this.hasDyqr = '是';
-								}
-							})
-						}else{
-							this.hasDyqr = '否';
+					}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+						if(this.autofill.indexOf('dyq')!=-1){
+							canValidateCode = true;
 						}
-						console.log('是否有抵押权人1',this.hasDyqr)
-						this.isLoad = false;
-						await this.$loading.hide();
+					}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+						if(this.autofill.indexOf('yyq')!=-1){
+							canValidateCode = true;
+						}
+					}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+						if(this.autofill.indexOf('xzq')!=-1){
+							canValidateCode = true;
+						}
 					}
-					if(this.autofill.indexOf('jd')!=-1){
-						this.btnTypeFn(async ()=>{
-							//自动添加当前人
-							this.autoFillFn(async ()=>{
-								if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb.indexOf('抵押权')!=-1){
-									this.modulesData.jd_gr.forEach(val=>{
-										if(val.qllb=='抵押权'){
-											this.hasDyqr = '是';
+					
+					if(canValidateCode){
+						if(this.autofill.indexOf('yd')!=-1){
+							//应该是  如果是单位  判断是否有代理人  没有则加上代理人
+							//现在代理人是代理的一方 已登没有添加…………
+							//代理人应该代理的是具体的某一个单位
+							//。。。。。。。
+							this.btnType = {
+								tip:'确认以上信息如实有效!',
+								btns:[
+									{
+										str:'不同意',
+										color:'error',
+										fn:async ()=>{
+											await this.disagreeDialogShow('yd');
 										}
-									})
-								}else{
-									this.hasDyqr = '否';
-								}
-								console.log('是否有抵押权人2',this.hasDyqr)
-								this.isLoad = false;
-								await this.$loading.hide();
+									},
+									{
+										str:'同意',
+										color:'primary',
+										fn:async ()=>{
+											await this.signature(async ()=>{
+												await this.ywConfirm();
+											})
+										}
+									}
+								]
+							}
+							if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
+								this.modulesData.jd_gr.forEach(val=>{
+									if(val.qllb=='抵押权'){
+										this.hasDyqr = '是';
+									}
+								})
+							}else{
+								this.hasDyqr = '否';
+							}
+							console.log('是否有抵押权人1',this.hasDyqr)
+							this.isLoad = false;
+							await this.$loading.hide();
+						}
+						if(this.autofill.indexOf('jd')!=-1){
+							this.btnTypeFn(async ()=>{
+								//自动添加当前人
+								this.autoFillFn(async ()=>{
+									if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
+										this.modulesData.jd_gr.forEach(val=>{
+											if(val.qllb=='抵押权'){
+												this.hasDyqr = '是';
+											}
+										})
+									}else{
+										this.hasDyqr = '否';
+									}
+									console.log('是否有抵押权人2',this.hasDyqr)
+									this.isLoad = false;
+									await this.$loading.hide();
+								})
 							})
-						})
+						}
+					}else{
+						await this.$loading.hide();
+						await this.$confirm('二维码解析失败!',[{text:'知道了',onPress:()=>{
+							this.$bit.router.back();
+						}}])
 					}
 				}else{
 					await this.$loading.hide();
-					await this.$confirm('二维码已失效!',[{text:'知道了',onPress:()=>{
+					await this.$confirm('二维码无效!',[{text:'知道了',onPress:()=>{
 						this.$bit.router.back();
 					}}])
 				}
@@ -599,19 +606,21 @@ export default {
 				let fillQLStr;
 				if(fillQL=='syq'){fillQLStr='所有权'}
 				if(fillQL=='dyq'){fillQLStr='抵押权'}
+				if(fillQL=='yyq'){fillQLStr='用益权'}
+				if(fillQL=='xzq'){fillQLStr='限制权'}
 				let isExist = false;
 				if(!isExist){
 					//代表单位
 					if(this.grInfo.dwinfo){
 						if(fillGR=='jd'){
 							this.modulesData.jd_gr.forEach(val=>{
-								if(val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
+								if(val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
 						}else if(fillGR=='yd'){
 							this.modulesData.yd_gr.forEach(val=>{
-								if(val.zjhm == this.grInfo.dwinfo.zjhm &&val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
+								if(val.grqch == this.grInfo.dwinfo.dwqch&&val.qllb==fillQLStr){
 									isExist = true;
 								}
 							});
@@ -754,93 +763,97 @@ export default {
 			}
 		},
 		//判断按钮 shareFn
-		async btnTypeFn(callback){
-			if(this.ywdy.hddy.hdczqllb=='所有权抵押权'){
-				if(this.autofill=='jd_syq'){
-					this.btnType = {
-						tip:'确认以上信息如实有效!',
-						btns:[
-							{
-								str:'不同意',
-								color:'error',
-								fn:async ()=>{
-									await this.disagreeDialogShow('jd');
-								}
-							},
-							{
-								str:'同意',
-								color:'primary',
-								fn:async ()=>{
-									await this.saveAndConfirm();
-								}
+		async btnTypeFn(callback){	
+			if(this.autofill=='jd_syq'&&this.ywdy.hddy.hdczqllb=='所有权'){
+				this.btnType = {
+					tip:'确认以上信息如实有效!',
+					btns:[
+						{
+							str:'不同意',
+							color:'error',
+							fn:async ()=>{
+								await this.disagreeDialogShow('jd');
 							}
-						]
-					}
-				}else if(this.autofill=='jd_dyq'){
-					this.btnType = {
-						tip:'确认以上信息如实有效!',
-						btns:[
-							{
-								str:`分享二维码给${this.jdStr}同意`,
-								color:'primary',
-								fn:async ()=>{
-									await this.saveAndConfirm(async ()=>{
-										await this.shareFn(this.jdStr,'/validatecode','autofill=jd_syq')
-									});
-								}
+						},
+						{
+							str:'同意',
+							color:'primary',
+							fn:async ()=>{
+								await this.saveAndConfirm();
 							}
-						]
-					}
+						}
+					]
 				}
-			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
-				if(this.autofill=='jd_dyq'){
-					this.btnType = {
-						tip:'确认以上信息如实有效!',
-						btns:[
-							{
-								str:`分享二维码给${this.ydStr}同意`,
-								color:'primary',
-								fn:async ()=>{
-									await this.saveAndConfirm(async ()=>{
-										await this.shareFn(this.ydStr,'/validatecode','autofill=yd_dyq')
-									});
-								}
+			}else if(this.autofill=='jd_dyq'&&this.ywdy.hddy.hdczqllb=='抵押权'){
+				this.btnType = {
+					tip:'确认以上信息如实有效!',
+					btns:[
+						{
+							str:`分享二维码给${this.ydStr}同意`,
+							color:'primary',
+							fn:async ()=>{
+								await this.saveAndConfirm(async ()=>{
+									await this.shareFn(this.ydStr,'/validatecode','autofill=yd_dyq')
+								});
 							}
-						]
-					}
+						}
+					]
 				}
-			}else{
-				if(this.autofill){
-					this.btnType = {
-						tip:'确认以上信息如实有效!',
-						btns:[
-							{
-								str:'不同意',
-								color:'error',
-								fn:async ()=>{
-									await this.disagreeDialogShow('jd');
-								}
-							},
-							{
-								str:'同意',
-								color:'primary',
-								fn:async ()=>{
-									await this.saveAndConfirm();
-								}
+			}else if(this.autofill=='jd_yyq'&&this.ywdy.hddy.hdczqllb=='用益权'){
+				this.btnType = {
+					tip:'确认以上信息如实有效!',
+					btns:[
+						{
+							str:'不同意',
+							color:'error',
+							fn:async ()=>{
+								await this.disagreeDialogShow('jd');
 							}
-						]
-					}
+						},
+						{
+							str:'同意',
+							color:'primary',
+							fn:async ()=>{
+								await this.saveAndConfirm();
+							}
+						}
+					]
+				}
+			}else if(this.autofill=='jd_xzq'&&this.ywdy.hddy.hdczqllb=='限制权'){
+				this.btnType = {
+					tip:'确认以上信息如实有效!',
+					btns:[
+						{
+							str:'不同意',
+							color:'error',
+							fn:async ()=>{
+								await this.disagreeDialogShow('jd');
+							}
+						},
+						{
+							str:'同意',
+							color:'primary',
+							fn:async ()=>{
+								await this.saveAndConfirm();
+							}
+						}
+					]
 				}
 			}
-			
+	
 			if(callback){callback()}
 		},
 		//根据hddy操作类别返回当前的个人类别
 		returnGRLBFn(type){
 			if(type=='yd'){
 				this.modulesData.yd_gr.forEach(val=>{
-					if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
-						if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+					if(this.grInfo.dwinfo){
+						if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
+							console.log(8888,val.grlb)
+							return val.grlb;
+						}
+					}else{
+						if(this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 							console.log(8888,val.grlb)
 							return val.grlb;
 						}
@@ -849,8 +862,13 @@ export default {
 			}
 			if(type=='jd'){
 				this.modulesData.jd_gr.forEach(val=>{
-					if((this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch)||(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwqch==val.grqch)){
-						if((this.ywdy.hddy.hdczqllb==val.qllb)||(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.qllb=='所有权')){
+					if(this.grInfo.dwinfo){
+						if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
+							console.log(8888,val.grlb)
+							return val.grlb;
+						}
+					}else{
+						if(this.grInfo.zjhm==val.zjhm&&this.grInfo.grqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 							console.log(8888,val.grlb)
 							return val.grlb;
 						}
@@ -1026,20 +1044,18 @@ export default {
 		//根据ywbh获取合同
 		async queryhtpageFn(callback){
 			let dqwqlb = '';
-			if(this.autofill=='jd_syq'){
-				dqwqlb = '所有权';
-			}else if(this.autofill=='jd_dyq'){
-				dqwqlb = '抵押权';
-			}else{
-				dqwqlb = this.ywdy.hddy.hdczqllb;
+			dqwqlb = this.ywdy.hddy.hdczqllb;
+			
+			let ydjd;
+			if(this.autofill.indexOf('jd')!=-1){
+				ydjd = '将登';
+			}else if(this.autofill.indexOf('yd')!=-1){
+				ydjd = '已登';
 			}
-			let ydjd='将登';
-			let sfkbj = 0;
-			if(this.autofill=='jd_syq'){
-				sfkbj = 0
-			}else if(this.autofill=='jd_dyq'){
+			let sfkbj;
+			if(this.autofill.indexOf('jd')!=-1){
 				sfkbj = 1
-			}else{
+			}else if(this.autofill.indexOf('yd')!=-1){
 				sfkbj = 0
 			}
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj }).then(async res=>{
@@ -1126,67 +1142,6 @@ export default {
 				await this.$bit.scrollToErr();
 			}
 			
-		},
-		//提交审核
-		async submitFn(){
-			await this.$loading.show();
-			//验证数据
-			let canSave1 = false;
-			let canSave2 = false;
-			this.modulesData.jd_gr.forEach(val=>{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='抵押权人'){
-					canSave2 = true;
-				}
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='受让方'){
-					canSave1 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='受让方'){
-					canSave1 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押权人'){
-					canSave1 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='承租方'){
-					canSave1 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='限制方'){
-					canSave1 = true;
-				}
-			});
-			let canSave3 = false;
-			this.modulesData.yd_gr.forEach(val=>{
-				if(this.ywdy.hddy.hdczqllb=='所有权抵押权'&&val.grlb=='出让方'){
-					canSave3 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='所有权'&&val.grlb=='出让方'){
-					canSave3 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='抵押权'&&val.grlb=='抵押人'){
-					canSave3 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='用益权'&&val.grlb=='出租方'){
-					canSave3 = true;
-				}else if(this.ywdy.hddy.hdczqllb=='限制权'&&val.grlb=='被限制方'){
-					canSave3 = true;
-				}
-			});
-			//提交审核
-			if((this.ywdy.hddy.hdczqllb=='所有权抵押权'&&canSave1&&canSave2&&canSave3)||(this.ywdy.hddy.hdczqllb!='所有权抵押权'&&canSave1&&canSave3)){
-				if(this.confirmData.yd_qlrsfty=='同意'&&this.confirmData.jd_qlrsfty=='同意'){
-					await this.saveFn(async ()=>{
-						await this.ywConfirm(async ()=>{
-							await this.$api.submitData({hdxh:this.ywxh,ywbh:this.ywbh,yijian:'同意'}).then(async res => {
-								await this.$loading.hide();
-								await this.$confirm('提交成功!',[{text:'知道了',onPress:async ()=>{
-									await this.$bit.router.back();
-								}}])
-							}).catch(async err=>{
-								await this.$loading.hide();
-							});
-						})
-					})
-					
-				}else{
-					await this.$loading.hide();
-					await this.$confirm(`权利人未全部确认!`,[{text:'知道了'}]);
-				}
-			}else{
-				await this.$loading.hide();
-				await this.$confirm(`缺少权利人!`,[{text:'知道了'}]);
-			}
 		},
 		//分享二维码
 		async shareFn(str,path,param) {
