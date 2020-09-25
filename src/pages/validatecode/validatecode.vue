@@ -563,23 +563,32 @@ export default {
 							await this.$loading.hide();
 						}
 						if(this.autofill.indexOf('jd')!=-1){
-							this.btnTypeFn(async ()=>{
-								//自动添加当前人
-								this.autoFillFn(async ()=>{
-									if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
-										this.modulesData.jd_gr.forEach(val=>{
-											if(val.qllb=='抵押权'){
-												this.hasDyqr = '是';
-											}
-										})
-									}else{
-										this.hasDyqr = '否';
-									}
-									console.log('是否有抵押权人2',this.hasDyqr)
-									this.isLoad = false;
-									await this.$loading.hide();
+							//将登扫码 已登未同意状态
+							if(this.confirmData.yd_qlrsfty=='同意'){
+								this.btnTypeFn(async ()=>{
+									//自动添加当前人
+									this.autoFillFn(async ()=>{
+										if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
+											this.modulesData.jd_gr.forEach(val=>{
+												if(val.qllb=='抵押权'){
+													this.hasDyqr = '是';
+												}
+											})
+										}else{
+											this.hasDyqr = '否';
+										}
+										console.log('是否有抵押权人2',this.hasDyqr)
+										this.isLoad = false;
+										await this.$loading.hide();
+									})
 								})
-							})
+							}else{
+								await this.$loading.hide();
+								await this.$confirm('业务发生改变,二维码无效!',[{text:'知道了',onPress:()=>{
+									this.$bit.router.back();
+								}}])
+							}
+							
 						}
 					}else{
 						await this.$loading.hide();

@@ -703,7 +703,7 @@ export default {
 		},
 		//确认
 		async ywConfirm(callback,opt){
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...opt}).then(async res=>{
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:'同意',...opt}).then(async res=>{
 				await this.$loading.hide();
 				if (callback) {callback();}
 			}).catch(async err=>{

@@ -185,7 +185,8 @@ export default {
 	    showOverlayCity: this.showOverlayCity,
 	    hideOverlayCity:this.hideOverlayCity,
 			fnScan:this.fnScan,
-			handleFiles:this.handleFiles
+			handleFiles:this.handleFiles,
+			refreshCurrentPageFn:this.refreshCurrentPageFn
 	  }
 	},
 	computed: {
@@ -725,7 +726,15 @@ export default {
 					}
 				);
 			}
+		},
+		//刷新当前页
+		refreshCurrentPageFn(){
+			this.routerShow = false;
+			let timer = setTimeout(async()=>{
+				this.routerShow = true;
+			},0)
 		}
+		
 	}
 };
 </script>
