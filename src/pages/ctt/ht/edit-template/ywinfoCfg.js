@@ -62,6 +62,10 @@ let jdwItems = [
     {name: '建筑面积', id: 'jdw#jzmj'},
     {name: '套内建筑面积', id: 'jdw#tnjzmj'},
     {name: '分摊建筑面积', id: 'jdw#ftjzmj'},
+    {name: '朝向', id: 'jdw#chx'},
+    {name: '单元', id: 'jdw#dy'},
+    {name: '室号', id: 'jdw#fh'},
+    {name: '楼号', id: 'jdw#lh'},
 ]
 
 let ydwItems = [
@@ -89,6 +93,10 @@ let ydwItems = [
     {name: '建筑面积', id: 'ydw#jzmj'},
     {name: '套内建筑面积', id: 'ydw#tnjzmj'},
     {name: '分摊建筑面积', id: 'ydw#ftjzmj'},
+    {name: '朝向', id: 'ydw#chx'},
+    {name: '单元', id: 'ydw#dy'},
+    {name: '室号', id: 'ydw#fh'},
+    {name: '楼号', id: 'ydw#lh'},
 ]
 
 let jdqItems = [

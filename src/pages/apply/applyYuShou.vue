@@ -4,7 +4,7 @@
 		<div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 5)&&(htwh&&(this.ywbh != '')&&(zjlbLoadSt == 'success')) || (Step != 4)&&(!htwh&&(this.ywbh != '')&&(zjlbLoadSt == 'success'))" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 3)&&(!htwh&&(this.ywbh != '')) || (Step != 4)&&(htwh&&(this.ywbh != ''))" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
@@ -16,7 +16,7 @@
 					<v-tab :value="2">3.不动产</v-tab>
 					<v-tab :value="3">4.物权</v-tab>
 					<v-tab :value="4" v-if="htwh&&(this.ywbh != '')">5.合同</v-tab>
-					<v-tab :value="htwh&&(this.ywbh != '')? 5:4" v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">{{htwh&&(this.ywbh != '')?6:5}}.资料</v-tab>
+					<!-- <v-tab :value="htwh&&(this.ywbh != '')? 5:4" v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">{{htwh&&(this.ywbh != '')?6:5}}.资料</v-tab> -->
 				</v-tabs>
 			</div>
 		</div>
@@ -163,6 +163,31 @@
 							</div>
 						</div>
 					</template>
+
+					<template v-if="this.ywbh != ''">
+						<!-- 上传资料 拉取-->
+						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
+							<template v-if="zjlbData && zjlbData.length>0">
+								<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+							</template>
+						</div>
+
+						<!-- 按钮 -->
+						<div class="modules-div" v-if="(zjlbLoadSt == 'success')&&!htwh">
+							<div class="btn-div">
+								<v-row justify="center">
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+											<v-btn class="px-3" x-large dark color="#FF9652" @click="submitFn">提交管理部门</v-btn>
+											<v-btn class="px-3" x-large dark color="#FF9652" @click="saveFn">保存</v-btn>
+										</div>
+									</v-col>
+								</v-row>
+							</div>
+						</div>
+					</template>
+
 				</v-form>
 			</div>
 
@@ -179,22 +204,10 @@
 								</div>
 							</div>
 						</div>
-					</template>
-				</v-form>
-			</div>
 
-			<div class="pa-2" v-if="((Step == 4)&&!htwh&&(zjlbLoadSt == 'success'))||((Step == 5)&&htwh&&(zjlbLoadSt == 'success'))">
-				<v-form ref="form" lazy-validation>
-					<template v-if="this.ywbh != ''">
-						<!-- 上传资料 拉取-->
-						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
-							<template v-if="zjlbData && zjlbData.length>0">
-								<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
-							</template>
-						</div>
 
 						<!-- 按钮 -->
-						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
+						<div class="modules-div" v-if="(zjlbLoadSt == 'success')&&!htwh">
 							<div class="btn-div">
 								<v-row justify="center">
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
@@ -210,6 +223,7 @@
 					</template>
 				</v-form>
 			</div>
+
 		</div>
 
 

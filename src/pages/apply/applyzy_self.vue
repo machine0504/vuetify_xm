@@ -4,7 +4,7 @@
 		<div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 6)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1) || (Step != 5)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)&&(this.ywbh != '')" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 4)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)&&(this.ywbh != '') || (Step != 5)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)&&(this.ywbh != '')" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 		</div>
 		<div class="step">
@@ -17,7 +17,6 @@
 					<v-tab :value="3">4.{{yd_ql_name}}</v-tab>
 					<v-tab :value="4" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1">5.水电气</v-tab>
 					<v-tab :value="(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)? 5:4" v-if="this.ywbh != ''">{{(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)?6:5}}.合同</v-tab>
-					<v-tab :value="(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)? 6:5" v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">{{(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)?7:6}}.资料</v-tab>
 				</v-tabs>
 			</div>
 			<!-- <div class="title1">步骤：</div>
@@ -163,6 +162,13 @@
 					</div>
 				</template>
 
+				<!-- 上传资料-->
+				<div class="modules-div">
+					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+					</template>
+				</div>
+
 				<!-- 下一步 填写合同-->
 				<template v-if="this.ywbh == ''">
 					<div class="modules-div">
@@ -205,44 +211,25 @@
 						</div>
 					</div>
 
+					<!-- 按钮 -->
+					<div class="modules-div">
+						<template v-if="btnType.btns.length>0">
+							<div class="btn-div">
+								<v-row justify="center">
+									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+										<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+										<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+											<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color?btn.color:'#FF9652'" @click="btn.fn">{{btn.str}}</v-btn>
+										</div>
+									</v-col>
+								</v-row>
+							</div>
+						</template>
+					</div>
 				</template>
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="((Step == 6)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 5)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
-			<v-form ref="form" lazy-validation>
-				<!-- 上传资料-->
-				<div class="modules-div">
-					<template v-if="zjlbLoadSt != 'success'">
-						<div class="bit-title"><bit-title title="附件资料"></bit-title></div>
-						<!-- 骨架加载 -->
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-title mx-0" type="heading"></v-skeleton-loader>
-						<v-skeleton-loader class="bit-skeleton-img mx-0" type="image@2"></v-skeleton-loader>
-					</template>
-					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
-						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
-					</template>
-				</div>
-
-				<!-- 按钮 -->
-				<div class="modules-div">
-					<template v-if="btnType.btns.length>0">
-						<div class="btn-div">
-							<v-row justify="center">
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn v-for="(btn,index) in btnType.btns" :key="index" class="px-5 mx-2" x-large min-width="100" dark :color="btn.color?btn.color:'#FF9652'" @click="btn.fn">{{btn.str}}</v-btn>
-									</div>
-								</v-col>
-							</v-row>
-						</div>
-					</template>
-				</div>
-			</v-form>
-		</div>
 	</div>
 </template>
 <script>
@@ -508,7 +495,7 @@ export default {
 					//判断房屋是否存在
 					if((JSON.stringify(this.modulesData.yd_f)=='{}')||(!this.modulesData.yd_f.zhlist)||(this.modulesData.yd_f.zhlist.length==0)){
 						await this.$loading.hide();
-						await this.$confirm('未获取到房屋信息!',[{text:'知道了',onPress:()=>{
+						await this.$confirm('无房屋信息!',[{text:'知道了',onPress:()=>{
 							this.$bit.router.back();
 						}}]);
 						return false;
@@ -716,7 +703,7 @@ export default {
 		},
 		//确认
 		async ywConfirm(callback,opt){
-			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:'同意',...opt}).then(async res=>{
+			await this.$api.ywConfirm({ywbh:this.ywbh,sfty:true,...opt}).then(async res=>{
 				await this.$loading.hide();
 				if (callback) {callback();}
 			}).catch(async err=>{
