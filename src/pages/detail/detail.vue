@@ -360,6 +360,7 @@ import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ghd from '@/components/modules/ghd.vue';
 export default {
+	inject:['refreshCurrentPageFn'],
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
 	data() {
 		return {
@@ -430,9 +431,11 @@ export default {
 		};
 	},
 	async activated() {
+		console.log('a')
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let detail = await this.$bit.session.getItem('detail');
 		if (detail != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.ywbh + '' != this.$route.query.ywbh + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+			console.log('b')
 			this.grInfo = grInfo;
 			await this.init();
 		}
@@ -627,19 +630,13 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
 					//获取上下手业务编号
-					if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
-						await this.getSSYWBH(async ()=>{
-							await this.getXSYWBH(async ()=>{
-								if (callback) {
-									callback();
-								}
-							})
+					await this.getSSYWBH(async ()=>{
+						await this.getXSYWBH(async ()=>{
+							if (callback) {
+								callback();
+							}
 						})
-					}else{
-						if (callback) {
-							callback();
-						}
-					}
+					})
 					
 				})
 				.catch(async err => {
@@ -826,14 +823,14 @@ export default {
 		//获取上手业务编号
 		async getSSYWBH(callback){
 			await this.$api.getSSYWBH({ywbh:this.ywbh}).then(res=>{
-				this.ssywbh = res;
+				this.ssywbhData = res;
 				if(callback){callback()}
 			})
 		},
 		//获取下手业务编号
 		async getXSYWBH(callback){
 			await this.$api.getXSYWBH({ywbh:this.ywbh}).then(res=>{
-				this.xsywbh = res;
+				this.xsywbhData = res;
 				if(callback){callback()}
 			})
 		},
@@ -1432,15 +1429,20 @@ export default {
 							//根据ywdy.hddy.hdjgx=='串案'来判断是否还有下一手
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
 								await this.getXSYWBH(async ()=>{
-									console.log(this.xsywbhData)
 									await this.$loading.hide();
 									if(this.xsywbhData.ywbh&&this.xsywbhData.ywxh){
-										await this.$bit.router.replace('/detail',{ywbh:res.ywbh,ywxh:res.ywxh});
+										this.$bit.session.clear();
+										this.ywbh = this.xsywbhData.ywbh;
+										this.ywxh = this.xsywbhData.ywxh;
+										await this.$bit.router.replace('/detail',{ywbh:this.xsywbhData.ywbh,ywxh:this.xsywbhData.ywxh});
+										this.refreshCurrentPageFn();
+									}else{
+										await this.$bit.router.replace('/list1');
 									}
 								})
 							}else{
 								await this.$loading.hide();
-								await this.$confirm('受理申请提交成功!', [
+								await this.$confirm('提交成功!', [
 									{
 										text: '知道了',
 										onPress: async () => {

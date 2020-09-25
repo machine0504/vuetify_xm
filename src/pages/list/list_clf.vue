@@ -248,7 +248,7 @@ export default {
 		async revokeFn(item){
 			await this.$confirm(`确定要取消业务编号:${item.ywbh} 的申请?`,[{text:'暂不取消'},{text:'取消申请',onPress:async ()=>{
 				await this.$loading.show();
-				await this.$api.ywCancel(item).then(async res=>{
+				await this.$api.ywCancel({ywbh:item.ywbh,ywmcxh:item.ywmcxh}).then(async res=>{
 					await this.$loading.hide();
 					await this.init();
 				})
