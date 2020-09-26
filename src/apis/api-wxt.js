@@ -67,6 +67,11 @@ const queryhtpage = async (data) => http.post('/v1/business/queryhtpage',data,{b
 //获取资金监管企业 
 const getZjjgjgList = async (data) => http.get('/organization/getZjjgjgList',{params:data,bitload:false});
 
+//获取上手业务编号
+const getSSYWBH = async (data) => http.post('/v2/business/getSSYWBH',data,{bitload:false});
+
+//获取下手业务编号
+const getXSYWBH = async (data) => http.post('/v2/business/getXSYWBH',data,{bitload:false});
 
 export default {
 	getGrInfo,
@@ -90,5 +95,7 @@ export default {
 	getYwdy,
 	getRightHolderConfirmData,
 	queryhtpage,
-	getZjjgjgList
+	getZjjgjgList,
+	getSSYWBH,
+	getXSYWBH
 }
