@@ -119,14 +119,12 @@
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
-					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
-							
+					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">	
 							<!-- 已登人 -->
 							<template v-if="sort.module=='yd_gr'">
 								<!-- :title="sort.showName" -->
 								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 							</template>
-							
 					</div>
 				</template>
 
@@ -506,17 +504,28 @@ export default {
 							this.skfOpts.push(val);
 						}
 					})
-					//如果是单位添加代理人
-					await this.addAgentFn();
-					this.isLoad = false;
-					await this.$loading.hide();
-					if(callback){callback()}
+					//非限制权 已登 作为邀请人  限制权 将登作为邀请人 且单位为 法院 资规 住建
+					if(this.ywdy.hddy.hdczqllb=='限制权'){
+						alert('此功能还在开发中...')
+						//如果是单位添加代理人
+						// await this.addAgentFn('jd');
+						// this.isLoad = false;
+						// await this.$loading.hide();
+						// if(callback){callback()}
+					}else{
+						//如果是单位添加代理人
+						await this.addAgentFn('yd');
+						this.isLoad = false;
+						await this.$loading.hide();
+						if(callback){callback()}
+					}
+					
 				}).catch(async err => {
 					await this.$loading.hide();
 				});
 		},
 		//如果是单位添加代理人
-		async addAgentFn(){
+		async addAgentFn(type){
 			if(this.grInfo.dwinfo){
 				let grlbStr = '',qllbStr = '';
 				if(this.ywdy.hddy.hdczqllb.indexOf('所有权')!=-1){
@@ -532,21 +541,40 @@ export default {
 					grlbStr = '被限制方';
 					qllbStr = '限制权';
 				}
-				this.modulesData.yd_gr.unshift({
-					grlb:grlbStr+'受托代理',
-					qllb:qllbStr,
-					grqch:this.grInfo.grqch,
-					zjlb:this.grInfo.zjlb,
-					zjhm:this.grInfo.zjhm,
-					lxdh:this.grInfo.lxdh,
-					hj:this.grInfo.hj,
-					wxno:this.grInfo.wxno,
-					dz:this.grInfo.dz,
-					mz:this.grInfo.mz,
-					gj:this.grInfo.gj,
-					sshy:this.grInfo.sshy,
-					fzjg:this.grInfo.fzjg
-				});
+				if(type=='jd'){
+					this.modulesData.jd_gr.unshift({
+						grlb:'限制方受托代理',
+						qllb:qllbStr,
+						grqch:this.grInfo.grqch,
+						zjlb:this.grInfo.zjlb,
+						zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.lxdh,
+						hj:this.grInfo.hj,
+						wxno:this.grInfo.wxno,
+						dz:this.grInfo.dz,
+						mz:this.grInfo.mz,
+						gj:this.grInfo.gj,
+						sshy:this.grInfo.sshy,
+						fzjg:this.grInfo.fzjg
+					});
+				}else if(type=='yd'){
+					this.modulesData.yd_gr.unshift({
+						grlb:grlbStr+'受托代理',
+						qllb:qllbStr,
+						grqch:this.grInfo.grqch,
+						zjlb:this.grInfo.zjlb,
+						zjhm:this.grInfo.zjhm,
+						lxdh:this.grInfo.lxdh,
+						hj:this.grInfo.hj,
+						wxno:this.grInfo.wxno,
+						dz:this.grInfo.dz,
+						mz:this.grInfo.mz,
+						gj:this.grInfo.gj,
+						sshy:this.grInfo.sshy,
+						fzjg:this.grInfo.fzjg
+					});
+				}
+				
 			}
 		},
 		//根据业务编号获取是否同意
