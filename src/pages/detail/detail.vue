@@ -299,6 +299,21 @@
 			<template v-if="zjlbData && zjlbData.length > 0">
 				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
+			
+			<!-- 上一手业务、下一手业务 -->
+			<template v-if="(ssywbhData.ywbh&&ssywbhData.ywxh)||(xsywbhData.ywbh&&xsywbhData.ywxh)">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="串联业务"></bit-title></div>
+					<div class="modules-content pa-2">
+						<v-btn v-if="ssywbhData.ywbh&&ssywbhData.ywxh" class="px-0 pr-3" depressed text color="primary" @click="routerFn(ssywbhData)">
+							<span style="line-height: 20px;font-size: 16px;">{{ssywbhData.sjywmc}}</span>
+						</v-btn>
+						<v-btn v-if="xsywbhData.ywbh&&xsywbhData.ywxh" class="px-0 pr-3" depressed text color="primary" @click="routerFn(xsywbhData)">
+							<span style="line-height: 20px;font-size: 16px;">{{xsywbhData.sjywmc}}</span>
+						</v-btn>
+					</div>
+				</div>
+			</template>
 
 			<!-- 按钮 -->
 			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动'">
@@ -317,22 +332,7 @@
 					</div>
 				</div>
 			</template>
-			<!-- 上一首业务、下一首业务 -->
-			<template v-if="ywdy.hddy.xtmc == '一体化'">
-				<div class="modules-div">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-								<bit-tip tip="" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-									<v-btn v-if="ssywbhData.ywbh&&ssywbhData.ywxh" class="px-5 mx-2" x-large min-width="100" color="primary" @click="routerFn(ssywbhData)">上一手 {{ssywbhData.sjywmc}}</v-btn>
-									<v-btn v-if="xsywbhData.ywbh&&xsywbhData.ywxh" class="px-5 mx-2" x-large min-width="100" color="primary" @click="routerFn(xsywbhData)">下一手 {{xsywbhData.sjywmc}}</v-btn>
-								</div>
-							</v-col>
-						</v-row>
-					</div>
-				</div>
-			</template>
+			
 			<!-- 意见内容 -->
 			<template>
 				<v-dialog v-model="yjData.show">
