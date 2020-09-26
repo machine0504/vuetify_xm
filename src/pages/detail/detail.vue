@@ -375,12 +375,14 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ghd from '@/components/modules/ghd.vue';
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject:['refreshCurrentPageFn'],
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
 	data() {
 		return {
 			formRules,
+			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
 			pageConfig: null,
@@ -972,6 +974,7 @@ export default {
 											str:`下一步`,
 											color: 'primary',
 											fn: async () => {
+												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.signature(async () => {
 													await this.submitFn();
 												});
@@ -987,6 +990,7 @@ export default {
 											str:`提交管理部门受理`,
 											color: 'primary',
 											fn: async () => {
+												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.signature(async () => {
 													await this.submitFn();
 												});
@@ -1094,6 +1098,7 @@ export default {
 										str: `提交管理部门受理`,
 										color: 'primary',
 										fn: async () => {
+											this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
 											await this.signature(async () => {
 												await this.submitFn();
 											});
@@ -1264,11 +1269,7 @@ export default {
 		//根据ywbh获取合同
 		async queryhtpageFn(callback) {
 			let dqwqlb = '';
-			if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
-				dqwqlb = '所有权';
-			} else {
-				dqwqlb = this.ywdy.hddy.hdczqllb;
-			}
+			dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '';
 			ydjd = this.roleTypeData.isJd == '是' ? '将登' : this.roleTypeData.isYd == '是' ? '已登' : '';
 			let sfkbj = 0;
