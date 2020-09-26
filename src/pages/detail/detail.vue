@@ -317,6 +317,22 @@
 					</div>
 				</div>
 			</template>
+			<!-- 上一首业务、下一首业务 -->
+			<template v-if="ywdy.hddy.xtmc == '一体化'">
+				<div class="modules-div">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip tip="" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
+									<v-btn v-if="ssywbhData.ywbh&&ssywbhData.ywxh" class="px-5 mx-2" x-large min-width="100" color="primary" @click="routerFn(ssywbhData)">上一手 {{ssywbhData.sjywmc}}</v-btn>
+									<v-btn v-if="xsywbhData.ywbh&&xsywbhData.ywxh" class="px-5 mx-2" x-large min-width="100" color="primary" @click="routerFn(xsywbhData)">下一手 {{xsywbhData.sjywmc}}</v-btn>
+								</div>
+							</v-col>
+						</v-row>
+					</div>
+				</div>
+			</template>
 			<!-- 意见内容 -->
 			<template>
 				<v-dialog v-model="yjData.show">
@@ -824,6 +840,7 @@ export default {
 		async getSSYWBH(callback){
 			await this.$api.getSSYWBH({ywbh:this.ywbh}).then(res=>{
 				this.ssywbhData = res;
+				this.ssywbhData.ywbh = res.ssywbh;
 				if(callback){callback()}
 			})
 		},
@@ -1489,6 +1506,16 @@ export default {
 					await this.$loading.hide();
 				});
 		},
+		//页面跳转
+		routerFn(data){
+			this.$bit.session.clear();
+			this.ywbh = data.ywbh;
+			this.ywxh = data.ywxh;
+			this.$bit.router.replace('/detail',{ywbh:data.ywbh,ywxh:data.ywxh});
+			this.refreshCurrentPageFn();
+		}
+		
+		
 	}
 };
 </script>
