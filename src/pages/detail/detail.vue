@@ -299,6 +299,21 @@
 			<template v-if="zjlbData && zjlbData.length > 0">
 				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
+			
+			<!-- 上一手业务、下一手业务 -->
+			<template v-if="(ssywbhData.ywbh&&ssywbhData.ywxh)||(xsywbhData.ywbh&&xsywbhData.ywxh)">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="串联业务"></bit-title></div>
+					<div class="modules-content pa-2">
+						<v-btn v-if="ssywbhData.ywbh&&ssywbhData.ywxh" class="px-0 pr-3" depressed text color="primary" @click="routerFn(ssywbhData)">
+							<span style="line-height: 20px;font-size: 16px;">{{ssywbhData.sjywmc}}</span>
+						</v-btn>
+						<v-btn v-if="xsywbhData.ywbh&&xsywbhData.ywxh" class="px-0 pr-3" depressed text color="primary" @click="routerFn(xsywbhData)">
+							<span style="line-height: 20px;font-size: 16px;">{{xsywbhData.sjywmc}}</span>
+						</v-btn>
+					</div>
+				</div>
+			</template>
 
 			<!-- 按钮 -->
 			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动'">
@@ -317,6 +332,7 @@
 					</div>
 				</div>
 			</template>
+			
 			<!-- 意见内容 -->
 			<template>
 				<v-dialog v-model="yjData.show">
@@ -824,6 +840,7 @@ export default {
 		async getSSYWBH(callback){
 			await this.$api.getSSYWBH({ywbh:this.ywbh}).then(res=>{
 				this.ssywbhData = res;
+				this.ssywbhData.ywbh = res.ssywbh;
 				if(callback){callback()}
 			})
 		},
@@ -1489,6 +1506,16 @@ export default {
 					await this.$loading.hide();
 				});
 		},
+		//页面跳转
+		routerFn(data){
+			this.$bit.session.clear();
+			this.ywbh = data.ywbh;
+			this.ywxh = data.ywxh;
+			this.$bit.router.replace('/detail',{ywbh:data.ywbh,ywxh:data.ywxh});
+			this.refreshCurrentPageFn();
+		}
+		
+		
 	}
 };
 </script>
