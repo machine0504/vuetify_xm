@@ -226,15 +226,7 @@
 			</template>
 
 			<!-- 合同维护 -->
-			<template
-				v-if="
-					htwh &&
-						htwh.length > 0 &&
-						ywdy.hddy.hdwzh == '首活动' &&
-						ywdy.hddy.xtmc == '一体化' &&
-						((roleTypeData.isYdXgr == '是' && roleTypeData.yd_brsfty != '同意') || (roleTypeData.roleJd == '抵押权人' && +confirmData.jd_qlrsfty == '不同意'))
-				"
-			>
+			<template v-if="htwh &&htwh.length > 0 &&ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh=='首活动' &&ywdy.hddy.xtmc == '一体化'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
 					<div class="modules-content pa-2">
@@ -1271,12 +1263,25 @@ export default {
 			let dqwqlb = '';
 			dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '';
-			ydjd = this.roleTypeData.isJd == '是' ? '将登' : this.roleTypeData.isYd == '是' ? '已登' : '';
+			if(this.roleTypeData.isYd == '是'){
+				ydjd = '已登';
+			}
+			if(this.roleTypeData.isJd == '是'){
+				ydjd = '将登';
+			}
+			if(this.roleTypeData.isJd == '是'&&this.roleTypeData.isYd == '是'){
+				if(this.confirmData.yd_qlrsfty!='同意'){
+					ydjd = '已登';
+				}
+			}
 			let sfkbj = 0;
-			if (this.roleTypeData.isYdXgr == '是' && !this.roleTypeData.yd_brsfty) {
+			if (this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty!='同意') {
 				sfkbj = 1;
 			}
-			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty == '不同意') {
+			if (this.confirmData.yd_qlrsfty=='同意'&&this.roleTypeData.isJdXgr == '是' && this.roleTypeData.yd_brsfty!='同意') {
+				sfkbj = 1;
+			}
+			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty != '同意') {
 				dqwqlb = '抵押权';
 				ydjd = '将登';
 				sfkbj = 1;
