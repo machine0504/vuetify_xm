@@ -105,7 +105,7 @@
 			</template>
 			
 			<!-- 合同维护 银行可维护-->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill=='jd_dyq'">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && modulesData.hd.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
