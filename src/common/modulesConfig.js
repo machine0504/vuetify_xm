@@ -195,7 +195,7 @@ const modulesConfig = [{
 	{
 		"ywxh": "17554",
 		"llywmc": "商品期房转移：网签资管备案|收款|预告登记新建",
-		"sjywmc": "期房买卖抵",
+		"sjywmc": "期房买卖抵(买卖)",
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
@@ -449,7 +449,7 @@ const modulesConfig = [{
 	{
 		"ywxh": "17949",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
-		"sjywmc": "期房按揭(串案)",
+		"sjywmc": "期房买卖抵(抵押)",
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
@@ -927,7 +927,7 @@ const modulesConfig = [{
 	{
 		"ywxh": "17709",
 		"llywmc": "商品现房转移：网签资管备案|收款|登记新建",
-		"sjywmc": "现房买卖抵",
+		"sjywmc": "现房买卖抵(买卖)",
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
@@ -1107,7 +1107,7 @@ const modulesConfig = [{
 	{
 		"ywxh": "17869",
 		"llywmc": "存量房转移：网签资管备案|收款|登记新建",
-		"sjywmc": "存量房买卖抵",
+		"sjywmc": "存量房买卖抵(买卖)",
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
@@ -1287,7 +1287,7 @@ const modulesConfig = [{
 	{
 		"ywxh": "17984",
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
-		"sjywmc": "现房抵押(串案)",
+		"sjywmc": "现房买卖抵(抵押)",
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
@@ -1504,7 +1504,7 @@ const modulesConfig = [{
 	{
 		"ywxh": "18019",
 		"llywmc": "存量房抵押：网签资管备案|收款|登记新建",
-		"sjywmc": "存量房抵押(串案)",
+		"sjywmc": "存量房买卖抵(抵押)",
 		"sort": [{
 				"module": "hd",
 				"showName": "活动",
