@@ -211,7 +211,7 @@
 
 					<!-- 按钮 -->
 					<div class="modules-div">
-						<template v-if="btnType.btns.length>0">
+						<template v-if="btnType.btns.length>0&&isFQR=='是'">
 							<div class="btn-div">
 								<v-row justify="center">
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
@@ -280,7 +280,8 @@ export default {
 			bzjgListChild:[],
 			bzjgData:{},
 			skfOpts:[],
-			skfData:{}
+			skfData:{},
+			isFQR:null//案列的发起人
 		};
 	},
 	async activated() {
@@ -354,6 +355,7 @@ export default {
 			this.bzjgData = {};
 			this.skfOpts = [];
 			this.skfData = {};
+			this.isFQR = null;
 			if (this.$route.query.ywxh) {
 				this.isLoad = true;
 				this.hdjdydm = this.$route.query.hdjdydm ? this.$route.query.hdjdydm : '';
@@ -504,15 +506,15 @@ export default {
 							this.skfOpts.push(val);
 						}
 					})
-					//非限制权 已登 作为邀请人  限制权 将登作为邀请人 且单位为 法院 资规 住建
-					if(this.ywdy.hddy.hdczqllb=='限制权'){
+					//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
+					if(this.ywdy.hddy.hdczqllb=='限制权'){//限制权
 						alert('此功能还在开发中...')
 						//如果是单位添加代理人
 						// await this.addAgentFn('jd');
 						// this.isLoad = false;
 						// await this.$loading.hide();
 						// if(callback){callback()}
-					}else{
+					}else{//非限制权
 						//如果是单位添加代理人
 						await this.addAgentFn('yd');
 						this.isLoad = false;
@@ -524,7 +526,8 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-		//如果是单位添加代理人
+		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
+		//因此直接添加代理人
 		async addAgentFn(type){
 			if(this.grInfo.dwinfo){
 				let grlbStr = '',qllbStr = '';
@@ -719,7 +722,25 @@ export default {
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
-						if (callback) {callback();}
+						//20200928 新需求：要新增发起人的判断
+						//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+						await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async (detailData)=>{
+							if(this.ywdy.hddy.hdczqllb=='限制权'){
+								//限制权发起业务的权限是法院、住建/房管、资规
+								if(this.grInfo.dwinfo&&(this.grInfo.dwlb=='法院'||this.grInfo.dwlb=='住建/房管'||this.grInfo.dwlb=='资规')){
+									this.isFQR = '是';
+								}
+							}else{
+								if(detailData.xgr&&detailData.xgr.yd_xgr){
+									if(detailData.xgr.yd_xgr.grqch==this.grInfo.grqch&&detailData.xgr.yd_xgr.zjhm==this.grInfo.zjhm&&detailData.xgr.yd_xgr.grxh==this.grInfo.grxh){
+										this.isFQR = '是';
+									}
+								}
+							}
+							if (callback) {callback();}
+						}).catch(async err => {
+							await this.$loading.hide();
+						});		
 					}).catch(async err => {
 						await this.$loading.hide();
 					});
