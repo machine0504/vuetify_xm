@@ -834,10 +834,36 @@ export default {
 			}
 
 			//已登修改人
-			if (this.modulesData.xgr && this.modulesData.xgr.yd_xgr) {
-				if (this.grInfo.grxh == this.modulesData.xgr.yd_xgr.grxh) {
-					this.roleTypeData.isYdXgr = '是';
-				}
+			// if (this.modulesData.xgr && this.modulesData.xgr.yd_xgr) {
+			// 	if (this.grInfo.grxh == this.modulesData.xgr.yd_xgr.grxh) {
+			// 		this.roleTypeData.isYdXgr = '是';
+			// 	}
+			// }
+			//已登修改人从ql取
+			if(this.ywdy.hddy.hdczqllb=='所有权'){
+				this.modulesData.yd_ql.syq.forEach(val=>{
+					if(val.xgrxh == this.grInfo.grxh){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				this.modulesData.yd_ql.dyq.forEach(val=>{
+					if(val.xgrxh == this.grInfo.grxh){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+				this.modulesData.yd_ql.yyq.forEach(val=>{
+					if(val.xgrxh == this.grInfo.grxh){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+				this.modulesData.yd_ql.xzq.forEach(val=>{
+					if(val.xgrxh == this.grInfo.grxh){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
 			}
 
 			if (callback) {
