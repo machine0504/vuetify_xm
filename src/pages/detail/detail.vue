@@ -968,14 +968,14 @@ export default {
 					qllb = '限制权';
 				}
 				
+				//触发合同
+				this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',0);
 				//发起人（非限制权取自已登修改人） 才有按钮
 				if(this.roleTypeData.isFQR=='是'){
 					if(this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意'){//将登 已登 都同意
 						//不是抵押权 开发商/存量房住提交
 						if(this.ywdy.hddy.hdczqllb != '抵押权'){
-							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
-								//触发合同
-								this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
+							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){		
 								this.btnType = {
 									tip: `确认所有${jdStr}都扫码完成,在点击下一步。`,
 									btns: [
@@ -993,8 +993,6 @@ export default {
 									]
 								};
 							}else{
-								//触发合同
-								this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 								this.btnType = {
 									tip: `确认以上信息如实有效`,
 									btns: [
@@ -1098,14 +1096,13 @@ export default {
 					sfyd = '将登';
 					qllb = '限制权';
 				}
-				
+				//触发合同
+				this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',0);
 				//将登有按钮的前提是已登都同意 抵押权 除外
 				if (this.confirmData.yd_qlrsfty == '同意'){//已登同意
 					if(this.confirmData.jd_qlrsfty == '同意'){
 						if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 							//将登已登都同意 抵押权 抵押权人提交
-							//触发合同
-							this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
 							this.btnType = {
 								tip: `确认以上信息如实有效!`,
 								btns: [
