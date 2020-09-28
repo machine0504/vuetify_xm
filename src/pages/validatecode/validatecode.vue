@@ -431,7 +431,6 @@ export default {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				//初始赋值
-				
 				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
 				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
 				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
@@ -500,7 +499,6 @@ export default {
 						this.bzjgData = val;
 					}
 				})
-				
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
