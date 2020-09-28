@@ -761,7 +761,7 @@ export default {
 				}
 			}else{
 				if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
-					if(this.modulesData.xgr.yd_xgr.grqch==this.grInfo.grqch&&this.modulesData.xgr.yd_xgr.zjhm==this.grInfo.zjhm&&this.modulesData.xgr.yd_xgr.grxh==this.grInfo.grxh){
+					if(this.modulesData.xgr.yd_xgr.grqch==this.grInfo.grqch&&this.modulesData.xgr.yd_xgr.zjhm==this.grInfo.zjhm){
 						this.roleTypeData.isFQR = '是';
 					}
 				}
@@ -985,9 +985,7 @@ export default {
 											fn: async () => {	
 												//触发合同
 												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
-												await this.signature(async () => {
-													await this.submitFn();
-												});
+												await this.submitFn();
 											}
 										}
 									]
@@ -1002,9 +1000,7 @@ export default {
 											fn: async () => {
 												//触发合同
 												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
-												await this.signature(async () => {
-													await this.submitFn();
-												});
+												await this.submitFn();
 											}
 										}
 									]
@@ -1019,14 +1015,7 @@ export default {
 									str: `分享二维码给${jdStr}`,
 									color: 'primary',
 									fn: async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(async () => {
-														await this.shareFn(jdStr, '/validatecode', 'autofill=' + jdQl);
-													},{ sfyd, qllb, grlb }
-												);
-											});
-										});
+										await this.shareFn(jdStr, '/validatecode', 'autofill=' + jdQl);
 									}
 								}
 							]
@@ -1062,14 +1051,18 @@ export default {
 										str: `分享二维码给${ydStr}共有人`,
 										color: 'primary',
 										fn: async () => {
-											await this.signature(async () => {
-												await this.saveFn(async () => {
-													await this.ywConfirm(async () => {
-															await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-														},{ sfyd, qllb, grlb }
-													);
+											if(this.roleTypeData.yd_brsfty=='是'){
+												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+											}else{
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+																await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+															},{ sfyd, qllb, grlb }
+														);
+													});
 												});
-											});
+											}
 										}
 									}
 								]
@@ -1112,16 +1105,14 @@ export default {
 										fn: async () => {
 											//触发合同
 											this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
-											await this.signature(async () => {
-												await this.submitFn();
-											});
+											await this.submitFn();
 										}
 									}
 								]
 							};
 						}
 					}
-				}else{//已登不同意 抵押权人有按钮
+				}else{//已登不同意 有抵押权人
 					if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 						//分享给已登同意
 						this.btnType = {
@@ -1131,14 +1122,19 @@ export default {
 									str: `分享二维码给${ydStr}`,
 									color: 'primary',
 									fn: async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(async () => {
-														await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-													},{ sfyd, qllb, grlb }
-												);
+										if(this.roleTypeData.jd_brsfty=='是'){
+											await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+										}else{
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.ywConfirm(async () => {
+															await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+														},{ sfyd, qllb, grlb }
+													);
+												});
 											});
-										});
+										}
+										
 									}
 								}
 							]

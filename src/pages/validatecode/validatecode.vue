@@ -409,7 +409,19 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
-				if(callback){callback()}
+				//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要 
+				if(this.ywdy.hddy.sfsmrz==1&&this.$bit.deviceType=='Mobile'){
+					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res1=>{
+						if(res1.msg == "活体核验成功"){
+							if(callback){callback()}
+						}else{
+							await this.$loading.hide();
+							this.$message.error(res1.msg);
+						}
+					})
+				}else{
+					if(callback){callback()}
+				}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
@@ -550,24 +562,19 @@ export default {
 										}
 									]
 								}
-								if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
-									this.modulesData.jd_gr.forEach(val=>{
-										if(val.qllb=='抵押权'){
-											this.hasDyqr = '是';
-										}
-									})
-								}else{
-									this.hasDyqr = '否';
-								}
-								console.log('是否有抵押权人1',this.hasDyqr)
-								this.isLoad = false;
-								await this.$loading.hide();
+							}
+							if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
+								this.modulesData.jd_gr.forEach(val=>{
+									if(val.qllb=='抵押权'){
+										this.hasDyqr = '是';
+									}
+								})
 							}else{
-								await this.$loading.hide();
-								await this.$confirm('您不是已登权利人!',[{text:'知道了',onPress:()=>{
-									this.$bit.router.back();
-								}}])
-							}	
+								this.hasDyqr = '否';
+							}
+							console.log('是否有抵押权人1',this.hasDyqr)
+							this.isLoad = false;
+							await this.$loading.hide();
 						}
 						
 						if(this.autofill.indexOf('jd')!=-1){
@@ -615,23 +622,22 @@ export default {
 			})
 		},
 		//已登扫码时,判断当前登录人是否是在已登权利人中
-		async isYdQlrFn(){
-			// let isYdQlr = false;
-			// if(this.grInfo.dwinfo){
-			// 	this.modulesData.yd_gr.forEach(val=>{
-			// 		if(val.grqch==this.grInfo.dwinfo.dwqch){
-			// 			isYdQlr = true;
-			// 		}
-			// 	})
-			// }else{
-			// 	this.modulesData.yd_gr.forEach(val=>{
-			// 		if(val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
-			// 			isYdQlr = true;
-			// 		}
-			// 	})
-			// }
-			// return isYdQlr
-			return true;
+		isYdQlrFn(){
+			let isYdQlr = false;
+			if(this.grInfo.dwinfo){
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.grqch==this.grInfo.dwinfo.dwqch){
+						isYdQlr = true;
+					}
+				})
+			}else{
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+						isYdQlr = true;
+					}
+				})
+			}
+			return isYdQlr
 		},
 		//自动添加当前人
 		async autoFillFn(callback){
