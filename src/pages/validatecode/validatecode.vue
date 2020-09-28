@@ -105,7 +105,7 @@
 			</template>
 			
 			<!-- 合同维护 银行可维护-->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill=='jd_dyq'">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && modulesData.hd.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -528,40 +528,48 @@ export default {
 							//现在代理人是代理的一方 已登没有添加…………
 							//代理人应该代理的是具体的某一个单位
 							//。。。。。。。
-							this.btnType = {
-								tip:'确认以上信息如实有效!',
-								btns:[
-									{
-										str:'不同意',
-										color:'error',
-										fn:async ()=>{
-											await this.disagreeDialogShow('yd');
+							if(this.isYdQlrFn()){
+								this.btnType = {
+									tip:'确认以上信息如实有效!',
+									btns:[
+										{
+											str:'不同意',
+											color:'error',
+											fn:async ()=>{
+												await this.disagreeDialogShow('yd');
+											}
+										},
+										{
+											str:'同意',
+											color:'primary',
+											fn:async ()=>{
+												await this.signature(async ()=>{
+													await this.ywConfirm();
+												})
+											}
 										}
-									},
-									{
-										str:'同意',
-										color:'primary',
-										fn:async ()=>{
-											await this.signature(async ()=>{
-												await this.ywConfirm();
-											})
+									]
+								}
+								if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
+									this.modulesData.jd_gr.forEach(val=>{
+										if(val.qllb=='抵押权'){
+											this.hasDyqr = '是';
 										}
-									}
-								]
-							}
-							if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
-								this.modulesData.jd_gr.forEach(val=>{
-									if(val.qllb=='抵押权'){
-										this.hasDyqr = '是';
-									}
-								})
+									})
+								}else{
+									this.hasDyqr = '否';
+								}
+								console.log('是否有抵押权人1',this.hasDyqr)
+								this.isLoad = false;
+								await this.$loading.hide();
 							}else{
-								this.hasDyqr = '否';
-							}
-							console.log('是否有抵押权人1',this.hasDyqr)
-							this.isLoad = false;
-							await this.$loading.hide();
+								await this.$loading.hide();
+								await this.$confirm('您不是已登权利人!',[{text:'知道了',onPress:()=>{
+									this.$bit.router.back();
+								}}])
+							}	
 						}
+						
 						if(this.autofill.indexOf('jd')!=-1){
 							//将登扫码 已登未同意状态
 							if(this.confirmData.yd_qlrsfty=='同意'){
@@ -605,6 +613,25 @@ export default {
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
+		},
+		//已登扫码时,判断当前登录人是否是在已登权利人中
+		async isYdQlrFn(){
+			// let isYdQlr = false;
+			// if(this.grInfo.dwinfo){
+			// 	this.modulesData.yd_gr.forEach(val=>{
+			// 		if(val.grqch==this.grInfo.dwinfo.dwqch){
+			// 			isYdQlr = true;
+			// 		}
+			// 	})
+			// }else{
+			// 	this.modulesData.yd_gr.forEach(val=>{
+			// 		if(val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+			// 			isYdQlr = true;
+			// 		}
+			// 	})
+			// }
+			// return isYdQlr
+			return true;
 		},
 		//自动添加当前人
 		async autoFillFn(callback){

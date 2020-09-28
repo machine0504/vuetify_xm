@@ -226,15 +226,7 @@
 			</template>
 
 			<!-- 合同维护 -->
-			<template
-				v-if="
-					htwh &&
-						htwh.length > 0 &&
-						ywdy.hddy.hdwzh == '首活动' &&
-						ywdy.hddy.xtmc == '一体化' &&
-						((roleTypeData.isYdXgr == '是' && roleTypeData.yd_brsfty != '同意') || (roleTypeData.roleJd == '抵押权人' && +confirmData.jd_qlrsfty == '不同意'))
-				"
-			>
+			<template v-if="htwh &&htwh.length > 0 &&ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh=='首活动' &&ywdy.hddy.xtmc == '一体化'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
 					<div class="modules-content pa-2">
@@ -663,9 +655,7 @@ export default {
 		},
 		//根据ywbh获取详情
 		async getDetailDataFn(callback) {
-			await this.$api
-				.queryDetailData({ ywbh: this.ywbh })
-				.then(async res => {
+			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					//初始赋值
 
@@ -761,6 +751,22 @@ export default {
 		},
 		//角色判断
 		async roleType(callback) {
+			
+			//20200928 新需求：要新增发起人的判断
+			//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+			if(this.ywdy.hddy.hdczqllb=='限制权'){
+				//限制权发起业务的权限是法院、住建/房管、资规
+				if(this.grInfo.dwinfo&&(this.grInfo.dwlb=='法院'||this.grInfo.dwlb=='住建/房管'||this.grInfo.dwlb=='资规')){
+					this.roleTypeData.isFQR = '是';
+				}
+			}else{
+				if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
+					if(this.modulesData.xgr.yd_xgr.grqch==this.grInfo.grqch&&this.modulesData.xgr.yd_xgr.zjhm==this.grInfo.zjhm&&this.modulesData.xgr.yd_xgr.grxh==this.grInfo.grxh){
+						this.roleTypeData.isFQR = '是';
+					}
+				}
+			}
+			
 			if (this.modulesData.hd.cjrxh + '' == this.grInfo.grxh + '') {
 				this.roleTypeData.isCjr = '是';
 			}
@@ -938,9 +944,10 @@ export default {
 			console.log('确认的状态：',this.confirmData);
 
 			//20200921最新需求  已登都同意发将登 将登都同意 发抵押人 有一人不同意都是发
-			//目前创建人 是已登发起 并案有抵押权人 期房、现房 开发商提交 并案有抵押权人 存量房 抵押权人提交
 			//20200925 改成一个业务编号 一个权利 所有权抵押权也是2个业务编号了…… 用 HDJGX=='串案'来判断是否是串案
-			//邀请人：非限制权 已登为邀请人 限制权时 限制权人为邀请人
+			//20200928 新需求：要新增发起人的判断。。。
+			//判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+			//建议限制权单独提出来判断
 				
 			//登录人 已登
 			if(this.roleTypeData.isYd == '是'){
@@ -961,19 +968,22 @@ export default {
 					qllb = '限制权';
 				}
 				
-				//已登修改人 才有按钮
-				if(this.roleTypeData.isYdXgr=='是'){
+				//发起人（非限制权取自已登修改人） 才有按钮
+				if(this.roleTypeData.isFQR=='是'){
 					if(this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意'){//将登 已登 都同意
 						//不是抵押权 开发商/存量房住提交
 						if(this.ywdy.hddy.hdczqllb != '抵押权'){
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
+								//触发合同
+								this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 								this.btnType = {
 									tip: `确认所有${jdStr}都扫码完成,在点击下一步。`,
 									btns: [
 										{
 											str:`下一步`,
 											color: 'primary',
-											fn: async () => {
+											fn: async () => {	
+												//触发合同
 												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.signature(async () => {
 													await this.submitFn();
@@ -983,6 +993,8 @@ export default {
 									]
 								};
 							}else{
+								//触发合同
+								this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 								this.btnType = {
 									tip: `确认以上信息如实有效`,
 									btns: [
@@ -990,6 +1002,7 @@ export default {
 											str:`提交管理部门受理`,
 											color: 'primary',
 											fn: async () => {
+												//触发合同
 												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.signature(async () => {
 													await this.submitFn();
@@ -1091,6 +1104,8 @@ export default {
 					if(this.confirmData.jd_qlrsfty == '同意'){
 						if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 							//将登已登都同意 抵押权 抵押权人提交
+							//触发合同
+							this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
 							this.btnType = {
 								tip: `确认以上信息如实有效!`,
 								btns: [
@@ -1098,6 +1113,7 @@ export default {
 										str: `提交管理部门受理`,
 										color: 'primary',
 										fn: async () => {
+											//触发合同
 											this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
 											await this.signature(async () => {
 												await this.submitFn();
@@ -1271,12 +1287,25 @@ export default {
 			let dqwqlb = '';
 			dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '';
-			ydjd = this.roleTypeData.isJd == '是' ? '将登' : this.roleTypeData.isYd == '是' ? '已登' : '';
+			if(this.roleTypeData.isYd == '是'){
+				ydjd = '已登';
+			}
+			if(this.roleTypeData.isJd == '是'){
+				ydjd = '将登';
+			}
+			if(this.roleTypeData.isJd == '是'&&this.roleTypeData.isYd == '是'){
+				if(this.confirmData.yd_qlrsfty!='同意'){
+					ydjd = '已登';
+				}
+			}
 			let sfkbj = 0;
-			if (this.roleTypeData.isYdXgr == '是' && !this.roleTypeData.yd_brsfty) {
+			if (this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty!='同意') {
 				sfkbj = 1;
 			}
-			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty == '不同意') {
+			if (this.confirmData.yd_qlrsfty=='同意'&&this.roleTypeData.isJdXgr == '是' && this.roleTypeData.yd_brsfty!='同意') {
+				sfkbj = 1;
+			}
+			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty != '同意') {
 				dqwqlb = '抵押权';
 				ydjd = '将登';
 				sfkbj = 1;

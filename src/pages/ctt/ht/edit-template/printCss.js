@@ -171,6 +171,9 @@ h6 {
     display: none;
 }
 .no-border{
-      border: none;
+    border: none;
+}
+u {
+  word-break: break-word;
 }
 `;
