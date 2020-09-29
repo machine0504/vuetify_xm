@@ -991,6 +991,21 @@ export default {
               //去除重复名称
               // this.typeArray = deleteName(this.typeArray);
               //中文拼音排序
+             let menuarr = [
+                "首次登记",
+                "注销登记"
+              ];
+              this.typeArray = showMenu(
+                menuarr,
+                this.typeArray,
+                this.expanArray
+              ).typeArray;
+              // this.expanArray = showMenu(
+              //   menuarr,
+              //   this.typeArray,
+              //   this.expanArray
+              // ).expanArray;
+              //中文拼音排序
               this.typeArray = spellRow(this.typeArray);
               // this.typeArray = spellRow(this.typeArray);
               arrdata=spellRow(arrdata)
