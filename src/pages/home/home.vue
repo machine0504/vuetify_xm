@@ -493,7 +493,7 @@ export default {
                   homedata[1].data[1].data.push(v);
                 }
                  else if(
-                  v.name.indexOf("期房买卖")!==-1||
+                  (v.name.indexOf("期房买卖")!==-1&&v.name.indexOf("期房买卖抵")===-1)||
                   v.name.indexOf("期房开发企业更名")!==-1||
                   v.name.indexOf("期房开发企业更物")!==-1||
                   v.name.indexOf("期房开发企业更内容")!==-1
@@ -501,7 +501,7 @@ export default {
                   homedata[2].data[0].data.push(v);
                 }
                   else if(
-                  v.name.indexOf("现房买卖")!==-1||
+                  (v.name.indexOf("现房买卖")!==-1&&v.name.indexOf("现房买卖抵")===-1)||
                   v.name.indexOf("现房开发企业更名")!==-1||
                   v.name.indexOf("现房开发企业更物")!==-1||
                   v.name.indexOf("现房开发企业更内容")!==-1
@@ -645,7 +645,7 @@ export default {
                   homedata[1].data[0].data.push(v);
                 }
                  else if(
-                  v.name.indexOf("期房买卖")!==-1||
+                  (v.name.indexOf("期房买卖")!==-1&&v.name.indexOf("期房买卖抵")===-1)||
                   v.name.indexOf("期房开发企业更名")!==-1||
                   v.name.indexOf("期房开发企业更物")!==-1||
                   v.name.indexOf("期房开发企业更内容")!==-1
@@ -653,7 +653,7 @@ export default {
                   homedata[2].data[0].data.push(v);
                 }
                 else if(
-                  v.name.indexOf("现房买卖")!==-1||
+                  (v.name.indexOf("现房买卖")!==-1&&v.name.indexOf("现房买卖抵")===-1)||
                   v.name.indexOf("现房开发企业更名")!==-1||
                   v.name.indexOf("现房开发企业更物")!==-1||
                   v.name.indexOf("现房开发企业更内容")!==-1
@@ -715,20 +715,20 @@ export default {
                   homedata[4].data[2].data.push(v);
                 }
                 else if(
-                  v.name.indexOf("期房限制登记新建")!==-1||
-                  v.name.indexOf("期房限制登记注销")!==-1
+                  v.name.indexOf("期房限制新建")!==-1||
+                  v.name.indexOf("期房限制注销")!==-1
                 ){
                   homedata[5].data[0].data.push(v);
                 }
                 else if(
-                  v.name.indexOf("现房限制登记新建")!==-1||
-                  v.name.indexOf("现房限制登记注销")!==-1
+                  v.name.indexOf("现房限制新建")!==-1||
+                  v.name.indexOf("现房限制注销")!==-1
                 ){
                   homedata[5].data[1].data.push(v);
                 }
                 else if(
-                  v.name.indexOf("存量房限登记制新建")!==-1||
-                  v.name.indexOf("存量房限登记制注销")!==-1
+                  v.name.indexOf("存量房限制新建")!==-1||
+                  v.name.indexOf("存量房限制注销")!==-1
                 ){
                   homedata[5].data[2].data.push(v);
                 }
@@ -761,7 +761,7 @@ export default {
               // this.typeArray = deleteName(this.typeArray);
               //临时显示图标
               let menuarr = [
-                "期房买卖抵",
+                "期房买卖抵(买卖)",
                 "期房买卖",
                 "在建工程抵押",
                 "文档新建-填写",
@@ -788,7 +788,7 @@ export default {
                   v.name === "预售许可新建" ||
                   v.name === "预售许可注销" ||
                   v.name === "期房买卖" ||
-                  v.name === "期房买卖抵" ||
+                  v.name === "期房买卖抵(买卖)" ||
                   v.name === "期房开发企业更名" ||
                   v.name === "期房开发企业更物" ||
                   v.name === "期房开发企业更内容" ||
@@ -803,7 +803,7 @@ export default {
                   v.name === "现售许可新建" ||
                   v.name === "现售许可注销" ||
                   v.name === "现房买卖" ||
-                  v.name === "现房买卖抵" ||
+                  v.name === "现房买卖抵(买卖)" ||
                   v.name === "首次登记" ||
                   v.name === "注销登记" ||
                   v.name === "现房开发企业更名" ||
@@ -855,9 +855,9 @@ export default {
               //临时显示图标
               let menuarr = [
                 "期房按揭",
-                "期房买卖抵",
+                "期房买卖抵(买卖)",
                 "存量房抵押",
-                "存量房买卖抵",
+                "存量房买卖抵(买卖)",
                 "在建工程抵押",
                 "文档新建-填写",
                 "文档新建-审核"
@@ -883,7 +883,7 @@ export default {
                   v.name === "期房按揭" ||
                   v.name === "期房银行更名" ||
                   v.name === "期房银行更内容" ||
-                  v.name === "期房买卖抵" ||
+                  v.name === "期房买卖抵(买卖)" ||
                   v.name === "期房解抵买卖" ||
                   v.name === "期房解抵买卖抵" ||
                   v.name === "在建工程最高额抵押" 
@@ -893,7 +893,7 @@ export default {
                   v.name === "现房抵押" ||
                   v.name === "现房银行更名" ||
                   v.name === "现房银行更内容" ||
-                  v.name === "现房买卖抵" ||
+                  v.name === "现房买卖抵(买卖)" ||
                   v.name === "现房解抵买卖" ||
                   v.name === "现房解抵买卖抵" ||
                   v.name === "现房最高额抵押" 
@@ -904,7 +904,7 @@ export default {
                   v.name === "存量房抵押" ||
                   v.name === "存量房银行更名" ||
                   v.name === "存量房银行更内容" ||
-                  v.name === "存量房买卖抵" ||
+                  v.name === "存量房买卖抵(买卖)" ||
                   v.name === "存量房解抵买卖" ||
                   v.name === "存量房解抵买卖抵" ||
                   v.name === "存量房最高额抵押" 
@@ -1045,7 +1045,7 @@ export default {
               // this.typeArray = deleteName(this.typeArray);
               //临时添加
               let menuarr = [
-              "存量房买卖抵",
+              "存量房买卖抵(买卖)",
               "存量房转移（买卖）",
               "存量房抵押",
               "现房抵押",
@@ -1202,7 +1202,7 @@ export default {
             // this.typeArray = deleteName(this.typeArray);
             //临时添加
             let menuarr = [
-              "存量房买卖抵",
+              "存量房买卖抵(买卖)",
               "存量房转移（买卖）",
               "存量房抵押",
             ];
@@ -1233,7 +1233,7 @@ export default {
                 v.name === "存量房主更名" ||
                 v.name === "存量房主更物" ||
                 v.name === "存量房主更内容" ||
-                v.name === "存量房买卖抵" ||
+                v.name === "存量房买卖抵(买卖)" ||
                 v.name === "存量房解抵买卖" ||
                 v.name === "存量房解抵买卖抵" 
               ) {
