@@ -1102,7 +1102,7 @@ export default {
 										str: `分享二维码给${ydStr}共有人`,
 										color: 'primary',
 										fn: async () => {
-											if(this.roleTypeData.yd_brsfty=='是'){
+											if(this.roleTypeData.yd_brsfty=='同意'){
 												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
 											}else{
 												await this.signature(async () => {
