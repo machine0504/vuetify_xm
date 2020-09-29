@@ -105,7 +105,7 @@
 			</template>
 			
 			<!-- 合同维护 银行可维护-->
-			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill=='jd_dyq'">
+			<template v-if="htwh && htwh.length>0 && ywdy.hddy.hdwzh=='首活动' && modulesData.hd.hdwzh=='首活动' && ywdy.hddy.xtmc=='一体化'&& autofill">
 				<div class="modules-div">
 					<div class="bit-title">
 						<bit-title title="合同维护"></bit-title>
@@ -409,7 +409,19 @@ export default {
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
-				if(callback){callback()}
+				//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要 
+				if(this.ywdy.hddy.sfsmrz==1&&this.$bit.deviceType=='Mobile'){
+					window.bitPlugins.bitKyc({grqch: this.grInfo.grqch,zjhm: this.grInfo.zjhm}).then(async res1=>{
+						if(res1.msg == "活体核验成功"){
+							if(callback){callback()}
+						}else{
+							await this.$loading.hide();
+							this.$message.error(res1.msg);
+						}
+					})
+				}else{
+					if(callback){callback()}
+				}
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
@@ -419,7 +431,6 @@ export default {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesData(res);
 				//初始赋值
-				
 				this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0]?this.modulesData.jd_ql.syq[0]:{};
 				this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0]?this.modulesData.jd_ql.dyq[0]:{};
 				this.qlDefaultData.jd.yyq = this.modulesData.jd_ql.yyq[0]?this.modulesData.jd_ql.yyq[0]:{};
@@ -488,7 +499,6 @@ export default {
 						this.bzjgData = val;
 					}
 				})
-				
 				if(callback){callback()}
 			}).catch(async err=>{
 				await this.$loading.hide();
@@ -528,26 +538,28 @@ export default {
 							//现在代理人是代理的一方 已登没有添加…………
 							//代理人应该代理的是具体的某一个单位
 							//。。。。。。。
-							this.btnType = {
-								tip:'确认以上信息如实有效!',
-								btns:[
-									{
-										str:'不同意',
-										color:'error',
-										fn:async ()=>{
-											await this.disagreeDialogShow('yd');
+							if(this.isYdQlrFn()){
+								this.btnType = {
+									tip:'确认以上信息如实有效!',
+									btns:[
+										{
+											str:'不同意',
+											color:'error',
+											fn:async ()=>{
+												await this.disagreeDialogShow('yd');
+											}
+										},
+										{
+											str:'同意',
+											color:'primary',
+											fn:async ()=>{
+												await this.signature(async ()=>{
+													await this.ywConfirm();
+												})
+											}
 										}
-									},
-									{
-										str:'同意',
-										color:'primary',
-										fn:async ()=>{
-											await this.signature(async ()=>{
-												await this.ywConfirm();
-											})
-										}
-									}
-								]
+									]
+								}
 							}
 							if(this.modulesData.jd_gr.length>0&&this.ywdy.hddy.hdczqllb=='抵押权'){
 								this.modulesData.jd_gr.forEach(val=>{
@@ -562,6 +574,7 @@ export default {
 							this.isLoad = false;
 							await this.$loading.hide();
 						}
+						
 						if(this.autofill.indexOf('jd')!=-1){
 							//将登扫码 已登未同意状态
 							if(this.confirmData.yd_qlrsfty=='同意'){
@@ -605,6 +618,24 @@ export default {
 			}).catch(async err=>{
 				await this.$loading.hide();
 			})
+		},
+		//已登扫码时,判断当前登录人是否是在已登权利人中
+		isYdQlrFn(){
+			let isYdQlr = false;
+			if(this.grInfo.dwinfo){
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.grqch==this.grInfo.dwinfo.dwqch){
+						isYdQlr = true;
+					}
+				})
+			}else{
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+						isYdQlr = true;
+					}
+				})
+			}
+			return isYdQlr
 		},
 		//自动添加当前人
 		async autoFillFn(callback){

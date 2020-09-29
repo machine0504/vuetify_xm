@@ -226,15 +226,7 @@
 			</template>
 
 			<!-- 合同维护 -->
-			<template
-				v-if="
-					htwh &&
-						htwh.length > 0 &&
-						ywdy.hddy.hdwzh == '首活动' &&
-						ywdy.hddy.xtmc == '一体化' &&
-						((roleTypeData.isYdXgr == '是' && roleTypeData.yd_brsfty != '同意') || (roleTypeData.roleJd == '抵押权人' && +confirmData.jd_qlrsfty == '不同意'))
-				"
-			>
+			<template v-if="htwh &&htwh.length > 0 &&ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh=='首活动' &&ywdy.hddy.xtmc == '一体化'">
 				<div class="modules-div">
 					<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
 					<div class="modules-content pa-2">
@@ -299,6 +291,21 @@
 			<template v-if="zjlbData && zjlbData.length > 0">
 				<up-load :uploadAble="ywdy.hddy.hdwzh == '首活动'" :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
 			</template>
+			
+			<!-- 上一手业务、下一手业务 -->
+			<template v-if="(ssywbhData.ywbh&&ssywbhData.ywxh)||(xsywbhData.ywbh&&xsywbhData.ywxh)">
+				<div class="modules-div">
+					<div class="bit-title"><bit-title title="串联业务"></bit-title></div>
+					<div class="modules-content pa-2">
+						<v-btn v-if="ssywbhData.ywbh&&ssywbhData.ywxh" class="px-0 pr-3" depressed text color="primary" @click="routerFn(ssywbhData)">
+							<span style="line-height: 20px;font-size: 16px;">{{ssywbhData.sjywmc}}</span>
+						</v-btn>
+						<v-btn v-if="xsywbhData.ywbh&&xsywbhData.ywxh" class="px-0 pr-3" depressed text color="primary" @click="routerFn(xsywbhData)">
+							<span style="line-height: 20px;font-size: 16px;">{{xsywbhData.sjywmc}}</span>
+						</v-btn>
+					</div>
+				</div>
+			</template>
 
 			<!-- 按钮 -->
 			<template v-if="ywdy.hddy.xtmc == '一体化' && ywdy.hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动'">
@@ -317,6 +324,7 @@
 					</div>
 				</div>
 			</template>
+			
 			<!-- 意见内容 -->
 			<template>
 				<v-dialog v-model="yjData.show">
@@ -359,12 +367,14 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import ghd from '@/components/modules/ghd.vue';
+import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject:['refreshCurrentPageFn'],
 	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
 	data() {
 		return {
 			formRules,
+			updateContractContent,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			isLoad: true,
 			pageConfig: null,
@@ -645,9 +655,7 @@ export default {
 		},
 		//根据ywbh获取详情
 		async getDetailDataFn(callback) {
-			await this.$api
-				.queryDetailData({ ywbh: this.ywbh })
-				.then(async res => {
+			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
 					//初始赋值
 
@@ -743,6 +751,22 @@ export default {
 		},
 		//角色判断
 		async roleType(callback) {
+			
+			//20200928 新需求：要新增发起人的判断
+			//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+			if(this.ywdy.hddy.hdczqllb=='限制权'){
+				//限制权发起业务的权限是法院、住建/房管、资规
+				if(this.grInfo.dwinfo&&(this.grInfo.dwlb=='法院'||this.grInfo.dwlb=='住建/房管'||this.grInfo.dwlb=='资规')){
+					this.roleTypeData.isFQR = '是';
+				}
+			}else{
+				if(this.modulesData.xgr&&this.modulesData.xgr.yd_xgr){
+					if(this.modulesData.xgr.yd_xgr.grqch==this.grInfo.grqch&&this.modulesData.xgr.yd_xgr.zjhm==this.grInfo.zjhm){
+						this.roleTypeData.isFQR = '是';
+					}
+				}
+			}
+			
 			if (this.modulesData.hd.cjrxh + '' == this.grInfo.grxh + '') {
 				this.roleTypeData.isCjr = '是';
 			}
@@ -803,17 +827,68 @@ export default {
 				this.roleTypeData.jdLen = 0;
 			}
 			//将登修改人
-			if (this.modulesData.xgr && this.modulesData.xgr.jd_xgr) {
-				if (this.grInfo.grxh == this.modulesData.xgr.jd_xgr.grxh) {
-					this.roleTypeData.isJdXgr = '是';
-				}
+			// if (this.modulesData.xgr && this.modulesData.xgr.jd_xgr) {
+			// 	if (this.grInfo.grxh == this.modulesData.xgr.jd_xgr.grxh) {
+			// 		this.roleTypeData.isJdXgr = '是';
+			// 	}
+			// }
+			if(this.ywdy.hddy.hdczqllb=='所有权'){
+				this.modulesData.jd_ql.syq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isJdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				this.modulesData.jd_ql.dyq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isJdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+				this.modulesData.jd_ql.yyq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isJdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+				this.modulesData.jd_ql.xzq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isJdXgr = '是';
+					}
+				})
 			}
 
 			//已登修改人
-			if (this.modulesData.xgr && this.modulesData.xgr.yd_xgr) {
-				if (this.grInfo.grxh == this.modulesData.xgr.yd_xgr.grxh) {
-					this.roleTypeData.isYdXgr = '是';
-				}
+			// if (this.modulesData.xgr && this.modulesData.xgr.yd_xgr) {
+			// 	if (this.grInfo.grxh == this.modulesData.xgr.yd_xgr.grxh) {
+			// 		this.roleTypeData.isYdXgr = '是';
+			// 	}
+			// }
+			//已登修改人从ql取
+			if(this.ywdy.hddy.hdczqllb=='所有权'){
+				this.modulesData.yd_ql.syq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='抵押权'){
+				this.modulesData.yd_ql.dyq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='用益权'){
+				this.modulesData.yd_ql.yyq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
+			}else if(this.ywdy.hddy.hdczqllb=='限制权'){
+				this.modulesData.yd_ql.xzq.forEach(val=>{
+					if(val.xgrmc == this.grInfo.grqch&&val.xgrzjhm == this.grInfo.zjhm){
+						this.roleTypeData.isYdXgr = '是';
+					}
+				})
 			}
 
 			if (callback) {
@@ -824,6 +899,7 @@ export default {
 		async getSSYWBH(callback){
 			await this.$api.getSSYWBH({ywbh:this.ywbh}).then(res=>{
 				this.ssywbhData = res;
+				this.ssywbhData.ywbh = res.ssywbh;
 				if(callback){callback()}
 			})
 		},
@@ -919,8 +995,10 @@ export default {
 			console.log('确认的状态：',this.confirmData);
 
 			//20200921最新需求  已登都同意发将登 将登都同意 发抵押人 有一人不同意都是发
-			//目前创建人 是已登发起 并案有抵押权人 期房、现房 开发商提交 并案有抵押权人 存量房 抵押权人提交
-			//20200925 改成一个业务编号 一个权利 所有权抵押权也是2个业务编号了……
+			//20200925 改成一个业务编号 一个权利 所有权抵押权也是2个业务编号了…… 用 HDJGX=='串案'来判断是否是串案
+			//20200928 新需求：要新增发起人的判断。。。
+			//判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+			//建议限制权单独提出来判断
 				
 			//登录人 已登
 			if(this.roleTypeData.isYd == '是'){
@@ -941,22 +1019,24 @@ export default {
 					qllb = '限制权';
 				}
 				
-				//已登修改人 才有按钮 应该是发起人……
-				if(this.roleTypeData.isYdXgr=='是'){
+				//触发合同
+				this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',0);
+				//发起人（非限制权取自已登修改人） 才有按钮
+				if(this.roleTypeData.isFQR=='是'){
 					if(this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意'){//将登 已登 都同意
 						//不是抵押权 开发商/存量房住提交
 						if(this.ywdy.hddy.hdczqllb != '抵押权'){
-							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){
+							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){		
 								this.btnType = {
 									tip: `确认所有${jdStr}都扫码完成,在点击下一步。`,
 									btns: [
 										{
 											str:`下一步`,
 											color: 'primary',
-											fn: async () => {
-												await this.signature(async () => {
-													await this.submitFn();
-												});
+											fn: async () => {	
+												//触发合同
+												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
+												await this.submitFn();
 											}
 										}
 									]
@@ -969,9 +1049,9 @@ export default {
 											str:`提交管理部门受理`,
 											color: 'primary',
 											fn: async () => {
-												await this.signature(async () => {
-													await this.submitFn();
-												});
+												//触发合同
+												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
+												await this.submitFn();
 											}
 										}
 									]
@@ -986,14 +1066,7 @@ export default {
 									str: `分享二维码给${jdStr}`,
 									color: 'primary',
 									fn: async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(async () => {
-														await this.shareFn(jdStr, '/validatecode', 'autofill=' + jdQl);
-													},{ sfyd, qllb, grlb }
-												);
-											});
-										});
+										await this.shareFn(jdStr, '/validatecode', 'autofill=' + jdQl);
 									}
 								}
 							]
@@ -1029,14 +1102,18 @@ export default {
 										str: `分享二维码给${ydStr}共有人`,
 										color: 'primary',
 										fn: async () => {
-											await this.signature(async () => {
-												await this.saveFn(async () => {
-													await this.ywConfirm(async () => {
-															await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-														},{ sfyd, qllb, grlb }
-													);
+											if(this.roleTypeData.yd_brsfty=='是'){
+												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+											}else{
+												await this.signature(async () => {
+													await this.saveFn(async () => {
+														await this.ywConfirm(async () => {
+																await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+															},{ sfyd, qllb, grlb }
+														);
+													});
 												});
-											});
+											}
 										}
 									}
 								]
@@ -1063,7 +1140,8 @@ export default {
 					sfyd = '将登';
 					qllb = '限制权';
 				}
-				
+				//触发合同
+				this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',0);
 				//将登有按钮的前提是已登都同意 抵押权 除外
 				if (this.confirmData.yd_qlrsfty == '同意'){//已登同意
 					if(this.confirmData.jd_qlrsfty == '同意'){
@@ -1076,16 +1154,16 @@ export default {
 										str: `提交管理部门受理`,
 										color: 'primary',
 										fn: async () => {
-											await this.signature(async () => {
-												await this.submitFn();
-											});
+											//触发合同
+											this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
+											await this.submitFn();
 										}
 									}
 								]
 							};
 						}
 					}
-				}else{//已登不同意 抵押权人有按钮
+				}else{//已登不同意 有抵押权人
 					if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 						//分享给已登同意
 						this.btnType = {
@@ -1095,14 +1173,19 @@ export default {
 									str: `分享二维码给${ydStr}`,
 									color: 'primary',
 									fn: async () => {
-										await this.signature(async () => {
-											await this.saveFn(async () => {
-												await this.ywConfirm(async () => {
-														await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-													},{ sfyd, qllb, grlb }
-												);
+										if(this.roleTypeData.jd_brsfty=='是'){
+											await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+										}else{
+											await this.signature(async () => {
+												await this.saveFn(async () => {
+													await this.ywConfirm(async () => {
+															await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+														},{ sfyd, qllb, grlb }
+													);
+												});
 											});
-										});
+										}
+										
 									}
 								}
 							]
@@ -1246,18 +1329,27 @@ export default {
 		//根据ywbh获取合同
 		async queryhtpageFn(callback) {
 			let dqwqlb = '';
-			if (this.ywdy.hddy.hdczqllb == '所有权抵押权') {
-				dqwqlb = '所有权';
-			} else {
-				dqwqlb = this.ywdy.hddy.hdczqllb;
-			}
+			dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '';
-			ydjd = this.roleTypeData.isJd == '是' ? '将登' : this.roleTypeData.isYd == '是' ? '已登' : '';
+			if(this.roleTypeData.isYd == '是'){
+				ydjd = '已登';
+			}
+			if(this.roleTypeData.isJd == '是'){
+				ydjd = '将登';
+			}
+			if(this.roleTypeData.isJd == '是'&&this.roleTypeData.isYd == '是'){
+				if(this.confirmData.yd_qlrsfty!='同意'){
+					ydjd = '已登';
+				}
+			}
 			let sfkbj = 0;
-			if (this.roleTypeData.isYdXgr == '是' && !this.roleTypeData.yd_brsfty) {
+			if (this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty!='同意') {
 				sfkbj = 1;
 			}
-			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty == '不同意') {
+			if (this.confirmData.yd_qlrsfty=='同意'&&this.roleTypeData.isJdXgr == '是' && this.roleTypeData.yd_brsfty!='同意') {
+				sfkbj = 1;
+			}
+			if (this.roleTypeData.roleJd == '抵押权人' && this.confirmData.jd_qlrsfty != '同意') {
 				dqwqlb = '抵押权';
 				ydjd = '将登';
 				sfkbj = 1;
@@ -1488,6 +1580,16 @@ export default {
 					await this.$loading.hide();
 				});
 		},
+		//页面跳转
+		routerFn(data){
+			this.$bit.session.clear();
+			this.ywbh = data.ywbh;
+			this.ywxh = data.ywxh;
+			this.$bit.router.replace('/detail',{ywbh:data.ywbh,ywxh:data.ywxh});
+			this.refreshCurrentPageFn();
+		}
+		
+		
 	}
 };
 </script>

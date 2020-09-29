@@ -57,7 +57,7 @@
 						</template>
 						<!-- 历史记录 单位/个人 -->
 						<template v-if="listType == 'LSJL'">
-							<v-btn v-if="item.hdmc=='申请'&&item.cjrxh==grInfo.grxh" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="isShowRevokeBtn(item)" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
@@ -416,6 +416,29 @@ export default {
 			else{
 				this.$bit.router.push('/detail', { ywbh: item.ywbh, ywxh: item.ywmcxh });
 			}
+		},
+		//是否取消按钮 现在是发起人可取消
+		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+		isShowRevokeBtn(item){
+			let isFQR = false;
+			if(item.hdmc=='申请'&&item.xgrqllb&&item.xgrqllb!=''){
+				let lsArr = item.xgrqllb.split(',');
+				let grqch = lsArr[0];
+				let zjhm = lsArr[1];
+				let qllb = lsArr[2];
+				if(qllb!='限制权'){
+					if(grqch == this.grInfo.grqch&&zjhm==this.grInfo.zjhm){
+						isFQR = true;
+					}
+				}else{
+					if(this.grInfo.dwinfo&&(this.grInfo.dwlb=='法院'||this.grInfo.dwlb=='住建/房管'||this.grInfo.dwlb=='资规')){
+						isFQR = true;
+					}
+				}
+			}else{
+				isFQR = false;
+			}
+			return isFQR;
 		},
 		//撤销
 		async revokeFn(item){

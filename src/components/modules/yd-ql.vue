@@ -50,7 +50,7 @@
 													<bit-input disabled auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ql.gyqk=='按份共有'">
-													<bit-input disabled auto-grow label="共有份额" v-model="ql.gyfe" suffix="%"></bit-input>
+													<bit-input disabled auto-grow label="共有份额" v-model="ql.gyfe"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled auto-grow date label="土地使用起始日期" v-model="ql.qlqsrq"></bit-input>
