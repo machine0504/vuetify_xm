@@ -396,24 +396,7 @@ export default {
 			window.bitPlugins.bitScan().then(url => {
 					if (url.result.indexOf('bitscan') != -1) {
 						if (this.$route.path == '/index') {
-							// 扫码人脸识别
-							if(this.$bit.deviceType=='Mobile'){
-								let timer = setTimeout(()=>{
-									clearTimeout(timer);
-									window.bitPlugins.bitKyc({grqch: grInfo.grqch,zjhm: grInfo.zjhm}).then(async res2=>{
-										if(res2.msg == "活体核验成功"){
-											let timer1 = setTimeout(()=>{
-												clearTimeout(timer1);
-												this.$bit.router.push(url.result.split('bitscan')[1]);
-											},800)
-										}else{
-											this.$message.error(res2.msg);
-										}
-									}).catch(err=>{})
-								},800)
-							}else{
-								this.$bit.router.push(url.result.split('bitscan')[1]);
-							}	
+							this.$bit.router.push(url.result.split('bitscan')[1]);
 						} else {
 							this.$bit.storage.setItem('_topath', url.result.split('bitscan')[1]);
 							this.$bit.router.replace('/index');

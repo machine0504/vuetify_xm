@@ -732,7 +732,7 @@ export default {
 								}
 							}else{
 								if(detailData.xgr&&detailData.xgr.yd_xgr){
-									if(detailData.xgr.yd_xgr.grqch==this.grInfo.grqch&&detailData.xgr.yd_xgr.zjhm==this.grInfo.zjhm&&detailData.xgr.yd_xgr.grxh==this.grInfo.grxh){
+									if(detailData.xgr.yd_xgr.grqch==this.grInfo.grqch&&detailData.xgr.yd_xgr.zjhm==this.grInfo.zjhm){
 										this.isFQR = '是';
 									}
 								}
