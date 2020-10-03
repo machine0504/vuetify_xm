@@ -736,7 +736,8 @@ export default {
 							mz:this.grInfo.dwinfo.mz,
 							gj:this.grInfo.dwinfo.gj,
 							sshy:this.grInfo.dwinfo.sshy,
-							fzjg:this.grInfo.dwinfo.fzjg
+							fzjg:this.grInfo.dwinfo.fzjg,
+							xgrxh:this.grInfo.grxh
 						 }
 					 }else {
 						grObj = {
@@ -752,7 +753,8 @@ export default {
 							mz:this.grInfo.mz,
 							gj:this.grInfo.gj,
 							sshy:this.grInfo.sshy,
-							fzjg:this.grInfo.fzjg
+							fzjg:this.grInfo.fzjg,
+							xgrxh:this.grInfo.grxh
 						} 
 					 }
 					if(fillGR=='jd'){
@@ -791,12 +793,13 @@ export default {
 									mz:this.grInfo.mz,
 									gj:this.grInfo.gj,
 									sshy:this.grInfo.sshy,
-									fzjg:this.grInfo.fzjg
+									fzjg:this.grInfo.fzjg,
+									xgrxh:this.grInfo.grxh
 								});
 						}
 					}else if(fillGR=='yd'){
-						console.log('自动添加yd',grObj_grlb,grObj_qllb);
-						this.modulesData.yd_gr.unshift(grObj);
+						console.log('yd',grObj_grlb,grObj_qllb);
+						//this.modulesData.yd_gr.unshift(grObj);
 					}
 				}
 				if(callback){callback()}
