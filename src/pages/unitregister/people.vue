@@ -648,7 +648,10 @@ export default {
           this.bz = true;
           break;
         default:
-          this.government = false;
+          this.government = true;
+          if(e==='消费者'||e==='存量房主'||e==='租主'){
+            this.government = false;
+          }
           this.company = false;
           this.money = false;
           this.resouce = false;
