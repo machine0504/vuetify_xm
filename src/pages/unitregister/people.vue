@@ -540,34 +540,50 @@ export default {
               });
           }
         }
-        // else {
-        //   if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
-        //     this.$http.post("/v1/user/account/bindOrg", {
-        //         dwxh: this.dwlb === "研发人员" ? 520 : 521,
-        //         grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
-        //       }).then((res) => {
-        //         this.$confirm("注册成功,请重新登录", [
-        //           {
-        //             text: "知道了",
-        //             onPress: () => {
-        //               //清除后台token
-        //               let tempSelectList = this.$bit.storage.getItem(
-        //                 "tempSelectList"
-        //               );
-        //               this.$http.get("/sys/login/logout").then((res) => {
-        //                 this.$bit.storage.clear();
-        //                 this.$bit.session.clear();
-        //                 if (tempSelectList) {
-        //                   this.$bit.storage.setItem("tempSelectList",tempSelectList);
-        //                 }
-        //                 this.$router.push("/login");
-        //               });
-        //             },
-        //           },
-        //         ]);
-        //       });
-        //   }
-        // }
+        else {
+          if(this.dwlb==='存量房主'||this.dwlb==='租主'){
+                await this.$http.post("/organization/register", {
+                dwlb: this.dwlb
+              }).then((res) => {
+                console.log(res)
+                if (res.newUserID) {
+                  this.func(res.newUserID);
+                } else {
+                  this.$confirm("注册成功！请使用管理员账号登录", [
+                    {
+                      text: "知道了",
+                    },
+                  ]);
+                }
+              });
+          }
+          // if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
+          //   this.$http.post("/v1/user/account/bindOrg", {
+          //       dwxh: this.dwlb === "研发人员" ? 520 : 521,
+          //       grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
+          //     }).then((res) => {
+          //       this.$confirm("注册成功,请重新登录", [
+          //         {
+          //           text: "知道了",
+          //           onPress: () => {
+          //             //清除后台token
+          //             let tempSelectList = this.$bit.storage.getItem(
+          //               "tempSelectList"
+          //             );
+          //             this.$http.get("/sys/login/logout").then((res) => {
+          //               this.$bit.storage.clear();
+          //               this.$bit.session.clear();
+          //               if (tempSelectList) {
+          //                 this.$bit.storage.setItem("tempSelectList",tempSelectList);
+          //               }
+          //               this.$router.push("/login");
+          //             });
+          //           },
+          //         },
+          //       ]);
+          //     });
+          // }
+        }
       }
     },
     seeAgreement() {
