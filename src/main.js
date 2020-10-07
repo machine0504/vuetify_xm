@@ -111,6 +111,10 @@ Vue.use(BitResZd)
 import BitResZh1 from '@/components/res/bit-res-zh1/index.js'
 Vue.use(BitResZh1)
 
+//资源-建设项目组件：bit-res-jsxm
+import BitResJsxm from '@/components/res/bit-res-jsxm/index.js'
+Vue.use(BitResJsxm)
+
 //资源-行政区划：bit-res-xzqh
 import BitResXZQH from '@/components/res/bit-res-xzqh/index.js'
 Vue.use(BitResXZQH)

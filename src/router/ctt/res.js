@@ -34,6 +34,16 @@ export default [
 		meta:{ title: '幢'}
 	},
 	{
+		path: 'res/jsxm/list',
+		component: () => import('@/pages/ctt/res/jsxm/list'),
+		meta:{ title: '建设项目'}
+	},
+	{
+		path: 'res/jsxm/yw/detail',
+		component: () => import('@/pages/ctt/res/jsxm/detail'),
+		meta:{ title: '建设项目业务详情',cttBar: true}
+	},
+	{
 		path: 'res/zh1/fklist',
 		component: () => import('@/pages/ctt/res/zh1/fklist'),
 		meta:{ title: '幢反馈'}
