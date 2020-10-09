@@ -26,8 +26,6 @@
            :style="isActive ? 'background-color:#BDBDBD': ''"
            class="pa-0"
            color="primary"
-           v-bind="attrs"
-           v-on="on"
            @click="$emit('click')"
            :disabled="disabled">
         <v-icon color="primary"
