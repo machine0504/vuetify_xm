@@ -85,11 +85,11 @@ export default {
 	methods: {
 		setTitle(){
 			if ('xj_tx' == this.ywdy||'xj_sh' == this.ywdy) {
-				this.$setAppBar("幢新建详情")
+				this.$setAppBar("建设项目新建详情")
 			} else if('zx_tx' == this.ywdy||'xs_sh' == this.ywdy){
-				this.$setAppBar("幢注销详情")
+				this.$setAppBar("建设项目注销详情")
 			} else {
-				this.$setAppBar("幢详情")
+				this.$setAppBar("建设项目详情")
 			}
 		},
 		//查询数据
