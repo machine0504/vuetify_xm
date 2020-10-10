@@ -311,6 +311,7 @@ export default {
 		//根据ywxh获取pageConfig
 		async getPageConfigFn(callback) {
 			await this.$bit.returnModulesConfigFn(this.ywdy,this.ywxh).then(async res=>{
+				console.log('页面配置:',res)
 				if (res.sort.length>0) {
 					this.pageConfig = res;
 					this.pageConfig.sort.forEach(val=>{

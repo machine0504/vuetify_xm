@@ -150,27 +150,27 @@
 			//AppBar
 			setTitle(){
 				if ('bg_tx' == this.ywdy) {
-					this.$setAppBar("幢变更填写")
+					this.$setAppBar("建设项目变更填写")
 				} else if ('bg_sh' == this.ywdy) {
-					this.$setAppBar("幢变更审核")
+					this.$setAppBar("建设项目变更审核")
 				} else if ('zx_tx' == this.ywdy) {
-					this.$setAppBar("幢注销填写")
+					this.$setAppBar("建设项目注销填写")
 				} else if ('zx_sh' == this.ywdy) {
-					this.$setAppBar("幢注销审核")
+					this.$setAppBar("建设项目注销审核")
 				} else if ('xj_tx' == this.ywdy) {
-					this.$setAppBar("幢新建填写")
+					this.$setAppBar("建设项目新建填写")
 				} else if ('xj_sh' == this.ywdy) {
-					this.$setAppBar("幢新建审核")
+					this.$setAppBar("建设项目新建审核")
 				} else if ('cf_tx' == this.ywdy) {
-					this.$setAppBar("幢拆分填写")
+					this.$setAppBar("建设项目拆分填写")
 				} else if ('cf_sh' == this.ywdy) {
-					this.$setAppBar("幢拆分审核")
+					this.$setAppBar("建设项目拆分审核")
 				} else if ('hb_tx' == this.ywdy) {
-					this.$setAppBar("幢合并填写")
+					this.$setAppBar("建设项目合并填写")
 				} else if ('hb_sh' == this.ywdy) {
-					this.$setAppBar("幢合并审核")
+					this.$setAppBar("建设项目合并审核")
 				}else {
-					this.$setAppBar("幢")
+					this.$setAppBar("建设项目")
 				}
 			},
 			//业务待处理列表
