@@ -4,50 +4,27 @@
 		<div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
-			<span class="tool" title="下一步" v-if="(Step != 3)&&(this.ywbh == '') || (Step != 4)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)&&(this.ywbh != '') || (Step != 5)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)&&(this.ywbh != '')" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
-			<span class="tool_none" title="上一步" v-else></span>
+			<span class="tool" title="下一步" v-if="ifNext(Step,groupData)" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
+			<span class="tool_none" title="下一步" v-else></span>
 		</div>
 		<div class="step">
-			<div>
-				<v-tabs v-model="Step" center-active left @change="test">
-					<v-tabs-slider color="#F6844A"></v-tabs-slider>
-					<v-tab :value="0">1.{{hd_name}}</v-tab>
-					<v-tab :value="1">2.{{yd_gr_name}}</v-tab>
-					<v-tab :value="2">3.{{yd_f_name}}</v-tab>
-					<v-tab :value="3">4.{{yd_ql_name}}</v-tab>
-					<v-tab :value="4" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1">5.水电气</v-tab>
-					<v-tab :value="(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)? 5:4" v-if="this.ywbh != ''">{{(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)?6:5}}.合同</v-tab>
-				</v-tabs>
+			<div v-for="(item,index) in groupData" :key="index">
+				<div @click="Step = item.key" :class="item.key==Step?'tool_step_click':'tool_step'">
+					{{index+1}}.{{item.name}}
+				</div>
 			</div>
-			<!-- <div class="title1">步骤：</div>
-			<div class="step_1">
-				<div :class="Step==1?'valuePre':'value'">1</div>
-				<div class="title_1" v-if="Step == 1">{{yd_gr_name}}</div>
-			</div>
-			<div class="step_1">
-				<div :class="Step==2?'valuePre':'value'">2</div>
-				<div class="title_1" v-if="Step == 2">{{hd_name}}</div>
-			</div>
-			<div class="step_1">
-				<div :class="Step==3?'valuePre':'value'">3</div>
-				<div class="title_1" v-if="Step == 3">{{yd_f_name}}</div>
-			</div>
-
-			<div class="step_1">
-				<div :class="Step==4?'valuePre':'value'">4</div>
-				<div class="title_1" v-if="Step == 4">{{yd_ql_name}}</div>
-			</div> -->
 		</div>
 
 
 
-		<div class="pa-2" v-if="Step == 0">
+		<div class="pa-2" v-show="Step == 0">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块  转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							<!-- 活动 -->
 							<template v-if="sort.module=='hd'">
+								<span :class="inputGroup('活动',0)"></span>
 								<div class="modules-div">
 									<v-card flat>
 									<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
@@ -115,7 +92,7 @@
 		</div>
 
 
-		<div class="pa-2" v-if="Step == 1">
+		<div class="pa-2" v-show="Step == 1">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
@@ -123,7 +100,9 @@
 							<!-- 已登人 -->
 							<template v-if="sort.module=='yd_gr'">
 								<!-- :title="sort.showName" -->
-								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+								<yd-gr :data="modulesData.yd_gr" :canAddQlr="false" :canDelQlr="false" :config="{qllb:sort.qllb,...ywdy.hddy}">
+									<span :class="inputGroup(yd_gr_name,1)"></span>
+								</yd-gr>
 							</template>
 					</div>
 				</template>
@@ -131,7 +110,7 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="Step == 2">
+		<div class="pa-2" v-show="Step == 2">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
@@ -139,7 +118,9 @@
 							
 							<!-- 已登房 -->
 							<template v-if="sort.module=='yd_f'">
-								<yd-f :data="modulesData.yd_f" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-f>
+								<yd-f :data="modulesData.yd_f" :config="{qllb:sort.qllb,...ywdy.hddy}">
+									<span :class="inputGroup(yd_f_name,2)"></span>
+								</yd-f>
 							</template>
 							
 					</div>
@@ -148,14 +129,27 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="Step == 3">
+		<div class="pa-2" v-show="Step == 3">
+			<v-form ref="form" lazy-validation>
+				<!-- 水电气有线电视过户 -->
+				<template>
+					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
+						<span :class="inputGroup('水电气',3)"></span>
+					</gh>
+				</template>
+			</v-form>
+		</div>
+
+		<div class="pa-2" v-show="Step == 4">
 			<v-form ref="form" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig &&pageConfig.sort.length>0">
 					<div v-for="(sort,index) in pageConfig.sort" :key="'index_sort'+index">
 							<!-- 已登权 -->
 							<template v-if="sort.module=='yd_ql'">
-								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-ql>
+								<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}">
+									<span :class="inputGroup(yd_ql_name,4)"></span>
+								</yd-ql>
 							</template>
 					</div>
 				</template>
@@ -186,19 +180,11 @@
 			</v-form>
 		</div>
 
-		<div class="pa-2" v-if="(Step == 4)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1)">
-			<v-form ref="form" lazy-validation>
-				<!-- 水电气有线电视过户 -->
-				<template>
-					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh"></gh>
-				</template>
-			</v-form>
-		</div>
-
-		<div class="pa-2" v-if="((Step == 5)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 4)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
+		<div class="pa-2" v-show="Step == 5">
 			<v-form ref="form" lazy-validation>
 				<!-- 从维护合同返回后 -->
-				<template v-if="ywbh != ''">
+				<template v-if="this.ywbh != ''">
+					<span :class="inputGroup('合同',5)"></span>
 					<!-- 维护合同 -->
 					<div class="modules-div">
 						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
@@ -281,7 +267,8 @@ export default {
 			bzjgData:{},
 			skfOpts:[],
 			skfData:{},
-			isFQR:null//案列的发起人
+			isFQR:null,//案列的发起人
+			groupData:[],
 		};
 	},
 	async activated() {
@@ -311,18 +298,49 @@ export default {
 		next();
 	},
 	methods: {
-		test(item){
-			console.log("item");
-			console.log(item);
+		ifNext(Step,groupData){
+			for(let i = 0; groupData.length>i; i++){
+				if(groupData[i].key == Step){
+					if(i == groupData.length-1){//最后一个
+						return false;
+					}
+				}
+			}
+			return true;
+		},
+		inputGroup(name,key){
+			// console.log("inputGroup===");
+			// console.log(name);
+			let has = false;
+			for(let i = 0; this.groupData.length > i; i++){
+				if(this.groupData[i].name == name){
+					has = true;
+					break;
+				}
+			}
+			if(has == false){
+				this.groupData.push({"name":name,"key":key});
+			}
 		},
 		stepBack(){
 			window.scrollTo(0, 0);
-			this.Step --;
+			for(let i = 0; this.groupData.length > i; i++){
+				if(this.groupData[i].key == this.Step){
+					this.Step = this.groupData[i-1].key;
+					break;
+				}
+			}
 		},
 		async stepNext(){
 			if (this.$refs.form.validate()) {
 				window.scrollTo(0, 0);
-				this.Step ++;
+				for(let i = 0; this.groupData.length > i; i++){
+					if(this.groupData[i].key == this.Step){
+						i++;
+						this.Step = this.groupData[i].key;
+						break;
+					}
+				}
 			} else {
 				await this.$bit.scrollToErr();
 			}
@@ -331,6 +349,7 @@ export default {
 		async init() {
 			await this.$loading.show();
 			this.Step = 0;
+			this.groupData = [];
 			this.hdjdydm = null;
 			this.pageConfig = null;
 			this.ywbh = '';
@@ -901,55 +920,27 @@ export default {
 		top: 60px;
 		z-index: 4;
 		width: 100%;
+		height: 48px;
 		// height: 60px;
 		background-color: #ffffff;
-		// padding-top: 9px;
-		// padding-left: 8px;
-		.title1{
-			color: #545454;
+		.tool_step{
+			cursor: pointer;
 			float: left;
-			margin-right: 20px;
-			margin-top: 5px;
+			width: 90px;
+			height: 48px;
+			text-align: center;
+			color: #777778;
+			padding-top: 14px;
 		}
-		.step_1{
+		.tool_step_click{
 			float: left;
-			width: 80px;
-			margin-left: -40px;
-		}
-		.value{
-			margin-left: auto;
-			margin-right: auto;
-			width: 30px;
-			height: 30px;
-			border-radius: 30px;
-			border: solid 1px #BEBEBE;
+			width: 90px;
+			height: 48px;
+			background-color: #fee6d7;
+			border-bottom: solid 2px #F6844A;
+			color: #F6844A;
 			text-align: center;
-			padding-top: 3px;
-			color: #BEBEBE;
-		}
-		.valuePre{
-			margin-left: auto;
-			margin-right: auto;
-			width: 30px;
-			height: 30px;
-			border-radius: 30px;
-			text-align: center;
-			padding-top: 1px;
-			background-color: #FFA95B;
-			font-size: 18px;
-			color: #ffffff;
-		}
-		.title_1{
-			color: #FFA95B;
-			text-align: center;
-			margin-top: 4px;
-		}
-		.v-slide-group__prev{
-			display: none!important;
-		}
-		.v-tab--active{
-			background-color: #FFF2E8!important;
-			color:#F6844A!important;
+			padding-top: 14px;
 		}
 	}
 }
