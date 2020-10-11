@@ -88,7 +88,7 @@
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh=='首活动'&&editAble">
-												<bit-select required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dickey" itemText="dicvalue"></bit-select>
+												<bit-select required auto-grow label="共有情况" v-model="ql.gyqk" :items="tempSelectList.gyqk" itemValue="dicvalue" itemText="dickey"></bit-select>
 											</template>
 											<template v-else>
 												<bit-input disabled required auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>

@@ -198,7 +198,7 @@
 		<div class="pa-2" v-if="((Step == 5)&&(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))||((Step == 4)&&!(modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1))">
 			<v-form ref="form" lazy-validation>
 				<!-- 从维护合同返回后 -->
-				<template v-if="this.ywbh != ''">
+				<template v-if="ywbh != ''">
 					<!-- 维护合同 -->
 					<div class="modules-div">
 						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>

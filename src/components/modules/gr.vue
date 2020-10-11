@@ -29,7 +29,7 @@
                 <bit-input auto-grow label="全称" v-model="gr.grqch"></bit-input>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+                <bit-select auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dicvalue" itemText="dickey"></bit-select>
               </v-col>
               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
@@ -47,10 +47,10 @@
                 <bit-input auto-grow label="户籍" v-model="gr.hj"></bit-input>
               </v-col> -->
               <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select auto-grow label="民族" v-model="gr.mz" :items="tempSelectList.mz" itemValue="dickey" itemText="dicvalue"></bit-select>
+									<bit-select auto-grow label="民族" v-model="gr.mz" :items="tempSelectList.mz" itemValue="dicvalue" itemText="dickey"></bit-select>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+									<bit-select auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dicvalue" itemText="dickey"></bit-select>
               </v-col>-->
               <!-- 家庭信息 -->
               <!-- <my-home :data="gr" v-if="(gr.grlb==='出让方'||gr.grlb==='受让方')&&jtinfo!==0&&isshow&&config.hdbgdnr.indexOf('转移')!==-1"></my-home> -->
