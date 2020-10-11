@@ -12,6 +12,7 @@ import BitApi from '@/apis/api-wxt.js'
 import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
 import thirdLogin from './third-login.js';
+import extDevice from './ext-device-demo'
 
 Vue.use(Router)
 let router = new Router({
@@ -27,7 +28,8 @@ let router = new Router({
 		...userRouter,
 		...RouterHzj,
 		...wfq,
-		...thirdLogin
+		...thirdLogin,
+        ...extDevice,
 	]
 });
 
@@ -85,8 +87,8 @@ router.beforeEach(async (to, from, next)=>{
 				}
 			}
 		}
-	} 
-	
+	}
+
 })
 
 export default router;

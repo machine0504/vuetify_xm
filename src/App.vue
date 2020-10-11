@@ -198,7 +198,6 @@ export default {
 		}
 	},
 	async created() {
-		console.log(this.$route.path)
 		await this.load();
 	},
 	async mounted() {
