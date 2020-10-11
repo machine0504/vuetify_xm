@@ -183,7 +183,7 @@
 		<div class="pa-2" v-show="Step == 5">
 			<v-form ref="form" lazy-validation>
 				<!-- 从维护合同返回后 -->
-				<template v-if="(this.ywbh != '')&&htwh.length>0">
+				<template v-if="this.ywbh != ''">
 					<span :class="inputGroup('合同',5)"></span>
 					<!-- 维护合同 -->
 					<div class="modules-div">
