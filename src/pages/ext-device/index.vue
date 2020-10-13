@@ -125,17 +125,37 @@
                        class="ml-2"
                        @click="getCameraDeviceList">获取摄像头列表
                 </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="cameraLeftRightMirror">左右镜像
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="getCameraPreviewSizeList">获取分辨率列表
+                </v-btn>
             </v-col>
         </v-row>
         <v-row class="mx-6"
                v-if="pageInfo === 'camera'">
-            <v-list>
+            <v-list >
+                摄像头列表：
                 <v-list-item v-for="(item,index) in cameraDeviceList"
                              :key="index">
                     {{ item }}
                     <v-btn color="primary"
                            x-small
-                           @click="useOneCameraDevice(item)">获取摄像头列表
+                           @click="useOneCameraDevice(item)">使用
+                    </v-btn>
+                </v-list-item>
+            </v-list>
+            <v-list >
+                分辨率列表：
+                <v-list-item v-for="(item,index) in cameraPreviewSizeList"
+                             :key="index">
+                    {{ item }}
+                    <v-btn color="primary"
+                           x-small
+                           @click="useOneCameraPreviewSize(item)">使用
                     </v-btn>
                 </v-list-item>
             </v-list>
@@ -152,8 +172,7 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       v-show="false"
-                       @click="readSignImg">开始活体检测
+                       @click="readAliveDetectInfo">检测
                 </v-btn>
             </v-col>
         </v-row>
@@ -166,12 +185,10 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       v-show="false"
                        @click="readSignImg">读取身份证
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       v-show="false"
                        @click="readSignImg">对比
                 </v-btn>
             </v-col>
@@ -206,6 +223,7 @@ export default {
             //高拍仪信息
             cameraImg: '',
             cameraDeviceList: [],
+            cameraPreviewSizeList: [],
             //签字版信息
             signImg: '',
         }
@@ -224,7 +242,52 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/FaceCompare')).then(data => {
                     this.$message.info(data)
-                    this.pageInfo = 'camera'
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error("请打开设备的服务！")
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸对比，读取身份证头像
+        readIDCardAvatar() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/faceCompare/IDAvatar')).then(respData => {
+                    this.$message.success('获取成功')
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸对比，获取身份证与摄像头对比结果
+        readCompareInfo() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/faceCompare/result')).then(respData => {
+                    this.$message.success('比对成功')
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+
+
+
+        //发送请求进入活体检测页面
+        goAlivePage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device/alive')).then(data => {
+                    this.$message.info(data)
+                    this.pageInfo = 'alive'
                 }).catch(err => {
                     this.$message.error("请打开设备的服务！")
                 })
@@ -234,15 +297,14 @@ export default {
         },
 
 
-
-        //发送请求进入活体检测页面
-        goAlivePage() {
+        //读取 活体检测结果
+        readAliveDetectInfo() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device/alive')).then(data => {
-                    this.$message.info(data)
-                    this.pageInfo = 'camera'
+                this.http.get(this.getServerUrl('/alive')).then(respData => {
+                    this.$message.success('检测到活体')
+                    this.pageInfo = 'alive'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
+                    this.$message.error(err)
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -347,8 +409,55 @@ export default {
         //高拍仪 设置使用的摄像头
         useOneCameraDevice(deviceName) {
             if (this.ip && this.machineCode) {
+                //将deviceName中的 去除特殊字符
+                deviceName = deviceName.replace('/','')
                 this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
                     this.$message.success("摄像头已切换")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //高拍仪 左右镜像
+        cameraLeftRightMirror() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/camera/leftRightMirror' )).then(respData => {
+                    this.$message.success("镜像已切换")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+
+
+        //高拍仪 获取摄像分辨率列表
+        getCameraPreviewSizeList() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/cameraPreviewSizeList')).then(respData => {
+                    this.$message.success("列表获取成功")
+                    this.cameraPreviewSizeList = respData.list;
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //高拍仪 设置使用的摄像头分辨率
+        useOneCameraPreviewSize(previewSize) {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/useCameraPreviewSize/' + previewSize)).then(respData => {
+                    this.$message.success("摄像头分辨率已切换")
                     this.pageInfo = 'camera'
                 }).catch(err => {
                     this.$message.error(err)
