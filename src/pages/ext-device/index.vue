@@ -77,14 +77,16 @@
                        class="ml-2"
                        @click="readSignImg">读取签字图片
                 </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="clearSign">清空
+                </v-btn>
             </v-col>
         </v-row>
         <v-row class="mx-6"
                v-if="pageInfo === 'sign'">
             <v-col cols="6">
-                <v-img :src="signImg"
-                       width="150"
-                       height="150"></v-img>
+                <v-img :src="signImg"></v-img>
             </v-col>
         </v-row>
 
@@ -111,16 +113,70 @@
                        class="ml-2"
                        @click="readCameraBorderImg">获取寻边后图片
                 </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="readCameraBorderImg">旋转图像
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="rotateCameraImg">旋转图像
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="getCameraDeviceList">获取摄像头列表
+                </v-btn>
             </v-col>
         </v-row>
         <v-row class="mx-6"
                v-if="pageInfo === 'camera'">
+            <v-list>
+                <v-list-item v-for="(item,index) in cameraDeviceList"
+                             :key="index">
+                    {{ item }}
+                    <v-btn color="primary"
+                           x-small
+                           @click="useOneCameraDevice(item)">获取摄像头列表
+                    </v-btn>
+                </v-list-item>
+            </v-list>
             <v-col cols="6">
-                <v-img :src="cameraImg"
-                       width="150"
-                       height="150"></v-img>
+                <v-img :src="cameraImg"></v-img>
             </v-col>
         </v-row>
+
+        <!--    活体识别    -->
+        <v-row>
+            <v-col cols="12">
+                <v-btn color="primary"
+                       @click="goAlivePage">进入活体识别页面
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       v-show="false"
+                       @click="readSignImg">开始活体检测
+                </v-btn>
+            </v-col>
+        </v-row>
+
+        <!--    人脸对比    -->
+        <v-row>
+            <v-col cols="12">
+                <v-btn color="primary"
+                       @click="goFaceComparePage">进入人脸对比页面
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       v-show="false"
+                       @click="readSignImg">读取身份证
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       v-show="false"
+                       @click="readSignImg">对比
+                </v-btn>
+            </v-col>
+        </v-row>
+
     </v-container>
 </template>
 
@@ -149,6 +205,7 @@ export default {
             idCardValidTime: null,
             //高拍仪信息
             cameraImg: '',
+            cameraDeviceList: [],
             //签字版信息
             signImg: '',
         }
@@ -162,6 +219,37 @@ export default {
         }
     },
     methods: {
+        //发送请求进入人脸对比页面
+        goFaceComparePage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/FaceCompare')).then(data => {
+                    this.$message.info(data)
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error("请打开设备的服务！")
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+
+
+        //发送请求进入活体检测页面
+        goAlivePage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device/alive')).then(data => {
+                    this.$message.info(data)
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error("请打开设备的服务！")
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+
         //发送请求进入高拍仪页面
         goCameraPage() {
             if (this.ip && this.machineCode) {
@@ -172,7 +260,7 @@ export default {
                     this.$message.error("请打开设备的服务！")
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //读取高拍仪第一张图片，回显
@@ -180,12 +268,12 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/camera/fistImg')).then(respData => {
                     this.cameraImg = this.base64ToUrl(respData.img)
-                    this.pageInfo = 'sign'
+                    this.pageInfo = 'camera'
                 }).catch(err => {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //读取高拍仪第二张图片，回显
@@ -193,12 +281,12 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/camera/secondImg')).then(respData => {
                     this.cameraImg = this.base64ToUrl(respData.img)
-                    this.pageInfo = 'sign'
+                    this.pageInfo = 'camera'
                 }).catch(err => {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //读取高拍仪合并后图片，回显
@@ -206,12 +294,12 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/camera/mergeImg')).then(respData => {
                     this.cameraImg = this.base64ToUrl(respData.img)
-                    this.pageInfo = 'sign'
+                    this.pageInfo = 'camera'
                 }).catch(err => {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //读取高拍仪寻边后图片，回显
@@ -219,12 +307,54 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/camera/borderImg')).then(respData => {
                     this.cameraImg = this.base64ToUrl(respData.img)
-                    this.pageInfo = 'sign'
+                    this.pageInfo = 'camera'
                 }).catch(err => {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //高拍仪旋转预览图像
+        rotateCameraImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/rotateCamera')).then(respData => {
+                    this.$message.success("已旋转")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //高拍仪 获取摄像头列表
+        getCameraDeviceList() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/cameraList')).then(respData => {
+                    this.$message.success("列表获取成功")
+                    this.cameraDeviceList = respData.list;
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //高拍仪 设置使用的摄像头
+        useOneCameraDevice(deviceName) {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
+                    this.$message.success("摄像头已切换")
+                    this.pageInfo = 'camera'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
             }
         },
 
@@ -239,23 +369,37 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //读取签名图片，回显
         readSignImg() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/signImg')).then(respData => {
-                    console.log('signImage',respData)
+                    console.log('signImage', respData)
                     this.signImg = this.base64ToUrl(respData.img)
                     this.pageInfo = 'sign'
                 }).catch(err => {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
+        //签字板 清空
+        clearSign() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/clearSign')).then(respData => {
+                    this.$message.success("已清空")
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+
         //发送请求进入身份证读取页面
         goIDCardPage() {
             if (this.ip && this.machineCode) {
@@ -266,7 +410,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //读取身份信息，回显
@@ -290,7 +434,7 @@ export default {
 
 
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //验证app的可访问性
@@ -302,7 +446,7 @@ export default {
                     this.$message.error(err)
                 })
             } else {
-                this.$message.error('请输入机器码！')
+                this.$message.error('请输入正确的连接码！')
             }
         },
         //拼接URL
@@ -310,7 +454,7 @@ export default {
             return `http://${this.ip}:8795${url}`
         },
         //将base64字符串转换位url
-        base64ToUrl(base64 ,type = 'image/jpeg'){
+        base64ToUrl(base64, type = 'image/jpeg') {
             let imgBytes = window.atob(base64)
             let ab = new ArrayBuffer(imgBytes.length);
             // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
@@ -320,7 +464,7 @@ export default {
                 ia[i] = imgBytes.charCodeAt(i);
             }
 
-            return  URL.createObjectURL(new Blob([ab], {
+            return URL.createObjectURL(new Blob([ab], {
                 type,
             }))
         }
@@ -328,13 +472,13 @@ export default {
     },
     created() {
         this.http = axios.create()
-        this.http.interceptors.response.use( async response => {
+        this.http.interceptors.response.use(async response => {
             console.log(response)
             let res = response.data
             if (res.type == 'success') {
                 console.log(res)
-                    return Promise.resolve(res.data);
-            }else{
+                return Promise.resolve(res.data);
+            } else {
                 console.log(res.msg)
                 return Promise.reject(res.msg)
             }
