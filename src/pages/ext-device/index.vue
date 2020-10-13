@@ -77,10 +77,6 @@
                        class="ml-2"
                        @click="readSignImg">读取签字图片
                 </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="clearSign">清空
-                </v-btn>
             </v-col>
         </v-row>
         <v-row class="mx-6"
@@ -112,10 +108,6 @@
                 <v-btn color="primary"
                        class="ml-2"
                        @click="readCameraBorderImg">获取寻边后图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCameraBorderImg">旋转图像
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
@@ -185,11 +177,11 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       @click="readSignImg">读取身份证
+                       @click="readIDCardAvatar">读取身份证
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       @click="readSignImg">对比
+                       @click="readCompareInfo">对比
                 </v-btn>
             </v-col>
         </v-row>
@@ -285,7 +277,7 @@ export default {
         //发送请求进入活体检测页面
         goAlivePage() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device/alive')).then(data => {
+                this.http.get(this.getServerUrl('/device2/alive')).then(data => {
                     this.$message.info(data)
                     this.pageInfo = 'alive'
                 }).catch(err => {
@@ -410,7 +402,7 @@ export default {
         useOneCameraDevice(deviceName) {
             if (this.ip && this.machineCode) {
                 //将deviceName中的 去除特殊字符
-                deviceName = deviceName.replace('/','')
+                deviceName = deviceName.replace(/\//g,'')
                 this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
                     this.$message.success("摄像头已切换")
                     this.pageInfo = 'camera'
@@ -488,18 +480,6 @@ export default {
                     console.log('signImage', respData)
                     this.signImg = this.base64ToUrl(respData.img)
                     this.pageInfo = 'sign'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
-        },
-        //签字板 清空
-        clearSign() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/clearSign')).then(respData => {
-                    this.$message.success("已清空")
                 }).catch(err => {
                     this.$message.error(err)
                 })
