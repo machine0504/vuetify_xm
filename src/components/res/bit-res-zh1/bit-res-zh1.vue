@@ -43,7 +43,7 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<!-- <bit-select label="建筑物状态" v-model="zh1.jzhwzht" item-text="dickey" item-value="dickey" :rules="validateRules.NOEmpty"
 				:items="$selectList.jzwzt" :disabled="!ifEdit"></bit-select> -->
-				<bit-select required label="建筑物状态" v-model="zh1.jzhwzht" item-text="text" item-value="value" :items="qxfItems" :disabled="!isAdd"></bit-select>
+				<bit-select required label="建筑物状态" v-model="zh1.jzhwzht" item-text="dicvalue" item-value="dickey" :items="tempSelectList.jzwzt" :disabled="!isAdd"></bit-select>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<!-- 示例：990101101102GA00001F00050000 -->
@@ -271,15 +271,6 @@
 						value: 0,
 					}
 				],
-				qxfItems: [{
-						text: '商品期房',
-						value: 2,
-					},
-					{
-						text: '商品现房',
-						value: 3,
-					},
-				],
 				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				zslt:'幢矢量图',
 				zyxt:'幢影像图',
@@ -287,6 +278,7 @@
 				dia:{
 					text:false
 				},
+				tempSelectList:JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			}
 		},
 		created() {
