@@ -44,7 +44,8 @@
 			this.ywdl = this.paramObj.ywdl
 			this.ywxh = this.paramObj.ywxh
 			this.ywdy = this.paramObj.ywdy;
-			if ('xj_tx' == this.ywdy) {
+			this.oldxh = this.paramObj.oldxh;
+			if ('xj_tx' == this.ywdy||'bg_tx' == this.ywdy) {
 				this.isAdd = true;
 			}
 			if(this.paramObj.copy_keyvalue){//拷贝过来，将实际文档值赋予组件对象
@@ -69,23 +70,48 @@
 			save() {
 				this.$refs.form.validate()
 				if (this.valid) {
-					this.$http.post('/wd/addWd', {
-						ywbh: this.ywbh ? this.ywbh : '',
-						ywxh: this.ywxh,
-						...this.wordObj,
-					}).then(res => {
-						this.yw_obj = res;
-						this.wordObj = res;
-						if (!this.paramObj.wdbm) { //首次新建，保存成功后，需要进行路由替换，加入wdbm参数
-							this.$bit.router.replace('/ctt/word/detail', {
-								ywdy: this.ywdy,
-								ywdl: this.ywdl,
-								ywxh: this.ywxh,
-								wdbm: res.wdbm
-							}, true)
-						}
-						this.$message.success("操作成功");
-					})
+					if('bg_tx' == this.ywdy){
+						this.$http.post('/wd/changeWd', {
+							ywbh: this.ywbh ? this.ywbh : '',
+							ywxh: this.ywxh,
+							oldxh: this.oldxh,
+							"wdlb": this.wdlb,
+							"wdmc": this.wdmc,
+							"wdbm": this.wdbm,
+							...this.wordObj,
+						}).then(res => {
+							this.yw_obj = res;
+							this.wordObj = res;
+							if (!this.paramObj.wdbm) { //首次新建时，需要进行替换
+								//重替换当前界面，加入业务编号参数入参
+								this.$bit.router.replace('/ctt/word/detail', {
+									ywdy: this.ywdy,
+									ywdl: this.ywdl,
+									ywxh: this.ywxh,
+									wdbm: res.wdbm
+								}, true)
+							}
+							this.$message.success("操作成功");
+						})
+					}else{
+						this.$http.post('/wd/addWd', {
+							ywbh: this.ywbh ? this.ywbh : '',
+							ywxh: this.ywxh,
+							...this.wordObj,
+						}).then(res => {
+							this.yw_obj = res;
+							this.wordObj = res;
+							if (!this.paramObj.wdbm) { //首次新建，保存成功后，需要进行路由替换，加入wdbm参数
+								this.$bit.router.replace('/ctt/word/detail', {
+									ywdy: this.ywdy,
+									ywdl: this.ywdl,
+									ywxh: this.ywxh,
+									wdbm: res.wdbm
+								}, true)
+							}
+							this.$message.success("操作成功");
+						})
+					}
 				} else {
 					this.$message.error('输入校验不合格!')
 				}
