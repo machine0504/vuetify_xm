@@ -645,7 +645,7 @@ export default {
           this.myhome = false;
           this.bz = false;
           break;
-        case "购房家庭":
+        case "有房家庭":
           this.myhome = true;
           this.government = false;
           this.company = false;
