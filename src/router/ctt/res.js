@@ -34,16 +34,6 @@ export default [
 		meta:{ title: '幢'}
 	},
 	{
-		path: 'res/jsxm/list',
-		component: () => import('@/pages/ctt/res/jsxm/list'),
-		meta:{ title: '建设项目'}
-	},
-	{
-		path: 'res/jsxm/yw/detail',
-		component: () => import('@/pages/ctt/res/jsxm/detail'),
-		meta:{ title: '建设项目业务详情',cttBar: true}
-	},
-	{
 		path: 'res/zh1/fklist',
 		component: () => import('@/pages/ctt/res/zh1/fklist'),
 		meta:{ title: '幢反馈'}
@@ -72,6 +62,41 @@ export default [
 		path: 'res/zh1/change',
 		component: () => import('@/pages/ctt/res/zh1/change'),
 		meta:{ title: '幢变更详情',cttBar: true}
+	},
+	{
+		path: 'res/jsxm/list',
+		component: () => import('@/pages/ctt/res/jsxm/list'),
+		meta:{ title: '建设项目'}
+	},
+	{
+		path: 'res/jsxm/fklist',
+		component: () => import('@/pages/ctt/res/jsxm/fklist'),
+		meta:{ title: '建设项目反馈'}
+	},
+	{
+		path: 'res/jsxm/yw/detail',
+		component: () => import('@/pages/ctt/res/jsxm/detail'),
+		meta:{ title: '建设项目业务详情',cttBar: true}
+	},
+	{
+		path: 'res/jsxm/detail',
+		component: () => import('@/pages/ctt/res/jsxm/detail'),
+		meta:{ title: '建设项目详情',cttBar: true}
+	},
+	{
+		path: 'res/jsxm/split',
+		component: () => import('@/pages/ctt/res/jsxm/split'),
+		meta:{ title: '建设项目拆分详情',cttBar: true}
+	},
+	{
+		path: 'res/jsxm/merge',
+		component: () => import('@/pages/ctt/res/jsxm/merge'),
+		meta:{ title: '建设项目合并详情',cttBar: true}
+	},
+	{
+		path: 'res/jsxm/change',
+		component: () => import('@/pages/ctt/res/jsxm/change'),
+		meta:{ title: '建设项目变更详情',cttBar: true}
 	},
 	{
 		path: 'res/lpb/lpb',

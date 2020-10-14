@@ -182,9 +182,9 @@ export default {
 					const postData = {
 						ywxh: this.ywxh,
 						ywbh: this.yw_obj.ywbh,
-						zh1: this.bussinfoItems
+						jsxm: this.bussinfoItems
 					}
-					zy_add('zh1',postData).then(resp => {
+					zy_add('jsxm',postData).then(resp => {
 						console.log('保存返回值:',resp)
 						if(resp){
 							this.yw_obj = resp
