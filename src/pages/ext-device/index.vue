@@ -21,6 +21,10 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
+                       @click="goIndexPage">返回主页
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
                        @click="readIDCardInfo">读取身份证
                 </v-btn>
             </v-col>
@@ -75,6 +79,10 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
+                       @click="goIndexPage">返回主页
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
                        @click="readSignImg">读取签字图片
                 </v-btn>
             </v-col>
@@ -92,6 +100,10 @@
             <v-col cols="12">
                 <v-btn color="primary"
                        @click="goCameraPage">进入高拍仪页面
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="goIndexPage">返回主页
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
@@ -164,6 +176,10 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
+                       @click="goIndexPage">返回主页
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
                        @click="readAliveDetectInfo">检测
                 </v-btn>
             </v-col>
@@ -177,12 +193,60 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
+                       @click="goIndexPage">返回主页
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
                        @click="readIDCardAvatar">读取身份证
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       @click="readCompareInfo">对比
+                       @click="takePicOnFaceCompare">获取图片
                 </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="readCompareInfo">图片对比
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="readFeatureCompareInfo">特征对比
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="getCameraDeviceListOnFaceCompare">获取摄像头列表
+                </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="getCameraPreviewSizeListOnFaceCompare">获取分辨率列表
+                </v-btn>
+            </v-col>
+        </v-row>
+        <v-row class="mx-6"
+               v-if="pageInfo === 'faceCompare'">
+            <v-list >
+                摄像头列表：
+                <v-list-item v-for="(item,index) in faceCompareCameraDeviceList"
+                             :key="index">
+                    {{ item }}
+                    <v-btn color="primary"
+                           x-small
+                           @click="useOneCameraDeviceOnFaceCompare(item)">使用
+                    </v-btn>
+                </v-list-item>
+            </v-list>
+            <v-list >
+                分辨率列表：
+                <v-list-item v-for="(item,index) in faceCompareCameraPreviewSizeList"
+                             :key="index">
+                    {{ item }}
+                    <v-btn color="primary"
+                           x-small
+                           @click="useOneCameraPreviewSizeOnFaceCompare(item)">使用
+                    </v-btn>
+                </v-list-item>
+            </v-list>
+            <v-col cols="6">
+                <v-img :src="cameraImg"></v-img>
             </v-col>
         </v-row>
 
@@ -216,6 +280,9 @@ export default {
             cameraImg: '',
             cameraDeviceList: [],
             cameraPreviewSizeList: [],
+            //人脸对比
+            faceCompareCameraDeviceList: [],
+            faceCompareCameraPreviewSizeList: [],
             //签字版信息
             signImg: '',
         }
@@ -257,11 +324,70 @@ export default {
             }
         },
 
-        //人脸对比，获取身份证与摄像头对比结果
+        //人脸对比，获取摄像头图片
+        takePicOnFaceCompare() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/faceCompare/photo')).then(respData => {
+                    this.$message.success('获取成功')
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸对比，获取图片对比结果
         readCompareInfo() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/faceCompare/result')).then(respData => {
-                    this.$message.success('比对成功')
+                    this.$message.success(respData)
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸特征对比，获取图片特征对比结果
+        readFeatureCompareInfo() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/faceCompare/featureResult')).then(respData => {
+                    this.$message.success(respData)
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸对比 获取摄像头列表
+        getCameraDeviceListOnFaceCompare() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/cameraList')).then(respData => {
+                    this.$message.success("列表获取成功")
+                    this.faceCompareCameraDeviceList = respData.list;
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸对比 设置使用的摄像头
+        useOneCameraDeviceOnFaceCompare(deviceName) {
+            if (this.ip && this.machineCode) {
+                //将deviceName中的 去除特殊字符
+                deviceName = deviceName.replace(/\//g,'')
+                this.http.get(this.getServerUrl('/useCamera/' + deviceName)).then(respData => {
+                    this.$message.success("摄像头已切换")
                     this.pageInfo = 'faceCompare'
                 }).catch(err => {
                     this.$message.error(err)
@@ -272,6 +398,34 @@ export default {
         },
 
 
+        //人脸对比 获取摄像分辨率列表
+        getCameraPreviewSizeListOnFaceCompare() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/cameraPreviewSizeList')).then(respData => {
+                    this.$message.success("列表获取成功")
+                    this.faceCompareCameraPreviewSizeList = respData.list;
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
+        //人脸对此 设置使用的摄像头分辨率
+        useOneCameraPreviewSizeOnFaceCompare(previewSize) {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/useCameraPreviewSize/' + previewSize)).then(respData => {
+                    this.$message.success("摄像头分辨率已切换")
+                    this.pageInfo = 'faceCompare'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
 
 
         //发送请求进入活体检测页面
@@ -488,6 +642,20 @@ export default {
             }
         },
 
+        //清空签字版
+        clearSignImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/clearSign')).then(respData => {
+                    this.$message.success("已清空")
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
 
         //发送请求进入身份证读取页面
         goIDCardPage() {
@@ -526,6 +694,21 @@ export default {
                 this.$message.error('请输入正确的连接码！')
             }
         },
+
+        //发送请求进入身份证读取页面
+        goIndexPage() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.$message.info(respData)
+                    this.pageInfo = 'index'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+
         //验证app的可访问性
         testServer() {
             if (this.ip && this.machineCode) {
