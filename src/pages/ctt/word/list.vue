@@ -165,14 +165,27 @@
 				this.dialog.flag = true;
 			},
 			goChange(_item) {
-				this.$bit.router.push('/ctt/word/change', {
-					ywdy: this.ywdy,
-					ywbh: _item.ywbh,
-					ywdl: this.ywdl,
-					ywxh: this.ywxh,
-					wdbm: _item.wdbm,
-					oldwdbm: _item.oldwdbm,
-				}, true)
+				this.$http.post('/wd/changeWd', {
+					ywbh: '',
+					ywxh: 16235,
+					oldxh: _item.xh,
+					"wdlb": _item.wdlb,
+					"wdmc": _item.wdmc,
+					"wdbm": _item.wdbm,
+					...this.wordObj,
+				}).then(res => {
+						this.yw_obj = res;
+						this.wordObj = res;
+						this.$bit.router.push('/ctt/word/change', {
+							ywdy: "bg_tx",
+							ywbh: res.ywbh,
+							ywdl: res.ywdl,
+							ywxh: res.ywxh,
+							wdbm: res.wdbm,
+							oldxh:res.xh,
+							oldwdbm: _item.oldwdbm,
+						}, true)
+					});
 			},
 			detail(_item) {
 				this.$bit.router.push('/ctt/word/detail', {
@@ -180,7 +193,8 @@
 					ywbh: _item.ywbh,
 					ywdl: this.ywdl,
 					ywxh: this.ywxh,
-					wdbm: _item.wdbm
+					wdbm: _item.wdbm,
+					oldxh:_item.xh,
 				}, true)
 			},
 			//新建

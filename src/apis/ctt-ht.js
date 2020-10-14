@@ -275,7 +275,8 @@ export const queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg = (wdbm) => http_noLo
 
 //保存文档key和value
 export const updateWd = (obj) => http.post('/wd/addWd',obj)
-
+//更新文档key和value
+export const changeWd = (obj) => http.post('/wd/changeWd',obj)
 
 //根据文档类别查询文档列表
 export const getWdListByWdlbforYw = (wdlb,ywbh)=> http.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})

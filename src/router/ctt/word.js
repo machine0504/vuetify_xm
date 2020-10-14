@@ -14,4 +14,9 @@ export default [
 	    component: () => import('@/pages/ctt/word/fklist'),
 	    meta:{ title: '文档反馈'}
 	},
+	{
+	    path: 'word/change',
+	    component: () => import('@/pages/ctt/word/change'),
+	    meta:{ title: '文档变更'}
+	},
 ]
