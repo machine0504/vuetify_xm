@@ -7,8 +7,7 @@
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<!-- 所有权人新字段 -->
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<!-- 判断是开发企业的话 -->
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<template v-if="grInfo.dqdwlb == '开发企业'">
 					<bit-input required label="所有权人序号" v-model="zh1.syqr" v-show="false" auto-grow disabled></bit-input>
 					<bit-input required label="所有权人" v-model="zh1.syqrmc" auto-grow disabled></bit-input>
@@ -18,7 +17,7 @@
 					 item-text="dwqch" item-value="dwxh" :rules="validateRules.NOEmpty" auto-grow></bit-autocomplete>
 					<bit-input required v-show="!(isAdd || isChange)" label="所有权人" v-model="zh1.syqrmc" auto-grow disabled></bit-input>
 				</template>
-			</v-col>
+			</v-col> -->
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="项目名称" v-model="zh1.xmmc" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 auto-grow :disabled="!ifEdit"></bit-input>
@@ -28,18 +27,18 @@
 				 auto-grow :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input label="项目坐落" hint="保存后自动回显" v-model="zh1.xmzl" maxlength="100" :counter="100" clearable auto-grow disabled></bit-input>
+				<bit-input required label="项目坐落"  v-model="zh1.xmzl" maxlength="100" :counter="100" clearable auto-grow></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="区县" v-model="zh1.qx" :rules="validateRules.intRules" maxlength="20" :counter="20" clearable
+				<bit-input required auto-grow label="区县" v-model="zh1.qx" :rules="validateRules.NOEmpty" maxlength="20" :counter="20" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="板块/区位" v-model="zh1.bk" :rules="validateRules.mjRules" maxlength="10" :counter="10"
+				<bit-input required auto-grow label="板块/区位" v-model="zh1.bk" :rules="validateRules.NOEmpty" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-input required auto-grow label="方位" v-model="zh1.fw" :rules="validateRules.mjRules" maxlength="10" :counter="10"
+				<bit-input required auto-grow label="方位" v-model="zh1.fw" :rules="validateRules.NOEmpty" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
@@ -53,12 +52,16 @@
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select required label="建设方式" v-model="zh1.jsfs" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-				 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
+				<!-- <bit-select required label="建设方式" v-model="zh1.jsfs" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+				 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select> -->
+				<bit-input required auto-grow label="建设方式" v-model="zh1.jsfs" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
+				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
-				<bit-select required label="项目性质" v-model="zh1.xmxz" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
-				 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select>
+				<!-- <bit-select required label="项目性质" v-model="zh1.xmxz" :rules="validateRules.NOEmpty" item-text="dickey" item-value="dickey"
+				 :items="$selectList.jzjg" :disabled="!ifEdit"></bit-select> -->
+				<bit-input required auto-grow label="项目性质" v-model="zh1.xmxz" :rules="validateRules.NOEmpty" maxlength="30" :counter="30" clearable
+				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="项目概算" v-model="zh1.xmgs" :rules="validateRules.intRules" maxlength="6" suffix="万元" :counter="6" clearable
@@ -108,7 +111,7 @@
 				<bit-input required label="容积率" v-model="zh1.rjl" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<v-col :class="class_in" cols="12" sm="6" lg="4">
+			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="绿化率" v-model="zh1.dytdmj" :rules="validateRules.mjRules"  suffix="%" maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
 			</v-col>
@@ -143,7 +146,7 @@
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required label="说明" v-model="zh1.dytdmj" :rules="validateRules.mjRules"  maxlength="10" :counter="10"
 				 clearable :disabled="!ifEdit"></bit-input>
-			</v-col>
+			</v-col> -->
 		</v-row>
 	</div>
 
@@ -199,16 +202,7 @@
 			}
 		},
 		created() {
-			console.log("公共幢组件", this.zh1)
-			if ((this.grInfo.dqdwlb == '开发企业' || this.grInfo.dqdwlb == '体验用户' || this.grInfo.dqdwlb == '研发人员') && this.isAdd) { //开发企业时，默认所有权人为自己
-				if(!this.zh1.syqr && !this.zh1.syqrmc){
-					this.zh1.syqr = this.grInfo.dwinfo.dwxh;
-					this.zh1.syqrmc = this.grInfo.dwinfo.dwqch;
-				}
-			}
-			if (this.grInfo.dqdwlb == '测绘企业' && this.isAdd) { //测绘企业时，默认测绘机构为自己
-				this.zh1.chdwmc = this.grInfo.dwinfo.dwqch;
-			}
+
 		},
 		methods: {
 			dwQuery(v) {

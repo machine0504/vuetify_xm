@@ -175,9 +175,9 @@
 			},
 			//业务待处理列表
 			yewuFresh() {
-				zyyw_querylistBydwmc(this.ywxh, 'zh1', 1, this.$CT.PAGESIZI_YEWU, {
+				zyyw_querylistBydwmc(this.ywxh, 'jsxm', 1, this.$CT.PAGESIZI_YEWU, {
 					zt: 0,
-					zylx: "zh1"
+					zylx: "jsxm"
 				}).then(resp => {
 					this.yewuItems = resp.rows
 				})
@@ -190,7 +190,7 @@
 					xmmc: this.xmmc,
 					zxh: this.zxh,
 				}
-				zy_querybycjrdwmc_all('zh1', postData).then(resp => {
+				zy_querybycjrdwmc_all('jsxm', postData).then(resp => {
 					this.ziyuanItems = resp.rows
 				})
 			},
@@ -228,7 +228,7 @@
 			},
 			//业务删除
 			shanchu(item){
-				this.$ctt_deleteYw("zh1", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
+				this.$ctt_deleteYw("jsxm", item.ywbh, ()=>{this.yewuFresh();this.ziyuanFresh()});
 			},
 			// 详情
 			detail(_item) {
@@ -286,7 +286,7 @@
 			//注销
 			goCancel(_item) {
 				console.log('打印待注销数据:', _item)
-				this.$zy_querySfql("zh1", _item).then(resp => {
+				this.$zy_querySfql("jsxm", _item).then(resp => {
 					this.$bit.router.push('/ctt/res/jsxm/yw/detail', {
 						ywdy: this.ywdy,
 						ywdl: this.ywdl,
@@ -298,8 +298,8 @@
 			//变更
 			goChange(_item) {
 				console.log('打印待变更数据:', _item)
-				this.$zy_querySfql("zh1", _item).then(resp => {
-					this.$bit.router.push('/ctt/res/zh1/change', {
+				this.$zy_querySfql("jsxm", _item).then(resp => {
+					this.$bit.router.push('/ctt/res/jsxm/change', {
 						ywdy: this.ywdy,
 						ywxh: this.ywxh,
 						ywdl: this.ywdl,
@@ -309,8 +309,8 @@
 			},
 			//拆分
 			goSplit(_item) {
-				this.$zy_querySfql("zh1", _item).then(resp => {
-					this.$bit.router.push("/ctt/res/zh1/split", {
+				this.$zy_querySfql("jsxm", _item).then(resp => {
+					this.$bit.router.push("/ctt/res/jsxm/split", {
 						ywdy: this.ywdy,
 						ywxh: this.ywxh,
 						ywdl: this.ywdl,
@@ -323,7 +323,7 @@
 			 */
 			async goMerge() {
 				let selectedItems=this.checkItemNum()
-				if (this.$ctt_checkMerge(selectedItems, "zh1", "zddjdydm")) {
+				if (this.$ctt_checkMerge(selectedItems, "jsxm", "zddjdydm")) {
 					for (let i = 0; i < selectedItems.length - 1; i++) {
 						if (selectedItems[i].jzhwzht != selectedItems[i + 1].jzhwzht) {
 							this.$message.error('待合并幢建筑物状态需一致,请确认')
@@ -331,7 +331,7 @@
 						}
 					}
 					let haveRight = false; //资源是否有权利
-					await this.$zy_querySfql("zh1", selectedItems).catch(err => {
+					await this.$zy_querySfql("jsxm", selectedItems).catch(err => {
 						haveRight = true;
 					});
 					if (haveRight) {
@@ -339,7 +339,7 @@
 					}
 					this.$store.commit('CTTYw/zy/clearOrigins')
 					this.$store.commit('CTTYw/zy/setOrigins', selectedItems)
-					this.$bit.router.push('/ctt/res/zh1/merge', {
+					this.$bit.router.push('/ctt/res/jsxm/merge', {
 						ywdy: this.ywdy,
 						ywdl: this.ywdl,
 						ywxh: this.ywxh
