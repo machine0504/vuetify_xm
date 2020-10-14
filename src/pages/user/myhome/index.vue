@@ -243,7 +243,7 @@ export default {
         console.log(res);
         let date = this.zjhm.substring(6, 10);
         let newdate = new Date().getFullYear();
-        if (res.poxx !== null) {
+        if (res.poxx !== null&&res.poxx) {
           if (newdate - date < 18) {
             this.wifeshow = false;
             this.wsaveshow = true;
@@ -263,7 +263,8 @@ export default {
             this.wgrqch = "配偶信息";
             this.wifedata = res.poxx;
           }
-        } else {
+        } 
+        else {
           if (newdate - date < 18) {
             this.wifedata = res.poxx;
             this.wgrqch = "添加监护人信息";
@@ -278,19 +279,21 @@ export default {
             this.wdisable = false;
           }
         }
-        if (res.wcnzn.length > 0) {
+        if (res.wcnzn) {
+          if(res.wcnzn.length>0){
           this.childshow = false;
           this.csaveshow = true;
           this.cdisable = true;
           this.cgrqch = "未成年子女信息";
           this.childata = res.wcnzn;
           this.addstate = true;
+          }
         } else {
           this.cgrqch = "添加未成年子女信息";
           this.childshow = true;
           this.csaveshow = false;
           this.cdisable = false;
-          this.childata = res.wcnzn;
+          this.childata = [];
         }
       });
     },
