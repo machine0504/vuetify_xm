@@ -165,13 +165,6 @@
   <div class="text-center">
     <v-bottom-sheet v-model="sheet">
       <v-sheet class="text-center pa-4" height="330px">
-        <!-- <v-btn
-          class="mt-0"
-          style="position:relative;left:10px;top:10px;"
-          text
-          color="red"
-          @click="sheet = !sheet"
-        >close</v-btn> -->
         <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
             <v-col cols="6" align="end">
@@ -200,6 +193,36 @@
     </v-bottom-sheet>
   </div>
 
+  <div class="text-center">
+    <v-bottom-sheet v-model="sheet_tl">
+      <v-sheet class="text-center pa-4" height="330px">
+        <v-row cols="12" align="center" justify="center">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
+            <v-col cols="6" align="end">
+                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
+                <v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey"></v-select>
+            </v-col>
+        </v-row>
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">订单信息</v-col>
+            <v-col cols="6" align="end">一体化平台-消费</v-col>
+        </v-row>
+
+        <v-row cols="12">
+            <v-col style="color:#c0c0c0;text-align: left;" cols="6">付款金额</v-col>
+            <v-col cols="6" align="end">{{zhiFuJinEr}}元</v-col>
+        </v-row>
+
+        <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
+            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
+                立即支付
+            </v-btn> -->
+            <v-btn @click="pay1" width="250" dark color="#3198df">立即支付</v-btn>
+        </v-col>
+      </v-sheet>
+    </v-bottom-sheet>
+  </div>
   </v-container>
 
 </template>
@@ -213,6 +236,7 @@ export default {
     return {
         zjeCN:'',
         sheet: false,
+        sheet_tl: false,
         checkedData:[],
         checkbox1:true,
         checkbox1_2:true,
@@ -230,6 +254,16 @@ export default {
         selectModel:'',
         items: ['建设银行', '中国银行', '招商银行', '工商银行'],
         zfyhData:[],
+        zfyhTlData:[
+            {
+                dickey:"jianhang",
+                dicvalue:"建设银行"
+            },
+            {
+                dickey:"huishang",
+                dicvalue:"徽商银行"
+            }
+        ],
         realMoney:null,
         zje:0,
         zhiFuJinEr:0,
@@ -414,6 +448,8 @@ watch: {
 
         if(this.ifAmazon == true){
             this.sheet = !this.sheet;
+        }else if(window.baseConfig.versionType=='铜陵'){
+            this.sheet_tl = !this.sheet_tl;
         }else{
             this.pay1();
         }
@@ -425,6 +461,9 @@ watch: {
         data.ywbh = this.ywbh;
         data.amount = this.zhiFuJinEr;
         data.payItems = [];
+        if(window.baseConfig.versionType=='铜陵'){
+            data.bankType = this.selectModel;
+        }
         for(let i = 0;this.checkedData.length > i; i++){
             if(this.checkedData[i].sfzzt != "1"){
                 data.payItems.push(this.checkedData[i].sfzjxh);
