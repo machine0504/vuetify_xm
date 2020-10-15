@@ -541,7 +541,7 @@ export default {
           }
         }
         else {
-          if(this.dwlb==='存量房主'||this.dwlb==='租主'){
+          if(this.dwlb==='有房单位'){
                 await this.$http.post("/organization/register", {
                 dwlb: this.dwlb
               }).then((res) => {
@@ -645,7 +645,7 @@ export default {
           this.myhome = false;
           this.bz = false;
           break;
-        case "购房家庭":
+        case "有房家庭":
           this.myhome = true;
           this.government = false;
           this.company = false;
@@ -665,7 +665,7 @@ export default {
           break;
         default:
           this.government = true;
-          if(e==='消费者'||e==='存量房主'||e==='租主'){
+          if(e==='消费者'||e==='有房单位'){
             this.government = false;
           }
           this.company = false;
