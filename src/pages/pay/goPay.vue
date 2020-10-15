@@ -448,7 +448,7 @@ watch: {
 
         if(this.ifAmazon == true){
             this.sheet = !this.sheet;
-        }else if(window.baseConfig.versionType=='铜陵'){
+        }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境
             this.sheet_tl = !this.sheet_tl;
         }else{
             this.pay1();
@@ -461,7 +461,7 @@ watch: {
         data.ywbh = this.ywbh;
         data.amount = this.zhiFuJinEr;
         data.payItems = [];
-        if(window.baseConfig.versionType=='铜陵'){
+        if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境
             data.bankType = this.selectModel;
         }
         for(let i = 0;this.checkedData.length > i; i++){
