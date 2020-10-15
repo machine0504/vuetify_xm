@@ -304,7 +304,8 @@ export default {
           await this.useInitFn();
         })
         .catch((err) => {});
-    } else {
+    }
+     else {
       if (window.baseConfig.versionType == "体验区") {
         let tempSelectList = this.$bit.storage.getItem("tempSelectList");
         this.$bit.storage.clear();
@@ -327,10 +328,12 @@ export default {
         }
       }
     }
-    this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
-    let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
-    let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
-    this.$emit('dqdata',dqjs,dqgr)
+    if(localStorage.getItem("_userinfo")){
+      this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
+      let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
+      let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
+      this.$emit('dqdata',dqjs,dqgr)
+    }
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //!!!created 不要添加任何代码!!!
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

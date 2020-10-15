@@ -243,7 +243,7 @@ export default {
         console.log(res);
         let date = this.zjhm.substring(6, 10);
         let newdate = new Date().getFullYear();
-        if (res.poxx !== null&&res.poxx) {
+        if (res.poxx.zjhm&&res.poxx) {
           if (newdate - date < 18) {
             this.wifeshow = false;
             this.wsaveshow = true;
@@ -336,7 +336,7 @@ export default {
     async wdelete() {
       await this.$http
         .post("/family/saveFamilyMembers", {
-          poxx: null,
+          poxx: {},
           wcnzn: this.childata,
         })
         .then((res) => {
@@ -421,6 +421,7 @@ export default {
           newarr.push(this.childata[k]);
         }
       });
+      console.log(newarr)
       await this.$http
         .post("/family/saveFamilyMembers", {
           poxx: this.wifedata,
