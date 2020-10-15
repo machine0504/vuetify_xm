@@ -242,7 +242,7 @@ export default {
       let shareConfig = {
         config4: `${grInfo.grqch}(${
           grInfo.grlb === "用户" ? "单位管理员" : "法定代表人"
-        }),邀请你加入${grInfo.dwinfo.dwqch}`,
+        }),邀请你加入${grInfo.dwinfo.dwlb}-${grInfo.dwinfo.dwqch}`,
         config3: `请使用APP应用扫描此二维码`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();

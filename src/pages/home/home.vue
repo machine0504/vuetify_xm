@@ -1034,7 +1034,7 @@ export default {
               //this.inite();
             });
         }
-         else if (e.dwinfo.dwlb === "经纪企业") {
+        else if (e.dwinfo.dwlb === "经纪企业") {
           //经纪企业
           await this.$http
             .post("/qx/tree/getGrantMenus", {
@@ -1191,8 +1191,8 @@ export default {
             });
         }
       }
-       else {
         //消费者
+        else {
         await this.$http
           .post("/qx/tree/getGrantMenus", {
             xtmc: this.$xtmc,
