@@ -39,13 +39,15 @@
 					<v-row justify="center">
 						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 
-							<div v-if="hdmc == '审核'&&zt!=1" class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+							<div v-if="hdmc == '审核'&&zt!=1" class="mt-2">
 								<bit-tip tip="请仔细核对并确认,上线会删除之前的测试数据,而且不可恢复" center nowrap></bit-tip>
-								<v-btn class="px-3" x-large color="primary" @click="submitFn">上线</v-btn>
-								<v-btn class="px-3" x-large color="primary" @click="goback">暂不上线</v-btn>
+								<div style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
+									<v-btn class="px-3" large color="primary" @click="submitFn">上线</v-btn>
+									<v-btn class="px-3" large color="primary" @click="goback">暂不上线</v-btn>
+								</div>
 							</div>
 							<div v-if="hdmc == '申请'" class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-								<v-btn class="px-3" x-large color="primary" @click="submitFn">提交审核</v-btn>
+								<v-btn class="px-3" large color="primary" @click="submitFn">提交审核</v-btn>
 							</div>
 						</v-col>
 					</v-row>

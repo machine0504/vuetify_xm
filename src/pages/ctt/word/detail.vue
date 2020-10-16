@@ -45,6 +45,7 @@
 			this.ywxh = this.paramObj.ywxh
 			this.ywdy = this.paramObj.ywdy;
 			this.oldxh = this.paramObj.oldxh;
+			this.setTitle();
 			if ('xj_tx' == this.ywdy||'bg_tx' == this.ywdy) {
 				this.isAdd = true;
 			}
@@ -54,19 +55,49 @@
 			this.ywbh = this.paramObj.ywbh
 			Vue.prototype.if_entered_detail = true;
 			//存在文档编码时，通过文档编码查询数据
-			if (this.paramObj.wdbm) {
-				this.$http.post('/wd/queryWdkeyandvalueByWdbm', {
-					wdbm: this.paramObj.wdbm,
-				}).then(res => {
-					this.yw_obj = res;
-					if(this.yw_obj.zt == 1){//若是完成状态的，则不能编辑
-						this.isAdd = false;
-					}
-					this.wordObj = res; //业务信息+文档对象实体信息
-				})
+			if('zx_tx' == this.ywdy||'zx_sh' == this.ywdy){
+				if (this.paramObj.wdbm) {
+					this.$http.post('/wd/queryWdkeyandvalueByWdbmZx', {
+						wdbm: this.paramObj.wdbm,
+						"isone":"isone",
+						query: {
+							ywxh: this.ywxh,
+							zt:0,
+						},
+					}).then(res => {
+						this.yw_obj = res[0];
+						if(this.yw_obj.zt == 1){//若是完成状态的，则不能编辑
+							this.isAdd = false;
+						}
+						this.wordObj = res[0]; //业务信息+文档对象实体信息
+					})
+				}
+			}else{
+				if (this.paramObj.wdbm) {
+					this.$http.post('/wd/queryWdkeyandvalueByWdbm', {
+						wdbm: this.paramObj.wdbm,
+					}).then(res => {
+						this.yw_obj = res;
+						if(this.yw_obj.zt == 1){//若是完成状态的，则不能编辑
+							this.isAdd = false;
+						}
+						this.wordObj = res; //业务信息+文档对象实体信息
+					})
+				}
 			}
 		},
 		methods: {
+			setTitle(){
+				if ('xj_tx' == this.ywdy||'xj_sh' == this.ywdy) {
+					this.$setAppBar("文档新建详情")
+				} else if('zx_tx' == this.ywdy||'zx_sh' == this.ywdy){
+					this.$setAppBar("文档注销详情")
+				}else if('bg_tx' == this.ywdy||'bg_sh' == this.ywdy){
+					this.$setAppBar("文档变更详情")
+				} else {
+					this.$setAppBar("文档详情")
+				}
+			},
 			save() {
 				this.$refs.form.validate()
 				if (this.valid) {
