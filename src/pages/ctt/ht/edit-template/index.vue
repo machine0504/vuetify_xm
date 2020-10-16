@@ -1251,7 +1251,7 @@ export default {
             this.htlx = resp.wdlb
 
             //根据报文判断是否可编辑
-            if (this.$route.query.type === 'bg' || (resp.zt === 0 && resp.hdwzh === '首活动')) {
+            if (this.$route.query.type === 'bg' || (resp.zt === 0 && resp.hdwzh === '首活动'&& this.$route.query.type != 'zx')) {
                 this.isEditable = true
             }
 
