@@ -306,6 +306,43 @@ const numUppercase = (num)=>{
 				.replace(/^整$/, '零元整');
 }
 
+//房屋分组
+const housesGroupFn = (data)=>{
+	//去重
+	let unique = function(arr){
+		for(let j = 0,len = arr.length; j < len; j++){
+		    for(let v = j + 1; v < len; v++){
+		        if(arr[j] === arr[v]){
+		            arr.splice(v,1);
+		            len--;
+		            v--;
+		        }
+		    }
+		}
+		return arr
+	}
+	let zhData = {dy:[]};
+	let dyMask = [],cMask = [];
+	for(let i =0;i<data.length;i++){
+		dyMask.push(data[i].dy);
+		cMask.push(data[i].qsc);
+	}
+	dyMask = unique(dyMask);
+	cMask = unique(cMask);
+	for(let k =0;k<data.length;k++){
+		let index_dy = dyMask.indexOf(data[k].dy);
+		let index_c = cMask.indexOf(data[k].qsc);
+		if(!zhData.dy[index_dy]){
+			zhData.dy[index_dy] = {c:[],dy:data[k].dy}
+		}
+		if(!zhData.dy[index_dy].c[index_c]){
+			zhData.dy[index_dy].c[index_c]={h:[],qsc:data[k].qsc,dy:data[k].dy}
+		}
+		zhData.dy[index_dy].c[index_c].h.push(data[k])
+	}
+	return zhData;
+}
+
 //7 大块
 const modulesData = async (data) => {
 	let returnModulesData = {};
@@ -413,6 +450,7 @@ export default {
 	transformObjToUrl,
 	digitUppercase,
 	numUppercase,
+	housesGroupFn,
 	modulesData,
 	returnModulesConfigFn,
 	pluginsInit
