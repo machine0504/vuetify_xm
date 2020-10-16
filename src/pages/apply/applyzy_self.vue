@@ -8,7 +8,7 @@
 			<span class="tool_none" title="下一步" v-else></span>
 		</div>
 		<div class="step">
-			<div v-for="(item, index) in groupData" :key="index">
+			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
 			</div>
 		</div>
@@ -1078,10 +1078,13 @@ export default {
 		height: 48px;
 		// height: 60px;
 		background-color: #ffffff;
-
+		overflow-y: hidden;
+		overflow-x: auto;
+		white-space: nowrap;
 		.tool_step {
 			cursor: pointer;
-			float: left;
+			position: relative;
+			display: inline-block;
 			width: 90px;
 			height: 48px;
 			text-align: center;
@@ -1090,7 +1093,8 @@ export default {
 		}
 
 		.tool_step_click {
-			float: left;
+			position: relative;
+			display: inline-block;
 			width: 90px;
 			height: 48px;
 			background-color: #fee6d7;
