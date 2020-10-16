@@ -195,12 +195,13 @@
 						this.yw_obj = res;
 						this.wordObj = res;
 						this.$bit.router.push('/ctt/word/detail', {
-							ywdy: this.ywdy,
-							ywbh: _item.ywbh,
-							ywdl: this.ywdl,
-							ywxh: this.ywxh,
-							wdbm: _item.wdbm,
-							oldxh:_item.xh,
+							ywdy: "zx_tx",
+							ywbh: res.ywbh,
+							ywdl: res.ywdl,
+							ywxh: res.ywxh,
+							wdbm: res.wdbm,
+							oldxh:res.xh,
+							oldwdbm: _item.oldwdbm,
 						}, true)
 					});
 			},
