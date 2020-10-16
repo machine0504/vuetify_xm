@@ -66,9 +66,7 @@
 						},
 					}).then(res => {
 						this.yw_obj = res[0];
-						if(this.yw_obj.zt == 1){//若是完成状态的，则不能编辑
-							this.isAdd = false;
-						}
+						this.isAdd = false;
 						this.wordObj = res[0]; //业务信息+文档对象实体信息
 					})
 				}
