@@ -449,6 +449,7 @@ watch: {
         if(this.ifAmazon == true){
             this.sheet = !this.sheet;
         }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境
+            this.selectModel = "jianhang";//默认选中一个银行
             this.sheet_tl = !this.sheet_tl;
         }else{
             this.pay1();
