@@ -279,11 +279,12 @@ export default {
 				  needAddress: true // 是否返回地址信息
 				}
 				window.AmapLocation.getCurrentPosition(config,res=>{
-						console.log('定位成功====',res.city)
+						console.log('定位成功====',res,res.city)
 				    let hasDQ = false;
 				    let geolocationVersionType = '';
 						let hasLast = false;
 						let lastCity = this.$bit.storage.getItem('lastCity');
+						window.dlshi = res.city;
 				    this.cityOpts.forEach(val => {
 				    	if (val.versionType == res.city || val.versionType == (res.city + '').replace('市', '')) {
 				    		hasDQ = true;
