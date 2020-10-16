@@ -426,7 +426,7 @@ import {
     pagePrint
 } from '@/pages/ctt/ht/edit-template/cfg'
 import printCss from '@/pages/ctt/ht/edit-template/printCss'
-import {updateWd, queryWdkeyandvalueByWdbm} from '@/apis/ctt-ht'
+import {changeWd,updateWd, queryWdkeyandvalueByWdbm,queryWdkeyandvalueByWdbmOnYwZx} from '@/apis/ctt-ht'
 import DataSourceConfig from '@/pages/ctt/ht/edit-template/components/DataSourceConfig'
 import ToolbarBtn from '@/pages/ctt/ht/edit-template/components/ToolbarBtn'
 import HelperList from '@/pages/ctt/ht/edit-template/components/HelperList'
@@ -1149,7 +1149,12 @@ export default {
                 }
 
                 let wdObj = {...this.wdObj, keyvalue: keyValueList}
-                let resp = await updateWd(wdObj)
+                let resp
+				if(this.$route.query.type === 'bg'){
+					resp = await changeWd(wdObj)
+				}else {
+					resp = await updateWd(wdObj)
+				}
                 if (resp) {
                     this.$message.success('保存成功')
                 }
@@ -1231,7 +1236,14 @@ export default {
         let content = this.initEditContent()
         //查询模版配置信息
         if (this.templateId) {
-            let resp = await queryWdkeyandvalueByWdbm(this.templateId)
+            let resp = null
+			if(this.$route.query.type === 'zx' ){
+				resp = await queryWdkeyandvalueByWdbmOnYwZx(this.templateId)
+				resp = resp instanceof Array ? resp[0] :resp
+			}else {
+				resp = await queryWdkeyandvalueByWdbm(this.templateId)
+			}
+			
             console.log('resp', resp)
 
             resp = resp || {}
@@ -1239,7 +1251,7 @@ export default {
             this.htlx = resp.wdlb
 
             //根据报文判断是否可编辑
-            if (resp.zt === 0 && resp.hdwzh === '首活动') {
+            if (this.$route.query.type === 'bg' || (resp.zt === 0 && resp.hdwzh === '首活动'&& this.$route.query.type != 'zx')) {
                 this.isEditable = true
             }
 

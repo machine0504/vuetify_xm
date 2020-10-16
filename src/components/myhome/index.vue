@@ -53,8 +53,7 @@
                   <bit-select
                     label="证件名称"
                     :items="tempSelectList.zjzl_ty"
-                    itemValue="dickey"
-                    itemText="dicvalue"
+                    itemValue="dicvalue" itemText="dickey"
                     v-model="item.zjlb"
                   ></bit-select>
                 </v-col>
@@ -113,8 +112,7 @@
                     label="证件名称"
                     v-model="item1.zjlb"
                     :items="tempSelectList.zjzl_ty"
-                    itemValue="dickey"
-                    itemText="dicvalue"
+                    itemValue="dicvalue" itemText="dickey"
                   ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

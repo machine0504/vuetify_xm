@@ -12,7 +12,7 @@
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<bit-input disabled v-if="fConfig.zd_disabled.includes('zdyt')" auto-grow label="宗地用途" v-model="fData.tdyt"></bit-input>
-								<bit-select v-else auto-grow label="宗地用途" v-model="fData.tdyt" :items="tempSelectList.zdyt_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+								<bit-select v-else auto-grow label="宗地用途" v-model="fData.tdyt" :items="tempSelectList.zdyt_ty" itemValue="dicvalue" itemText="dickey"></bit-select>
 							</v-col>
 						</v-row>
 					</v-card-text>
@@ -34,19 +34,19 @@
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled v-if="fConfig.f_disabled.includes('jzjg')" auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
-										<bit-select v-else auto-grow label="建筑结构" v-model="f.jzjg" :items="tempSelectList.jzjg" itemValue="dickey" itemText="dicvalue"></bit-select>
+										<bit-select v-else auto-grow label="建筑结构" v-model="f.jzjg" :items="tempSelectList.jzjg" itemValue="dicvalue" itemText="dickey"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled v-if="fConfig.f_disabled.includes('ghyt')" auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
-										<bit-select v-else auto-grow label="规划用途" v-model="f.ghyt" :items="tempSelectList.fwghyt_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+										<bit-select v-else auto-grow label="规划用途" v-model="f.ghyt" :items="tempSelectList.fwghyt_ty" itemValue="dicvalue" itemText="dickey"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled v-if="fConfig.f_disabled.includes('fwlx')" auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
-										<bit-select v-else auto-grow label="房屋类型" v-model="f.fwlx" :items="tempSelectList.fwlx" itemValue="dickey" itemText="dicvalue"></bit-select>
+										<bit-select v-else auto-grow label="房屋类型" v-model="f.fwlx" :items="tempSelectList.fwlx" itemValue="dicvalue" itemText="dickey"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input disabled v-if="fConfig.f_disabled.includes('hxjg')" auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
-										<bit-select v-else auto-grow label="户型结构" v-model="f.hxjg" :items="tempSelectList.hxjg" itemValue="dickey" itemText="dicvalue"></bit-select>
+										<bit-select v-else auto-grow label="户型结构" v-model="f.hxjg" :items="tempSelectList.hxjg" itemValue="dicvalue" itemText="dickey"></bit-select>
 									</v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input :disabled="fConfig.f_disabled.includes('jzmj')" auto-grow label="建筑面积" v-model="f.jzmj" suffix="㎡"></bit-input>

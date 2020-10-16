@@ -273,9 +273,14 @@ export const queryContractBaseData_noLoadingAndErrorMsg  = (htlx,ywbh) => http_n
 export const queryWdkeyandvalueByWdbm = (wdbm) => http.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
 export const queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg = (wdbm) => http_noLoadingAndErrorMsg.post('/wd/queryWdkeyandvalueByWdbm',{wdbm})
 
+
+export const queryWdkeyandvalueByWdbmOnYwZx = (wdbm) => http.post('/wd/queryWdkeyandvalueByWdbmZx',{wdbm,isone : 'isone',query: {ywxh: 16255,zt:0}})
+
+
 //保存文档key和value
 export const updateWd = (obj) => http.post('/wd/addWd',obj)
-
+//更新文档key和value
+export const changeWd = (obj) => http.post('/wd/changeWd',obj)
 
 //根据文档类别查询文档列表
 export const getWdListByWdlbforYw = (wdlb,ywbh)=> http.post('/wd/getWdListByWdlbforYw',{wdlb,ywbh})

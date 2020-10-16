@@ -73,7 +73,7 @@
 					this.$http.post('/wd/changeWd', {
 						ywbh: this.ywbh ? this.ywbh : '',
 						ywxh: this.ywxh,
-						oldwdbm: this.
+						oldwdbm: this.oldwdbm,
 						...this.wordObj,
 					}).then(res => {
 						this.yw_obj = res;

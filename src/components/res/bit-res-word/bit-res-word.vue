@@ -85,7 +85,16 @@
 		},
 		methods: {
 			detail(item) {
-				this.$router.push('/ctt/ht/editTemplate?wdbm=' + this.obj.wdbm)
+				var sfBg=false;
+				if(this.obj.llywmc=="文档注销"){
+					this.$router.push('/ctt/ht/editTemplate?wdbm='+this.obj.wdbm +('&type=zx'))
+				}else{
+					if(this.obj.llywmc=="文档变更"&&this.ifEdit){
+						sfBg=true;
+					}
+					this.$router.push('/ctt/ht/editTemplate?wdbm='+this.obj.wdbm +(sfBg ? '&type=bg' : ''))
+				}
+				//this.$router.push('/ctt/ht/editTemplate?wdbm=' + this.obj.wdbm)
 			}
 		}
 

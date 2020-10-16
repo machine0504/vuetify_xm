@@ -23,7 +23,6 @@
       <government v-else-if="government" ref="government"></government>
       <resouce v-else-if="resouce" ref="resouce"></resouce>
       <other v-else-if="other" ref="other"></other>
-      <myhome v-else-if="myhome" ref="myhome"></myhome>
       <bz v-else-if="bz" ref="bz"></bz>
       <v-row justify="center" align="center">
         <v-checkbox v-model="checkbox" :rules="[v => !!v || '请同意注册相关协议']" required color="green">
@@ -51,7 +50,6 @@ import money from "./components/money";
 import government from "./components/government";
 import other from "./components/other";
 import resouce from "./components/resouce";
-import myhome from "./components/myhome";
 import bz from "./components/bz";
 export default {
   data() {
@@ -80,8 +78,6 @@ export default {
       resouce: false,
       //非开发企业
       other: false,
-      //购房家庭
-      myhome: false,
       //保证企业
       bz: false,
     };
@@ -92,7 +88,6 @@ export default {
     government,
     resouce,
     other,
-    myhome,
     bz,
   },
   created() {
@@ -443,27 +438,6 @@ export default {
               });
           }
         } 
-        //购房家庭
-        else if (this.myhome) {
-          let poxx = null;
-          let wcnzn = [];
-          if (this.$refs.myhome.grData.jtcy.length > 0) {
-            this.$refs.myhome.grData.jtcy.forEach((v) => {
-              if (v.grlb === "配偶") {
-                poxx = v;
-              } else {
-                wcnzn.push(v);
-              }
-            });
-          }
-          this.$http.post("/family/saveFamilyMembers", {
-              poxx: poxx,
-              wcnzn: wcnzn,
-            }).then((res) => {
-              this.$message.success("注册成功");
-              this.$router.replace("/index");
-            });
-        }
         //保证企业
         else if (this.bz) {
           if (this.istls) {
@@ -540,34 +514,50 @@ export default {
               });
           }
         }
-        // else {
-        //   if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
-        //     this.$http.post("/v1/user/account/bindOrg", {
-        //         dwxh: this.dwlb === "研发人员" ? 520 : 521,
-        //         grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
-        //       }).then((res) => {
-        //         this.$confirm("注册成功,请重新登录", [
-        //           {
-        //             text: "知道了",
-        //             onPress: () => {
-        //               //清除后台token
-        //               let tempSelectList = this.$bit.storage.getItem(
-        //                 "tempSelectList"
-        //               );
-        //               this.$http.get("/sys/login/logout").then((res) => {
-        //                 this.$bit.storage.clear();
-        //                 this.$bit.session.clear();
-        //                 if (tempSelectList) {
-        //                   this.$bit.storage.setItem("tempSelectList",tempSelectList);
-        //                 }
-        //                 this.$router.push("/login");
-        //               });
-        //             },
-        //           },
-        //         ]);
-        //       });
-        //   }
-        // }
+        else {
+          if(this.dwlb==='有房单位'||this.dwlb==='有房家庭'){
+                await this.$http.post("/organization/register", {
+                dwlb: this.dwlb
+              }).then((res) => {
+                console.log(res)
+                if (res.newUserID) {
+                  this.func(res.newUserID);
+                } else {
+                  this.$confirm("注册成功！请使用管理员账号登录", [
+                    {
+                      text: "知道了",
+                    },
+                  ]);
+                }
+              });
+          }
+          // if (this.dwlb === "研发人员" || this.dwlb === "体验用户") {
+          //   this.$http.post("/v1/user/account/bindOrg", {
+          //       dwxh: this.dwlb === "研发人员" ? 520 : 521,
+          //       grxh: JSON.parse(localStorage.getItem("_userinfo")).grxh,
+          //     }).then((res) => {
+          //       this.$confirm("注册成功,请重新登录", [
+          //         {
+          //           text: "知道了",
+          //           onPress: () => {
+          //             //清除后台token
+          //             let tempSelectList = this.$bit.storage.getItem(
+          //               "tempSelectList"
+          //             );
+          //             this.$http.get("/sys/login/logout").then((res) => {
+          //               this.$bit.storage.clear();
+          //               this.$bit.session.clear();
+          //               if (tempSelectList) {
+          //                 this.$bit.storage.setItem("tempSelectList",tempSelectList);
+          //               }
+          //               this.$router.push("/login");
+          //             });
+          //           },
+          //         },
+          //       ]);
+          //     });
+          // }
+        }
       }
     },
     seeAgreement() {
@@ -629,15 +619,6 @@ export default {
           this.myhome = false;
           this.bz = false;
           break;
-        case "购房家庭":
-          this.myhome = true;
-          this.government = false;
-          this.company = false;
-          this.money = false;
-          this.resouce = false;
-          this.other = false;
-          this.bz = false;
-          break;
         case "保证企业":
           this.government = false;
           this.company = false;
@@ -648,7 +629,10 @@ export default {
           this.bz = true;
           break;
         default:
-          this.government = false;
+          this.government = true;
+          if(e==='消费者'||e==='有房单位'||e==='有房家庭'){
+            this.government = false;
+          }
           this.company = false;
           this.money = false;
           this.resouce = false;
