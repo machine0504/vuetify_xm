@@ -586,6 +586,10 @@ export default {
 						]);
 						return false;
 					}
+					// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
+					// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
+					// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
+					// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
 					//收款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
