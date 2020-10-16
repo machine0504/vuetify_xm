@@ -225,7 +225,7 @@ export default {
       this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
         console.log("getlpb=====");
         console.log(res);
-        this.listData = res.dy;
+        this.listData = this.$bit.housesGroupFn(res.lpb).dy;
         console.log("listData=====");
         console.log(this.listData);
         // for(let i = 0;this.listData.length > i; i++){
