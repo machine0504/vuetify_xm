@@ -1034,6 +1034,64 @@ export default {
               //this.inite();
             });
         }
+        else if (e.dwinfo.dwlb === "有房单位"||e.dwinfo.dwlb === "有房家庭") {
+          //有房单位/有房家庭
+        await this.$http.post("/qx/tree/getGrantMenus", {
+            xtmc: this.$xtmc,
+          }).then((res) => {
+            //菜单+路由
+            // this.typeArray = userRouter(res, e.grlb, this.typeArray);
+            this.typeArray = menuRouter(res, e.dwinfo.dwlb, this.typeArray);
+            let arrdata=this.typeArray
+            //临时添加
+            let menuarr = [
+              "存量房买卖抵(买卖)",
+              "存量房转移（买卖）",
+              "存量房抵押",
+            ];
+            this.typeArray = showMenu(
+              menuarr,
+              this.typeArray,
+              this.expanArray
+            ).typeArray;
+            //中文拼音排序
+            this.typeArray = spellRow(this.typeArray);
+            this.expanArray = spellRow(this.expanArray);
+            arrdata=spellRow(arrdata)
+            let homedata=indexdata().xfz
+            //页面分组
+            arrdata.forEach((v) => {
+              if (
+                v.name === "现房抵押" ||
+                v.name === "存量房抵押" 
+              ) {
+                homedata[0].data.push(v);
+              } else if (
+                v.name === "存量房转移（买卖）" ||
+                v.name === "存量房主更名" ||
+                v.name === "存量房主更物" ||
+                v.name === "存量房主更内容" ||
+                v.name === "存量房买卖抵(买卖)" ||
+                v.name === "存量房解抵买卖" ||
+                v.name === "存量房解抵买卖抵" ||
+                v.name === "存量房最高额抵押"
+              ) {
+                homedata[1].data.push(v);
+              } else {
+                homedata[2].data.push(v);
+              }
+            });
+            let testdata=[]
+            homedata.forEach(v=>{
+              if(v.data.length>0){
+                testdata.push(v)
+              }
+            })
+            console.log(homedata);
+            this.$emit("homedata", testdata);
+            //this.inite();
+          });
+        }
         else if (e.dwinfo.dwlb === "经纪企业") {
           //经纪企业
           await this.$http
@@ -1238,7 +1296,8 @@ export default {
                 v.name === "存量房主更内容" ||
                 v.name === "存量房买卖抵(买卖)" ||
                 v.name === "存量房解抵买卖" ||
-                v.name === "存量房解抵买卖抵" 
+                v.name === "存量房解抵买卖抵" ||
+                v.name === "存量房最高额抵押"
               ) {
                 homedata[1].data.push(v);
               } else {
