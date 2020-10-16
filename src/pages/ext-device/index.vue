@@ -299,7 +299,7 @@ export default {
                     this.$message.info(data)
                     this.pageInfo = 'faceCompare'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
+                    this.$message.error(err)
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -403,7 +403,7 @@ export default {
                     this.$message.info(data)
                     this.pageInfo = 'alive'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
+                    this.$message.error(err)
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -433,7 +433,7 @@ export default {
                     this.$message.info(data)
                     this.pageInfo = 'camera'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
+                    this.$message.error(err)
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
