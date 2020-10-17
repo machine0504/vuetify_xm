@@ -225,6 +225,11 @@ export default {
 		//获取config.json
 		async getConfigFn(callback) {
 			this.dqCity = window.baseConfig.versionType;
+			if(window.baseConfig.versionType.indexOf('宁晋')!=-1){
+				window.dlqx = window.baseConfig.versionType?window.baseConfig.versionType:'';
+			}else{
+				window.dlshi = window.baseConfig.versionType?window.baseConfig.versionType:'';
+			}
 			await this.$loading.show();
 			await this.$http.post('/bms/tyzygx/listMainTyzybs',{},{bitload:false}).then(async res=>{
 				this.cityOpts = [];
@@ -284,7 +289,8 @@ export default {
 				    let geolocationVersionType = '';
 						let hasLast = false;
 						let lastCity = this.$bit.storage.getItem('lastCity');
-						window.dlshi = res.city;
+						window.dlshi = res.city?res.city:'';
+						window.dlqx = res.district?res.district:'';
 				    this.cityOpts.forEach(val => {
 				    	if (val.versionType == res.city || val.versionType == (res.city + '').replace('市', '')) {
 				    		hasDQ = true;

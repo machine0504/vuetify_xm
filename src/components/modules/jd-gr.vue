@@ -54,12 +54,7 @@
 								</template>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-input required auto-grow label="联系电话" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
-								</template>
-								<template v-else>
-									<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
-								</template>
+								<bit-input disabled required auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<template v-if="config.hdwzh=='首活动'&&editAble">
