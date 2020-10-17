@@ -157,8 +157,19 @@ export default {
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
 			this.keyword.zl = keyword.zl?keyword.zl:'';
 		}else{
-			this.keyword.grqch = this.grInfo.dwinfo?this.grInfo.dwinfo.dwqch:this.grInfo.grqch;
-			this.keyword.zjhm = this.grInfo.dwinfo?this.grInfo.dwinfo.zjhm:this.grInfo.zjhm;
+			//判断单位是否是 有房家庭 是传入个人，不是有单位传单位，没有单位传个人 2020.10.17
+			if(this.grInfo.dwinfo){
+				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+					this.keyword.grqch = this.grInfo.grqch;
+					this.keyword.zjhm = this.grInfo.zjhm;
+				}else{
+					this.keyword.grqch = this.grInfo.dwinfo.dwqch;
+					this.keyword.zjhm = this.grInfo.dwinfo.zjhm?this.grInfo.dwinfo.zjhm:'';
+				}	
+			}else{
+				this.keyword.grqch = this.grInfo.grqch;
+				this.keyword.zjhm = this.grInfo.zjhm;
+			}
 			this.keyword.djywzmzsh = keyword.djywzmzsh?keyword.djywzmzsh:'';
 			this.keyword.zl = keyword.zl?keyword.zl:'';
 		}

@@ -32,7 +32,7 @@
         <v-container>
           <v-card>
             <v-row  no-gutters class="pa-2" align="center" justify="center"  cols="12" style="">
-              <!-- {{ZXH}}幢 -->{{lhName}}
+              <!-- {{ZXH}}幢 -->{{zlName}}
             </v-row>
           <v-touch v-on:swipeleft="add" v-on:swiperight="reduce">
           <v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
@@ -147,7 +147,7 @@ export default {
         'orange',
       ],
       carouselModel: 0,
-      lhName:'',
+      zlName:'',
       animateIn:'',
       animateOut:'',
       visible:true,
@@ -190,7 +190,7 @@ export default {
     Vue.prototype.$loading.show();
     console.log("query=====");
     console.log(this.$route.query);
-    this.lhName = decodeURIComponent(this.$route.query.lh);
+    this.zlName = decodeURIComponent(this.$route.query.zl);
     this.ZXH = this.$route.query.zxh;
     this.ywxh = this.$route.query.ywxh;
     this.queryData = this.$route.query;
@@ -225,7 +225,7 @@ export default {
       this.$http.post("/businesslpb/getlpb", this.queryData).then(res => {
         console.log("getlpb=====");
         console.log(res);
-        this.listData = res.dy;
+        this.listData = this.$bit.housesGroupFn(res.lpb).dy;
         console.log("listData=====");
         console.log(this.listData);
         // for(let i = 0;this.listData.length > i; i++){

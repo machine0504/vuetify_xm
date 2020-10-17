@@ -63,7 +63,7 @@ export default {
 				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
 				// { text: '我的注销', icon: 'mdi-account-cancel', to: '' },
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
+				// { text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-folder-home-outline', to: '/user/myhouses' },
 				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
 				// { text: '切换单位', icon: 'mdi-meditation', to: '/user/swtichroles' },
@@ -73,7 +73,7 @@ export default {
 			this.items = [
 				{ text: '返回首页', icon: 'mdi-home', to: '/index' },
 				{ text: '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-				{ text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
+				// { text: '我的家庭', icon: 'mdi-home-analytics', to: '/user/myhome' },
 				{ text: '我的房屋', icon: 'mdi-cup-water', to: '/user/myhouses' },
 				// { text: '平台维护', icon: 'mdi-brightness-7', to: '/maintain_btsw' },
 				// { text: '我的信息', icon: 'mdi-account-edit', to: '' },
@@ -100,15 +100,15 @@ export default {
 				}
 			// });
 			//特殊用户切换角色 --amazon
-			await this.$http.get('/restGridController/getAllGridData?_code=202007050001').then(res => {
-				if (res.length > 0) {
-					this.items.push({
-						text: '切换账号',
-						icon: 'mdi-account-search',
-						to: '/user/swtichuser'
-					});
-				}
-			});
+			// await this.$http.get('/restGridController/getAllGridData?_code=202007050001').then(res => {
+			// 	if (res.length > 0) {
+			// 		this.items.push({
+			// 			text: '切换账号',
+			// 			icon: 'mdi-account-search',
+			// 			to: '/user/swtichuser'
+			// 		});
+			// 	}
+			// });
 		} else {
 			this.$router.push('/');
 		}

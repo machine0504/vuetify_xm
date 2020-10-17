@@ -38,7 +38,7 @@
             v-model="lxdh"
           ></v-text-field>
         </v-col>
-        <v-col cols="12" sm="6" style="display:flex">
+        <v-col v-if="sfsmrz!=0" cols="12" sm="6" style="display:flex">
           <v-text-field
             dense
             prepend-icon="mdi-whatsapp"
@@ -87,7 +87,10 @@
       </v-row>
     </v-form>
     <v-row justify="center">
-      <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
+      <v-btn v-if="sfsmrz==0" class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage2">
+        注册
+      </v-btn>
+      <v-btn v-else class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
         提交并人脸核验
       </v-btn>
       <!-- <v-btn class="ma-2" color="#64b5f6" dark ripple large min-width="250" @click="goPage">
@@ -107,6 +110,7 @@ import { loginApi } from "../../../apis/login-login";
 export default {
   data() {
     return {
+      sfsmrz:0,//是否实名认证，0不需要，1需要
       content: "",
       Idcard: "",
       grqch: "",
@@ -159,12 +163,64 @@ export default {
       return false;
     }
   },
+  async created() {
+			await this.$api
+				.getYwdy({
+					ywmcxh: 16217
+				})
+				.then(async res => {
+          this.sfsmrz = res.hddy.sfsmrz;
+				})
+				.catch(async err => {
+          this.$message.error(err);
+        });
+  },
   methods: {
     seeAgreement() {
       // console.log(123)
       this.$router.replace('/agreement?id=1')
     },
-    goPage() {
+    async goPage2() {//不需要短信验证和实名认证
+      await this.$http
+        .post("/v1/user/register", {
+          grqch: this.grqch,
+          zjlb: "居民身份证",
+          zjhm: this.Idcard,
+          lxdh: this.lxdh,
+          dlzh: this.lxdh,
+          dlmm: this.dlmm,
+          smrz: 1,
+          smrz_uuid: "smrz_uuid",
+          smrz_auth: "smrz_auth"
+        })
+        .then(res => {
+          this.$message.success("注册成功!");
+          loginApi({ account: this.lxdh, password: this.dlmm })
+            .then(res => {
+              localStorage["isLogin"] = true;
+              localStorage["isToken"] = res;
+              let isLogin = Boolean(localStorage["isLogin"]);
+              this.$store.commit("isLogin", isLogin);
+              this.$store.commit("isToken", res);
+              this.$router.push({
+                name:'index',
+                params:{
+                  account: this.lxdh,
+                  password: this.dlmm,
+                  firstlogin: 1
+                }
+              })
+            })
+            .catch(err => {
+              this.$message.error(err);
+            });
+        })
+        .catch(err => {
+          this.$message.error(err);
+          console.log(err);
+        });
+    },
+    goPage() {//需要短信验证和实名认证
       if (this.$refs.form.validate()) {
         this.$http
           .post("/v1/user/register/validateCode", {

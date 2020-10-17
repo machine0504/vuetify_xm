@@ -187,6 +187,24 @@
 						}, true)
 					});
 			},
+			goCancel(_item) {
+				this.$http.post('/wd/cancelWd', {
+					"ywbh": "",
+					"wdbm": _item.wdbm
+				}).then(res => {
+						this.yw_obj = res;
+						this.wordObj = res;
+						this.$bit.router.push('/ctt/word/detail', {
+							ywdy: "zx_tx",
+							ywbh: res.ywbh,
+							ywdl: res.ywdl,
+							ywxh: res.ywxh,
+							wdbm: res.wdbm,
+							oldxh:res.xh,
+							oldwdbm: _item.oldwdbm,
+						}, true)
+					});
+			},
 			detail(_item) {
 				this.$bit.router.push('/ctt/word/detail', {
 					ywdy: this.ywdy,

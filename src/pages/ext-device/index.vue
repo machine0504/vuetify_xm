@@ -85,6 +85,10 @@
                        class="ml-2"
                        @click="readSignImg">读取签字图片
                 </v-btn>
+                <v-btn color="primary"
+                       class="ml-2"
+                       @click="clearSignImg">清空
+                </v-btn>
             </v-col>
         </v-row>
         <v-row class="mx-6"
@@ -197,19 +201,11 @@
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       @click="readIDCardAvatar">读取身份证
+                       @click="takePicOnFaceCompare">拍摄身份证
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
-                       @click="takePicOnFaceCompare">获取图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCompareInfo">图片对比
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readFeatureCompareInfo">特征对比
+                       @click="readCompareInfo">人脸对比
                 </v-btn>
                 <v-btn color="primary"
                        class="ml-2"
@@ -303,20 +299,6 @@ export default {
                     this.$message.info(data)
                     this.pageInfo = 'faceCompare'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
-        },
-
-        //人脸对比，读取身份证头像
-        readIDCardAvatar() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/faceCompare/IDAvatar')).then(respData => {
-                    this.$message.success('获取成功')
-                    this.pageInfo = 'faceCompare'
-                }).catch(err => {
                     this.$message.error(err)
                 })
             } else {
@@ -324,7 +306,7 @@ export default {
             }
         },
 
-        //人脸对比，获取摄像头图片
+        //人脸对比，获取摄像头图片（拍摄身份证）
         takePicOnFaceCompare() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/faceCompare/photo')).then(respData => {
@@ -342,20 +324,6 @@ export default {
         readCompareInfo() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/faceCompare/result')).then(respData => {
-                    this.$message.success(respData)
-                    this.pageInfo = 'faceCompare'
-                }).catch(err => {
-                    this.$message.error(err)
-                })
-            } else {
-                this.$message.error('请输入正确的连接码！')
-            }
-        },
-
-        //人脸特征对比，获取图片特征对比结果
-        readFeatureCompareInfo() {
-            if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/faceCompare/featureResult')).then(respData => {
                     this.$message.success(respData)
                     this.pageInfo = 'faceCompare'
                 }).catch(err => {
@@ -435,7 +403,7 @@ export default {
                     this.$message.info(data)
                     this.pageInfo = 'alive'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
+                    this.$message.error(err)
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -465,7 +433,7 @@ export default {
                     this.$message.info(data)
                     this.pageInfo = 'camera'
                 }).catch(err => {
-                    this.$message.error("请打开设备的服务！")
+                    this.$message.error(err)
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -744,6 +712,15 @@ export default {
     },
     created() {
         this.http = axios.create()
+        this.http.interceptors.request.use( config => {
+           config.headers['Content-Type'] = 'text/plain'
+            if(config.method === 'post'){
+                config.data = JSON.stringify(config.data)
+            }
+            return config
+        },error => {
+            return Promise.reject(error)
+        })
         this.http.interceptors.response.use(async response => {
             console.log(response)
             let res = response.data
