@@ -945,35 +945,41 @@ export default {
 		},
 		//签名确认
 		async signature(callback) {
-			await this.$signature()
-				.then(async base64 => {
-					await this.$loading.show();
-					await this.$http
-						.post(
-							'/file/upload',
-							{
-								zjxh: 15,
-								ywbh: this.ywbh,
-								zjmc: '电子签名',
-								ywmcxh: -1,
-								czzt: this.grInfo.grqch,
-								czztdm: this.grInfo.zjhm,
-								imgdata: base64.split(',')[1],
-								suffix: 'png'
-							},
-							{
-								bitload: false
-							}
-						)
-						.then(async res => {
-							if (callback) {
-								callback();
-							}
-						});
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			//表单验证通过之后，在签名
+			if(this.$refs.form.validate()){
+				await this.$signature()
+					.then(async base64 => {
+						await this.$loading.show();
+						await this.$http
+							.post(
+								'/file/upload',
+								{
+									zjxh: 15,
+									ywbh: this.ywbh,
+									zjmc: '电子签名',
+									ywmcxh: -1,
+									czzt: this.grInfo.grqch,
+									czztdm: this.grInfo.zjhm,
+									imgdata: base64.split(',')[1],
+									suffix: 'png'
+								},
+								{
+									bitload: false
+								}
+							)
+							.then(async res => {
+								if (callback) {
+									callback();
+								}
+							});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}else{
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//下一步填写合同
 		async goNextFn() {

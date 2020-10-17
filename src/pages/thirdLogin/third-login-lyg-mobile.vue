@@ -43,6 +43,8 @@ export default {
 			loginData.grqch = res.userRealName;
 			loginData.lxdh = res.phoneNo;
 			loginData.zjhm = res.idCardNo;
+			loginData.DLSHI = window.dlshi?window.dlshi:'';
+			loginData.DLQX = window.dlqx?window.dlqx:'';
 			let tempSelectList = this.$bit.storage.getItem('tempSelectList');
 			this.$bit.storage.clear();
 			this.$bit.session.clear();
