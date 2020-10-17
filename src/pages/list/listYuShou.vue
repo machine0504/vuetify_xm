@@ -220,11 +220,11 @@ export default {
 					this.choosedArrIndex = 0;
 				}
 				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
-					if(res.dy.length == 0){
+					if(res.length == 0){
 						this.$message.error("该楼无房间,请重新选择");
 						return;
 					}
-					this.listLpbData = res.dy;
+					this.listLpbData = this.$bit.housesGroupFn(res.lpb).dy;
 					this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
 					for(let i = 0; this.listLpbData.length > i; i++){
 						for(let j = 0; this.listLpbData[i].c.length > j; j++){
