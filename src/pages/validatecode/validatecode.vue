@@ -688,7 +688,7 @@ export default {
 		//已登扫码时,判断当前登录人是否是在已登权利人中
 		isYdQlrFn() {
 			let isYdQlr = false;
-			if (this.grInfo.dwinfo) {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				this.modulesData.yd_gr.forEach(val => {
 					if (val.grqch == this.grInfo.dwinfo.dwqch) {
 						isYdQlr = true;
