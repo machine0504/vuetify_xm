@@ -340,6 +340,17 @@ const housesGroupFn = (data)=>{
 		}
 		zhData.dy[index_dy].c[index_c].h.push(data[k])
 	}
+	//排序 单元从小到大
+	zhData.dy.sort((a,b)=>{
+		return a.dy-b.dy;
+	});
+	//排序 层从大到小
+	zhData.dy.forEach(val=>{
+		val.c.sort((a,b)=>{
+			return b.qsc - a.qsc;
+		})
+	})
+	
 	return zhData;
 }
 
