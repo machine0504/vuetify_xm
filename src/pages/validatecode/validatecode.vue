@@ -725,7 +725,7 @@ export default {
 				let isExist = false;
 				if (!isExist) {
 					//代表单位 且不是有房家庭
-					if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+					if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 						if (fillGR == 'jd') {
 							this.modulesData.jd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
@@ -739,7 +739,7 @@ export default {
 								}
 							});
 						}
-					} else if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb =='有房家庭') {
+					} else if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1) {
 						//有房家庭
 						if (fillGR == 'jd') {
 							this.modulesData.jd_gr.forEach(val => {
@@ -806,7 +806,7 @@ export default {
 					}
 					let grObj;
 					if (this.grInfo.dwinfo) {
-						if (this.grInfo.dwinfo.dwlb == '有房家庭') {
+						if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1) {
 							grObj = {
 								grlb: grObj_grlb,
 								qllb: grObj_qllb,
@@ -855,7 +855,7 @@ export default {
 					if (fillGR == 'jd') {
 						console.log('自动添加jd', grObj_grlb, grObj_qllb);
 						this.modulesData.jd_gr.unshift(grObj);
-						if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb != '有房家庭') {
+						if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 							let grlbStr = '',
 								qllbStr = '';
 							if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {

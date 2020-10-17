@@ -159,7 +159,7 @@ export default {
 		}else{
 			//判断单位是否是 有房家庭 是传入个人，不是有单位传单位，没有单位传个人 2020.10.17
 			if(this.grInfo.dwinfo){
-				if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+				if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.keyword.grqch = this.grInfo.grqch;
 					this.keyword.zjhm = this.grInfo.zjhm;
 				}else{

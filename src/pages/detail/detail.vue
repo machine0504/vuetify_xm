@@ -773,7 +773,7 @@ export default {
 			//将登
 			let jd_gr_arr = [];
 			this.modulesData.jd_gr.forEach(val => {
-				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 					if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 						this.roleTypeData.isJd = '是';
 						console.log(8888,val.grlb)
@@ -796,7 +796,7 @@ export default {
 			//已登
 			let yd_gr_arr = [];
 			this.modulesData.yd_gr.forEach(val => {
-				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 					if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 						this.roleTypeData.isYd = '是';
 						console.log(8888,val.grlb)
@@ -946,7 +946,7 @@ export default {
 			});
 			this.roleTypeData.btyData = null;
 			//已登 本人是否确认
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				this.confirmData.items.forEach(val => {
 					if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
 						this.roleTypeData.yd_brsfty = val.qlrsfty;
@@ -960,7 +960,7 @@ export default {
 				});
 			}
 			//将登 本人是否确认
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				this.confirmData.items.forEach(val => {
 					if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
 						this.roleTypeData.jd_brsfty = val.qlrsfty;
