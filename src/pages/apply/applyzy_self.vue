@@ -623,7 +623,7 @@ export default {
 		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
 		//因此直接添加代理人
 		async addAgentFn(type) {
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				let grlbStr = '',
 					qllbStr = '';
 				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
