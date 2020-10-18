@@ -1095,29 +1095,31 @@ export default {
 								};
 							}
 						}else{//有共有人
-							this.btnType = {
-								tip: `确认以上信息如实有效`,
-								btns: [
-									{
-										str: `分享二维码给${ydStr}共有人`,
-										color: 'primary',
-										fn: async () => {
-											if(this.roleTypeData.yd_brsfty=='同意'){
-												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-											}else{
-												await this.signature(async () => {
-													await this.saveFn(async () => {
-														await this.ywConfirm(async () => {
-																await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-															},{ sfyd, qllb, grlb }
-														);
+							if((this.ywdy.hddy.hdczqllb != '抵押权')||(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr!='是')){
+								this.btnType = {
+									tip: `确认以上信息如实有效`,
+									btns: [
+										{
+											str: `分享二维码给${ydStr}共有人`,
+											color: 'primary',
+											fn: async () => {
+												if(this.roleTypeData.yd_brsfty=='同意'){
+													await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+												}else{
+													await this.signature(async () => {
+														await this.saveFn(async () => {
+															await this.ywConfirm(async () => {
+																	await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+																},{ sfyd, qllb, grlb }
+															);
+														});
 													});
-												});
+												}
 											}
 										}
-									}
-								]
-							};
+									]
+								};
+							}	
 						}
 					}
 				}	

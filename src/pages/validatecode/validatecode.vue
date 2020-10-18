@@ -689,6 +689,7 @@ export default {
 		isYdQlrFn() {
 			let isYdQlr = false;
 			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+				console.log(1)
 				this.modulesData.yd_gr.forEach(val => {
 					if (val.grqch == this.grInfo.dwinfo.dwqch) {
 						isYdQlr = true;
@@ -696,11 +697,13 @@ export default {
 				});
 			} else {
 				this.modulesData.yd_gr.forEach(val => {
+					console.log(2)
 					if (val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 						isYdQlr = true;
 					}
 				});
 			}
+			console.log('isYdQlr',isYdQlr)
 			return isYdQlr;
 		},
 		//自动添加当前人
