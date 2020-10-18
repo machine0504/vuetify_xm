@@ -4,8 +4,12 @@
             <bit-title :title="'时间筛选'"></bit-title>
         </div>
         <v-col cols="12" class="py-2">
-            <bit-input label="开始时间" v-model="startDatatime" placeholder="格式例如：2020-01-01 00:00:00" clearable></bit-input>
-            <bit-input label="结束时间" v-model="endDateTime" placeholder="格式例如：2020-01-01 00:00:00" clearable></bit-input>
+            <!--<bit-input label="开始时间" v-model="startDatatime" placeholder="格式例如：2020-01-01 00:00:00" clearable></bit-input>
+            <bit-input label="结束时间" v-model="endDateTime" placeholder="格式例如：2020-01-01 00:00:00" clearable></bit-input>-->
+            <!--<v-date-picker label="开始时间" v-model="startDatatime" header-date-format="YYYY-MM-DD" format="YYYY-MM-DD HH:mm:ss"></v-date-picker>-->
+            <!--<v-datetime-picker label="结束时间" v-model="endDateTime" format="YYYY-MM-DD HH:mm:ss"></v-datetime-picker>-->
+            <bit-date label="开始时间" v-model="startDatatime"></bit-date>
+            <bit-date label="结束时间" v-model="endDateTime"></bit-date>
         </v-col>
         <v-card-actions class="d-flex justify-space-around">
             <v-btn color="primary" @click="submit">
@@ -26,7 +30,7 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="市" v-model="list.dlshi"></bit-input>
                     </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!--<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="区县" v-model="list.dlqx"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -34,12 +38,18 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="开始时间" v-model="list.endtime"></bit-input>
+                    </v-col>-->
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="开始时间" v-model="list.starttime"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="开始时间" v-model="list.endtime"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
-                        <bit-input disabled auto-grow label="登录用户名" v-model="list.dlrqch"></bit-input>
+                        <bit-input disabled auto-grow label="用户量" v-model="list.yhl"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
-                        <bit-input disabled auto-grow label="登录次数" v-model="list.total"></bit-input>
+                        <bit-input disabled auto-grow label="登录次数" v-model="list.cishu"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
                         <bit-input disabled auto-grow label="说明" v-model="list.sm"></bit-input>
@@ -92,10 +102,9 @@
             //获取房列表
             async getFDataFn(callback){
                 let searchObj={};
-                if(this.startDatatime.length == 19 && this.endDateTime.length == 19){
-                    searchObj.startDatatime = this.startDatatime;
-                    searchObj.endDateTime = this.endDateTime;
-                }
+                searchObj.startDatatime = this.startDatatime;
+                searchObj.endDateTime = this.endDateTime;
+
                 /*if(this.grInfo.dwinfo){
                     searchObj = {
                         grqch:this.grInfo.dwinfo.dwqch,
