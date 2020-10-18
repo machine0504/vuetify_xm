@@ -95,7 +95,7 @@ export default {
 		},
 		today:{
 			type: Boolean,
-			default: false
+			default: true
 		},
 		min:{
 			type:String,
