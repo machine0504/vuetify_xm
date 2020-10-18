@@ -4,7 +4,7 @@ import http from '../common/http'
 
 
 // 登录
-export const loginApi = (data) => http.post('/sys/login/login',data)
+export const loginApi = (data) => http.post('/sys/login/login',{...data,...{DLSHI:window.dlshi?window.dlshi:'',DLQX:window.dlqx?window.dlqx:''}})
 //修改密码发送验证码
 export const getNoteCode = (data) => http.post('/v1/user/sendVerificationCode',data)
 //验证短信验证码
