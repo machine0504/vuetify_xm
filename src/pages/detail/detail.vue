@@ -773,7 +773,7 @@ export default {
 			//将登
 			let jd_gr_arr = [];
 			this.modulesData.jd_gr.forEach(val => {
-				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 					if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 						this.roleTypeData.isJd = '是';
 						console.log(8888,val.grlb)
@@ -796,7 +796,7 @@ export default {
 			//已登
 			let yd_gr_arr = [];
 			this.modulesData.yd_gr.forEach(val => {
-				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+				if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 					if(this.grInfo.dwinfo.dwqch==val.grqch&&this.ywdy.hddy.hdczqllb==val.qllb){
 						this.roleTypeData.isYd = '是';
 						console.log(8888,val.grlb)
@@ -946,7 +946,7 @@ export default {
 			});
 			this.roleTypeData.btyData = null;
 			//已登 本人是否确认
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				this.confirmData.items.forEach(val => {
 					if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
 						this.roleTypeData.yd_brsfty = val.qlrsfty;
@@ -960,7 +960,7 @@ export default {
 				});
 			}
 			//将登 本人是否确认
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				this.confirmData.items.forEach(val => {
 					if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
 						this.roleTypeData.jd_brsfty = val.qlrsfty;
@@ -1095,29 +1095,31 @@ export default {
 								};
 							}
 						}else{//有共有人
-							this.btnType = {
-								tip: `确认以上信息如实有效`,
-								btns: [
-									{
-										str: `分享二维码给${ydStr}共有人`,
-										color: 'primary',
-										fn: async () => {
-											if(this.roleTypeData.yd_brsfty=='同意'){
-												await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-											}else{
-												await this.signature(async () => {
-													await this.saveFn(async () => {
-														await this.ywConfirm(async () => {
-																await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
-															},{ sfyd, qllb, grlb }
-														);
+							if((this.ywdy.hddy.hdczqllb != '抵押权')||(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr!='是')){
+								this.btnType = {
+									tip: `确认以上信息如实有效`,
+									btns: [
+										{
+											str: `分享二维码给${ydStr}共有人`,
+											color: 'primary',
+											fn: async () => {
+												if(this.roleTypeData.yd_brsfty=='同意'){
+													await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+												}else{
+													await this.signature(async () => {
+														await this.saveFn(async () => {
+															await this.ywConfirm(async () => {
+																	await this.shareFn(ydStr, '/validatecode', 'autofill=' + ydQl);
+																},{ sfyd, qllb, grlb }
+															);
+														});
 													});
-												});
+												}
 											}
 										}
-									}
-								]
-							};
+									]
+								};
+							}	
 						}
 					}
 				}	
@@ -1203,30 +1205,36 @@ export default {
 		},
 		//签名确认
 		async signature(callback) {
-			await this.$loading.hide();
-			await this.$signature()
-				.then(async base64 => {
-					await this.$loading.show();
-					await this.$http
-						.post('/file/upload', {
-							zjxh: 15,
-							ywbh: this.ywbh,
-							zjmc: '电子签名',
-							ywmcxh: -1,
-							czzt: this.grInfo.grqch,
-							czztdm: this.grInfo.zjhm,
-							imgdata: base64.split(',')[1],
-							suffix: 'png'
-						})
-						.then(async res => {
-							if (callback) {
-								callback();
-							}
-						});
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			//签名前 表单验证要通过
+			if(this.$refs.form.validate()){
+				await this.$loading.hide();
+				await this.$signature()
+					.then(async base64 => {
+						await this.$loading.show();
+						await this.$http
+							.post('/file/upload', {
+								zjxh: 15,
+								ywbh: this.ywbh,
+								zjmc: '电子签名',
+								ywmcxh: -1,
+								czzt: this.grInfo.grqch,
+								czztdm: this.grInfo.zjhm,
+								imgdata: base64.split(',')[1],
+								suffix: 'png'
+							})
+							.then(async res => {
+								if (callback) {
+									callback();
+								}
+							});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}else{
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//确认 20200922 修改
 		async ywConfirm(callback, opt) {

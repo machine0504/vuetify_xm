@@ -17,7 +17,6 @@ if(baseObj){
 	}
 	window.baseConfig = baseConfig;
 	window.bitPlugins = {};
-	window.dlshi = baseConfig.versionType;
 	console.log('当前配置:',JSON.stringify(window.baseConfig));
 }else{
 	console.error('配置文件不存在或错误!');

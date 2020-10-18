@@ -688,7 +688,8 @@ export default {
 		//已登扫码时,判断当前登录人是否是在已登权利人中
 		isYdQlrFn() {
 			let isYdQlr = false;
-			if (this.grInfo.dwinfo) {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+				console.log(1)
 				this.modulesData.yd_gr.forEach(val => {
 					if (val.grqch == this.grInfo.dwinfo.dwqch) {
 						isYdQlr = true;
@@ -696,11 +697,13 @@ export default {
 				});
 			} else {
 				this.modulesData.yd_gr.forEach(val => {
+					console.log(2)
 					if (val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 						isYdQlr = true;
 					}
 				});
 			}
+			console.log('isYdQlr',isYdQlr)
 			return isYdQlr;
 		},
 		//自动添加当前人
@@ -725,7 +728,7 @@ export default {
 				let isExist = false;
 				if (!isExist) {
 					//代表单位 且不是有房家庭
-					if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+					if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 						if (fillGR == 'jd') {
 							this.modulesData.jd_gr.forEach(val => {
 								if (val.grqch == this.grInfo.dwinfo.dwqch && val.qllb == fillQLStr) {
@@ -739,7 +742,7 @@ export default {
 								}
 							});
 						}
-					} else if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb =='有房家庭') {
+					} else if(this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1) {
 						//有房家庭
 						if (fillGR == 'jd') {
 							this.modulesData.jd_gr.forEach(val => {
@@ -806,7 +809,7 @@ export default {
 					}
 					let grObj;
 					if (this.grInfo.dwinfo) {
-						if (this.grInfo.dwinfo.dwlb == '有房家庭') {
+						if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1) {
 							grObj = {
 								grlb: grObj_grlb,
 								qllb: grObj_qllb,
@@ -855,7 +858,7 @@ export default {
 					if (fillGR == 'jd') {
 						console.log('自动添加jd', grObj_grlb, grObj_qllb);
 						this.modulesData.jd_gr.unshift(grObj);
-						if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb != '有房家庭') {
+						if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 							let grlbStr = '',
 								qllbStr = '';
 							if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
@@ -1272,28 +1275,34 @@ export default {
 		},
 		//签名确认
 		async signature(callback) {
-			await this.$signature()
-				.then(async base64 => {
-					await this.$http
-						.post('/file/upload', {
-							zjxh: 15,
-							ywbh: this.ywbh,
-							zjmc: '电子签名',
-							ywmcxh: -1,
-							czzt: this.grInfo.grqch,
-							czztdm: this.grInfo.zjhm,
-							imgdata: base64.split(',')[1],
-							suffix: 'png'
-						})
-						.then(async res => {
-							if (callback) {
-								callback();
-							}
-						});
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			//签名前 表单验证要通过
+			if(this.$refs.form.validate()){
+				await this.$signature()
+					.then(async base64 => {
+						await this.$http
+							.post('/file/upload', {
+								zjxh: 15,
+								ywbh: this.ywbh,
+								zjmc: '电子签名',
+								ywmcxh: -1,
+								czzt: this.grInfo.grqch,
+								czztdm: this.grInfo.zjhm,
+								imgdata: base64.split(',')[1],
+								suffix: 'png'
+							})
+							.then(async res => {
+								if (callback) {
+									callback();
+								}
+							});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}else{
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//保存业务
 		async saveFn(callback) {

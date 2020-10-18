@@ -28,7 +28,8 @@ export default {
 					this.$bit.storage.setItem('tempSelectList', tempSelectList);
 				}
 				this.$store.commit('isLogin', false);
-				await this.$http.get(`/signIn/tls/signIn/${_wstToken}`,{errorHandle:false}).then(async res => {
+				let DLStr = `?DLSHI=${window.dlshi?window.dlshi:''}&DLQX=${window.dlqx?window.dlqx:''}`;
+				await this.$http.get(`/signIn/tls/signIn/${_wstToken}${DLStr}`,{errorHandle:false}).then(async res => {
 					this.$bit.storage.setItem('isLogin', true);
 					this.$bit.storage.setItem('isToken', res.token);
 					this.$bit.storage.setItem('_fromLogin', '/third-login-tls-pc'+this.$bit.transformObjToUrl(this.$route.query));

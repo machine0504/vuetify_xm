@@ -623,7 +623,7 @@ export default {
 		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
 		//因此直接添加代理人
 		async addAgentFn(type) {
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb!='有房家庭') {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				let grlbStr = '',
 					qllbStr = '';
 				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
@@ -945,35 +945,41 @@ export default {
 		},
 		//签名确认
 		async signature(callback) {
-			await this.$signature()
-				.then(async base64 => {
-					await this.$loading.show();
-					await this.$http
-						.post(
-							'/file/upload',
-							{
-								zjxh: 15,
-								ywbh: this.ywbh,
-								zjmc: '电子签名',
-								ywmcxh: -1,
-								czzt: this.grInfo.grqch,
-								czztdm: this.grInfo.zjhm,
-								imgdata: base64.split(',')[1],
-								suffix: 'png'
-							},
-							{
-								bitload: false
-							}
-						)
-						.then(async res => {
-							if (callback) {
-								callback();
-							}
-						});
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			//表单验证通过之后，在签名
+			if(this.$refs.form.validate()){
+				await this.$signature()
+					.then(async base64 => {
+						await this.$loading.show();
+						await this.$http
+							.post(
+								'/file/upload',
+								{
+									zjxh: 15,
+									ywbh: this.ywbh,
+									zjmc: '电子签名',
+									ywmcxh: -1,
+									czzt: this.grInfo.grqch,
+									czztdm: this.grInfo.zjhm,
+									imgdata: base64.split(',')[1],
+									suffix: 'png'
+								},
+								{
+									bitload: false
+								}
+							)
+							.then(async res => {
+								if (callback) {
+									callback();
+								}
+							});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}else{
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//下一步填写合同
 		async goNextFn() {

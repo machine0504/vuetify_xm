@@ -91,6 +91,8 @@ export default {
 		fetchInitCode(){
 			let form = new FormData();
 			form.append("appId","9defdb75a1504f7390ff07c5ac180915");
+			form.append("DLSHI",window.dlshi?window.dlshi:'');
+			form.append("DLQX",window.dlqx?window.dlqx:'');
 			return fetch(window.baseConfig.baseUrl + "/yancheng/getInitCode",{
 				method:"POST",
 				body:form
