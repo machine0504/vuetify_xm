@@ -1028,7 +1028,7 @@ export default {
 						if(this.ywdy.hddy.hdczqllb != '抵押权'){
 							if(this.ywdy.hddy.hdjgx&&this.ywdy.hddy.hdjgx=='串案'){		
 								this.btnType = {
-									tip: `确认所有${jdStr}都扫码完成,在点击下一步。`,
+									tip: `确认所有${jdStr}都扫码完成,再点击下一步。`,
 									btns: [
 										{
 											str:`下一步`,
