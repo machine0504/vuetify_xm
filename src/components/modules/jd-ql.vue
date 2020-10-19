@@ -143,13 +143,13 @@
 											<!-- 更人 并案 -->
 											<template v-if="config.hdczqllb=='所有权抵押权'&&config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="将登抵押权号"></bit-input>
+													<bit-input disabled auto-grow label="将登抵押权号" v-model="ql.djywzmzsh"></bit-input>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-													<bit-input disabled auto-grow label="权证号"></bit-input>
+													<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 												</v-col>
 											</template>
 										</template>
@@ -257,7 +257,7 @@
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="权证号"></bit-input>
+											<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh=='首活动'&&editAble">
@@ -324,7 +324,7 @@
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="权证号"></bit-input>
+											<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh=='首活动'&&editAble">
