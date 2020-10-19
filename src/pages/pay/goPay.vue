@@ -315,7 +315,7 @@ watch: {
       if(this.zfyhData.length > 0){
           this.selectModel = this.zfyhData[0].dicvalue;
       }
-    if(window.baseConfig.versionType=='体验区'){//是亚马逊就不需要申报，也不需要拉取建行
+    if(window.baseConfig.versionType.indexOf('体验区')!=-1){//是亚马逊就不需要申报，也不需要拉取建行
         this.ifAmazon = true;
     }else{
         this.ifAmazon = false;

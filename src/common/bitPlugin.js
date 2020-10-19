@@ -279,7 +279,7 @@ const pluginsFn = (versionType)=>{
 	}
 	
 	//盐城市 我的盐城
-	if(versionType=='盐城'){
+	if(versionType.indexOf('盐城')!=-1){
 		let APPID = '9defdb75a1504f7390ff07c5ac180915';//政企号appid
 		//人脸识别
 		plugins.bitKyc = async (kycObj)=>{
