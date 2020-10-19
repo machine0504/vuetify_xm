@@ -14,7 +14,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 0">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form0" lazy-validation>
 				<!-- 模块  转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -104,7 +104,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 1">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form1" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -121,7 +121,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 2">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form2" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -135,7 +135,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 3">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form3" lazy-validation>
 				<!-- 水电气有线电视过户 -->
 				<template>
 					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
@@ -146,7 +146,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 4">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form4" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -183,7 +183,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 5">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form5" lazy-validation>
 				<!-- 从维护合同返回后 -->
 				<template v-if="this.ywbh != ''">
 					<span :class="inputGroup('合同', 5)"></span>
@@ -313,8 +313,9 @@ export default {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
 			await this.$bit.session.removeItem('apply');
-			if (this.$refs.form) {
-				this.$refs.form.resetValidation();
+			let formA = "form" + this.Step;
+			if (this.$refs[formA]) {
+				this.$refs[formA].resetValidation();
 			}
 		}
 		next();
@@ -358,7 +359,8 @@ export default {
 			}
 		},
 		async stepNext() {
-			if (this.$refs.form.validate()) {
+			let formA = "form" + this.Step;
+			if (this.$refs[formA].validate()) {
 				window.scrollTo(0, 0);
 				for (let i = 0; this.groupData.length > i; i++) {
 					if (this.groupData[i].key == this.Step) {
@@ -586,6 +588,10 @@ export default {
 						]);
 						return false;
 					}
+					// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
+					// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
+					// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
+					// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
 					//收款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
@@ -619,7 +625,7 @@ export default {
 		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
 		//因此直接添加代理人
 		async addAgentFn(type) {
-			if (this.grInfo.dwinfo) {
+			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 				let grlbStr = '',
 					qllbStr = '';
 				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
@@ -812,7 +818,8 @@ export default {
 		//保存业务
 		async saveFn(callback) {
 			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
+			let formA = "form" + this.Step;
+			if (this.$refs[formA].validate()) {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
@@ -941,35 +948,42 @@ export default {
 		},
 		//签名确认
 		async signature(callback) {
-			await this.$signature()
-				.then(async base64 => {
-					await this.$loading.show();
-					await this.$http
-						.post(
-							'/file/upload',
-							{
-								zjxh: 15,
-								ywbh: this.ywbh,
-								zjmc: '电子签名',
-								ywmcxh: -1,
-								czzt: this.grInfo.grqch,
-								czztdm: this.grInfo.zjhm,
-								imgdata: base64.split(',')[1],
-								suffix: 'png'
-							},
-							{
-								bitload: false
-							}
-						)
-						.then(async res => {
-							if (callback) {
-								callback();
-							}
-						});
-				})
-				.catch(async err => {
-					await this.$loading.hide();
-				});
+			//表单验证通过之后，在签名
+			let formA = "form" + this.Step;
+			if (this.$refs[formA].validate()) {
+				await this.$signature()
+					.then(async base64 => {
+						await this.$loading.show();
+						await this.$http
+							.post(
+								'/file/upload',
+								{
+									zjxh: 15,
+									ywbh: this.ywbh,
+									zjmc: '电子签名',
+									ywmcxh: -1,
+									czzt: this.grInfo.grqch,
+									czztdm: this.grInfo.zjhm,
+									imgdata: base64.split(',')[1],
+									suffix: 'png'
+								},
+								{
+									bitload: false
+								}
+							)
+							.then(async res => {
+								if (callback) {
+									callback();
+								}
+							});
+					})
+					.catch(async err => {
+						await this.$loading.hide();
+					});
+			}else{
+				await this.$bit.scrollToErr();
+			}
+			
 		},
 		//下一步填写合同
 		async goNextFn() {

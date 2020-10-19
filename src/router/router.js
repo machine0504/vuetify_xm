@@ -13,6 +13,7 @@ import RouterHzj from './router-hzj'
 import wfq from './chart_wfq.js';
 import thirdLogin from './third-login.js';
 import extDevice from './ext-device-demo'
+import stats from './router-stats'
 
 Vue.use(Router)
 let router = new Router({
@@ -30,6 +31,7 @@ let router = new Router({
 		...wfq,
 		...thirdLogin,
         ...extDevice,
+		...stats
 	]
 });
 
