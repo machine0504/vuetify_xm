@@ -34,7 +34,7 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow :label="ydStr + '开户名称'" v-model="skfData.grqch"></bit-input>
+													<bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
