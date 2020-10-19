@@ -65,10 +65,6 @@
 								</template>
 							</v-col>
 
-							<!-- 家庭信息 -->
-							<my-home :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :ydgr="grData" :editAble="config.hdwzh=='首活动'&&editAble"></my-home>
-							<!-- 承诺书 -->
-							<my-cn :data="gr" v-if="(gr.grlb === '出让方' || gr.grlb === '受让方') && jtinfo !== 0 && isshow && config.llywmc.indexOf('存量房转移') !== -1" :editAble="config.hdwzh=='首活动'&&editAble"></my-cn>
 						</v-row>
 					</v-card-text>
 				</div>
@@ -116,9 +112,7 @@ export default {
 		}
 	},
 	components: {
-		idCardReadTl:()=>import('@/components/idCardReadTl/idCardReadTl'),
-		myHome: () => import('../../components/myhome/index'),
-		myCn: () => import('../../components/modules/cn')
+		idCardReadTl:()=>import('@/components/idCardReadTl/idCardReadTl')
 	},
 	data() {
 		return {
