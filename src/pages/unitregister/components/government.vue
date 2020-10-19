@@ -1,6 +1,6 @@
 <template>
   <v-row>
-    <v-col cols="12" sm="6" v-if="!istls">
+    <v-col cols="12" sm="6" v-if="!state">
       <v-text-field
         dense
         prepend-icon="mdi-domain"
@@ -33,7 +33,7 @@
         :rules="rules"
       ></v-autocomplete>
     </v-col>
-        <v-col cols="12" sm="6">
+    <v-col cols="12" sm="6">
       <v-text-field
         dense
         prepend-icon="mdi-badge-account-horizontal-outline"
@@ -76,27 +76,6 @@
     <v-col cols="12" sm="6">
       <v-text-field
         dense
-        prepend-icon="mdi-book-open-outline"
-        label="法人代表证件名称"
-        color="#9575cd"
-        v-model="frdbzjmc"
-        disabled
-        :rules="rules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
-        prepend-icon="mdi-smart-card-outline"
-        label="法人代表证件号码"
-        color="#9575cd"
-        v-model="frdbzjhm"
-        :rules="Idrules"
-      ></v-text-field>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-text-field
-        dense
         prepend-icon="mdi-account-check"
         label="单位负责人姓名"
         color="#9575cd"
@@ -133,19 +112,19 @@
 export default {
   data() {
     return {
-      rules: [v => !!v || "不能为空"],
-      unitrules: [v => !!v || "单位名称不能为空"],
-      Companyrules: [v => !!v || "社会信用代码不能为空"],
-      personrules: [v => !!v || "法定代表人不能为空"],
+      rules: [(v) => !!v || "不能为空"],
+      unitrules: [(v) => !!v || "单位名称不能为空"],
+      Companyrules: [(v) => !!v || "社会信用代码不能为空"],
+      personrules: [(v) => !!v || "法定代表人不能为空"],
       Mobilerules: [
-        v => !!v || "手机号不能为空",
-        v => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确"
+        (v) => !!v || "手机号不能为空",
+        (v) => /^1[3456789]\d{9}$/.test(v) || "手机号格式不正确",
       ],
       Idrules: [
-        v => !!v || "居民身份证不能为空",
-        v =>
+        (v) => !!v || "居民身份证不能为空",
+        (v) =>
           /(^\d{15}$)|(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(v) ||
-          "居民身份证格式不正确"
+          "居民身份证格式不正确",
       ],
       name: "",
       zjlb: "统一社会信用代码",
@@ -156,64 +135,106 @@ export default {
       items: [],
       isLoading: false,
       search: null,
-      frdbzjmc: "居民身份证",
+      frdbzjmc: "",
       frdbzjhm: "",
       sshy: "",
       txdz: "",
       wtdlrqc: "",
-      wtdlrzjhm:"",
+      wtdlrzjhm: "",
       wtdlrlxdh: "",
-      istls: true
+      timer: null,
+      state:true
     };
   },
   components: {
-    upload: () => import("../../../components/uploads/test")
+    upload: () => import("../../../components/uploads/test"),
   },
   watch: {
     search(val) {
-      val && val !== this.name && this.selectUnit(val);
-    }
+      if (this.timer) {
+        clearTimeout(this.timer);
+      }
+      this.timer = setTimeout(() => {
+        val && val !== this.name && this.selectUnit(val);
+      }, 3000);
+    },
   },
   created() {
-    if (window.baseConfig.versionType=='铜陵') {
-      this.istls = true;
-    } else {
-      this.istls = false;
-    }
-    let _userinfo=JSON.parse(localStorage.getItem('_userinfo'))
-    this.wtdlrqc=_userinfo.grqch
-    this.wtdlrzjhm=_userinfo.zjhm
-    this.wtdlrlxdh=_userinfo.lxdh
+    this.state=this.netstate
+    let _userinfo = JSON.parse(localStorage.getItem("_userinfo"));
+    this.wtdlrqc = _userinfo.grqch;
+    this.wtdlrzjhm = _userinfo.zjhm;
+    this.wtdlrlxdh = _userinfo.lxdh;
+  },
+  props: {
+    netstate: {
+      type: Boolean,
+      default: true,
+    },
   },
   methods: {
     selectUnit(v) {
       this.$http
-        .post("/commonQuery/company/query/ah_tls", {
-          qc: v
-        })
-        .then(res => {
+        .post(
+          "/commonQuery/company/query/ah_tls",
+          {
+            qc: v,
+          },
+          { errorHandle: false }
+        )
+        .then((res) => {
           this.items = [];
-          res.resultData.forEach((v,i)=>{
-            if(i<=9){
-              this.items.push(v.QYQCH)
-            }
-          })
-          this.isLoading = false;
+          if (res.resultData.length > 0) {
+            res.resultData.forEach((v, i) => {
+              if (i <= 9) {
+                this.items.push(v.QYQCH);
+              }
+            });
+            this.isLoading = false;
+          } else {
+            this.$confirm("未搜索到信息!", [
+              {
+                text: "手动录入",
+                onPress: () => {
+                  this.state=false
+                },
+              },
+              {
+                text: "重新搜索",
+                onPress: () => {
+                  this.name=''
+                },
+              },
+            ]);
+          }
+        }).catch(e=>{
+            this.$confirm("未搜索到信息!", [
+              {
+                text: "手动录入",
+                onPress: () => {
+                  this.state=false
+                },
+              }
+            ]);
         });
     },
     sureData() {
       this.$http
-        .post("/commonQuery/company/query/ah_tls", {
-          qc: this.name
-        })
-        .then(res => {
+        .post(
+          "/commonQuery/company/query/ah_tls",
+          {
+            qc: this.name,
+          },
+          { errorHandle: false }
+        )
+        .then((res) => {
           this.person = res.resultData[0].FRDBMC;
           this.card = res.resultData[0].ZJHM;
-          this.frdbzjmc = res.resultData[0].FRDBZJMC;
-          this.frdbzjhm = res.resultData[0].FRDBZJHM;
+          // this.frdbzjmc = res.resultData[0].FRDBZJMC;
+          // this.frdbzjhm = res.resultData[0].FRDBZJHM;
           this.sshy = res.resultData[0].SSHY;
         });
-    }
-  }
+    },
+  },
 };
 </script>

@@ -14,7 +14,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 0">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form0" lazy-validation>
 				<!-- 模块  转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -104,7 +104,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 1">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form1" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -121,7 +121,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 2">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form2" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -135,7 +135,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 3">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form3" lazy-validation>
 				<!-- 水电气有线电视过户 -->
 				<template>
 					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
@@ -146,7 +146,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 4">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form4" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
@@ -183,7 +183,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 5">
-			<v-form ref="form" lazy-validation>
+			<v-form ref="form5" lazy-validation>
 				<!-- 从维护合同返回后 -->
 				<template v-if="this.ywbh != ''">
 					<span :class="inputGroup('合同', 5)"></span>
@@ -313,8 +313,9 @@ export default {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
 			await this.$bit.session.removeItem('apply');
-			if (this.$refs.form) {
-				this.$refs.form.resetValidation();
+			let formA = "form" + this.Step;
+			if (this.$refs[formA]) {
+				this.$refs[formA].resetValidation();
 			}
 		}
 		next();
@@ -358,7 +359,8 @@ export default {
 			}
 		},
 		async stepNext() {
-			if (this.$refs.form.validate()) {
+			let formA = "form" + this.Step;
+			if (this.$refs[formA].validate()) {
 				window.scrollTo(0, 0);
 				for (let i = 0; this.groupData.length > i; i++) {
 					if (this.groupData[i].key == this.Step) {
@@ -816,7 +818,8 @@ export default {
 		//保存业务
 		async saveFn(callback) {
 			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
+			let formA = "form" + this.Step;
+			if (this.$refs[formA].validate()) {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
@@ -946,7 +949,8 @@ export default {
 		//签名确认
 		async signature(callback) {
 			//表单验证通过之后，在签名
-			if(this.$refs.form.validate()){
+			let formA = "form" + this.Step;
+			if (this.$refs[formA].validate()) {
 				await this.$signature()
 					.then(async base64 => {
 						await this.$loading.show();
