@@ -350,7 +350,7 @@ const housesGroupFn = (data)=>{
 			return b.qsc - a.qsc;
 		})
 	})
-	//删除null
+	//删除null dy  c
 	zhData.dy = zhData.dy.filter((dy)=>{return dy;})
 	zhData.dy.forEach(val=>{
 		val.c = val.c.filter((c)=>{return c;})
