@@ -338,16 +338,16 @@ export default {
 				return false;
 			}
 
-			//获取将登人
-			await this.$http.post("/v2/business/ysxk/cxkfs", {kfdwmc: this.$route.query.kfdwmc}).then(res => {
-				console.log("=====");
-				console.log(res);
-				if(res.jd_gr && res.jd_gr.length > 0){
-					this.jdrData = res.jd_gr;
-				}
-			}).catch(err=>{
-				console.log(err);
-			});
+			// //获取将登人
+			// await this.$http.post("/v2/business/ysxk/cxkfs", {kfdwmc: this.$route.query.kfdwmc}).then(res => {
+			// 	console.log("=====");
+			// 	console.log(res);
+			// 	if(res.jd_gr && res.jd_gr.length > 0){
+			// 		this.jdrData = res.jd_gr;
+			// 	}
+			// }).catch(err=>{
+			// 	console.log(err);
+			// });
 
 			//获取将登人从getSession
 			if(this.jdrData.length == 0){
