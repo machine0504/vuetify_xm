@@ -946,33 +946,43 @@ export default {
 			});
 			this.roleTypeData.btyData = null;
 			//已登 本人是否确认
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
-				this.confirmData.items.forEach(val => {
-					if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
-						this.roleTypeData.yd_brsfty = val.qlrsfty;
-					}
-				});
-			} else {
-				this.confirmData.items.forEach(val => {
-					if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
-						this.roleTypeData.yd_brsfty = val.qlrsfty;
-					}
-				});
-			}
+			// if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+			// 	this.confirmData.items.forEach(val => {
+			// 		if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
+			// 			this.roleTypeData.yd_brsfty = val.qlrsfty;
+			// 		}
+			// 	});
+			// } else {
+			// 	this.confirmData.items.forEach(val => {
+			// 		if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+			// 			this.roleTypeData.yd_brsfty = val.qlrsfty;
+			// 		}
+			// 	});
+			// }
+			this.confirmData.items.forEach(val => {
+				if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+					this.roleTypeData.yd_brsfty = val.qlrsfty;
+				}
+			});
 			//将登 本人是否确认
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
-				this.confirmData.items.forEach(val => {
-					if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
-						this.roleTypeData.jd_brsfty = val.qlrsfty;
-					}
-				});
-			} else {
-				this.confirmData.items.forEach(val => {
-					if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
-						this.roleTypeData.jd_brsfty = val.qlrsfty;
-					}
-				});
-			}
+			// if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+			// 	this.confirmData.items.forEach(val => {
+			// 		if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
+			// 			this.roleTypeData.jd_brsfty = val.qlrsfty;
+			// 		}
+			// 	});
+			// } else {
+			// 	this.confirmData.items.forEach(val => {
+			// 		if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+			// 			this.roleTypeData.jd_brsfty = val.qlrsfty;
+			// 		}
+			// 	});
+			// }
+			this.confirmData.items.forEach(val => {
+				if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+					this.roleTypeData.jd_brsfty = val.qlrsfty;
+				}
+			});
 
 			//不同意
 			this.confirmData.items.forEach(val => {
