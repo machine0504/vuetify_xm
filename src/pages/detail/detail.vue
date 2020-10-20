@@ -54,7 +54,7 @@
 														<template v-else>
 															<bit-select
 																auto-grow
-																:label="ydStr + '开户名称'"
+																:label="ydStr + '全称'"
 																v-model="skfData.zjhm"
 																@change="skfChangeFn"
 																:items="skfOpts"

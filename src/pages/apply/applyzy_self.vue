@@ -50,7 +50,7 @@
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-select
 																auto-grow
-																:label="ydStr + '开户名称'"
+																:label="ydStr + '全称'"
 																v-model="skfData.zjhm"
 																@change="skfChangeFn"
 																:items="skfOpts"
