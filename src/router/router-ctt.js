@@ -15,6 +15,12 @@ export default [
 			...res,
 			...word,
 			{
+				path: 'fccx',
+				name: 'ctt-fccx',
+				component: () => import('../pages/ctt/fccx'),
+				meta:{ title: '房产查询',cttBar: true}
+			},
+			{
 				path: 'xzqh/add',
 				name: 'ctt-xzqh-add',
 				component: () => import('../pages/ctt/xzqh/add'),
