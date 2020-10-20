@@ -210,12 +210,16 @@ const scrollToErr = (selector) => {
 		selector = '.bit-input-com.error--text'
 	}
 	document.activeElement.blur();
-	setTimeout(() => {
+	let timer = setTimeout(() => {
+		clearTimeout(timer);
 		let el = document.querySelector(selector);
-		let h = window.screen.availHeight;
-		let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
-		let scrollTop2 = el.parentElement.parentElement.offsetTop;
-		window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
+		console.log(el)
+		if(el){
+			let h = window.screen.availHeight;
+			let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
+			let scrollTop2 = el.parentElement.parentElement.offsetTop;
+			window.scrollTo(0, scrollTop1 + scrollTop2 - Math.ceil(h / 5));
+		}	
 	}, 0);
 }
 

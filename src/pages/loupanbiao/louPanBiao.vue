@@ -268,7 +268,7 @@ export default {
         this.$http.post("/v2/business/validateCanDone", data).then(res => {//先校验是否可点
             this.$router.push({
               path: url,
-              query:{ hdjdydm:Hdjdydm,fbm:Fbm,hxh:item.hxh,...this.queryData}
+              query:{ fbm:Fbm,hxh:item.hxh,...this.queryData}
             });
         });
     },

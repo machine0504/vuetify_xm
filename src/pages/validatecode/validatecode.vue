@@ -34,7 +34,7 @@
 													></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow :label="ydStr + '开户名称'" v-model="skfData.grqch"></bit-input>
+													<bit-input disabled auto-grow :label="ydStr + '全称'" v-model="skfData.grqch"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow :label="ydStr + '开户行'" v-model="skfData.khyh"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -511,10 +511,12 @@ export default {
 						} else {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0].htsxrq : '';
-							this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
+							this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.jd_ql.syq[0].djywzmzshm;
+							this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.jd_ql.syq[0].jyywzmzshm;
 						}
 					} else {
-						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzsh : '';
+						this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzshm : '';
+						this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].jyywzmzshm : '';
 					}
 
 					//用益权
@@ -1136,7 +1138,7 @@ export default {
 						.catch(async err => {
 							await this.$loading.hide();
 						});
-				});
+				},true);
 			} else {
 				await this.$message.warning('请输入不同意的原因!');
 			}
@@ -1204,7 +1206,7 @@ export default {
 		//不同意弹框
 		async disagreeDialogShow(type) {
 			await document.activeElement.blur();
-			if (this.$refs.form.validate()) {
+			if (true) {
 				this.yjData.type = type;
 				this.yjData.show = true;
 			} else {
@@ -1305,10 +1307,11 @@ export default {
 			
 		},
 		//保存业务
-		async saveFn(callback) {
+		async saveFn(callback,validate) {
 			await document.activeElement.blur();
+			if(validate== void 0){validate = false}
 			await this.$loading.show();
-			if (this.$refs.form.validate()) {
+			if (validate||this.$refs.form.validate()) {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;

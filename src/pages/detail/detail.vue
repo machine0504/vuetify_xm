@@ -54,7 +54,7 @@
 														<template v-else>
 															<bit-select
 																auto-grow
-																:label="ydStr + '开户名称'"
+																:label="ydStr + '全称'"
 																v-model="skfData.zjhm"
 																@change="skfChangeFn"
 																:items="skfOpts"
@@ -690,10 +690,12 @@ export default {
 						} else {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].htsxrq : '';
-							this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
+							this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.jd_ql.syq[0].djywzmzshm;
+							this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.jd_ql.syq[0].jyywzmzshm;
 						}
 					} else {
-						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzsh : '';
+						this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzshm : '';
+						this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].jyywzmzshm : '';
 					}
 
 					//用益权
@@ -948,38 +950,38 @@ export default {
 			//已登 本人是否确认
 			// if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 			// 	this.confirmData.items.forEach(val => {
-			// 		if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
+			// 		if (val.sfyd && val.sfyd.indexOf('已登') != -1 &&val.qllb == this.ywdy.hddy.hdczqllb  && val.grqch == this.grInfo.dwinfo.dwqch) {
 			// 			this.roleTypeData.yd_brsfty = val.qlrsfty;
 			// 		}
 			// 	});
 			// } else {
 			// 	this.confirmData.items.forEach(val => {
-			// 		if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+			// 		if (val.sfyd && val.sfyd.indexOf('已登') != -1 &&val.qllb == this.ywdy.hddy.hdczqllb  && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 			// 			this.roleTypeData.yd_brsfty = val.qlrsfty;
 			// 		}
 			// 	});
 			// }
 			this.confirmData.items.forEach(val => {
-				if (val.sfyd && val.sfyd.indexOf('已登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+				if (val.sfyd && val.sfyd.indexOf('已登') != -1 &&val.qllb == this.ywdy.hddy.hdczqllb && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 					this.roleTypeData.yd_brsfty = val.qlrsfty;
 				}
 			});
 			//将登 本人是否确认
 			// if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
 			// 	this.confirmData.items.forEach(val => {
-			// 		if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.dwinfo.dwqch) {
+			// 		if (val.sfyd && val.sfyd.indexOf('将登') != -1 &&val.qllb == this.ywdy.hddy.hdczqllb  && val.grqch == this.grInfo.dwinfo.dwqch) {
 			// 			this.roleTypeData.jd_brsfty = val.qlrsfty;
 			// 		}
 			// 	});
 			// } else {
 			// 	this.confirmData.items.forEach(val => {
-			// 		if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+			// 		if (val.sfyd && val.sfyd.indexOf('将登') != -1 &&val.qllb == this.ywdy.hddy.hdczqllb  && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 			// 			this.roleTypeData.jd_brsfty = val.qlrsfty;
 			// 		}
 			// 	});
 			// }
 			this.confirmData.items.forEach(val => {
-				if (val.sfyd && val.sfyd.indexOf('将登') != -1 && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
+				if (val.sfyd && val.sfyd.indexOf('将登') != -1 &&val.qllb == this.ywdy.hddy.hdczqllb  && val.grqch == this.grInfo.grqch && val.zjhm == this.grInfo.zjhm) {
 					this.roleTypeData.jd_brsfty = val.qlrsfty;
 				}
 			});
@@ -993,7 +995,7 @@ export default {
 			//已登修改人是否确认
 			if (this.modulesData.xgr && this.modulesData.xgr.yd_xgr) {
 				this.confirmData.items.forEach(val => {
-					if (val.grqch == this.modulesData.xgr.yd_xgr.grqch && val.zjhm == this.modulesData.xgr.yd_xgr.zjhm) {
+					if (val.qllb == this.ywdy.hddy.hdczqllb && val.grqch == this.modulesData.xgr.yd_xgr.grqch && val.zjhm == this.modulesData.xgr.yd_xgr.zjhm) {
 						this.roleTypeData.ydxgr_sfty = val.qlrsfty;
 					}
 				});

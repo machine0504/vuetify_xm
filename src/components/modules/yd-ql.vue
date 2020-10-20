@@ -20,20 +20,35 @@
 													<!-- 更人 -->
 													<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input disabled auto-grow label="已登所有权证号" v-model="ql.djywzmzsh"></bit-input>
+															<template v-if="config.llywmc.indexOf('存量房')!=-1">
+																<bit-input disabled auto-grow label="已登所有权证号" v-model="ql.djywzmzshm"></bit-input>
+															</template>
+															<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+																<bit-input disabled auto-grow label="已登所有权证号" v-model="ql.jyywzmzshm"></bit-input>
+															</template>
 														</v-col>
 													</template>
 													<!-- 其他 -->
 													<template v-else>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input disabled auto-grow label="原权证号"  v-model="ql.djywzmzsh"></bit-input>
+															<template v-if="config.llywmc.indexOf('存量房')!=-1">
+																<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+															</template>
+															<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+																<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+															</template>
 														</v-col>
 													</template>
 												</template>
 												<!-- hdczqllb：限制权 -->
 												<template v-if="config.hdczqllb=='限制权'">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号"  v-model="ql.djywzmzsh"></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												
@@ -77,13 +92,23 @@
 													<!-- 更人 -->
 													<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input disabled auto-grow label="已登抵押权号" ></bit-input>
+															<template v-if="config.llywmc.indexOf('存量房')!=-1">
+																<bit-input disabled auto-grow label="已登抵押权号" v-model="ql.djywzmzshm"></bit-input>
+															</template>
+															<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+																<bit-input disabled auto-grow label="已登抵押权号" v-model="ql.jyywzmzshm"></bit-input>
+															</template>
 														</v-col>
 													</template>
 													<!-- 其他 -->
 													<template v-else>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input disabled auto-grow label="原权证号" ></bit-input>
+															<template v-if="config.llywmc.indexOf('存量房')!=-1">
+																<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+															</template>
+															<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+																<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+															</template>
 														</v-col>
 													</template>
 												</template>
@@ -92,7 +117,12 @@
 													<!-- 其他 -->
 													<template >
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input disabled auto-grow label="原权证号" ></bit-input>
+															<template v-if="config.llywmc.indexOf('存量房')!=-1">
+																<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+															</template>
+															<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+																<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+															</template>
 														</v-col>
 													</template>
 												</template>
@@ -141,13 +171,23 @@
 												<!-- hdczqllb：所有权 -->
 												<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号" ></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												<!-- hdczqllb：用益权 -->
 												<template v-if="config.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号" ></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -182,25 +222,45 @@
 												<!-- hdczqllb：所有权 -->
 												<template v-if="config.hdczqllb.indexOf('所有权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号" ></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												<!-- hdczqllb：抵押权 -->
 												<template v-if="config.hdczqllb=='抵押权'">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号" ></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												<!-- hdczqllb：用益权 -->
 												<template v-if="config.hdczqllb.indexOf('用益权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号" ></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												<!-- hdczqllb：限制权 -->
 												<template v-if="config.hdczqllb.indexOf('限制权')!=-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="原权证号" ></bit-input>
+														<template v-if="config.llywmc.indexOf('存量房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+														</template>
+														<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+															<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+														</template>
 													</v-col>
 												</template>
 												

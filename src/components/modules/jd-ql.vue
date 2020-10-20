@@ -19,7 +19,12 @@
 									<!-- 限制权 -->
 									<v-row class="pa-0 ma-0" v-if="config.hdczqllb=='限制权'">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
+											<template v-if="config.llywmc.indexOf('存量房')!=-1">
+												<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+											</template>
+											<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+												<bit-input disabled auto-grow label="权证号" v-model="ql.jyywzmzshm"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh=='首活动'&&editAble">
@@ -55,20 +60,35 @@
 											<!-- 更人 -->
 											<template v-if="config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="将登所有权证号" v-model="ql.djywzmzsh"></bit-input>
+													<template v-if="config.llywmc.indexOf('存量房')!=-1">
+														<bit-input disabled auto-grow label="将登所有权证号" v-model="ql.djywzmzshm"></bit-input>
+													</template>
+													<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+														<bit-input disabled auto-grow label="将登所有权证号" v-model="ql.jyywzmzshm"></bit-input>
+													</template>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzsh"></bit-input>
+													<template v-if="config.llywmc.indexOf('存量房')!=-1">
+														<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+													</template>
+													<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+														<bit-input disabled auto-grow label="权证号" v-model="ql.jyywzmzshm"></bit-input>
+													</template>
 												</v-col>
 											</template>
 										</template>
 										<!-- hdczqllb：用益权 -->
 										<template v-else-if="config.hdczqllb.indexOf('用益权')!=-1&&config.hdbgdnr.indexOf('转移')!=-1">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzsh"></bit-input>
+												<template v-if="config.llywmc.indexOf('存量房')!=-1">
+													<bit-input disabled auto-grow label="原权证号" v-model="ql.djywzmzshm"></bit-input>
+												</template>
+												<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+													<bit-input disabled auto-grow label="原权证号" v-model="ql.jyywzmzshm"></bit-input>
+												</template>
 											</v-col>
 										</template>
 
@@ -143,13 +163,23 @@
 											<!-- 更人 并案 -->
 											<template v-if="config.hdczqllb=='所有权抵押权'&&config.hdbgdnr.indexOf('转移')!=-1">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled auto-grow label="将登抵押权号"></bit-input>
+													<template v-if="config.llywmc.indexOf('存量房')!=-1">
+														<bit-input disabled auto-grow label="将登抵押权号" v-model="ql.djywzmzshm"></bit-input>
+													</template>
+													<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+														<bit-input disabled auto-grow label="将登抵押权号" v-model="ql.jyywzmzshm"></bit-input>
+													</template>
 												</v-col>
 											</template>
 											<!-- 其他 -->
 											<template v-else>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-													<bit-input disabled auto-grow label="权证号"></bit-input>
+													<template v-if="config.llywmc.indexOf('存量房')!=-1">
+														<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+													</template>
+													<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+														<bit-input disabled auto-grow label="权证号" v-model="ql.jyywzmzshm"></bit-input>
+													</template>
 												</v-col>
 											</template>
 										</template>
@@ -257,7 +287,12 @@
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="权证号"></bit-input>
+											<template v-if="config.llywmc.indexOf('存量房')!=-1">
+												<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+											</template>
+											<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+												<bit-input disabled auto-grow label="权证号" v-model="ql.jyywzmzshm"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh=='首活动'&&editAble">
@@ -324,7 +359,12 @@
 								<v-card-text class="pa-2 pb-3">
 									<v-row class="pa-0 ma-0">
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-											<bit-input disabled auto-grow label="权证号"></bit-input>
+											<template v-if="config.llywmc.indexOf('存量房')!=-1">
+												<bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+											</template>
+											<template v-if="config.llywmc.indexOf('现房')!=-1||config.llywmc.indexOf('期房')!=-1">
+												<bit-input disabled auto-grow label="权证号" v-model="ql.jyywzmzshm"></bit-input>
+											</template>
 										</v-col>
 										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 											<template v-if="config.hdwzh=='首活动'&&editAble">
@@ -641,7 +681,7 @@ export default {
 						htzzrq:this.qlDefaultData.syq.htzzrq,
 						qlqsrq:this.qlDefaultData.syq.qlqsrq,
 						qljsrq:this.qlDefaultData.syq.qljsrq,
-						djywzmzsh:this.qlDefaultData.syq.djywzmzsh,
+						djywzmzshm:this.qlDefaultData.syq.djywzmzshm,
 						qllx:this.qlDefaultData.syq.qllx,
 						qlxz:this.qlDefaultData.syq.qlxz
 					});

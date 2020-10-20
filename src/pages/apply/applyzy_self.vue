@@ -50,7 +50,7 @@
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-select
 																auto-grow
-																:label="ydStr + '开户名称'"
+																:label="ydStr + '全称'"
 																v-model="skfData.zjhm"
 																@change="skfChangeFn"
 																:items="skfOpts"
@@ -298,7 +298,7 @@ export default {
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let apply = await this.$bit.session.getItem('apply');
-		if (apply != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+		if (apply != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.ywxh + '' != this.$route.query.ywxh + '') {
 			this.grInfo = grInfo;
 			await this.init();
 		} else {
@@ -817,6 +817,20 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
+			for(let i = 0; this.groupData.length>0; i++){
+				let formB = "form" + this.groupData[i].key;
+				if(this.$refs[formB].validate()){
+
+				}else{
+					await this.$loading.hide();
+					this.Step = this.groupData[i].key;
+					await this.$bit.scrollToErr();
+					await this.$message.warning("有必填项未填！");
+					return;
+				}
+				
+			}
+
 			await document.activeElement.blur();
 			let formA = "form" + this.Step;
 			if (this.$refs[formA].validate()) {
