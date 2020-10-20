@@ -690,10 +690,12 @@ export default {
 						} else {
 							this.qlDefaultData.jd.syq.cjjg = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].cjjg : '';
 							this.qlDefaultData.jd.syq.htsxrq = this.modulesData.jd_ql.syq ? this.modulesData.jd_ql.syq[0].htsxrq : '';
-							this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.jd_ql.syq[0].djywzmzsh;
+							this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.jd_ql.syq[0].djywzmzshm;
+							this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.jd_ql.syq[0].jyywzmzshm;
 						}
 					} else {
-						this.qlDefaultData.jd.syq.djywzmzsh = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzsh : '';
+						this.qlDefaultData.jd.syq.djywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].djywzmzshm : '';
+						this.qlDefaultData.jd.syq.jyywzmzshm = this.modulesData.yd_ql.syq[0] ? this.modulesData.yd_ql.syq[0].jyywzmzshm : '';
 					}
 
 					//用益权
