@@ -167,6 +167,16 @@ import {http_no_response} from '@/common/http'
 
 export default {
     name: "editContract",
+		props:{
+			isComponent:{
+				type:Boolean,
+				default:false
+			},
+			urlStr:{
+				type:String,
+				default:''
+			}
+		},
     components: {ShowInput},
     data() {
         const baseUrl = window.location.href.split('#')[0]
@@ -888,26 +898,44 @@ export default {
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
         window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
-        //路由获取参数信息
-        this.htlx = this.$route.query.wdbm
-        this.ywbh = this.$route.query.ywbh
-        this.templateId = this.$route.query.wdbm
-        this.wdlb = this.$route.query.wdlb
-
-
-        if (this.$route.query.canbasedata === 'false') {
-            this.isReplaceByApplyInfo = false
-            this.isEditable = false
-        } else if (this.$route.query.canedit === 'true') {
-            this.isEditable = true
-        } else if (this.$route.query.canedit === 'false') {
-            this.isEditable = false
-            if (this.$route.query.canbasedata === 'false') {
-                this.isReplaceByApplyInfo = false
-            }
-        }
-
-
+        
+				//以组件形式调用
+				if(this.isComponent){
+					let urlObj = this.$bit.transformUrlToObj(this.urlStr)
+					this.htlx = urlObj.wdbm;
+					this.ywbh = urlObj.ywbh;
+					this.templateId = urlObj.wdbm;
+					this.wdlb = urlObj.wdlb;
+					if (urlObj.canbasedata === 'false') {
+					    this.isReplaceByApplyInfo = false
+					    this.isEditable = false
+					} else if (urlObj.canedit === 'true') {
+					    this.isEditable = true
+					} else if (urlObj.canedit === 'false') {
+					    this.isEditable = false
+					    if (urlObj.canbasedata === 'false') {
+					        this.isReplaceByApplyInfo = false
+					    }
+					}
+				}else{
+					//路由获取参数信息
+					this.htlx = this.$route.query.wdbm
+					this.ywbh = this.$route.query.ywbh
+					this.templateId = this.$route.query.wdbm
+					this.wdlb = this.$route.query.wdlb
+					if (this.$route.query.canbasedata === 'false') {
+					    this.isReplaceByApplyInfo = false
+					    this.isEditable = false
+					} else if (this.$route.query.canedit === 'true') {
+					    this.isEditable = true
+					} else if (this.$route.query.canedit === 'false') {
+					    this.isEditable = false
+					    if (this.$route.query.canbasedata === 'false') {
+					        this.isReplaceByApplyInfo = false
+					    }
+					}
+				}
+				
         if (!this.templateId && this.ywbh && this.wdlb) {
             //查询合同模版列表
             getWdListByWdlbforYw(this.wdlb, this.ywbh).then(data => {

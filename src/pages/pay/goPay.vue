@@ -365,12 +365,14 @@ watch: {
             this.chenShouData = [];
             this.zje = 0;
             this.ids = [];
+            this.checkedData = [];
             this.ifNeedConfirm = false;
             this.fksfk_je = 0;
             this.ldgh_je = 0;
             this.wxzj_je = 0;
             this.zhuanRang_je = 0;
             this.chenShou_je = 0;
+            this.keZhiFu = false;
             for (let i = 0; this.shuiData.length > i; i++) {
                 if ((this.shuiData[i].sfzzt == '-1') && (this.shuiData[i].sm == '税务系统')) {
                     this.ifNeedConfirm = true;
@@ -398,8 +400,6 @@ watch: {
                 Vue.set(this.chenShouData[i],"choose",true);
                 this.chenShou_je = (this.chenShou_je*100 + this.chenShouData[i].xzhbqfs*100)/100;
             }
-            //总金额-------
-            this.keZhiFu = false;
 
             for(let i = 0; this.allList.fksfk.length > i; i++){
                 this.checkedData.push(this.allList.fksfk[i]);

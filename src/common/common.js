@@ -213,7 +213,6 @@ const scrollToErr = (selector) => {
 	let timer = setTimeout(() => {
 		clearTimeout(timer);
 		let el = document.querySelector(selector);
-		console.log(el)
 		if(el){
 			let h = window.screen.availHeight;
 			let scrollTop1 = el.parentElement.parentElement.parentElement.parentElement.parentElement.offsetTop;
@@ -234,6 +233,27 @@ const transformObjToUrl = (parmObj)=>{
 		})
 	}
 	return returnUrlStr;
+}
+
+//url 返回object
+const transformUrlToObj = (urlStr)=>{
+	let returnObj = {};
+	let objStr,objArr = [];
+	objStr = urlStr?urlStr:'';
+	if(urlStr.indexOf('?')!=-1){
+		objStr = urlStr.split('?')[1];
+	}
+	if(objStr.indexOf('&')!=-1){
+		objArr = objStr.split('&');
+	}else{
+		objArr = [objStr];
+	}
+	if(objArr.length>0){
+		objArr.forEach(val=>{
+			returnObj[val.split('=')[0]] = val.split('=')[1]?val.split('=')[1]:'';
+		})
+	}
+	return returnObj;
 }
 
 //金额转大写
@@ -467,6 +487,7 @@ export default {
 	subStr,
 	scrollToErr,
 	transformObjToUrl,
+	transformUrlToObj,
 	digitUppercase,
 	numUppercase,
 	housesGroupFn,

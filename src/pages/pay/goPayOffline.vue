@@ -331,6 +331,7 @@ watch: {
             this.chenShouData = [];
             this.zje = 0;
             this.ids = [];
+            this.checkedData = [];
             this.ifNeedConfirm = false;
             this.fksfk_je = 0;
             this.ldgh_je = 0;
