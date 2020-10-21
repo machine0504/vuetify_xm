@@ -7,7 +7,7 @@
 			<span class="tool" title="下一步" v-if="ifNext(Step, groupData)" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="下一步" v-else></span>
 		</div>
-		<div class="step">
+		<div class="step px-3">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
 			</div>
@@ -20,7 +20,7 @@
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
 						<!-- 活动 -->
 						<template v-if="sort.module == 'hd'">
-							<span :class="inputGroup('活动', 0)"></span>
+							<span :class="inputGroup('业务', 0)"></span>
 							<div class="modules-div">
 								<v-card flat>
 									<!-- <div class="bit-title"><bit-title :title="sort.showName"></bit-title></div> -->
@@ -134,98 +134,79 @@
 			</v-form>
 		</div>
 
+
 		<div class="pa-2" v-show="Step == 3">
 			<v-form ref="form3" lazy-validation>
-				<!-- 水电气有线电视过户 -->
-				<template>
-					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
-						<span :class="inputGroup('水电气', 3)"></span>
-					</gh>
+				<!-- 模块 转移 注释将登-->
+				<template v-if="pageConfig && pageConfig.sort.length > 0">
+					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<!-- 已登权 -->
+						<template v-if="sort.module == 'yd_ql'">
+							<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+						</template>
+					</div>
 				</template>
 			</v-form>
 		</div>
 
 		<div class="pa-2" v-show="Step == 4">
 			<v-form ref="form4" lazy-validation>
-				<!-- 模块 转移 注释将登-->
-				<template v-if="pageConfig && pageConfig.sort.length > 0">
-					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
-						<!-- 已登权 -->
-						<template v-if="sort.module == 'yd_ql'">
-							<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 4)"></span></yd-ql>
-						</template>
-					</div>
+				<!-- 水电气有线电视过户 -->
+				<template>
+					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
+						<span :class="inputGroup('水电气', 4)"></span>
+					</gh>
 				</template>
-
+			</v-form>
+		</div>
+		
+		<div class="pa-2" v-show="Step == 8+index" v-for="(ht, index) in htwh" :key="index">
+			<div class="modules-div">
+				<ht :isComponent="true" :urlStr="ht.lj">
+					<span :class="inputGroup((ht.mc+'').split('(')[0], 8+index)"></span>
+				</ht>
+			</div>
+		</div>
+		 
+		<div class="pa-2" v-show="Step == 5">
+			<v-form ref="form5" lazy-validation>
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
 						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+						<span :class="inputGroup('附件资料', 5)"></span>
 					</template>
 				</div>
-
-				<!-- 下一步 填写合同-->
-				<template v-if="this.ywbh == ''">
-					<div class="modules-div">
+				<!-- 按钮 -->
+				<div class="modules-div">
+					<template v-if="btnType.btns.length > 0 && isFQR == '是'">
 						<div class="btn-div">
 							<v-row justify="center">
-								<v-col cols="12" sm="8" md="5" lg="3">
-									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn dark class="px-5 mx-2" x-large min-width="100" color="#FF9652" @click="goNextFn">下一步</v-btn>
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
+										<v-btn
+											v-for="(btn, index) in btnType.btns"
+											:key="index"
+											class="px-5 mx-2"
+											x-large
+											min-width="100"
+											dark
+											:color="btn.color ? btn.color : '#FF9652'"
+											@click="btn.fn"
+										>
+											{{ btn.str }}
+										</v-btn>
 									</div>
 								</v-col>
 							</v-row>
 						</div>
-					</div>
-				</template>
+					</template>
+				</div>
 			</v-form>
 		</div>
-
-		<div class="pa-2" v-show="Step == 5">
-			<v-form ref="form5" lazy-validation>
-				<!-- 从维护合同返回后 -->
-				<template v-if="this.ywbh != ''">
-					<span :class="inputGroup('合同', 5)"></span>
-					<!-- 维护合同 -->
-					<div class="modules-div">
-						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-						<div class="modules-content pa-2">
-							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text dark color="#FF9652" @click="goContractFn(ht)">
-								<span style="line-height: 20px; font-size: 16px">{{ ht.mc }}</span>
-							</v-btn>
-						</div>
-					</div>
-
-					<!-- 按钮 -->
-					<div class="modules-div">
-						<template v-if="btnType.btns.length > 0 && isFQR == '是'">
-							<div class="btn-div">
-								<v-row justify="center">
-									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-										<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-										<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-											<v-btn
-												v-for="(btn, index) in btnType.btns"
-												:key="index"
-												class="px-5 mx-2"
-												x-large
-												min-width="100"
-												dark
-												:color="btn.color ? btn.color : '#FF9652'"
-												@click="btn.fn"
-											>
-												{{ btn.str }}
-											</v-btn>
-										</div>
-									</v-col>
-								</v-row>
-							</div>
-						</template>
-					</div>
-				</template>
-			</v-form>
-		</div>
+		
+		
 	</div>
 </template>
 
@@ -240,13 +221,16 @@ import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
 import express from '@/components/modules/express.vue';
+import ht from '@/pages/ctt/ht/edit-contract';
+
 export default {
 	components: {
 		ydGr,
 		ydF,
 		ydQl,
 		upLoad,
-		gh
+		gh,
+		ht
 	},
 	data() {
 		return {
@@ -313,7 +297,7 @@ export default {
 			await this.$bit.session.setItem('apply', 'NoRefresh');
 		} else {
 			await this.$bit.session.removeItem('apply');
-			let formA = "form" + this.Step;
+			let formA = 'form' + this.Step;
 			if (this.$refs[formA]) {
 				this.$refs[formA].resetValidation();
 			}
@@ -359,8 +343,21 @@ export default {
 			}
 		},
 		async stepNext() {
-			let formA = "form" + this.Step;
-			if (this.$refs[formA].validate()) {
+			let formA = 'form' + this.Step;
+			if(this.$refs[formA]){//有检验
+				if (this.$refs[formA].validate()) {
+					window.scrollTo(0, 0);
+					for (let i = 0; this.groupData.length > i; i++) {
+						if (this.groupData[i].key == this.Step) {
+							i++;
+							this.Step = this.groupData[i].key;
+							break;
+						}
+					}
+				} else {
+					await this.$bit.scrollToErr();
+				}
+			}else{
 				window.scrollTo(0, 0);
 				for (let i = 0; this.groupData.length > i; i++) {
 					if (this.groupData[i].key == this.Step) {
@@ -369,8 +366,6 @@ export default {
 						break;
 					}
 				}
-			} else {
-				await this.$bit.scrollToErr();
 			}
 		},
 		//初始化
@@ -534,9 +529,7 @@ export default {
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api
-				.getYwdy({
-					ywmcxh: this.ywxh
-				})
+				.getYwdy({ ywmcxh: this.ywxh })
 				.then(async res => {
 					this.ywdy = res;
 					if (this.ywdy.ywxl.length == 0) {
@@ -571,52 +564,87 @@ export default {
 					hxh: this.hxh
 				}
 			};
-			await this.$api
-				.getHouseDetail(data)
-				.then(async res => {
+			await this.$api.getHouseDetail(data).then(async res => {
 					this.modulesData = await this.$bit.modulesData(res);
-					//判断房屋是否存在
-					if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+					this.modulesData.ywxh = this.ywxh;
+					this.modulesData.ywbh = this.ywbh;
+					//获取房屋信息之后先保存一次即先生成业务编号
+					await this.$api.saveData(this.modulesData).then(async res1 => {
+						this.ywbh = res1;
+						
+						await this.getRightHolderConfirmData(async ()=>{
+							//20200928 新需求：要新增发起人的判断
+							//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+							await this.$api.queryDetailData({ywbh: this.ywbh}).then(async detailData => {
+									if (this.ywdy.hddy.hdczqllb == '限制权') {
+										//限制权发起业务的权限是法院、住建/房管、资规
+										if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
+											this.isFQR = '是';
+										}
+									} else {
+										if (detailData.xgr && detailData.xgr.yd_xgr) {
+											if (detailData.xgr.yd_xgr.grqch == this.grInfo.grqch && detailData.xgr.yd_xgr.zjhm == this.grInfo.zjhm) {
+												this.isFQR = '是';
+											}
+										}
+									}
+									//获取合同
+									await this.queryhtpageFn(async ()=>{
+										await this.getZjlbFn(async ()=>{
+											//判断房屋是否存在
+											if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+												await this.$loading.hide();
+												await this.$confirm('无房屋信息!', [
+													{
+														text: '知道了',
+														onPress: () => {
+															this.$bit.router.back();
+														}
+													}
+												]);
+												return false;
+											}
+											// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
+											// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
+											// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
+											// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
+											//收款方选项
+											this.modulesData.yd_gr.forEach(val => {
+												if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
+													this.skfOpts.push(val);
+												}
+											});
+											//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
+											if (this.ywdy.hddy.hdczqllb == '限制权') {
+												//限制权
+												alert('此功能还在开发中...');
+												//如果是单位添加代理人
+												// await this.addAgentFn('jd');
+												// this.isLoad = false;
+												// await this.$loading.hide();
+												// if(callback){callback()}
+											} else {
+												//非限制权
+												//如果是单位添加代理人
+												await this.addAgentFn('yd');
+												this.isLoad = false;
+												await this.$loading.hide();
+												if (callback) {
+													callback();
+												}
+											}
+										})
+									})
+								})
+								.catch(async err => {
+									await this.$loading.hide();
+								});
+							
+						})
+						
+					}).catch(async err => {
 						await this.$loading.hide();
-						await this.$confirm('无房屋信息!', [
-							{
-								text: '知道了',
-								onPress: () => {
-									this.$bit.router.back();
-								}
-							}
-						]);
-						return false;
-					}
-					// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
-					// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
-					// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
-					// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
-					//收款方选项
-					this.modulesData.yd_gr.forEach(val => {
-						if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
-							this.skfOpts.push(val);
-						}
 					});
-					//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
-					if (this.ywdy.hddy.hdczqllb == '限制权') {
-						//限制权
-						alert('此功能还在开发中...');
-						//如果是单位添加代理人
-						// await this.addAgentFn('jd');
-						// this.isLoad = false;
-						// await this.$loading.hide();
-						// if(callback){callback()}
-					} else {
-						//非限制权
-						//如果是单位添加代理人
-						await this.addAgentFn('yd');
-						this.isLoad = false;
-						await this.$loading.hide();
-						if (callback) {
-							callback();
-						}
-					}
 				})
 				.catch(async err => {
 					await this.$loading.hide();
@@ -625,7 +653,7 @@ export default {
 		//如果是单位添加代理人 非限制权发起业务  该房屋为登录人所有或登录人代表的单位所有
 		//因此直接添加代理人
 		async addAgentFn(type) {
-			if (this.grInfo.dwinfo&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1) {
+			if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
 				let grlbStr = '',
 					qllbStr = '';
 				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
@@ -817,8 +845,12 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
-			// for(let i = 0; this.groupData.length>i; i++){
+			// console.log(this.groupData)
+			// for(let i = 0; this.groupData.length>0; i++){
+			// 	console.log(111)
+			// 	console.log(this.groupData[i])
 			// 	let formB = "form" + this.groupData[i].key;
+			// 	console.log(222)
 			// 	if(this.$refs[formB].validate()){
 
 			// 	}else{
@@ -828,11 +860,11 @@ export default {
 			// 		await this.$message.warning("有必填项未填！");
 			// 		return;
 			// 	}
-				
+
 			// }
 
 			await document.activeElement.blur();
-			let formA = "form" + this.Step;
+			let formA = 'form' + this.Step;
 			if (this.$refs[formA].validate()) {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
@@ -855,36 +887,11 @@ export default {
 				this.bzjgData.zjrlb = '资金托管';
 				this.modulesData.zjr.push(this.bzjgData);
 				//保存
-				await this.$api
-					.saveData(this.modulesData)
-					.then(async res => {
+				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
-						//20200928 新需求：要新增发起人的判断
-						//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-						await this.$api
-							.queryDetailData({
-								ywbh: this.ywbh
-							})
-							.then(async detailData => {
-								if (this.ywdy.hddy.hdczqllb == '限制权') {
-									//限制权发起业务的权限是法院、住建/房管、资规
-									if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
-										this.isFQR = '是';
-									}
-								} else {
-									if (detailData.xgr && detailData.xgr.yd_xgr) {
-										if (detailData.xgr.yd_xgr.grqch == this.grInfo.grqch && detailData.xgr.yd_xgr.zjhm == this.grInfo.zjhm) {
-											this.isFQR = '是';
-										}
-									}
-								}
-								if (callback) {
-									callback();
-								}
-							})
-							.catch(async err => {
-								await this.$loading.hide();
-							});
+						if (callback) {
+							callback();
+						}
 					})
 					.catch(async err => {
 						await this.$loading.hide();
@@ -945,7 +952,7 @@ export default {
 			await this.$bit.router.push(`${ht.lj}`);
 		},
 		//获取资料上传列表
-		async getZjlbFn() {
+		async getZjlbFn(callback) {
 			await this.$loading.show();
 			await this.$api
 				.getZjList({
@@ -954,7 +961,11 @@ export default {
 				.then(async res => {
 					this.zjlbData = res.total;
 					this.zjlbLoadSt = 'success';
-					await this.$loading.hide();
+					if(callback){
+						callback();
+					}else{
+						await this.$loading.hide();
+					}
 				})
 				.catch(async err => {
 					await this.$loading.hide();
@@ -963,7 +974,7 @@ export default {
 		//签名确认
 		async signature(callback) {
 			//表单验证通过之后，在签名
-			let formA = "form" + this.Step;
+			let formA = 'form' + this.Step;
 			if (this.$refs[formA].validate()) {
 				await this.$signature()
 					.then(async base64 => {
@@ -994,10 +1005,9 @@ export default {
 					.catch(async err => {
 						await this.$loading.hide();
 					});
-			}else{
+			} else {
 				await this.$bit.scrollToErr();
 			}
-			
 		},
 		//下一步填写合同
 		async goNextFn() {
@@ -1040,7 +1050,6 @@ export default {
 <style lang="scss">
 .page-apply-self {
 	margin-top: 50px;
-	background-color: #f8f6f5;
 	font-size: 14px;
 
 	.modules-content {
@@ -1056,7 +1065,6 @@ export default {
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-
 		.tool {
 			display: flex;
 			justify-content: center;
@@ -1106,6 +1114,7 @@ export default {
 		height: 48px;
 		// height: 60px;
 		background-color: #ffffff;
+		border-bottom: 4px solid #f8f6f5;
 		overflow-y: hidden;
 		overflow-x: auto;
 		white-space: nowrap;
@@ -1113,23 +1122,23 @@ export default {
 			cursor: pointer;
 			position: relative;
 			display: inline-block;
-			width: 90px;
+			width: initial;
 			height: 48px;
 			text-align: center;
 			color: #777778;
-			padding-top: 14px;
+			padding: 14px 10px 0;
 		}
 
 		.tool_step_click {
 			position: relative;
 			display: inline-block;
-			width: 90px;
+			width: initial;
 			height: 48px;
 			background-color: #fee6d7;
-			border-bottom: solid 2px #f6844a;
+			border-bottom: solid 7px #f6844a;
 			color: #f6844a;
 			text-align: center;
-			padding-top: 14px;
+			padding: 14px 10px 0;
 		}
 	}
 }
