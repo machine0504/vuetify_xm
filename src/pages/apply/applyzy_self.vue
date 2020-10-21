@@ -298,7 +298,7 @@ export default {
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let apply = await this.$bit.session.getItem('apply');
-		if (apply != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.hdjdydm + '' != this.$route.query.hdjdydm + '' || this.ywxh + '' != this.$route.query.ywxh + '') {
+		if (apply != 'NoRefresh' || grInfo.zjhm != this.grInfo.zjhm || this.ywxh + '' != this.$route.query.ywxh + '') {
 			this.grInfo = grInfo;
 			await this.init();
 		} else {
