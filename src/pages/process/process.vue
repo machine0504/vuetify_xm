@@ -314,7 +314,7 @@ export default {
             //     });
 			// }
 
-			if(window.baseConfig.versionType=='连云港'){//连云港
+			if(window.baseConfig.versionType.indexOf('连云港')!=-1){//连云港
 				this.$router.push({
 				path: "/goPay_lyg",
 				query: {
