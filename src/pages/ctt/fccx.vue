@@ -68,9 +68,9 @@ export default {
       valid: true,
       mc: "",
       pasShow: false,
-      mcRules: [v => !!v || "账号不能为空"],
+      mcRules: [v => !!v || "全称不能为空"],
       zjhm: "",
-      zjhmRules: [v => !!v || "密码不能为空"],
+      zjhmRules: [v => !!v || "证件号码不能为空"],
       //接口返回参数
       sfkb: "",
       cordovash: true,
