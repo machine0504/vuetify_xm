@@ -15,7 +15,7 @@ export default [{
 		keepAlive: true,
 		auth: true
 	}
-}, {
+},{
 	path: '/applyzy_gov',
 	name: 'applyzy_gov',
 	// component: () => import('@/pages/apply/applyzy_gov'),
