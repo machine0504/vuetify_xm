@@ -136,14 +136,13 @@
 
 
 		<div class="pa-2" v-show="Step == 3">
-			<v-form ref="form4" lazy-validation>
+			<v-form ref="form3" lazy-validation>
 				<!-- 模块 转移 注释将登-->
 				<template v-if="pageConfig && pageConfig.sort.length > 0">
 					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
 						<!-- 已登权 -->
 						<template v-if="sort.module == 'yd_ql'">
-							<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 4)"></span></yd-ql>
-							<span :class="inputGroup('已登权', 3)"></span>
+							<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
 						</template>
 					</div>
 				</template>
@@ -151,7 +150,7 @@
 		</div>
 
 		<div class="pa-2" v-show="Step == 4">
-			<v-form ref="form3" lazy-validation>
+			<v-form ref="form4" lazy-validation>
 				<!-- 水电气有线电视过户 -->
 				<template>
 					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
@@ -163,8 +162,9 @@
 		
 		<div class="pa-2" v-show="Step == 8+index" v-for="(ht, index) in htwh" :key="index">
 			<div class="modules-div">
-				<ht :isComponent="true" :urlStr="ht.lj"></ht>
-				<span :class="inputGroup(ht.mc, 8+index)"></span>
+				<ht :isComponent="true" :urlStr="ht.lj">
+					<span :class="inputGroup(ht.mc, 8+index)"></span>
+				</ht>
 			</div>
 		</div>
 		 
@@ -344,7 +344,20 @@ export default {
 		},
 		async stepNext() {
 			let formA = 'form' + this.Step;
-			if (this.$refs[formA].validate()) {
+			if(this.$refs[formA]){//有检验
+				if (this.$refs[formA].validate()) {
+					window.scrollTo(0, 0);
+					for (let i = 0; this.groupData.length > i; i++) {
+						if (this.groupData[i].key == this.Step) {
+							i++;
+							this.Step = this.groupData[i].key;
+							break;
+						}
+					}
+				} else {
+					await this.$bit.scrollToErr();
+				}
+			}else{
 				window.scrollTo(0, 0);
 				for (let i = 0; this.groupData.length > i; i++) {
 					if (this.groupData[i].key == this.Step) {
@@ -353,8 +366,6 @@ export default {
 						break;
 					}
 				}
-			} else {
-				await this.$bit.scrollToErr();
 			}
 		},
 		//初始化
@@ -1112,7 +1123,7 @@ export default {
 			cursor: pointer;
 			position: relative;
 			display: inline-block;
-			width: 90px;
+			min-width: 90px;
 			height: 48px;
 			text-align: center;
 			color: #777778;
@@ -1122,7 +1133,7 @@ export default {
 		.tool_step_click {
 			position: relative;
 			display: inline-block;
-			width: 90px;
+			min-width: 90px;
 			height: 48px;
 			background-color: #fee6d7;
 			border-bottom: solid 2px #f6844a;
