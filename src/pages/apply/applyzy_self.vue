@@ -817,23 +817,20 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
-			// console.log(this.groupData)
-			// for(let i = 0; this.groupData.length>0; i++){
-			// 	console.log(111)
-			// 	console.log(this.groupData[i])
-			// 	let formB = "form" + this.groupData[i].key;
-			// 	console.log(222)
-			// 	if(this.$refs[formB].validate()){
+			console.log(this.groupData)
+			for(let i = 0; this.groupData.length>i; i++){
+				let formB = "form" + this.groupData[i].key;
+				if(this.$refs[formB].validate()){
 
-			// 	}else{
-			// 		await this.$loading.hide();
-			// 		this.Step = this.groupData[i].key;
-			// 		await this.$bit.scrollToErr();
-			// 		await this.$message.warning("有必填项未填！");
-			// 		return;
-			// 	}
+				}else{
+					await this.$loading.hide();
+					this.Step = this.groupData[i].key;
+					await this.$bit.scrollToErr();
+					await this.$message.warning("有必填项未填！");
+					return;
+				}
 				
-			// }
+			}
 
 			await document.activeElement.blur();
 			let formA = "form" + this.Step;
