@@ -209,23 +209,16 @@ export default {
       },3000)
     },
   },
-  props:{
-    netstate:{
-      type:Boolean,
-      default:true
-    }
-  },
   created() {
-    this.state=this.netstate
     let _userinfo = JSON.parse(localStorage.getItem("_userinfo"));
     this.wtdlrqc = _userinfo.grqch;
     this.wtdlrzjhm = _userinfo.zjhm;
     this.wtdlrlxdh = _userinfo.lxdh;
   },
   methods: {
-    selectUnit(v) {
-      this.$http
-        .post(
+    async selectUnit(v) {
+      try{
+      await  this.post(
           "/commonQuery/company/query/ah_tls",
           {
             qc: v,
@@ -267,6 +260,10 @@ export default {
               }
             ]);
         });
+      }
+      catch(e){
+        this.state=false
+      }
     },
     sureData() {
       this.$http

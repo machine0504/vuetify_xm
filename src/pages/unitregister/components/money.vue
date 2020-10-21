@@ -1,6 +1,6 @@
 <template>
   <v-row>
-    <v-col cols="12" sm="6" v-if="!netstate">
+    <v-col cols="12" sm="6" v-if="!state">
       <v-text-field
         dense
         prepend-icon="mdi-domain"
@@ -160,21 +160,15 @@ export default {
     }
   },
   created() {
-    this.state=this.netstate
     let _userinfo=JSON.parse(localStorage.getItem('_userinfo'))
     this.wtdlrqc=_userinfo.grqch
     this.wtdlrzjhm=_userinfo.zjhm
     this.wtdlrlxdh=_userinfo.lxdh
   },
-  props:{
-    netstate:{
-      type:Boolean,
-      default:true
-    }
-  },
   methods: {
-    selectUnit(v) {
-      this.$http
+    async selectUnit(v) {
+      try{
+      await this.$http
         .post("/commonQuery/company/query/ah_tls", {
           qc: v
         },{ errorHandle: false })
@@ -213,6 +207,10 @@ export default {
               }
             ]);
         });
+      }
+      catch(e){
+        this.state=false
+      }
     },
     sureData() {
       this.$http

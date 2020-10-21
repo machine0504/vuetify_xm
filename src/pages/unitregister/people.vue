@@ -22,9 +22,19 @@
             </v-icon>
             请选择需要注册的单位类别!
           </v-banner>
-          <v-radio-group v-model="firstVal" column dense @change="selectType(firstVal)">
+          <v-radio-group
+            v-model="firstVal"
+            column
+            dense
+            @change="selectType(firstVal)"
+          >
+            <template v-if="xfzitems.length>0">
+            <v-chip class="ma-2" color="primary" label>
+              <v-icon left> mdi-account-circle-outline </v-icon>
+              消费者
+            </v-chip>
             <v-row>
-              <v-col :cols="cols" v-for="(item, i) in items" :key="i">
+              <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i">
                 <v-radio
                   :label="item.dickey"
                   color="red"
@@ -32,15 +42,61 @@
                 ></v-radio>
               </v-col>
             </v-row>
+            </template>
+            <template v-if="qyitems.length>0">
+            <v-chip class="ma-2" color="primary" label>
+              <v-icon left>mdi-account-hard-hat</v-icon>
+              企业
+            </v-chip>
+            <v-row>
+              <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i">
+                <v-radio
+                  :label="item.dickey"
+                  color="red"
+                  :value="item.dickey"
+                ></v-radio>
+              </v-col>
+            </v-row>
+            </template>
+            <template v-if="zfitems.length>0">
+            <v-chip class="ma-2" color="primary" label>
+              <v-icon left>mdi-account-tie</v-icon>
+              政府
+            </v-chip>
+            <v-row>
+              <v-col :cols="cols" v-for="(item, i) in zfitems" :key="i">
+                <v-radio
+                  :label="item.dickey"
+                  color="red"
+                  :value="item.dickey"
+                ></v-radio>
+              </v-col>
+            </v-row>
+            </template>
+            <template v-if="yhitems.length>0">
+              <v-chip class="ma-2" color="primary" label>
+              <v-icon left>mdi-account-supervisor-outline</v-icon>
+              用户体验
+            </v-chip>
+            <v-row>
+              <v-col :cols="cols" v-for="(item, i) in yhitems" :key="i">
+                <v-radio
+                  :label="item.dickey"
+                  color="red"
+                  :value="item.dickey"
+                ></v-radio>
+              </v-col>
+            </v-row>
+            </template>
           </v-radio-group>
         </v-col>
       </v-row>
-      <company v-if="company" ref="company" :netstate="state"></company>
-      <money v-else-if="money" ref="money" :netstate="state"></money>
-      <government v-else-if="government" ref="government" :netstate="state"></government>
-      <resouce v-else-if="resouce" ref="resouce" :netstate="state"></resouce>
-      <other v-else-if="other" ref="other" :netstate="state"></other>
-      <bz v-else-if="bz" ref="bz" :netstate="state"></bz>
+      <company v-if="company" ref="company"></company>
+      <money v-else-if="money" ref="money"></money>
+      <government v-else-if="government" ref="government"></government>
+      <resouce v-else-if="resouce" ref="resouce"></resouce>
+      <other v-else-if="other" ref="other"></other>
+      <bz v-else-if="bz" ref="bz"></bz>
       <v-row justify="center" align="center">
         <v-checkbox
           v-model="checkbox"
@@ -62,7 +118,11 @@
     <v-row justify="center">
       <v-btn
         text
-        @click="() => {$router.replace('/index');}"
+        @click="
+          () => {
+            $router.replace('/index');
+          }
+        "
         color="primary"
         >返回首页</v-btn
       >
@@ -97,14 +157,21 @@ export default {
     });
     return {
       firstVal: "",
-      cols:6,
-      state:true,
+      cols: 6,
       form: Object.assign({}, defaultForm),
       card: "",
       dwqch: "",
       checkbox: false,
       terms: false,
       items: JSON.parse(window.localStorage.getItem("tempSelectList")).dwlx,
+      //消费者
+      xfzitems: [],
+      //企业
+      qyitems: [],
+      //政府
+      zfitems: [],
+      //用户体验
+      yhitems: [],
       dwlb: "",
       valid: true,
       typerules: [(v) => !!v || "单位名称不能为空"],
@@ -131,30 +198,43 @@ export default {
     bz,
   },
   async created() {
-    this.firstVal = this.items[0].dickey;
-    let narr=[]
-    this.items.forEach(v=>{
-      if(v.dickey!=='消费者'){
-        narr.push(v)
+    this.items.forEach((v) => {
+      if (
+        v.dickey.indexOf("有房单位") !== -1 ||
+        v.dickey.indexOf("有房家庭") !== -1
+      ) {
+        this.xfzitems.push(v);
+      } else if (
+        v.dickey === "开发企业" ||
+        v.dickey.indexOf("银行") !== -1 ||
+        v.dickey.indexOf("权籍调查企业") !== -1 ||
+        v.dickey.indexOf("测绘企业") !== -1 ||
+        v.dickey.indexOf("经纪企业") !== -1 ||
+        v.dickey.indexOf("担保企业") !== -1 ||
+        v.dickey.indexOf("保证企业") !== -1 ||
+        v.dickey.indexOf("政策性企业") !== -1
+      ) {
+        this.qyitems.push(v);
+      } else if (
+        v.dickey.indexOf("住建/房管") !== -1 ||
+        v.dickey.indexOf("资规局") !== -1 ||
+        v.dickey.indexOf("行政审批局") !== -1 ||
+        v.dickey.indexOf("法院") !== -1 ||
+        v.dickey.indexOf("牵头单位") !== -1
+      ) {
+        this.zfitems.push(v);
+      } else if (
+        v.dickey.indexOf("研发人员") !== -1 ||
+        v.dickey.indexOf("体验用户") !== -1
+      ) {
+        this.yhitems.push(v);
       }
-    })
-    this.items=narr
-    if(document.body.clientWidth>1000){
-      this.cols=3
-    }else{
-      this.cols=6
-    }
-    try{
-      await this.$http.post("/commonQuery/company/query/ah_tls",{
-        qc:''
-      },{ errorHandle: false }).then(res=>{
-        this.state=true
-      }).catch(e=>{
-        this.state=false
-      })
-    }
-    catch(e){
-      this.state=false
+    });
+    this.firstVal = this.xfzitems[0].dickey;
+    if (document.body.clientWidth > 1000) {
+      this.cols = 3;
+    } else {
+      this.cols = 6;
     }
     this.selectType(this.firstVal);
   },
@@ -163,185 +243,184 @@ export default {
       if (this.$refs.form.validate()) {
         //开发企业
         if (this.company) {
-            await this.$http
-              .post("/organization/register", {
-                dwlb: this.dwlb,
-                dwqch: this.$refs.company.name,
-                zjlb: this.$refs.company.zjlb,
-                zjhm: this.$refs.company.card,
-                sshy: this.$refs.company.sshy,
-                fddbrqc: this.$refs.company.person,
-                fddbrzjlb: this.$refs.company.frdbzjmc,
-                fddbrzjhm: this.$refs.company.frdbzjhm,
-                txdz: this.$refs.company.txdz,
-                qyzzzsh: this.$refs.company.qyzzzsh,
-                fzrqch: this.$refs.company.wtdlrqc,
-                fzrzjhm: this.$refs.company.wtdlrzjhm,
-                fzrlxdh: this.$refs.company.wtdlrlxdh,
-              })
-              .then((res) => {
-                if (res.newUserID) {
-                  this.func(res.newUserID);
-                } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
-                    {
-                      text: "知道了",
-                    },
-                  ]);
-                }
-              });
+          await this.$http
+            .post("/organization/register", {
+              dwlb: this.dwlb,
+              dwqch: this.$refs.company.name,
+              zjlb: this.$refs.company.zjlb,
+              zjhm: this.$refs.company.card,
+              sshy: this.$refs.company.sshy,
+              fddbrqc: this.$refs.company.person,
+              fddbrzjlb: this.$refs.company.frdbzjmc,
+              fddbrzjhm: this.$refs.company.frdbzjhm,
+              txdz: this.$refs.company.txdz,
+              qyzzzsh: this.$refs.company.qyzzzsh,
+              fzrqch: this.$refs.company.wtdlrqc,
+              fzrzjhm: this.$refs.company.wtdlrzjhm,
+              fzrlxdh: this.$refs.company.wtdlrlxdh,
+            })
+            .then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+              } else {
+                this.$confirm("注册成功！请使用管理员账号登录", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
         }
         //银行
         else if (this.money) {
-            await this.$http
-              .post("/organization/register", {
-                dwlb: this.dwlb,
-                dwqch: this.$refs.money.name,
-                zjlb: this.$refs.money.zjlb,
-                zjhm: this.$refs.money.card,
-                sshy: this.$refs.money.sshy,
-                fddbrqc: this.$refs.money.person,
-                fddbrzjlb: this.$refs.money.frdbzjmc,
-                fddbrzjhm: this.$refs.money.frdbzjhm,
-                txdz: this.$refs.money.txdz,
-                fzrqch: this.$refs.money.wtdlrqc,
-                fzrzjhm: this.$refs.money.wtdlrzjhm,
-                fzrlxdh: this.$refs.money.wtdlrlxdh,
-              })
-              .then((res) => {
-                if (res.newUserID) {
-                  this.func(res.newUserID);
-                } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
-                    {
-                      text: "知道了",
-                    },
-                  ]);
-                }
-              });
+          await this.$http
+            .post("/organization/register", {
+              dwlb: this.dwlb,
+              dwqch: this.$refs.money.name,
+              zjlb: this.$refs.money.zjlb,
+              zjhm: this.$refs.money.card,
+              sshy: this.$refs.money.sshy,
+              fddbrqc: this.$refs.money.person,
+              fddbrzjlb: this.$refs.money.frdbzjmc,
+              fddbrzjhm: this.$refs.money.frdbzjhm,
+              txdz: this.$refs.money.txdz,
+              fzrqch: this.$refs.money.wtdlrqc,
+              fzrzjhm: this.$refs.money.wtdlrzjhm,
+              fzrlxdh: this.$refs.money.wtdlrlxdh,
+            })
+            .then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+              } else {
+                this.$confirm("注册成功！请使用管理员账号登录", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
         }
         //政府单位
         else if (this.government) {
-            await this.$http
-              .post("/organization/register", {
-                dwlb: this.dwlb,
-                dwqch: this.$refs.government.name,
-                zjlb: this.$refs.government.zjlb,
-                zjhm: this.$refs.government.card,
-                sshy: this.$refs.government.sshy,
-                fddbrqc: this.$refs.government.person,
-                fddbrzjlb: this.$refs.government.frdbzjmc,
-                fddbrzjhm: this.$refs.government.frdbzjhm,
-                txdz: this.$refs.government.txdz,
-                fzrqch: this.$refs.government.wtdlrqc,
-                fzrzjhm: this.$refs.government.wtdlrzjhm,
-                fzrlxdh: this.$refs.government.wtdlrlxdh,
-              })
-              .then((res) => {
-                if (res.newUserID) {
-                  this.func(res.newUserID);
-                } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
-                    {
-                      text: "知道了",
-                    },
-                  ]);
-                }
-              });
+          await this.$http
+            .post("/organization/register", {
+              dwlb: this.dwlb,
+              dwqch: this.$refs.government.name,
+              zjlb: this.$refs.government.zjlb,
+              zjhm: this.$refs.government.card,
+              sshy: this.$refs.government.sshy,
+              fddbrqc: this.$refs.government.person,
+              fddbrzjlb: this.$refs.government.frdbzjmc,
+              fddbrzjhm: this.$refs.government.frdbzjhm,
+              txdz: this.$refs.government.txdz,
+              fzrqch: this.$refs.government.wtdlrqc,
+              fzrzjhm: this.$refs.government.wtdlrzjhm,
+              fzrlxdh: this.$refs.government.wtdlrlxdh,
+            })
+            .then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+              } else {
+                this.$confirm("注册成功！请使用管理员账号登录", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
         }
         //中介机构
         else if (this.resouce) {
-            await this.$http
-              .post("/organization/register", {
-                dwlb: this.dwlb,
-                dwqch: this.$refs.resouce.name,
-                zjlb: this.$refs.resouce.zjlb,
-                zjhm: this.$refs.resouce.card,
-                sshy: this.$refs.resouce.sshy,
-                fddbrqc: this.$refs.resouce.person,
-                fddbrzjlb: this.$refs.resouce.frdbzjmc,
-                fddbrzjhm: this.$refs.resouce.frdbzjhm,
-                txdz: this.$refs.resouce.txdz,
-                qyzzzsh: this.$refs.resouce.jjjgbazm,
-                fzrqch: this.$refs.resouce.wtdlrqc,
-                fzrzjhm: this.$refs.resouce.wtdlrzjhm,
-                fzrlxdh: this.$refs.resouce.wtdlrlxdh,
-              })
-              .then((res) => {
-                if (res.newUserID) {
-                  this.func(res.newUserID);
-                } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
-                    {
-                      text: "知道了",
-                    },
-                  ]);
-                }
-              });
+          await this.$http
+            .post("/organization/register", {
+              dwlb: this.dwlb,
+              dwqch: this.$refs.resouce.name,
+              zjlb: this.$refs.resouce.zjlb,
+              zjhm: this.$refs.resouce.card,
+              sshy: this.$refs.resouce.sshy,
+              fddbrqc: this.$refs.resouce.person,
+              fddbrzjlb: this.$refs.resouce.frdbzjmc,
+              fddbrzjhm: this.$refs.resouce.frdbzjhm,
+              txdz: this.$refs.resouce.txdz,
+              qyzzzsh: this.$refs.resouce.jjjgbazm,
+              fzrqch: this.$refs.resouce.wtdlrqc,
+              fzrzjhm: this.$refs.resouce.wtdlrzjhm,
+              fzrlxdh: this.$refs.resouce.wtdlrlxdh,
+            })
+            .then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+              } else {
+                this.$confirm("注册成功！请使用管理员账号登录", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
         }
         //非开发企业
         else if (this.other) {
-            await this.$http
-              .post("/organization/register", {
-                dwlb: this.dwlb,
-                dwqch: this.$refs.other.name,
-                zjlb: this.$refs.other.zjlb,
-                zjhm: this.$refs.other.card,
-                sshy: this.$refs.other.sshy,
-                fddbrqc: this.$refs.other.person,
-                fddbrzjlb: this.$refs.other.frdbzjmc,
-                fddbrzjhm: this.$refs.other.frdbzjhm,
-                txdz: this.$refs.other.txdz,
-                fzrqch: this.$refs.other.wtdlrqc,
-                fzrzjhm: this.$refs.other.wtdlrzjhm,
-                fzrlxdh: this.$refs.other.wtdlrlxdh,
-              })
-              .then((res) => {
-                if (res.newUserID) {
-                  this.func(res.newUserID);
-                } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
-                    {
-                      text: "知道了",
-                    },
-                  ]);
-                }
-              });
+          await this.$http
+            .post("/organization/register", {
+              dwlb: this.dwlb,
+              dwqch: this.$refs.other.name,
+              zjlb: this.$refs.other.zjlb,
+              zjhm: this.$refs.other.card,
+              sshy: this.$refs.other.sshy,
+              fddbrqc: this.$refs.other.person,
+              fddbrzjlb: this.$refs.other.frdbzjmc,
+              fddbrzjhm: this.$refs.other.frdbzjhm,
+              txdz: this.$refs.other.txdz,
+              fzrqch: this.$refs.other.wtdlrqc,
+              fzrzjhm: this.$refs.other.wtdlrzjhm,
+              fzrlxdh: this.$refs.other.wtdlrlxdh,
+            })
+            .then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+              } else {
+                this.$confirm("注册成功！请使用管理员账号登录", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
         }
         //保证企业
         else if (this.bz) {
-            await this.$http
-              .post("/organization/register", {
-                dwlb: this.dwlb,
-                dwqch: this.$refs.bz.name,
-                zjlb: this.$refs.bz.zjlb,
-                zjhm: this.$refs.bz.card,
-                sshy: this.$refs.bz.sshy,
-                zhlb: this.$refs.bz.zhlb,
-                khyh: this.$refs.bz.khyh,
-                yhzh: this.$refs.bz.yhzh,
-                fddbrqc: this.$refs.bz.person,
-                fddbrzjlb: this.$refs.bz.frdbzjmc,
-                fddbrzjhm: this.$refs.bz.frdbzjhm,
-                txdz: this.$refs.bz.txdz,
-                qyzzzsh: this.$refs.bz.qyzzzsh,
-                fzrqch: this.$refs.bz.wtdlrqc,
-                fzrzjhm: this.$refs.bz.wtdlrzjhm,
-                fzrlxdh: this.$refs.bz.wtdlrlxdh,
-              })
-              .then((res) => {
-                if (res.newUserID) {
-                  this.func(res.newUserID);
-                } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
-                    {
-                      text: "知道了",
-                    },
-                  ]);
-                }
-              });
-        } 
-        else {
+          await this.$http
+            .post("/organization/register", {
+              dwlb: this.dwlb,
+              dwqch: this.$refs.bz.name,
+              zjlb: this.$refs.bz.zjlb,
+              zjhm: this.$refs.bz.card,
+              sshy: this.$refs.bz.sshy,
+              zhlb: this.$refs.bz.zhlb,
+              khyh: this.$refs.bz.khyh,
+              yhzh: this.$refs.bz.yhzh,
+              fddbrqc: this.$refs.bz.person,
+              fddbrzjlb: this.$refs.bz.frdbzjmc,
+              fddbrzjhm: this.$refs.bz.frdbzjhm,
+              txdz: this.$refs.bz.txdz,
+              qyzzzsh: this.$refs.bz.qyzzzsh,
+              fzrqch: this.$refs.bz.wtdlrqc,
+              fzrzjhm: this.$refs.bz.wtdlrzjhm,
+              fzrlxdh: this.$refs.bz.wtdlrlxdh,
+            })
+            .then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+              } else {
+                this.$confirm("注册成功！请使用管理员账号登录", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
+        } else {
           if (this.dwlb === "有房单位" || this.dwlb === "有房家庭") {
             await this.$http
               .post("/organization/register", {
@@ -396,8 +475,7 @@ export default {
       this.dwlb = e;
       switch (e) {
         case "开发企业":
-        case "研发人员":
-        case "体验用户":
+        case "政策性企业":
           this.company = true;
           this.money = false;
           this.government = false;
@@ -439,7 +517,6 @@ export default {
         case "权籍调查企业":
         case "测绘企业":
         case "担保企业":
-        case "非开发企业":
           this.government = false;
           this.company = false;
           this.money = false;
