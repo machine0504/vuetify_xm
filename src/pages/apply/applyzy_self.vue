@@ -817,7 +817,8 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
-			for(let i = 0; this.groupData.length>0; i++){
+			console.log(this.groupData)
+			for(let i = 0; this.groupData.length>i; i++){
 				let formB = "form" + this.groupData[i].key;
 				if(this.$refs[formB].validate()){
 

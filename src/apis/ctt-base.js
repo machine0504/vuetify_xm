@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import http from '../common/http'
 import store from '@/store/index.js'
+import {fccxApi} from "@/apis/login-login";
 
 const $APPCONSTANT = {
 	OPER_SUCCESS: "操作成功",
@@ -254,3 +255,11 @@ export const ctt_goYwrz = (_$router, item) => {
 	_$router.push(`/ctt/yw/pubyw/process?ywxh=${item.ywxh}&ywbh=${item.ywbh}`)
 };
 Vue.prototype.$ctt_goYwrz = ctt_goYwrz;
+
+
+//提交
+export const ctt_fccxApi = (mc, zjhm) => {
+	console.log('/v2/business/bdc/house/judgefc?type=true&mc='+mc+'&zjhm'+zjhm);
+	return http.post('/v2/business/bdc/house/judgefc?type=true&mc='+mc+'&zjhm='+zjhm, '');
+};
+Vue.prototype.$ctt_fccxApi = ctt_fccxApi;
