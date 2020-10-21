@@ -169,7 +169,7 @@
 		</div>
 		 
 		<div class="pa-2" v-show="Step == 5">
-			<v-form ref="form2" lazy-validation>
+			<v-form ref="form5" lazy-validation>
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
@@ -570,53 +570,76 @@ export default {
 					//获取房屋信息之后先保存一次即先生成业务编号
 					await this.$api.saveData(this.modulesData).then(async res1 => {
 						this.ywbh = res1;
-						//获取合同
-						await this.queryhtpageFn(async ()=>{
-							await this.getZjlbFn(async ()=>{
-								//判断房屋是否存在
-								if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-									await this.$loading.hide();
-									await this.$confirm('无房屋信息!', [
-										{
-											text: '知道了',
-											onPress: () => {
-												this.$bit.router.back();
+						await this.getRightHolderConfirmData(async ()=>{
+							//20200928 新需求：要新增发起人的判断
+							//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
+							await this.$api.queryDetailData({ywbh: this.ywbh}).then(async detailData => {
+									if (this.ywdy.hddy.hdczqllb == '限制权') {
+										//限制权发起业务的权限是法院、住建/房管、资规
+										if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
+											this.isFQR = '是';
+										}
+									} else {
+										if (detailData.xgr && detailData.xgr.yd_xgr) {
+											if (detailData.xgr.yd_xgr.grqch == this.grInfo.grqch && detailData.xgr.yd_xgr.zjhm == this.grInfo.zjhm) {
+												this.isFQR = '是';
 											}
 										}
-									]);
-									return false;
-								}
-								// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
-								// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
-								// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
-								// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
-								//收款方选项
-								this.modulesData.yd_gr.forEach(val => {
-									if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
-										this.skfOpts.push(val);
 									}
-								});
-								//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
-								if (this.ywdy.hddy.hdczqllb == '限制权') {
-									//限制权
-									alert('此功能还在开发中...');
-									//如果是单位添加代理人
-									// await this.addAgentFn('jd');
-									// this.isLoad = false;
-									// await this.$loading.hide();
-									// if(callback){callback()}
-								} else {
-									//非限制权
-									//如果是单位添加代理人
-									await this.addAgentFn('yd');
-									this.isLoad = false;
+									//获取合同
+									await this.queryhtpageFn(async ()=>{
+										await this.getZjlbFn(async ()=>{
+											//判断房屋是否存在
+											if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+												await this.$loading.hide();
+												await this.$confirm('无房屋信息!', [
+													{
+														text: '知道了',
+														onPress: () => {
+															this.$bit.router.back();
+														}
+													}
+												]);
+												return false;
+											}
+											// //测试多房 ZDDJDYDM20201015181F00010003 1015路1015小区1幢1层1单元103室
+											// this.modulesData.yd_f.zhlist[1] = JSON.parse(JSON.stringify(this.modulesData.yd_f.zhlist[0]));
+											// this.modulesData.yd_f.zhlist[1].hlist[0].hdjdydm = 'ZDDJDYDM20201015181F00010004';
+											// this.modulesData.yd_f.zhlist[1].hlist[0].zl = '1015路1015小区1幢1层1单元104室';
+											//收款方选项
+											this.modulesData.yd_gr.forEach(val => {
+												if (val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '出租方' || val.grlb == '被限制方') {
+													this.skfOpts.push(val);
+												}
+											});
+											//非限制权 已登修改人 作为发起人  限制权 发起人法院、住建/房管、资规
+											if (this.ywdy.hddy.hdczqllb == '限制权') {
+												//限制权
+												alert('此功能还在开发中...');
+												//如果是单位添加代理人
+												// await this.addAgentFn('jd');
+												// this.isLoad = false;
+												// await this.$loading.hide();
+												// if(callback){callback()}
+											} else {
+												//非限制权
+												//如果是单位添加代理人
+												await this.addAgentFn('yd');
+												this.isLoad = false;
+												await this.$loading.hide();
+												if (callback) {
+													callback();
+												}
+											}
+										})
+									})
+								})
+								.catch(async err => {
 									await this.$loading.hide();
-									if (callback) {
-										callback();
-									}
-								}
-							})
+								});
+							
 						})
+						
 					}).catch(async err => {
 						await this.$loading.hide();
 					});
@@ -862,36 +885,11 @@ export default {
 				this.bzjgData.zjrlb = '资金托管';
 				this.modulesData.zjr.push(this.bzjgData);
 				//保存
-				await this.$api
-					.saveData(this.modulesData)
-					.then(async res => {
+				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
-						//20200928 新需求：要新增发起人的判断
-						//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-						await this.$api
-							.queryDetailData({
-								ywbh: this.ywbh
-							})
-							.then(async detailData => {
-								if (this.ywdy.hddy.hdczqllb == '限制权') {
-									//限制权发起业务的权限是法院、住建/房管、资规
-									if (this.grInfo.dwinfo && (this.grInfo.dwlb == '法院' || this.grInfo.dwlb == '住建/房管' || this.grInfo.dwlb == '资规')) {
-										this.isFQR = '是';
-									}
-								} else {
-									if (detailData.xgr && detailData.xgr.yd_xgr) {
-										if (detailData.xgr.yd_xgr.grqch == this.grInfo.grqch && detailData.xgr.yd_xgr.zjhm == this.grInfo.zjhm) {
-											this.isFQR = '是';
-										}
-									}
-								}
-								if (callback) {
-									callback();
-								}
-							})
-							.catch(async err => {
-								await this.$loading.hide();
-							});
+						if (callback) {
+							callback();
+						}
 					})
 					.catch(async err => {
 						await this.$loading.hide();
