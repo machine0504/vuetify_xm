@@ -134,98 +134,79 @@
 			</v-form>
 		</div>
 
+
 		<div class="pa-2" v-show="Step == 3">
 			<v-form ref="form3" lazy-validation>
-				<!-- 水电气有线电视过户 -->
-				<template>
-					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
-						<span :class="inputGroup('水电气', 3)"></span>
-					</gh>
+				<!-- 模块 转移 注释将登-->
+				<template v-if="pageConfig && pageConfig.sort.length > 0">
+					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
+						<!-- 已登权 -->
+						<template v-if="sort.module == 'yd_ql'">
+							<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 3)"></span></yd-ql>
+						</template>
+					</div>
 				</template>
 			</v-form>
 		</div>
 
 		<div class="pa-2" v-show="Step == 4">
 			<v-form ref="form4" lazy-validation>
-				<!-- 模块 转移 注释将登-->
-				<template v-if="pageConfig && pageConfig.sort.length > 0">
-					<div v-for="(sort, index) in pageConfig.sort" :key="'index_sort' + index">
-						<!-- 已登权 -->
-						<template v-if="sort.module == 'yd_ql'">
-							<yd-ql :data="modulesData.yd_ql" :grData="modulesData.yd_gr" :config="{ qllb: sort.qllb, ...ywdy.hddy }"><span :class="inputGroup(yd_ql_name, 4)"></span></yd-ql>
-						</template>
-					</div>
+				<!-- 水电气有线电视过户 -->
+				<template>
+					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
+						<span :class="inputGroup('水电气', 4)"></span>
+					</gh>
 				</template>
-
+			</v-form>
+		</div>
+		
+		<div class="pa-2" v-show="Step == 8+index" v-for="(ht, index) in htwh" :key="index">
+			<div class="modules-div">
+				<ht :isComponent="true" :urlStr="ht.lj">
+					<span :class="inputGroup(ht.mc, 8+index)"></span>
+				</ht>
+			</div>
+		</div>
+		 
+		<div class="pa-2" v-show="Step == 5">
+			<v-form ref="form2" lazy-validation>
 				<!-- 上传资料-->
 				<div class="modules-div">
 					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
 						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+						<span :class="inputGroup('附件资料', 5)"></span>
 					</template>
 				</div>
-
-				<!-- 下一步 填写合同-->
-				<template v-if="this.ywbh == ''">
-					<div class="modules-div">
+				<!-- 按钮 -->
+				<div class="modules-div">
+					<template v-if="btnType.btns.length > 0 && isFQR == '是'">
 						<div class="btn-div">
 							<v-row justify="center">
-								<v-col cols="12" sm="8" md="5" lg="3">
-									<bit-tip tip="请仔细核对并确认以上信息真实有效" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center; width: 100%;">
-										<v-btn dark class="px-5 mx-2" x-large min-width="100" color="#FF9652" @click="goNextFn">下一步</v-btn>
+								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+									<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
+										<v-btn
+											v-for="(btn, index) in btnType.btns"
+											:key="index"
+											class="px-5 mx-2"
+											x-large
+											min-width="100"
+											dark
+											:color="btn.color ? btn.color : '#FF9652'"
+											@click="btn.fn"
+										>
+											{{ btn.str }}
+										</v-btn>
 									</div>
 								</v-col>
 							</v-row>
 						</div>
-					</div>
-				</template>
+					</template>
+				</div>
 			</v-form>
 		</div>
-
-		<div class="pa-2" v-show="Step == 5">
-			<v-form ref="form5" lazy-validation>
-				<!-- 从维护合同返回后 -->
-				<template v-if="this.ywbh != ''">
-					<span :class="inputGroup('合同', 5)"></span>
-					<!-- 维护合同 -->
-					<div class="modules-div">
-						<div class="bit-title"><bit-title title="合同维护"></bit-title></div>
-						<div class="modules-content pa-2">
-							<v-btn class="px-0 pr-3" v-for="(ht, index) in htwh" :key="index" depressed text dark color="#FF9652" @click="goContractFn(ht)">
-								<span style="line-height: 20px; font-size: 16px">{{ ht.mc }}</span>
-							</v-btn>
-						</div>
-					</div>
-
-					<!-- 按钮 -->
-					<div class="modules-div">
-						<template v-if="btnType.btns.length > 0 && isFQR == '是'">
-							<div class="btn-div">
-								<v-row justify="center">
-									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-										<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-										<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-											<v-btn
-												v-for="(btn, index) in btnType.btns"
-												:key="index"
-												class="px-5 mx-2"
-												x-large
-												min-width="100"
-												dark
-												:color="btn.color ? btn.color : '#FF9652'"
-												@click="btn.fn"
-											>
-												{{ btn.str }}
-											</v-btn>
-										</div>
-									</v-col>
-								</v-row>
-							</div>
-						</template>
-					</div>
-				</template>
-			</v-form>
-		</div>
+		
+		
 	</div>
 </template>
 
@@ -248,7 +229,8 @@ export default {
 		ydF,
 		ydQl,
 		upLoad,
-		gh
+		gh,
+		ht
 	},
 	data() {
 		return {
@@ -362,7 +344,20 @@ export default {
 		},
 		async stepNext() {
 			let formA = 'form' + this.Step;
-			if (this.$refs[formA].validate()) {
+			if(this.$refs[formA]){//有检验
+				if (this.$refs[formA].validate()) {
+					window.scrollTo(0, 0);
+					for (let i = 0; this.groupData.length > i; i++) {
+						if (this.groupData[i].key == this.Step) {
+							i++;
+							this.Step = this.groupData[i].key;
+							break;
+						}
+					}
+				} else {
+					await this.$bit.scrollToErr();
+				}
+			}else{
 				window.scrollTo(0, 0);
 				for (let i = 0; this.groupData.length > i; i++) {
 					if (this.groupData[i].key == this.Step) {
@@ -371,8 +366,6 @@ export default {
 						break;
 					}
 				}
-			} else {
-				await this.$bit.scrollToErr();
 			}
 		},
 		//初始化
@@ -1130,7 +1123,7 @@ export default {
 			cursor: pointer;
 			position: relative;
 			display: inline-block;
-			width: 90px;
+			min-width: 90px;
 			height: 48px;
 			text-align: center;
 			color: #777778;
@@ -1140,7 +1133,7 @@ export default {
 		.tool_step_click {
 			position: relative;
 			display: inline-block;
-			width: 90px;
+			min-width: 90px;
 			height: 48px;
 			background-color: #fee6d7;
 			border-bottom: solid 2px #f6844a;
