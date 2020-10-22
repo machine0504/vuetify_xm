@@ -111,17 +111,16 @@
 			</div>
 		</div>
 		
-		<div class="pa-2" v-show="Step == 14">
+		<!-- <div class="pa-2" v-show="Step == 14">
 			<v-form ref="form14" lazy-validation>
 				<div class="modules-div">
-					<!-- EMS -->
 					<template>
 						<ems :data="modulesData.kdxx"></ems>
 						<span :class="inputGroup('EMS', 14)"></span>
 					</template>
 				</div>
 			</v-form>
-		</div>
+		</div> -->
 
 		<div class="pa-2" v-show="Step == 5">
 			<v-form ref="form5" lazy-validation>
@@ -241,8 +240,7 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
-		ht,
-		ems
+		ht
 	},
 	data() {
 		return {

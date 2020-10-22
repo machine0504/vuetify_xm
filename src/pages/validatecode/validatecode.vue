@@ -153,9 +153,9 @@
 			</template>
 
 			<!-- EMS -->
-			<template>
+			<!-- <template>
 				<ems title="EMS" :data="modulesData.kdxx"></ems>
-			</template>
+			</template> -->
 			
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
@@ -231,7 +231,7 @@ import ghd from '@/components/modules/ghd.vue';
 
 import ems from "@/components/modules/ems.vue";
 export default {
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd,ems },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
 	data() {
 		return {
 			formRules,
@@ -532,18 +532,18 @@ export default {
 					}
 					
 					//ems-----------
-					if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
-						this.modulesData.kdxx = [];
-						let kdxx = {};
-						kdxx.grqch = '';
-						kdxx.yzbm = '';
-						kdxx.yddhhm = '';
-						kdxx.lxs = '';
-						kdxx.lxshi = '';
-						kdxx.lxqx = '';
-						kdxx.lxxxdz = '';
-						this.modulesData.kdxx.push(kdxx);
-					}
+					// if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
+					// 	this.modulesData.kdxx = [];
+					// 	let kdxx = {};
+					// 	kdxx.grqch = '';
+					// 	kdxx.yzbm = '';
+					// 	kdxx.yddhhm = '';
+					// 	kdxx.lxs = '';
+					// 	kdxx.lxshi = '';
+					// 	kdxx.lxqx = '';
+					// 	kdxx.lxxxdz = '';
+					// 	this.modulesData.kdxx.push(kdxx);
+					// }
 					//ems-----------
 					
 					//付款方选项
