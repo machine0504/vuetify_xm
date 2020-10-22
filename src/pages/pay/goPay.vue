@@ -269,7 +269,6 @@ export default {
         zhiFuJinEr:0,
         ywxh:"",
         ywbh:"",
-        ids:[],
         payOrderNo:"",
         orderNo:"",
         ifAmazon:false,
@@ -364,7 +363,7 @@ watch: {
             this.chenShouZongJi = 0;
             this.chenShouData = [];
             this.zje = 0;
-            this.ids = [];
+            this.zhiFuJinEr = 0;
             this.checkedData = [];
             this.ifNeedConfirm = false;
             this.fksfk_je = 0;
@@ -374,7 +373,7 @@ watch: {
             this.chenShou_je = 0;
             this.keZhiFu = false;
             for (let i = 0; this.shuiData.length > i; i++) {
-                if ((this.shuiData[i].sfzzt == '-1') && (this.shuiData[i].sm == '税务系统')) {
+                if ((this.shuiData[i].sfzzt == '-1') && (this.shuiData[i].sm == '税务系统')) {//是否需要申报
                     this.ifNeedConfirm = true;
                 }
                 if (this.shuiData[i].sfzjs == '转让方') {
@@ -386,25 +385,29 @@ watch: {
                     this.chenShouZongJi = (this.chenShouZongJi*100 + this.shuiData[i].xzhbqfs*100)/100;
                 }
             }
-            for (let i = 0; this.shuiData.length > i; i++) {
-                this.ids.push(this.shuiData[i].sfzjxh);
-            }
             for(let i = 0; this.zhuanRangData.length > i; i++){
-                this.checkedData.push(this.zhuanRangData[i]);
-                Vue.set(this.zhuanRangData[i],"choose",true);
+                if(this.zhuanRangData[i].sfzzt != 1){//除了已支付的都勾上
+                    this.checkedData.push(this.zhuanRangData[i]);
+                    Vue.set(this.zhuanRangData[i],"choose",true);
+                }
                 this.zhuanRang_je = (this.zhuanRang_je*100 + this.zhuanRangData[i].xzhbqfs*100)/100;
             }
 
             for(let i = 0; this.chenShouData.length > i; i++){
-                this.checkedData.push(this.chenShouData[i]);
-                Vue.set(this.chenShouData[i],"choose",true);
+                if(this.chenShouData[i].sfzzt != 1){
+                    this.checkedData.push(this.chenShouData[i]);
+                    Vue.set(this.chenShouData[i],"choose",true);
+                }
                 this.chenShou_je = (this.chenShou_je*100 + this.chenShouData[i].xzhbqfs*100)/100;
             }
 
             for(let i = 0; this.allList.fksfk.length > i; i++){
-                this.checkedData.push(this.allList.fksfk[i]);
-                Vue.set(this.allList.fksfk[i],"choose",true);
-                this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
+                if(this.allList.fksfk[i].sfzzt != 1){
+                    this.checkedData.push(this.allList.fksfk[i]);
+                    Vue.set(this.allList.fksfk[i],"choose",true);
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.fksfk[i].xzhbqfs*100)/100;//勾选金额
+                }
+                this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;//总金额
                 if(this.allList.fksfk[i].sfzzt == "-1" || this.allList.fksfk[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
@@ -412,8 +415,11 @@ watch: {
             }
 
             for(let i = 0; this.allList.ldgh.length > i; i++){
-                this.checkedData.push(this.allList.ldgh[i]);
-                Vue.set(this.allList.ldgh[i],"choose",true);
+                if(this.allList.ldgh[i].sfzzt != 1){
+                    this.checkedData.push(this.allList.ldgh[i]);
+                    Vue.set(this.allList.ldgh[i],"choose",true);
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
+                }
                 this.zje = (this.zje*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
                 if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
                     this.keZhiFu = true;
@@ -422,6 +428,9 @@ watch: {
             }
 
             for(let i = 0; this.allList.shui.length > i; i++){
+                if(this.allList.shui[i].sfzzt != 1){
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.shui[i].xzhbqfs*100)/100;
+                }
                 this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;
                 if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
                     this.keZhiFu = true;
@@ -429,15 +438,17 @@ watch: {
             }
 
             for(let i = 0; this.allList.wxzj.length > i; i++){
-                this.checkedData.push(this.allList.wxzj[i]);
-                Vue.set(this.allList.wxzj[i],"choose",true);
+                if(this.allList.wxzj[i].sfzzt != 1){
+                    this.checkedData.push(this.allList.wxzj[i]);
+                    Vue.set(this.allList.wxzj[i],"choose",true);
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
+                }
                 this.zje = (this.zje*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
                 if(this.allList.wxzj[i].sfzzt == "-1" || this.allList.wxzj[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
                 this.wxzj_je = (this.wxzj_je*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
             }
-            this.zhiFuJinEr = this.zje;
         });
     },
     async submit1(){
