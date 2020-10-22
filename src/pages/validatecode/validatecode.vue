@@ -152,10 +152,11 @@
 				</div>
 			</template>
 
-			<!-- 收件信息 -->
-			<!-- <template>
-				<express :title="express" v-if="modulesData.jd_gr.length>0"></express>
-			</template> -->
+			<!-- EMS -->
+			<template>
+				<ems title="EMS" :data="modulesData.kdxx"></ems>
+			</template>
+			
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
 				<gh :title="ghinfo" v-if="modulesData.yd_gr.length>0&& ywdy.hddy.llywmc.indexOf('存量房转移') !== -1"></gh>
@@ -228,9 +229,9 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from '@/components/modules/ghd.vue';
 
-// import express from "@/components/modules/express.vue";
+import ems from "@/components/modules/ems.vue";
 export default {
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd,ems },
 	data() {
 		return {
 			formRules,
@@ -529,7 +530,22 @@ export default {
 							this.qlDefaultData.jd.yyq.htsxrq = this.modulesData.jd_ql.yyq[0] ? this.modulesData.jd_ql.yyq[0].htsxrq : '';
 						}
 					}
-
+					
+					//ems-----------
+					if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
+						this.modulesData.kdxx = [];
+						let kdxx = {};
+						kdxx.grqch = '';
+						kdxx.yzbm = '';
+						kdxx.yddhhm = '';
+						kdxx.lxs = '';
+						kdxx.lxshi = '';
+						kdxx.lxqx = '';
+						kdxx.lxxxdz = '';
+						this.modulesData.kdxx.push(kdxx);
+					}
+					//ems-----------
+					
 					//付款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if ((val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '承租方' || val.grlb == '被限制方') && val.khyh && val.yhzh) {
