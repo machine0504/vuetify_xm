@@ -102,7 +102,49 @@
 				</template>
 			</v-form>
 		</div>
+		
+		<div class="pa-2" v-show="Step == 8+index" v-for="(ht, index) in htwh" :key="index">
+			<div class="modules-div">
+				<ht :isComponent="true" :urlStr="ht.lj">
+					<span :class="inputGroup((ht.mc+'').split('(')[0], 8+index)"></span>
+				</ht>
+			</div>
+		</div>
+		
+		<!-- <div class="pa-2" v-show="Step == 14">
+			<v-form ref="form14" lazy-validation>
+				<div class="modules-div">
+					<template>
+						<ems :data="modulesData.kdxx"></ems>
+						<span :class="inputGroup('EMS', 14)"></span>
+					</template>
+				</div>
+			</v-form>
+		</div> -->
 
+		<div class="pa-2" v-show="Step == 5">
+			<v-form ref="form5" lazy-validation>
+				<!-- 上传资料-->
+				<div class="modules-div">
+					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
+						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
+						<span :class="inputGroup('附件资料', 5)"></span>
+					</template>
+				</div>
+			</v-form>
+		</div>
+		
+		<div class="pa-2" v-show="Step == 4">
+			<v-form ref="form4" lazy-validation>
+				<!-- 水电气有线电视过户 -->
+				<template>
+					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
+						<span :class="inputGroup('水电气', 4)"></span>
+					</gh>
+				</template>
+			</v-form>
+		</div>
+		
 		<div class="pa-2" v-show="Step == 1">
 			<v-form ref="form1" lazy-validation>
 				<!-- 模块 转移 注释将登-->
@@ -134,7 +176,6 @@
 			</v-form>
 		</div>
 
-
 		<div class="pa-2" v-show="Step == 3">
 			<v-form ref="form3" lazy-validation>
 				<!-- 模块 转移 注释将登-->
@@ -147,65 +188,34 @@
 					</div>
 				</template>
 			</v-form>
-		</div>
-
-		<div class="pa-2" v-show="Step == 4">
-			<v-form ref="form4" lazy-validation>
-				<!-- 水电气有线电视过户 -->
-				<template>
-					<gh :title="ghinfo" v-if="modulesData.yd_gr.length > 0 && ywdy.hddy.llywmc.indexOf('存量房转移') !== -1" :data="modulesData.ldgh">
-						<span :class="inputGroup('水电气', 4)"></span>
-					</gh>
-				</template>
-			</v-form>
-		</div>
-		
-		<div class="pa-2" v-show="Step == 8+index" v-for="(ht, index) in htwh" :key="index">
+			<!-- 按钮 -->
 			<div class="modules-div">
-				<ht :isComponent="true" :urlStr="ht.lj">
-					<span :class="inputGroup((ht.mc+'').split('(')[0], 8+index)"></span>
-				</ht>
+				<template v-if="btnType.btns.length > 0 && isFQR == '是'">
+					<div class="btn-div">
+						<v-row justify="center">
+							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+								<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
+									<v-btn
+										v-for="(btn, index) in btnType.btns"
+										:key="index"
+										class="px-5 mx-2"
+										x-large
+										min-width="100"
+										dark
+										:color="btn.color ? btn.color : '#FF9652'"
+										@click="btn.fn"
+									>
+										{{ btn.str }}
+									</v-btn>
+								</div>
+							</v-col>
+						</v-row>
+					</div>
+				</template>
 			</div>
 		</div>
-		 
-		<div class="pa-2" v-show="Step == 5">
-			<v-form ref="form5" lazy-validation>
-				<!-- 上传资料-->
-				<div class="modules-div">
-					<template v-if="zjlbLoadSt == 'success' && zjlbData.length > 0">
-						<up-load :ywbh="ywbh" :zjlbData="zjlbData"></up-load>
-						<span :class="inputGroup('附件资料', 5)"></span>
-					</template>
-				</div>
-				<!-- 按钮 -->
-				<div class="modules-div">
-					<template v-if="btnType.btns.length > 0 && isFQR == '是'">
-						<div class="btn-div">
-							<v-row justify="center">
-								<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-									<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-									<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-										<v-btn
-											v-for="(btn, index) in btnType.btns"
-											:key="index"
-											class="px-5 mx-2"
-											x-large
-											min-width="100"
-											dark
-											:color="btn.color ? btn.color : '#FF9652'"
-											@click="btn.fn"
-										>
-											{{ btn.str }}
-										</v-btn>
-									</div>
-								</v-col>
-							</v-row>
-						</div>
-					</template>
-				</div>
-			</v-form>
-		</div>
-		
+
 		
 	</div>
 </template>
@@ -220,7 +230,7 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import express from '@/components/modules/express.vue';
+import ems from "@/components/modules/ems.vue";
 import ht from '@/pages/ctt/ht/edit-contract';
 
 export default {
@@ -624,6 +634,20 @@ export default {
 												// await this.$loading.hide();
 												// if(callback){callback()}
 											} else {
+												//ems-----------
+												if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
+													this.modulesData.kdxx = [];
+													let kdxx = {};
+													kdxx.grqch = '';
+													kdxx.yzbm = '';
+													kdxx.yddhhm = '';
+													kdxx.lxs = '';
+													kdxx.lxshi = '';
+													kdxx.lxqx = '';
+													kdxx.lxxxdz = '';
+													this.modulesData.kdxx.push(kdxx);
+												}
+												//ems-----------
 												//非限制权
 												//如果是单位添加代理人
 												await this.addAgentFn('yd');
