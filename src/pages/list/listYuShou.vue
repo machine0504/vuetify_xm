@@ -204,7 +204,7 @@ export default {
 
 				for(let i = 0; this.choosedArr.length > i; i++)
 				{
-					if(this.choosedArr[i].zxh == item.zxh){
+					if(this.choosedArr[i].zhdjdydm == item.zhdjdydm){
 						this.choosedArrIndex = i;
 						break;
 					}
@@ -219,7 +219,7 @@ export default {
 					this.choosedArr.push(item);
 					this.choosedArrIndex = 0;
 				}
-				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"zxh": item.zxh,"ywxh": this.ywxh}).then(res => {
+				this.$http.post("/businesslpb/getlpb", {zhdjdydm:item.zhdjdydm,zjhm: this.keyword.zjhm,grqch: this.keyword.grqch,"lh":item.lh,"ywxh": this.ywxh}).then(res => {
 					if(res.length == 0){
 						this.$message.error("该楼无房间,请重新选择");
 						return;
@@ -429,10 +429,6 @@ export default {
 				this.$message.error('请勾选房屋!');
 				return;
 			}
-			console.log("choosedArr2")
-			console.log(choosedArr2)
-			console.log("this.choosedArr")
-			console.log(this.choosedArr)
 
         		let data = {};
         		data.ywxh = this.ywxh;
@@ -447,10 +443,11 @@ export default {
         				data.fwxx.push(aaa);
 				}
 			}	
-			console.log("data")
-			console.log(data)
-			this.$http.post("/v2/business/validateCanDone", data).then(res => {
-				this.$store.commit("userInfo/set", choosedArr2);
+			console.log("choosedArr2")
+			console.log(choosedArr2)
+
+			this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
+				this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
 				this.$router.push({
 					path: "/applyYuShou",
 					query:{ ywxh:this.ywxh,kfdwmc:this.kfdwmc}
