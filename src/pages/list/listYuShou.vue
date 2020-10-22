@@ -204,7 +204,7 @@ export default {
 
 				for(let i = 0; this.choosedArr.length > i; i++)
 				{
-					if(this.choosedArr[i].zhdjdydm == item.zhdjdydm){
+					if(this.choosedArr[i].zhdjdydm == item.zhdjdydm){//判断该幢是否已选
 						this.choosedArrIndex = i;
 						break;
 					}
