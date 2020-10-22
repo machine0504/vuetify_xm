@@ -10,11 +10,6 @@
                     </v-col>
                     <v-col cols="7" class="text-right">
                     {{ item.xzhbqfs }}元
-                    <v-checkbox v-if="(item.sfzzt=='-1') || ifAmazon || (item.sfzzt=='0')" color="info" @change="checkboxBt(item)" style="display: inline;" v-model="item.choose" label="">
-                    </v-checkbox>
-                    <div v-else style="display: inline;">
-                        <v-chip dark small color="info">{{item.sfzzt | getSfzztName}}</v-chip>
-                    </div>
                     </v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -37,11 +32,6 @@
                     </v-col>
                     <v-col cols="7" class="text-right">
                     {{ item.xzhbqfs }}元
-                    <v-checkbox v-if="(item.sfzzt=='-1') || ifAmazon || (item.sfzzt=='0')" color="green" @change="checkboxBt(item)" style="display: inline;" v-model="item.choose" label="">
-                    </v-checkbox>
-                    <div v-else style="display: inline;">
-                        <v-chip dark small color="green">{{item.sfzzt | getSfzztName}}</v-chip>
-                    </div>
                     </v-col>
                 </v-row>
                 <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -63,11 +53,6 @@
                 </v-col>
                 <v-col cols="7" class="text-right">
                 {{ item.xzhbqfs }}元
-                <v-checkbox v-if="(item.sfzzt=='-1') || ifAmazon || (item.sfzzt=='0')" color="deep-orange" @change="checkboxBt(item)" style="display: inline;" v-model="item.choose" label="">
-                </v-checkbox>
-                <div v-else style="display: inline;">
-                    <v-chip dark small color="deep-orange">{{item.sfzzt | getSfzztName}}</v-chip>
-                </div>
                 </v-col>
             </v-row>
             <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -88,11 +73,6 @@
                 </v-col>
                 <v-col cols="7" class="text-right">
                 {{ item.xzhbqfs }}元
-                <v-checkbox v-if="(item.sfzzt=='-1') || ifAmazon || (item.sfzzt=='0')" color="blue-grey" @change="checkboxBt(item)" style="display: inline;" v-model="item.choose" label="">
-                </v-checkbox>
-                <div v-else style="display: inline;">
-                    <v-chip dark small color="blue-grey">{{item.sfzzt | getSfzztName}}</v-chip>
-                </div>
                 </v-col>
             </v-row>
             <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -113,11 +93,6 @@
                 </v-col>
                 <v-col cols="7" class="text-right">
                 {{ item.xzhbqfs }}元
-                <v-checkbox v-if="(item.sfzzt=='-1') || ifAmazon || (item.sfzzt=='0')" color="orange" @change="checkboxBt(item)" style="display: inline;" v-model="item.choose" label="">
-                </v-checkbox>
-                <div v-else style="display: inline;">
-                    <v-chip dark small color="orange">{{item.sfzzt | getSfzztName}}</v-chip>
-                </div>
                 </v-col>
             </v-row>
             <v-row style="margin-bottom:10px;" cols="12" align="end" justify="end" no-gutters>
@@ -168,7 +143,6 @@
         <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
             <v-col cols="6" align="end">
-                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
                 <v-select :items="zfyhData" v-model="selectModel" item-text="dickey" item-value="dicvalue"></v-select>
             </v-col>
         </v-row>
@@ -184,9 +158,6 @@
         </v-row>
 
         <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
-            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
-                立即支付
-            </v-btn> -->
             <v-btn @click="submit" width="250" dark color="#3198df">立即支付</v-btn>
         </v-col>
       </v-sheet>
@@ -199,7 +170,6 @@
         <v-row cols="12" align="center" justify="center">
             <v-col style="color:#c0c0c0;text-align: left;" cols="6">收款银行</v-col>
             <v-col cols="6" align="end">
-                <!-- <v-select :items="items" v-model="selectModel"></v-select> -->
                 <v-select :items="zfyhTlData" v-model="selectModel" item-text="dicvalue" item-value="dickey"></v-select>
             </v-col>
         </v-row>
@@ -215,9 +185,6 @@
         </v-row>
 
         <v-col style="margin-top:10px;" class="pa-10" cols="12" align="center" justify="center">
-            <!-- <v-btn @click="submit" style="width:80%;font-size:20px;" dark color="#3198df">
-                立即支付
-            </v-btn> -->
             <v-btn @click="pay1" width="250" dark color="#3198df">立即支付</v-btn>
         </v-col>
       </v-sheet>
@@ -238,12 +205,6 @@ export default {
         sheet: false,
         sheet_tl: false,
         checkedData:[],
-        checkbox1:true,
-        checkbox1_2:true,
-        checkbox2:true,
-        checkbox3:true,
-        checkbox4:true,
-        checkbox5:true,
         shuiData: [],
         allList:[],
         zhuanRangZongJi: 0,
@@ -269,13 +230,11 @@ export default {
         zhiFuJinEr:0,
         ywxh:"",
         ywbh:"",
-        ids:[],
         payOrderNo:"",
         orderNo:"",
         ifAmazon:false,
         payItemsId:[],
         keZhiFu:false,
-        // allList.fksfk||allList.ldgh||allList.shui||allList.wxzj
         fksfk_je:0,
         ldgh_je:0,
         wxzj_je:0,
@@ -328,24 +287,6 @@ watch: {
 
   },
   methods: {
-    checkboxBt(item){
-        if(item.choose == true){
-            this.checkedData.push(item);
-        }else{
-            for(let i = 0;this.checkedData.length > i; i++){
-                if(this.checkedData[i].sfzjxh == item.sfzjxh){
-                    this.checkedData.splice(i,1);
-                }
-            }
-        }
-
-        //计算已选总金额
-        this.zhiFuJinEr = 0;
-        for(let i = 0;this.checkedData.length > i; i++){
-            this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.checkedData[i].xzhbqfs*100)/100;
-        }
-
-    },
     goTaxDeclaration(){
         this.$http.post('/sfzj/taxDeclaration', { ywbh: this.shuiData[0].ywbh }).then(res => {
             console.log('Confirm');
@@ -364,7 +305,7 @@ watch: {
             this.chenShouZongJi = 0;
             this.chenShouData = [];
             this.zje = 0;
-            this.ids = [];
+            this.zhiFuJinEr = 0;
             this.checkedData = [];
             this.ifNeedConfirm = false;
             this.fksfk_je = 0;
@@ -374,7 +315,7 @@ watch: {
             this.chenShou_je = 0;
             this.keZhiFu = false;
             for (let i = 0; this.shuiData.length > i; i++) {
-                if ((this.shuiData[i].sfzzt == '-1') && (this.shuiData[i].sm == '税务系统')) {
+                if ((this.shuiData[i].sfzzt == '-1') && (this.shuiData[i].sm == '税务系统')) {//是否需要申报
                     this.ifNeedConfirm = true;
                 }
                 if (this.shuiData[i].sfzjs == '转让方') {
@@ -385,26 +326,38 @@ watch: {
                     this.chenShouData.push(this.shuiData[i]);
                     this.chenShouZongJi = (this.chenShouZongJi*100 + this.shuiData[i].xzhbqfs*100)/100;
                 }
-            }
-            for (let i = 0; this.shuiData.length > i; i++) {
-                this.ids.push(this.shuiData[i].sfzjxh);
+
+                if(this.shuiData[i].sfzzt != 1){
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.shuiData[i].xzhbqfs*100)/100;
+                }
+                this.zje = (this.zje*100 + this.shuiData[i].xzhbqfs*100)/100;
+                if(this.shuiData[i].sfzzt == "-1" || this.shuiData[i].sfzzt == "0"){
+                    this.keZhiFu = true;
+                }
             }
             for(let i = 0; this.zhuanRangData.length > i; i++){
-                this.checkedData.push(this.zhuanRangData[i]);
-                Vue.set(this.zhuanRangData[i],"choose",true);
+                if(this.zhuanRangData[i].sfzzt != 1){//除了已支付的都勾上
+                    this.checkedData.push(this.zhuanRangData[i]);
+                    Vue.set(this.zhuanRangData[i],"choose",true);
+                }
                 this.zhuanRang_je = (this.zhuanRang_je*100 + this.zhuanRangData[i].xzhbqfs*100)/100;
             }
 
             for(let i = 0; this.chenShouData.length > i; i++){
-                this.checkedData.push(this.chenShouData[i]);
-                Vue.set(this.chenShouData[i],"choose",true);
+                if(this.chenShouData[i].sfzzt != 1){
+                    this.checkedData.push(this.chenShouData[i]);
+                    Vue.set(this.chenShouData[i],"choose",true);
+                }
                 this.chenShou_je = (this.chenShou_je*100 + this.chenShouData[i].xzhbqfs*100)/100;
             }
 
             for(let i = 0; this.allList.fksfk.length > i; i++){
-                this.checkedData.push(this.allList.fksfk[i]);
-                Vue.set(this.allList.fksfk[i],"choose",true);
-                this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;
+                if(this.allList.fksfk[i].sfzzt != 1){
+                    this.checkedData.push(this.allList.fksfk[i]);
+                    Vue.set(this.allList.fksfk[i],"choose",true);
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.fksfk[i].xzhbqfs*100)/100;//勾选金额
+                }
+                this.zje = (this.zje*100 + this.allList.fksfk[i].xzhbqfs*100)/100;//总金额
                 if(this.allList.fksfk[i].sfzzt == "-1" || this.allList.fksfk[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
@@ -412,8 +365,11 @@ watch: {
             }
 
             for(let i = 0; this.allList.ldgh.length > i; i++){
-                this.checkedData.push(this.allList.ldgh[i]);
-                Vue.set(this.allList.ldgh[i],"choose",true);
+                if(this.allList.ldgh[i].sfzzt != 1){
+                    this.checkedData.push(this.allList.ldgh[i]);
+                    Vue.set(this.allList.ldgh[i],"choose",true);
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
+                }
                 this.zje = (this.zje*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
                 if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
                     this.keZhiFu = true;
@@ -421,30 +377,21 @@ watch: {
                 this.ldgh_je = (this.ldgh_je*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
             }
 
-            for(let i = 0; this.allList.shui.length > i; i++){
-                this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;
-                if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
-                    this.keZhiFu = true;
-                }
-            }
-
             for(let i = 0; this.allList.wxzj.length > i; i++){
-                this.checkedData.push(this.allList.wxzj[i]);
-                Vue.set(this.allList.wxzj[i],"choose",true);
+                if(this.allList.wxzj[i].sfzzt != 1){
+                    this.checkedData.push(this.allList.wxzj[i]);
+                    Vue.set(this.allList.wxzj[i],"choose",true);
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
+                }
                 this.zje = (this.zje*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
                 if(this.allList.wxzj[i].sfzzt == "-1" || this.allList.wxzj[i].sfzzt == "0"){
                     this.keZhiFu = true;
                 }
                 this.wxzj_je = (this.wxzj_je*100 + this.allList.wxzj[i].xzhbqfs*100)/100;
             }
-            this.zhiFuJinEr = this.zje;
         });
     },
     async submit1(){
-        if(this.checkedData.length == 0){
-            this.$message.error("请勾选需要支付的费用!");
-            return;
-        }
 
         if(this.ifAmazon == true){
             this.sheet = !this.sheet;
