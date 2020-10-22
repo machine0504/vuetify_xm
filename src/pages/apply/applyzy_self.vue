@@ -111,6 +111,18 @@
 			</div>
 		</div>
 		
+		<div class="pa-2" v-show="Step == 14">
+			<v-form ref="form14" lazy-validation>
+				<div class="modules-div">
+					<!-- EMS -->
+					<template>
+						<ems :data="modulesData.kdxx"></ems>
+						<span :class="inputGroup('EMS', 14)"></span>
+					</template>
+				</div>
+			</v-form>
+		</div>
+
 		<div class="pa-2" v-show="Step == 5">
 			<v-form ref="form5" lazy-validation>
 				<!-- 上传资料-->
@@ -219,7 +231,7 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import express from '@/components/modules/express.vue';
+import ems from "@/components/modules/ems.vue";
 import ht from '@/pages/ctt/ht/edit-contract';
 
 export default {
@@ -229,7 +241,8 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
-		ht
+		ht,
+		ems
 	},
 	data() {
 		return {
@@ -623,6 +636,20 @@ export default {
 												// await this.$loading.hide();
 												// if(callback){callback()}
 											} else {
+												//ems-----------
+												if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
+													this.modulesData.kdxx = [];
+													let kdxx = {};
+													kdxx.grqch = '';
+													kdxx.yzbm = '';
+													kdxx.yddhhm = '';
+													kdxx.lxs = '';
+													kdxx.lxshi = '';
+													kdxx.lxqx = '';
+													kdxx.lxxxdz = '';
+													this.modulesData.kdxx.push(kdxx);
+												}
+												//ems-----------
 												//非限制权
 												//如果是单位添加代理人
 												await this.addAgentFn('yd');
