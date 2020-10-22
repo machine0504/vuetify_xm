@@ -274,7 +274,6 @@ export default {
         ifAmazon:false,
         payItemsId:[],
         keZhiFu:false,
-        // allList.fksfk||allList.ldgh||allList.shui||allList.wxzj
         fksfk_je:0,
         ldgh_je:0,
         wxzj_je:0,
@@ -384,6 +383,14 @@ watch: {
                     this.chenShouData.push(this.shuiData[i]);
                     this.chenShouZongJi = (this.chenShouZongJi*100 + this.shuiData[i].xzhbqfs*100)/100;
                 }
+
+                if(this.shuiData[i].sfzzt != 1){
+                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.shuiData[i].xzhbqfs*100)/100;
+                }
+                this.zje = (this.zje*100 + this.shuiData[i].xzhbqfs*100)/100;
+                if(this.shuiData[i].sfzzt == "-1" || this.shuiData[i].sfzzt == "0"){
+                    this.keZhiFu = true;
+                }
             }
             for(let i = 0; this.zhuanRangData.length > i; i++){
                 if(this.zhuanRangData[i].sfzzt != 1){//除了已支付的都勾上
@@ -425,16 +432,6 @@ watch: {
                     this.keZhiFu = true;
                 }
                 this.ldgh_je = (this.ldgh_je*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
-            }
-
-            for(let i = 0; this.allList.shui.length > i; i++){
-                if(this.allList.shui[i].sfzzt != 1){
-                    this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.shui[i].xzhbqfs*100)/100;
-                }
-                this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;
-                if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
-                    this.keZhiFu = true;
-                }
             }
 
             for(let i = 0; this.allList.wxzj.length > i; i++){
