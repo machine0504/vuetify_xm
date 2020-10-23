@@ -1039,7 +1039,7 @@ export default {
 				}
 				
 				//触发合同
-				this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',0);
+				//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',0);
 				//发起人（非限制权取自已登修改人） 才有按钮
 				if(this.roleTypeData.isFQR=='是'){
 					if(this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意'){//将登 已登 都同意
@@ -1054,7 +1054,7 @@ export default {
 											color: 'primary',
 											fn: async () => {	
 												//触发合同
-												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
+												//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.submitFn();
 											}
 										}
@@ -1069,7 +1069,7 @@ export default {
 											color: 'primary',
 											fn: async () => {
 												//触发合同
-												this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
+												//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'已登',1);
 												await this.submitFn();
 											}
 										}
@@ -1162,7 +1162,7 @@ export default {
 					qllb = '限制权';
 				}
 				//触发合同
-				this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',0);
+				//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',0);
 				//将登有按钮的前提是已登都同意 抵押权 除外
 				if (this.confirmData.yd_qlrsfty == '同意'){//已登同意
 					if(this.confirmData.jd_qlrsfty == '同意'){
@@ -1176,7 +1176,7 @@ export default {
 										color: 'primary',
 										fn: async () => {
 											//触发合同
-											this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
+											//this.updateContractContent(this.ywbh,this.ywdy.hddy.hdczqllb,'将登',1);
 											await this.submitFn();
 										}
 									}
