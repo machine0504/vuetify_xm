@@ -106,7 +106,10 @@ export default {
 		}else{
 			this.selectVal = '';
 		}
-
+		
+		if(typeof this.selectVal == 'number'){
+			this.selectVal = this.selectVal+'';
+		}
 		this.$emit('input',this.selectVal);
 		this.$emit('change',this.selectVal);
 	},
@@ -120,6 +123,10 @@ export default {
 			}else{
 				this.selectVal = '';
 			}
+			
+			if(typeof this.selectVal == 'number'){
+				this.selectVal = this.selectVal+'';
+			}
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);
 		},
@@ -132,6 +139,10 @@ export default {
 				this.selectVal = this.items[0][this.itemValue];
 			}else{
 				this.selectVal = '';
+			}
+			
+			if(typeof this.selectVal == 'number'){
+				this.selectVal = this.selectVal+'';
 			}
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);
