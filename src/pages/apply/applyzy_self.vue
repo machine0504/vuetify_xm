@@ -113,6 +113,7 @@
 		
 		<!-- <div class="pa-2" v-show="Step == 14">
 			<v-form ref="form14" lazy-validation>
+				
 				<div class="modules-div">
 					<template>
 						<ems :data="modulesData.kdxx"></ems>
@@ -122,6 +123,7 @@
 			</v-form>
 		</div> -->
 
+		
 		<div class="pa-2" v-show="Step == 5">
 			<v-form ref="form5" lazy-validation>
 				<!-- 上传资料-->
@@ -230,8 +232,8 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import ems from "@/components/modules/ems.vue";
 import ht from '@/pages/ctt/ht/edit-contract';
+import ems from '@/components/modules/ems.vue';
 
 export default {
 	components: {
@@ -634,6 +636,7 @@ export default {
 												// await this.$loading.hide();
 												// if(callback){callback()}
 											} else {
+												
 												//ems-----------
 												if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
 													this.modulesData.kdxx = [];
@@ -645,9 +648,11 @@ export default {
 													kdxx.lxshi = '';
 													kdxx.lxqx = '';
 													kdxx.lxxxdz = '';
+													kdxx.shm = '已登';
 													this.modulesData.kdxx.push(kdxx);
 												}
 												//ems-----------
+
 												//非限制权
 												//如果是单位添加代理人
 												await this.addAgentFn('yd');

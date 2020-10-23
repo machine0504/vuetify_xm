@@ -153,7 +153,7 @@
 			</template>
 
 			<!-- EMS -->
-			<!-- <template>
+			<!-- <template v-if="autofill.indexOf('jd')!=-1">
 				<ems title="EMS" :data="modulesData.kdxx"></ems>
 			</template> -->
 			
@@ -532,18 +532,19 @@ export default {
 					}
 					
 					//ems-----------
-					// if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
-					// 	this.modulesData.kdxx = [];
-					// 	let kdxx = {};
-					// 	kdxx.grqch = '';
-					// 	kdxx.yzbm = '';
-					// 	kdxx.yddhhm = '';
-					// 	kdxx.lxs = '';
-					// 	kdxx.lxshi = '';
-					// 	kdxx.lxqx = '';
-					// 	kdxx.lxxxdz = '';
-					// 	this.modulesData.kdxx.push(kdxx);
-					// }
+					if((!this.modulesData.kdxx || this.modulesData.kdxx.length == 0 )&& this.autofill.indexOf('jd')!=-1){
+						this.modulesData.kdxx = [];
+						let kdxx = {};
+						kdxx.grqch = '';
+						kdxx.yzbm = '';
+						kdxx.yddhhm = '';
+						kdxx.lxs = '';
+						kdxx.lxshi = '';
+						kdxx.lxqx = '';
+						kdxx.lxxxdz = '';
+						kdxx.shm = '将登';
+						this.modulesData.kdxx.push(kdxx);
+					}
 					//ems-----------
 					
 					//付款方选项
