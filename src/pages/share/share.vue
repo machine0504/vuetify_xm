@@ -35,6 +35,9 @@
 			<!-- <v-row class="ma-0" justify="center">
 				<v-card-actions><bit-tip tip="温馨提示:请保存此二维码图片,以便后续使用" center></bit-tip></v-card-actions>
 			</v-row> -->
+			<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;margin-bottom:10px;">
+				<v-btn class="px-3" large dark color="#FF9652" @click="returnIndex">返回首页</v-btn>
+			</div>
 		</v-card>
 	</v-container>
 </template>
@@ -68,6 +71,9 @@ export default {
 		next();
 	},
 	methods: {
+		returnIndex(){//返回首页
+			this.$router.replace('/index');
+		},
 		//获取code图片
 		async getCodeUrlFn() {
 			await this.$loading.show();
