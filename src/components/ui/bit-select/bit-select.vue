@@ -98,6 +98,13 @@ export default {
 		};
 	},
 	created() {
+		//items key转换成string
+		this.items.forEach(val=>{
+			if(typeof val[this.itemValue] == 'number'){
+				val[this.itemValue] = val[this.itemValue]+'';
+			}
+		})
+		
 		//默认选中第一
 		if(this.value!=''&&this.value){
 			this.selectVal = this.value;
