@@ -86,10 +86,10 @@ service.interceptors.request.use(async config => {
 }, async error => {
 	//console.log(1)
 	await Vue.prototype.$loading.hide();
-	await Vue.prototype.$confirm('请求配置错误!', [{
+	await Vue.prototype.$confirm('请求失败!', [{
 		text: '知道了'
 	}]);
-	return Promise.reject('请求配置错误!')
+	return Promise.reject('请求失败!')
 });
 
 //响应之后
@@ -197,10 +197,10 @@ service.interceptors.response.use(async response => {
 				}]);
 				return Promise.reject('请求超时!')
 			} else {
-				await Vue.prototype.$confirm('请求失败!', [{
+				await Vue.prototype.$confirm(error.toString(), [{
 					text: '知道了'
 				}]);
-				return Promise.reject('请求失败!')
+				return Promise.reject(error.toString())
 			}
 		}
 	}

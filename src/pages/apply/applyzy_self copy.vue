@@ -159,7 +159,7 @@ import jdF from '@/components/modules/jd-f.vue';
 import ydQl from '@/components/modules/yd-ql.vue';
 import jdQl from '@/components/modules/jd-ql.vue';
 import gh from '@/components/modules/gh.vue';
-import express from '@/components/modules/express.vue';
+
 export default {
 	components: { ydGr,ydF,ydQl, upLoad, gh },
 	data() {
