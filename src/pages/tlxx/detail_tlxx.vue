@@ -1154,6 +1154,7 @@ export default {
 						this.btnType = this.btnType3;
 					}
 				}else if(this.roleTypeData.isYd=='是'&&this.roleTypeData.isJd=='是'){
+				if(this.btnType1.btns.length>0){
 					if(this.btnType1.btns[0].color!='bitwait'){
 						this.btnType = this.btnType1;
 					}else if(this.btnType2.btns[0].color!='bitwait'){
@@ -1161,6 +1162,7 @@ export default {
 					}else{
 						this.btnType = this.btnType2;
 					}
+				}
 				}else if(this.roleTypeData.isYd=='是'){
 					this.btnType = this.btnType1;
 				}else if(this.roleTypeData.isJd=='是'&&this.roleTypeData.roleJd!='抵押权人'){

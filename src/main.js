@@ -172,7 +172,6 @@ Vue.directive('fixed-scroll', ScrollBar)
 Vue.prototype.$xtmc=''
 
 
-
 new Vue({
   vuetify,
   store,
