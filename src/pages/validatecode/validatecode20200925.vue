@@ -207,7 +207,6 @@ import jdQl from '@/components/modules/jd-ql.vue';
 // import ghm from "@/components/modules/ghm.vue";
 import ghd from "@/components/modules/ghd.vue";
 
-// import express from "@/components/modules/express.vue";
 export default {
   components:{upLoad,ydGr,jdGr,ydF,jdF,ydQl,jdQl,ghd},
 	data(){
