@@ -35,6 +35,8 @@
 										<v-row class="pa-0 ma-0">
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" hint="保存后自动回显" v-model="ywbh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" v-model="yszjjgyh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" v-model="yszjjgzh"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</div>
@@ -74,6 +76,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="gr.lxdh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="gr.wxno"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系地址" v-model="gr.lxdz"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</div>
@@ -90,27 +93,120 @@
 					<!-- 将登房 -->
 					<template v-if="zhlist && zhlist.length > 0">
 						<div class="modules-div">
+							<!-- <div class="bit-title">
+								<bit-title title="幢">
+								</bit-title>
+							</div> -->
 							<v-card flat>
 							<!-- <div class="bit-title"><bit-title title="不动产"></bit-title></div> -->
 							<div class="modules-content">
 								<v-row class="pa-0 ma-0">
-									<v-expansion-panels>
-										<v-expansion-panel v-for="(item,i) in zhlist" :key="i">
-										<v-expansion-panel-header>
+									<v-expansion-panels popout>
+										<v-expansion-panel v-for="(item,i) in zhlist" :key="i" style="max-width: calc(100% - 5px);">
+											<v-card-text class="pa-2 pb-3">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢号" dense disabled v-model="item.lh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="总层数" dense disabled v-model="item.zcs"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="项目名称" dense disabled v-model="item.xq"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="幢坐落" dense disabled v-model="item.zl"></bit-input></v-col>
+												</v-row>
+											</v-card-text>
+										<v-expansion-panel-header @click="removeChoosed">
+											<template v-slot:default="{ open }">
+											    <v-row no-gutters>
+											        <v-col cols="4">楼盘表</v-col>
+													<v-col cols="8" v-if="open" dense float class="float-right">
+														<!-- <v-fade-transition leave-absolute>
+															<span v-if="open" key="0">Enter a name for the trip</span>
+														</v-fade-transition> -->
+														<!-- <v-row v-if="open" cols="12" dense float class="float-right"> -->
+															<v-col  class="">
+																<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+																 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
+															</v-col>
+														<!-- </v-row> -->
+													</v-col>
+											    </v-row>
+											</template>
 											<v-row>
-												<v-col class="pa-1 px-2" cols="12">
-													{{item.zl}}
+												<v-col class="pa-1 px-2" cols="6">
+													{{"楼盘表"}}
 												</v-col>
 											</v-row>
+											<template>
+												
+											</template>
 										</v-expansion-panel-header>
-										<v-expansion-panel-content class="panel-content">
+										<v-expansion-panel-content class="panel-content" style="padding: 0 0px 16px;">
 											<!-- <div v-for="(item2,j) in item.hlist" :key="j">{{item2.fh}}</div> -->
-											<v-row align="start" justify="center">
+											<!-- <v-row align="start" justify="center">
 												<v-chip class="ma-2" dark color="#f0ad4e" v-for="(item2,j) in item.hlist" :key="j">
 												<v-icon left>mdi-home</v-icon>
 												{{item2.fh}}
 												</v-chip>
+											</v-row> -->
+											<!-- <template>
+												<v-row cols="12" dense float class="float-right">
+													<v-col cols="12" class="">
+														<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
+														 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
+													</v-col>
+												</v-row>
+											</template> -->
+											
+											<v-container fluid>
+											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
+												<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
+														楼层
+														<v-icon v-if="allChoose[i] && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+														<v-icon v-if="!allChoose[i] && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+												</v-col>
+													<v-col>
+														<v-icon v-if="item.hlist.length > 1" @click="reduce(i)" color="#77b5e9">mdi-chevron-double-left</v-icon>
+														<v-icon @click="moveLeft(i)" color="#77b5e9">mdi-chevron-left</v-icon>
+													</v-col>
+													<v-col @click="chooseFangBt(i,'danyuan')" class="pa-3" cols="4">
+														{{item.hlist[danyuanIndex[i]].dy}}
+														单元
+														<v-icon v-if="item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
+														<v-icon v-if="!item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+													</v-col>
+													<v-col>
+														<v-icon @click="moveRight(i)" color="#77b5e9">mdi-chevron-right</v-icon>
+														<v-icon v-if="item.hlist.length > 1" @click="add(i)" color="#77b5e9">mdi-chevron-double-right</v-icon>
+													</v-col>
 											</v-row>
+											</v-container>
+											
+											<v-carousel style="height:auto!important;min-height:80px;max-height:100%;" v-model="carouselModel" hide-delimiters :show-arrows="false" light :touch="{}" :touchless="false">
+											<v-carousel-item v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="index1">
+												<v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;max-width:100%;">
+																	
+												<v-row id="waibu_row" class="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
+													<v-col cols="3" style="border: solid 1px #d1d4d6;">
+													<v-col @click="chooseFangBt(i,'ceng',index1)" style="border: solid 1px #d1d4d6;" v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="index1">{{items1.qsc}}层</v-col>
+													</v-col>
+													<v-col ref="listScrollRef" class="neibu_col" align="start" justify="center" cols="9" style="">
+													<v-col id="bbb" v-for="(items1,index1) in item.hlist[danyuanIndex[i]].c" :key="index1" style="border: solid 1px #fff;">
+														<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
+															<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
+															</v-card>
+															<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
+																<span class="spanZi">{{items2.fh}}</span>
+															</v-card>
+															<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
+																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
+																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
+																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
+																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+															</v-card>
+														</div>
+													</v-col>
+													</v-col>
+												</v-row>
+												</v-container>
+											</v-carousel-item>
+											</v-carousel>
 										</v-expansion-panel-content>
 										</v-expansion-panel>
 									</v-expansion-panels>
@@ -120,6 +216,29 @@
 						</div>
 					</template>	
 				</v-form>
+				<template>
+					<v-row justify="center">
+						<v-dialog v-model="dialog" max-width="600px">
+							<v-card>
+								<v-form ref="form_piliang" v-model="valid_piliang">
+									<v-card-text class="pb-0">
+										<v-row>
+											<v-col cols="12" class="py-0">
+												<bit-input required auto-grow label="拟售单价(元)" v-model="nsdj" :rules="formRules.float2Rules"
+												 clearable></bit-input>
+											</v-col>
+										</v-row>
+									</v-card-text>
+									<v-card-actions>
+										<v-col class="pt-0 d-flex justify-space-around" cols="12">
+											<v-btn color="primary" @click="quickCreate()">保存</v-btn>
+										</v-col>
+									</v-card-actions>
+								</v-form>
+							</v-card>
+						</v-dialog>
+					</v-row>
+				</template>
 			</div>
 
 			<div class="pa-2" v-if="Step == 3">
@@ -141,6 +260,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select label="权利类型" :items="qllxData" v-model="jdr.qllx" item-text="dickey" item-value="dicvalue"></bit-select></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用起始日期" v-model="jdr.qlqsrq" :max="jdr.qljsrq" :rules="formRules.NOEmpty" :required="true"></bit-date></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-date label="土地使用结束日期" :min="jdr.qlqsrq" :rules="formRules.NOEmpty" :required="true" v-model="jdr.qljsrq" ></bit-date></v-col>
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="申请预售范围" v-model="jdr.wqqk"></bit-input></v-col> -->
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次申请预售面积(㎡)" disabled v-model="bcysmj"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="本次预售套数" disabled v-model="bcysts"></bit-input></v-col>
 										</v-row>
 									</v-card-text>
 								</div>
@@ -242,12 +364,21 @@
 	</div>
 </template>
 <script>
+import Vue from 'vue'
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 export default {
 	components: { upLoad },
 	data() {
 		return {
+			zh1Ix:null,
+			yszjjgyh:"",
+			yszjjgzh:"",
+			bcysmj:0,
+			bcysts:0,
+			nsdj:null,//拟售单价
+			dialog: false,
+			valid_piliang: true,
 			Step:0,
 			grlbOpts:[],
 			ifShow:false,
@@ -275,7 +406,33 @@ export default {
 				yxdshh:''
 			},
 			htwh:null,
-			isgetList:true
+			isgetList:true,
+			
+			//楼盘表
+			carouselModel: 0,
+			danyuanIndex:[],
+			danYuanHao:0,
+			listLpbData:[
+				{
+				c:[
+					{
+						"qsc": 0,
+						"h":[
+						],
+					},
+				],
+				dy: "0"
+				}
+			],
+			allChoose:[],
+			hasChoose:true, 
+			queryData:{},
+			choosedArr:[
+				{
+					hlist:[]
+				}
+			],
+			choosedArrIndex:0,
 		};
 	},
 	async activated() {
@@ -302,6 +459,23 @@ export default {
 		next();
 	},
 	methods: {
+		removeChoosed(){
+			for(let i = 0; this.zhlist.length > i; i++){
+				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
+					for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
+						for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
+							Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
+							// Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose",false);
+						}
+					}
+					// this.danyuanIndex[i]=0
+					// this.allChoose[i]=false
+				}
+			}
+		},
+		test() {
+		  // console.log(`scroll bar update`);
+		},
 		stepBack(){
 			window.scrollTo(0, 0);
 			this.Step --;
@@ -331,7 +505,26 @@ export default {
 			}
 
 			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
-
+			console.log(this.zhlist)
+			var a;
+			for(let i = 0; this.zhlist.length > i; i++){
+				
+				a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+				this.zhlist[i].hlist = a
+				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
+					for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
+						for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
+							Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
+							this.bcysts++;
+							this.bcysmj += this.zhlist[i].hlist[l].c[j].h[k].jzmj;
+						}
+					}
+					this.danyuanIndex[i]=0
+					this.allChoose[i]=false
+				}
+			}
+			// this.bcysmj = this.bcysmj.toFixed(2)
+			console.log("this.zhlist",this.zhlist)
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
 				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
@@ -427,6 +620,10 @@ export default {
 					//活动
 				data.hd = {};
 				data.hd.ywxlxh = this.selectYwxl;  //业务序号细类
+				data.businessinfo = {};
+				data.businessinfo.yszjjgyh = this.yszjjgyh;
+				data.businessinfo.yszjjgjgzh = this.yszjjgzh;
+
 					//将登人
 				data.jd_gr = [];
 				for(let i = 0;this.jdrData.length > i; i++){
@@ -471,6 +668,9 @@ export default {
 						syq.qljsrq = this.jdrData[i].qljsrq;
 						syq.qlqsrq = this.jdrData[i].qlqsrq;
 						syq.gyqk = "单独所有";
+						syq.bcysmj = this.bcysmj.toFixed(2);
+						syq.bcysts = this.bcysts;
+						// syq.wqqk = this.jdrData[i].wqqk;
 
 						data.jd_ql.syq.push(syq);
 					}
@@ -479,11 +679,34 @@ export default {
 
 					//将登房
 				data.jd_f = {};
-				data.jd_f.zhlist = this.zhlist;
+				let zlist = this.zhlist
+				
+				for(let i = 0; zlist.length > i; i++){
+					console.log(zlist)
+					let hlist = [];
+					zlist[i].xqyh = zlist[i].xq
+					for(let j = 0; zlist[i].hlist.length > j; j++){
+						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+								hlist.push(zlist[i].hlist[j].c[k].h[l])
+							}
+						}
+					}
+					
+					zlist[i].hlist = hlist
+				}
+				data.jd_f.zhlist = zlist;
 				console.log("data----")
 				console.log(data)
 				await this.$api.saveData(data).then(async res => {
 						this.ywbh = res;
+						
+						for(let i = 0; this.zhlist.length > i; i++){
+							
+							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
+							this.zhlist[i].hlist = a
+						}
+						
 						callback();
 					}).catch(async err => {
 						await this.$loading.hide();
@@ -503,7 +726,6 @@ export default {
 					if(this.htwh){
 						this.$bit.router.push(`${this.htwh[0].lj}`);
 					}else{
-						console.log(123)
 						this.getZjlbFn();
 					}
 				});
@@ -584,6 +806,214 @@ export default {
 			gr.sfyx = '0';
 			this.jdrData.splice(this.jdrData.findIndex(val => val.sfyx&&val.sfyx==='0'), 1);
 			await this.$loading.hide();
+		},
+		
+		chooseWu(){
+			this.$message.error("该房屋不能选择！");
+		},
+		chooseFangHao2(zh1Index,Hdjdydm,index1,index2){//單選
+			if(this.hasChoose){
+			this.chooseFangBt(zh1Index,"fang",index1,index2);
+			}else{
+			this.$router.push({
+				path: "/apply",
+				query:{ hdjdydm:Hdjdydm, ...this.$route.query}
+			});
+			}
+		
+		},
+		chooseFangBt(zh1Index,type,louCengIndex,fangIndex){
+			if(type == "all")
+			{
+				if(this.allChoose[zh1Index]){
+					for(let i = 0; this.zhlist[zh1Index].hlist.length > i; i++){
+						for(let j = 0; this.zhlist[zh1Index].hlist[i].c.length > j; j++){
+							for(let k = 0; this.zhlist[zh1Index].hlist[i].c[j].h.length > k; k++){
+								if( this.zhlist[zh1Index].hlist[i].c[j].h[k].syq == 'true' ){//未做过预售许可的才能被点击
+									if(this.zhlist[zh1Index].hlist[i].c[j].h[k].chooseFang){//是要取消，所以要从打勾的数组中去掉
+										for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+											if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[i].c[j].h[k].hdjdydm){
+												this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+												break;
+											}
+										}
+									}
+									Vue.set(this.zhlist[zh1Index].hlist[i].c[j].h[k],"chooseFang",false);
+								}
+		
+							}
+						Vue.set(this.zhlist[zh1Index].hlist[i].c[j],"chooseLouCeng",false);
+						}
+					}
+					this.allChoose[zh1Index] = false;
+				}else{
+					for(let i = 0; this.zhlist[zh1Index].hlist.length > i; i++){
+						for(let j = 0; this.zhlist[zh1Index].hlist[i].c.length > j; j++){
+							for(let k = 0; this.zhlist[zh1Index].hlist[i].c[j].h.length > k; k++){
+								if( this.zhlist[zh1Index].hlist[i].c[j].h[k].syq == 'true' ){//未做过预售许可的才能被点击
+									if(!this.zhlist[zh1Index].hlist[i].c[j].h[k].chooseFang){
+										this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[i].c[j].h[k]);
+									}
+									Vue.set(this.zhlist[zh1Index].hlist[i].c[j].h[k],"chooseFang",true);
+								}
+							}
+							Vue.set(this.zhlist[zh1Index].hlist[i].c[j],"chooseLouCeng",true);
+						}
+					}
+					this.allChoose[zh1Index] = true;
+				}
+			}
+			if(type == "danyuan")
+			{
+				if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].chooseDanYuan){
+					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c.length > i; i++){
+						for(let j = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h.length > j; j++){
+							if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].syq == 'true' ){//未做过预售许可的才能被点击
+								if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].chooseFang){
+									for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+										if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].hdjdydm){
+											this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+											break;
+										}
+									}
+								}
+								Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j],"chooseFang",false);
+							}
+						}
+						Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i],"chooseLouCeng",false);
+					}
+					Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]],"chooseDanYuan",false);
+				}else{
+					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c.length > i; i++){
+						for(let j = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h.length > j; j++){
+							if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].syq == 'true' ){//未做过预售许可的才能被点击
+								if(!this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].chooseFang){
+									this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j]);
+								}
+								Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j],"chooseFang",true);
+							}
+						}
+						Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i],"chooseLouCeng",true);
+					}
+					Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]],"chooseDanYuan",true);
+				}
+			}
+			if(type == "ceng")
+			{
+				if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].chooseLouCeng){
+					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h.length > i; i++){
+						if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].syq == 'true' ){//未做过预售许可的才能被点击
+							if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].chooseFang){
+								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].hdjdydm){
+										this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+										break;
+									}
+								}
+							}
+							Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i],"chooseFang",false);
+						}
+					}
+					Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex],"chooseLouCeng",false);
+				}else{
+					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h.length > i; i++){
+						if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].syq == 'true' ){//未做过预售许可的才能被点击
+							if(!this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].chooseFang){
+								this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i]);
+							}
+							Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i],"chooseFang",true);
+						}
+					}
+					Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex],"chooseLouCeng",true);
+				}
+			}
+			if(type == "fang"){
+				if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].syq == 'true' ){//未做过预售许可的才能被点击
+					if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].chooseFang){
+						for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
+							if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].hdjdydm){
+								this.choosedArr[this.choosedArrIndex].hlist.splice(f,1);
+								break;
+							}
+						}
+						Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex],"chooseFang",false);
+					}else{
+						Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex],"chooseFang",true);
+						this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex]);
+					}
+				}
+		
+			}
+		},
+		moveLeft(zh1Index){
+			this.$refs.listScrollRef[this.danyuanIndex[zh1Index]].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex[zh1Index]].scrollLeft - 88;
+		},
+		moveRight(zh1Index){
+			this.$refs.listScrollRef[this.danyuanIndex[zh1Index]].scrollLeft = this.$refs.listScrollRef[this.danyuanIndex[zh1Index]].scrollLeft + 88;
+		},
+		add(i){
+			if(this.zhlist[i].hlist.length < 2){//单元数量少于2时，不切换
+				return;
+			}
+			this.carouselModel++;
+		
+			if( (this.danyuanIndex[i] + 1) == this.zhlist[i].hlist.length){
+				this.danyuanIndex[i] = 0;
+			}else{
+				this.danyuanIndex[i]++;
+			}
+			
+			console.log("zhlist==");
+			console.log(this.zhlist);
+			// this.danYuanHao = this.zhlist[i][this.danyuanIndex[i]].dy;
+		
+		},
+		reduce(i){
+			if(this.zhlist[i].hlist.length < 2){//单元数量少于2时，不切换
+				return;
+			}
+			
+			if(this.carouselModel == 0){
+				this.carouselModel = this.zhlist[i].hlist.length - 1;
+			}else{
+				this.carouselModel --;
+			}
+			if( this.danyuanIndex[i] == 0){
+				this.danyuanIndex[i] = this.zhlist[i].hlist.length - 1;
+			}else{
+				this.danyuanIndex[i]--;
+			}
+			// this.danYuanHao = this.zhlist[i][this.danyuanIndex[i]].dy;
+		},
+		openQuick(i){
+			if(this.choosedArr[0].hlist.length != 0){
+				this.dialog = !this.dialog;
+				this.zh1Ix = i;
+			} else {
+				this.$message.error("请选择房屋!");
+			}
+		},
+		quickCreate(){
+			
+			this.$refs.form_piliang.validate()
+			if (this.valid_piliang) {
+				console.log(this.choosedArr)
+				
+				for(let i = 0; this.choosedArr.length > i; i++){
+					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
+						this.choosedArr[i].hlist[j].nsdj = this.nsdj;
+						this.choosedArr[i].hlist[j].nszj = (this.nsdj * this.choosedArr[i].hlist[j].jzmj).toFixed(2);
+					}
+					this.choosedArr[i].hlist=[];
+				}
+				this.removeChoosed()
+				console.log('mm',this.choosedArr)
+				this.dialog = !this.dialog;
+			} else {
+				// this.$message.error(this.$CT.ERR_NOT_NULL);
+			}
+			
+			
 		}
 	}
 };
@@ -702,4 +1132,101 @@ export default {
 		}
 	}
 }
+//楼盘表的-----
+		.stepper1{
+			.error--text{
+				color: rgb(85, 85, 85)!important;
+			}
+		}
+		.stepperA{
+			.v-carousel__item{
+				height: auto!important;
+				min-height:80px;
+				// max-height:calc(100% - 100px); 
+				max-height: calc(100vh - 100px); 
+				// max-height: 400x;
+			}
+		}
+		
+		.ps__rail-x {
+		  display: block;
+		  z-index: 99; /*大于fixed table 的z-index*/
+		}
+		.aaa{
+		  color:#3b8347;
+		  border: solid 1px #d1d4d6;
+		  text-align: center;
+		  background-color: #f56839;
+		  overflow-x: hidden;
+		}
+		.chaoChu{
+		  white-space: nowrap;
+		  overflow-x: scroll;
+		}
+		.chaoChu_col{
+		  display:inline-block;
+		  width: 100px;
+		  margin-right: 10px;
+		  margin-top: 12px;
+		}
+		
+		.neibu_col{
+		  position: relative;
+		  top: 0;
+		  height:100%;
+		  overflow-x: scroll;
+		  white-space: nowrap;
+		  padding: 0;
+		}
+		.classCard{
+		  /* background-color: #007ae1!important;
+		  color: #000; */
+		  width: 100px;
+		  height: 30px;
+		}
+		.classCardWu{
+		  width: 100px;
+		  height: 26px;
+		  border: dashed 1px #66CDAA;
+		}
+		.classCardWu2{
+		  width: 100px;
+		  height: 26px;
+		}
+		.spanZi{
+		  position: absolute;
+		  top:10%;
+		  bottom: 0%;
+		  left: 0;
+		  right: 0%;
+		  z-index: 4;
+		  font-weight: bold;
+		  color: #313131;
+		}
+		.spanZi_jg{
+		  position: absolute;
+		  bottom: 10%;
+		  left: 5%;
+		  right: 0%;
+		  z-index: 4;
+		  font-weight: bold;
+		  color: #313131;
+		}
+		
+		.spanIcon{
+		  position: absolute;
+		  left: 0%;
+		  z-index: 5
+		}
+		#bbb{
+		  padding: 0;
+		//   margin-top: 15.9px;
+		  margin-left: 10px;
+		  /*  */
+		  height: 50px;
+		}
+		.checkBox{
+		  display: inline;
+		}
+		//楼盘表的-----
 </style>
