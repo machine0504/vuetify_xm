@@ -137,7 +137,7 @@
 												
 											</template>
 										</v-expansion-panel-header>
-										<v-expansion-panel-content class="panel-content" style="padding: 0 0px 16px;">
+										<v-expansion-panel-content class="panel-content" style="margin-left: -20px;margin-right: -20px;">
 											<!-- <div v-for="(item2,j) in item.hlist" :key="j">{{item2.fh}}</div> -->
 											<!-- <v-row align="start" justify="center">
 												<v-chip class="ma-2" dark color="#f0ad4e" v-for="(item2,j) in item.hlist" :key="j">
