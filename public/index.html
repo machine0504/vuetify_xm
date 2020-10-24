@@ -16,7 +16,15 @@
 		<link href="assets/cdn/fonts.css" />
 		<link href="assets/cdn/jsdelivr.css" />
 		<link href="assets/cdn/cloudflare.css" />
-		<script type="text/javascript" src="./config.js"></script>
+		<script>
+			function randomFn(){
+				function ran() {
+					return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+				}
+				return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
+			}
+			document.write("<script type='text/javascript' src='./config.js?random=" + randomFn() + "'><\/script>");
+		</script>
 		<script type="text/javascript" src="./llqrcode.js"></script>
 		<script type="text/javascript" src="./baseConfig.js"></script>
 		<!-- 必特思维 -->

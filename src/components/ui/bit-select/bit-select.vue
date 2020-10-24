@@ -98,6 +98,13 @@ export default {
 		};
 	},
 	created() {
+		//items key转换成string
+		this.items.forEach(val=>{
+			if(typeof val[this.itemValue] == 'number'){
+				val[this.itemValue] = val[this.itemValue]+'';
+			}
+		})
+		
 		//默认选中第一
 		if(this.value!=''&&this.value){
 			this.selectVal = this.value;
@@ -106,7 +113,10 @@ export default {
 		}else{
 			this.selectVal = '';
 		}
-
+		
+		if(typeof this.selectVal == 'number'){
+			this.selectVal = this.selectVal+'';
+		}
 		this.$emit('input',this.selectVal);
 		this.$emit('change',this.selectVal);
 	},
@@ -120,6 +130,10 @@ export default {
 			}else{
 				this.selectVal = '';
 			}
+			
+			if(typeof this.selectVal == 'number'){
+				this.selectVal = this.selectVal+'';
+			}
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);
 		},
@@ -132,6 +146,10 @@ export default {
 				this.selectVal = this.items[0][this.itemValue];
 			}else{
 				this.selectVal = '';
+			}
+			
+			if(typeof this.selectVal == 'number'){
+				this.selectVal = this.selectVal+'';
 			}
 			this.$emit('input',this.selectVal);
 			this.$emit('change',this.selectVal);
