@@ -350,6 +350,11 @@ export default {
 
 	},
 	async beforeRouteLeave(to, from, next) {
+		this.yszjjgyh = "";
+		this.yszjjgzh = "";
+		this.bcysmj = 0;
+		this.bcysts = 0;
+		this.nsdj = null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
