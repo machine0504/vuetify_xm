@@ -512,10 +512,12 @@ export default {
 		async updateAppFn() {
 			let _this = this;
 			if (window.cordova && !this.appShow) {
+				
 				//android更新
 				if (/(Android)/i.test(navigator.userAgent)) {
 					console.log('进入cordova');
 					document.addEventListener( 'deviceready', () => {
+						 
 							console.log('cordova初始化完成');
 							cordova.getAppVersion.getVersionNumber().then(async version => {
 									//当前版本
