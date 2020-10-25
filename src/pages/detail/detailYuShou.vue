@@ -156,7 +156,7 @@
 									<v-card-text class="pb-0">
 										<v-row>
 											<v-col cols="12" class="py-0">
-												<bit-input required auto-grow label="拟售单价(元)" v-model="nsdj" :rules="formRules.float2Rules"
+												<bit-input required auto-grow label="拟售单价(元/㎡)" v-model="nsdj" :rules="formRules.float2Rules"
 												 clearable></bit-input>
 											</v-col>
 										</v-row>
@@ -366,6 +366,9 @@ export default {
 		next();
 	},
 	methods: {
+		roundFun(value, n){
+			return Math.round(value*Math.pow(10,n))/Math.pow(10,n)
+		},
 		removeChoosed(){
 			for(let i = 0; this.zhlist.length > i; i++){
 				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
@@ -442,7 +445,6 @@ export default {
 						for(let l = 0; this.zhlist[i].hlist.length > l; l++){
 							for(let j = 0; this.zhlist[i].hlist[l].c.length > j; j++){
 								for(let k = 0; this.zhlist[i].hlist[l].c[j].h.length > k; k++){
-									console.log('hu',this.zhlist[i].hlist[l].c[j].h[k].fh)
 									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"chooseFang",false);
 									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"choose","true");
 									Vue.set(this.zhlist[i].hlist[l].c[j].h[k],"syq","true");
@@ -454,7 +456,8 @@ export default {
 							this.allChoose[i]=false
 						}
 					}
-					console.log("this.zhlist",this.zhlist)
+					this.roundFun(this.bcysmj,2)
+					// console.log("this.zhlist",this.zhlist)
 					
 					this.businessinfo=res1.businessinfo;
 					this.jdqlData = res1.jd_ql.syq;
@@ -482,6 +485,7 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
+			
 			await document.activeElement.blur();
 			if (this.$refs.form.validate()) {
 				await this.$loading.show();
@@ -502,17 +506,21 @@ export default {
 						}
 					}
 				}
+				
+				delete this.listData.jd_ql["dyq"]
+				delete this.listData.jd_ql["xzq"]
+				delete this.listData.jd_ql["yyq"]
 				for(let i = 0; this.jdgrNum > i; i++){
 					let data = JSON.parse(JSON.stringify(this.listData.jd_ql.syq[i]));
-					for(let j = 0; this.listData.jd_ql.dyq.length > j; j++){
-						if(data.grxh == this.listData.jd_ql.dyq[j].grxh){
-							this.listData.jd_ql.dyq[j].gyqk = data.gyqk;
-							this.listData.jd_ql.dyq[j].qlxz = data.qlxz;
-							this.listData.jd_ql.dyq[j].qllx = data.qllx;
-							this.listData.jd_ql.dyq[j].qlqsrq = data.qlqsrq;
-							this.listData.jd_ql.dyq[j].qljsrq = data.qljsrq;
-						}
-					}
+					// for(let j = 0; this.listData.jd_ql.dyq.length > j; j++){
+					// 	if(data.grxh == this.listData.jd_ql.dyq[j].grxh){
+					// 		this.listData.jd_ql.dyq[j].gyqk = data.gyqk;
+					// 		this.listData.jd_ql.dyq[j].qlxz = data.qlxz;
+					// 		this.listData.jd_ql.dyq[j].qllx = data.qllx;
+					// 		this.listData.jd_ql.dyq[j].qlqsrq = data.qlqsrq;
+					// 		this.listData.jd_ql.dyq[j].qljsrq = data.qljsrq;
+					// 	}
+					// }
 					for(let j = 0; this.listData.jd_ql.syq.length > j; j++){
 						if(data.grxh == this.listData.jd_ql.syq[j].grxh){
 							this.listData.jd_ql.syq[j].gyqk = data.gyqk;
@@ -522,31 +530,63 @@ export default {
 							this.listData.jd_ql.syq[j].qljsrq = data.qljsrq;
 						}
 					}
-					for(let j = 0; this.listData.jd_ql.xzq.length > j; j++){
-						if(data.grxh == this.listData.jd_ql.xzq[j].grxh){
-							this.listData.jd_ql.xzq[j].gyqk = data.gyqk;
-							this.listData.jd_ql.xzq[j].qlxz = data.qlxz;
-							this.listData.jd_ql.xzq[j].qllx = data.qllx;
-							this.listData.jd_ql.xzq[j].qlqsrq = data.qlqsrq;
-							this.listData.jd_ql.xzq[j].qljsrq = data.qljsrq;
-						}
-					}
-					for(let j = 0; this.listData.jd_ql.yyq.length > j; j++){
-						if(data.grxh == this.listData.jd_ql.yyq[j].grxh){
-							this.listData.jd_ql.yyq[j].gyqk = data.gyqk;
-							this.listData.jd_ql.yyq[j].qlxz = data.qlxz;
-							this.listData.jd_ql.yyq[j].qllx = data.qllx;
-							this.listData.jd_ql.yyq[j].qlqsrq = data.qlqsrq;
-							this.listData.jd_ql.yyq[j].qljsrq = data.qljsrq;
-						}
+					// for(let j = 0; this.listData.jd_ql.xzq.length > j; j++){
+					// 	if(data.grxh == this.listData.jd_ql.xzq[j].grxh){
+					// 		this.listData.jd_ql.xzq[j].gyqk = data.gyqk;
+					// 		this.listData.jd_ql.xzq[j].qlxz = data.qlxz;
+					// 		this.listData.jd_ql.xzq[j].qllx = data.qllx;
+					// 		this.listData.jd_ql.xzq[j].qlqsrq = data.qlqsrq;
+					// 		this.listData.jd_ql.xzq[j].qljsrq = data.qljsrq;
+					// 	}
+					// }
+					// for(let j = 0; this.listData.jd_ql.yyq.length > j; j++){
+					// 	if(data.grxh == this.listData.jd_ql.yyq[j].grxh){
+					// 		this.listData.jd_ql.yyq[j].gyqk = data.gyqk;
+					// 		this.listData.jd_ql.yyq[j].qlxz = data.qlxz;
+					// 		this.listData.jd_ql.yyq[j].qllx = data.qllx;
+					// 		this.listData.jd_ql.yyq[j].qlqsrq = data.qlqsrq;
+					// 		this.listData.jd_ql.yyq[j].qljsrq = data.qljsrq;
+					// 	}
+					// }
+				}
+				
+				var a ;
+				for(let i = 0;this.listData.jd_gr.length > i; i++){
+					if(this.listData.jd_gr[i].qllb == "所有权"){
+						a = this.listData.jd_gr[i]
 					}
 				}
+				
+				let zlist = this.listData.jd_f.zhlist
+				
+				for(let i = 0; zlist.length > i; i++){
+					// console.log(zlist)
+					let hlist = [];
+					// zlist[i].xqyh = zlist[i].xq
+					for(let j = 0; zlist[i].hlist.length > j; j++){
+						for(let k = 0; zlist[i].hlist[j].c.length > k; k++){
+							for(let l = 0; zlist[i].hlist[j].c[k].h.length > l; l++){
+								hlist.push(zlist[i].hlist[j].c[k].h[l])
+							}
+						}
+					}
+					
+					zlist[i].hlist = hlist
+				}
+				this.listData.jd_f.zhlist = zlist;
+				
+				this.listData.jd_gr=[]
+				this.listData.jd_gr.push(a)
 				this.listData.businessinfo.yszjjgyh=this.businessinfo.yszjjgyh;
 				this.listData.businessinfo.yszjjgjgzh=this.businessinfo.yszjjgjgzh;
 				console.log("listData1111");
 				console.log(this.listData);
 				await this.$api.saveData(this.listData).then(async res => {
 						this.ywbh = res;
+						for(let i = 0; this.listData.jd_f.zhlist.length > i; i++){
+							var a = this.$bit.housesGroupFn(this.listData.jd_f.zhlist[i].hlist).dy;
+							this.listData.jd_f.zhlist[i].hlist = a
+						}
 						callback();
 					}).catch(async err => {
 						await this.$loading.hide();
@@ -563,7 +603,7 @@ export default {
 					if(this.htwh){
 						this.$bit.router.push(`${this.htwh.lj}`);
 					}else{
-						console.log(123)
+						// console.log(123)
 						this.getZjlbFn();
 					}
 				});
@@ -802,7 +842,8 @@ export default {
 				for(let i = 0; this.choosedArr.length > i; i++){
 					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
 						this.choosedArr[i].hlist[j].nsdj = this.nsdj;
-						this.choosedArr[i].hlist[j].nszj = (this.nsdj * this.choosedArr[i].hlist[j].jzmj).toFixed(2);
+						this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
+						
 					}
 					this.choosedArr[i].hlist=[];
 				}

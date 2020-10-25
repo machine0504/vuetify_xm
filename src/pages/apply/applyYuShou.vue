@@ -76,7 +76,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系电话" v-model="gr.lxdh"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="微信号" v-model="gr.wxno"></bit-input></v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系地址" v-model="gr.lxdz"></bit-input></v-col>
+											<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input label="联系地址" v-model="gr.lxdz"></bit-input></v-col> -->
 										</v-row>
 									</v-card-text>
 								</div>
@@ -224,7 +224,7 @@
 									<v-card-text class="pb-0">
 										<v-row>
 											<v-col cols="12" class="py-0">
-												<bit-input required auto-grow label="拟售单价(元)" v-model="nsdj" :rules="formRules.float2Rules"
+												<bit-input required auto-grow label="拟售单价(元/㎡)" v-model="nsdj" :rules="formRules.float2Rules"
 												 clearable></bit-input>
 											</v-col>
 										</v-row>
@@ -464,6 +464,9 @@ export default {
 		next();
 	},
 	methods: {
+		roundFun(value, n){
+			return Math.round(value*Math.pow(10,n))/Math.pow(10,n)
+		},
 		removeChoosed(){
 			for(let i = 0; this.zhlist.length > i; i++){
 				for(let l = 0; this.zhlist[i].hlist.length > l; l++){
@@ -510,7 +513,7 @@ export default {
 			}
 
 			this.zhlist = JSON.parse(this.$bit.storage.getItem('_choosedArr'));
-			console.log(this.zhlist)
+			// console.log(this.zhlist)
 			var a;
 			for(let i = 0; this.zhlist.length > i; i++){
 				
@@ -528,8 +531,11 @@ export default {
 					this.allChoose[i]=false
 				}
 			}
-			// this.bcysmj = this.bcysmj.toFixed(2)
-			console.log("this.zhlist",this.zhlist)
+			this.bcysmj = this.roundFun(this.bcysmj,2)
+			
+			
+			
+			// console.log("this.zhlist",this.zhlist)
 			//必须得登录
 			if(!this.$bit.storage.getItem('isToken')){
 				this.$confirm('你还没有登陆,请先登录!',[{text:'知道了'}])
@@ -673,7 +679,7 @@ export default {
 						syq.qljsrq = this.jdrData[i].qljsrq;
 						syq.qlqsrq = this.jdrData[i].qlqsrq;
 						syq.gyqk = "单独所有";
-						syq.bcysmj = this.bcysmj.toFixed(2);
+						syq.bcysmj = this.bcysmj;
 						syq.bcysts = this.bcysts;
 						// syq.wqqk = this.jdrData[i].wqqk;
 
@@ -687,7 +693,7 @@ export default {
 				let zlist = this.zhlist
 				
 				for(let i = 0; zlist.length > i; i++){
-					console.log(zlist)
+					// console.log(zlist)
 					let hlist = [];
 					zlist[i].xqyh = zlist[i].xq
 					for(let j = 0; zlist[i].hlist.length > j; j++){
@@ -968,8 +974,8 @@ export default {
 				this.danyuanIndex[i]++;
 			}
 			
-			console.log("zhlist==");
-			console.log(this.zhlist);
+			// console.log("zhlist==");
+			// console.log(this.zhlist);
 			// this.danYuanHao = this.zhlist[i][this.danyuanIndex[i]].dy;
 		
 		},
@@ -1002,17 +1008,18 @@ export default {
 			
 			this.$refs.form_piliang.validate()
 			if (this.valid_piliang) {
-				console.log(this.choosedArr)
+				// console.log(this.choosedArr)
 				
 				for(let i = 0; this.choosedArr.length > i; i++){
 					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
-						this.choosedArr[i].hlist[j].nsdj = this.nsdj;
-						this.choosedArr[i].hlist[j].nszj = (this.nsdj * this.choosedArr[i].hlist[j].jzmj).toFixed(2);
+						this.choosedArr[i].hlist[j].nsdj = this.roundFun(this.nsdj,2);
+						this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
+						
 					}
 					this.choosedArr[i].hlist=[];
 				}
 				this.removeChoosed()
-				console.log('mm',this.choosedArr)
+				// console.log('mm',this.choosedArr)
 				this.dialog = !this.dialog;
 			} else {
 				// this.$message.error(this.$CT.ERR_NOT_NULL);
