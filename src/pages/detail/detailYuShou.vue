@@ -456,8 +456,7 @@ export default {
 							this.allChoose[i]=false
 						}
 					}
-					this.roundFun(this.bcysmj,2)
-					// console.log("this.zhlist",this.zhlist)
+					this.bcysmj=this.roundFun(this.bcysmj,2)
 					
 					this.businessinfo=res1.businessinfo;
 					this.jdqlData = res1.jd_ql.syq;
@@ -512,6 +511,19 @@ export default {
 				delete this.listData.jd_ql["yyq"]
 				for(let i = 0; this.jdgrNum > i; i++){
 					let data = JSON.parse(JSON.stringify(this.listData.jd_ql.syq[i]));
+					var syq = {}
+					syq.grqch = data.grqch;
+					syq.zjhm = data.zjhm;
+					syq.qllx = data.qllx;
+					syq.qlxz = data.qlxz;
+					syq.qllb = data.qllb;
+					syq.qljsrq = data.qljsrq;
+					syq.qlqsrq = data.qlqsrq;
+					syq.gyqk = data.gyqk;
+					syq.bcysmj = this.bcysmj;
+					syq.bcysts = this.bcysts;
+					this.listData.jd_ql["syq"]=[]
+					this.listData.jd_ql["syq"].push(syq)
 					// for(let j = 0; this.listData.jd_ql.dyq.length > j; j++){
 					// 	if(data.grxh == this.listData.jd_ql.dyq[j].grxh){
 					// 		this.listData.jd_ql.dyq[j].gyqk = data.gyqk;
@@ -521,15 +533,15 @@ export default {
 					// 		this.listData.jd_ql.dyq[j].qljsrq = data.qljsrq;
 					// 	}
 					// }
-					for(let j = 0; this.listData.jd_ql.syq.length > j; j++){
-						if(data.grxh == this.listData.jd_ql.syq[j].grxh){
-							this.listData.jd_ql.syq[j].gyqk = data.gyqk;
-							this.listData.jd_ql.syq[j].qlxz = data.qlxz;
-							this.listData.jd_ql.syq[j].qllx = data.qllx;
-							this.listData.jd_ql.syq[j].qlqsrq = data.qlqsrq;
-							this.listData.jd_ql.syq[j].qljsrq = data.qljsrq;
-						}
-					}
+					// for(let j = 0; this.listData.jd_ql.syq.length > j; j++){
+					// 	if(data.grxh == this.listData.jd_ql.syq[j].grxh){
+					// 		this.listData.jd_ql.syq[j].gyqk = data.gyqk;
+					// 		this.listData.jd_ql.syq[j].qlxz = data.qlxz;
+					// 		this.listData.jd_ql.syq[j].qllx = data.qllx;
+					// 		this.listData.jd_ql.syq[j].qlqsrq = data.qlqsrq;
+					// 		this.listData.jd_ql.syq[j].qljsrq = data.qljsrq;
+					// 	}
+					// }
 					// for(let j = 0; this.listData.jd_ql.xzq.length > j; j++){
 					// 	if(data.grxh == this.listData.jd_ql.xzq[j].grxh){
 					// 		this.listData.jd_ql.xzq[j].gyqk = data.gyqk;
@@ -549,6 +561,7 @@ export default {
 					// 	}
 					// }
 				}
+				
 				
 				var a ;
 				for(let i = 0;this.listData.jd_gr.length > i; i++){
