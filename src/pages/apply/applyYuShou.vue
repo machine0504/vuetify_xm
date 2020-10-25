@@ -717,8 +717,9 @@ export default {
 							var a = this.$bit.housesGroupFn(this.zhlist[i].hlist).dy;
 							this.zhlist[i].hlist = a
 						}
-						
+						await this.$message.success('保存成功!');
 						callback();
+						
 					}).catch(async err => {
 						await this.$loading.hide();
 					});
