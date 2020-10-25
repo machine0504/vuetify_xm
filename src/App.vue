@@ -517,10 +517,10 @@ export default {
 					console.log('进入cordova');
 					document.addEventListener( 'deviceready', () => {
 						   var success = function(status) {
-						           console('清理缓存成功: ' + status);
+						           alert('清理缓存成功: ' + status);
 						       };
 						       var error = function(status) {
-						           console('清理缓存失败: ' + status);
+						           alert('清理缓存失败: ' + status);
 						       };
 						       window.CacheClear(success, error);
 							console.log('cordova初始化完成');
