@@ -84,9 +84,10 @@
         <v-btn @click="printBtnClick"
                fixed
                fab
-               bottom
+               top
                right
                dark
+               style="margin-top:100px;margin-right:-50px;"
                :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_3' "
                color="indigo">
             打印
@@ -95,9 +96,10 @@
         <v-btn @click="pdfBtnClick"
                fixed
                fab
-               bottom
+               top
                right
                dark
+               style="margin-top:100px;margin-right:-50px;"
                :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_2'"
                color="green">
             预览
@@ -107,9 +109,10 @@
                v-show="isEditable"
                fixed
                fab
-               bottom
+               top
                right
                dark
+               style="margin-top:100px;margin-right:-50px;"
                class="btn_fab_r_2 "
                color="primary">
             保存

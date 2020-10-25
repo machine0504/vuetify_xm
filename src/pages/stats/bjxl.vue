@@ -36,7 +36,7 @@
                         <bit-input disabled auto-grow label="开始时间" v-model="list.starttime"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="开始时间" v-model="list.endtime"></bit-input>
+                        <bit-input disabled auto-grow label="结束时间" v-model="list.endtime"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
                         <bit-input disabled auto-grow label="业务大类" v-model="list.llywmc"></bit-input>

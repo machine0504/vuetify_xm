@@ -405,6 +405,7 @@ watch: {
         
     },
     async pay1(){
+
         let data = {};
         data.ywbh = this.ywbh;
         data.amount = this.zhiFuJinEr;
@@ -421,8 +422,16 @@ watch: {
             // console.log('发起下单');
             // console.log(res);
             // window.open(res.payUrl, '_blank');
-            this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
-            this.getPayList();
+            if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵生成二维码识别
+                this.$bit.router.replace('/shareZf', {
+                    share: encodeURIComponent(res.payUrl),
+                    shareType: ''
+                });
+            }else{
+                this.$bit.router.push('/goThreePage',{payUrl: res.payUrl});
+                this.getPayList();
+            }
+
             // this.$bit.router.back();
         });
     },

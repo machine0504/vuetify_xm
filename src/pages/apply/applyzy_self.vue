@@ -1,12 +1,13 @@
 <template>
 	<div class="page-apply-self" v-if="!isLoad">
+		<v-touch v-on:swipeleft="stepNext" v-on:swiperight="stepBack">
 		<!-- 上一步、下一步 -->
-		<div class="step-tools">
+		<!-- <div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
 			<span class="tool_none" title="上一步" v-else></span>
 			<span class="tool" title="下一步" v-if="ifNext(Step, groupData)" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="下一步" v-else></span>
-		</div>
+		</div> -->
 		<div class="step px-3">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
@@ -30,7 +31,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
+														<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 													</v-col>
 													<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -111,17 +112,17 @@
 			</div>
 		</div>
 		
-		<!-- <div class="pa-2" v-show="Step == 14">
+		<div class="pa-2" v-show="Step == 14">
 			<v-form ref="form14" lazy-validation>
 				
 				<div class="modules-div">
 					<template>
-						<ems :data="modulesData.kdxx"></ems>
+						<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
 						<span :class="inputGroup('EMS', 14)"></span>
 					</template>
 				</div>
 			</v-form>
-		</div> -->
+		</div>
 
 		
 		<div class="pa-2" v-show="Step == 5">
@@ -190,39 +191,44 @@
 					</div>
 				</template>
 			</v-form>
-			<!-- 按钮 -->
-			<div class="modules-div">
-				<template v-if="btnType.btns.length > 0 && isFQR == '是'">
-					<div class="btn-div">
-						<v-row justify="center">
-							<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
-								<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
-								<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
-									<v-btn
-										v-for="(btn, index) in btnType.btns"
-										:key="index"
-										class="px-5 mx-2"
-										x-large
-										min-width="100"
-										dark
-										:color="btn.color ? btn.color : '#FF9652'"
-										@click="btn.fn"
-									>
-										{{ btn.str }}
-									</v-btn>
-								</div>
-							</v-col>
-						</v-row>
-					</div>
-				</template>
-			</div>
 		</div>
 
-		
+		<!-- 按钮 -->
+		<div class="classbts">
+			<template v-if="btnType.btns.length > 0 && isFQR == '是'">
+				<div class="btn-div">
+					<v-row justify="center">
+						<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
+							<bit-tip :tip="btnType.tip" center nowrap></bit-tip>
+							<div class="mt-2" style="display: flex;justify-content: center;align-items: center;width: 100%;">
+								<v-btn
+									v-for="(btn, index) in btnType.btns"
+									:key="index"
+									class="px-5 mx-2"
+									x-large
+									min-width="100"
+									dark
+									:color="btn.color ? btn.color : '#FF9652'"
+									@click="btn.fn"
+								>
+									{{ btn.str }}
+								</v-btn>
+							</div>
+						</v-col>
+					</v-row>
+				</div>
+			</template>
+		</div>
+		</v-touch>
 	</div>
 </template>
 
 <script>
+import Vue from 'vue'
+//VueTouch鼠標滑動
+import VueTouch from 'vue-touch'
+Vue.use(VueTouch, {name: 'v-touch'})
+
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import ydGr from '@/components/modules/yd-gr.vue';
@@ -242,7 +248,8 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
-		ht
+		ht,
+		ems
 	},
 	data() {
 		return {
@@ -349,6 +356,9 @@ export default {
 			window.scrollTo(0, 0);
 			for (let i = 0; this.groupData.length > i; i++) {
 				if (this.groupData[i].key == this.Step) {
+					if(i == 0){//向右滑到底了就不能再滑了
+						return;
+					}
 					this.Step = this.groupData[i - 1].key;
 					break;
 				}
@@ -361,6 +371,9 @@ export default {
 					window.scrollTo(0, 0);
 					for (let i = 0; this.groupData.length > i; i++) {
 						if (this.groupData[i].key == this.Step) {
+							if(i == this.groupData.length-1){//向左滑到底了就不能再滑了
+								return;
+							}
 							i++;
 							this.Step = this.groupData[i].key;
 							break;
@@ -580,10 +593,10 @@ export default {
 					this.modulesData = await this.$bit.modulesData(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
+					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 					//获取房屋信息之后先保存一次即先生成业务编号
 					await this.$api.saveData(this.modulesData).then(async res1 => {
 						this.ywbh = res1;
-						
 						await this.getRightHolderConfirmData(async ()=>{
 							//20200928 新需求：要新增发起人的判断
 							//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
@@ -637,23 +650,29 @@ export default {
 												// if(callback){callback()}
 											} else {
 												
-												//ems-----------
-												if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
-													this.modulesData.kdxx = [];
-													let kdxx = {};
-													kdxx.grqch = '';
-													kdxx.yzbm = '';
-													kdxx.yddhhm = '';
-													kdxx.lxs = '';
-													kdxx.lxshi = '';
-													kdxx.lxqx = '';
-													kdxx.lxxxdz = '';
-													kdxx.shm = '已登';
-													this.modulesData.kdxx.push(kdxx);
+												//初始化EMS 默认值为空
+												let yd_kdxx_exist = false;
+												let jd_kdxx_exist = false;
+												this.modulesData.kdxx.forEach(val=>{
+													if(val.kdxx.lb=='已登快递信息'){
+														yd_kdxx_exist = true;
+													}
+												});
+												if(!yd_kdxx_exist){
+													this.modulesData.kdxx.push({
+														grqch:'',
+														yzbm:'',
+														yddhhm:'',
+														lxs:'',
+														lxshi:'',
+														lxqx:'',
+														lxxxdz:'',
+														lb:'已登快递信息'
+													})
 												}
-												//ems-----------
 
-												//非限制权
+												//非限制权 还没写
+												//。。。。
 												//如果是单位添加代理人
 												await this.addAgentFn('yd');
 												this.isLoad = false;
@@ -789,7 +808,8 @@ export default {
 						//已登只有一个人
 						if (yd_gr_arr.length == 1) {
 							this.btnType = {
-								tip: '确认以上信息如实有效!',
+								// tip: '确认以上信息如实有效!',
+								tip: '',
 								btns: [
 									{
 										str: `分享二维码给${this.jdStr}`,
@@ -815,7 +835,8 @@ export default {
 							};
 						} else if (yd_gr_arr.length > 1) {
 							this.btnType = {
-								tip: '确认以上信息如实有效!',
+								// tip: '确认以上信息如实有效!',
+								tip: '',
 								btns: [
 									{
 										str: `分享二维码给其他${this.ydStr}同意`,
@@ -874,23 +895,24 @@ export default {
 		},
 		//保存业务
 		async saveFn(callback) {
-			// console.log(this.groupData)
-			// for(let i = 0; this.groupData.length>0; i++){
-			// 	console.log(111)
-			// 	console.log(this.groupData[i])
-			// 	let formB = "form" + this.groupData[i].key;
-			// 	console.log(222)
-			// 	if(this.$refs[formB].validate()){
+			console.log(this.groupData)
+			for(let i = 0; this.groupData.length>0; i++){
+				console.log(111)
+				console.log(this.groupData[i])
+				let formB = "form" + this.groupData[i].key;
+				console.log(222)
+				if(this.$refs[formB]){
+					if(this.$refs[formB].validate()){
 
-			// 	}else{
-			// 		await this.$loading.hide();
-			// 		this.Step = this.groupData[i].key;
-			// 		await this.$bit.scrollToErr();
-			// 		await this.$message.warning("有必填项未填！");
-			// 		return;
-			// 	}
-
-			// }
+					}else{
+						await this.$loading.hide();
+						this.Step = this.groupData[i].key;
+						await this.$bit.scrollToErr();
+						await this.$message.warning("有必填项未填！");
+						return;
+					}
+				}
+			}
 
 			await document.activeElement.blur();
 			let formA = 'form' + this.Step;
@@ -915,6 +937,17 @@ export default {
 				this.modulesData.zjr = [];
 				this.bzjgData.zjrlb = '资金托管';
 				this.modulesData.zjr.push(this.bzjgData);
+				
+				//如果快递信息未填 全称 地址 电话
+				this.modulesData.kdxx.forEach(val=>{
+					if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
+						val.lxs = '';
+						val.lxshi = '';
+						val.lxqx = '';
+						val.lb = '';
+					}
+				});
+				
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
@@ -1003,6 +1036,23 @@ export default {
 		//签名确认
 		async signature(callback) {
 			//表单验证通过之后，在签名
+			for(let i = 0; this.groupData.length>0; i++){
+				console.log(111)
+				console.log(this.groupData[i])
+				let formB = "form" + this.groupData[i].key;
+				console.log(222)
+				if(this.$refs[formB]){
+					if(this.$refs[formB].validate()){
+
+					}else{
+						await this.$loading.hide();
+						this.Step = this.groupData[i].key;
+						await this.$bit.scrollToErr();
+						await this.$message.warning("有必填项未填！");
+						return;
+					}
+				}
+			}
 			let formA = 'form' + this.Step;
 			if (this.$refs[formA].validate()) {
 				await this.$signature()
@@ -1039,20 +1089,20 @@ export default {
 			}
 		},
 		//下一步填写合同
-		async goNextFn() {
-			await this.$loading.show();
-			await this.saveFn(async () => {
-				await this.getRightHolderConfirmData(async () => {
-					await this.queryhtpageFn(async () => {
-						if (this.htwh) {
-							await this.$bit.router.push(`${this.htwh[0].lj}`);
-						} else {
-							await this.getZjlbFn();
-						}
-					});
-				});
-			});
-		},
+		// async goNextFn() {
+		// 	await this.$loading.show();
+		// 	await this.saveFn(async () => {
+		// 		await this.getRightHolderConfirmData(async () => {
+		// 			await this.queryhtpageFn(async () => {
+		// 				if (this.htwh) {
+		// 					await this.$bit.router.push(`${this.htwh[0].lj}`);
+		// 				} else {
+		// 					await this.getZjlbFn();
+		// 				}
+		// 			});
+		// 		});
+		// 	});
+		// },
 		//分享二维码
 		async shareFn(str, path, param) {
 			if (str && path) {
@@ -1080,7 +1130,13 @@ export default {
 .page-apply-self {
 	margin-top: 50px;
 	font-size: 14px;
-
+	.classbts{
+		position: fixed;
+		margin-left: auto;
+		margin-right: auto;
+		width: 100%;
+		bottom: 0px;
+	}
 	.modules-content {
 		margin: 8px auto;
 	}
