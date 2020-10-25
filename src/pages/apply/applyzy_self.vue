@@ -30,7 +30,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务大类" v-model="ywdy.ywdy.hdmc"></bit-input></v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" item-text="hdmc" item-value="ywdyxh"></bit-select>
+														<bit-select label="业务细类" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 													</v-col>
 													<template v-if="ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -111,17 +111,17 @@
 			</div>
 		</div>
 		
-		<!-- <div class="pa-2" v-show="Step == 14">
+		<div class="pa-2" v-show="Step == 14">
 			<v-form ref="form14" lazy-validation>
 				
 				<div class="modules-div">
 					<template>
-						<ems :data="modulesData.kdxx"></ems>
+						<ems :data="modulesData.kdxx" :isYd="'是'"></ems>
 						<span :class="inputGroup('EMS', 14)"></span>
 					</template>
 				</div>
 			</v-form>
-		</div> -->
+		</div>
 
 		
 		<div class="pa-2" v-show="Step == 5">
@@ -242,7 +242,8 @@ export default {
 		ydQl,
 		upLoad,
 		gh,
-		ht
+		ht,
+		ems
 	},
 	data() {
 		return {
@@ -580,10 +581,10 @@ export default {
 					this.modulesData = await this.$bit.modulesData(res);
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
+					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 					//获取房屋信息之后先保存一次即先生成业务编号
 					await this.$api.saveData(this.modulesData).then(async res1 => {
 						this.ywbh = res1;
-						
 						await this.getRightHolderConfirmData(async ()=>{
 							//20200928 新需求：要新增发起人的判断
 							//根据业务编号获取业务详情并判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
@@ -637,23 +638,29 @@ export default {
 												// if(callback){callback()}
 											} else {
 												
-												//ems-----------
-												if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
-													this.modulesData.kdxx = [];
-													let kdxx = {};
-													kdxx.grqch = '';
-													kdxx.yzbm = '';
-													kdxx.yddhhm = '';
-													kdxx.lxs = '';
-													kdxx.lxshi = '';
-													kdxx.lxqx = '';
-													kdxx.lxxxdz = '';
-													kdxx.shm = '已登';
-													this.modulesData.kdxx.push(kdxx);
+												//初始化EMS 默认值为空
+												let yd_kdxx_exist = false;
+												let jd_kdxx_exist = false;
+												this.modulesData.kdxx.forEach(val=>{
+													if(val.kdxx.lb=='已登快递信息'){
+														yd_kdxx_exist = true;
+													}
+												});
+												if(!yd_kdxx_exist){
+													this.modulesData.kdxx.push({
+														grqch:'',
+														yzbm:'',
+														yddhhm:'',
+														lxs:'',
+														lxshi:'',
+														lxqx:'',
+														lxxxdz:'',
+														lb:'已登快递信息'
+													})
 												}
-												//ems-----------
 
-												//非限制权
+												//非限制权 还没写
+												//。。。。
 												//如果是单位添加代理人
 												await this.addAgentFn('yd');
 												this.isLoad = false;
@@ -915,6 +922,17 @@ export default {
 				this.modulesData.zjr = [];
 				this.bzjgData.zjrlb = '资金托管';
 				this.modulesData.zjr.push(this.bzjgData);
+				
+				//如果快递信息未填 全称 地址 电话
+				this.modulesData.kdxx.forEach(val=>{
+					if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
+						val.lxs = '';
+						val.lxshi = '';
+						val.lxqx = '';
+						val.lb = '';
+					}
+				});
+				
 				//保存
 				await this.$api.saveData(this.modulesData).then(async res => {
 						this.ywbh = res;
@@ -1039,20 +1057,20 @@ export default {
 			}
 		},
 		//下一步填写合同
-		async goNextFn() {
-			await this.$loading.show();
-			await this.saveFn(async () => {
-				await this.getRightHolderConfirmData(async () => {
-					await this.queryhtpageFn(async () => {
-						if (this.htwh) {
-							await this.$bit.router.push(`${this.htwh[0].lj}`);
-						} else {
-							await this.getZjlbFn();
-						}
-					});
-				});
-			});
-		},
+		// async goNextFn() {
+		// 	await this.$loading.show();
+		// 	await this.saveFn(async () => {
+		// 		await this.getRightHolderConfirmData(async () => {
+		// 			await this.queryhtpageFn(async () => {
+		// 				if (this.htwh) {
+		// 					await this.$bit.router.push(`${this.htwh[0].lj}`);
+		// 				} else {
+		// 					await this.getZjlbFn();
+		// 				}
+		// 			});
+		// 		});
+		// 	});
+		// },
 		//分享二维码
 		async shareFn(str, path, param) {
 			if (str && path) {
