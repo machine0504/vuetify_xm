@@ -356,13 +356,15 @@ export default {
 			} else if (angle > 45 && angle < 135) {
 				console.log("向下");
 				result = 2; //向下
-			} else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
+			} else if ((angle >= 175 && angle <= 180) || (angle >= -180 && angle < -175)) {
 				console.log("向左");
+				console.log(angle);
 				if(this.ifChangeDanyuan == true){//向左滑到底切换单元
 				  this.stepNext();
 				}
-			} else if (angle >= -45 && angle <= 45) {
+			} else if (angle >= -10 && angle <= 10) {
 				console.log("向右");
+				console.log(angle);
 				if(this.ifChangeDanyuan == true){//向右滑到底切换单元
 				  this.stepBack();
 				}
