@@ -1452,12 +1452,12 @@ export default {
 </script>
 <style lang="scss" scoped>
 // .icon-text {
-//   overflow: hidden; /*自动隐藏文字*/
-//   text-overflow: ellipsis; /*文字隐藏后添加省略号*/
-//   white-space: nowrap; /*强制不换行*/
-//   width: 100%;
-//   display: inline-block;
-//   font-size: 14px;
+//   // overflow: hidden; /*自动隐藏文字*/
+//   // text-overflow: ellipsis; /*文字隐藏后添加省略号*/
+//   // white-space: nowrap; /*强制不换行*/
+//   // width: 100%;
+//   // display: inline-block;
+//   // font-size: 14px;
 // }
 .expan {
   .v-expansion-panel-content__wrap {

@@ -97,14 +97,14 @@
 				<bit-input required auto-grow label="总层数" v-model="zh1.zcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
-			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
+			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="地上层数" v-model="zh1.dscs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
 				 :disabled="!ifEdit"></bit-input>
 			</v-col>
 			<v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-input required auto-grow label="地下层数" v-model="zh1.dxcs" :rules="validateRules.intRules" maxlength="3" :counter="3" clearable
 				 :disabled="!ifEdit"></bit-input>
-			</v-col> -->
+			</v-col>
 			<!-- 建成年代：张老师说不要了 -->
 			<!-- <v-col :class="class_in" cols="12" sm="6" lg="4">
 				<bit-date label="建成年代" v-model="zh1.jcnd" :rules="validateRules.NOEmpty" :disabled="!ifEdit"></bit-date>
