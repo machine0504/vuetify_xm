@@ -456,9 +456,7 @@ export default {
 							this.allChoose[i]=false
 						}
 					}
-					this.roundFun(this.bcysmj,2)
-					// this.bcysmj.toFixed(2)
-					// console.log("this.zhlist",this.zhlist)
+					this.bcysmj=this.roundFun(this.bcysmj,2)
 					
 					this.businessinfo=res1.businessinfo;
 					this.jdqlData = res1.jd_ql.syq;
