@@ -62,6 +62,7 @@
 													</v-btn>
 												</div>
 											</div>
+											<v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn>
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
 											<!-- 审批意见 -->
@@ -156,6 +157,7 @@ export default {
 			ywbh:'',
 			ywmc:'',
 			spyjData:[],
+			ifTL:false,
 			processData:[
 				{
 					"cjrmc": null,//名称
@@ -224,6 +226,9 @@ export default {
 	},
 	async mounted() {
 		await this.$loading.show();
+		if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+			this.ifTL = true;
+		}
 		if(this.$route.query){
 			this.paramData = this.$route.query;
 			await this.getProcessFn();
@@ -232,9 +237,12 @@ export default {
 		await this.$loading.hide();
 	},
 	created() {
-
+		
 	},
 	methods: {
+		bdcqzBt(){
+
+		},
 		directionGet(index){
 			if(index == this.processData.length - 1){//最后一个
 				return "top"
