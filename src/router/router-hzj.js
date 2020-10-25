@@ -97,4 +97,12 @@ export default [
 		name: 'pdfView2',
 		component: () => import('../pages/pdfView/pdfView2')
 	},
+	{
+		path: '/shareZf',
+		name: 'shareZf',
+		component: () => import('@/pages/share/shareZf'),
+		meta: {
+			auth: true
+		}
+	}, 
 ] 

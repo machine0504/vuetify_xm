@@ -130,6 +130,8 @@ export default {
 	components: {},
 	data() {
 		return {
+			jzmj:[],
+			zts:[],
 			keyword:{
 				grqch:'',
 				zjhm:'',
@@ -196,6 +198,7 @@ export default {
 		// console.log(`scroll bar update`);
 		},
 		stepClick(item,val) {
+			this.danyuanIndex=0;
 			Vue.prototype.$loading.show();
 			if (val === this.stepNow) {
 				this.stepNow = 0
@@ -224,8 +227,18 @@ export default {
 						this.$message.error("该楼无房间,请重新选择");
 						return;
 					}
+					let jjzmj = 0;
+					let jzts = 0;
+					for(let i = 0; res.lpb.length > i; i++){
+						jjzmj += res.lpb[i].jzmj;
+						jzts += 1;
+					}
+					this.jzmj.push(jjzmj);
+					this.zts.push(jzts);
+					
 					this.listLpbData = this.$bit.housesGroupFn(res.lpb).dy;
 					this.danYuanHao = this.listLpbData[this.danyuanIndex].dy;
+					console.log(this.listLpbData)
 					for(let i = 0; this.listLpbData.length > i; i++){
 						for(let j = 0; this.listLpbData[i].c.length > j; j++){
 							for(let k = 0; this.listLpbData[i].c[j].h.length > k; k++){
@@ -435,6 +448,10 @@ export default {
         		data.fwxx = [];
 
 			for(let i = 0; choosedArr2.length > i; i++){
+				choosedArr2[i].jzmj = this.jzmj[i].toFixed(2)
+				if(!choosedArr2[i].zts){
+					choosedArr2[i].zts = this.zts[i]
+				}
 				for(let j = 0; choosedArr2[i].hlist.length > j; j++){
 					let aaa = {};
 					aaa.hxh = choosedArr2[i].hlist[j].hxh;

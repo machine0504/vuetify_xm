@@ -84,9 +84,10 @@
         <v-btn @click="printBtnClick"
                fixed
                fab
-               bottom
+               top
                right
                dark
+               style="margin-top:100px;margin-right:-50px;"
                :class="isEditable ? 'btn_fab_r_4' : 'btn_fab_r_3' "
                color="indigo">
             打印
@@ -95,9 +96,10 @@
         <v-btn @click="pdfBtnClick"
                fixed
                fab
-               bottom
+               top
                right
                dark
+               style="margin-top:100px;margin-right:-50px;"
                :class="isEditable ? 'btn_fab_r_3' : 'btn_fab_r_2'"
                color="green">
             预览
@@ -107,9 +109,10 @@
                v-show="isEditable"
                fixed
                fab
-               bottom
+               top
                right
                dark
+               style="margin-top:100px;margin-right:-50px;"
                class="btn_fab_r_2 "
                color="primary">
             保存
@@ -708,8 +711,10 @@ export default {
             this.$router.push(allUrl)
         },
         ywPdfPushTrigger() {
-            let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}`
-            http_no_response.post(pdfUrl)
+            setTimeout(() => {
+                let pdfUrl = `${window.baseConfig.baseUrl}/downloadContractByYwxhAndHtlx?ywbh=${this.ywbh}&htlx=${this.htlx}&justupload=1`
+                http_no_response.post(pdfUrl)
+            },0)
         },
         /**
          *  打印按钮
@@ -784,6 +789,11 @@ export default {
                 this.$message.success('保存成功')
             }
 
+            //调用pdf生成
+            if(isMsg){
+                this.ywPdfPushTrigger()
+            }
+
         },
         async saveContractOnInit() {
             let tmpYwInfo = {}
@@ -798,6 +808,8 @@ export default {
             if (resp) {
                 console.log('保存成功')
             }
+            //调用pdf生成
+            this.ywPdfPushTrigger()
         },
         /**
          *  获取编辑区域的dom
@@ -898,7 +910,7 @@ export default {
         window[INPUT_CLICK_HANDLER_NAME] = this.inputClickEventHandler
         window[CHECKBOX_CLICK_HANDLER_NAME] = this.checkboxClickEventHandler
         window[SWITCH_CLICK_HANDLER_NAME] = this.switchClickEventHandler
-        
+
 				//以组件形式调用
 				if(this.isComponent){
 					let urlObj = this.$bit.transformUrlToObj(this.urlStr)
@@ -935,7 +947,7 @@ export default {
 					    }
 					}
 				}
-				
+
         if (!this.templateId && this.ywbh && this.wdlb) {
             //查询合同模版列表
             getWdListByWdlbforYw(this.wdlb, this.ywbh).then(data => {
@@ -967,10 +979,6 @@ export default {
             this.$message.error('参数错误')
         }
     },
-    beforeRouteLeave(to, from, next) {
-        this.ywPdfPushTrigger()
-        next()
-    }
 }
 </script>
 
