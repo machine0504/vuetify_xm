@@ -99,8 +99,8 @@
 				:open-on-hover="$vuetify.breakpoint.mdAndUp"
 				transition="slide-x-reverse-transition"
 			>
-				<template v-slot:activator>
-					<v-btn @click="submit" color="blue darken-2" dark fab>
+				<template v-slot:activator >
+					<v-btn @click="submit" color="blue darken-2" dark fab style="bottom: 47px; right: -14px; width: 50px; height: 50px;">
 						<span>下一步</span>
 					</v-btn>
 				</template>

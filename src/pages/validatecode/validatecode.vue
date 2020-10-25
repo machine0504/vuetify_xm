@@ -153,9 +153,17 @@
 			</template>
 
 			<!-- EMS -->
-			<!-- <template v-if="autofill.indexOf('jd')!=-1">
-				<ems title="EMS" :data="modulesData.kdxx"></ems>
-			</template> -->
+			<template v-if="autofill.indexOf('yd')!=-1">
+				<ems title="EMS" :data="modulesData.kdxx" :isYd="'是'" :editAble="false"></ems>
+			</template>
+			<template v-if="autofill.indexOf('jd')!=-1">
+				<template v-if="ywdy.hddy.hdczqllb == '所有权'">
+					<ems title="EMS" :data="modulesData.kdxx" :isJd="'是'" :editAble="autofill == 'jd_syq' && hasDyqr != '是'"></ems>
+				</template>
+				<template v-if="ywdy.hddy.hdczqllb == '抵押权' && hasDyqr == '是'">
+					<ems title="EMS" :data="modulesData.kdxx" :isJd="'是'" :editAble="autofill == 'jd_dyq'"></ems>
+				</template>
+			</template>
 			
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
@@ -231,7 +239,7 @@ import ghd from '@/components/modules/ghd.vue';
 
 import ems from "@/components/modules/ems.vue";
 export default {
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems },
 	data() {
 		return {
 			formRules,
@@ -531,22 +539,6 @@ export default {
 						}
 					}
 					
-					//ems-----------
-					if((!this.modulesData.kdxx || this.modulesData.kdxx.length == 0 )&& this.autofill.indexOf('jd')!=-1){
-						this.modulesData.kdxx = [];
-						let kdxx = {};
-						kdxx.grqch = '';
-						kdxx.yzbm = '';
-						kdxx.yddhhm = '';
-						kdxx.lxs = '';
-						kdxx.lxshi = '';
-						kdxx.lxqx = '';
-						kdxx.lxxxdz = '';
-						kdxx.shm = '将登';
-						this.modulesData.kdxx.push(kdxx);
-					}
-					//ems-----------
-					
 					//付款方选项
 					this.modulesData.yd_gr.forEach(val => {
 						if ((val.grlb == '出让方' || val.grlb == '抵押人' || val.grlb == '承租方' || val.grlb == '被限制方') && val.khyh && val.yhzh) {
@@ -641,6 +633,25 @@ export default {
 									this.hasDyqr = '否';
 								}
 								console.log('是否有抵押权人1', this.hasDyqr);
+								//初始化EMS 默认值为空
+								let yd_kdxx_exist = false;
+								this.modulesData.kdxx.forEach(val=>{
+									if(val.lb=='已登快递信息'){
+										yd_kdxx_exist = true;
+									}
+								});
+								if(!yd_kdxx_exist){
+									this.modulesData.kdxx.push({
+										grqch:'',
+										yzbm:'',
+										yddhhm:'',
+										lxs:'',
+										lxshi:'',
+										lxqx:'',
+										lxxxdz:'',
+										lb:'已登快递信息',
+									})
+								}
 								this.isLoad = false;
 								await this.$loading.hide();
 							}
@@ -661,6 +672,25 @@ export default {
 												this.hasDyqr = '否';
 											}
 											console.log('是否有抵押权人2', this.hasDyqr);
+											//初始化EMS 默认值为空
+											let jd_kdxx_exist = false;
+											this.modulesData.kdxx.forEach(val=>{
+												if(val.lb=='将登快递信息'){
+													jd_kdxx_exist = true;
+												}
+											});
+											if(!jd_kdxx_exist){
+												this.modulesData.kdxx.push({
+													grqch:'',
+													yzbm:'',
+													yddhhm:'',
+													lxs:'',
+													lxshi:'',
+													lxqx:'',
+													lxxxdz:'',
+													lb:'将登快递信息',
+												})
+											}
 											this.isLoad = false;
 											await this.$loading.hide();
 										});
@@ -1332,6 +1362,16 @@ export default {
 				//组装数据
 				this.modulesData.ywxh = this.ywxh;
 				this.modulesData.ywbh = this.ywbh;
+				//如果快递信息未填 全称 地址 电话
+				this.modulesData.kdxx.forEach(val=>{
+					if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
+						val.lxs = '';
+						val.lxshi = '';
+						val.lxqx = '';
+						val.lb = '';
+					}
+				});
+				
 				await this.$api
 					.saveData(this.modulesData)
 					.then(async res => {

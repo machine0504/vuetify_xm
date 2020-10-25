@@ -250,9 +250,9 @@
 			</template>
 			
 			<!-- EMS -->
-			<!-- <template>
-				<ems title="EMS" :data="modulesData.kdxx"></ems>
-			</template> -->
+			<template v-if="modulesData.kdxx.length>0">
+				<ems title="EMS" :editAble="(roleTypeData.isYdXgr == '是' && roleTypeData.ydxgr_sfty != '同意')||(roleTypeData.roleJd != '抵押权人' && roleTypeData.isJdXgr == '是' && roleTypeData.jd_brsfty != '同意')||(roleTypeData.roleJd == '抵押权人' && roleTypeData.jd_brsfty != '同意')" :data="modulesData.kdxx" :isYd="roleTypeData.isYd"  :isJd="roleTypeData.isJd"></ems>
+			</template>
 			
 			<!-- 水电气有线电视过户-卖方 -->
 			<!-- <template>
@@ -376,7 +376,7 @@ import ems from '@/components/modules/ems.vue';
 import {updateContractContent} from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject:['refreshCurrentPageFn'],
-	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd },
+	components: { upLoad, ydGr, jdGr, ydF, jdF, ydQl, jdQl, ghd, ems },
 	data() {
 		return {
 			formRules,
@@ -1392,24 +1392,50 @@ export default {
 					}
 					if (callback) {
 						callback();
+					}else{
+						console.log(8888,(this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty != '同意')||(this.roleTypeData.roleJd != '抵押权人' && this.roleTypeData.isJdXgr == '是' && this.roleTypeData.jd_brsfty != '同意')||(this.roleTypeData.roleJd == '抵押权人' && this.roleTypeData.jd_brsfty != '同意'))
+						if((this.roleTypeData.isYdXgr == '是' && this.roleTypeData.yd_brsfty != '同意')||(this.roleTypeData.roleJd != '抵押权人' && this.roleTypeData.isJdXgr == '是' && this.roleTypeData.jd_brsfty != '同意')||(this.roleTypeData.roleJd == '抵押权人' && this.roleTypeData.jd_brsfty != '同意')){
+							//初始化EMS 默认值为空
+							let yd_kdxx_exist = false;
+							let jd_kdxx_exist = false;
+							this.modulesData.kdxx.forEach(val=>{
+								if(val.lb=='已登快递信息'){
+									yd_kdxx_exist = true;
+								}
+								if(val.lb=='将登快递信息'){
+									jd_kdxx_exist = true;
+								}
+							});
+							if(!yd_kdxx_exist){
+								this.modulesData.kdxx.push({
+									grqch:'',
+									yzbm:'',
+									yddhhm:'',
+									lxs:'',
+									lxshi:'',
+									lxqx:'',
+									lxxxdz:'',
+									lb:'已登快递信息'
+								})
+							}
+							if(!jd_kdxx_exist){
+								this.modulesData.kdxx.push({
+									grqch:'',
+									yzbm:'',
+									yddhhm:'',
+									lxs:'',
+									lxshi:'',
+									lxqx:'',
+									lxxxdz:'',
+									lb:'将登快递信息'
+								})
+							}
+						}
+						
+						this.isLoad = false;
+						await this.$loading.hide();
 					}
-					//ems-----------
-					if(!this.modulesData.kdxx || this.modulesData.kdxx.length == 0){
-						this.modulesData.kdxx = [];
-						let kdxx = {};
-						kdxx.grqch = '';
-						kdxx.yzbm = '';
-						kdxx.yddhhm = '';
-						kdxx.lxs = '';
-						kdxx.lxshi = '';
-						kdxx.lxqx = '';
-						kdxx.lxxxdz = '';
-						kdxx.shm = '已登';
-						this.modulesData.kdxx.push(kdxx);
-					}
-					//ems-----------
-					this.isLoad = false;
-					await this.$loading.hide();
+					
 				})
 				.catch(async err => {
 					await this.$loading.hide();
@@ -1460,16 +1486,15 @@ export default {
 						});
 					}
 				}
-				//ems-----------
-				//输出确认修改未选择EMS，数据保存不带默认的省、市、区(县)
-				for (let i = 0; this.modulesData.kdxx.length > i; i++) {
-					if (!this.modulesData.kdxx[i].grqch && !this.modulesData.kdxx[i].lxxxdz && !this.modulesData.kdxx[i].yddhhm) {
-						this.modulesData.kdxx[i].lxs = '';
-						this.modulesData.kdxx[i].lxshi = '';
-						this.modulesData.kdxx[i].lxqx = '';
+				//如果快递信息未填 全称 地址 电话
+				this.modulesData.kdxx.forEach(val=>{
+					if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
+						val.lxs = '';
+						val.lxshi = '';
+						val.lxqx = '';
+						val.lb = '';
 					}
-				}
-				//ems-----------
+				});
 				if (this.modulesData.yd_gr.length > 0) {
 					this.modulesData.yd_gr.forEach(val => {
 						if (val.zjhm == this.skfData.zjhm) {

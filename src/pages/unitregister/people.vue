@@ -203,7 +203,12 @@ export default {
         v.dickey.indexOf("有房单位") !== -1 ||
         v.dickey.indexOf("有房家庭") !== -1
       ) {
-        this.xfzitems.push(v);
+        // if(v.dickey.indexOf('有房家庭')!==-1){
+        //   this.xfzitems.unshift(v)
+        // }else{
+        //   this.xfzitems.push(v)
+        // }
+        this.xfzitems.push(v)
       } else if (
         v.dickey === "开发企业" ||
         v.dickey.indexOf("银行") !== -1 ||
