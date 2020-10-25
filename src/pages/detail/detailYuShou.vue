@@ -14,8 +14,8 @@
 
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :placeholder="'保存业务后获取'" v-model="ywbh"></bit-input></v-col>
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" v-model="businessinfo.yszjjgyh"></bit-input></v-col>
-									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" v-model="businessinfo.yszjjgjgzh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管银行" :disabled="!canEdit" v-model="businessinfo.yszjjgyh"></bit-input></v-col>
+									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="预售资金监管账号" :disabled="!canEdit" v-model="businessinfo.yszjjgjgzh"></bit-input></v-col>
 								</v-row>
 							</v-card-text>
 						</v-card>
@@ -73,7 +73,7 @@
 											    <v-row no-gutters>
 											        <v-col cols="4">楼盘表</v-col>
 													<v-col cols="8" v-if="open" dense float class="float-right">
-														<v-col  class="">
+														<v-col  class="" v-if="canEdit">
 															<v-btn  top float small right max-width="80" class="mr-2 blue lighten-1 float-right"
 															 rounded dark @click.stop="openQuick(i)">拟售单价</v-btn>
 														</v-col>
@@ -93,8 +93,8 @@
 											<v-row cols="12"  align="center" justify="center" no-gutters style="background-color: #f1f2f3;margin-bottom:-13px;">
 												<v-col @click="chooseFangBt(i,'all')" class="pa-3" cols="3" style="border-right: solid 1px #d1d4d6;border-top: solid 1px #d1d4d6;background-color: #f1f2f3;">
 														楼层
-														<v-icon v-if="allChoose[i] && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
-														<v-icon v-if="!allChoose[i] && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+														<v-icon v-if="allChoose[i] && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
+														<v-icon v-if="!allChoose[i] && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
 												</v-col>
 													<v-col>
 														<v-icon v-if="item.hlist.length > 1" @click="reduce(i)" color="#77b5e9">mdi-chevron-double-left</v-icon>
@@ -103,8 +103,8 @@
 													<v-col @click="chooseFangBt(i,'danyuan')" class="pa-3" cols="4">
 														{{item.hlist[danyuanIndex[i]].dy}}
 														单元
-														<v-icon v-if="item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose" color="#77b5df">mdi-check-circle-outline</v-icon>
-														<v-icon v-if="!item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
+														<v-icon v-if="item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-check-circle-outline</v-icon>
+														<v-icon v-if="!item.hlist[danyuanIndex[i]].chooseDanYuan && hasChoose && canEdit" color="#77b5df">mdi-checkbox-blank-circle-outline</v-icon>
 													</v-col>
 													<v-col>
 														<v-icon @click="moveRight(i)" color="#77b5e9">mdi-chevron-right</v-icon>
@@ -133,7 +133,7 @@
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
-																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+																<span v-if="items2.chooseFang == true && canEdit" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
 															</v-card>
 														</div>
 													</v-col>
