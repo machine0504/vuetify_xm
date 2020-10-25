@@ -1,6 +1,5 @@
 <template>
 	<div class="page-apply-self" v-if="!isLoad">
-		<v-touch v-on:swipeleft="stepNext" v-on:swiperight="stepBack">
 		<!-- 上一步、下一步 -->
 		<!-- <div class="step-tools">
 			<span class="tool" title="上一步" v-if="Step != 0" @click="stepBack"><v-icon>mdi-arrow-left</v-icon></span>
@@ -8,11 +7,14 @@
 			<span class="tool" title="下一步" v-if="ifNext(Step, groupData)" @click="stepNext"><v-icon>mdi-arrow-right</v-icon></span>
 			<span class="tool_none" title="下一步" v-else></span>
 		</div> -->
+
 		<div class="step px-3">
 			<div v-for="(item, index) in groupData" :key="index" style="display: inline-block!important;">
 				<div @click="Step = item.key" :class="item.key == Step ? 'tool_step_click' : 'tool_step'">{{ index + 1 }}.{{ item.name }}</div>
 			</div>
 		</div>
+
+		<div style="height:100%" @touchstart="start($event)" @touchmove="move($event)" @touchend="end($event)" @scroll="listScroll($event)">
 
 		<div class="pa-2" v-show="Step == 0">
 			<v-form ref="form0" lazy-validation>
@@ -193,6 +195,8 @@
 			</v-form>
 		</div>
 
+		</div>
+
 		<!-- 按钮 -->
 		<div class="classbts">
 			<template v-if="btnType.btns.length > 0 && isFQR == '是'">
@@ -219,7 +223,6 @@
 				</div>
 			</template>
 		</div>
-		</v-touch>
 	</div>
 </template>
 
@@ -253,6 +256,17 @@ export default {
 	},
 	data() {
 		return {
+			ifChangeDanyuan:true,
+			startPos:{
+				x:null,
+				y:null,
+				time:null
+			},
+			endPos:{
+				x:null,
+				y:null,
+				timeStemp:null
+			},
 			yd_gr_name: '',
 			hd_name: '',
 			yd_f_name: '',
@@ -324,6 +338,57 @@ export default {
 		next();
 	},
 	methods: {
+		getAngle(angx, angy) {
+			return Math.atan2(angy, angx) * 180 / Math.PI;
+		},
+		getDirection(startx, starty, endx, endy) {
+			var angx = endx - startx;
+			var angy = endy - starty;
+			var result = 0; //默认标记没有滑动
+			//如果滑动距离太短
+			if (Math.abs(angx) < 2 && Math.abs(angy) < 2) {
+				return result;
+			}
+			var angle = this.getAngle(angx, angy);
+			if (angle >= -135 && angle <= -45) {
+				console.log("向上");
+				result = 1; //向上
+			} else if (angle > 45 && angle < 135) {
+				console.log("向下");
+				result = 2; //向下
+			} else if ((angle >= 135 && angle <= 180) || (angle >= -180 && angle < -135)) {
+				console.log("向左");
+				if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+				  this.stepNext();
+				}
+			} else if (angle >= -45 && angle <= 45) {
+				console.log("向右");
+				if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+				  this.stepBack();
+				}
+			}
+			return result;
+		},
+		start (event) {
+			let tabbarRef = this.$refs.tabbarRef;
+			let touchS = event.targetTouches[0]; //touches数组对象获得屏幕上所有的touch，取第一个touch
+			this.startPos.x = touchS.pageX;//取第一个touch的坐标值  
+			this.startPos.y = touchS.pageY;//取第一个touch的坐标值  
+			this.startPos.time = new Date();//取第一个touch的坐标值  
+		},
+		move (event) {
+			//当屏幕有多个touch或者页面被缩放过，就不执行move操作
+			if(event.targetTouches.length > 1 || event.scale && event.scale !== 1) return;
+		},
+		end (event) {
+			let touchE = event.changedTouches[0];
+			this.endPos.x = touchE.pageX; 
+			this.endPos.y = touchE.pageY;
+			this.endPos.timeStemp = new Date();
+			let direction = this.getDirection(this.startPos.x, this.startPos.y, this.endPos.x, this.endPos.y);
+		},
+
+
 		ifNext(Step, groupData) {
 			for (let i = 0; groupData.length > i; i++) {
 				if (groupData[i].key == Step) {
@@ -896,7 +961,7 @@ export default {
 		//保存业务
 		async saveFn(callback) {
 			console.log(this.groupData)
-			for(let i = 0; this.groupData.length>0; i++){
+			for(let i = 0; this.groupData.length>i; i++){
 				console.log(111)
 				console.log(this.groupData[i])
 				let formB = "form" + this.groupData[i].key;
@@ -915,53 +980,47 @@ export default {
 			}
 
 			await document.activeElement.blur();
-			let formA = 'form' + this.Step;
-			if (this.$refs[formA].validate()) {
-				//组装数据
-				this.modulesData.ywxh = this.ywxh;
-				this.modulesData.ywbh = this.ywbh;
-				if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
-					this.modulesData.ldgh = this.ldgh;
-				}
-				if (this.modulesData.yd_gr.length > 0) {
-					this.modulesData.yd_gr.forEach(val => {
-						if (val.zjhm == this.skfData.zjhm) {
-							val.khyh = this.skfData.khyh;
-							val.yhzh = this.skfData.yhzh;
-						} else {
-							delete val.khyh;
-							delete val.yhzh;
-						}
-					});
-				}
-				this.modulesData.zjr = [];
-				this.bzjgData.zjrlb = '资金托管';
-				this.modulesData.zjr.push(this.bzjgData);
-				
-				//如果快递信息未填 全称 地址 电话
-				this.modulesData.kdxx.forEach(val=>{
-					if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
-						val.lxs = '';
-						val.lxshi = '';
-						val.lxqx = '';
-						val.lb = '';
+			//组装数据
+			this.modulesData.ywxh = this.ywxh;
+			this.modulesData.ywbh = this.ywbh;
+			if (this.ywdy.hddy.hdbgdnr.indexOf('所有权') != -1 && this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
+				this.modulesData.ldgh = this.ldgh;
+			}
+			if (this.modulesData.yd_gr.length > 0) {
+				this.modulesData.yd_gr.forEach(val => {
+					if (val.zjhm == this.skfData.zjhm) {
+						val.khyh = this.skfData.khyh;
+						val.yhzh = this.skfData.yhzh;
+					} else {
+						delete val.khyh;
+						delete val.yhzh;
 					}
 				});
-				
-				//保存
-				await this.$api.saveData(this.modulesData).then(async res => {
-						this.ywbh = res;
-						if (callback) {
-							callback();
-						}
-					})
-					.catch(async err => {
-						await this.$loading.hide();
-					});
-			} else {
-				await this.$loading.hide();
-				await this.$bit.scrollToErr();
 			}
+			this.modulesData.zjr = [];
+			this.bzjgData.zjrlb = '资金托管';
+			this.modulesData.zjr.push(this.bzjgData);
+			
+			//如果快递信息未填 全称 地址 电话
+			this.modulesData.kdxx.forEach(val=>{
+				if(!val.grqch&&!val.lxxxdz&&!val.yddhhm){
+					val.lxs = '';
+					val.lxshi = '';
+					val.lxqx = '';
+					val.lb = '';
+				}
+			});
+			
+			//保存
+			await this.$api.saveData(this.modulesData).then(async res => {
+					this.ywbh = res;
+					if (callback) {
+						callback();
+					}
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
 			//console.log(this.modulesData)
 		},
 		//确认
@@ -1036,11 +1095,8 @@ export default {
 		//签名确认
 		async signature(callback) {
 			//表单验证通过之后，在签名
-			for(let i = 0; this.groupData.length>0; i++){
-				console.log(111)
-				console.log(this.groupData[i])
+			for(let i = 0; this.groupData.length>i; i++){
 				let formB = "form" + this.groupData[i].key;
-				console.log(222)
 				if(this.$refs[formB]){
 					if(this.$refs[formB].validate()){
 
@@ -1053,40 +1109,35 @@ export default {
 					}
 				}
 			}
-			let formA = 'form' + this.Step;
-			if (this.$refs[formA].validate()) {
-				await this.$signature()
-					.then(async base64 => {
-						await this.$loading.show();
-						await this.$http
-							.post(
-								'/file/upload',
-								{
-									zjxh: 15,
-									ywbh: this.ywbh,
-									zjmc: '电子签名',
-									ywmcxh: -1,
-									czzt: this.grInfo.grqch,
-									czztdm: this.grInfo.zjhm,
-									imgdata: base64.split(',')[1],
-									suffix: 'png'
-								},
-								{
-									bitload: false
-								}
-							)
-							.then(async res => {
-								if (callback) {
-									callback();
-								}
-							});
-					})
-					.catch(async err => {
-						await this.$loading.hide();
-					});
-			} else {
-				await this.$bit.scrollToErr();
-			}
+			await this.$signature()
+				.then(async base64 => {
+					await this.$loading.show();
+					await this.$http
+						.post(
+							'/file/upload',
+							{
+								zjxh: 15,
+								ywbh: this.ywbh,
+								zjmc: '电子签名',
+								ywmcxh: -1,
+								czzt: this.grInfo.grqch,
+								czztdm: this.grInfo.zjhm,
+								imgdata: base64.split(',')[1],
+								suffix: 'png'
+							},
+							{
+								bitload: false
+							}
+						)
+						.then(async res => {
+							if (callback) {
+								callback();
+							}
+						});
+				})
+				.catch(async err => {
+					await this.$loading.hide();
+				});
 		},
 		//下一步填写合同
 		// async goNextFn() {
