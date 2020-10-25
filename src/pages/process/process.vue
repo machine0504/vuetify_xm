@@ -62,7 +62,7 @@
 													</v-btn>
 												</div>
 											</div>
-											<v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn>
+											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
 											<div class="sj">开始时间: {{lc.cjsj}}</div>
 											<div class="sj">完成时间: {{lc.wcsj}}</div>
 											<!-- 审批意见 -->
