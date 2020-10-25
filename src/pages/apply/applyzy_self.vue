@@ -659,6 +659,10 @@ export default {
 					this.modulesData.ywxh = this.ywxh;
 					this.modulesData.ywbh = this.ywbh;
 					this.modulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					
+					//添加代理人
+					await this.addAgentFn('yd');
+					
 					//获取房屋信息之后先保存一次即先生成业务编号
 					await this.$api.saveData(this.modulesData).then(async res1 => {
 						this.ywbh = res1;
@@ -738,8 +742,7 @@ export default {
 
 												//非限制权 还没写
 												//。。。。
-												//如果是单位添加代理人
-												await this.addAgentFn('yd');
+
 												this.isLoad = false;
 												await this.$loading.hide();
 												if (callback) {
@@ -767,6 +770,21 @@ export default {
 		//因此直接添加代理人
 		async addAgentFn(type) {
 			if (this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+				//判断登录人是否已经是代理人了
+				let isYdDlr = false;
+				let isJdDlr = false;
+				
+				this.modulesData.yd_gr.forEach(val=>{
+					if(val.grlb.indexOf('代理')!=-1&&val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+						isYdDlr = true;
+					}
+				})
+				this.modulesData.jd_gr.forEach(val=>{
+					if(val.grlb.indexOf('代理')!=-1&&val.grqch==this.grInfo.grqch&&val.zjhm==this.grInfo.zjhm){
+						isJdDlr = true;
+					}
+				})
+				
 				let grlbStr = '',
 					qllbStr = '';
 				if (this.ywdy.hddy.hdczqllb.indexOf('所有权') != -1) {
@@ -782,7 +800,8 @@ export default {
 					grlbStr = '被限制方';
 					qllbStr = '限制权';
 				}
-				if (type == 'jd') {
+				if (type == 'jd'&&!isJdDlr) {
+					console.log('添加将登代理人');
 					this.modulesData.jd_gr.unshift({
 						grlb: '限制方受托代理',
 						qllb: qllbStr,
@@ -798,7 +817,8 @@ export default {
 						sshy: this.grInfo.sshy,
 						fzjg: this.grInfo.fzjg
 					});
-				} else if (type == 'yd') {
+				} else if (type == 'yd'&&!isYdDlr) {
+					console.log('添加已登代理人');
 					this.modulesData.yd_gr.unshift({
 						grlb: grlbStr + '受托代理',
 						qllb: qllbStr,
