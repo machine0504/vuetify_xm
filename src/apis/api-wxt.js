@@ -49,6 +49,9 @@ const getMyHistory = async (data) => http.post('/v1/business/myHistory/page',dat
 //撤销业务
 const ywCancel = async (data) => http.get('/v1/business/cancel',{params:data,bitload:false});
 
+//撤回业务
+const ywRevoke = async (data) => http.get('/v1/business/cancelInterface',{params:data,bitload:false});
+
 //获取流程进度
 const getProcess = async (data) => http.get('/workflow/status/v2',{params:data,bitload:false});
 
@@ -90,6 +93,7 @@ export default {
 	getGridData,
 	getMyHistory,
 	ywCancel,
+	ywRevoke,
 	getProcess,
 	submitData,
 	getYwdy,
