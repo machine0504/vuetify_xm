@@ -57,10 +57,14 @@
 						</template>
 						<!-- 历史记录 单位/个人 -->
 						<template v-if="listType == 'LSJL'">
-							<v-btn v-if="isShowRevokeBtn(item)" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="isFQR(item)&&item.hdmc=='申请'" class="ml-1 l0" color="error" @click="cancelFn(item)">
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
+							<!-- <v-btn v-if="isFQR(item)&&item.hdmc=='受理'" class="ml-1 l0" color="error" @click="revokeFn(item)">
+								撤回
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn> -->
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -430,9 +434,9 @@ export default {
 		},
 		//是否取消按钮 现在是发起人可取消
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-		isShowRevokeBtn(item){
+		isFQR(item){
 			let isFQR = false;
-			if(item.hdmc=='申请'&&item.xgrqllb&&item.xgrqllb!=''){
+			if(item.xgrqllb&&item.xgrqllb!=''){
 				let lsArr = item.xgrqllb.split(',');
 				let grqch = lsArr[0];
 				let zjhm = lsArr[1];
@@ -451,10 +455,18 @@ export default {
 			}
 			return isFQR;
 		},
-		//撤销
-		async revokeFn(item){
+		//取消
+		async cancelFn(item){
 			await this.$loading.show();
 			await this.$api.ywCancel({ywbh:item.ywbh,ywmcxh:item.ywmcxh}).then(async res=>{
+				await this.$loading.hide();
+				await this.init();
+			})
+		},
+		//撤回
+		async revokeFn(item){
+			await this.$loading.show();
+			await this.$api.ywRevoke({ywbh:item.ywbh,ywmcxh:item.ywmcxh}).then(async res=>{
 				await this.$loading.hide();
 				await this.init();
 			})

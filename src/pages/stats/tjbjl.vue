@@ -43,7 +43,7 @@
                         <bit-input disabled auto-grow label="件数" v-model="list.jianshu" suffix="件"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
-                        <bit-input disabled auto-grow label="面积" v-model="list.mianji"></bit-input>
+                        <bit-input disabled auto-grow label="面积" v-model="list.mianji" suffix="平米"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
                         <bit-input disabled auto-grow label="套数" v-model="list.taoshu" suffix="套"></bit-input>
