@@ -48,7 +48,7 @@
                         <bit-input disabled auto-grow label="活动名称" v-model="list.hdmc"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="8">
-                        <bit-input disabled auto-grow label="所有时间" v-model="list.pjsj"></bit-input>
+                        <bit-input disabled auto-grow label="所用时间" v-model="list.pjsj"></bit-input>
                     </v-col>
                 </v-row>
                 <!--<div class="btn-div mt-2" style="display: flex;justify-content: flex-end;align-items: center;flex-wrap: nowrap;padding:0 26px;">
