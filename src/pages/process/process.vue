@@ -240,8 +240,51 @@ export default {
 		
 	},
 	methods: {
-		bdcqzBt(){
-
+		async bdcqzBt(){
+            //获取token
+        let userinfo=JSON.parse(this.$bit.storage.getItem("_userinfo"))
+        await this.$http.post('/electronicPhotoLib/ahtl/getToken', {
+              grqch: userinfo.grqch,
+              zjhm: userinfo.zjhm
+        }).then(res => {
+            let token = res.token
+            //证件验证
+            let Croods = window.croods;
+            if (Croods) {
+                Croods.customPlugin({
+                    action: 'CameraPlugin.zzAuthScan',
+                    params: { name: userinfo.grqch, code: userinfo.zjhm, zzkToken: token },
+                    success: res => {
+                         this.$message.success('认证成功')
+                         this.$http.post('/electronicPhotoLib/ahtl/getPhoto', {
+                                type:  'bdcqz',
+                                token: token,
+                                grqch: userinfo.grqch,
+                                lxdh:  userinfo.lxdh
+                            },{errorHandle:false}).then( res => {
+                              if(res.length>0){
+                                this.$router.push({
+                                  name:'previewImgBDC',
+                                  params:{
+                                    data:res
+                                  }
+                                })
+                              }
+                              else{
+                                this.$confirm("暂未获取到相关照片", [
+                                  {
+                                    text: "知道了",
+                                  },
+                                ]);
+                              }
+                            })
+                    },
+                    fail: msg => {
+                        this.$message.error('认证失败')
+                    }
+                });
+            }
+        })
 		},
 		directionGet(index){
 			if(index == this.processData.length - 1){//最后一个

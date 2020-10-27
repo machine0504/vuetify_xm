@@ -143,6 +143,13 @@ export default [{
 		auth: true
 	}
 }, {
+	path: '/previewImgBDC',
+	name: 'previewImgBDC',
+	component: () => import('@/pages/process/previewimg'),
+	meta: {
+		auth: true
+	}
+},{
 	path: '/pdf-view',
 	name: 'pdf-view',
 	component: () => import('@/pages/pdfView/pdfView')

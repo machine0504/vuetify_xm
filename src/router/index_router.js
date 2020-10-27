@@ -38,5 +38,10 @@ export default [{
     path: '/apitest',
     name: 'apiname',
     component: () => import('../pages/home/apitest'), 
+},
+{
+    path: '/previewimg',
+    name: 'previewimg',
+    component: () => import('../pages/test/previewimg'), 
 }
 ]

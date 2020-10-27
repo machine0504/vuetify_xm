@@ -578,7 +578,7 @@ export default {
           imgdata: dataURL.split(",")[1],
         })
         .then((res) => {
-          //console.log(res);
+          console.log(res);
           this.uoloadList.push(res);
           this.loading.uploadIsLoading = false;
         });
