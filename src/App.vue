@@ -219,6 +219,7 @@ export default {
 		},
 		dqselect(data,data1){
 			this.dqjs=data
+			console.log(this.dqjs)
 			this.grqch=data1
 		},
 		appshowdata(){

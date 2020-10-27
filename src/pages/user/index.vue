@@ -89,7 +89,11 @@ export default {
 				// console.log(res)
 				let res=JSON.parse(localStorage.getItem('_userinfo'))
 				this.grqch = res.grqch
-				this.dqjs = res.dqdwlb
+				this.dqjs = res.dqdwlb.indexOf('有房家庭')!==-1
+				?'购房家庭和有房家庭':res.dqdwlb.indexOf('有房单位')!==-1
+				?'购房企业和有房企业':res.dqdwlb.indexOf('住建/房管')!==-1
+				?'住建/房管局':res.dqdwlb.indexOf('权籍调查企业')!==-1
+				?'权调企业':res.dqdwlb
 				//超级管理员
 				if (res.grxh === 1) {
 					this.items.push({
