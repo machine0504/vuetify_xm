@@ -1,112 +1,72 @@
 <template>
-  <div class="page-process px-3 py-4" v-if="!isLoad">
-    <!-- 业务基本信息 -->
-    <template>
-      <div class="bit-title">
-        <bit-title title="业务基本信息">
-          <template slot="btn">
-            <v-btn depressed text color="primary" @click="refreshFn">
-              <v-icon size="18">mdi-refresh</v-icon>
-              <span style="line-height: 20px">刷新</span>
-            </v-btn>
-          </template>
-        </bit-title>
-      </div>
-      <div class="process-content">
-        <div class="process-div mb-3">
-          <v-card>
-            <v-card-text class="py-2 px-0 pb-0" elevation="5">
-              <v-row class="pa-0 ma-0">
-                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                  <bit-input
-                    disabled
-                    auto-grow
-                    label="业务名称"
-                    :value="ywmc"
-                  ></bit-input>
-                </v-col>
-                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
-                  ><bit-input
-                    disabled
-                    auto-grow
-                    label="业务编号"
-                    :value="ywbh"
-                  ></bit-input
-                ></v-col>
-              </v-row>
-            </v-card-text>
-          </v-card>
-        </div>
-      </div>
-    </template>
-    <!-- 业务流程进度 -->
-    <template>
-      <div class="bit-title">
-        <bit-title :title="'业务流程进度' + '(共用时:' + zongYongShi + ')'">
-        </bit-title>
-      </div>
-      <div class="process-content">
-        <div class="process-div my-3">
-          <v-row class="pa-0 ma-0">
-            <v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
-            <v-col
-              class="pa-0 px-0"
-              cols="12"
-              sm="12"
-              md="10"
-              lg="10"
-              v-if="processData.length > 0"
-            >
-              <v-stepper vertical class="bit-stepper">
-                <div v-for="(lc, index) in processData" :key="index">
-                  <template v-if="lc.zt + '' == '1'">
-                    <!-- 已完成的业务 -->
-                    <v-stepper-step complete step="">
-                      <span class="bz"
-                        >{{ index + 1 }}.{{ lc.hdmc
-                        }}<span v-if="lc.yongShi"
-                          >(用时{{ lc.yongShi }})</span
-                        ></span
-                      >
-                    </v-stepper-step>
-                    <v-stepper-content step="" class="py-0">
-                      <div
-                        v-for="(ht, htIndex) in processHtData"
-                        :key="htIndex"
-                      >
-                        <div
-                          v-if="
-                            lc.hdmc == ht.jd &&
-                            (lc.zt == '1' || lc.hdmc == '申请')
-                          "
-                        >
-                          <v-btn
-                            v-for="(htBt, htBtIndex) in ht.wj"
-                            :key="htBtIndex"
-                            style="margin: 5px"
-                            dark
-                            small
-                            color="indigo"
-                            @click="goPdfViewFn(htBt.lj)"
-                          >
-                            <span>{{ htBt.mc }}</span>
-                          </v-btn>
-                        </div>
-                      </div>
-                      <v-btn
-                        style="margin: 5px"
-                        dark
-                        color="indigo"
-                        :disabled="lc.zt != '1'"
-                        v-if="lc.hdmc == '出证' && ifTL"
-                        small
-                        @click="bdcqzBt()"
-                        >不动产权证</v-btn
-                      >
-                      <div class="sj">开始时间: {{ lc.cjsj }}</div>
-                      <div class="sj">完成时间: {{ lc.wcsj }}</div>
-                      <!-- 审批意见 -->
-                      <!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
+	<div class="page-process  px-3 py-4" v-if="!isLoad">
+		<!-- 业务基本信息 -->
+		<template>
+			<div class="bit-title">
+				<bit-title title="业务基本信息">
+					<template slot="btn">
+						<v-btn depressed text color="primary" @click="refreshFn">
+							<v-icon size="18">mdi-refresh</v-icon>
+							<span style="line-height: 20px;">刷新</span>
+						</v-btn>
+					</template>
+				</bit-title>
+			</div>
+			<div class="process-content">
+				<div class="process-div mb-3">
+					<v-card>
+						<v-card-text class="py-2 px-0 pb-0" elevation="5">
+							<v-row class="pa-0 ma-0">
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input disabled auto-grow label="业务名称" :value="ywmc"></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" :value="ywbh"></bit-input></v-col>
+							</v-row>
+						</v-card-text>
+					</v-card>
+				</div>
+			</div>
+		</template>
+		<!-- 业务流程进度 -->
+		<template>
+			<div class="bit-title">
+				<bit-title :title="'业务流程进度'+'(共用时:'+zongYongShi+')'">
+
+				</bit-title>
+			</div>
+			<div class="process-content">
+				<div class="process-div my-3">
+					<v-row class="pa-0 ma-0">
+						<v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
+						<v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length>0">
+							<v-stepper vertical class="bit-stepper">
+								<div v-for="(lc,index) in processData" :key="index">
+									<template v-if="lc.zt+''=='1'">
+										<!-- 已完成的业务 -->
+										<v-stepper-step complete step="">
+											<span class="bz">{{index + 1}}.{{lc.hdmc}}<span v-if="lc.yongShi">(用时{{lc.yongShi}})</span></span>
+										</v-stepper-step>
+										<v-stepper-content step="" class="py-0">
+											<div v-for="(ht,htIndex) in processHtData" :key="htIndex">
+												<div v-if="(lc.hdmc==ht.jd)&&(lc.zt=='1' || lc.hdmc=='申请')">
+													<v-btn
+														v-for="(htBt,htBtIndex) in ht.wj" 
+														:key="htBtIndex"
+														style="margin:5px;"
+														dark
+														small
+														color="indigo"
+														@click="goPdfViewFn(htBt.lj)"
+													>
+														<span>{{htBt.mc}}</span>
+													</v-btn>
+												</div>
+											</div>
+											<!-- <v-btn style="margin:5px;" dark color="indigo" :disabled="lc.zt!='1'" v-if="(lc.hdmc=='出证')&&ifTL" small @click="bdcqzBt()">不动产权证</v-btn> -->
+											<div class="sj">开始时间: {{lc.cjsj}}</div>
+											<div class="sj">完成时间: {{lc.wcsj}}</div>
+											<!-- 审批意见 -->
+											<!-- <div v-for="(itemSp,indexSp) in spyjData" :key="indexSp">
 												<div class="sj" v-if="(lc.hdmc == '审批') && lc.yjnr">
 													<span >{{itemSp}}</span>
 												</div>
@@ -319,7 +279,7 @@ export default {
   created() {},
   methods: {
     async bdcqzBt() {
-      
+
     },
     directionGet(index) {
       if (index == this.processData.length - 1) {

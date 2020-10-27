@@ -204,6 +204,7 @@ export default {
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;
+				await window.bitPlugins.bitCacheClear();
 				await this.updateAppFn();
 			}
 			await this.getTempSelectList();
