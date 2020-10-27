@@ -1212,6 +1212,9 @@ export default {
 		width: 100%;
 		bottom: 0px;
 	}
+	.modules-div{
+		padding-bottom: 50px;
+	}
 	.modules-content {
 		margin: 8px auto;
 	}
