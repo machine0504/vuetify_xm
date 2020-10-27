@@ -478,7 +478,7 @@ const pluginsInit = ()=>{
 	if(window.cordova){
 		pluginsFn('体验区')
 	}else if(!window.cordova){
-		pluginsFn(window.baseConfig.versionType)
+		pluginsFn(window.baseConfig.versionType);
 	}
 };
 pluginsInit();
