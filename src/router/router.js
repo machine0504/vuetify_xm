@@ -37,8 +37,27 @@ let router = new Router({
 
 const storage = window.localStorage || localStorage;
 
-//路由拦截
+//路由拦截 跳转之前
 router.beforeEach(async (to, from, next)=>{
+	//字典获取
+	if(!Vue.prototype.$bit.storage.getItem('tempSelectList')){
+		await Vue.prototype.$http.get('/dictionary/all', { bitload: false ,errorHandle:false}).then(async res => {
+			let tempSelectList = {};
+			for (let dicObj of res) {
+				if (tempSelectList[dicObj.dictype]) {
+					tempSelectList[dicObj.dictype].push(dicObj);
+				} else {
+					tempSelectList[dicObj.dictype] = [];
+					tempSelectList[dicObj.dictype].push(dicObj);
+				}
+			}
+			Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+			//将数据字典挂载到vue上
+			Vue.prototype.$selectList = tempSelectList;
+			console.log('字典获取')
+		})
+	}
+	
 	//删除自定义事件
 	window.removeEventListener('signatureBack',()=>{},false);
 	//删除签名UI
@@ -91,6 +110,12 @@ router.beforeEach(async (to, from, next)=>{
 		}
 	}
 
+})
+
+//路由拦截 跳转之后
+router.afterEach(async(after)=>{
+	
+	
 })
 
 export default router;

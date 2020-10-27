@@ -7,6 +7,13 @@ export default [{
 		keepAlive: true,
 		auth: true
 	}
+},{path: '/applyzy_ywq',
+	name: 'applyzy_ywq',
+	component: () => import('@/pages/apply/applyzy_ywq'),
+	meta: {
+		keepAlive: true,
+		auth: true
+	}
 },{
 	path: '/applyzy_self_2',
 	name: 'applyzy_self_2',
