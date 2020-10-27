@@ -359,15 +359,17 @@ export default {
 			} else if ((angle >= 175 && angle <= 180) || (angle >= -180 && angle < -175)) {
 				console.log("向左");
 				console.log(angle);
-				if(this.ifChangeDanyuan == true){//向左滑到底切换单元
-				  this.stepNext();
-				}
-			} else if (angle >= -10 && angle <= 10) {
+				this.stepNext();
+				// if(this.ifChangeDanyuan == true){//向左滑到底切换单元
+				//   this.stepNext();
+				// }
+			} else if (angle >= -8 && angle <= 8) {
 				console.log("向右");
 				console.log(angle);
-				if(this.ifChangeDanyuan == true){//向右滑到底切换单元
-				  this.stepBack();
-				}
+				this.stepBack();
+				// if(this.ifChangeDanyuan == true){//向右滑到底切换单元
+				//   this.stepBack();
+				// }
 			}
 			return result;
 		},
@@ -1209,6 +1211,9 @@ export default {
 		margin-right: auto;
 		width: 100%;
 		bottom: 0px;
+	}
+	.modules-div{
+		padding-bottom: 50px;
 	}
 	.modules-content {
 		margin: 8px auto;

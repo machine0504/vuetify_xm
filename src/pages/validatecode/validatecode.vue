@@ -460,17 +460,22 @@ export default {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
 					//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
-					if (this.ywdy.hddy.sfsmrz == 1 && this.$bit.deviceType == 'Mobile') {
-						window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
-							if (res1.msg == '活体核验成功') {
-								if (callback) {
-									callback();
+					if (this.ywdy.hddy.sfsmrz == 1) {
+						if(this.$bit.deviceType == 'Mobile'){
+							window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
+								if (res1.msg == '活体核验成功') {
+									if (callback) {
+										callback();
+									}
+								} else {
+									await this.$loading.hide();
+									this.$message.error(res1.msg);
 								}
-							} else {
-								await this.$loading.hide();
-								this.$message.error(res1.msg);
-							}
-						});
+							});
+						}else{
+							await this.$loading.hide();
+							this.$bit.router.replace('/index');
+						}	
 					} else {
 						if (callback) {
 							callback();

@@ -15,6 +15,7 @@
 		<template v-if="grData.length > 0">
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
+					<v-btn title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz(index)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
 					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
@@ -110,9 +111,82 @@
 				</v-card>
 			</div>
 		</template>
+
+
+    <v-dialog
+      v-model="dialog1"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+          请输入一体机上面的联机编号
+        </v-card-title>
+        <v-card-text>
+			<v-row>
+				<v-col cols="12">
+					<v-text-field prefix="联机编号："
+								v-model="machineCode"></v-text-field>
+				</v-col>
+			</v-row>	
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="srOk"
+          >
+            确定
+          </v-btn>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialog1 = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+    <v-dialog
+      v-model="dialogDuQu"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+        </v-card-title>
+        <v-card-text>
+			点击读取身份证
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="duquSFZOk"
+          >
+            读取身份证
+          </v-btn>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialogDuQu = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
 	</div>
 </template>
 <script>
+import axios from 'axios';
+import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
+
 import { formRules } from '@/common/validate-rules.js';
 export default {
 	name: 'yd-gr',
@@ -157,19 +231,100 @@ export default {
 			formRules,
 			grData: [],
 			grlbOpts: [],
-			isshow: true
+			isshow: true,
+
+
+			dialogDuQu:false,
+			dialog1:false,
+            machineCode: '',
+            ip: '',
+			http: null,
+			pageInfo: 'index',
+			index:0,
 		};
 	},
 	async created() {
 		this.grData = this.data;
 		await this.getGrlbDicFn(this.config);
+
+
+        this.http = axios.create()
+        this.http.interceptors.request.use( config => {
+           config.headers['Content-Type'] = 'text/plain'
+            if(config.method === 'post'){
+                config.data = JSON.stringify(config.data)
+            }
+            return config
+        },error => {
+            return Promise.reject(error)
+        })
+        this.http.interceptors.response.use(async response => {
+            console.log(response)
+            let res = response.data
+            if (res.type == 'success') {
+                console.log(res)
+                return Promise.resolve(res.data);
+            } else {
+                console.log(res.msg)
+                return Promise.reject(res.msg)
+            }
+        }, error => Promise.reject(error))
+        this.machineCode = window.localStorage.getItem('ext-device-code')
 	},
 	watch: {
 		data(nVal, oVal) {
 			this.grData = nVal;
-		}
+		},
+        machineCode(val) {
+            this.ip = MachineCodeUtil(val)
+            if (this.ip) {
+                window.localStorage.setItem('ext-device-code', val)
+            }
+        }
 	},
 	methods: {
+		duquSFZOk(){
+			this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
+				let idCardInfo = respData;
+				console.log(idCardInfo);
+				this.grData[this.index].grqch = idCardInfo.name;
+				this.grData[this.index].zjhm = idCardInfo.id;
+				this.pageInfo = 'IDCard'
+				this.dialogDuQu = false;
+			}).catch(err => {
+				this.$message.error(err)
+			})
+		},
+		srOk(){
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.$message.info(respData)
+                    this.pageInfo = 'index'
+					this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
+						this.$message.info("读取成功点击识别")
+						this.pageInfo = 'IDCard'
+						this.dialog1 = false;
+						this.dialogDuQu = true;
+					}).catch(err => {
+						this.$message.error(err)
+					})
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+		},
+		dqspz(index){
+			this.index = index;
+			this.dialog1 = true;
+		},
+        //拼接URL
+        getServerUrl(url) {
+            return `http://${this.ip}:8795${url}`
+		},
+
+
 		//读卡器
 		async idCardReadTlFn(res){
 			await this.$loading.show();
