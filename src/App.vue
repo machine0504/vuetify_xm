@@ -204,9 +204,9 @@ export default {
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;
-				if(/(Android)/i.test(navigator.userAgent)){
-					await window.bitPlugins.bitCacheClear();
-				}
+				// if(/(Android)/i.test(navigator.userAgent)){
+				// 	await window.bitPlugins.bitCacheClear();
+				// }
 				await this.updateAppFn();
 			}
 		});
