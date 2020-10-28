@@ -18,11 +18,13 @@
 			:prefix="label+' '"
 			:clearable="clearable"
 			:uppercase = "uppercase"
+			:append-outer-icon = "appendOuterIcon"
 			v-model="inputVal"
 			:placeholder="!disabled?(placeholder?placeholder:'请输入'+label):''"
 			@input="inputFn"
 			@change="changeFn"
 			@click:append="$emit('click:append',$event)"
+			@click:append-outer = "$emit('click:append-outer',$event)"
 			:counter="counter"
 			:maxlength="maxlength"
 			:type="type"
@@ -44,11 +46,13 @@
 			:clearable="clearable"
 			:append-icon="appendIcon"
 			:uppercase = "uppercase"
+			:append-outer-icon = "appendOuterIcon"
 			v-model="inputVal"
 			:placeholder="!disabled?(placeholder?placeholder:'请输入'+label):''"
 			@input="inputFn"
 			@change="changeFn"
 			@click:append="$emit('click:append',$event)"
+			@click:append-outer = "$emit('click:append-outer',$event)"
 			:counter="counter"
 			:maxlength="maxlength"
 			:type="type"
@@ -147,6 +151,9 @@ export default {
 		colorRed: {
 			type: Boolean,
 			default: false
+		},
+		appendOuterIcon:{
+			type: String
 		}
 	},
 	data() {
