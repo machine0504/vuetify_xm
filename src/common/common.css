@@ -137,6 +137,13 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 }
 
 /* bit-input */
+.bit-input-com .v-input__append-outer{
+	margin-top: 9px;
+}
+.bit-input-com .v-input__append-outer .v-icon.v-icon{
+	font-size: 27px;
+}
+
 .bit-input-com:not(.bit-select-com).v-input .v-input__slot{
 	margin-bottom: 2px;
 }

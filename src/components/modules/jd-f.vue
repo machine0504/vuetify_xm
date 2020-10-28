@@ -2,7 +2,7 @@
 		<!-- 房屋 -->
     <div class="modules-div">
 		<v-card flat>
-    	<div class="bit-title"><bit-title :title="title"></bit-title></div>
+    	<div v-if="!notitle" class="bit-title"><bit-title :title="title"></bit-title></div>
     	<!-- 地 -->
 			<div class="modules-content">
 				<v-card outlined>
@@ -79,6 +79,10 @@ export default {
 		title:{
 			type:String,
 			default:''
+		},
+		notitle:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data(){

@@ -4,15 +4,15 @@
 			<!-- 所有权 -->
 			<template v-if="config.qllb=='所有权'&&syqrOpts.length>0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
+					<div v-if="!notitle" class="bit-title"><bit-title :title="title">
+					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAdd">
 						<v-btn title="添加" class="add-btn" depressed text color="primary" @click="addQlFn('syq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.syq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.syq" :key="index">
 						<div class="modules-content">
 							<div outlined>
-								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('syq',ql)" v-if="config.hdwzh=='首活动'&&editAble&&canDel">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -145,15 +145,15 @@
 			<!-- 抵押权 -->
 			<template v-if="config.qllb=='抵押权'&&dyqrOpts.length>0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
+					<div v-if="!notitle" class="bit-title"><bit-title :title="title">
+					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAdd">
 						<v-btn title="添加" class="add-btn" depressed text color="primary"  @click="addQlFn('dyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.dyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.dyq" :key="index">
 						<div class="modules-content">
 							<div outlined>
-								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('dyq',ql)" v-if="config.hdwzh=='首活动'&&editAble&&canDel">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -273,15 +273,15 @@
 			<!-- 用益权 -->
 			<template v-if="config.qllb=='用益权'&&yyqrOpts.length>0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
+					<div v-if="!notitle" class="bit-title"><bit-title :title="title">
+					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAdd">
 						<v-btn title="添加" class="add-btn" depressed text color="primary"  @click="addQlFn('yyq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.yyq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.yyq" :key="index">
 						<div class="modules-content">
 							<div outlined>
-								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('yyq',ql)" v-if="config.hdwzh=='首活动'&&editAble&&canDel">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -345,15 +345,15 @@
 			<!-- 限制权 -->
 			<template v-if="config.qllb=='限制权'&&xzqrOpts.length>0">
 				<div class="modules-div">
-					<div class="bit-title"><bit-title :title="title">
-					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble">
+					<div v-if="!notitle" class="bit-title"><bit-title :title="title">
+					<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAdd">
 						<v-btn title="添加" class="add-btn" depressed text color="primary"  @click="addQlFn('xzq')"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 					</template></bit-title></div>
 					<div class="modules-content" v-if="qlData.xzq.length==0"></div>
 					<div v-else v-for="(ql,index) in qlData.xzq" :key="index">
 						<div class="modules-content">
 							<div outlined>
-								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="config.hdwzh=='首活动'&&editAble">
+								<v-btn title="移除" class="del-btn" depressed text color="error" @click="delQlFn('xzq',ql)" v-if="config.hdwzh=='首活动'&&editAble&&canDel">
 									<v-icon size="36">mdi-minus-circle</v-icon>
 								</v-btn>
 								<v-card-text class="pa-2 pb-3">
@@ -460,7 +460,19 @@ export default {
 		editAble:{
 			type:Boolean,
 			default:true
-		}
+		},
+		notitle:{
+			type:Boolean,
+			default:false
+		},
+		canAdd:{
+			type:Boolean,
+			default:true
+		},
+		canDel:{
+			type:Boolean,
+			default:true
+		},
 	},
 	data(){
 		return{
