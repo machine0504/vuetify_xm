@@ -39,7 +39,7 @@
 																<bit-input uppercase auto-grow label="成交价格" v-model="modulesData.jd_ql.syq[0].cjjg" suffix="元"></bit-input>
 															</v-col>
 															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-																<bit-input auto-grow label="不动产单元码" @click:append-outer="getHouseDetail1" :appendOuterIcon="'mdi-magnify'" placeholder="请输入28位不动产单元码" v-model="modulesData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
+																<bit-input auto-grow label="不动产单元号" @click:append-outer="getHouseDetail1" :appendOuterIcon="'mdi-magnify'" placeholder="请输入28位不动产单元号" v-model="modulesData.yd_f.zhlist[0].hlist[0].hdjdydm"></bit-input>
 															</v-col>
 														</template>
 													</v-row>
