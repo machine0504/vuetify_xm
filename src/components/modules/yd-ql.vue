@@ -1,7 +1,7 @@
 <template>    
 		<div class="modules-div">
 			<v-card flat>
-			<div class="bit-title" v-if="title"><bit-title :title="title"></bit-title></div>
+			<div class="bit-title" v-if="title&&!notitle"><bit-title :title="title"></bit-title></div>
 			<div class="modules-content" v-if="qlData.syq.length==0&&qlData.dyq.length==0&&qlData.yyq.length==0&&qlData.xzq.length==0"></div>
 			<div class="modules-content" v-else>
 				<div outlined>
@@ -320,6 +320,10 @@ export default {
 			default:()=>{
 				return []
 			}
+		},
+		notitle:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data(){
