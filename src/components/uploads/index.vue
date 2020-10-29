@@ -307,7 +307,7 @@ export default {
 				if(val){
 					this.ip = MachineCodeUtil(val)
 					if (this.ip) {
-					    window.localStorage.setItem('ext-device-code', val)
+							window.localStorage.setItem('ext-device-code', val)
 					}
 				}  
       }
