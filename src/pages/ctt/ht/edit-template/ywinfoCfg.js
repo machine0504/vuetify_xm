@@ -102,6 +102,7 @@ let ydwItems = [
 let jdqItems = [
     {name: '权利性质', id: 'jdq#qlxz'},
     {name: '权利类型', id: 'jdq#qllx'},
+    {name: '是否共有', id: 'jdq#sfgy'},
     {name: '共有情况', id: 'jdq#gyqk'},
     {name: '共有份额', id: 'jdq#gyfe'},
     {name: '合同生效日期', id: 'jdq#htsxrq'},
@@ -119,6 +120,7 @@ let jdqItems = [
 let ydqItems = [
     {name: '权利性质', id: 'ydq#qlxz'},
     {name: '权利类型', id: 'ydq#qllx'},
+    {name: '是否共有', id: 'jdq#sfgy'},
     {name: '共有情况', id: 'ydq#gyqk'},
     {name: '合同生效日期', id: 'ydq#htsxrq'},
     {name: '合同终止日期', id: 'ydq#htzzrq'},

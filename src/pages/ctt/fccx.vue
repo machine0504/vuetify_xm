@@ -93,13 +93,13 @@ export default {
   methods: {
     async testapi() {
       this.sfkb="";
-      if (this.$refs.form.validate()) {
+      /*if (this.$refs.form.validate()) {
         await ctt_fccxApi(this.mc, this.zjhm).then(async res => {
             if(res!=null){
               this.sfkb=res.sfkb;
             }
         })
-      }
+      }*/
     }
   }
 };
