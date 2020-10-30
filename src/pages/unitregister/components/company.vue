@@ -203,6 +203,7 @@ export default {
                 text: "手动录入",
                 onPress: () => {
                   this.state=false
+                  this.name=v
                 },
               },
               {
@@ -219,6 +220,7 @@ export default {
                 text: "手动录入",
                 onPress: () => {
                   this.state=false
+                  this.name=v
                 },
               }
             ]);
