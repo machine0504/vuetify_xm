@@ -330,7 +330,11 @@ export default {
     }
     if(localStorage.getItem("_userinfo")){
       this.wfqtest = JSON.parse(localStorage.getItem("_userinfo")).zjhm;
-      let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
+      let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房家庭')!==-1
+      ?'购房家庭和有房家庭':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房单位')!==-1
+      ?'购房企业和有房企业':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管')!==-1
+      ?'住建/房管局-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('权籍调查企业')!==-1
+      ?'权调企业-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:'游客'
       let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
       this.$emit('dqdata',dqjs,dqgr)
     }
@@ -1048,6 +1052,10 @@ export default {
               "存量房买卖抵(买卖)",
               "存量房转移（买卖）",
               "存量房抵押",
+              "现房抵押",
+              "现房买卖",
+              "现房买卖抵(抵押)",
+              "现房买卖抵(买卖)"
             ];
             this.typeArray = showMenu(
               menuarr,
@@ -1063,10 +1071,14 @@ export default {
             arrdata.forEach((v) => {
               if (
                 v.name === "现房抵押" ||
-                v.name === "存量房抵押" 
+                v.name === "现房买卖" ||
+                v.name === "现房买卖抵(抵押)" ||
+                v.name === "现房买卖抵(买卖)" ||
+                v.name === "现房最高额抵押" 
               ) {
                 homedata[0].data.push(v);
               } else if (
+                v.name === "存量房抵押" ||
                 v.name === "存量房转移（买卖）" ||
                 v.name === "存量房主更名" ||
                 v.name === "存量房主更物" ||
@@ -1451,14 +1463,14 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-// .icon-text {
-//   overflow: hidden; /*自动隐藏文字*/
-//   text-overflow: ellipsis; /*文字隐藏后添加省略号*/
-//   white-space: nowrap; /*强制不换行*/
-//   width: 100%;
-//   display: inline-block;
-//   font-size: 14px;
-// }
+.icon-text {
+  // overflow: hidden; /*自动隐藏文字*/
+  // text-overflow: ellipsis; /*文字隐藏后添加省略号*/
+  // white-space: nowrap; /*强制不换行*/
+  // width: 100%;
+  // display: inline-block;
+  font-size: 14px;
+}
 .expan {
   .v-expansion-panel-content__wrap {
     padding-right: 12px;

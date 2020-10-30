@@ -2,7 +2,7 @@
 	<!-- 人 -->
 	<div class="modules-div">
 		<v-card flat>
-		<div class="bit-title" v-if="title">
+		<div class="bit-title" v-if="title&&!notitle">
 			<bit-title :title="title">
 				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
 					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
@@ -28,6 +28,22 @@
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
 								</v-col>
+								<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-select required auto-grow label="国籍" v-model="gr.gj" :items="tempSelectList.gj_ty" itemValue="dickey" itemText="dicvalue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="国籍" v-model="gr.gj"></bit-input>
+									</template>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<template v-if="config.hdwzh=='首活动'&&editAble">
+										<bit-select required auto-grow label="民族" v-model="gr.mz" :items="tempSelectList.mz" itemValue="dickey" itemText="dicvalue"></bit-select>
+									</template>
+									<template v-else>
+										<bit-input disabled auto-grow label="民族" v-model="gr.mz"></bit-input>
+									</template>
+								</v-col> -->
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
 									<!-- <bit-select disabled auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"></bit-select> -->
@@ -136,6 +152,10 @@ export default {
 		canDelQlr:{
 			type:Boolean,
 			default:true
+		},
+		notitle:{
+			type:Boolean,
+			default:false
 		}
 	},
 	components: {

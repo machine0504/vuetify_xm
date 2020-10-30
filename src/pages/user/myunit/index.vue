@@ -134,7 +134,16 @@
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
             <v-list-item-content @click="loginFn(item.grxh,item.dwlb)">
-              <v-list-item-title v-text="item.dwlb==='消费者'?'消费者':item.dwlb+'-'+item.dwqch"></v-list-item-title>
+              <v-list-item-title v-text="item.dwlb==='消费者'
+              ?'游客':(item.dwlb.indexOf('有房家庭')!==-1
+              ?'购房家庭和有房家庭':item.dwlb.indexOf('有房单位')!==-1
+              ?'购房企业和有房企业':item.dwlb.indexOf('住建/房管')!==-1
+              ?'住建/房管局':item.dwlb.indexOf('权籍调查企业')!==-1
+              ?'权调企业':item.dwlb)
+              +'-'+
+              (item.dwqch.indexOf('有房家庭')!==-1
+              ?item.dwqch.replace('有房家庭',''):item.dwqch.indexOf('有房单位')!==-1
+              ?item.dwqch.replace('有房单位',''):item.dwqch)"></v-list-item-title>
             </v-list-item-content>
           </v-list-item>
         </v-list-item-group>
@@ -175,9 +184,15 @@ export default {
       await this.$http.get("/v1/user/getSession").then((res) => {
         console.log(res);
         if (res.dwinfo !== undefined) {
-          this.dwqch = res.dwinfo.dwqch;
+          this.dwqch = res.dwinfo.dwqch.indexOf('有房家庭')!==-1
+          ?res.dwinfo.dwqch.replace('有房家庭','购房家庭和有房家庭'):res.dwinfo.dwqch.indexOf('有房单位')!==-1
+          ?res.dwinfo.dwqch.replace('有房家庭','购房企业和有房企业'):res.dwinfo.dwqch;
           this.zjhm = res.dwinfo.zjhm;
-          this.dwlb = res.dwinfo.dwlb;
+          this.dwlb = res.dwinfo.dwlb.indexOf('有房家庭')!==-1
+          ?'购房家庭和有房家庭':res.dwinfo.dwlb.indexOf('有房单位')!==-1
+          ?'购房企业和有房企业':res.dwinfo.dwlb.indexOf('住建/房管')!==-1
+          ?'住建/房管局':res.dwinfo.dwlb.indexOf('权籍调查企业')!==-1
+          ?'权调企业':res.dwinfo.dwlb;
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.grlb = res.userinfo.grlb;
@@ -191,7 +206,7 @@ export default {
         } 
         else {
           this.nousershow=false
-          this.$confirm("消费者角色下,可注册/绑定新单位!", [
+          this.$confirm("游客角色下,可注册/绑定新单位!", [
             {
               text: "前往注册",
               onPress: () => {
@@ -217,9 +232,13 @@ export default {
           this.memberShow = false;
         }
       });
-          let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dqdwlb
-          let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
-          this.$emit('dqdata',dqjs,dqgr)
+        let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房家庭')!==-1
+        ?'购房家庭和有房家庭':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房单位')!==-1
+        ?'购房企业和有房企业':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管')!==-1
+        ?'住建/房管局-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('权籍调查企业')!==-1
+        ?'权调企业-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:'游客'
+        let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
+        this.$emit('dqdata',dqjs,dqgr)
     } else {
       this.$router.push("login");
     }

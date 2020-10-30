@@ -1,5 +1,5 @@
 export default function (code) {
-
+		if(code == void 0){return null}
    const DICTIONARY = [
         '2','3','4','5','6','7','8','9','A','B',
             'C','D','E','F','G','H','J','K','L','M',

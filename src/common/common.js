@@ -374,6 +374,14 @@ const housesGroupFn = (data)=>{
 			return b.qsc - a.qsc;
 		})
 	})
+	//排序 户从小到大
+	zhData.dy.forEach(val=>{
+		val.c.forEach(va=>{
+			va.h.sort((a,b)=>{
+				return a.fh - b.fh;
+			})
+		})
+	})
 	//删除null dy  c
 	zhData.dy = zhData.dy.filter((dy)=>{return dy;})
 	zhData.dy.forEach(val=>{
@@ -470,7 +478,7 @@ const pluginsInit = ()=>{
 	if(window.cordova){
 		pluginsFn('体验区')
 	}else if(!window.cordova){
-		pluginsFn(window.baseConfig.versionType)
+		pluginsFn(window.baseConfig.versionType);
 	}
 };
 pluginsInit();

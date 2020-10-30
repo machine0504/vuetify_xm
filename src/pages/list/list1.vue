@@ -4,6 +4,8 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
+				<v-btn v-if="ifTLXX" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
+
 				<div class="l" v-if="(listType=='YWBLZH'||listType=='YWBLF')&&(ignoreLb.includes(grInfo.dqdwlb))">
 					<bit-input class="search-input qc" label="全称" v-model="keyword.grqch"></bit-input>
 					<bit-input required class="search-input zjhm" label="证件号码" v-model="keyword.zjhm"></bit-input>
@@ -57,10 +59,14 @@
 						</template>
 						<!-- 历史记录 单位/个人 -->
 						<template v-if="listType == 'LSJL'">
-							<v-btn v-if="isShowRevokeBtn(item)" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="isFQR(item)&&item.hdmc=='申请'" class="ml-1 l0" color="error" @click="cancelFn(item)">
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
+							<!-- <v-btn v-if="isFQR(item)&&item.hdmc=='受理'" class="ml-1 l0" color="error" @click="revokeFn(item)">
+								撤回
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn> -->
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -115,10 +121,80 @@
 				></v-pagination> -->
 			</div>
 		</template>
+
+    <v-dialog
+      v-model="dialog1"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+          请输入一体机上面的联机编号
+        </v-card-title>
+        <v-card-text>
+			<v-row>
+				<v-col cols="12">
+					<v-text-field prefix="联机编号："
+								v-model="machineCode"></v-text-field>
+				</v-col>
+			</v-row>	
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="srOk"
+          >
+            确定
+          </v-btn>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialog1 = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+    <v-dialog
+      v-model="dialogDuQu"
+      persistent
+      width="600"
+    >
+      <v-card>
+        <v-card-title class="headline">
+        </v-card-title>
+        <v-card-text>
+			点击读取身份证
+		</v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="duquSFZOk"
+          >
+            读取身份证
+          </v-btn>
+          <v-btn
+            color="green darken-1"
+            text
+            @click="dialogDuQu = false"
+          >
+            取消
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 	</div>
 </template>
 
 <script>
+import axios from 'axios';
+import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 export default {
 	name: 'list',
 	components: {
@@ -138,9 +214,52 @@ export default {
 			headers: [],
 			listData: [],
 			ignoreLb:['经纪企业','住建/房管','资规局','法院'],
-			searchedKeyword:{}
+			searchedKeyword:{},
+
+			dialogDuQu:false,
+			dialog1:false,
+            machineCode: '',
+            ip: '',
+			http: null,
+			pageInfo: 'index',
+			ifTLXX:false,//铜陵线下
 		};
 	},
+    created() {
+		if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+			this.ifTLXX = true;
+		}
+        this.http = axios.create()
+        this.http.interceptors.request.use( config => {
+           config.headers['Content-Type'] = 'text/plain'
+            if(config.method === 'post'){
+                config.data = JSON.stringify(config.data)
+            }
+            return config
+        },error => {
+            return Promise.reject(error)
+        })
+        this.http.interceptors.response.use(async response => {
+            console.log(response)
+            let res = response.data
+            if (res.type == 'success') {
+                console.log(res)
+                return Promise.resolve(res.data);
+            } else {
+                console.log(res.msg)
+                return Promise.reject(res.msg)
+            }
+        }, error => Promise.reject(error))
+        this.machineCode = window.localStorage.getItem('ext-device-code')
+	},
+    watch: {
+        machineCode(val) {
+            this.ip = MachineCodeUtil(val)
+            if (this.ip) {
+                window.localStorage.setItem('ext-device-code', val)
+            }
+        }
+    },
 	async mounted() {
 		this.versionType = window.baseConfig.versionType;
 		//判断类别 有无ywxh
@@ -184,6 +303,48 @@ export default {
 		next();
 	},
 	methods: {
+		duquSFZOk(){
+			this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
+				let idCardInfo = respData;
+				console.log(idCardInfo);
+				this.keyword.grqch = idCardInfo.name;
+				this.keyword.zjhm = idCardInfo.id;
+				this.pageInfo = 'IDCard'
+				this.dialogDuQu = false;
+			}).catch(err => {
+				this.$message.error(err)
+			})
+		},
+		srOk(){
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.$message.info(respData)
+                    this.pageInfo = 'index'
+					this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
+						this.$message.info("读取成功点击识别")
+						this.pageInfo = 'IDCard'
+						this.dialog1 = false;
+						this.dialogDuQu = true;
+					}).catch(err => {
+						this.$message.error(err)
+					})
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+		},
+		dqspz(){
+			this.dialog1 = true;
+		},
+        //拼接URL
+        getServerUrl(url) {
+            return `http://${this.ip}:8795${url}`
+		},
+		
+
+
 		//读取身份证
 		idCardReadTlFn(res){
 			this.keyword.grqch = res.partyName;
@@ -224,14 +385,21 @@ export default {
 							await this.$loading.hide();
 						}else{
 							console.log('list初始加载');
-							await this.getFDataFn();
+							await this.getCLFDataFn();
 						}
 						
 					}else{
-						//幢
-						this.listType = 'YWBLZH';
-						console.log('列表类型:', this.listType);
-						await this.getZhDataFn();
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+							//房
+							this.listType = 'YWBLF';
+							console.log('列表类型:', this.listType);
+							await this.getFDataFn();
+						}else{
+							//幢
+							this.listType = 'YWBLZH';
+							console.log('列表类型:', this.listType);
+							await this.getZhDataFn();
+						}	
 					}
 				});
 		},
@@ -309,8 +477,8 @@ export default {
 					});
 			}
 		},
-		//获取房列表
-		async getFDataFn(){
+		//获取存量房列表
+		async getCLFDataFn(){
 			if(!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
@@ -339,6 +507,37 @@ export default {
 					});
 			}
 		},
+		//获取已网签的房列表
+		async getFDataFn(){
+			if(!this.keyword.zjhm||this.keyword.zjhm==''){
+				await this.$loading.hide();
+				this.isLoad = false;
+				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
+			}else{
+				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
+				await this.$http.post('/businesswqba/getwqbalist',{ ...this.keyword,ywxh: this.ywxh}).then(async res=>{
+					if(res.length>0){
+						this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
+						this.headers = [
+							{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+							{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfcf' },
+							{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfdy' },
+							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+						];
+						this.listData = res;
+						this.isLoad = false;
+						await this.$loading.hide();
+					}else{
+						await this.$loading.hide();
+						this.isLoad = false;
+					}
+				}).catch(err => {
+						this.isLoad = false;
+					});
+			}
+		},
+		
 		//键盘
 		keydownFn(e){
 			if(e.keyCode==13){
@@ -375,7 +574,12 @@ export default {
 				if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
 					path = "/applyzy_gov";//转移 政府
 				}else{
-					path = "/applyzy_self";//转移 自行成交
+					if(this.ywdy.hddy.llywmc.indexOf('存量房')==-1&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+						path = "/applyzy_ywq";//转移 已网签
+					}else{
+						path = "/applyzy_self";//转移 自行成交
+					}
+					
 				} 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名
@@ -430,9 +634,9 @@ export default {
 		},
 		//是否取消按钮 现在是发起人可取消
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
-		isShowRevokeBtn(item){
+		isFQR(item){
 			let isFQR = false;
-			if(item.hdmc=='申请'&&item.xgrqllb&&item.xgrqllb!=''){
+			if(item.xgrqllb&&item.xgrqllb!=''){
 				let lsArr = item.xgrqllb.split(',');
 				let grqch = lsArr[0];
 				let zjhm = lsArr[1];
@@ -451,10 +655,18 @@ export default {
 			}
 			return isFQR;
 		},
-		//撤销
-		async revokeFn(item){
+		//取消
+		async cancelFn(item){
 			await this.$loading.show();
 			await this.$api.ywCancel({ywbh:item.ywbh,ywmcxh:item.ywmcxh}).then(async res=>{
+				await this.$loading.hide();
+				await this.init();
+			})
+		},
+		//撤回
+		async revokeFn(item){
+			await this.$loading.show();
+			await this.$api.ywRevoke({ywbh:item.ywbh,ywmcxh:item.ywmcxh}).then(async res=>{
 				await this.$loading.hide();
 				await this.init();
 			})

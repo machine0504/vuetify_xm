@@ -204,9 +204,11 @@ export default {
 		await this.getConfigFn(async ()=>{
 			if (window.cordova) {
 				this.appShow = false;
+				// if(/(Android)/i.test(navigator.userAgent)){
+				// 	await window.bitPlugins.bitCacheClear();
+				// }
 				await this.updateAppFn();
 			}
-			await this.getTempSelectList();
 		});
 		 window.addEventListener("scroll", this.scrollFn,false);
 	},
@@ -217,6 +219,7 @@ export default {
 		},
 		dqselect(data,data1){
 			this.dqjs=data
+			console.log(this.dqjs)
 			this.grqch=data1
 		},
 		appshowdata(){
@@ -486,36 +489,16 @@ export default {
 			}
 		},
 
-		//字典获取
-		async getTempSelectList() {
-			//数据字典
-			await this.$http.get('/dictionary/all', { bitload: false ,errorHandle:false}).then(async res => {
-				let tempSelectList = {};
-				for (let dicObj of res) {
-					if (tempSelectList[dicObj.dictype]) {
-						tempSelectList[dicObj.dictype].push(dicObj);
-					} else {
-						tempSelectList[dicObj.dictype] = [];
-						tempSelectList[dicObj.dictype].push(dicObj);
-					}
-				}
-				await this.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-				//将数据字典挂载到vue上
-				Vue.prototype.$selectList = tempSelectList;
-			}).catch(async err => {
-				console.log('数据字典错误!');
-				// await this.$confirm('数据字典错误!', [{ text: '知道了' }]);
-			});
-		},
-
 		//更新APP
 		async updateAppFn() {
 			let _this = this;
 			if (window.cordova && !this.appShow) {
+				
 				//android更新
 				if (/(Android)/i.test(navigator.userAgent)) {
 					console.log('进入cordova');
 					document.addEventListener( 'deviceready', () => {
+						 
 							console.log('cordova初始化完成');
 							cordova.getAppVersion.getVersionNumber().then(async version => {
 									//当前版本

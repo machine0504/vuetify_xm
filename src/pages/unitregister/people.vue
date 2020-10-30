@@ -3,19 +3,6 @@
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col>
-          <!-- <v-select
-            v-model="form.dwlb"
-            color="pink"
-            label="请选择单位类型*"
-            dense
-            :rules="typerules"
-            prepend-icon="mdi-podium"
-            @change="selectType"
-            item-text="dickey"
-            item-value="dickey"
-            :items="items"
-            hide-selected
-          ></v-select> -->
           <v-banner single-line>
             <v-icon slot="icon" color="warning" size="36">
               mdi-wifi-strength-alert-outline
@@ -36,7 +23,7 @@
             <v-row>
               <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i">
                 <v-radio
-                  :label="item.dickey"
+                  :label="item.dickey.indexOf('有房家庭')!==-1?'购房家庭和有房家庭':item.dickey.indexOf('有房单位')!==-1?'购房企业和有房企业':item.dickey"
                   color="red"
                   :value="item.dickey"
                 ></v-radio>
@@ -51,7 +38,7 @@
             <v-row>
               <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i">
                 <v-radio
-                  :label="item.dickey"
+                  :label="item.dickey.indexOf('权籍调查企业')!==-1?'权调企业':item.dickey"
                   color="red"
                   :value="item.dickey"
                 ></v-radio>
@@ -66,7 +53,7 @@
             <v-row>
               <v-col :cols="cols" v-for="(item, i) in zfitems" :key="i">
                 <v-radio
-                  :label="item.dickey"
+                  :label="item.dickey.indexOf('住建/房管')!==-1?'住建/房管局':item.dickey"
                   color="red"
                   :value="item.dickey"
                 ></v-radio>
@@ -151,14 +138,9 @@ import resouce from "./components/resouce";
 import bz from "./components/bz";
 export default {
   data() {
-    const defaultForm = Object.freeze({
-      dwlb: "消费者",
-      zjlb: "",
-    });
     return {
       firstVal: "",
       cols: 6,
-      form: Object.assign({}, defaultForm),
       card: "",
       dwqch: "",
       checkbox: false,
@@ -203,7 +185,11 @@ export default {
         v.dickey.indexOf("有房单位") !== -1 ||
         v.dickey.indexOf("有房家庭") !== -1
       ) {
-        this.xfzitems.push(v);
+        if(v.dickey.indexOf('有房家庭')!==-1){
+          this.xfzitems.unshift(v)
+        }else{
+          this.xfzitems.push(v)
+        }
       } else if (
         v.dickey === "开发企业" ||
         v.dickey.indexOf("银行") !== -1 ||
@@ -230,6 +216,14 @@ export default {
         this.yhitems.push(v);
       }
     });
+    this.qyitems.sort((a,b)=>{
+        let arr=['开发企业','银行','经纪企业','担保企业','保证企业','测绘企业','权籍调查企业','政策性企业']
+        return arr.indexOf(a.dickey) - arr.indexOf(b.dickey);
+    })
+    let result = this.qyitems.map(a=> {
+        return a;
+    });
+    this.qyitems=result
     this.firstVal = this.xfzitems[0].dickey;
     if (document.body.clientWidth > 1000) {
       this.cols = 3;
@@ -536,7 +530,7 @@ export default {
           break;
         default:
           this.government = true;
-          if (e === "消费者" || e === "有房单位" || e === "有房家庭") {
+          if ( e === "有房单位" || e === "有房家庭") {
             this.government = false;
           }
           this.company = false;
