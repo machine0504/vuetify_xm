@@ -76,6 +76,8 @@ const getSSYWBH = async (data) => http.post('/v2/business/getSSYWBH',data,{bitlo
 //获取下手业务编号
 const getXSYWBH = async (data) => http.post('/v2/business/getXSYWBH',data,{bitload:false});
 
+//获取联系信息
+const getLxxx = async (data) => http.post('/v2/business/getLxxx',data,{bitload:false,errorHandle:false});
 
 export default {
 	getGrInfo,
@@ -102,5 +104,6 @@ export default {
 	queryhtpage,
 	getZjjgjgList,
 	getSSYWBH,
-	getXSYWBH
+	getXSYWBH,
+	getLxxx
 }
