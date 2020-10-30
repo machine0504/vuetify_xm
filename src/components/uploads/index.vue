@@ -11,13 +11,14 @@
             :lazy-src="imgload"
             @click="previewImg(index1)"
             class="content"
+            style="position:relative"
             @error="imgError(item1)"
           >
             <v-row justify="center" v-if="uploadAble">
               <v-col>
                 <v-img
-                  style="cursor: pointer;"
-                  src="../../assets/deleteerr.png"
+                  style="cursor: pointer;position:absolute;top:5px;right:5px"
+                  src="../../assets/delete1.png"
                   width="25"
                   height="25"
                   @click="deleteImg($event, item1.wjxh)"
