@@ -2,7 +2,7 @@
 	<!-- 人 -->
 	<div class="modules-div">
 		<v-card flat>
-		<div class="bit-title" v-if="title">
+		<div class="bit-title" v-if="title&&!notitle">
 			<bit-title :title="title">
 				<template slot="btn" v-if="config.hdwzh=='首活动'&&editAble&&canAddQlr">
 					<id-card-read-tl btnType=1 @read="idCardReadTlFn"></id-card-read-tl>
@@ -152,6 +152,10 @@ export default {
 		canDelQlr:{
 			type:Boolean,
 			default:true
+		},
+		notitle:{
+			type:Boolean,
+			default:false
 		}
 	},
 	components: {

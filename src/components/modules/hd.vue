@@ -1,7 +1,7 @@
 <template>
 		<!-- 活动 -->
     <div class="modules-div">
-    	<div class="bit-title"><bit-title :title="title"></bit-title></div>
+    	<div v-if="!notitle" class="bit-title"><bit-title :title="title"></bit-title></div>
     	<div class="modules-content">
     		<v-card outlined>
     			<v-card-text class="pa-2 pb-3">
@@ -42,6 +42,10 @@ export default {
 		ywbh:{
 			type:[String,Number],
 			default:''
+		},
+		notitle:{
+			type:Boolean,
+			default:false
 		}
 	},
 	data(){

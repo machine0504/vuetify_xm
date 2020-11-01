@@ -63,10 +63,10 @@
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<!-- <v-btn v-if="isFQR(item)&&item.hdmc=='受理'" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="isFQR(item)&&item.hdmc=='受理'" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn> -->
+							</v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -385,14 +385,21 @@ export default {
 							await this.$loading.hide();
 						}else{
 							console.log('list初始加载');
-							await this.getFDataFn();
+							await this.getCLFDataFn();
 						}
 						
 					}else{
-						//幢
-						this.listType = 'YWBLZH';
-						console.log('列表类型:', this.listType);
-						await this.getZhDataFn();
+						if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+							//房
+							this.listType = 'YWBLF';
+							console.log('列表类型:', this.listType);
+							await this.getFDataFn();
+						}else{
+							//幢
+							this.listType = 'YWBLZH';
+							console.log('列表类型:', this.listType);
+							await this.getZhDataFn();
+						}	
 					}
 				});
 		},
@@ -470,8 +477,8 @@ export default {
 					});
 			}
 		},
-		//获取房列表
-		async getFDataFn(){
+		//获取存量房列表
+		async getCLFDataFn(){
 			if(!this.keyword.zjhm||this.keyword.zjhm==''){
 				await this.$loading.hide();
 				this.isLoad = false;
@@ -500,6 +507,37 @@ export default {
 					});
 			}
 		},
+		//获取已网签的房列表
+		async getFDataFn(){
+			if(!this.keyword.zjhm||this.keyword.zjhm==''){
+				await this.$loading.hide();
+				this.isLoad = false;
+				this.$confirm('证件号码不能为空!',[{text:'知道了'}])
+			}else{
+				this.$bit.session.setItem('_keyword',JSON.stringify(this.keyword));
+				await this.$http.post('/businesswqba/getwqbalist',{ ...this.keyword,ywxh: this.ywxh}).then(async res=>{
+					if(res.length>0){
+						this.searchedKeyword = JSON.parse(JSON.stringify(this.keyword));
+						this.headers = [
+							{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
+							{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
+							{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfcf' },
+							{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header',value: 'sfdy' },
+							{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+						];
+						this.listData = res;
+						this.isLoad = false;
+						await this.$loading.hide();
+					}else{
+						await this.$loading.hide();
+						this.isLoad = false;
+					}
+				}).catch(err => {
+						this.isLoad = false;
+					});
+			}
+		},
+		
 		//键盘
 		keydownFn(e){
 			if(e.keyCode==13){
@@ -536,7 +574,12 @@ export default {
 				if(this.ignoreLb.includes(this.grInfo.dqdwlb)){
 					path = "/applyzy_gov";//转移 政府
 				}else{
-					path = "/applyzy_self";//转移 自行成交
+					if(this.ywdy.hddy.llywmc.indexOf('存量房')==-1&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1||this.grInfo.dwinfo.dwlb.indexOf('有房单位')!=-1){
+						path = "/applyzy_ywq";//转移 已网签
+					}else{
+						path = "/applyzy_self";//转移 自行成交
+					}
+					
 				} 
 			}else if(this.ywdy.hddy.hdbgdnr.indexOf("更名") != -1){
 			    path = "/applygrm";//更名

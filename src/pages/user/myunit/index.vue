@@ -39,6 +39,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
+        <v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow&&dqdwlb==='有房家庭'">录入未成年信息</v-btn>
         <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow">邀请成员</v-btn>
       </v-card-actions>
       <v-card-title>
@@ -161,6 +162,7 @@ export default {
       sshy: "",
       dwxh: "",
       shm: "",
+      dqdwlb:"",
       //邀请成员
       memberData: [],
       //个人序号
@@ -246,6 +248,7 @@ export default {
     let res = JSON.parse(localStorage.getItem("_ssdwlb"));
     this.items = res;
     let dqdwlb = JSON.parse(localStorage.getItem("_userinfo")).dqdwlb;
+    this.dqdwlb=JSON.parse(localStorage.getItem("_userinfo")).dqdwlb
     this.items.map((v, i) => {
       if (v.dwlb === dqdwlb) {
         this.item = i;
@@ -254,6 +257,10 @@ export default {
     });
   },
   methods: {
+    //录入未成年子女信息
+    writeData(){
+      this.$router.replace('/user/myunit/wcndata')
+    },
     //邀请成员
     async visitMember() {
       //this.$router.replace("/user/visitmember");
@@ -261,7 +268,15 @@ export default {
       let shareConfig = {
         config4: `${grInfo.grqch}(${
           grInfo.grlb === "用户" ? "单位管理员" : "法定代表人"
-        }),邀请你加入${grInfo.dwinfo.dwlb}-${grInfo.dwinfo.dwqch}`,
+        }),邀请你加入${grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1
+        ?'购房家庭和有房家庭':grInfo.dwinfo.dwlb.indexOf('有房单位')!==-1
+        ?'购房企业和有房企业':grInfo.dwinfo.dwlb.indexOf('住建/房管')!==-1
+        ?'住建/房管局':grInfo.dwinfo.dwlb.indexOf('权籍调查企业')!==-1
+        ?'权调企业':grInfo.dwinfo.dwlb}
+        -
+        ${grInfo.dwinfo.dwqch.indexOf('有房家庭')!==-1
+        ?grInfo.dwinfo.dwqch.replace('有房家庭',''):grInfo.dwinfo.dwqch.indexOf('有房单位')!==-1
+        ?grInfo.dwinfo.dwqch.replace('有房单位',''):grInfo.dwinfo.dwqch}`,
         config3: `请使用APP应用扫描此二维码`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();
