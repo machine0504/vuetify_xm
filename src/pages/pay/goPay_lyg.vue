@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-card class="pa-3" v-if="allList.fei||allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
+    <v-card class="pa-3" v-if="allList.fksfk||allList.ldgh||allList.shui||allList.wxzj">
         <v-alert text color="info" v-if="allList.shui.length > 0">
             <h4 style="margin-bottom:20px;" class="headline"><v-icon color="info">mdi-skype</v-icon>税款</h4>
 
@@ -30,24 +30,6 @@
                 <v-chip dark small color="deep-orange">{{ldgh_sfzzt | getSfzztName}}</v-chip>
             </div>
             <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.ldgh" :key="index">
-                <v-col cols="6" class="text-left">
-                {{ item.sfzjlb }}
-                </v-col>
-                <v-col cols="6" class="text-right">
-                {{ item.xzhbqfs }}元
-                </v-col>
-            </v-row>
-        </v-alert>
-
-        <v-alert text color="green" v-if="allList.fei.length > 0">
-            <h4 style="margin-bottom:15px;" class="headline"><v-icon color="green">mdi-feather</v-icon>登记费</h4>
-
-			<v-btn v-if="(fei_sfzzt=='-1') || (fei_sfzzt=='0')" color="green" style="position:absolute;top:20px;right:10px;" small outlined @click="toPay('fei')">支付</v-btn>
-
-            <div v-else style="position:absolute;top:20px;right:10px;">
-                <v-chip dark small color="green">{{fei_sfzzt | getSfzztName}}</v-chip>
-            </div>
-            <v-row style="margin-bottom:10px;" cols="12" align="center" no-gutters v-for="(item, index) in allList.fei" :key="index">
                 <v-col cols="6" class="text-left">
                 {{ item.sfzjlb }}
                 </v-col>
@@ -254,24 +236,15 @@ export default {
             //总金额-------
             this.keZhiFu = false;
                 //sfzzt获取状态fei
-            if(this.allList.fei.length > 0){
-                this.fei_sfzzt = this.allList.fei[0].sfzzt;
-            }
-            for(let i = 0; this.allList.fei.length > i; i++){
-                this.zje = (this.zje*100 + this.allList.fei[i].xzhbqfs*100)/100;
-                if(this.allList.fei[i].sfzzt == "-1" || this.allList.fei[i].sfzzt == "0"){
-                    this.keZhiFu = true;
-                }
-                //sfzzt获取状态fei
-                if(this.allList.fei[i].xzhbqfs != 0){
-                    this.fei_sfzzt = this.allList.fei[i].sfzzt;
+
+
+                //sfzzt获取状态ldgh
+            if(this.allList.ldgh){
+                if(this.allList.ldgh.length > 0){
+                    this.ldgh_sfzzt = this.allList.ldgh[0].sfzzt;
                 }
             }
 
-                //sfzzt获取状态ldgh
-            if(this.allList.ldgh.length > 0){
-                this.ldgh_sfzzt = this.allList.ldgh[0].sfzzt;
-            }
             for(let i = 0; this.allList.ldgh.length > i; i++){
                 this.zje = (this.zje*100 + this.allList.ldgh[i].xzhbqfs*100)/100;
                 if(this.allList.ldgh[i].sfzzt == "-1" || this.allList.ldgh[i].sfzzt == "0"){
@@ -284,9 +257,12 @@ export default {
             }
 
                 //sfzzt获取状态shui
-            if(this.allList.shui.length > 0){
-                this.shui_sfzzt = this.allList.shui[0].sfzzt;
+            if(this.allList.shui){
+                if(this.allList.shui.length > 0){
+                    this.shui_sfzzt = this.allList.shui[0].sfzzt;
+                }
             }
+
             for(let i = 0; this.allList.shui.length > i; i++){
                 this.zje = (this.zje*100 + this.allList.shui[i].xzhbqfs*100)/100;
                 if(this.allList.shui[i].sfzzt == "-1" || this.allList.shui[i].sfzzt == "0"){
@@ -300,7 +276,7 @@ export default {
         });
     },
     async submit1(){
-        if(!this.allList.fei&&!this.allList.fksfk&&!this.allList.ldgh&&!this.allList.shui&&!this.allList.wxzj){
+        if(!this.allList.fksfk&&!this.allList.ldgh&&!this.allList.shui&&!this.allList.wxzj){
             this.sheet = !this.sheet;
         }
 
@@ -393,17 +369,6 @@ export default {
             console.log(parm);
             let p =  encodeURIComponent(`${parm}`);
             window.bitPlugins.bitWebView(`${url+p}`)
-        }
-        if(type == "fei"){
-            this.zhiFuJinEr = 0;
-            this.payItems = [];
-            for (let i = 0; i < this.allList.fei.length; i++) {
-                this.zhiFuJinEr = (this.zhiFuJinEr*100 + this.allList.fei[i].xzhbqfs*100)/100;
-                if(this.allList.fei[i].sfzzt != "1"){
-                    this.payItems.push(this.allList.fei[i].sfzjxh);
-                }
-            }
-            this.pay1();
         }
         if(type == "ldgh"){
             this.zhiFuJinEr = 0;
