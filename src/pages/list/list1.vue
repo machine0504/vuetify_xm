@@ -63,10 +63,10 @@
 								取消
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<!-- <v-btn v-if="isFQR(item)&&item.hdmc=='受理'" class="ml-1 l0" color="error" @click="revokeFn(item)">
+							<v-btn v-if="isFQR(item)&&item.hdmc=='受理'" class="ml-1 l0" color="error" @click="revokeFn(item)">
 								撤回
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
-							</v-btn> -->
+							</v-btn>
 							<v-btn class="ml-1 l0" color="primary" @click="goProcessFn(item)">
 								进度
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
