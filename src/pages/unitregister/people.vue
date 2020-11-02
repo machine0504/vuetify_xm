@@ -475,7 +475,6 @@ export default {
           this.government = false;
           this.resouce = false;
           this.other = false;
-          this.myhome = false;
           this.bz = false;
           break;
         case "银行":
@@ -484,7 +483,6 @@ export default {
           this.government = false;
           this.resouce = false;
           this.other = false;
-          this.myhome = false;
           this.bz = false;
           break;
         case "住建/房管":
@@ -496,7 +494,6 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = false;
-          this.myhome = false;
           this.bz = false;
           break;
         case "经纪企业":
@@ -505,7 +502,6 @@ export default {
           this.money = false;
           this.resouce = true;
           this.other = false;
-          this.myhome = false;
           this.bz = false;
           break;
         case "权籍调查企业":
@@ -516,7 +512,6 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = true;
-          this.myhome = false;
           this.bz = false;
           break;
         case "保证企业":
@@ -525,7 +520,6 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = false;
-          this.myhome = false;
           this.bz = true;
           break;
         default:
@@ -537,7 +531,6 @@ export default {
           this.money = false;
           this.resouce = false;
           this.other = false;
-          this.myhome = false;
           this.bz = false;
       }
     },
