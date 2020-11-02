@@ -175,6 +175,9 @@
 				this.yewuFresh()
 				// 初始化筛选区域的下拉框幢数据
 				zy_querybycjrdwmc_all('zh1').then(res => {
+					for (let i in res.rows){
+						res.rows[i].zxh+=''
+					}
 					this.zxhItems = res.rows
 					this.ziyuanFresh()
 				})

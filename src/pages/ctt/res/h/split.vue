@@ -66,6 +66,9 @@
 			this.ywdy = this.paramObj.ywdy
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(resp => {
+				for (let i in resp.rows){
+					resp.rows[i].zxh+=''
+				}
 				this.zh1 = resp.rows;
 			})
 			
