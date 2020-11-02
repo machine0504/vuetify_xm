@@ -378,7 +378,12 @@ const housesGroupFn = (data)=>{
 	zhData.dy.forEach(val=>{
 		val.c.forEach(va=>{
 			va.h.sort((a,b)=>{
-				return a.fh - b.fh;
+				let index = a.fh.indexOf("-")
+				if(-1 == index){
+					return a.fh - b.fh
+				}else{
+					return a.fh.substr(index+1,a.fh.length) - b.fh.substr(index+1,b.fh.length);
+				}
 			})
 		})
 	})
