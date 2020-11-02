@@ -237,12 +237,16 @@ export default {
             console.log('获取税费列表');
             console.log(res);
             res.fei = [];
+            let shui = [];
             for(let i = 0;res.shui.length > i; i++){//将税和费分开
                 if(res.shui[i].sm == "不动产系统"){//费
                     res.fei.push(res.shui[i]);
-                    res.shui.splice(i,1)
+                }
+                if(res.shui[i].sm == "税务系统"){//税
+                    shui.push(res.shui[i]);
                 }
             }
+            res.shui = shui;
             console.log('获取税费列表2');
             console.log(res);
             this.allList = res;
