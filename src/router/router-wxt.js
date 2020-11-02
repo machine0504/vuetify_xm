@@ -1,5 +1,10 @@
 //路由 applclfyzy
-export default [{
+export default [
+	{
+		path: '/wxt-test',
+		name: 'wxt-test',
+		component: () => import('@/pages/test/wxtTest')
+	},{
 	path: '/applyzy_self',
 	name: 'applyzy_self',
 	component: () => import('@/pages/apply/applyzy_self'),
