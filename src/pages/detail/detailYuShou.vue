@@ -134,7 +134,11 @@
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
 																<span v-if="items2.chooseFang == true && canEdit" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+																<!-- <span class="spanIconI" @click="showh(items2,i,index1,index2)"><v-icon dark >mdi-cursor-pointer</v-icon></span> -->
 															</v-card>
+															<!-- <v-card color="#66CDAA" class="classCardS"  v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center">
+																<span class="spanIconI" @click="showh(items2)"><v-icon dark >mdi-cursor-pointer</v-icon></span>
+															</v-card> -->
 														</div>
 													</v-col>
 													</v-col>
@@ -148,6 +152,31 @@
 						</v-row>
 					</div>
 				</div>
+				<!-- <template>
+					<v-row justify="center">
+						<v-dialog v-model="dialogh" max-width="600px">
+							<v-card>
+								<v-form ref="form_h" v-model="valid_h">
+									<v-card-text class="pb-0">
+										<v-row>
+											<v-col cols="12" class="py-0">
+												<bit-input auto-grow label="规划用途" v-model="chooseH.ghyt" disabled></bit-input>
+											</v-col>
+											<v-col cols="12" class="py-0">
+												<bit-input auto-grow label="建筑面积" v-model="chooseH.jzmj" suffix="㎡" disabled></bit-input>
+											</v-col>
+										</v-row>
+									</v-card-text>
+									<v-card-actions>
+										<v-col class="pt-0 d-flex justify-space-around" cols="12">
+											<v-btn color="primary" @click="dialogh = !dialogh">关闭</v-btn>
+										</v-col>
+									</v-card-actions>
+								</v-form>
+							</v-card>
+						</v-dialog>
+					</v-row>
+				</template> -->
 				<template>
 					<v-row justify="center">
 						<v-dialog v-model="dialog" max-width="600px">
@@ -273,6 +302,9 @@ export default {
 	components: { upLoad },
 	data() {
 		return {
+			// chooseH:{},
+			// dialogh: false,
+			// valid_h: true,
 			dialog: false,
 			valid_piliang: true,
 			zh1Ix:null,
@@ -366,6 +398,11 @@ export default {
 		next();
 	},
 	methods: {
+		// showh(h,zh1Index,index1,index2){
+		// 	this.chooseH = h
+		// 	this.dialogh = !this.dialogh
+		// 	this.chooseFangBt(zh1Index,"fang",index1,index2);
+		// },
 		roundFun(value, n){
 			return Math.round(value*Math.pow(10,n))/Math.pow(10,n)
 		},
@@ -854,14 +891,22 @@ export default {
 			
 			this.$refs.form_piliang.validate()
 			if (this.valid_piliang) {
+				let changeData = {
+					hxh:[],
+				}
 				for(let i = 0; this.choosedArr.length > i; i++){
 					for(let j = 0; this.choosedArr[i].hlist.length > j; j++){
 						this.choosedArr[i].hlist[j].nsdj = this.nsdj;
 						this.choosedArr[i].hlist[j].nszj = this.roundFun(this.nsdj * this.choosedArr[i].hlist[j].jzmj,2);
-						
+						changeData.hxh.push(this.choosedArr[i].hlist[j].hxh)
 					}
 					this.choosedArr[i].hlist=[];
 				}
+				changeData.nsdj = this.nsdj
+				console.log(changeData)
+				this.$http.post("/updateYsxkNsdj", 
+						changeData
+				    )
 				this.removeChoosed()
 				console.log('mm',this.choosedArr)
 				this.dialog = !this.dialog;
@@ -979,6 +1024,12 @@ export default {
 .spanIcon{
   position: absolute;
   left: 0%;
+  z-index: 5
+}
+
+.spanIconI{
+  position: absolute;
+  right: 0%;
   z-index: 5
 }
 #bbb{
