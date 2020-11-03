@@ -191,14 +191,14 @@
 														<div  class="chaoChu_col" cols="3" v-for="(items2,index2) in items1.h" :key="index2">
 															<v-card class="classCardWu2" v-if="!items2.choose" justify="center"  align="center">
 															</v-card>
-															<v-card class="classCardWu" v-if="items2.choose && (items2.syq == 'false')" justify="center"  align="center" @click="chooseWu()">
+															<v-card color="#66CDAA" class="classCard" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseWu()">
 																<span class="spanZi">{{items2.fh}}</span>
 															</v-card>
-															<v-card color="#66CDAA" class="classCard" style="position: relative;" v-if="items2.choose && (items2.syq == 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
+															<v-card class="classCardWu" style="position: relative;" v-if="items2.choose && (items2.syq != 'true')" justify="center"  align="center" @click="chooseFangHao2(i,items2.hdjdydm,index1,index2)">
 																<span v-if="items2.nsdj == null" class="spanZi">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null"  class="spanZi" style="position: absolute;top: 3%;font-size: 14px;line-height: 14px;">{{items2.fh}}</span>
 																<span v-if="items2.nsdj != null" class="spanZi_jg" style="position: absolute;bottom: 2%;color: #FE9501;font-size: 10px;line-height: 14px;">{{items2.nsdj}}元/㎡</span>
-																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark >mdi-checkbox-marked-circle</v-icon></span>
+																<span v-if="items2.chooseFang == true" class="spanIcon"><v-icon dark color="#66CDAA">mdi-checkbox-marked-circle</v-icon></span>
 															</v-card>
 														</div>
 													</v-col>
@@ -841,7 +841,7 @@ export default {
 					for(let i = 0; this.zhlist[zh1Index].hlist.length > i; i++){
 						for(let j = 0; this.zhlist[zh1Index].hlist[i].c.length > j; j++){
 							for(let k = 0; this.zhlist[zh1Index].hlist[i].c[j].h.length > k; k++){
-								if( this.zhlist[zh1Index].hlist[i].c[j].h[k].syq == 'true' ){//未做过预售许可的才能被点击
+								if( this.zhlist[zh1Index].hlist[i].c[j].h[k].syq != 'true' ){//未做过预售许可的才能被点击
 									if(this.zhlist[zh1Index].hlist[i].c[j].h[k].chooseFang){//是要取消，所以要从打勾的数组中去掉
 										for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
 											if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[i].c[j].h[k].hdjdydm){
@@ -862,7 +862,7 @@ export default {
 					for(let i = 0; this.zhlist[zh1Index].hlist.length > i; i++){
 						for(let j = 0; this.zhlist[zh1Index].hlist[i].c.length > j; j++){
 							for(let k = 0; this.zhlist[zh1Index].hlist[i].c[j].h.length > k; k++){
-								if( this.zhlist[zh1Index].hlist[i].c[j].h[k].syq == 'true' ){//未做过预售许可的才能被点击
+								if( this.zhlist[zh1Index].hlist[i].c[j].h[k].syq != 'true' ){//未做过预售许可的才能被点击
 									if(!this.zhlist[zh1Index].hlist[i].c[j].h[k].chooseFang){
 										this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[i].c[j].h[k]);
 									}
@@ -880,7 +880,7 @@ export default {
 				if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].chooseDanYuan){
 					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c.length > i; i++){
 						for(let j = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h.length > j; j++){
-							if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].syq == 'true' ){//未做过预售许可的才能被点击
+							if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].syq != 'true' ){//未做过预售许可的才能被点击
 								if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].chooseFang){
 									for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
 										if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].hdjdydm){
@@ -898,7 +898,7 @@ export default {
 				}else{
 					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c.length > i; i++){
 						for(let j = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h.length > j; j++){
-							if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].syq == 'true' ){//未做过预售许可的才能被点击
+							if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].syq != 'true' ){//未做过预售许可的才能被点击
 								if(!this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j].chooseFang){
 									this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[i].h[j]);
 								}
@@ -914,7 +914,7 @@ export default {
 			{
 				if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].chooseLouCeng){
 					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h.length > i; i++){
-						if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].syq == 'true' ){//未做过预售许可的才能被点击
+						if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].syq != 'true' ){//未做过预售许可的才能被点击
 							if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].chooseFang){
 								for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
 									if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].hdjdydm){
@@ -929,7 +929,7 @@ export default {
 					Vue.set(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex],"chooseLouCeng",false);
 				}else{
 					for(let i = 0; this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h.length > i; i++){
-						if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].syq == 'true' ){//未做过预售许可的才能被点击
+						if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].syq != 'true' ){//未做过预售许可的才能被点击
 							if(!this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i].chooseFang){
 								this.choosedArr[this.choosedArrIndex].hlist.push(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[i]);
 							}
@@ -940,7 +940,7 @@ export default {
 				}
 			}
 			if(type == "fang"){
-				if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].syq == 'true' ){//未做过预售许可的才能被点击
+				if( this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].syq != 'true' ){//未做过预售许可的才能被点击
 					if(this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].chooseFang){
 						for(let f = 0;this.choosedArr[this.choosedArrIndex].hlist.length > f; f++){
 							if(this.choosedArr[this.choosedArrIndex].hlist[f].hdjdydm == this.zhlist[zh1Index].hlist[this.danyuanIndex[zh1Index]].c[louCengIndex].h[fangIndex].hdjdydm){
