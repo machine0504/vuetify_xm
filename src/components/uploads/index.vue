@@ -546,6 +546,7 @@ export default {
                 })
                 .then((res) => {
                   console.log(158, res);
+                  that.$refs.inputer.value=''
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
                 });
@@ -582,6 +583,7 @@ export default {
         })
         .then((res) => {
           console.log(res);
+          that.$refs.inputer.value=''
           this.uoloadList.push(res);
           this.loading.uploadIsLoading = false;
         });
