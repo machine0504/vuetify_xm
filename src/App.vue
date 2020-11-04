@@ -5,17 +5,18 @@
 			<v-app-bar :ripple="false" class="bit-app-bar" dense app v-if="$store.state.tabload.tabload.show" height="60px">
 				<v-app-bar-nav-icon style="color: #fff;" v-if="$route.path==='/index'" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
 				<v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
-					<v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
+					<!-- <v-img width="32" height="25" style="margin-right: 5px;" src="@/assets/applogo2.png" v-if="+appBar.logoType == 1"></v-img>
 					<v-icon ripple="false" size="40" style="color:#fff;width: 40px; height: 40px;margin-right: 10px;margin-left: -5px;" v-if="+appBar.logoType > 1" @click.prevent="backFn">
 						mdi-chevron-left
-					</v-icon>
+					</v-icon> -->
 					<!-- <div style="font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div> -->
-					<span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
+					<!-- <span style="cursor: pointer;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}" >
 						{{ appBar.title }}
-					</span>
+					</span> -->
+					<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-account</v-icon></v-btn>
 				</v-toolbar-title>
-				<div style="color: #fff;position:absolute;top:40px;left:24px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{dqjs}}</div>
-				<div style="color: #fff;position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div>
+				<div style="color: #fff;position:absolute;top:40px;left:24px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}-{{dqjs}}</div>
+				<!-- <div style="color: #fff;position:absolute;top:40px;right:22px;font-size:14px;cursor: pointer;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;font-family: Times New Roman, Times, serif;" @click=" () => {if(+appBar.logoType > 1){$router.replace('/index');}}">{{grqch}}</div> -->
 				<v-spacer></v-spacer>
 				<v-toolbar-items style="display: flex;justify-content: center;align-items: center;">
 					<template v-if="+appBar.logoType == 1">
@@ -31,10 +32,10 @@
 							/>
 							<v-icon style="color: #fff;">mdi-credit-card-scan-outline</v-icon>
 						</v-btn>
-						<v-btn icon color="pink" style="margin: 0 1px;" @click="goUser($event)"><v-icon style="color: #fff;">mdi-account</v-icon></v-btn>
+						<v-btn icon color="pink" style="margin: 0 1px;"><v-icon style="color: #fff;"></v-icon></v-btn>
 					</template>
 					<template v-if="+appBar.logoType > 1">
-						<v-img width="47" height="25" style="margin: 0 1px;" src="@/assets/applogo3.jpg"></v-img>
+						<v-img width="47" height="25" style="margin: 0 1px;margin-right:42px;margin-bottom:4px;" src="@/assets/applogo3.jpg"></v-img>
 					</template>
 				</v-toolbar-items>
 				<v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
@@ -714,9 +715,16 @@ export default {
 @import url('./common/common.css');
 @import url('./common/ctt_dwgr.css');
 #YSF-BTN-HOLDER {
-	left: 30px!important;
-	right: auto!important;
+	right: 20px!important;
+	top: 12px;
 }
+#YSF-CUSTOM-ENTRY-4 {
+	background-color: #f87e33!important;
+}
+#YSF-CUSTOM-ENTRY-4 img {
+    width: 30px!important;
+}
+
 #file-upload-button {
 	width: 24px !important;
 }
