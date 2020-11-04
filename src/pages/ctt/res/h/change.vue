@@ -58,6 +58,9 @@
 			//初始化幢数据
 			zy_querybycjrdwmc_all('zh1').then(res => {
 				if(res && res.rows && res.rows.length>0){
+					for (let i in res.rows){
+						res.rows[i].zxh+=''
+					}
 					this.zh1Items = res.rows
 				}
 			})

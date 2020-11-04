@@ -636,7 +636,15 @@ export default {
 		//20200928 现在是发起人 可取消 判断发起人 非限制权 已登修改人，限制权法院、住建/房管、资规
 		isFQR(item){
 			let isFQR = false;
-			if(item.xgrqllb&&item.xgrqllb!=''){
+			if(item.hdmc=='申请'&& item.ywmcxh=='15781'){//预售许可业务单独判断
+				let grqch = item.jd_grqch;
+				let zjhm = item.jd_zjhm;
+				if(this.grInfo.dqdwlb=='开发企业'&&grqch&&grqch!=null&&zjhm&&zjhm!=null){
+					if(grqch == this.grInfo.grqch&&zjhm==this.grInfo.zjhm){
+						isFQR = true;
+					}
+				}
+			}else if(item.xgrqllb&&item.xgrqllb!=''){
 				let lsArr = item.xgrqllb.split(',');
 				let grqch = lsArr[0];
 				let zjhm = lsArr[1];
