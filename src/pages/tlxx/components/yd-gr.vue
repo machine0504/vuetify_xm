@@ -276,10 +276,12 @@ export default {
 			this.grData = nVal;
 		},
         machineCode(val) {
-            this.ip = MachineCodeUtil(val)
-            if (this.ip) {
-                window.localStorage.setItem('ext-device-code', val)
-            }
+			if(val){
+				this.ip = MachineCodeUtil(val)
+				if (this.ip) {
+						window.localStorage.setItem('ext-device-code', val)
+				}
+			}  
         }
 	},
 	methods: {
