@@ -86,6 +86,10 @@
 								申请
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
+							<v-btn class="ml-1 l0" color="primary" v-if="showzxpp&&!item.hdjdydm" @click="gozxppFn(item)">
+								在线匹配
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
 						</template>
 						<!-- 历史记录 单位/个人 -->
 						<template v-if="listType == 'LSJL'">
@@ -123,6 +127,15 @@
 						<template v-if="listType == 'YWBLF'">
 							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
 							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
+						</template>
+					</template>
+
+					<!-- 是否落宗 -->
+					<template v-slot:item.hdjdydm="{ item }">
+						<!-- 业务办理 房 -->
+						<template v-if="listType == 'YWBLF'">
+							<span v-if="item.hdjdydm" style="font-weight: 700;">是</span>
+							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
 						</template>
 					</template>
 
@@ -211,7 +224,7 @@ export default {
 			listData: [],
 			ignoreLb: ['经纪企业', '住建/房管', '资规局', '法院'],
 			searchedKeyword: {},
-
+			showzxpp:false,
 			dialogDuQu: false,
 			dialog1: false,
 			machineCode: '',
@@ -368,6 +381,9 @@ export default {
 		async init() {
 			window.scrollTo(0, 0);
 			this.isLoad = true;
+			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+				this.showzxpp = true
+			}
 			this.listData = [];
 			if (this.listType == 'YWBL' || this.listType == 'YWBLZH' || this.listType == 'YWBLF') {
 				console.log('列表类型:', this.listType);
@@ -384,6 +400,7 @@ export default {
 		
 		//listTypeFn
 		listTypeFn(val){
+			this.selected = [];
 			if(val==void 0){val = false}
 			if(this.listType == 'YWBLZH'){
 				this.headers = [
@@ -406,7 +423,8 @@ export default {
 						{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
-						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' }
+						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+						{ text: '是否落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' }
 					];
 				}else{
 					this.headers = [
@@ -414,6 +432,7 @@ export default {
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+						{ text: '是否落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 					];
 				}
@@ -650,6 +669,12 @@ export default {
 						bdcdyh: item.hdjdydm
 					}
 				];
+				if(this.showzxpp){
+					if(!item.hdjdydm){
+						await this.$confirm(`该房屋尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
+						return false;
+					}
+				}
 				if (item.infoComplete && item.infoComplete == true) {
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
@@ -685,7 +710,10 @@ export default {
 				await this.$confirm(`请先选择房屋!`, [{ text: '知道了' }]);
 			}
 		},
-		
+		//连云港  在线匹配
+		gozxppFn(item){
+			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`)
+		},
 		//地图
 		goMapFn(item) {
 			console.log(item);
