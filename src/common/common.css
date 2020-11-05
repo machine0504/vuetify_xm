@@ -340,6 +340,12 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	font-size: 16px;
 	white-space: nowrap;
 }
+.bit-table.v-data-table .mdi-checkbox-blank-outline,.bit-table.v-data-table .mdi-checkbox-marked,.bit-table.v-data-table .mdi-minus-box{
+	font-size: 30px;
+}
+.bit-table.v-data-table .mdi-checkbox-marked{
+	color: #337eff;
+}
 
 /* bit-snackbar */
 .bit-snackbar.v-snack--top{
