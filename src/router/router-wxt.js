@@ -19,6 +19,13 @@ export default [
 		keepAlive: true,
 		auth: true
 	}
+},{path: '/applyzy_self_multiple',
+	name: 'applyzy_self_multiple',
+	component: () => import('@/pages/apply/applyzy_self_multiple'),
+	meta: {
+		keepAlive: true,
+		auth: true
+	}
 },{
 	path: '/applyzy_self_2',
 	name: 'applyzy_self_2',
