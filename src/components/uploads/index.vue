@@ -202,9 +202,7 @@
                 摄像头列表：
                 <v-list-item v-for="(item,index) in cameraDeviceList"
                              :key="index">
-                    <span v-if="item == '/dev/bus/usb/002/003'">黑白人像采集</span>
-                    <span v-if="item == '/dev/bus/usb/002/004'">证件采集</span>
-                    <span v-if="item == '/dev/bus/usb/001/003'">彩色人像采集</span>
+                    <span>摄像头{{index+1}}</span>
                     <v-btn color="primary"
                            x-small
                            @click="useOneCameraDevice(item)">选择
@@ -245,6 +243,7 @@ import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 export default {
   data() {
     return {
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       valueUrl: "",
       fileInfo: [],
       loading: {
@@ -322,8 +321,10 @@ export default {
     }
 
 
-		if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
-			this.ifTLXX = true;
+		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&this.grInfo.dqdwlb==='资规局') {
+      this.ifTLXX = true;
+      console.log("11111");
 		}
     this.http = axios.create()
     this.http.interceptors.request.use( config => {

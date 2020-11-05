@@ -40,12 +40,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<jd-gr :title="sort.showName" :canEdit="canEdit" ref="jdgr" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :ywbh="ywbh" :title="sort.showName" :canEdit="canEdit" ref="jdgr" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :canEdit="canEdit" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+							<yd-gr :ywbh="ywbh" :title="sort.showName" :canEdit="canEdit" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -155,7 +155,9 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
+											<!-- <v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn> -->
+											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage0">提交管理部门</v-btn> -->
+											<v-btn class="px-3" x-large color="primary" @click="confirmDialog = true">提交管理部门</v-btn>
 										</div>
 									</v-col>
 								</template>
@@ -168,6 +170,125 @@
 			
 			
 		</v-form>
+		<v-dialog
+		v-model="dialogSign0"
+		persistent
+		width="600"
+		>
+		<v-card>
+			<v-card-title class="headline">
+			请输入一体机上面的联机编号
+			</v-card-title>
+			<v-card-text>
+				<v-row>
+					<v-col cols="12">
+						<v-text-field prefix="联机编号："
+									v-model="machineCode"></v-text-field>
+					</v-col>
+				</v-row>	
+			</v-card-text>
+			<v-card-actions>
+			<v-spacer></v-spacer>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="goSignPage"
+			>
+				确定
+			</v-btn>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="dialogSign0 = false"
+			>
+				取消
+			</v-btn>
+			</v-card-actions>
+		</v-card>
+		</v-dialog>
+		<v-dialog
+		v-model="dialogSign"
+		persistent
+		width="600"
+		>
+		<v-card>
+			<v-card-title class="headline">
+			</v-card-title>
+			<v-card-text>
+			<v-row>
+				<v-col cols="12">
+					<!-- <v-btn color="primary"
+						class="ml-2"
+						@click="goIndexPage">返回主页
+					</v-btn> -->
+					<v-btn color="primary"
+						class="ml-2"
+						@click="readSignImg">读取签字图片
+					</v-btn>
+					<v-btn color="primary"
+						class="ml-2"
+						@click="clearSignImg">清空
+					</v-btn>
+				</v-col>
+			</v-row>
+			<v-row class="mx-6"
+				v-if="pageInfo === 'sign'">
+				<v-col cols="6">
+					<v-img :src="signImg"></v-img>
+				</v-col>
+			</v-row>
+			</v-card-text>
+			<v-card-actions>
+			<v-spacer></v-spacer>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="signOk"
+			>
+				确定
+			</v-btn>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="dialogSign = false"
+			>
+				取消
+			</v-btn>
+			</v-card-actions>
+		</v-card>
+		</v-dialog>
+
+		<v-dialog
+		v-model="confirmDialog"
+		persistent
+		width="600"
+		>
+		<v-card>
+			<v-card-title class="headline">
+				请确认所有转出方和转入方均已完成签名，所有签名完成后已再次点击合同查看！
+			</v-card-title>
+			<v-card-text>
+				
+			</v-card-text>
+			<v-card-actions>
+			<v-spacer></v-spacer>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="submitFn"
+			>
+				确定
+			</v-btn>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="confirmDialog = false"
+			>
+				取消
+			</v-btn>
+			</v-card-actions>
+		</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
@@ -183,10 +304,20 @@ import jdQl from './components/jd-ql.vue';
 // import ydht from "./components/ydht.vue";
 import ems from "./components/ems.vue";
 // import gh from "./components/gh.vue";
+import axios from 'axios';
+import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 export default {
 	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems },
 	data() {
 		return {
+			confirmDialog:false,
+			//签字版信息
+			singBase64:'',
+            signImg: '',
+			dialogSign:false,
+			pageInfo: 'index',
+			machineCode: '',
+			dialogSign0:false,
 			formRules,
 			hdjdydm:null,
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -227,6 +358,16 @@ export default {
 			canEdit:true,
 		};
 	},
+	watch: {
+		machineCode(val) {
+			if(val){
+				this.ip = MachineCodeUtil(val)
+				if (this.ip) {
+						window.localStorage.setItem('ext-device-code', val)
+				}
+			}  
+		}
+	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		let apply = await this.$bit.session.getItem('apply');
@@ -251,8 +392,125 @@ export default {
 		}
 		next();
 	},
+    created() {
+        this.http = axios.create()
+        this.http.interceptors.request.use( config => {
+           config.headers['Content-Type'] = 'text/plain'
+            if(config.method === 'post'){
+                config.data = JSON.stringify(config.data)
+            }
+            return config
+        },error => {
+            return Promise.reject(error)
+        })
+        this.http.interceptors.response.use(async response => {
+            console.log(response)
+            let res = response.data
+            if (res.type == 'success') {
+                console.log(res)
+                return Promise.resolve(res.data);
+            } else {
+                console.log(res.msg)
+                return Promise.reject(res.msg)
+            }
+        }, error => Promise.reject(error))
+        this.machineCode = window.localStorage.getItem('ext-device-code')
+    },
 	methods: {
+        //清空签字版
+        clearSignImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/clearSign')).then(respData => {
+					this.signImg = "";
+                    this.$message.success("已清空")
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+        //读取签名图片，回显
+        readSignImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/signImg')).then(respData => {
+					console.log('signImage', respData)
+					this.singBase64 = respData.img;
+					this.signImg = this.base64ToUrl(respData.img)
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+		},
+		signOk(){
+			//将签名图片传给后台
+			this.$http.post(
+					'/file/upload',
+					{
+						zjxh: 15,
+						ywbh: this.ywbh,
+						zjmc: '电子签名',
+						ywmcxh: -1,
+						czzt: this.grInfo.grqch,
+						czztdm: this.grInfo.zjhm,
+						imgdata: this.singBase64,
+						suffix: 'png'
+					},
+					{
+						bitload: false
+					}
+				)
+				.then(res => {
+					this.submitFn();
+				});
+		},
+		goSignPage0(){//输入链接码窗口
+			this.dialogSign0 = true;
+		},
+		//发送请求进入签字版页面
+		goSignPage(){
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {//先进入主界面
+                    this.pageInfo = 'index'
+					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+						this.pageInfo = 'sign'
+						this.$message.info("调用成功请签名")
+						this.dialogSign0 = false;
+						this.dialogSign = true;
+					}).catch(err => {
+						this.$message.error(err)
+					})
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+		},
+        //拼接URL
+        getServerUrl(url) {
+            return `http://${this.ip}:8795${url}`
+		},
+        //将base64字符串转换位url
+        base64ToUrl(base64, type = 'image/jpeg') {
+            let imgBytes = window.atob(base64)
+            let ab = new ArrayBuffer(imgBytes.length);
+            // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
+            let ia = new Uint8Array(ab);
 
+            for (let i = 0; i < imgBytes.length; i++) {
+                ia[i] = imgBytes.charCodeAt(i);
+            }
+
+            return URL.createObjectURL(new Blob([ab], {
+                type,
+            }))
+		},
+		
 		//初始化
 		async init() {
 			await this.$loading.show();

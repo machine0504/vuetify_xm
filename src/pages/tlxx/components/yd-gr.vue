@@ -16,6 +16,7 @@
 			<div class="modules-content" v-for="(gr, index) in grData" :key="'index2_' + index">
 				<v-card class="pt-6" outlined v-if="gr.qllb == config.qllb">
 					<v-btn title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz(index)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>读取身份证</v-btn>
+					<v-btn v-if="ywbh" title="签名" class="search-btn mb-2 ml-2" large color="primary" @click="goSignPage0(gr)"><v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-fountain-pen-tip</v-icon>签名</v-btn>
 					<v-btn  title="移除" class="del-btn" v-if="config.hdwzh=='首活动'&&editAble && gr.grlb != '出让方' && gr.grlb != '抵押人' && gr.grlb != '出租方' && gr.grlb != '被限制方'" depressed text color="error" @click="delGrFn(gr)">
 						<v-icon size="36">mdi-minus-circle</v-icon>
 					</v-btn>
@@ -181,6 +182,94 @@
       </v-card>
     </v-dialog>
 
+		<v-dialog
+		v-model="dialogSign0"
+		persistent
+		width="600"
+		>
+		<v-card>
+			<v-card-title class="headline">
+			请输入一体机上面的联机编号
+			</v-card-title>
+			<v-card-text>
+				<v-row>
+					<v-col cols="12">
+						<v-text-field prefix="联机编号："
+									v-model="machineCode"></v-text-field>
+					</v-col>
+				</v-row>	
+			</v-card-text>
+			<v-card-actions>
+			<v-spacer></v-spacer>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="goSignPage"
+			>
+				确定
+			</v-btn>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="dialogSign0 = false"
+			>
+				取消
+			</v-btn>
+			</v-card-actions>
+		</v-card>
+		</v-dialog>
+
+		<v-dialog
+		v-model="dialogSign"
+		persistent
+		width="600"
+		>
+		<v-card>
+			<v-card-title class="headline">
+			</v-card-title>
+			<v-card-text>
+			<v-row>
+				<v-col cols="12">
+					<!-- <v-btn color="primary"
+						class="ml-2"
+						@click="goIndexPage">返回主页
+					</v-btn> -->
+					<v-btn color="primary"
+						class="ml-2"
+						@click="readSignImg">读取签字图片
+					</v-btn>
+					<v-btn color="primary"
+						class="ml-2"
+						@click="clearSignImg">清空
+					</v-btn>
+				</v-col>
+			</v-row>
+			<v-row class="mx-6"
+				v-if="pageInfo === 'sign'">
+				<v-col cols="6">
+					<v-img :src="signImg"></v-img>
+				</v-col>
+			</v-row>
+			</v-card-text>
+			<v-card-actions>
+			<v-spacer></v-spacer>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="signOk"
+			>
+				确定
+			</v-btn>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="dialogSign = false"
+			>
+				取消
+			</v-btn>
+			</v-card-actions>
+		</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
@@ -204,6 +293,10 @@ export default {
 			}
 		},
 		title: {
+			type: String,
+			default: ''
+		},
+		ywbh: {
 			type: String,
 			default: ''
 		},
@@ -232,6 +325,11 @@ export default {
 			grData: [],
 			grlbOpts: [],
 			isshow: true,
+			dialogSign0:false,
+			dialogSign:false,
+			grInfo:{},
+			singBase64:'',
+			signImg: '',
 
 
 			dialogDuQu:false,
@@ -276,13 +374,108 @@ export default {
 			this.grData = nVal;
 		},
         machineCode(val) {
-            this.ip = MachineCodeUtil(val)
-            if (this.ip) {
-                window.localStorage.setItem('ext-device-code', val)
-            }
+			if(val){
+				this.ip = MachineCodeUtil(val)
+				if (this.ip) {
+						window.localStorage.setItem('ext-device-code', val)
+				}
+			}  
         }
 	},
 	methods: {
+        //清空签字版
+        clearSignImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/clearSign')).then(respData => {
+					this.signImg = "";
+                    this.$message.success("已清空")
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+        },
+		signOk(){
+			//将签名图片传给后台
+			this.$http.post(
+					'/file/upload',
+					{
+						zjxh: 15,
+						ywbh: this.ywbh,
+						zjmc: '电子签名',
+						ywmcxh: -1,
+						czzt: this.grInfo.grqch,
+						czztdm: this.grInfo.zjhm,
+						imgdata: this.singBase64,
+						suffix: 'png'
+					},
+					{
+						bitload: false
+					}
+				)
+				.then(res => {
+					this.$message.success("签名成功！")
+					this.dialogSign = false;
+				});
+		},
+		goSignPage0(gr){//输入链接码窗口
+			this.signImg = "";
+			this.grInfo = gr;
+			this.dialogSign0 = true;
+		},
+		//发送请求进入签字版页面
+		goSignPage(){
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {//先进入主界面
+                    this.pageInfo = 'index'
+					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+						this.pageInfo = 'sign'
+						this.$message.info("调用成功请签名")
+						this.dialogSign0 = false;
+						this.dialogSign = true;
+					}).catch(err => {
+						this.$message.error(err)
+					})
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+		},
+        //读取签名图片，回显
+        readSignImg() {
+            if (this.ip && this.machineCode) {
+                this.http.get(this.getServerUrl('/signImg')).then(respData => {
+					console.log('signImage', respData)
+					this.singBase64 = respData.img;
+					this.signImg = this.base64ToUrl(respData.img)
+                    this.pageInfo = 'sign'
+                }).catch(err => {
+                    this.$message.error(err)
+                })
+            } else {
+                this.$message.error('请输入正确的连接码！')
+            }
+		},
+        //将base64字符串转换位url
+        base64ToUrl(base64, type = 'image/jpeg') {
+            let imgBytes = window.atob(base64)
+            let ab = new ArrayBuffer(imgBytes.length);
+            // 生成视图（直接针对内存）：8位无符号整数，长度1个字节
+            let ia = new Uint8Array(ab);
+
+            for (let i = 0; i < imgBytes.length; i++) {
+                ia[i] = imgBytes.charCodeAt(i);
+            }
+
+            return URL.createObjectURL(new Blob([ab], {
+                type,
+            }))
+		},
+
 		duquSFZOk(){
 			this.http.get(this.getServerUrl('/IDCardInfo')).then(respData => {
 				let idCardInfo = respData;
