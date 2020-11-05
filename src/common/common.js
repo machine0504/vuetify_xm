@@ -397,7 +397,7 @@ const housesGroupFn = (data)=>{
 
 //7 大块
 const modulesData = async (data) => {
-	let returnModulesData = {};
+	let returnModulesData =Object.assign({},data);
 	returnModulesData.kdxx = data.kdxx?data.kdxx:[];
 	returnModulesData.zjr = data.zjr?data.zjr:[];
 	returnModulesData.businessinfo = data.businessinfo?data.businessinfo:{};
