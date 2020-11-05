@@ -202,9 +202,7 @@
                 摄像头列表：
                 <v-list-item v-for="(item,index) in cameraDeviceList"
                              :key="index">
-                    <span v-if="item == '/dev/bus/usb/002/003'">黑白人像采集</span>
-                    <span v-if="item == '/dev/bus/usb/002/004'">证件采集</span>
-                    <span v-if="item == '/dev/bus/usb/001/003'">彩色人像采集</span>
+                    <span>摄像头{{index+1}}</span>
                     <v-btn color="primary"
                            x-small
                            @click="useOneCameraDevice(item)">选择
