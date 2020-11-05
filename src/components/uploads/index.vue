@@ -525,6 +525,7 @@ export default {
               img.src = that.valueUrl;
               img.onload = function () {
                 that.compressEvent(img, (dataurl) => {
+                  console.log(dataurl)
                   that.uploadImg(dataurl, file);
                 });
               };
@@ -545,10 +546,9 @@ export default {
                   imgdata: that.valueUrl.split(",")[1],
                 })
                 .then((res) => {
-                  console.log(158, res);
-                  that.$refs.inputer.value=''
                   that.uoloadList.push(res);
                   that.loading.uploadIsLoading = false;
+                  that.$refs.inputer.value=''
                 });
             };
           }
@@ -567,13 +567,15 @@ export default {
       canvas.width = width;
       canvas.height = height;
       ctx.drawImage(img, 0, 0, width, height);
-      let dataURL = canvas.toDataURL("image/jpeg", 0.1);
+      let dataURL = canvas.toDataURL("image/jpeg",0.1);
+      console.log(dataURL)
       callback ? callback(dataURL) : null; //调用回调函数
     },
-    uploadImg(dataURL, file, zjxh, zjmc, index) {
-      let blob = this.dataURItoBlob(dataURL);
-      let formData = new FormData();
-      formData.append("file", blob, file.name);
+    uploadImg(dataURL, file ) {
+      //转成二进制
+      // let blob = this.dataURItoBlob(dataURL);
+      // let formData = new FormData();
+      // formData.append("file", blob, file.name);
       this.$http
         .post("/file/upload", {
           zjxh: this.wjxh,
@@ -582,10 +584,9 @@ export default {
           imgdata: dataURL.split(",")[1],
         })
         .then((res) => {
-          console.log(res);
-          that.$refs.inputer.value=''
           this.uoloadList.push(res);
           this.loading.uploadIsLoading = false;
+          this.$refs.inputer.value=''
         });
     },
     dataURItoBlob(dataurl) {
