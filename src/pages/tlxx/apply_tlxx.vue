@@ -40,12 +40,12 @@
 						
 						<!-- 将登人 -->
 						<template v-if="sort.module=='jd_gr'">
-							<jd-gr :title="sort.showName" :canEdit="canEdit" ref="jdgr" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
+							<jd-gr :ywbh="ywbh" :title="sort.showName" :canEdit="canEdit" ref="jdgr" :data="modulesData.jd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></jd-gr>
 						</template>
 						
 						<!-- 已登人 -->
 						<template v-if="sort.module=='yd_gr'">
-							<yd-gr :title="sort.showName" :canEdit="canEdit" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
+							<yd-gr :ywbh="ywbh" :title="sort.showName" :canEdit="canEdit" :data="modulesData.yd_gr" :config="{qllb:sort.qllb,...ywdy.hddy}"></yd-gr>
 						</template>
 						
 						<!-- 将登房 -->
@@ -156,7 +156,8 @@
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
 											<!-- <v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn> -->
-											<v-btn class="px-3" x-large color="primary" @click="goSignPage0">提交管理部门</v-btn>
+											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage0">提交管理部门</v-btn> -->
+											<v-btn class="px-3" x-large color="primary" @click="confirmDialog = true">提交管理部门</v-btn>
 										</div>
 									</v-col>
 								</template>
@@ -170,7 +171,7 @@
 			
 		</v-form>
 		<v-dialog
-		v-model="dialog1"
+		v-model="dialogSign0"
 		persistent
 		width="600"
 		>
@@ -198,7 +199,7 @@
 			<v-btn
 				color="green darken-1"
 				text
-				@click="dialog1 = false"
+				@click="dialogSign0 = false"
 			>
 				取消
 			</v-btn>
@@ -256,6 +257,38 @@
 			</v-card-actions>
 		</v-card>
 		</v-dialog>
+
+		<v-dialog
+		v-model="confirmDialog"
+		persistent
+		width="600"
+		>
+		<v-card>
+			<v-card-title class="headline">
+				请确认所有转出方和转入方均已完成签名，所有签名完成后已再次点击合同查看！
+			</v-card-title>
+			<v-card-text>
+				
+			</v-card-text>
+			<v-card-actions>
+			<v-spacer></v-spacer>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="submitFn"
+			>
+				确定
+			</v-btn>
+			<v-btn
+				color="green darken-1"
+				text
+				@click="confirmDialog = false"
+			>
+				取消
+			</v-btn>
+			</v-card-actions>
+		</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
@@ -277,13 +310,14 @@ export default {
 	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems },
 	data() {
 		return {
+			confirmDialog:false,
 			//签字版信息
 			singBase64:'',
             signImg: '',
 			dialogSign:false,
 			pageInfo: 'index',
 			machineCode: '',
-			dialog1:false,
+			dialogSign0:false,
 			formRules,
 			hdjdydm:null,
 			grInfo:JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -435,7 +469,7 @@ export default {
 				});
 		},
 		goSignPage0(){//输入链接码窗口
-			this.dialog1 = true;
+			this.dialogSign0 = true;
 		},
 		//发送请求进入签字版页面
 		goSignPage(){
@@ -445,7 +479,7 @@ export default {
 					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
 						this.pageInfo = 'sign'
 						this.$message.info("调用成功请签名")
-						this.dialog1 = false;
+						this.dialogSign0 = false;
 						this.dialogSign = true;
 					}).catch(err => {
 						this.$message.error(err)
