@@ -686,6 +686,39 @@ export default {
 		},
 		//申请多套
 		async goApplyFn1(){
+			//判断：（选择长度大于1时）
+			//1. 有且只有一个是住宅
+			//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库的关联业务编号是住宅的，
+			//即车库挂在住宅上
+			if(this.selected.length>1){
+				let iszz = false;
+				let zzNo = 0;
+				this.selected.forEach((val)=>{
+					if(val.ghyt.indexOf('住宅')!=-1){
+						iszz = true;
+						zzNo++;
+					}
+				});
+
+				if(!iszz){
+					await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
+					return false;
+				}
+				if(zzNo!=1){
+					await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
+					return false;
+				}
+				
+				this.selected.sort((a)=>{
+					if(a.ghyt.indexOf('住宅')!=-1){
+						return -1
+					}else{
+						return 1
+					}
+				})
+				
+			}
+			
 			//判断能否出售
 			if(this.selected.length>0){
 				let canNext = true;
@@ -706,8 +739,6 @@ export default {
 				}else{
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
 				}
-			}else{
-				await this.$confirm(`请先选择房屋!`, [{ text: '知道了' }]);
 			}
 		},
 		//连云港  在线匹配
