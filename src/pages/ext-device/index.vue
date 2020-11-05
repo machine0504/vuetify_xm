@@ -8,243 +8,243 @@
             </v-col>
             <v-col>
                 <v-btn color="primary"
-                       @click="testServer">测试连接设备
+                       @click="testServer">连接设备
+                </v-btn>
+            </v-col>
+        </v-row>
+
+        <v-row>
+            <v-col cols="12">
+                <v-btn color="primary"
+                       @click="goIndexPage">返回主页
                 </v-btn>
             </v-col>
         </v-row>
 
         <!--    读取身份证信息   -->
-        <v-row>
-            <v-col cols="12">
-                <v-btn color="primary"
-                       @click="goIDCardPage">进入读取身份证页面
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="goIndexPage">返回主页
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readIDCardInfo">读取身份证
-                </v-btn>
-            </v-col>
-        </v-row>
-        <v-row class="mx-6"
-               v-if="pageInfo === 'IDCard'">
-            <v-col cols="6">
-                <v-img :src="idCardAvatar"
-                       width="100"
-                       height="150"></v-img>
-            </v-col>
-            <v-col cols="6">
-                <v-text-field prefix="姓名："
-                              v-model="idCardName"></v-text-field>
-            </v-col>
-            <v-col cols="4">
-                <v-text-field prefix="性别："
-                              v-model="idCardSex"></v-text-field>
-            </v-col>
-            <v-col cols="4">
-                <v-text-field prefix="民族："
-                              v-model="idCardNation"></v-text-field>
-            </v-col>
-            <v-col cols="4">
-                <v-text-field prefix="出生日期："
-                              v-model="idCardBirth"></v-text-field>
-            </v-col>
-            <v-col cols="12">
-                <v-text-field prefix="住址："
-                              v-model="idCardAddress"></v-text-field>
-            </v-col>
-            <v-col cols="12">
-                <v-text-field prefix="身份证号："
-                              v-model="idCardID"></v-text-field>
-            </v-col>
-            <v-col cols="12">
-                <v-text-field prefix="签发机关："
-                              v-model="idCardDepart"></v-text-field>
-            </v-col>
-            <v-col cols="12">
-                <v-text-field prefix="有效日期："
-                              v-model="idCardValidTime"></v-text-field>
-            </v-col>
-        </v-row>
+        <v-card style="margin-top:20px;">
+            <v-row>
+                <v-col cols="12">
+                    <v-btn color="primary"
+                        @click="goIDCardPage">调用读取身份证
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readIDCardInfo">获取身份证信息
+                    </v-btn>
+                </v-col>
+            </v-row>
+            <v-row class="mx-6"
+                v-if="pageInfo === 'IDCard'">
+                <v-col cols="6">
+                    <v-img :src="idCardAvatar"
+                        width="100"
+                        height="150"></v-img>
+                </v-col>
+                <v-col cols="6">
+                    <v-text-field prefix="姓名："
+                                v-model="idCardName"></v-text-field>
+                </v-col>
+                <v-col cols="4">
+                    <v-text-field prefix="性别："
+                                v-model="idCardSex"></v-text-field>
+                </v-col>
+                <v-col cols="4">
+                    <v-text-field prefix="民族："
+                                v-model="idCardNation"></v-text-field>
+                </v-col>
+                <v-col cols="4">
+                    <v-text-field prefix="出生日期："
+                                v-model="idCardBirth"></v-text-field>
+                </v-col>
+                <v-col cols="12">
+                    <v-text-field prefix="住址："
+                                v-model="idCardAddress"></v-text-field>
+                </v-col>
+                <v-col cols="12">
+                    <v-text-field prefix="身份证号："
+                                v-model="idCardID"></v-text-field>
+                </v-col>
+                <v-col cols="12">
+                    <v-text-field prefix="签发机关："
+                                v-model="idCardDepart"></v-text-field>
+                </v-col>
+                <v-col cols="12">
+                    <v-text-field prefix="有效日期："
+                                v-model="idCardValidTime"></v-text-field>
+                </v-col>
+            </v-row>
+        </v-card>
+
 
 
         <!--    读取签名图片   -->
-        <v-row>
-            <v-col cols="12">
-                <v-btn color="primary"
-                       @click="goSignPage">进入签字版页面
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="goIndexPage">返回主页
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readSignImg">读取签字图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="clearSignImg">清空
-                </v-btn>
-            </v-col>
-        </v-row>
-        <v-row class="mx-6"
-               v-if="pageInfo === 'sign'">
-            <v-col cols="6">
-                <v-img :src="signImg"></v-img>
-            </v-col>
-        </v-row>
+        <v-card style="margin-top:20px;">
+            <v-row>
+                <v-col cols="12">
+                    <v-btn color="primary"
+                        @click="goSignPage">调用签字版
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readSignImg">获取签字图片
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="clearSignImg">清空
+                    </v-btn>
+                </v-col>
+            </v-row>
+            <v-row class="mx-6"
+                v-if="pageInfo === 'sign'">
+                <v-col cols="6">
+                    <v-img :src="signImg"></v-img>
+                </v-col>
+            </v-row>
+        </v-card>
+
 
 
         <!--    高拍仪   -->
-        <v-row>
-            <v-col cols="12">
-                <v-btn color="primary"
-                       @click="goCameraPage">进入高拍仪页面
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="goIndexPage">返回主页
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCameraFirstImg">获取第一张图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCameraSecondImg">获取第二张图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCameraMergeImg">获取合成图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCameraBorderImg">获取寻边后图片
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="rotateCameraImg">旋转图像
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="getCameraDeviceList">获取摄像头列表
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="cameraLeftRightMirror">左右镜像
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="getCameraPreviewSizeList">获取分辨率列表
-                </v-btn>
-            </v-col>
-        </v-row>
-        <v-row class="mx-6"
-               v-if="pageInfo === 'camera'">
-            <v-list >
-                摄像头列表：
-                <v-list-item v-for="(item,index) in cameraDeviceList"
-                             :key="index">
-                    {{ item }}
+        <v-card style="margin-top:20px;">
+            <v-row>
+                <v-col cols="12">
                     <v-btn color="primary"
-                           x-small
-                           @click="useOneCameraDevice(item)">使用
+                        @click="goCameraPage">调用高拍仪
                     </v-btn>
-                </v-list-item>
-            </v-list>
-            <v-list >
-                分辨率列表：
-                <v-list-item v-for="(item,index) in cameraPreviewSizeList"
-                             :key="index">
-                    {{ item }}
                     <v-btn color="primary"
-                           x-small
-                           @click="useOneCameraPreviewSize(item)">使用
+                        class="ml-2"
+                        @click="readCameraFirstImg">获取第一张图片
                     </v-btn>
-                </v-list-item>
-            </v-list>
-            <v-col cols="6">
-                <v-img :src="cameraImg"></v-img>
-            </v-col>
-        </v-row>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readCameraSecondImg">获取第二张图片
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readCameraMergeImg">获取合成图片
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readCameraBorderImg">获取寻边后图片
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="rotateCameraImg">旋转图像
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="getCameraDeviceList">获取摄像头列表
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="cameraLeftRightMirror">左右镜像
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="getCameraPreviewSizeList">获取分辨率列表
+                    </v-btn>
+                </v-col>
+            </v-row>
+            <v-row class="mx-6"
+                v-if="pageInfo === 'camera'">
+                <v-list >
+                    摄像头列表：
+                    <v-list-item v-for="(item,index) in cameraDeviceList"
+                                :key="index">
+                        {{ item }}
+                        <v-btn color="primary"
+                            x-small
+                            @click="useOneCameraDevice(item)">使用
+                        </v-btn>
+                    </v-list-item>
+                </v-list>
+                <v-list >
+                    分辨率列表：
+                    <v-list-item v-for="(item,index) in cameraPreviewSizeList"
+                                :key="index">
+                        {{ item }}
+                        <v-btn color="primary"
+                            x-small
+                            @click="useOneCameraPreviewSize(item)">使用
+                        </v-btn>
+                    </v-list-item>
+                </v-list>
+                <v-col cols="6">
+                    <v-img :src="cameraImg"></v-img>
+                </v-col>
+            </v-row>
+        </v-card>
 
         <!--    活体识别    -->
-        <v-row>
-            <v-col cols="12">
-                <v-btn color="primary"
-                       @click="goAlivePage">进入活体识别页面
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="goIndexPage">返回主页
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readAliveDetectInfo">检测
-                </v-btn>
-            </v-col>
-        </v-row>
-
+        <v-card style="margin-top:20px;">
+            <v-row>
+                <v-col cols="12">
+                    <v-btn color="primary"
+                        @click="goAlivePage">调用活体识别
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readAliveDetectInfo">检测
+                    </v-btn>
+                </v-col>
+            </v-row>
+        </v-card>
+        
         <!--    人脸对比    -->
-        <v-row>
-            <v-col cols="12">
-                <v-btn color="primary"
-                       @click="goFaceComparePage">进入人脸对比页面
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="goIndexPage">返回主页
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="takePicOnFaceCompare">拍摄身份证
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="readCompareInfo">人脸对比
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="getCameraDeviceListOnFaceCompare">获取摄像头列表
-                </v-btn>
-                <v-btn color="primary"
-                       class="ml-2"
-                       @click="getCameraPreviewSizeListOnFaceCompare">获取分辨率列表
-                </v-btn>
-            </v-col>
-        </v-row>
-        <v-row class="mx-6"
-               v-if="pageInfo === 'faceCompare'">
-            <v-list >
-                摄像头列表：
-                <v-list-item v-for="(item,index) in faceCompareCameraDeviceList"
-                             :key="index">
-                    {{ item }}
+        <v-card style="margin-top:20px;">
+            <v-row>
+                <v-col cols="12">
                     <v-btn color="primary"
-                           x-small
-                           @click="useOneCameraDeviceOnFaceCompare(item)">使用
+                        @click="goFaceComparePage">调用人脸对比
                     </v-btn>
-                </v-list-item>
-            </v-list>
-            <v-list >
-                分辨率列表：
-                <v-list-item v-for="(item,index) in faceCompareCameraPreviewSizeList"
-                             :key="index">
-                    {{ item }}
                     <v-btn color="primary"
-                           x-small
-                           @click="useOneCameraPreviewSizeOnFaceCompare(item)">使用
+                        class="ml-2"
+                        @click="takePicOnFaceCompare">拍摄身份证
                     </v-btn>
-                </v-list-item>
-            </v-list>
-            <v-col cols="6">
-                <v-img :src="cameraImg"></v-img>
-            </v-col>
-        </v-row>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="readCompareInfo">人脸对比
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="getCameraDeviceListOnFaceCompare">获取摄像头列表
+                    </v-btn>
+                    <v-btn color="primary"
+                        class="ml-2"
+                        @click="getCameraPreviewSizeListOnFaceCompare">获取分辨率列表
+                    </v-btn>
+                </v-col>
+            </v-row>
+            <v-row class="mx-6"
+                v-if="pageInfo === 'faceCompare'">
+                <v-list >
+                    摄像头列表：
+                    <v-list-item v-for="(item,index) in faceCompareCameraDeviceList"
+                                :key="index">
+                        {{ item }}
+                        <v-btn color="primary"
+                            x-small
+                            @click="useOneCameraDeviceOnFaceCompare(item)">使用
+                        </v-btn>
+                    </v-list-item>
+                </v-list>
+                <v-list >
+                    分辨率列表：
+                    <v-list-item v-for="(item,index) in faceCompareCameraPreviewSizeList"
+                                :key="index">
+                        {{ item }}
+                        <v-btn color="primary"
+                            x-small
+                            @click="useOneCameraPreviewSizeOnFaceCompare(item)">使用
+                        </v-btn>
+                    </v-list-item>
+                </v-list>
+                <v-col cols="6">
+                    <v-img :src="cameraImg"></v-img>
+                </v-col>
+            </v-row>
+        </v-card>
 
     </v-container>
 </template>
@@ -285,9 +285,11 @@ export default {
     },
     watch: {
         machineCode(val) {
-            this.ip = MachineCodeUtil(val)
-            if (this.ip) {
-                window.localStorage.setItem('ext-device-code', val)
+            if(val){
+                this.ip = MachineCodeUtil(val)
+                if (this.ip) {
+                    window.localStorage.setItem('ext-device-code', val)
+                }
             }
         }
     },
@@ -614,6 +616,7 @@ export default {
         clearSignImg() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/clearSign')).then(respData => {
+                    this.signImg = "";
                     this.$message.success("已清空")
                     this.pageInfo = 'sign'
                 }).catch(err => {
