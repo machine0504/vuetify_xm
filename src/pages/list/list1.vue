@@ -59,6 +59,14 @@
 							<v-switch v-model="showSelect" label="多套"></v-switch>
 						</div>
 					</template>
+					<template v-slot:header.data-table-select>
+						
+					</template>
+					<template v-slot:item.data-table-select="{ item }">
+						<template v-if="item.hdjdydm">
+							<v-checkbox v-model="selected" :value="item"></v-checkbox>
+						</template>
+					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 幢 -->
