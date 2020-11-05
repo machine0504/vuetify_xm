@@ -3,7 +3,7 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
-				<v-btn v-if="ifTLXX" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz">
+				<v-btn v-if="ifTLXX&&listType!='LSJL'" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz">
 					<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>
 					读取身份证
 				</v-btn>
@@ -235,7 +235,8 @@ export default {
 		};
 	},
 	created() {
-		if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&this.grInfo.dqdwlb==='资规局') {
 			this.ifTLXX = true;
 		}
 		this.http = axios.create();
