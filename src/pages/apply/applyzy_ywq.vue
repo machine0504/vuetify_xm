@@ -734,6 +734,10 @@ export default {
 		},
 		//获取房屋信息 不动产返回的数据
 		async getHouseDetail1(callback){
+			if(!this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm||this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
+				await this.$message.warning('请输入28位不动产单元号!')
+				return false;
+			}
 			await this.$loading.show();
 			console.log('查询单元码:',this.modulesData.yd_f.zhlist[0].hlist[0].hdjdydm)
 			let data = {
