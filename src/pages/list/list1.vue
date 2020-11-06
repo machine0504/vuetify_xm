@@ -3,7 +3,7 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div">
-				<v-btn v-if="ifTLXX" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz">
+				<v-btn v-if="ifTLXX&&listType!='LSJL'" title="读取身份证" class="search-btn mb-2 ml-2" large color="primary" @click="dqspz">
 					<v-icon size="18" style="width: 10px;margin-top: 2px;margin-right: 4px;">mdi-smart-card-reader-outline</v-icon>
 					读取身份证
 				</v-btn>
@@ -59,6 +59,14 @@
 							<v-switch v-model="showSelect" label="多套"></v-switch>
 						</div>
 					</template>
+					<template v-slot:header.data-table-select>
+						
+					</template>
+					<template v-slot:item.data-table-select="{ item }">
+						<template v-if="item.hdjdydm&&item.hdjdydm.length==28">
+							<v-checkbox v-model="selected" :value="item"></v-checkbox>
+						</template>
+					</template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 幢 -->
@@ -76,6 +84,10 @@
 						<template v-if="listType == 'YWBLF'&&!showSelect">
 							<v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
 								申请
+								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+							</v-btn>
+							<v-btn class="ml-1 l0" color="primary" v-if="showzxpp&&(!item.hdjdydm||item.hdjdydm.length!=28)" @click="gozxppFn(item)">
+								在线匹配
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
@@ -115,6 +127,15 @@
 						<template v-if="listType == 'YWBLF'">
 							<span v-if="item.sfdy == '是'" style="color: #ff5252;font-weight: 700;">{{ item.sfdy }}</span>
 							<span v-else style="font-weight: 700;">{{ item.sfdy }}</span>
+						</template>
+					</template>
+
+					<!-- 是否落宗 -->
+					<template v-slot:item.hdjdydm="{ item }">
+						<!-- 业务办理 房 -->
+						<template v-if="listType == 'YWBLF'">
+							<span v-if="item.hdjdydm&&item.hdjdydm.length==28" style="font-weight: 700;">是</span>
+							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
 						</template>
 					</template>
 
@@ -203,7 +224,7 @@ export default {
 			listData: [],
 			ignoreLb: ['经纪企业', '住建/房管', '资规局', '法院'],
 			searchedKeyword: {},
-
+			showzxpp:false,
 			dialogDuQu: false,
 			dialog1: false,
 			machineCode: '',
@@ -214,7 +235,8 @@ export default {
 		};
 	},
 	created() {
-		if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&this.grInfo.dqdwlb==='资规局') {
 			this.ifTLXX = true;
 		}
 		this.http = axios.create();
@@ -359,6 +381,9 @@ export default {
 		async init() {
 			window.scrollTo(0, 0);
 			this.isLoad = true;
+			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+				this.showzxpp = true
+			}
 			this.listData = [];
 			if (this.listType == 'YWBL' || this.listType == 'YWBLZH' || this.listType == 'YWBLF') {
 				console.log('列表类型:', this.listType);
@@ -375,6 +400,7 @@ export default {
 		
 		//listTypeFn
 		listTypeFn(val){
+			this.selected = [];
 			if(val==void 0){val = false}
 			if(this.listType == 'YWBLZH'){
 				this.headers = [
@@ -397,7 +423,8 @@ export default {
 						{ text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
-						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' }
+						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+						{ text: '是否落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' }
 					];
 				}else{
 					this.headers = [
@@ -405,6 +432,7 @@ export default {
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
+						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 					];
 				}
@@ -641,6 +669,12 @@ export default {
 						bdcdyh: item.hdjdydm
 					}
 				];
+				if(this.showzxpp){
+					if(!item.hdjdydm||item.hdjdydm.length==28){
+						await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
+						return false;
+					}
+				}
 				if (item.infoComplete && item.infoComplete == true) {
 					await this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
 						this.$bit.router.push(path,{...this.searchedKeyword,ywxh:this.ywxh,hdjdydm:item.hdjdydm?item.hdjdydm:'',hxh:item.hxh?item.hxh:'',fbm:item.fbm?item.fbm:''});
@@ -652,6 +686,39 @@ export default {
 		},
 		//申请多套
 		async goApplyFn1(){
+			//判断：（选择长度大于1时）
+			//1. 有且只有一个是住宅
+			//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库的关联业务编号是住宅的，
+			//即车库挂在住宅上
+			if(this.selected.length>1){
+				let iszz = false;
+				let zzNo = 0;
+				this.selected.forEach((val)=>{
+					if(val.ghyt.indexOf('住宅')!=-1){
+						iszz = true;
+						zzNo++;
+					}
+				});
+
+				if(!iszz){
+					await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
+					return false;
+				}
+				if(zzNo!=1){
+					await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
+					return false;
+				}
+				
+				this.selected.sort((a)=>{
+					if(a.ghyt.indexOf('住宅')!=-1){
+						return -1
+					}else{
+						return 1
+					}
+				})
+				
+			}
+			
 			//判断能否出售
 			if(this.selected.length>0){
 				let canNext = true;
@@ -672,11 +739,12 @@ export default {
 				}else{
 					await this.$confirm(`${tipTxt}`, [{ text: '知道了' }]);
 				}
-			}else{
-				await this.$confirm(`请先选择房屋!`, [{ text: '知道了' }]);
 			}
 		},
-		
+		//连云港  在线匹配
+		gozxppFn(item){
+			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`)
+		},
 		//地图
 		goMapFn(item) {
 			console.log(item);
