@@ -1,0 +1,209 @@
+
+<template>
+  <v-container id="wrap" fluid>
+    <v-container>
+      <v-container id="head">
+        <v-row class="applogo1" justify="center">
+          <v-img src="@/assets/applogo1.gif"></v-img>
+        </v-row>
+      </v-container>
+      <v-container>
+        <v-banner single-line>
+          <v-icon slot="icon" color="warning" size="36">
+            mdi-wifi-strength-alert-outline
+          </v-icon>
+          请核对单位信息和管理员信息!
+        </v-banner>
+        <v-row  v-for="(value, key, i) in regisData" :key="i">
+            <v-col
+        cols="12"
+          sm="12"
+          md="6"
+          lg="4"
+          v-if="
+            key !== 'zjlb' &&
+            key !== 'fddbrzjlb' &&
+            key !== 'fddbrzjhm' &&
+            key !== 'ywbh' &&
+            key !== 'fzrzjlb' &&
+            key !== 'fzrgrlb' &&
+            key !== 'fzrgrxh' &&
+            key !== 'dwxh' &&
+            key !== 'ywmcxh' &&
+            key !== 'hdxh' &&
+            value !== null
+          "
+            >
+              <bit-input
+                :label="loadData(key)"
+                :value="value"
+                disabled
+              ></bit-input>
+            </v-col>
+        </v-row>
+        <v-row justify="space-around">
+          <v-btn color="red" style="color: #fff" @click="refuse">不同意</v-btn>
+          <v-btn color="green" style="color: #fff" @click="agree">同意</v-btn>
+        </v-row>
+
+        <v-dialog v-model="dialog.flag" max-width="90%">
+          <v-card v-if="dialog.flag">
+            <v-card-title class="headline">
+              填写意见
+              <v-btn
+                icon
+                color="red"
+                absolute
+                :right="true"
+                @click="dialog.flag = !dialog.flag"
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-card-title>
+            <v-card-text>
+              <v-form ref="form" v-model="valid">
+                <text-area-auto-complete
+                  :rules="validateRules.NOEmpty"
+                  label="请输入意见内容"
+                  v-model="yijian"
+                />
+              </v-form>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn color="red lighten-4" @click="dialog.flag = false" rounded
+                >取消</v-btn
+              >
+              <v-btn color="blue lighten-4" rounded @click="submit">
+                确认
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+      </v-container>
+    </v-container>
+  </v-container>
+</template>
+<script>
+/*eslint-disable*/
+import { unitConfig } from "./config.js";
+import validateRules from "@/common/validate-rules";
+import TextAreaAutoComplete from "@/components/history/TextAreaAutoComplete";
+export default {
+  data() {
+    return {
+      regisData: {},
+      dialog: {
+        flag: false,
+      },
+      yijian: "",
+      //校验规则
+      validateRules: {
+        ...validateRules,
+      },
+      valid: true,
+      isAgree: true,
+    };
+  },
+  components: {
+    TextAreaAutoComplete,
+  },
+  async created() {
+    if (this.$route.query.ywbh) {
+      let grinfo = JSON.parse(localStorage.getItem("_userinfo"));
+      if (grinfo.grqch !== this.$route.query.fddbrqc) {
+        this.$confirm("请法定代表人审核", [
+          {
+            text: "知道了",
+            onPress: () => {
+              this.$router.replace("/index");
+            },
+          },
+        ]);
+      }
+      await this.$http
+        .post("/organization/queryByYwbh", {
+          ywbh: this.$route.query.ywbh,
+        })
+        .then((res) => {
+          console.log(res);
+          this.regisData = res;
+        });
+    }
+  },
+  methods: {
+    loadData(k) {
+      k = unitConfig(k);
+      return k;
+    },
+    //不同意
+    refuse() {
+      this.dialog.flag = true;
+      this.isAgree = false;
+    },
+    //同意
+    agree() {
+      this.dialog.flag = true;
+      this.isAgree = true;
+    },
+    //确认
+    submit() {
+      this.$refs.form.validate();
+      if (this.valid) {
+        if (this.isAgree) {
+          this.dialog.flag = false;
+          this.$http
+            .post("/workflow/submit", {
+              hdxh: this.$route.query.hdxh,
+              ywbh: this.$route.query.ywbh,
+              yijian: this.yijian,
+              uuid: "",
+            })
+            .then((res) => {
+              this.$confirm("提交成功", [
+                {
+                  text: "知道了",
+                  onPress: () => {
+                    this.$router.replace("/index");
+                  },
+                },
+              ]);
+            });
+        } else {
+          this.dialog.flag = false;
+          this.$http
+            .post("/workflow/back", {
+             hdxh: this.$route.query.hdxh,
+              ywbh: this.$route.query.ywbh,
+              yijian: this.yijian,
+              uuid: "",
+            })
+            .then((res) => {
+              this.$confirm("提交成功", [
+                {
+                  text: "知道了",
+                  onPress: () => {
+                    this.$router.replace("/index");
+                  },
+                },
+              ]);
+            });
+        }
+      }
+    },
+  },
+};
+</script>
+<style scoped>
+#wrap {
+  height: 100%;
+}
+.applogo1 {
+  width: 55%;
+  max-width: 250px;
+  margin: 0 auto;
+}
+.v-input--selection-controls {
+  margin-top: 0px !important;
+}
+</style>
