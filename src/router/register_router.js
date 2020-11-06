@@ -13,6 +13,11 @@ export default [{
     meta: {
         keepAlive: true
     }
+},
+{
+    path:'/unitfr',
+    name:'unitfr',
+    component:()=>import('../pages/unitfr/index'), 
 },{
     path:'/registerFace',
     name:'registerFace',
