@@ -63,7 +63,7 @@
 						
 					</template>
 					<template v-slot:item.data-table-select="{ item }">
-						<template v-if="item.hdjdydm">
+						<template v-if="item.hdjdydm&&item.hdjdydm.length==28">
 							<v-checkbox v-model="selected" :value="item"></v-checkbox>
 						</template>
 					</template>
@@ -86,7 +86,7 @@
 								申请
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
-							<v-btn class="ml-1 l0" color="primary" v-if="showzxpp&&!item.hdjdydm" @click="gozxppFn(item)">
+							<v-btn class="ml-1 l0" color="primary" v-if="showzxpp&&(!item.hdjdydm||item.hdjdydm.length!=28)" @click="gozxppFn(item)">
 								在线匹配
 								<v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
 							</v-btn>
@@ -134,7 +134,7 @@
 					<template v-slot:item.hdjdydm="{ item }">
 						<!-- 业务办理 房 -->
 						<template v-if="listType == 'YWBLF'">
-							<span v-if="item.hdjdydm" style="font-weight: 700;">是</span>
+							<span v-if="item.hdjdydm&&item.hdjdydm.length==28" style="font-weight: 700;">是</span>
 							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
 						</template>
 					</template>
@@ -432,7 +432,7 @@ export default {
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-						{ text: '是否落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
 					];
 				}
@@ -670,8 +670,8 @@ export default {
 					}
 				];
 				if(this.showzxpp){
-					if(!item.hdjdydm){
-						await this.$confirm(`该房屋尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
+					if(!item.hdjdydm||item.hdjdydm.length==28){
+						await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
 						return false;
 					}
 				}
