@@ -130,6 +130,7 @@ let ydqItems = [
     {name: '评估价格大写', id: 'ydq#pgjgdx'},
     {name: '成交价格', id: 'ydq#cjjg'},
     {name: '成交价格大写', id: 'ydq#cjjgdx'},
+    {name: '分户价格', id: 'ydq#fhjg'},
     {name: '物权情况', id: 'ydq#wqqk'},
     {name: '权证号', id: 'ydq#qzh'},
 ]
