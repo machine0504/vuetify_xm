@@ -79,7 +79,7 @@ router.beforeEach(async (to, from, next)=>{
 		await store.commit('barShow', true);
 	}
 	//这些路由 不显示 appBar  其他显示
-	if(to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/registerFace' || to.path == '/checking'){
+	if(to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking'){
 		await store.commit('barShow', false);
 	}else{
 		await store.commit('barShow', true);

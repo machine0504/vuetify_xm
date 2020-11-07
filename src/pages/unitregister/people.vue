@@ -1,5 +1,5 @@
 <template>
-  <v-container id="content">
+  <v-container>
     <v-form ref="form" lazy-validation v-model="valid">
       <v-row>
         <v-col>
@@ -15,65 +15,79 @@
             dense
             @change="selectType(firstVal)"
           >
-            <template v-if="xfzitems.length>0">
-            <v-chip class="ma-2" color="primary" label>
-              <v-icon left> mdi-account-circle-outline </v-icon>
-              消费者
-            </v-chip>
-            <v-row>
-              <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i">
-                <v-radio
-                  :label="item.dickey.indexOf('有房家庭')!==-1?'购房家庭和有房家庭':item.dickey.indexOf('有房单位')!==-1?'购房企业和有房企业':item.dickey"
-                  color="red"
-                  :value="item.dickey"
-                ></v-radio>
-              </v-col>
-            </v-row>
-            </template>
-            <template v-if="qyitems.length>0">
-            <v-chip class="ma-2" color="primary" label>
-              <v-icon left>mdi-account-hard-hat</v-icon>
-              企业
-            </v-chip>
-            <v-row>
-              <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i">
-                <v-radio
-                  :label="item.dickey.indexOf('权籍调查企业')!==-1?'权调企业':item.dickey"
-                  color="red"
-                  :value="item.dickey"
-                ></v-radio>
-              </v-col>
-            </v-row>
-            </template>
-            <template v-if="zfitems.length>0">
-            <v-chip class="ma-2" color="primary" label>
-              <v-icon left>mdi-account-tie</v-icon>
-              政府
-            </v-chip>
-            <v-row>
-              <v-col :cols="cols" v-for="(item, i) in zfitems" :key="i">
-                <v-radio
-                  :label="item.dickey.indexOf('住建/房管')!==-1?'住建/房管局':item.dickey"
-                  color="red"
-                  :value="item.dickey"
-                ></v-radio>
-              </v-col>
-            </v-row>
-            </template>
-            <template v-if="yhitems.length>0">
+            <template v-if="xfzitems.length > 0">
               <v-chip class="ma-2" color="primary" label>
-              <v-icon left>mdi-account-supervisor-outline</v-icon>
-              用户体验
-            </v-chip>
-            <v-row>
-              <v-col :cols="cols" v-for="(item, i) in yhitems" :key="i">
-                <v-radio
-                  :label="item.dickey"
-                  color="red"
-                  :value="item.dickey"
-                ></v-radio>
-              </v-col>
-            </v-row>
+                <v-icon left> mdi-account-circle-outline </v-icon>
+                消费者
+              </v-chip>
+              <v-row>
+                <v-col :cols="cols" v-for="(item, i) in xfzitems" :key="i">
+                  <v-radio
+                    :label="
+                      item.dickey.indexOf('有房家庭') !== -1
+                        ? '购房家庭和有房家庭'
+                        : item.dickey.indexOf('有房单位') !== -1
+                        ? '购房企业和有房企业'
+                        : item.dickey
+                    "
+                    color="red"
+                    :value="item.dickey"
+                  ></v-radio>
+                </v-col>
+              </v-row>
+            </template>
+            <template v-if="qyitems.length > 0">
+              <v-chip class="ma-2" color="primary" label>
+                <v-icon left>mdi-account-hard-hat</v-icon>
+                企业
+              </v-chip>
+              <v-row>
+                <v-col :cols="cols" v-for="(item, i) in qyitems" :key="i">
+                  <v-radio
+                    :label="
+                      item.dickey.indexOf('权籍调查企业') !== -1
+                        ? '权调企业'
+                        : item.dickey
+                    "
+                    color="red"
+                    :value="item.dickey"
+                  ></v-radio>
+                </v-col>
+              </v-row>
+            </template>
+            <template v-if="zfitems.length > 0">
+              <v-chip class="ma-2" color="primary" label>
+                <v-icon left>mdi-account-tie</v-icon>
+                政府
+              </v-chip>
+              <v-row>
+                <v-col :cols="cols" v-for="(item, i) in zfitems" :key="i">
+                  <v-radio
+                    :label="
+                      item.dickey.indexOf('住建/房管') !== -1
+                        ? '住建/房管局'
+                        : item.dickey
+                    "
+                    color="red"
+                    :value="item.dickey"
+                  ></v-radio>
+                </v-col>
+              </v-row>
+            </template>
+            <template v-if="yhitems.length > 0">
+              <v-chip class="ma-2" color="primary" label>
+                <v-icon left>mdi-account-supervisor-outline</v-icon>
+                用户体验
+              </v-chip>
+              <v-row>
+                <v-col :cols="cols" v-for="(item, i) in yhitems" :key="i">
+                  <v-radio
+                    :label="item.dickey"
+                    color="red"
+                    :value="item.dickey"
+                  ></v-radio>
+                </v-col>
+              </v-row>
             </template>
           </v-radio-group>
         </v-col>
@@ -169,6 +183,8 @@ export default {
       other: false,
       //保证企业
       bz: false,
+      //当前选择单位类别
+      dqstate: true,
     };
   },
   components: {
@@ -185,10 +201,10 @@ export default {
         v.dickey.indexOf("有房单位") !== -1 ||
         v.dickey.indexOf("有房家庭") !== -1
       ) {
-        if(v.dickey.indexOf('有房家庭')!==-1){
-          this.xfzitems.unshift(v)
-        }else{
-          this.xfzitems.push(v)
+        if (v.dickey.indexOf("有房家庭") !== -1) {
+          this.xfzitems.unshift(v);
+        } else {
+          this.xfzitems.push(v);
         }
       } else if (
         v.dickey === "开发企业" ||
@@ -216,14 +232,23 @@ export default {
         this.yhitems.push(v);
       }
     });
-    this.qyitems.sort((a,b)=>{
-        let arr=['开发企业','银行','经纪企业','担保企业','保证企业','测绘企业','权籍调查企业','政策性企业']
-        return arr.indexOf(a.dickey) - arr.indexOf(b.dickey);
-    })
-    let result = this.qyitems.map(a=> {
-        return a;
+    this.qyitems.sort((a, b) => {
+      let arr = [
+        "开发企业",
+        "银行",
+        "经纪企业",
+        "担保企业",
+        "保证企业",
+        "测绘企业",
+        "权籍调查企业",
+        "政策性企业",
+      ];
+      return arr.indexOf(a.dickey) - arr.indexOf(b.dickey);
     });
-    this.qyitems=result
+    let result = this.qyitems.map((a) => {
+      return a;
+    });
+    this.qyitems = result;
     this.firstVal = this.xfzitems[0].dickey;
     if (document.body.clientWidth > 1000) {
       this.cols = 3;
@@ -256,6 +281,17 @@ export default {
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.company.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.company.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.company.name,
+                }
+                this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册成功！请使用管理员账号登录", [
                   {
@@ -285,6 +321,17 @@ export default {
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.money.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.money.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.money.name,
+                }
+                this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册成功！请使用管理员账号登录", [
                   {
@@ -314,6 +361,19 @@ export default {
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
+                if (!this.dqstate) {
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.government.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.government.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.government.name,
+                }
+                this.share(unitdata,rgsdata);
+                }
               } else {
                 this.$confirm("注册成功！请使用管理员账号登录", [
                   {
@@ -344,6 +404,17 @@ export default {
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.resouce.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.resouce.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.resouce.name,
+                }
+                this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册成功！请使用管理员账号登录", [
                   {
@@ -373,6 +444,17 @@ export default {
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.other.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.other.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.other.name,
+                }
+                this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册成功！请使用管理员账号登录", [
                   {
@@ -406,6 +488,17 @@ export default {
             .then((res) => {
               if (res.newUserID) {
                 this.func(res.newUserID);
+                let unitdata = {
+                  ywbh: res.ywbh,
+                  hdxh: res.hdxh,
+                  fddbrqc: this.$refs.bz.person,
+                };
+                let rgsdata={
+                  fzrqch: this.$refs.bz.wtdlrqc,
+                  dwlb: this.dwlb,
+                  dwqch: this.$refs.bz.name,
+                }
+                this.share(unitdata,rgsdata);
               } else {
                 this.$confirm("注册成功！请使用管理员账号登录", [
                   {
@@ -414,7 +507,9 @@ export default {
                 ]);
               }
             });
-        } else {
+        }
+        //有房单位&有房家庭
+        else {
           if (this.dwlb === "有房单位" || this.dwlb === "有房家庭") {
             await this.$http
               .post("/organization/register", {
@@ -476,6 +571,7 @@ export default {
           this.resouce = false;
           this.other = false;
           this.bz = false;
+          this.dqstate = false;
           break;
         case "银行":
           this.money = true;
@@ -484,6 +580,7 @@ export default {
           this.resouce = false;
           this.other = false;
           this.bz = false;
+          this.dqstate = false;
           break;
         case "住建/房管":
         case "资规局":
@@ -495,6 +592,7 @@ export default {
           this.resouce = false;
           this.other = false;
           this.bz = false;
+          this.dqstate = false;
           break;
         case "经纪企业":
           this.government = false;
@@ -503,6 +601,7 @@ export default {
           this.resouce = true;
           this.other = false;
           this.bz = false;
+          this.dqstate = false;
           break;
         case "权籍调查企业":
         case "测绘企业":
@@ -513,6 +612,7 @@ export default {
           this.resouce = false;
           this.other = true;
           this.bz = false;
+          this.dqstate = false;
           break;
         case "保证企业":
           this.government = false;
@@ -521,11 +621,16 @@ export default {
           this.resouce = false;
           this.other = false;
           this.bz = true;
+          this.dqstate = false;
           break;
         default:
           this.government = true;
-          if ( e === "有房单位" || e === "有房家庭") {
+          if (e === "有房单位" || e === "有房家庭") {
             this.government = false;
+            this.dqstate = true;
+          }
+          if (e === "体验用户" || e === "研发人员") {
+            this.dqstate = true;
           }
           this.company = false;
           this.money = false;
@@ -556,8 +661,10 @@ export default {
               //存到vuex
               await this.$store.commit("userInfo/set", res);
               await this.$loading.hide();
-              await this.$message.success("注册成功!");
-              await this.$router.replace("/user/myunit");
+              if (this.dqstate) {
+                await this.$message.success("注册成功!");
+                await this.$router.replace("/index");
+              }
             });
           }, 1000);
         })
@@ -577,6 +684,22 @@ export default {
             },
           ]);
         });
+    },
+    share(unitdata,rgsdata) {
+      let shareConfig = {
+        config4: `${rgsdata.fzrqch}(${"单位管理员"}),申请注册${rgsdata.dwlb}
+                  -
+                  ${rgsdata.dwqch}`,
+        config3: `请分享此二维码给法人代表审核`,
+      };
+      let sessionId = "shareConfig_" + this.$bit.uuid();
+      this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      this.$loading.hide();
+      console.log(JSON.stringify(unitdata));
+      this.$bit.router.replace("/share", {
+        share: `bitscan/unitfr?ywbh=${unitdata.ywbh}&hdxh=${unitdata.hdxh}&fddbrqc=${unitdata.fddbrqc}`,
+        shareType: sessionId,
+      });
     },
   },
 };
