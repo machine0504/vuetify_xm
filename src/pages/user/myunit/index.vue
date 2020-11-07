@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <v-card elevation="12" style="margin-bottom:16px" v-if="nousershow">
+    <v-card elevation="12" style="margin-bottom: 16px" v-if="nousershow">
       <v-card-title>
         <span class="headline">单位信息管理</span>
       </v-card-title>
@@ -8,7 +8,13 @@
         <v-container>
           <v-row>
             <v-col cols="12" sm="6">
-              <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" v-model="dwqch"></v-text-field>
+              <v-text-field
+                label="单位名称"
+                disabled
+                dense
+                prepend-icon="mdi-domain"
+                v-model="dwqch"
+              ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6">
               <v-text-field
@@ -20,7 +26,13 @@
               ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
-              <v-text-field label="单位类别" dense prepend-icon="mdi-podium" v-model="dwlb" disabled></v-text-field>
+              <v-text-field
+                label="单位类别"
+                dense
+                prepend-icon="mdi-podium"
+                v-model="dwlb"
+                disabled
+              ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
               <v-text-field
@@ -32,15 +44,29 @@
               ></v-text-field>
             </v-col>
             <v-col cols="12" sm="6" v-if="memberShow">
-              <v-text-field label="单位序号" dense prepend-icon="mdi-matrix" v-model="dwxh" disabled></v-text-field>
+              <v-text-field
+                label="单位序号"
+                dense
+                prepend-icon="mdi-matrix"
+                v-model="dwxh"
+                disabled
+              ></v-text-field>
             </v-col>
           </v-row>
         </v-container>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="blue darken-1" dark @click="writeData" v-if="memberShow&&dqdwlb==='有房家庭'">录入未成年信息</v-btn>
-        <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow">邀请成员</v-btn>
+        <v-btn
+          color="blue darken-1"
+          dark
+          @click="writeData"
+          v-if="memberShow && dqdwlb === '有房家庭'"
+          >录入未成年信息</v-btn
+        >
+        <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow"
+          >邀请成员</v-btn
+        >
       </v-card-actions>
       <v-card-title>
         <span class="headline">单位成员列表</span>
@@ -48,13 +74,21 @@
       <v-card-text>
         <v-expansion-panels popout focusable>
           <v-expansion-panel
-            v-for="(item,i) in memberData"
+            v-for="(item, i) in memberData"
             :key="i"
-            @click="sureMember(i,item.grxh,item.isadmin,item.grlb)"
+            @click="sureMember(i, item.grxh, item.isadmin, item.grlb)"
           >
             <v-expansion-panel-header>
-              {{item.grqch}}
-              <span>({{item.isadmin===1?item.grlb==='法定代表人'?item.grlb:'单位管理员':item.grlb}})</span>
+              {{ item.grqch }}
+              <span
+                >({{
+                  item.isadmin === 1
+                    ? item.grlb === "法定代表人"
+                      ? item.grlb
+                      : "单位管理员"
+                    : item.grlb
+                }})</span
+              >
             </v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
@@ -90,7 +124,7 @@
           </v-expansion-panel>
         </v-expansion-panels>
       </v-card-text>
-      <v-card-actions style="display:flex;flex-wrap: wrap;">
+      <v-card-actions style="display: flex; flex-wrap: wrap">
         <v-spacer></v-spacer>
         <v-btn
           color="primary"
@@ -98,32 +132,38 @@
           :dark="!disabled"
           v-if="memberShow"
           @click="authorRity"
-        >权限管理</v-btn>
+          >权限管理</v-btn
+        >
         <v-btn
           color="red"
           :disabled="disabled"
           @click="detach"
           :dark="!disabled"
           v-if="memberShow"
-        >移除成员</v-btn>
+          >移除成员</v-btn
+        >
       </v-card-actions>
-      <v-card-actions style="display:flex;flex-wrap: wrap;">
+      <v-card-actions style="display: flex; flex-wrap: wrap">
         <v-spacer></v-spacer>
         <v-btn
           color="primary"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="memberShow&&adminshow"
+          v-if="memberShow && adminshow"
           @click="setadmin"
-        >授予单位管理员</v-btn>
+          >授予单位管理员</v-btn
+        >
         <v-btn
           color="red"
           :disabled="disabled"
           :dark="!disabled"
-          v-if="memberShow&&adminshow"
+          v-if="memberShow && adminshow"
           @click="retadmin"
-        >取消单位管理员</v-btn>
-        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow">解除绑定</v-btn>
+          >取消单位管理员</v-btn
+        >
+        <v-btn color="blue darken-1" dark @click="unbind" v-if="!memberShow"
+          >解除绑定</v-btn
+        >
       </v-card-actions>
     </v-card>
     <v-card elevation="12">
@@ -134,18 +174,57 @@
       <v-list shaped rounded>
         <v-list-item-group color="primary" v-model="item">
           <v-list-item v-for="(item, i) in items" :key="i">
-            <v-list-item-content @click="loginFn(item.grxh,item.dwlb)">
-              <v-list-item-title v-text="item.dwlb==='消费者'
-              ?'游客':(item.dwlb.indexOf('有房家庭')!==-1
-              ?'购房家庭和有房家庭':item.dwlb.indexOf('有房单位')!==-1
-              ?'购房企业和有房企业':item.dwlb.indexOf('住建/房管')!==-1
-              ?'住建/房管局':item.dwlb.indexOf('权籍调查企业')!==-1
-              ?'权调企业':item.dwlb)
-              +'-'+
-              (item.dwqch.indexOf('有房家庭')!==-1
-              ?item.dwqch.replace('有房家庭',''):item.dwqch.indexOf('有房单位')!==-1
-              ?item.dwqch.replace('有房单位',''):item.dwqch)"></v-list-item-title>
+            <v-list-item-content @click="loginFn(item.grxh, item.dwlb)">
+              <v-list-item-title
+                v-text="
+                  item.dwlb === '消费者'
+                    ? '游客'
+                    : (item.dwlb.indexOf('有房家庭') !== -1
+                        ? '购房家庭和有房家庭'
+                        : item.dwlb.indexOf('有房单位') !== -1
+                        ? '购房企业和有房企业'
+                        : item.dwlb.indexOf('住建/房管') !== -1
+                        ? '住建/房管局'
+                        : item.dwlb.indexOf('权籍调查企业') !== -1
+                        ? '权调企业'
+                        : item.dwlb) +
+                      '-' +
+                      (item.dwqch.indexOf('有房家庭') !== -1
+                        ? item.dwqch.replace('有房家庭', '')
+                        : item.dwqch.indexOf('有房单位') !== -1
+                        ? item.dwqch.replace('有房单位', '')
+                        : item.dwqch)
+                "
+              >
+              </v-list-item-title>
             </v-list-item-content>
+            <v-chip
+              @click="
+                item.dwxh === dwxh && item.zt === '审核中'
+                  ? selectYj($event)
+                  : loginFn(item.grxh, item.dwlb)
+              "
+              v-if="item.dwlb !== '消费者'"
+              small
+              text-color="white"
+              :color="
+                item.zt === '已审核'
+                  ? 'green'
+                  : item.dwxh === dwxh
+                  ? hdwz === '首活动'
+                    ? 'red'
+                    : 'orange'
+                  : 'orange'
+              "
+            >
+              {{
+                item.dwxh === dwxh
+                  ? hdwz === "首活动"
+                    ? "未通过"
+                    : item.zt
+                  : item.zt
+              }}
+            </v-chip>
           </v-list-item>
         </v-list-item-group>
       </v-list>
@@ -162,7 +241,7 @@ export default {
       sshy: "",
       dwxh: "",
       shm: "",
-      dqdwlb:"",
+      dqdwlb: "",
       //邀请成员
       memberData: [],
       //个人序号
@@ -178,23 +257,40 @@ export default {
       item: 0,
       items: [],
       //不是消费者
-      nousershow:true
+      nousershow: true,
+      //活动位置
+      hdwz: "",
+      //当前业务编号
+      ywbh: "",
     };
   },
   async created() {
     if (localStorage["isLogin"] !== undefined) {
+      // await this.$http.get('v1/user/getSsdwlbByGrxh').then(res=>{
+      //   console.log(res)
+      // })
       await this.$http.get("/v1/user/getSession").then((res) => {
         console.log(res);
+        this.hdwz = res.dqdwlb[0].hdwz;
+        this.ywbh = res.dqdwlb[0].ywbh;
         if (res.dwinfo !== undefined) {
-          this.dwqch = res.dwinfo.dwqch.indexOf('有房家庭')!==-1
-          ?res.dwinfo.dwqch.replace('有房家庭','购房家庭和有房家庭'):res.dwinfo.dwqch.indexOf('有房单位')!==-1
-          ?res.dwinfo.dwqch.replace('有房家庭','购房企业和有房企业'):res.dwinfo.dwqch;
+          this.dwqch =
+            res.dwinfo.dwqch.indexOf("有房家庭") !== -1
+              ? res.dwinfo.dwqch.replace("有房家庭", "购房家庭和有房家庭")
+              : res.dwinfo.dwqch.indexOf("有房单位") !== -1
+              ? res.dwinfo.dwqch.replace("有房家庭", "购房企业和有房企业")
+              : res.dwinfo.dwqch;
           this.zjhm = res.dwinfo.zjhm;
-          this.dwlb = res.dwinfo.dwlb.indexOf('有房家庭')!==-1
-          ?'购房家庭和有房家庭':res.dwinfo.dwlb.indexOf('有房单位')!==-1
-          ?'购房企业和有房企业':res.dwinfo.dwlb.indexOf('住建/房管')!==-1
-          ?'住建/房管局':res.dwinfo.dwlb.indexOf('权籍调查企业')!==-1
-          ?'权调企业':res.dwinfo.dwlb;
+          this.dwlb =
+            res.dwinfo.dwlb.indexOf("有房家庭") !== -1
+              ? "购房家庭和有房家庭"
+              : res.dwinfo.dwlb.indexOf("有房单位") !== -1
+              ? "购房企业和有房企业"
+              : res.dwinfo.dwlb.indexOf("住建/房管") !== -1
+              ? "住建/房管局"
+              : res.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
+              ? "权调企业"
+              : res.dwinfo.dwlb;
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.grlb = res.userinfo.grlb;
@@ -205,9 +301,8 @@ export default {
               console.log(res);
               this.memberData = res.rows;
             });
-        } 
-        else {
-          this.nousershow=false
+        } else {
+          this.nousershow = false;
           this.$confirm("游客角色下,可注册/绑定新单位!", [
             {
               text: "前往注册",
@@ -234,32 +329,57 @@ export default {
           this.memberShow = false;
         }
       });
-        let dqjs=JSON.parse(localStorage.getItem('_userinfo')).dwinfo?JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房家庭')!==-1
-        ?'购房家庭和有房家庭':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('有房单位')!==-1
-        ?'购房企业和有房企业':JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('住建/房管')!==-1
-        ?'住建/房管局-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf('权籍调查企业')!==-1
-        ?'权调企业-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb+'-'+JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch:'游客'
-        let dqgr=JSON.parse(localStorage.getItem('_userinfo')).grqch
-        this.$emit('dqdata',dqjs,dqgr)
+      let dqjs = JSON.parse(localStorage.getItem("_userinfo")).dwinfo
+        ? JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
+            "有房家庭"
+          ) !== -1
+          ? "购房家庭和有房家庭"
+          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
+              "有房单位"
+            ) !== -1
+          ? "购房企业和有房企业"
+          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
+              "住建/房管"
+            ) !== -1
+          ? "住建/房管局-" +
+            JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch
+          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb.indexOf(
+              "权籍调查企业"
+            ) !== -1
+          ? "权调企业-" +
+            JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch
+          : JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwlb +
+            "-" +
+            JSON.parse(localStorage.getItem("_userinfo")).dwinfo.dwqch
+        : "游客";
+      let dqgr = JSON.parse(localStorage.getItem("_userinfo")).grqch;
+      this.$emit("dqdata", dqjs, dqgr);
     } else {
       this.$router.push("login");
     }
     //角色切换
     let res = JSON.parse(localStorage.getItem("_ssdwlb"));
     this.items = res;
-    let dqdwlb = JSON.parse(localStorage.getItem("_userinfo")).dqdwlb;
-    this.dqdwlb=JSON.parse(localStorage.getItem("_userinfo")).dqdwlb
+    this.dqdwlb = JSON.parse(localStorage.getItem("_userinfo")).dqdwlb;
     this.items.map((v, i) => {
-      if (v.dwlb === dqdwlb) {
+      if (v.dwxh === this.dwxh) {
         this.item = i;
         return;
       }
     });
   },
   methods: {
+    //查询意见
+    selectYj(e) {
+      //阻止冒泡
+      e.stopPropagation();
+      this.$router.replace(
+        `/user/myunit/selectyj?ywbh=${this.ywbh}&hdwz=${this.hdwz}`
+      );
+    },
     //录入未成年子女信息
-    writeData(){
-      this.$router.replace('/user/myunit/wcndata')
+    writeData() {
+      this.$router.replace("/user/myunit/wcndata");
     },
     //邀请成员
     async visitMember() {
@@ -268,15 +388,25 @@ export default {
       let shareConfig = {
         config4: `${grInfo.grqch}(${
           grInfo.grlb === "用户" ? "单位管理员" : "法定代表人"
-        }),邀请你加入${grInfo.dwinfo.dwlb.indexOf('有房家庭')!==-1
-        ?'购房家庭和有房家庭':grInfo.dwinfo.dwlb.indexOf('有房单位')!==-1
-        ?'购房企业和有房企业':grInfo.dwinfo.dwlb.indexOf('住建/房管')!==-1
-        ?'住建/房管局':grInfo.dwinfo.dwlb.indexOf('权籍调查企业')!==-1
-        ?'权调企业':grInfo.dwinfo.dwlb}
+        }),邀请你加入${
+          grInfo.dwinfo.dwlb.indexOf("有房家庭") !== -1
+            ? "购房家庭和有房家庭"
+            : grInfo.dwinfo.dwlb.indexOf("有房单位") !== -1
+            ? "购房企业和有房企业"
+            : grInfo.dwinfo.dwlb.indexOf("住建/房管") !== -1
+            ? "住建/房管局"
+            : grInfo.dwinfo.dwlb.indexOf("权籍调查企业") !== -1
+            ? "权调企业"
+            : grInfo.dwinfo.dwlb
+        }
         -
-        ${grInfo.dwinfo.dwqch.indexOf('有房家庭')!==-1
-        ?grInfo.dwinfo.dwqch.replace('有房家庭',''):grInfo.dwinfo.dwqch.indexOf('有房单位')!==-1
-        ?grInfo.dwinfo.dwqch.replace('有房单位',''):grInfo.dwinfo.dwqch}`,
+        ${
+          grInfo.dwinfo.dwqch.indexOf("有房家庭") !== -1
+            ? grInfo.dwinfo.dwqch.replace("有房家庭", "")
+            : grInfo.dwinfo.dwqch.indexOf("有房单位") !== -1
+            ? grInfo.dwinfo.dwqch.replace("有房单位", "")
+            : grInfo.dwinfo.dwqch
+        }`,
         config3: `请使用APP应用扫描此二维码`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();
@@ -378,11 +508,11 @@ export default {
       ]);
     },
     //角色切换
-    async loginFn(logData,dwlb) {
-      if(dwlb==='消费者'){
-        this.nousershow=false
-      }else{
-        this.nousershow=true
+    async loginFn(logData, dwlb) {
+      if (dwlb === "消费者") {
+        this.nousershow = false;
+      } else {
+        this.nousershow = true;
       }
       await this.$loading.show();
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
