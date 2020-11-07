@@ -56,7 +56,7 @@
 					<!-- 多选 -->
 					<template v-slot:top v-if="listType=='YWBLF'&&listData.length>0">
 						<div style="width: 100%;line-height: 40px;padding: 0 14px;display: flex;justify-content: flex-end;align-items: center;">
-							<v-switch v-model="showSelect" label="多套"></v-switch>
+							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
 					</template>
 					<template v-slot:header.data-table-select>
@@ -64,7 +64,7 @@
 					</template>
 					<template v-slot:item.data-table-select="{ item }">
 						<template v-if="item.hdjdydm&&item.hdjdydm.length==28">
-							<v-checkbox v-model="selected" :value="item"></v-checkbox>
+							<v-checkbox class="bit-list-checkbox" v-model="selected" :value="item"></v-checkbox>
 						</template>
 					</template>
 					<!-- 按钮 -->
@@ -424,7 +424,8 @@ export default {
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-						{ text: '是否落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' }
+						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
 					];
 				}else{
 					this.headers = [
@@ -433,7 +434,9 @@ export default {
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+						
 					];
 				}
 			}	
@@ -687,19 +690,22 @@ export default {
 		//申请多套
 		async goApplyFn1(){
 			//判断：（选择长度大于1时）
-			//1. 有且只有一个是住宅
-			//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库的关联业务编号是住宅的，
+			//1. 有且只有一个是住宅 其他的为车库或则车位
+			//2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
 			//即车库挂在住宅上
 			if(this.selected.length>1){
 				let iszz = false;
 				let zzNo = 0;
+				let hasQT = false;
 				this.selected.forEach((val)=>{
 					if(val.ghyt.indexOf('住宅')!=-1){
 						iszz = true;
 						zzNo++;
+					}else if(val.ghyt.indexOf('车库')==-1&&val.ghyt.indexOf('车位')==-1){
+						hasQT = true;
 					}
 				});
-
+				
 				if(!iszz){
 					await this.$confirm(`请选择一套住宅!`, [{ text: '知道了' }]);
 					return false;
@@ -708,7 +714,10 @@ export default {
 					await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
 					return false;
 				}
-				
+				if(hasQT){
+					await this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
+					return false;
+				}
 				this.selected.sort((a)=>{
 					if(a.ghyt.indexOf('住宅')!=-1){
 						return -1

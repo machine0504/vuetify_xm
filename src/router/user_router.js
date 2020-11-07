@@ -60,6 +60,10 @@ export default [{
   name: 'wcn',
   component: () => import('../pages/user/myunit/wcndata')
 },{
+  path: '/user/myunit/selectyj',
+  name: 'selectyj',
+  component: () => import('../pages/user/myunit/selectyj')
+},{
   path: '/user/myaddress',
   name: 'myaddress',
   component: () => import('../pages/user/myaddress/index')
