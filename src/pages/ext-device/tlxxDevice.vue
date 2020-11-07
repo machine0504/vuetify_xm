@@ -121,7 +121,7 @@
 
 
                 <!--    高拍仪   -->
-                <v-card style="margin-top:20px;" class="pa-2" @click="goCameraPage" :class="pageInfo == 'camera'?'classClick':''">
+                <v-card style="margin-top:20px;" class="pa-2">
                     <v-row>
                         <v-col cols="12" style="color:#FFB25A;">
                             高拍仪
@@ -130,6 +130,9 @@
                             <bit-select v-if="zjlistData.length>0" v-model="zjWjxh" label="证件列表" :items="zjlistData" itemValue="wjxh" itemText="wjmc"/>
                         </v-col>
                         <v-col cols="12">
+                            <v-btn color="primary"
+                                @click="goCameraPage">调用高拍仪
+                            </v-btn>
                             <v-btn color="primary"
                                 class="ml-2"
                                 @click="getCameraDeviceList">获取摄像头列表
@@ -164,30 +167,32 @@
                                 </v-btn>
                             </v-list-item>
                         </v-list>
-                        <v-col cols="6">
+                        <!-- <v-col cols="6">
                             <v-img :src="cameraImg"></v-img>
-                        </v-col>
-                        <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in zjItem.uploadList" :key="index1">
-                            <v-img
-                            :src="item1.zjlj"
-                            @click="previewImg(zjItem.uploadList,index1)"
-                            v-if="item1.zjlj"
-                            width="120"
-                            height="120"
-                            class=""
-                            >
-                            </v-img>
-                            <v-row justify="center">
-                            <v-col>
+                        </v-col> -->
+                        <v-col cols="12">
+                            <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in zjItem.uploadList" :key="index1">
                                 <v-img
-                                style="cursor: pointer;"
-                                src="./deleteerr.png"
-                                width="25"
-                                height="25"
-                                @click="deleteImg($event, item1)"
-                                ></v-img>
+                                :src="item1.zjlj"
+                                @click="previewImg(zjItem.uploadList,index1)"
+                                v-if="item1.zjlj"
+                                width="120"
+                                height="120"
+                                class=""
+                                >
+                                </v-img>
+                                <v-row justify="center">
+                                <v-col>
+                                    <v-img
+                                    style="cursor: pointer;"
+                                    src="./deleteerr.png"
+                                    width="25"
+                                    height="25"
+                                    @click="deleteImg($event, item1)"
+                                    ></v-img>
+                                </v-col>
+                                </v-row>
                             </v-col>
-                            </v-row>
                         </v-col>
                     </v-row>
                 </v-card>
