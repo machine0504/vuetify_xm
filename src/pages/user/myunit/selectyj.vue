@@ -10,9 +10,6 @@
       <v-row v-for="(value, key, i) in regisData" :key="i">
         <v-col
           cols="12"
-          sm="12"
-          md="6"
-          lg="4"
           v-if="
             key !== 'zjlb' &&
             key !== 'fddbrzjlb' &&
@@ -31,19 +28,39 @@
             :label="loadData(key)"
             :disabled="key === 'dwlb' ? true : edit"
             :value="value"
+            :rules="validateRules.NOEmpty"
+            v-model="inputData[key]"
           ></bit-input>
         </v-col>
       </v-row>
     </v-form>
     <v-row justify="space-around">
-      <v-btn color="orange" style="color: #fff" v-if="!edit" @click="seeYj" large
+      <v-btn
+        color="orange"
+        style="color: #fff"
+        v-if="!edit"
+        @click="seeYj"
+        large
         >审批意见</v-btn
       >
-      <v-btn color="green" style="color: #fff" v-if="!edit" @click="submit" large
-        >提交</v-btn
+      <v-btn
+        color="green"
+        style="color: #fff"
+        v-if="!edit"
+        @click="submit"
+        large
+        >重新提交</v-btn
+      >
+      <v-btn
+        color="orange"
+        style="color: #fff"
+        v-if="edit"
+        @click="process"
+        large
+        >查看进度</v-btn
       >
       <v-btn color="green" style="color: #fff" v-if="edit" @click="share" large
-        >分享</v-btn
+        >重新分享</v-btn
       >
     </v-row>
   </v-container>
@@ -63,6 +80,7 @@ export default {
       },
       valid: true,
       edit: true,
+      inputData: {},
     };
   },
   async created() {
@@ -79,9 +97,15 @@ export default {
         .then((res) => {
           console.log(res);
           this.regisData = res;
+          this.inputData = res;
         });
     }
   },
+  //   watch:{
+  //       regisData(nval,oval){
+  //           this.regisData=oval
+  //       }
+  //   },
   methods: {
     loadData(k) {
       k = unitConfig(k);
@@ -94,32 +118,173 @@ export default {
       });
     },
     submit() {
-      //   this.$http.post("/workflow/submit", {
-      //       hdxh: "",
-      //       ywbh: this.$route.query.ywbh,
-      //       uuid: "",
-      //     })
-      //     .then((res) => {
-      //       console.log(res);
-      //     });
+      if (this.$refs.form.validate()) {
+        console.log(this.inputData);
+        if (this.inputData.dwlb === "开发企业" ||this.inputData.dwlb === "政策性企业"||this.inputData.dwlb==="经纪企业"){
+            let json={
+              dwlb: this.inputData.dwlb,
+              dwqch: this.inputData.dwqch,
+              zjlb: this.inputData.zjlb,
+              zjhm: this.inputData.zjhm,
+              sshy: this.inputData.sshy,
+              fddbrqc: this.inputData.fddbrqc,
+              fddbrzjlb: this.inputData.fddbrzjlb,
+              fddbrzjhm: this.inputData.fddbrzjhm,
+              txdz: this.inputData.txdz,
+              qyzzzsh: this.inputData.qyzzzsh,
+              fzrqch: this.inputData.fzrqch,
+              fzrzjhm: this.inputData.fzrzjhm,
+              fzrlxdh: this.inputData.fzrlxdh,
+              ywbh: this.inputData.ywbh,
+            }
+            this.register(json)
+        }
+        else if(this.inputData.dwlb==='保证企业'){
+            let json={
+              dwlb: this.inputData.dwlb,
+              dwqch: this.inputData.dwqch,
+              zjlb: this.inputData.zjlb,
+              zjhm: this.inputData.zjhm,
+              sshy: this.inputData.sshy,
+              zhlb: this.inputData.zhlb,
+              khyh: this.inputData.khyh,
+              yhzh: this.inputData.yhzh,
+              fddbrqc: this.inputData.fddbrqc,
+              fddbrzjlb: this.inputData.fddbrzjlb,
+              fddbrzjhm: this.inputData.fddbrzjhm,
+              txdz: this.inputData.txdz,
+              qyzzzsh: this.inputData.qyzzzsh,
+              fzrqch: this.inputData.fzrqch,
+              fzrzjhm: this.inputData.fzrzjhm,
+              fzrlxdh: this.inputData.fzrlxdh,
+              ywbh: this.inputData.ywbh,
+            }
+            this.register(json)
+        }
+        else{
+            let json={
+              dwlb: this.inputData.dwlb,
+              dwqch: this.inputData.dwqch,
+              zjlb: this.inputData.zjlb,
+              zjhm: this.inputData.zjhm,
+              sshy: this.inputData.sshy,
+              fddbrqc: this.inputData.fddbrqc,
+              fddbrzjlb: this.inputData.fddbrzjlb,
+              fddbrzjhm: this.inputData.fddbrzjhm,
+              txdz: this.inputData.txdz,
+              fzrqch: this.inputData.fzrqch,
+              fzrzjhm: this.inputData.fzrzjhm,
+              fzrlxdh: this.inputData.fzrlxdh,
+              ywbh: this.inputData.ywbh,
+            }
+            this.register(json)
+        }
+      }
+    },
+    process() {
+      this.$bit.router.push("/ctt/yw/pubyw/process", {
+        ywxh: "",
+        ywbh: this.$route.query.ywbh,
+      });
     },
     share() {
       let shareConfig = {
         config4: `${this.regisData.fzrqch}(${"单位管理员"}),申请注册${
           this.regisData.dwlb
-        }
-                  -
-                  ${this.regisData.dwqch}`,
+        }-${this.regisData.dwqch}`,
         config3: `请分享此二维码给法人代表审核`,
       };
       let sessionId = "shareConfig_" + this.$bit.uuid();
       this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
       this.$loading.hide();
       this.$bit.router.replace("/share", {
-        share: `bitscan/unitfr?ywbh=${this.regisData.ywbh}&hdxh=${this.regisData.hdxh}&fddbrqc=${this.regisData.fddbrqc}`,
+        share: `bitscan/unitfr?ywbh=${this.regisData.ywbh}&hdxh=${this.regisData.ywmcxh}&fddbrqc=${this.regisData.fddbrqc}`,
         shareType: sessionId,
       });
     },
+    cxshare(inputData) {
+      let shareConfig = {
+        config4: `${inputData.fzrqch}(${"单位管理员"}),申请注册${
+          inputData.dwlb
+        }-${inputData.dwqch}`,
+        config3: `请分享此二维码给法人代表审核`,
+      };
+      let sessionId = "shareConfig_" + this.$bit.uuid();
+      this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+      this.$loading.hide();
+      this.$bit.router.replace("/share", {
+        share: `bitscan/unitfr?ywbh=${inputData.ywbh}&hdxh=${inputData.hdxh}&fddbrqc=${inputData.fddbrqc}`,
+        shareType: sessionId,
+      });
+    },
+    async func(data) {
+      await this.$loading.show();
+      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+      await this.$http
+        .get(`/sys/login/changeRoleType?grxh=${data}`, { bitload: false })
+        .then(async (res1) => {
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          await this.$bit.storage.setItem("isLogin", true);
+          await this.$bit.storage.setItem("isToken", res1);
+          if (tempSelectList) {
+            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
+          await this.$store.commit("isLogin", true);
+          await this.$store.commit("isToken", res1);
+          let timer = setTimeout(async () => {
+            clearTimeout(timer);
+            await this.$api.getGrInfo().then(async (res) => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              //存到vuex
+              await this.$store.commit("userInfo/set", res);
+              await this.$loading.hide();
+              if (this.dqstate) {
+                await this.$message.success("注册成功!");
+                await this.$router.replace("/index");
+              }
+            });
+          }, 1000);
+        })
+        .catch(async (err) => {
+          await this.$loading.hide();
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          if (tempSelectList) {
+            this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
+          await this.$confirm("注册失败,请重新登录!", [
+            {
+              text: "知道了",
+              onPress: async () => {
+                await this.$router.replace("/login");
+              },
+            },
+          ]);
+        });
+    },
+    register(json){
+            this.$http.post("/organization/register", json).then((res) => {
+              if (res.newUserID) {
+                this.func(res.newUserID);
+                let inputData = {
+                    fzrqch: this.inputData.fzrqch,
+                    dwlb: this.inputData.dwlb,
+                    dwqch: this.inputData.dwqch,
+                    ywbh: res.ywbh,
+                    hdxh: res.hdxh,
+                    fddbrqc: this.inputData.fddbrqc,
+              };
+              this.cxshare(inputData);
+              } else {
+                this.$confirm("注册失败!", [
+                  {
+                    text: "知道了",
+                  },
+                ]);
+              }
+            });
+    }
   },
 };
 </script>

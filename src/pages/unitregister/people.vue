@@ -293,7 +293,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册成功！请使用管理员账号登录", [
+                this.$confirm("注册失败！", [
                   {
                     text: "知道了",
                   },
@@ -333,7 +333,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册成功！请使用管理员账号登录", [
+                this.$confirm("注册失败！", [
                   {
                     text: "知道了",
                   },
@@ -375,7 +375,7 @@ export default {
                 this.share(unitdata,rgsdata);
                 }
               } else {
-                this.$confirm("注册成功！请使用管理员账号登录", [
+                this.$confirm("注册失败！", [
                   {
                     text: "知道了",
                   },
@@ -416,7 +416,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册成功！请使用管理员账号登录", [
+                this.$confirm("注册失败！", [
                   {
                     text: "知道了",
                   },
@@ -456,7 +456,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册成功！请使用管理员账号登录", [
+                this.$confirm("注册失败！", [
                   {
                     text: "知道了",
                   },
@@ -500,7 +500,7 @@ export default {
                 }
                 this.share(unitdata,rgsdata);
               } else {
-                this.$confirm("注册成功！请使用管理员账号登录", [
+                this.$confirm("注册失败！", [
                   {
                     text: "知道了",
                   },
@@ -520,7 +520,7 @@ export default {
                 if (res.newUserID) {
                   this.func(res.newUserID);
                 } else {
-                  this.$confirm("注册成功！请使用管理员账号登录", [
+                  this.$confirm("注册失败！", [
                     {
                       text: "知道了",
                     },
