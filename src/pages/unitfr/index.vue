@@ -17,9 +17,6 @@
         <v-row  v-for="(value, key, i) in regisData" :key="i">
             <v-col
         cols="12"
-          sm="12"
-          md="6"
-          lg="4"
           v-if="
             key !== 'zjlb' &&
             key !== 'fddbrzjlb' &&
