@@ -64,7 +64,7 @@
 					</template>
 					<template v-slot:item.data-table-select="{ item }">
 						<template v-if="item.hdjdydm&&item.hdjdydm.length==28">
-							<v-checkbox v-model="selected" :value="item"></v-checkbox>
+							<v-checkbox class="bit-list-checkbox" v-model="selected" :value="item"></v-checkbox>
 						</template>
 					</template>
 					<!-- 按钮 -->
@@ -424,7 +424,8 @@ export default {
 						{ text: '坐落', align: 'center', sortable: false, class: 'bit-table-header', value: 'zl' },
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
-						{ text: '是否落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' }
+						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' }
 					];
 				}else{
 					this.headers = [
@@ -433,7 +434,9 @@ export default {
 						{ text: '是否查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
 						{ text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
 						{ text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
+						{ text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
 						{ text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '20%', value: 'btns' }
+						
 					];
 				}
 			}	
@@ -711,7 +714,7 @@ export default {
 					await this.$confirm(`只能有一套住宅!`, [{ text: '知道了' }]);
 					return false;
 				}
-				if(!hasQT){
+				if(hasQT){
 					await this.$confirm(`只能选择住宅和车库(或车位)!`, [{ text: '知道了' }]);
 					return false;
 				}
