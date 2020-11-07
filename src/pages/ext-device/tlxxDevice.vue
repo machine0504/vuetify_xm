@@ -1,6 +1,6 @@
 <template>
     <v-container>
-        <v-btn style="position:fixed;top:100px;right:20px;" color="primary"
+        <v-btn style="position:fixed;z-index:999;top:100px;right:20px;" color="primary"
             @click="openList">一体机
         </v-btn>
         <v-dialog v-model="dialogDevice" max-width="80%">
@@ -46,44 +46,35 @@
                             </v-btn>
                         </v-col>
                     </v-row>
-                    <v-row class="mx-6"
-                        v-if="pageInfo === 'IDCard'">
-                        <v-col cols="6">
+                    <v-row class="mx-6" v-if="pageInfo === 'IDCard'">
+                        <v-col cols="12">
                             <v-img :src="idCardAvatar"
                                 width="100"
-                                height="150"></v-img>
+                                height="100"></v-img>
                         </v-col>
-                        <v-col cols="6">
-                            <v-text-field prefix="姓名："
-                                        v-model="idCardName"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="姓名" v-model="idCardName"></bit-input>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field prefix="性别："
-                                        v-model="idCardSex"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="性别" v-model="idCardSex"></bit-input>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field prefix="民族："
-                                        v-model="idCardNation"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="民族" v-model="idCardNation"></bit-input>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field prefix="出生日期："
-                                        v-model="idCardBirth"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="出生日期" v-model="idCardBirth"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="住址："
-                                        v-model="idCardAddress"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="住址" v-model="idCardAddress"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="身份证号："
-                                        v-model="idCardID"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="身份证号" v-model="idCardID"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="签发机关："
-                                        v-model="idCardDepart"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="签发机关" v-model="idCardDepart"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="有效日期："
-                                        v-model="idCardValidTime"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="有效日期" v-model="idCardValidTime"></bit-input>
                         </v-col>
                     </v-row>
                 </v-card>
@@ -145,8 +136,7 @@
                             </v-btn>
                         </v-col>
                     </v-row>
-                    <v-row class="mx-6"
-                        v-if="pageInfo === 'camera'">
+                    <v-row class="mx-6" v-if="pageInfo === 'camera'">
                         <v-btn 
                             style="margin-right:10px;"
                             v-for="(item,index) in cameraDeviceList"
@@ -267,9 +257,6 @@
                                 </v-btn>
                             </v-list-item>
                         </v-list>
-                        <v-col cols="6">
-                            <v-img :src="cameraImg"></v-img>
-                        </v-col>
                     </v-row>
                 </v-card>
             </v-card>
@@ -331,7 +318,7 @@ export default {
     watch: {
         zjlbDataYtj:{
             handler(val){
-                this.zjlistData = val;
+                this.zjlistData = this.zjlbDataYtj;
             },
             //递归监听zjlbDataYtj的变化
             deep:true
@@ -396,8 +383,12 @@ export default {
         readCompareInfo() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/faceCompare/result')).then(respData => {
-                    this.$message.success(respData)
                     this.pageInfo = 'faceCompare'
+                    if(respData.result > 30){
+                        this.$message.success('识别成功！')
+                    }else{
+                        this.$message.info('对比失败！')
+                    }
                 }).catch(err => {
                     this.$message.error(err)
                 })

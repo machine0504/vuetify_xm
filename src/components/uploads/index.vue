@@ -539,8 +539,6 @@ export default {
             const that = this;
             reader.onload = function () {
               that.valueUrl = this.result;
-              console.log("that.valueUrl222");
-              console.log(that.valueUrl);
               that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,
