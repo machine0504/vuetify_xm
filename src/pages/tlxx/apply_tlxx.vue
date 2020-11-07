@@ -168,7 +168,8 @@
 				
 			</template>
 			
-			
+			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbDataYtj"></tlxxDevice>
+
 		</v-form>
 		<v-dialog
 		v-model="dialogSign0"
@@ -295,6 +296,7 @@
 import modulesConfig from './components/modulesConfig.js';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
+import tlxxDevice from '@/pages/ext-device/tlxxDevice';
 import ydGr from './components/yd-gr.vue';
 import jdGr from './components/jd-gr.vue';
 import ydF from './components/yd-f.vue';
@@ -307,7 +309,7 @@ import ems from "./components/ems.vue";
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 export default {
-	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems },
+	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems,tlxxDevice},
 	data() {
 		return {
 			confirmDialog:false,
@@ -329,6 +331,7 @@ export default {
 			ywdy:null,
 			modulesData:{},
 			zjlbData: [],
+			zjlbDataYtj:[],
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
@@ -469,7 +472,8 @@ export default {
 				});
 		},
 		goSignPage0(){//输入链接码窗口
-			this.dialogSign0 = true;
+			// this.dialogSign0 = true;
+			this.goSignPage();
 		},
 		//发送请求进入签字版页面
 		goSignPage(){
@@ -481,14 +485,14 @@ export default {
 						this.$message.info("调用成功请签名")
 						this.dialogSign0 = false;
 						this.dialogSign = true;
-					}).catch(err => {
-						this.$message.error(err)
 					})
                 }).catch(err => {
-                    this.$message.error(err)
+					this.$message.error('连接失败，请重新连接！')
+					this.dialogSign0 = true;
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+				this.$message.error('请输入正确的连接码！')
+				this.dialogSign0 = true;
             }
 		},
         //拼接URL
@@ -522,6 +526,7 @@ export default {
 			this.ywdy = null;
 			this.modulesData = {};
 			this.zjlbData =  [];
+			this.zjlbDataYtj = [];
 			this.zjlbLoadSt =  '';
 			this.htwh = null;
 			this.htyl = null;
@@ -723,6 +728,10 @@ export default {
 					}).catch(async err=>{
 						await this.$loading.hide();
 					})
+
+					await this.$api.getZjList({ywbh:this.ywbh}).then(res => {//获取证件列表
+						this.zjlbDataYtj=res.total
+					})
 				}else{
 					await this.$loading.hide();
 					await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
@@ -736,7 +745,6 @@ export default {
 		},
 		//下一步填写合同
 		async goNextFn() {
-
         console.log("this.modulesData=====");
         console.log(this.modulesData);
 

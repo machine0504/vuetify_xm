@@ -352,19 +352,19 @@ export default {
 								this.dialog1 = false;
 								this.dialogDuQu = true;
 							})
-							.catch(err => {
-								this.$message.error(err);
-							});
 					})
 					.catch(err => {
-						this.$message.error(err);
+						this.$message.error('连接失败，请重新连接！')
+						this.dialog1 = true;
 					});
 			} else {
 				this.$message.error('请输入正确的连接码！');
+				this.dialog1 = true;
 			}
 		},
 		dqspz() {
-			this.dialog1 = true;
+			// this.dialog1 = true;
+			this.srOk();
 		},
 		//拼接URL
 		getServerUrl(url) {

@@ -423,7 +423,8 @@ export default {
 		goSignPage0(gr){//输入链接码窗口
 			this.signImg = "";
 			this.grInfo = gr;
-			this.dialogSign0 = true;
+			// this.dialogSign0 = true;
+			this.goSignPage();
 		},
 		//发送请求进入签字版页面
 		goSignPage(){
@@ -435,14 +436,14 @@ export default {
 						this.$message.info("调用成功请签名")
 						this.dialogSign0 = false;
 						this.dialogSign = true;
-					}).catch(err => {
-						this.$message.error(err)
 					})
                 }).catch(err => {
-                    this.$message.error(err)
+					this.$message.error('连接失败，请重新连接！')
+					this.dialogSign0 = true;
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+				this.$message.error('请输入正确的连接码！')
+				this.dialogSign0 = true;
             }
 		},
         //读取签名图片，回显
@@ -498,19 +499,20 @@ export default {
 						this.pageInfo = 'IDCard'
 						this.dialog1 = false;
 						this.dialogDuQu = true;
-					}).catch(err => {
-						this.$message.error(err)
 					})
                 }).catch(err => {
-                    this.$message.error(err)
+					this.$message.error('连接失败，请重新连接！')
+					this.dialog1 = true;
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+				this.$message.error('请输入正确的连接码！')
+				this.dialog1 = true;
             }
 		},
 		dqspz(index){
 			this.index = index;
-			this.dialog1 = true;
+			// this.dialog1 = true;
+			this.srOk();
 		},
         //拼接URL
         getServerUrl(url) {
