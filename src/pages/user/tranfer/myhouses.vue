@@ -94,7 +94,9 @@ export default {
         .post("/v2/business/bdc/house/list", {
           ...this.keyword,
           grqch: this.grInfo.dwinfo
-            ? this.grInfo.dwinfo.dwqch
+            ? this.grInfo.dwinfo.dwqch.indexOf('有房家庭')!==-1?
+            this.grInfo.dwinfo.dwqch.replace('有房家庭',''):this.grInfo.dwinfo.dwqch.indexOf('有房单位')!==-1?
+            this.grInfo.dwinfo.dwqch.replace('有房单位',''):this.grInfo.dwinfo.dwqch
             : this.grInfo.grqch,
           zjhm: this.grInfo.dwinfo ? this.grInfo.dwinfo.zjhm : this.grInfo.zjhm,
         })

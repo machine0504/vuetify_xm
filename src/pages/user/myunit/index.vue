@@ -257,13 +257,19 @@ export default {
     };
   },
   async created() {
+    await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res=>{
+      console.log(res)
+      this.items = res;
+    })
+    await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res=>{
+      console.log(res)
+      this.hdzt = res[0].zt
+      this.isadmin = res[0].isadmin;
+      this.dqdwlb= res[0].dwlb
+    })
     if (localStorage["isLogin"] !== undefined) {
-      // await this.$http.get('v1/user/getSsdwlbByGrxh').then(res=>{
-      //   console.log(res)
-      // })
       await this.$http.get("/v1/user/getSession").then((res) => {
         console.log(res);
-        this.hdzt = res.dqdwlb[0].zt
         if (res.dwinfo !== undefined) {
           this.dwqch =
             res.dwinfo.dwqch.indexOf("有房家庭") !== -1
@@ -285,7 +291,6 @@ export default {
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.grlb = res.userinfo.grlb;
-          this.isadmin = res.dqdwlb[0].isadmin;
           this.$http
             .post("/organization/management/getAllPerson", {})
             .then((res) => {
@@ -303,9 +308,6 @@ export default {
             },
             {
               text: "暂不需要",
-              // onPress: () => {
-              //   this.$router.replace("/user");
-              // },
             },
           ]);
         }
@@ -349,9 +351,6 @@ export default {
       this.$router.push("login");
     }
     //角色切换
-    let res = JSON.parse(localStorage.getItem("_ssdwlb"));
-    this.items = res;
-    this.dqdwlb = JSON.parse(localStorage.getItem("_userinfo")).dqdwlb;
     this.items.map((v, i) => {
       if (v.dwxh === this.dwxh) {
         this.item = i;
@@ -374,7 +373,6 @@ export default {
     },
     //邀请成员
     async visitMember() {
-      //this.$router.replace("/user/visitmember");
       let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
       let shareConfig = {
         config4: `${grInfo.grqch}(${

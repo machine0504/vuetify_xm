@@ -263,10 +263,10 @@ export default {
           ]);
         });
     },
-    register(json){
-            this.$http.post("/organization/register", json).then((res) => {
-              if (res.newUserID) {
-                this.func(res.newUserID);
+    async register(json){
+            await this.$http.post("/organization/register", json).then((res) => {
+            //   if (res.newUserID) {
+            //     this.func(res.newUserID);
                 let inputData = {
                     fzrqch: this.inputData.fzrqch,
                     dwlb: this.inputData.dwlb,
@@ -276,13 +276,13 @@ export default {
                     fddbrqc: this.inputData.fddbrqc,
               };
               this.cxshare(inputData);
-              } else {
-                this.$confirm("注册失败!", [
-                  {
-                    text: "知道了",
-                  },
-                ]);
-              }
+            //   } else {
+            //     this.$confirm("注册失败!", [
+            //       {
+            //         text: "知道了",
+            //       },
+            //     ]);
+            //   }
             });
     }
   },
