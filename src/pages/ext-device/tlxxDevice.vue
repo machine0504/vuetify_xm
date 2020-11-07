@@ -3,7 +3,7 @@
         <v-btn style="position:fixed;top:100px;right:20px;" color="primary"
             @click="openList">一体机
         </v-btn>
-        <v-dialog v-model="dialogDevice" max-width="650">
+        <v-dialog v-model="dialogDevice" max-width="80%">
             <v-card class="pa-4">
                 <!--     连接设备   -->
                 <v-row align="center" justify="center">
@@ -121,7 +121,7 @@
 
 
                 <!--    高拍仪   -->
-                <v-card style="margin-top:20px;" class="pa-2">
+                <v-card style="margin-top:20px;" class="pa-2" @click="goCameraPage" :class="pageInfo == 'camera'?'classClick':''">
                     <v-row>
                         <v-col cols="12" style="color:#FFB25A;">
                             高拍仪
@@ -131,39 +131,12 @@
                         </v-col>
                         <v-col cols="12">
                             <v-btn color="primary"
-                                @click="goCameraPage">调用高拍仪
-                            </v-btn>
-                            <v-btn color="primary"
-                                class="ml-2"
-                                @click="readCameraFirstImg">获取第一张图片
-                            </v-btn>
-                            <!-- <v-btn color="primary"
-                                class="ml-2"
-                                @click="readCameraSecondImg">获取第二张图片
-                            </v-btn> -->
-                            <!-- <v-btn color="primary"
-                                class="ml-2"
-                                @click="readCameraMergeImg">获取合成图片
-                            </v-btn> -->
-                            <v-btn color="primary"
-                                @click="readCameraBorderImg">获取寻边后图片
-                            </v-btn>
-                            <v-btn color="primary"
-                                class="ml-2"
-                                @click="rotateCameraImg">旋转图像
-                            </v-btn>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-btn color="primary"
                                 class="ml-2"
                                 @click="getCameraDeviceList">获取摄像头列表
                             </v-btn>
                             <v-btn color="primary"
                                 class="ml-2"
-                                @click="cameraLeftRightMirror">左右镜像
-                            </v-btn>
-                            <v-btn color="primary"
-                                @click="getCameraPreviewSizeList">获取分辨率列表
+                                @click="readCameraFirstImg">拍照
                             </v-btn>
                         </v-col>
                     </v-row>
@@ -194,10 +167,28 @@
                         <v-col cols="6">
                             <v-img :src="cameraImg"></v-img>
                         </v-col>
-                        <v-btn color="primary"
-                            v-if="cameraBase64"
-                            @click="uploadImg">确定
-                        </v-btn>
+                        <v-col style="display:inline-block;" cols="3" lg="2" xl="1" v-for="(item1, index1) in zjItem.uploadList" :key="index1">
+                            <v-img
+                            :src="item1.zjlj"
+                            @click="previewImg(zjItem.uploadList,index1)"
+                            v-if="item1.zjlj"
+                            width="120"
+                            height="120"
+                            class=""
+                            >
+                            </v-img>
+                            <v-row justify="center">
+                            <v-col>
+                                <v-img
+                                style="cursor: pointer;"
+                                src="./deleteerr.png"
+                                width="25"
+                                height="25"
+                                @click="deleteImg($event, item1)"
+                                ></v-img>
+                            </v-col>
+                            </v-row>
+                        </v-col>
                     </v-row>
                 </v-card>
 
@@ -320,6 +311,7 @@ export default {
             // 证件列表
             zjlistData:[],
             zjWjxh:null,
+            zjItem:{},
             cameraOk:false,//高拍仪调用是否成功
         }
     },
@@ -339,6 +331,13 @@ export default {
             },
             //递归监听zjlbDataYtj的变化
             deep:true
+        },
+        zjWjxh(val){
+            for(let i = 0;this.zjlistData.length>i;i++){
+                if(this.zjlistData[i].wjxh == val){
+                    this.zjItem = this.zjlistData[i];
+                }
+            }
         },
         machineCode(val) {
             if(val){
@@ -491,25 +490,6 @@ export default {
                 this.$message.error('请输入正确的连接码！')
             }
         },
-        //高拍仪拍照完成后上传图片
-        uploadImg(){
-            let zjItem = {};
-            for(let i = 0;this.zjlistData.length>i;i++){
-                if(this.zjlistData.wjxh == this.zjWjxh){
-                    zjItem = this.zjlistData[i];
-                }
-            }
-            this.$http
-                .post("/file/upload", {
-                zjxh: zjItem.wjxh,
-                ywbh: this.ywbh,
-                zjmc: zjItem.wjmc,
-                imgdata: this.cameraBase64,
-                })
-                .then((res) => {
-                    this.$message.success('上传成功！');
-                });
-        },
         //发送请求进入高拍仪页面
         async goCameraPage() {
             if(this.zjlistData.length == 0){
@@ -531,6 +511,56 @@ export default {
                 this.$message.error('请输入正确的连接码！')
             }
         },
+        deleteImg(e, item) {
+            let index = null;
+            //阻止冒泡
+            e.stopPropagation();
+            this.$http.get(`/file/delete?id=${item.wjxh}`).then((res) => {
+                // this.getUploadListByYwxh();
+                for(let i = 0;this.zjlistData.length>i;i++){
+                    if(this.zjlistData[i].wjxh == this.zjWjxh){
+                        index = i;
+                    }
+                }
+                this.zjlistData[index].uploadList.splice(
+                this.zjlistData[index].uploadList.findIndex((val) => val.wjxh && val.wjxh === item.wjxh),
+                1
+                );
+            });
+        },
+        //预览图片
+        previewImg(uploadList,index) {
+            let newarray = [];
+            newarray = uploadList.map((v) => {
+                return this.$bit.returnImgUrl(v);
+            });
+            this.$imagePreview({
+                images: newarray,
+                index: index,
+            });
+        },
+        //高拍仪拍照完成后上传图片
+        uploadImg(){
+            let zjItem = {};
+            let index = null;
+            for(let i = 0;this.zjlistData.length>i;i++){
+                if(this.zjlistData[i].wjxh == this.zjWjxh){
+                    zjItem = this.zjlistData[i];
+                    index = i;
+                }
+            }
+            this.$http
+                .post("/file/upload", {
+                    zjxh: zjItem.wjxh,
+                    ywbh: this.ywbh,
+                    zjmc: zjItem.wjmc,
+                    imgdata: this.cameraBase64,
+                })
+                .then((res) => {
+                    this.zjlistData[index].uploadList.push(res);
+                    this.$message.success('上传成功！');
+                });
+        },
         //读取高拍仪第一张图片，回显
         readCameraFirstImg() {
             if (this.ip && this.machineCode) {
@@ -538,6 +568,7 @@ export default {
                     this.cameraBase64 = respData.img;
                     this.cameraImg = this.base64ToUrl(respData.img)
                     this.pageInfo = 'camera'
+                    this.uploadImg();
                 }).catch(err => {
                     this.$message.error(err)
                 })
@@ -835,5 +866,7 @@ export default {
 </script>
 
 <style scoped>
-
+    .classClick{
+        background-color: #e1f7f7;
+    }
 </style>
