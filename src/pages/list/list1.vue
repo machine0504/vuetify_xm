@@ -746,7 +746,7 @@ export default {
 		},
 		//连云港  在线匹配
 		gozxppFn(item){
-			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`)
+			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`);
 		},
 		//地图
 		goMapFn(item) {
