@@ -347,18 +347,6 @@ input:-ms-input-placeholder,textarea:-ms-input-placeholder,select:-ms-input-plac
 	color: #337eff;
 }
 
-/* bit-list-checkbox */
-.bit-list-checkbox.v-input--checkbox{
-	margin: 0;
-	padding: 0;
-}
-.bit-list-checkbox.v-input--checkbox .v-input__control .v-input__slot{
-	margin: 0;
-	padding: 0;
-}
-.bit-list-checkbox.v-input--checkbox .v-input__control .v-messages{
-	display: none;
-}
 
 /* bit-snackbar */
 .bit-snackbar.v-snack--top{
