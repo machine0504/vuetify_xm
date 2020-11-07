@@ -216,7 +216,7 @@ let editDom;
  * 合同展示页面初始化
  */
 let contractInitOnMounted = async (wdbm, ywbh) => {
-    editDom = editDom || document.getElementById('tmp-contract-content-div')
+    editDom =  document.getElementById('tmp-contract-content-div')
     if (editDom) {
         editDom.remove()
     }
@@ -294,13 +294,10 @@ let contractInitOnMounted = async (wdbm, ywbh) => {
     }
 }
 
-let timer = (ywbh, dqwqlb, ydjd, sfkbj) => {
+let timer = (ywbh) => {
     setTimeout(async () => {
         let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
-            ywbh,
-            dqwqlb,
-            ydjd,
-            sfkbj
+            ywbh
         })
         wdbmList = wdbmList || {}
         wdbmList = wdbmList.wdbm
