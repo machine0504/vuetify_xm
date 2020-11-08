@@ -267,6 +267,50 @@ export default {
       this.isadmin = res[0].isadmin;
       this.dqdwlb= res[0].dwlb
     })
+    if(this.$route.query.dwxh){
+      let grxh=''
+      this.items.forEach(v=>{
+        if(v.dwxh==this.$route.query.dwxh){
+          grxh=v.grxh
+        }
+      })
+      await this.$loading.show();
+      let tempSelectList = this.$bit.storage.getItem("tempSelectList");
+      await this.$http.get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false }).then(async (res1) => {
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          await this.$bit.storage.setItem("isLogin", true);
+          await this.$bit.storage.setItem("isToken", res1);
+          if (tempSelectList) {
+            await this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
+          await this.$store.commit("isLogin", true);
+          await this.$store.commit("isToken", res1);
+          await this.$api.getGrInfo().then(async (res) => {
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              //存到vuex
+              await this.$store.commit("userInfo/set", res);
+              await this.$loading.hide();
+            });
+        }).catch(async (err) => {
+          await this.$loading.hide();
+          await this.$bit.storage.clear();
+          await this.$bit.session.clear();
+          if (tempSelectList) {
+            this.$bit.storage.setItem("tempSelectList", tempSelectList);
+          }
+          await this.$confirm("角色切换失败,请重新登录!", [
+            {
+              text: "知道了",
+              onPress: async () => {
+                if (window.baseConfig.versionType == "体验区") {
+                  await this.$router.replace("/login");
+                }
+              },
+            },
+          ]);
+        });
+    }
     if (localStorage["isLogin"] !== undefined) {
       await this.$http.get("/v1/user/getSession").then((res) => {
         console.log(res);

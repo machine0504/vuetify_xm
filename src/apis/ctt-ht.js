@@ -238,7 +238,7 @@ export const contractWordToHtml = (fileName,base64file) => http.post('/contractW
 //查询合同的基本信息
 export const queryContractBaseData  = (htlx,ywbh) => http.post('/queryContractBaseData',{htlx,ywbh})
 
-export const queryContractBaseData_noLoadingAndErrorMsg  = (htlx,ywbh) => http_noLoadingAndErrorMsg.post('/queryContractBaseData',{htlx,ywbh})
+export const queryContractBaseData_noLoadingAndErrorMsg  = (htlx,ywbh,mustqm) => http_noLoadingAndErrorMsg.post('/queryContractBaseData',{htlx,ywbh,mustqm})
 
 
 /**

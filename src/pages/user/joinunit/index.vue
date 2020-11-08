@@ -53,7 +53,7 @@ export default {
         })
         .then(res => {
           console.log(res);
-          this.$router.replace('/index')
+          this.$router.replace(`/user/myunit?dwxh=${this.$route.query.dwid}`)
         });
     },
     gopage(){
