@@ -168,7 +168,7 @@
 				
 			</template>
 			
-			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
+			<tlxxDevice :htwh="htwh" :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
 
 		</v-form>
 		<v-dialog
