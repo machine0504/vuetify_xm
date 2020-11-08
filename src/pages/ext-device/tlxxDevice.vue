@@ -713,8 +713,10 @@ export default {
         //发送请求进入签字版页面
         goSignPage() {
             if (this.ip && this.machineCode) {
+                //let ht = encodeURIComponent('http://ythtest.tlsbdc.cn:8080/ii-ui/downloadContractByYwxhAndHtlx?htlx=HTMB-MMHT-CLFW-ZX&ywbh=2020110800013');
+                let ht = encodeURIComponent('http://192.168.125.3:8080/ii/#/previewImg?nologin=true');
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/sign?isBrowser=false&ht=' + ht)).then(respData => {
                         this.$message.success("调用成功！")
                         this.pageInfo = 'sign'
                     })
