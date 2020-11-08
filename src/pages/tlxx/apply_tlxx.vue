@@ -155,9 +155,9 @@
 									<v-col class="px-0" cols="10" sm="7" md="6" lg="4">
 										<bit-tip tip="请确认以上信息及合同真实有效" center nowrap></bit-tip>
 										<div class="mt-2" style="display: flex;justify-content: space-around;align-items: center; width: 100%;">
-											<!-- <v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn> -->
+											<v-btn class="px-3" x-large color="primary" @click="submitFn">提交管理部门</v-btn>
 											<!-- <v-btn class="px-3" x-large color="primary" @click="goSignPage0">提交管理部门</v-btn> -->
-											<v-btn class="px-3" x-large color="primary" @click="confirmDialog = true">提交管理部门</v-btn>
+											<!-- <v-btn class="px-3" x-large color="primary" @click="confirmDialog = true">提交管理部门</v-btn> -->
 										</div>
 									</v-col>
 								</template>
@@ -168,7 +168,8 @@
 				
 			</template>
 			
-			
+			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
+
 		</v-form>
 		<v-dialog
 		v-model="dialogSign0"
@@ -295,6 +296,7 @@
 import modulesConfig from './components/modulesConfig.js';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
+import tlxxDevice from '@/pages/ext-device/tlxxDevice';
 import ydGr from './components/yd-gr.vue';
 import jdGr from './components/jd-gr.vue';
 import ydF from './components/yd-f.vue';
@@ -307,7 +309,7 @@ import ems from "./components/ems.vue";
 import axios from 'axios';
 import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
 export default {
-	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems },
+	components: { ydGr,jdGr,ydF,jdF,ydQl,jdQl,upLoad,ems,tlxxDevice},
 	data() {
 		return {
 			confirmDialog:false,
@@ -417,6 +419,12 @@ export default {
         this.machineCode = window.localStorage.getItem('ext-device-code')
     },
 	methods: {
+		test(){
+			console.log("zjlbData---");
+			console.log(this.zjlbData);
+			console.log("zjlbLoadSt---");
+			console.log(this.zjlbLoadSt);
+		},
         //清空签字版
         clearSignImg() {
             if (this.ip && this.machineCode) {
@@ -469,7 +477,8 @@ export default {
 				});
 		},
 		goSignPage0(){//输入链接码窗口
-			this.dialogSign0 = true;
+			// this.dialogSign0 = true;
+			this.goSignPage();
 		},
 		//发送请求进入签字版页面
 		goSignPage(){
@@ -481,14 +490,14 @@ export default {
 						this.$message.info("调用成功请签名")
 						this.dialogSign0 = false;
 						this.dialogSign = true;
-					}).catch(err => {
-						this.$message.error(err)
 					})
                 }).catch(err => {
-                    this.$message.error(err)
+					this.$message.error('连接失败，请重新连接！')
+					this.dialogSign0 = true;
                 })
             } else {
-                this.$message.error('请输入正确的连接码！')
+				this.$message.error('请输入正确的连接码！')
+				this.dialogSign0 = true;
             }
 		},
         //拼接URL
@@ -736,7 +745,6 @@ export default {
 		},
 		//下一步填写合同
 		async goNextFn() {
-
         console.log("this.modulesData=====");
         console.log(this.modulesData);
 
@@ -874,5 +882,6 @@ export default {
 <style lang="scss" scoped>
 .modules-content {
 	margin: 8px auto;
+	position: relative;
 }
 </style>

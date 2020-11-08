@@ -72,7 +72,7 @@
                   </v-list-item-icon> -->
                   <v-list-item-content>
                     <v-list-item-title>
-                      <v-list-item-title @click="dialog1 = true">拍照</v-list-item-title>
+                      <v-list-item-title @click="goCameraPage">拍照</v-list-item-title>
                     </v-list-item-title>
                   </v-list-item-content>
               </v-list-item>
@@ -358,10 +358,12 @@ export default {
                 this.dialog1 = false;
                 this.dialogIndex = true;
             }).catch(err => {
-                this.$message.error(err)
+                this.$message.error('连接失败，请重新连接！')
+                this.dialog1 = true;
             })
         } else {
             this.$message.error('请输入正确的连接码！')
+            this.dialog1 = true;
         }
     },
     goIndex(){
@@ -537,8 +539,6 @@ export default {
             const that = this;
             reader.onload = function () {
               that.valueUrl = this.result;
-              console.log("that.valueUrl222");
-              console.log(that.valueUrl);
               that.$http
                 .post("/file/upload", {
                   zjxh: that.wjxh,

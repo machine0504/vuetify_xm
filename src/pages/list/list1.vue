@@ -59,14 +59,7 @@
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
 					</template>
-					<template v-slot:header.data-table-select>
-						
-					</template>
-					<template v-slot:item.data-table-select="{ item }">
-						<template v-if="item.hdjdydm&&item.hdjdydm.length==28">
-							<v-checkbox class="bit-list-checkbox" v-model="selected" :value="item"></v-checkbox>
-						</template>
-					</template>
+					<template v-slot:header.data-table-select></template>
 					<!-- 按钮 -->
 					<template v-slot:item.btns="{ item }">
 						<!-- 业务办理 幢 -->
@@ -138,6 +131,7 @@
 							<span v-else style="color: #ff5252;font-weight: 700;">否</span>
 						</template>
 					</template>
+					
 
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
@@ -352,19 +346,19 @@ export default {
 								this.dialog1 = false;
 								this.dialogDuQu = true;
 							})
-							.catch(err => {
-								this.$message.error(err);
-							});
 					})
 					.catch(err => {
-						this.$message.error(err);
+						this.$message.error('连接失败，请重新连接！')
+						this.dialog1 = true;
 					});
 			} else {
 				this.$message.error('请输入正确的连接码！');
+				this.dialog1 = true;
 			}
 		},
 		dqspz() {
-			this.dialog1 = true;
+			// this.dialog1 = true;
+			this.srOk();
 		},
 		//拼接URL
 		getServerUrl(url) {
@@ -752,7 +746,7 @@ export default {
 		},
 		//连云港  在线匹配
 		gozxppFn(item){
-			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`)
+			window.bitPlugins.bitWebView(`http://www.lygsbdcdjzx.com/lygbdc/index.html`);
 		},
 		//地图
 		goMapFn(item) {

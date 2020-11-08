@@ -64,7 +64,7 @@
           v-if="memberShow && dqdwlb === '有房家庭'"
           >录入未成年信息</v-btn
         >
-        <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow"
+        <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow&&hdzt==='已审核'"
           >邀请成员</v-btn
         >
       </v-card-actions>
@@ -199,30 +199,24 @@
               </v-list-item-title>
             </v-list-item-content>
             <v-chip
-              @click="
-                item.dwxh === dwxh && item.zt === '审核中'
-                  ? selectYj($event)
+              @click="item.zt === '审核中'
+                  ? selectYj($event,item.ywbh,item.hdwzh)
                   : loginFn(item.grxh, item.dwlb)
               "
               v-if="item.dwlb !== '消费者'"
               small
               text-color="white"
-              :color="
-                item.zt === '已审核'
+              :color="item.zt === '已审核'
                   ? 'green'
-                  : item.dwxh === dwxh
-                  ? hdwz === '首活动'
+                  : item.hdwzh==='首活动'
                     ? 'red'
-                    : 'orange'
                   : 'orange'
               "
             >
               {{
-                item.dwxh === dwxh
-                  ? hdwz === "首活动"
+                item.hdwzh === "首活动"
                     ? "未通过"
                     : item.zt
-                  : item.zt
               }}
             </v-chip>
           </v-list-item>
@@ -258,21 +252,24 @@ export default {
       items: [],
       //不是消费者
       nousershow: true,
-      //活动位置
-      hdwz: "",
-      //当前业务编号
-      ywbh: "",
+      //活动状态
+      hdzt:''
     };
   },
   async created() {
+    await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res=>{
+      console.log(res)
+      this.items = res;
+    })
+    await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res=>{
+      console.log(res)
+      this.hdzt = res[0].zt
+      this.isadmin = res[0].isadmin;
+      this.dqdwlb= res[0].dwlb
+    })
     if (localStorage["isLogin"] !== undefined) {
-      // await this.$http.get('v1/user/getSsdwlbByGrxh').then(res=>{
-      //   console.log(res)
-      // })
       await this.$http.get("/v1/user/getSession").then((res) => {
         console.log(res);
-        this.hdwz = res.dqdwlb[0].hdwz;
-        this.ywbh = res.dqdwlb[0].ywbh;
         if (res.dwinfo !== undefined) {
           this.dwqch =
             res.dwinfo.dwqch.indexOf("有房家庭") !== -1
@@ -294,7 +291,6 @@ export default {
           this.sshy = res.dwinfo.sshy;
           this.dwxh = res.dwinfo.dwxh;
           this.grlb = res.userinfo.grlb;
-          this.isadmin = res.dqdwlb[0].isadmin;
           this.$http
             .post("/organization/management/getAllPerson", {})
             .then((res) => {
@@ -312,9 +308,6 @@ export default {
             },
             {
               text: "暂不需要",
-              // onPress: () => {
-              //   this.$router.replace("/user");
-              // },
             },
           ]);
         }
@@ -358,9 +351,6 @@ export default {
       this.$router.push("login");
     }
     //角色切换
-    let res = JSON.parse(localStorage.getItem("_ssdwlb"));
-    this.items = res;
-    this.dqdwlb = JSON.parse(localStorage.getItem("_userinfo")).dqdwlb;
     this.items.map((v, i) => {
       if (v.dwxh === this.dwxh) {
         this.item = i;
@@ -370,11 +360,11 @@ export default {
   },
   methods: {
     //查询意见
-    selectYj(e) {
+    selectYj(e,ywbh,hdwz) {
       //阻止冒泡
       e.stopPropagation();
       this.$router.replace(
-        `/user/myunit/selectyj?ywbh=${this.ywbh}&hdwz=${this.hdwz}`
+        `/user/myunit/selectyj?ywbh=${ywbh}&hdwz=${hdwz}`
       );
     },
     //录入未成年子女信息
@@ -383,7 +373,6 @@ export default {
     },
     //邀请成员
     async visitMember() {
-      //this.$router.replace("/user/visitmember");
       let grInfo = JSON.parse(this.$bit.storage.getItem("_userinfo"));
       let shareConfig = {
         config4: `${grInfo.grqch}(${

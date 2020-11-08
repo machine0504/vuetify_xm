@@ -215,8 +215,8 @@ let editDom;
 /**
  * 合同展示页面初始化
  */
-let contractInitOnMounted = async (wdbm, ywbh) => {
-    editDom = editDom || document.getElementById('tmp-contract-content-div')
+let contractInitOnMounted = async (wdbm, ywbh,mustqm) => {
+    editDom =  document.getElementById('tmp-contract-content-div')
     if (editDom) {
         editDom.remove()
     }
@@ -239,14 +239,14 @@ let contractInitOnMounted = async (wdbm, ywbh) => {
         ywInfo.inputCfg = ywInfo.inputCfg || {}
         editDom.innerHTML = ywInfo.htnr
 
-        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh)
+        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,mustqm)
         console.log('baseData', applyInfo)
         applyInfo = ywInfoTranslate(ywInfo.wdlb, applyInfo)
         console.log(applyInfo)
         ywInfo = {...ywInfo, ...applyInfo}
 
         //保存后依然带入申请数据
-        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, true)
+        await initHtContentInputText(ywInfo.htnr, ywInfo, wdbm, ywbh, mustqm)
     } else {
         console.log('首次初始化')
         let resp = await queryWdkeyandvalueByWdbm_noLoadingAndErrorMsg(wdbm)
@@ -257,7 +257,7 @@ let contractInitOnMounted = async (wdbm, ywbh) => {
         }
         resp.keyvalue = resp.keyvalue || []
 
-        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh)
+        let applyInfo = await queryContractBaseData_noLoadingAndErrorMsg(wdbm, ywbh,true)
         console.log('baseData', applyInfo)
         applyInfo = ywInfoTranslate(resp.wdlb, applyInfo)
         console.log(applyInfo)
@@ -294,24 +294,23 @@ let contractInitOnMounted = async (wdbm, ywbh) => {
     }
 }
 
-let timer = (ywbh, dqwqlb, ydjd, sfkbj) => {
+let timer = (ywbh) => {
     setTimeout(async () => {
         let wdbmList = await http_noLoadingAndErrorMsg.post('v1/business/queryWdbmlistForYw', {
-            ywbh,
-            dqwqlb,
-            ydjd,
-            sfkbj
+            ywbh
         })
         wdbmList = wdbmList || {}
         wdbmList = wdbmList.wdbm
         wdbmList = wdbmList || []
 
         console.log(wdbmList)
+        let mustqm=false
         for (let wdbm of wdbmList) {
             console.log(wdbm)
             if(wdbm){
                 try {
-                    await contractInitOnMounted(wdbm, ywbh)
+                    await contractInitOnMounted(wdbm, ywbh,mustqm)
+                    mustqm=false
                 }catch (err){
                     console.log(err)
                 }

@@ -138,7 +138,8 @@ import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
     },
     methods: {
         goSignPage0(){//输入链接码窗口
-          this.dialogSign = true;
+        //   this.dialogSign = true;
+            this.goFaceComparePage();
         },
         //发送请求进入人脸对比页面
         goFaceComparePage() {
@@ -152,10 +153,12 @@ import MachineCodeUtil from '@/pages/ext-device/MachineCodeUtil'
                         this.dialogFace = true;
                     })
                 }).catch(err => {
-                    this.$message.error(err)
+                    this.$message.error('连接失败，请重新连接！')
+                    this.dialogSign = true;
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
+                this.dialogSign = true;
             }
         },
         //人脸对比，获取摄像头图片（拍摄身份证）

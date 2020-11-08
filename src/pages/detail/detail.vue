@@ -1061,6 +1061,7 @@ export default {
 									]
 								};
 							}else{
+                updateContractContent(this.ywbh)
 								this.btnType = {
 									tip: `确认以上信息如实有效`,
 									btns: [
@@ -1168,6 +1169,7 @@ export default {
 					if(this.confirmData.jd_qlrsfty == '同意'){
 						if(this.ywdy.hddy.hdczqllb == '抵押权'&&this.roleTypeData.hasDyqr=='是'&&this.roleTypeData.roleJd=='抵押权人'){
 							//将登已登都同意 抵押权 抵押权人提交
+              updateContractContent(this.ywbh)
 							this.btnType = {
 								tip: `确认以上信息如实有效!`,
 								btns: [
@@ -1663,6 +1665,7 @@ export default {
 <style lang="scss" scoped>
 .modules-content {
 	margin: 8px auto;
+	position: relative;
 }
 .zj-title {
 	padding: 0 10px;
