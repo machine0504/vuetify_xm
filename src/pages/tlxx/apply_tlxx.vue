@@ -168,7 +168,7 @@
 				
 			</template>
 			
-			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
+			<tlxxDevice :htwh="htwh" :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
 
 		</v-form>
 		<v-dialog
@@ -882,5 +882,6 @@ export default {
 <style lang="scss" scoped>
 .modules-content {
 	margin: 8px auto;
+	position: relative;
 }
 </style>

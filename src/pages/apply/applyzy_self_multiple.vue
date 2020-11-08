@@ -1240,6 +1240,7 @@ export default {
 	}
 	.modules-content {
 		margin: 8px auto;
+		position: relative;
 	}
 
 	.step-tools {
