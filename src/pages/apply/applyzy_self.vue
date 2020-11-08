@@ -1282,6 +1282,8 @@ export default {
 	}
 	.modules-content {
 		margin: 8px auto;
+		position: relative;
+		position: relative;
 	}
 
 	.step-tools {

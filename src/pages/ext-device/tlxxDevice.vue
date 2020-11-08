@@ -1,6 +1,6 @@
 <template>
     <v-container>
-        <v-btn style="position:fixed;top:100px;right:20px;" color="primary"
+        <v-btn style="position:fixed;z-index:999;top:100px;right:20px;" color="primary"
             @click="openList">一体机
         </v-btn>
         <v-dialog v-model="dialogDevice" max-width="80%">
@@ -26,64 +26,55 @@
                     </v-col>
                 </v-row>
 
-                <v-btn style="" color="primary"
+                <!-- <v-btn style="" color="primary"
                     @click="test">test
-                </v-btn>
+                </v-btn> -->
 
                 <!--    读取身份证信息   -->
                 <v-card style="margin-top:20px;" class="pa-2">
                     <v-row>
-                        <v-col cols="12" style="color:#FFB25A;">
+                        <v-col cols="12" style="color:#fa9d32;">
                             读取身份证
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
+                                @click="goIDCardPage">调用读取身份证
+                            </v-btn>
                         </v-col>
                         <v-col cols="12">
                             <v-btn color="primary"
-                                @click="goIDCardPage">调用读取身份证
-                            </v-btn>
-                            <v-btn color="primary"
-                                class="ml-2"
                                 @click="readIDCardInfo">获取身份证信息
                             </v-btn>
                         </v-col>
                     </v-row>
-                    <v-row class="mx-6"
-                        v-if="pageInfo === 'IDCard'">
-                        <v-col cols="6">
+                    <v-row class="mx-6" v-if="pageInfo === 'IDCard'">
+                        <v-col cols="12">
                             <v-img :src="idCardAvatar"
                                 width="100"
-                                height="150"></v-img>
+                                height="100"></v-img>
                         </v-col>
-                        <v-col cols="6">
-                            <v-text-field prefix="姓名："
-                                        v-model="idCardName"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="姓名" v-model="idCardName"></bit-input>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field prefix="性别："
-                                        v-model="idCardSex"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="性别" v-model="idCardSex"></bit-input>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field prefix="民族："
-                                        v-model="idCardNation"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="民族" v-model="idCardNation"></bit-input>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field prefix="出生日期："
-                                        v-model="idCardBirth"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="出生日期" v-model="idCardBirth"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="住址："
-                                        v-model="idCardAddress"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="住址" v-model="idCardAddress"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="身份证号："
-                                        v-model="idCardID"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="身份证号" v-model="idCardID"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="签发机关："
-                                        v-model="idCardDepart"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="签发机关" v-model="idCardDepart"></bit-input>
                         </v-col>
-                        <v-col cols="12">
-                            <v-text-field prefix="有效日期："
-                                        v-model="idCardValidTime"></v-text-field>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input auto-grow label="有效日期" v-model="idCardValidTime"></bit-input>
                         </v-col>
                     </v-row>
                 </v-card>
@@ -93,13 +84,14 @@
                 <!--    读取签名图片   -->
                 <v-card style="margin-top:20px;" class="pa-2">
                     <v-row>
-                        <v-col cols="12" style="color:#FFB25A;">
+                        <v-col cols="12" style="color:#fa9d32;">
                             签名
-                        </v-col>
-                        <v-col cols="12">
-                            <v-btn color="primary"
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
                                 @click="goSignPage">调用签字版
                             </v-btn>
+                        </v-col>
+                        <v-col cols="12">
                             <v-btn color="primary"
                                 class="ml-2"
                                 @click="readSignImg">获取签字图片
@@ -122,41 +114,38 @@
 
                 <!--    高拍仪   -->
                 <v-card style="margin-top:20px;" class="pa-2">
-                    <v-row>
-                        <v-col cols="12" style="color:#FFB25A;">
+                    <v-row align="center" justify="center">
+                        <v-col cols="12" style="color:#fa9d32;">
                             高拍仪
-                        </v-col>
-                        <v-col cols="12" sm="12" md="6" lg="4">
-                            <bit-select v-if="zjlistData.length>0" v-model="zjWjxh" label="证件列表" :items="zjlistData" itemValue="wjxh" itemText="wjmc"/>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-btn color="primary"
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
                                 @click="goCameraPage">调用高拍仪
                             </v-btn>
+                        </v-col>
+                        <v-col cols="6">
+                            <bit-select v-model="zjWjxh" label="证件列表" :items="zjlistData" itemValue="wjxh" itemText="wjmc"/>
+                        </v-col>
+                        <v-col cols="6">
                             <v-btn color="primary"
-                                class="ml-2"
-                                @click="getCameraDeviceList">获取摄像头列表
+                                style="float:right;"
+                                @click="readCameraFirstImg">拍照
                             </v-btn>
                             <v-btn color="primary"
-                                class="ml-2"
-                                @click="readCameraFirstImg">拍照
+                                style="float:right;margin-right:10px;"
+                                @click="getCameraDeviceList">获取摄像头列表
                             </v-btn>
                         </v-col>
                     </v-row>
-                    <v-row class="mx-6"
-                        v-if="pageInfo === 'camera'">
-                        <v-list >
-                            摄像头列表：
-                            <v-list-item v-for="(item,index) in cameraDeviceList"
-                                        :key="index">
-                                <span>摄像头{{index+1}}</span>
-                                <v-btn color="primary"
-                                    x-small
-                                    @click="useOneCameraDevice(item)">使用
-                                </v-btn>
-                            </v-list-item>
-                        </v-list>
-                        <v-list >
+                    <v-row class="mx-6" v-if="pageInfo === 'camera'">
+                        <v-btn 
+                            style="margin-right:10px;"
+                            v-for="(item,index) in cameraDeviceList"
+                            :key="index"
+                            color="primary"
+                            x-small
+                            @click="useOneCameraDevice(item)"><span>摄像头{{index+1}}</span>
+                        </v-btn>
+                        <!-- <v-list >
                             分辨率列表：
                             <v-list-item v-for="(item,index) in cameraPreviewSizeList"
                                         :key="index">
@@ -166,7 +155,7 @@
                                     @click="useOneCameraPreviewSize(item)">使用
                                 </v-btn>
                             </v-list-item>
-                        </v-list>
+                        </v-list> -->
                         <!-- <v-col cols="6">
                             <v-img :src="cameraImg"></v-img>
                         </v-col> -->
@@ -200,13 +189,14 @@
                 <!--    活体识别    -->
                 <v-card style="margin-top:20px;" class="pa-2">
                     <v-row>
-                        <v-col cols="12" style="color:#FFB25A;">
+                        <v-col cols="12" style="color:#fa9d32;">
                             活体识别
-                        </v-col>
-                        <v-col cols="12">
-                            <v-btn color="primary"
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
                                 @click="goAlivePage">调用活体识别
                             </v-btn>
+                        </v-col>
+                        <v-col cols="12">
                             <v-btn color="primary"
                                 class="ml-2"
                                 @click="readAliveDetectInfo">检测
@@ -218,15 +208,15 @@
                 <!--    人脸对比    -->
                 <v-card style="margin-top:20px;" class="pa-2">
                     <v-row>
-                        <v-col cols="12" style="color:#FFB25A;">
+                        <v-col cols="12" style="color:#fa9d32;">
                             人脸对比
+                            <v-btn color="#fa9d32"
+                                style="float:right;color:#fff;"
+                                @click="goFaceComparePage">调用人脸对比
+                            </v-btn>
                         </v-col>
                         <v-col cols="12">
                             <v-btn color="primary"
-                                @click="goFaceComparePage">调用人脸对比
-                            </v-btn>
-                            <v-btn color="primary"
-                                class="ml-2"
                                 @click="takePicOnFaceCompare">拍摄身份证
                             </v-btn>
                             <v-btn color="primary"
@@ -237,9 +227,8 @@
                                 class="ml-2"
                                 @click="getCameraDeviceListOnFaceCompare">获取摄像头列表
                             </v-btn>
-                        </v-col>
-                        <v-col cols="12">
                             <v-btn color="primary"
+                                class="ml-2"
                                 @click="getCameraPreviewSizeListOnFaceCompare">获取分辨率列表
                             </v-btn>
                         </v-col>
@@ -268,9 +257,6 @@
                                 </v-btn>
                             </v-list-item>
                         </v-list>
-                        <v-col cols="6">
-                            <v-img :src="cameraImg"></v-img>
-                        </v-col>
                     </v-row>
                 </v-card>
             </v-card>
@@ -332,7 +318,7 @@ export default {
     watch: {
         zjlbDataYtj:{
             handler(val){
-                this.zjlistData = val;
+                this.zjlistData = this.zjlbDataYtj;
             },
             //递归监听zjlbDataYtj的变化
             deep:true
@@ -366,11 +352,13 @@ export default {
         //发送请求进入人脸对比页面
         goFaceComparePage() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/FaceCompare')).then(data => {
-                    this.$message.info(data)
-                    this.pageInfo = 'faceCompare'
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/FaceCompare')).then(data => {
+                        this.$message.success("调用成功！")
+                        this.pageInfo = 'faceCompare'
+                    })
                 }).catch(err => {
-                    this.$message.error(err)
+                    this.$message.error('连接失败，请重新连接！')
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -395,8 +383,12 @@ export default {
         readCompareInfo() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/faceCompare/result')).then(respData => {
-                    this.$message.success(respData)
                     this.pageInfo = 'faceCompare'
+                    if(respData.result > 30){
+                        this.$message.success('识别成功！')
+                    }else{
+                        this.$message.info('对比失败！')
+                    }
                 }).catch(err => {
                     this.$message.error(err)
                 })
@@ -470,12 +462,16 @@ export default {
         //发送请求进入活体检测页面
         goAlivePage() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/alive')).then(data => {
-                    this.$message.info(data)
-                    this.pageInfo = 'alive'
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/alive')).then(data => {
+                        this.$message.success("调用成功！")
+                        this.pageInfo = 'alive'
+                    })
                 }).catch(err => {
-                    this.$message.error(err)
+                    this.$message.error('连接失败，请重新连接！')
                 })
+
+
             } else {
                 this.$message.error('请输入正确的连接码！')
             }
@@ -504,7 +500,7 @@ export default {
             if (this.ip && this.machineCode) {
                 await this.http.get(this.getServerUrl('/device2/index')).then(async respData => {
                     await this.http.get(this.getServerUrl('/device2/UVCCamera')).then(data => {
-                        this.$message.info(data);
+                        this.$message.success("调用成功！")
                         this.pageInfo = 'camera';
                         this.cameraOk = true;
                     })
@@ -717,11 +713,13 @@ export default {
         //发送请求进入签字版页面
         goSignPage() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
-                    this.$message.info(respData)
-                    this.pageInfo = 'sign'
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+                        this.$message.success("调用成功！")
+                        this.pageInfo = 'sign'
+                    })
                 }).catch(err => {
-                    this.$message.error(err)
+                    this.$message.error('连接失败，请重新连接！')
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -761,11 +759,13 @@ export default {
         //发送请求进入身份证读取页面
         goIDCardPage() {
             if (this.ip && this.machineCode) {
-                this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
-                    this.$message.info(respData)
-                    this.pageInfo = 'IDCard'
+                this.http.get(this.getServerUrl('/device2/index')).then(respData => {
+                    this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
+                        this.$message.success("调用成功！")
+                        this.pageInfo = 'IDCard'
+                    })
                 }).catch(err => {
-                    this.$message.error(err)
+                    this.$message.error('连接失败，请重新连接！')
                 })
             } else {
                 this.$message.error('请输入正确的连接码！')
@@ -800,7 +800,7 @@ export default {
         goIndexPage() {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.$message.info(respData)
+                    this.$message.success("返回主页成功！")
                     this.pageInfo = 'index'
                 }).catch(err => {
                     this.$message.error(err)

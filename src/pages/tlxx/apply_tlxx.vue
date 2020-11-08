@@ -168,7 +168,7 @@
 				
 			</template>
 			
-			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbDataYtj"></tlxxDevice>
+			<tlxxDevice :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
 
 		</v-form>
 		<v-dialog
@@ -331,7 +331,6 @@ export default {
 			ywdy:null,
 			modulesData:{},
 			zjlbData: [],
-			zjlbDataYtj:[],
 			zjlbLoadSt: '',
 			htwh:null,
 			htyl:null,
@@ -420,6 +419,12 @@ export default {
         this.machineCode = window.localStorage.getItem('ext-device-code')
     },
 	methods: {
+		test(){
+			console.log("zjlbData---");
+			console.log(this.zjlbData);
+			console.log("zjlbLoadSt---");
+			console.log(this.zjlbLoadSt);
+		},
         //清空签字版
         clearSignImg() {
             if (this.ip && this.machineCode) {
@@ -526,7 +531,6 @@ export default {
 			this.ywdy = null;
 			this.modulesData = {};
 			this.zjlbData =  [];
-			this.zjlbDataYtj = [];
 			this.zjlbLoadSt =  '';
 			this.htwh = null;
 			this.htyl = null;
@@ -728,10 +732,6 @@ export default {
 					}).catch(async err=>{
 						await this.$loading.hide();
 					})
-
-					await this.$api.getZjList({ywbh:this.ywbh}).then(res => {//获取证件列表
-						this.zjlbDataYtj=res.total
-					})
 				}else{
 					await this.$loading.hide();
 					await this.$confirm(`已登缺少角色!`,[{text:'知道了'}]);
@@ -882,5 +882,6 @@ export default {
 <style lang="scss" scoped>
 .modules-content {
 	margin: 8px auto;
+	position: relative;
 }
 </style>

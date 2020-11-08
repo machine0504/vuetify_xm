@@ -1,6 +1,5 @@
 <template>
-	<div class="bit-title-com pa-3" :class="{ b: type == 'b' }">
-		<div class="line">
+	<div class="bit-title-com" :class="{ b: type == 'b' }">
 		<div class="l">
 			<span class="stripe"></span>
 			<span class="title-text">
@@ -9,7 +8,6 @@
 			</span>
 		</div>
 		<div class="r"><slot name="btn"></slot></div>
-		</div>
 	</div>
 </template>
 <script>

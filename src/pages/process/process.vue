@@ -1,11 +1,11 @@
 <template>
-	<div class="page-process  px-3 py-4" v-if="!isLoad">
+	<div class="page-process  px-4 py-4" v-if="!isLoad">
 		<!-- 业务基本信息 -->
 		<template>
 			<div class="bit-title">
 				<bit-title title="业务基本信息">
 					<template slot="btn">
-						<v-btn depressed text color="primary" @click="refreshFn">
+						<v-btn depressed text color="primary" class="px-1" @click="refreshFn">
 							<v-icon size="18">mdi-refresh</v-icon>
 							<span style="line-height: 20px;">刷新</span>
 						</v-btn>
@@ -35,10 +35,17 @@
 				</bit-title>
 			</div>
 			<div class="process-content">
+				<template v-if="ifLYG">
+					<div style="display: flex;justify-content: flex-end;flex-wrap: nowrap;">
+						<v-btn depressed dark color="indigo" @click="goTqjgzjFn">
+							<span style="line-height: 20px;">申请提取监管资金</span>
+						</v-btn>
+					</div>
+				</template>
 				<div class="process-div my-3">
 					<v-row class="pa-0 ma-0">
 						<v-col class="pa-0 px-2" cols="12" sm="0" md="1" lg="1"></v-col>
-						<v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length>0">
+						<v-col class="pa-0 px-0" cols="12" sm="12" md="10" lg="10" v-if="processData.length>0">						
 							<v-stepper vertical class="bit-stepper">
 								<div v-for="(lc,index) in processData" :key="index">
 									<template v-if="lc.zt+''=='1'">
@@ -158,6 +165,7 @@ export default {
 			ywmc:'',
 			spyjData:[],
 			ifTL:false,
+			ifLYG:false,
 			processData:[
 				{
 					"cjrmc": null,//名称
@@ -228,6 +236,9 @@ export default {
 		await this.$loading.show();
 		if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
 			this.ifTL = true;
+		}
+		if(window.baseConfig.versionType.indexOf('连云港')!=-1){
+			this.ifLYG = true
 		}
 		if(this.$route.query){
 			this.paramData = this.$route.query;
@@ -494,6 +505,10 @@ export default {
 			let mbid = 1023;
 			this.$bit.router.push('/pdf-view',{pdfUrl:encodeURIComponent(window.baseConfig.baseUrl + `/export/file/download?id=${mbid}&qlzl=dyyg&ywbh=${this.paramData.ywbh}`)});
 		},
+		//申请提取监管资金 连云港
+		goTqjgzjFn(){
+			window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
+		}
 	}
 };
 </script>
