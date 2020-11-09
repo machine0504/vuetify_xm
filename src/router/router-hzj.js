@@ -83,6 +83,15 @@ export default [
 		}
 	},
 	{
+		path: '/detailXianShou',
+		name: 'detailXianShou',
+		component: () => import('@/pages/detail/detailXianShou'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/goThreePage',
 		name: 'goThreePage',
 		component: () => import('@/pages/pay/goThreePage')
