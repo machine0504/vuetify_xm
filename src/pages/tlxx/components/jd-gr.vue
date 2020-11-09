@@ -397,7 +397,7 @@ export default {
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {//先进入主界面
                     this.pageInfo = 'index'
-					this.http.get(this.getServerUrl('/device2/sign')).then(respData => {
+					this.http.get(this.getServerUrl('/device2/sign2')).then(respData => {
 						this.pageInfo = 'sign'
 						this.$message.info("调用成功请签名")
 						this.dialogSign0 = false;
@@ -458,7 +458,6 @@ export default {
 		srOk(){
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.$message.info(respData)
                     this.pageInfo = 'index'
 					this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
 						this.$message.info("读取成功点击识别")
