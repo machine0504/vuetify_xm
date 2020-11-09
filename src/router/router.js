@@ -79,14 +79,14 @@ router.beforeEach(async (to, from, next)=>{
 		await store.commit('barShow', true);
 	}
 	//这些路由 不显示 appBar  其他显示
-	if((to.query&&to.query.nologin==true||to.query.nologin=='true')||to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking'){
+	if(to.query.tlxx_previewImg||to.path.indexOf('/third-login') !=-1  ||to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister'|| to.path == '/unitfr' || to.path == '/registerFace' || to.path == '/checking'){
 		await store.commit('barShow', false);
 	}else{
 		await store.commit('barShow', true);
 	}
 	//已登录 放行  未登录 跳往登录 合同路由有nologin 放行
-	if(to.query&&(to.query.nologin==true||to.query.nologin=='true')){
-		console.log('合同免登陆,放行')
+	if(to.query.tlxx_previewImg){
+		console.log('铜陵一体机查看合同,放行')
 		next();
 	}else if(storage.getItem('isToken')&&storage.getItem('isLogin')){
 		if(to.fullPath&&to.fullPath.indexOf('%2F')==1){
