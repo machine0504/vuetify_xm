@@ -459,27 +459,8 @@ export default {
 					if (this.ywdy.ywxl.length == 0) {
 						this.ywdy.ywxl.push(this.ywdy.hddy);
 					}
-					//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
-					if (this.ywdy.hddy.sfsmrz == 1) {
-						if(this.$bit.deviceType == 'Mobile'){
-							window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
-								if (res1.msg == '活体核验成功') {
-									if (callback) {
-										callback();
-									}
-								} else {
-									await this.$loading.hide();
-									this.$message.error(res1.msg);
-								}
-							});
-						}else{
-							await this.$loading.hide();
-							this.$bit.router.replace('/index');
-						}	
-					} else {
-						if (callback) {
-							callback();
-						}
+					if(callback){
+						callback();
 					}
 				})
 				.catch(async err => {
@@ -620,9 +601,11 @@ export default {
 												str: '同意',
 												color: 'primary',
 												fn: async () => {
-													await this.signature(async () => {
-														await this.ywConfirm();
-													});
+													await this.bitKycFn(async()=>{
+														await this.signature(async () => {
+															await this.ywConfirm();
+														});
+													})
 												}
 											}
 										]
@@ -977,7 +960,9 @@ export default {
 							str: '同意',
 							color: 'primary',
 							fn: async () => {
-								await this.saveAndConfirm();
+								await this.bitKycFn(async ()=>{
+									await this.saveAndConfirm();
+								})
 							}
 						}
 					]
@@ -990,9 +975,11 @@ export default {
 							str: `分享二维码给${this.ydStr}同意`,
 							color: 'primary',
 							fn: async () => {
-								await this.saveAndConfirm(async () => {
-									await this.shareFn(this.ydStr, '/validatecode', 'autofill=yd_dyq');
-								});
+								await this.bitKycFn(async ()=>{
+									await this.saveAndConfirm(async () => {
+										await this.shareFn(this.ydStr, '/validatecode', 'autofill=yd_dyq');
+									});
+								})
 							}
 						}
 					]
@@ -1012,7 +999,9 @@ export default {
 							str: '同意',
 							color: 'primary',
 							fn: async () => {
-								await this.saveAndConfirm();
+								await this.bitKycFn(async ()=>{
+									await this.saveAndConfirm();
+								})
 							}
 						}
 					]
@@ -1032,7 +1021,9 @@ export default {
 							str: '同意',
 							color: 'primary',
 							fn: async () => {
-								await this.saveAndConfirm();
+								await this.bitKycFn(async ()=>{
+									await this.saveAndConfirm();
+								})
 							}
 						}
 					]
@@ -1430,6 +1421,31 @@ export default {
 					share: encodeURIComponent(`bitscan${path}?ywbh=${this.ywbh}&ywxh=${this.ywxh}&${param}`),
 					shareType: sessionId
 				});
+			}
+		},
+		//人脸识别
+		async bitKycFn(callback){
+			//根据业务定义的sfsmrz 来判断是否要人脸识别 1需要
+			if (this.ywdy.hddy.sfsmrz == 1) {
+				if(this.$bit.deviceType == 'Mobile'){
+					window.bitPlugins.bitKyc({ grqch: this.grInfo.grqch, zjhm: this.grInfo.zjhm }).then(async res1 => {
+						if (res1.msg == '活体核验成功') {
+							if (callback) {
+								callback();
+							}
+						} else {
+							await this.$loading.hide();
+							this.$message.error(res1.msg);
+						}
+					});
+				}else{
+					await this.$loading.hide();
+					this.$bit.router.replace('/index');
+				}	
+			} else {
+				if (callback) {
+					callback();
+				}
 			}
 		}
 	}

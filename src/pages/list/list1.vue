@@ -54,7 +54,7 @@
 					v-model="selected"
 				>
 					<!-- 多选 -->
-					<template v-slot:top v-if="listType=='YWBLF'&&listData.length>0">
+					<template v-slot:top v-if="ifYC&&listType=='YWBLF'&&listData.length>0">
 						<div style="width: 100%;line-height: 40px;padding: 0 14px;display: flex;justify-content: flex-end;align-items: center;">
 							<v-switch v-model="showSelect" label="住宅+车库(车位)"></v-switch>
 						</div>
@@ -225,13 +225,18 @@ export default {
 			ip: '',
 			http: null,
 			pageInfo: 'index',
-			ifTLXX: false //铜陵线下
+			ifTLXX: false, //铜陵线下
+			ifYC:false //盐城
 		};
 	},
 	created() {
 		//判断铜陵线下：1.铜陵的2.PC端3.资规局的
 		if (window.baseConfig.versionType.indexOf('铜陵') != -1&&this.$bit.deviceType=='PC'&&this.grInfo.dqdwlb==='资规局') {
 			this.ifTLXX = true;
+		}
+		//判断是否是盐城
+		if(window.baseConfig.versionType.indexOf('盐城') != -1){
+			this.ifYC = true;
 		}
 		this.http = axios.create();
 		this.http.interceptors.request.use(
@@ -667,7 +672,7 @@ export default {
 					}
 				];
 				if(this.showzxpp){
-					if(!item.hdjdydm||item.hdjdydm.length==28){
+					if(!item.hdjdydm||item.hdjdydm.length!=28){
 						await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{ text: '知道了' }]);
 						return false;
 					}

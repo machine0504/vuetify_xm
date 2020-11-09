@@ -168,7 +168,7 @@
 				
 			</template>
 			
-			<tlxxDevice :htwh="htwh" :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
+			<tlxxDevice :config="{qllb:'所有权',...ywdy.hddy}" :jdGrData="modulesData.jd_gr" :ydGrData="modulesData.yd_gr" :htwh="htwh" :ywbh="ywbh" :zjlbDataYtj="zjlbData"></tlxxDevice>
 
 		</v-form>
 		<v-dialog
@@ -420,10 +420,10 @@ export default {
     },
 	methods: {
 		test(){
-			console.log("zjlbData---");
-			console.log(this.zjlbData);
-			console.log("zjlbLoadSt---");
-			console.log(this.zjlbLoadSt);
+			console.log("jd---");
+			console.log(this.modulesData.jd_gr);
+			console.log("yd---");
+			console.log(this.modulesData.yd_gr);
 		},
         //清空签字版
         clearSignImg() {
