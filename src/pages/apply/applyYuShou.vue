@@ -286,6 +286,18 @@
 						</div>
 					</template>
 
+					<!-- 合同预览 -->
+					<template v-if="this.ywbh != '' && htyl && htyl.length > 0">
+						<div class="modules-div">
+							<div class="bit-title"><bit-title title="预售方案"></bit-title></div>
+							<div class="modules-content pa-2">
+								<v-btn class="px-0 pr-3" v-for="(ht, index) in htyl" :key="index" depressed text color="primary" @click="goContractFn(ht)">
+									<span style="line-height: 20px;font-size: 16px;">{{ ht.mc }}</span>
+								</v-btn>
+							</div>
+						</div>
+					</template>
+					
 					<template v-if="this.ywbh != ''">
 						<!-- 上传资料 拉取-->
 						<div class="modules-div" v-if="zjlbLoadSt == 'success'">
@@ -377,6 +389,7 @@ export default {
 			bcysmj:0,
 			bcysts:0,
 			nsdj:null,//拟售单价
+			htyl:null,
 			dialog: false,
 			valid_piliang: true,
 			Step:0,
@@ -442,20 +455,21 @@ export default {
 			this.grInfo = grInfo;
 			await this.init1();
 		}else if(this.ywbh){
+			this.queryhtpageFn();
 			this.getZjlbFn();
 		}
 		
 
 	},
 	async beforeRouteLeave(to, from, next) {
-		this.yszjjgyh = "";
-		this.yszjjgzh = "";
-		this.bcysmj = 0;
-		this.bcysts = 0;
-		this.nsdj = null;
 		if (to.path.indexOf('/ctt/ht')!=-1||to.path.indexOf('/pdf-view')!=-1) {
 			await this.$bit.session.setItem('apply','NoRefresh');
 		}else{
+			this.yszjjgyh = "";
+			this.yszjjgzh = "";
+			this.bcysmj = 0;
+			this.bcysts = 0;
+			this.nsdj = null;
 			await this.$bit.session.removeItem('apply');
 			if(this.$refs.form){
 				this.$refs.form.resetValidation();
@@ -728,18 +742,19 @@ export default {
 			}
 		},
 		//预览合同
-		goContractFn(ht){
-			this.$bit.router.push(`${ht.lj}`);
+		async goContractFn(ht) {
+			await this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + ht.lj) });
 		},
 		async goNextFn() {
 			//保存数据后再跳转
 			await this.saveFn(async () => {
 				await this.queryhtpageFn(async ()=>{
-					if(this.htwh){
+					/* if(this.htwh){
 						this.$bit.router.push(`${this.htwh[0].lj}`);
 					}else{
 						this.getZjlbFn();
-					}
+					} */
+					this.getZjlbFn();
 				});
 			});
 		},
@@ -754,6 +769,10 @@ export default {
 			await this.$api.queryhtpage({ ywbh: `${this.ywbh}`,dqwqlb }).then(async res=>{
 				if(res.htwh){
 					this.htwh = res.htwh?res.htwh:null;
+				}
+				if(res.htyl){
+					console.log('ht111',res.htyl)
+					this.htyl = res.htyl ? res.htyl : null;
 				}
 				callback();
 			}).catch(async err=>{
