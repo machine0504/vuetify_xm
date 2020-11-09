@@ -143,7 +143,7 @@
                     <v-row class="mx-6"
                         v-if="pageInfo === 'sign'">
                         <v-col cols="6">
-                            <v-img :src="signImg" width="240" height="240"></v-img>
+                            <v-img :src="signImg" height="240"></v-img>
                         </v-col>
                     </v-row>
                 </v-card>
@@ -407,6 +407,7 @@ export default {
         },
         signZjhm(val){
             this.signImg = '';
+            this.singBase64 = '';
         },
         machineCode(val) {
             if(val){
@@ -847,6 +848,10 @@ export default {
             }
         },
 		signOk(){
+            if(!this.singBase64){
+                this.$message.error('请先获取签字！')
+                return;
+            }
             let grInfo = {};
             for(let i = 0;this.userData.length > i; i++){
                 if(this.userData[i].zjhm == this.signZjhm){
