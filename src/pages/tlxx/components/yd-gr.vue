@@ -492,7 +492,6 @@ export default {
 		srOk(){
             if (this.ip && this.machineCode) {
                 this.http.get(this.getServerUrl('/device2/index')).then(respData => {
-                    this.$message.info(respData)
                     this.pageInfo = 'index'
 					this.http.get(this.getServerUrl('/device2/IDCard')).then(respData => {
 						this.$message.info("读取成功点击识别")

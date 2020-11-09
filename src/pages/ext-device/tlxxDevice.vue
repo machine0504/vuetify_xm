@@ -143,7 +143,7 @@
                     <v-row class="mx-6"
                         v-if="pageInfo === 'sign'">
                         <v-col cols="6">
-                            <v-img :src="signImg"></v-img>
+                            <v-img :src="signImg" width="240" height="240"></v-img>
                         </v-col>
                     </v-row>
                 </v-card>
@@ -404,6 +404,9 @@ export default {
                     this.zjItem = JSON.parse(JSON.stringify(this.zjlistData[i]));
                 }
             }
+        },
+        signZjhm(val){
+            this.signImg = '';
         },
         machineCode(val) {
             if(val){
@@ -975,6 +978,18 @@ export default {
 
     },
     created() {
+        this.userData = [];
+        for(let i = 0;this.jdGrData.length > i; i++){
+            if(this.jdGrData[i].qllb == this.config.qllb){
+                this.userData.push(this.jdGrData[i]);
+            }
+        }
+        for(let i = 0;this.ydGrData.length > i; i++){
+            if(this.ydGrData[i].qllb == this.config.qllb){
+                this.userData.push(this.ydGrData[i]);
+            }
+        }
+        
 
         this.http = axios.create()
         this.http.interceptors.request.use( config => {
