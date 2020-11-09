@@ -64,7 +64,11 @@
           v-if="memberShow && dqdwlb === '有房家庭'"
           >录入未成年信息</v-btn
         >
-        <v-btn color="blue darken-1" dark @click="visitMember" v-if="memberShow&&hdzt==='已审核'"
+        <v-btn
+          color="blue darken-1"
+          dark
+          @click="visitMember"
+          v-if="memberShow && hdzt === '已审核'"
           >邀请成员</v-btn
         >
       </v-card-actions>
@@ -76,7 +80,9 @@
           <v-expansion-panel
             v-for="(item, i) in memberData"
             :key="i"
-            @click="sureMember(i, item.grxh, item.isadmin, item.grlb)"
+            @click="
+              sureMember(i, item.grxh, item.isadmin, item.grlb, item.grqch)
+            "
           >
             <v-expansion-panel-header>
               {{ item.grqch }}
@@ -199,25 +205,23 @@
               </v-list-item-title>
             </v-list-item-content>
             <v-chip
-              @click="item.zt === '审核中'
-                  ? selectYj($event,item.ywbh,item.hdwzh)
+              @click="
+                item.zt === '审核中'
+                  ? selectYj($event, item.ywbh, item.hdwzh)
                   : loginFn(item.grxh, item.dwlb)
               "
               v-if="item.dwlb !== '消费者'"
               small
               text-color="white"
-              :color="item.zt === '已审核'
+              :color="
+                item.zt === '已审核'
                   ? 'green'
-                  : item.hdwzh==='首活动'
-                    ? 'red'
+                  : item.hdwzh === '首活动'
+                  ? 'red'
                   : 'orange'
               "
             >
-              {{
-                item.hdwzh === "首活动"
-                    ? "未通过"
-                    : item.zt
-              }}
+              {{ item.hdwzh === "首活动" ? "未通过" : item.zt }}
             </v-chip>
           </v-list-item>
         </v-list-item-group>
@@ -253,30 +257,33 @@ export default {
       //不是消费者
       nousershow: true,
       //活动状态
-      hdzt:''
+      hdzt: "",
+      grqch: "",
     };
   },
   async created() {
-    await this.$http.get('/v1/user/getSsdwlbByGrxh').then(res=>{
-      console.log(res)
+    await this.$http.get("/v1/user/getSsdwlbByGrxh").then((res) => {
+      console.log(res);
       this.items = res;
-    })
-    await this.$http.get('/v1/user/getDqdwlbByGrxh').then(res=>{
-      console.log(res)
-      this.hdzt = res[0].zt
+    });
+    await this.$http.get("/v1/user/getDqdwlbByGrxh").then((res) => {
+      console.log(res);
+      this.hdzt = res[0].zt;
       this.isadmin = res[0].isadmin;
-      this.dqdwlb= res[0].dwlb
-    })
-    if(this.$route.query.dwxh){
-      let grxh=''
-      this.items.forEach(v=>{
-        if(v.dwxh==this.$route.query.dwxh){
-          grxh=v.grxh
+      this.dqdwlb = res[0].dwlb;
+    });
+    if (this.$route.query.dwxh) {
+      let grxh = "";
+      this.items.forEach((v) => {
+        if (v.dwxh == this.$route.query.dwxh) {
+          grxh = v.grxh;
         }
-      })
+      });
       await this.$loading.show();
       let tempSelectList = this.$bit.storage.getItem("tempSelectList");
-      await this.$http.get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false }).then(async (res1) => {
+      await this.$http
+        .get(`/sys/login/changeRoleType?grxh=${grxh}`, { bitload: false })
+        .then(async (res1) => {
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
           await this.$bit.storage.setItem("isLogin", true);
@@ -287,12 +294,13 @@ export default {
           await this.$store.commit("isLogin", true);
           await this.$store.commit("isToken", res1);
           await this.$api.getGrInfo().then(async (res) => {
-              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-              //存到vuex
-              await this.$store.commit("userInfo/set", res);
-              await this.$loading.hide();
-            });
-        }).catch(async (err) => {
+            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+            //存到vuex
+            await this.$store.commit("userInfo/set", res);
+            await this.$loading.hide();
+          });
+        })
+        .catch(async (err) => {
           await this.$loading.hide();
           await this.$bit.storage.clear();
           await this.$bit.session.clear();
@@ -404,12 +412,10 @@ export default {
   },
   methods: {
     //查询意见
-    selectYj(e,ywbh,hdwz) {
+    selectYj(e, ywbh, hdwz) {
       //阻止冒泡
       e.stopPropagation();
-      this.$router.replace(
-        `/user/myunit/selectyj?ywbh=${ywbh}&hdwz=${hdwz}`
-      );
+      this.$router.replace(`/user/myunit/selectyj?ywbh=${ywbh}&hdwz=${hdwz}`);
     },
     //录入未成年子女信息
     writeData() {
@@ -460,14 +466,36 @@ export default {
           text: "确认",
           onPress: () => {
             this.$http.get("/v1/user/account/unbindOrg").then((res) => {
-              this.$router.replace("/user");
+              this.$confirm("解除单位绑定成功,请重新登录?", [
+                {
+                  text: "重新登录",
+                  onPress: () => {
+                    //清除后台token
+                    let tempSelectList = this.$bit.storage.getItem(
+                      "tempSelectList"
+                    );
+                    this.$http.get("/sys/login/logout").then((res) => {
+                      this.$bit.storage.clear();
+                      this.$bit.session.clear();
+                      if (tempSelectList) {
+                        this.$bit.storage.setItem(
+                          "tempSelectList",
+                          tempSelectList
+                        );
+                      }
+                      this.$router.push("/login");
+                    });
+                  },
+                },
+              ]);
             });
           },
         },
       ]);
     },
     //选中成员
-    sureMember(i, grxh, isadmin, grlb) {
+    sureMember(i, grxh, isadmin, grlb, grqch) {
+      this.grqch = grqch;
       if (this.grlb === "法定代表人") {
         if (this.index !== i && grlb === "用户") {
           this.disabled = false;
@@ -516,29 +544,47 @@ export default {
     },
     //移除成员
     async detach() {
-      console.log(this.index);
-      this.$confirm("确认移除成员?", [
-        { text: "取消" },
-        {
-          text: "确认",
-          onPress: () => {
-            this.$http
-              .post("/organization/management/removeUser", {
-                grxh: this.grxh,
-              })
-              .then((res) => {
-                this.disabled = true;
-                let newarr = [];
-                newarr.push(this.memberData[this.index]);
-                this.memberData = this.memberData.filter((item) => {
-                  let list = newarr.map((v) => v.grxh);
-                  return !list.includes(item.grxh);
+      if (
+        this.dqdwlb.indexOf("有房家庭") !== -1 ||
+        this.dqdwlb.indexOf("有房单位") !== -1 ||
+        this.dqdwlb.indexOf("研发人员") !== -1 ||
+        this.dqdwlb.indexOf("体验用户") !== -1
+      ) {
+        console.log(this.index);
+        this.$confirm("确认移除成员?", [
+          { text: "取消" },
+          {
+            text: "确认",
+            onPress: () => {
+              this.$http
+                .post("/organization/management/removeUser", {
+                  grxh: this.grxh,
+                  dwxh: this.dwxh,
+                })
+                .then((res) => {
+                  this.disabled = true;
+                  let newarr = [];
+                  newarr.push(this.memberData[this.index]);
+                  this.memberData = this.memberData.filter((item) => {
+                    let list = newarr.map((v) => v.grxh);
+                    return !list.includes(item.grxh);
+                  });
                 });
-                // this.index=""
-              });
+            },
           },
-        },
-      ]);
+        ]);
+      } else {
+        let dqgrqch = JSON.parse(localStorage.getItem("_userinfo")).grqch;
+        let shareConfig = {
+          config3: `请分享此二维码给法人代表审核`,
+        };
+        let sessionId = "shareConfig_" + this.$bit.uuid();
+        this.$bit.session.setItem(sessionId, JSON.stringify(shareConfig));
+        this.$bit.router.replace("/share", {
+          share: `bitscan/user/myunit/removeuser?grxh=${this.grxh}&grqch=${this.grqch}&dqgrqch=${dqgrqch}&dwxh=${this.dwxh}`,
+          shareType: sessionId,
+        });
+      }
     },
     //角色切换
     async loginFn(logData, dwlb) {
