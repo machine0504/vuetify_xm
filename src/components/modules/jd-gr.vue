@@ -66,10 +66,10 @@
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 								<template v-if="config.hdwzh=='首活动'&&editAble">
-									<bit-select auto-grow label="是否持证" v-model="gr.sfczr" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
+									<bit-select auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dicvalue"></bit-select>
 								</template>
 								<template v-else>
-									<bit-input disabled auto-grow label="是否持证" v-model="gr.sfczr"></bit-input>
+									<bit-input disabled auto-grow label="是否持证" v-model="gr.sfcz"></bit-input>
 								</template>
 							</v-col>
 						</v-row>
