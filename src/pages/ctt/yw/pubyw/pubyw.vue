@@ -225,12 +225,17 @@
 			// 详情
 			detail(item) {
 				this.$ctt_dbdhl_forBack(this, "zt", "zt");
-				if (this.llywmc.indexOf("许可") > -1) {
+				if (this.llywmc.indexOf("预售许可") > -1) {
 					this.$bit.router.push('/detailYuShou', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
-				} else {
+				} else if(this.llywmc.indexOf("现售许可") > -1){
+					this.$bit.router.push('/detailXianShou', {
+						ywxh: item.ywxh,
+						ywbh: item.ywbh
+					})
+				}else {
 					this.$bit.router.push('/detail', {
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
